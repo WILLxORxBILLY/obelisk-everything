@@ -1,0 +1,2027 @@
+{
+  "source": "arxiv",
+  "status": 200,
+  "headers": {
+    "content-type": "application/atom+xml; charset=utf-8"
+  },
+  "data": {
+    "total": 66,
+    "results": [
+      {
+        "id": "http://arxiv.org/abs/2610.28978v1",
+        "title": "From Common Information to Canonical Correlation Analysis and Beyond: Bridging Information Theory, Signal Processing, and Machine Learning",
+        "abstract": "Many problems in signal processing, machine learning, and neuroimaging provide several jointly observed measurements of one process, each mixing a component common to all of them with a component private to itself, and require the common component to be recovered without supervision. This problem has been studied in several communities, largely independently. Statisticians proposed canonical correlation analysis (CCA), introduced by Hotelling in 1936. Information theorists proposed two notions of common information, due to Gács and Körner and to Wyner. Engineers developed subspace methods for sensor arrays and multiuser communications to design multiview receivers. This tutorial presents the main results and tools each community developed for this problem in a single exposition, and explains the connections that emerge where they meet, distinguishing exact equivalences from special cases and analogies. We develop the information-theoretic foundation from first principles. We then introduce CCA and its extension to several views, followed by the engineering thread from blind multiuser detection to CCA as a blind receiver. Next, we turn to nonlinear CCA, covering kernel, deep, and probabilistic formulations, the conditions under which the common factor is identifiable, and connections to self-supervised learning. We conclude with a discussion of further extensions and open directions. The exposition is self-contained, so that readers from each of these communities can follow the parts developed by the others.",
+        "authors": [
+          "Paris A. Karakasis",
+          "Walid Saad"
+        ],
+        "published": "2026-10-20T22:54:10Z",
+        "updated": "2026-10-20T22:54:10Z",
+        "categories": [
+          "cs.IT",
+          "cs.LG",
+          "eess.SP",
+          "stat.ML"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2610.28978v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2610.28978v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2610.15402v2",
+        "title": "Wyner's Common Information and the Common Entropy are NP-Hard to Compute",
+        "abstract": "Wyner's common information $J(P_{XY})$ and the common entropy $G(P_{XY})$ of a pair of finite random variables $(X,Y)$ with joint distribution $P_{XY}$ minimize, respectively, the mutual information $I(X,Y;W)$ and the entropy $H(W)$ over all auxiliary random variables $W$ that make $X$ and $Y$ conditionally independent. We prove that both quantities are NP-hard to compute, by polynomial-time reductions from the Maximum Edge Biclique problem. Moreover, unless $\\mathrm{P}=\\mathrm{NP}$, no polynomial-time algorithm can approximate $J(P_{XY})$ within an additive error $1/(8N^2)$, or $G(P_{XY})$ within an additive error $1/(2N)$, where $N$ is the number of positive entries of $P_{XY}$.",
+        "authors": [
+          "Roberto Bruno",
+          "Ugo Vaccaro"
+        ],
+        "published": "2026-10-11T07:08:17Z",
+        "updated": "2026-11-24T08:45:47Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2610.15402v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2610.15402v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2608.26012v1",
+        "title": "Exact Common Information and Exact Channel Synthesis for Correlated Gaussian Sources",
+        "abstract": "In this paper, we resolve two conjectures posed by Yu and Tan in 2020 (in two separate papers published in the IEEE Trans. Inf. Theory). Specifically, we establish that: 1) the exact common information for a pair of $ρ$-correlated Gaussian sources is given by the conjectured expression $\\frac{1}{2}\\log\\frac{1+ρ}{1-ρ}+\\fracρ{1+ρ}$; and 2) the admissible region for the shared randomness rate and the communication rate in exact channel synthesis is exactly the conjectured one. These results yield two important consequences. First, for any $ρ>0$, the exact common information of a correlated Gaussian pair strictly exceeds Wyner's common information. Second, for $ρ>0$, the exact channel synthesis of such a pair requires strictly higher rates than the total-variation version. The proof combines an exact optimal-transport representation of the worst-case Gaussian cross-entropy, Fathi's Gaussian transport inequality, and a determinant inequality arising from the covariance structure of the conditional means.",
+        "authors": [
+          "Lei Yu"
+        ],
+        "published": "2026-08-26T16:54:46Z",
+        "updated": "2026-08-26T16:54:46Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2608.26012v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2608.26012v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2606.23577v3",
+        "title": "Genuine Global Kochen-Specker Contextuality as Classical Coordination Cost",
+        "abstract": "We formulate classical simulation of quantum correlations as coordination across a spacetime separator. All past-dependent information capable of influencing the future must cross the separator either through communicated messages or through a persistent classical state. We prove a general lower bound on this classical coordination cost in terms of the nonnegative rank of the separator correlation matrix, with approximate and amortized extensions governed by approximate nonnegative rank and Wyner common information. For sequential processes, we introduce a causal positive-realization rank that enforces consistent response and state-update maps, and we explain how bounded local computation and support-covering models arise as restricted cases. We apply the framework to genuine global Kochen--Specker contextuality, in which local subsystems are noncontextual and the tested multipartite blocks are generalized-Bell-local, while the complete empirical model has no global noncontextual explanation. At the symmetric point of a polarization--path Hardy construction, exact classical simulation requires two coordination bits, whereas the corresponding quantum separator requires one qubit. Under exact repetition, the classical lower bound is the base-two logarithm of three bits per copy; with asymptotically vanishing error, it becomes one and a half classical bits per copy, compared with one qubit per copy. We further construct a finite stabilizer--Peres--Mermin family for which the exact classical coordination cost grows quadratically with system size, while the quantum boundary cost grows only linearly. The separation applies to arbitrary finite-state causal online simulators. Establishing a constant-error quadratic separation and an intrinsic construction without flag conditioning remain open.",
+        "authors": [
+          "Ming Yang"
+        ],
+        "published": "2026-06-22T16:45:23Z",
+        "updated": "2026-07-26T09:30:05Z",
+        "categories": [
+          "quant-ph",
+          "cs.CC"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2606.23577v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2606.23577v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2603.09577v1",
+        "title": "Randomized Distributed Function Computation (RDFC): Ultra-Efficient Semantic Communication Applications to Privacy",
+        "abstract": "We establish the randomized distributed function computation (RDFC) framework, in which a sender transmits just enough information for a receiver to generate a randomized function of the input data. Describing RDFC as a form of semantic communication, which can be essentially seen as a generalized remote-source-coding problem, we show that security and privacy constraints naturally fit this model, as they generally require a randomization step. Using strong coordination metrics, we ensure (local differential) privacy for every input sequence and prove that such guarantees can be met even when no common randomness is shared between the transmitter and receiver. This work provides lower bounds on Wyner's common information (WCI), which is the communication cost when common randomness is absent, and proposes numerical techniques to evaluate the other corner point of the RDFC rate region for continuous-alphabet random variables with unlimited shared randomness. Experiments illustrate that a sufficient amount of common randomness can reduce the semantic communication rate by up to two orders of magnitude compared to the WCI point, while RDFC without any shared randomness still outperforms lossless transmission by a large margin. A finite blocklength analysis further confirms that the privacy parameter gap between the asymptotic and non-asymptotic RDFC methods closes exponentially fast with input length. Our results position RDFC as an energy-efficient semantic communication strategy for privacy-aware distributed computation systems.",
+        "authors": [
+          "Onur Günlü"
+        ],
+        "published": "2026-03-10T12:23:50Z",
+        "updated": "2026-03-10T12:23:50Z",
+        "categories": [
+          "cs.IT",
+          "cs.CR",
+          "cs.DC",
+          "cs.SC",
+          "eess.SP"
+        ],
+        "doi": "10.1186/s13635-026-00223-z",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2603.09577v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2603.09577v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1186/s13635-026-00223-z",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2601.21424v3",
+        "title": "Lossy Common Information in a Learnable Gray-Wyner Network",
+        "abstract": "Many computer vision tasks share substantial overlapping information, yet conventional codecs tend to ignore this, leading to redundant and inefficient representations. The Gray-Wyner network, a classical concept from information theory, offers a principled framework for separating common and task-specific information. Inspired by this idea, we develop a learnable three-channel codec that disentangles shared information from task-specific details across multiple vision tasks. We characterize the limits of this approach through the notion of lossy common information, and propose an optimization objective that balances inherent tradeoffs in learning such representations. Through comparisons of three codec architectures on two-task scenarios spanning six vision benchmarks, we demonstrate that our approach substantially reduces redundancy and consistently outperforms independent coding. These results highlight the practical value of revisiting Gray-Wyner theory in modern machine learning contexts, bridging classic information theory with task-driven representation learning.",
+        "authors": [
+          "Anderson de Andrade",
+          "Alon Harell",
+          "Ivan V. Bajić"
+        ],
+        "published": "2026-01-29T09:00:43Z",
+        "updated": "2026-05-07T20:57:31Z",
+        "categories": [
+          "cs.LG",
+          "cs.CV",
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2601.21424v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2601.21424v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2601.11257v1",
+        "title": "Rate-Distortion-Perception Tradeoff for the Gray-Wyner Problem",
+        "abstract": "We revisit the Gray-Wyner lossy source coding problem and derive the first-order asymptotic optimal rate-distortion-perception region when additional perception constraints are imposed on reproduced source sequences. The optimal trade-off is shown to be governed by a mutual information term involving common information and two conditional rate-distortion-perception functions. The perception constraint requires that the distribution of each reproduced sequence is close to that of the original source sequence, which is motivated by practical applications in image and video compression. Prior studies usually focus on the compression and reconstruction of a single source sequence. In this paper, we generalize the prior results for point-to-point systems to the representative multi-terminal setting of the Gray-Wyner problem with two correlated source sequences. In particular, we integrate the analyses of the distortion and the perception constraints by including the random circular shift operator in the encoding and decoding process directly.",
+        "authors": [
+          "Yu Yang",
+          "Yingxin Zhang",
+          "Weijie Yuan",
+          "Lin Zhou"
+        ],
+        "published": "2026-01-16T13:03:05Z",
+        "updated": "2026-01-16T13:03:05Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2601.11257v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2601.11257v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2507.14825v1",
+        "title": "Rate-Distortion-Perception Trade-off with Strong Realism Constraints: Role of Side Information and Common Randomness",
+        "abstract": "In image compression, with recent advances in generative modeling, existence of a trade-off between the rate and perceptual quality has been brought to light, where the perceptual quality is measured by the closeness of the output and source distributions. We consider the compression of a memoryless source sequence $X^n=(X_1, \\ldots, X_n)$ in the presence of memoryless side information $Z^n=(Z_1, \\ldots, Z_n),$ originally studied by Wyner and Ziv, but elucidate the impact of a strong perfect realism constraint, which requires the joint distribution of output symbols $Y^n=(Y_1,...,Y_n)$ to match the distribution of the source sequence. We consider two cases: when $Z^n$ is available only at the decoder, or at both the encoder and decoder, and characterize the information theoretic limits under various scenarios. Previous works show the superiority of randomized codes under strong perceptual quality constraints. When $Z^n$ is available at both terminals, we characterize its dual role, as a source of common randomness, and as a second look on the source for the receiver. We also study different notions of strong perfect realism which we call marginal realism, joint realism and near-perfect realism. We derive explicit solutions when $X$ and $Z$ are jointly Gaussian under the squared error distortion measure. In traditional lossy compression, having $Z$ only at the decoder imposes no rate penalty in the Gaussian scenario. We show that, when strong perfect realism constraints are imposed this holds only when sufficient common randomness is available.",
+        "authors": [
+          "Yassine Hamdi",
+          "Aaron B. Wagner",
+          "Deniz Gündüz"
+        ],
+        "published": "2025-07-20T05:08:55Z",
+        "updated": "2025-07-20T05:08:55Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2507.14825v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2507.14825v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2507.09843v1",
+        "title": "Incomplete Multiview Learning via Wyner Common Information",
+        "abstract": "Incomplete multiview clustering is of high recent interest, fueled by the advancement of common information-based deep multiview learning. The practical scenarios where unpaired multiview data with missing values have wide applications in generative learning, cross-modal retrieval, and wireless device identification problems. Following the perspective that the shared information between the incomplete multiview data aligns with the cluster targets, recent works have generalized the well-known common information frameworks in information theory multiview learning problems, with improved performance reported. Different from previous works, we extend the frameworks to incomplete multiview clustering problems and propose an efficient solver: Wyner Incomplete MultiView Clustering (WyIMVC). Interestingly, the common randomness in WyIMVC allows for joint clustering and missing value inference in contrast to the compared methods in the literature. Moreover, leveraging the difference-of-convex structure of the formulated problems, we propose an efficient solver with a convergence guarantee independent of initialization. Empirically, our solver outperforms the state-of-the-art solvers in a range of incomplete multiview datasets with varying numbers of views and dimensions.",
+        "authors": [
+          "AbdAlRahman Odeh",
+          "Teng-Hui Huang",
+          "Hesham El Gamal"
+        ],
+        "published": "2025-07-14T00:50:58Z",
+        "updated": "2025-07-14T00:50:58Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2507.09843v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2507.09843v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2507.04209v4",
+        "title": "Mutual Information Bounds for Lossy Common Information",
+        "abstract": "We show the mutual information between the targets in a Gray-Wyner Network as a bound that separates Wyner's lossy common information and Gács-Körner lossy common information. The results are a generalization of the lossless case presented by Wyner (1975).",
+        "authors": [
+          "Anderson de Andrade"
+        ],
+        "published": "2025-07-06T01:39:00Z",
+        "updated": "2025-12-03T14:32:28Z",
+        "categories": [
+          "cs.IT",
+          "eess.SP"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2507.04209v4",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2507.04209v4",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2501.15301v1",
+        "title": "Separable Computation of Information Measures",
+        "abstract": "We study a separable design for computing information measures, where the information measure is computed from learned feature representations instead of raw data. Under mild assumptions on the feature representations, we demonstrate that a class of information measures admit such separable computation, including mutual information, $f$-information, Wyner's common information, G{á}cs--K{ö}rner common information, and Tishby's information bottleneck. Our development establishes several new connections between information measures and the statistical dependence structure. The characterizations also provide theoretical guarantees of practical designs for estimating information measures through representation learning.",
+        "authors": [
+          "Xiangxiang Xu",
+          "Lizhong Zheng"
+        ],
+        "published": "2025-01-25T18:53:55Z",
+        "updated": "2025-01-25T18:53:55Z",
+        "categories": [
+          "cs.IT",
+          "cs.LG",
+          "stat.ML"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2501.15301v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2501.15301v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2407.06132v1",
+        "title": "Rényi Common Information for Doubly Symmetric Binary Sources",
+        "abstract": "In this note, we provide analytic expressions for the Rényi common information of orders in $(1,\\infty)$ for the doubly symmetric binary source (DSBS). Until now, analytic expressions for the Rényi common information of all orders in $[0,\\infty]$ have been completely known for this source. We also consider the Rényi common information of all orders in $[-\\infty,0)$ and evaluate it for the DSBS. We provide a sufficient condition under which the Rényi common information of such orders coincides with Wyner's common information for the DSBS. Based on numerical analysis, we conjecture that there is a certain phase transition as the crossover probability increasing for the Rényi common information of negative orders for the DSBS. Our proofs are based on a lemma on splitting of the entropy and the analytic expression of relaxed Wyner's common information.",
+        "authors": [
+          "Lei Yu"
+        ],
+        "published": "2024-07-08T17:06:29Z",
+        "updated": "2024-07-08T17:06:29Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2407.06132v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2407.06132v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2402.14266v1",
+        "title": "Efficient Solvers for Wyner Common Information with Application to Multi-Modal Clustering",
+        "abstract": "We propose two novel extensions of the Wyner common information optimization problem. Each relaxes one fundamental constraints in Wyner's formulation. The \\textit{Variational Wyner Common Information} relaxes the matching constraint to the known distribution while imposing conditional independence to the feasible solution set. We derive a tight surrogate upper bound of the obtained unconstrained Lagrangian via the theory of variational inference, which can be minimized efficiently. Our solver caters to problems where conditional independence holds with significantly reduced computation complexity; On the other hand, the \\textit{Bipartite Wyner Common Information} relaxes the conditional independence constraint whereas the matching condition is enforced on the feasible set. By leveraging the difference-of-convex structure of the formulated optimization problem, we show that our solver is resilient to conditional dependent sources. Both solvers are provably convergent (local stationary points), and empirically, they obtain more accurate solutions to Wyner's formulation with substantially less runtime. Moreover, them can be extended to unknown distribution settings by parameterizing the common randomness as a member of the exponential family of distributions. Our approaches apply to multi-modal clustering problems, where multiple modalities of observations come from the same cluster. Empirically, our solvers outperform the state-of-the-art multi-modal clustering algorithms with significantly improved performance.",
+        "authors": [
+          "Teng-Hui Huang",
+          "Hesham El Gamal"
+        ],
+        "published": "2024-02-22T04:04:50Z",
+        "updated": "2024-02-22T04:04:50Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2402.14266v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2402.14266v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2305.13116v1",
+        "title": "The Rate-Distortion-Perception Trade-off with Side Information",
+        "abstract": "In image compression, with recent advances in generative modeling, the existence of a trade-off between the rate and the perceptual quality has been brought to light, where the perception is measured by the closeness of the output distribution to the source. This leads to the question: how does a perception constraint impact the trade-off between the rate and traditional distortion constraints, typically quantified by a single-letter distortion measure? We consider the compression of a memoryless source $X$ in the presence of memoryless side information $Z,$ studied by Wyner and Ziv, but elucidate the impact of a perfect realism constraint, which requires the output distribution to match the source distribution. We consider two cases: when $Z$ is available only at the decoder or at both the encoder and the decoder. The rate-distortion trade-off with perfect realism is characterized for sources on general alphabets when infinite common randomness is available between the encoder and the decoder. We show that, similarly to traditional source coding with side information, the two cases are equivalent when $X$ and $Z$ are jointly Gaussian under the squared error distortion measure. We also provide a general inner bound in the case of limited common randomness.",
+        "authors": [
+          "Yassine Hamdi",
+          "Deniz Gündüz"
+        ],
+        "published": "2023-05-22T15:14:10Z",
+        "updated": "2023-05-22T15:14:10Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2305.13116v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2305.13116v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2303.15866v2",
+        "title": "Efficient Alternating Minimization Solvers for Wyner Multi-View Unsupervised Learning",
+        "abstract": "In this work, we adopt Wyner common information framework for unsupervised multi-view representation learning. Within this framework, we propose two novel formulations that enable the development of computational efficient solvers based on the alternating minimization principle. The first formulation, referred to as the {\\em variational form}, enjoys a linearly growing complexity with the number of views and is based on a variational-inference tight surrogate bound coupled with a Lagrangian optimization objective function. The second formulation, i.e., the {\\em representational form}, is shown to include known results as special cases. Here, we develop a tailored version from the alternating direction method of multipliers (ADMM) algorithm for solving the resulting non-convex optimization problem. In the two cases, the convergence of the proposed solvers is established in certain relevant regimes. Furthermore, our empirical results demonstrate the effectiveness of the proposed methods as compared with the state-of-the-art solvers. In a nutshell, the proposed solvers offer computational efficiency, theoretical convergence guarantees (local minima), scalable complexity with the number of views, and exceptional accuracy as compared with the state-of-the-art techniques. Our focus here is devoted to the discrete case and our results for continuous distributions are reported elsewhere.",
+        "authors": [
+          "Teng-Hui Huang",
+          "Hesham El Gamal"
+        ],
+        "published": "2023-03-28T10:17:51Z",
+        "updated": "2023-04-26T11:36:47Z",
+        "categories": [
+          "cs.IT",
+          "cs.LG",
+          "math.OC"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2303.15866v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2303.15866v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2303.15860v2",
+        "title": "The Wyner Variational Autoencoder for Unsupervised Multi-Layer Wireless Fingerprinting",
+        "abstract": "Wireless fingerprinting refers to a device identification method leveraging hardware imperfections and wireless channel variations as signatures. Beyond physical layer characteristics, recent studies demonstrated that user behaviors could be identified through network traffic, e.g., packet length, without decryption of the payload. Inspired by these results, we propose a multi-layer fingerprinting framework that jointly considers the multi-layer signatures for improved identification performance. In contrast to previous works, by leveraging the recent multi-view machine learning paradigm, i.e., data with multiple forms, our method can cluster the device information shared among the multi-layer features without supervision. Our information-theoretic approach can be extended to supervised and semi-supervised settings with straightforward derivations. In solving the formulated problem, we obtain a tight surrogate bound using variational inference for efficient optimization. In extracting the shared device information, we develop an algorithm based on the Wyner common information method, enjoying reduced computation complexity as compared to existing approaches. The algorithm can be applied to data distributions belonging to the exponential family class. Empirically, we evaluate the algorithm in a synthetic dataset with real-world video traffic and simulated physical layer characteristics. Our empirical results show that the proposed method outperforms the state-of-the-art baselines in both supervised and unsupervised settings.",
+        "authors": [
+          "Teng-Hui Huang",
+          "Thilini Dahanayaka",
+          "Kanchana Thilakarathna",
+          "Philip H. W. Leong",
+          "Hesham El Gamal"
+        ],
+        "published": "2023-03-28T10:05:06Z",
+        "updated": "2023-08-29T03:13:32Z",
+        "categories": [
+          "cs.IT",
+          "cs.LG"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2303.15860v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2303.15860v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2301.04301v3",
+        "title": "One-Shot Distributed Source Simulation: As Quantum as it Can Get",
+        "abstract": "Distributed source simulation is the task where two (or more) parties share some correlated randomness and use local operations and no communication to convert this into some target correlation. Wyner's seminal result showed that asymptotically the rate of uniform shared randomness needed for this task is given by a mutual information induced measure, now referred to as Wyner's common information. This asymptotic result was extended by Hayashi in the quantum setting to separable states, the largest class of states for which this task can be performed to vanishing error. In this work we characterize this task in a near-tight manner in the one-shot setting using the smooth entropy framework. We do this by introducing one-shot operational quantities and correlation measures that characterize them. We establish asymptotic equipartition properties for our correlation measures thereby recovering the previous vanishing-error asymptotic results. In doing so, we consider technical points in one-shot network information theory and provide methods for cardinality bounds in the smooth entropy calculus. We also introduce entangled state versions of the distributed source simulation task and determine bounds in this setting via quantum embezzling. This provides a strong characterization of this network task in the one-shot, quantum regime.",
+        "authors": [
+          "Ian George",
+          "Min-Hsiu Hsieh",
+          "Eric Chitambar"
+        ],
+        "published": "2023-01-11T04:33:46Z",
+        "updated": "2025-12-08T05:48:53Z",
+        "categories": [
+          "quant-ph",
+          "cs.IT"
+        ],
+        "doi": "10.1109/TIT.2025.3624812",
+        "journal_reference": "IEEE Transactions on Information Theory, vol. 71, no. 12, pp. 9251 - 9284, Oct 2025",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2301.04301v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2301.04301v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1109/TIT.2025.3624812",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2211.01788v1",
+        "title": "Common Information, Noise Stability, and Their Extensions",
+        "abstract": "Common information (CI) is ubiquitous in information theory and related areas such as theoretical computer science and discrete probability. However, because there are multiple notions of CI, a unified understanding of the deep interconnections between them is lacking. This monograph seeks to fill this gap by leveraging a small set of mathematical techniques that are applicable across seemingly disparate problems. In Part I, we review the operational tasks and properties associated with Wyner's and Gács-Körner-Witsenhausen's (GKW's) CI. In PartII, we discuss extensions of the former from the perspective of distributed source simulation. This includes the Rényi CI which forms a bridge between Wyner's CI and the exact CI. Via a surprising equivalence between the Rényi CI of order~$\\infty$ and the exact CI, we demonstrate the existence of a joint source in which the exact CI strictly exceeds Wyner's CI. Other closely related topics discussed in Part II include the channel synthesis problem and the connection of Wyner's and exact CI to the nonnegative rank of matrices. In Part III, we examine GKW's CI with a more refined lens via the noise stability or NICD problem in which we quantify the agreement probability of extracted bits from a bivariate source. We then extend this to the $k$-user NICD and $q$-stability problems, and discuss various conjectures in information theory and discrete probability, such as the Courtade-Kumar, Li-Médard and Mossell-O'Donnell conjectures. Finally, we consider hypercontractivity and Brascamp-Lieb inequalities, which further generalize noise stability via replacing the Boolean functions therein by nonnnegative functions. The key ideas behind the proofs in Part III can be presented in a pedagogically coherent manner and unified via information-theoretic and Fourier-analytic methods.",
+        "authors": [
+          "Lei Yu",
+          "Vincent Y. F. Tan"
+        ],
+        "published": "2022-11-02T12:43:49Z",
+        "updated": "2022-11-02T12:43:49Z",
+        "categories": [
+          "cs.IT",
+          "math.PR"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2211.01788v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2211.01788v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2201.01833v1",
+        "title": "A Game Theoretical Analysis on the Gray-Wyner System and Generalised Common Information",
+        "abstract": "We analyse the common information problem for the generalised Gray-Wyner problem. We aim to explore the problem and solution in relation to the non-orthogonality among the source decoders' components. We consider a simple networked control system consisting of 2 groups of users: (i) one sender or Observer named Alice; and (ii) a group of multiple receivers or Controllers, named Bobs. In order to tackle the possible risk arisen from the common information among Bobs, Alice provides a redundancy creating some virtual messages which are in the null of each specific Bob, but not for others. The aforementioned possible risk is inevitable since, non-impossibly speaking, some/all of them may instantaneously act as potential Eavesdropper(s) with the abuse of the aforementioned common information. This novel discipline, which has not been investigated yet to the best of our knowledge, is theoretically interpreted from a mirror-game-theoretical point-of-view. Novel mathematical problems are derived specifically including some proofs for the information-theoretic relaxations and non-stationarity as well as the existence of the Nash equiblirium. Finally speaking, simulations approve our scheme.",
+        "authors": [
+          "Makan Zamanipour"
+        ],
+        "published": "2022-01-05T21:45:45Z",
+        "updated": "2022-01-05T21:45:45Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2201.01833v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2201.01833v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2102.08157v1",
+        "title": "Lower bound on Wyner's Common Information",
+        "abstract": "An important notion of common information between two random variables is due to Wyner. In this paper, we derive a lower bound on Wyner's common information for continuous random variables. The new bound improves on the only other general lower bound on Wyner's common information, which is the mutual information. We also show that the new lower bound is tight for the so-called \"Gaussian channels\" case, namely, when the joint distribution of the random variables can be written as the sum of a single underlying random variable and Gaussian noises. We motivate this work from the recent variations of Wyner's common information and applications to network data compression problems such as the Gray-Wyner network.",
+        "authors": [
+          "Erixhen Sula",
+          "Michael Gastpar"
+        ],
+        "published": "2021-02-16T13:56:45Z",
+        "updated": "2021-02-16T13:56:45Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2102.08157v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2102.08157v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2101.12370v4",
+        "title": "An Automated Theorem Proving Framework for Information-Theoretic Results",
+        "abstract": "We present a versatile automated theorem proving framework capable of automated discovery, simplification and proofs of inner and outer bounds in network information theory, deduction of properties of information-theoretic quantities (e.g. Wyner and Gács-Körner common information), and discovery of non-Shannon-type inequalities, under a unified framework. Our implementation successfully generated proofs for 32 out of 56 theorems in Chapters 1-14 of the book Network Information Theory by El Gamal and Kim. Our framework is based on the concept of existential information inequalities, which provides an axiomatic framework for a wide range of problems in information theory.",
+        "authors": [
+          "Cheuk Ting Li"
+        ],
+        "published": "2021-01-29T02:59:07Z",
+        "updated": "2022-07-11T20:05:55Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2101.12370v4",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2101.12370v4",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2009.09683v4",
+        "title": "Computing the Rate-Distortion Function of Gray-Wyner System",
+        "abstract": "In this paper, the rate-distortion theory of the Gray-Wyner lossy source coding system is investigated. For the case of jointly Gaussian distributed sources, we establish an expression for the rate-distortion function under the constraint of quadratic distortion. Using the proposed rate-distortion function, any corner point on the rate-distortion region can be conveniently calculated. We take Wyner's common information as an example and provide a general and simple method to solve this problem. Through the analysis of the rate-distortion function, the rate on each layer and covariance matrix of auxiliary random variables and the sources are also presented in this paper.",
+        "authors": [
+          "Guojun Chen",
+          "Yinfei Xu",
+          "Ling Liu",
+          "Tiecheng Song",
+          "Jing Hu"
+        ],
+        "published": "2020-09-21T08:44:20Z",
+        "updated": "2023-03-28T11:53:26Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2009.09683v4",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2009.09683v4",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2002.00779v3",
+        "title": "Common Information Components Analysis",
+        "abstract": "We give an information-theoretic interpretation of Canonical Correlation Analysis (CCA) via (relaxed) Wyner's common information. CCA permits to extract from two high-dimensional data sets low-dimensional descriptions (features) that capture the commonalities between the data sets, using a framework of correlations and linear transforms. Our interpretation first extracts the common information up to a pre-selected resolution level, and then projects this back onto each of the data sets. In the case of Gaussian statistics, this procedure precisely reduces to CCA, where the resolution level specifies the number of CCA components that are extracted. This also suggests a novel algorithm, Common Information Components Analysis (CICA), with several desirable features, including a natural extension to beyond just two data sets.",
+        "authors": [
+          "Michael Gastpar",
+          "Erixhen Sula"
+        ],
+        "published": "2020-02-03T14:31:27Z",
+        "updated": "2020-02-28T10:35:53Z",
+        "categories": [
+          "cs.IT",
+          "cs.LG"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2002.00779v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2002.00779v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2001.06824v1",
+        "title": "Characterization of Conditional Independence and Weak Realizations of Multivariate Gaussian Random Variables: Applications to Networks",
+        "abstract": "The Gray and Wyner lossy source coding for a simple network for sources that generate a tuple of jointly Gaussian random variables (RVs) $X_1 : Ω\\rightarrow {\\mathbb R}^{p_1}$ and $X_2 : Ω\\rightarrow {\\mathbb R}^{p_2}$, with respect to square-error distortion at the two decoders is re-examined using (1) Hotelling's geometric approach of Gaussian RVs-the canonical variable form, and (2) van Putten's and van Schuppen's parametrization of joint distributions ${\\bf P}_{X_1, X_2, W}$ by Gaussian RVs $W : Ω\\rightarrow {\\mathbb R}^n $ which make $(X_1,X_2)$ conditionally independent, and the weak stochastic realization of $(X_1, X_2)$. Item (2) is used to parametrize the lossy rate region of the Gray and Wyner source coding problem for joint decoding with mean-square error distortions ${\\bf E}\\big\\{||X_i-\\hat{X}_i||_{{\\mathbb R}^{p_i}}^2 \\big\\}\\leq Δ_i \\in [0,\\infty], i=1,2$, by the covariance matrix of RV $W$. From this then follows Wyner's common information $C_W(X_1,X_2)$ (information definition) is achieved by $W$ with identity covariance matrix, while a formula for Wyner's lossy common information (operational definition) is derived, given by $C_{WL}(X_1,X_2)=C_W(X_1,X_2) = \\frac{1}{2} \\sum_{j=1}^n \\ln \\left( \\frac{1+d_j}{1-d_j} \\right),$ for the distortion region $ 0\\leq Δ_1 \\leq \\sum_{j=1}^n(1-d_j)$, $0\\leq Δ_2 \\leq \\sum_{j=1}^n(1-d_j)$, and where $1 > d_1 \\geq d_2 \\geq \\ldots \\geq d_n>0$ in $(0,1)$ are {\\em the canonical correlation coefficients} computed from the canonical variable form of the tuple $(X_1, X_2)$. The methods are of fundamental importance to other problems of multi-user communication, where conditional independence is imposed as a constraint.",
+        "authors": [
+          "Charalambos D. Charalambous",
+          "Jan H. van Schuppen"
+        ],
+        "published": "2020-01-19T13:16:42Z",
+        "updated": "2020-01-19T13:16:42Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2001.06824v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2001.06824v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1912.07083v2",
+        "title": "On Wyner's Common Information in the Gaussian Case",
+        "abstract": "Wyner's Common Information and a natural relaxation are studied in the special case of Gaussian random variables. The relaxation replaces conditional independence by a bound on the conditional mutual information. The main contribution is the proof that Gaussian auxiliaries are optimal, leading to a closed-form formula. As a corollary, the proof technique also establishes the optimality of Gaussian auxiliaries for the Gaussian Gray-Wyner network, a long-standing open problem.",
+        "authors": [
+          "Erixhen Sula",
+          "Michael Gastpar"
+        ],
+        "published": "2019-12-15T18:33:40Z",
+        "updated": "2020-09-28T16:35:29Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1912.07083v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1912.07083v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1911.09105v1",
+        "title": "On Universal Features for High-Dimensional Learning and Inference",
+        "abstract": "We consider the problem of identifying universal low-dimensional features from high-dimensional data for inference tasks in settings involving learning. For such problems, we introduce natural notions of universality and we show a local equivalence among them. Our analysis is naturally expressed via information geometry, and represents a conceptually and computationally useful analysis. The development reveals the complementary roles of the singular value decomposition, Hirschfeld-Gebelein-Rényi maximal correlation, the canonical correlation and principle component analyses of Hotelling and Pearson, Tishby's information bottleneck, Wyner's common information, Ky Fan $k$-norms, and Brieman and Friedman's alternating conditional expectations algorithm. We further illustrate how this framework facilitates understanding and optimizing aspects of learning systems, including multinomial logistic (softmax) regression and the associated neural network architecture, matrix factorization methods for collaborative filtering and other applications, rank-constrained multivariate linear regression, and forms of semi-supervised learning.",
+        "authors": [
+          "Shao-Lun Huang",
+          "Anuran Makur",
+          "Gregory W. Wornell",
+          "Lizhong Zheng"
+        ],
+        "published": "2019-11-20T19:00:00Z",
+        "updated": "2019-11-20T19:00:00Z",
+        "categories": [
+          "cs.LG",
+          "cs.IT",
+          "stat.ML"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1911.09105v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1911.09105v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1910.01894v2",
+        "title": "Secret key agreement for hypergraphical sources with limited total discussion",
+        "abstract": "This work considers the problem of multiterminal secret key agreement by limited total public discussion under the hypergraphical source model. The secrecy capacity as a function of the total discussion rate is completely characterized by a polynomial-time computable linear program. Compared to the existing solution for a particular hypergraphical source model called the pairwise independent network (PIN) model, the current result is a non-trivial extension as it applies to a strictly larger class of sources and a more general scenario involving helpers and wiretapper's side information. In particular, while the existing solution by tree-packing can be strictly suboptimal for the PIN model with helpers and the hypergraphical source model in general, we can show that decremental secret key agreement and linear network coding is optimal, resolving a previous conjecture in the affirmative. The converse is established by a single-letter upper bound on the secrecy capacity for discrete memoryless multiple sources and individual discussion rate constraints. The minimax optimization involved in the bound can be relaxed to give the best existing upper bounds on secrecy capacities such as the lamination bounds for hypergraphical sources, helper-set bound for general sources, the bound at asymptotically zero discussion rate via the multivariate Gác--Körner common information, and the lower bound on communication complexity via a multivariate extension of the Wyner common information. These reductions unify existing bounding techniques and reveal surprising connections between seemingly different information-theoretic notions. Further challenges are posed in this work along with a simple example of finite linear source where the current converse techniques fail even though the proposed achieving scheme remains optimal.",
+        "authors": [
+          "Chung Chan"
+        ],
+        "published": "2019-10-04T12:17:02Z",
+        "updated": "2019-11-27T10:14:57Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1910.01894v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1910.01894v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1908.08407v3",
+        "title": "Coordination Through Shared Randomness",
+        "abstract": "We study a distributed sampling problem where a set of processors want to output (approximately) independent and identically distributed samples from a joint distribution with the help of a common message from a coordinator. Each processor has access to a subset of sources from a set of independent sources of \"shared\" randomness. We consider two cases -- in the \"omniscient coordinator setting\", the coordinator has access to all these sources of shared randomness, while in the \"oblivious coordinator setting\", it has access to none. All processors and the coordinator may privately randomize. In the omniscient coordinator setting, when the subsets at the processors are disjoint (individually shared randomness model), we characterize the rate of communication required from the coordinator to the processors over a multicast link. For the two-processor case, the optimal rate matches a special case of relaxed Wyner's common information proposed by Gastpar and Sula (2019), thereby providing an operational meaning to the latter. We also give an upper bound on the communication rate for the \"randomness-on-the-forehead\" model where each processor observes all but one source of randomness and we give an achievable strategy for the general case where the processors have access to arbitrary subsets of sources of randomness. Also, we consider a more general model where the processors observe components of correlated sources (with the coordinator observing all the components), where we characterize the communication rate when all the processors wish to output the same random sequence. In the oblivious coordinator setting, we completely characterize the trade-off region between the communication and shared randomness rates for the general case where the processors have access to arbitrary subsets of sources of randomness.",
+        "authors": [
+          "Gowtham R. Kurri",
+          "Vinod M. Prabhakaran",
+          "Anand D. Sarwate"
+        ],
+        "published": "2019-08-22T14:36:45Z",
+        "updated": "2021-06-17T06:29:24Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": "10.1109/TIT.2021.3091604",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1908.08407v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1908.08407v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1109/TIT.2021.3091604",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1905.12695v2",
+        "title": "A New Approach to Lossy Network Compression of a Tuple of Correlated Multivariate Gaussian RVs",
+        "abstract": "The classical Gray and Wyner source coding for a simple network for sources that generate a tuple of multivariate, correlated Gaussian random variables $(Y_1,Y_2)$ is re-examined using the geometric approach of Gaussian random variables, and the weak stochastic realization of correlated Gaussian random variables. New results are: (1) The formulation, methods and algorithms to parametrize all random variables $W : Ω\\rightarrow {\\mathbb R}^n $ which make the two components of the tuple $(Y_1,Y_2)$ conditionally independent, according to the weak stochastic realization of $(Y_1, Y_2)$. (2) The transformation of random variables $(Y_1,Y_2)$ via non-singular transformations $(S_1,S_2)$, into their canonical variable form. (3) A formula for Wyner's lossy common information for joint decoding with mean-square error distortions. (4) The methods are shown to be of fundamental importance to the parametrization of the lossy rate region of the Gray and Wyner source coding problem, and the calculation of the smallest common message rate $R_0$ on the Gray and Wyner source problem, when the sum rate $R_0+R_1+R_2$ is arbitrary close to the joint rate distortion function $R_{Y_1, Y_2}(Δ_1, Δ_2)$ of joint decoding. The methods and algorithms may be applicable to other problems of multi-user communication, such as, the multiple access channel, etc. The discussion is largely self-contained and proceeds from first principles; basic concepts of weak stochastic realization theory of multivariate correlated Gaussian random variables are reviewed, while certain results are developed to meet the requirement of results (1)-(4).",
+        "authors": [
+          "Charalambos D. Charalambous",
+          "Jan H. van Schuppen"
+        ],
+        "published": "2019-05-29T19:33:28Z",
+        "updated": "2021-02-14T11:20:32Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1905.12695v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1905.12695v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1905.10945v2",
+        "title": "Learning with Succinct Common Representation Based on Wyner's Common Information",
+        "abstract": "A new bimodal generative model is proposed for generating conditional and joint samples, accompanied with a training method with learning a succinct bottleneck representation. The proposed model, dubbed as the variational Wyner model, is designed based on two classical problems in network information theory -- distributed simulation and channel synthesis -- in which Wyner's common information arises as the fundamental limit on the succinctness of the common representation. The model is trained by minimizing the symmetric Kullback--Leibler divergence between variational and model distributions with regularization terms for common information, reconstruction consistency, and latent space matching terms, which is carried out via an adversarial density ratio estimation technique. The utility of the proposed approach is demonstrated through experiments for joint and conditional generation with synthetic and real-world datasets, as well as a challenging zero-shot image retrieval task.",
+        "authors": [
+          "J. Jon Ryu",
+          "Yoojin Choi",
+          "Young-Han Kim",
+          "Mostafa El-Khamy",
+          "Jungwon Lee"
+        ],
+        "published": "2019-05-27T02:54:59Z",
+        "updated": "2022-07-27T23:39:06Z",
+        "categories": [
+          "cs.LG",
+          "stat.ML"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1905.10945v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1905.10945v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1901.06466v1",
+        "title": "Algebraic Properties of Wyner Common Information Solution under Graphical Constraints",
+        "abstract": "The Constrained Minimum Determinant Factor Analysis (CMDFA) setting was motivated by Wyner's common information problem where we seek a latent representation of a given Gaussian vector distribution with the minimum mutual information under certain generative constraints. In this paper, we explore the algebraic structures of the solution space of the CMDFA, when the underlying covariance matrix $Σ_x$ has an additional latent graphical constraint, namely, a latent star topology. In particular, sufficient and necessary conditions in terms of the relationships between edge weights of the star graph have been found. Under such conditions and constraints, we have shown that the CMDFA problem has either a rank one solution or a rank $n-1$ solution where $n$ is the dimension of the observable vector. Further results are given in regards to the solution to the CMDFA with $n-1$ latent factors.",
+        "authors": [
+          "Md Mahmudul Hasan",
+          "Shuangqing Wei",
+          "Ali Moharrer"
+        ],
+        "published": "2019-01-19T04:53:32Z",
+        "updated": "2019-01-19T04:53:32Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1901.06466v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1901.06466v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1810.02534v2",
+        "title": "Corrections to \"Wyner's Common Information under Rényi Divergence Measures\"",
+        "abstract": "In this correspondence, we correct an erroneous result on the achievability part of the Rényi common information with order $1+s\\in(1,2]$ in [1]. The new achievability result (upper bound) of the Rényi common information no longer coincides with Wyner's common information. We also provide a new converse result (lower bound) in this correspondence for the Rényi common information with order $1+s\\in(1,\\infty]$. Numerical results show that for doubly symmetric binary sources, the new upper and lower bounds coincide for the order $1+s\\in(1,2]$ and they are both strictly larger than Wyner's common information for this case.",
+        "authors": [
+          "Lei Yu",
+          "Vincent Y. F. Tan"
+        ],
+        "published": "2018-10-05T06:35:05Z",
+        "updated": "2020-02-16T02:06:40Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": "IEEE Transactions on Information Theory, 2020",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1810.02534v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1810.02534v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1810.00295v5",
+        "title": "On Exact and $\\infty$-Rényi Common Informations",
+        "abstract": "Recently, two extensions of Wyner's common information\\textemdash exact and Rényi common informations\\textemdash were introduced respectively by Kumar, Li, and El Gamal (KLE), and the present authors. The class of common information problems involves determining the minimum rate of the common input to two independent processors needed to exactly or approximately generate a target joint distribution. For the exact common information problem, exact generation of the target distribution is required, while for Wyner's and $α$-Rényi common informations, the relative entropy and Rényi divergence with order $α$ were respectively used to quantify the discrepancy between the synthesized and target distributions. The exact common information is larger than or equal to Wyner's common information. However, it was hitherto unknown whether the former is strictly larger than the latter for some joint distributions. In this paper, we first establish the equivalence between the exact and $\\infty$-Rényi common informations, and then provide single-letter upper and lower bounds for these two quantities. For doubly symmetric binary sources, we show that the upper and lower bounds coincide, which implies that for such sources, the exact and $\\infty$-Rényi common informations are completely characterized. Interestingly, we observe that for such sources, these two common informations are strictly larger than Wyner's. This answers an open problem posed by KLE. Furthermore, we extend Wyner's, $\\infty$-Rényi, and exact common informations to sources with countably infinite or continuous alphabets, including Gaussian sources.",
+        "authors": [
+          "Lei Yu",
+          "Vincent Y. F. Tan"
+        ],
+        "published": "2018-09-30T02:25:38Z",
+        "updated": "2020-02-16T02:12:14Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": "IEEE Transactions on Information Theory, 2020",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1810.00295v5",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1810.00295v5",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1805.04625v2",
+        "title": "Strong Converse using Change of Measure Arguments",
+        "abstract": "The strong converse for a coding theorem shows that the optimal asymptotic rate possible with vanishing error cannot be improved by allowing a fixed error. Building on a method introduced by Gu and Effros for centralized coding problems, we develop a general and simple recipe for proving strong converse that is applicable for distributed problems as well. Heuristically, our proof of strong converse mimics the standard steps for proving a weak converse, except that we apply those steps to a modified distribution obtained by conditioning the original distribution on the event that no error occurs. A key component of our recipe is the replacement of the hard Markov constraints implied by the distributed nature of the problem with a soft information cost using a variational formula introduced by Oohama. We illustrate our method by providing a short proof of the strong converse for the Wyner-Ziv problem and strong converse theorems for interactive function computation, common randomness and secret key agreement, and the wiretap channel; the latter three strong converse problems were open prior to this work.",
+        "authors": [
+          "Himanshu Tyagi",
+          "Shun Watanabe"
+        ],
+        "published": "2018-05-12T00:34:37Z",
+        "updated": "2019-08-21T14:13:36Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1805.04625v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1805.04625v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1805.03367v2",
+        "title": "Dispersion Bound for the Wyner-Ahlswede-Körner Network via Reverse Hypercontractivity on Types",
+        "abstract": "This paper introduces a new converse machinery for a challenging class of distributed source-type problems (e.g.\\ distributed source coding, common randomness generation, or hypothesis testing with communication constraints), through the example of the Wyner-Ahlswede-Körner network. Using the functional-entropic duality and the reverse hypercontractivity of the transposition semigroup, we lower bound the error probability for each joint type. Then by averaging the error probability over types, we lower bound the $c$-dispersion (which characterizes the second-order behavior of the weighted sum of the rates of the two compressors when a nonvanishing error probability is small) as the variance of the gradient of $\\inf_{P_{U|X}}\\{cH(Y|U)+I(U;X)\\}$ with respect to $Q_{XY}$, the per-letter side information and source distribution. In comparison, using standard achievability arguments based on the method of types, we upper-bound the $c$-dispersion as the variance of $c\\imath_{Y|U}(Y|U)+\\imath_{U;X}(U;X)$, which improves the existing upper bounds but has a gap to the aforementioned lower bound.",
+        "authors": [
+          "Jingbo Liu"
+        ],
+        "published": "2018-05-09T04:09:19Z",
+        "updated": "2018-09-12T21:54:50Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1805.03367v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1805.03367v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1709.02168v3",
+        "title": "Wyner's Common Information under Rényi Divergence Measures",
+        "abstract": "We study a generalized version of Wyner's common information problem (also coined the distributed source simulation problem). The original common information problem consists in understanding the minimum rate of the common input to independent processors to generate an approximation of a joint distribution when the distance measure used to quantify the discrepancy between the synthesized and target distributions is the normalized relative entropy. Our generalization involves changing the distance measure to the unnormalized and normalized Rényi divergences of order $α=1+s\\in[0,2]$. We show that the minimum rate needed to ensure the Rényi divergences between the distribution induced by a code and the target distribution vanishes remains the same as the one in Wyner's setting, except when the order $α=1+s=0$. This implies that Wyner's common information is rather robust to the choice of distance measure employed. As a byproduct of the proofs used to the establish the above results, the exponential strong converse for the common information problem under the total variation distance measure is established.",
+        "authors": [
+          "Lei Yu",
+          "Vincent Y. F. Tan"
+        ],
+        "published": "2017-09-07T10:13:33Z",
+        "updated": "2019-12-03T13:03:08Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1709.02168v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1709.02168v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1702.06260v3",
+        "title": "Information-Theoretic Perspectives on Brascamp-Lieb Inequality and Its Reverse",
+        "abstract": "We introduce an inequality which may be viewed as a generalization of both the Brascamp-Lieb inequality and its reverse (Barthe's inequality), and prove its information-theoretic (i.e.\\ entropic) formulation. This result leads to a unified approach to functional inequalities such as the variational formula of Rényi entropy, hypercontractivity and its reverse, strong data processing inequalities, and transportation-cost inequalities, whose utility in the proofs of various coding theorems has gained growing popularity recently. We show that our information-theoretic setting is convenient for proving properties such as data processing, tensorization, convexity (Riesz-Thorin interpolation) and Gaussian optimality. In particular, we elaborate on a \"doubling trick\" used by Lieb and Geng-Nair to prove several results on Gaussian optimality. Several applications are discussed, including a generalization of the Brascamp-Lieb inequality involving Gaussian random transformations, the determination of Wyner's common information of vector Gaussian sources, and the achievable rate region of certain key generation problems in the case of vector Gaussian sources.",
+        "authors": [
+          "Jingbo Liu",
+          "Thomas A. Courtade",
+          "Paul Cuff",
+          "Sergio Verdu"
+        ],
+        "published": "2017-02-21T04:35:05Z",
+        "updated": "2017-12-03T15:49:45Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1702.06260v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1702.06260v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1701.05952v4",
+        "title": "Algebraic Properties of Wyner Common Information Solution under Graphical Constraints",
+        "abstract": "The Constrained Minimum Determinant Factor Analysis (CMDFA) setting was motivated by Wyner's common information problem where we seek a latent representation of a given Gaussian vector distribution with the minimum mutual information under certain generative constraints. In this paper, we explore the algebraic structures of the solution space of the CMDFA, when the underlying covariance matrix $Σ_x$ has an additional latent graphical constraint, namely, a latent star topology. In particular, sufficient and necessary conditions in terms of the relationships between edge weights of the star graph have been found. Under such conditions and constraints, we have shown that the CMDFA problem has either a rank one solution or a rank $n-1$ solution where $n$ is the dimension of the observable vector. Numerical results are provided to demonstrate the difference between the optimal mutual information and that derived under a naive star constraint.",
+        "authors": [
+          "Md Mahmudul Hasan",
+          "Shuangqing Wei",
+          "Ali Moharrer"
+        ],
+        "published": "2017-01-21T00:05:14Z",
+        "updated": "2019-01-25T18:43:49Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1701.05952v4",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1701.05952v4",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1701.03207v1",
+        "title": "Extended Gray-Wyner System with Complementary Causal Side Information",
+        "abstract": "We establish the rate region of an extended Gray-Wyner system for 2-DMS $(X,Y)$ with two additional decoders having complementary causal side information. This extension is interesting because in addition to the operationally significant extreme points of the Gray-Wyner rate region, which include Wyner's common information, G{á}cs-K{ö}rner common information and information bottleneck, the rate region for the extended system also includes the K{ö}rner graph entropy, the privacy funnel and excess functional information, as well as three new quantities of potential interest, as extreme points. To simplify the investigation of the 5-dimensional rate region of the extended Gray-Wyner system, we establish an equivalence of this region to a 3-dimensional mutual information region that consists of the set of all triples of the form $(I(X;U),\\,I(Y;U),\\,I(X,Y;U))$ for some $p_{U|X,Y}$. We further show that projections of this mutual information region yield the rate regions for many settings involving a 2-DMS, including lossless source coding with causal side information, distributed channel synthesis, and lossless source coding with a helper.",
+        "authors": [
+          "Cheuk Ting Li",
+          "Abbas El Gamal"
+        ],
+        "published": "2017-01-12T01:53:59Z",
+        "updated": "2017-01-12T01:53:59Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": "IEEE Transactions on Information Theory, vol. 64, no. 8, pp. 5862-5878, Aug. 2018",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1701.03207v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1701.03207v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1610.09289v3",
+        "title": "Generalized Common Informations: Measuring Commonness by the Conditional Maximal Correlation",
+        "abstract": "In literature, different common informations were defined by Gács and Körner, by Wyner, and by Kumar, Li, and Gamal, respectively. In this paper, we define two generalized versions of common informations, named approximate and exact information-correlation functions, by exploiting the conditional maximal correlation as a commonness or privacy measure. These two generalized common informations encompass the notions of Gács-Körner's, Wyner's, and Kumar-Li-Gamal's common informations as special cases. Furthermore, to give operational characterizations of these two generalized common informations, we also study the problems of private sources synthesis and common information extraction, and show that the information-correlation functions are equal to the minimum rates of commonness needed to ensure that some conditional maximal correlation constraints are satisfied for the centralized setting versions of these problems. As a byproduct, the conditional maximal correlation has been studied as well.",
+        "authors": [
+          "Lei Yu",
+          "Houqiang Li",
+          "Chang Wen Chen"
+        ],
+        "published": "2016-10-28T16:07:30Z",
+        "updated": "2017-07-24T14:08:54Z",
+        "categories": [
+          "cs.IT",
+          "cs.CR",
+          "math.PR",
+          "math.ST"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1610.09289v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1610.09289v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1610.07304v1",
+        "title": "A Rate-Distortion Approach to Caching",
+        "abstract": "This paper takes a rate-distortion approach to understanding the information-theoretic laws governing cache-aided communications systems. Specifically, we characterise the optimal tradeoffs between the delivery rate, cache capacity and reconstruction distortions for a single-user problem and some special cases of a two-user problem. Our analysis considers discrete memoryless sources, expected- and excess-distortion constraints, and separable and f-separable distortion functions. We also establish a strong converse for separable-distortion functions, and we show that lossy versions of common information (Gács-Körner and Wyner) play an important role in caching. Finally, we illustrate and explicitly evaluate these laws for multivariate Gaussian sources and binary symmetric sources.",
+        "authors": [
+          "Roy Timo",
+          "Shirin Saeedi Bidokhti",
+          "Michèle Wigger",
+          "Bernhard C. Geiger"
+        ],
+        "published": "2016-10-24T07:18:28Z",
+        "updated": "2016-10-24T07:18:28Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1610.07304v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1610.07304v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1606.02307v4",
+        "title": "Sifting Common Information from Many Variables",
+        "abstract": "Measuring the relationship between any pair of variables is a rich and active area of research that is central to scientific practice. In contrast, characterizing the common information among any group of variables is typically a theoretical exercise with few practical methods for high-dimensional data. A promising solution would be a multivariate generalization of the famous Wyner common information, but this approach relies on solving an apparently intractable optimization problem. We leverage the recently introduced information sieve decomposition to formulate an incremental version of the common information problem that admits a simple fixed point solution, fast convergence, and complexity that is linear in the number of variables. This scalable approach allows us to demonstrate the usefulness of common information in high-dimensional learning problems. The sieve outperforms standard methods on dimensionality reduction tasks, solves a blind source separation problem that cannot be solved with ICA, and accurately recovers structure in brain imaging data.",
+        "authors": [
+          "Greg Ver Steeg",
+          "Shuyang Gao",
+          "Kyle Reing",
+          "Aram Galstyan"
+        ],
+        "published": "2016-06-07T20:00:07Z",
+        "updated": "2017-06-16T20:00:35Z",
+        "categories": [
+          "stat.ML",
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1606.02307v4",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1606.02307v4",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1605.02818v1",
+        "title": "Brascamp-Lieb Inequality and Its Reverse: An Information Theoretic View",
+        "abstract": "We generalize a result by Carlen and Cordero-Erausquin on the equivalence between the Brascamp-Lieb inequality and the subadditivity of relative entropy by allowing for random transformations (a broadcast channel). This leads to a unified perspective on several functional inequalities that have been gaining popularity in the context of proving impossibility results. We demonstrate that the information theoretic dual of the Brascamp-Lieb inequality is a convenient setting for proving properties such as data processing, tensorization, convexity and Gaussian optimality. Consequences of the latter include an extension of the Brascamp-Lieb inequality allowing for Gaussian random transformations, the determination of the multivariate Wyner common information for Gaussian sources, and a multivariate version of Nelson's hypercontractivity theorem. Finally we present an information theoretic characterization of a reverse Brascamp-Lieb inequality involving a random transformation (a multiple access channel).",
+        "authors": [
+          "Jingbo Liu",
+          "Thomas A. Courtade",
+          "Paul Cuff",
+          "Sergio Verdu"
+        ],
+        "published": "2016-05-10T01:48:17Z",
+        "updated": "2016-05-10T01:48:17Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1605.02818v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1605.02818v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1603.05576v5",
+        "title": "Extracting Wyner's Common Information Using Polar Codes and Polar Lattices",
+        "abstract": "Explicit constructions of polar codes and polar lattices for both lossless and lossy Gray-Wyner problems are studied. Polar codes are employed to extract Wyner's common information of doubly symmetric binary source; polar lattices are then extended to extract that of a pair of Gaussian sources or multiple Gaussian sources. With regard to the discrete sources, the entire best-known region of the lossless Gray-Wyner problem are achieved by specifying the test channels to construct polar codes without time-sharing. As a result, we are able to give an interpretation that the Wyner's common information remains the same to the lossy case when the distortion is small [1]. Finally, the entire best-known lossy Gray-Wyner region for discrete sources can also be achieved using polar codes. With regard to the Gaussian sources, the best-known lossy Gray-Wyner region for bivariate Gaussian sources with a specific covariance matrix [1] can be achieved by using polar lattices. Moreover, we prove that extracting Wyner's common information of a pair of Gaussian sources is equivalent to implementing the lossy compression for a single Gaussian source, which implies that the common information can be extracted by a polar lattice for quantization. Furthermore, we extend this result to the case of multiple Gaussian sources.",
+        "authors": [
+          "Jinwen Shi",
+          "Ling Liu",
+          "Cong Ling"
+        ],
+        "published": "2016-03-17T17:11:14Z",
+        "updated": "2016-10-25T16:51:05Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1603.05576v5",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1603.05576v5",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1602.06902v2",
+        "title": "Lossy Compression with Near-uniform Encoder Outputs",
+        "abstract": "It is well known that lossless compression of a discrete memoryless source with near-uniform encoder output is possible at a rate above its entropy if and only if the encoder is randomized. This work focuses on deriving conditions for near-uniform encoder output(s) in the Wyner-Ziv and the distributed lossy compression problems. We show that in the Wyner-Ziv problem, near-uniform encoder output and operation close to the WZ-rate limit is simultaneously possible, whereas in the distributed lossy compression problem, jointly near-uniform outputs is achievable in the interior of the distributed lossy compression rate region if the sources share non-trivial Gács-Körner common information.",
+        "authors": [
+          "Badri N Vellambi",
+          "Joerg Kliewer",
+          "Matthieu Bloch"
+        ],
+        "published": "2016-02-22T19:36:52Z",
+        "updated": "2016-07-09T23:52:14Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1602.06902v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1602.06902v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1602.02390v1",
+        "title": "Lower Bounds for Interactive Function Computation via Wyner Common Information",
+        "abstract": "The question of how much communication is required between collaborating parties to compute a function of their data is of fundamental importance in the fields of theoretical computer science and information theory. In this work, the focus is on coming up with lower bounds on this. The information cost of a protocol is the amount of information the protocol reveals to Alice and Bob about each others inputs, and the information complexity of a function is the infimum of information costs over all valid protocols. For the amortized case, it is known that the optimal rate for the computation is equal to the information complexity. Exactly computing this information complexity is not straight forward however. In this work we lower bound information complexity for independent inputs in terms of the Wyner common information of a certain pair of random variables. We show a structural property for the optimal auxiliary random variable of Wyner common information and exploit this to exactly compute the Wyner common information in certain cases. The lower bound obtained through this technique is shown to be tight for a non-trivial example - equality (EQ) for the ternary alphabet. We also give an example to show that the lower bound may, in general, not be tight.",
+        "authors": [
+          "Shijin Rajakrishnan",
+          "Sundara Rajan S",
+          "Vinod Prabhakaran"
+        ],
+        "published": "2016-02-07T16:57:28Z",
+        "updated": "2016-02-07T16:57:28Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1602.02390v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1602.02390v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1601.05875v4",
+        "title": "Distributed Simulation of Continuous Random Variables",
+        "abstract": "We establish the first known upper bound on the exact and Wyner's common information of $n$ continuous random variables in terms of the dual total correlation between them (which is a generalization of mutual information). In particular, we show that when the pdf of the random variables is log-concave, there is a constant gap of $n^{2}\\log e+9n\\log n$ between this upper bound and the dual total correlation lower bound that does not depend on the distribution. The upper bound is obtained using a computationally efficient dyadic decomposition scheme for constructing a discrete common randomness variable $W$ from which the $n$ random variables can be simulated in a distributed manner. We then bound the entropy of $W$ using a new measure, which we refer to as the erosion entropy.",
+        "authors": [
+          "Cheuk Ting Li",
+          "Abbas El Gamal"
+        ],
+        "published": "2016-01-22T04:30:34Z",
+        "updated": "2016-11-20T13:04:29Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": "IEEE Transactions on Information Theory, vol. 63, no. 10, pp. 6329-6343, Oct. 2017",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1601.05875v4",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1601.05875v4",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1506.00193v2",
+        "title": "Gaussian Secure Source Coding and Wyner's Common Information",
+        "abstract": "We study secure source-coding with causal disclosure, under the Gaussian distribution. The optimality of Gaussian auxiliary random variables is shown in various scenarios. We explicitly characterize the tradeoff between the rates of communication and secret key. This tradeoff is the result of a mutual information optimization under Markov constraints. As a corollary, we deduce a general formula for Wyner's Common Information in the Gaussian setting.",
+        "authors": [
+          "Sanket Satpathy",
+          "Paul Cuff"
+        ],
+        "published": "2015-05-31T04:09:54Z",
+        "updated": "2015-06-14T17:57:04Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1506.00193v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1506.00193v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1504.00553v2",
+        "title": "Information-Theoretic Caching: Sequential Coding for Computing",
+        "abstract": "Under the paradigm of caching, partial data is delivered before the actual requests of users are known. In this paper, this problem is modeled as a canonical distributed source coding problem with side information, where the side information represents the users' requests. For the single-user case, a single-letter characterization of the optimal rate region is established, and for several important special cases, closed-form solutions are given, including the scenario of uniformly distributed user requests. In this case, it is shown that the optimal caching strategy is closely related to total correlation and Wyner's common information. Using the insight gained from the single-user case, three two-user scenarios admitting single-letter characterization are considered, which draw connections to existing source coding problems in the literature: the Gray--Wyner system and distributed successive refinement. Finally, the model studied by Maddah-Ali and Niesen is rephrased to make a comparison with the considered information-theoretic model. Although the two caching models have a similar behavior for the single-user case, it is shown through a two-user example that the two caching models behave differently in general.",
+        "authors": [
+          "Chien-Yi Wang",
+          "Sung Hoon Lim",
+          "Michael Gastpar"
+        ],
+        "published": "2015-04-02T13:37:10Z",
+        "updated": "2016-02-27T22:55:52Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": "10.1109/TIT.2016.2604851",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1504.00553v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1504.00553v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1109/TIT.2016.2604851",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1503.00709v1",
+        "title": "Some new insights into information decomposition in complex systems based on common information",
+        "abstract": "We take a closer look at the structure of bivariate dependency induced by a pair of predictor random variables $(X_1, X_2)$ trying to synergistically, redundantly or uniquely encode a target random variable $Y$. We evaluate a recently proposed measure of redundancy based on the Gács-Körner common information (Griffith et al., Entropy 2014) and show that the measure, in spite of its elegance is degenerate for most non-trivial distributions. We show that Wyner's common information also fails to capture the notion of redundancy as it violates an intuitive monotonically non-increasing property. We identify a set of conditions when a conditional version of Gács and Körner's common information is an ideal measure of unique information. Finally, we show how the notions of approximately sufficient statistics and conditional information bottleneck can be used to quantify unique information.",
+        "authors": [
+          "Pradeep Kr. Banerjee"
+        ],
+        "published": "2015-03-02T20:55:13Z",
+        "updated": "2015-03-02T20:55:13Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": "10.3390/ecea-1-c004",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1503.00709v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1503.00709v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.3390/ecea-1-c004",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1502.05775v3",
+        "title": "A Secret Common Information Duality for Tripartite Noisy Correlations",
+        "abstract": "We explore the duality between the simulation and extraction of secret correlations in light of a similar well-known operational duality between the two notions of common information due to Wyner, and Gács and Körner. For the inverse problem of simulating a tripartite noisy correlation from noiseless secret key and unlimited public communication, we show that Winter's (2005) result for the key cost in terms of a conditional version of Wyner's common information can be simply reexpressed in terms of the existence of a bipartite protocol monotone. For the forward problem of key distillation from noisy correlations, we construct simple distributions for which the conditional Gács and Körner common information achieves a tight bound on the secret key rate. We conjecture that this holds in general for non-communicative key agreement models. We also comment on the interconvertibility of secret correlations under local operations and public communication.",
+        "authors": [
+          "Pradeep Kr. Banerjee"
+        ],
+        "published": "2015-02-20T05:14:28Z",
+        "updated": "2015-05-30T07:40:35Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1502.05775v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1502.05775v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1411.0729v2",
+        "title": "The Private and Public Correlation Cost of Three Random Variables with Collaboration",
+        "abstract": "In this paper we consider the problem of generating arbitrary three-party correlations from a combination of public and secret correlations. Two parties -- called Alice and Bob -- share perfectly correlated bits that are secret from a collaborating third party, Charlie. At the same time, all three parties have access to a separate source of correlated bits, and their goal is to convert these two resources into multiple copies of some given tripartite distribution $P_{XYZ}$. We obtain a single-letter characterization of the trade-off between public and private bits that are needed to achieve this task. The rate of private bits is shown to generalize Wyner's classic notion of common information held between a pair of random variables. The problem we consider is also closely related to the task of secrecy formation in which $P_{XYZ}$ is generated using public communication and local randomness but with Charlie functioning as an adversary instead of a collaborator. We describe in detail the differences between the collaborative and adversarial scenarios.",
+        "authors": [
+          "Eric Chitambar",
+          "Min-Hsiu Hsieh",
+          "Andreas Winter"
+        ],
+        "published": "2014-11-03T23:00:46Z",
+        "updated": "2014-11-29T06:40:04Z",
+        "categories": [
+          "quant-ph",
+          "cs.IT"
+        ],
+        "doi": "10.1109/TIT.2016.2530086",
+        "journal_reference": "IEEE Trans. Inf. Theory 62(4):2034-2043, 2016",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1411.0729v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1411.0729v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1109/TIT.2016.2530086",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1403.8093v1",
+        "title": "The Lossy Common Information of Correlated Sources",
+        "abstract": "The two most prevalent notions of common information (CI) are due to Wyner and Gacs-Korner and both the notions can be stated as two different characteristic points in the lossless Gray-Wyner region. Although the information theoretic characterizations for these two CI quantities can be easily evaluated for random variables with infinite entropy (eg., continuous random variables), their operational significance is applicable only to the lossless framework. The primary objective of this paper is to generalize these two CI notions to the lossy Gray-Wyner network, which hence extends the theoretical foundation to general sources and distortion measures. We begin by deriving a single letter characterization for the lossy generalization of Wyner's CI, defined as the minimum rate on the shared branch of the Gray-Wyner network, maintaining minimum sum transmit rate when the two decoders reconstruct the sources subject to individual distortion constraints. To demonstrate its use, we compute the CI of bivariate Gaussian random variables for the entire regime of distortions. We then similarly generalize Gacs and Korner's definition to the lossy framework. The latter half of the paper focuses on studying the tradeoff between the total transmit rate and receive rate in the Gray-Wyner network. We show that this tradeoff yields a contour of points on the surface of the Gray-Wyner region, which passes through both the Wyner and Gacs-Korner operating points, and thereby provides a unified framework to understand the different notions of CI. We further show that this tradeoff generalizes the two notions of CI to the excess sum transmit rate and receive rate regimes, respectively.",
+        "authors": [
+          "Kumar Viswanatha",
+          "Emrah Akyol",
+          "Kenneth Rose"
+        ],
+        "published": "2014-03-31T17:09:16Z",
+        "updated": "2014-03-31T17:09:16Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1403.8093v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1403.8093v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1402.0062v1",
+        "title": "Exact Common Information",
+        "abstract": "This paper introduces the notion of exact common information, which is the minimum description length of the common randomness needed for the exact distributed generation of two correlated random variables $(X,Y)$. We introduce the quantity $G(X;Y)=\\min_{X\\to W \\to Y} H(W)$ as a natural bound on the exact common information and study its properties and computation. We then introduce the exact common information rate, which is the minimum description rate of the common randomness for the exact generation of a 2-DMS $(X,Y)$. We give a multiletter characterization for it as the limit $\\bar{G}(X;Y)=\\lim_{n\\to \\infty}(1/n)G(X^n;Y^n)$. While in general $\\bar{G}(X;Y)$ is greater than or equal to the Wyner common information, we show that they are equal for the Symmetric Binary Erasure Source. We do not know, however, if the exact common information rate has a single letter characterization in general.",
+        "authors": [
+          "Gowtham Ramani Kumar",
+          "Cheuk Ting Li",
+          "Abbas El Gamal"
+        ],
+        "published": "2014-02-01T07:50:05Z",
+        "updated": "2014-02-01T07:50:05Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1402.0062v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1402.0062v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1401.3088v1",
+        "title": "Secret Message Transmission by HARQ with Multiple Encoding",
+        "abstract": "Secure transmission between two agents, Alice and Bob, over block fading channels can be achieved similarly to conventional hybrid automatic repeat request (HARQ) by letting Alice transmit multiple blocks, each containing an encoded version of the secret message, until Bob informs Alice about successful decoding by a public error-free return channel. In existing literature each block is a differently punctured version of a single codeword generated with a Wyner code that uses a common randomness for all blocks. In this paper instead we propose a more general approach where multiple codewords are generated from independent randomnesses. The class of channels for which decodability and secrecy is ensured is characterized, with derivations for the existence of secret codes. We show in particular that the classes are not a trivial subset (or superset) of those of existing schemes, thus highlighting the novelty of the proposed solution. The result is further confirmed by deriving the average achievable secrecy throughput, thus taking into account both decoding and secrecy outage.",
+        "authors": [
+          "Stefano Tomasin",
+          "Nicola Laurenti"
+        ],
+        "published": "2014-01-14T07:26:54Z",
+        "updated": "2014-01-14T07:26:54Z",
+        "categories": [
+          "cs.CR",
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1401.3088v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1401.3088v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1304.2444v1",
+        "title": "Common Information and Secret Key Capacity",
+        "abstract": "We study the generation of a secret key of maximum rate by a pair of terminals observing correlated sources and with the means to communicate over a noiseless public com- munication channel. Our main result establishes a structural equivalence between the generation of a maximum rate secret key and the generation of a common randomness that renders the observations of the two terminals conditionally independent. The minimum rate of such common randomness, termed interactive common information, is related to Wyner's notion of common information, and serves to characterize the minimum rate of interactive public communication required to generate an optimum rate secret key. This characterization yields a single-letter expression for the aforementioned communication rate when the number of rounds of interaction are bounded. An application of our results shows that interaction does not reduce this rate for binary symmetric sources. Further, we provide an example for which interaction does reduce the minimum rate of communication. Also, certain invariance properties of common information quantities are established that may be of independent interest.",
+        "authors": [
+          "Himanshu Tyagi"
+        ],
+        "published": "2013-04-09T02:07:41Z",
+        "updated": "2013-04-09T02:07:41Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": "10.1109/TIT.2013.2264355",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1304.2444v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1304.2444v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1109/TIT.2013.2264355",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1302.0215v3",
+        "title": "Informational Divergence Approximations to Product Distributions",
+        "abstract": "The minimum rate needed to accurately approximate a product distribution based on an unnormalized informational divergence is shown to be a mutual information. This result subsumes results of Wyner on common information and Han-Verdú on resolvability. The result also extends to cases where the source distribution is unknown but the entropy is known.",
+        "authors": [
+          "Jie Hou",
+          "Gerhard Kramer"
+        ],
+        "published": "2013-02-01T16:09:15Z",
+        "updated": "2013-05-13T08:59:48Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1302.0215v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1302.0215v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1301.2237v1",
+        "title": "Wyner's Common Information: Generalizations and A New Lossy Source Coding Interpretation",
+        "abstract": "Wyner's common information was originally defined for a pair of dependent discrete random variables. Its significance is largely reflected in, hence also confined to, several existing interpretations in various source coding problems. This paper attempts to both generalize its definition and to expand its practical significance by providing a new operational interpretation. The generalization is two-folded: the number of dependent variables can be arbitrary, so are the alphabet of those random variables. New properties are determined for the generalized Wyner's common information of N dependent variables. More importantly, a lossy source coding interpretation of Wyner's common information is developed using the Gray-Wyner network. In particular, it is established that the common information equals to the smallest common message rate when the total rate is arbitrarily close to the rate distortion function with joint decoding. A surprising observation is that such equality holds independent of the values of distortion constraints as long as the distortions are within some distortion region. Examples about the computation of common information are given, including that of a pair of dependent Gaussian random variables.",
+        "authors": [
+          "Ge Xu",
+          "Wei Liu",
+          "Biao Chen"
+        ],
+        "published": "2013-01-10T20:12:41Z",
+        "updated": "2013-01-10T20:12:41Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1301.2237v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1301.2237v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1208.4415v3",
+        "title": "Distributed Channel Synthesis",
+        "abstract": "Two familiar notions of correlation are rediscovered as the extreme operating points for distributed synthesis of a discrete memoryless channel, in which a stochastic channel output is generated based on a compressed description of the channel input. Wyner's common information is the minimum description rate needed. However, when common randomness independent of the input is available, the necessary description rate reduces to Shannon's mutual information. This work characterizes the optimal trade-off between the amount of common randomness used and the required rate of description. We also include a number of related derivations, including the effect of limited local randomness, rate requirements for secrecy, applications to game theory, and new insights into common information duality. Our proof makes use of a soft covering lemma, known in the literature for its role in quantifying the resolvability of a channel. The direct proof (achievability) constructs a feasible joint distribution over all parts of the system using a soft covering, from which the behavior of the encoder and decoder is inferred, with no explicit reference to joint typicality or binning. Of auxiliary interest, this work also generalizes and strengthens this soft covering tool.",
+        "authors": [
+          "Paul Cuff"
+        ],
+        "published": "2012-08-22T02:45:28Z",
+        "updated": "2013-08-20T17:32:37Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": "10.1109/TIT.2013.2279330",
+        "journal_reference": "IEEE Trans. on Inf. Theory, 59(11):7071-96, November, 2013",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1208.4415v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1208.4415v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1109/TIT.2013.2279330",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1109.1670v1",
+        "title": "A New Rate Region for General Interference Channel (Improved HK Region)",
+        "abstract": "In this paper (a) after detailed investigation of the previous equivalent rate regions for general interference channel, i.e., the Han-Kobayashi (HK) and the Chong-Motani-Garg (CMG) regions, we define modified CMG region the equivalency of which with the HK region is readily seen; (b) we make two novel changes in the HK coding. First, we allow the input auxiliary random variables to be correlated and, second, exploit the powerful technique of random binning instead of the HK -CMG superposition coding, thereby establishing a new rate region for general interference channel, as an improved version of the HK region; (c) we make a novel change in the CMG coding by allowing the message variables to be correlated and obtain an equivalent form for our new region in (b), as an improved version of the CMG region. Then, (d) in order to exactly demarcate the regions, by considering their different easily comparable versions, we compare our region to the HK and CMG regions. Specifically, using a simple dependency structure for the correlated auxiliary random variables, based on the Wyner and Gacs-Korner common information between dependent variables, we show that the HK and the CMG regions are special cases of our new region. Keywords. Interference channel, Correlated auxiliary random variables, Common information, Superposition coding, Binning scheme",
+        "authors": [
+          "Ghosheh Abed Hodtani"
+        ],
+        "published": "2011-09-08T09:14:17Z",
+        "updated": "2011-09-08T09:14:17Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1109.1670v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1109.1670v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1106.2050v1",
+        "title": "Multi-User Privacy: The Gray-Wyner System and Generalized Common Information",
+        "abstract": "The problem of preserving privacy when a multivariate source is required to be revealed partially to multiple users is modeled as a Gray-Wyner source coding problem with K correlated sources at the encoder and K decoders in which the kth decoder, k = 1, 2, ...,K, losslessly reconstructs the kth source via a common link and a private link. The privacy requirement of keeping each decoder oblivious of all sources other than the one intended for it is introduced via an equivocation constraint at each decoder such that the total equivocation summed over all decoders is E. The set of achievable rates-equivocation tuples is completely characterized. Using this characterization, two different definitions of common information are presented and are shown to be equivalent.",
+        "authors": [
+          "Ravi Tandon",
+          "Lalitha Sankar",
+          "H. Vincent Poor"
+        ],
+        "published": "2011-06-10T13:41:09Z",
+        "updated": "2011-06-10T13:41:09Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1106.2050v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1106.2050v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1105.6163v1",
+        "title": "Assisted Common Information: Further Results",
+        "abstract": "We presented assisted common information as a generalization of Gács-Körner (GK) common information at ISIT 2010. The motivation for our formulation was to improve upperbounds on the efficiency of protocols for secure two-party sampling (which is a form of secure multi-party computation). Our upperbound was based on a monotonicity property of a rate-region (called the assisted residual information region) associated with the assisted common information formulation. In this note we present further results. We explore the connection of assisted common information with the Gray-Wyner system. We show that the assisted residual information region and the Gray-Wyner region are connected by a simple relationship: the assisted residual information region is the increasing hull of the Gray-Wyner region under an affine map. Several known relationships between GK common information and Gray-Wyner system fall out as consequences of this. Quantities which arise in other source coding contexts acquire new interpretations. In previous work we showed that assisted common information can be used to derive upperbounds on the rate at which a pair of parties can {\\em securely sample} correlated random variables, given correlated random variables from another distribution. Here we present an example where the bound derived using assisted common information is much better than previously known bounds, and in fact is tight. This example considers correlated random variables defined in terms of standard variants of oblivious transfer, and is interesting on its own as it answers a natural question about these cryptographic primitives.",
+        "authors": [
+          "Vinod M. Prabhakaran",
+          "Manoj M. Prabhakaran"
+        ],
+        "published": "2011-05-31T05:26:17Z",
+        "updated": "2011-05-31T05:26:17Z",
+        "categories": [
+          "cs.IT",
+          "cs.CR"
+        ],
+        "doi": "10.1109/ISIT.2011.6034098",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1105.6163v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1105.6163v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1109/ISIT.2011.6034098",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1010.3613v1",
+        "title": "The Common Information of N Dependent Random Variables",
+        "abstract": "This paper generalizes Wyner's definition of common information of a pair of random variables to that of $N$ random variables. We prove coding theorems that show the same operational meanings for the common information of two random variables generalize to that of $N$ random variables. As a byproduct of our proof, we show that the Gray-Wyner source coding network can be generalized to $N$ source squences with $N$ decoders. We also establish a monotone property of Wyner's common information which is in contrast to other notions of the common information, specifically Shannon's mutual information and Gács and Körner's common randomness. Examples about the computation of Wyner's common information of $N$ random variables are also given.",
+        "authors": [
+          "Wei Liu",
+          "Ge Xu",
+          "Biao Chen"
+        ],
+        "published": "2010-10-18T14:36:13Z",
+        "updated": "2010-10-18T14:36:13Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1010.3613v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1010.3613v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1002.1916v1",
+        "title": "Assisted Common Information with Applications to Secure Two-Party Computation",
+        "abstract": "Secure multi-party computation is a central problem in modern cryptography. An important sub-class of this are problems of the following form: Alice and Bob desire to produce sample(s) of a pair of jointly distributed random variables. Each party must learn nothing more about the other party's output than what its own output reveals. To aid in this, they have available a set up - correlated random variables whose distribution is different from the desired distribution - as well as unlimited noiseless communication. In this paper we present an upperbound on how efficiently a given set up can be used to produce samples from a desired distribution. The key tool we develop is a generalization of the concept of common information of two dependent random variables [Gacs-Korner, 1973]. Our generalization - a three-dimensional region - remedies some of the limitations of the original definition which captured only a limited form of dependence. It also includes as a special case Wyner's common information [Wyner, 1975]. To derive the cryptographic bounds, we rely on a monotonicity property of this region: the region of the \"views\" of Alice and Bob engaged in any protocol can only monotonically expand and not shrink. Thus, by comparing the regions for the target random variables and the given random variables, we obtain our upperbound.",
+        "authors": [
+          "Vinod Prabhakaran",
+          "Manoj Prabhakaran"
+        ],
+        "published": "2010-02-09T16:58:49Z",
+        "updated": "2010-02-09T16:58:49Z",
+        "categories": [
+          "cs.IT",
+          "cs.CR"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1002.1916v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1002.1916v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/0805.0065v1",
+        "title": "Communication Requirements for Generating Correlated Random Variables",
+        "abstract": "Two familiar notions of correlation are rediscovered as extreme operating points for simulating a discrete memoryless channel, in which a channel output is generated based only on a description of the channel input. Wyner's \"common information\" coincides with the minimum description rate needed. However, when common randomness independent of the input is available, the necessary description rate reduces to Shannon's mutual information. This work characterizes the optimal tradeoff between the amount of common randomness used and the required rate of description.",
+        "authors": [
+          "Paul Cuff"
+        ],
+        "published": "2008-05-01T07:34:28Z",
+        "updated": "2008-05-01T07:34:28Z",
+        "categories": [
+          "cs.IT",
+          "cs.GT",
+          "math.PR"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/0805.0065v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/0805.0065v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/quant-ph/0611008v1",
+        "title": "Channel simulation with quantum side information",
+        "abstract": "We study and solve the problem of classical channel simulation with quantum side information at the receiver. This is a generalization of both the classical reverse Shannon theorem, and the classical-quantum Slepian-Wolf problem. The optimal noiseless communication rate is found to be reduced from the mutual information between the channel input and output by the Holevo information between the channel output and the quantum side information. Our main theorem has two important corollaries. The first is a quantum generalization of the Wyner-Ziv problem: rate-distortion theory with quantum side information. The second is an alternative proof of the trade-off between classical communication and common randomness distilled from a quantum state. The fully quantum generalization of the problem considered is quantum state redistribution. Here the sender and receiver share a mixed quantum state and the sender wants to transfer part of her state to the receiver using entanglement and quantum communication. We present outer and inner bounds on the achievable rate pairs.",
+        "authors": [
+          "Zhicheng Luo",
+          "Igor Devetak"
+        ],
+        "published": "2006-11-01T07:37:52Z",
+        "updated": "2006-11-01T07:37:52Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/quant-ph/0611008v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/quant-ph/0611008v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      }
+    ]
+  }
+}

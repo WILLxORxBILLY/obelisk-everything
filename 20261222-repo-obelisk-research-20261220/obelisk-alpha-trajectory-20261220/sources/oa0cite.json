@@ -1,0 +1,104 @@
+{
+  "source": "openalex",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "x-ratelimit-cost-usd": "0.0001",
+    "x-ratelimit-credits-used": "1",
+    "x-ratelimit-limit": "1000",
+    "x-ratelimit-limit-usd": "0.1",
+    "x-ratelimit-onetime-remaining": "0",
+    "x-ratelimit-prepaid-remaining-usd": "0",
+    "x-ratelimit-remaining": "859",
+    "x-ratelimit-remaining-usd": "0.0859",
+    "x-ratelimit-reset": "8590"
+  },
+  "data": {
+    "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 8,
+      "db_response_time_ms": 16,
+      "page": 1,
+      "per_page": 100,
+      "groups_count": null,
+      "x_query": {
+        "oql": "get works since 2020-01-01 citing (W3080921543), newest first",
+        "x_new_oql": "get works since 2020-01-01 citing (W3080921543), newest first",
+        "oqo": {
+          "get_rows": "works",
+          "filter_rows": [
+            {
+              "column_id": "from_publication_date",
+              "value": "2020-01-01"
+            },
+            {
+              "column_id": "referenced_works",
+              "value": "W3080921543"
+            }
+          ],
+          "sort_by": [
+            {
+              "column_id": "publication_date",
+              "direction": "desc"
+            }
+          ]
+        },
+        "url": "/works?filter=from_publication_date:2020-01-01,referenced_works:W3080921543&sort=publication_date:desc&per_page=100",
+        "order": "newest first",
+        "order_default": false
+      },
+      "cost_usd": 0.0001
+    },
+    "results": [
+      {
+        "id": "https://openalex.org/W7126390570",
+        "doi": "https://doi.org/10.1186/s13635-026-00223-z",
+        "title": "Randomized distributed function computation (RDFC): ultra-efficient semantic communication applications to privacy",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W4416513866",
+        "doi": "https://doi.org/10.1109/itw62417.2025.11240493",
+        "title": "Incomplete Multiview Learning via Wyner Common Information",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4406611055",
+        "doi": "https://doi.org/10.1109/tit.2025.3532280",
+        "title": "Efficient Solvers for Wyner Common Information With Application to Multi-Modal Clustering",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4405846622",
+        "doi": "https://doi.org/10.1109/wifs61860.2024.10810724",
+        "title": "Randomized Distributed Function Computation with Semantic Communications: Applications to Privacy",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4405909457",
+        "doi": "https://doi.org/10.1109/itw61385.2024.10806958",
+        "title": "On the Asymptotic HGR Maximal Correlation of Gaussian Markov Chain",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4391546531",
+        "doi": "https://doi.org/10.1561/0100000107",
+        "title": "Universal Features for High-Dimensional Learning and Inference",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4289655224",
+        "doi": "https://doi.org/10.1109/isit50566.2022.9834546",
+        "title": "Shannon Bounds on Lossy Gray-Wyner Networks",
+        "publication_year": 2022
+      },
+      {
+        "id": "https://openalex.org/W3211353152",
+        "doi": "https://doi.org/10.1109/tit.2021.3128187",
+        "title": "The Gray-Wyner Network and Wyner’s Common Information for Gaussian Sources",
+        "publication_year": 2021
+      }
+    ],
+    "group_by": []
+  }
+}

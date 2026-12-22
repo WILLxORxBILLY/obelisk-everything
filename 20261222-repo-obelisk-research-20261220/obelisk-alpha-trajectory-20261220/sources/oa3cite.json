@@ -1,0 +1,188 @@
+{
+  "source": "openalex",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "x-ratelimit-cost-usd": "0.0001",
+    "x-ratelimit-credits-used": "1",
+    "x-ratelimit-limit": "1000",
+    "x-ratelimit-limit-usd": "0.1",
+    "x-ratelimit-onetime-remaining": "0",
+    "x-ratelimit-prepaid-remaining-usd": "0",
+    "x-ratelimit-remaining": "826",
+    "x-ratelimit-remaining-usd": "0.0826",
+    "x-ratelimit-reset": "8582"
+  },
+  "data": {
+    "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 22,
+      "db_response_time_ms": 24,
+      "page": 1,
+      "per_page": 100,
+      "groups_count": null,
+      "x_query": {
+        "oql": "get works since 2020-01-01 citing (W4396514630), newest first",
+        "x_new_oql": "get works since 2020-01-01 citing (W4396514630), newest first",
+        "oqo": {
+          "get_rows": "works",
+          "filter_rows": [
+            {
+              "column_id": "from_publication_date",
+              "value": "2020-01-01"
+            },
+            {
+              "column_id": "referenced_works",
+              "value": "W4396514630"
+            }
+          ],
+          "sort_by": [
+            {
+              "column_id": "publication_date",
+              "direction": "desc"
+            }
+          ]
+        },
+        "url": "/works?filter=from_publication_date:2020-01-01,referenced_works:W4396514630&sort=publication_date:desc&per_page=100",
+        "order": "newest first",
+        "order_default": false
+      },
+      "cost_usd": 0.0001
+    },
+    "results": [
+      {
+        "id": "https://openalex.org/W7224854349",
+        "doi": "https://doi.org/10.48550/arxiv.2610.40358",
+        "title": "Quantum communication: a discrimination approach",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7202255967",
+        "doi": "https://doi.org/10.48550/arxiv.2608.11000",
+        "title": "The entanglement-assisted transmission capacity is a strong converse bound for identification",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7202188777",
+        "doi": "https://doi.org/10.48550/arxiv.2608.09540",
+        "title": "Quantum Coordination and Nonlocal Games: Theory and Applications",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W4392011914",
+        "doi": "https://doi.org/10.1142/s0219749926500218",
+        "title": "Quantum soft covering with relative entropy criterion",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7163510088",
+        "doi": "https://doi.org/10.48550/arxiv.2606.05032",
+        "title": "Gaussian mean width strong converse bound on the classical identification capacity of quantum channels",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7125170877",
+        "doi": "https://doi.org/10.1109/isit62367.2026.11654151",
+        "title": "Classical-Quantum Channel Resolvability Using Matrix Multiplicative Weight Update Algorithm",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7147440863",
+        "doi": "https://doi.org/10.1109/tit.2026.3680014",
+        "title": "On the Strong Converse Exponent and Error Exponent of the Classical Soft Covering",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7147133827",
+        "doi": "https://doi.org/10.48550/arxiv.2603.29987",
+        "title": "Strong converse bounds on the classical identification capacity of the qubit depolarizing channel",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7106208852",
+        "doi": "https://doi.org/10.1109/itw62417.2025.11240511",
+        "title": "Empirical Coordination of Quantum Correlations",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4415367449",
+        "doi": "https://doi.org/10.1109/isit63088.2025.11195309",
+        "title": "On the Strong Converse Exponent of the Classical Soft Covering",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4415367750",
+        "doi": "https://doi.org/10.1109/isit63088.2025.11195590",
+        "title": "When Wyner and Ziv Met Bayes in Quantum-Classical Realm",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4410394415",
+        "doi": "https://doi.org/10.1109/tit.2025.3570569",
+        "title": "Resolvability of Classical-Quantum Channels",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4408929061",
+        "doi": "https://doi.org/10.1007/978-3-031-82014-4_18",
+        "title": "Zero-Entropy Encoders and Simultaneous Decoders in Identification via Quantum Channels",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4408792532",
+        "doi": "https://doi.org/10.1109/tit.2025.3554042",
+        "title": "Quantum Coordination Rates in Multi-User Networks",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4406523905",
+        "doi": "https://doi.org/10.1109/tit.2025.3531301",
+        "title": "Deterministic Identification Over Channels With Finite Output: A Dimensional Perspective on Superlinear Rates",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4409875975",
+        "doi": "https://doi.org/10.3934/math.2025458",
+        "title": "Empirical coordination of separable quantum correlations",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4405909461",
+        "doi": "https://doi.org/10.1109/itw61385.2024.10807005",
+        "title": "Entanglement Coordination Rates in Multi-User Networks",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4402218308",
+        "doi": "https://doi.org/10.1109/tit.2024.3454239",
+        "title": "Rate-Limited Quantum-to-Classical Optimal Transport in Finite and Continuous-Variable Quantum Systems",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4401692529",
+        "doi": "https://doi.org/10.1109/isit57864.2024.10619111",
+        "title": "Quantum Soft Covering and Decoupling with Relative Entropy Criterion",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4401693653",
+        "doi": "https://doi.org/10.1109/isit57864.2024.10619349",
+        "title": "Deterministic Identification Over Channels with Finite Output: A Dimensional Perspective on Superlinear Rates",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4402156016",
+        "doi": "https://doi.org/10.1109/icc51166.2024.10622637",
+        "title": "Zero-Entropy Encoders and Simultaneous Decoders in Identification via Quantum Channels",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4387305784",
+        "doi": "https://doi.org/10.1007/s11128-023-04107-w",
+        "title": "Identification over quantum broadcast channels",
+        "publication_year": 2023
+      }
+    ],
+    "group_by": []
+  }
+}

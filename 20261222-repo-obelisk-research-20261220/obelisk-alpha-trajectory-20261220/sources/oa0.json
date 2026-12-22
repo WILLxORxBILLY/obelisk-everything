@@ -1,0 +1,54 @@
+{
+  "source": "openalex",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "x-ratelimit-cost-usd": "0.001",
+    "x-ratelimit-credits-used": "10",
+    "x-ratelimit-limit": "1000",
+    "x-ratelimit-limit-usd": "0.1",
+    "x-ratelimit-onetime-remaining": "0",
+    "x-ratelimit-prepaid-remaining-usd": "0",
+    "x-ratelimit-remaining": "860",
+    "x-ratelimit-remaining-usd": "0.086",
+    "x-ratelimit-reset": "8591"
+  },
+  "data": {
+    "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 1,
+      "db_response_time_ms": 22,
+      "page": 1,
+      "per_page": 6,
+      "groups_count": null,
+      "x_query": {
+        "oql": "get works with (A Local Characterization for Wyner Common Information) in the title",
+        "x_new_oql": "get works with (A Local Characterization for Wyner Common Information) in the title",
+        "oqo": {
+          "get_rows": "works",
+          "filter_rows": [
+            {
+              "column_id": "display_name.search",
+              "value": "A Local Characterization for Wyner Common Information",
+              "operator": "has"
+            }
+          ]
+        },
+        "url": "/works?filter=display_name.search:A Local Characterization for Wyner Common Information&per_page=6",
+        "order": "best matches first",
+        "order_default": true
+      },
+      "cost_usd": 0.001
+    },
+    "results": [
+      {
+        "id": "https://openalex.org/W3080921543",
+        "doi": "https://doi.org/10.1109/isit44484.2020.9174206",
+        "title": "A Local Characterization for Wyner Common Information",
+        "cited_by_count": 11,
+        "publication_year": 2020
+      }
+    ],
+    "group_by": []
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "source": "openalex",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "x-ratelimit-cost-usd": "0.001",
+    "x-ratelimit-credits-used": "10",
+    "x-ratelimit-limit": "1000",
+    "x-ratelimit-limit-usd": "0.1",
+    "x-ratelimit-onetime-remaining": "0",
+    "x-ratelimit-prepaid-remaining-usd": "0",
+    "x-ratelimit-remaining": "838",
+    "x-ratelimit-remaining-usd": "0.0838",
+    "x-ratelimit-reset": "8586"
+  },
+  "data": {
+    "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 1,
+      "db_response_time_ms": 25,
+      "page": 1,
+      "per_page": 6,
+      "groups_count": null,
+      "x_query": {
+        "oql": "get works with (On the Nuclear Norm \"and\" the Singular Value Decomposition of Tensors) in the title",
+        "x_new_oql": "get works with (On the Nuclear Norm \"and\" the Singular Value Decomposition of Tensors) in the title",
+        "oqo": {
+          "get_rows": "works",
+          "filter_rows": [
+            {
+              "column_id": "display_name.search",
+              "value": "On the Nuclear Norm and the Singular Value Decomposition of Tensors",
+              "operator": "has"
+            }
+          ]
+        },
+        "url": "/works?filter=display_name.search:On the Nuclear Norm and the Singular Value Decomposition of Tensors&per_page=6",
+        "order": "best matches first",
+        "order_default": true
+      },
+      "cost_usd": 0.001
+    },
+    "results": [
+      {
+        "id": "https://openalex.org/W2130150942",
+        "doi": "https://doi.org/10.1007/s10208-015-9264-x",
+        "title": "On the Nuclear Norm and the Singular Value Decomposition of Tensors",
+        "cited_by_count": 66,
+        "publication_year": 2015
+      }
+    ],
+    "group_by": []
+  }
+}

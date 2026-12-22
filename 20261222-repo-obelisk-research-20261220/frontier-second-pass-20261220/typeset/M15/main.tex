@@ -1,0 +1,63 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Constructive $G$-Crossed Braided Equivalence for Zested Pointed Categories and Exact Cohomological Obstructions}
+\author{Obelisk Formal Verification Project}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the open question raised in Lemma~\texttt{lem:gcrossedpointed} of Delaney, Galindo, Plavnik, Rowell, and Zhang~\cite{delaney2024condensed}, which asks whether the $G$-graded fusion equivalence $\Phi(g,\varphi) = Z_g\varphi$ between a $G$-crossed zesting $(\mathrm{Vec}_G \boxtimes \mathcal{B}_z)^{(\alpha,\nu)}$ and a pointed $G$-crossed braided fusion category $\mathcal{P}$ with $\mathcal{P}_e = \mathcal{B}_z$ extends to a $G$-crossed braided equivalence. We prove that it \emph{always} extends constructively: for every group $G$, every abelian group $A$, every coefficient group $K$, every (possibly non-symmetric) bimultiplicative bicharacter $c_A : A\times A \to K$, every normalized $\alpha \in Z^2(G,A)$, and every normalized skeletal pointed $G$-crossed braided category $\mathcal{P}$ with $\mathcal{P}_e = \mathcal{C}(A,c_A)$, the closed-form under-crossing datum $(J_{\mathrm{under}}, \nu_{\mathrm{under}}, \eta_{\mathrm{under}})$ defines a valid $G$-crossed braided zesting and a full $G$-crossed braided equivalence. We also establish the exact cohomological obstruction $\mathrm{Obs}(\mathcal{P},\nu') = [\nu_{\mathrm{under}} - \nu'] \in H^3(G,K)$ and prove unconditional counterexamples explaining why strict ($J=0$ on $\mathbb{Z}/2\times\mathbb{Z}/2$), naive, and over-crossing constructions fail (on $E=\mathbb{Z}/4$ via the unnormalized invariant $\mathcal{I}(\mathcal{Q}) = \omega^{\mathcal{Q}}(Z_1,Z_1,Z_1) + c^{\mathcal{Q}}(Z_1,\varphi)$). The entire development is formalized in standalone Lean~4.36.0 with zero external imports.
+\end{abstract}
+
+\section{Introduction}
+In~\cite{delaney2024condensed} (v1, Lemma~\texttt{lem:gcrossedpointed}; cf.\ v2, Corollary~4.2), a $G$-graded fusion equivalence $\Phi(g,\varphi) = Z_g\varphi$ is constructed between a $G$-crossed zesting $(\mathrm{Vec}_G\boxtimes\mathcal{B}_z)^{(\alpha,\nu)}$ and a pointed $G$-crossed braided fusion category $\mathcal{P}$ with $\mathcal{P}_e = \mathcal{B}_z$, with the authors suspecting it might fail at the $G$-crossed level. Working in the skeletal conventions of~\cite{delaney2022braided,galindo2016coherence} with $E = G \times_\alpha A$, $Z_g = (g,0)$, $\iota(a) = (e,a)$, we give an explicit closed-form resolution.
+
+\section{Main Results}
+
+\begin{theorem}[Universal Constructive $G$-Crossed Equivalence]
+\label{thm:zesting}
+For every group $G$, abelian group $A$, abelian coefficient group $K$, bimultiplicative bicharacter $c_A : A\times A \to K$, normalized $\alpha \in Z^2(G,A)$, and normalized skeletal pointed $G$-crossed braided category $\mathcal{P} = (E = G\times_\alpha A, \omega, c, \mu, \gamma)$ with $\mathcal{P}_e = \mathcal{C}(A,c_A)$, define
+\begin{align*}
+  J_{\mathrm{under}}((g,a),(h,b)) &= -\omega(Z_g,\iota a,(h,b)) + \omega(\iota a, Z_h, \iota b) + c(Z_h, \iota a) - \omega(Z_h, \iota a, \iota b) \\
+  &\quad + \omega(Z_g, Z_h, \iota(a+b)) - \omega(Z_{gh}, \iota\alpha(g,h), \iota(a+b)) - c_A(\alpha(g,h), a+b), \\
+  \nu_{\mathrm{under}}(g,h,k) &= \omega(Z_g,Z_h,Z_k) - (\delta J_{\mathrm{under}})(Z_g,Z_h,Z_k), \\
+  \eta_{\mathrm{under},h}(x) &= J_{\mathrm{under}}(Z_h, x^h) - J_{\mathrm{under}}(x, Z_h) - c(x, Z_h).
+\end{align*}
+Then $(\alpha, \nu_{\mathrm{under}})$ satisfies $\delta\nu_{\mathrm{under}} = c_A(\alpha,\alpha)$ and all seven skeletal $G$-crossed braided axioms, and $(\Phi, J_{\mathrm{under}}, \eta_{\mathrm{under}}) : (\mathrm{Vec}_G \boxtimes \mathcal{C}(A,c_A))^{(\alpha,\nu_{\mathrm{under}})} \xrightarrow{\sim} \mathcal{P}$ is a full $G$-crossed braided equivalence with $J_{\mathrm{under}}|_{A\times A} = 0$.
+\end{theorem}
+
+\begin{theorem}[Cohomological Obstruction and Minimal Counterexamples]
+\label{thm:obstruction}
+\begin{enumerate}[label=(\alph*)]
+  \item Two zestings $(\alpha,\nu_1)$ and $(\alpha,\nu_2)$ admit a $G$-crossed braided equivalence $(\Phi,J,\eta)$ with $J|_{A\times A} = \delta h$ if and only if $[\nu_2 - \nu_1] = 0 \in H^3(G,K)$.
+  \item \textbf{Strict monoidal failure:} On $E = \mathbb{Z}/2\times\mathbb{Z}/2$ with $\mathcal{P} = \mathcal{Z}(\mathrm{Vec}_{\mathbb{Z}/2})$, $J=0$ forces $\frac{1}{2} = 0$ in $\mathbb{Q}/\mathbb{Z}$.
+  \item \textbf{Unconditional $E=\mathbb{Z}/4$ obstruction:} On $E=\mathbb{Z}/4$ with $\mathcal{B}_z = \mathrm{Rep}(\mathbb{Z}/2)$, the category $\mathcal{D}_0$ ($\nu=0$) is $\mathbb{Z}/2$-graded fusion equivalent to $\mathcal{P}_{\mathrm{asym}}$, yet $\mathcal{D}_0 \not\simeq \mathcal{Q}$ for $\mathcal{Q} \in \{\mathcal{P}_{\mathrm{asym}}, \mathcal{C}(\mathbb{Z}/4, i^{x^2}), \mathcal{D}_1\}$ under any grading-preserving automorphism $F$ and any (even unnormalized) $J,\eta$ with $\eta_0 = 0$, witnessed by $\mathcal{I}(\mathcal{Q}) = \omega^{\mathcal{Q}}(Z_1,Z_1,Z_1) + c^{\mathcal{Q}}(Z_1,\varphi) \in \mathbb{Q}/\mathbb{Z}$.
+\end{enumerate}
+\end{theorem}
+
+\section{Lean 4 Formalization and Exact Verification}
+
+The complete development is formalized in \texttt{lean/ZestedGCrossed.lean} ($2{,}047$ lines, zero external imports) and compiles cleanly in Lean~4.36.0 (\texttt{-j1 -M 4096 -DwarningAsError=true}) using exclusively \texttt{[propext, Classical.choice, Quot.sound]}:
+\begin{itemize}[leftmargin=2em]
+  \item \texttt{zestedCategory}, \texttt{pointed\_gcrossed\_equiv\_zesting};
+  \item \texttt{zesting\_equiv\_of\_cohomologous}, \texttt{zesting\_cohomologous\_of\_equiv};
+  \item \texttt{z2x2\_strict\_J\_impossible}, \texttt{invZ4\_unnormalized\_cancel}, \texttt{z4\_d0\_not\_gcrossed\_equiv\_pasym\_psym\_d1}.
+\end{itemize}
+Independent verification of the $\mathbb{Z}/4$ unnormalized systems, $\ker(\pi^* : H^3(G,\mathbb{Q}/\mathbb{Z}) \to H^3(E,\mathbb{Q}/\mathbb{Z}))$ across $\mathbb{Z}/2,\mathbb{Z}/4,\mathbb{Z}/2\times\mathbb{Z}/2,S_3,D_8$, and non-symmetric $S_3$ axioms is in \texttt{scripts/independent\_verify.py}.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

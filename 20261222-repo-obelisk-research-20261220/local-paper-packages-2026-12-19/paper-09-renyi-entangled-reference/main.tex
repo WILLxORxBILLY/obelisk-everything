@@ -1,0 +1,445 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{18,68,122}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary
+}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cP}{\mathcal{P}}
+
+\title{\textbf{Classical Sources Forcing Entangled Conditioning References in Low-Order Sandwiched R\'enyi Divergence}}
+\author{Anonymous Preprint}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For sandwiched R\'enyi orders $\alpha \ge 1/2$, data processing under block pinching forces optimal conditioning references of classical and orthogonally labelled sources to be block-diagonal and additive across independent copies. Below the data-processing threshold $\alpha = 1/2$, Schmitt, Jiang, Li, and Renes recently established the sharp single-slot marginal bound $D_\alpha(\rho_{AB}\|\tau_A \otimes \rho_B) \le \alpha^{-1} \min_{S_B} D_\alpha(\rho_{AB}\|\tau_A \otimes S_B)$ across all $\alpha \in (0,1)$, leaving open whether independent copies of a purely classical source can force optimal joint conditioning references to become genuinely entangled, and what dimension-independent constant and saturation rigidity govern simultaneous multipartite marginal replacement. We resolve both questions. First, we compute the exact induced Schatten quasi-norm ratio $K_{g \to b}$ of arbitrary block pinching in terms of the Young-diagram column heights $M_i$ of the block ranks and classify all optimal references for orthogonally labelled sources at $0 < \alpha < 1/2$. Applying this classification to two independent copies $\rho^{\otimes 2}$ of the fully diagonal classical bit--qutrit source $\rho = \frac{1}{3}(|0,0\rangle\langle 0,0| + |0,1\rangle\langle 0,1| + |1,2\rangle\langle 1,2|)$ with $\tau_A = I_2/2$, we prove that every optimal reference $S_{B_1 B_2}$ violates positive partial transposition across the entire open interval $0 < \alpha < 1/2$: positivity of $(S_{B_1 B_2})^\Gamma$ requires $9^{r-1} + (81/16)^{r-1} \le 2$ for $r = (1-\alpha)/\alpha > 1$, which is strictly false, and at $\alpha = 1/3$ yields an exact $27/25$ cubed-affinity gain with $\lambda_{\min}(S_{B_1 B_2}^\Gamma) < -16/1107$. We further show that product qubit references attain the grouped optimum of a classical Boolean table $f : \{0,1\}^k \to \{1,\dots,m\}$ if and only if $m = 2^s$ and some $s$-coordinate subset is bijective on every parallel hypercube face. Second, via exterior-power subharmonic interpolation on a $(k+1)$-vertex tube simplex that whitens one marginal per vertex in a single copy, we prove the sharp $k$-party marginal-replacement constant $C_k(\alpha) = 1 + k(1-\alpha)/\alpha$ for all $\alpha \in (0,1)$ and show that non-degenerate equality at one order forces equality at every order, characterized by zero-error local branch distinguishability and complete visible factorization, and detectable by a single two-copy swap observable versus $d^2 - 1$ fixed single-copy expectations. Key algebraic Schur-complement obstructions and within-column concavity equalities are machine-checked, and all rational controls are verified in exact arithmetic.
+\end{abstract}
+
+\noindent\textbf{Keywords:} sandwiched R\'enyi divergence; conditional R\'enyi entropy; negative partial transpose; block pinching quasi-norms; complex interpolation; marginal replacement bounds.
+
+\section{Introduction and Mathematical Overview}
+
+Let $\cH_A$ and $\cH_B$ be finite-dimensional complex Hilbert spaces, let $\cD(\cH)$ denote the compact convex set of density operators ($\rho \ge 0$, $\Tr\rho = 1$) on $\cH$, and fix a state $\rho_{AB} \in \cD(\cH_A \otimes \cH_B)$ together with an anchor state $\tau_A \in \cD(\cH_A)$. For order $\alpha \in (0,1)$ and conjugate exponent
+\begin{equation}
+\label{eq:conjugate_r}
+  r := \frac{1-\alpha}{\alpha} \in (0,\infty),
+\end{equation}
+the sandwiched R\'enyi $\alpha$-affinity and divergence~\cite{mullerlennert2013quantum,wilde2014strong} against a candidate conditioning reference $S_B \in \cD(\cH_B)$ are given by
+\begin{equation}
+\label{eq:affinity_div_def}
+  Q_\alpha(S_B) := \Tr\!\left[\left((\tau_A^{r/2} \otimes S_B^{r/2})\,\rho_{AB}\,(\tau_A^{r/2} \otimes S_B^{r/2})\right)^\alpha\right],
+  \qquad
+  D_\alpha(S_B) := \frac{\ln Q_\alpha(S_B)}{\alpha - 1},
+\end{equation}
+using natural logarithms, kernel-zero conventions for spectral powers on rank-deficient operators, and $D_\alpha(S_B) = +\infty$ whenever $Q_\alpha(S_B) = 0$. Minimizing $D_\alpha(S_B)$ over $S_B \in \cD(\cH_B)$---equivalently maximizing $Q_\alpha(S_B)$---defines the variational conditional divergence
+\begin{equation}
+\label{eq:opt_div_def}
+  D_{*,\alpha}(\rho_{AB} \mid \tau_A) := \min_{S_B \in \cD(\cH_B)} D_\alpha(S_B),
+  \qquad
+  Q_{*,\alpha}(\rho_{AB} \mid \tau_A) := \max_{S_B \in \cD(\cH_B)} Q_\alpha(S_B).
+\end{equation}
+When $\tau_A = I_A / d_A$ is maximally mixed, $\ln d_A - D_{*,\alpha}(\rho_{AB} \mid I_A/d_A)$ recovers the optimized conditional sandwiched R\'enyi entropy up to an additive normalization.
+
+A sharp structural phase boundary separates the data-processing regime $\alpha \in [1/2, 1)$ from the low-order regime $\alpha \in (0, 1/2)$. For $\alpha \ge 1/2$ ($0 < r \le 1$), the sandwiched divergence obeys the data-processing inequality under completely positive trace-preserving maps~\cite{frank2013monotonicity,beigi2013sandwiched}. Consequently, if $\rho_{AB}$ is classical or block-diagonal on $\cH_B$, pinching any candidate reference $S_B$ onto the conditional blocks cannot increase $D_\alpha(S_B)$, so optimal references remain diagonal in the source basis and the multi-copy minimum $D_{*,\alpha}(\rho_{AB}^{\otimes n} \mid \tau_A^{\otimes n}) = n\,D_{*,\alpha}(\rho_{AB} \mid \tau_A)$ is additive~\cite{kochanowski2026additivity}. By contrast, when $0 < \alpha < 1/2$ ($r > 1$), the power $S_B \mapsto S_B^r$ is convex rather than operator monotone, data processing fails, and coherent superpositions across orthogonal conditional subspaces on $\cH_B$ can strictly increase $Q_\alpha(S_B)$. Despite this loss of monotonicity, Schmitt, Jiang, Li, and Renes~\cite{schmitt2026marginal} proved via asymptotic spectral pinching that replacing the optimized reference $S_B$ by the true marginal $R_B = \Tr_A \rho_{AB}$ obeys the sharp universal bound
+\begin{equation}
+\label{eq:sjlr_bound}
+  D_\alpha(R_B) \le \frac{1}{\alpha}\,D_{*,\alpha}(\rho_{AB} \mid \tau_A)
+  \qquad \forall\,\alpha \in (0,1).
+\end{equation}
+
+Two fundamental structural questions arise immediately from this dichotomy:
+\begin{enumerate}
+  \item \emph{Entanglement necessity on classical i.i.d.\ sources:} When $0 < \alpha < 1/2$, can two independent identical copies $\rho_{AB}^{\otimes 2}$ of a purely diagonal classical probability distribution force \emph{every} optimal joint reference $S_{B_1 B_2} \in \cD(\cH_B^{\otimes 2})$ to be genuinely entangled---not merely non-product, and not merely one entangled point in a degenerate flat optimum containing separable states?
+  \item \emph{Multipartite marginal replacement and all-order rigidity:} When $k \ge 1$ conditioning registers $B_1,\dots,B_k$ are optimized over product references $S_1 \otimes \cdots \otimes S_k$ and simultaneously replaced by the true marginals $R_1 \otimes \cdots \otimes R_k$, what is the exact dimension-independent constant $C_k(\alpha)$ replacing $\alpha^{-1}$ in~\eqref{eq:sjlr_bound}, when is it attained across orders $\alpha \in (0,1)$, and how many physical expectations are needed to certify saturation?
+\end{enumerate}
+
+We give complete answers to both questions. In Section~\ref{sec:pinching}, we evaluate the exact induced Schatten quasi-norm ratio $K_{g \to b} = \sup_{X \ne 0} \|\cP(X)\|_b / \|X\|_g$ of arbitrary orthogonal block pinching across all positive exponent pairs $(g,b)$, derive the closed-form low-order optimum $D_{*,\alpha}(\rho \mid \tau) = -\ln \|h\|_r$ for orthogonally labelled classical-quantum inputs, establish the exact $n$-copy asymptotic rate and finite-copy additivity criterion, and classify \emph{all} optimizing density operators in the uniform-weight regime. In Section~\ref{sec:npt}, we specialize this complete optimizer classification to two independent copies of the uniform three-atom bit--qutrit distribution (block sizes $2$ and $1$). Using a basis-independent partial-transpose Schur-complement inequality on the $(UU,VV)$ sector, we prove that every two-copy optimizer has strictly negative partial transpose (NPT)~\cite{peres1996separability,horodecki1996separability} for every $\alpha \in (0, 1/2)$, derive explicit rational eigenvalue bounds and single-effect witnesses at $\alpha = 1/3$, and establish the $\frac{r-1}{2r}\ln n$ finite-copy logarithmic penalty. Section~\ref{sec:products} characterizes exactly when independent single-qubit references attain the grouped optimum of a classical Boolean lookup table $f : \{0,1\}^k \to \{1,\dots,m\}$ via parallel hypercube face bijectivity, contrasting global attainment with the local Pauli Hessian threshold $\max_j h_j = (\alpha/(1-\alpha))^2$.
+
+In Section~\ref{sec:multipartite}, we turn to simultaneous marginal replacement across $k \ge 1$ conditioning parties. By interpolating an entire matrix-valued family over a $(k+1)$-vertex real simplex in $\mathbb{C}^k$ that whitens exactly one marginal at each non-anchor vertex and bounding singular values via exterior-power subharmonic minorants~\cite{pisier2017khintchine}, we obtain a direct single-copy proof of the sharp linear constant
+\begin{equation}
+\label{eq:Ck_intro}
+  C_k(\alpha) = 1 + k\,\frac{1-\alpha}{\alpha}
+\end{equation}
+for all $\alpha \in (0,1)$, strictly improving the exponential iterated constant $\alpha^{-k}$ for every $k \ge 2$ and remaining sharp even without an anchor system ($\dim\cH_A = 1$, $k \ge 2$, connecting to the doubly minimized sandwiched R\'enyi mutual information of Burri~\cite{burri2024doubly} and classical dependence measures of Lapidoth and Pfister~\cite{lapidoth2018measures}). In Section~\ref{sec:rigidity}, we prove via the strong maximum principle at the real simplex vertices that non-degenerate saturation at \emph{any} single order $\alpha \in (0,1)$ forces saturation at \emph{every} order $\alpha \in (0,1)$, exhibit an explicit $\alpha = 1/3$ rational counterexample showing why high-order L\"owner--Heinz trace comparisons break down below $\alpha = 1/2$, and prove a sharp $d^2 - 1$ versus $1$ separation between fixed single-copy expectation menus and two-copy swap observables~\cite{ekert2002direct} for deciding saturation. Section~\ref{sec:verification} summarizes the accompanying machine-checked formalization and exact rational verification suite.
+
+\section{Pinching Quasi-Norms and Low-Order Reference Optimization}
+\label{sec:pinching}
+
+We begin by isolating the finite-dimensional matrix inequality that governs block-diagonal sources below $\alpha = 1/2$. Let $(E_y)_{y=1}^m$ be nonzero mutually orthogonal projections summing to the identity $I_d$ on $\mathbb{C}^d$, with block ranks $n_y = \rank E_y$ ($\sum_{y=1}^m n_y = d$) and maximum block rank $n_{\max} = \max_y n_y$. Let
+\begin{equation}
+\label{eq:column_heights}
+  M_i := \#\{y \in \{1,\dots,m\} : n_y \ge i\}, \qquad 1 \le i \le n_{\max},
+\end{equation}
+denote the column heights of the associated rank diagram ($\sum_{i=1}^{n_{\max}} M_i = d$, $M_1 = m$), and define the block pinching map $\cP(X) := \sum_{y=1}^m E_y X E_y$. For any $p > 0$, write $\|X\|_p := (\sum_j s_j(X)^p)^{1/p}$ for the Schatten norm or quasi-norm determined by the singular values $s_j(X)$.
+
+\begin{proposition}[Exact Schatten Norm and Quasi-Norm Ratio of Block Pinching]
+\label{prop:pinching_norm}
+For all exponents $g, b > 0$, the ordinary induced finite-matrix ratio $K_{g \to b} := \sup_{X \ne 0} \|\cP(X)\|_b / \|X\|_g$ is given by
+\begin{equation}
+\label{eq:K_gb}
+  K_{g \to b} = \begin{cases}
+    \displaystyle\left(\sum_{i=1}^{n_{\max}} M_i^{\frac{g(1-b)}{g-b}}\right)^{\frac{1}{b} - \frac{1}{g}}, & 0 < b < g < 1, \\[12pt]
+    m^{\frac{1}{b} - 1}, & 0 < g \le b < 1, \\[4pt]
+    d^{\max(0,\, 1/b - 1/g)}, & \max(b, g) \ge 1.
+  \end{cases}
+\end{equation}
+In particular, only the strict sub-unit regime $0 < b < g < 1$ depends on the full profile $(M_1,\dots,M_{n_{\max}})$ beyond the block count $m$ and ambient dimension $d$.
+\end{proposition}
+
+\begin{proof}
+Consider first $X \ge 0$ normalized by $\Tr X^g = 1$. For each block $y$, let $x_{y,1} \ge x_{y,2} \ge \cdots \ge 0$ denote the nonincreasing eigenvalues of the compressed block $E_y X E_y$ (zero-padded for $i > n_y$), which coincide with the nonzero eigenvalues of $Y_y := X^{1/2} E_y X^{1/2}$. Setting $s_i := \sum_{y=1}^m x_{y,i}$, the decomposition $X = \sum_{y=1}^m Y_y$ and Ky Fan's eigenvalue majorization yield $\lambda^\downarrow(X) \prec s$. When $g < 1$, concavity of $t \mapsto t^g$ on $[0,\infty)$ implies $\sum_i s_i^g \le \sum_i \lambda_i^\downarrow(X)^g = \Tr X^g = 1$.
+
+Within each column $i \in \{1,\dots,n_{\max}\}$, at most $M_i$ summands $x_{y,i}$ are nonzero. For $0 < b < 1$, Jensen's inequality for the strictly concave function $t \mapsto t^b$ gives
+\begin{equation}
+\label{eq:column_jensen}
+  \sum_{y : n_y \ge i} x_{y,i}^b \le M_i^{1-b} s_i^b,
+  \qquad\text{whence}\qquad
+  \Tr\big(\cP(X)^b\big) \le \sum_{i=1}^{n_{\max}} M_i^{1-b} s_i^b.
+\end{equation}
+If $0 < b < g < 1$, set $h := g(1-b)/(g-b)$ and $Z := \sum_{i=1}^{n_{\max}} M_i^h$. Applying H\"older's inequality with conjugate exponents $g/(g-b)$ and $g/b$ gives
+\[
+  \sum_{i=1}^{n_{\max}} M_i^{1-b} s_i^b
+  \le \left(\sum_{i=1}^{n_{\max}} M_i^h\right)^{1 - b/g} \left(\sum_{i=1}^{n_{\max}} s_i^g\right)^{b/g}
+  \le Z^{1 - b/g},
+\]
+so $\|\cP(X)\|_b \le Z^{1/b - 1/g}$. Equality is attained by choosing mutually orthogonal unit vectors $(|e_{y,i}\rangle)_{i=1}^{n_y}$ inside each block $\operatorname{ran} E_y$, forming the column-coherent unit vectors $|\phi_i\rangle := M_i^{-1/2}\sum_{y: n_y \ge i} |e_{y,i}\rangle$, and setting $X = \sum_{i=1}^{n_{\max}} s_i |\phi_i\rangle\langle\phi_i|$ with $s_i = (M_i^h / Z)^{1/g}$; the within-block eigenvalues $s_i / M_i = Z^{-1/g} M_i^{(1-g)/(g-b)}$ are nonincreasing in $i$ because $(1-g)/(g-b) > 0$ and $M_i$ is nonincreasing. If instead $0 < g \le b < 1$, then $s_i \le (\sum_j s_j^g)^{1/g} \le 1$ gives $s_i^b \le s_i^g$ and $\sum_i M_i^{1-b} s_i^b \le M_1^{1-b} \sum_i s_i^g \le m^{1-b}$, attained by $|\phi_1\rangle\langle\phi_1|$.
+
+To pass from positive operators to arbitrary matrices $X \in \mathbb{C}^{d \times d}$, apply $\cP \oplus \cP$ to the positive block matrix $\bigl(\begin{smallmatrix} |X^*| & X \\ X^* & |X| \end{smallmatrix}\bigr) \ge 0$, obtaining $\bigl(\begin{smallmatrix} \cP(|X^*|) & \cP(X) \\ \cP(X)^* & \cP(|X|) \end{smallmatrix}\bigr) \ge 0$. By the Schur-complement factorization on supports, $\cP(X) = \cP(|X^*|)^{1/2} C \cP(|X|)^{1/2}$ for a contraction $\|C\|_\infty \le 1$. Exterior-power singular-value log-majorization followed by scalar H\"older yields $\|\cP(X)\|_b \le \|\cP(|X^*|)\|_b^{1/2} \|\cP(|X|)\|_b^{1/2}$, reducing the supremum to $X \ge 0$ since $\||X|\|_g = \||X^*|\|_g = \|X\|_g$. Finally, when $g \ge 1$, $\cP$ is an average of $m$ unitary phase conjugations and hence a $\|\cdot\|_g$-contraction, so comparison of Schatten norms on $\mathbb{C}^d$ yields $d^{\max(0, 1/b - 1/g)}$ (attained by $I_d$ when $b \le g$ and a block-supported rank-one projector when $b > g$); when $g < 1 \le b$, $\|\cP(X)\|_b \le \|X\|_b \le \|X\|_g$ gives ratio $1$.
+\end{proof}
+
+We now determine the exact variational divergence $D_{*,\alpha}(\rho_{AB} \mid \tau_A)$ and classify its optimizers for general orthogonally labelled classical-quantum inputs
+\begin{equation}
+\label{eq:orth_labelled_source}
+  \rho_{AB} = \sum_{y=1}^m \sum_{i=1}^{n_y} p_{y,i}\,|y\rangle\langle y|_A \otimes |e_{y,i}\rangle\langle e_{y,i}|_B,
+  \qquad
+  \tau_A = \sum_{y=1}^m t_y\,|y\rangle\langle y|_A,
+\end{equation}
+where $\{|e_{y,i}\rangle\}_{y,i}$ is an orthonormal set in $\cH_B$, $p_{y,1} \ge p_{y,2} \ge \cdots \ge p_{y,n_y} > 0$ with $\sum_{y,i} p_{y,i} = 1$, $P_y := \sum_{i=1}^{n_y} p_{y,i} > 0$, and $t_y > 0$ with $\sum_{y=1}^m t_y = 1$.
+
+\begin{theorem}[Exact Low-Order Variational Formula, Multi-Copy Rate, and Optimizer Rigidity]
+\label{thm:orth_labelled_opt}
+Let $\rho_{AB}$ and $\tau_A$ have the orthogonally labelled form~\eqref{eq:orth_labelled_source}, and let $r = (1-\alpha)/\alpha$.
+\begin{enumerate}
+  \item \textbf{Single-copy phase transition at $\alpha = 1/2$:} For $1/2 \le \alpha < 1$, $D_{*,\alpha}(\rho_{AB} \mid \tau_A) = -r^{-1}\ln \sum_{y=1}^m P_y t_y^r$. For $0 < \alpha < 1/2$, define the zero-padded row vectors $v_y := (p_{y,i}^{1/r})_{i=1}^{n_{\max}}$ and their $\tau$-weighted column sum $h := \sum_{y=1}^m t_y v_y$. Then
+  \begin{equation}
+  \label{eq:low_order_opt}
+    Q_{*,\alpha}(\rho_{AB} \mid \tau_A) = \left(\sum_{i=1}^{n_{\max}} h_i^r\right)^\alpha,
+    \qquad
+    D_{*,\alpha}(\rho_{AB} \mid \tau_A) = -\ln \|h\|_r.
+  \end{equation}
+  \item \textbf{Multi-copy asymptotic rate and exact two-copy additivity criterion:} For $0 < \alpha < 1/2$ and $n \ge 1$, let $D_n := D_{*,\alpha}(\rho_{AB}^{\otimes n} \mid \tau_A^{\otimes n})$ denote the $n$-copy divergence optimized over all joint states $S_{B^n} \in \cD(\cH_B^{\otimes n})$. With $L := \sum_{y=1}^m t_y P_y^{\alpha/(1-\alpha)}$ and $T_n := \binom{n+m-1}{m-1}$, one has
+  \begin{equation}
+  \label{eq:multicopy_sandwich}
+    -\ln L \le \frac{D_n}{n} \le -\ln L + \frac{\ln T_n}{n},
+    \qquad
+    \lim_{n \to \infty} \frac{D_n}{n} = -\ln \sum_{y=1}^m t_y P_y^{\alpha/(1-\alpha)}.
+  \end{equation}
+  Furthermore, $D_2 = 2 D_1$ holds if and only if the normalized conditional spectra $(p_{y,i}/P_y)_{i \ge 1}$ (including multiplicities and trailing zeros) are identical across all labels $y \in \{1,\dots,m\}$, in which case $D_n = n D_1$ for all $n \ge 1$. Whenever two conditional spectra differ, $D_2 < 2 D_1$ strictly and $D_n > -n \ln L$ strictly for every finite $n \ge 1$.
+  \item \textbf{Complete classification of uniform-input optimizers:} Suppose $p_{y,i} = 1/d$ ($d = \sum_{y=1}^m n_y$) and $t_y = 1/m$, so that $Q_{*,\alpha} = (Z/d)^\alpha m^{\alpha - 1}$ with $Z = \sum_{i=1}^{n_{\max}} M_i^r$. For every $0 < \alpha < 1/2$, a state $S \in \cD(\cH_B)$ attains $Q_\alpha(S) = Q_{*,\alpha}$ if and only if there exist orthonormal bases $(|f_{y,i}\rangle)_{i=1}^{n_y}$ of the conditional subspaces $\cH_{B,y} := \operatorname{span}\{|e_{y,1}\rangle,\dots,|e_{y,n_y}\rangle\}$ such that
+  \begin{equation}
+  \label{eq:all_optimizers_uniform}
+    Z S = \sum_{i=1}^{n_{\max}} M_i^{r-1} |w_i\rangle\langle w_i|,
+    \qquad
+    |w_i\rangle := \sum_{y : n_y \ge i} |f_{y,i}\rangle.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $\alpha \ge 1/2$, pinching $S_B$ in the basis $\{|e_{y,i}\rangle\}$ cannot increase $D_\alpha(S_B)$ by data processing, reducing the optimization to a classical H\"older optimization solved by $s_{y,i} \propto p_{y,i} t_y^r$. Now fix $0 < \alpha < 1/2$ ($r > 1$, $1/r \in (0,1)$). Compressing $X := S_B^r$ onto $\bigoplus_{y=1}^m \cH_{B,y}$ cannot increase $\Tr X^{1/r}$ by eigenvalue interlacing and concavity of $t \mapsto t^{1/r}$, so any optimizer outside the source support could only waste trace norm; we may therefore assume $\supp S_B \subseteq \bigoplus_{y=1}^m \cH_{B,y}$ (indeed, strict concavity makes the trace drop strict whenever a cross-block or external component is removed). Let $x_{y,1} \ge \cdots \ge x_{y,n_y} \ge 0$ be the eigenvalues of $E_y X E_y$ ($E_y$ projecting onto $\cH_{B,y}$) and set $s_i := \sum_{y=1}^m x_{y,i}$. As in Proposition~\ref{prop:pinching_norm}, Ky Fan majorization and concavity of $t^{1/r}$ give $\sum_{i=1}^{n_{\max}} s_i^{1/r} \le \Tr X^{1/r} = \Tr S_B = 1$.
+
+In $Q_\alpha(S_B) = \sum_{y=1}^m t_y^{1-\alpha} \Tr\big[(\diag(p_{y,i})^{1/2} E_y X E_y \diag(p_{y,i})^{1/2})^\alpha\big]$, exterior-power singular-value product majorization bounds the $y$-th trace by $\sum_{i=1}^{n_y} p_{y,i}^\alpha x_{y,i}^\alpha$, attained when the decreasing eigenbasis of $E_y X E_y$ aligns with $(|e_{y,i}\rangle)$. Writing $c_{y,i} := t_y p_{y,i}^{1/r}$ so $c_{y,i}^{1-\alpha} = t_y^{1-\alpha} p_{y,i}^\alpha$ and $h_i = \sum_y c_{y,i}$, two applications of H\"older's inequality yield
+\begin{equation}
+\label{eq:two_holder_chain}
+  Q_\alpha(S_B)
+  \le \sum_{y,i} c_{y,i}^{1-\alpha} x_{y,i}^\alpha
+  \le \sum_{i=1}^{n_{\max}} h_i^{1-\alpha} s_i^\alpha
+  \le \left(\sum_{i=1}^{n_{\max}} h_i^r\right)^\alpha \left(\sum_{i=1}^{n_{\max}} s_i^{1/r}\right)^{1-\alpha}
+  \le \left(\sum_{i=1}^{n_{\max}} h_i^r\right)^\alpha.
+\end{equation}
+Defining $Z := \sum_i h_i^r$, the orthonormal vectors $|\phi_i\rangle := \sum_{y: c_{y,i} > 0} \sqrt{c_{y,i}/h_i}\,|e_{y,i}\rangle$, and $S_B := \sum_i (h_i^r/Z)|\phi_i\rangle\langle\phi_i|$ yields block compressions $E_y S_B^r E_y = \diag(Z^{-r} h_i^{r^2-1} c_{y,i})_{i=1}^{n_y}$, whose entries decrease with $i$ because both $h_i$ and $c_{y,i}$ are nonincreasing and $r^2 - 1 > 0$. Direct substitution achieves~\eqref{eq:low_order_opt}.
+
+For $n$ independent copies, each label tuple $\mathbf{y} = (y_1,\dots,y_n)$ contributes the decreasing rearrangement $(v_{y_1} \otimes \cdots \otimes v_{y_n})^\downarrow$ weighted by $t_{\mathbf{y}} = \prod_{j=1}^n t_{y_j}$, so $D_n = -\ln \|h^{(n)}\|_r$ where $h^{(n)} := \sum_{\mathbf{y}} t_{\mathbf{y}} (v_{y_1} \otimes \cdots \otimes v_{y_n})^\downarrow$. Since $\|(v_{y_1} \otimes \cdots \otimes v_{y_n})^\downarrow\|_r = \prod_{j=1}^n \|v_{y_j}\|_r = \prod_{j=1}^n P_{y_j}^{1/r}$, Minkowski's inequality gives $\|h^{(n)}\|_r \le \sum_{\mathbf{y}} t_{\mathbf{y}} \prod_j P_{y_j}^{1/r} = L^n$. Conversely, partitioning $\{1,\dots,m\}^n$ into at most $T_n = \binom{n+m-1}{m-1}$ empirical symbol-count types, every tuple $\mathbf{y}$ in a single type shares the exact same sorted vector $(v_{y_1} \otimes \cdots \otimes v_{y_n})^\downarrow$; picking a type whose total norm contribution is at least $L^n / T_n$ and dropping all other nonnegative types yields $\|h^{(n)}\|_r \ge L^n / T_n$, proving~\eqref{eq:multicopy_sandwich}. At $n = 2$, $h^{(2)} = \sum_{y,z} t_y t_z (v_y \otimes v_z)^\downarrow$ strictly majorizes $(h \otimes h)^\downarrow$---and hence $\|h^{(2)}\|_r > \|h\|_r^2$ by strict convexity of $\ell_r$ ($r > 1$)---unless all rows $v_y \otimes v_z$ admit a simultaneous decreasing coordinate ordering; if $v_y$ and $v_z$ are not proportional, some pair $(i,j)$ satisfies $v_{y,i} v_{z,j} \ne v_{y,j} v_{z,i}$, forcing $(v_y \otimes v_z)$ and $(v_z \otimes v_y)$ to order $(i,j)$ and $(j,i)$ strictly oppositely. Likewise, equality $\|h^{(n)}\|_r = L^n$ at finite $n$ would force proportionality of $(v_y^{\otimes n})^\downarrow$ and $(v_y^{\otimes(n-1)} \otimes v_z)^\downarrow$, equating all integer power sums of the normalized conditional spectra of $y$ and $z$.
+
+Finally, in the uniform case ($c_{y,i} = (md)^{-1} \mathbf{1}_{i \le n_y}$, $h_i = M_i/(md)$), equality in~\eqref{eq:two_holder_chain} requires $\sum_i s_i^{1/r} = \Tr X^{1/r} = 1$. Strict concavity of $t \mapsto t^{1/r}$ forces $\lambda^\downarrow(X) = s$ identically. Hence in an eigenbasis of $X = S^r$ ordered by decreasing eigenvalues, every nested prefix subspace attains the Ky Fan sum bound for $\sum_y Y_y$, forcing every $Y_y = X^{1/2} E_y X^{1/2}$ to preserve these eigenspaces and diagonalize in the same ordered basis. Strict equality in the within-column H\"older/Jensen step forces $x_{y,i} = s_i / M_i$ for $n_y \ge i$ (and $0$ otherwise), while the outer H\"older step forces $\lambda_i(S) = M_i^r / Z$ for $1 \le i \le n_{\max}$ and $0$ beyond. Unwhitening $Y_y = S^{r/2} E_y S^{r/2}$ on $\supp S$ shows that the $i$-th unit eigenvector $|\phi_i\rangle$ of $S$ satisfies $\|E_y |\phi_i\rangle\|^2 = 1/M_i$ for $i \le n_y$ ($0$ for $i > n_y$) with $\langle \phi_i | E_y | \phi_j \rangle = 0$ for $i \ne j$. Writing $|f_{y,i}\rangle := \sqrt{M_i}\,E_y |\phi_i\rangle$ yields orthonormal bases of each $\cH_{B,y}$ and gives~\eqref{eq:all_optimizers_uniform}.
+\end{proof}
+
+\section{Forced NPT Reference Entanglement for Classical Bit--Qutrit Copies}
+\label{sec:npt}
+
+We now apply Theorem~\ref{thm:orth_labelled_opt} to exhibit a completely diagonal classical bipartite distribution whose two-copy conditioning problem forces negative-partial-transpose entanglement across the entire low-order interval $0 < \alpha < 1/2$.
+
+Fix $\cH_A = \mathbb{C}^2$, $\cH_B = \mathbb{C}^3$, $\tau_A = I_2/2$, and define the classical three-atom bit--qutrit state
+\begin{equation}
+\label{eq:bit_qutrit_source}
+  \rho_{AB} := \frac{1}{3}\Big(|0\rangle\langle 0|_A \otimes |0\rangle\langle 0|_B
+  + |0\rangle\langle 0|_A \otimes |1\rangle\langle 1|_B
+  + |1\rangle\langle 1|_A \otimes |2\rangle\langle 2|_B\Big),
+\end{equation}
+grouping the qutrit levels into $U := \operatorname{span}\{|0\rangle, |1\rangle\}$ ($\dim U = 2$) and $V := \operatorname{span}\{|2\rangle\}$ ($\dim V = 1$). Both copies in $\rho_{AB}^{\otimes 2}$ are classical and uncorrelated with one another; the single-copy block ranks $(2,1)$ have column heights $(2,1)$, whereas the two-copy sectors $(UU, UV, VU, VV)$ have block ranks $(4, 2, 2, 1)$ and column heights $(M_1, M_2, M_3, M_4) = (4, 3, 1, 1)$.
+
+\begin{theorem}[Basis-Independent Forced NPT Entanglement Across All $0 < \alpha < 1/2$]
+\label{thm:forced_npt}
+Let $\rho_{AB}$ be the classical bit--qutrit state~\eqref{eq:bit_qutrit_source} with $\tau_A = I_2/2$.
+\begin{enumerate}
+  \item \textbf{Universal partial-transpose obstruction ($0 < \alpha < 1/2$):} For every order $\alpha \in (0, 1/2)$ ($r = (1-\alpha)/\alpha > 1$) and \emph{every} two-copy optimal reference $S_{B_1 B_2} \in \arg\max_{S \in \cD(\mathbb{C}^3 \otimes \mathbb{C}^3)} Q_\alpha(\rho_{AB}^{\otimes 2} \| \tau_A^{\otimes 2} \otimes S)$, the partial transpose $S_{B_1 B_2}^\Gamma$ (transposing the second qutrit in the computational basis) has at least one strictly negative eigenvalue. In particular, no separable or PPT joint state on $B_1 B_2$ attains $D_{*,\alpha}(\rho_{AB}^{\otimes 2} \mid \tau_A^{\otimes 2})$, and by compactness $\max_{S \in \mathrm{PPT}} Q_\alpha(S) < Q_{*,\alpha}(\rho_{AB}^{\otimes 2} \mid \tau_A^{\otimes 2})$ strictly.
+  \item \textbf{Quantitative separation and single-effect witness at $\alpha = 1/3$:} At $\alpha = 1/3$ ($r = 2$), one has $Z_1 = 5$, $Z_2 = 27$,
+  \begin{equation}
+  \label{eq:alpha_third_gain}
+    Q_{*,1}^3 = \frac{5}{12},
+    \qquad
+    Q_{*,2}^3 = \frac{3}{16},
+    \qquad
+    \frac{Q_{*,2}^3}{(Q_{*,1}^3)^2} = \frac{27}{25},
+    \qquad
+    2 D_1 - D_2 = \frac{1}{2}\ln\!\left(\frac{27}{25}\right) > 0,
+  \end{equation}
+  and \emph{every} two-copy optimizer satisfies $\lambda_{\min}(S_{B_1 B_2}^\Gamma) < -16/1107$. For the canonical computational-basis optimizer $S_{\mathrm{can}}$, the integer vector $|w\rangle = 16|00\rangle + 12|11\rangle - 25|22\rangle$ ($\|w\|^2 = 1025$) yields the exact Rayleigh quotient $\langle w | S_{\mathrm{can}}^\Gamma | w \rangle / \|w\|^2 = -148/3075$, whereas the tensor product $S_{\mathrm{can}, B_1} \otimes S_{\mathrm{can}, B_2}$ of its own single-qutrit marginals yields $+35609/747225$, separated by the valid binary POVM effect $E_{\mathrm{NPT}} := \frac{1}{2}\big(I_9 - (|w\rangle\langle w|/\|w\|^2)^\Gamma\big)$ against threshold $1/2$.
+  \item \textbf{Finite-copy logarithmic approach to the asymptotic rate:} For every fixed $\alpha \in (0, 1/2)$ ($r > 1$), as $n \to \infty$,
+  \begin{equation}
+  \label{eq:finite_copy_log}
+    D_n = n D_\infty + \frac{r-1}{2r}\ln n + O_r(1),
+    \qquad
+    D_\infty = -\ln\!\left(\frac{(2/3)^{1/r} + (1/3)^{1/r}}{2}\right).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:orth_labelled_opt}(3), every two-copy optimizer $S = S_{B_1 B_2}$ satisfies
+\[
+  Z_2 S = A_0 |w_1\rangle\langle w_1| + B_0 |w_2\rangle\langle w_2| + |w_3\rangle\langle w_3| + |w_4\rangle\langle w_4|,
+\]
+where $A_0 := 4^{r-1}$, $B_0 := 3^{r-1}$, $Z_2 = 4^r + 3^r + 2$, and $|w_i\rangle$ sums the $i$-th orthonormal basis vector from each of the four sectors $UU$ (rank $4$), $UV$ (rank $2$), $VU$ (rank $2$), and $VV$ (rank $1 = \operatorname{span}\{|22\rangle\}$) whose rank is at least $i$. Take the partial transpose $\Gamma = \mathrm{id}_{B_1} \otimes \mathsf{T}_{B_2}$ in the computational basis $\{|0\rangle,|1\rangle,|2\rangle\}$, which preserves the subspaces $U$ and $V$ separately. Restrict $(Z_2 S)^\Gamma$ to the five-dimensional subspace $(U \otimes U) \oplus (V \otimes V)$:
+\begin{itemize}
+  \item The $1 \times 1$ corner on $V \otimes V = \operatorname{span}\{|22\rangle\}$ equals $A_0$, because only $|w_1\rangle$ has a component in $VV$ (a unit scalar multiple of $|22\rangle$).
+  \item The $4 \times 1$ off-diagonal block from $VV$ to $UU$ is obtained by reshaping the original $2 \times 2$ cross-block between $UV$ and $VU$ of $Z_2 S$ under partial transposition. In $Z_2 S$, that $UV \leftrightarrow VU$ block has singular values $A_0$ and $B_0$ (from $|w_1\rangle$ and $|w_2\rangle$, since $|w_3\rangle, |w_4\rangle$ live purely inside $UU$). Because partial transposition preserves the Hilbert--Schmidt norm of the $(U \otimes V) \times (V \otimes U) \to (U \otimes U) \times (V \otimes V)$ block, the off-diagonal column $g \in U \otimes U$ of $(Z_2 S)^\Gamma$ has exact Euclidean norm $\|g\|_2 = \sqrt{A_0^2 + B_0^2}$ independently of the local orthonormal bases chosen inside $UU, UV, VU, VV$.
+  \item The $4 \times 4$ corner $C_{UU}$ of $(Z_2 S)^\Gamma$ on $U \otimes U$ is the partial transpose of the $UU$ compression of $Z_2 S$, whose eigenvalues are $A_0, B_0, 1, 1$. Since partial transposition on $U \otimes U$ preserves the Hilbert--Schmidt norm, $\|C_{UU}\|_\infty \le \|C_{UU}\|_2 = \sqrt{A_0^2 + B_0^2 + 2} =: L_0$.
+\end{itemize}
+If $S^\Gamma \ge 0$, its $2 \times 2$ compression onto $\operatorname{span}\{g/\|g\|_2, |22\rangle\}$ would satisfy
+\[
+  \begin{pmatrix} \langle g | C_{UU} | g \rangle / \|g\|_2^2 & \sqrt{A_0^2 + B_0^2} \\ \sqrt{A_0^2 + B_0^2} & A_0 \end{pmatrix} \ge 0
+  \implies
+  A_0^2 + B_0^2 \le A_0 \frac{\langle g | C_{UU} | g \rangle}{\|g\|_2^2} \le A_0 L_0 = A_0 \sqrt{A_0^2 + B_0^2 + 2}.
+\]
+Squaring both nonnegative sides and cancelling $A_0^4$ gives $2 A_0^2 B_0^2 + B_0^4 \le 2 A_0^2$, or equivalently
+\begin{equation}
+\label{eq:schur_obstruction}
+  9^{r-1} + \left(\frac{81}{16}\right)^{r-1} = B_0^2 + \frac{B_0^4}{A_0^2} \le 2.
+\end{equation}
+For every $r > 1$ ($0 < \alpha < 1/2$), both $9^{r-1} > 1$ and $(81/16)^{r-1} > 1$, so the left-hand side strictly exceeds $2$, a contradiction. By the Peres--Horodecki criterion~\cite{peres1996separability,horodecki1996separability}, every two-copy optimizer is NPT and non-separable.
+
+At $\alpha = 1/3$ ($r = 2$), $A_0 = 4$, $B_0 = 3$, $Z_2 = 27$, and $L_0 = \sqrt{27}$. Evaluating the quadratic form of the compressed $2 \times 2$ matrix above on the test vector $(1, -5/4)^{\mathsf{T}}$ (norm squared $41/16$) yields numerator at most $\sqrt{27} - 2 \cdot \frac{5}{4} \cdot 5 + \frac{25}{16} \cdot 4 = \sqrt{27} - \frac{25}{4} < 5.25 - 6.25 = -1$, so $\lambda_{\min}(S^\Gamma) < \frac{-1}{(41/16) \cdot 27} = -\frac{16}{1107}$. Choosing the canonical product bases inside $UU, UV, VU, VV$ and evaluating on $|w\rangle = 16|00\rangle + 12|11\rangle - 25|22\rangle$ gives $\langle w | S_{\mathrm{can}}^\Gamma | w \rangle / 1025 = -148/3075$, whereas $S_{\mathrm{can},B_1} \otimes S_{\mathrm{can},B_2}$ shares both single-qutrit marginals with $S_{\mathrm{can}}$ and evaluates to $+35609/747225$. Because $\|( |w\rangle\langle w| / \|w\|^2 )^\Gamma\|_2 = 1$, its eigenvalues lie in $[-1, 1]$, ensuring $0 \le E_{\mathrm{NPT}} \le I_9$.
+
+Finally, on $n$ copies, the $2^n$ conditional sectors have ranks $2^j$ with multiplicity $\binom{n}{j}$ ($0 \le j \le n$). Thus $M(0) = 2^n$ participates once and, for $1 \le j \le n$, $2^{j-1}$ columns have height $M(j) := \sum_{k=j}^n \binom{n}{k}$, giving $Z_n = M(0)^r + \frac{1}{2}\sum_{j=1}^n 2^j M(j)^r$. Setting $\lambda := 2^{1/r} > 1$, $p := \lambda/(1+\lambda) \in (1/2, 1)$, and $b_j := \binom{n}{j} p^j (1-p)^{n-j}$, the rescaled tails $H_j := \lambda^j M(j) / (1+\lambda)^n = \sum_{s \ge 0} \lambda^{-s} b_{j+s}$ satisfy $\|b\|_r \le \|H\|_r \le (1 - \lambda^{-1})^{-1}\|b\|_r$ in $\ell_r$. Hence $Z_n$ is within $r$-dependent constant factors of $(1+\lambda)^{nr} \sum_{j=0}^n b_j^r$. By Stirling's bound $\max_j b_j = \Theta_p(n^{-1/2})$ and Chebyshev concentration of $\mathrm{Bin}(n,p)$ onto $\Theta_p(\sqrt{n})$ central indices, $\sum_{j=0}^n b_j^r = \Theta_r(n^{-(r-1)/2})$. Substituting $Q_{*,n} = (Z_n / 3^n)^\alpha 2^{-n(1-\alpha)}$ and $D_n = (\alpha - 1)^{-1}\ln Q_{*,n}$ gives~\eqref{eq:finite_copy_log}.
+\end{proof}
+
+\begin{remark}[Local Marginal Non-Identifiability and Open PPT-Restricted Gap]
+\label{rem:ppt_gap}
+Three exact rational controls at $\alpha = 1/3$ show that $D_2$ cannot be inferred from coarse single-copy data: (i) on uniform nine-level $B$, block profiles $(1,4,4)$ and $(2,2,5)$ share $Q_{*,1}^3 = 7/27$ while $Q_{*,2}^3$ splits into $155/2187$ versus $163/2187$; (ii) partitioning ten basis weights $(1/4)^2 \oplus (1/16)^8$ between two equal-mass labels either as $((1/4)^2;\,(1/16)^8)$ or identically as $(1/4,(1/16)^4)$ per label preserves both $\rho_A$ and $\rho_B$ while giving two-copy cubed-affinity gains $7/6$ versus $1$; and (iii) unequal rank-two rows $(24^2, 7^2)/1250$ and $(20^2, 15^2)/1250$ share equal block ranks $(2,2)$ and equal label masses $1/2$ yet achieve strict gain $123/121 > 1$. For the bit--qutrit source~\eqref{eq:bit_qutrit_source} at $\alpha = 1/3$, Theorem~\ref{thm:forced_npt}(1) proves rigorously that $Q_{\mathrm{PPT},2}^3 := \max_{S^\Gamma \ge 0} Q_{1/3}(S)^3 < 3/16 = 0.1875$, while an explicit convex combination of six product states establishes the lower bound $Q_{\mathrm{PPT},2}^3 \ge 0.165716$ (so $0 < 3/16 - Q_{\mathrm{PPT},2}^3 \le 0.021784$); determining the exact closed-form value of $Q_{\mathrm{PPT},2}^3$ remains an open problem.
+\end{remark}
+
+\section{Product-Qubit Attainment and Local Coherence Stability}
+\label{sec:products}
+
+Theorem~\ref{thm:forced_npt} shows that tensor-product references fail on two copies of an unequal-rank source. Even on a single $k$-qubit register $\cH_B = (\mathbb{C}^2)^{\otimes k}$ ($d = 2^k$) carrying a balanced classical deterministic readout $f : \{0,1\}^k \to \{1,\dots,m\}$ via $\rho_f = 2^{-k} \sum_{x \in \{0,1\}^k} |f(x)\rangle\langle f(x)|_A \otimes |x\rangle\langle x|_B$ and $\tau_A = I_m / m$, global attainment by fully factorized references $S_1 \otimes \cdots \otimes S_k$ imposes a rigid combinatorial geometry that local perturbation analysis cannot detect.
+
+\begin{proposition}[Hypercube Face-Bijection Criterion and Pauli Hessian Threshold]
+\label{prop:qubit_products}
+Let $f : \{0,1\}^k \to \{1,\dots,m\}$ be surjective, $\rho_f = 2^{-k} \sum_x |f(x), x\rangle\langle f(x), x|$, and $\tau_A = I_m / m$.
+\begin{enumerate}
+  \item \textbf{Global product attainment ($0 < \alpha < 1/2$):} An independent-qubit product state $S_1 \otimes \cdots \otimes S_k$ attains the grouped optimum $Q_{*,\alpha}(\rho_f \mid \tau_A)$ if and only if $m = 2^s$ for some $0 \le s \le k$ and there exists a coordinate subset $J \subseteq \{1,\dots,k\}$ of cardinality $|J| = s$ such that, for \emph{every} fixed assignment $z \in \{0,1\}^{J^c}$ of the complementary bits, the restricted map $b \mapsto f(b, z)$ is a bijection from $\{0,1\}^J$ onto $\{1,\dots,m\}$. In that case all fibers have size $2^{k-s}$, $Q_{*,\alpha} = m^{-\alpha}$, and the attaining product states are precisely equatorial pure states $\frac{1}{\sqrt{2}}(|0\rangle + e^{i\theta_j}|1\rangle)$ on $j \in J$ tensored with $I_2/2$ on $j \notin J$.
+  \item \textbf{Local coherence Hessian vs.\ global separation:} For $j \in \{1,\dots,k\}$, let $h_j \in [0,1]$ be the fraction of hypercube edges along coordinate $j$ across which $f$ changes value, and perturb the uniform product $S(0) = (I_2/2)^{\otimes k}$ by $S_j(\varepsilon) = \frac{1}{2}\big(I_2 + \varepsilon(x_j X + y_j Y + z_j Z)\big)$. For all $\alpha \in (0, 1/2)$,
+  \begin{equation}
+  \label{eq:pauli_hessian}
+    \frac{Q_\alpha(S(\varepsilon))}{Q_\alpha(S(0))}
+    = 1 + \frac{1-\alpha}{2\alpha}\,\varepsilon^2 \sum_{j=1}^k \Big(\big[(1-\alpha)^2 h_j - \alpha^2\big](x_j^2 + y_j^2) - \alpha^2 z_j^2\Big) + O(\varepsilon^3).
+  \end{equation}
+  Thus $(I_2/2)^{\otimes k}$ is a strict local maximum among product references if $\max_j h_j < (\alpha/(1-\alpha))^2$ and a saddle point if $\max_j h_j > (\alpha/(1-\alpha))^2$. Nevertheless, on $k = 4$ bits ($m = 4$), the tables $f_0(x) = (\mathrm{parity}(x),\, x_1)$ and $f_1(x) = (\mathrm{parity}(x),\, \mathrm{maj}(x_1, x_2, x_3))$ share identical fiber sizes $(4,4,4,4)$, uniform marginals, grouped optimum $4^{-\alpha}$, and boundary sensitivities $h_1 = h_2 = h_3 = h_4 = 1$, yet $f_0$ attains $4^{-\alpha}$ on three two-qubit faces $\{1,2\}, \{1,3\}, \{1,4\}$ whereas no product of four single-qubit states attains $4^{-\alpha}$ for $f_1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Suppose $S = \bigotimes_{j=1}^k S_j$ attains $Q_{*,\alpha}$ for $0 < \alpha < 1/2$. By Theorem~\ref{thm:orth_labelled_opt}(3), its support projection $\Pi = \supp S$ has rank $n_{\max}$, and the compressed fiber projectors $D_y := \Pi E_y \Pi$ commute and share a joint eigenbasis in which column $i$ has eigenvalue $1/M_i$ whenever $n_y \ge i$ (so $\rank D_y = n_y$). Because $\Pi = \bigotimes_{j=1}^k \Pi_j$ is a tensor product of qubit projections ($\rank \Pi_j \in \{1, 2\}$), up to relabeling coordinates there are $s$ pure factors $|u_j\rangle\langle u_j|$ ($j \in J$, $|u\rangle = \bigotimes_{j \in J} |u_j\rangle$) and $k-s$ identity factors ($j \in J^c$). Indexing $\operatorname{ran}\Pi$ by $z \in \{0,1\}^{J^c}$ via $|u\rangle_J \otimes |z\rangle_{J^c}$, each $D_y$ is diagonal with $(z,z)$-entry $\sum_{b \in \{0,1\}^J : f(b,z) = y} |u_b|^2$. For $\rank D_y$ to equal the total fiber cardinality $n_y = \#\{(b,z) : f(b,z) = y\}$, every $(b,z) \in f^{-1}(y)$ must carry $|u_b|^2 > 0$ and no two elements of $f^{-1}(y)$ may share the same $z \in \{0,1\}^{J^c}$. Summing over $y$ for fixed $z$ maps $\{0,1\}^J$ injectively into $\{1,\dots,m\}$ while every $y$ appears on every $z$-slice, forcing $m = 2^s$, uniform fiber sizes $2^{k-s}$, and $M_i \equiv 2^s$. Consequently all nonzero eigenvalues of $D_y$ equal $2^{-s}$, so $|u_b|^2 = 2^{-s}$ for every $b \in \{0,1\}^J$ (forcing each pure qubit factor $|u_j\rangle$ to be equatorial) and all nonzero eigenvalues of $S$ are equal (forcing $S_j = I_2/2$ for $j \in J^c$). Sufficiency follows immediately by direct substitution.
+
+For~\eqref{eq:pauli_hessian}, write $S(\varepsilon)^r = d^{-r}(I_d + r \varepsilon H + \frac{1}{2}r(r-1)\varepsilon^2 H_2 + \dots)$ where $H = \sum_{j=1}^k H^{(j)}$ lifts the local traceless Pauli perturbations. Cross-slot products $H^{(j)} H^{(l)}$ ($j \ne l$) have zero trace before and after pinching, while pinching preserves all diagonal $Z_j$ terms and retains a fraction $1 - h_j$ of the off-diagonal bit-flip entries of $X_j$ and $Y_j$. Combining the second-order trace expansion coefficients $\frac{1}{2}\alpha r(r-1)$ on $d^{-1}\Tr H^2$ and $\frac{1}{2}\alpha(\alpha-1)r^2$ on $d^{-1}\Tr(\cP(H)^2)$ produces~\eqref{eq:pauli_hessian}. Finally, on $f_1(x) = (\mathrm{parity}(x),\, \mathrm{maj}(x_1, x_2, x_3))$, flipping both coordinates in any two-element subset $J \subset \{1,2,3,4\}$ preserves $\mathrm{parity}(x)$; choosing the remaining coordinates so that the two flipped bits inside $\{1,2,3\}$ take opposite values (if $|J \cap \{1,2,3\}| = 2$) or that $\{1,2,3\} \setminus J$ holds $(0,0)$ or $(1,1)$ (if $|J \cap \{1,2,3\}| = 1$) preserves $\mathrm{maj}(x_1,x_2,x_3)$ as well, breaking face bijectivity on all $\binom{4}{2} = 6$ candidate subsets.
+\end{proof}
+
+\section{Multipartite Marginal Replacement via Exterior-Power Interpolation}
+\label{sec:multipartite}
+
+While Sections~\ref{sec:pinching}--\ref{sec:products} govern joint versus factorized optimization on $\cH_B$, many operational tasks compare an optimized product of $k \ge 1$ local references $\mathbf{S} = (S_1,\dots,S_k) \in \prod_{j=1}^k \cD(\cH_{B_j})$ directly against the product of true single-party marginals $\mathbf{R} = (R_1,\dots,R_k)$, where $R_j := \Tr_{\ne B_j}\rho$ for an arbitrary state $\rho \in \cD(\cH_A \otimes \bigotimes_{j=1}^k \cH_{B_j})$. Iterating the single-slot bound~\eqref{eq:sjlr_bound} $k$ times yields the exponential prefactor $\alpha^{-k}$. We prove via single-copy complex tube-simplex interpolation---requiring neither asymptotic tensor powers nor low-order data processing---that the true dimension-independent constant grows only \emph{linearly} in $k$.
+
+\begin{theorem}[Sharp Multipartite Marginal-Replacement Constant]
+\label{thm:multipartite_Ck}
+Let $k \ge 1$, $\alpha \in (0,1)$, $r = (1-\alpha)/\alpha$, $\rho \in \cD(\cH_A \otimes \bigotimes_{j=1}^k \cH_{B_j})$, $\tau_A \in \cD(\cH_A)$, and $R_j = \rho_{B_j}$. Writing $T_{\mathbf{S}} := \tau_A \otimes \bigotimes_{j=1}^k S_j$ and $D_\alpha(\mathbf{S}) := (\alpha - 1)^{-1}\ln \Tr\big[(T_{\mathbf{S}}^{r/2}\rho T_{\mathbf{S}}^{r/2})^\alpha\big]$, one has
+\begin{equation}
+\label{eq:Ck_bound}
+  D_\alpha(\mathbf{R}) \le C_k(\alpha)\,\min_{\mathbf{S} \in \prod_{j=1}^k \cD(\cH_{B_j})} D_\alpha(\mathbf{S}),
+  \qquad
+  C_k(\alpha) := 1 + k\,\frac{1-\alpha}{\alpha}.
+\end{equation}
+Equivalently, $Q_\alpha(\mathbf{S}) \le Q_\alpha(\mathbf{R})^{1/C_k(\alpha)}$ for every product tuple $\mathbf{S}$. Moreover:
+\begin{enumerate}
+  \item \textbf{Exact attainment with an anchor:} For every $k \ge 1$ and $u \in (0,1)$, the $(k+1)$-qubit classically correlated state $\rho = u|0^{k+1}\rangle\langle 0^{k+1}| + (1-u)|1^{k+1}\rangle\langle 1^{k+1}|$ with $\tau_A = |0\rangle\langle 0|$ satisfies $0 < \min_{\mathbf{S}} D_\alpha(\mathbf{S}) < \infty$ and $D_\alpha(\mathbf{R}) = C_k(\alpha)\min_{\mathbf{S}} D_\alpha(\mathbf{S})$ identically.
+  \item \textbf{Anchor-free sharpness in fixed qubit dimension ($k \ge 2$):} Taking $\dim \cH_A = 1$ (no fixed anchor) and $k \ge 2$, the pure $k$-qubit family $|\psi_\varepsilon\rangle = \sqrt{1-\varepsilon}\,|0^k\rangle + \sqrt{\varepsilon}\,|1^k\rangle$ satisfies $\lim_{\varepsilon \downarrow 0} D_\alpha(\mathbf{R}) / \min_{\mathbf{S}} D_\alpha(\mathbf{S}) = C_k(\alpha)$. In particular, at $k = 2$ and $\alpha = 2/3$, the two-qubit state $|\psi\rangle = (2|00\rangle + |11\rangle)/\sqrt{5}$ achieves ratio $D_{2/3}(\mathbf{R}) / \min_{\mathbf{S}} D_{2/3}(\mathbf{S}) = \ln(17/25)/\ln(4/5) \approx 1.7283 > 3/2 = \alpha^{-1}$, refuting the unchanged single-slot constant while respecting $C_2(2/3) = 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $p := 2\alpha \in (0,2)$ and $X := \rho^{1/2}$, and define the entire matrix-valued map $F : \mathbb{C}^k \to \mathcal{B}(\cH_{AB_1\cdots B_k})$ by
+\begin{equation}
+\label{eq:tube_map}
+  F(z_1,\dots,z_k) := \left[\tau_A^{r/2} \otimes \bigotimes_{i=1}^k S_i^{(r - z_i)/2} R_i^{z_i / 2}\right] X,
+\end{equation}
+where complex powers act on the positive spectrum and vanish on the kernel (so $R_i^0 = P_{R_i}$, the support projection of $R_i$). Because $\supp \rho \subseteq \cH_A \otimes \bigotimes_{i=1}^k \supp R_i$, right multiplication by $P_{R_i}$ fixes $X$, giving $\|F(0)\|_p^p = Q_\alpha(\mathbf{S})$. Consider the real $k$-simplex $\Delta_k \subset \mathbb{R}^k$ spanned by the $k+1$ vertices
+\[
+  v_0 := (r, r, \dots, r),
+  \qquad
+  v_j := -e_j = (0,\dots,0,-1,0,\dots,0) \quad (1 \le j \le k).
+\]
+Notice that the origin $0 \in \Delta_k$ has strict interior barycentric coordinates $w_0 = \frac{1}{1 + k r} = \frac{1}{C_k(\alpha)}$ and $w_j = \frac{r}{1 + k r}$ ($1 \le j \le k$), since $w_0 r - w_j = 0$ and $w_0 + \sum_{j=1}^k w_j = 1$.
+
+Along the vertical fiber $v_0 + i y$ ($y \in \mathbb{R}^k$), $S_i^{-i y_i / 2}$ is a partial unitary on $\supp S_i$ (a contraction), while $R_i^{(r + i y_i)/2} = R_i^{i y_i / 2} R_i^{r/2}$ applies a partial unitary on $\supp R_i$ to the marginal sandwich operator. Left multiplication by contractions cannot increase singular values, so
+\begin{equation}
+\label{eq:v0_bound}
+  \|F(v_0 + i y)\|_p^p \le \|(\tau_A^{r/2} \otimes \bigotimes_{l=1}^k R_l^{r/2}) X\|_p^p = Q_\alpha(\mathbf{R})
+  \qquad \forall\,y \in \mathbb{R}^k.
+\end{equation}
+Along the $j$-th vertex fiber $v_j + i y$ ($1 \le j \le k$), stripping the leading partial unitaries $S_l^{-i y_l / 2}$ leaves $F_j(y) := T_{\mathbf{S}}^{r/2}\,V_{j,y}$, where $V_{j,y}$ applies $S_j^{1/2} R_j^{-1/2 + i y_j / 2}$ on slot $j$ and the support unitaries $R_l^{i y_l / 2}$ on all slots $l \ne j$ to $X$. Critically, only \emph{one} marginal is whitened at $v_j$: taking the Hilbert--Schmidt norm and tracing out $\cH_A$ and $\cH_{B_l}$ ($l \ne j$) leaves the exact slot-$j$ marginal $R_j$, so
+\[
+  \|V_{j,y}\|_2^2 = \Tr\!\left[S_j^{1/2} R_j^{-1/2 + i y_j / 2}\,R_j\,R_j^{-1/2 - i y_j / 2} S_j^{1/2}\right]
+  = \Tr(S_j P_{R_j}) \le 1,
+\]
+while $\|T_{\mathbf{S}}^{r/2}\|_{2/r} = (\Tr T_{\mathbf{S}})^{r/2} = 1$. Since $\frac{1}{p} = \frac{r}{2} + \frac{1}{2}$, exterior-power singular-value product majorization $\prod_{m=1}^N s_m(AB) \le \prod_{m=1}^N s_m(A) s_m(B)$ followed by scalar H\"older yields $\|F(v_j + i y)\|_p \le \|T_{\mathbf{S}}^{r/2}\|_{2/r}\,\|V_{j,y}\|_2 \le 1$ for all $y \in \mathbb{R}^k$.
+
+To interpolate across $p \in (0,2)$ without invoking Banach-space duality when $p < 1$ (cf.~\cite[Lemma~2.5]{pisier2017khintchine}), fix any point $z_*$ with $F(z_*) \ne 0$, let $s_1 \ge \cdots \ge s_N > 0$ be the positive singular values of $F(z_*)$, set $w_m := s_m^p / \sum_{l=1}^N s_l^p$ ($w_{N+1} := 0$), and form
+\begin{equation}
+\label{eq:subharmonic_minorant}
+  u_{z_*}(z) := \frac{1}{p}\,H(w) + \sum_{m=1}^N (w_m - w_{m+1}) \ln \big\|\textstyle\bigwedge^m F(z)\big\|_\infty,
+  \qquad
+  H(w) := -\sum_{m=1}^N w_m \ln w_m.
+\end{equation}
+Because $w_m - w_{m+1} \ge 0$ and $\ln \|\bigwedge^m F(z)\|_\infty$ is plurisubharmonic, $u_{z_*}$ is subharmonic on every complex line; summation by parts and the scalar log-sum inequality give $u_{z_*}(z) \le \ln \|F(z)\|_p$ everywhere with equality $u_{z_*}(z_*) = \ln \|F(z_*)\|_p$. Consequently $g(x) := \sup_{y \in \mathbb{R}^k} \ln \|F(x + i y)\|_p$ satisfies the strip three-lines convexity inequality along every segment in $\Delta_k$. Evaluating at $0 = w_0 v_0 + \sum_{j=1}^k w_j v_j$ yields
+\[
+  \frac{1}{p}\ln Q_\alpha(\mathbf{S}) = \ln \|F(0)\|_p \le g(0) \le w_0 g(v_0) + \sum_{j=1}^k w_j g(v_j) \le \frac{w_0}{p}\ln Q_\alpha(\mathbf{R}),
+\]
+which exponentiates to $Q_\alpha(\mathbf{S}) \le Q_\alpha(\mathbf{R})^{1/C_k(\alpha)}$ and reverses under $(\alpha - 1)^{-1}\ln(\cdot)$ to~\eqref{eq:Ck_bound}.
+
+For sharpness, on $\rho = u|0^{k+1}\rangle\langle 0^{k+1}| + (1-u)|1^{k+1}\rangle\langle 1^{k+1}|$ with $\tau_A = |0\rangle\langle 0|$, one has $R_j = \diag(u, 1-u)$, $Q_\alpha(\mathbf{R}) = u^{\alpha + k(1-\alpha)}$, and $Q_\alpha(\mathbf{S}) = u^\alpha \prod_{j=1}^k \langle 0 | S_j^r | 0 \rangle^\alpha \le u^\alpha$ (attained at $S_j = |0\rangle\langle 0|$), giving $D_\alpha(\mathbf{R}) / D_\alpha(\mathbf{S}_*) = (\alpha + k(1-\alpha))/\alpha = C_k(\alpha)$. Without an anchor ($k \ge 2$), $|\psi_\varepsilon\rangle = \sqrt{1-\varepsilon}\,|0^k\rangle + \sqrt{\varepsilon}\,|1^k\rangle$ has $Q_\alpha(\mathbf{R}) = [(1-\varepsilon)^{C_k(\alpha)} + \varepsilon^{C_k(\alpha)}]^\alpha$ whereas $\mathbf{S}_0 = (|0\rangle\langle 0|)^{\otimes k}$ achieves $(1-\varepsilon)^\alpha$, squeezing $D_\alpha(\mathbf{R}) / \min_{\mathbf{S}} D_\alpha(\mathbf{S}) \ge \ln[(1-\varepsilon)^{C_k(\alpha)} + \varepsilon^{C_k(\alpha)}] / \ln(1-\varepsilon) \to C_k(\alpha)$ as $\varepsilon \downarrow 0$. For $|\psi\rangle = (2|00\rangle + |11\rangle)/\sqrt{5}$ at $\alpha = 2/3$, pure-state affinity equals $\langle \psi | \sqrt{S_1} \otimes \sqrt{S_2} | \psi \rangle^{2/3}$; Cauchy--Schwarz bounds the expectation by $\frac{4}{5}\|\sqrt{S_1}\|_2 \|\sqrt{S_2}\|_2 = \frac{4}{5}$ (attained at $|0\rangle\langle 0|^{\otimes 2}$), while $R_1 = R_2 = \diag(4/5, 1/5)$ gives expectation $(16/25 + 1/25) = 17/25$, certified strictly below $(4/5)^{3/2}$ by $(4/5)^3 - (17/25)^2 = 31/625 > 0$.
+\end{proof}
+
+\begin{remark}[Quantitative Fidelity Strengthening for $k = 1$, $\alpha \in (1/2, 1)$]
+\label{rem:single_copy_gap}
+At $k = 1$ and $1/2 < \alpha < 1$, the left boundary $z = i t$ of the strip argument yields a quantitative strict gap whenever $K_B := \Tr_A[(\tau_A^{r/2} \otimes I_B)\rho_{AB}(\tau_A^{r/2} \otimes I_B)]$ is positive definite on $\supp R_B$ (in particular, whenever $\tau_A > 0$ is faithful): writing $T := \frac{1}{2}\|\rho_{AB} - \tau_A \otimes R_B\|_1$ and $m_0 := \lambda_{\min}(K_B)^{1/(1-r)} / \lambda_{\max}(R_B) > 0$, first-order boundary perturbation prevents any optimizer from touching the boundary of $\cD(\supp R_B)$ ($\lambda_{\min}(S_*) \ge \lambda_{\min}(K_B)^{1/(1-r)}$) and Fuchs--van de Graaf fidelity monotonicity at the whitened boundary gives $D_{*,\alpha}(\rho_{AB} \mid \tau_A) \ge \alpha D_\alpha(R_B) - (1-\alpha)\ln(1 - m_0^2 T^2)$. Furthermore, replacing the true matrix marginal $R_B$ by its fixed-basis diagonal dephasing $\Delta(R_B)$ destroys~\eqref{eq:sjlr_bound} completely: on two qubits with $\tau_A = I_2/2$, $R_B = \frac{1}{2}(I_2 + \frac{3}{5}X)$, and $\rho_t = \frac{1}{2}|0\rangle\langle 0| \otimes (R_B + t Z) + \frac{1}{2}|1\rangle\langle 1| \otimes (R_B - t Z)$, one has $D_\alpha(\Delta(R_B)) \ge \ln(10/9)$ whereas $D_{*,\alpha}(\rho_t \mid I_2/2) \le \ln(1 + 5t/2) \to 0$ as $t \downarrow 0$, driving the divergence ratio to $+\infty$.
+\end{remark}
+
+\section{Order-Independent Saturation Rigidity and Two-Copy Detection}
+\label{sec:rigidity}
+
+Above $\alpha = 1/2$, one might attempt to characterize equality in~\eqref{eq:Ck_bound} via operator monotonicity of $t \mapsto t^r$ ($0 < r < 1$). Below $\alpha = 1/2$, however, not only does operator monotonicity fail, but even the projected trace comparison fails on compatible joint states: at $k = 1$, $\alpha = 1/3$ ($r = 2$), taking $u = 1/2$, $R_1 = \diag(9, 16)/25$, $R_0 = |+\rangle\langle +|$, $R = (R_1 + R_0)/2$, visible pure state $|\eta_-\rangle = (3|00\rangle - 4|11\rangle)/5$, an orthogonal third level on $A$ carrying marginal $R_0$, and $\tau_A = \frac{1}{7}\bigl(\begin{smallmatrix} 5 & 3 \\ 3 & 2 \end{smallmatrix}\bigr) \oplus 0$ gives $Q_{\eta_-}(S)^3 = \Tr(K_- S^2)$ with $K_- = \diag(3,-4)\tau_{\mathrm{vis}}^2\diag(3,-4)/25$ and
+\begin{equation}
+\label{eq:old_proof_counterexample}
+  \Tr\!\big(K_-[R^2 - (u R_1)^2]\big) = -\frac{93}{122500} < 0,
+\end{equation}
+reversing the high-order trace step even though~\eqref{eq:sjlr_bound} holds strictly. By instead applying the strong maximum principle directly to the exterior-power subharmonic minorant~\eqref{eq:subharmonic_minorant} at $z_* = 0$, we obtain an order-independent equality characterization valid across the entire open interval $\alpha \in (0,1)$, together with its exact operational detection complexity.
+
+\begin{theorem}[All-Order Saturation Rigidity and Quadratic-vs-Constant Detection Cost]
+\label{thm:equality_and_detection}
+Let $k \ge 1$, $\rho \in \cD(\cH_A \otimes \bigotimes_{j=1}^k \cH_{B_j})$, and $\tau_A \in \cD(\cH_A)$. Let $P := \supp \tau_A$, $Y := (P \otimes I_{B_1\cdots B_k})\rho(P \otimes I_{B_1\cdots B_k})$, $u := \Tr Y$, $V_j := \Tr_{\ne B_j} Y$, and $N_j := R_j - V_j = \Tr_{\ne B_j}[(I_A - P)\rho(I_A - P)] \ge 0$.
+\begin{enumerate}
+  \item \textbf{Order-independent structural equivalence:} The following three statements are equivalent:
+  \begin{enumerate}
+    \item[(a)] At \emph{some} $\alpha \in (0,1)$, $0 < \min_{\mathbf{S}} D_\alpha(\mathbf{S}) < \infty$ and $D_\alpha(\mathbf{R}) = C_k(\alpha) \min_{\mathbf{S}} D_\alpha(\mathbf{S})$.
+    \item[(b)] $0 < u < 1$, $V_j N_j = 0$ for every $j \in \{1,\dots,k\}$, and $Y = u\,\tau_A \otimes \bigotimes_{j=1}^k (V_j / u)$.
+    \item[(c)] At \emph{every} $\alpha \in (0,1)$, $0 < \min_{\mathbf{S}} D_\alpha(\mathbf{S}) < \infty$ and $D_\alpha(\mathbf{R}) = C_k(\alpha) \min_{\mathbf{S}} D_\alpha(\mathbf{S})$.
+  \end{enumerate}
+  Whenever (a)--(c) hold, the unique optimizing tuple at every order $\alpha \in (0,1)$ is $S_j = V_j / u$, with $\min_{\mathbf{S}} D_\alpha(\mathbf{S}) = -\frac{\alpha}{1-\alpha}\ln u$ and $D_\alpha(\mathbf{R}) = -\frac{\alpha + k(1-\alpha)}{1-\alpha}\ln u$ (off-diagonal coherences in $\rho$ between $P$ and $I_A - P$ are unconstrained).
+  \item \textbf{Proper-marginal blindness ($k \ge 1$) and two-copy swap detection ($k = 1$):} For every $k \ge 1$ on local qutrits $\{0,1,2\}$ with $\tau_A = \frac{1}{2}(|0\rangle\langle 0| + |1\rangle\langle 1|)$, mixing $\frac{1}{2}|2^{k+1}\rangle\langle 2^{k+1}|$ with $\frac{1}{2}$ times either the uniform distribution on $\{0,1\}^{k+1}$ or the uniform distribution on its even-parity subset produces two states with identical proper marginals on every proper subset of $\{A, B_1, \dots, B_k\}$, yet the first saturates~\eqref{eq:Ck_bound} at all orders while the second fails at all orders (see Table~\ref{tab:controls}). At $k = 1$ under the branch promise $0 < u < 1$, saturation is equivalent to vanishing of the single two-copy Hermitian swap expectation
+  \begin{equation}
+  \label{eq:two_copy_swap}
+    G(\rho) := \|Y - \tau_A \otimes V_1\|_{\HS}^2 + \Tr(V_1 N_1) = \Tr(H\,\rho^{\otimes 2}) = 0.
+  \end{equation}
+  \item \textbf{Sharp $d^2 - 1$ vs.\ $1$ scalar expectation separation:} On the binary-flag family $\rho_{\theta,\xi} = \frac{1}{2}(|0\rangle\langle 0|_A \otimes \theta_B + |1\rangle\langle 1|_A \otimes \xi_B)$ with $\tau_A = |0\rangle\langle 0|$ and $\dim \cH_B = d \ge 2$ ($\theta, \xi \in \cD(\cH_B)$), deciding saturation ($\theta \xi = 0$) from exact ensemble expectations of a fixed preselected observable menu---even when given $\rho_A, \rho_B$, and $D_{*,\alpha}$---requires \emph{exactly $d^2 - 1$ scalar expectations} on a single copy $\rho_{\theta,\xi}$, versus \emph{exactly $1$ scalar expectation} on two independent copies $\rho_{\theta,\xi}^{\otimes 2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact rational comparison panels illustrating order-independent saturation rigidity, low-order parity phase transition, and two-copy vs.\ single-copy detection.}
+\label{tab:controls}
+\begin{tabularx}{\linewidth}{l >{\raggedright\arraybackslash}X l l >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Control Family} & \textbf{Regime / Input} & $Q_\alpha(\mathbf{R})^{1/\alpha}$ & $Q_{*,\alpha}^{1/\alpha}$ & \textbf{Ratio / Verdict} \\
+\midrule
+Bipartite $3 \times 4$ panel & Product $\eta$, $V_1 N_1 = 0$ ($\alpha=2/3$) & $(1/8)^{3/2}$ & $(1/4)^{3/2}$ & $D_m/D_* = 3/2$ (Saturates) \\
+Bipartite $3 \times 4$ panel & Parity $\eta$, $V_1 N_1 = 0$ ($\alpha=2/3$) & $(1/16)^{3/2}$ & $(1/8)^{3/2}$ & $D_m/D_* = 4/3 < 3/2$ \\
+Bipartite $3 \times 4$ panel & Product $\eta$, $V_1 = N_1$ ($\alpha=2/3$) & $(1/4)^{3/2}$ & $(1/4)^{3/2}$ & $D_m/D_* = 1 < 3/2$ \\
+Multipartite $k=3$ qutrits & Visible uniform $\{0,1\}^4$ ($\alpha=2/3$) & $(1/32)^{3/2}$ & $(1/4)^{3/2}$ & $D_m/D_* = 5/2 = C_3(2/3)$ \\
+Multipartite $k=3$ qutrits & Visible even parity ($\alpha=2/3$) & $(1/64)^{3/2}$ & $(1/8)^{3/2}$ & $D_m/D_* = 2 < 5/2$ \\
+Bit--qutrit 2-copy ($d_B=3$) & Classical ranks $(2,1)^{\otimes 2}$ ($\alpha=1/3$) & $(1/8)^3$ & $(3/16)^3$ & $Q_{*,2}^3/Q_{*,1}^6 = 27/25$ (NPT) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{proof}
+Suppose (a) holds at some $\alpha \in (0,1)$, and choose an optimizing tuple $\mathbf{S}$ ($0 < Q_\alpha(\mathbf{S}) < 1$, so $0 < Q_\alpha(\mathbf{R}) < 1$). Touching the affine majorant $z \mapsto \frac{\operatorname{Re} z_0}{p}\ln Q_\alpha(\mathbf{R})$ (along each ray from $0$ to $v_0$ and from $0$ to $v_j$ inside the tube over $\Delta_k$) with the subharmonic minorant $u_0$ of~\eqref{eq:subharmonic_minorant} forces $u_0$ to agree with the harmonic affine bound along the interior of each segment by the strong maximum principle, and hence at the real vertices $v_0$ and $v_1,\dots,v_k$ by continuity up to the real boundary.
+
+At $v_0$, $\|F(v_0)\|_p^p = Q_\alpha(\mathbf{R})$ forces $\big(I_A \otimes \bigotimes_{j=1}^k P_{S_j}\big)(\tau_A^{r/2} \otimes \bigotimes_{j=1}^k R_j^{r/2}) X = (\tau_A^{r/2} \otimes \bigotimes_{j=1}^k R_j^{r/2}) X$, because dropping any nonzero positive summand from a squared Gram strictly decreases at least one eigenvalue and hence $\Tr(\cdot)^\alpha$. Since the slot-$j$ partial trace of $(\tau_A^{r/2} \otimes \bigotimes_{l \ne j} R_l^{r/2})\rho(\tau_A^{r/2} \otimes \bigotimes_{l \ne j} R_l^{r/2})$ is sandwiched above and below by positive scalar multiples of $V_j$, its range is $E_j := \supp V_j$, yielding
+\begin{equation}
+\label{eq:right_inclusion}
+  R_j^{r/2} E_j \subseteq \supp S_j \qquad (1 \le j \le k).
+\end{equation}
+At $v_j$, $\|F(v_j)\|_p = 1$ forces $\|V_{j,0}\|_2^2 = \Tr(S_j P_{R_j}) = 1$, so $\supp S_j \subseteq \supp R_j$, and the normalized filtered state $\omega_j := (I_{\ne B_j} \otimes L_j)\rho(I_{\ne B_j} \otimes L_j)^*$ with $L_j := S_j^{1/2} R_j^{-1/2}$ satisfies $Q_\alpha(\omega_j \| T_{\mathbf{S}}) = \|F(v_j)\|_p^p = 1$. Faithfulness of $Q_\alpha(B \| D) \le 1$ holds at \emph{every} $\alpha \in (0,1)$ without data processing: setting $M := D^{r/2} B D^{r/2}$ and $B_0 := D^{1/\alpha}$ on $\supp D$, the strict scalar tangent $x^\alpha \le y^\alpha + \alpha y^{\alpha-1}(x-y)$ applied across both eigenbases weighted by squared eigenvector overlaps yields $\Tr M^\alpha \le 1 + \alpha(\Tr(P_D B) - 1) \le 1$, with equality only when $M = B_0$ and $\supp B \subseteq \supp D$, i.e.\ $B = D$. Thus $\omega_j = T_{\mathbf{S}} = \tau_A \otimes \bigotimes_{l=1}^k S_l$.
+
+Because $\omega_j$ has zero mass outside $P = \supp \tau_A$, tracing out all systems except $B_j$ on the $(I_A - P)$-block gives $L_j N_j L_j^* = 0$, hence $N_j R_j^{-1/2} \supp S_j = 0$. Combining this with~\eqref{eq:right_inclusion} gives $N_j R_j^{(r-1)/2} E_j = 0$. Since $R_j = V_j + N_j$, we obtain $R_j^{(r+1)/2} E_j = V_j R_j^{(r-1)/2} E_j \subseteq E_j$. Because $R_j^{(r+1)/2}$ is self-adjoint and $t \mapsto t^{(r+1)/2}$ is strictly monotone on $[0,\infty)$, $E_j$ reduces $R_j$, forcing $N_j E_j = 0$ (so $V_j N_j = 0$) and $E_j \subseteq \supp S_j$; conversely $N_j = R_j > 0$ on $\supp R_j \ominus E_j$ forces $\supp S_j = E_j$. Undoing the invertible filter $L_j$ on $E_j$ inside $(P \otimes I_B)\omega_j(P \otimes I_B) = \tau_A \otimes \bigotimes_{l=1}^k S_l$ yields $Y = \tau_A \otimes (\bigotimes_{l \ne j} S_l) \otimes V_j$. Tracing out all slots except $B_l$ ($l \ne j$) forces $S_l = V_l / u$ and $Y = u\,\tau_A \otimes \bigotimes_{l=1}^k (V_l / u)$, with $0 < u < 1$ because $u = 0$ gives infinite divergences and $u = 1$ gives $\rho = T_{\mathbf{S}}$ with zero divergence. Sufficiency (b) $\Rightarrow$ (c) follows at every $\alpha \in (0,1)$ by direct orthogonal block substitution $Q_\alpha(\mathbf{S}) = u^\alpha \prod_{j=1}^k Q_\alpha(V_j/u \| S_j) \le u^\alpha$ and $Q_\alpha(\mathbf{R}) = u^{\alpha + k(1-\alpha)}$.
+
+For part~(2), losing any single bit from the even-parity distribution on $\{0,1\}^{k+1}$ leaves the uniform distribution on $\{0,1\}^k$, so all proper marginals coincide; note also that for the parity state, $Q_{*,\alpha} = 2^{-\alpha - \min(\alpha, 1-\alpha)}$ undergoes a non-diagonal transition below $\alpha = 1/2$ (attained by $|+\rangle\langle +|$ on one active bit and $(|0\rangle\langle 0| + |1\rangle\langle 1|)/2$ on the rest), while remaining strictly unsaturated at all orders. At $k = 1$, $\Tr(V_1 N_1) = \|V_1^{1/2} N_1^{1/2}\|_{\HS}^2 \ge 0$, so $G(\rho) = 0 \Leftrightarrow (Y = \tau_A \otimes V_1 \text{ and } V_1 N_1 = 0)$, and writing $\mathcal{L}(X) := Y_X - \tau_A \otimes V_X$, $\mathcal{V}(X) := V_X$, $\mathcal{N}(X) := N_X$ expresses $G(\rho) = \Tr(H \rho^{\otimes 2})$ via the Hermitian swap observable $H = (\mathcal{L}^* \otimes \mathcal{L}^*)(F_{AB}) + \frac{1}{2}(\mathcal{V}^* \otimes \mathcal{N}^* + \mathcal{N}^* \otimes \mathcal{V}^*)(F_B)$~\cite{ekert2002direct}.
+
+Finally, on $\rho_{\theta,\xi} = \frac{1}{2}(|0\rangle\langle 0| \otimes \theta + |1\rangle\langle 1| \otimes \xi)$ with $\tau_A = |0\rangle\langle 0|$, $u = 1/2$ and $Y = \frac{1}{2}|0\rangle\langle 0| \otimes \theta$ are automatic, so saturation reduces to $\theta \xi = 0$ ($\Leftrightarrow \|\theta - \xi\|_1 = 2$). On one copy, measuring $Z_A \otimes G_m$ across a real basis $\{G_1,\dots,G_{d^2-1}\}$ of traceless Hermitians on $\mathbb{C}^d$ reconstructs $\theta - \xi$; conversely, any menu of $L < d^2 - 1$ real linear observables has a nonzero traceless Hermitian $H_0$ annihilated by every observable on $Z_A \otimes H_0$. Decomposing $H_0 = t(\theta_+ - \theta_-)$ into orthogonal density states $\theta_+ \theta_- = 0$ ($t = \Tr H_{0,+} > 0$) and setting $R := (\theta_+ + \theta_-)/2$, the saturating pair $(\theta_+, \theta_-)$ and non-saturating midpoint $(R, R)$ share identical marginals, identical $D_{*,\alpha} = \frac{\alpha}{1-\alpha}\ln 2$, and identical expectations across all $L$ observables because $\rho_{\theta_+,\theta_-} - \rho_{R,R} = \frac{1}{4} Z_A \otimes (\theta_+ - \theta_-) = \frac{1}{4t} Z_A \otimes H_0$. On two copies, the single binary effect $\frac{1}{2}\big(I + (P_{A_1 \ne A_2} \otimes F_B)\big)$ has expectation $\frac{1}{2} + \frac{1}{4}\Tr(\theta\xi)$, equalling $\frac{1}{2}$ if and only if $\theta \xi = 0$.
+\end{proof}
+
+\section{Formal Verification and Reproducibility}
+\label{sec:verification}
+
+The algebraic obstructions, concave column inequalities, and pure-state witnesses underlying the theorems above are accompanied by standalone machine-checked formalizations in Lean~4.36.0 (using Mathlib and depending solely on the standard foundational axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with zero unfinished goals) together with zero-dependency Python~3.12 exact rational verification scripts:
+\begin{itemize}
+  \item \emph{Block-pinching column bounds and equality rigidity:} \path{lean/ColumnInequality.lean} formalizes the within-column Jensen step, the conjugate-exponent H\"older step (\texttt{column\_\allowbreak{}sums\_\allowbreak{}bound}), the sharp finite-column inequality (\texttt{column\_\allowbreak{}bound} and its $\alpha \in (0,1/2)$ specialization \texttt{column\_\allowbreak{}bound\_\allowbreak{}half}), and exact uniform-within-column attainment (\texttt{column\_\allowbreak{}attainment}). \path{lean/ColumnEquality.lean} and \path{lean/ColumnBoundStrictness.lean} establish the exact equality characterization of weighted and equal-weight $b$-power means (\texttt{jensen\_\allowbreak{}rpow\_\allowbreak{}eq\_\allowbreak{}iff}, \texttt{equal\_\allowbreak{}weights\_\allowbreak{}equality}) and strictness whenever any column is non-uniform (\texttt{column\_\allowbreak{}bound\_\allowbreak{}fin\_\allowbreak{}strict}).
+  \item \emph{Two-copy partial-transpose Schur obstruction:} \path{lean/TwoCopyWitness.lean} formalizes the strict real-exponent Schur-complement violation $(4^t)\sqrt{(4^t)^2 + (3^t)^2 + 2} < (4^t)^2 + (3^t)^2$ for all $t = r - 1 > 0$ (\texttt{strict\_\allowbreak{}schur}), the canonical partial-transpose Rayleigh quotient $-148/3075$ (\texttt{canonical\_\allowbreak{}test}), and the $27/25$ cubed-affinity gain (\texttt{gain}).
+  \item \emph{Multipartite, single-copy, and all-order modules:} \path{lean/MarginalNormalization.lean} certifies the whitened Gram marginal and Hilbert--Schmidt boundary normalization; \path{lean/PureTwo.lean} and \path{lean/ClassicalAffinity.lean} formalize the two-qubit refutation of the unchanged single-slot constant and classical copy-pattern affinities; and \path{lean/SplitWitness.lean} and \path{lean/SpectralHull.lean} formalize the $\alpha = 1/3$ trace-order counterexample~\eqref{eq:old_proof_counterexample} and finite-dimensional spectral-hull reductions.
+  \item \emph{Exact rational reproduction:} \path{scripts/reproduce_finding.py} and \path{scripts/verify_paper09_all.py} recompute all single- and multi-copy rank profiles, the $n = 4096$ logarithmic residual in~\eqref{eq:finite_copy_log}, the four-bit hypercube face tables $(f_0, f_1)$, the $9 \times 9$ two-qutrit partial-transpose witness, the $3 \times 4$ coherence-preserving equality panels, and the qutrit seven-reading single-copy versus single-reading two-copy swap separation in exact rational arithmetic.
+\end{itemize}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,30 @@
+MomentumZeroMatrix.lean:2:0: warning: 
+'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+MomentumZeroMatrix.lean:29:22: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Pplus, D, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MomentumZeroMatrix.lean:33:23: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Pminus, D, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MomentumZeroMatrix.lean:29:43: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+MomentumZeroMatrix.lean:33:44: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+MomentumZeroMatrix.lean:29:43: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+MomentumZeroMatrix.lean:33:44: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`

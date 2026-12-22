@@ -1,0 +1,11 @@
+--- HelixRepaired.lean
++++ HelixFinal.lean
+@@ -4384,7 +4384,7 @@
+   | some code =>
+     have hchk := verifyCyclicTrie_sound cyclicWitnessTrie [] (tok4SympBits (cl2ToTok4 c)) code
+       cyclicWitnessTrie_verified hlk
+-    simp only [List.nil_reverse, List.nil_append, checkCyclicLeaf] at hchk
++    simp only [List.reverse_nil, List.nil_append, checkCyclicLeaf] at hchk
+     let sg := sign4OfIdx (code % 16)
+     let ord := code / 16
+     have hbt : bits16AndSignsToTok4 (tok4SympBits (cl2ToTok4 c)) sg.s0 sg.s1 sg.s2 sg.s3 =

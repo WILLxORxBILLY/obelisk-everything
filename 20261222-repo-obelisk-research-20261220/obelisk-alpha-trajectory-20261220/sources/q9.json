@@ -1,0 +1,820 @@
+{
+  "source": "arxiv",
+  "status": 200,
+  "headers": {
+    "content-type": "application/atom+xml; charset=utf-8"
+  },
+  "data": {
+    "total": 24,
+    "results": [
+      {
+        "id": "http://arxiv.org/abs/2612.15748v1",
+        "title": "Quantum Channel Simulation With Unreliable Resources",
+        "abstract": "We study the quantum reverse Shannon problem with unreliable resources. In the conventional setting, quantum channel simulation relies on noiseless quantum communication and pre-shared entanglement. However, these resources may not always be available, particularly since entanglement is fragile and difficult to generate and maintain. We consider a model in which the transmitter does not know whether the unreliable resources are available, whereas the receiver knows their status. This asymmetry is motivated by heralded entanglement generation. When the unreliable resources are unavailable, the receiver is required to reconstruct a guaranteed output of the target channel. When the resources are available, the receiver reconstructs an extended output. The challenge is to satisfy both reconstruction requirements using a common encoding scheme that is independent of resource availability. We derive one-shot achievability bounds for a fixed input state and establish regularized inner and outer bounds on the asymptotic quantum communication rate region. Our coding scheme employs sequential decoding. In the first stage, blind quantum source compression enables the receiver to reconstruct the guaranteed output along with auxiliary quantum information. In the second stage, quantum state redistribution enables the reconstruction of the extended output when the unreliable resources are available, using the systems reconstructed in the first stage and the receiver's share of the entanglement resource as side information. As a tool of independent interest, we determine the optimal rate for the universal transfer of a quantum system to a receiver whose quantum side information is generated from the input by a given isometry.",
+        "authors": [
+          "Husein Natur",
+          "Uzi Pereg"
+        ],
+        "published": "2026-12-09T20:06:18Z",
+        "updated": "2026-12-09T20:06:18Z",
+        "categories": [
+          "quant-ph",
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2612.15748v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2612.15748v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2610.06842v1",
+        "title": "Quantum information processing under maximal distance measures",
+        "abstract": "The measures of distance frequently used in quantum information, such as trace distance or fidelity-based purified distance, are the smallest extensions of the corresponding distance measures in classical information theory. However, this way of extending classical distances is not unique, and a whole spectrum of other extensions can be defined. Here we study the question of how quantum information processing tasks are affected by a change of the error metrics to the maximal extensions of the classical distance measures, imposing more demanding error requirements on operational tasks. We find that the performance of some tasks, such as channel coding or quantum resource distillation, is not affected whatsoever by this change. However, for other tasks such as channel simulation and quantum resource dilution, we show that the rates are now given not by functions of the standard (Umegaki) quantum relative entropy, but ones based on the Belavkin-Staszewski relative entropy. Our results connect the Belavkin-Staszewski relative entropy with operational tasks and reveal that known reversibility results in quantum information, including the reverse Shannon theorem and the asymptotic reversibility of quantum resource transformations, no longer hold under maximal distance measures.",
+        "authors": [
+          "Bartosz Regula",
+          "Ludovico Lami",
+          "Mario Berta",
+          "Marco Tomamichel"
+        ],
+        "published": "2026-10-05T17:59:08Z",
+        "updated": "2026-10-05T17:59:08Z",
+        "categories": [
+          "quant-ph",
+          "math-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2610.06842v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2610.06842v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2510.04552v2",
+        "title": "Quantum Reverse Shannon Theorem Simplified",
+        "abstract": "We revisit the quantum reverse Shannon theorem, a central result in quantum information theory that characterizes the resources needed to simulate quantum channels when entanglement is freely available. We derive a universal additive upper bound on the smoothed max-information in terms of the sandwiched Rényi mutual information. This bound yields tighter single-shot results, eliminates the need for the post-selection technique, and leads to a conceptually simpler proof of the quantum reverse Shannon theorem. By consolidating and streamlining earlier approaches, our result provides a clearer and more direct understanding of the resource costs of simulating quantum channels.",
+        "authors": [
+          "Gilad Gour"
+        ],
+        "published": "2025-10-06T07:34:20Z",
+        "updated": "2025-10-08T08:51:18Z",
+        "categories": [
+          "quant-ph",
+          "cs.IT",
+          "math-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2510.04552v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2510.04552v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2504.07068v1",
+        "title": "Quantum Reverse Shannon Theorem Revisited",
+        "abstract": "Reverse Shannon theorems concern the use of noiseless channels to simulate noisy ones. This is dual to the usual noisy channel coding problem, where a noisy (classical or quantum) channel is used to simulate a noiseless one. The Quantum Reverse Shannon Theorem is extensively studied by Bennett and co-authors in [IEEE Trans. Inf. Theory, 2014]. They present two distinct theorems, each tailored to classical and quantum channel simulations respectively, explaining the fact that these theorems remain incomparable due to the fundamentally different nature of correlations they address. The authors leave as an open question the challenge of formulating a unified theorem that could encompass the principles of both and unify them. We unify these two theorems into a single, comprehensive theorem, extending it to the most general case by considering correlations with a general mixed-state reference system. Furthermore, we unify feedback and non-feedback theorems by simulating a general side information system at the encoder side.",
+        "authors": [
+          "Zahra Baghali Khanian",
+          "Debbie Leung"
+        ],
+        "published": "2025-04-09T17:37:20Z",
+        "updated": "2025-04-09T17:37:20Z",
+        "categories": [
+          "quant-ph",
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2504.07068v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2504.07068v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2403.14416v2",
+        "title": "Quantum Channel Simulation in Fidelity is no more difficult than State Splitting",
+        "abstract": "Characterizing the minimal communication needed for the quantum channel simulation is a fundamental task in the quantum information theory. In this paper, we show that, in fidelity, the quantum channel simulation can be directly achieved via quantum state splitting without using a technique known as the de~Finetti reduction, and thus provide a pair of tighter one-shot bounds. Using the bounds, we also recover the quantum reverse Shannon theorem in a much simpler way.",
+        "authors": [
+          "Michael X. Cao",
+          "Rahul Jain",
+          "Marco Tomamichel"
+        ],
+        "published": "2024-03-21T14:05:32Z",
+        "updated": "2024-06-24T11:27:30Z",
+        "categories": [
+          "quant-ph",
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2403.14416v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2403.14416v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2112.04475v5",
+        "title": "Reliable Simulation of Quantum Channels: the Error Exponent",
+        "abstract": "The Quantum Reverse Shannon Theorem has been a milestone in quantum information theory. It states that asymptotically reliable simulation of a quantum channel, assisted by unlimited shared entanglement, requires a rate of classical communication equal to the channel's entanglement-assisted classical capacity. In this paper, we study the error exponent of quantum channel simulation, which characterizes the optimal speed of exponential convergence of the performance towards the perfect, as the blocklength increases. Based on channel purified distance, we derive lower and upper bounds for the error exponent. Then we show that the two bounds coincide when the classical communication rate is below a critical value, and hence, we have determined the exact formula of the error exponent in the low-rate case. This enables us to obtain an operational interpretation to the channel's sandwiched Rényi information of order from 1 to 2, since our formula is expressed as a transform of this quantity. In the derivation, we have also obtained an achievability bound for quantum channel simulation in the finite-blocklength setting, which is of realistic significance.",
+        "authors": [
+          "Ke Li",
+          "Yongsheng Yao"
+        ],
+        "published": "2021-12-08T18:55:54Z",
+        "updated": "2025-02-17T13:07:45Z",
+        "categories": [
+          "quant-ph",
+          "cs.IT",
+          "math-ph"
+        ],
+        "doi": "10.1109/TIT.2024.3487417",
+        "journal_reference": "IEEE Tran. Inf. Theory 71(1), 518-529 (2025)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2112.04475v5",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2112.04475v5",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1109/TIT.2024.3487417",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1911.05563v3",
+        "title": "Thermodynamic Implementations of Quantum Processes",
+        "abstract": "Recent understanding of the thermodynamics of small-scale systems have enabled the characterization of the thermodynamic requirements of implementing quantum processes for fixed input states. Here, we extend these results to construct optimal universal implementations of a given process, that is, implementations that are accurate for any possible input state even after many independent and identically distributed (i.i.d.) repetitions of the process. We find that the optimal work cost rate of such an implementation is given by the thermodynamic capacity of the process, which is a single-letter and additive quantity defined as the maximal difference in relative entropy to the thermal state between the input and the output of the channel. As related results we find a new single-shot implementation of time-covariant processes and conditional erasure with nontrivial Hamiltonians, a new proof of the asymptotic equipartition property of the coherent relative entropy, and an optimal implementation of any i.i.d. process with thermal operations for a fixed i.i.d. input state. Beyond being a thermodynamic analogue of the reverse Shannon theorem for quantum channels, our results introduce a new notion of quantum typicality and present a thermodynamic application of convex-split methods.",
+        "authors": [
+          "Philippe Faist",
+          "Mario Berta",
+          "Fernando G. S. L. Brandao"
+        ],
+        "published": "2019-11-13T15:50:01Z",
+        "updated": "2021-07-23T08:31:05Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": "10.1007/s00220-021-04107-w",
+        "journal_reference": "Communications in Mathematical Physics 384, 1709-1750 (2021)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1911.05563v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1911.05563v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1007/s00220-021-04107-w",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1807.05354v2",
+        "title": "Quantum Channel Simulation and the Channel's Smooth Max-Information",
+        "abstract": "We study the general framework of quantum channel simulation, that is, the ability of a quantum channel to simulate another one using different classes of codes. First, we show that the minimum error of simulation and the one-shot quantum simulation cost under no-signalling assisted codes are given by semidefinite programs. Second, we introduce the channel's smooth max-information, which can be seen as a one-shot generalization of the mutual information of a quantum channel. We provide an exact operational interpretation of the channel's smooth max-information as the one-shot quantum simulation cost under no-signalling assisted codes, which significantly simplifies the study of channel simulation and provides insights and bounds for the case under entanglement-assisted codes. Third, we derive the asymptotic equipartition property of the channel's smooth max-information; i.e., it converges to the quantum mutual information of the channel in the independent and identically distributed asymptotic limit. This implies the quantum reverse Shannon theorem in the presence of no-signalling correlations. Finally, we explore the simulation cost of various quantum channels.",
+        "authors": [
+          "Kun Fang",
+          "Xin Wang",
+          "Marco Tomamichel",
+          "Mario Berta"
+        ],
+        "published": "2018-07-14T08:22:01Z",
+        "updated": "2019-10-01T18:48:19Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": "10.1109/TIT.2019.2943858",
+        "journal_reference": "IEEE Transactions on Information Theory 66(4): 2129-2140 (2020)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1807.05354v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1807.05354v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1109/TIT.2019.2943858",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1511.06071v2",
+        "title": "Channel Simulation and Coded Source Compression",
+        "abstract": "Coded source compression, also known as source compression with helpers, has been a major variant of distributed source compression, but has hitherto received little attention in the quantum regime. This work treats and solves the corresponding quantum coded source compression through an observation that connects coded source compression with channel simulation. First, we consider classical source coding with quantum side information where the quantum side information is observed by a helper and sent to the decoder via a classical channel. We derive a single-letter characterization of the achievable rate region for this problem. The direct coding theorem of our result is proved via the measurement compression theory of Winter, a quantum-to-classical channel simulation. Our result reveals that a helper's scheme which separately conducts a measurement and a compression is suboptimal, and measurement compression seems necessary to achieve the optimal rate region. We then study coded source compression in the fully quantum regime, where two different scenarios are considered depending on the types of communication channels between the legitimate source and the receiver. We further allow entanglement assistance from the quantum helper in both scenarios. We characterize the involved quantum resources, and derive single-letter expressions of the achievable rate region. The direct coding proofs are based on well-known quantum protocols, the quantum state merging protocol and the fully quantum Slepian-Wolf protocol, together with the quantum reverse Shannon theorem.",
+        "authors": [
+          "Min-Hsiu Hsieh",
+          "Shun Watanabe"
+        ],
+        "published": "2015-11-19T06:43:53Z",
+        "updated": "2019-03-07T09:59:27Z",
+        "categories": [
+          "cs.IT",
+          "quant-ph"
+        ],
+        "doi": "10.1109/TIT.2016.2597853",
+        "journal_reference": "IEEE Transactions on Information Theory, vol. 62, no. 11, pp. 6609-6619, Nov. 2016",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1511.06071v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1511.06071v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1109/TIT.2016.2597853",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1504.05227v1",
+        "title": "Fully Quantum Source Compression with a Quantum Helper",
+        "abstract": "We study source compression with a helper in the fully quantum regime, extending our earlier result on classical source compression with a quantum helper [arXiv:1501.04366, 2015]. We characterise the quantum resources involved in this problem, and derive a single-letter expression of the achievable rate region when entanglement assistance is available. The direct coding proof is based on a combination of two fundamental protocols, namely the quantum state merging protocol and the quantum reverse Shannon theorem (QRST). This result demonstrates an unexpected connection between distributed source compression with the QRST protocol, a quantum protocol that consumes noiseless resources to simulate a noisy quantum channel.",
+        "authors": [
+          "Min-Hsiu Hsieh",
+          "Shun Watanabe"
+        ],
+        "published": "2015-04-20T20:57:47Z",
+        "updated": "2015-04-20T20:57:47Z",
+        "categories": [
+          "quant-ph",
+          "cs.IT"
+        ],
+        "doi": "10.1109/ITWF.2015.7360785",
+        "journal_reference": "2015 IEEE Information Theory Workshop, pp. 307-311, 2015",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1504.05227v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1504.05227v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1109/ITWF.2015.7360785",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1310.7028v3",
+        "title": "Multiplicativity of completely bounded $p$-norms implies a strong converse for entanglement-assisted capacity",
+        "abstract": "The fully quantum reverse Shannon theorem establishes the optimal rate of noiseless classical communication required for simulating the action of many instances of a noisy quantum channel on an arbitrary input state, while also allowing for an arbitrary amount of shared entanglement of an arbitrary form. Turning this theorem around establishes a strong converse for the entanglement-assisted classical capacity of any quantum channel. This paper proves the strong converse for entanglement-assisted capacity by a completely different approach and identifies a bound on the strong converse exponent for this task. Namely, we exploit the recent entanglement-assisted \"meta-converse\" theorem of Matthews and Wehner, several properties of the recently established sandwiched Renyi relative entropy (also referred to as the quantum Renyi divergence), and the multiplicativity of completely bounded $p$-norms due to Devetak et al. The proof here demonstrates the extent to which the Arimoto approach can be helpful in proving strong converse theorems, it provides an operational relevance for the multiplicativity result of Devetak et al., and it adds to the growing body of evidence that the sandwiched Renyi relative entropy is the correct quantum generalization of the classical concept for all $α>1$.",
+        "authors": [
+          "Manish K. Gupta",
+          "Mark M. Wilde"
+        ],
+        "published": "2013-10-25T20:00:35Z",
+        "updated": "2014-08-11T20:18:18Z",
+        "categories": [
+          "quant-ph",
+          "cs.IT"
+        ],
+        "doi": "10.1007/s00220-014-2212-9",
+        "journal_reference": "Communications in Mathematical Physics, vol. 334, no. 2, pages 867-887 (March 2015)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1310.7028v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1310.7028v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1007/s00220-014-2212-9",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1310.4581v1",
+        "title": "Quantum Side Information: Uncertainty Relations, Extractors, Channel Simulations",
+        "abstract": "In the first part of this thesis, we discuss the algebraic approach to classical and quantum physics and develop information theoretic concepts within this setup. In the second part, we discuss the uncertainty principle in quantum mechanics. The principle states that even if we have full classical information about the state of a quantum system, it is impossible to deterministically predict the outcomes of all possible measurements. In comparison, the perspective of a quantum observer allows to have quantum information about the state of a quantum system. This then leads to an interplay between uncertainty and quantum correlations. We provide an information theoretic analysis by discussing entropic uncertainty relations with quantum side information. In the third part, we discuss the concept of randomness extractors. Classical and quantum randomness are an essential resource in information theory, cryptography, and computation. However, most sources of randomness exhibit only weak forms of unpredictability, and the goal of randomness extraction is to convert such weak randomness into (almost) perfect randomness. We discuss various constructions for classical and quantum randomness extractors, and we examine especially the performance of these constructions relative to an observer with quantum side information. In the fourth part, we discuss channel simulations. Shannon's noisy channel theorem can be understood as the use of a noisy channel to simulate a noiseless one. Channel simulations as we want to consider them here are about the reverse problem: simulating noisy channels from noiseless ones. Starting from the purely classical case (the classical reverse Shannon theorem), we develop various kinds of quantum channel simulation results. We achieve this by using classical and quantum randomness extractors that also work with respect to quantum side information.",
+        "authors": [
+          "Mario Berta"
+        ],
+        "published": "2013-10-17T04:40:20Z",
+        "updated": "2013-10-17T04:40:20Z",
+        "categories": [
+          "quant-ph",
+          "cs.IT",
+          "math-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1310.4581v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1310.4581v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1304.2336v2",
+        "title": "One-shot lossy quantum data compression",
+        "abstract": "We provide a framework for one-shot quantum rate distortion coding, in which the goal is to determine the minimum number of qubits required to compress quantum information as a function of the probability that the distortion incurred upon decompression exceeds some specified level. We obtain a one-shot characterization of the minimum qubit compression size for an entanglement-assisted quantum rate-distortion code in terms of the smooth max-information, a quantity previously employed in the one-shot quantum reverse Shannon theorem. Next, we show how this characterization converges to the known expression for the entanglement-assisted quantum rate distortion function for asymptotically many copies of a memoryless quantum information source. Finally, we give a tight, finite blocklength characterization for the entanglement-assisted minimum qubit compression size of a memoryless isotropic qubit source subject to an average symbol-wise distortion constraint.",
+        "authors": [
+          "Nilanjana Datta",
+          "Joseph M. Renes",
+          "Renato Renner",
+          "Mark M. Wilde"
+        ],
+        "published": "2013-04-08T19:57:56Z",
+        "updated": "2013-09-17T19:55:43Z",
+        "categories": [
+          "quant-ph",
+          "cs.IT"
+        ],
+        "doi": "10.1109/TIT.2013.2283723",
+        "journal_reference": "IEEE Transactions on Information Theory vol. 59, no. 12, pages 8057-8076 (December 2013)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1304.2336v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1304.2336v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1109/TIT.2013.2283723",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1301.1594v2",
+        "title": "Identifying the Information Gain of a Quantum Measurement",
+        "abstract": "We show that quantum-to-classical channels, i.e., quantum measurements, can be asymptotically simulated by an amount of classical communication equal to the quantum mutual information of the measurement, if sufficient shared randomness is available. This result generalizes Winter's measurement compression theorem for fixed independent and identically distributed inputs [Winter, CMP 244 (157), 2004] to arbitrary inputs, and more importantly, it identifies the quantum mutual information of a measurement as the information gained by performing it, independent of the input state on which it is performed. Our result is a generalization of the classical reverse Shannon theorem to quantum-to-classical channels. In this sense, it can be seen as a quantum reverse Shannon theorem for quantum-to-classical channels, but with the entanglement assistance and quantum communication replaced by shared randomness and classical communication, respectively. The proof is based on a novel one-shot state merging protocol for \"classically coherent states\" as well as the post-selection technique for quantum channels, and it uses techniques developed for the quantum reverse Shannon theorem [Berta et al., CMP 306 (579), 2011].",
+        "authors": [
+          "Mario Berta",
+          "Joseph M. Renes",
+          "Mark M. Wilde"
+        ],
+        "published": "2013-01-08T17:03:50Z",
+        "updated": "2013-03-18T09:06:12Z",
+        "categories": [
+          "quant-ph",
+          "cs.IT"
+        ],
+        "doi": "10.1109/TIT.2014.2365207",
+        "journal_reference": "IEEE Transactions on Information Theory, vol. 60, no. 12, pages 7987-8006, December 2014",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1301.1594v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1301.1594v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1109/TIT.2014.2365207",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1212.5316v3",
+        "title": "Quantum rate distortion coding with auxiliary resources",
+        "abstract": "We extend quantum rate distortion theory by considering auxiliary resources that might be available to a sender and receiver performing lossy quantum data compression. The first setting we consider is that of quantum rate distortion coding with the help of a classical side channel. Our result here is that the regularized entanglement of formation characterizes the quantum rate distortion function, extending earlier work of Devetak and Berger. We also combine this bound with the entanglement-assisted bound from our prior work to obtain the best known bounds on the quantum rate distortion function for an isotropic qubit source. The second setting we consider is that of quantum rate distortion coding with quantum side information (QSI) available to the receiver. In order to prove results in this setting, we first state and prove a quantum reverse Shannon theorem with QSI (for tensor-power states), which extends the known tensor-power quantum reverse Shannon theorem. The achievability part of this theorem relies on the quantum state redistribution protocol, while the converse relies on the fact that the protocol can cause only a negligible disturbance to the joint state of the reference and the receiver's QSI. This quantum reverse Shannon theorem with QSI naturally leads to quantum rate-distortion theorems with QSI, with or without entanglement assistance.",
+        "authors": [
+          "Mark M. Wilde",
+          "Nilanjana Datta",
+          "Min-Hsiu Hsieh",
+          "Andreas Winter"
+        ],
+        "published": "2012-12-21T02:15:31Z",
+        "updated": "2013-06-26T01:46:11Z",
+        "categories": [
+          "quant-ph",
+          "cs.IT"
+        ],
+        "doi": "10.1109/TIT.2013.2271772",
+        "journal_reference": "IEEE Transactions on Information Theory vol. 59, no. 10, pages 6755-6773 (October 2013)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1212.5316v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1212.5316v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1109/TIT.2013.2271772",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1108.5357v3",
+        "title": "Entanglement Cost of Quantum Channels",
+        "abstract": "The entanglement cost of a quantum channel is the minimal rate at which entanglement (between sender and receiver) is needed in order to simulate many copies of a quantum channel in the presence of free classical communication. In this paper we show how to express this quantity as a regularised optimisation of the entanglement formation over states that can be generated between sender and receiver. Our formula is the channel analog of a well-known formula for the entanglement cost of quantum states in terms of the entanglement of formation; and shares a similar relation to the recently shattered hope for additivity. The entanglement cost of a quantum channel can be seen as the analog of the quantum reverse Shannon theorem in the case where free classical communication is allowed. The techniques used in the proof of our result are then also inspired by a recent proof of the quantum reverse Shannon theorem and feature the one-shot formalism for quantum information theory, the post-selection technique for quantum channels as well as Sion's minimax theorem. We discuss two applications of our result. First, we are able to link the security in the noisy-storage model to a problem of sending quantum rather than classical information through the adversary's storage device. This not only improves the range of parameters where security can be shown, but also allows us to prove security for storage devices for which no results were known before. Second, our result has consequences for the study of the strong converse quantum capacity. Here, we show that any coding scheme that sends quantum information through a quantum channel at a rate larger than the entanglement cost of the channel has an exponentially small fidelity.",
+        "authors": [
+          "Mario Berta",
+          "Fernando Brandao",
+          "Matthias Christandl",
+          "Stephanie Wehner"
+        ],
+        "published": "2011-08-26T17:36:50Z",
+        "updated": "2015-11-02T18:37:04Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": "10.1109/TIT.2013.2268533",
+        "journal_reference": "IEEE Trans. Info. Theo. 59, 6779 (2013)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1108.5357v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1108.5357v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1109/TIT.2013.2268533",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/0912.5537v5",
+        "title": "Quantum Reverse Shannon Theorem",
+        "abstract": "Dual to the usual noisy channel coding problem, where a noisy (classical or quantum) channel is used to simulate a noiseless one, reverse Shannon theorems concern the use of noiseless channels to simulate noisy ones, and more generally the use of one noisy channel to simulate another. For channels of nonzero capacity, this simulation is always possible, but for it to be efficient, auxiliary resources of the proper kind and amount are generally required. In the classical case, shared randomness between sender and receiver is a sufficient auxiliary resource, regardless of the nature of the source, but in the quantum case the requisite auxiliary resources for efficient simulation depend on both the channel being simulated, and the source from which the channel inputs are coming. For tensor power sources (the quantum generalization of classical IID sources), entanglement in the form of standard ebits (maximally entangled pairs of qubits) is sufficient, but for general sources, which may be arbitrarily correlated or entangled across channel inputs, additional resources, such as entanglement-embezzling states or backward communication, are generally needed. Combining existing and new results, we establish the amounts of communication and auxiliary resources needed in both the classical and quantum cases, the tradeoffs among them, and the loss of simulation efficiency when auxiliary resources are absent or insufficient. In particular we find a new single-letter expression for the excess forward communication cost of coherent feedback simulations of quantum channels (i.e. simulations in which the sender retains what would escape into the environment in an ordinary simulation), on non-tensor-power sources in the presence of unlimited ebits but no other auxiliary resource. Our results on tensor power sources establish a strong converse to the entanglement-assisted capacity theorem.",
+        "authors": [
+          "Charles H. Bennett",
+          "Igor Devetak",
+          "Aram W. Harrow",
+          "Peter W. Shor",
+          "Andreas Winter"
+        ],
+        "published": "2009-12-30T20:52:21Z",
+        "updated": "2014-03-04T05:22:12Z",
+        "categories": [
+          "quant-ph",
+          "cs.IT"
+        ],
+        "doi": "10.1109/TIT.2014.2309968",
+        "journal_reference": "IEEE Trans. Inf. Theory, vol. 60, no. 5, pp. 2926-2959, May 2014",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/0912.5537v5",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/0912.5537v5",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1109/TIT.2014.2309968",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/0912.3805v3",
+        "title": "The Quantum Reverse Shannon Theorem based on One-Shot Information Theory",
+        "abstract": "The Quantum Reverse Shannon Theorem states that any quantum channel can be simulated by an unlimited amount of shared entanglement and an amount of classical communication equal to the channel's entanglement assisted classical capacity. In this paper, we provide a new proof of this theorem, which has previously been proved by Bennett, Devetak, Harrow, Shor, and Winter. Our proof has a clear structure being based on two recent information-theoretic results: one-shot Quantum State Merging and the Post-Selection Technique for quantum channels.",
+        "authors": [
+          "Mario Berta",
+          "Matthias Christandl",
+          "Renato Renner"
+        ],
+        "published": "2009-12-20T20:56:13Z",
+        "updated": "2011-09-21T09:21:17Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": "10.1007/s00220-011-1309-7",
+        "journal_reference": "Commun. Math. Phys. 306, 579 (2011)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/0912.3805v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/0912.3805v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1007/s00220-011-1309-7",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/0909.1557v2",
+        "title": "Entanglement spread and clean resource inequalities",
+        "abstract": "This article will examine states that superpose different amounts of entanglement and protocols that run in superposition but generate or consume different amounts of entanglement. In both cases we find a uniquely quantum difficulty: entanglement cannot be conditionally discarded without either using communication or causing decoherence. I will first describe the problem of entanglement spread in states and operations, as well as some methods of dealing with it. Then I'll describe three applications to problems that at first glance appear to be quite different: first, a reinterpretation of the old observation that creating n partially entangled states from singlets requires theta(sqrt(n)) communication, but cannot itself be used to communicate; second, a new lower bound technique for communication complexity; third, an explanation of how to extend the quantum reverse Shannon theorem from tensor power sources to general sources.",
+        "authors": [
+          "Aram W. Harrow"
+        ],
+        "published": "2009-09-08T20:15:31Z",
+        "updated": "2013-10-27T22:05:16Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": "10.1142/9789814304634_0046",
+        "journal_reference": "XVIth International Congress On Mathematical Physics, pp. 536-540 (2010)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/0909.1557v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/0909.1557v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1142/9789814304634_0046",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/0805.1542v2",
+        "title": "Quantum state redistribution based on a generalized decoupling",
+        "abstract": "We develop a simple protocol for a one-shot version of quantum state redistribution, which is the most general two-terminal source coding problem. The protocol is simplified from a combination of protocols for the fully quantum reverse Shannon and fully quantum Slepian-Wolf problems, with its time-reversal symmetry being apparent. When the protocol is applied to the case where the redistributed states have a tensor power structure, more natural resource rates are obtained.",
+        "authors": [
+          "Ming-Yong Ye",
+          "Yan-Kui Bai",
+          "Z. D. Wang"
+        ],
+        "published": "2008-05-11T17:18:24Z",
+        "updated": "2008-09-24T09:15:59Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": "10.1103/PhysRevA.78.030302",
+        "journal_reference": "PHYSICAL REVIEW A 78, 030302(R)(2008)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/0805.1542v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/0805.1542v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1103/PhysRevA.78.030302",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/0805.1065v1",
+        "title": "State redistribution as merging: introducing the coherent relay",
+        "abstract": "State redistribution allows one party to optimally send part of her state to another party. Here we show that this can be derived simply from two applications of coherent state-merging. This provides a protocol whereby a middle party acts as a relay station to help another party more efficiently transfer quantum states. This also gives a protocol for state splitting and the reverse Shannon theorem (assisted or unassisted by side information), and allows one to use less classical communication for partial state-merging using a sub-protocol we call ebit repackaging. Thus state-merging generates the other primitives of quantum communication theory, reducing the hierarchy between members of the first family of quantum protocols.",
+        "authors": [
+          "Jonathan Oppenheim"
+        ],
+        "published": "2008-05-07T20:37:49Z",
+        "updated": "2008-05-07T20:37:49Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/0805.1065v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/0805.1065v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/quant-ph/0611008v1",
+        "title": "Channel simulation with quantum side information",
+        "abstract": "We study and solve the problem of classical channel simulation with quantum side information at the receiver. This is a generalization of both the classical reverse Shannon theorem, and the classical-quantum Slepian-Wolf problem. The optimal noiseless communication rate is found to be reduced from the mutual information between the channel input and output by the Holevo information between the channel output and the quantum side information. Our main theorem has two important corollaries. The first is a quantum generalization of the Wyner-Ziv problem: rate-distortion theory with quantum side information. The second is an alternative proof of the trade-off between classical communication and common randomness distilled from a quantum state. The fully quantum generalization of the problem considered is quantum state redistribution. Here the sender and receiver share a mixed quantum state and the sender wants to transfer part of her state to the receiver using entanglement and quantum communication. We present outer and inner bounds on the achievable rate pairs.",
+        "authors": [
+          "Zhicheng Luo",
+          "Igor Devetak"
+        ],
+        "published": "2006-11-01T07:37:52Z",
+        "updated": "2006-11-01T07:37:52Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/quant-ph/0611008v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/quant-ph/0611008v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/quant-ph/0606225v1",
+        "title": "The mother of all protocols: Restructuring quantum information's family tree",
+        "abstract": "We give a simple, direct proof of the \"mother\" protocol of quantum information theory. In this new formulation, it is easy to see that the mother, or rather her generalization to the fully quantum Slepian-Wolf protocol, simultaneously accomplishes two goals: quantum communication-assisted entanglement distillation, and state transfer from the sender to the receiver. As a result, in addition to her other \"children,\" the mother protocol generates the state merging primitive of Horodecki, Oppenheim and Winter, a fully quantum reverse Shannon theorem, and a new class of distributed compression protocols for correlated quantum sources which are optimal for sources described by separable density operators. Moreover, the mother protocol described here is easily transformed into the so-called \"father\" protocol whose children provide the quantum capacity and the entanglement-assisted capacity of a quantum channel, demonstrating that the division of single-sender/single-receiver protocols into two families was unnecessary: all protocols in the family are children of the mother.",
+        "authors": [
+          "Anura Abeyesinghe",
+          "Igor Devetak",
+          "Patrick Hayden",
+          "Andreas Winter"
+        ],
+        "published": "2006-06-27T10:53:01Z",
+        "updated": "2006-06-27T10:53:01Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": "10.1098/rspa.2009.0202",
+        "journal_reference": "Proc. R. Soc. A 465(2108):2537-2563, 2009.",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/quant-ph/0606225v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/quant-ph/0606225v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1098/rspa.2009.0202",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/quant-ph/0505138v1",
+        "title": "A triangle of dualities: reversibly decomposable quantum channels, source-channel duality, and time reversal",
+        "abstract": "Two quantum information processing protocols are said to be dual under resource reversal if the resources consumed (generated) in one protocol are generated (consumed) in the other. Previously known examples include the duality between entanglement concentration and dilution, and the duality between coherent versions of teleportation and super-dense coding. A quantum feedback channel is an isometry from a system belonging to Alice to a system shared between Alice and Bob. We show that such a resource may be reversibly decomposed into a perfect quantum channel and pure entanglement, generalizing both of the above examples. The dual protocols responsible for this decomposition are the ``feedback father'' (FF) protocol and the ``fully quantum reverse Shannon'' (FQRS) protocol. Moreover, the ``fully quantum Slepian-Wolf'' protocol (FQSW), a generalization of the recently discovered ``quantum state merging'', is related to FF by source-channel duality, and to FQRS by time reversal duality, thus forming a triangle of dualities. The source-channel duality is identified as the origin of the previously poorly understood ``mother-father'' duality. Due to a symmetry breaking, the dualities extend only partially to classical information theory.",
+        "authors": [
+          "I. Devetak"
+        ],
+        "published": "2005-05-19T00:15:06Z",
+        "updated": "2005-05-19T00:15:06Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": "10.1103/PhysRevLett.97.140503",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/quant-ph/0505138v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/quant-ph/0505138v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1103/PhysRevLett.97.140503",
+            "title": "doi"
+          }
+        ]
+      }
+    ]
+  }
+}

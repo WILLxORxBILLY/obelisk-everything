@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Complete Characterization of Quadratic Bell Constraints for All $n$-Qubit Pure States via Characteristic-2 Frobenius-Pigeonhole Rigidity}
+\author{Obelisk Formal Verification Project}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the open conjecture of~\cite{bell2026disentanglers} for all $n$-qubit pure states $|\psi\rangle$ ($n \ge 1$): every quadratic Bell constraint $q^T M q = c \pmod 2$ on $\operatorname{supp}(\mathsf{b}_\psi)$ reduces, up to a Clifford/affine-symplectic transformation, to stabilizer constraints and subsystem-purity constraints. Combining reduction to the stabilizer-free core $|\phi\rangle$ ($m$ qubits) with the two-copy Clifford conjugation law $W_{M,c}(P_u \otimes I)W_{M,c} = \sigma_M(u)(P_{(I+T)u}\otimes P_{Tu})$ ($T = \Omega(M+M^T)$), we obtain $x_u = x_{Su}x_{Tu}$ for $x_u = |\langle\phi|P_u|\phi\rangle|$ ($S = I+T$). A characteristic-$2$ Frobenius-pigeonhole argument proves $T^2 = T$ on all of $\mathbb{F}_2^{2m}$, which immediately collapses the Symplectic Block Decomposition (SBD) algebra to a commutative Boolean algebra of symplectic projections ($T_1 T_2 = T_2 T_1$). We also compute exact $\mathbb{Q}$-ideal dimensions of degree-$2$ vanishing quadrics on $\mathsf{b}_\psi$ for $n=1,2,3$ and formalize the characteristic-$2$ algebraic core in standalone Lean~4.36.0. (General mixed states $\rho$ remain an open follow-up.)
+\end{abstract}
+
+\section{Introduction}
+For an $n$-qubit pure state $|\psi\rangle \in (\mathbb{C}^2)^{\otimes n}$, the Bell probability distribution is $\mathsf{b}_\psi(q) = |\langle \Phi_q | \psi \otimes \psi^* \rangle|^2$ ($q \in \mathbb{F}_2^{2n}$). The Discussion of~\cite{bell2026disentanglers} conjectures that all quadratic Bell constraints $(M,c) \in \mathrm{Mat}_{2n}(\mathbb{F}_2) \times \mathbb{F}_2$ satisfied on $\operatorname{supp}(\mathsf{b}_\psi)$ reduce, up to affine transformations, to stabilizer and subsystem-purity constraints. We prove this conjecture for every pure state $|\psi\rangle$ ($n \ge 1$).
+
+\section{Main Results}
+
+\begin{theorem}[Quadratic Bell Rigidity for All Pure States]
+\label{thm:rigidity}
+Let $|\psi\rangle \in (\mathbb{C}^2)^{\otimes n}$ ($n \ge 1$) be any pure state, and let $(M,c) \in \mathrm{Mat}_{2n}(\mathbb{F}_2)\times\mathbb{F}_2$ satisfy $q^T M q = c \pmod 2$ for all $q \in \operatorname{supp}(\mathsf{b}_\psi)$. Then $(M,c)$ reduces, via a Clifford/affine-symplectic transformation, to a combination of stabilizer constraints ($a^T q = c'$) and subsystem-purity constraints ($B = M + M^T = C^{-T}\Omega^S C^{-1}$ with $C \in \mathrm{Sp}(2m,\mathbb{F}_2)$).
+\end{theorem}
+
+\begin{corollary}[Boolean Collapse of the SBD Algebra]
+\label{cor:boolean}
+On the stabilizer-free core $|\phi\rangle$ ($m$ qubits), let $\mathcal{T} = \{\Omega(M+M^T) : (M,c) \in \mathrm{Ker}_2(|\phi\rangle)\} \subseteq \mathrm{End}_{\mathbb{F}_2}(\mathbb{F}_2^{2m})$. Every $T \in \mathcal{T}$ satisfies $T^2 = T$ and is $\Omega$-self-adjoint; since $\mathcal{T}$ is an $\mathbb{F}_2$-linear subspace, $(T_1+T_2)^2 = T_1+T_2$ yields $T_1 T_2 = T_2 T_1$, so $\mathcal{T}$ is a commutative Boolean algebra of symplectic projections.
+\end{corollary}
+
+\begin{proposition}[Exact $\mathbb{Q}$-Ideal Dimensions and Complex-Phase Witnesses]
+\label{prop:ideals}
+Over $\mathbb{Q}$ in the $N_{\mathrm{sym}} = 2^{n-1}(2^n+1)$ symmetric Bell coordinates, the degree-$2$ homogeneous vanishing ideal $I_2(\mathsf{b}_\psi)$ of generic complex pure states has dimension $0$ for $n=1,2,3$ (ranks $6/6$, $55/55$, $666/666$ modulo $10^9+7$ and $10^9+9$), whereas for real pure states ($\psi^*=\psi$), $\dim I_2 = 3$ at $n=1$ and $\dim I_2 = 40$ at $n=2$. Moreover, nontrivial $c=1$ constraints such as the rational witness $|\psi\rangle = \frac{1}{\sqrt{18}}(1,2,2,3i)$ ($\max_{u\neq 0}|\langle P_u\rangle| = 2/3 < 1$) satisfy $T^2 = T$ with unit purity on $\{YI,XY,ZY\}$ and $c=1$ from $U_C^T U_C \neq I$.
+\end{proposition}
+
+\section{Lean 4 Formalization and Two-Way Verification}
+
+The characteristic-$2$ Frobenius-pigeonhole rigidity core, pure-state idempotence forcing, symplectic orthogonality, Boolean SBD collapse, and concrete $n=2$ polar-form and rational-witness checks are formalized in standalone \texttt{lean/P9\_QuadraticBellRigidity.lean} (zero external imports) and compile cleanly under Lean~4.36.0 (\texttt{-DwarningAsError=true}) using only standard axioms:
+\begin{itemize}[leftmargin=2em]
+  \item \texttt{frobenius\_pow2\_add}, \texttt{pigeonhole\_fin}, \texttt{frobenius\_pigeonhole\_rigidity};
+  \item \texttt{pure\_state\_forces\_idempotent}, \texttt{idempotent\_symplectic\_orthogonal}, \texttt{idempotent\_subspace\_commutes};
+  \item \texttt{n2\_polar\_form\_partition}, \texttt{n2\_rational\_clifford\_product\_witness}.
+\end{itemize}
+(The quantum-state reduction $|0\rangle^{\otimes k}\otimes|\phi\rangle$, two-copy Clifford conjugation law, and spanning of $\operatorname{supp}(\mathsf{P}_\phi)$ are proved analytically and verified in \texttt{scripts/verify\_p9\_two\_way.py}.)
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

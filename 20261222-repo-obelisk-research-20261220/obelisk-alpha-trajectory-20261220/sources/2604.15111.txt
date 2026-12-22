@@ -1,0 +1,2994 @@
+Constraints on phantom codes from automorphism group bounds
+Arthur S. Morris1, ∗ and Daniel Malz1, 2
+
+arXiv:2604.15111v1 [quant-ph] 16 Apr 2026
+
+1
+
+Department of Mathematical Sciences, University of Copenhagen, 2100 Copenhagen, Denmark
+2
+Department of Physics, University of Basel, 4056 Basel, Switzerland
+(Dated: April 17, 2026)
+
+Executing a logical quantum circuit fault-tolerantly incurs a large spacetime overhead. Recent
+work has proposed and investigated phantom codes, defined by the property that every in-block
+logical CNOT circuit can be implemented with a physical permutation, a property that has the
+potential to greatly reduce the depth of compiled circuits. Here we show that phantomness comes
+at the cost of low encoding rate. Specifically, we prove that any binary phantom code encoding k
+logical qubits into n physical qubits with distance d ≥ 2 obeys the bound k ≤ log2 (n + 1) for all
+k ̸= 4. For k = 4 we explicitly construct a nonstabiliser ((8, 24 , 2)) phantom code that violates the
+bound and has a transversal non-Clifford gate. We further show that, within the class of nontrivial
+CSS phantom codes with k ̸= 4, there is a unique family of codes saturating this bound. In addition,
+we prove that this logarithmic ceiling cannot be circumvented by permitting additional local unitary
+gates, or by making use of subsystem codes: any subspace or subsystem code admitting a SWAPtransversal implementation of every logical CNOT circuit is constrained to satisfy the same bound.
+These bounds follow from a general theorem relating the length of a quantum code to the structure
+of its automorphism group, a result which may find applications beyond phantom codes.
+
+Introduction.—Quantum computers are highly susceptible to environmental noise. To enable the fault-tolerant
+execution of deep quantum circuits, quantum errorcorrecting (QEC) codes must be used to protect logical
+quantum information from decoherence. The construction of useful QEC codes is, therefore, a problem of significant practical relevance to the development of both
+near-term and future large-scale devices [1].
+QEC incurs overhead in both space (number of required physical qubits) and time, collectively referred
+to as spacetime overhead, which depends sensitively on
+the code used. For a code encoding k logical qubits
+into n physical qubits, the overhead depends on the
+rate R = k/n of the code, as well as the time for syndrome extraction and fault-tolerant implementations of
+logical gates. Recent advances in the theory of quantum low-density parity-check (qLDPC) codes [2] have
+produced a number of promising constructions, including
+high-rate planar [3–5] and asymptotically good (constant
+rate and relative distance) qLDPC codes [6–10], that
+offer efficient encoding of logical states while maintaining low-overhead syndrome extraction. More recently,
+progress has been made on constructing high-rate codes
+with transversal non-Clifford gates [11, 12], including in
+qLDPC codes [13, 14]. While sparse high-rate codes reduce the overhead associated with memory, their complex structure can make it difficult to efficiently apply
+targeted logical gates; indeed, such gates are subject to
+fundamental limitations [15]. This has sparked efforts to
+find general constructions to fault-tolerantly implement
+addressable logical gates [16–21].
+One promising way in which certain logical gates can
+be implemented cheaply is via code automorphisms,
+which are permutations of the physical qubits, possibly
+
+∗ armo@math.ku.dk
+
+followed by a local unitary, that leave the code space invariant [22–24]. Since permutations can be realised by
+relabelling the qubits, such circuits are, in principle, almost free to implement, with only the unitary component requiring a physical operation. In practice, however, relabelling alters the connectivity of the device and
+thus automorphism gates may be most applicable to platforms with long-range connectivity or shuttling, such as
+trapped ions or neutral atoms [25–28]. Automorphism
+gates can also be employed in high-rate codes [29–31] and
+have already been demonstrated experimentally [32, 33].
+This motivates the search for families of codes with large
+automorphism groups [34, 35].
+In this vein, Ref. [36] has introduced phantom codes,
+in which every in-block logical CNOT circuit can be implemented using permutations of physical qubits. These
+codes offer a powerful means of reducing the depths
+of compiled logical circuits, allowing for dramatic improvements in logical qubit fidelity. However, they are
+not without drawbacks: Ref. [15] shows that a CSS
+phantom code of distance d ≥ 3 cannot have constant
+rate R = Θ(1), and more generally all CSS phantom
+codes are limited by the distance-dependent bound k ≤
+d log2 n + const. [36]. While these results alone do not
+rule out the existence of phantom codes with high (but
+sub-constant) encoding rates, empirical evidence from exhaustive searches and infinite code families suggests a
+stronger constraint, namely that the logical dimension
+k of phantom codes appears to be at most logarithmic
+in the block length for any distance [36]. Until now, it
+has been unclear whether this behaviour is an artefact of
+known constructions, or a fundamental obstruction.
+Here, we resolve this open question by proving that
+a (not necessarily stabiliser) phantom code of length n
+can encode at most logarithmically many qubits, k ≤
+log2 (n + 1), whenever k ̸= 4. This bound is tight, as evidenced by the existence of a family of [[2k − 1, k, 2]] codes,
+
+2
+(b)
+
+(a)
+
+V
+
+=
+
+V
+
+U1
+
+V
+
+..
+.
+
+=
+
+V
+
+Un
+
+FIG. 1. Phantom codes. When commuted through the encoding isometry V , physical permutations may induce an operation
+on the encoded logical qubits. (a) Phantom codes of k logical qubits are defined by the property that every logical CNOT
+circuit can be implemented by a permutation of the n physical qubits. (b) In phantom-LU codes, every logical CNOT circuit
+can be implemented by a local unitary (LU) gate and/or permutation of the physical qubits. One of our key results is that
+both phantom and phantom-LU codes are subject to the bound k ≤ log2 (n + 1) whenever k ≥ 2, k ̸= 4.
+
+known as punctured hypercube codes, that we show are
+unique among CSS codes with distance d > 1. On the
+other hand, for k = 4 we explicitly construct an ((8, 24 , 2))
+nonstabiliser phantom code [37] that violates the bound
+and additionally has a transversal non-Clifford gate. Furthermore, we show that the limitation imposed by the
+bound cannot be evaded by permitting local unitary (LU)
+gates in addition to physical permutations: any subspace
+or subsystem code admitting an implementation of every CNOT circuit via SWAP-transversal operations must
+obey the same bound.
+These results are based on a general structural theorem relating the length of a code to the constitution
+of its automorphism group. This bound accompanies
+a variety of other broad no-go theorems providing constraints on the set of shallow logical gates implementable
+in a given QEC code [38–46]. In particular, the Eastin–
+Knill theorem states that the group of logical operations implemented by transversal gates must be discrete,
+hence cannot be universal [39], and it was recently shown
+that to implement the whole logical Clifford group in an
+[[n, k]] code one needs at least k-fold transversal Clifford
+gates [45, 46]. Due to the wealth of existing codes [47] and
+the rate at which new ones are discovered, such results
+are of key importance for establishing viable research directions in quantum coding theory.
+We first present our theorem on automorphism groups
+before discussing its application to phantom codes.
+Phantom codes.—We now define binary phantom codes
+and introduce their LU and subsystem variants. We begin by recalling the definition of a logical operator of a
+QEC code. Let H ∼
+= (C2 )⊗n be the Hilbert space of n
+physical qubits. A QEC code of length n encoding k
+qubits is a subspace Q = Im V ≤ H defined by an isometry V : A → H, where A ∼
+= (C2 )⊗k is the logical space.
+A logical operator on Q is a unitary L ∈ U(H) that preserves the code space, meaning it satisfies (1 −P )LP = 0,
+where P = V V † is the projector onto Q. Equivalently,
+L is a logical operator if and only if V † LV ∈ U(A). The
+logical operators of a code form a compact Lie group denoted L(Q) [39].
+Definition 1 (Phantom codes [36]). A QEC code en-
+
+coding k logical qubits into n physical qubits is phantom
+if, for some logical basis, the logical CNOTab gate can be
+implemented by physical qubit permutations for every
+ordered pair of logical qubits (a, b) ∈ [k]2 , a ̸= b.
+Note that this is more general than Definition 1 of
+Ref. [36], as we do not require the codes to be CSS.
+A natural way to generalise phantom codes while ensuring small overhead is to allow single-qubit gates in
+addition to SWAPs. Such operations, known as SWAPtransversal gates, also do not spread errors between
+qubits. The group of SWAP-transversal gates, denoted
+Mn , is a semidirect product of the group of single-qubit
+unitaries and the symmetric group, Mn = U(2)n ⋊Sn [48].
+Mn is a compact Lie group [49].
+Definition 2 (Phantom-LU codes). A QEC code encoding k logical qubits into n physical qubits is phantom-LU
+if, for some logical basis, the logical CNOTab gate can be
+implemented via a combination of qubit permutations
+and single-qubit gates for every ordered pair of logical
+qubits (a, b) ∈ [k]2 , a ̸= b.
+We can further extend the notion of phantom codes to
+subsystem codes. A subsystem QEC code is a subspace
+Q = Im V ≤ H defined by an isometry V : A ⊗ B → H,
+where A ∼
+= (C2 )⊗k is the logical subsystem and B ∼
+=
+(C2 )⊗r the gauge subsystem [50–54]. A k-qubit logical
+state ρ is represented in A ⊗ B as ρ ⊗ σ, where σ is any rqubit state in B, and encoded into the physical space via
+V . When r = 0, a subsystem code reduces to an ordinary
+QEC code, also called a subspace code. A logical gate
+for a subsystem code is a unitary L ∈ U(H) satisfying
+V † LV = U ⊗ w for some U ∈ U(A) and w ∈ U(B).
+In other words, L is a logical operator if it preserves
+both Q and the tensor product structure A ⊗ B. The
+unitary w is known as a gauge operator, since it changes
+the logical state representative ρ ⊗ σ by transforming σ.
+The group of logical operators of a subsystem code is
+likewise denoted L(Q). Since it is the preimage of the
+compact group U(A) ⊗ U(B) under the continuous map
+L 7→ V † LV , L(Q) is closed in U(H), and hence a compact
+Lie group.
+
+3
+Definition 3 (Phantom-LU subsystem (PLUS) codes).
+A subsystem QEC code Q defined by an isometry V :
+A ⊗ B → H encoding k logical and r gauge qubits into n
+physical qubits is phantom-LU if, for some logical basis in
+A, there exists a SWAP-transversal operator mab ∈ Mn
+for each ordered pair of logical qubits (a, b) ∈ [k]2 , a ̸= b,
+such that mab V = V (CNOTab ⊗wab ), where wab ∈ U(B).
+Similarly, Q is said to be phantom if it is possible to
+choose all mab to be permutations.
+Definitions 1 to 3 all refer to qubit QEC codes; in
+the SM we discuss an extension to qudit codes.
+Automorphisms of quantum codes.—The key idea behind phantom codes is to use qubit permutations to
+implement CNOT gates. Such permutations preserve
+the code space and are therefore code automorphisms.
+More generally, the set of all SWAP-transversal gates
+that preserve the code space Q forms the automorphism
+group Aut Q [22–24, 55]. In these terms, a QEC code
+is phantom-LU (respectively, phantom) precisely when
+its automorphism group (respectively, permutation automorphism group) contains a set of elements implementing every logical CNOT circuit. Thus, by studying the
+structure of automorphism groups, we can derive necessary conditions that any phantom code must satisfy. Below, we show that subgroups of Aut Q can in particular
+impose non-trivial lower bounds on the length of Q.
+Definition 4 (Automorphism group). The automorphism group of a subsystem code Q = Im V ∼
+= A⊗B
+of length n is Aut Q := Mn ∩ L(Q), the group of SWAPtransversal logical operators of Q. Equivalently, Aut Q is
+the set of elements m ∈ Mn such that V † mV = U ⊗ w
+for some U ∈ U(A) and w ∈ U(B). The permutation
+automorphism group is PAut Q := Sn ∩ Aut Q, while the
+group of transversal gates is T (Q) = U(2)n ∩ Aut Q.
+For any subsystem or subspace QEC code Q, the automorphism group Aut Q is the intersection of two compact Lie groups, namely Mn and L(Q), and is therefore itself a compact Lie group. In the case r = 0,
+when Q is a subspace code, Definition 4 reduces to
+Aut Q = {m ∈ Mn | mP m† = P }.
+Let p : Mn → Sn be the projection homomorphism
+defined by p(U σ) = σ, and let G ≤ Aut Q be a compact
+subgroup. The image p(G) records the permutation part
+of the elements of G, while the kernel K := ker(p|G ) =
+G ∩ U(2)n consists of those elements of G whose permutation component is trivial. Since G/K ∼
+= p(G) ≤ Sn ,
+the quotient G/K is naturally realised via a permutation
+action on the n physical qubits. Because this action is
+faithful, the number of qubits must be at least the smallest number of points on which G/K admits a faithful
+action. For a finite group H, the minimal permutation
+degree of H, denoted µ(H), is defined as the minimal size
+of a set X such that H can act faithfully on X, or equivalently as the minimum value of m for which an injective
+embedding of H into Sm is possible:
+µ(H) := min {m ∈ N | H ,→ Sm }.
+
+(1)
+
+By Cayley’s theorem, µ(H) is finite for all finite H. In
+the present setting, this gives n ≥ µ(G/K).
+The next step is to relate µ(G/K) to a more useful
+quotient of G. Suppose N ◁ G and S := G/N is finite,
+non-Abelian, and simple. If one can show that µ(S) ≤
+µ(G/K), then it immediately follows that n ≥ µ(S). In
+order to establish this bound, we require a technical result that enables the direct comparison of µ(G/K) and
+µ(G/N ). Given a proper normal subgroup B of a finite
+group H, it is possible for µ(H/B) to be greater than
+µ(H), in which case H is called exceptional [56]. Nevertheless, this possibility can be ruled out if H/B is simple
+(has no non-trivial proper normal subgroups) and nonAbelian:
+Proposition 1 (Theorem 1, [57]). If H/B has no nontrivial Abelian normal subgroup, then µ(H/B) ≤ µ(H).
+In particular, if H/B is simple and non-Abelian, it has no
+non-trivial proper normal subgroups, so µ(H/B) ≤ µ(H).
+We are now ready to state and prove our first main
+result: a general constraint on the length of a QEC code
+in terms of the structure of its automorphism group. We
+will later utilise Theorem 1 to derive bounds on the encoding rates of phantom and phantom-LU codes.
+Theorem 1 (Permutation-degree lower bound). Let Q
+be a binary subspace or subsystem QEC code of length
+n. If there exist compact subgroups N, G of Aut Q, such
+that (i) N ◁ G, (ii) S := G/N is finite, non-Abelian, and
+simple, and (iii) S ̸= A5 , then n ≥ µ(S).
+The exception S ̸= A5 , which is not relevant in the
+applications considered here, arises from the following
+Lemma, the proof of which is given in the End Matter.
+Lemma 1 (A5 exception). Let K ≤ U(2)n be compact,
+and let H ⊴ K be a closed normal subgroup of K such
+that S := K/H is finite, non-Abelian, and simple. Then
+S∼
+= A5 .
+Proof of Theorem 1. Both K and N are normal subgroups of G, so Proposition 3 implies that KN/N ⊴
+G/N = S. Because S is simple, it follows that KN/N
+is either trivial or all of S. Equivalently, either (i )
+KN = G, or (ii ) K ≤ N . Suppose first that (i ) holds,
+so that KN = G. Then Proposition 3 gives
+K/(K ∩ N ) ∼
+= KN/N ∼
+= G/N = S.
+
+(2)
+
+Thus S is isomorphic to a quotient of K. Since K is a
+closed normal subgroup of G it is compact, so K is isomorphic to a compact subgroup of U(2)n . By Lemma 1,
+this is possible only if S = A5 , contrary to assumption. We can therefore assume (ii ) holds and K ≤ N ,
+which implies K ⊴ N ◁ G. Then Proposition 4 yields
+(G/K)/(N/K) ∼
+= G/N ∼
+= S. Hence, (G/K)/(N/K) is
+simple and non-Abelian, allowing us to apply Proposition 1 and conclude that
+n ≥ µ(G/K) ≥ µ[(G/K)/(N/K)] = µ(S)
+as claimed.
+
+(3)
+
+4
+Encoding rates of phantom codes.—We now identify
+the conditions under which a code has the phantom property, and apply Theorem 1 to obtain a bound on the
+encoding rate of any phantom code.
+To begin, observe that the set of logical CNOT circuits forms a faithful unitary representation g 7→ Ug of
+GLk (F2 ), the group of invertible linear transformations of
+Fk2 . This can be deduced, for instance, by employing the
+symplectic representation of the Clifford group [36, 58].
+Now consider the set of permutations of the physical
+qubits that act as a logical CNOT circuit, up to a global
+phase:
+(
+)
+σV = eiθ V Ug for some
+G := σ ∈ Sn
+.
+(4)
+g ∈ GLk (F2 ), θ ∈ R
+G forms a group under the composition of permutations,
+and moreover carries a homomorphism π : G → GLk (F2 )
+defined by sending σ ∈ G to the unique element g ∈
+GLk (F2 ) satisfying σV = eiθ V Ug for some θ ∈ R. A code
+is phantom if and only if π is surjective, meaning every
+logical CNOT circuit Ug has a representative physical
+permutation σg .
+Importantly, while the logical CNOT circuits provide
+a representation of GLk (F2 ) and satisfy Ug Ug′ = Ugg′ ,
+this need not be true of the permutations: in general,
+σg σg′ is equivalent to σgg′ only up to multiplication by
+a permutation that acts trivially on the logical subspace.
+The set of such permutations, denoted
+N := ker π = {ν ∈ Sn | νV = eiθ V for some θ ∈ R}, (5)
+is a normal subgroup of G, and the surjectivity of π implies that G/N ∼
+= GLk (F2 ). Equivalently, G is an extension of GLk (F2 ) by N . Since GLk (F2 ) ∼
+= PSLk (F2 ) is
+simple and non-Abelian for k ≥ 3 [59, 60], we obtain the
+following result.
+Theorem 2 (Bound on phantom codes). Any phantom
+code of distance d ≥ 2 encoding k ≥ 2 logical qubits,
+where k ̸= 4, requires at least n ≥ 2k − 1 physical qubits.
+Proof. The groups G and N defined in Eqs. (4) and (5)
+satisfy N ◁ G ≤ Aut Q and are compact subgroups of
+Aut Q. Moreover, for k ≥ 3, S = G/N ∼
+= GLk (F2 ) is
+simple, non-Abelian, finite, and not equal to A5 , so Theorem 1 applies and n ≥ µ(GLk (F2 )). Cooperstein [60, 61]
+showed that for k ≥ 5 or k = 3, the minimal permutation
+degree of GLk (F2 ) is given by µ (GLk (F2 )) = 2k −1, hence
+n ≥ 2k − 1 whenever k ≥ 5 or k = 3. Finally, if k = 2
+then the quantum singleton bound [62] n − k ≥ 2(d − 1)
+implies that any code with distance d ≥ 2 must have
+n ≥ 4 > 2k − 1, so the bound holds in this case too.
+Theorem 2 naturally generalises to subsystem and subspace phantom codes over Galois qudits, which we discuss
+in the SM.
+The condition k ̸= 4 is due to the exceptional isomorphism GL4 (F2 ) ∼
+= A8 , which implies that n ≥
+µ(GL4 (F2 )) = µ(A8 ) = 8 in this case. This isomorphism
+
+is associated with an isomorphism of group actions: the
+action of GL4 (F2 ) on the lines within the finite projective
+geometry PG(3, 2) = F42 \{0} is identical to the action
+of A8 on the set W := {b ∈ F82 | |b| = 4}/{b ∼ b̄} of
+weight-4 binary strings b, modulo bitwise complementation. In the SM we utilise this correspondence to construct a phantom code with k = 4 that saturates the
+bound n ≥ 8, thereby proving that it is tight.
+Theorem 3 (PG(3, 2) code). There exists an explicit
+((8, 24 , 2)) phantom code Q with a transversal nonClifford gate and maximal permutation automorphism
+group PAut Q = S8 . This code is necessarily nonstabiliser, in the sense that no Pauli stabiliser [[8, 4]] phantom code exists.
+In fact, Theorem 6 of Ref. [36] shows that the bound
+from Theorem 2 is also tight for all k ≥ 5 and k = 3,
+since it is saturated by the family of [[2k − 1, k, 2]] punctured hypercube codes, described in the SM. Up to CSS
+isomorphism, this family is unique:
+Theorem 4 (Punctured hypercube codes are unique).
+For k ≥ 5 and k = 3, the only binary CSS phantom
+codes of type [[2k − 1, k, d]] with d > 1 are the punctured
+hypercube codes (up to CSS isomorphism).
+The proof of Theorem 4 is given in the SM. Punctured hypercube codes have large check weights scaling
+as w = Θ(n) and hence are not qLDPC. Theorem 4 thus
+provides a partial answer to one of the questions raised in
+Ref. [36], namely whether phantom codes can be qLDPC.
+Note, however, that this result does not preclude the existence of [[n > 2k − 1, k]] qLDPC CSS phantom codes, or
+even of non-CSS qLDPC phantom codes of this type, the
+possibility of which remains an interesting open question.
+One might expect that the additional degrees of freedom afforded by the single-qubit gates in phantom-LU
+codes could reduce the overhead required to implement
+logical CNOT circuits, or similarly that the gauge freedom in subsystem phantom codes might help in this regard. In fact, this is not the case, and the same exponential lower bound on n applies to both classes of
+codes. We show this by proving that the bound holds
+for PLUS codes. By restricting to r = 0, or demanding
+that each SWAP-transversal operator have trivial local
+unitary part, it follows that the same bound holds for
+subspace phantom-LU and subsystem phantom codes, respectively.
+The analogue of Eq. (4) for a PLUS code Q ∼
+= A⊗B
+is defined as the group of SWAP-transversal operations
+that act as logical CNOT circuits, up to a possible gauge
+operator in the tensor factor B:
+
+G :=
+
+m ∈ Mn
+
+
+mV = V (Ug ⊗ w) for some
+.
+g ∈ GLk (F2 ), w ∈ U(B)
+
+(6)
+
+Defining a map Π : G → GLk (F2 ) by sending m ∈ G to
+the unique g ∈ GLk (F2 ) such that mV = V (Ug ⊗ w) for
+
+5
+some w ∈ U(B), we set
+
+The proof of Theorem 5 is identical to the proof of
+Theorem 2, only with G and N replaced by G and N .
+Discussion.—We have shown that the principal advantage of phantom codes, namely the ability to execute
+every logical CNOT circuit with code automorphisms,
+comes with a strong and unavoidable limitation in the
+binary setting: the full logical CNOT group can be implemented by permutations only at the cost of an exponentially large physical code block, which makes phantomness fundamentally incompatible with the high-rate
+regime targeted by modern qLDPC constructions. That
+this restriction also applies to phantom-LU codes and
+their subsystem variants indicates that this constraint is
+not an artefact of requiring pure permutations. Our work
+thus establishes a general trade-off between the achievability of phantom entangling gates and a high encoding
+rate, makes progress on the characterisation of phantom
+codes, and provides a new perspective on the extent to
+which large automorphism groups can reduce the spacetime overhead of fault-tolerant logical computation.
+
+Within the class of binary CSS codes of distance d > 1,
+the exponential obstruction is even more rigid. Punctured hypercube codes, the unique family of such codes
+saturating the bound, have check weights scaling as
+Θ(n), and therefore represent an extremal endpoint of
+the phantom-code paradigm: they maximise the number of qubits compatible with permutation-realised logical CNOT gates, but do so only by giving up sparse
+stabiliser structure. The important question of whether
+a qLDPC code could display the phantom property, or
+if the high-weight checks observed in all known phantom
+codes are necessary, is yet unresolved.
+In addition to this issue, several directions remain
+open. Firstly, given that both phantom and phantom-LU
+codes are subject to an identical bound on the encoding
+rate, it is natural to ask whether these two classes of codes
+are genuinely distinct. In the SM we formulate a necessary and sufficient condition for a phantom-LU code to
+be locally unitary equivalent to a phantom code. Determining whether this condition holds for every phantomLU code, or if there exist obstructions to its satisfiability, would clarify the precise relation between these two
+classes. Secondly, it would be interesting to explore to
+what degree the trade-off between the size of the automorphism group of a code, and its encoding rate, extends
+to automorphisms implementing logical operations other
+than CNOT gates. This tension arises both in phantom
+codes, and codes in which only the CNOT circuits on
+l < k qubits can be implemented with permutations; in
+the latter case, the number of physical qubits must be
+at least n ≥ 2l − 1 whenever l ̸= 4. Finally, it remains
+to understand whether, despite their limitations, phantom codes can be practically useful in concrete specialised
+applications. For example, by code switching between a
+high-rate code and a low-rate phantom code it may be
+possible to utilise the unique advantages of both codes
+simultaneously.
+Acknowledgments.—We are grateful for fruitful discussions with Michael Gullans and Shayan Majidy,
+who suggested considering the extension to phantomLU codes. DM acknowledges financial support from
+VILLUM FONDEN via the QMATH Centre of Excellence (Grant No.10059) and from the Novo Nordisk
+Foundation under grant numbers NNF22OC0071934
+and NNF20OC0059939. ASM acknowledges funding
+from a Postdoctoral fellowship of the Danish Quantum Algorithm Academy (DQAA) under the Danish einfrastructure Consortium (DeiC), with grant number
+5260-00005B.
+
+[1] B. M. Terhal, Quantum error correction for quantum
+memories, Reviews of Modern Physics 87, 307–346
+(2015).
+[2] N. P. Breuckmann and J. N. Eberhardt, Quantum lowdensity parity-check codes, PRX Quantum 2, 040101
+(2021).
+
+[3] V. Steffan, S. H. Choe, N. P. Breuckmann, F. R. F.
+Pereira, and J. N. Eberhardt, Tile codes: High-efficiency
+quantum codes on a lattice with boundary, Phys. Rev.
+Lett. 135, 170601 (2025).
+[4] Z. Liang, J. N. Eberhardt, and Y.-A. Chen, Planar quantum low-density parity-check codes with open boundaries
+
+
+N := ker Π =
+
+m ∈ Mn
+
+
+mV = V (1 ⊗ w)
+.
+for some w ∈ U(B)
+
+(7)
+
+The map Π is well defined, for if Ug ⊗ w = Ug′ ⊗ w′ ,
+then Ug† Ug′ ⊗ 1 = 1 ⊗ w(w′ )† . The left-hand side lies in
+End(A) ⊗ 1, and the right-hand side in 1 ⊗ End(B), so
+both must be scalar. Hence Ug′ = λUg for some λ ∈ U(1),
+which for CNOT circuits is only possible if g = g ′ . A code
+is phantom-LU if and only if Π is surjective, in which case
+G/N ∼
+= GLk (F2 ).
+In order to be able to apply Theorem 1 and obtain
+a bound on PLUS codes, we require a technical lemma
+concerning the structure of G and N , the proof of which
+is given in the End Matter.
+Lemma 2 (Compactness of subgroups). For any PLUS
+code Q, G is a compact Lie group, and N is a closed
+normal subgroup of G.
+Lemma 2 immediately provides the desired bound.
+Theorem 5 (Bound on PLUS codes). Any subspace or
+subsystem phantom-LU code of distance d ≥ 2 encoding
+k ≥ 2 logical qubits, where k ̸= 4, requires at least n ≥
+2k − 1 physical qubits.
+
+6
+(2025), arXiv:2504.08887 [quant-ph].
+[5] S. Bravyi, A. W. Cross, J. M. Gambetta, D. Maslov,
+P. Rall, and T. J. Yoder, High-threshold and lowoverhead fault-tolerant quantum memory, Nature 627,
+778–782 (2024).
+[6] P. Panteleev and G. Kalachev, Asymptotically good
+quantum and locally testable classical LDPC codes
+(2022), 2111.03654 [quant-ph].
+[7] N. P. Breuckmann and J. N. Eberhardt, Balanced product quantum codes, IEEE Transactions on Information
+Theory 67, 6653 (2021).
+[8] A. Leverrier and G. Zémor, Quantum Tanner codes, in
+FOCS 2022 - IEEE 63rd Annual Symposium on Foundations of Computer Science (IEEE, Denver, United States,
+2022) pp. 872–883.
+[9] I. Dinur, M.-H. Hsieh, T.-C. Lin, and T. Vidick, Good
+quantum ldpc codes with linear time decoders (2022),
+arXiv:2206.07750 [quant-ph].
+[10] T.-C. Lin and M.-H. Hsieh, Good quantum ldpc codes
+with linear time decoder from lossless expanders (2022),
+arXiv:2203.03581 [quant-ph].
+[11] Z. He, V. Vaikuntanathan, A. Wills, and R. Y. Zhang,
+Asymptotically good quantum codes with addressable
+and transversal non-clifford gates (2025), 2507.05392
+[quant-ph].
+[12] L. Golowich and V. Guruswami, Asymptotically good
+quantum codes with transversal non-clifford gates (2024),
+2408.09254 [quant-ph].
+[13] L. Golowich and T.-C. Lin, Quantum LDPC codes with
+transversal non-clifford gates via products of algebraic
+codes (2024), 2410.14662 [quant-ph].
+[14] T.-C. Lin, Transversal non-clifford gates for quantum
+LDPC codes on sheaves (2024), 2410.14631 [quant-ph].
+[15] J. Guyot and S. Jaques, On the addressability problem
+on css codes (2025), arXiv:2502.13889 [quant-ph].
+[16] A. W. Cross, Z. He, P. J. Rall, and T. J. Yoder, Improved
+qldpc surgery: Logical measurements and bridging codes
+(2025), arXiv:2407.18393 [quant-ph].
+[17] E. Swaroop, T. Jochym-O’Connor, and T. J. Yoder,
+Universal adapters between quantum low-density parity
+check codes, PRX Quantum 7, 010324 (2026).
+[18] Z. He, A. Cowtan, D. J. Williamson, and T. J. Yoder,
+Extractors: Qldpc architectures for efficient pauli-based
+computation (2025), arXiv:2503.10390 [quant-ph].
+[19] K. Liu, S. Xu, T. Jochym-O’Connor, Z. He, S. Singh, and
+Y. Ding, In-situ simultaneous magic state injection on arbitrary css qldpc codes (2026), arXiv:2604.05126 [quantph].
+[20] K. Chang, Z. He, T. J. Yoder, G. Zhu, and T. JochymO’Connor, Constant-time surgery on 2d hypergraph
+product codes with near-constant space overhead (2026),
+arXiv:2603.02157 [quant-ph].
+[21] D. J. Williamson and T. J. Yoder, Low-overhead faulttolerant quantum computation by gauging logical operators, Nature Physics 10.1038/s41567-026-03220-8 (2026).
+[22] A. R. Calderbank, E. M. Rains, P. W. Shor, and N. J. A.
+Sloane, Quantum error correction via codes over gf(4)
+(1997), arXiv:quant-ph/9608006 [quant-ph].
+[23] M. Grassl and M. Roetteler, Leveraging automorphisms
+of quantum codes for fault-tolerant quantum computation, in 2013 IEEE International Symposium on Information Theory (2013) pp. 534–538.
+[24] H. Sayginel, S. Koutsioumpas, M. Webster, A. Rajput,
+and D. E. Browne, Fault-tolerant logical clifford gates
+
+from code automorphisms, PRX Quantum 6, 030343
+(2025).
+[25] C. D. Bruzewicz, J. Chiaverini, R. McConnell,
+and J. M. Sage, Trapped-ion quantum computing:
+Progress and challenges, Applied Physics Reviews 6,
+10.1063/1.5088164 (2019).
+[26] L. Henriet, L. Beguin, A. Signoles, T. Lahaye,
+A. Browaeys, G.-O. Reymond, and C. Jurczak, Quantum
+computing with neutral atoms, Quantum 4, 327 (2020).
+[27] S. J. Evered, D. Bluvstein, M. Kalinowski, S. Ebadi,
+T. Manovitz, H. Zhou, S. H. Li, A. A. Geim, T. T.
+Wang, N. Maskara, H. Levine, G. Semeghini, M. Greiner,
+V. Vuletić, and M. D. Lukin, High-fidelity parallel entangling gates on a neutral-atom quantum computer, Nature
+622, 268–272 (2023).
+[28] S. Majidy, C. Wilson, and R. Laflamme, Building Quantum Computers: A Practical Introduction (Cambridge
+University Press, 2024).
+[29] Q. Xu, H. Zhou, G. Zheng, D. Bluvstein, J. P. B. Ataides,
+M. D. Lukin, and L. Jiang, Fast and parallelizable logical
+computation with homological product codes, Physical
+Review X 15, 021065 (2025).
+[30] A. J. Malcolm, A. N. Glaudell, P. Fuentes, D. Chandra, A. Schotte, C. DeLisle, R. Haenel, A. Ebrahimi,
+J. Roffe, A. O. Quintavalle, S. J. Beale, N. R. Lee-Hone,
+and S. Simmons, Computing efficiently in qldpc codes
+(2025), arXiv:2502.07150 [quant-ph].
+[31] W. Yang, J. Chadwick, M. H. Teo, J. Viszlai, and
+F. Chong, Spacetime-efficient and hardware-compatible
+complex quantum logic units in qldpc codes (2026),
+arXiv:2602.14273 [quant-ph].
+[32] Y. Hong, E. Durso-Sabina, D. Hayes, and A. Lucas, Entangling four logical qubits beyond break-even in a nonlocal code, Physical Review Letters 133, 180601 (2024).
+[33] B. W. Reichardt, D. Aasen, R. Chao, A. Chernoguzov, W. van Dam, J. P. Gaebler, D. Gresh, D. Lucchetti, M. Mills, S. A. Moses, B. Neyenhuis, A. Paetznick, A. Paz, P. E. Siegfried, M. P. da Silva, K. M.
+Svore, Z. Wang, and M. Zanner, Demonstration of quantum computation and error correction with a tesseract
+code (2024), arXiv:2409.04628 [quant-ph].
+[34] N. Berthusen and E. Durso-Sabina, Simple logical quantum computation with concatenated symplectic double
+codes (2025), arXiv:2510.18753 [quant-ph].
+[35] A. M. Aree and M. Howard, Exhaustive optimisation
+of automorphism groups for stabiliser codes (2026),
+arXiv:2604.01282 [quant-ph].
+[36] J. M. Koh, A. Gong, A. C. Diaconu, D. B. Tan, A. A.
+Geim, M. J. Gullans, N. Y. Yao, M. D. Lukin, and S. Majidy, Entangling logical qubits without physical operations (2026), arXiv:2601.20927 [quant-ph].
+[37] A QEC code Q is of type ((n, K, d)) when it encodes a
+logical Hilbert space A ∼
+= CK into n physical qubits, such
+that the Knill-Laflamme conditions hold for all errors of
+weight at most d − 1. If K = 2k , then Q encodes k logical
+qubits. The round brackets indicate that Q need not be
+a Pauli stabiliser code.
+[38] B. Zeng, A. Cross, and I. L. Chuang, Transversality
+versus universality for additive quantum codes (2007),
+arXiv:0706.1382 [quant-ph].
+[39] B. Eastin and E. Knill, Restrictions on transversal encoded quantum gate sets, Phys. Rev. Lett. 102, 110502
+(2009).
+[40] S. Bravyi, D. Poulin, and B. Terhal, Tradeoffs for reli-
+
+7
+able quantum information storage in 2d systems, Physical Review Letters 104, 10.1103/physrevlett.104.050503
+(2010).
+[41] S. Bravyi, Subsystem codes with spatially local generators, Physical Review A 83, 10.1103/physreva.83.012320
+(2011).
+[42] S. Bravyi and R. König, Classification of topologically
+protected gates for local stabilizer codes, Physical Review
+Letters 110, 170503 (2013).
+[43] F. Pastawski and B. Yoshida, Fault-tolerant logical gates
+in quantum error-correcting codes, Physical Review A 91,
+10.1103/physreva.91.012305 (2015).
+[44] S. T. Flammia, J. Haah, M. J. Kastoryano, and I. H.
+Kim, Limits on the storage of quantum information in a
+volume of space, Quantum 1, 4 (2017).
+[45] A. Chakraborty and D. Gottesman, No-go theorem on
+fault tolerant gadgets for multiple logical qubits (2026),
+arXiv:2602.13395 [quant-ph].
+[46] T. Tansuwannont, T. Chan, and R. Takagi, Construction of the full logical clifford group for high-rate quantum reed-muller codes using only transversal and foldtransversal gates (2026), arXiv:2602.09788 [quant-ph].
+[47] V. V. Albert and P. Faist, The Error Correction Zoo,
+https://errorcorrectionzoo.org/.
+[48] Mn is defined as the set of unitary operators that can be
+written as a product m = U σ of a permutation
+Nnσ ∈ Sn
+and a collection of single-qubit gates U =
+i=1 ui ∈
+U(2)n (this representation is unique). The subgroup of
+single-qubit gates is normal in Mn , since conjugation by a
+permutation
+simply reorders the tensor factors: σU σ −1 =
+Nn
+n
+u
+i=1 σ −1 (i) ∈ U(2) . By contrast, Sn is not normal
+in Mn since, for example, X1 σ12 X1 = X1 X2 σ12 ∈
+/ Sn .
+Hence, Mn is a semidirect product Mn = U(2)n ⋊ Sn .
+[49] A. W. Knapp, Lie algebras and lie groups (Birkhäuser,
+1996) pp. 1–78.
+[50] D. W. Kribs, R. Laflamme, D. Poulin, and M. Lesosky,
+Operator quantum error correction (2006), arXiv:quantph/0504189 [quant-ph].
+[51] D. Bacon, Operator quantum error-correcting subsystems
+for self-correcting quantum memories, Phys. Rev. A 73,
+012340 (2006).
+[52] S. A. Aly, A. Klappenecker, and P. K. Sarvepalli, Subsystem codes (2006), arXiv:quant-ph/0610153 [quant-ph].
+[53] D. Kribs, R. Laflamme, and D. Poulin, Unified and generalized approach to quantum error correction, Phys. Rev.
+Lett. 94, 180501 (2005).
+[54] D. Poulin, Stabilizer formalism for operator quantum error correction, Phys. Rev. Lett. 95, 230504 (2005).
+[55] This definition differs from the terminology of classical
+coding theory, where ‘automorphism’ usually refers only
+to a permutation.
+[56] D. Easdown and C. E. Praeger, On minimal faithful permutation representations of finite groups, Bulletin of the
+Australian Mathematical Society 38, 207 (1988).
+[57] L. G. Kovács and C. E. Praeger, On minimal faithful
+permutation representations of finite groups, Bulletin of
+the Australian Mathematical Society 62, 311 (2000).
+[58] M. Bataille, Quantum circuits of cnot gates (2020),
+arXiv:2009.13247 [quant-ph].
+[59] K. Conrad, Simplicity of PSLn (f ).
+[60] Table 1 in Ref. [61] gives the result for SLk (Fq ); note
+that SLk (F2 ) = GLk (F2 ) as all invertible binary matrices
+have unit determinant. Similarly, SLk (F2 ) = PSLk (F2 ) as
+the centre of SLk (F2 ) is trivial, so the result of Ref. [59]
+
+likewise applies to GLk (F2 ).
+[61] B. N. Cooperstein, Minimal degree for a permutation representation of a classical group, Israel Journal of Mathematics 30, 213 (1978).
+[62] D. Gottesman, Surviving as a Quantum Computer in a
+Classical World (2024).
+[63] L. Dornhoff, Group Representation Theory: Part A (Marcel Dekker, Inc., 1971).
+[64] M. Olive, Effective computation of so(3) and o(3) linear
+representation symmetry classes, Mathematics and Mechanics of Complex Systems 7, 203–237 (2019).
+[65] M. Golubitsky, I. Stewart, and D. G. Schaeffer, Singularities and groups in Bifurcation Theory (Springer New
+York, 1988).
+[66] M. Bardoe and P. Sin, The permutation modules for
+GL(n+1, Fq ) acting on Pn (Fq ) and Fn+1
+, J. London Math.
+q
+Soc 61, 58 (1998).
+[67] F. D. Volta and L. Di Martino, Minimally irreducible
+groups of prime degree, Bulletin of the Australian Mathematical Society 62, 335 (2000).
+[68] F. J. MacWilliams and N. J. A. Sloane, The Theory of
+Error-correcting Codes (Elsevier, 1977).
+[69] T. Berger and P. Charpin, The automorphism group
+of Generalized Reed-Muller codes, Discrete Mathematics
+117, 1 (1993).
+[70] W. C. Huffman and V. Pless, Fundamentals of ErrorCorrecting Codes (Cambridge University Press, 2003).
+[71] Only the group theoretical part of Proposition 6 is relevant here; topological considerations are unimportant in
+this context.
+[72] E. T. Campbell, The smallest interesting colour code
+(2016).
+[73] D. Hangleiter, M. Kalinowski, D. Bluvstein, M. Cain,
+N. Maskara, X. Gao, A. Kubica, M. D. Lukin, and M. J.
+Gullans, Fault-tolerant compiling of classically hard instantaneous quantum polynomial circuits on hypercubes,
+PRX Quantum 6, 020338 (2025).
+[74] Y. Wang, S. Simsek, T. M. Gatterman, J. A. Gerber,
+K. Gilmore, D. Gresh, N. Hewitt, C. V. Horst, M. Matheny, T. Mengle, B. Neyenhuis, and B. Criger, Faulttolerant one-bit addition with the smallest interesting
+color code, Science Advances 10, 10.1126/sciadv.ado9024
+(2024).
+[75] J. H. Conway, Three lectures on exceptional groups, in
+Sphere Packings, Lattices and Groups (Springer New
+York, New York, NY, 1999) pp. 267–298.
+[76] J. Murray, The alternating group a8 and the general linear group gl4 (2), Mathematical Proceedings of the Royal
+Irish Academy 99A, 123 (1999).
+[77] D. Taylor, The Geometry of the Classical Groups, Sigma
+Series in Pure Mathematics, Vol. 9 (Heldermann Verlag,
+Berlin, 1992).
+[78] A. J. Hahn and O. T. O’Meara, General linear groups,
+steinberg groups, and k-groups, in The Classical Groups
+and K-Theory (Springer Berlin Heidelberg, Berlin, Heidelberg, 1989) pp. 5–67.
+[79] T. Rowland, N. Wedd, , and E. W. Weisstein, “Transitive
+Group.” From MathWorld – A Wolfram Resource.
+[80] F. Huber and M. Grassl, Quantum Codes of Maximal
+Distance and Highly Entangled Subspaces, Quantum 4,
+284 (2020).
+[81] R. Bienert and B. Klopsch, Automorphism groups of
+cyclic codes, Journal of Algebraic Combinatorics 31, 33
+(2009).
+
+8
+[82] A. Klappenecker and P. K. Sarvepalli, On subsystem
+codes beating the quantum hamming or singleton bound,
+Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences 463, 2887–2905 (2007).
+[83] P. Sarvepalli and A. Klappenecker, Nonbinary quantum
+reed-muller codes, in Proceedings. International Sympo-
+
+sium on Information Theory, 2005. ISIT 2005. (2005)
+pp. 1023–1027.
+[84] V. D. Mazurov, Minimal permutation representations of
+finite simple classical groups. special linear, symplectic,
+and unitary groups, Algebra and Logic 32, 142 (1993-0501).
+
+End Matter
+Group theory.— We use this appendix to recall some
+results from group theory and present technical lemmas
+that are utilised in the main text.
+
+and q(Z) ≤ Z(K/H) whenever Z ≤ Z(K). Moreover,
+as q(H) = 1 we have ZH/H = q(ZH) = q(Z)q(H) =
+q(Z) ≤ Z(K/H), meaning ZH/H is central in K/H.
+
+Definition 5. For two subgroups A, B ≤ H, the subset
+product is defined as AB = {ab | a ∈ A, b ∈ B}.
+
+Proposition 6. Let A and B be topological Hausdorff
+groups, let K ≤ A × B be compact, and let H ⊴ K be
+closed and such that K/H ∼
+= S is simple. Then S is
+isomorphic either to a quotient N/M where N ≤ A is
+compact and M ◁ N is closed, or to such a quotient with
+N ≤ B.
+
+Proposition 2. If A is a normal subgroup of H and
+B ≤ H then A ⊴ AB ≤ H.
+Proof. If A ⊴ H then hA = Ah for all h ∈ H. For any
+subgroup B ≤ H, this implies bA = Ab for all b ∈ B,
+meaning AB = BA. Hence (AB)(AB) = A(AB)B =
+AB and (AB)−1 = B −1 A−1 = BA = AB, so AB ≤
+H. Since A ≤ AB and A is normal in H, it follows
+automatically that A ⊴ AB.
+Proposition 3. If both A and B are normal subgroups
+of H, then AB ⊴ H and AB/B ⊴ H/B. Moreover,
+AB/B ∼
+= A/(A ∩ B).
+Proof. Suppose both A, B ⊴ H. Then for all h ∈ H
+we have hAB = AhB = ABh so AB is normal in
+H. Let q : H → H/B be the quotient map. Then
+AB/B = q(AB) = q(A)q(B) = q(A) as q(B) = 1. But
+q(A) ≤ H/B as q is a homomorphism, so AB/B ≤ H/B.
+To see that AB/B is normal in H/B, note that for any
+hB ∈ H/B and any xB ∈ AB/B = {xB | x ∈ AB}
+we have (hB)(xB)(h−1 B) = (hxh−1 )B = x′ B. But
+x′ = hxh−1 ∈ AB as AB ⊴ H, so x′ B ∈ AB/B, meaning
+AB/B ⊴ H/B. Finally, the restriction of the quotient
+map to A has kernel A ∩ B and image q(A) = AB/B, so
+A/(A ∩ B) ∼
+= AB/B.
+Proposition 4. Let G be a group and suppose K ⊴ N ⊴
+G. Then (G/K)/(N/K) ∼
+= G/N .
+Proof. Define ϕ : G/K → G/N by gK 7→ gN . This map
+is well-defined, as if gK = g ′ K then g −1 g ′ ∈ K ⊴ N ,
+so gN = g ′ N . The kernel of ϕ consists of those cosets
+gK ∈ G/K for which gN = N , which occurs if and only if
+g ∈ N . Hence ker ϕ = {nK | n ∈ N } ∼
+= N/K. Moreover,
+ϕ is surjective as gK ⊆ gN for all gN ⊆ G.
+Proposition 5. Let K be a group, let H be a normal
+subgroup of K, and let Z be a subgroup of the centre
+Z(K). Then ZH/H ≤ Z(K/H), i.e. the centrality of Z
+is preserved by taking quotients.
+Proof. Let z ∈ Z(K) be a central element, take k ∈ K
+and let q : K → K/H be the quotient map. Then
+q(z)q(k) = q(zk) = q(kz) = q(k)q(z), so q(z) ∈ Z(K/H)
+
+Proof. Let πA : A × B → A and πB : A × B → B be the
+canonical projection maps, and let NA := ker(πA |K ) ⊴
+K. Since πA |K is continuous and A is Hausdorff, NA is
+closed in K, and hence compact because K is compact.
+Let q : K → K/H ∼
+= S be the quotient map. Then
+q(NA ) ⊴ S, because the image of a normal subgroup
+under a homomorphism is normal in the image. Since
+S is simple, it follows that either (i ) q(NA ) = 1 or (ii )
+q(NA ) = S.
+In case (i ) we have NA ⊴ H ⊴ K, so S ∼
+= K/H ∼
+=
+(K/NA )/(H/NA ) is a quotient of the subgroup K/NA ∼
+=
+πA (K) ≤ A. Since K is compact and πA is continuous,
+the image πA (K) is a compact subgroup of A. Also, as
+H is closed and hence compact in K, the image H/NA
+of H under the quotient map K → K/NA is compact
+in K/NA . But K/NA is Hausdorff, so compact subsets
+are closed, hence H/NA is a closed normal subgroup of
+K/NA . In this case S is a quotient N/M with N =
+πA (K) ≤ A compact and M = πA (H) ⊴ N closed.
+On the other hand, in case (ii ) where q(NA ) = S, we
+have S ∼
+= NA /(NA ∩ H). But NA ≤ {1} × B, so NA ∼
+=
+πB (NA ) is topologically isomorphic to a subgroup of B.
+Hence S is a quotient of a subgroup of B. We know that
+NA is compact, and moreover NA ∩ H is a closed normal
+subgroup of NA , because H is closed and normal in K.
+Hence S is a quotient N/M , where N = πB (NA ) ≤ B is
+compact and M = πB (NA ∩ H) ⊴ N is closed.
+Proof of Lemma 1.— We now prove Lemma 1 by induction on n. We begin with the base case n = 1, which
+is a slight generalisation of Theorem 26.1 from Ref. [63].
+Lemma 3. Let K ≤ U(2) be compact, and let H ⊴ K
+be a closed normal subgroup of K such that S := K/H is
+finite, non-Abelian, and simple. Then S ∼
+= A5 .
+Proof. Define Z := K ∩ U(1) to be the intersection of K
+with the centre U(1) = Z[U(2)] of U(2). As H is normal
+in K, it follows from Proposition 2 that H ⊴ ZH ≤ K.
+Since Z is a subgroup of the centre of K, Proposition 5
+
+9
+implies that ZH/H ≤ Z(K/H) = Z(S). But a nonAbelian simple group has trivial centre, so Z(S) = 1 and
+ZH/H = 1, which implies Z ≤ H. As Z is normal in
+K, we have Z ⊴ H ⊴ K, which implies that the quotient
+factors as S = K/H ∼
+= K/H, where we have defined
+K := K/Z and H := H/Z. Thus, S is a quotient of K.
+Now, let q : U(2) → U(2)/U(1) ∼
+= SO(3) be the quotient map. The restriction q̃ := q|K has kernel Z, so induces an isomorphism of topological groups K ≡ K/Z ∼
+=
+q̃(K). Moreover, as q is continuous, K is compact. Similarly, H is compact as it is closed in K, so the image
+H∼
+= q̃(H) is a compact subgroup of K. As H is closed in
+the compact Hausdorff group K, it follows that the quotient topology on the finite group S ∼
+= K/H is discrete.
+At this point we use the classification of the closed
+subgroups of SO(3): every closed subgroup is conjugate
+to one of Zm , D2m , T ∼
+= A4 , O ∼
+= S4 , I ∼
+= A5 , SO(2),
+O(2), or SO(3) [64, 65]. We now check the possibilities
+one-by-one.
+Firstly, suppose K is one of the infinite closed subgroups of SO(3), let K ◦ be the identity component of K,
+and let p : K → K/H ∼
+= S be the quotient map. By
+definition, the quotient map p is continuous, so p(K ◦ )
+is a connected subgroup of S. However, S is discrete
+so p(K ◦ ) = 1, meaning K ◦ ≤ ker p = H. It follows
+that S ∼
+= K/H ∼
+= (K/K ◦ )/(H/K ◦ ), i.e. S is a quo◦
+tient of K/K . If K ∼
+= SO(2) or SO(3) is connected,
+then K ◦ ∼
+= K and K/K ◦ ∼
+= 1. On the other hand, if
+K∼
+= O(2) then K/K ◦ ∼
+= Z2 . Neither of these options is
+possible as S is non-Abelian, therefore K must be finite.
+Of the finite closed subgroups of SO(3), the groups
+Zm , D2m , A4 , and S4 are all solvable, meaning they cannot have a non-Abelian simple quotient. The only remaining option is A5 , which is non-Abelian simple, meaning its only non-trivial quotient is A5 . Hence S ∼
+= K/H
+can only be A5 .
+From here, Lemma 1 follows straightforwardly from an
+inductive application of Proposition 6.
+Lemma 1 (A5 exception). Let K ≤ U(2)n be compact,
+and let H ⊴ K be a closed normal subgroup of K such
+that S := K/H is finite, non-Abelian, and simple. Then
+S∼
+= A5 .
+Proof. For n > 1, the proof is by induction on n. By writing K ≤ U(2)n = A×B with A = U(2), B = U(2)n−1 and
+applying Proposition 6, we have that S ∼
+= N/M is a quotient of a compact subgroup N by a closed normal subgroup M ⊴ N , where either N ≤ U(2) or N ≤ U(2)n−1 .
+If it is the former then we are done; otherwise we have
+decreased n by 1, so by induction we can reduce to n = 1.
+Hence, by Lemma 3 it follows that S ∼
+= A5 .
+Proof of Lemma 2.—Finally, we prove that G and N
+have the topological properties required for the application of Theorem 1.
+Lemma 2. For any PLUS code Q, G is a compact Lie
+group, and N is a closed normal subgroup of G.
+
+Proof. Let Q ∼
+= A ⊗ B be a PLUS code, and define a
+continuous map ρ : Aut Q → PU(A) as ρ(m) = [U ],
+where U ∈ U(A) is any unitary satisfying V † mV = U ⊗
+w for some w ∈ U(B), and [U ] denotes the equivalence
+class of unitary matrices in U(A) differing from U by
+a multiplicative phase. This map is well defined, for if
+U ⊗ w = U ′ ⊗ w′ , then U † U ′ ⊗ 1 = 1 ⊗ w(w′ )† . The
+left-hand side lies in End(A) ⊗ 1, and the right-hand side
+in 1 ⊗ End(B), so both must be scalar. Thus U ′ = λU
+for some λ ∈ U(1), meaning [U ′ ] = [U ] in PU(A). We
+can then identify N = ker ρ, meaning that N is closed.
+Moreover, defining Γ := {[Ug ] | g ∈ GLk (F2 )} ⊂ PU(A),
+we have G = ρ−1 (Γ). As Γ is finite, it is closed in PU(A);
+hence G is closed in the compact group Aut Q, and is
+therefore compact.
+
+1
+
+Supplemental Material: Constraints on phantom codes from automorphism group
+bounds
+1.
+
+GLm (F2 )-invariant classical codes
+
+The aim of this section is to explain the following classification, which follows from the results of Ref. [S66].
+Proposition S1 (Ref. [S66]). A binary linear code of length n = 2m −1, where m ≥ 5 or m = 3, has an automorphism
+group containing GLm (F2 ) as a subgroup if and only if it is a punctured Reed-Muller code RM∗ (r, m) or a shortened
+Reed-Muller code RM∗ (r, m), where 0 ≤ r ≤ m − 1. These codes satisfy
+(
+∗
+
+Aut RM (r, m) = Aut RM∗ (r, m) =
+
+GLm (F2 )
+Sn
+
+1 ≤ r ≤ m − 2,
+r = 0 or m − 1.
+
+(S1)
+
+The values of r for which the automorphism groups are the full permutation group Sn correspond to the cases in
+which RM∗ (r, m) and RM∗ (r, m) reduce to ‘elementary’ codes: RM∗ (m−1, m) = Fn2 is the full space; RM∗ (0, m) = {0}
+is the trivial code; RM∗ (0, m) = Cnrep is the repetition code of length n; and RM∗ (m − 1, m) = RM∗ (0, m)⊥ = Cneven
+is the code consisting of all even-weight vectors of length n.
+An outline of this section is as follows. In Section 1 A we discuss the faithful permutation representations of
+GLm (F2 ) on a set of size n = 2m − 1. In Section 1 B we review classical Reed-Muller codes and their punctured and
+shortened variants, in particular showing that these latter codes have length n and automorphism groups containing
+GLm (F2 ). Finally, in Section 1 C we explain how a special case of the results from Ref. [S66] implies that these codes
+are unique in this respect. Throughout this section, we write Ω = Fm
+2 for the m-dimensional vector space over F2 ,
+define P = Ω\{0} to be the set of all non-zero vectors in Ω, and denote the total number of points in P by n = 2m − 1.
+
+A.
+
+GLm (F2 ) actions
+
+Recall that GLm (F2 ) is defined as the group of invertible m × m matrices over F2 . Every matrix A ∈ GLm (F2 ) has
+a natural action on P , defined by sending x ∈ P to Ax. As the zero vector in Ω is fixed by all A, this gives a bijection
+from P to itself and hence defines a faithful permutation representation s : GLm (F2 ) → Sn of degree n = |P | = 2m − 1.
+Since µ(GLm (F2 )) = 2m − 1 for m ≥ 5 and m = 3, this action is minimal in either case [S61].
+We can obtain a second minimal permutation representation of GLm (F2 ) by taking the dual (contragredient) of
+s, and writing s̄(A) := s(A−⊺ ), where A−⊺ = (A−1 )⊺ . This representation is naturally interpreted as the action of
+GLm (F2 ) on the (m−1)-dimensional hyperplanes of P , given the natural interpretation of P as a projective space. The
+following result shows that this classification of minimal faithful permutation representations of GLm (F2 ) is exhaustive.
+Proposition S2 ([S67], Sec. 3.3). The only subgroups of PSLm (Fq ) of index (q m − 1)/(q − 1) are parabolic, i.e. they
+are the point and hyperplane stabiliser groups. Hence, for m ≥ 5 and m = 3 the only minimal faithful permutation
+representations of GLm (F2 ) ∼
+= PSLm (F2 ) are s and s̄.
+It is straightforward to see that a classical code C is invariant under s̄ if and only if it is invariant under s. Writing
+s(A) · C to denote the permutation action of s(A) on the codewords of C, invariance under s means that s(A) · C = C
+for all A ∈ GLm (F2 ). As A 7→ A−⊺ is a bijection on GLm (F2 ), this condition is equivalent to s(A−⊺ ) · C = s̄(A) · C = C
+for all A ∈ GLm (F2 ), so C is invariant under s̄. It follows that a classical code C of length n = 2m − 1 has
+GLm (F2 ) ≤ Aut C if and only if it is invariant under the standard action of GLm (F2 ). Hence, to classify codes of
+length n with GLm (F2 ) ≤ Aut C and m ≥ 5 or m = 3, it is sufficient to classify those invariant under s. We now
+describe the punctured and shortened Reed-Muller codes — both of which have this property — before explaining
+how the result of [S66] implies that they are unique.
+
+B.
+
+Classical Reed-Muller codes
+
+The classical Reed-Muller codes are a family of codes based on the evaluation of polynomials over F2 . They are
+notable for their large automorphism groups, and efficient encoding and decoding algorithms [S68]. We now briefly
+review the construction of these codes and explain how the punctured and shortened variants are built from them.
+
+2
+1.
+
+Reed-Muller codes
+
+Let FΩ
+2 := {f | f : Ω → F2 } be the set of all functions from Ω to F2 . A function f : Ω → F2 is completely defined
+by its evaluation vector Eval(f ), which lists the values attained by f on each element of Ω; given some ordering
+p1 , p2 , . . . , p2m of the elements of Ω, we write
+
+Eval(f ) := f (p1 ), f (p2 ), . . . , f (p2m ) .
+(S2)
+Ω
+m
+For constants a, b ∈ F2 and functions f, g ∈ FΩ
+2 , we have Eval(af + bg) = a Eval(f ) + b Eval(g), so F2 is a 2 a1
+am
+dimensional vector space over F2 . A basis of this space is given by the set of squarefree monomials x1 · · · xm , where
+xi denotes the ith coordinate of x = (x1 , . . . , xm ) ∈ Ω, and ai ∈ {0, 1}. (Note that x2i = xi for all xi ∈ F2 , so
+monomials containing higher-order factors play no role.) Hence, any function f : Ω → F2 can be uniquely expressed
+as a polynomial
+X
+(S3)
+g(a)xa1 1 · · · xamm
+f (x) =
+a∈{0,1}m
+
+for some coefficients g(a) ∈ F2 . Equivalently, FΩ
+2 is naturally isomorphic to the Boolean coordinate ring in m
+2
+:=
+variables, denoted
+B
+F
+[x
+,
+.
+.
+.
+,
+x
+]/⟨x
+−
+x
+,
+. . . , x2m − xm ⟩. As a vector space, Bm decomposes as the direct
+m
+2
+1
+m
+1
+1 
+Lm
+m
+sum Bm = s=0 (Bm )s of the dim(Bm )s = s -dimensional linear subspaces
+(Bm )s = SpanF2 {xi1 · · · xis | 1 ≤ i1 < · · · < is ≤ m} ⊆ FΩ
+2
+
+(S4)
+
+spanned by the squarefree monomials of degree s.
+Definition S1. The classical Reed-Muller code of type (r, m), where 0 ≤ r ≤ m, is the span of the evaluation vectors
+of all polynomials of degree at most r:
+RM(r, m) :=
+
+
+
+Eval(f ) f : Ω → F2 , deg(f ) ≤ r =
+
+r
+M
+
+(Bm )s ⊆ FΩ
+2.
+
+(S5)
+
+s=0
+
+The Reed-Muller code for r = −1 is defined to be the trivial subspace, RM(−1, m) := {0}, where 0 ∈ FΩ
+2 is the zero
+function.
+
+Pr
+Since RM(r, m) is the direct sum of all (Bm )s with s ≤ r, it has dimension k(r, m) = s=0 m
+s . A logical message
+µ ∈ Fk2 is used to define the coefficients of a polynomial fµ ∈ FΩ
+2 , which is canonically identified with its evaluation
+vector to yield an encoded message of length 2m . The distance d(r, m) of this code is determined by the
+ m−rof
+Prpolynomials
+highest degree, and it may be shown that d(r, m) = 2m−r [S68]. In summary, RM(r, m) has type [2m , s=0 m
+].
+s ,2
+From the definition it follows that, for fixed m, the Reed-Muller codes RM(r, m) form a family ordered by strict
+inclusion
+even
+RM(−1, m) = {0} ⊂ RM(0, m) = C2rep
+⊂ RM(m, m) = FΩ
+m ⊂ RM(1, m) ⊂ · · · ⊂ RM(m − 1, m) = C2m
+2,
+
+(S6)
+
+even
+where C2rep
+the even-weight code. Another important property of Reed-Muller codes is
+m is the repetition code and C2m
+that RM(r, m)⊥ = RM(m − r − 1, m), meaning that the duality operation acts to reorder the codes in the Reed-Muller
+family (note that the definition of RM(−1, m) ensures that this relation holds for all −1 ≤ r ≤ m).
+m
+m
+For any affine linear transformation T : Fm
+2 → F2 sending x 7→ Ax + b for some A ∈ GLm (F2 ) and b ∈ F2 ,
+−1
+the Boolean function (T f )(x) = f (T x) is a polynomial of the same degree as f . It follows that T permutes the
+codewords of RM(r, m), that is, it is an automorphism of this code. In fact, it can be shown that, for 1 ≤ r ≤ m − 2,
+this is the only class of transformations under which RM(r, m) is invariant, meaning Aut RM(r, m) = AGLm (F2 ) is
+the affine general linear group over F2 [S68, S69]. On the other hand, when r = −1, 0, m − 1 or m, the codes have the
+maximal automorphism group Aut RM(r, m) = S2m .
+
+2.
+
+Punctured Reed-Muller codes
+
+An important variant of RM(r, m) can be obtained by ‘puncturing’ each codeword by removing the coordinate
+corresponding to the zero vector in Ω, or equivalently by replacing Ω with the projective space P in the definition of
+RM(r, m). Like the elements of FΩ
+2 , functions f : P → F2 are completely characterised by their evaluation vectors,
+
+3
+which are strings giving the value of f on each of the n = 2m − 1 elements of P . These functions can similarly be
+expanded in the basis of monomials xa1 1 · · · xamm . However, as P contains only n points whereas there are a total of 2m
+such monomials, this
+Qm basis is overcomplete, meaning that one term can be omitted. This can also be seen by noting
+that the function i=1 (1 + xi ) = 0 vanishes identically for all x ∈ P , giving a non-trivial linear relationship between
+the monomials. By convention, the top-degree monomial x1 · · · xm is excluded from the basis set and a function
+f : P → F2 is uniquely expressed as
+X
+f (x) =
+g(a)xa1 1 · · · xamm .
+(S7)
+a∈{0,1}m
+a̸=(1,...,1)
+
+Qm
+Lm−1 ∗
+∗
+∼ ∗
+This decomposition allows us to identify FP
+2 = Bm := Bm /⟨ i=1 (1 + xi )⟩ =
+s=0 (Bm )s , where (Bm )s is the linear
+P
+span of all degree-s polynomials in F2 .
+Definition S2. The punctured Reed-Muller code of type (r, m), where 0 ≤ r ≤ m − 1, is obtained from RM(r, m)
+by deleting the coordinate corresponding to evaluation at the point 0 ∈ Ω, that is,
+RM∗ (r, m) = Punct0 RM(r, m) =
+
+
+
+Eval(f ) f : P → F2 , deg(f ) ≤ r =
+
+r
+M
+
+∗
+(Bm
+)s ⊆ FP
+2.
+
+(S8)
+
+s=0
+
+Punctured Reed-Muller codes have type [2m − 1,
+
+Pr
+
+s=0
+
+m
+m−r
+− 1] and satisfy the inclusion relations
+s ,2
+
+
+
+Cnrep = RM∗ (0, m) ⊂ RM∗ (1, m) ⊂ · · · ⊂ RM∗ (m − 2, m) ⊂ RM∗ (m − 1, m) = FP
+2.
+
+(S9)
+
+Since RM∗ (r, m) is obtained by puncturing RM(r, m) at the coordinate indexed by 0 ∈ Fm
+2 , an affine permutation
+T : x 7→ Ax + b descends to a permutation of the punctured coordinates if and only if it fixes the origin, meaning
+b = 0. Correspondingly, it may be shown that Aut RM∗ (r, m) = GLm (F2 ) for 1 ≤ r ≤ m − 2, while Aut RM∗ (0, m) =
+Aut RM∗ (m − 1, m) = Sn .
+3.
+
+Shortened Reed-Muller codes
+
+Each punctured Reed-Muller code contains the repetition code RM∗ (0, m) = Cnrep = F2 1, where 1 ∈ FP
+2 is the
+constant function. The orthogonal complement of Cnrep in RM∗ (r, m) is known as the shortened Reed-Muller code
+RM∗ (r, m),
+RM∗ (r, m) = F2 1 ⊕ RM∗ (r, m).
+
+(S10)
+
+Shortened Reed-Muller codes can also be obtained directly from the code RM(r, m) by first restricting to those
+functions which vanish at zero, then puncturing on this coordinate:
+r
+M
+
+∗
+(Bm
+)s
+RM∗ (r, m) = Punct0 Eval(f ) f : Ω → F2 , deg(f ) ≤ r, f (0) = 0 =
+
+(S11)
+
+s=1
+
+From
+these definitions it can be shown that the codes RM∗ (r, m) are linear codes of type [2m −
+ of
+Pr either
+m
+m−r
+1, s=1 s , 2
+], and that they fit into the chain of inclusions
+{0} = RM∗ (0, m) ⊂ RM∗ (1, m) ⊂ · · · ⊂ RM∗ (m − 2, m) ⊂ RM∗ (m − 1, m) = Cneven ,
+
+(S12)
+
+where Cneven = [Cnrep ]⊥ is the even-weight code.
+As a consequence of a general relationship between the punctured and shortened variants C ∗ and C∗ of any classical
+code C, namely that (C∗ )⊥ = (C ⊥ )∗ and (C ∗ )⊥ = (C ⊥ )∗ [S70], the punctured and shortened Reed-Muller codes are
+related by taking duals:
+RM∗ (r, m)⊥ = RM∗ (m − 1 − r, m),
+⊥
+
+∗
+
+RM∗ (r, m) = RM (m − 1 − r, m).
+
+(S13a)
+(S13b)
+
+Since the inner product is invariant under permutations, the automorphism group of a code is unchanged by taking
+the dual, that is, Aut C ⊥ = Aut C. It follows that Aut RM∗ (r, m) = Aut RM∗ (m − r − 1, m)⊥ = GLm (F2 ) for
+1 ≤ r ≤ m − 2, while Aut RM∗ (r, m) = Sn if r = 0 or m − 1.
+
+4
+C.
+
+Uniqueness of Reed-Muller codes
+
+Let F be a field and G be a group. A vector space Fn is an FG-(permutation) module when it carries a linear
+permutation action of G, and an FG-submodule of Fn is a linear subspace C ≤ Fn that is invariant with respect to this
+action. In other words, C is a linear code over F such that G ≤ Aut C. In particular, classifying the FG submodules of
+Fn is exactly equivalent to classifying the G-invariant codes of length n. Ref. [S66] classifies the KGLm (F2 )-submodules
+of Kn under the standard action of GLm (Fq ), where n = (q m − 1)/(q − 1) for some prime power q = pt and K is the
+algebraic closure of Fq . Specialising to the binary case where q = 2, the main theorem of Ref. [S66] has the following
+statement.
+S∞
+Proposition S3 ([S66], Theorem A). Let K ≡ F2 = t=1 F2t be the algebraic closure of F2 , let G = GLm (F2 ), and
+P
+consider the natural action s of G on P := Fm
+2 \{0}. The space K = {f | f : P → K} is a KG-module under this
+P
+action, and decomposes as
+PK = K1⊕YP , where K1 is the space of constant functions on P and YP is the kernel of the
+map KP → K, f 7→ n−1 p∈P f (p). The KG-submodule lattice of YP is isomorphic to the set H = {0, 1, 2, . . . , m − 1}
+with the natural order 0 < 1 < · · · < m − 1. In other words, each submodule Yr of YP is labelled by an element r ∈ H,
+and the Yr are ordered by strict inclusion as
+0 = Y0 ⊂ Y1 ⊂ · · · ⊂ Ym−1 = YP .
+
+(S14)
+
+Moreover, the Yr are given explicitly by Yr = YP ∩ Fr , where
+Fr =
+
+r
+M
+
+SpanK {xi1 · · · xis | 1 ≤ i1 < · · · < is ≤ m} ⊆ KP
+
+(S15)
+
+s=0
+
+Q
+and KP has been identified with K[x1 , . . . , xm ]/⟨ i (1 + xi ), x21 − x1 , . . . , x2m − xm ⟩.
+Proposition S1 follows as a consequence of Proposition S3 via the following corollary.
+Corollary S1. The only binary linear codes of length n = 2m −1 with automorphism group containing GLm (F2 ) are the
+punctured Reed-Muller codes RM∗ (r, m), and the shortened Reed-Muller codes RM∗ (r, m), where r = 0, 1, . . . , m − 1.
+P
+Proof. Extension of scalars along F2 ,→ K identifies K ⊗F2 FP
+2 with K , and the map v 7→ 1 ⊗F2 v injectively embeds
+P
+P
+FP
+into
+K
+.
+Moreover,
+for
+a
+submodule
+C
+≤
+F
+,
+the
+map
+ϕ
+:
+C
+→
+7
+K
+⊗F2 C ⊆ KP is injective, since C = ϕ(C) ∩ FP
+2
+2
+2.
+The submodules Yr of YP are canonically identified with the scalar extensions of the shortened Reed-Muller codes
+RM∗ (r, m), that is
+
+Yr ∼
+= K ⊗F2 RM∗ (r, m),
+
+(S16)
+
+K1 ⊕ Yr ∼
+= K ⊗F2 RM∗ (r, m).
+
+(S17)
+
+and similarly
+
+By Proposition S3, the KGLm (F2 )-submodules of KP are precisely the spaces Yr and K1 ⊕ Yr for 0 ≤ r ≤ m − 1. Since
+the map ϕ is injective, this implies that the shortened and punctured Reed-Muller codes are the unique F2 GLm (F2 )submodules of FP
+2 ; this is equivalent to the statement of the corollary.
+The results of Ref. [S66] are significantly more general than the special case outlined above: it describes the full
+submodule lattice decomposition of FPq , where P = (Fkq \{0})/F∗q , under the natural action of GLk (Fq ) for any integer
+k and any prime power q = pt . In Section 5, we discuss this result in the context of qudit phantom codes.
+2.
+
+Proof of Theorem 4
+
+In this section, we prove the uniqueness of the punctured hypercube codes.
+Theorem 4. For k ≥ 5 and k = 3, the only binary CSS phantom codes of type [[2k − 1, k, d]] with d > 1 are the
+punctured hypercube codes (up to CSS isomorphism).
+To prove Theorem 4, we split up the quantum CSS code Q into its classical constituent codes CX and CZ , and analyse
+each component individually. Because the permutation automorphism group of Q contains G as a subgroup, where
+G is the GLk (F2 ) extension defined in Eq. (4), it follows that both CX and CZ must have (classical) automorphism
+groups containing G. The following lemma establishes that, when the bound n ≥ 2k − 1 is saturated, no non-trivial
+group extension is possible, and the classical automorphism groups must both contain GLk (F2 ) as a subgroup.
+
+5
+Lemma S1. For a phantom code encoding k ≥ 5 or k = 3 logical qubits into n = 2k − 1 physical qubits, the group N
+defined in Eq. (5) is trivial, meaning G/N = G ∼
+= GLk (F2 ).
+`
+k
+Proof. Let Ω be a set of size n = 2 − 1, and let the N -orbits on Ω be ∆1 , . . . , ∆t ⊆ Ω with Ω = i ∆i . Because
+N ◁ G, the group G permutes the set of N -orbits (for α ∈ Ω, we have g · (N · α) = N · (g · α)). Let K be the kernel of
+this action, that is,
+K := {g ∈ G | g · ∆i = ∆i for all i = 1, . . . , t}.
+
+(S18)
+
+Then N ⊴ K ⊴ G, so G/K ∼
+= (G/N )/(K/N ) is a quotient of G/N ∼
+= GLk (F2 ). The simplicity of GLk (F2 ) then implies
+that either (i ) G/K = GLk (F2 ) or (ii ) G/K = 1. Case (i ) can be immediately ruled out as G/K ∼
+= GLk (F2 ) would
+imply the existence of a faithful permutation representation of degree t < n, which is contradicted by the minimality
+of n. Hence G/K = 1, meaning every N -orbit is actually G-invariant.
+We now wish to show that the action of N is transitive. Suppose for contradiction that t ≥ 2, and pick an N -orbit,
+say ∆ ≡ ∆1 , with |∆| < n. Let G∆ and N∆ be the subgroups of S|∆| induced by the actions of G and N on ∆.
+Then N∆ ⊴ G∆ , and G∆ /N∆ is again a quotient of GLk (F2 ), hence either trivial or isomorphic to GLk (F2 ). By
+Proposition 1, the latter would imply
+n = µ(GLk (F2 )) = µ(G∆ /N∆ ) ≤ µ(G∆ ) ≤ |∆| < n,
+
+(S19)
+
+a contradiction, so G∆ /N∆ = 1. Since this holds for all N -orbits ∆i , we get a homomorphism ρ : G ,→ G∆1 ×· · ·×G∆t ,
+g 7→ (g|∆1 , . . . , g|∆t ) that is injective since each ∆i is invariant under G. Moreover, ρ(N )◁ρ(G) and, by the injectivity of
+ρ, we have ρ(G)/ρ(N ) ∼
+= G/N ∼
+= GLk (F2 ), so GLk (F2 ) is isomorphic to a quotient of the direct product G∆1 ×· · ·×G∆t .
+By induction using Proposition 6, it follows that GLk (F2 ) is isomorphic to a quotient of some G∆i ≤ S|∆i | with |∆i | < n,
+contradicting the minimality of n [S71]. Hence t = 1 and N acts transitively on Ω.
+Now let α ∈ Ω, and let Gα := StabG (α) ≤ Sn−1 be the point stabiliser of α. Since N is transitive, there exists
+some n ∈ N such that g · α = n · α. This implies (n−1 g) · α = α, meaning n−1 g ∈ Gα . Hence g = n(n−1 g) ∈ N Gα for
+every g ∈ G, which implies that G = N Gα . Therefore, by Proposition 3 we have
+GLk (F2 ) ∼
+= G/N ∼
+= N Gα /N ∼
+= Gα /(Gα ∩ N ).
+
+(S20)
+
+n = µ(GLk (F2 )) = µ[Gα /(Gα ∩ N )] ≤ µ(Gα ) ≤ n − 1
+
+(S21)
+
+By Proposition 1, this implies that
+
+a contradiction. Thus N = 1.
+Proof of Theorem 4. A permutation automorphism of a CSS code preserves all X- and Z-type stabilisers, meaning
+that both constituent classical codes CX and CZ must have automorphism groups that contain G as a subgroup. By
+Lemma S1, when n = 2k − 1 we must have G = GLk (F2 ), so both CX and CZ must contain GLk (F2 ) as a subgroup. It
+turns out that for k ≥ 5 and k = 3, the only classical linear codes of length 2k −1 with automorphism group containing
+GLk (F2 ) are the punctured and shortened Reed-Muller codes RM∗ (r, k) and RM∗ (r, k), where r = 0, 1, . . . , k − 1. This
+fact follows from the results of Ref. [S66], as explained in detail in Section 1. Hence, both CX and CZ must be one
+of these codes. We now analyse each possible case.
+⊥
+≤ CZ is
+Case (i) CX = RM∗ (r, k), CZ = RM∗ (s, k). The CSS condition CX
+RM∗ (r̄, k) = Cnrep ⊕ RM∗ (r̄, k) ≤ RM∗ (s, k)
+
+(S22)
+
+where Cnrep is the repetition code of length n, and r̄ = k − 1 − r. Eq. (S22) cannot be satisfied as Cnrep is not contained
+in any shortened Reed-Muller code, so this pair does not give a valid CSS code.
+Case (ii) CX = RM∗ (r, k), CZ = RM∗ (s, k). Without loss of generality we assume r ≥ s, in which case the CSS
+condition RM∗ (r, k) ≥ RM∗ (s̄, k) requires r ≥ s̄, where s̄ = k − 1 − s. Writing r = s̄ + a for some
+ a ≥ 0, the dimension
+Ps̄+a
+of a CSS code Q formed from CX and CZ is dim Q = dim CX − dim CZ⊥ = 1 + p=s̄+1 kp . Since for k ≥ 3 the
+right-hand side is either 1 or larger than k, there is no solution over r, s that yields dim Q = k, hence no code of this
+form can have the desired maximal logical dimension.
+Case (iii) CX = RM∗ (r, k), CZ = RM∗ (s, k). The CSS condition reads RM∗ (r̄, k) ≥ RM∗ (s̄, k), which holds
+whenever r ≥ s̄. Writing r = s̄ + a forPsome a ≥
+ 0, the dimension of the resultant CSS code, which we denote
+s̄+a
+QRM∗ (r, s), is then dim QRM∗ (r, s) = p=s̄+1 kp . For k ≥ 3, this is solved only by (s̄, a) = (0, 1) or (k − 2, 1),
+corresponding to (r, s) = (1, k − 1) or (k − 1, 1). The code QRM∗ (1, k − 1) has trivial Z-distance dZ = 1, since
+⊥
+⊥
+the fact that CX
+= RM∗ (k − 2, k) has distance 3 implies that CZ \CX
+= Fn2 \ RM∗ (k − 2, k) contains an element of
+∗
+weight 1. Hence QRM (k − 1, 1), which is the punctured hypercube code, is the unique binary CSS code of type
+[[2k − 1, k, d > 1]].
+
+6
+(a)
+
+011
+
+111
+
+(b)
+
+011
+
+111
+
+(c)
+
+011
+
+111
+
+Z1
+s3
+
+X3
+
+001
+
+101
+
+001
+
+101
+
+s2
+s0
+
+Z ′1
+
+Z2
+001
+
+X2
+s1
+
+101
+
+Z3
+X
+
+X′
+
+1
+
+2
+
+Z ′3
+010
+
+000
+
+110
+
+100
+
+010
+
+110
+
+000
+
+100
+
+010
+
+000
+
+110
+
+100
+
+FIG. S1. Punctured hypercube codes. (a) Stabilisers and (b) logical operators of the [[7, 3, 2]] punctured (hyper)cube code.
+(c) The logical CNOT21 gate can be performed by reflecting the square face 100-101-111-110 about a line of symmetry: this
+maps Z 1 7→ Z 1 Z 2 and X 2 7→ X 1 X 2 , while preserving all other logical operators up to a stabiliser.
+3.
+
+Punctured hypercube codes
+
+The punctured hypercube code of dimension D is a [[2D − 1, D, 2]] CSS code defined by CX = RM∗ (D − 1, D)
+and CZ = RM∗ (1, D), where RM∗ (r, m) and RM∗ (r, m) are respectively the punctured and shortened classical ReedMuller codes described in Section 1 B. Theorem 4 shows that these codes are the unique family of phantom CSS
+codes with non-trivial distance that saturate the bound n ≥ 2k − 1. We now explain how the polynomial evaluation
+scheme used to define the constituent classical Reed-Muller codes provides a convenient geometric description of the
+punctured hypercube codes, and we illustrate this with the example of the [[7, 3, 2]] code.
+A.
+
+Geometric interpretation of Reed-Muller codes
+
+Recall that the Reed-Muller code RM(r, m) is the set of evaluation vectors of binary polynomials in m variables
+of degree at most r. For a polynomial f : Fm
+2 → F2 , the evaluation vector Eval(f ) lists the values of f (x) for all
+x ∈ Ω = Fm
+2 . By identifying Ω as an m-dimensional hypercube, we can associate each such polynomial with a
+geometric region of Ω, namely those points x ∈ Ω where f (x) = 1. For example, the monomial f (x) = xi corresponds
+to the half-cube where xi = 1, while f (x) = 1 + xi indicates the half-cube xi = 0. More generally, for a set S ⊆ [m]
+of size |S| = r and a binary vector b ∈ FS2 , define
+Y
+χS,b (x) :=
+(1 + bi + xi ),
+(S23)
+i∈S
+
+as the indicator for the region {x ∈ Ω | xi = bi for all i ∈ S} defined by S and b. Geometrically, this is a coordinatealigned affine subspace of codimension r.
+Every polynomial of degree ≤ r can be expressed as a linear combination of the indicator functions {χS,b | S ⊆
+[m], |S| = r, b ∈ FS2 }. To see this, note that all degree-r monomials are indicator functions with all bi = 1. Moreover,
+any indicator function for a set T ⊂ [m] of size |T | = r − 1 can be expressed as a linear combination of codimension-r
+indicators by inserting factors of (1+xi )+xi = 1, for example x2 (1+x3 ) = (1+x1 )x2 (1+x3 )+x1 x2 (1+x3 ). Hence, by
+induction the codimension-r indicator functions form an overcomplete basis of the Reed-Muller code RM(r, m). This
+provides a geometric picture of RM(r, m): it is generated by the coordinate-aligned affine subspaces of codimension
+r in Ω.
+This picture naturally generalises to the punctured and shortened Reed-Muller codes. The space P = Ω\{0} used in
+the definition of these codes is constructed by removing the zero vertex from the m-dimensional hypercube. Codewords
+of RM∗ (r, m) are obtained simply by removing the entry corresponding to this vertex from all codewords of RM(r, m),
+which implies RM∗ (r, m) is generated by the punctured evaluation vectors corresponding to the codimension-r coordinate subspaces of Ω. If such a subspace contains 0, its punctured image is that subspace with the origin removed.
+On the other hand, a polynomial f (x) ∈ RM(r, m) is a codeword of the shortened Reed-Muller code RM∗ (r, m) only
+if f (0) = 0. In particular, the generators χS,b satisfy χS,b (0) = 0 if and only if b ̸= 0. Geometrically, this means that
+an affine subspace of RM(r, m) is, after puncturing, an admissible generator of RM∗ (r, m) if and only if it does not
+contain the origin. In other words, RM∗ (r, m) is generated by the set of codimension-r affine subspaces that do not
+contain the origin.
+
+7
+B.
+
+Stabilisers and logical operators
+
+We now employ the geometric description of classical Reed-Muller codes to determine the stabilisers and logical
+operators of the [[2D − 1, D, 2]] quantum punctured hypercube code family. We set n = 2D − 1, CX = RM∗ (D − 1, D),
+and CZ = RM∗ (1, D) throughout.
+We begin by computing the X- and Z-type stabiliser spaces, which are given by the duals of CX and CZ . It follows
+⊥
+from Eq. (S13) that the X stabiliser space is SX = CX
+= RM∗ (0, D), while the Z stabiliser space is SZ = CZ⊥ =
+RM∗ (D − 2, D). It is straightforward to identify SX = Cnrep as the repetition
+Q code of length n, meaning that there
+is a single X-type stabiliser equal to the product of X over all sites, s0 = v∈P Xv . By Section 3 A, any codeword
+of SZ = RM∗ (D − 2, D) can be expressed as a binary linear combination of indicator functions of two-dimensional
+affine subspaces of P . In other words, the Z-stabilisers are generated by all square faces that do not contain the zero
+vertex.
+We now turn to the logical operators. The space of logical X-type Pauli operators is given by the quotient
+⊥
+LX = CZ /CX
+= RM∗ (1, D)/ RM∗ (0, D) = ⟨1, x1 , . . . , xD ⟩/⟨1⟩ ∼
+= ⟨x1 , . . . , xD ⟩.
+
+(S24)
+
+Hence, a representative set of independent X-type logical operators is given by the set of coordinate half-cubes defined
+by xi = 1 for i = 1, . . . , D. The space of Z-type logical operators is
+LZ = CX /CZ⊥ = RM∗ (D − 1, D)/ RM∗ (D − 2, D) ∼
+= ⟨x2 · · · xD , . . . , x1 · · · x̂i · · · xD , . . . , x1 · · · xD−1 ⟩ ,
+
+(S25)
+
+where the circumflex on x̂i indicates that this factor is omitted. The monomial x2 · · · xD is non-zero only when
+x2 = · · · = xD = 1, and therefore corresponds to an edge of length 1 parallel to the x1 -axis and connected to the
+all-ones vertex. Similar considerations apply to the other monomials in LZ .
+C.
+
+The [[7, 3, 2]] punctured hypercube code
+
+As a concrete example, we now describe the punctured hypercube code for D = 3. This is a [[7, 3, 2]] code that may
+be obtained by removing a single qubit from the [[8, 3, 2]] colour code [S72–S74].
+The eight points of Ω = F32 are the length-3 binary strings forming the vertices of a cube. By deleting the vertex
+000, which lies at the origin, we obtain theQpunctured cube P = Ω\{0}. A qubit is placed at each vertex of P . The
+code has a unique X-type stabiliser s0 = v∈P Xv , along with three Z-type stabilisers corresponding to the square
+faces of P not containing the 000 vertex:
+s1 = Z100 Z101 Z110 Z111 ,
+
+s2 = Z010 Z011 Z111 Z110 ,
+
+and
+
+s3 = Z001 Z011 Z111 Z101 .
+
+(S26)
+
+These arise from the indicator functions x1 , x2 , and x3 respectively: any degree-1 polynomial f (x) with f (0) = 0 can
+be expressed as a linear combination of these monomials. The X-type logical operators may be taken to be the same
+faces, only with the Z’s replaced with X’s, i.e.
+X 1 = X100 X101 X110 X111 ,
+
+X 2 = X010 X011 X111 X110 ,
+
+and
+
+X 3 = X001 X011 X111 X101 .
+
+(S27a)
+
+(Note that the Z stabilisers are always squares, while the logical X operators are generally codimension-1 subcubes;
+these shapes are the same only in dimension D = 3.) The Z-type logical operators consist of three edges emanating
+from the 111-vertex,
+Z 1 = Z011 Z111 ,
+
+Z 2 = Z101 Z111 ,
+
+Z 3 = Z110 Z111 .
+
+(S27b)
+
+The logical CNOT21 gate can be implemented by simultaneously exchanging qubits 101 and 111, and qubits 100
+and 110. Geometrically, this corresponds to reflecting the square face with vertices 100, 101, 111, and 110 about its
+symmetry axis parallel to the line 111-110. To see this, observe that this transformation changes the logical operators
+as
+X 1 7→ X 1 ,
+
+X 2 7→ X010 X011 X100 X101 = X 1 X 2 ,
+
+X 3 7→ X 3 ,
+
+Z 1 7→ Z011 Z101 = Z 1 Z 2 ,
+
+Z 2 7→ Z 2 ,
+
+Z 3 7→ Z100 Z101 = s1 Z 3 ,
+
+(S28)
+
+which, after accounting for equivalence modulo stabilisers, is exactly the action of the CNOT21 gate. By symmetry, all
+other logical CNOT gates may be similarly implemented by reflecting square faces across the corresponding symmetry
+axes.
+
+8
+4.
+
+An ((8, 24 , 2)) phantom code
+
+The bound given in Theorem 5 holds for all k ≥ 2 with the exception of k = 4. This isolated discrepancy stems
+from the exceptional isomorphism GL4 (F2 ) ∼
+= A8 , which implies that µ(GL4 (F2 )) = 8 in contrast to the usual value
+µ(GLk (F2 )) = 2k − 1. In this section we discuss this isomorphism and its relation to the finite projective geometry
+PG(3, 2) = F42 \{0}, before using it to construct a nontrivial phantom code of type ((8, 24 , 2)) [S37].
+We now give a brief outline of the organisation of this section. Section 4 A collects the group-theoretic and geometric
+background underlying the ((8, 24 , 2)) phantom code. Readers interested only in the explicit code construction may
+skip ahead to Section 4 B and consult Tables S1 and S2 for the required data. In Section 4 C, we demonstrate that,
+in addition to the A8 -invariance of the code space required by the phantom property, odd permutations also preserve
+the code, meaning that it is invariant under the full physical permutation group S8 . In fact, odd permutations realise
+the natural duality of PG(3, 2), and implement a non-Clifford gate Uc on the logical space. In Section 4 D we show
+that, in addition to this operation, the code also possesses a strongly transversal non-Clifford gate implemented by
+T ⊗8 . By Schur-Weyl duality, the invariance of the code under S8 guarantees that it decomposes into permutation
+modules. In Section 4 E we analyse this decomposition and employ it to find a complete set of (non-Pauli) operators
+stabilising the code space. Finally, in Section 4 F, we prove that no Pauli stabiliser phantom code of type [[8, 4]] exists.
+This shows that our code is not locally unitary equivalent to any phantom stabiliser code, and explains its absence
+from the exhaustive enumeration of CSS phantom codes carried out in Ref. [S36].
+
+A.
+
+PG(3, 2) and the exceptional isomorphism GL4 (F2 ) ∼
+= A8
+
+Rather than reproducing a complete proof of the abstract isomorphism GL4 (F2 ) ∼
+= A8 , which may be found, for
+example, in Refs. [S75–S77], we provide here an explicit realisation that is particularly convenient for the constructions
+that follow. This construction is entirely concrete, although it is necessarily non-canonical, since it depends both on
+the choice of basis of F42 and the labelling of the eight letters permuted by A8 . To construct the isomorphism, we
+will define a map ϕ : GL4 (F2 ) → A8 by specifying its action on a generating set of GL4 (F2 ), before checking that it is
+well-defined and confirming that its image is all of A8 .
+Let Eij be the 4 × 4 matrix with entries (Eij )kl = δik δjl , and let gij = 1 + Eij ∈ GL4 (F2 ) be an elementary
+transvection. The six adjacent transvections
+1 1 0 0
+1 0 0 0
+1 0 0 0
+g12 = 00 10 01 00 , g23 = 00 10 11 00 , g34 = 00 10 01 01 ,
+0001
+0001
+0001
+1 0 0 0
+1 0 0 0
+1 0 0 0
+(S29)
+g21 = 10 10 01 00 , g32 = 00 11 01 00 , g43 = 00 10 01 00 .
+0001
+
+0001
+
+0011
+
+generate GL4 (F2 ) [S59]. We specify their images in A8 under ϕ to be
+ϕ(g12 ) := (1 2)(3 4)(5 6)(7 8), ϕ(g23 ) := (1 5)(2 8)(3 7)(4 6), ϕ(g34 ) := (1 2)(3 8)(4 7)(5 6),
+ϕ(g21 ) := (1 4)(2 7)(3 8)(5 6), ϕ(g32 ) := (1 6)(2 5)(3 7)(4 8), ϕ(g43 ) := (1 4)(2 3)(5 6)(7 8).
+
+(S30)
+
+As noted above, this choice is not canonical but simply one convenient labelling for which the ensuing calculations work
+out cleanly. To prove that this assignment extends to a homomorphism, we make use of the standard presentation of
+GLk (F2 ) in terms of the elementary transvections.
+Proposition S4 (Theorem 2.3.8, Ref. [S78]). For k ≥ 3, the group GLk (F2 ) has a presentation with generators eij
+for i ̸= j, subject to the relations
+1. e2ij = 1,
+2. [eij , ekl ] = 1 if j ̸= k and i ̸= l, and
+3. [eij , ejk ] = eik if i, j, and k are distinct,
+where [x, y] := x−1 y −1 xy is the group commutator.
+These relations allow one to recover all elementary transvections from the six adjacent ones. For example, g13 =
+[g12 , g23 ], g24 = [g23 , g34 ], g14 = [g13 , g34 ] = [g12 , g24 ], and similarly for the remaining gij . The same formulas therefore
+
+9
+(a)
+
+(b)
+
+FIG. S2. PG(3, 2). The finite projective geometry PG(3, 2) consists of the 15 non-zero elements of F42 . (a) The 35 projective
+lines of PG(3, 2), shown here both as straight lines and loops within the tetrahedron, correspond to the 2-dimensional linear
+subspaces of F42 . Every line contains 3 points, and every point is contained in 7 lines. (The colours of the highlighted lines
+were chosen for purely aesthetic reasons, and have no intrinsic meaning.) (b) The 15 projective planes of PG(3, 2) correspond
+to the 3-dimensional linear subspaces of F42 . Every plane contains 7 lines and 7 points. The particular plane highlighted here
+is the orthogonal complement of the point 1010.
+
+determine the images of the remaining transvections under ϕ. Concretely, one finds
+ϕ(g13 ) = [ϕ(g12 ), ϕ(g23 )] = (1 3)(2 4)(5 7)(6 8)
+ϕ(g24 ) = [ϕ(g23 ), ϕ(g34 )] = (1 7)(2 4)(3 5)(6 8)
+ϕ(g14 ) = [ϕ(g13 ), ϕ(g34 )] = (1 5)(2 6)(3 7)(4 8)
+
+(S31a)
+(S31b)
+(S31c)
+
+(these particular elements will be needed later when we construct a certain stabiliser subgroup).
+∼
+
+Lemma S2. The rule ϕ extends to a well-defined isomorphism ϕ : GL4 (F2 ) → A8 .
+Proof. To show that the assignment given in Eq. (S30) defines a homomorphism, it is sufficient to verify that the
+chosen images of the elementary generators satisfy the defining relations of GL4 (F2 ). This is readily confirmed by
+direct calculation. Since each ϕ(gij ) is a product of four transpositions, it is an even permutation, so the image lies in
+A8 . To prove that ϕ is an isomorphism, it suffices to compare the orders of the groups A8 , GL4 (F2 ), and Im ϕ. On the
+Q4−1
+one hand, |GL4 (F2 )| = l=0 (24 − 2l ) = 20160, while |A8 | = 8!/2 = 20160. Finally, it can be verified - for example, by
+using a computer algebra system such as Mathematica - that the subgroup of S8 generated by the six permutations
+ϕ(g12 ), ϕ(g23 ), ϕ(g34 ), ϕ(g21 ), ϕ(g32 ), and ϕ(g43 ) also has order 20160. Hence, ϕ is an injective homomorphism from
+GL4 (F2 ), and its image is all of A8 , so ϕ is an isomorphism.
+We now use ϕ to compare two natural, faithful, transitive actions of the isomorphic groups GL4 (F2 ) and A8 .
+First, recall that GL4 (F2 ) acts faithfully on the non-zero vectors of F42 via matrix multiplication (cf. Section 1 A).
+Since F∗2 = {1}, each 1-dimensional linear subspace of F42 contains exactly one non-zero vector, so we can identify the
+points of the projective space PG(3, 2) := F42 \{0} with the 24 − 1 = 15 non-zero vectors themselves.
+Before turning to the induced group action of GL4 (F2 ) on subspaces, it is useful to recount some facts about the
+finite geometry PG(3, 2). Every pair of distinct points u, v ∈ PG(3, 2) spans a unique line, namely ⟨u, v⟩ = {u, v, u+v},
+and the set of all such lines is denoted
+L := {ℓ = {u, v, u + v} | u, v ∈ PG(3, 2), u ̸= v} .
+
+(S32)
+
+4
+These projective lines correspond to
+4the 2-dimensional linear subspaces of F2 , and their number is given by the
+Gaussian binomial coefficient |L| = 2 2 = 35. Dually, the planes of PG(3, 2) correspond to the 3-dimensional linear
+
+10
+ℓ
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+
+{u, v, u + v}
+1000, 0100, 1100
+1000, 0010, 1010
+1000, 0110, 1110
+1000, 0001, 1001
+1000, 0101, 1101
+1000, 0011, 1011
+1000, 0111, 1111
+0100, 0010, 0110
+0100, 1010, 1110
+0100, 0001, 0101
+0100, 1001, 1101
+0100, 0011, 0111
+0100, 1011, 1111
+1100, 0010, 1110
+1100, 1010, 0110
+1100, 0001, 1101
+1100, 1001, 0101
+1100, 0011, 1111
+
+b(ℓ)
+10101010
+00110011
+01100110
+11110000
+01011010
+11000011
+01101001
+11010010
+10000111
+01100011
+00110110
+10110001
+00011011
+11100001
+01001011
+10010011
+00111001
+01110010
+
+Generators
+Id
+g23 g32
+g32
+g34 g23 g43 g32
+g32 g43 g32
+g23 g43 g32
+g43 g32
+g12 g23 g21 g32
+g12 g21 g32
+g12 g34 g23 g21 g43 g32
+g12 g34 g21 g43 g32
+g12 g23 g21 g43 g32
+g12 g21 g43 g32
+g23 g21 g32
+g21 g32
+g34 g23 g21 g43 g32
+g34 g21 g43 g32
+g23 g21 g43 g32
+
+ℓ⊥
+20
+10
+28
+8
+22
+12
+30
+4
+24
+2
+21
+6
+25
+16
+32
+14
+23
+18
+
+ℓ
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+
+{u, v, u + v}
+1100, 1011, 0111
+0010, 0001, 0011
+0010, 1001, 1011
+0010, 0101, 0111
+0010, 1101, 1111
+1010, 0001, 1011
+1010, 1001, 0011
+1010, 0101, 1111
+1010, 1101, 0111
+0110, 0001, 0111
+0110, 1001, 1111
+0110, 0101, 0011
+0110, 1101, 1011
+1110, 0001, 1111
+1110, 1001, 0111
+1110, 0101, 1011
+1110, 1101, 0011
+
+b(ℓ)
+00100111
+10100110
+01101010
+01110100
+01000111
+10101001
+01100101
+11010001
+11100010
+00111010
+10100011
+00010111
+01110001
+00110101
+01010011
+10110010
+00101011
+
+Generators
+g21 g43 g32
+g23 g12 g34 g32 g23 g21 g43 g32
+g23 g43 g34 g32 g21 g43 g32
+g23 g12 g32 g23 g21 g43 g32
+g43 g32 g23 g21 g43 g32
+g34 g23 g34 g32 g21 g43 g32
+g23 g34 g32 g21 g43 g32
+g43 g32 g21 g43 g32
+g34 g43 g32 g21 g43 g32
+g12 g34 g32 g23 g21 g43 g32
+g43 g34 g32 g21 g43 g32
+g12 g32 g23 g21 g43 g32
+g12 g32 g21 g43 g32
+g34 g32 g23 g21 g43 g32
+g34 g32 g21 g43 g32
+g32 g21 g43 g32
+g32 g23 g21 g43 g32
+
+ℓ⊥
+35
+1
+11
+5
+17
+9
+13
+26
+34
+3
+29
+7
+33
+15
+31
+27
+19
+
+TABLE S1. The projective space PG(3, 2) contains exactly 35 projective lines ℓ = ⟨u, v⟩. Since the action of GL4 (F2 ) on these
+lines is transitive, every line ℓ may be written as ℓ = gℓ · ℓ0 for some gℓ ∈ GL4 (F2 ), where ℓ0 = ⟨e1 , e2 ⟩ is the fixed reference
+line. The column labelled ‘Generators’ records one such element gℓ , expressed as a word in the elementary transvections
+listed in Eq. (S29). Under the action isomorphism between GL4 (F2 ) ↷ L and A8 ↷ W , each line corresponds to an unordered
+complementary pair w(ℓ) = {b(ℓ), b̄(ℓ)} ∈ W . The column ‘b(ℓ)’ provides a representative string b(ℓ), chosen as b(ℓ) := ϕ(gℓ ) · b0 ,
+where b0 = b(ℓ0 ) = 10101010. Finally, the column ‘ℓ⊥ ’ gives the index of the dual lines under the orthogonal complement
+operation defined in Eq. (S39)
+
+
+
+subspaces of F42 . There are 43 2 = 41 2 = 15 such planes, and each such plane contains 23 −1 = 7 points. The incidence
+structure is highly regular: every point lies on exactly 7 lines, every line contains exactly 3 points, every plane contains
+exactly 7 points and 7 lines, and every line lies in exactly 3 planes. This remarkably symmetric structure is illustrated
+in Fig. S2 with the ‘tetrahedral model’ of PG(3, 2). Tables S1 and S2 moreover give the incidence data for all lines
+and points in PG(3, 2).
+The action of GL4 (F2 ) on the vectors of F42 preserves the dimensions of linear subspaces, and therefore induces actions
+on the points, lines and planes of PG(3, 2). In particular, the action of GL4 (F2 ) on L given by g · {u, v, u + v} =
+{gu, gv, gu + gv} is both faithful and transitive. On the A8 side, there is a standard degree-35 action on the set W of
+unordered partitions of an 8-element set into two subsets of size 4 [S77, Chapter 6]. It is convenient to encode such
+partitions by binary strings: writing b̄ := 1 · · · 1 + b for the bitwise complement of a binary string b ∈ F82 , define
+W := {b ∈ F82 | |b| = 4}/{b ∼ b̄},
+(S33)
+
+where |b| denotes the Hamming weight of b. Note that |W | = 84 /2 = 35 = |L|. Since the natural permutation action
+of A8 is 4-transitive [S79], it induces a transitive action on W .
+The key point for our purposes is that, perhaps surprisingly, the action of GL4 (F2 ) on the 35 projective lines L is
+isomorphic to the action of A8 on the unordered 4-4 bipartitions W . In Section 4 B we will utilise this correspondence
+to construct a length-8 phantom code with four logical qubits. To prove this isomorphism, we will use the following
+elementary lemma, which provides a convenient criterion for recognising when two transitive G-sets are equivalent.
+Recall that if a group G acts on a set X, the stabiliser of an element x ∈ X is StabG (x) := {g ∈ G | g · x = x}.
+Lemma S3. Let G act transitively on sets X and Y , and fix points x0 ∈ X and y0 ∈ Y . If StabG (x0 ) = StabG (y0 )
+then the rule defined by F (x0 ) = y0 and F (g · x0 ) = g · y0 is a well-defined G-equivariant bijection F : X → Y .
+Proof. Since the action of G on X is transitive, every x ∈ X can be written in the form x = g · x0 for some g ∈ G.
+If two such expressions represent the same element, say x = g · x0 = g ′ · x0 , then g −1 g ′ ∈ StabG (x0 ). By assumption
+this implies g −1 g ′ ∈ StabG (y0 ), so g · y0 = g ′ · y0 and the formula F is independent of the chosen representative g, i.e.
+it is well-defined. This map is G-equivariant by construction,
+F (g · x) = F (g · (g ′ · x0 )) = (gg ′ ) · y0 = g · F (g ′ · x0 ) = g · F (x),
+
+(S34)
+
+11
+and it is surjective because the action of G on Y is transitive. Finally, it is injective because if F (x) = F (x′ )
+with x = g · x0 and x′ = g ′ · x0 , then g · F (x0 ) = g ′ · F (x0 ), so g −1 g ′ ∈ StabG (y0 ) = StabG (x0 ), which implies
+x = g · x0 = g ′ · x0 = x′ .
+We next compute the stabiliser of a convenient reference line. Let ℓ0 := ⟨e1 , e2 ⟩, where e1 , . . . , e4 is the standard
+basis of F42 .
+Lemma S4. The stabiliser group of ℓ0 under GL4 (F2 ) has order 576 and is generated by g12 , g21 , g34 , g43 , g13 , g14 , g23
+and g24 .
+Proof. A matrix g ∈ GL4 (F2 ) stabilises ℓ0 if and only if it preserves the 2-dimensional subspace spanned by e1 and e2 .
+Relative to the decomposition F42 = ⟨e1 , e2 ⟩ ⊕ ⟨e3 , e4 ⟩, this means precisely that g is block upper-triangular, so
+(
+
+A B
+0 D
+
+StabGL4 (F2 ) (ℓ0 ) =
+
+)
+
+!
+
+A, D ∈ GL2 (F2 ), B ∈ M2×2 (F2 ) .
+
+(S35)
+
+The order of this group is therefore | StabGL4 (F2 ) (ℓ0 )| = |GL2 (F2 )|2 · |M2×2 (F2 )| = 62 · 24 = 576. To determine a set of
+generators of StabGL4 (F2 ) (ℓ0 ), observe that any matrix in this group factors as
+A B
+0 D
+so defining
+(
+M=
+
+1 B′
+0 1
+
+!
+
+)
+
+!
+′
+
+B ∈ M2×2 (F2 ) ,
+
+1 BD−1
+=
+0
+1
+
+(
+K1 =
+
+A 0
+0 1
+
+!
+
+A 0
+0 1
+
+!
+
+!
+
+1 0 ,
+
+)
+
+!
+
+(S36)
+
+0 D
+
+A ∈ GL2 (F2 ) ,
+
+(
+K2 =
+
+1 0
+0 D
+
+)
+
+!
+
+D ∈ GL2 (F2 ) , (S37)
+
+we have that StabGL4 (F2 ) (ℓ0 ) = ⟨M, K1 , K2 ⟩. The subgroup K1 ∼
+= GL2 (F2 ) is generated by g12 and g21 , while
+
+b12
+∈ M2×2 (F2 ) one has
+K2 ∼
+= GL2 (F2 ) is generated by g34 and g43 . Finally, for any B = bb11
+21 b22
+!
+
+1 B = gb11 gb12 gb21 gb22 ,
+13 14 23 24
+0 1
+
+(S38)
+
+so M is generated by g13 , g14 , g23 , and g24 . Combining these three generating families proves the claim.
+We may now compare the GL4 (F2 ) and A8 actions described above.
+Lemma S5. The action of GL4 (F2 ) on L is isomorphic to the action of A8 on W .
+Proof. Since ϕ : GL4 (F2 ) → A8 is an isomorphism, we may transport the natural action of A8 on W to an action of
+GL4 (F2 ) on this same set by defining g ⋆ w := ϕ(g) · w. Here w = {b, b̄} ∈ W is an equivalence class of length-8 binary
+strings, and · denotes the standard action of A8 on W . The action ⋆ is transitive because the original A8 action is
+transitive.
+Having fixed the reference line ℓ0 = ⟨e1 , e2 ⟩, we now choose a compatible base string in W . Defining b0 := 10101010 ∈
+F82 , it may be checked directly that for each generator g ∈ {g12 , g21 , g34 , g43 , g13 , g14 , g23 , g24 } of StabGL4 (F2 ) (ℓ0 ) (cf.
+Lemma S4), the corresponding element ϕ(g) ∈ A8 stabilises the unordered complementary pair w0 := {b0 , b̄0 } ∈ W
+(the explicit forms of these permutations are given in Eqs. (S30) and (S31)). Hence ϕ(StabGL4 (F2 ) (ℓ0 )) ⊆ StabA8 (w0 ),
+and because ϕ is an isomorphism we have |ϕ(StabGL4 (F2 ) (ℓ0 ))| = 576. It remains to compute the order of StabA8 (w0 ).
+To preserve the unordered pair w0 , a permutation may either preserve both b0 and b̄0 , or swap them, so inside S8 the
+stabiliser has order 2 · 4! · 4! = 1152. Exactly half of these permutations are even, so | StabA8 (w0 )| = 1152/2 = 576.
+Thus we have an inclusion between two subgroups of the same finite order, which implies that they must be equal:
+ϕ(StabGL4 (F2 ) (ℓ0 )) = StabA8 (w0 ).
+We are now in precisely the setting of Lemma S3. The actions of GL4 (F2 ) on L and W are both transitive, and the
+chosen basepoints have the same stabiliser. It therefore follows that the function w : L → W defined as w(ℓ0 ) := w0
+and w(ℓ) = w(g ·ℓ0 ) := ϕ(g)·w(ℓ0 ) is a well-defined GL4 (F2 )-equivariant bijection. This identifies the action of GL4 (F2 )
+on projective lines with the action of A8 on unordered 4-4 bipartitions of an 8-element set.
+
+12
+x
+1000
+0100
+1100
+0010
+1010
+0110
+1110
+0001
+1001
+0101
+1101
+0011
+1011
+0111
+1111
+
+ℓ∋x
+1, 2, 3, 4, 5, 6, 7
+1, 8, 9, 10, 11, 12, 13
+1, 14, 15, 16, 17, 18, 19
+2, 8, 14, 20, 21, 22, 23
+2, 9, 15, 24, 25, 26, 27
+3, 8, 15, 28, 29, 30, 31
+3, 9, 14, 32, 33, 34, 35
+4, 10, 16, 20, 24, 28, 32
+4, 11, 17, 21, 25, 29, 33
+5, 10, 17, 22, 26, 30, 34
+5, 11, 16, 23, 27, 31, 35
+6, 12, 18, 20, 25, 30, 35
+6, 13, 19, 21, 24, 31, 34
+7, 12, 19, 22, 27, 28, 33
+7, 13, 18, 23, 26, 29, 32
+
+y ∈ x⊥
+0100, 0010, 0110, 0001, 0101, 0011, 0111
+1000, 0010, 1010, 0001, 1001, 0011, 1011
+1100, 0010, 1110, 0001, 1101, 0011, 1111
+1000, 0100, 1100, 0001, 1001, 0101, 1101
+0100, 1010, 1110, 0001, 0101, 1011, 1111
+1000, 0110, 1110, 0001, 1001, 0111, 1111
+1100, 1010, 0110, 0001, 1101, 1011, 0111
+1000, 0100, 1100, 0010, 1010, 0110, 1110
+0100, 0010, 0110, 1001, 1101, 1011, 1111
+1000, 0010, 1010, 0101, 1101, 0111, 1111
+1100, 0010, 1110, 1001, 0101, 1011, 0111
+1000, 0100, 1100, 0011, 1011, 0111, 1111
+0100, 1010, 1110, 1001, 1101, 0011, 0111
+1000, 0110, 1110, 0101, 1101, 0011, 1011
+1100, 1010, 0110, 1001, 0101, 0011, 1111
+
+ℓ ⊂ x⊥
+8, 10, 12, 20, 22, 28, 30
+2, 4, 6, 20, 21, 24, 25
+14, 16, 18, 20, 23, 32, 35
+1, 4, 5, 10, 11, 16, 17
+9, 10, 13, 24, 26, 32, 34
+3, 4, 7, 28, 29, 32, 33
+15, 16, 19, 24, 27, 28, 31
+1, 2, 3, 8, 9, 14, 15
+8, 11, 13, 21, 23, 29, 31
+2, 5, 7, 22, 23, 26, 27
+14, 17, 19, 21, 22, 33, 34
+1, 6, 7, 12, 13, 18, 19
+9, 11, 12, 25, 27, 33, 35
+3, 5, 6, 30, 31, 34, 35
+15, 17, 18, 25, 26, 29, 30
+
+TABLE S2. Incidence data for the points, lines, and planes of PG(3, 2). Each of the 15 points in PG(3, 2) is contained in 7
+lines, listed in the column labelled ‘ℓ ∋ x’. The lines are recorded according to the indices assigned in Table S1. Similarly, each
+plane contains exactly 7 points. The column ‘y ∈ x⊥ ’ records the 7 points y contained in the orthogonal complement x⊥ of the
+point x under the duality operation defined in Eq. (S39), while ‘ℓ ⊂ x⊥ ’ records the 7 lines contained in each of these planes.
+Each line is contained in exactly 3 planes.
+
+To record explicit representatives for the classes w(ℓ) ∈ W , we fix for each ℓ ∈ L an element gℓ ∈ GL4 (F2 ) such that
+ℓ = gℓ · ℓ0 , and define an auxiliary representative b : L → F82 by setting b(ℓ0 ) := b0 = 10101010 and b(ℓ) := ϕ(gℓ ) · b(ℓ0 ).
+In terms of b, we then have w(ℓ) = {b(ℓ), b̄(ℓ)}. The values of the function b, along with the associated group elements
+gℓ , are tabulated for each projective line ℓ ∈ L in Table S1. Note that, while w(ℓ) = {b(ℓ), b̄(ℓ)} is equivariant with
+respect to GL4 (F2 ), satisfying w(g · ℓ) = ϕ(g) · w(ℓ) for all g ∈ GL4 (F2 ) and ℓ ∈ L, the representative b(ℓ) does not have
+this property: in general, either b(g · ℓ) = ϕ(g) · b(ℓ) or b(g · ℓ) = ϕ(g) · b̄(ℓ). For example, b(g12 · ℓ0 ) = b(ℓ0 ) = 10101010
+as ℓ0 is stabilised by g12 , but ϕ(g12 ) · b(ℓ0 ) = 01010101 = b̄0 is the conjugate of the representative string.
+Finally, we explain how this model interacts with
+P the natural duality on PG(3, 2). Consider the standard symmetric
+bilinear form on PG(3, 2), defined as ⟨x, y⟩ = i xi yi . Because the field has characteristic 2, this is not an inner
+product in the usual positive-definite sense, as there exist non-zero vectors x with ⟨x, x⟩ = 0, for example x = 1100
+(such vectors are called isotropic). The form is nevertheless non-degenerate, which is the property required for the
+duality below.
+Given a projective linear subspace S of PG(3, 2), the orthogonal complement of S is defined as
+S ⊥ := {x ∈ PG(3, 2) | ⟨x, y⟩ = 0 for all y ∈ S}.
+
+(S39)
+
+Since ⟨·, ·⟩ is non-degenerate, the operation S 7→ S ⊥ interchanges 1-dimensional and 3-dimensional subspaces of F42 ,
+and sends 2-dimensional subspaces to 2-dimensional subspaces. Equivalently, within the projective space it exchanges
+points and planes, while inducing a bijection from the set of lines L to itself. This duality is contragredient with
+respect to the natural action of GL4 (F2 ): for every g ∈ GL4 (F2 ) and every projective subspace S ≤ PG(3, 2), we have
+(g · S)⊥ = g −⊺ · S ⊥ . Accordingly, the map g 7→ g −⊺ defines an automorphism of GL4 (F2 ), and under the explicit
+isomorphism ϕ : GL4 (F2 ) → A8 this yields an automorphism of A8 . Since Aut A8 = S8 , this automorphism is given
+by conjugation by some permutation in S8 , and because it is not an inner automorphism of GL4 (F2 ), the conjugating
+permutation must be odd. With the present choices, one may take
+τc := (2 4)(3 7)(5 6),
+
+(S40)
+
+for which a direct check on the generators shows that τc ϕ(g)τc−1 = ϕ(g −⊺ ) for all g ∈ GL4 (F2 ). Consequently, the
+bijection w : L → W intertwines orthogonal complementation on L with the action of τc on W , i.e. w(ℓ⊥ ) = τc · w(ℓ)
+for all ℓ ∈ L. In fact, this also holds for the specific representative bit strings listed in Table S1, that is
+b(ℓ⊥ ) = τc · b(ℓ)
+for all ℓ ∈ L.
+
+(S41)
+
+13
+B.
+
+Construction of the ((8, 24 , 2)) phantom code
+
+Having discussed the actions of GL4 (F2 ) ∼
+= A8 on the projective lines L and unordered 4-4 bipartitions W , we now
+proceed to explicitly construct an ((8, 24 , 2)) phantom code. The idea is to index the states within the logical subspace
+by the points of PG(3, 2) (plus an extra point for the logical zero state), and to use the incidence structure of this
+geometry to translate the geometric action of GL4 (F2 ) on this space into a permutation action of A8 on a set of 8
+physical qubits.
+Definition S3. For each projective line ℓ ∈ L, the corresponding 8-qubit line state is given by
+|ℓ⟩ :=
+
+|b(ℓ)⟩ + b(ℓ)
+√
+,
+2
+
+(S42)
+
+where b(ℓ) ∈ F82 is the representative weight-4 binary string listed in Table S1, and b̄(ℓ) = 1 · · · 1 + b(ℓ) its bitwise
+complement.
+For each g ∈ GL4 (F2 ), define σg to be the unitary gate acting as the permutation ϕ(g) on the physical qubits, that
+is σg |s⟩ := |ϕ(g) · s⟩ for all s ∈ F82 . As ϕ is an isomorphism, the map g 7→ σg is a faithful unitary representation
+of GL4 (F2 ), meaning σg† = σg−1 and σg σg′ = σgg′ for all g, g ′ ∈ GL4 (F2 ). The transitive action of GL4 (F2 ) on the
+projective lines of PG(3, 2) translates, via the action isomorphism between GL4 (F2 ) ↷ L and A8 ↷ W , into a simple
+transformation rule for the line states under the unitary operators σg . This is described by the following lemma.
+Lemma S6. The line states |ℓ⟩, ℓ ∈ L are orthonormal, ⟨ℓ|ℓ′ ⟩ = δℓ,ℓ′ , and satisfy σg |ℓ⟩ = |g · ℓ⟩ for all g ∈ GL4 (F2 ).
+Proof. To see that the line states are orthonormal, note that if ℓ ̸= ℓ′ then the equivalence classes w(ℓ) = {b(ℓ), b̄(ℓ)}
+and w(ℓ′ ) = {b(ℓ′ ), b̄(ℓ′ )} are disjoint, so ⟨b(ℓ)|b(ℓ′ )⟩ = b(ℓ) b̄(ℓ′ ) = b̄(ℓ) b(ℓ′ ) = b̄(ℓ) b̄(ℓ′ ) = 0, and ⟨ℓ|ℓ′ ⟩ = 0. On
+the other hand, the line states are normalised by construction since ⟨ℓ|ℓ⟩ = (⟨b(ℓ)|b(ℓ)⟩ + b̄(ℓ) b̄(ℓ) )/2 = 1.
+We now prove the transformation law for the line states. For all lines ℓ ∈ L and all g ∈ GL4 (F2 ), the representative
+string b(ℓ) satisfies either b(g · ℓ) = ϕ(g) · b(ℓ) or b(g · ℓ) = ϕ(g) · b̄(ℓ). In either case, the superposition |b(ℓ)⟩ + b̄(ℓ)
+satisfies
+|b(g · ℓ)⟩ + b̄(g · ℓ) = |ϕ(g) · b(ℓ)⟩ + ϕ(g) · b̄(ℓ) .
+
+(S43)
+
+By the definition of the permutation operators σg , we have |ϕ(g) · b(ℓ)⟩ = σg |b(ℓ)⟩ and ϕ(g) · b̄(ℓ) = σg b̄(ℓ) , so
+σg |ℓ⟩ =
+
+|ϕ(g) · b(ℓ)⟩ + ϕ(g) · b̄(ℓ)
+|b(g · ℓ)⟩ + b̄(g · ℓ)
+σg |b(ℓ)⟩ + σg b̄(ℓ)
+√
+√
+√
+=
+=
+= |g · ℓ⟩
+2
+2
+2
+
+(S44)
+
+as claimed.
+As described in Section 4 A, the incidence structure of PG(3, 2) is highly regular, and in particular, each point
+x ∈ PG(3, 2) lies in exactly 7 distinct projective lines ℓ ∈ L. We define the point-star state
+X
+|ax ⟩ :=
+|ℓ⟩
+(S45)
+ℓ∋x
+
+as the linear superposition of all lines containing x. The data required to write down these states explicitly is provided
+in Table S2, which lists the indices of the lines containing each point x. From the definition of the point-star states
+and the orthonormality relation ⟨ℓ|ℓ′ ⟩ = δℓ,ℓ′ , we have that
+(
+XX
+7 x = y,
+⟨ax |ay ⟩ =
+⟨ℓ|ℓ′ ⟩ = |{ℓ ∈ L | x, y ∈ ℓ}| =
+(S46)
+1 x ̸= y.
+ℓ∋x ℓ′ ∋y
+That is, ⟨ax |ay ⟩ counts the number of lines ℓ ∈ L such that both x and y are contained in ℓ. Two distinct points are
+contained in a unique projective line, ⟨ax |ay ⟩ = 1 if y ̸= x, while if y = x then the fact that every point is contained
+in 7 lines means that ⟨ax |ax ⟩ = 7. Additionally, the transformation of the line states given in Lemma S6 ensures that
+the |ax ⟩ transform under GL4 (F2 ) as
+X
+X
+X
+σg |ax ⟩ =
+|g · ℓ⟩ =
+|ℓ⟩ =
+|ℓ⟩ = |ag·x ⟩ .
+(S47)
+ℓ∋x
+
+(g −1 ·ℓ)∋x
+
+ℓ∋g·x
+
+14
+This translation from a unitary permutation action on (C2 )⊗8 into a GL4 (F2 ) action on PG(3, 2) underlies our phantom
+code construction.
+P
+As well as the point-star states |ax ⟩, we define the uniform superposition of all line states as |t⟩ := ℓ∈L |ℓ⟩. This
+state has norm ⟨t|t⟩ = |L| = 35 and is invariant under all g ∈ GL4 (F2 ), since GL4 (F2 ) acts by permuting the lines in
+L. Furthermore, we have
+XX
+⟨ax |t⟩ =
+⟨ℓ|ℓ′ ⟩ = |{ℓ ∈ L | x ∈ ℓ}| = 7
+(S48)
+ℓ∋x ℓ′ ∈L
+
+since every point is contained in exactly 7 lines. Finally, note that
+X
+|ax ⟩ = 3 |t⟩
+
+(S49)
+
+x∈PG(3,2)
+
+as every line contains 3 points.
+With these definitions in hand, we are ready to construct the phantom code.
+Theorem S1. The states
+
+
+1
+1
+1
+1
+√ −√
+|t⟩
+(S50)
+|x̄⟩ := √ |ax ⟩ −
+5
+6
+6
+21
+√
+where x ∈ PG(3, 2), and |0̄⟩ := (|00000000⟩ + |11111111⟩)/ 2, together form an orthonormal basis of logical codewords
+of an ((8, 24 , 2)) phantom code, satisfying σg |x̄⟩ = |g · x⟩ for all g ∈ GL4 (F2 ) and all x ∈ F42 = PG(3, 2) ∪ {0}.
+Proof. For x ∈ PG(3, 2), the orthonormality of the states |x̄⟩ follows from Eqs. (S46) and (S48), along with ⟨t|t⟩ = 35.
+Moreover, ⟨x̄|0̄⟩ = 0 as all the binary states appearing in |x̄⟩ have weight 4, while the components of |0̄⟩ have weight
+0 and 8.
+Next, from the transformation of the point-star states under GL4 (F2 ) given in Eq. (S47), and the invariance of |t⟩,
+we have
+
+
+1
+1
+1
+1
+√ −√
+σg |x̄⟩ = √ |ag·x ⟩ +
+|t⟩ = |g · x⟩
+(S51)
+5
+6
+21
+6
+for all x ∈ PG(3, 2). Moreover, both |0 · · · 0⟩ and |1 · · · 1⟩ are invariant under all permutations, so σg |0̄⟩ = |0̄⟩ = g · 0 ,
+meaning the transformation rule holds for all x ∈ F42 as claimed.
+Finally, we compute the distance of the code. To confirm that the code has distance d ≥ 2, we evaluate P τi P for all
+on-site Pauli operators τi ∈ {Xi , Yi , Zi }, i = 1, . . . , 8, where P is the projector onto the code space. Firstly, a single Xi
+or Yi operator changes the Hamming weights of the binary strings in the codewords by ±1, taking them out of the √
+code
+space, hence P Xi P = P Yi P = 0 for all i. For an on-site Z operator, we have Zi |0̄⟩ = (|00000000⟩ − |11111111⟩)/ 2,
+which is orthogonal to the code space. On the other hand, all
+√ logical states |x̄⟩ can be expressed as linear combinations
+of line states |ℓ⟩, which satisfy Zi |ℓ⟩ = ±(|b(ℓ)⟩ − b̄(ℓ) )/ 2. These states are orthogonal to the code space, so we
+have that ⟨x̄| Zi |ȳ⟩ = 0 for all x, y ∈ PG(3, 2). Overall, it follows that P τi P = 0 for all i and all single-qubit Pauli
+operators τ .
+To see that the code has
+√ distance ≤ 2, it is sufficient to evaluate the expectation value of Z1 Z2 in |0̄⟩ and
+P
+√1
+|x̄⟩
+=
+|t⟩
+/
+35. Clearly ⟨0̄| Z1 Z2 |0̄⟩ = 1 as both |0 · · · 0⟩ and |1 · · · 1⟩ are +1 eigenstates of Z1 Z2 .
+x∈PG(3,2)
+15
+√
+On the other hand, |t⟩ / 35 is the equal-amplitude superposition of all weight-4 bit strings of length 8, so the corresponding expectation value can be computed by counting the number of such strings for which the first and second
+bits are equal, and for which they are different. We have
+ 6
+
+
+6
+− 2 63
+1
+|{bits 1, 2 equal}| − |{bits 1, 2 different}|
+1
+2 + 4
+
+⟨t| Z1 Z2 |t⟩ =
+=
+=− .
+(S52)
+8
+35
+|{Weight-4 strings in F82 }|
+7
+4
+Hence ⟨0̄| Z1 Z2 |0̄⟩ ̸= ⟨t| Z1 Z2 |t⟩ /35, meaning Z1 Z2 is not a scalar on the code, and the code has distance 2.
+Note that d = 2 is the highest possible distance for a code of type ((8, 24 )). A prospective ((8, 24 , 3)) code would
+saturate the quantum singleton bound n − k ≥ 2(d − 1), making it a quantum maximum distance separable (QMDS)
+code. However, in Ref. [S80] it was shown that any qudit ((n, K, d))D QMDS code must satisfy n ≤ D2 + d − 2. In
+the binary case D = 2, this implies that a QMDS code of distance d = 3 can have length at most n ≤ 22 + 3 − 2 = 5.
+Hence no ((8, 24 , 3)) code exists, even without the phantom condition. This provides an alternative proof that the
+distance of the code is ≤ 2.
+
+15
+C.
+
+S8 invariance
+
+So far we have established that the code space is invariant under the group A8 ∼
+= GL4 (F2 ) of even permutations
+of the 8 physical qubits. In fact, as we now show, it is also invariant under all odd permutations, meaning that the
+permutation automorphism group of the code is maximal and equal to S8 . Odd permutations realise the natural
+duality of PG(3, 2) corresponding to the orthogonal complementation operation ⊥ defined in Eq. (S39).
+Recall that, for a point x ∈ PG(3, 2), the point-star state |ax ⟩ is defined as the equal-weight superposition of all
+the line states containing x. The analogue of these states for the planes of PG(3, 2) are the plane states, defined as
+X
+|pΠ ⟩ :=
+|ℓ⟩
+(S53)
+ℓ⊂Π
+
+where Π is a plane in PG(3, 2), and a line ℓ is contained in Π whenever every point of ℓ is in Π. By relating the planes
+and points of PG(3, 2) using the duality operation ⊥, we can express the plane states in terms of the point-star states.
+Lemma S7. For a plane Π in PG(3, 2), the corresponding plane state is given by
+!
+1 X
+|pΠ ⟩ =
+|ax ⟩ − |t⟩ .
+2
+
+(S54)
+
+x∈Π
+
+where |ax ⟩ are the point-star states defined in Eq. (S45).
+P
+P
+P
+Proof. We evaluate the sum x∈Π |ax ⟩ = x∈Π ℓ∋x |ℓ⟩ by counting the number of times each state |ℓ⟩ appears on
+the right-hand side. If ℓ ⊂ Π, then ℓ is counted once for each of its three points, since these all lie in Π. If ℓ ̸⊂ Π,
+then ℓ intersects with Π exactly once. Hence
+X
+X
+X
+|ax ⟩ =
+|ℓ⟩ + 3
+|ℓ⟩ = |t⟩ + 2 |pΠ ⟩ ,
+(S55)
+x∈Π
+
+ℓ̸⊂Π
+
+ℓ⊂Π
+
+where we have used
+Eq. (S53) and recognised that, for any plane Π, the uniform state |t⟩ can be
+P the definition
+P
+expressed as |t⟩ = ℓ̸⊂Π |ℓ⟩ + ℓ⊂Π |ℓ⟩. The result then follows by rearranging Eq. (S55).
+Recall (cf. Eq. (S40)) that the duality operation ⊥ on PG(3, 2) is realised at the level of bit strings by the action of a
+fixed odd permutation τc := (2 4)(3 7)(5 6). More precisely, for all ℓ ∈ L, the representative strings b(ℓ) from Table S1
+satisfy b(ℓ⊥ ) = τc · b(ℓ). We define σc to be the unitary permutation operator implementing τc , so that σc |s⟩ := |τc · s⟩
+for all s ∈ F82 . Then σc |b(ℓ)⟩ = |τc · b(ℓ)⟩ = b(ℓ⊥ ) and similarly σc b(ℓ) = τc · b(ℓ) = τc · b(ℓ) = b(ℓ⊥ ) , hence
+σc |ℓ⟩ = ℓ⊥ . It follows that the action of σc on the point-star states is
+X
+X
+X
+X
+|ℓ⟩ = |px⊥ ⟩ ,
+(S56)
+σc |ax ⟩ =
+σc |ℓ⟩ =
+ℓ⊥ =
+|ℓ⟩ =
+ℓ∋x
+
+ℓ∋x
+
+ℓ⊥ ∋x
+
+ℓ⊂x⊥
+
+where x⊥ is the plane dual to the point x. Here we have used the fact that x ∈ ℓ if and only if ℓ⊥ ⊂ x⊥ for all
+x ∈ PG(3, 2), ℓ ∈ L. Moreover, because the duality permutes the set of lines, the uniform line-sum |t⟩ is invariant
+under σc , that is, σc |t⟩ = |t⟩. By combining these results, we arrive at the following theorem.
+Theorem S2. The duality permutation operator σc acts as the non-Clifford unitary operator on the logical space.
+Defining a 24 × 24 dimensional matrix to have entries (Uc )xy = ⟨x̄| σc |ȳ⟩, we have
+Uc |x⟩ =
+
+1 X
+1 X
+|y⟩ −
+|y⟩ .
+3
+6
+⊥
+⊥
+y∈x
+
+(S57)
+
+y̸∈x
+
+for all x ∈ PG(3, 2), while the action on the logical zero state is given by Uc |0000⟩ = |0000⟩. Here x⊥ is the plane in
+PG(3, 2) consisting of the 7 points orthogonal to x; the relevant incidence data are recorded in Table S2. Every unitary
+permutation operator acting on the eight physical qubits can be expressed as either σg or σc σg for some g ∈ GL4 (F2 ),
+so the code has the maximal permutation automorphism group PAut Q = S8 .
+Proof. From Eqs. (S54) and (S56) we can directly compute the action of σc on |x̄⟩ for any x ∈ PG(3, 2):
+
+
+
+
+
+
+1
+1
+1
+1
+1 X
+1
+1
+1
+√ −√
+√ −√
+σc |x̄⟩ = √ |px⊥ ⟩ +
+|t⟩ = √
+|ay ⟩ − |t⟩ +
+|t⟩ .
+5
+5
+6
+21
+6
+2 6 y∈x⊥
+21
+6
+
+(S58)
+
+16
+Eq. (S49) tells us that the uniform state |t⟩ can be written as |t⟩ = 13
+
+P
+P
+|t⟩ = 13
+x∈Π |ax ⟩ +
+x̸∈Π |ax ⟩ . Rearranging, we find
+σc |x̄⟩ =
+
+P
+
+x∈PG(3,2) |ax ⟩, so for any plane Π we have
+
+1 X
+1 X
+|ȳ⟩ −
+|ȳ⟩ .
+3
+6
+⊥
+⊥
+y∈x
+
+(S59)
+
+y̸∈x
+
+for all x ∈ PG(3, 2). Finally, |0̄⟩ is invariant under all permutations, so σc |0̄⟩ = |0̄⟩ and the result holds for all x ∈ F42 .
+That this operator is unitary follows from the fact that it preserves the logical subspace, while the fact that it is
+non-Clifford can be seen by noting that the amplitudes of the images of the logical basis states do not have uniform
+magnitudes.
+Since σc is a product of transpositions, it squares to the identity, which implies that Uc2 = 1. As a consequence,
+the unitary matrix Uc can only have eigenvalues ±1. The structure of the ±1-eigenspaces of Uc within the code space
+can be understood by inspecting the geometrical meaning of the duality operation. Firstly, since (S ⊥ )⊥ = S for all
+subspaces S ≤ PG(3, 2), the (unnormalised) states |ψx± ⟩ := |ax ⟩ ± |px⊥ ⟩ satisfy
+σc ψx± = |px⊥ ⟩ ± |ax ⟩ = ± ψx± ,
+
+(S60)
+
+i.e. they are ±1 eigenstates of σc . The states |ψx± ⟩ may be explicitly constructed using the data from Table S2. Because
+|ψx+ ⟩ + |ψx− ⟩ = 2 |ax ⟩ and |ψx+ ⟩ − |ψx− ⟩ = 2 |px⊥ ⟩, it follows from Lemma S7, and the fact that the states |ax ⟩ span the
+space of non-zero logical codewords Q4 = Q ∩ Span{|s⟩ | s ∈ F82 , |s| = 4} = Span{|x̄⟩ | x ∈ PG(3, 2)}, that this space
++
+−
+−
+±
+±
+decomposes as Q4 = Q+
+4 ⊕ Q4 , where Q4 := Span {|ψx ⟩ | x ∈ PG(3, 2)}. Hence dim Q4 + dim Q4 = dim Q4 = 15,
+meaning that the states |ψx± ⟩ are not linearly independent.
+To determine the dimensions of the subspaces Q±
+4 , we compute the trace of Uc over Q4 . A point x ∈ PG(3, 2) is said
+to be isotropic if x ∈ x⊥ , otherwise x is anisotropic. x ∈ PG(3, 2) is isotropic if and only if its binary representation
+contains an even number of 1s, so exactly 7 points in PG(3, 2) are isotropic, and the remaining 8 are anisotropic.
+Now, from Eq. (S57) we have
+(
+1/3
+x is isotropic
+(S61)
+⟨x| Uc |x⟩ =
+−1/6 x is anisotropic
+so that
+−
+dim Q+
+4 − dim Q4 = tr(Uc |Q4 ) = 7 ·
+
+
+
+1
+1
++8· −
+= 1,
+3
+6
+
+(S62)
+
+−
+which implies dim Q+
+4 = 8 and dim Q4 = 7. Combined with the fact that Uc |0000⟩ = |0000⟩, we see that the +1
+eigenvalue of this operator has multiplicity 9, while −1 has multiplicity 7.
+
+D.
+
+Transversal non-Clifford gate
+
+Theorem S2 establishes that the code has a non-Clifford gate implemented by a specific odd permutation τc . This
+is not the only SWAP-transversal logical gate, as the following result shows.
+Theorem S3. The operator T ⊗8 is a transversal gate for the ((8, 24 , 2)) phantom code, and implements the operation
+2 |0̄⟩⟨0̄| − 1 on the logical subspace.
+Proof. Define the single-qubit phase gate R(θ) := exp(iθ[1 − Z]/2) = diag(1, eiθ ), and consider the transversal action
+of R(θ)⊗8 on the different logical codewords. Firstly, we have
+R(θ)⊗8 |0̄⟩ =
+
+|00000000⟩ + e8iθ |11111111⟩
+√
+,
+2
+
+(S63)
+
+which remains in the logical space if and only if 8θ ≡ 0 mod 2π. All the other logical codewords are superpositions of
+weight-4 binary strings, so R(θ)⊗8 |x̄⟩ = e4iθ |x̄⟩ for all x ∈ PG(3, 2). For the allowed values of θ, the logical operation
+is non-trivial only if 4θ ≡ π mod 2π, and any such choice yields the same unitary diag(1, −1, . . . , −1) = 2 |0⟩⟨0| − 1
+on the logical space. In particular, the choice θ = π/4 gives R(π/4)⊗8 = T ⊗8 .
+
+17
+E.
+
+Stabilisers and permutation representation decomposition
+
+We now analyse the representation-theoretic structure of the code space under the natural action of the full permutation group S8 . The weight-4 part of the ((8, 24 , 2)) code Q is most naturally viewed in two complementary
+ways. On the one hand, it is a 15-dimensional permutation module arising from the action of S8 on the points of
+PG(3, 2). On the other hand, because Q is S8 -invariant, Schur-Weyl duality identifies it as a direct sum of irreducible
+S8 representations inside (C2 )⊗8 .
+Pn
+(i)
+Let Jα = 21 i=1 σα , α ∈ {x, y, z}, be the collective spin operators, and write J 2 = Jx2 + Jy2 + Jz2 . By Schur-Weyl
+duality, the Hilbert space of physical qubits decomposes as
+(C2 )⊗8 ∼
+=
+
+M
+λ⊢8
+
+S (λ) ⊗ D(λ) =
+
+4
+M
+
+S j ⊗ Dj ,
+
+(S64)
+
+j=0
+
+where λ = (λ1 ≥ λ2 ) with λ1 + λ2 = 8 is a partition of n = 8, and S (λ) and D(λ) respectively denote the irreducible
+representations of S8 and U(2) corresponding to λ. In the second equality we have expressed this partition as
+λ = (4 + j, 4 − j) for j = 0, . . . , 4, and noted that Dj := D(4+j,4−j) is the spin-j representation of U(2), upon which
+j
+(4+j,4−j)
+the Casimir operator J 2 acts as the scalar j(j + 1). The dimensions of the corresponding
+
+S8 irreps S := S 0
+8
+8
+j
+may be computed with the hook length formula, and are given by dim S = 4−j − 3−j ; this yields dim S = 1,
+dim S 1 = 7, dim S 2 = 20, dim S 3 = 28, and dim S 4 = 14.
+Using this decomposition, we now identify the S8 -representation structure of the code Q.
+Lemma S8. As an S8 representation, the code space decomposes as Q ∼
+= S 0 ⊕ S 0 ⊕ S 4 . Equivalently, the space of
+8
+:=
+weight-4 logical codewords Q4
+Q∩Span{|s⟩ | s ∈ F2 , |s| = 4} = Span{|x̄⟩ | x ∈ PG(3, 2)} is given by Q4 ∼
+= C |t⟩⊕S 4 .
+Proof. The vector |0̄⟩ is invariant under all physical permutations, so C |0̄⟩ forms a trivial irrep S 0 of S8 . We now
+focus on the space Q4 , which by Theorem S2 is likewise invariant under S8 . Every state in Q4 is a linear combination
+of weight-4 computational basis vectors, so lies in the Jz = 0 sector. Since each spin-j irrep contains a unique vector
+with Jz = 0, the weight-4 subspace decomposes as
+Span{|s⟩ | s ∈ F82 , |s| = 4} ∼
+= S0 ⊕ S1 ⊕ S2 ⊕ S3 ⊕ S4,
+
+(S65)
+
+
+8
+
+and has dimension 4 = 70 = 1 + 7 + 20 + 28 + 14. Because dim Q4 = 15, the only possible decomposition is
+Q4 ∼
+= S 0 ⊕ S 4 . The trivial irrep S 0 is readily identified as C |t⟩, as the state |t⟩ is invariant under all permutations.
+This decomposition yields a particularly simple description of the code space in terms of a small number of non-Pauli
+stabilisers. Firstly, the above result shows that J 2 (J 2 − 20) vanishes on the code space. Secondly, from Theorem S3,
+we know that T ⊗8 implements an involutive logical gate, so S ⊗8 = (T ⊗8 )2 acts as the logical identity on the code.
+Finally, since both |0̄⟩ and all the line states |ℓ⟩ from which the logical states are constructed are invariant under a
+simultaneous bit flip of all physical qubits, the code space is invariant under X ⊗8 . In fact, it can be verified that the
+mutual intersection of the relevant eigenspaces of these operators has dimension 16, so it must be the code space:
+Q = (Vj=0 ⊕ Vj=4 ) ∩ VS ⊗8 =+1 ∩ VX ⊗8 =+1 .
+
+(S66)
+
+In other words, the non-Pauli operators X ⊗8 , S ⊗8 and J 2 (J 2 − 20) form a complete set of stabilisers for the code.
+F.
+
+No Pauli stabiliser [[8, 4]] phantom code exists
+
+We now show that the exceptional ((8, 24 , 2)) code constructed above is necessarily non-Pauli. More precisely, no
+Pauli stabiliser code of type [[8, 4]] can admit the required A8 ∼
+= GL4 (F2 ) symmetry.
+Recall that an [[n, k]] stabiliser code is specified by an Abelian subgroup S of the n-qubit Pauli group of size 2n−k .
+By associating the operator X a1 Z b1 ⊗ · · · ⊗ X an Z bn with the binary label (a|b) ∈ V = Fn2 ⊕ Fn2 , the group S can be
+identified with an (n − k)-dimensional linear subspace Λ of V that is totally isotropic with respect to the standard
+symplectic form ω[(a|b), (a′ |b′ )] = a · b′ + a′ · b. This picture extends to subsystem stabiliser codes: the gauge group
+G of an [[n, k, r]] subsystem code, where r ≤ n − k is the number of gauge qubits, is associated with a non-isotropic
+subspace Γ ≤ V of dimension n − k + r, and the corresponding isotropic stabiliser subspace Λ = Γ⊥ ∩ Γ has dimension
+n − k − r (this is a consequence of the relation S = Z(G) ∩ G, where Z(G) is the centre of the gauge group [S54]).
+A Clifford gate U preserves the code space of a stabiliser code with stabiliser group S if and only if U SU † = S.
+In particular, if a qubit permutation σ is a code automorphism, then the corresponding action on binary labels
+
+18
+preserves Λ. Permutations act diagonally on the binary strings in V by individually permuting the X- and Z-Pauli
+labels, i.e. (a|b) 7→ (σa|σb). Hence if a stabiliser code is invariant under a subgroup of permutations G, it follows
+that both the binary spaces ΛX := πX (Λ) and ΛZ := πZ (Λ), where πX : (a|b) 7→ a and πZ : (a|b) 7→ b are the
+coordinate projections, must be individually invariant under the same group G. ΛX and ΛZ are classical binary
+codes with automorphism groups containing G. When applied to subsystem codes, an identical argument shows that
+ΓX := πX (Γ) and ΓZ := πZ (Γ) must be classical codes with Aut ΓX and Aut ΓZ both containing G. In the particular
+case G = An , the following lemma places constraints on the possible forms of each of these codes.
+Proposition S5 (Proposition 6.1, Ref. [S81]). Let C be a binary linear code of length n. If An ≤ Aut C and n ̸= 2,
+then C is either {0}, Cnrep , Cneven , or Fn2 , where Cnrep is the repetition code and Cneven is the code consisting of all
+even-weight vectors.
+From here, we can prove a general result concerning the construction of phantom stabiliser codes of minimal length
+for k = 4.
+Theorem S4. No Pauli stabiliser subsystem phantom code of type [[8, 4, r, d ≥ 2]] exists.
+Proof. Recall the subsystem Singleton bound [S82]: every [[n, k, r, d]] stabiliser subsystem code satisfies k+r ≤ n−2d+2.
+Hence, any (not necessarily phantom) [[8, 4, r, d ≥ 2]] stabiliser subsystem code must have r ≤ 2. From now on, we
+assume that this condition holds.
+The binary subspace Γ corresponding to an [[8, 4, r, d]] stabiliser subsystem code has dimension dim Γ = n−k+r = 4+
+r. If the code is phantom, then by Proposition S5, the projected codes ΓX and ΓZ must both be one of {0}, Cnrep , Cneven ,
+or Fn2 , corresponding to dimensions 0, 1, 7, and 8 respectively. Because dim ΓX , dim ΓZ ≤ dim Γ = 4 + r ≤ 6, the
+spaces ΓX and ΓZ must be either {0} or Cnrep . This implies that
+4 + r = dim Γ ≤ dim ΓX + dim ΓZ ≤ 2,
+
+(S67)
+
+a contradiction, so no such codes exist.
+
+5.
+
+Qudit phantom codes
+
+In the main text, we proved a number of results concerning qubit phantom and phantom-LU codes. It is natural
+to ask to what extent these results continue to hold for codes made up of qudits of local dimension greater than 2.
+In this section we discuss the extension of Theorems 1, 2, and 5 to phantom codes of Galois qudits, where each local
+Hilbert space has a prime power dimension q = pt and computational basis states labelled by the elements of the
+finite field Fq . It is possible that these results may be further generalised to phantom codes over qudits of arbitrary
+integer dimensions; however, we do not pursue this direction here.
+The natural analogues of the CNOT gate for Galois qudits are the generalised SUM gates, defined for a system of
+two qudits as
+(α)
+
+SUM12 |x, y⟩ = |x, x + αy⟩ ,
+
+(S68)
+(α)
+
+where x, y, α ∈ Fq . In the symplectic representation of the qudit Clifford group, the SUM12 operator is described by
+a shear matrix I + αE12 , where Eab is the matrix with entries (Eab )cd = δac δbd ∈ Fq . A general circuit composed of
+logical SUM operators corresponds to a product of such shear matrices, which together generate SLk (Fq ). Therefore,
+the group of logical SUM circuits on k qudits is isomorphic to SLk (Fq ). For an element g ∈ SLk (Fq ), we define Ug to
+be the unitary SUM circuit corresponding to g; this provides a faithful unitary representation of SLk (Fq ) [S59].
+In the qudit setting, the group of SWAP-transversal gates is the semidirect product Mnq := U(q)n ⋊ Sn , consisting of
+products of on-site qudit unitary operators U(q), and permutations in Sn . This suggests a natural way to generalise
+the definition of the phantom-LU property to qudit codes.
+Definition S4. A q-ary subsystem QEC code Q defined by an isometry V : A ⊗ B → H encoding k logical and r
+gauge qudits into n physical qudits is phantom-LU if, for some logical basis in A, there exists a SWAP-transversal
+operator mab ∈ Mnq for each ordered pair of logical qudits (a, b) ∈ [k]2 with a ̸= b, such that mab V = V (SUMab ⊗ wab ),
+where wab ∈ U(B). Similarly, Q is said to be phantom if it is possible to choose all mab to be permutations.
+The following example shows that qudit phantom codes exist for all q and any number of encoded logical qudits k.
+Proposition S6. The [[q k , k, 2]]q quantum Reed-Muller code [S83], defined as the CSS code with classical constituents
+CX = RMq (0, k)⊥ and CZ = RMq (1, k), where RMq (r, m) is a q-ary classical Reed-Muller code, is phantom.
+
+19
+Proof. Ref. [S69] proves that the permutation automorphism group of RMq (r, m) is equal to the affine general linear
+group AGLm (Fq ) for 0 ≤ r ≤ m(q − 1) − 2, and that an affine transformation T : x 7→ Ax + b in this group acts on
+a polynomial f (x) ∈ RMq (r, m) by sending f (x) 7→ f (T −1 x). The result then follows as a direct generalisation of
+Proposition 10 of Ref. [S36].
+Having established the existence of qudit phantom codes, we now proceed to find general constraints on their
+parameters by analysing the structure of their automorphism groups. The following theorem is the qudit version of
+Theorem 1.
+Theorem S5. Let Q be a q-ary subspace or subsystem QEC code of length n. If there exist subgroups N ◁ G ≤ PAut Q
+such that S := G/N is non-Abelian and simple, then n ≥ µ(S).
+Proof. Because G is faithfully embedded in the permutation automorphism group of Q, it follows that n ≥ µ(G).
+Since S = G/N is simple and non-Abelian, we can apply Proposition 1 to obtain n ≥ µ(G) ≥ µ(G/N ) = µ(S).
+In contrast to Theorem 1, which holds for compact subgroups N ◁ G ≤ Aut Q of the full (i.e. SWAP-transversal)
+automorphism group of Q, Theorem S5 holds only for subgroups of the permutation automorphism group PAut Q of
+Q. This means that compactness conditions on G and N , along with the assumption that S = G/N is finite and not
+equal to A5 , are no longer required. The reason for this difference is that Theorem 1 relies upon Lemma 1, which in
+turn makes use of the classification of the finite subgroups of U(2). In order to generalise this lemma to qudits, we
+would require a classification of the finite, simple, non-Abelian sections of U(q) for each prime power q, a significantly
+more challenging problem than that posed by the binary case alone. In fact, because every finite group has a faithful
+finite-dimensional unitary representation — equivalently, every finite group appears as a subgroup of U(q) for some q
+— it is not possible to formulate a condition such as this that holds for all prime powers q simultaneously.
+Despite the slightly more limited applicability of Theorem S5, we are still able to prove a general bound that applies
+to all subspace and subsystem qudit phantom codes.
+Theorem S6. A subspace or subsystem qudit phantom code over Fq encoding k logical qudits, with (k, q) ̸= (2, 2) or
+(2, 3), requires at least n ≥ µ[PSLk (Fq )] physical qudits, where [S84]
+
+5
+
+
+
+
+
+7
+
+
+
+6
+µ[PSLk (Fq )] =
+
+11
+
+
+
+
+8
+
+
+
+ qk −1
+q−1
+
+(k, q) = (2, 5)
+(k, q) = (2, 7)
+(k, q) = (2, 9)
+(k, q) = (2, 11)
+(k, q) = (4, 2)
+
+(S69)
+
+otherwise.
+
+Proof. The proof of Theorem S6 follows the same outline as that of Theorem 2. Let V : A ⊗ B → H be the isometry
+defining Q, and let
+Gq := {σ ∈ Sn | σV = V (Ug ⊗ w) for some g ∈ SLk (Fq ), w ∈ U(B)} ,
+
+(S70)
+
+be the set of all permutations implementing a logical SUM circuit modulo a gauge transformation in B. Define
+Πq : Gq → PSLk (Fq ) as the map sending σ ∈ Sn to the equivalence class [g] ∈ PSLk (Fq ), where g ∈ SLk (Fq ) satisfies
+σV = V (Ug ⊗ w) for some w ∈ U(B). (We define this map into PSLk (Fq ) rather than SLk (Fq ) as the latter group
+is not always simple, so generally does not permit the application of Theorem S5.) This map is well defined, for if
+Ug ⊗ w = Ug′ ⊗ w′ then Ug† Ug′ ⊗ 1 = 1 ⊗ w(w′ )† . The left-hand side lies in End(A) ⊗ 1, and the right-hand side
+in 1 ⊗ End(B), so both must be scalar. Hence Ug′ = λUg for some λ ∈ U(1). As the SUM circuit representation
+of SLk (Fq ) is faithful and real in the computational basis, this is possible only if g = g ′ , which obviously implies
+[g] = [g ′ ]. For any qudit phantom code, the map Πq is surjective, so with Nq := ker Πq we have Gq /Nq ∼
+= PSLk (Fq ).
+Since PSLk (Fq ) is simple and non-Abelian whenever k ≥ 2 and (k, q) ̸= (2, 2) or (2, 3) [S59], we can apply Theorem S5
+(equivalently, Proposition 1) to obtain
+n ≥ µ(Gq ) ≥ µ(Gq /Nq ) = µ[PSLk (Fq )]
+
+(S71)
+
+The value of µ[PSLk (Fq )] is given in Theorem 1 of Ref. [S84]; the anomalous values of µ[PSLk (Fq )] listed in Eq. (S69)
+arise from exceptional small-index subgroups of PSLk (Fq ).
+
+20
+Finally, we comment on the possible extension of Theorem 4 to the qudit setting. As mentioned at the end of
+Section 1 B, Ref. [S66] describes the full submodule lattice decomposition of FPq , where P = (Fkq \{0})/F∗q , under the
+natural action of GLk (Fq ) for any integer k and any prime power q = pt . Two issues make the direct application
+of this result to qudit codes challenging. Firstly, while Ref. [S66] gives an exhaustive classification of qudit codes of
+length n = (q k − 1)/(q − 1) that are invariant under the action of GLk (Fq ), it is not immediately obvious that every
+SLk (Fq )-invariant code of this length is captured by this result. For this reason, additional work would be required
+either to extend the classification to this setting, or to show that every SLk (Fq )-invariant code of length (q k −1)/(q −1)
+is invariant under GLk (Fq ). Secondly, when t > 1 the submodule lattice structure described in Theorem 1 of Ref. [S66]
+is larger and more complicated than the simple inclusion chain of the classical Reed-Muller codes, meaning there is a
+wider variety of GLk (Fq )-invariant CSS codes than in the case q = 2. Furthermore, it is unclear whether a CSS code
+constructed from some combination of these codes is capable of saturating the bound given by Theorem S6. Hence,
+establishing the (non-)uniqueness of these candidate minimal qudit phantom codes may require significantly more
+effort than in the binary case.
+
+6.
+
+Reducing phantom-LU codes
+
+The following proposition gives a necessary and sufficient condition for a phantom-LU code to be equivalent to a
+phantom code via a local unitary transformation.
+Proposition S7. A phantom-LU code with encoding isometry V is LU equivalent to a phantom code if and only if
+there exists a local unitary W ∈ U(2)n and a set of logical operators mg ∈ Mn , where g ∈ GLk (F2 ), such that (i)
+mg V = eiθg V Ug for some θg ∈ R, and (ii) mg = W † σg W , where each σg ∈ Sn is a permutation.
+Proof. Let V ′ be a phantom code with permutation operators σg obeying σg V ′ = eiθg V ′ Ug for all g ∈ GLk (F2 ) and
+some θg ∈ R. Any code related to V ′ by a LU transformation has the form V = W † V ′ for some W ∈ U(2)n . Each
+such V is a phantom-LU code, since the operators mg := W † σg W obey mg V = W † σg V ′ = eiθg W † V ′ Ug = eiθg V Ug .
+Conversely, if conditions (i ) and (ii ) hold, then V is LU equivalent to a phantom code.
+
+

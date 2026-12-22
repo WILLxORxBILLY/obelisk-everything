@@ -1,0 +1,3209 @@
+{
+  "source": "arxiv",
+  "status": 200,
+  "headers": {
+    "content-type": "application/atom+xml; charset=utf-8"
+  },
+  "data": {
+    "total": 136,
+    "results": [
+      {
+        "id": "http://arxiv.org/abs/2608.29319v1",
+        "title": "The Emptiness Problem for Quantum Finite Automata with Classical States",
+        "abstract": "Quantum Finite Automata with Classical states (QFACs) are nondeterministic finite automata over a finite alphabet of quantum operations. We study expressiveness of this model on finite words and the corresponding emptiness problem. We show that regular languages are incomparable with those definable by Quantum Finite Automata (QFAs) and that both are strictly subsumed by QFAC-definable languages. We show that the emptiness problem for a QFAC can be reduced to the emptiness of the language intersection of a QFA and a finite automaton. This intersection is known to be decidable for strict thresholds but undecidable for non-strict cases. Furthermore, we consider the problem for flat QFACs, a restriction where the underlying automata contain no nested loops, and relate it to the higher-dimensional orbit problem, a long-standing open challenge in dynamical systems. Finally, we propose a sound and semi-complete witness searching procedure to verify the non-emptiness of one-loop QFACs, which are sufficiently expressive to represent some prominent quantum algorithms, such as Grover's search and quantum random walks.",
+        "authors": [
+          "Jyun-Ao Lin",
+          "Patrick Totzke",
+          "Yun Chen Tsai",
+          "Di-De Yen"
+        ],
+        "published": "2026-08-29T15:04:44Z",
+        "updated": "2026-08-29T15:04:44Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2608.29319v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2608.29319v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2608.09134v1",
+        "title": "Quantum Hashing Circuit Optimization for Arbitrary Qubit Connectivity Graphs Based on 1-Covering Path",
+        "abstract": "One of the obstacles to the widespread adoption of quantum computing is the problem of efficient circuit synthesis. Current quantum hardware has limited connections between qubits, with each qubit connected to only a few others. This means that the circuit has to be transformed to accommodate this. In this paper, we present an algorithm that converts a circuit containing a sequence of CNOT gates into a form that is suitable for arbitrary quantum computer architectures. Although we demonstrate the algorithm only in the context of quantum fingerprinting, similar gate sequences are prevalent in quantum algorithms; for instance, they are present in the textbook quantum Fourier transform. We present a quantum circuit implementation of the quantum hashing algorithm (quantum fingerprinting algorithm) for a quantum device with restrictions on the application of two-qubit gates that are expressed as a qubit connectivity graph. As an example of usage of the technique, we apply it to quantum finite automata recognizing the unary $MOD_p=\\{a^\\ell: \\ell \\bmod p=0\\}$ language, and the $EQ_p=\\{a^\\ell b^r: \\ell \\equiv r \\pmod p\\}$ language. Given the enhancements that our algorithm provides~-- for instance, in one case it achieves a 16\\%--17\\% decrease in CNOT circuit cost~-- we believe it could also be useful in a broader quantum compilation context.",
+        "authors": [
+          "Kamil Khadiev",
+          "Aliya Khadieva",
+          "Vadim Sagitov",
+          "Kamil Khasanov",
+          "Mansur Ziatdinov"
+        ],
+        "published": "2026-08-10T05:26:52Z",
+        "updated": "2026-08-10T05:26:52Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2608.09134v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2608.09134v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2607.08517v2",
+        "title": "Quantum Communication Lower Bounds for Search Problems via Matrix Discrepancy",
+        "abstract": "We study one-way quantum communication lower bounds for search problems. Unlike decision problems, search problems can have many valid outputs, which pose a fundamental barrier to standard quantum lower-bound techniques. We overcome this by developing a novel method based on matrix discrepancy, which allows us to bound the output measurements of a quantum protocol jointly. As applications of our method, we establish the first tight quantum lower bounds for two fundamental search problems in some natural parameter regimes: collision finding and triangle finding. For collision finding, we prove a tight $Ω(N^{1/4})$ one-way quantum communication lower bound. Previously, the best-known quantum communication lower bound for collision finding was $Ω(N^{1/12})$ due to Göös and Jain (RANDOM 2022), and no stronger bound was known even under the one-way restriction. For triangle finding in graph streams, we prove a one-pass quantum streaming space lower bound of $Ω\\left(\\sqrt{Δ_V}\\right)$ for graphs with $m$ edges, $Θ(m)$ triangles, and constant $Δ_E$, where $Δ_V$ and $Δ_E$ denote the maximum number of triangles sharing a common vertex and edge, respectively, under the condition that $1\\le Δ_V\\le m^{2/3}$. This constitutes the first nontrivial quantum space lower bound in this regime, matching the classical upper bound of Jayaram and Kallaugher (RANDOM 2021) up to logarithmic factors. Notably, our method also recovers the classical lower bound of Kallaugher and Price (SODA 2017) through an entirely different argument, avoiding their Boolean-Hidden-Matching reduction that breaks down for quantum protocols.",
+        "authors": [
+          "Minbo Gao",
+          "Chenghua Liu",
+          "Guangxu Yang",
+          "Tianyi Zhang"
+        ],
+        "published": "2026-07-09T14:11:09Z",
+        "updated": "2026-10-04T12:37:15Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2607.08517v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2607.08517v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2606.05366v2",
+        "title": "Exponential Quantum Space Advantage for Approximating Max-$k$SAT in the Streaming Setting",
+        "abstract": "In this paper, we give a one-pass quantum streaming algorithm for Max-$k$SAT that uses $\\operatorname{polylog}(n)$ space and achieves a $0.7426$-approximation on instances with $n$ variables and $\\operatorname{poly}(n)$ clauses. In contrast, prior work by Chou, Golovnev, and Velusamy (FOCS 2020) implies that achieving an approximation ratio better than $\\sqrt{2}/2 \\approx 0.7071$ for Max-$k$SAT requires $Ω(\\sqrt{n})$ space for any classical streaming algorithm. Therefore, it yields an exponential quantum space advantage for Max-$k$SAT in the streaming setting. Combining with the known results, it gives a complete classification of quantum space advantages for all Boolean Max-2CSPs.",
+        "authors": [
+          "Haoyu Wang",
+          "Guangxu Yang"
+        ],
+        "published": "2026-06-03T19:15:20Z",
+        "updated": "2026-10-05T01:55:49Z",
+        "categories": [
+          "quant-ph",
+          "cs.CC",
+          "cs.DS"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2606.05366v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2606.05366v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2605.07968v2",
+        "title": "Measure Many Quantum Finite Automata on Infinite Words",
+        "abstract": "We define a quantum computational model over infinite words, called Measure-Many Quantum Büchi Automata (MMQBA), which extends Measure-many Quantum Finite automata (MMQFA) to the infinite word setting with Büchi acceptance condition. In MMQBA, the quantum state evolves through unitary transformations followed by repeated projective measurements. An infinite word is accearaq2ppted with respect to a cutpoint p is in (0, 1] if (i) the run visits accepting states infinitely often, (ii) the limiting cumulative acceptance probability is at least p, and (iii) the limiting cumulative rejection lprobability is strictly less than p. We formalize the semantics of MMQBA, establish a language-theoretic characterization showing that MMQBA languages are precisely of the form lim(L(M, p)) for MMQFA M , and develop a decomposition of the non-halting subspace. We prove that MMQBA is closed under union but not under intersection or complementation. On the algorithmic side, we show that the emptiness problem is semi-decidable, while universality, inclusion, equivalence, and membership remain undecidable.",
+        "authors": [
+          "Abhisek Midya",
+          "A Baskar"
+        ],
+        "published": "2026-05-08T16:29:52Z",
+        "updated": "2026-07-04T10:34:11Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2605.07968v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2605.07968v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2604.18014v2",
+        "title": "Exponential quantum space advantage for Shannon entropy estimation in data streams",
+        "abstract": "Near-term quantum devices with limited qubits motivate the study of space-bounded quantum computation in the data stream model. We show that Shannon entropy estimation exhibits an exponential separation between quantum and classical space complexity in this setting. Technically, we develop a two-stage quantum streaming algorithm based on a quantum procedure with an explicitly constructed oracle derived from the streaming input. This algorithm achieves logarithmic space complexity in the accuracy parameter over the data stream, whereas any classical streaming algorithm under the same pass complexity requires polynomial space. In sharp contrast, existing results for Shannon entropy estimation in the quantum query model achieve only a quadratic speedup. Our work establishes a natural problem with practical applications in computer networking that admits an exponential quantum space advantage, revealing a fundamental gap between quantum query complexity and streaming space complexity.",
+        "authors": [
+          "Weijun Feng",
+          "Yongzhen Xu",
+          "Lvzhou Li",
+          "Gongde Guo",
+          "Song Lin"
+        ],
+        "published": "2026-04-20T09:37:19Z",
+        "updated": "2026-07-28T09:33:48Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2604.18014v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2604.18014v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2604.07058v2",
+        "title": "The State Cost of Classical Simulation of One-Way General Quantum Finite Automata",
+        "abstract": "Under strict cutpoints, probabilistic finite automata (PFAs) and one-way general quantum finite automata (1gQFAs) recognize the same stochastic languages, shifting the theoretical focus to the state cost required for a classical PFA to simulate a 1gQFA. For an $n$-state ($n\\geq 2$) 1gQFA, the state cost upper bound of classical simulation was previously known to be $n^2+3$, while the lower bound remained an open problem widely conjectured to be quadratic. After establishing a well-defined notion of classical simulation, we improve the existing state cost upper bound from $n^2+3$ to $n^2+1$. Subsequently, we introduce the concepts of shattering and dynamic shattering, which are used to determine the memory required for a PFA to recognize a language. Using these techniques, we prove that the state cost lower bound of the simulation reaches $n^2+1$ over a four-letter alphabet. With the upper and lower bounds thus matching, the problem is fully resolved.",
+        "authors": [
+          "Zeyu Chen",
+          "Junde Wu"
+        ],
+        "published": "2026-04-08T13:10:02Z",
+        "updated": "2026-08-27T12:09:39Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2604.07058v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2604.07058v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2603.29411v2",
+        "title": "Exact Separation of Words via Trace Geometry",
+        "abstract": "A basic question in the study of measure-once quantum finite automata is whether two distinct input words can be separated with certainty. The exact separation problem reduces to a trace-vanishing question in \\(SU(2)\\). The main difficulty lies in the genuinely nonabelian regime, where \\(u\\) and \\(v\\) have the same abelianization. This paper develops a slice-driven framework that converts algebraic invariants of the word -- prefix statistics, metabelian polynomials, and slope specializations -- into explicit low-dimensional families in \\(SU(2)^2\\) on which the trace-vanishing question can be analyzed effectively. A quadratic trace-deficit identity on a principal one-parameter family provides the main algebraic-to-geometric bridge. Building on this framework, the paper establishes three core certified slice criteria: a dihedral criterion, equivalently readable through a signed \\(a\\)-count; a quaternionic criterion; and a local one-row criterion. Together with a supplementary interior-point test and a binary-dihedral slice, these results sharply reduce the unresolved portion of the problem to a residual super-degenerate class, while also clarifying the limitations of certification strategies based only on finitely many finite-subgroup evaluations.",
+        "authors": [
+          "Zeyu Chen",
+          "Junde Wu"
+        ],
+        "published": "2026-03-31T08:18:26Z",
+        "updated": "2026-05-01T03:51:15Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2603.29411v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2603.29411v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2601.16695v2",
+        "title": "Subexponential-Time Quantum Advantage beyond Double-Logarithmic Space",
+        "abstract": "We prove that subexponential-time quantum Turing machines are superior to their classical counterparts within common space bounds in $Ω(\\log \\log n)$. For that purpose, we define infinitely many sets of ``padded palindromes'' that are distinguished from each other by the precise relationships between the lengths of the palindromic prefixes and the paddings. We exhibit an infinite family $\\mathcal{F}$ of functions in $(\\log n)^{ω(1)}\\cap n^{o(1)}$ such that for every $\\tilde{f}_{i}\\in\\mathcal{F}$, there exists another function $\\tilde{f}_{i+1}\\in\\mathcal{F}$ such that $\\tilde{f}_{i+1}(n) \\in o(\\tilde{f}_{i}(n))$, and each such $\\tilde{f}_{i}$ corresponds to a different quantum advantage statement, i.e. a proper inclusion of the form $\\mathsf{BPTISP}(2^{O(\\tilde{f}_{i}(n))},o(\\log \\tilde{f}_{i}(n)))\\subsetneq \\mathsf{BQTISP}(2^{O(\\tilde{f}_{i}(n))},o(\\log \\tilde{f}_{i}(n)))$ for a different pair of subexponential time and sublogarithmic space bounds. One can also obtain quantum advantage statements where the common space bound is $Θ(\\log \\log n)$ and the time bound is ``almost'' quasi-polynomial, i.e., of the form $2^{(\\log n)^{Θ(f(n))}}$, where $f(n)\\in ω(1)$ is a function that can be selected to grow very slowly. Our results depend on a technique enabling polynomial-time quantum finite automata to control the amount of padding with very fine asymptotic granularity.",
+        "authors": [
+          "A. C. Cem Say"
+        ],
+        "published": "2026-01-23T12:21:59Z",
+        "updated": "2026-08-08T14:03:30Z",
+        "categories": [
+          "cs.CC"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2601.16695v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2601.16695v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2511.18496v1",
+        "title": "Machine Learning by Adiabatic Evolutionary Quantum System",
+        "abstract": "A computational model of adiabatic evolutionary quantum system (or AEQS, pronounced \"eeh-ks\") was introduced in [Yamakami,2022] as a sort of quantum annealing and its underlying input-driven Hamiltonians are generated quantum-algorithmically by various forms of quantum automata families (including 1qqaf's). We study an efficient way to accomplish certain machine learning tasks by training these AEQSs quantumly. When AEQSs are controlled by 1qqaf's, it suffices in essence to find an optimal 1qqaf that approximately solves a target relational problem. For this purpose, we develop a basic idea of approximately utilizing well-known quantum algorithms for quantum counting, quantum amplitude estimation, and quantum approximation. We then provide a rough estimation of the efficiency of our quantum learning algorithms for AEQSs.",
+        "authors": [
+          "Tomoyuki Yamakami"
+        ],
+        "published": "2025-11-23T15:27:09Z",
+        "updated": "2025-11-23T15:27:09Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2511.18496v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2511.18496v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2511.03689v1",
+        "title": "Realization of a Quantum Streaming Algorithm on Long-lived Trapped-ion Qubits",
+        "abstract": "Large classical datasets are often processed in the streaming model, with data arriving one item at a time. In this model, quantum algorithms have been shown to offer an unconditional exponential advantage in space. However, experimentally implementing such streaming algorithms requires qubits that remain coherent while interacting with an external data stream. In this work, we realize such a data-streaming model using Quantinuum Helios trapped-ion quantum computer with long-lived qubits that communicate with an external server. We implement a quantum pair sketch, which is the primitive underlying many quantum streaming algorithms, and use it to solve Hidden Matching, a problem known to exhibit a theoretical exponential quantum advantage in space. Furthermore, we compile the quantum streaming algorithm to fault-tolerant quantum architectures based on surface and bivariate bicycle codes and show that the quantum space advantage persists even with the overheads of fault-tolerance.",
+        "authors": [
+          "Pradeep Niroula",
+          "Shouvanik Chakrabarti",
+          "Steven Kordonowy",
+          "Niraj Kumar",
+          "Sivaprasad Omanakuttan",
+          "Michael A. Perlin",
+          "M. S. Allman",
+          "J. P. Campora",
+          "Alex Chernoguzov",
+          "Samuel F. Cooper",
+          "Robert D. Delaney",
+          "Joan M. Dreiling",
+          "Brian Estey",
+          "Caroline Figgatt",
+          "Cameron Foltz",
+          "John P. Gaebler",
+          "Alex Hall",
+          "Ali A. Husain",
+          "Akhil Isanaka",
+          "Colin J. Kennedy",
+          "Nikhil Kotibhaskar",
+          "Ivaylo S. Madjarov",
+          "Michael Mills",
+          "Alistair R. Milne",
+          "Louis Narmour",
+          "Annie J. Park",
+          "Adam P. Reed",
+          "Kartik Singhal",
+          "Anthony Ransford",
+          "Justin G. Bohnet",
+          "Brian Neyenhuis",
+          "Rob Otter",
+          "Ruslan Shaydulin"
+        ],
+        "published": "2025-11-05T18:16:21Z",
+        "updated": "2025-11-05T18:16:21Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2511.03689v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2511.03689v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2504.17240v1",
+        "title": "Quantum stream cipher and Quantum block cipher -The Era of 100 Gbit/sec real-time encryption-",
+        "abstract": "This paper is the part-II of the previous paper and introduces the world of Yuen's concept. In the theory of cryptology, the Shannon impossibility theorem states that the upper bound of the security of a plaintext against a ciphertext-only attack is the entropy of the secret key. At the same time, it gives the upper bound of the unicity distance against a known plaintext attack. Hence the development of a new symmetric key cipher requires finding a way to undo or lift this theorem. Such challenges have been attempted with quantum stream cipher and quantum data locking as block cipher. Both ciphers are designed by means of differentiating the receiving performance of Bob with key and Eve without key according to the principle of quantum communication theory. Thus, the origin of security of both ciphers come from the principle of keyed communication in quantum noise (KCQ) proposed by Yuen. In this paper, we explain and compare the principles and features of both cipher and assist to improve the quantum data locking scheme. Then we will introduce experimental research on quantum stream cipher towards commercialization, which has performance superior to conventional cipher.",
+        "authors": [
+          "Osamu Hirota"
+        ],
+        "published": "2025-04-24T04:28:17Z",
+        "updated": "2025-04-24T04:28:17Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2504.17240v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2504.17240v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2503.14872v1",
+        "title": "Design of Quantum Stream Cipher: Part-I -Lifting the Shannon Impossibility Theorem-",
+        "abstract": "This paper is dedicated to the late Professor H.P. Yuen in commemoration to our 50-year friendship. He invented the concept of quantum stream cipher. It is designed based on a completely different concept from conventional ciphers. The purpose of this cipher is to provide information-theoretic security of long data and secret key with short key length. It is based on hiding the ciphertext of mathematical cipher with quantum noise, achieving unprecedented information-theoretic security in any cipher. The protocol corresponds to randomizing the ciphertext by means of differentiating the receiving performance of Bob with key and Eve without key according to the principle of quantum communication theory. In this paper, we introduce some progress on the specific method to develop from the standard type to generalized quantum stream cipher (Quantum Enigma Cipher). There are two methods for generalization. One is the additional randomization method by the product cipher form and the other is the M-th order extended quantum coding method. Here we discuss the former. The results proved that it has sufficient information-theoretic security against known plaintext attack on key in comparison with quantum data locking. The latter method will be reported in Part II.",
+        "authors": [
+          "Osamu Hirota"
+        ],
+        "published": "2025-03-19T04:02:08Z",
+        "updated": "2025-03-19T04:02:08Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2503.14872v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2503.14872v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2502.12879v1",
+        "title": "Two-way affine automata can verify every language",
+        "abstract": "When used as verifiers in Arthur-Merlin systems, two-way quantum finite automata can verify membership in all languages with bounded error with double-exponential expected running time, which cannot be achieved by their classical counterparts. We obtain the same result for affine automata with single-exponential expected time. We show that every binary (and r-ary) language is verified by some two-way affine finite automata verifiers by presenting two protocols: A weak verification protocol uses a single affine register and the input is read once; and, a strong verification protocol uses two affine registers. These results reflects the remarkable verification capabilities of affine finite automata.",
+        "authors": [
+          "Zeyu Chen",
+          "Abuzer Yakaryılmaz"
+        ],
+        "published": "2025-02-18T14:08:50Z",
+        "updated": "2025-02-18T14:08:50Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2502.12879v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2502.12879v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2412.18823v1",
+        "title": "Shallow Implementation of Quantum Fingerprinting with Application to Quantum Finite Automata",
+        "abstract": "Quantum fingerprinting is a technique that maps classical input word to a quantum state. The obtained quantum state is much shorter than the original word, and its processing uses less resources, making it useful in quantum algorithms, communication, and cryptography. One of the examples of quantum fingerprinting is quantum automata algorithm for \\(MOD_{p}=\\{a^{i\\cdot p} \\mid i \\geq 0\\}\\) languages, where $p$ is a prime number. However, implementing such an automaton on the current quantum hardware is not efficient. Quantum fingerprinting maps a word \\(x \\in \\{0,1\\}^{n}\\) of length \\(n\\) to a state \\(\\ket{ψ(x)}\\) of \\(O(\\log n)\\) qubits, and uses \\(O(n)\\) unitary operations. Computing quantum fingerprint using all available qubits of the current quantum computers is infeasible due to a large number of quantum operations. To make quantum fingerprinting practical, we should optimize the circuit for depth instead of width in contrast to the previous works. We propose explicit methods of quantum fingerprinting based on tools from additive combinatorics, such as generalized arithmetic progressions (GAPs), and prove that these methods provide circuit depth comparable to a probabilistic method. We also compare our method to prior work on explicit quantum fingerprinting methods.",
+        "authors": [
+          "Mansur Ziiatdinov",
+          "Aliya Khadieva",
+          "Kamil Khadiev"
+        ],
+        "published": "2024-12-25T08:26:06Z",
+        "updated": "2024-12-25T08:26:06Z",
+        "categories": [
+          "quant-ph",
+          "cs.CR",
+          "cs.FL"
+        ],
+        "doi": "10.3389/fcomp.2025.1519212",
+        "journal_reference": "Front. Comput. Sci. 7:1519212",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2412.18823v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2412.18823v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.3389/fcomp.2025.1519212",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2412.06977v1",
+        "title": "Implementing a Quantum Finite Automaton in IBMQ using Custom Control Pulses",
+        "abstract": "Quantum finite automata can be used for pattern recognition. Present implementations on actual quantum devices face decoherence issues, which compromise the quality of long strings computation. In this work, we focus on the Measure Once 1-way Quantum Finite Automata (MO1QFA) model for addressing the MOD^p problem, investigating how quantum errors may affect the quality of the computation in this model when implemented in IBM-Q superconducting environment. To improve the performance of the implementation, we use pulse-level programming for calibrating a fast single-qubit gate designed specifically for the automaton implementation. The demonstrations conducted on the Jakarta quantum computer show that using custom pulses significantly reduces errors during extended word computations. While realizing improvements in error variations and predictability -- with a fourfold reduction in circuit latency -- the proposed solution demonstrates a substantial increase in the supported computation length of the automaton. When considering thresholds of 10% and 20% in absolute errors of acceptance probabilities, the solution has the potential to increase the maximum word length by 12 and 7+ times, respectively, compared to the default Qiskit gate.",
+        "authors": [
+          "Eduardo Willwock Lussi",
+          "Lucas Cavalcante de Sousa",
+          "Jerusa Marchi",
+          "Rafael de Santiago",
+          "Eduardo Inacio Duzzioni"
+        ],
+        "published": "2024-12-09T20:36:22Z",
+        "updated": "2024-12-09T20:36:22Z",
+        "categories": [
+          "quant-ph",
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2412.06977v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2412.06977v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2406.13797v3",
+        "title": "On the Intersection Problem for Quantum Finite Automata",
+        "abstract": "This paper is a continuation of a previous study on the so-called measure once finite quantum automata model introduced by Moore and Crutchfield in 2000. We investigate conditions assuring that, given a language recognized by such a device and a language generated by a context-free grammar of finite index or by a matrix context-free grammar, it is recursively decidable whether or not they have a nonempty intersection.",
+        "authors": [
+          "Andrea Benso",
+          "Flavio D'Alessandro",
+          "Paolo Papi"
+        ],
+        "published": "2024-06-19T19:56:03Z",
+        "updated": "2025-07-15T17:12:40Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2406.13797v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2406.13797v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2406.11360v1",
+        "title": "A Representative Framework for Implementing Quantum Finite Automata on Real Devices",
+        "abstract": "We present a framework for the implementation of quantum finite automata algorithms designed for the language $ MOD_p = \\{ a^{i\\cdot p } \\mid i \\geq 0 \\}$ on gate-based quantum computers. First, we compile the known theoretical results from the literature to reduce the number of CNOT gates. Second, we demonstrate techniques for modifying the algorithms based on the basis gates of available quantum hardware in order to reduce circuit depth. Lastly, we explore how the number of CNOT gates may be reduced further if the topology of the qubits is known.",
+        "authors": [
+          "Aliya Khadieva",
+          "Özlem Salehi",
+          "Abuzer Yakaryılmaz"
+        ],
+        "published": "2024-06-17T09:28:24Z",
+        "updated": "2024-06-17T09:28:24Z",
+        "categories": [
+          "quant-ph",
+          "cs.FL"
+        ],
+        "doi": "10.1007/978-3-031-63742-1_12",
+        "journal_reference": "UCNC 2024, LNCS 14776, 2024",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2406.11360v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2406.11360v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1007/978-3-031-63742-1_12",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2311.18220v1",
+        "title": "Lifting query complexity to time-space complexity for two-way finite automata",
+        "abstract": "Time-space tradeoff has been studied in a variety of models, such as Turing machines, branching programs, and finite automata, etc. While communication complexity as a technique has been applied to study finite automata, it seems it has not been used to study time-space tradeoffs of finite automata. We design a new technique showing that separations of query complexity can be lifted, via communication complexity, to separations of time-space complexity of two-way finite automata. As an application, one of our main results exhibits the first example of a language $L$ such that the time-space complexity of two-way probabilistic finite automata with a bounded error (2PFA) is $\\widetildeΩ(n^2)$, while of exact two-way quantum finite automata with classical states (2QCFA) is $\\widetilde{O}(n^{5/3})$, that is, we demonstrate for the first time that exact quantum computing has an advantage in time-space complexity comparing to classical computing.",
+        "authors": [
+          "Shenggen Zheng",
+          "Yaqiao Li",
+          "Minghua Pan",
+          "Jozef Gruska",
+          "Lvzhou Li"
+        ],
+        "published": "2023-11-30T03:31:01Z",
+        "updated": "2023-11-30T03:31:01Z",
+        "categories": [
+          "cs.CC"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2311.18220v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2311.18220v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2311.14123v1",
+        "title": "Exponential Quantum Space Advantage for Approximating Maximum Directed Cut in the Streaming Model",
+        "abstract": "While the search for quantum advantage typically focuses on speedups in execution time, quantum algorithms also offer the potential for advantage in space complexity. Previous work has shown such advantages for data stream problems, in which elements arrive and must be processed sequentially without random access, but these have been restricted to specially-constructed problems [Le Gall, SPAA `06] or polynomial advantage [Kallaugher, FOCS `21]. We show an exponential quantum space advantage for the maximum directed cut problem. This is the first known exponential quantum space advantage for any natural streaming problem. This also constitutes the first unconditional exponential quantum resource advantage for approximating a discrete optimization problem in any setting. Our quantum streaming algorithm $0.4844$-approximates the value of the largest directed cut in a graph stream with $n$ vertices using polylog$(n)$ space, while previous work by Chou, Golovnev, and Velusamy [FOCS '20] implies that obtaining an approximation ratio better than $4/9 \\approx 0.4444$ requires $Ω(\\sqrt{n})$ space for any classical streaming algorithm. Our result is based on a recent $\\widetilde{\\text{O}}(\\sqrt{n})$ space classical streaming approach by Saxena, Singer, Sudan, and Velusamy [FOCS '23], with an additional improvement in the approximation ratio due to recent work by Singer [APPROX '23].",
+        "authors": [
+          "John Kallaugher",
+          "Ojas Parekh",
+          "Nadezhda Voronova"
+        ],
+        "published": "2023-11-23T17:38:16Z",
+        "updated": "2023-11-23T17:38:16Z",
+        "categories": [
+          "quant-ph",
+          "cs.DS"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2311.14123v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2311.14123v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2304.12868v3",
+        "title": "GAPs for Shallow Implementation of Quantum Finite Automata",
+        "abstract": "Quantum fingerprinting is a technique that maps classical input word to a quantum state. The obtained quantum state is much shorter than the original word, and its processing uses less resources, making it useful in quantum algorithms, communication, and cryptography. One of the examples of quantum fingerprinting is quantum automata algorithms for MOD_p languages, where p is a prime number. However, implementing such an automaton on the current quantum hardware is not efficient. Quantum fingerprinting maps a word of length N to a state of O(log N) qubits, and uses O(N) unitary operations. Computing quantum fingerprint using all available qubits of the current quantum computers is infeasible due to a large number of quantum operations. To make quantum fingerprinting practical, we should optimize the circuit for depth instead of width in contrast to the previous works. We propose explicit methods of quantum fingerprinting based on tools from additive combinatorics, such as generalized arithmetic progressions (GAPs), and prove that these methods provide circuit depth comparable to a probabilistic method. We also compare our method to prior work on explicit quantum fingerprinting methods.",
+        "authors": [
+          "Mansur Ziiatdinov",
+          "Aliya Khadieva",
+          "Abuzer Yakaryılmaz"
+        ],
+        "published": "2023-04-25T14:39:45Z",
+        "updated": "2023-09-06T06:21:38Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": "10.4204/EPTCS.386.21",
+        "journal_reference": "EPTCS 386, 2023, pp. 269-280",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2304.12868v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2304.12868v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.4204/EPTCS.386.21",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2301.08167v1",
+        "title": "Learning Quantum Processes with Memory -- Quantum Recurrent Neural Networks",
+        "abstract": "Recurrent neural networks play an important role in both research and industry. With the advent of quantum machine learning, the quantisation of recurrent neural networks has become recently relevant. We propose fully quantum recurrent neural networks, based on dissipative quantum neural networks, capable of learning general causal quantum automata. A quantum training algorithm is proposed and classical simulations for the case of product outputs with the fidelity as cost function are carried out. We thereby demonstrate the potential of these algorithms to learn complex quantum processes with memory in terms of the exemplary delay channel, the time evolution of quantum states governed by a time-dependent Hamiltonian, and high- and low-frequency noise mitigation. Numerical simulations indicate that our quantum recurrent neural networks exhibit a striking ability to generalise from small training sets.",
+        "authors": [
+          "Dmytro Bondarenko",
+          "Robert Salzmann",
+          "Viktoria-S. Schmiesing"
+        ],
+        "published": "2023-01-19T16:58:39Z",
+        "updated": "2023-01-19T16:58:39Z",
+        "categories": [
+          "quant-ph",
+          "cs.LG"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2301.08167v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2301.08167v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2212.14442v1",
+        "title": "Deterministic Construction of QFAs based on the Quantum Fingerprinting Technique",
+        "abstract": "It is known that for some languages quantum finite automata are more efficient than classical counterparts. Particularly, a QFA recognizing the language $MOD_p$ has an exponential advantage over the classical finite automata. However, the construction of such QFA is probabilistic. In the current work, we propose a deterministic construction of the QFA for the language $MOD_p$. We construct a QFA for a promise problem $Palindrome_s$ and implement this QFA on the IBMQ simulator using qiskit library tools.",
+        "authors": [
+          "Aliya Khadieva",
+          "Mansur Ziatdinov"
+        ],
+        "published": "2022-12-29T19:33:56Z",
+        "updated": "2022-12-29T19:33:56Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2212.14442v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2212.14442v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2211.14269v2",
+        "title": "Efficient and fail-safe quantum algorithm for the transport equation",
+        "abstract": "We present a scalable algorithm for solving the transport equation in two and three spatial dimensions for variable grid sizes and discrete velocities on a fault-tolerant universal quantum computer. As a proof of concept of our quantum transport method (QTM), we describe a full-circuit start-to-end implementation in Qiskit and present numerical results for 2D flows. Our QTM is based on a novel streaming approach which leads to a reduction in the amount of CNOT gates required in comparison to state-of-the-art quantum streaming methods. As a second highlight we present a novel object encoding method, that reduces the complexity of the amount of CNOT gates required to encode walls, which now becomes independent of the size of the wall. Finally we present a novel quantum encoding of the particles' discrete velocities that enables a linear speed-up in the costs of reflecting the velocity of a particle, which now becomes independent of the amount of velocities encoded. Our main contribution is a detailed description of a fail-safe implementation of a quantum algorithm for the reflection step of the transport equation that can be readily implemented on a physical quantum computer. This fail-safe implementation allows for a variety of initial conditions and particle velocities and leads to physically correct behavior around the walls, edges and corners of obstacles. Combining these results we present a novel and fail-safe start-to-end quantum algorithm for the transport equation that can be used for a multitude of flow configurations. We finally show that our approach is quadratic in the amount of qubits necessary to encode the grid and the amount of qubits necessary to encode the discrete velocities in a single spatial dimension, which makes our approach superior to state-of-the-art approaches known in the literature.",
+        "authors": [
+          "Merel A. Schalkers",
+          "Matthias Möller"
+        ],
+        "published": "2022-11-25T17:59:09Z",
+        "updated": "2025-01-21T08:51:39Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": "10.1016/j.jcp.2024.112816",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2211.14269v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2211.14269v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1016/j.jcp.2024.112816",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2209.15025v8",
+        "title": "Quantum representation of finite groups",
+        "abstract": "The concept of quantum representation of finite groups (QRFG) has been a fundamental aspect of quantum computing for quite some time, playing a role in every corner, from elementary quantum logic gates to the famous Shor's and Grover's algorithms. In this article, we provide a formal definition of this concept using both group theory and differential geometry. Our work proves the existence of a quantum representation for any finite group and outlines two methods for translating each generator of the group into a quantum circuit, utilizing gate decomposition of unitary matrices and variational quantum algorithms. Additionally, we provide numerical simulations of an explicit example on an open-access platform. Finally, we demonstrate the usefulness and potential of QRFG by showing its role in the implementation of some quantum algorithms and quantum finite automata.",
+        "authors": [
+          "Ruge Lin"
+        ],
+        "published": "2022-09-29T18:01:03Z",
+        "updated": "2024-02-09T14:06:52Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2209.15025v8",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2209.15025v8",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2206.01937v1",
+        "title": "Digest of Quantum Stream Cipher based on Holevo-Yuen Theory",
+        "abstract": "So far, quantum key distribution (QKD) has been the main subject in the field of quantum cryptography, but that is not quantum cryptographic communication, it is only the ability to send keys for cryptographic purposes. To complete cryptographic communication, a technique for encrypting data is necessary, and the conventional cryptographic technique of mathematical symmetric key cipher or One Time Pad (OTP) is adopted in the discussion so far. However, OTP is not the ultimate cipher for data encryption, because it does not satisfy security conditions in the modern cryptology. Around 2000, a new quantum stream cipher was proposed as a technique to challenge the possibility of overcoming drawbacks of OTP in practical use. Recently, we have published some review papers on it in Entropy (Open access journal), and others. This paper introduces an overview and a back ground of our paper that is entitled Quantum stream cipher based on Holevo-Yuen theory.",
+        "authors": [
+          "Masaki Sohma",
+          "Osamu Hirota"
+        ],
+        "published": "2022-06-04T08:17:34Z",
+        "updated": "2022-06-04T08:17:34Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2206.01937v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2206.01937v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2204.06025v2",
+        "title": "Energy Complexity of Regular Languages",
+        "abstract": "Each step that results in a bit of information being ``forgotten'' by a computing device has an intrinsic energy cost. Although any Turing machine can be rewritten to be thermodynamically reversible without changing the recognized language, finite automata that are restricted to scan their input once in ``real-time'' fashion can only recognize the members of a proper subset of the class of regular languages in this reversible manner. We study the energy expenditure associated with the computations of deterministic and quantum finite automata. We prove that zero-error quantum finite automata have no advantage over their classical deterministic counterparts in terms of the maximum obligatory thermodynamic cost associated by any step during the recognition of different regular languages. We also demonstrate languages for which ``error can be traded for energy'', i.e. whose zero-error recognition is associated with computation steps having provably bigger obligatory energy cost when compared to their bounded-error recognition by real-time finite-memory quantum devices. We show that regular languages can be classified according to the intrinsic energy requirements on the recognizing automaton as a function of input length, and prove upper and lower bounds.",
+        "authors": [
+          "Fırat Kıyak",
+          "A. C. Cem Say"
+        ],
+        "published": "2022-04-12T18:21:46Z",
+        "updated": "2023-02-07T12:36:50Z",
+        "categories": [
+          "cs.CC"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2204.06025v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2204.06025v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2203.07597v2",
+        "title": "Quantum Finite Automata and Quiver Algebras",
+        "abstract": "We find an application in quantum finite automata for the ideas and results of [JL21] and [JL22]. We reformulate quantum finite automata with multiple-time measurements using the algebraic notion of near-ring. This gives a unified understanding towards quantum computing and deep learning. When the near-ring comes from a quiver, we have a nice moduli space of computing machines with metric that can be optimized by gradient descent.",
+        "authors": [
+          "George Jeffreys",
+          "Siu-Cheong Lau"
+        ],
+        "published": "2022-03-15T02:12:13Z",
+        "updated": "2022-04-19T19:38:02Z",
+        "categories": [
+          "cs.FL",
+          "cs.LG",
+          "math.AG",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2203.07597v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2203.07597v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2202.04915v2",
+        "title": "Quantum advantage using high-dimensional twisted photons as quantum finite automata",
+        "abstract": "Quantum finite automata (QFA) are basic computational devices that make binary decisions using quantum operations. They are known to be exponentially memory efficient compared to their classical counterparts. Here, we demonstrate an experimental implementation of multi-qubit QFAs using the orbital angular momentum (OAM) of single photons. We implement different high-dimensional QFAs encoded on a single photon, where multiple qubits operate in parallel without the need for complicated multi-partite operations. Using two to eight OAM quantum states to implement up to four parallel qubits, we show that a high-dimensional QFA is able to detect the prime numbers 5 and 11 while outperforming classical finite automata in terms of the required memory. Our work benefits from the ease of encoding, manipulating, and deciphering multi-qubit states encoded in the OAM degree of freedom of single photons, demonstrating the advantages structured photons provide for complex quantum information tasks.",
+        "authors": [
+          "Stephen Z. D. Plachta",
+          "Markus Hiekkamäki",
+          "Abuzer Yakaryılmaz",
+          "Robert Fickler"
+        ],
+        "published": "2022-02-10T09:16:04Z",
+        "updated": "2022-06-22T19:17:44Z",
+        "categories": [
+          "quant-ph",
+          "cs.FL"
+        ],
+        "doi": "10.22331/q-2022-06-30-752",
+        "journal_reference": "Quantum 6, 752 (2022)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2202.04915v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2202.04915v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.22331/q-2022-06-30-752",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2202.00918v1",
+        "title": "Hybrid Quantum-Classical Algorithm for Hydrodynamics",
+        "abstract": "A new model of nonlinear charged quantum relativistic fluids is presented. This model can be discretized into Discrete Time Quantum Walks (DTQWs), and a new hybrid (quantum-classical) algorithm for implementing these walks on NISQ devices is proposed. High resolution (up to $N=2^{17}$ grid points) hybrid numerical simulations of relativistic and non-relativistic hydrodynamical shocks on current IBM NISQs are performed with this algorithm and shown to reproduce equivalent simulations on classical computers. This work demonstrates that nonlinear fluid dynamics can be simulated on NISQs, and opens the door to simulating other, quantum and non-quantum fluids, including plasmas, with more general quantum walks and quantum automata.",
+        "authors": [
+          "Julien Zylberman",
+          "Giuseppe Di Molfetta",
+          "Marc Brachet",
+          "Nuno F. Loureiro",
+          "Fabrice Debbasch"
+        ],
+        "published": "2022-02-02T08:46:35Z",
+        "updated": "2022-02-02T08:46:35Z",
+        "categories": [
+          "quant-ph",
+          "physics.flu-dyn",
+          "physics.plasm-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2202.00918v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2202.00918v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2201.05900v2",
+        "title": "Noncommutative Geometry of Computational Models and Uniformization for Framed Quiver Varieties",
+        "abstract": "We formulate a mathematical setup for computational neural networks using noncommutative algebras and near-rings, in motivation of quantum automata. We study the moduli space of the corresponding framed quiver representations, and find moduli of Euclidean and non-compact types in light of uniformization.",
+        "authors": [
+          "George Jeffreys",
+          "Siu-Cheong Lau"
+        ],
+        "published": "2022-01-15T18:08:50Z",
+        "updated": "2026-12-06T16:40:31Z",
+        "categories": [
+          "math.AG",
+          "cs.LG",
+          "math.SG"
+        ],
+        "doi": null,
+        "journal_reference": "Pure and Applied Mathematics Quarterly 19 (2023), no. 2, 731-789",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2201.05900v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2201.05900v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2112.03746v2",
+        "title": "State complexity of one-way quantum finite automata together with classical states",
+        "abstract": "One-way quantum finite automata together with classical states (1QFAC) proposed in [Journal of Computer and System Sciences 81(2) (2015) 359--375] is a new one-way quantum finite automata (1QFA) model that integrates quantum finite automata (QFA) and deterministic finite automata (DFA). This model uses classical states to control the evolution and measurement of quantum states. As a quantum-classical hybrid model, 1QFAC recognize all regular languages. It was shown that the state complexity of 1QFAC for some languages is essentially superior to that of DFA and other 1QFA. In this paper, our goal is to clarify state complexity problems for 1QFAC. We obtain the following results: (1) We optimize the bound given by Qiu et al. that characterizes the relationship between quantum basis state number and classical state number of 1QFAC as well as the state number of its corresponding minimal DFA for recognizing any given regular language. (2) We give an upper bound showing that how many classical states are needed if the quantum basis states of 1QFAC are reduced without changing its recognition ability. (3) We give a lower bound of the classical state number of 1QFAC for recognizing any given regular language, and the lower bound is exact if the given language is finite. (4) We show that 1QFAC are exponentially more succinct than DFA and probabilistic finite automata (PFA) for recognizing some regular languages that can not be recognized by measure-once 1QFA (MO-1QFA), measure-many 1QFA (MM-1QFA) or multi-letter 1QFA. (5) We reveal essential relationships between 1QFAC, MO-1QFA and multi-letter 1QFA, and induce a result regarding a quantitative relationship between the state number of multi-letter 1QFA and DFA.",
+        "authors": [
+          "Ligang Xiao",
+          "Daowen Qiu"
+        ],
+        "published": "2021-12-07T15:00:18Z",
+        "updated": "2021-12-08T04:17:40Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2112.03746v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2112.03746v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2111.14041v2",
+        "title": "Learning Quantum Finite Automata with Queries",
+        "abstract": "{\\it Learning finite automata} (termed as {\\it model learning}) has become an important field in machine learning and has been useful realistic applications. Quantum finite automata (QFA) are simple models of quantum computers with finite memory. Due to their simplicity, QFA have well physical realizability, but one-way QFA still have essential advantages over classical finite automata with regard to state complexity (two-way QFA are more powerful than classical finite automata in computation ability as well). As a different problem in {\\it quantum learning theory} and {\\it quantum machine learning}, in this paper, our purpose is to initiate the study of {\\it learning QFA with queries} (naturally it may be termed as {\\it quantum model learning}), and the main results are regarding learning two basic one-way QFA: (1) We propose a learning algorithm for measure-once one-way QFA (MO-1QFA) with query complexity of polynomial time; (2) We propose a learning algorithm for measure-many one-way QFA (MM-1QFA) with query complexity of polynomial-time, as well.",
+        "authors": [
+          "Daowen Qiu"
+        ],
+        "published": "2021-11-28T03:26:47Z",
+        "updated": "2023-11-12T16:11:12Z",
+        "categories": [
+          "quant-ph",
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2111.14041v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2111.14041v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2107.02262v2",
+        "title": "Cost-efficient QFA Algorithm for Quantum Computers",
+        "abstract": "The study of quantum finite automata (QFAs) is one of the possible approaches in exploring quantum computers with finite memory. Despite being one of the most restricted models, Moore-Crutchfield quantum finite automaton (MCQFA) is proven to be exponentially more succinct than classical finite automata models in recognizing certain languages such as $\\mathtt{MOD}_p = \\{ a^{j} \\mid j \\equiv 0 \\mod p\\}$, where $p$ is a prime number. In this paper, we present a modified MCQFA algorithm for the language $\\mathtt{MOD}_p$, the operators of which are selected based on the basis gates on the available real quantum computers. As a consequence, we obtain shorter quantum programs using fewer basis gates compared to the implementation of the original algorithm given in the literature.",
+        "authors": [
+          "Özlem Salehi",
+          "Abuzer Yakaryılmaz"
+        ],
+        "published": "2021-07-05T20:41:18Z",
+        "updated": "2022-12-12T13:26:56Z",
+        "categories": [
+          "quant-ph",
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2107.02262v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2107.02262v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2106.16197v1",
+        "title": "Improved constructions for succinct affine automata",
+        "abstract": "Affine finite automata (AfA) can be more succinct than probabilistic and quantum finite automata when recognizing some regular languages with bounded-error. In this paper, we improve previously known constructions given for the succinctness of AfAs in three ways. First, we replace some of fixed error bounds with arbitrarily small error bounds. Second, we present new constructions by using less states than the previous constructions. Third, we show that any language recognized by a nondeterministic finite automaton (NFA) is also recognized by bounded-error AfAs having one more state, and so, AfAs inherit all succinct results by NFAs. As a special case, we also show that any language recognized by a NFA is recognized by AfAs with zero error if the number of accepting path(s) for each member is exactly the same number.",
+        "authors": [
+          "Abuzer Yakaryılmaz"
+        ],
+        "published": "2021-06-30T16:48:55Z",
+        "updated": "2021-06-30T16:48:55Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2106.16197v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2106.16197v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2106.04633v2",
+        "title": "A Quantum Advantage for a Natural Streaming Problem",
+        "abstract": "Data streaming, in which a large dataset is received as a \"stream\" of updates, is an important model in the study of space-bounded computation. Starting with the work of Le Gall [SPAA `06], it has been known that quantum streaming algorithms can use asymptotically less space than their classical counterparts for certain problems. However, so far, all known examples of quantum advantages in streaming are for problems that are either specially constructed for that purpose, or require many streaming passes over the input. We give a one-pass quantum streaming algorithm for one of the best studied problems in classical graph streaming - the triangle counting problem. Almost-tight parametrized upper and lower bounds are known for this problem in the classical setting; our algorithm uses polynomially less space in certain regions of the parameter space, resolving a question posed by Jain and Nayak in 2014 on achieving quantum advantages for natural streaming problems.",
+        "authors": [
+          "John Kallaugher"
+        ],
+        "published": "2021-06-08T18:34:22Z",
+        "updated": "2021-11-12T23:25:52Z",
+        "categories": [
+          "quant-ph",
+          "cs.DS"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2106.04633v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2106.04633v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2105.06184v1",
+        "title": "Implementing Quantum Finite Automata Algorithms on Noisy Devices",
+        "abstract": "Quantum finite automata (QFAs) literature offers an alternative mathematical model for studying quantum systems with finite memory. As a superiority of quantum computing, QFAs have been shown exponentially more succinct on certain problems such as recognizing the language $ MOD_p = \\{a^j \\mid j \\equiv 0 \\mod p\\} $ with bounded error, where $p$ is a prime number. In this paper we present improved circuit based implementations for QFA algorithms recognizing the $ MOD_p $ problem using the Qiskit framework. We focus on the case $p=11$ and provide a 3 qubit implementation for the $MOD_{11}$ problem reducing the total number of required gates using alternative approaches. We run the circuits on real IBM quantum devices but due to the limitation of the real quantum devices in the NISQ era, the results are heavily affected by the noise. This limitation reveals once again the need for algorithms using less amount of resources. Consequently, we consider an alternative 3 qubit implementation which works better in practice and obtain promising results even for the problem $ MOD_{31} $.",
+        "authors": [
+          "Utku Birkan",
+          "Özlem Salehi",
+          "Viktor Olejar",
+          "Cem Nurlu",
+          "Abuzer Yakaryılmaz"
+        ],
+        "published": "2021-05-13T10:51:28Z",
+        "updated": "2021-05-13T10:51:28Z",
+        "categories": [
+          "quant-ph",
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2105.06184v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2105.06184v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2104.09753v3",
+        "title": "Supervisory Control of Quantum Discrete Event Systems",
+        "abstract": "Discrete event systems (DES) have been deeply developed and applied in practice, but state complexity in DES still is an important problem to be better solved with innovative methods. With the development of quantum computing and quantum control, a natural problem is to simulate DES by means of quantum computing models and to establish {\\it quantum DES} (QDES). The motivation is twofold: on the one hand, QDES have potential applications when DES are simulated and processed by quantum computers, where quantum systems are employed to simulate the evolution of states driven by discrete events, and on the other hand, QDES may have essential advantages over DES concerning state complexity for imitating some practical problems. So, the goal of this paper is to establish a basic framework of QDES by using {\\it quantum finite automata} (QFA) as the modelling formalisms, and the supervisory control theorems of QDES are established and proved. Then we present a polynomial-time algorithm to decide whether or not the controllability condition holds. In particular, we construct a number of new examples of QFA to illustrate the supervisory control of QDES and to verify the essential advantages of QDES over classical DES in state complexity.",
+        "authors": [
+          "Daowen Qiu"
+        ],
+        "published": "2021-04-20T04:17:41Z",
+        "updated": "2023-05-04T02:54:14Z",
+        "categories": [
+          "quant-ph",
+          "cs.AI",
+          "cs.FL",
+          "eess.SY"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2104.09753v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2104.09753v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2011.06951v1",
+        "title": "On Language Varieties Without Boolean Operations",
+        "abstract": "Eilenberg's variety theorem marked a milestone in the algebraic theory of regular languages by establishing a formal correspondence between properties of regular languages and properties of finite monoids recognizing them. Motivated by classes of languages accepted by quantum finite automata, we introduce basic varieties of regular languages, a weakening of Eilenberg's original concept that does not require closure under any boolean operations, and prove a variety theorem for them. To do so, we investigate the algebraic recognition of languages by lattice bimodules, generalizing Klima and Polak's lattice algebras, and we utilize the duality between algebraic completely distributive lattices and posets.",
+        "authors": [
+          "Fabian Birkmann",
+          "Stefan Milius",
+          "Henning Urbat"
+        ],
+        "published": "2020-11-13T14:54:28Z",
+        "updated": "2020-11-13T14:54:28Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2011.06951v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2011.06951v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2009.11412v1",
+        "title": "Experimental Demonstration of 4,294,967,296-QAM Based Y-00 Quantum Stream Cipher Carrying 160-Gb/s 16-QAM Signals",
+        "abstract": "We demonstrate a 4,294,967,296-ary quadrature amplitude modulation (QAM) based Y-00 quantum stream cipher system carrying 160-Gb/s 16-QAM signal transmitted over 320-km SSMF. The ultra-dense QAM cipher template is realized by an integrated two-segment silicon photonics I/Q modulator.",
+        "authors": [
+          "Xi Chen",
+          "Ken Tanizawa",
+          "Peter Winzer",
+          "Po Dong",
+          "Junho Cho",
+          "Fumio Futami",
+          "Kentaro Kato",
+          "Argishti Melikyan",
+          "Kw Kim"
+        ],
+        "published": "2020-09-23T22:45:11Z",
+        "updated": "2020-09-23T22:45:11Z",
+        "categories": [
+          "eess.SP"
+        ],
+        "doi": "10.1364/OE.405390",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2009.11412v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2009.11412v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1364/OE.405390",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2007.06273v1",
+        "title": "RNA-2QCFA: Evolving Two-way Quantum Finite Automata with Classical States for RNA Secondary Structures",
+        "abstract": "Recently, the use of mathematical methods and computer science applications have got significant response among biochemists and biologists to modeling the biological systems. The computational and mathematical methods have enormous potential for modeling the deoxyribonucleic acid (DNA) and ribonucleic acid (RNA) structures. The modeling of DNA and RNA secondary structures using automata theory had a significant impact in the fields of computer science. It is a natural goal to model the RNA secondary biomolecular structures using quantum computational models. Two-way quantum finite automata with classical states are more dominant than two-way probabilistic finite automata in language recognition. The main objective of this paper is on using two-way quantum finite automata with classical states to simulate, model and analyze the ribonucleic acid (RNA) sequences.",
+        "authors": [
+          "Amandeep Singh Bhatia",
+          "Shenggen Zheng"
+        ],
+        "published": "2020-07-13T09:54:09Z",
+        "updated": "2020-07-13T09:54:09Z",
+        "categories": [
+          "cs.FL",
+          "cs.CL",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2007.06273v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2007.06273v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2007.03976v1",
+        "title": "A Quantum Finite Automata Approach to Modeling the Chemical Reactions",
+        "abstract": "In recent years, the modeling interest has increased significantly from the molecular level to the atomic and quantum scale. The field of computational chemistry plays a significant role in designing computational models for the operation and simulation of systems ranging from atoms and molecules to industrial-scale processes. It is influenced by a tremendous increase in computing power and the efficiency of algorithms. The representation of chemical reactions using classical automata theory in thermodynamic terms had a great influence on computer science. The study of chemical information processing with quantum computational models is a natural goal. In this paper, we have modeled chemical reactions using two-way quantum finite automata, which are halted in linear time. Additionally, classical pushdown automata can be designed for such chemical reactions with multiple stacks. It has been proven that computational versatility can be increased by combining chemical accept/reject signatures and quantum automata models.",
+        "authors": [
+          "Amandeep Singh Bhatia",
+          "Shenggen Zheng"
+        ],
+        "published": "2020-07-08T09:15:33Z",
+        "updated": "2020-07-08T09:15:33Z",
+        "categories": [
+          "cs.FL",
+          "cs.CC",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2007.03976v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2007.03976v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2005.12215v1",
+        "title": "Piggybacking on Quantum Streams",
+        "abstract": "This paper shows that it is possible to piggyback classical information on a stream of qubits protected by quantum error correcting codes. The piggyback channel can be created by introducing intentional errors corresponding to a controlled sequence of syndromes. These syndromes are further protected, when quantum noise is present, by classical error correcting codes according to a performance-delay trade-off. Classical information can thus be added and extracted at arbitrary epochs without consuming additional quantum resources and without disturbing the quantum stream.",
+        "authors": [
+          "Marco Chiani",
+          "Andrea Conti",
+          "Moe Z. Win"
+        ],
+        "published": "2020-05-25T16:33:01Z",
+        "updated": "2020-05-25T16:33:01Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": "10.1103/PhysRevA.102.012410",
+        "journal_reference": "Physical Review A (2020)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2005.12215v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2005.12215v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1103/PhysRevA.102.012410",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2005.10127v1",
+        "title": "Multi-head Watson-Crick quantum finite automata",
+        "abstract": "Watson-Crick quantum finite automata were introduced by Ganguly et.al. by combining properties of DNA and Quantum automata. In this paper we introduce a multi-head version of the above automaton. We further show that the multi-head variant is computationally more powerful than one-way multi-head reversible finite automata. In fact we also show that the multi-head variant accepts a language which is not accepted by any one-way multi-head deterministic finite automata.",
+        "authors": [
+          "Debayan Ganguly",
+          "Kingshuk Chatterjee",
+          "Kumar Sankar Ray"
+        ],
+        "published": "2020-04-20T17:07:46Z",
+        "updated": "2020-04-20T17:07:46Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2005.10127v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2005.10127v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2005.07569v1",
+        "title": "Two-way Nanoscale automata",
+        "abstract": "In this paper, we show the all final subclass of two-way Watson-Crick automata have the same computational power as the classical two-way Watson-Crick automata. Here we compare the computational power of two-way Watson-Crick automata and two-way Quantum finite automata and we observe that two-way Watson-Crick automata can accept a language which two-way quantum finite automata cannot accept.",
+        "authors": [
+          "Debayan Ganguly",
+          "Kingshuk Chatterjee",
+          "Kumar Sankar Ray"
+        ],
+        "published": "2020-04-19T06:45:20Z",
+        "updated": "2020-04-19T06:45:20Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2005.07569v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2005.07569v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2001.05247v3",
+        "title": "How Does Adiabatic Quantum Computation Fit into Quantum Automata Theory?",
+        "abstract": "Quantum computation has emerged as a powerful computational medium of our time, having demonstrated the remarkable efficiency in factoring a positive integer and searching databases faster than any currently known classical computing algorithm. Adiabatic evolution of quantum systems have been studied as a potential means that physically realizes quantum computation. Up to now, all the research on adiabatic quantum systems has dealt with polynomial time-bounded computation and little attention has been paid to, for instance, adiabatic quantum systems consuming only constant memory space. Such quantum systems can be modeled in a form similar to quantum finite automata. This exposition dares to ask a bold question of how to make adiabatic quantum computation fit into the rapidly progressing framework of quantum automata theory. As our answer to this eminent but profound question, we first lay out a fundamental platform to carry out adiabatic evolutionary quantum systems (AEQSs) with limited computational resources (in size, energy, spectral gap, etc.) and then establish how to construct such AEQSs by operating suitable families of quantum finite automata. We further explore fundamental structural properties of decision problems (as well as promise problems) solved quickly by the appropriately constructed AEQSs.",
+        "authors": [
+          "Tomoyuki Yamakami"
+        ],
+        "published": "2020-01-15T11:29:59Z",
+        "updated": "2020-12-14T09:54:12Z",
+        "categories": [
+          "quant-ph",
+          "cs.CC",
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": "(journal version) Information and Computation 284: 104694 (2022)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2001.05247v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2001.05247v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1907.02916v4",
+        "title": "Nonuniform Families of Polynomial-Size Quantum Finite Automata and Quantum Logarithmic-Space Computation with Polynomial-Size Advice",
+        "abstract": "The state complexity of a finite(-state) automaton intuitively measures the size of the description of the automaton. Sakoda and Sipser [STOC 1972, pp. 275--286] were concerned with nonuniform families of finite automata and they discussed the behaviors of the nonuniform complexity classes defined by such families of finite automata having polynomial-size state complexity. In a similar fashion, we introduce nonuniform state complexity classes using nonuniform families of quantum finite automata empowered by the flexible use of garbage tapes. We first present general inclusion and separation relationships among nonuniform state complexity classes of various one-way finite automata, including deterministic, nondeterministic, probabilistic, and quantum finite automata having polynomially many inner states. For two-way quantum finite automata equipped with flexible garbage tapes, we show a close relationship between the nonuniform state complexity of the family of such polynomial-size quantum finite automata and the parameterized complexity class induced by logarithmic-space quantum computation assisted by polynomial-size advice. We further establish a direct connection between space-bounded quantum computation with quantum advice and quantum finite automata whose transitions are dictated by superpositions of transition tables.",
+        "authors": [
+          "Tomoyuki Yamakami"
+        ],
+        "published": "2019-07-05T16:30:12Z",
+        "updated": "2021-04-16T13:52:46Z",
+        "categories": [
+          "cs.FL",
+          "cs.CC",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": "(journal version) Information and Computation 286: 104783 (2022)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1907.02916v4",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1907.02916v4",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1907.01471v2",
+        "title": "On Injectivity of Quantum Finite Automata",
+        "abstract": "We consider notions of freeness and ambiguity for the acceptance probability of Moore-Crutchfield Measure Once Quantum Finite Automata (MO-QFA). We study the injectivity problem of determining if the acceptance probability function of a MO-QFA is injective over all input words, i.e., giving a distinct probability for each input word. We show that the injectivity problem is undecidable for 8 state MO-QFA, even when all unitary matrices and the projection matrix are rational and the initial state vector is real algebraic. We also show undecidability of this problem when the initial vector is rational, although with a huge increase in the number of states. We utilize properties of quaternions, free rotation groups, representations of tuples of rationals as linear sums of radicals and a reduction of the mixed modification of Post's correspondence problem, as well as a new result on rational polynomial packing functions which may be of independent interest.",
+        "authors": [
+          "Paul C. Bell",
+          "Mika Hirvensalo"
+        ],
+        "published": "2019-07-02T16:01:46Z",
+        "updated": "2021-06-30T15:54:13Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": "10.1016/j.jcss.2021.05.002",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1907.01471v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1907.01471v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1016/j.jcss.2021.05.002",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1906.09817v1",
+        "title": "Foundation of Quantum Optimal Transport and Applications",
+        "abstract": "Quantum optimal transportation seeks an operator which minimizes the total cost of transporting a quantum state to another state, under some constraints that should be satisfied during transportation. We formulate this issue by extending the Monge-Kantorovich problem, which is a classical optimal transportation theory, and present some applications. As examples, we address quantum walk, quantum automata and quantum games from a viewpoint of optimal transportation. Moreover we explicitly show the folk theorem of the prisoners' dilemma, which claims mutual cooperation can be an equilibrium of the repeated game. A series of examples would show generic and practical advantages of the abstract quantum optimal transportation theory.",
+        "authors": [
+          "Kazuki Ikeda"
+        ],
+        "published": "2019-06-24T09:44:04Z",
+        "updated": "2019-06-24T09:44:04Z",
+        "categories": [
+          "quant-ph",
+          "math-ph"
+        ],
+        "doi": "10.1007/s11128-019-2519-8",
+        "journal_reference": "Quantum. Inf. Process. 19, 25 (2020)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1906.09817v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1906.09817v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1007/s11128-019-2519-8",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1904.01381v4",
+        "title": "The minimal probabilistic and quantum finite automata recognizing uncountably many languages with fixed cutpoints",
+        "abstract": "It is known that 2-state binary and 3-state unary probabilistic finite automata and 2-state unary quantum finite automata recognize uncountably many languages with cutpoints. These results have been obtained by associating each recognized language with a cutpoint and then by using the fact that there are uncountably many cutpoints. In this note, we prove the same results for fixed cutpoints: each recognized language is associated with an automaton (i.e., algorithm), and the proofs use the fact that there are uncountably many automata. For each case, we present a new construction.",
+        "authors": [
+          "Aleksejs Naumovs",
+          "Maksims Dimitrijevs",
+          "Abuzer Yakaryılmaz"
+        ],
+        "published": "2019-04-02T12:52:20Z",
+        "updated": "2020-04-28T12:36:57Z",
+        "categories": [
+          "cs.FL",
+          "cs.CC",
+          "quant-ph"
+        ],
+        "doi": "10.23638/DMTCS-22-1-13",
+        "journal_reference": "Discrete Mathematics & Theoretical Computer Science, vol. 22 no. 1, Automata, Logic and Semantics (April 30, 2020) dmtcs:5450",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1904.01381v4",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1904.01381v4",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.23638/DMTCS-22-1-13",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1901.07992v1",
+        "title": "Quantum finite automata: survey, status and research directions",
+        "abstract": "Quantum computing is concerned with computer technology based on the principles of quantum mechanics, with operations performed at the quantum level. Quantum computational models make it possible to analyze the resources required for computations. Quantum automata can be classified thusly: quantum finite automata, quantum sequential machine, quantum pushdown automata, quantum Turing machine and orthomodular lattice-valued automata. These models are useful for determining the expressive power and boundaries of various computational features. In light of the current state of quantum computation theory research, a systematic review of the literature seems timely. This article seeks to provide a comprehensive and systematic analysis of quantum finite automata models, quantum finite automata models with density operators and quantum finite automata models with classical states, interactive proof systems, quantum communication complexity and query complexity as described in the literature. The statistics of quantum finite automata related papers are shown and open problems are identified for more advanced research. The current status of quantum automata theory is distributed into various categories. This research work also highlights the previous research, current status and future directions of quantum automata models.",
+        "authors": [
+          "Amandeep Singh Bhatia",
+          "Ajay Kumar"
+        ],
+        "published": "2019-01-23T16:44:21Z",
+        "updated": "2019-01-23T16:44:21Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1901.07992v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1901.07992v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1810.12095v1",
+        "title": "On the Power of Quantum Queue Automata in Real-time",
+        "abstract": "This paper proposed a quantum analogue of classical queue automata by using the definition of the quantum Turing machine and quantum finite-state automata. However, quantum automata equipped with storage medium of a stack has been considered, but the concept of quantum queue automata has not been introduced so far. The classical Turing machines can be simulated by classical queue automata. Motivated by the efficiency of the quantum Turing machine and nature of classical queue automata, we have introduced the notion of quantum queue automata using unitary criteria. Our contributions are as follows. We have also introduced a generalization of real-time deterministic queue automata, the real-time quantum queue automata which work in real-time i.e. the input head can move towards the right direction only and takes exactly one step per input symbol. We have shown that real-time quantum queue automata is more superior than its real-time classical variants by using quantum transitions. We have proved the existence of the language that can be recognized by real-time quantum queue automata and cannot be recognized by real-time deterministic (reversible) queue automata. Further, we have shown that there is a language that can be recognized by real-time quantum queue automata but not by real-time non-deterministic queue automata.",
+        "authors": [
+          "Amandeep Singh Bhatia",
+          "Ajay Kumar"
+        ],
+        "published": "2018-10-29T13:22:28Z",
+        "updated": "2018-10-29T13:22:28Z",
+        "categories": [
+          "quant-ph",
+          "cs.CC",
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1810.12095v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1810.12095v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1807.06456v3",
+        "title": "Quantum Chebyshev's Inequality and Applications",
+        "abstract": "In this paper we provide new quantum algorithms with polynomial speed-up for a range of problems for which no such results were known, or we improve previous algorithms. First, we consider the approximation of the frequency moments $F_k$ of order $k \\geq 3$ in the multi-pass streaming model with updates (turnstile model). We design a $P$-pass quantum streaming algorithm with memory $M$ satisfying a tradeoff of $P^2 M = \\tilde{O}(n^{1-2/k})$, whereas the best classical algorithm requires $P M = Θ(n^{1-2/k})$. Then, we study the problem of estimating the number $m$ of edges and the number $t$ of triangles given query access to an $n$-vertex graph. We describe optimal quantum algorithms that perform $\\tilde{O}(\\sqrt{n}/m^{1/4})$ and $\\tilde{O}(\\sqrt{n}/t^{1/6} + m^{3/4}/\\sqrt{t})$ queries respectively. This is a quadratic speed-up compared to the classical complexity of these problems. For this purpose we develop a new quantum paradigm that we call Quantum Chebyshev's inequality. Namely we demonstrate that, in a certain model of quantum sampling, one can approximate with relative error the mean of any random variable with a number of quantum samples that is linear in the ratio of the square root of the variance to the mean. Classically the dependency is quadratic. Our algorithm subsumes a previous result of Montanaro [Mon15]. This new paradigm is based on a refinement of the Amplitude Estimation algorithm of Brassard et al. [BHMT02] and of previous quantum algorithms for the mean estimation problem. We show that this speed-up is optimal, and we identify another common model of quantum sampling where it cannot be obtained. For our applications, we also adapt the variable-time amplitude amplification technique of Ambainis [Amb10] into a variable-time amplitude estimation algorithm.",
+        "authors": [
+          "Yassine Hamoudi",
+          "Frédéric Magniez"
+        ],
+        "published": "2018-07-17T14:09:38Z",
+        "updated": "2019-01-07T18:09:46Z",
+        "categories": [
+          "quant-ph",
+          "cs.CC",
+          "cs.DS",
+          "stat.CO"
+        ],
+        "doi": "10.4230/LIPIcs.ICALP.2019.69",
+        "journal_reference": "Proceedings of the 46th International Colloquium on Automata, Languages, and Programming (ICALP), volume 132 of LIPIcs, pages 69:1-99:16, 2019",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1807.06456v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1807.06456v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.4230/LIPIcs.ICALP.2019.69",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1807.05385v10",
+        "title": "Classically Time-Controlled Quantum Automata: Definition and Properties",
+        "abstract": "In this paper, we introduce classically time-controlled quantum automata or CTQA, which is a reasonable modification of Moore-Crutchfield quantum finite automata that uses time-dependent evolution and a \"scheduler\" defining how long each Hamiltonian will run. Surprisingly enough, time-dependent evolution provides a significant change in the computational power of quantum automata with respect to a discrete quantum model. Indeed, we show that if a scheduler is not computationally restricted, then a CTQA could even decide the Halting problem. In order to unearth the computational capabilities of CTQAs we study the case of a computationally restricted scheduler. In particular, we showed that depending on the type of restriction imposed on the scheduler, a CTQA can (i) recognize non-regular languages with cut-point, even in the presence of Karp-Lipton advice, and (ii) recognize non-regular promise languages with bounded-error. Furthermore, we study the cutpoint-union of cutpoint languages by introducing a new model of Moore-Crutchfield quantum finite automata with a rotating tape head. CTQA presents itself as a new model of computation that provides a different approach to a formal study of \"classical control, quantum data\" schemes in quantum computing.",
+        "authors": [
+          "Alejandro Díaz-Caro",
+          "Marcos Villagra"
+        ],
+        "published": "2018-07-14T11:57:37Z",
+        "updated": "2024-08-19T22:42:42Z",
+        "categories": [
+          "cs.FL",
+          "cs.CC",
+          "quant-ph"
+        ],
+        "doi": "10.1093/comjnl/bxae089",
+        "journal_reference": "The Computer Journal 68(1):23-31, 2025",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1807.05385v10",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1807.05385v10",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1093/comjnl/bxae089",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1806.02313v1",
+        "title": "Action Principles for Quantum Automata and Lorentz Invariance of Discrete Time Quantum Walks",
+        "abstract": "A discrete action principle for general quantum automata is proposed. This action principle is particularized to Discrete Time Quantum Walks (DTQWs) and then extended into an energy and momentum preserving, manifestly covariant formulation. Space-time coordinates are introduced as new variables of the action and their equations of motion enforce energy and momentum conservation. This guarantees that the proposed action can be used to build future, DTQW-based self-consistent models of spinors interacting with gauge fields. A discrete stress-energy tensor for the DTQW is also obtained by functional differentiation of the action with respect to the gradients of the coordinates viewed as functions of the discrete grid points. The manifest covariance of the formulation highlights the special role played by the grid reference frame in the DTQW dynamics. The main discussion is complemented by three appendices.",
+        "authors": [
+          "Fabrice Debbasch"
+        ],
+        "published": "2018-06-06T17:26:44Z",
+        "updated": "2018-06-06T17:26:44Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": "10.1016/j.aop.2019.03.005",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1806.02313v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1806.02313v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1016/j.aop.2019.03.005",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1805.03070v2",
+        "title": "Continuous theory of operator expansions of finite dimensional Hilbert spaces, continuous structures of quantum circuits and decidability",
+        "abstract": "We consider continuous structures which are obtained from finite dimensional Hilbert spaces over $\\mathbb{C}$ by adding some unitary operators. Quantum automata and circuits are naturally interpretable in such structures. We consider appropriate algorithmic problems concerning continuous theories of natural classes of these structures. We connect them with the topic of approximations by metric groups. This paper extends and corrects the paper A. Ivanov, \"Continuous structures of quantum circuits\", arXiv: 1406.4635. Replacing version contains a new section (Section 4.4).",
+        "authors": [
+          "A. Ivanov"
+        ],
+        "published": "2018-05-06T12:21:36Z",
+        "updated": "2019-01-15T15:52:14Z",
+        "categories": [
+          "math.LO"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1805.03070v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1805.03070v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1804.08982v2",
+        "title": "Quantum Büchi Automata",
+        "abstract": "Quantum finite automata (QFAs) have been extensively studied in the literature. In this paper, we define and systematically study quantum Büchi automata (QBAs) over infinite words to model the long-term behavior of quantum systems, which extend QFAs. We introduce the classes of $ω$-languages recognized by QBAs in probable, almost sure, strict and non-strict threshold semantics. Several pumping lemmas and closure properties for QBAs are proved. Some decision problems for QBAs are investigated. In particular, we show that there are surprisingly only at most four substantially different classes of $ω$-languages recognized by QBAs (out of uncountably infinite). The relationship between classical $ω$-languages and QBAs is clarified using our pumping lemmas. We also find an $ω$-language recognized by QBAs under the almost sure semantics, which is not $ω$-context-free.",
+        "authors": [
+          "Qisheng Wang",
+          "Mingsheng Ying"
+        ],
+        "published": "2018-04-24T12:23:49Z",
+        "updated": "2024-07-26T13:51:28Z",
+        "categories": [
+          "cs.LO",
+          "cs.FL",
+          "quant-ph"
+        ],
+        "doi": "10.1016/j.tcs.2024.114740",
+        "journal_reference": "Theoretical Computer Science, 1012: 114740, 2024",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1804.08982v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1804.08982v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1016/j.tcs.2024.114740",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1709.01387v1",
+        "title": "Quantum machines with classical control",
+        "abstract": "Herein we survey the main results concerning quantum automata and machines with classical control. These machines were originally proposed by Sernadas et al in [37], during the FCT QuantLog project. First, we focus on the expressivity of quantum automata with both quantum and classical states. We revise the result obtained in [32] where it was proved that such automata are able to recognise, with exponentially less states than deterministic finite automata, a family of regular languages that cannot be recognised by other types of quantum automata. Finally, we revise the concept of quantum Turing machine with classical control introduced in [25]. The novelty of these machines consists in the fact that their termination problem is completely deterministic, in opposition to other notions in the literature. Concretely, we revisit the result that such machines fulfil the s-m-n property, while keeping the expressivity of a quantum model for computation.",
+        "authors": [
+          "Paulo Mateus",
+          "Daowen Qiu",
+          "Andre Souto"
+        ],
+        "published": "2017-09-04T15:01:47Z",
+        "updated": "2017-09-04T15:01:47Z",
+        "categories": [
+          "quant-ph",
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": "Logic and Computation: Essays in Honour of Amilcar Sernadas. College Publications, London, 2017. p. 271--302",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1709.01387v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1709.01387v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1707.08455v1",
+        "title": "Quantum Walks, Weyl equation and the Lorentz group",
+        "abstract": "Quantum cellular automata and quantum walks provide a framework for the foundations of quantum field theory, since the equations of motion of free relativistic quantum fields can be derived as the small wave-vector limit of quantum automata and walks starting from very general principles. The intrinsic discreteness of this framework is reconciled with the continuous Lorentz symmetry by reformulating the notion of inertial reference frame in terms of the constants of motion of the quantum walk dynamics. In particular, among the symmetries of the quantum walk which recovers the Weyl equation--the so called Weyl walk--one finds a non linear realisation of the Poincaré group, which recovers the usual linear representation in the small wave-vector limit. In this paper we characterise the full symmetry group of the Weyl walk which is shown to be a non linear realization of a group which is the semidirect product of the Poincaré group and the group of dilations.",
+        "authors": [
+          "Alessandro Bisio",
+          "Giacomo Mauro D'Ariano",
+          "Paolo Perinotti"
+        ],
+        "published": "2017-07-26T14:11:59Z",
+        "updated": "2017-07-26T14:11:59Z",
+        "categories": [
+          "quant-ph",
+          "hep-th"
+        ],
+        "doi": "10.1007/s10701-017-0086-3",
+        "journal_reference": "Foundations of Physics, Volume 47, Issue 8, pp 1065-1076 (2017)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1707.08455v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1707.08455v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1007/s10701-017-0086-3",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1703.04281v3",
+        "title": "Exact Affine Counter Automata",
+        "abstract": "We introduce an affine generalization of counter automata, and analyze their ability as well as affine finite automata. Our contributions are as follows. We show that there is a language that can be recognized by exact realtime affine counter automata but by neither 1-way deterministic pushdown automata nor realtime deterministic k-counter automata. We also show that a certain promise problem, which is conjectured not to be solved by two-way quantum finite automata in polynomial time, can be solved by Las Vegas affine finite automata. Lastly, we show that how a counter helps for affine finite automata by showing that the language MANYTWINS, which is conjectured not to be recognized by affine, quantum or classical finite state models in polynomial time, can be recognized by affine counter automata with one-sided bounded-error in realtime.",
+        "authors": [
+          "Masaki Nakanishi",
+          "Kamil Khadiev",
+          "Krišjānis Prūsis",
+          "Jevgēnijs Vihrovs",
+          "Abuzer Yakaryılmaz"
+        ],
+        "published": "2017-03-13T07:50:35Z",
+        "updated": "2017-08-22T01:21:54Z",
+        "categories": [
+          "cs.FL",
+          "cs.CC",
+          "quant-ph"
+        ],
+        "doi": "10.4204/EPTCS.252.20",
+        "journal_reference": "EPTCS 252, 2017, pp. 205-218",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1703.04281v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1703.04281v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.4204/EPTCS.252.20",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1610.04937v2",
+        "title": "Augmented Index and Quantum Streaming Algorithms for DYCK(2)",
+        "abstract": "We show how two recently developed quantum information theoretic tools can be applied to obtain lower bounds on quantum information complexity. We also develop new tools with potential for broader applicability, and use them to establish a lower bound on the quantum information complexity for the Augmented Index function on an easy distribution. This approach allows us to handle superpositions rather than distributions over inputs, the main technical challenge faced previously. By providing a quantum generalization of the argument of Jain and Nayak [IEEE TIT'14], we leverage this to obtain a lower bound on the space complexity of multi-pass, unidirectional quantum streaming algorithms for the DYCK(2) language.",
+        "authors": [
+          "Ashwin Nayak",
+          "Dave Touchette"
+        ],
+        "published": "2016-10-17T00:59:16Z",
+        "updated": "2022-09-12T21:03:27Z",
+        "categories": [
+          "quant-ph",
+          "cs.CC",
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1610.04937v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1610.04937v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1610.01397v1",
+        "title": "Decision problems on unary probabilistic and quantum automata",
+        "abstract": "It is well known that the emptiness problem for binary probabilistic automata and so for quantum automata is undecidable. We present the current status of the emptiness problems for unary probabilistic and quantum automata with connections with Skolem's and positivity problems. We also introduce the concept of linear recurrence automata in order to show the connection naturally. Then, we also give possible generalizations of linear recurrence relations and automata on vectors.",
+        "authors": [
+          "Mika Hirvensalo",
+          "Abuzer Yakaryılmaz"
+        ],
+        "published": "2016-10-05T13:06:02Z",
+        "updated": "2016-10-05T13:06:02Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1610.01397v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1610.01397v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1607.00811v1",
+        "title": "2-tape 1-way Quantum Finite State Automata",
+        "abstract": "1-way quantum finite state automata are reversible in nature, which greatly reduces its accepting property. In fact, the set of languages accepted by 1-way quantum finite automata is a proper subset of regular languages. We introduce 2-tape 1-way quantum finite state automaton (2T1QFA(2))which is a modified version of 1-way 2-head quantum finite state automaton(1QFA(2)). In this paper, we replace the single tape of 1-way 2-head quantum finite state automaton with two tapes. The content of the second tape is determined using a relation defined on input alphabet. The main claims of this paper are as follows: (1)We establish that 2-tape 1-way quantum finite state automaton(2T1QFA(2)) can accept all regular languages (2)A language which cannot be accepted by any multi-head deterministic finite automaton can be accepted by 2-tape 1-way quantum finite state automaton(2T1QFA(2)) .(3) Exploiting the superposition property of quantum automata we show that 2-tape 1-way quantum finite state automaton(2T1QFA(2)) can accept the language L=ww.",
+        "authors": [
+          "Debayan Ganguly",
+          "Kumar Sankar Ray"
+        ],
+        "published": "2016-07-04T10:30:01Z",
+        "updated": "2016-07-04T10:30:01Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1607.00811v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1607.00811v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1606.08764v1",
+        "title": "Complexity Bounds of Constant-Space Quantum Computation",
+        "abstract": "We realize constant-space quantum computation by measure-many two-way quantum finite automata and evaluate their language recognition power by analyzing patterns of their exotic behaviors and by exploring their structural properties. In particular, we show that, when the automata halt \"in finite steps\" along all computation paths, they must terminate in worst-case liner time. In the bounded-error probability case, the acceptance of the automata depends only on the computation paths that terminate within exponentially many steps even if not all computation paths may terminate. We also present a classical simulation of those automata on two-way multi-head probabilistic finite automata with cut points. Moreover, we discuss how the recognition power of the automata varies as the automata's acceptance criteria change to error free, one-sided error, bounded error, and unbounded error by comparing the complexity of their computational powers. We further note that, with the use of arbitrary complex transition amplitudes, two-way unbounded-error quantum finite automata and two-way bounded-error 2-head quantum finite automata can recognize certain non-recursive languages, whereas two-way error-free quantum finite automata recognize only recursive languages.",
+        "authors": [
+          "Tomoyuki Yamakami"
+        ],
+        "published": "2016-06-28T15:56:10Z",
+        "updated": "2016-06-28T15:56:10Z",
+        "categories": [
+          "cs.FL",
+          "cs.CC",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1606.08764v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1606.08764v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1602.07967v1",
+        "title": "Can one quantum bit separate any pair of words with zero-error?",
+        "abstract": "Determining the minimum number of states required by a finite automaton to separate a given pair of different words is an important problem. In this paper, we consider this problem for quantum automata (QFAs). We show that 2-state QFAs can separate any pair of words in nondeterministic acceptance mode and conjecture that they can separate any pair also with zero-error. Then, we focus on (a more general problem) separating a pair of two disjoint finite set of words. We show that QFAs can separate them efficiently in nondeterministic acceptance mode, i.e. the number of states is two to the power of the size of the small set. Additionally, we examine affine finite automata (AfAs) and show that two states are enough to separate any pair with zero-error. Moreover, AfAs can separate any pair of disjoint finite sets of words with one-sided bounded error efficiently like QFAs in nondeterministic mode.",
+        "authors": [
+          "Aleksandrs Belovs",
+          "Juan Andres Montoya",
+          "Abuzer Yakaryılmaz"
+        ],
+        "published": "2016-02-25T15:38:12Z",
+        "updated": "2016-02-25T15:38:12Z",
+        "categories": [
+          "cs.FL",
+          "cs.CC",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1602.07967v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1602.07967v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1602.05432v2",
+        "title": "Language recognition power and succintness of affine automata",
+        "abstract": "In this work we study a non-linear generalization based on affine transformations of probabilistic and quantum automata proposed recently by Díaz-Caro and Yakaryılmaz \\cite{DCY16A} referred as affine automata. First, we present efficient simulations of probabilistic and quantum automata by means of affine automata which allows us to characterize the class of exclusive stochastic languages. Then, we initiate a study on the succintness of affine automata. In particular, we show that an infinite family of unary regular languages can be recognized by 2-state affine automata but the state numbers of quantum and probabilistic automata cannot be bounded. Finally, we present the characterization of all (regular) unary languages recognized by two-state affine automata.",
+        "authors": [
+          "Marcos Villagra",
+          "Abuzer Yakaryılmaz"
+        ],
+        "published": "2016-02-17T14:34:29Z",
+        "updated": "2016-05-02T06:35:37Z",
+        "categories": [
+          "cs.FL",
+          "cs.CC",
+          "quant-ph"
+        ],
+        "doi": "10.1007/s11047-017-9652-z",
+        "journal_reference": "Natural Computing (2017)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1602.05432v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1602.05432v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1007/s11047-017-9652-z",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1601.04832v1",
+        "title": "Free quantum field theory from quantum cellular automata: derivation of Weyl, Dirac and Maxwell quantum cellular automata",
+        "abstract": "After leading to a new axiomatic derivation of quantum theory, the new informational paradigm is entering the domain of quantum field theory, suggesting a quantum automata framework that can be regarded as an extension of quantum field theory to including an hypothetical Planck scale, and with the usual quantum field theory recovered in the relativistic limit of small wave-vectors. Being derived from simple principles (linearity, unitarity, locality, homogeneity, isotropy, and minimality of dimension), the automata theory is quantum ab-initio, and does not assume Lorentz covariance and mechanical notions. Being discrete it can describe localized states and measurements (unmanageable by quantum field theory), solving all the issues plaguing field theory originated from the continuum. These features make the theory an ideal framework for quantum gravity, with relativistic covariance and space-time emergent solely from the interactions, and not assumed a priori. The paper presents a synthetic derivation of the automata theory, showing how from the principles lead to a description in terms of a quantum automaton over a Cayley graph of a group. Restricting to Abelian groups we show how the automata recover the Weyl, Dirac and Maxwell dynamics in the relativistic limit. We conclude with some new routes about the more general scenario of non-Abelian Cayley graphs.",
+        "authors": [
+          "Alessandro Bisio",
+          "Giacomo Mauro D'Ariano",
+          "Paolo Perinotti",
+          "Alessandro Tosini"
+        ],
+        "published": "2016-01-19T09:15:40Z",
+        "updated": "2016-01-19T09:15:40Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": "10.1007/s10701-015-9934-1",
+        "journal_reference": "Foundations of Physics, Volume 45, Issue 10, pp 1137-1152 (2015)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1601.04832v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1601.04832v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1007/s10701-015-9934-1",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1510.05209v2",
+        "title": "Towards Quantum Enigma Cipher",
+        "abstract": "This research note suggests a new way to realize a high speed direct encryption based on quantum detection theory. The conventional cipher is designed by a mathematical algorithm and its security is evaluated by the complexity of the algorithm for cryptanalysis and ability of computers. This kind of cipher cannot exceed the Shannon limit of cryptography,and it can be decrypted with probability one in principle by trying all the possible keys against the data length equal to the secret key length. A cipher with quantum effect in physical layer may exceed the Shannon limit of cryptography. The quantum stream cipher by $α/η$ or Yuen-2000 protocol (Y-00) which operates at Gbit/sec is a typical example of such a cipher. That is, ciphertext of mathematical cipher with a secret key is masked by quantum noise of laser light when an eavesdropper observes optical signals as a ciphertext of the mathematical cipher, while the legitimate receiver does not suffer the quantum noise effect. As a result, the inherent difference of accuracy of ciphertext between eavesdropper and legitimate receiver arises. This is a necessary condition to exceed the Shannon limit of cryptography. In this note, we present a new method to generate an inherent difference of accuracy of the ciphertext, taking into account a fundamental properties of quantum detection schemes.",
+        "authors": [
+          "Osamu Hirota"
+        ],
+        "published": "2015-10-18T08:19:38Z",
+        "updated": "2015-11-02T04:57:38Z",
+        "categories": [
+          "quant-ph",
+          "cs.CR"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1510.05209v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1510.05209v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1507.05282v2",
+        "title": "Watson-Crick Quantum Finite Automata",
+        "abstract": "1-way quantum finite automata are deterministic and reversible in nature, which greatly reduces its accepting property. In fact the set of languages accepted by 1-way quantum finite automata is a proper subset of regular languages. In this paper we replace the tape head of 1-way quantum finite automata with DNA double strand and name the model Watson-Crick quantum finite automata. The non-injective complementarity relation of Watson-Crick automata introduces non-determinism in the quantum model. We show that this introduction of non-determinism increases the computational power of 1-way Quantum finite automata significantly. We establish that Watson-Crick quantum finite automata can accept all regular languages and that it also accepts some languages not accepted by any multihead deterministic finite automata. Exploiting the superposition property of quantum finite automata we show that Watson-Crick quantum finite automata accept the language L=ww where w belongs to {a,b}*.",
+        "authors": [
+          "Kingshuk Chatterjee",
+          "Kumar Sankar Ray"
+        ],
+        "published": "2015-07-19T12:57:44Z",
+        "updated": "2015-12-09T08:07:19Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1507.05282v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1507.05282v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1507.01988v2",
+        "title": "Automata and Quantum Computing",
+        "abstract": "Quantum computing is a new model of computation, based on quantum physics. Quantum computers can be exponentially faster than conventional computers for problems such as factoring. Besides full-scale quantum computers, more restricted models such as quantum versions of finite automata have been studied. In this paper, we survey various models of quantum finite automata and their properties. We also provide some open questions and new directions for researchers. Keywords: quantum finite automata, probabilistic finite automata, nondeterminism, bounded error, unbounded error, state complexity, decidability and undecidability, computational complexity",
+        "authors": [
+          "Andris Ambainis",
+          "Abuzer Yakaryılmaz"
+        ],
+        "published": "2015-07-07T23:40:48Z",
+        "updated": "2018-07-04T10:21:57Z",
+        "categories": [
+          "cs.FL",
+          "cs.CC",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1507.01988v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1507.01988v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1507.01346v2",
+        "title": "Time-space tradeoffs for two-way finite automata",
+        "abstract": "We explore bounds of {\\em time-space tradeoffs} in language recognition on {\\em two-way finite automata} for some special languages. We prove: (1) a time-space tradeoff upper bound for recognition of the languages $L_{EQ}(n)$ on {\\em two-way probabilistic finite automata} (2PFA): $TS={\\bf O}(n\\log n)$, whereas a time-space tradeoff lower bound on {\\em two-way deterministic finite automata} is ${\\bf Ω}(n^2)$, (2) a time-space tradeoff upper bound for recognition of the languages $L_{INT}(n)$ on {\\em two-way finite automata with quantum and classical states} (2QCFA): $TS={\\bf O}(n^{3/2}\\log n)$, whereas a lower bound on 2PFA is $TS={\\bf Ω}(n^2)$, (3) a time-space tradeoff upper bound for recognition of the languages $L_{NE}(n)$ on exact 2QCFA: $TS={\\bf O}(n^{1.87} \\log n)$, whereas a lower bound on 2PFA is $TS={\\bf Ω}(n^2)$. It has been proved (Klauck, STOC'00) that the exact one-way quantum finite automata have no advantage comparing to classical finite automata in recognizing languages. However, the result (3) shows that the exact 2QCFA do have an advantage in comparison with their classical counterparts, which has been the first example showing that the exact quantum computing have advantage in time-space tradeoff comparing to classical computing. Usually, two communicating parties, Alice and Bob, are supposed to have an access to arbitrary computational power in {\\em communication complexity} model that is used. Instead of that we will consider communication complexity in such a setting that two parties are using only finite automata and we prove in this setting that quantum automata are better than classical automata and also probabilistic automata are better than deterministic automata for some well known tasks.",
+        "authors": [
+          "Shenggen Zheng",
+          "Daowen Qiu",
+          "Jozef Gruska"
+        ],
+        "published": "2015-07-06T08:07:00Z",
+        "updated": "2016-03-19T12:54:07Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1507.01346v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1507.01346v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1506.08982v1",
+        "title": "Quantum Markov chains: description of hybrid systems, decidability of equivalence, and model checking linear-time properties",
+        "abstract": "In this paper, we study a model of quantum Markov chains that is a quantum analogue of Markov chains and is obtained by replacing probabilities in transition matrices with quantum operations. We show that this model is very suited to describe hybrid systems that consist of a quantum component and a classical one, although it has the same expressive power as another quantum Markov model proposed in the literature. Indeed, hybrid systems are often encountered in quantum information processing; for example, both quantum programs and quantum protocols can be regarded as hybrid systems. Thus, we further propose a model called hybrid quantum automata (HQA) that can be used to describe these hybrid systems that receive inputs (actions) from the outer world. We show the language equivalence problem of HQA is decidable in polynomial time. Furthermore, we apply this result to the trace equivalence problem of quantum Markov chains, and thus it is also decidable in polynomial time. Finally, we discuss model checking linear-time properties of quantum Markov chains, and show the quantitative analysis of regular safety properties can be addressed successfully.",
+        "authors": [
+          "Lvzhou Li",
+          "Yuan Feng"
+        ],
+        "published": "2015-06-30T08:08:55Z",
+        "updated": "2015-06-30T08:08:55Z",
+        "categories": [
+          "quant-ph",
+          "cs.LO"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1506.08982v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1506.08982v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1502.02839v2",
+        "title": "Lower bounds on the size of semi-quantum finite automata",
+        "abstract": "In the literature, there exist several interesting hybrid models of finite automata which have both quantum and classical states. We call them semi-quantum automata. In this paper, we compare the descriptional power of these models with that of DFA. Specifically, we present a uniform method that gives a lower bound on the size of the three existing main models of semi-quantum automata, and this bound shows that semi-quantum automata can be at most exponentially more concise than DFA. Compared with a recent work (Bianchi, Mereghetti, Palano, Theoret. Comput. Sci., 551(2014), 102-115), our method shows the following two advantages: (i) our method is much more concise; and (ii) our method is universal, since it is applicable to the three existing main models of semi-quantum automata, instead of only a specific model.",
+        "authors": [
+          "Lvzhou Li",
+          "Daowen Qiu"
+        ],
+        "published": "2015-02-10T10:24:37Z",
+        "updated": "2015-10-03T02:56:42Z",
+        "categories": [
+          "cs.FL",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1502.02839v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1502.02839v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1502.01462v2",
+        "title": "Unary probabilistic and quantum automata on promise problems",
+        "abstract": "We continue the systematic investigation of probabilistic and quantum finite automata (PFAs and QFAs) on promise problems by focusing on unary languages. We show that bounded-error QFAs are more powerful than PFAs. But, in contrary to the binary problems, the computational powers of Las-Vegas QFAs and bounded-error PFAs are equivalent to deterministic finite automata (DFAs). Lastly, we present a new family of unary promise problems with two parameters such that when fixing one parameter QFAs can be exponentially more succinct than PFAs and when fixing the other parameter PFAs can be exponentially more succinct than DFAs.",
+        "authors": [
+          "Aida Gainutdinova",
+          "Abuzer Yakaryilmaz"
+        ],
+        "published": "2015-02-05T08:53:07Z",
+        "updated": "2015-03-11T12:57:38Z",
+        "categories": [
+          "cs.CC",
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1502.01462v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1502.01462v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1411.3870v3",
+        "title": "Promise problems solved by quantum and classical finite automata",
+        "abstract": "The concept of promise problems was introduced and started to be systematically explored by Even, Selman, Yacobi, Goldreich, and other scholars. It has been argued that promise problems should be seen as partial decision problems and as such that they are more fundamental than decision problems and formal languages that used to be considered as the basic ones for complexity theory. The main purpose of this paper is to explore the promise problems accepted by classical, quantum and also semi-quantum finite automata. More specifically, we first introduce two acceptance modes of promise problems, recognizability and solvability, and explore their basic properties. Afterwards, we show several results concerning descriptional complexity on promise problems. In particular, we prove: (1) there is a promise problem that can be recognized exactly by measure-once one-way quantum finite automata (MO-1QFA), but no deterministic finite automata (DFA) can recognize it; (2) there is a promise problem that can be solved with error probability $ε\\leq 1/3$ by one-way finite automaton with quantum and classical states (1QCFA), but no one-way probability finite automaton (PFA) can solve it with error probability $ε\\leq 1/3$; and especially, (3) there are promise problems $A(p)$ with prime $p$ that can be solved {\\em with any error probability} by MO-1QFA with only two quantum basis states, but they can not be solved exactly by any MO-1QFA with two quantum basis states; in contrast, the minimal PFA solving $A(p)$ with any error probability (usually smaller than $1/2$) has $p$ states. Finally, we mention a number of problems related to promise for further study.",
+        "authors": [
+          "Shenggen Zheng",
+          "Lvzhou Li",
+          "Daowen Qiu",
+          "Jozef Gruska"
+        ],
+        "published": "2014-11-14T11:14:06Z",
+        "updated": "2015-12-08T05:39:13Z",
+        "categories": [
+          "cs.FL",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1411.3870v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1411.3870v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1407.7342v2",
+        "title": "From Quantum Query Complexity to State Complexity",
+        "abstract": "State complexity of quantum finite automata is one of the interesting topics in studying the power of quantum finite automata. It is therefore of importance to develop general methods how to show state succinctness results for quantum finite automata. One such method is presented and demonstrated in this paper. In particular, we show that state succinctness results can be derived out of query complexity results.",
+        "authors": [
+          "Shenggen Zheng",
+          "Daowen Qiu"
+        ],
+        "published": "2014-07-28T07:28:26Z",
+        "updated": "2014-11-25T14:47:40Z",
+        "categories": [
+          "cs.CC",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1407.7342v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1407.7342v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1407.0334v5",
+        "title": "Alternating, private alternating, and quantum alternating realtime automata",
+        "abstract": "We present new results on realtime alternating, private alternating, and quantum alternating automaton models. Firstly, we show that the emptiness problem for alternating one-counter automata on unary alphabets is undecidable. Then, we present two equivalent definitions of realtime private alternating finite automata (PAFAs). We show that the emptiness problem is undecidable for PAFAs. Furthermore, PAFAs can recognize some nonregular unary languages, including the unary squares language, which seems to be difficult even for some classical counter automata with two-way input. Regarding quantum finite automata (QFAs), we show that the emptiness problem is undecidable both for universal QFAs on general alphabets, and for alternating QFAs with two alternations on unary alphabets. On the other hand, the same problem is decidable for nondeterministic QFAs on general alphabets. We also show that the unary squares language is recognized by alternating QFAs with two alternations.",
+        "authors": [
+          "Gökalp Demirci",
+          "Mika Hirvensalo",
+          "Klaus Reinhardt",
+          "A. C. Cem Say",
+          "Abuzer Yakaryılmaz"
+        ],
+        "published": "2014-07-01T17:52:47Z",
+        "updated": "2019-08-27T10:48:22Z",
+        "categories": [
+          "cs.FL",
+          "cs.CC",
+          "cs.LO",
+          "quant-ph"
+        ],
+        "doi": "10.23638/LMCS-15(3:22)2019",
+        "journal_reference": "Logical Methods in Computer Science, Volume 15, Issue 3 (August 28, 2019) lmcs:4664",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1407.0334v5",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1407.0334v5",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.23638/LMCS-15(3:22)2019",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1406.4635v1",
+        "title": "Continuous structures of quantum circuits",
+        "abstract": "We consider continuous structures which are obtained from finite dimensional Hilbert spaces over $\\mathbb{C}$ by adding some unitary operators. Quantum automata and quantum circuits are naturally interpretable in such structures. We consider appropriate algorithmic problems concerning continuous theories of natural classes of these structures.",
+        "authors": [
+          "Aleksander Ivanov"
+        ],
+        "published": "2014-06-18T08:34:49Z",
+        "updated": "2014-06-18T08:34:49Z",
+        "categories": [
+          "math.LO"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1406.4635v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1406.4635v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1406.4048v1",
+        "title": "Quantum finite automata: A modern introduction",
+        "abstract": "We present five examples where quantum finite automata (QFAs) outperform their classical counterparts. This may be useful as a relatively simple technique to introduce quantum computation concepts to computer scientists. We also describe a modern QFA model involving superoperators that is able to simulate all known QFA and classical finite automaton variants.",
+        "authors": [
+          "A. C. Cem Say",
+          "Abuzer Yakaryilmaz"
+        ],
+        "published": "2014-06-16T15:33:18Z",
+        "updated": "2014-06-16T15:33:18Z",
+        "categories": [
+          "cs.FL",
+          "cs.CC",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1406.4048v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1406.4048v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1405.6671v2",
+        "title": "Classical automata on promise problems",
+        "abstract": "Promise problems were mainly studied in quantum automata theory. Here we focus on state complexity of classical automata for promise problems. First, it was known that there is a family of unary promise problems solvable by quantum automata by using a single qubit, but the number of states required by corresponding one-way deterministic automata cannot be bounded by a constant. For this family, we show that even two-way nondeterminism does not help to save a single state. By comparing this with the corresponding state complexity of alternating machines, we then get a tight exponential gap between two-way nondeterministic and one-way alternating automata solving unary promise problems. Second, despite of the existing quadratic gap between Las Vegas realtime probabilistic automata and one-way deterministic automata for language recognition, we show that, by turning to promise problems, the tight gap becomes exponential. Last, we show that the situation is different for one-way probabilistic automata with two-sided bounded-error. We present a family of unary promise problems that is very easy for these machines; solvable with only two states, but the number of states in two-way alternating or any simpler automata is not limited by a constant. Moreover, we show that one-way bounded-error probabilistic automata can solve promise problems not solvable at all by any other classical model.",
+        "authors": [
+          "Viliam Geffert",
+          "Abuzer Yakaryilmaz"
+        ],
+        "published": "2014-05-26T18:34:55Z",
+        "updated": "2014-10-16T16:57:05Z",
+        "categories": [
+          "cs.FL",
+          "cs.CC"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1405.6671v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1405.6671v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1405.0055v2",
+        "title": "Quantum, Stochastic, and Pseudo Stochastic Languages with Few States",
+        "abstract": "Stochastic languages are the languages recognized by probabilistic finite automata (PFAs) with cutpoint over the field of real numbers. More general computational models over the same field such as generalized finite automata (GFAs) and quantum finite automata (QFAs) define the same class. In 1963, Rabin proved the set of stochastic languages to be uncountable presenting a single 2-state PFA over the binary alphabet recognizing uncountably many languages depending on the cutpoint. In this paper, we show the same result for unary stochastic languages. Namely, we exhibit a 2-state unary GFA, a 2-state unary QFA, and a family of 3-state unary PFAs recognizing uncountably many languages; all these numbers of states are optimal. After this, we completely characterize the class of languages recognized by 1-state GFAs, which is the only nontrivial class of languages recognized by 1-state automata. Finally, we consider the variations of PFAs, QFAs, and GFAs based on the notion of inclusive/exclusive cutpoint, and present some results on their expressive power.",
+        "authors": [
+          "Arseny M. Shur",
+          "Abuzer Yakaryilmaz"
+        ],
+        "published": "2014-04-30T23:29:33Z",
+        "updated": "2014-12-20T11:32:09Z",
+        "categories": [
+          "cs.FL",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1405.0055v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1405.0055v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1404.2761v1",
+        "title": "Implications of quantum automata for contextuality",
+        "abstract": "We construct zero-error quantum finite automata (QFAs) for promise problems which cannot be solved by bounded-error probabilistic finite automata (PFAs). Here is a summary of our results: - There is a promise problem solvable by an exact two-way QFA in exponential expected time, but not by any bounded-error sublogarithmic space probabilistic Turing machine (PTM). - There is a promise problem solvable by an exact two-way QFA in quadratic expected time, but not by any bounded-error $ o(\\log \\log n) $-space PTMs in polynomial expected time. The same problem can be solvable by a one-way Las Vegas (or exact two-way) QFA with quantum head in linear (expected) time. - There is a promise problem solvable by a Las Vegas realtime QFA, but not by any bounded-error realtime PFA. The same problem can be solvable by an exact two-way QFA in linear expected time but not by any exact two-way PFA. - There is a family of promise problems such that each promise problem can be solvable by a two-state exact realtime QFAs, but, there is no such bound on the number of states of realtime bounded-error PFAs solving the members this family. Our results imply that there exist zero-error quantum computational devices with a \\emph{single qubit} of memory that cannot be simulated by any finite memory classical computational model. This provides a computational perspective on results regarding ontological theories of quantum mechanics \\cite{Hardy04}, \\cite{Montina08}. As a consequence we find that classical automata based simulation models \\cite{Kleinmann11}, \\cite{Blasiak13} are not sufficiently powerful to simulate quantum contextuality. We conclude by highlighting the interplay between results from automata models and their application to developing a general framework for quantum contextuality.",
+        "authors": [
+          "Jibran Rashid",
+          "Abuzer Yakaryilmaz"
+        ],
+        "published": "2014-04-10T10:04:37Z",
+        "updated": "2014-04-10T10:04:37Z",
+        "categories": [
+          "quant-ph",
+          "cs.CC",
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1404.2761v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1404.2761v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1404.1689v4",
+        "title": "Potential of quantum finite automata with exact acceptance",
+        "abstract": "The potential of the exact quantum information processing is an interesting, important and intriguing issue. For examples, it has been believed that quantum tools can provide significant, that is larger than polynomial, advantages in the case of exact quantum computation only, or mainly, for problems with very special structures. We will show that this is not the case. In this paper the potential of quantum finite automata producing outcomes not only with a (high) probability, but with certainty (so called exactly) is explored in the context of their uses for solving promise problems and with respect to the size of automata. It is shown that for solving particular classes $\\{A^n\\}_{n=1}^{\\infty}$ of promise problems, even those without some very special structure, that succinctness of the exact quantum finite automata under consideration, with respect to the number of (basis) states, can be very small (and constant) though it grows proportional to $n$ in the case deterministic finite automata (DFAs) of the same power are used. This is here demonstrated also for the case that the component languages of the promise problems solvable by DFAs are non-regular. The method used can be applied in finding more exact quantum finite automata or quantum algorithms for other promise problems.",
+        "authors": [
+          "Jozef Gruska",
+          "Daowen Qiu",
+          "Shenggen Zheng"
+        ],
+        "published": "2014-04-07T08:29:54Z",
+        "updated": "2014-11-25T14:22:49Z",
+        "categories": [
+          "cs.FL",
+          "cs.CC",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1404.1689v4",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1404.1689v4",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1401.2929v2",
+        "title": "Interactive Proofs with Quantum Finite Automata",
+        "abstract": "Following an early work of Dwork and Stockmeyer on interactive proof systems whose verifiers are two-way probabilistic finite automata, the authors initiated in 2004 a study on the computational power of quantum interactive proof systems whose verifiers are particularly limited to quantum finite automata. As a follow-up to the authors' early journal publication [J. Comput. System Sci., vol.75, pp.255-269, 2009], we further investigate the quantum nature of interactions between provers and verifiers by studying how various restrictions on quantum interactive proof systems affect the language recognition power of the proof systems. In particular, we examine three intriguing restrictions that (i) provers always behave in a classical fashion, (ii) verifiers always reveal to provers the information on next moves, and (iii) the number of interactions between provers and verifiers is bounded.",
+        "authors": [
+          "Harumichi Nishimura",
+          "Tomoyuki Yamakami"
+        ],
+        "published": "2014-01-13T17:39:00Z",
+        "updated": "2014-08-15T16:38:52Z",
+        "categories": [
+          "quant-ph",
+          "cs.CC",
+          "cs.FL"
+        ],
+        "doi": "10.1016/j.tcs.2014.11.030",
+        "journal_reference": "Theoretical Computer Science, vol. 568, pp. 1-18, 2015",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1401.2929v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1401.2929v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1016/j.tcs.2014.11.030",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1309.7739v1",
+        "title": "Communication complexity of promise problems and their applications to finite automata",
+        "abstract": "Equality and disjointness are two of the most studied problems in communication complexity. They have been studied for both classical and also quantum communication and for various models and modes of communication. Buhrman et al. [Buh98] proved that the exact quantum communication complexity for a promise version of the equality problem is ${\\bf O}(\\log {n})$ while the classical deterministic communication complexity is $n+1$ for two-way communication, which was the first impressively large (exponential) gap between quantum and classical (deterministic and probabilistic) communication complexity. If an error is tolerated, both quantum and probabilistic communication complexities for equality are ${\\bf O}(\\log {n})$. However, even if an error is tolerated, the gaps between quantum (probabilistic) and deterministic complexity are not larger than quadratic for the disjointness problem. It is therefore interesting to ask whether there are some promise versions of the disjointness problem for which bigger gaps can be shown. We give a positive answer to such a question. Namely, we prove that there exists an exponential gap between quantum (even probabilistic) communication complexity and classical deterministic communication complexity of some specific versions of the disjointness problem. Klauck [Kla00] proved, for any language, that the state complexity of exact quantum/classical finite automata, which is a general model of one-way quantum finite automata, is not less than the state complexity of an equivalent one-way deterministic finite automata (1DFA). In this paper we show, using a communication complexity result, that situation may be different for some promise problems. Namely, we show for certain promise problem that the gap between the state complexity of exact one-way quantum finite automata and 1DFA can be exponential.",
+        "authors": [
+          "Jozef Gruska",
+          "Daowen Qiu",
+          "Shenggen Zheng"
+        ],
+        "published": "2013-09-30T07:10:49Z",
+        "updated": "2013-09-30T07:10:49Z",
+        "categories": [
+          "cs.CC",
+          "cs.FL",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1309.7739v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1309.7739v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1309.0429v2",
+        "title": "Constant-Space Quantum Interactive Proofs Against Multiple Provers",
+        "abstract": "We present upper and lower bounds of the computational complexity of the two-way communication model of multiple-prover quantum interactive proof systems whose verifiers are limited to measure-many two-way quantum finite automata. We prove that (i) the languages recognized by those multiple-prover systems running in expected polynomial time are exactly the ones in NEXP, the nondeterministic exponential-time complexity class, (ii) if we further require verifiers to be one-way quantum automata, then their associated proof systems recognize context-free languages but not beyond languages in NE, the nondeterministic linear exponential-time complexity class, and moreover, (iii) when no time bound is imposed, the proof systems become as powerful as Turing machines. The first two results answer affirmatively an open question, posed by Nishimura and Yamakami [J. Comput. System Sci, 75, pp.255--269, 2009], of whether multiple-prover quantum interactive proof systems are more powerful than single-prover ones. Our proofs are simple and intuitive, although they heavily rely on an earlier result on multiple-prover interactive proof systems of Feige and Shamir [J. Comput. System Sci., 44, pp.259--271, 1992].",
+        "authors": [
+          "Tomoyuki Yamakami"
+        ],
+        "published": "2013-09-02T14:58:13Z",
+        "updated": "2014-05-27T13:55:56Z",
+        "categories": [
+          "quant-ph",
+          "cs.CC"
+        ],
+        "doi": "10.1016/j.ipl.2014.05.012",
+        "journal_reference": "Information Processing Letters, vol.114, pp.611-619, 2014",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1309.0429v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1309.0429v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1016/j.ipl.2014.05.012",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1308.3301v15",
+        "title": "Undecidability of MM-QFAs Language Equivalence Problem",
+        "abstract": "Let $L_{>λ}(\\mathcal{A})$ and $L_{\\geqλ}(\\mathcal{A})$ be the languages recognized by {\\em measure many 1-way quantum finite automata (MM-QFA)} (or,{\\em enhanced 1-way quantum finite automata(EQFA)}) $\\mathcal{A}$ with strict and non-strict cut-point $λ$, respectively. We consider the language equivalence problem and show the following 1. both strict and non-strict language equivalence are undecidable; 2. we provide an another proof of the undecidability of non-strict and strict emptiness of MM-QFA and EQFA, and then reducing the language equivalence problem to emptiness problem; 3. lastly, we obtain some other properties which can be derived from the above results.",
+        "authors": [
+          "Tianrong Lin"
+        ],
+        "published": "2013-08-15T04:44:07Z",
+        "updated": "2023-06-05T02:04:29Z",
+        "categories": [
+          "cs.FL",
+          "cs.LO"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1308.3301v15",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1308.3301v15",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1307.2499v2",
+        "title": "On the state complexity of semi-quantum finite automata",
+        "abstract": "Some of the most interesting and important results concerning quantum finite automata are those showing that they can recognize certain languages with (much) less resources than corresponding classical finite automata \\cite{Amb98,Amb09,AmYa11,Ber05,Fre09,Mer00,Mer01,Mer02,Yak10,ZhgQiu112,Zhg12}. This paper shows three results of such a type that are stronger in some sense than other ones because (a) they deal with models of quantum automata with very little quantumness (so-called semi-quantum one- and two-way automata with one qubit memory only); (b) differences, even comparing with probabilistic classical automata, are bigger than expected; (c) a trade-off between the number of classical and quantum basis states needed is demonstrated in one case and (d) languages (or the promise problem) used to show main results are very simple and often explored ones in automata theory or in communication complexity, with seemingly little structure that could be utilized.",
+        "authors": [
+          "Shenggen Zheng",
+          "Jozef Gruska",
+          "Daowen Qiu"
+        ],
+        "published": "2013-07-09T15:35:28Z",
+        "updated": "2014-01-28T12:59:42Z",
+        "categories": [
+          "cs.FL",
+          "quant-ph"
+        ],
+        "doi": "10.1051/ita/2014003",
+        "journal_reference": "RAIRO-Theor. Inf. Appl. 48 (2014) 187-207",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1307.2499v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1307.2499v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1051/ita/2014003",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1303.2967v1",
+        "title": "Quantum finite automata and linear context-free languages: a decidable problem",
+        "abstract": "We consider the so-called measure once finite quantum automata model introduced by Moore and Crutchfield in 2000. We show that given a language recognized by such a device and a linear context-free language, it is recursively decidable whether or not they have a nonempty intersection. This extends a result of Blondel et al. which can be interpreted as solving the problem with the free monoid in place of the family of linear context-free languages.",
+        "authors": [
+          "A. Bertoni",
+          "Ch. Choffrut",
+          "F. D'Alessandro"
+        ],
+        "published": "2013-03-12T17:51:57Z",
+        "updated": "2013-03-12T17:51:57Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1303.2967v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1303.2967v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1211.2479v1",
+        "title": "The Dirac Quantum Automaton: a preview",
+        "abstract": "Quantum Information and the new informational paradigm are entering the domain of quantum field theory and gravity, suggesting the quantum automata framework. The quantum automaton is the minimal-assumption extension to the Planck and ultrarelativistic scales of quantum field theory. It can describe localized states and measurements, which are unmanageable by quantum field theory. The automaton theory is a very promising framework for quantum gravity, since it is quantum ab-initio, with relativistic covariance as emergent and not assumed a priori, it is free from all the problems arising from the continuum, it doesn't suffer violations of causality, and has no divergences. It is the natural scenario to accommodate the quantum holographic principle. Lorentz covariance and all other symmetries are violated in the ultrarelativistic Planckian regime, but are perfectly recovered at the Fermi-scale. In the present report, after briefly reviewing the fundamental principles at the basis of the quantum cellular automata extension of quantum field theory, I will present a preview of recent results on the Fermi scale limit [1] and on the Dirac automaton in two space-dimensions [2]. The automaton in three dimensions is under way.",
+        "authors": [
+          "Giacomo Mauro D'Ariano"
+        ],
+        "published": "2012-11-11T23:29:57Z",
+        "updated": "2012-11-11T23:29:57Z",
+        "categories": [
+          "quant-ph",
+          "gr-qc",
+          "hep-th"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1211.2479v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1211.2479v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1208.6092v3",
+        "title": "One-Way Reversible and Quantum Finite Automata with Advice",
+        "abstract": "We examine the characteristic features of reversible and quantum computations in the presence of supplementary external information, known as advice. In particular, we present a simple, algebraic characterization of languages recognized by one-way reversible finite automata augmented with deterministic advice. With a further elaborate argument, we prove a similar but slightly weaker result for bounded-error one-way quantum finite automata with advice. Immediate applications of those properties lead to containments and separations among various language families when they are assisted by appropriately chosen advice. We further demonstrate the power and limitation of randomized advice and quantum advice when they are given to one-way quantum finite automata.",
+        "authors": [
+          "Tomoyuki Yamakami"
+        ],
+        "published": "2012-08-30T07:22:40Z",
+        "updated": "2014-10-11T06:09:46Z",
+        "categories": [
+          "quant-ph",
+          "cs.CC",
+          "cs.FL"
+        ],
+        "doi": "10.1016/j.ic.2014.10.003",
+        "journal_reference": "Information and Computation, vol.239, pp.122-148, 2014",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1208.6092v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1208.6092v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1016/j.ic.2014.10.003",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1207.3880v1",
+        "title": "One-counter verifiers for decidable languages",
+        "abstract": "Condon and Lipton (FOCS 1989) showed that the class of languages having a space-bounded interactive proof system (IPS) is a proper subset of decidable languages, where the verifier is a probabilistic Turing machine. In this paper, we show that if we use architecturally restricted verifiers instead of restricting the working memory, i.e. replacing the working tape(s) with a single counter, we can define some IPS's for each decidable language. Such verifiers are called two-way probabilistic one-counter automata (2pca's). Then, we show that by adding a fixed-size quantum memory to a 2pca, called a two-way one-counter automaton with quantum and classical states (2qcca), the protocol can be space efficient. As a further result, if the 2qcca can use a quantum counter instead of a classical one, then the protocol can even be public, also known as Arthur-Merlin games. We also investigate the computational power of 2pca's and 2qcca's as language recognizers. We show that bounded-error 2pca's can be more powerful than their deterministic counterparts by giving a bounded-error simulation of their nondeterministic counterparts. Then, we present a new programming technique for bounded-error 2qcca's and show that they can recognize a language which seems not to be recognized by any bounded-error 2pca. We also obtain some interesting results for bounded-error 1-pebble quantum finite automata based on this new technique. Lastly, we prove a conjecture posed by Ravikumar (FSTTCS 1992) regarding 1-pebble probabilistic finite automata, i.e. they can recognize some nonstochastic languages with bounded error.",
+        "authors": [
+          "Abuzer Yakaryilmaz"
+        ],
+        "published": "2012-07-17T05:17:02Z",
+        "updated": "2012-07-17T05:17:02Z",
+        "categories": [
+          "cs.CC",
+          "cs.FL",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1207.3880v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1207.3880v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1206.2131v2",
+        "title": "On hybrid models of quantum finite automata",
+        "abstract": "In the literature, there exist several quantum finite automata (QFA) models with both quantum and classical states. These models are of particular interest,as they show praiseworthy advantages over the fully quantum models in some nontrivial aspects. This paper characterizes these models in a uniform framework by proposing a general hybrid model consisting of a quantum component and a classical one which can interact with each other. The existing hybrid QFA can be naturally regarded as the general model with specific communication patterns (classical-quantum, quantum-classical, and two-way, respectively). We further clarify the relationship between these hybrid QFA and some other quantum models. In particular, it is shown that hybrid QFA can be simulated exactly by QFA with quantum operations, which in turn has a close relationship with two early proposed models: {\\it ancialla QFA} and {\\it quantum sequential machines}.",
+        "authors": [
+          "Lvzhou Li",
+          "Yuan Feng"
+        ],
+        "published": "2012-06-11T08:47:02Z",
+        "updated": "2014-03-27T15:17:03Z",
+        "categories": [
+          "cs.FL",
+          "quant-ph"
+        ],
+        "doi": "10.1016/j.jcss.2015.01.001",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1206.2131v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1206.2131v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1016/j.jcss.2015.01.001",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1203.0113v11",
+        "title": "On equivalence, languages equivalence and minimization of multi-letter and multi-letter measure-many quantum automata",
+        "abstract": "We first show that given a $k_1$-letter quantum finite automata $\\mathcal{A}_1$ and a $k_2$-letter quantum finite automata $\\mathcal{A}_2$ over the same input alphabet $Σ$, they are equivalent if and only if they are $(n_1^2+n_2^2-1)|Σ|^{k-1}+k$-equivalent where $n_1$, $i=1,2$, are the numbers of state in $\\mathcal{A}_i$ respectively, and $k=\\max\\{k_1,k_2\\}$. By applying a method, due to the author, used to deal with the equivalence problem of {\\it measure many one-way quantum finite automata}, we also show that a $k_1$-letter measure many quantum finite automaton $\\mathcal{A}_1$ and a $k_2$-letter measure many quantum finite automaton $\\mathcal{A}_2$ are equivalent if and only if they are $(n_1^2+n_2^2-1)|Σ|^{k-1}+k$-equivalent where $n_i$, $i=1,2$, are the numbers of state in $\\mathcal{A}_i$ respectively, and $k=\\max\\{k_1,k_2\\}$. Next, we study the language equivalence problem of those two kinds of quantum finite automata. We show that for $k$-letter quantum finite automata, the non-strict cut-point language equivalence problem is undecidable, i.e., it is undecidable whether $L_{\\geqλ}(\\mathcal{A}_1)=L_{\\geqλ}(\\mathcal{A}_2)$ where $0<λ\\leq 1$ and $\\mathcal{A}_i$ are $k_i$-letter quantum finite automata. Further, we show that both strict and non-strict cut-point language equivalence problem for $k$-letter measure many quantum finite automata are undecidable. The direct consequences of the above outcomes are summarized in the paper. Finally, we comment on existing proofs about the minimization problem of one way quantum finite automata not only because we have been showing great interest in this kind of problem, which is very important in classical automata theory, but also due to that the problem itself, personally, is a challenge. This problem actually remains open.",
+        "authors": [
+          "Tianrong Lin"
+        ],
+        "published": "2012-03-01T08:14:22Z",
+        "updated": "2023-04-19T15:33:07Z",
+        "categories": [
+          "cs.CC",
+          "cs.FL",
+          "math.NT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1203.0113v11",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1203.0113v11",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1202.2651v2",
+        "title": "State succinctness of two-way finite automata with quantum and classical states",
+        "abstract": "{\\it Two-way quantum automata with quantum and classical states} (2QCFA) were introduced by Ambainis and Watrous in 2002. In this paper we study state succinctness of 2QCFA. For any $m\\in {\\mathbb{Z}}^+$ and any $ε<1/2$, we show that: {enumerate} there is a promise problem $A^{eq}(m)$ which can be solved by a 2QCFA with one-sided error $ε$ in a polynomial expected running time with a constant number (that depends neither on $m$ nor on $\\varepsilon$) of quantum states and $\\mathbf{O}(\\log{\\frac{1}ε)}$ classical states, whereas the sizes of the corresponding {\\it deterministic finite automata} (DFA), {\\it two-way nondeterministic finite automata} (2NFA) and polynomial expected running time {\\it two-way probabilistic finite automata} (2PFA) are at least $2m+2$, $\\sqrt{\\log{m}}$, and $\\sqrt[3]{(\\log m)/b}$, respectively; there exists a language $L^{twin}(m)=\\{wcw| w\\in\\{a,b\\}^*\\}$ over the alphabet $Σ=\\{a,b,c\\}$ which can be recognized by a 2QCFA with one-sided error $ε$ in an exponential expected running time with a constant number of quantum states and $\\mathbf{O}(\\log{\\frac{1}ε)}$ classical states, whereas the sizes of the corresponding DFA, 2NFA and polynomial expected running time 2PFA are at least $2^m$, $\\sqrt{m}$, and $\\sqrt[3]{m/b}$, respectively; {enumerate} where $b$ is a constant.",
+        "authors": [
+          "Shenggen Zheng",
+          "Daowen Qiu",
+          "Jozef Gruska",
+          "Lvzhou Li",
+          "Paulo Mateus"
+        ],
+        "published": "2012-02-13T07:42:40Z",
+        "updated": "2012-05-23T04:37:01Z",
+        "categories": [
+          "quant-ph",
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1202.2651v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1202.2651v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1112.2022v1",
+        "title": "One-way finite automata with quantum and classical states",
+        "abstract": "In this paper, we introduce and explore a new model of {\\it quantum finite automata} (QFA). Namely, {\\it one-way finite automata with quantum and classical states} (1QCFA), a one way version of {\\it two-way finite automata with quantum and classical states} (2QCFA) introduced by Ambainis and Watrous in 2002 \\cite{AJ}. First, we prove that {\\it one-way probabilistic finite automata} (1PFA) \\cite{AP} and {\\it one-way quantum finite automata with control language} (1QFACL) \\cite{ACB} as well as several other models of QFA, can be simulated by 1QCFA. Afterwards, we explore several closure properties for the family of languages accepted by 1QCFA. Finally, the state complexity of 1QCFA is explored and the main succinctness result is derived. Namely, for any prime $m$ and any $ε_1>0$, there exists a language $L_{m}$ that cannot be recognized by any {\\it measure-many one-way quantum finite automata} (MM-1QFA) \\cite{Kon97} with bounded error $7/9+ε_1$, and any 1PFA recognizing it has at last $m$ states, but $L_{m}$ can be recognized by a 1QCFA for any error bound $ε>0$ with $\\bf{O}(\\log{m})$ quantum states and 12 classical states.",
+        "authors": [
+          "Shenggen Zheng",
+          "Daowen Qiu",
+          "Lvzhou Li",
+          "Jozef Gruska"
+        ],
+        "published": "2011-12-09T05:52:32Z",
+        "updated": "2011-12-09T05:52:32Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1112.2022v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1112.2022v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1106.5223v8",
+        "title": "Some results on equivalence of multi-letter quantum finite automata",
+        "abstract": "Two quantum finite automata are equivalent if for all input string $ω$ over the input alphabet the two automata accept $ω$ with equal probability. In [Theoret. Comput. Sci. 410 (2009) 3006-3017], it was shown that a $k_1$-letter QFA $\\mathcal{A}_1$ and a $k_2$-letter QFA $\\mathcal{A}_2$ over $Σ=\\{σ\\}$, are equivalent if and only if they are $(n_1+n_2)^4+k-1$-equivalent where $n_i$ is the number of states of $\\mathcal{A}_i$, $i=1,2$, and $k=\\max\\{k_1,k_2\\}$. In this letter, we improve the above upper-bound to $(n_1^2+n_2^2-1)+k$. This also answers an open problem of Qiu et al. [Acta Informatica 48 (2011) 271-290]. Further, we show that, in the case of $Σ=\\{σ_1,...,σ_t\\}$ with $2\\leq t<\\infty$, there exists an integer $z$ such that $\\mathcal{A}_1$ and $\\mathcal{A}_2$ are equivalent if and only if they satisfy $z$-equivalent.",
+        "authors": [
+          "Tianrong Lin"
+        ],
+        "published": "2011-06-26T13:53:02Z",
+        "updated": "2023-06-05T02:01:12Z",
+        "categories": [
+          "cs.CC",
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1106.5223v8",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1106.5223v8",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1106.2530v1",
+        "title": "Quantum Finite Automata and Probabilistic Reversible Automata: R-trivial Idempotent Languages",
+        "abstract": "We study the recognition of R-trivial idempotent (R1) languages by various models of \"decide-and-halt\" quantum finite automata (QFA) and probabilistic reversible automata (DH-PRA). We introduce bistochastic QFA (MM-BQFA), a model which generalizes both Nayak's enhanced QFA and DH-PRA. We apply tools from algebraic automata theory and systems of linear inequalities to give a complete characterization of R1 languages recognized by all these models. We also find that \"forbidden constructions\" known so far do not include all of the languages that cannot be recognized by measure-many QFA.",
+        "authors": [
+          "Marats Golovkins",
+          "Maksim Kravtsev",
+          "Vasilijs Kravcevs"
+        ],
+        "published": "2011-06-13T19:37:22Z",
+        "updated": "2011-06-13T19:37:22Z",
+        "categories": [
+          "cs.FL",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": "MFCS 2011, Lecture Notes in Computer Science, Vol. 6907, pp. 351-363, 2011",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1106.2530v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1106.2530v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1106.2481v12",
+        "title": "Another approach to the equivalence of measure-many one-way quantum finite automata and its application",
+        "abstract": "In this paper, we present a much simpler, more direct, and more elegant approach to the equivalence problem for {\\it measure-many one-way quantum finite automata} (MM-1QFAs). The approach is essentially a generalization of the work of Carlyle [J.~Math.~Anal.~Appl.~7 (1963) 167--175]. Specifically, we reduce the equivalence problem for MM-1QFAs to the equivalence of two (initial) vectors. As an application of this approach, we use it to solve the equivalence problem for {\\it enhanced one-way quantum finite automata} (E-1QFAs) introduced by Nayak [Proceedings of the 40th Annual IEEE Symposium on Foundations of Computer Science, 1999, pp.~369--376]. We prove that two E-1QFAs $\\mathcal{A}_1$ and $\\mathcal{A}_2$ over $Σ$ are equivalent if and only if they are $(n_1^2 + n_2^2 - 1)$-equivalent, where $n_1$ and $n_2$ are the numbers of states in $\\mathcal{A}_1$ and $\\mathcal{A}_2$, respectively.",
+        "authors": [
+          "Tianrong Lin"
+        ],
+        "published": "2011-06-13T16:27:34Z",
+        "updated": "2026-07-24T17:37:18Z",
+        "categories": [
+          "cs.CC",
+          "cs.FL"
+        ],
+        "doi": "10.1016/j.jcss.2012.01.004",
+        "journal_reference": "Journal of Computer and System Sciences 78 (2012) 807-821",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1106.2481v12",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1106.2481v12",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1016/j.jcss.2012.01.004",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1105.0165v2",
+        "title": "Quantum counter automata",
+        "abstract": "The question of whether quantum real-time one-counter automata (rtQ1CAs) can outperform their probabilistic counterparts has been open for more than a decade. We provide an affirmative answer to this question, by demonstrating a non-context-free language that can be recognized with perfect soundness by a rtQ1CA. This is the first demonstration of the superiority of a quantum model to the corresponding classical one in the real-time case with an error bound less than 1. We also introduce a generalization of the rtQ1CA, the quantum one-way one-counter automaton (1Q1CA), and show that they too are superior to the corresponding family of probabilistic machines. For this purpose, we provide general definitions of these models that reflect the modern approach to the definition of quantum finite automata, and point out some problems with previous results. We identify several remaining open problems.",
+        "authors": [
+          "A. C. Cem Say",
+          "Abuzer Yakaryilmaz"
+        ],
+        "published": "2011-05-01T12:49:21Z",
+        "updated": "2011-09-09T07:48:30Z",
+        "categories": [
+          "cs.CC",
+          "quant-ph"
+        ],
+        "doi": "10.1142/S012905411250013X",
+        "journal_reference": "Int. J. Found. Comput. Sci. 23, 1099 (2012)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1105.0165v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1105.0165v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1142/S012905411250013X",
+            "title": "doi"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+Among 14 distinct source and evidence archive blobs from adjacent branches, 7 downloaded with matching Git blob IDs. I listed 6,079 member appearances in memory. The other 7 were limited to path and identifier checks after transfer errors. [Packet ledger](HistoricalPackets.csv).

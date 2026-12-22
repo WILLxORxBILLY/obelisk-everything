@@ -1,0 +1,398 @@
+{
+  "source": "openalex",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "x-ratelimit-cost-usd": "0.0001",
+    "x-ratelimit-credits-used": "1",
+    "x-ratelimit-limit": "1000",
+    "x-ratelimit-limit-usd": "0.1",
+    "x-ratelimit-onetime-remaining": "0",
+    "x-ratelimit-prepaid-remaining-usd": "0",
+    "x-ratelimit-remaining": "815",
+    "x-ratelimit-remaining-usd": "0.0815",
+    "x-ratelimit-reset": "8579"
+  },
+  "data": {
+    "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 57,
+      "db_response_time_ms": 17,
+      "page": 1,
+      "per_page": 100,
+      "groups_count": null,
+      "x_query": {
+        "oql": "get works since 2020-01-01 citing (W1589193224), newest first",
+        "x_new_oql": "get works since 2020-01-01 citing (W1589193224), newest first",
+        "oqo": {
+          "get_rows": "works",
+          "filter_rows": [
+            {
+              "column_id": "from_publication_date",
+              "value": "2020-01-01"
+            },
+            {
+              "column_id": "referenced_works",
+              "value": "W1589193224"
+            }
+          ],
+          "sort_by": [
+            {
+              "column_id": "publication_date",
+              "direction": "desc"
+            }
+          ]
+        },
+        "url": "/works?filter=from_publication_date:2020-01-01,referenced_works:W1589193224&sort=publication_date:desc&per_page=100",
+        "order": "newest first",
+        "order_default": false
+      },
+      "cost_usd": 0.0001
+    },
+    "results": [
+      {
+        "id": "https://openalex.org/W7252882685",
+        "doi": "https://doi.org/10.48550/arxiv.2612.27660",
+        "title": "Common Access in Quantum Gray-Wyner Coding",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7252387546",
+        "doi": "https://doi.org/10.5281/zenodo.25247671",
+        "title": "A fixed-source gap above the Holevo rate for visible quantum compression",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7239736292",
+        "doi": "https://doi.org/10.48550/arxiv.2611.33129",
+        "title": "A Koashi--Imoto Criterion for Holevo-Rate Visible Compression",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7225791754",
+        "doi": "https://doi.org/10.48550/arxiv.2611.13397",
+        "title": "The Optimal Constant for One-Shot Channel Simulation and Strong Functional Representation Lemma",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7214054977",
+        "doi": "https://doi.org/10.48550/arxiv.2609.24120",
+        "title": "Exact Common Information and Exact Channel Synthesis for Correlated Discrete Sources",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W4406793754",
+        "doi": "https://doi.org/10.1109/tit.2026.3732499",
+        "title": "Discrete Layered Entropy, Conditional Compression and a Tighter Strong Functional Representation Lemma",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7212493173",
+        "doi": "https://doi.org/10.48550/arxiv.2609.12067",
+        "title": "Scalable Discrete-to-Continuous Channel Simulation for Compression and Privacy",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7252848438",
+        "doi": "https://doi.org/10.48550/arxiv.2612.27484",
+        "title": "The seed entropy of exact causal channel realizations: an exact two-use value and a three-use construction",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7204482595",
+        "doi": "https://doi.org/10.48550/arxiv.2608.26012",
+        "title": "Exact Common Information and Exact Channel Synthesis for Correlated Gaussian Sources",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7172526326",
+        "doi": "https://doi.org/10.1109/mbits.2026.3712694",
+        "title": "Lossy Compression, Realism, and Coordination",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7204209217",
+        "doi": "https://doi.org/10.1109/isit62367.2026.11654049",
+        "title": "One-shot Interference Channel Simulation",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W4403365203",
+        "doi": "https://doi.org/10.1109/tit.2026.3696715",
+        "title": "Large Deviation Analysis for the Reverse Shannon Theorem",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W4392538603",
+        "doi": "https://doi.org/10.22331/q-2026-04-08-2052",
+        "title": "An Operational Framework for Nonclassicality in Quantum Communication Networks",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7134945887",
+        "doi": "https://doi.org/10.1103/dsdj-dz8l",
+        "title": "Nonlocality-assisted enhancement of error-free communication in noisy classical channels",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7148951511",
+        "doi": "https://doi.org/10.1109/tit.2026.3680805",
+        "title": "Communication Complexity of Exact Sampling Under Rényi Information",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7135016911",
+        "doi": "https://doi.org/10.1098/rspa.2025.0831",
+        "title": "No-go theorem for generic simulation of qubit channels with finite classical resources",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7129089026",
+        "doi": "https://doi.org/10.1109/tit.2026.3665384",
+        "title": "Exponents for Shared Randomness-Assisted Channel Simulation",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7214705465",
+        "doi": "https://doi.org/10.25560/131370",
+        "title": "On the rate-distortion-perception trade-off and remote coordination: the role of randomness",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4391622456",
+        "doi": "https://doi.org/10.1109/tit.2025.3622930",
+        "title": "Rejection-Sampled Universal Quantization for Smaller Quantization Errors",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4416514060",
+        "doi": "https://doi.org/10.1109/itw62417.2025.11240432",
+        "title": "Remote Channel Synthesis",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W7220799214",
+        "doi": null,
+        "title": "Exact Channel Simulation under Exponential Cost",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4415367596",
+        "doi": "https://doi.org/10.1109/isit63088.2025.11195307",
+        "title": "Exponents for Shared Randomness-Assisted Channel Simulation",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4417308005",
+        "doi": "https://doi.org/10.48550/arxiv.2506.09239",
+        "title": "Rejection-Sampled Linear Codes for Lossy Compression and Channel Simulation",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4406745560",
+        "doi": "https://doi.org/10.48550/arxiv.2501.12046",
+        "title": "Communication-Efficient and Privacy-Adaptable Mechanism for Federated Learning",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4406467126",
+        "doi": "https://doi.org/10.1007/s00220-024-05191-4",
+        "title": "Quantum Broadcast Channel Simulation via Multipartite Convex Splitting",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4405476141",
+        "doi": "https://doi.org/10.1561/0100000141",
+        "title": "Channel Simulation: Theory and Applications to Lossy Compression and Differential Privacy",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4405304254",
+        "doi": "https://doi.org/10.1109/tit.2024.3516505",
+        "title": "A Rate-Distortion Perspective on Quantum State Redistribution",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4404914946",
+        "doi": "https://doi.org/10.1109/tit.2024.3509825",
+        "title": "Rate-Distortion Theory for Mixed States",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4401692653",
+        "doi": "https://doi.org/10.1109/tit.2024.3445998",
+        "title": "Channel Simulation: Finite Blocklengths and Broadcast Channels",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4401692006",
+        "doi": "https://doi.org/10.1109/isit57864.2024.10619703",
+        "title": "Optimal Redundancy in Exact Channel Synthesis",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4401692128",
+        "doi": "https://doi.org/10.1109/isit57864.2024.10619181",
+        "title": "Rejection-Sampled Universal Quantization for Smaller Quantization Errors",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4401692310",
+        "doi": "https://doi.org/10.1109/isit57864.2024.10619428",
+        "title": "Gaussian Channel Simulation with Rotated Dithered Quantization",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4396514630",
+        "doi": "https://doi.org/10.1142/s0219749924400136",
+        "title": "Quantum soft-covering lemma with applications to rate-distortion coding, resolvability and identification via quantum channels",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4394605092",
+        "doi": "https://doi.org/10.22331/q-2024-04-09-1315",
+        "title": "Classical analogue of quantum superdense coding and communication advantage of a single quantum system",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4393372793",
+        "doi": "https://doi.org/10.1109/tit.2024.3383398",
+        "title": "Vector Quantization With Error Uniformly Distributed Over an Arbitrary Set",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4392490369",
+        "doi": "https://doi.org/10.48550/arxiv.2403.00999",
+        "title": "Distributional Dataset Distillation with Subtask Decomposition",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4415795832",
+        "doi": "https://doi.org/10.52202/079017-3427",
+        "title": "Fast Channel Simulation via Error-Correcting Codes",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4415800756",
+        "doi": "https://doi.org/10.52202/079017-4205",
+        "title": "Universal Sample Coding",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4389161125",
+        "doi": "https://doi.org/10.1109/tit.2023.3336539",
+        "title": "Lossy Quantum Source Coding With a Global Error Criterion Based on a Posterior Reference Map",
+        "publication_year": 2023
+      },
+      {
+        "id": "https://openalex.org/W4386066574",
+        "doi": "https://doi.org/10.1109/isit54713.2023.10206960",
+        "title": "Rate-Distortion Theory for Mixed States",
+        "publication_year": 2023
+      },
+      {
+        "id": "https://openalex.org/W4386071986",
+        "doi": "https://doi.org/10.1109/isit54713.2023.10206836",
+        "title": "Vector Quantization with Error Uniformly Distributed over an Arbitrary Set",
+        "publication_year": 2023
+      },
+      {
+        "id": "https://openalex.org/W4378421612",
+        "doi": "https://doi.org/10.7302/7353",
+        "title": "From Compression to Communication: Performance Limits for Quantum Networks",
+        "publication_year": 2023
+      },
+      {
+        "id": "https://openalex.org/W4392496716",
+        "doi": null,
+        "title": "Coordination et Communication Stratégique",
+        "publication_year": 2022
+      },
+      {
+        "id": "https://openalex.org/W4312241969",
+        "doi": "https://doi.org/10.1109/tit.2022.3222201",
+        "title": "Sequential Channel Synthesis",
+        "publication_year": 2022
+      },
+      {
+        "id": "https://openalex.org/W4310901964",
+        "doi": "https://doi.org/10.1109/itw54588.2022.9965925",
+        "title": "Randomized Quantization with Exact Error Distribution",
+        "publication_year": 2022
+      },
+      {
+        "id": "https://openalex.org/W4226085843",
+        "doi": "https://doi.org/10.1109/isit50566.2022.9834483",
+        "title": "Sequential Channel Synthesis",
+        "publication_year": 2022
+      },
+      {
+        "id": "https://openalex.org/W3129267214",
+        "doi": "https://doi.org/10.1109/tit.2022.3184643",
+        "title": "Multiple Access Channel Simulation",
+        "publication_year": 2022
+      },
+      {
+        "id": "https://openalex.org/W4285134240",
+        "doi": "https://doi.org/10.1109/tit.2022.3182748",
+        "title": "Duality Between Source Coding With Quantum Side Information and Classical-Quantum Channel Coding",
+        "publication_year": 2022
+      },
+      {
+        "id": "https://openalex.org/W4225340749",
+        "doi": "https://doi.org/10.1561/0100000122",
+        "title": "Common Information, Noise Stability, and Their Extensions",
+        "publication_year": 2022
+      },
+      {
+        "id": "https://openalex.org/W2991340697",
+        "doi": "https://doi.org/10.1109/tit.2021.3130131",
+        "title": "Incompressibility of Classical Distributions",
+        "publication_year": 2021
+      },
+      {
+        "id": "https://openalex.org/W3158107583",
+        "doi": "https://doi.org/10.1109/itw48936.2021.9611421",
+        "title": "Multiple-Output Channel Simulation and Lossy Compression of Probability Distributions",
+        "publication_year": 2021
+      },
+      {
+        "id": "https://openalex.org/W3196612953",
+        "doi": "https://doi.org/10.1109/isit45174.2021.9517982",
+        "title": "Multiple Access Channel Simulation",
+        "publication_year": 2021
+      },
+      {
+        "id": "https://openalex.org/W2969988703",
+        "doi": "https://doi.org/10.1109/tit.2021.3091604",
+        "title": "Coordination Through Shared Randomness",
+        "publication_year": 2021
+      },
+      {
+        "id": "https://openalex.org/W3035001865",
+        "doi": "https://doi.org/10.1109/tit.2021.3076986",
+        "title": "Efficient Approximate Minimum Entropy Coupling of Multiple Probability Distributions",
+        "publication_year": 2021
+      },
+      {
+        "id": "https://openalex.org/W3122257491",
+        "doi": "https://doi.org/10.48550/arxiv.2101.06937",
+        "title": "$(ε, n)$ Fixed-Length Strong Coordination Capacity",
+        "publication_year": 2021
+      },
+      {
+        "id": "https://openalex.org/W2786394955",
+        "doi": "https://doi.org/10.1109/tit.2020.2984345",
+        "title": "Strong Coordination of Signals and Actions Over Noisy Channels With Two-Sided State Information",
+        "publication_year": 2020
+      },
+      {
+        "id": "https://openalex.org/W3004301161",
+        "doi": "https://doi.org/10.1109/tit.2020.2970396",
+        "title": "On Exact and ∞-Rényi Common Informations",
+        "publication_year": 2020
+      }
+    ],
+    "group_by": []
+  }
+}

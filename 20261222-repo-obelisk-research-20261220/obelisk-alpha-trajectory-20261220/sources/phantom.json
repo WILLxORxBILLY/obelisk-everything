@@ -1,0 +1,199 @@
+{
+  "source": "arxiv",
+  "status": 200,
+  "headers": {
+    "content-type": "application/atom+xml; charset=utf-8"
+  },
+  "data": {
+    "total": 6,
+    "results": [
+      {
+        "id": "http://arxiv.org/abs/2611.38841v1",
+        "title": "RingBP: Folding Code Automorphisms into Time for a Compact Real-Time Relay-BP Decoder",
+        "abstract": "Bivariate bicycle (BB) quantum LDPC codes realize a logical qubit with about ten times fewer physical qubits than surface codes, but they must be decoded in real time on a circuit-level decoding matrix with tens of thousands of edges. The prior real-time decoder runs Relay-BP, a belief-propagation algorithm, on this matrix fully in parallel, so its hardware cost grows with every edge of the matrix. We present RingBP, an architecture for partially parallel Relay-BP decoder ASICs. Our key observation is that the decoding matrix inherits the automorphism group of the code. For the gross code, its 30k-edge Tanner graph is a free $\\mathbb{Z}_6\\times\\mathbb{Z}_{12}$ lift of a 426-edge base graph. RingBP maps the base graph onto space and sweeps the group in time over rotating check-node register tori, so every lift permutation becomes a fixed wire and a folding factor $P$ trades area for latency. The lift is found automatically from a circuit description in the Stim framework. In logic synthesis for a commercial 22 nm CMOS technology, the gross-code decoder occupies 0.36-1.02 mm$^2$ for $P$=1-12, which is 9-24% of the fully parallel design, and meets a 1.05 ns clock for every $P$. At $P=12$, one iteration takes 7.4 ns at 0.50 W, and a syndrome stream is decoded under a 32 $\\unicode{x00B5}$s deadline with no loss in logical error rate. For physical error rates up to 0.4%, the logical error rate is on par with or below that of floating-point Relay-BP on three BB codes. These results show that turning the symmetry of the code into wiring yields compact, low-power real-time decoders for BB codes.",
+        "authors": [
+          "Junichiro Kadomoto"
+        ],
+        "published": "2026-11-28T14:13:59Z",
+        "updated": "2026-11-28T14:13:59Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2611.38841v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2611.38841v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2609.16542v1",
+        "title": "Phantom Codes: Hardness, Rate Optimal qLDPC Constructions, and Distance Limits",
+        "abstract": "An $[[n,k,d]]$ stabilizer code is phantom if every in-block logical CNOT gate can be realized by a permutation of its physical qubits. This eliminates the large and complicated physical overhead normally required for logical entangling gates. Yet this symmetry is highly restrictive: phantom codes are rare, the number of logical qubits is limited to $k=O(\\log n)$, and no phantom qLDPC family with growing logical dimension was previously known. We make three contributions. 1. We prove that recognizing phantomness of a given stabilizer code is at least as hard as Graph Isomorphism, even for CSS codes encoding only $k=2$ logical qubits. 2. We propose the first rate optimal phantom qLDPC families: for every fixed $D$, our CSS families achieve the maximal logical scaling $k=Θ(\\log n)$ and distance $d\\geq D$. 3. We prove a distance no-go theorem: every phantom code family with $k=ω(\\sqrt{\\log n})$ and check weight $w=O(1)$ satisfies $d\\leq w$ for sufficiently large $n$. Thus our fixed-distance qLDPC families are distance-scaling optimal at the maximal logical scaling $k=Θ(\\log n)$.",
+        "authors": [
+          "Rui Mao",
+          "Weixiao Sun",
+          "Shengyu Zhang"
+        ],
+        "published": "2026-09-15T02:37:22Z",
+        "updated": "2026-09-15T02:37:22Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2609.16542v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2609.16542v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2607.12948v1",
+        "title": "Logical Entangling with Phantom Codes in Hypergraph Products",
+        "abstract": "Logical entangling gates are a major source of physical spacetime overhead in fault-tolerant quantum computation. Phantom codes reduce this cost by implementing every ordered in-block logical CNOT through physical qubit permutations and Pauli-frame updates. Whether this mechanism can coexist with the low-weight stabilizer structure of qLDPC codes is a central question for low-overhead fault-tolerant architectures. We give a deterministic answer within binary CSS hypergraph product (HGP) codes. Up to natural equivalences, the simplex-repetition family is the unique HGP family satisfying the phantom condition. We then evaluate this family under circuit-level noise in logical GHZ-state preparation and Trotterized many-body quantum simulation. The codes retain low-weight stabilizer checks and yield concrete advantages over rotated surface-code baselines in both benchmarks. Reconfigurable neutral-atom arrays offer a natural setting for this approach, supporting nonlocal qLDPC operations while enabling in-block logical CNOTs without additional physical operations. Together, these results make precise how permutation-based logical entangling constrains code design within the HGP framework, demonstrate the circuit-level benefits of the unique family, and guide the search for phantom qLDPC families with better asymptotic parameters for low-overhead fault tolerance on neutral-atom hardware.",
+        "authors": [
+          "Keming He",
+          "Ziao Tang",
+          "Zetong Li",
+          "Ge Bai",
+          "Xin Wang"
+        ],
+        "published": "2026-07-14T16:35:36Z",
+        "updated": "2026-07-14T16:35:36Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2607.12948v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2607.12948v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2604.15111v1",
+        "title": "Constraints on phantom codes from automorphism group bounds",
+        "abstract": "Executing a logical quantum circuit fault-tolerantly incurs a large spacetime overhead. Recent work has proposed and investigated phantom codes, defined by the property that every in-block logical $\\mathrm{CNOT}$ circuit can be implemented with a physical permutation, a property that has the potential to greatly reduce the depth of compiled circuits. Here we show that phantomness comes at the cost of low encoding rate. Specifically, we prove that any binary phantom code encoding $k$ logical qubits into $n$ physical qubits with distance $d\\geq 2$ obeys the bound $k\\leq \\log_2(n+1)$ for all $k\\neq 4$. For $k=4$ we explicitly construct a nonstabiliser $(\\!(8, 2^4, 2)\\!)$ phantom code that violates the bound and has a transversal non-Clifford gate. We further show that, within the class of nontrivial CSS phantom codes with $k\\neq 4$, there is a unique family of codes saturating this bound. In addition, we prove that this logarithmic ceiling cannot be circumvented by permitting additional local unitary gates, or by making use of subsystem codes: any subspace or subsystem code admitting a $\\mathrm{SWAP}$-transversal implementation of every logical $\\mathrm{CNOT}$ circuit is constrained to satisfy the same bound. These bounds follow from a general theorem relating the length of a quantum code to the structure of its automorphism group, a result which may find applications beyond phantom codes.",
+        "authors": [
+          "Arthur S. Morris",
+          "Daniel Malz"
+        ],
+        "published": "2026-04-16T15:04:53Z",
+        "updated": "2026-04-16T15:04:53Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2604.15111v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2604.15111v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2601.20927v1",
+        "title": "Entangling logical qubits without physical operations",
+        "abstract": "Fault-tolerant logical entangling gates are essential for scalable quantum computing, but are limited by the error rates and overheads of physical two-qubit gates and measurements. To address this limitation, we introduce phantom codes-quantum error-correcting codes that realize entangling gates between all logical qubits in a code block purely through relabelling of physical qubits during compilation, yielding perfect fidelity with no spatial or temporal overhead. We present a systematic study of such codes. First, we identify phantom codes using complementary numerical and analytical approaches. We exhaustively enumerate all $2.71 \\times 10^{10}$ inequivalent CSS codes up to $n=14$ and identify additional instances up to $n=21$ via SAT-based methods. We then construct higher-distance phantom-code families using quantum Reed-Muller codes and the binarization of qudit codes. Across all identified codes, we characterize other supported fault-tolerant logical Clifford and non-Clifford operations. Second, through end-to-end noisy simulations with state preparation, full QEC cycles, and realistic physical error rates, we demonstrate scalable advantages of phantom codes over the surface code across multiple tasks. We observe a one-to-two order-of-magnitude reduction in logical infidelity at comparable qubit overhead for GHZ-state preparation and Trotterized many-body simulation tasks, given a modest preselection acceptance rate. Our work establishes phantom codes as a viable architectural route to fault-tolerant quantum computation with scalable benefits for workloads with dense local entangling structure, and introduces general tools for systematically exploring the broader landscape of quantum error-correcting codes.",
+        "authors": [
+          "Jin Ming Koh",
+          "Anqi Gong",
+          "Andrei C. Diaconu",
+          "Daniel Bochen Tan",
+          "Alexandra A. Geim",
+          "Michael J. Gullans",
+          "Norman Y. Yao",
+          "Mikhail D. Lukin",
+          "Shayan Majidy"
+        ],
+        "published": "2026-01-28T19:00:00Z",
+        "updated": "2026-01-28T19:00:00Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2601.20927v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2601.20927v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2409.18175v3",
+        "title": "Fault-Tolerant Logical Clifford Gates from Code Automorphisms",
+        "abstract": "We study the implementation of fault-tolerant logical Clifford gates on stabilizer quantum error correcting codes based on their symmetries. Our approach is to map the stabilizer code to a binary linear code, compute its automorphism group, and impose constraints based on the Clifford operators permitted. We provide a rigorous formulation of the method for finding automorphisms of stabilizer codes and generalize ZX-dualities to non-CSS codes. We provide a Python package implementing our algorithms which uses the computational algebra system MAGMA. Our algorithms map automorphism group generators to physical circuits, calculate Pauli corrections based on the destabilizers of the code, and determine their logical action. We discuss the fault tolerance of the circuits and include examples of gates through automorphisms for the [[4,2,2]] and perfect [[5,1,3]] codes, bivariate bicycle codes, and the best known distance codes.",
+        "authors": [
+          "Hasan Sayginel",
+          "Stergios Koutsioumpas",
+          "Mark Webster",
+          "Abhishek Rajput",
+          "Dan E Browne"
+        ],
+        "published": "2024-09-26T18:00:00Z",
+        "updated": "2025-05-09T17:26:07Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2409.18175v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2409.18175v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      }
+    ]
+  }
+}

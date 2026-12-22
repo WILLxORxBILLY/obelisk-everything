@@ -1,0 +1,314 @@
+{
+  "source": "openalex",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "x-ratelimit-cost-usd": "0.0001",
+    "x-ratelimit-credits-used": "1",
+    "x-ratelimit-limit": "1000",
+    "x-ratelimit-limit-usd": "0.1",
+    "x-ratelimit-onetime-remaining": "0",
+    "x-ratelimit-prepaid-remaining-usd": "0",
+    "x-ratelimit-remaining": "837",
+    "x-ratelimit-remaining-usd": "0.0837",
+    "x-ratelimit-reset": "8585"
+  },
+  "data": {
+    "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 43,
+      "db_response_time_ms": 21,
+      "page": 1,
+      "per_page": 100,
+      "groups_count": null,
+      "x_query": {
+        "oql": "get works since 2020-01-01 citing (W2130150942), newest first",
+        "x_new_oql": "get works since 2020-01-01 citing (W2130150942), newest first",
+        "oqo": {
+          "get_rows": "works",
+          "filter_rows": [
+            {
+              "column_id": "from_publication_date",
+              "value": "2020-01-01"
+            },
+            {
+              "column_id": "referenced_works",
+              "value": "W2130150942"
+            }
+          ],
+          "sort_by": [
+            {
+              "column_id": "publication_date",
+              "direction": "desc"
+            }
+          ]
+        },
+        "url": "/works?filter=from_publication_date:2020-01-01,referenced_works:W2130150942&sort=publication_date:desc&per_page=100",
+        "order": "newest first",
+        "order_default": false
+      },
+      "cost_usd": 0.0001
+    },
+    "results": [
+      {
+        "id": "https://openalex.org/W7248759764",
+        "doi": "https://doi.org/10.1002/nla.70136",
+        "title": "A Survey of Tensor Decompositions and Low‐Rank Tensor Recovery",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7239395239",
+        "doi": "https://doi.org/10.5281/zenodo.24489253",
+        "title": "The GHZ distillation rate of the Bell triangle",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7221801734",
+        "doi": "https://doi.org/10.48550/arxiv.2610.18394",
+        "title": "Improved Upper Bounds for the Rank of the Determinant Tensor via Glynn's Formula",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W4414971687",
+        "doi": "https://doi.org/10.1090/mcom/4240",
+        "title": "On decomposability and subdifferential of the tensor nuclear norm",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7203774063",
+        "doi": "https://doi.org/10.1109/tkde.2026.3725791",
+        "title": "A Survey on Tensor-Based Spatiotemporal Data Imputation: Knowledge Engineering Perspectives and Modeling Strategies",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7202157820",
+        "doi": "https://doi.org/10.48550/arxiv.2608.09708",
+        "title": "The rank of the $5\\times 5$ permanent tensor is sixteen",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7171552051",
+        "doi": "https://doi.org/10.48550/arxiv.2607.23836",
+        "title": "Elementary Symmetric Polynomial Inequalities for Centered Vectors and Matrices",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W4406317848",
+        "doi": "https://doi.org/10.1007/s11425-025-2547-3",
+        "title": "Lower bound on the representation complexity of antisymmetric tensor product functions",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7214584991",
+        "doi": "https://doi.org/10.1109/lsp.2026.3735273",
+        "title": "Dual-Fidelity Tensor Robust Principal Component Analysis Under Mixed Noise",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W4417464035",
+        "doi": "https://doi.org/10.48550/arxiv.2512.13805",
+        "title": "Waring decompositions of special binomials",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4416550074",
+        "doi": "https://doi.org/10.48550/arxiv.2511.15866",
+        "title": "Causal Inference on Sequential Treatments via Tensor Completion",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4415077851",
+        "doi": "https://doi.org/10.1080/03081087.2025.2558606",
+        "title": "A new formula of the determinant tensor with symmetries",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4414756468",
+        "doi": "https://doi.org/10.4230/lipics.itcs.2026.90",
+        "title": "Slice Rank and Partition Rank of the Determinant",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4412495604",
+        "doi": "https://doi.org/10.1016/j.sigpro.2025.110191",
+        "title": "Tensor decompositions for signal processing: Theory, advances, and applications",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4417537885",
+        "doi": "https://doi.org/10.48550/arxiv.2506.16132",
+        "title": "Bounds for Geometric rank in Terms of Subrank",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4403734186",
+        "doi": "https://doi.org/10.48550/arxiv.2409.11772",
+        "title": "Symmetry-Based Structured Matrices for Efficient Approximately Equivariant Networks",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4408604771",
+        "doi": "https://doi.org/10.1007/s44007-025-00149-x",
+        "title": "Tensor-Based Approaches for Omics Data Analysis: Applications, Challenges, and Future Directions",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4402616002",
+        "doi": "https://doi.org/10.1017/s0963548324000233",
+        "title": "A new formula for the determinant and bounds on its tensor and Waring ranks",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4400864303",
+        "doi": "https://doi.org/10.1007/s10915-024-02623-0",
+        "title": "Block Diagonalization of Block Circulant Quaternion Matrices and the Fast Calculation for T-Product of Quaternion Tensors",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4388283233",
+        "doi": "https://doi.org/10.1007/s00211-023-01377-5",
+        "title": "Numerical stability and tensor nuclear norm",
+        "publication_year": 2023
+      },
+      {
+        "id": "https://openalex.org/W4387104540",
+        "doi": "https://doi.org/10.1007/s11590-023-02068-8",
+        "title": "Tensor denoising via dual Schatten norms",
+        "publication_year": 2023
+      },
+      {
+        "id": "https://openalex.org/W4386051520",
+        "doi": "https://doi.org/10.1007/s40598-023-00235-4",
+        "title": "Approximate Real Symmetric Tensor Rank",
+        "publication_year": 2023
+      },
+      {
+        "id": "https://openalex.org/W4380785363",
+        "doi": "https://doi.org/10.1007/s10092-023-00528-2",
+        "title": "Further results on tensor nuclear norms",
+        "publication_year": 2023
+      },
+      {
+        "id": "https://openalex.org/W4378714595",
+        "doi": "https://doi.org/10.1017/fmp.2023.14",
+        "title": "New lower bounds for matrix multiplication and",
+        "publication_year": 2023
+      },
+      {
+        "id": "https://openalex.org/W4378508421",
+        "doi": "https://doi.org/10.48550/arxiv.2305.13964",
+        "title": "Finding tensor decompositions with sparse optimization",
+        "publication_year": 2023
+      },
+      {
+        "id": "https://openalex.org/W3137259712",
+        "doi": "https://doi.org/10.1007/s10915-022-02054-9",
+        "title": "Rank Properties and Computational Methods for Orthogonal Tensor Decompositions",
+        "publication_year": 2022
+      },
+      {
+        "id": "https://openalex.org/W3016336073",
+        "doi": "https://doi.org/10.1216/jca.2022.14.415",
+        "title": "An improved upper bound for the Waring rank of the determinant",
+        "publication_year": 2022
+      },
+      {
+        "id": "https://openalex.org/W7218299574",
+        "doi": null,
+        "title": "The handbook of zonoid calculus",
+        "publication_year": 2022
+      },
+      {
+        "id": "https://openalex.org/W4290948357",
+        "doi": "https://doi.org/10.1007/s10208-022-09579-3",
+        "title": "Bad and Good News for Strassen’s Laser Method: Border Rank of $$\\mathrm{Perm}_3$$ and Strict Submultiplicativity",
+        "publication_year": 2022
+      },
+      {
+        "id": "https://openalex.org/W3202810751",
+        "doi": "https://doi.org/10.1016/j.aim.2022.108361",
+        "title": "The zonoid algebra, generalized mixed volumes, and random determinants",
+        "publication_year": 2022
+      },
+      {
+        "id": "https://openalex.org/W4294888399",
+        "doi": "https://doi.org/10.7302/6155",
+        "title": "Tensor Ranks and Norms",
+        "publication_year": 2022
+      },
+      {
+        "id": "https://openalex.org/W4294890025",
+        "doi": "https://doi.org/10.7302/6296",
+        "title": "Non-commutative Rank, Quivers, and Tensors",
+        "publication_year": 2022
+      },
+      {
+        "id": "https://openalex.org/W4200136360",
+        "doi": "https://doi.org/10.1007/s00037-021-00217-y",
+        "title": "Rank and border rank of Kronecker powers of tensors and Strassen's laser method",
+        "publication_year": 2021
+      },
+      {
+        "id": "https://openalex.org/W3167210219",
+        "doi": "https://doi.org/10.13001/ela.2021.5107",
+        "title": "On the tensor rank of the 3 x 3 permanent and determinant",
+        "publication_year": 2021
+      },
+      {
+        "id": "https://openalex.org/W3032832984",
+        "doi": "https://doi.org/10.1137/19m1272494",
+        "title": "Algebraic Methods for Tensor Data",
+        "publication_year": 2021
+      },
+      {
+        "id": "https://openalex.org/W3131535009",
+        "doi": null,
+        "title": "New Results in the Complexity of Matrix Multiplication",
+        "publication_year": 2020
+      },
+      {
+        "id": "https://openalex.org/W3022405224",
+        "doi": "https://doi.org/10.1007/s11517-020-02161-5",
+        "title": "Improved robust tensor principal component analysis for accelerating dynamic MR imaging reconstruction",
+        "publication_year": 2020
+      },
+      {
+        "id": "https://openalex.org/W3005040051",
+        "doi": "https://doi.org/10.1007/s10589-020-00177-z",
+        "title": "On the tensor spectral p-norm and its dual norm via partitions",
+        "publication_year": 2020
+      },
+      {
+        "id": "https://openalex.org/W3006445651",
+        "doi": "https://doi.org/10.1007/s10092-020-0356-x",
+        "title": "On norm compression inequalities for partitioned block tensors",
+        "publication_year": 2020
+      },
+      {
+        "id": "https://openalex.org/W2795203775",
+        "doi": "https://doi.org/10.1080/03081087.2020.1726276",
+        "title": "Highly entangled tensors",
+        "publication_year": 2020
+      },
+      {
+        "id": "https://openalex.org/W3002922284",
+        "doi": "https://doi.org/10.48550/arxiv.2001.07202",
+        "title": "Nuclear Norm Under Tensor Kronecker Products",
+        "publication_year": 2020
+      },
+      {
+        "id": "https://openalex.org/W3003662965",
+        "doi": null,
+        "title": "Improved Digital Image Watermarking Algorithm Based on Dwt and Svd",
+        "publication_year": 2020
+      },
+      {
+        "id": "https://openalex.org/W2972627098",
+        "doi": "https://doi.org/10.4230/lipics.itcs.2020.10",
+        "title": "Kronecker Powers of Tensors and Strassen’s Laser Method",
+        "publication_year": 2020
+      }
+    ],
+    "group_by": []
+  }
+}

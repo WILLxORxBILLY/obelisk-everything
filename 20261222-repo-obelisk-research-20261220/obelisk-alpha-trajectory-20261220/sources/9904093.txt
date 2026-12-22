@@ -1,0 +1,811 @@
+Optimal lower bounds for quantum automata and random access codes ∗
+
+arXiv:quant-ph/9904093v3 7 Sep 1999
+
+Ashwin Nayak †
+Computer Science Division
+University of California
+Berkeley, CA 94720
+E-mail: ashwin@cs.berkeley.edu
+Abstract
+
+for certain other languages are exponentially larger than the
+corresponding DFA. In this paper we consider a different
+model of QFA (called enhanced QFA) where the state of
+the QFA can be measured while each symbol is processed.
+In the case of more general models such as quantum Turing
+machines such intermediate measurements do not increase
+the power of the model, since measurements can always be
+replaced by safe storage. However, in the case of QFA, the
+space limitations inherent in the definition preclude the possibility of similar reasoning. Moreover, in this new model,
+the evolution of the system is no longer reversible, so the
+intuition from [9, 3] no longer applies. Indeed, this new
+model of QFA was suggested by Dorit Aharonov as a more
+physically appropriate model that might not suffer from unnecessary handicaps resulting from the reversibility property embedded in the definitions from [11, 9].
+In this paper, we show that enhanced QFA are also exponentially larger than the corresponding DFA for certain
+languages. The conceptual framework for our proof is completely different from that in [3]. We consider the evolution
+of a QFA on a random input string and show that the entropy of the mixed state that it exists in can only increase
+with each successive symbol read. This holds true even in
+the presence of intermediate measurements. Moreover, for
+certain languages, it is possible to bound from below the
+increase in entropy that results from processing each symbol, by appealing to Holevo’s theorem [8]. Finally, we can
+bound the total information capacity of the QFA in terms
+of the number of states of the QFA, and therefore obtain a
+lower bound on the number of states required to correctly
+recognize strings of the language. The new bound we get is
+tight, and therefore answers an issue left open in [3].
+The paper [3] also introduced the novel possibility of
+dense quantum codes that seem to violate Holevo’s bound
+by exploiting the fact that in general measurements do not
+commute. This raised the possibility of (for instance) parsimoniously encoding an entire telephone directory such that
+any single number could be extracted from it via a suitable
+measurement. Examples of such random access codes were
+
+Consider the finite regular language Ln = {w0 | w ∈
+{0, 1}∗, |w| ≤ n}. In [3] it was shown that while this language is accepted by a deterministic finite automaton of
+size O(n), any one-way quantum finite automaton (QFA)
+for it has size 2Ω(n/ log n) . This was based on the fact
+that the evolution of a QFA is required to be reversible.
+When arbitrary intermediate measurements are allowed,
+this intuition breaks down. Nonetheless, we show a 2Ω(n)
+lower bound for such QFA for Ln , thus also improving
+the previous bound. The improved bound is obtained from
+simple entropy arguments based on Holevo’s theorem [8].
+This method also allows us to obtain an asymptotically optimal (1 − H(p))n bound for the dense quantum codes
+(random access codes) introduced in [3]. We then turn
+to Holevo’s theorem, and show that in typical situations,
+it may be replaced by a tighter and more transparent inprobability bound.
+
+1. Introduction
+One-way quantum finite automata (QFA) were defined
+in [11, 9] and have drawn much interest since because they
+reflect the capabilities of currently feasible experimental
+quantum computers. Moreover, their study provides much
+insight into the nature of quantum computation. Results like
+those of [2] and [3] show that the laws underlying quantum computation are a mixed blessing. [2] shows how one
+may use superpositions to design QFA for certain languages
+that are exponentially more succinct than the corresponding
+classical FA. In contrast, other results from [3] show that the
+reversibility requirements of quantum mechanics imposes
+serious limits on the power of QFA—they show that QFA
+∗ This work was initiated at the 1998 Elsag-Bailey – I.S.I. Foundation
+research meeting on quantum computation.
+† Supported by JSEP grant FDF 49620-97-1-0220-03-98 and NSF grant
+CCR 9800024.
+
+1
+
+given in [3] that have no classical counterparts. However,
+it was also shown that no more than a logarithmic factor
+compression is achievable. We can use the same conceptual
+framework as described above to give a linear bound on the
+number of qubits required for such codes. This bound is optimal up to an additive logarithmic term, as follows from the
+classical upper bound given in [3]. Thus, quantum encoding offers no asymptotic advantage over classical encoding
+in this scenario. This resolves an open question from [3].
+Finally we turn our attention to Holevo’s bound [8] itself.
+Typically in quantum computation applications (though not
+in this paper), Holevo’s bound is applied by converting, often implicitly, a statement about the probability of correct
+decoding into a statement in terms of entropy, when a random variable X is transmitted over a quantum channel using m quantum bits. We give a tight bound on this decoding
+probability by a direct argument which allows us to infer
+lower bounds for m without resorting to Holevo’s theorem.
+Since the probability bound is tight, the inferred bounds
+are at least as good as those implied by Holevo’s theorem.
+We also provide an example where it gives a strictly better bound than the latter. We should mention that the proof
+of Holevo’s bound (which is essentially equivalent to the
+strong subadditivity property of von Neumann entropy) is
+rather involved, while the proof of the probability bounds is
+quite transparent.
+
+2. Summary of results
+
+Note that a 2Ω(n) versus O(n) separation is the best possible if only finite languages (or regular languages with sufficiently high probability of acceptance by a QFA) are considered: such languages are recognized by reversible (deterministic) FA that are at most exponentially larger than the
+corresponding DFA [2].
+We then consider enhanced QFA, in which instead of
+only applying a unitary transformation when a new input
+symbol is seen, we allow a combination of unitary operators and orthogonal measurements. With the introduction
+of irreversibility via measurements, it may appear that such
+automata be at least as powerful as DFA. However, it is not
+hard to verify (by applying a technique of [14], also used
+in [9]) that enhanced QFA accept only regular languages.
+Moreover, we show that the bound of Theorem 2.1 continues to hold.
+Theorem 2.2 The statements of Theorem 2.1 hold also for
+enhanced QFA.
+It also follows from the proof of this theorem that enhanced
+QFA accept only a strict subset of the regular languages.
+Random access encoding was introduced in [3] as a potentially powerful primitive in quantum information processing. An (n, m, p)-random access encoding is a function f that maps n-bit strings to mixed states over m qubits
+such that, for every i ∈ {1, . . . , n}, there is a measurement Oi with outcome 0 or 1 that has the property that for
+n
+all x ∈ {0, 1} ,
+Pr [Oi (f (x)) = xi ] ≥ p.
+
+A QFA (as defined in [9]) differs from a DFA in that
+its state is in general a superposition of the classical (basis)
+states. It starts in such a state, and when a new input symbol σ is seen, a corresponding unitary operator Uσ is applied
+to it. The state is then measured to check for acceptance, rejection or continuation. If the result of the measurement is
+‘continue,’ the next symbol is read, otherwise the input is
+accepted or rejected. A QFA recognizes a language if all
+the strings in it (or not in it) are accepted (respectively, rejected) with constant probability bounded away from 1/2.
+See Section 3.2 for a more precise definition of QFA.
+We start by showing an exponential lower bound for
+QFA.
+Theorem 2.1 Let Ln be the language
+{w0 | w ∈ {0, 1}∗, |w| ≤ n}.
+Then,
+1. Ln is recognized by a DFA of size O(n),
+2. Ln is recognized by some QFA, and
+3. Any QFA recognizing Ln with some constant probability greater than 12 has 2Ω(n) states.
+
+Serial encoding was defined similarly, except that the measurement Oi is allowed to depend on all the subsequent
+bits xi+1 · · · xn of the encoded string. The technique used
+in proving Theorem 2.1 also yields a bound for such encoding. This bound matches the classical upper bound
+of (1 − H(p))n + O(log n) shown in [3] up to the logarithmic additive term.
+Theorem 2.3 Any (n, m, p)-random access (or serial) encoding has m ≥ (1 − H(p))n.
+To finish, we present a simple alternative to Holevo’s
+bound [8].
+Theorem 2.4 Let X be a random variable over bit strings
+which are encoded as mixed states over m qubits and
+let P (X, d) denote the net probability of the d most likely
+strings in the sample space of X. If Y is any random variable obtained by making some measurement of the encoding
+of X, then
+1. there is a decoding procedure D0 such that
+Pr[D0 (Y ) = X] ≥ 2−H(X|Y ) ,
+where H(X|Y ) is the conditional Shannon entropy
+of X with respect to Y ; and
+
+2. for any decoding function D,
+Pr[D(Y ) = X] ≤ P (X, 2m ).
+In particular, this implies that when X is distributed uniformly, the mutual information I(X : Y ) of X and Y is at
+most m. Typical applications of the Holevo’s bound such
+as that in [10, 3] involve only this weaker form. Our bound
+thus obviates the need for a translation of in-probability
+statements into statements about mutual information in
+these cases, also giving better bounds than Holevo’s theorem in the process.
+
+3. Preliminaries
+First, in Section 3.1, we review the basic elements of
+quantum information theory. Then, in Section 3.2, we define enhanced QFA formally using some of the concepts
+presented there.
+
+3.1. Information theory basics
+We use the following notation in this paper. Let X and Y
+be two random variables. H(X) denotes the Shannon entropy of X; H(X|Y ), the conditional Shannon entropy
+of X with respect to the variable Y ; and I(X : Y ), the
+mutual information of the two variables X and Y . We also
+use H : [0, 1] → [0, 1] to denote the binary entropy function. We refer the reader to [7] for the definition and properties of these standard concepts from classical information
+theory.
+The quantum mechanical analogue of a random variable
+is a probability distribution over superpositions, also called
+a mixed state. Consider the mixed state {pi , |φi i}, where
+the superposition |φi i is drawn with probability pi . The
+behaviour of this mixed state
+P is completely characterized
+by its density matrix ρ = i pi |φi ihφi |. We will therefore
+identify a mixed state with its density matrix.
+The following properties of density matrices are immediate from the definition. For any density matrix ρ,
+
+Fact 3.1 If ρ is a density matrix with support in a Hilbert
+space of dimension d, then S(ρ) ≤ log d.
+This is because the probability distribution induced by the
+eigenvalues of ρ has support of size at most d. The Shannon
+entropy of any such distribution is at most log d.
+When a unitary operator U is applied to a mixed state,
+the corresponding density matrix ρ is transformed to UρU † .
+Since the eigenvalues of UρU † are the same as those of ρ,
+we conclude that entropy is invariant under unitary operations.
+Fact 3.2 For any density matrix ρ and unitary operator U ,
+we have S(UρU † ) = S(ρ).
+On the other hand, when we make an orthogonal measurement on a mixed state, the the entropy of the system can
+only increase.1 If a mixed state ρ is measured according to
+an orthogonal set of projections {Pj }, it isP
+easily verified
+that the resulting density matrix is given by j Pj ρPj .
+Fact 3.3 Let ρ be the density matrix of a mixed state in
+a Hilbert space H and let the set of orthogonal projec′
+tions
+P {Pj } define a measurement in H. Further, let ρ =
+P
+ρP
+be
+the
+density
+matrix
+resulting
+from
+a
+measurej
+j j
+ment of the mixed state with respect to this observable.
+Then S(ρ′ ) ≥ S(ρ).
+It is not hard to see that this is in fact a consequence of the
+property of density matrices that the entropy of any random
+variable obtained by making a measurement on a mixed
+state is at least as much as the entropy of its density matrix.
+A proof of this property may be found in [12, Chapter 9,
+pp. 262–263].
+
+3.2. Enhanced one-way quantum finite automata
+
+1. ρ is Hermitian, i.e., ρ = ρ† .
+2. ρ has unit trace, i.e., Tr(ρ) =
+
+of ρ on the corresponding eigenvectors. For a comprehensive introduction to this concept and its properties, see, for
+instance, [15, 12, 13].
+The density matrix corresponding to a mixed state with
+superpositions drawn from a Hilbert space H is said to have
+support in H. First, we note the following.
+
+P
+
+i ρ(i, i) = 1.
+
+3. ρ is positive semi-definite, i.e., hψ| ρ |ψi ≥ 0 for
+all |ψi.
+Thus, every density matrix is unitarily diagonalizable and
+has non-negative real eigenvalues that sum up to 1. The
+von Neumann entropy
+S(ρ) of a density matrix ρ is defined
+P
+as S(ρ) = − i λi log λi , where {λi } is the multiset of
+all the eigenvalues of ρ. In other words, S(ρ) is the Shannon entropy of the distribution induced by the eigenvalues
+
+An enhanced one-way quantum finite automaton (QFA)
+is a theoretical model for a quantum computer with finite
+workspace. Models for such space-restricted quantum computers were first considered by [11, 9]. However, these
+models did not include the full range of operations allowed
+1 This fact may appear to be counterintuitive at first, since the entropy
+of a system is usually understood to quantify our ignorance of the state
+of the system, and making a measurement reveals some information about
+its state. However, it should be noted that the increase in entropy is not
+claimed in the state of the system conditioned on the state of the observer,
+but in the state of the system with the state of the observer traced out.
+
+by the laws of quantum mechanics. In particular, the model
+of [11] does not include measurements as intermediate steps
+in a computation, and the model of [9] allows only measurements that check for acceptance, rejection or continuation.
+The model we describe below rectifies this situation by allowing any orthogonal measurement as a valid intermediate computational step. Our model may be seen as a finite
+memory version of the mixed state quantum computers defined in [1]. Note that we do not allow the more general
+“positive operator valued measurements” because the implementation of such measurements involves the joint unitary evolution of the state of the automaton with a fresh
+set of ancilla qubits, which runs against the (fixed finite
+workspace) spirit of the model.
+In abstract terms, we may define an enhanced QFA as
+follows. It has a finite set of basis states Q, which consists
+of three parts: accepting states, rejecting states and nonhalting states. The sets of accepting, rejecting and nonhalting basis states are denoted by Qacc , Qrej and Qnon ,
+respectively. One of the states, q0 , is distinguished as the
+starting state.
+Inputs to a QFA are words over a finite alphabet Σ.
+We shall also use the symbols ‘c| ’ and ‘$’ that do not belong to Σ to denote the left and the right end-marker, respectively. The set Γ = Σ ∪ {c| , $} denotes the working alphabet of the QFA. For each symbol σ ∈ Γ, an enhanced QFA has a corresponding “superoperator” Uσ which
+is given by a composition of a finite sequence of unitary transformations and orthogonal measurements on the
+space CQ . An enhanced QFA is thus defined by describing Q, Qacc , Qrej , Qnon , q0 , Σ, and Uσ for all σ ∈ Γ.
+At any time, the state of a QFA can be described by a
+density matrix with support in CQ . The computation starts
+in the state |q0 ihq0 |. Then transformations corresponding
+to the left end marker ‘c| ,’ the letters of the input word x
+and the right end marker ‘$’ are applied in succession to
+the state of the automaton, unless a transformation results
+in acceptance or rejection of the input. A transformation
+corresponding to a symbol σ ∈ Γ consists of two steps:
+1. First, Uσ is applied to ρ, the current state of the automaton, to obtain the new state ρ′ .
+2. Then, ρ′ is measured with respect to the observable Eacc ⊕Erej ⊕Enon , where Eacc = span{|qi | q ∈
+Qacc }, Erej = span{|qi | q ∈ Qrej }, Enon =
+span{|qi | q ∈ Qnon }. The probability of observing Ei is equal to Tr(Pi ρ′ ), where Pi is the orthogonal
+projection onto Ei . If we observe Eacc (or Erej ), the
+input is accepted (or rejected). Otherwise, the computation continues (with the state Pnon ρ′ Pnon ), and the
+next transformation, if any, is applied.
+We regard these two steps together as reading the symbol σ.
+
+U0
+0/1
+
+σ0 = U0 σ U0
+
+Quantum System
+σ
+U1
+
+σ1 = U1 σ U1
+
+Figure 1. A stream of random bits determining the
+evolution of a quantum system.
+
+A QFA M is said to accept (or recognize) a language L
+with probability p > 21 if it accepts every word in L with
+probability at least p, and rejects every word not in L with
+probability at least p.
+The size of a finite automaton is defined as the number of
+(basis) states in it. The “space used by the automaton” refers
+to the number of (qu)bits required to represent an arbitrary
+automaton state.
+The model of QFA as defined in [9] differs from this
+model in that the superoperators Uσ are all required to be
+given by unitary transformations Uσ .
+
+4. The automata and coding lower bounds
+In this section, we prove the first three theorems of Section 2. They are all based on a common framework which
+we present in Section 4.1.
+
+4.1. The conceptual framework
+Consider the evolution of the a quantum system under
+a random sequence of unitary transformations (Vi ), where
+each Vi is either U0 or U1 (see Figure 1). Now suppose
+that the transformations U0 and U1 are distinguishable in
+the sense that for every superposition |φi of the system,
+U0 |φi can be distinguished from U1 |φi with success probability, say, 2/3 by some fixed measurement. At each step,
+the system gains some information about the transformation applied to it, and we expect the entropy of the system
+to increase accordingly. In general, we could apply one of
+two arbitrary but distinguishable quantum operations on the
+system, and we would expect the same increase in entropy.
+This is the essential content of our key lemma:
+Lemma 4.1 Let σ 0 and σ 1 be two density matrices, and
+let σ = 21 (σ 0 + σ 1 ) be a random mixture of these matrices. If O is a measurement with outcome 0 or 1 such that
+
+making the measurement on σ b yields the bit b with average
+probability p, then
+S(σ)
+
+≥
+
+1
+[S(σ 0 ) + S(σ 1 )] + (1 − H(p)).
+2
+
+This lemma is a simple corollary of the classic Holevo theorem [8] from quantum information theory which bounds
+the amount of information we can extract from a quantum
+encoding of classical bits.
+Theorem 4.2 (Holevo) Let x 7→ σ x be any quantum encoding of bit strings, let X be a random variable with
+P a distribution given by Pr [X = x] = px , and let σ = x px σ x
+be the state corresponding to the encoding of the random
+variable X. If Y is any random variable obtained by performing a measurement on the encoding, then
+X
+I(X : Y ) ≤ S(σ) −
+px S(σ x ).
+x
+
+Proof of Lemma 4.1: Consider σ b to be an encoding of
+the bit b. If X is an unbiased boolean random variable,
+then σ represents the encoding of X. Let Y be the outcome
+of the measurement of this encoding according to O. By the
+hypothesis of the lemma, Pr [Y = X] = p. It is easy to see
+from the concavity of the entropy function that
+I(X : Y ) ≥ 1 − H(p)
+
+Claim 4.3 S(ρk ) ≥ (1 − H(p))k.
+Proof: Let Uσ be the unitary operator of M corresponding
+to the symbol σ. Let E0 be the span of the accepting basis
+states of M and let E1 be the subspace orthogonal to it. Define the measurement O as applying the transformation U$
+(recall that ‘$’ is the right end-marker) and then measuring
+with respect to the observable E0 ⊕ E1 . We can now prove
+the claim by induction.
+For k = 0, the state of the automaton is pure, so S(ρ0 ) =
+0. Now assume that S(ρk−1 ) ≥ (1 − H(p))(k − 1). After
+the kth random input symbol is read, the state of M becomes
+ρk =
+
+1
+(U0 ρk−1 U0† + U1 ρk−1 U1† ).
+2
+
+By the definition of M , measuring Ub ρk−1 Ub† according
+to O yields b with probability at least p > 12 . So by
+Lemma 4.1, we have
+1 X
+S(ρk ) ≥
+S(Ub ρk−1 Ub† ) + (1 − H(p)). (1)
+2
+b=0,1
+
+But the entropy of a mixed state is preserved by unitary
+transformations (Fact 3.2), so
+S(Ub ρk−1 Ub† ) = S(ρk−1 ) ≥ (1 − H(p))(k − 1).
+
+4.2. The case of quantum automata
+
+Inequality (1) now gives us the claimed bound.
+To pass from a bound on restricted QFA to one for general QFA for the language, we now invoke the following
+lemma from [3].
+
+We now prove Theorem 2.1 using this framework. The
+first two parts of the theorem are easy; we turn to part 3. We
+need the following definition from [3].
+
+Lemma 4.4 Let M be a one-way QFA with |Q| states recognizing a language L with probability p. Then there is
+an r-restricted one-way QFA M ′ with O(r |Q|) states that
+recognizes L with probability p.
+
+(cf. Fano’s inequality [7]). The lemma now follows from
+Theorem 4.2.
+
+Definition 4.1 An r-restricted one-way QFA for a language L is a one-way QFA that recognizes the language
+with probability p > 21 , and which halts with non-zero probability before seeing the right end-marker only after it has
+read r letters of the input.
+
+Thus, any general QFA for Ln using |Q| basis states yields
+an n-restricted QFA that uses O(n |Q|) states. By the lower
+bound derived above, we then have
+
+We first prove a bound of 2(1−H(p))n for the number of
+basis states in any n-restricted QFA M for Ln . Note that
+the evolution of M on reading stream of random bits corresponds exactly to that of the quantum system described
+in Section 4.1 during the first n steps. So, at the end of
+reading a random n-bit string, the state of M has entropy
+at least (1 − H(p))n. However, this entropy is bounded
+by log |Q| by Fact 3.1 above, where Q is the set of basis
+states of M . This gives us the above bound. Since we will
+refer to this argument later, we formalize it below.
+Let ρk be the state of the QFA M after the kth symbol
+of a random n-bit input has been read (0 ≤ k ≤ n).
+
+the bound stated in Theorem 2.1.
+
+|Q| ≥ 2(1−H(p))n−log n−O(1) ,
+
+4.3. Robustness of the automata lower bound
+As mentioned in Section 1, QFA in which general intermediate measurements are allowed (which we call enhanced QFA), were suggested as a way of overcoming the
+restriction of reversible evolution that leads to the exponential lower bound shown in [3] (and in the previous section).
+Theorem 2.2 rules out this possibility. We prove this next.
+Armed with the formalism of density matrices, it is not
+hard to verify (by using a technique of [14], which is also
+
+used in [9]) that enhanced QFA accept only regular languages. Moreover, the lower bound of Theorem 2.1 continues to hold for such QFA, as we show below. This essentially follows from the fact that the entropy of a quantum
+system cannot decrease under the action of a sequence of
+unitary operations and orthogonal measurements.
+We now sketch how the proof of Theorem 2.2 may be
+completed. We proceed as in the previous section by first
+showing the bound for restricted enhanced QFA, which are
+defined analogously. Lemma 4.4, which extends easily to
+enhanced QFA, then gives us the claimed bound.
+As before, we consider the state of a restricted automaton for Ln with acceptance probability p after a random n-bit input has been read. Its entropy is bounded
+by log |Q|, where Q is the set of its basis states. Following Lemma 4.3, we argue that the entropy of the automaton
+state increases by at least 1 − H(p) every time a new random input symbol is read. Claim 4.3 extends easily to this
+case as well: initially, S(ρ0 ) ≥ 0, and we need only prove
+that S(Ub ρk−1 ) ≥ S(ρk−1 ) for b = 0, 1, where Ub is the
+superoperator corresponding to the bit b, and ρi is the density matrix of the automaton state after i input symbols have
+been read. Since Ub is the composition of a finite sequence
+of unitary operators and orthogonal measurements, this is
+immediate from the monotonicity property of density matrices implied by Facts 3.2 and 3.3.
+As a simple consequence, we obtain:
+Theorem 4.5 The regular language {0, 1}∗ 0 cannot be accepted by any enhanced QFA with probability bounded
+away from 21 .
+To see this, we note that any enhanced QFA that supposedly
+recognizes this language also correctly recognizes all words
+of length at most n of the language Ln , for every n. The
+proof of Theorem 2.2 now tells us that the number of states
+in the QFA is 2Ω(n) for every n, which is a contradiction.
+
+4.4. Random access codes
+We now prove Theorem 2.3. Consider any random access encoding with parameters n, m, p. Let ρx denote the
+density matrix corresponding to the encoding of the n-bit
+string x. ThePdensity matrix of a random codeword is given
+by ρ = 21n x ρx . We can bound the entropy of ρ by m
+by Fact 3.1. Using Lemma 4.1, we can also prove a lower
+bound for the entropy of ρ, and hence obtain a lower bound
+on m.
+k
+For any y ∈ {0, 1} , where 0 ≤ k ≤ n, let
+ρy =
+We claim that
+
+1
+2n−k
+
+X
+
+z∈{0,1}n−k
+
+ρzy .
+
+Claim 4.6 S(ρy ) ≥ (1 − H(p))(n − k).
+Proof: The proof is by downward induction on k. The
+base case k = n is satisfied easily: S(ρy ) ≥ 0 for all n-bit
+strings y.
+Suppose the claim is true for k + 1. We have
+ρy =
+
+1
+(ρ + ρ1y ).
+2 0y
+
+By hypothesis,
+S(ρby ) ≥ (1 − H(p))(n − k − 1),
+for b = 0, 1. Moreover, since the two density matrices are
+mixtures arising from strings that differ in the (n − k)th bit,
+the measurement On−k distinguishes them correctly with
+probability p. Thus, by Lemma 4.1, we get
+S(ρy ) ≥
+
+1
+(S(ρ0y ) + S(ρ1y )) + (1 − H(p)),
+2
+
+which gives us the claimed bound.
+Theorem 2.3 now follows by combining the claim
+(with y chosen to be the empty string) and the upper bound
+of m on the entropy. Notice that we could allow the measurement Oi to depend on the subsequent bits of the encoded string in the argument above. This means that the
+bound holds for serial codes as well.
+We conclude this section by observing that the bound of
+Theorem 2.3 also gives a communication lower bound for
+the problem of information-theoretically secure private information retrieval with one database (see, e.g., [5]). The
+problem may be described as the following communication game. One party, Alice, has as input an n-bit string x
+(the database) and the second party, Bob, has an index i ∈
+{1, . . . , n}. Bob wishes to learn the value of the ith entry
+in the database xi (with probability p > 21 ) without revealing any information about i to Alice. The privacy condition
+translates to the fact that in any (quantum) protocol for this
+problem, Bob’s computation and communication are independent of his input. We may also assume (by the principle of safe storage) that no intermediate measurements are
+made during the quantum protocol. A lemma due to [10]
+(based on a technique from [16]) tells us that whenever
+Bob’s actions in a protocol are oblivious to his input, his
+state lies in a fixed subspace of dimension 2m independent
+of Alice’s input, if m qubits were exchanged during the protocol. Since his state at the end of an information retrieval
+protocol is independent of i, Bob may extract any bit xj
+from the state by making a suitable measurement. Thus,
+an m-qubit protocol defines a random access code over m
+qubits, which implies that m ≥ (1 − H(p))n.
+
+2
+m
+x k Px |φx i k ≤ 2 .
+
+5. An alternative to Holevo’s theorem
+
+Claim 5.2
+
+In this section, we prove Theorem 2.4. We first prove the
+lower bound on the decoding probability.
+Consider random variables X and Y as in the statement
+of Theorem 2.4. We describe a natural decoding procedure D0 and then show that it satisfies the requirement of the
+theorem. On input y, the decoding algorithm outputs x such
+that px|y = maxx′ px′ |y , where px|y = Pr[X = x|Y = y].
+Let pmax
+denote this probability and let xy denote the cory
+responding x.
+
+Proof:
+Let E be the subspace spanned by the codewords |φx i, and let Q be the projection onto E. Since
+the codes are over m qubits, E has dimension at most 2m .
+Let {|ei i} be an orthonormal basis for E. Let {|êx,j i} be
+an orthonormal basis for the range of Px . The union of all
+these bases {|êx,j i} is an orthonormal basis for the entire
+decoding Hilbert space. Now,
+X
+| hêx,j | φx i|2
+k Px |φx i k2 =
+
+P
+
+j
+
+Claim 5.1 The procedure D0 described above decodes correctly with probability at least 2−H(X|Y ) .
+
+≤
+
+X
+
+k Q |êx,j i k2 .
+
+j
+
+Proof: The probability of correct decoding is equal to
+The last inequality follows because the length of the projection of any vector onto a space W is at least the length
+of its projection onto
+P a subspace V of W . Observe
+that k Q |êx,j i k2 = i | hei | êx,j i|2 . So,
+
+Pr[D0 (Y ) = X]
+X
+=
+Pr[X = xy |Y = y] · Pr[Y = y]
+y
+
+E [pmax
+].
+Y
+
+=
+
+max
+.
+x px|y log px|y ≥ − log py
+
+P
+
+Now, H(X|Y = y) = −
+So pmax
+≥ 2−H(X|Y =y) . Taking expectation over Y , and
+y
+noting that 2−(·) is a convex function, we have
+i
+h
+−H(X|Y =y)
+E [pmax
+Y ] ≥ E 2
+≥
+=
+
+2−E[H(X|Y =y)]
+2−H(X|Y ) ,
+
+which gives us the claimed lower bound on the decoding
+probability.
+We now turn to the upper bound on the probability of
+correct decoding. Consider any encoding of strings x 7→
+{qx,i , |φx,i i} into mixed states over m qubits, and any decoding procedure D. The output of D may be viewed as
+the outcome of a measurement given by orthogonal projections {Px } in the Hilbert space of the encoding augmented
+with some ancilla. The probability may then be bounded as
+Pr[D(Y ) = X]
+X
+=
+Pr[D(Y ) = x] · Pr[X = x]
+x
+
+qx,i k Px |φx,i i k2
+
+=
+
+X
+
+px
+
+≤
+
+X
+
+px k Px |φx i k ,
+
+x
+
+X
+i
+
+2
+
+(2)
+
+x
+
+where px = Pr[X = x], and |φx i is the pure state |φx,i i
+2
+that maximizes the probability k Px |φx,i i k of obtaining
+the correct outcome x when its encoding is measured. (In all
+the expressions in this section, the ancilla qubits used in the
+measurement have been suppressed for ease of notation.)
+We can now bound the decoding probability by using the
+following claim.
+
+X
+
+k Px |φx i k
+
+2
+
+2
+
+≤
+
+XX
+i
+
+x,j
+
+≤
+
+X
+
+k ei k
+
+x
+
+| hei | êx,j i|
+2
+
+i
+
+≤ 2m ,
+since the orthonormal basis {|ei i} for E has size at
+most 2m , which is a bound on the dimension of E.
+ByP(2), the probability of correct decoding is at
+2
+k . From the claim above, this exmost x px k Px |φx i P
+pression
+x px λx , where 0 ≤ λx ≤ 1
+P is equal to
+and x λx ≤ 2m . The maximum over all such {λx } of
+this quantity may easily be seen to be bounded by the sum
+of the 2m largest probability masses px , i.e., by P (X, 2m ).
+Moreover, for any given X and m, there is a natural pair of
+encoding and decoding functions that achieves this bound.
+This shows that the bound is tight.
+The above bound on decoding probability can give us
+sharper bounds on the number of qubits used in an encoding
+than an application of Holevo’s theorem. We illustrate this
+with an example encoding of n-bits into n + 1 orthogonal
+states |ii. Half the strings are encoded as |0i, a fourth as |1i,
+an eighth as |2i, and so on. A random codeword from this
+code can be decoded with probability exactly (n + 1)2−n ,
+which yields the correct answer for the number of qubits
+used by invoking our bound. On the other hand, the mutual
+information I(X : Y ) between the encoded string and its
+decoding is
+1
+3
+n
+n
+2
++ 3 + ···+ n + n,
++
+2 22
+2
+2
+2
+which sums up to 2 − 2−(n−1) . This gives us a lower bound
+of at most 2 when combined with Holevo’s theorem.
+
+Note that Theorem 2.4 may be applied in a communication complexity context as well, when combined with the
+lemma due to [16, 10] mentioned in Section 4.4. This implies that if after the exchange of m quantum bits, n classical bits are transferred with success probability at least δ >
+0, then m ≥ n − log 1δ . An application of Holevo’s theorem along with Fano’s inequality [7] would result in the
+bound m ≥ δn−H(δ). This lower bound is a crucial ingredient in proving the quantum communication complexity of
+the inner product function [10]. Our result gives a bound
+similar to that shown in [4] for computing Inner Product,
+but does not seem to generalize to the case of entanglement
+assisted communication considered in [6].
+
+[6] R. Cleve, W. van Dam, M. Nielsen and A. Tapp. Quantum entanglement and the communication complexity
+of the inner product function. Proceedings of the 1st
+International Conference on Quantum Computing and
+Quantum Communication, Lecture Notes in Computer
+Science 1509, 1998.
+[7] T.M. Cover and J.A. Thomas. Elements of information
+theory. Wiley, New York, 1991.
+[8] A.S. Holevo. Some estimates of the information transmitted by quantum communication channels. Problemy Peredachi Informatsii 9, 1973, pp. 3–11. English translation in Problems of Information Transmission 9, 1973, pp. 177–183.
+
+Acknowledgements
+I would like to thank Dorit Aharonov for suggesting the
+possibility of enhanced models of quantum finite automata,
+which motivated much of this work, Andris Ambainis for
+useful comments on the paper, Umesh Vazirani for many
+discussions that lead to crucial insights and for help with the
+presentation of the results, and the referees for their feedback on the paper.
+
+References
+
+[9] A. Kondacs and J. Watrous. On the power of quantum finite state automata. Proceedings of the 38th
+IEEE Symposium on Foundations of Computer Science, 1997, pp. 66–75.
+[10] I. Kremer. Quantum communication. Master’s thesis,
+The Hebrew University of Jerusalem, 1995.
+[11] C. Moore and J. Crutchfield.
+Quantum automata and quantum grammars. Santa-Fe Institute Working Paper 97-07-062, 1997. Also available
+at the LANL Quantum Physics e-Print Archive at
+http://xxx.lanl.gov/archive/quant-ph/9707031.
+
+[1] D. Aharonov, A. Kitaev and N. Nisan. Quantum circuits with mixed states. Proceedings of the Thirtieth
+Annual ACM Symposium on Theory of Computation,
+1997, pp. 20–30.
+
+[12] A. Peres. Quantum theory: concepts and methods.
+Kluwer Academic Publishers, Dordrecht, The Netherlands, 1995.
+
+[2] A. Ambainis and R. Freivalds. 1-way quantum finite
+automata: strengths, weaknesses and generalizations.
+Proceedings of the 39th IEEE Symposium on Foundations of Computer Science, 1998, pp. 332–341.
+
+[13] J. Preskill. Lecture notes for Physics 229: Advanced mathematical methods of Physics, California Institute of Technology, 1998. Available at
+http://www.theory.caltech.edu/people/preskill/ph229.
+
+[3] A. Ambainis, A. Nayak, A. Ta-Shma and U. Vazirani.
+Dense quantum coding and a lower bound for 1-way
+quantum automata. Proceedings of the Thirty-First
+Annual ACM Symposium on the Theory of Computing,
+1999.
+[4] A. Ambainis, L.J. Schulman, A. Ta-Shma, U. Vazirani and A. Wigderson. The quantum communication complexity of sampling. Proceedings of the 39th
+IEEE Symposium on Foundations of Computer Science, 1998, pp. 342–351.
+[5] B. Chor, O. Goldreich, E. Kushelivitz and M. Sudan.
+Private information retrieval. Proceedings of the 36th
+IEEE Symposium on Foundations of Computer Science, 1995, pp. 41–50. To appear in Journal of the
+ACM.
+
+[14] M.O. Rabin. Probabilistic automata. Information and
+Control 6, 1963, pp. 230–245.
+[15] A. Wehrl. General properties of entropy. Reviews of
+Modern Physics 50(2), 1978, pp. 221–260.
+[16] A.C.-C. Yao. Quantum circuit complexity. Proceedings of the 34th IEEE Symposium on Foundations of
+Computer Science, 1993, pp. 352–361.
+
+

@@ -1,0 +1,1305 @@
+{
+  "source": "arxiv",
+  "status": 200,
+  "headers": {
+    "content-type": "application/atom+xml; charset=utf-8"
+  },
+  "data": {
+    "total": 40,
+    "results": [
+      {
+        "id": "http://arxiv.org/abs/2612.15122v1",
+        "title": "Between-system dependencies: the block level of higher-order interactions in network physiology",
+        "abstract": "Network physiology investigates coordination among interacting physiological systems. Higher-order analysis has extended this program beyond pairwise couplings, but most applications consider either several units within one system or a single representative variable from each of several systems. We examine dependencies that involve groups of units from different physiological systems. We first distinguish multivariate dependence, synergy and redundancy, and structure that a specified pairwise model cannot reproduce. A classification based on system profiles then separates the number of participating variables from their distribution across systems. An exact decomposition of total correlation isolates the dependence among multivariate system blocks, and a minimal example shows that this dependence can be positive when every cross-system pairwise mutual information vanishes. A Gaussian example shows, in turn, that net synergy can occur without any structure beyond pairwise statistics. Following the framework of focal interaction systems, we distinguish focal analyses, organized around a focal set of one or more units, from collective ones, and show that multifocal dependencies cannot in general be reduced to unifocal ones. On the topological side, we show that enforcing simplicial closure by the maximum entry cost of subgroups reduces any inclusion-monotone score to a filtration determined by its pairwise values, in single-layer as well as in layered constructions. We then revisit crossimplicial bicomplexes and prove that their directional homology decomposes into contributions attached to individual groups of the other layer. Together, these results show that detecting a between-system dependence, establishing that it exceeds a pairwise reference, and representing it as a topological object are distinct operations, each requiring its own tests.",
+        "authors": [
+          "Elkaïoum M. Moutuou",
+          "Habib Benali"
+        ],
+        "published": "2026-12-09T15:10:23Z",
+        "updated": "2026-12-09T15:10:23Z",
+        "categories": [
+          "q-bio.QM",
+          "math.AT",
+          "physics.data-an",
+          "q-bio.NC"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2612.15122v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2612.15122v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.07826v1",
+        "title": "A Scenario-Based Comparative Analysis of Forecasting Methods for Multivariate Time Series",
+        "abstract": "This study presents a comprehensive comparison of econometric, machine learning and deep learning models for multivariate time series forecasting. A unified evaluation framework is developed, combining five controlled simulation scenarios, including stationary dynamics, seasonal components, outlier contamination, higher-order dependence and heteroskedastic volatility, with an empirical application to seven monthly Italian macroeconomic indicators. The benchmark Vector Autoregression (VAR) is compared with ensemble tree methods (Bagging, Random Forest, XGBoost, LightGBM, CatBoost), Support Vector Regression with linear, polynomial and radial kernels, and Long Short-Term Memory (LSTM) networks. Forecast accuracy is assessed using the Mean Squared Error (MSE) and the Symmetric Mean Absolute Percentage Error (SMAPE). The results reveal a consistent hierarchy across environments. VAR performs strongly in linear and stationary settings, while boosting methods and Support Vector Regression show competitive performance in series dominated by sharp fluctuations or irregular behaviour. LSTM networks achieve the highest accuracy in scenarios characterised by nonlinear patterns, persistent cycles and time-varying volatility. In the empirical application, the LSTM provides the most accurate forecasts for the Business Production Balance, Composite Leading Indicator and Order Books series, successfully capturing both the COVID-19 contraction and the subsequent rebound. Overall, the study offers a structured framework for contrasting classical and modern forecasting tools and highlights the contexts in which deep recurrent architectures offer substantial advantages over econometric and machine learning benchmarks.",
+        "authors": [
+          "Matteo Vezzoli",
+          "Matteo Farnè"
+        ],
+        "published": "2026-12-04T17:11:49Z",
+        "updated": "2026-12-04T17:11:49Z",
+        "categories": [
+          "stat.ME",
+          "econ.EM",
+          "stat.ML"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2612.07826v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2612.07826v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2611.18348v1",
+        "title": "Quantifying Dependence Effects on $k$-out-of-$n$ Reliability Relative to the Independent Benchmark",
+        "abstract": "Understanding how dependence among component lifetimes affects the reliability of redundant systems is a central problem in reliability engineering. In this paper, we develop a framework for quantifying the impact of multivariate dependence on $k$-out-of-$n$ system reliability relative to the independent benchmark. Using an orthogonal Legendre expansion of the copula density, we derive an exact decomposition that separates the dependence structure from the system architecture. This representation identifies how individual dependence contributions are transmitted to system reliability through explicit structural weights. An application to multivariate Farlie-Gumbel-Morgenstern copulas demonstrates that higher-order dependence can produce distinct reliability effects even when all bivariate copulas remain unchanged. Our findings provide a systematic approach to quantifying and interpreting the effects of multivariate dependence on the reliability of redundant systems.",
+        "authors": [
+          "Nuria Torrado"
+        ],
+        "published": "2026-11-13T15:57:01Z",
+        "updated": "2026-11-13T15:57:01Z",
+        "categories": [
+          "math.ST",
+          "math.PR",
+          "stat.ME"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2611.18348v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2611.18348v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2609.35217v1",
+        "title": "A Hierarchy of Entropy-Shapley Games for Multivariate Predictive Uncertainty",
+        "abstract": "Modern probabilistic machine learning models increasingly produce multivariate outputs with complex dependence structure, from multi-step time-series forecasts to sample path predictions. Understanding which input features drive the predictive uncertainty is important for risk-aware decisions, model diagnostics, and deciding whether the uncertainty should be mitigated or hedged against. This attribution problem requires a choice of how dependencies between output components are treated. Existing approaches reduce the output to a scalar through aggregation or projection before attribution, thereby obscuring whether features affect marginal uncertainty, dependence structure, or both, while component-wise analyses can miss dependence effects entirely. We close this gap by introducing a hierarchy of three entropy-based Shapley games that make this output-side choice explicit for any ordered multivariate outcome, ranging from per-component marginal entropy to fully joint entropy. The hierarchy isolates a cross-component attribution term that captures how each feature shifts the dependence between output components, a quantity invisible to component-wise methods. We establish a chain-rule decomposition of the joint attribution and characterize the cross-component term through conditional total correlation, providing both closed-form and sample-based estimators. Finally, we demonstrate how the framework captures differences in learned joint structure across probabilistic models from distributional regression to a zero-shot time series foundation model.",
+        "authors": [
+          "Niklas Koenen",
+          "Claudia Battistin",
+          "Jeriek Van den Abeele",
+          "Martin Jullum"
+        ],
+        "published": "2026-09-28T14:04:38Z",
+        "updated": "2026-09-28T14:04:38Z",
+        "categories": [
+          "stat.ML",
+          "cs.LG"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2609.35217v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2609.35217v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2609.34191v1",
+        "title": "Cardinality-Stratified Interaction Decomposition for Interpretable Pairwise and Higher-Order Structure in Transactional Basket Data",
+        "abstract": "Transactional basket data can reveal associations among items, but observed co-occurrence conflates item-specific relations with basket-size structure and unmodeled higher-order dependence. We introduce Cardinality-Stratified Interaction Decomposition (CSID), an interpretable framework that decomposes log-odds contrasts stratified by the number of remaining items into item-set-specific and cardinality-common components, without fitting a global joint distribution. CSID uses an information-weighted, gauge-constrained ridge projection to estimate pair and triple components and to diagnose higher-order contributions to pairwise structure. CSID is designed primarily for interpretable decomposition of association structure rather than for full-distribution prediction. In a simulation with zero pair effects, increasingly strong small-basket cardinality potentials drive ordinary Ising couplings spuriously negative, whereas CSID pair estimates remain centered near zero. Detection power rises with the magnitude of planted triple effects, and local deprojection reduces pair-coefficient RMSE from 0.244 to 0.073. Across three grocery datasets, high-information triple components are reproducible over time. In the matched cross-period partial-transfer evaluation, transferred CSID triple components show closer agreement with later-period stratified contrasts than the nodewise-symmetrized cardinality-aware higher-order pseudolikelihood comparator, with gains in weighted Lin's concordance correlation of 0.038--0.122. These results support CSID as an exploratory and interpretable decomposition framework for pairwise and higher-order association structure in transactional data.",
+        "authors": [
+          "Hidetoshi Kawase",
+          "Toshihiro Ota"
+        ],
+        "published": "2026-09-28T03:05:07Z",
+        "updated": "2026-09-28T03:05:07Z",
+        "categories": [
+          "cs.LG"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2609.34191v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2609.34191v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2609.20142v2",
+        "title": "Higher-Order Interactions in Complex Systems: Mechanisms, Behaviour, Representation and Reducibility",
+        "abstract": "Higher-order interactions couple three or more elements in ways not decomposable into pairwise contributions. They are associated with phenomenological signatures, collective thermodynamic or dynamical properties such as explosive synchronization and discontinuous transitions. Neither such signatures nor a many-body description establishes a many-body mechanism, since both depend on how the system is represented. Connecting work on higher-order network dynamics and multivariate statistical dependence, this review distinguishes the mechanism governing a system, the behaviour it produces and how either is represented. Behaviour comprises phenomenological signatures and statistical dependence. Representation covers which variables are included and how relations are encoded. We examine direct many-body mechanisms, nonlinear but pairwise mechanisms producing similar signatures, indirect routes through shared environments or eliminated variables, and temporal aggregation, an artefact of observation. The same behaviour can arise from different mechanisms, and a higher-order mechanism has no universal behavioural consequence. We formulate reducibility, whether a higher-order model can be replaced by a lower-order one, relative to an admissible model class, a target and a tolerance, and apply it to synchronization, ecology, statistical mechanics and contagion. Information-theoretic and inferential methods are reviewed for detecting higher-order dependence, testing lower-order alternatives and reconstructing interaction structure. What data can establish about the model is a question of identifiability, distinct from reducibility. Observational data alone cannot uniquely establish the mechanism without structural assumptions, resolved dynamics or interventions. We close with open problems in linking mechanisms to measurable signatures, coarse-graining, identifiability and causality. (Abridged)",
+        "authors": [
+          "Francisco J. Pérez-Reche"
+        ],
+        "published": "2026-09-17T12:35:01Z",
+        "updated": "2026-11-22T12:10:44Z",
+        "categories": [
+          "cond-mat.stat-mech"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2609.20142v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2609.20142v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2609.08035v1",
+        "title": "Sklar's Theorem and Quantum State Reconstruction from All-Context Dependence",
+        "abstract": "Sklar's theorem separates the marginals of a joint distribution from its dependence structure. We apply this viewpoint to Born statistics generated by local quantum measurements. For non-product two-qubit states, the dependence nuclei over all local binary projective measurement contexts determine the state up to at most a discrete double-spin-flip ambiguity. The corresponding scalar optimization, combined with the quantum total correlation, reproduces global quantum discord.",
+        "authors": [
+          "Yi-Yu Lin"
+        ],
+        "published": "2026-09-07T22:43:27Z",
+        "updated": "2026-09-07T22:43:27Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2609.08035v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2609.08035v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2608.28949v1",
+        "title": "The information geometry of product-reference discrete diffusion: Interaction growth complexity and optimal scheduling",
+        "abstract": "We study a class of product-reference diffusion algorithms for sampling from a discrete distribution. We show that their sampling performance can be characterized using a path-based measure of data geometry that we call the interaction growth complexity (IGC). We show that a bivariate IGC kernel gives an exact representation of both the KL discretization error and a simple one-step upper bound. The simpler univariate IGC density can be used to study the effect of stepsize choices on the iteration complexity required to obtain $ε$-accurate samples in KL divergence. Samplers that traverse the path with equi-spaced steps in log-squared-reliability-odds have performance that depends on the aggregate IGC mass, whereas refined choices of stepsizes have a lower complexity depending on a square-root functional. In the fine-grid limit, both of these characterizations become sharp. We also allow general product reference distributions and show that the reference law can substantially reshape the IGC profile and the resulting sampling complexity; in particular, references far from both the uniform and the data marginals can yield dimension-dependent improvements. Finally, the aggregate IGC mass admits bounds in terms of total correlation and dual total correlation, thereby connecting the pathwise geometry to classical measures of multivariate dependence.",
+        "authors": [
+          "Martin J. Wainwright"
+        ],
+        "published": "2026-08-28T23:38:39Z",
+        "updated": "2026-08-28T23:38:39Z",
+        "categories": [
+          "stat.ML",
+          "cs.AI",
+          "cs.LG",
+          "math.ST"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2608.28949v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2608.28949v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2608.19585v1",
+        "title": "Estimating Negative Income Distributions via Data Fusion with Vine Copula-based Imputation",
+        "abstract": "Imputation-based data fusion combines datasets by imputing missing variables in one dataset using information from the other. The validity of imputation-based data fusion relies on accurately preserving both the imputed distributions and the underlying multivariate dependence structure across data sources. However, traditional imputation-based data fusion methods often struggle to preserve the dependence structure, particularly when marginal distributions differ or when complex, nonlinear multivariate dependencies exist. Inadequate preservation of these dependencies can result in distorted joint distributions and biased inference in the fused data. To address this challenge, this study introduces a novel imputation-based data fusion framework that utilises conditional sampling from C-vine and D-vine copulas as the imputation mechanism. This approach flexibly models pairwise and higher-order dependencies while accommodating heterogeneous marginal distributions, thereby generating imputations that more accurately maintain the distribution of the multivariate data. The proposed method is validated through a simulation study using survey data and a real-data application that estimates the negative income distribution in survey data using information from administrative tax records. Results indicate that the proposed method outperforms existing approaches in preserving both the imputed distributions and the dependence structure across datasets.",
+        "authors": [
+          "Sithara Wijekoon",
+          "Helen Thompson",
+          "Summer Wang",
+          "Gentry White"
+        ],
+        "published": "2026-08-20T03:06:45Z",
+        "updated": "2026-08-20T03:06:45Z",
+        "categories": [
+          "stat.ME",
+          "stat.AP"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2608.19585v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2608.19585v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2607.25486v1",
+        "title": "Spectra of high-dimensional Spearman correlation matrices under scale-mixture dependence",
+        "abstract": "We study the asymptotic spectral properties of high-dimensional Spearman correlation matrices for scale-mixture data. We consider observations of the form $x_t=σ_t ξ_t \\in \\mathbb{R}^N,$ where the coordinates of $ξ_t$ are i.i.d.\\ and the scalar mixture variable $σ_t$ is shared by all coordinates. Under natural symmetry assumptions, the coordinates of $x_t$ are pairwise uncorrelated in both the Pearson and Spearman sense. Nevertheless, they are not independent when the mixture variable is non-degenerate. We show that this higher-order dependence survives the rank transformation and leaves a nontrivial spectral signature. In the proportional regime $N/T\\to q\\in(0,\\infty),$ the empirical spectral distribution of the Spearman correlation matrix converges almost surely to a generalized Marčenko--Pastur law governed by the limiting distribution of an effective rank variance. We also formulate a broader latent-variable extension, which covers, in particular, some scale-mixture models with correlated directional components. We discuss solvable examples and numerical approximations, motivated in part by heavy-tailed data in robust multivariate statistics, econometrics, and finance.",
+        "authors": [
+          "Jean-Philippe Bouchaud",
+          "Pierre Bousseyroux",
+          "Tomas Espana",
+          "Matteo Smerlak"
+        ],
+        "published": "2026-07-28T09:24:08Z",
+        "updated": "2026-07-28T09:24:08Z",
+        "categories": [
+          "math.ST",
+          "math.PR"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2607.25486v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2607.25486v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2606.24881v3",
+        "title": "The $M/M_D/c$ queue with dependent servers: A canonical Markovian extension of $M/M/c$",
+        "abstract": "The classical $M/M/c$ queue is the canonical Markovian model for a single-node queue with Poisson arrivals and homogeneous independent servers. We identify its natural counterpart when the servers are dependent. For homogeneous Markovian labelled service-completion mechanisms (retaining the identities of the completing servers), consistency under restriction to subsets of busy servers is equivalent to an independent Poisson shock representation, yielding homogeneous Marshall--Olkin multivariate exponential residual-service laws. This characterization identifies the $M/M_D/c$ queue as the canonical Markovian extension of $M/M/c$ to dependent homogeneous servers, with a Markovian queue-length process. For heterogeneous servers, augmenting boundary states with busy-server identities yields a Markovian queue-state process, as in the classical independent-server setting. For arbitrary $c$ and fixed idle-set assignment, we derive an explicit matrix-analytic stationary solution and departure and customer-delay laws. Waiting time conditional on delay is exponential, and the stationary sojourn distribution has a phase-type representation with at most $c+1$ phases. A three-server comparison with identical bivariate residual-service laws demonstrates how higher-order dependence can change waiting-time behavior.",
+        "authors": [
+          "Qihui Bu",
+          "Suman Thapa",
+          "Yiqiang Q. Zhao"
+        ],
+        "published": "2026-06-23T17:57:19Z",
+        "updated": "2026-11-10T03:12:46Z",
+        "categories": [
+          "math.PR"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2606.24881v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2606.24881v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2605.06818v2",
+        "title": "Modeling Dynamic Correlation Matrices with Shrinkage Priors",
+        "abstract": "Estimating time-varying correlation matrices is challenging because existing methods may adapt slowly to structural changes, impose insufficient regularization, or produce diffuse posterior uncertainty. In moderate dimensions, an additional difficulty is summarizing the estimated evolving dependence structure for downstream decision-making tasks. We propose a Bayesian approach based on a low-rank factor representation, with latent states evolving under a dynamic shrinkage prior and observation errors following a multivariate factor stochastic volatility model. This specification allows locally adaptive regularization of the estimated correlation structure over time and informative uncertainty quantification. We establish, to our knowledge, a first-of-its-kind posterior contraction result for dynamically regularized Bayesian models, showing contraction around the true model parameters at an explicit rate under averaged Hellinger distance. To summarize the estimated correlation matrices, we build on the information-theoretic concept of total correlation to obtain a scalar measure of cross-sectional dependence. Simulation studies show improved accuracy and responsiveness relative to competing methods in a range of challenging scenarios. We then apply our method to monitoring the correlation evolution of equity portfolios during periods of financial market stress.",
+        "authors": [
+          "Daniel Andrew Coulson",
+          "David S. Matteson",
+          "Martin T. Wells"
+        ],
+        "published": "2026-05-07T18:18:27Z",
+        "updated": "2026-09-27T21:02:41Z",
+        "categories": [
+          "stat.ME",
+          "q-fin.ST"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2605.06818v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2605.06818v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2602.04886v1",
+        "title": "Denoising diffusion networks for normative modeling in neuroimaging",
+        "abstract": "Normative modeling estimates reference distributions of biological measures conditional on covariates, enabling centiles and clinically interpretable deviation scores to be derived. Most neuroimaging pipelines fit one model per imaging-derived phenotype (IDP), which scales well but discards multivariate dependence that may encode coordinated patterns. We propose denoising diffusion probabilistic models (DDPMs) as a unified conditional density estimator for tabular IDPs, from which univariate centiles and deviation scores are derived by sampling. We utilise two denoiser backbones: (i) a feature-wise linear modulation (FiLM) conditioned multilayer perceptron (MLP) and (ii) a tabular transformer with feature self-attention and intersample attention (SAINT), conditioning covariates through learned embeddings. We evaluate on a synthetic benchmark with heteroscedastic and multimodal age effects and on UK Biobank FreeSurfer phenotypes, scaling from dimension of 2 to 200. Our evaluation suite includes centile calibration (absolute centile error, empirical coverage, and the probability integral transform), distributional fidelity (Kolmogorov-Smirnov tests), multivariate dependence diagnostics, and nearest-neighbour memorisation analysis. For low dimensions, diffusion models deliver well-calibrated per-IDP outputs comparable to traditional baselines while jointly modeling realistic dependence structure. At higher dimensions, the transformer backbone remains substantially better calibrated than the MLP and better preserves higher-order dependence, enabling scalable joint normative models that remain compatible with standard per-IDP pipelines. These results support diffusion-based normative modeling as a practical route to calibrated multivariate deviation profiles in neuroimaging.",
+        "authors": [
+          "Luke Whitbread",
+          "Lyle J. Palmer",
+          "Mark Jenkinson"
+        ],
+        "published": "2026-01-24T06:19:10Z",
+        "updated": "2026-01-24T06:19:10Z",
+        "categories": [
+          "cs.LG",
+          "cs.AI",
+          "cs.CE",
+          "stat.ML"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2602.04886v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2602.04886v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2601.15483v1",
+        "title": "Data complexity signature predicts quantum projected learning benefit for antibiotic resistance",
+        "abstract": "This study presents the first large-scale empirical evaluation of quantum machine learning for predicting antibiotic resistance in clinical urine cultures. Antibiotic resistance is amongst the top threats to humanity, and inappropriate antibiotic use is a main driver of resistance. We developed a Quantum Projective Learning (QPL) approach and executed 60 qubit experiments on IBM Eagle and Heron quantum processing units. While QPL did not consistently outperform classical baselines, potentially reflecting current quantum hardware limitations, it did achieve parity or superiority in specific scenarios, notably for the antibiotic nitrofurantoin and selected data splits, revealing that quantum advantage may be data-dependent. Analysis of data complexity measures uncovered a multivariate signature, which comprised Shannon entropy, Fisher Discriminant Ratio, standard deviation of kurtosis, number of low-variance features, and total correlations. The multivariate model accurately (AUC = 0.88, $p$-value = 0.03) distinguished cases wherein QPL executed on quantum hardware would outperform classical models. This signature suggests that quantum kernels excel in feature spaces with high entropy and structural complexity. These findings point to complexity-driven adaptive model selection as a promising strategy for optimizing hybrid quantum-classical workflows in healthcare. Overall, this investigation marks the first application of quantum machine learning in urology, and in antibiotic resistance prediction. Further, this work highlights conditional quantum utility and introduces a principled approach for leveraging data complexity signatures to guide quantum machine learning deployment in biomedical applications.",
+        "authors": [
+          "Kahn Rhrissorrakrai",
+          "Filippo Utro",
+          "Alex Milinovich",
+          "Sandip Vasavada",
+          "Daniel Rhoads",
+          "Laxmi Parida",
+          "Glenn T. Werneburg"
+        ],
+        "published": "2026-01-21T21:35:28Z",
+        "updated": "2026-01-21T21:35:28Z",
+        "categories": [
+          "q-bio.OT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2601.15483v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2601.15483v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2601.11815v4",
+        "title": "Bayesian ICA for Causal Discovery",
+        "abstract": "LiNGAM identifies causal orders by exploiting the non-Gaussianity and mutual independence of structural disturbances. Several extensions allow particular forms of latent confounding, but a general criterion for comparing complete causal orders when the disturbances are dependent remains lacking. We formulate ICA in a Bayesian manner and propose Bayesian LiNGAM. For each candidate order, we use total correlation, or multivariate mutual information, among the order-dependent disturbances as a quantitative measure of confounding and estimate it from data by Bayesian marginal likelihoods. The causal order is selected by globally minimizing this estimate. We prove the consistency of the estimator and implement the global optimization using shortest-path search and dynamic programming. In the no-confounding large-sample regime, the search asymptotically requires the same number of score evaluations as Direct-LiNGAM. Bayesian LiNGAM therefore directly and globally optimizes the original ICA dependence criterion, rather than relying on greedy local decisions or a negentropy-based surrogate. Numerical experiments show that it generally achieves better causal-order recovery, particularly when latent confounding is present.",
+        "authors": [
+          "Joe Suzuki"
+        ],
+        "published": "2026-01-16T22:34:14Z",
+        "updated": "2026-08-21T01:04:22Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2601.11815v4",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2601.11815v4",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2601.07369v2",
+        "title": "Characterization of multi-way binary tables with uniform margins and fixed correlations",
+        "abstract": "In many applications involving binary variables, only pairwise dependence measures, such as correlations, are available. However, for multi-way tables involving more than two variables, these quantities do not uniquely determine the joint distribution, but instead define a family of admissible distributions that share the same pairwise dependence while potentially differing in higher-order interactions. In this paper, we introduce a geometric framework to describe the entire feasible set of such joint distributions with uniform margins, including boundary distributions with zero cell probabilities. We show that this admissible set forms a convex polytope, analyze its symmetry properties, and characterize its extreme points. These extremal distributions provide fundamental insights into how higher-order dependence structures may vary while preserving the prescribed pairwise information. By characterizing the full admissible space of dependence structures, rather than focusing on a single representative distribution, our framework provides an explicit basis for studying higher-order interactions and offers greater flexibility for modeling and simulation. We illustrate the usefulness of our theoretical results through examples and real-data applications.",
+        "authors": [
+          "Roberto Fontana",
+          "Elisa Perrone",
+          "Fabio Rapallo"
+        ],
+        "published": "2026-01-12T09:51:37Z",
+        "updated": "2026-12-10T07:58:03Z",
+        "categories": [
+          "stat.ME",
+          "math.ST"
+        ],
+        "doi": "10.1007/s00362-026-01960-6",
+        "journal_reference": "Statistical Papers, Volume 68, article number 15 (2027)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2601.07369v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2601.07369v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1007/s00362-026-01960-6",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2512.02671v2",
+        "title": "Inferring Mechanisms from Bits: Promises and Pitfalls of Higher-Order Information in Cognitive Science",
+        "abstract": "Higher-order information theory has become a rapidly growing toolkit in computational neuroscience, motivated by the idea that multivariate dependencies can reveal aspects of neural computation and communication that are invisible to pairwise analyses. Yet functional interpretations of synergy and redundancy often outpace principled arguments for how statistical quantities map onto mechanistic cognitive processes. Here we review the main families of higher-order measures with the explicit goal of translating mathematical properties into defensible mechanistic inferences. First, we systematize Shannon-based multivariate metrics and demonstrate that higher-order dependence is parsimoniously characterized by two largely independent axes: interaction strength and redundancy-synergy balance. We argue that balanced layering of synergistic integration and redundant broadcasting optimizes multiscale complexity, formalizing a computation-communication tradeoff. We then examine the partial information decomposition and outline pragmatic considerations for its deployment in neural data. Equipped with the relevant mathematical essentials, we connect redundancy-synergy balance to cognitive function by progressively embedding their mathematical properties in real-world constraints, starting with small synthetic systems before gradually building up to neuroimaging. We close by identifying key future directions for mechanistic insight: cross-scale bridging, intervention-based validation, and thermodynamically grounded unification of information dynamics.",
+        "authors": [
+          "D. Rebbin",
+          "K. J. A. Down",
+          "T. F. Varley",
+          "R. Ince",
+          "A. Canales-Johnson"
+        ],
+        "published": "2025-12-02T11:55:42Z",
+        "updated": "2026-08-19T12:30:22Z",
+        "categories": [
+          "q-bio.NC"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2512.02671v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2512.02671v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2511.13602v2",
+        "title": "Nonparametric Estimation of Joint Entropy via Partitioned Sample-Spacing",
+        "abstract": "We propose a nonparametric estimator of multivariate joint entropy based on partitioned sample spacing (PSS). The method extends univariate spacing ideas to $\\mathbb{R}^{d}$ by partitioning into localized cells and aggregating within-cell statistics, with strong consistency guarantees under mild conditions. In benchmarks across diverse distributions, PSS consistently outperforms $k$-nearest neighbor estimators and achieves accuracy competitive with recent normalizing flow-based methods, while requiring no training or auxiliary density modeling. The estimator scales favorably in moderately high dimensions ($d = 10$--$40$) and shows particular robustness to correlated or skewed distributions. These properties position PSS as a practical and reliable alternative to both $k$NN and NF-based entropy estimators, with broad utility in information-theoretic machine learning tasks such as total-correlation estimation, representation learning, and feature selection.",
+        "authors": [
+          "Jungwoo Ho",
+          "Sangun Park",
+          "Soyeong Oh"
+        ],
+        "published": "2025-11-17T17:05:34Z",
+        "updated": "2025-11-30T00:06:33Z",
+        "categories": [
+          "math.ST",
+          "stat.ML"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2511.13602v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2511.13602v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2508.05530v2",
+        "title": "Multivariate Partial Information Decomposition: Constructions, Inconsistencies, and Alternative Measures",
+        "abstract": "While mutual information effectively quantifies dependence between two variables, it does not by itself reveal the complex, fine-grained interactions among variables, i.e., how multiple sources contribute redundantly, uniquely, or synergistically to a target in multivariate settings. The Partial Information Decomposition (PID) framework was introduced to address this by decomposing the mutual information between a set of source variables and a target variable into fine-grained information atoms such as redundant, unique, and synergistic components. In this work, we review the axiomatic system and desired properties of the PID framework and make three main contributions. First, we resolve the two-source PID case by providing explicit closed-form formulas for all information atoms that satisfy the full set of axioms and desirable properties. Second, we prove that for three or more sources, PID suffers from fundamental inconsistencies: we review the known three-variable counterexample where the sum of atoms exceeds the total information, and extend it to a comprehensive impossibility theorem showing that no lattice-based decomposition can be consistent for all subsets when the number of sources exceeds three. Finally, we deviate from the PID lattice approach to avoid its inconsistencies, and present explicit measures of multivariate unique and synergistic information. Our proposed measures, which rely on new systems of random variables that eliminate higher-order dependencies, satisfy key axioms such as additivity and continuity, provide a robust theoretical explanation of high-order relations, and show strong numerical performance in comprehensive experiments on the Ising model. Our findings highlight the need for a new framework for studying multivariate information decomposition.",
+        "authors": [
+          "Aobo Lyu",
+          "Andrew Clark",
+          "Netanel Raviv"
+        ],
+        "published": "2025-08-07T16:00:45Z",
+        "updated": "2026-02-11T20:32:43Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": "10.1103/8rzp-w5z1",
+        "journal_reference": "Phys. Rev. E 113, 034102 Published 3 March, 2026",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2508.05530v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2508.05530v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1103/8rzp-w5z1",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2507.08773v3",
+        "title": "Total/dual correlation/coherence, redundancy/synergy, complexity, and O-information for real and complex valued multivariate data",
+        "abstract": "Firstly, assuming Gaussianity, equations for the following information theory measures are presented: total correlation/coherence (TC), dual total correlation/coherence (DTC), O-information, TSE complexity, and redundancy-synergy index (RSI). Since these measures are functions of the covariance matrix \"S\" and its inverse \"S^-1\", the associated Wishart and inverse-Wishart distributions are of note. DTC is shown to be the Kullback-Leibler (KL) divergence for the inverse-Wishart pair \"(S^-1)\" and its diagonal matrix \"D=diag(S^-1)\", shedding light on its interpretation as a measure of \"total partial correlation\", -lndetP, with test hypothesis H0: P=I, where \"P\" is the standardized inverse covariance (i.e. P=(D^-1/2)(S^-1)(D^-1/2). The second aim of this paper introduces a generalization of all these measures for structured groups of variables. For instance, consider three or more groups, each consisting of three or more variables, with predominant redundancy within each group, but with synergistic interactions between groups. O-information will miss the between group synergy (since redundancy occurs more often in the system). In contrast, the structured O-information measure presented here will correctly report predominant synergy between groups. This is a relevant generalization towards structured multivariate information measures. A third aim is the presentation of a framework for quantifying the contribution of \"connections\" between variables, to the system's TC, DTC, O-information, and TSE complexity. A fourth aim is to present a generalization of the redundancy-synergy index for quantifying the contribution of a group of variables to the system's redundancy-synergy balance. Finally, it is shown that the expressions derived here directly apply to data from several other elliptical distributions. All program codes, data files, and executables are available (https://osf.io/jd37g/).",
+        "authors": [
+          "Roberto D. Pascual-Marqui",
+          "Kieko Kochi",
+          "Toshihiko Kinoshita"
+        ],
+        "published": "2025-07-11T17:35:04Z",
+        "updated": "2025-07-16T20:58:41Z",
+        "categories": [
+          "stat.ME",
+          "cs.IT",
+          "math.ST"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2507.08773v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2507.08773v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2506.00508v3",
+        "title": "Higher-Order Functional Networks from Event Time Series",
+        "abstract": "Inferring relations among the units of a complex system from their activity is a fundamental problem across many fields. Here, we introduce a method to identify functional dependencies of arbitrary order from multivariate event time series. The method maps the data onto a symbolic sequence, and uses a Bayesian framework to extract statistically significant motifs of symbols. These motifs define the hyperedges of a hypergraph, providing a compact representation of higher-order functional dependencies in their original data and enabling their analysis with network-based tools. Applications to neural and social systems reveal nontrivial higher-order dependencies associated with collective brain activity and social behaviour. Our framework thus provides a general approach for uncovering higher-order functional organization directly from event data.",
+        "authors": [
+          "Andrea Civilini",
+          "Fabrizio de Vico Fallani",
+          "Vito Latora"
+        ],
+        "published": "2025-05-31T11:02:11Z",
+        "updated": "2026-11-19T14:23:17Z",
+        "categories": [
+          "physics.soc-ph",
+          "cs.SI",
+          "physics.app-ph",
+          "physics.data-an"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2506.00508v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2506.00508v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2504.09029v3",
+        "title": "A Hierarchical Decomposition of Kullback-Leibler Divergence: Disentangling Marginal Mismatches from Statistical Dependencies",
+        "abstract": "The Kullback-Leibler (KL) divergence is a foundational measure for comparing probability distributions. Yet in multivariate settings, its single value often obscures the underlying reasons for divergence, conflating mismatches in individual variable distributions (marginals) with effects arising from statistical dependencies. We derive an algebraically exact, additive, and hierarchical decomposition of the KL divergence between a joint distribution P(X1,...,Xn) and a standard product reference distribution Q(X1,...,Xn) = product_i q(Xi), where variables are assumed independent and identically distributed according to a common reference q. The total divergence precisely splits into two primary components: (1) the summed divergence of each marginal distribution Pi(Xi) from the common reference q(Xi), quantifying marginal deviations; and (2) the total correlation (or multi-information), capturing the total statistical dependency among variables. Leveraging Mobius inversion on the subset lattice, we further decompose this total correlation term into a hierarchy of signed contributions from distinct pairwise, triplet, and higher-order statistical interactions, expressed using standard Shannon information quantities. This decomposition provides an algebraically complete and interpretable breakdown of KL divergence using established information measures, requiring no approximations or model assumptions. Numerical validation using hypergeometric sampling confirms the decomposition's exactness to machine precision across diverse system configurations.",
+        "authors": [
+          "William Cook"
+        ],
+        "published": "2025-04-12T00:59:07Z",
+        "updated": "2025-05-03T15:22:25Z",
+        "categories": [
+          "cs.OH"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2504.09029v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2504.09029v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2501.12058v2",
+        "title": "Fractional Subadditivity of Submodular Functions: Equality Conditions and Their Applications",
+        "abstract": "Submodular functions are known to satisfy various forms of fractional subadditivity. This work investigates the conditions for equality to hold exactly or approximately in the fractional subadditivity of submodular functions. We establish that a small gap in the inequality implies that the function is close to being modular, and that the gap is zero if and only if the function is modular. We then present natural implications of these results for special cases of submodular functions, such as entropy, relative entropy, and matroid rank. As a consequence, we characterize the necessary and sufficient conditions for equality to hold in Shearer's lemma, recovering a result of Ellis \\emph{et al.} (2016) as a special case. We leverage our results to propose a new multivariate mutual information, which generalizes Watanabe's total correlation (1960), Han's dual total correlation (1978), and Csiszár and Narayan's shared information (2004), and analyze its properties. Among these properties, we extend Watanabe's characterization of total correlation as the maximum correlation over partitions to fractional partitions. When applied to matrix determinantal inequalities for positive definite matrices, our results recover the equality conditions of the classical determinantal inequalities of Hadamard, Szász, and Fischer as special cases.",
+        "authors": [
+          "Gunank Jakhar",
+          "Gowtham R. Kurri",
+          "Suryajith Chillara",
+          "Vinod M. Prabhakaran"
+        ],
+        "published": "2025-01-21T11:29:08Z",
+        "updated": "2025-06-22T19:25:56Z",
+        "categories": [
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2501.12058v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2501.12058v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2411.18579v2",
+        "title": "Surveying the space of descriptions of a composite system with machine learning",
+        "abstract": "Multivariate information theory provides a general and principled framework for understanding how the components of a complex system are connected. Existing analyses are coarse in nature -- built up from characterizations of discrete subsystems -- and can be computationally prohibitive. In this work, we propose to study the continuous space of possible descriptions of a composite system as a window into its organizational structure. A description consists of specific information conveyed about each of the components, and the space of possible descriptions is equivalent to the space of lossy compression schemes of the components. We introduce a machine learning framework to optimize descriptions that extremize key information theoretic quantities used to characterize organization, such as total correlation and O-information. Through case studies on spin systems, sudoku boards, and letter sequences from natural language, we identify extremal descriptions that reveal how system-wide variation emerges from individual components. By integrating machine learning into a fine-grained information theoretic analysis of composite random variables, our framework opens a new avenues for probing the structure of real-world complex systems.",
+        "authors": [
+          "Kieran A. Murphy",
+          "Yujing Zhang",
+          "Dani S. Bassett"
+        ],
+        "published": "2024-11-27T18:24:13Z",
+        "updated": "2025-05-29T14:24:43Z",
+        "categories": [
+          "cs.IT",
+          "cs.LG",
+          "physics.data-an"
+        ],
+        "doi": "10.1103/gxrh-2xsv",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2411.18579v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2411.18579v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1103/gxrh-2xsv",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2405.14482v1",
+        "title": "Quantifying Multivariate Graph Dependencies: Theory and Estimation for Multiplex Graphs",
+        "abstract": "Multiplex graphs, characterised by their layered structure, exhibit informative interdependencies within layers that are crucial for understanding complex network dynamics. Quantifying the interaction and shared information among these layers is challenging due to the non-Euclidean structure of graphs. Our paper introduces a comprehensive theory of multivariate information measures for multiplex graphs. We introduce graphon mutual information for pairs of graphs and expand this to graphon interaction information for three or more graphs, including their conditional variants. We then define graphon total correlation and graphon dual total correlation, along with their conditional forms, and introduce graphon $O-$information. We discuss and quantify the concepts of synergy and redundancy in graphs for the first time, introduce consistent nonparametric estimators for these multivariate graphon information--theoretic measures, and provide their convergence rates. We also conduct a simulation study to illustrate our theoretical findings and demonstrate the relationship between the introduced measures, multiplex graph structure, and higher--order interdependecies. Real-world applications further show the utility of our estimators in revealing shared information and dependence structures in real-world multiplex graphs. This work not only answers fundamental questions about information sharing across multiple graphs but also sets the stage for advanced pattern analysis in complex networks.",
+        "authors": [
+          "Anda Skeja",
+          "Sofia C. Olhede"
+        ],
+        "published": "2024-05-23T12:14:29Z",
+        "updated": "2024-05-23T12:14:29Z",
+        "categories": [
+          "math.ST",
+          "cs.IT",
+          "math.CO",
+          "math.PR"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2405.14482v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2405.14482v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2405.13575v3",
+        "title": "Unlocking the Power of Patch: Patch-Based MLP for Long-Term Time Series Forecasting",
+        "abstract": "Recent studies have attempted to refine the Transformer architecture to demonstrate its effectiveness in Long-Term Time Series Forecasting (LTSF) tasks. Despite surpassing many linear forecasting models with ever-improving performance, we remain skeptical of Transformers as a solution for LTSF. We attribute the effectiveness of these models largely to the adopted Patch mechanism, which enhances sequence locality to an extent yet fails to fully address the loss of temporal information inherent to the permutation-invariant self-attention mechanism. Further investigation suggests that simple linear layers augmented with the Patch mechanism may outperform complex Transformer-based LTSF models. Moreover, diverging from models that use channel independence, our research underscores the importance of cross-variable interactions in enhancing the performance of multivariate time series forecasting. The interaction information between variables is highly valuable but has been misapplied in past studies, leading to suboptimal cross-variable models. Based on these insights, we propose a novel and simple Patch-based MLP (PatchMLP) for LTSF tasks. Specifically, we employ simple moving averages to extract smooth components and noise-containing residuals from time series data, engaging in semantic information interchange through channel mixing and specializing in random noise with channel independence processing. The PatchMLP model consistently achieves state-of-the-art results on several real-world datasets. We hope this surprising finding will spur new research directions in the LTSF field and pave the way for more efficient and concise solutions.",
+        "authors": [
+          "Peiwang Tang",
+          "Weitai Zhang"
+        ],
+        "published": "2024-05-22T12:12:20Z",
+        "updated": "2024-12-25T08:07:56Z",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2405.13575v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2405.13575v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2405.10348v1",
+        "title": "Learning to Predict Mutation Effects of Protein-Protein Interactions by Microenvironment-aware Hierarchical Prompt Learning",
+        "abstract": "Protein-protein bindings play a key role in a variety of fundamental biological processes, and thus predicting the effects of amino acid mutations on protein-protein binding is crucial. To tackle the scarcity of annotated mutation data, pre-training with massive unlabeled data has emerged as a promising solution. However, this process faces a series of challenges: (1) complex higher-order dependencies among multiple (more than paired) structural scales have not yet been fully captured; (2) it is rarely explored how mutations alter the local conformation of the surrounding microenvironment; (3) pre-training is costly, both in data size and computational burden. In this paper, we first construct a hierarchical prompt codebook to record common microenvironmental patterns at different structural scales independently. Then, we develop a novel codebook pre-training task, namely masked microenvironment modeling, to model the joint distribution of each mutation with their residue types, angular statistics, and local conformational changes in the microenvironment. With the constructed prompt codebook, we encode the microenvironment around each mutation into multiple hierarchical prompts and combine them to flexibly provide information to wild-type and mutated protein complexes about their microenvironmental differences. Such a hierarchical prompt learning framework has demonstrated superior performance and training efficiency over state-of-the-art pre-training-based methods in mutation effect prediction and a case study of optimizing human antibodies against SARS-CoV-2.",
+        "authors": [
+          "Lirong Wu",
+          "Yijun Tian",
+          "Haitao Lin",
+          "Yufei Huang",
+          "Siyuan Li",
+          "Nitesh V Chawla",
+          "Stan Z. Li"
+        ],
+        "published": "2024-05-16T03:53:21Z",
+        "updated": "2024-05-16T03:53:21Z",
+        "categories": [
+          "q-bio.QM",
+          "cs.AI",
+          "cs.LG"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2405.10348v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2405.10348v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2402.08135v1",
+        "title": "A scalable, synergy-first backbone decomposition of higher-order structures in complex systems",
+        "abstract": "Since its introduction in 2011, the partial information decomposition (PID) has triggered an explosion of interest in the field of multivariate information theory and the study of emergent, higher-order (\"synergistic\") interactions in complex systems. Despite its power, however, the PID has a number of limitations that restrict its general applicability: it scales poorly with system size and the standard approach to decomposition hinges on a definition of \"redundancy\", leaving synergy only vaguely defined as \"that information not redundant.\" Other heuristic measures, such as the O-information, have been introduced, although these measures typically only provided a summary statistic of redundancy/synergy dominance, rather than direct insight into the synergy itself. To address this issue, we present an alternative decomposition that is synergy-first, scales much more gracefully than the PID, and has a straightforward interpretation. Our approach defines synergy as that information in a set that would be lost following the minimally invasive perturbation on any single element. By generalizing this idea to sets of elements, we construct a totally ordered \"backbone\" of partial synergy atoms that sweeps systems scales. Our approach starts with entropy, but can be generalized to the Kullback-Leibler divergence, and by extension, to the total correlation and the single-target mutual information. Finally, we show that this approach can be used to decompose higher-order interactions beyond just information theory: we demonstrate this by showing how synergistic combinations of pairwise edges in a complex network supports signal communicability and global integration. We conclude by discussing how this perspective on synergistic structure (information-based or otherwise) can deepen our understanding of part-whole relationships in complex systems.",
+        "authors": [
+          "Thomas F. Varley"
+        ],
+        "published": "2024-02-13T00:03:32Z",
+        "updated": "2024-02-13T00:03:32Z",
+        "categories": [
+          "cs.IT",
+          "stat.OT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2402.08135v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2402.08135v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2402.04440v1",
+        "title": "Exploring higher-order neural network node interactions with total correlation",
+        "abstract": "In domains such as ecological systems, collaborations, and the human brain the variables interact in complex ways. Yet accurately characterizing higher-order variable interactions (HOIs) is a difficult problem that is further exacerbated when the HOIs change across the data. To solve this problem we propose a new method called Local Correlation Explanation (CorEx) to capture HOIs at a local scale by first clustering data points based on their proximity on the data manifold. We then use a multivariate version of the mutual information called the total correlation, to construct a latent factor representation of the data within each cluster to learn the local HOIs. We use Local CorEx to explore HOIs in synthetic and real world data to extract hidden insights about the data structure. Lastly, we demonstrate Local CorEx's suitability to explore and interpret the inner workings of trained neural networks.",
+        "authors": [
+          "Thomas Kerby",
+          "Teresa White",
+          "Kevin Moon"
+        ],
+        "published": "2024-02-06T22:20:53Z",
+        "updated": "2024-02-06T22:20:53Z",
+        "categories": [
+          "cs.LG",
+          "stat.ML"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2402.04440v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2402.04440v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2305.08529v3",
+        "title": "Kernel-based Joint Independence Tests for Multivariate Stationary and Non-stationary Time Series",
+        "abstract": "Multivariate time series data that capture the temporal evolution of interconnected systems are ubiquitous in diverse areas. Understanding the complex relationships and potential dependencies among co-observed variables is crucial for the accurate statistical modelling and analysis of such systems. Here, we introduce kernel-based statistical tests of joint independence in multivariate time series by extending the $d$-variable Hilbert-Schmidt independence criterion (dHSIC) to encompass both stationary and non-stationary processes, thus allowing broader real-world applications. By leveraging resampling techniques tailored for both single- and multiple-realisation time series, we show how the method robustly uncovers significant higher-order dependencies in synthetic examples, including frequency mixing data and logic gates, as well as real-world climate, neuroscience, and socioeconomic data. Our method adds to the mathematical toolbox for the analysis of multivariate time series and can aid in uncovering high-order interactions in data.",
+        "authors": [
+          "Zhaolu Liu",
+          "Robert L. Peach",
+          "Felix Laumann",
+          "Sara Vallejo Mengod",
+          "Mauricio Barahona"
+        ],
+        "published": "2023-05-15T10:38:24Z",
+        "updated": "2023-11-02T11:43:59Z",
+        "categories": [
+          "stat.ME",
+          "math.ST",
+          "stat.AP",
+          "stat.ML"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2305.08529v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2305.08529v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2303.11994v2",
+        "title": "Higher-order Organization in the Human Brain from Matrix-Based Rényi's Entropy",
+        "abstract": "Pairwise metrics are often employed to estimate statistical dependencies between brain regions, however they do not capture higher-order information interactions. It is critical to explore higher-order interactions that go beyond paired brain areas in order to better understand information processing in the human brain. To address this problem, we applied multivariate mutual information, specifically, Total Correlation and Dual Total Correlation to reveal higher-order information in the brain. In this paper, we estimate these metrics using matrix-based Rényi's entropy, which offers a direct and easily interpretable approach that is not limited by direct assumptions about probability distribution functions of multivariate time series. We applied these metrics to resting-state fMRI data in order to examine higher-order interactions in the brain. Our results showed that the higher-order information interactions captured increase gradually as the interaction order increases. Furthermore, we observed a gradual increase in the correlation between the Total Correlation and Dual Total Correlation as the interaction order increased. In addition, the significance of Dual Total Correlation values compared to Total Correlation values also indicate that the human brain exhibits synergy dominance during the resting state.",
+        "authors": [
+          "Qiang Li",
+          "Shujian Yu",
+          "Kristoffer H Madsen",
+          "Vince D Calhoun",
+          "Armin Iraji"
+        ],
+        "published": "2023-03-21T16:23:51Z",
+        "updated": "2023-04-25T15:17:46Z",
+        "categories": [
+          "q-bio.NC",
+          "cs.IT",
+          "math.ST"
+        ],
+        "doi": "10.1109/ICASSPW59220.2023.10193346",
+        "journal_reference": "2023 IEEE International Conference on Acoustics, Speech, and Signal Processing Workshops (ICASSPW)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2303.11994v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2303.11994v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1109/ICASSPW59220.2023.10193346",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2302.04362v1",
+        "title": "Disentangling Learning Representations with Density Estimation",
+        "abstract": "Disentangled learning representations have promising utility in many applications, but they currently suffer from serious reliability issues. We present Gaussian Channel Autoencoder (GCAE), a method which achieves reliable disentanglement via flexible density estimation of the latent space. GCAE avoids the curse of dimensionality of density estimation by disentangling subsets of its latent space with the Dual Total Correlation (DTC) metric, thereby representing its high-dimensional latent joint distribution as a collection of many low-dimensional conditional distributions. In our experiments, GCAE achieves highly competitive and reliable disentanglement scores compared with state-of-the-art baselines.",
+        "authors": [
+          "Eric Yeats",
+          "Frank Liu",
+          "Hai Li"
+        ],
+        "published": "2023-02-08T22:37:33Z",
+        "updated": "2023-02-08T22:37:33Z",
+        "categories": [
+          "cs.LG",
+          "stat.ML"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2302.04362v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2302.04362v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2301.03028v1",
+        "title": "Generative Time Series Forecasting with Diffusion, Denoise, and Disentanglement",
+        "abstract": "Time series forecasting has been a widely explored task of great importance in many applications. However, it is common that real-world time series data are recorded in a short time period, which results in a big gap between the deep model and the limited and noisy time series. In this work, we propose to address the time series forecasting problem with generative modeling and propose a bidirectional variational auto-encoder (BVAE) equipped with diffusion, denoise, and disentanglement, namely D3VAE. Specifically, a coupled diffusion probabilistic model is proposed to augment the time series data without increasing the aleatoric uncertainty and implement a more tractable inference process with BVAE. To ensure the generated series move toward the true target, we further propose to adapt and integrate the multiscale denoising score matching into the diffusion process for time series forecasting. In addition, to enhance the interpretability and stability of the prediction, we treat the latent variable in a multivariate manner and disentangle them on top of minimizing total correlation. Extensive experiments on synthetic and real-world data show that D3VAE outperforms competitive algorithms with remarkable margins. Our implementation is available at https://github.com/PaddlePaddle/PaddleSpatial/tree/main/research/D3VAE.",
+        "authors": [
+          "Yan Li",
+          "Xinjiang Lu",
+          "Yaqing Wang",
+          "Dejing Dou"
+        ],
+        "published": "2023-01-08T12:20:46Z",
+        "updated": "2023-01-08T12:20:46Z",
+        "categories": [
+          "cs.LG"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2301.03028v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2301.03028v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2211.15639v2",
+        "title": "Distribution-free joint independence testing and robust independent component analysis using optimal transport",
+        "abstract": "In this paper we study the problem of measuring and testing joint independence for a collection of multivariate random variables. Using the emerging theory of optimal transport (OT) based multivariate ranks, we propose a distribution-free test for multivariate joint independence. Towards this we introduce the notion of rank joint distance covariance (RJdCov), the higher-order rank analogue of the celebrated distance covariance measure, that captures the dependencies among all the subsets of the variables. The RJdCov can be easily estimated from the data without any moment assumptions and the associated test for joint independence is universally consistent. We can calibrate the test without any knowledge of the (unknown) marginal distributions (due to the distribution-free property), both asymptotically and in finite samples. In addition to being distribution-free and universally consistent, the proposed test is also statistically efficient, that is, it has non-trivial asymptotic (Pitman) efficiency. We demonstrate this by computing the limiting local power of the test for both mixture alternatives and joint Konijn alternatives. We also use the RJdCov measure to develop a method for independent component analysis (ICA) that is easy to implement and robust to outliers and contamination. Extensive simulations are performed to illustrate the efficacy of the proposed test in comparison to other existing methods. Finally, we apply the proposed test to learn the higher-order dependence structure among different US industries based on stock prices.",
+        "authors": [
+          "Ziang Niu",
+          "Bhaswar B. Bhattacharya"
+        ],
+        "published": "2022-11-28T18:46:08Z",
+        "updated": "2022-11-30T18:13:11Z",
+        "categories": [
+          "math.ST",
+          "stat.ME"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2211.15639v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2211.15639v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2210.08794v2",
+        "title": "Break The Spell Of Total Correlation In betaTCVAE",
+        "abstract": "In the absence of artificial labels, the independent and dependent features in the data are cluttered. How to construct the inductive biases of the model to flexibly divide and effectively contain features with different complexity is the main focal point of unsupervised disentangled representation learning. This paper proposes a new iterative decomposition path of total correlation and explains the disentangled representation ability of VAE from the perspective of model capacity allocation. The newly developed objective function combines latent variable dimensions into joint distribution while relieving the independence constraints of marginal distributions in combination, leading to latent variables with a more manipulable prior distribution. The novel model enables VAE to adjust the parameter capacity to divide dependent and independent data features flexibly. Experimental results on various datasets show an interesting relevance between model capacity and the latent variable grouping size, called the \"V\"-shaped best ELBO trajectory. Additionally, we empirically demonstrate that the proposed method obtains better disentangling performance with reasonable parameter capacity allocation.",
+        "authors": [
+          "Zihao Chen",
+          "Wenyong Wang",
+          "Sai Zou"
+        ],
+        "published": "2022-10-17T07:16:53Z",
+        "updated": "2023-04-27T08:56:25Z",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2210.08794v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2210.08794v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2210.03231v4",
+        "title": "Functional Connectome of the Human Brain with Total Correlation",
+        "abstract": "Recent studies proposed the use of Total Correlation to describe functional connectivity among brain regions as a multivariate alternative to conventional pair-wise measures such as correlation or mutual information. In this work we build on this idea to infer a large scale (whole brain) connectivity network based on Total Correlation and show the possibility of using this kind of networks as biomarkers of brain alterations. In particular, this work uses Correlation Explanation (CorEx) to estimate Total Correlation. First, we prove that CorEx estimates of total correlation and clustering results are trustable compared to ground truth values. Second, the inferred large scale connectivity network extracted from the more extensive open fMRI datasets is consistent with existing neuroscience studies but, interestingly, can estimate additional relations beyond pair-wise regions. And finally, we show how the connectivity graphs based on Total Correlation can also be an effective tool to aid in the discovery of brain diseases.",
+        "authors": [
+          "Qiang Li",
+          "Greg Ver Steeg",
+          "Shujian Yu",
+          "Jesus Malo"
+        ],
+        "published": "2022-10-06T21:56:30Z",
+        "updated": "2022-11-14T10:57:22Z",
+        "categories": [
+          "q-bio.NC",
+          "math.ST"
+        ],
+        "doi": "10.3390/e24121725",
+        "journal_reference": "Entropy 2022, 24(12), 1725;",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2210.03231v4",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2210.03231v4",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.3390/e24121725",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2208.05770v2",
+        "title": "Functional Connectivity via Total Correlation: Analytical results in Visual Areas",
+        "abstract": "Recent studies invoke the superiority of the multivariate Total Correlation concept over the conventional pairwise measures of functional connectivity in biological networks. Those seminal works certainly show that empirical measures of Total Correlation lead to connectivity patterns that differ from what is obtained using the most popular measure, linear correlation, or its higher order and nonlinear alternative Mutual Information. However, they do not provide analytical results that explain the differences beyond the obvious multivariate versus bivariate definitions. Moreover, the accuracy of the empirical estimators could not be addressed directly because no controlled scenario with known analytical result was provided either. This point is critical because empirical estimation of information theory measures is always challenging. As opposed to previous empirical approaches, in this work we present analytical results to prove the advantages of Total Correlation over Mutual Information to describe the functional connectivity. In particular, we do it in neural networks for early vision (retina-LGN-cortex) which are realistic but simple enough to get analytical results. The presented analytical setting is also useful to check empirical estimates of Total Correlation. Therefore, once certain estimate can be trusted, one can explore the behavior with natural signals where the analytical results (that assume Gaussian signals), may not be valid. In this regard, as applications (a) we explore the effect of connectivity and feedback in the analytical retina-LGN-cortex network with natural images, and (b) we assess the functional connectivity in visual areas V1-V2-V3-V4 from actual fMRI recordings.",
+        "authors": [
+          "Qiang Li",
+          "Greg Ver Steeg",
+          "Jesus Malo"
+        ],
+        "published": "2022-08-11T12:01:26Z",
+        "updated": "2023-12-11T14:23:33Z",
+        "categories": [
+          "q-bio.NC",
+          "math.PR"
+        ],
+        "doi": "10.1016/j.neucom.2023.127143",
+        "journal_reference": "Neurocomputing 2023, 127143",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2208.05770v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2208.05770v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1016/j.neucom.2023.127143",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2206.06477v1",
+        "title": "Multivariate Information Theory Uncovers Synergistic Subsystems of the Human Cerebral Cortex",
+        "abstract": "One of the most well-established tools for modeling the brain as a complex system is the functional connectivity network, which examines the correlations between pairs of interacting brain regions. While powerful, the network model is limited by the restriction that only pairwise dependencies are visible and potentially higher-order structures are missed. In this work, we explore how multivariate information theory can reveal higher-order, synergistic dependencies in the human brain. Using the O-information, a measure of whether the structure of a system is redundancy- or synergy-dominated, we show that synergistic subsystems are widespread in the human brain. We provide a mathematical analysis of the O-information to locate it within a larger taxonomy of multivariate complexity measures. We also show the O-information is related to a previously established measure, the Tononi-Sporns-Edelman complexity, and can be understood as an expected difference in integration between system scales. Highly synergistic subsystems typically sit between canonical functional networks, and may serve to integrate those networks. We then use simulated annealing to find maximally synergistic subsystems, finding that such systems typically comprise $\\approx$10 brain regions, also recruited from multiple canonical brain systems. Though ubiquitous, highly synergistic subsystems are invisible when considering pairwise functional connectivity, suggesting that higher-order dependencies form a kind of ``shadow structure\" that has been unrecognized by established network-based analyses. We assert that higher-order interactions in the brain represent a vast and under-explored space that, made accessible with tools of multivariate information theory, may offer novel scientific insights.",
+        "authors": [
+          "Thomas F. Varley",
+          "Maria Pope",
+          "Joshua Faskowitz",
+          "Olaf Sporns"
+        ],
+        "published": "2022-06-13T21:16:11Z",
+        "updated": "2022-06-13T21:16:11Z",
+        "categories": [
+          "cs.IT",
+          "q-bio.NC",
+          "q-bio.QM"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2206.06477v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2206.06477v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2205.15364v5",
+        "title": "Associative Learning Mechanism for Drug-Target Interaction Prediction",
+        "abstract": "As a necessary process in drug development, finding a drug compound that can selectively bind to a specific protein is highly challenging and costly. Drug-target affinity (DTA), which represents the strength of drug-target interaction (DTI), has played an important role in the DTI prediction task over the past decade. Although deep learning has been applied to DTA-related research, existing solutions ignore fundamental correlations between molecular substructures in molecular representation learning of drug compound molecules/protein targets. Moreover, traditional methods lack the interpretability of the DTA prediction process. This results in missing feature information of intermolecular interactions, thereby affecting prediction performance. Therefore, this paper proposes a DTA prediction method with interactive learning and an autoencoder mechanism. The proposed model enhances the corresponding ability to capture the feature information of a single molecular sequence by the drug/protein molecular representation learning module and supplements the information interaction between molecular sequence pairs by the interactive information learning module. The DTA value prediction module fuses the drug-target pair interaction information to output the predicted value of DTA. Additionally, this paper theoretically proves that the proposed method maximizes evidence lower bound (ELBO) for the joint distribution of the DTA prediction model, which enhances the consistency of the probability distribution between the actual value and the predicted value. The experimental results confirm mutual transformer-drug target affinity (MT-DTA) achieves better performance than other comparative methods.",
+        "authors": [
+          "Zhiqin Zhu",
+          "Zheng Yao",
+          "Guanqiu Qi",
+          "Neal Mazur",
+          "Baisen Cong"
+        ],
+        "published": "2022-05-24T14:25:28Z",
+        "updated": "2023-12-15T15:02:34Z",
+        "categories": [
+          "q-bio.BM",
+          "cs.LG"
+        ],
+        "doi": "10.1049/cit2.12194",
+        "journal_reference": "Zhiqin Zhu (2023) 1-20",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2205.15364v5",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2205.15364v5",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1049/cit2.12194",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2203.10702v2",
+        "title": "Unveiling the higher-order organization of multivariate time series",
+        "abstract": "Time series analysis has proven to be a powerful method to characterize several phenomena in biology, neuroscience and economics, and to understand some of their underlying dynamical features. Despite a plethora of methods have been proposed for the analysis of multivariate time series, most of them neglect the effect of non-pairwise interactions on the emerging dynamics. Here, we propose a novel framework to characterize the temporal evolution of higher-order dependencies within multivariate time series. Using network analysis and topology, we show that, unlike traditional tools based on pairwise statistics, our framework robustly differentiates various spatiotemporal regimes of coupled chaotic maps, including chaotic dynamical phases and various types of synchronization. Hence, using the higher-order co-fluctuation patterns in simulated dynamical processes as a guide, we highlight and quantify signatures of higher-order patterns in data from brain functional activity, financial markets, and epidemics. Overall, our approach sheds new light on the higher-order organization of multivariate time series, allowing a better characterization of dynamical group dependencies inherent to real-world data.",
+        "authors": [
+          "Andrea Santoro",
+          "Federico Battiston",
+          "Giovanni Petri",
+          "Enrico Amico"
+        ],
+        "published": "2022-03-21T02:02:13Z",
+        "updated": "2022-09-12T14:24:05Z",
+        "categories": [
+          "physics.soc-ph",
+          "cs.SI",
+          "q-bio.NC"
+        ],
+        "doi": "10.1038/s41567-022-01852-0",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2203.10702v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2203.10702v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1038/s41567-022-01852-0",
+            "title": "doi"
+          }
+        ]
+      }
+    ]
+  }
+}

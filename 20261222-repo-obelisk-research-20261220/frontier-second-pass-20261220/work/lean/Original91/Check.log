@@ -1,0 +1,9 @@
+Check.lean:2:0: warning: 
+'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+@map_mul : ∀ {M : Type u_1} {N : Type u_2} {F : Type u_3} [inst : Mul M] [inst_1 : Mul N] [inst_2 : FunLike F M N]
+  [MulHomClass F M N] (f : F) (x y : M), f (x * y) = f x * f y
+Check.lean:4:8: error(lean.unknownIdentifier): Unknown constant `Algebra.algebraMap_mul`
+algebraMap : (R : Type u_1) →
+  (A : Type u_2) → {inst : CommSemiring R} → {inst_1 : Semiring A} → [self : Algebra R A] → R →+* A

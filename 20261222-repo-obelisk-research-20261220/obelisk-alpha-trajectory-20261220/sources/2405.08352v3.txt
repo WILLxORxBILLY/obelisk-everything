@@ -1,0 +1,6492 @@
+Sibson α-Mutual Information and its Variational Representations
+Amedeo Roberto Esposito, Michael Gastpar, Ibrahim Issa
+August 13, 2026
+
+arXiv:2405.08352v3 [cs.IT] 12 Aug 2026
+
+Abstract
+Information measures can be constructed from Rényi divergences much like mutual information from
+Kullback-Leibler divergence. One such information measure is known as Sibson α-mutual information and
+has received renewed attention recently in several contexts: concentration of measure under dependence,
+statistical learning, hypothesis testing, and estimation theory. In this paper, we survey and extend the
+state of the art. In particular, we introduce variational representations for Sibson α-mutual information
+and employ them in each described context to derive novel results. Namely, we produce generalized
+Transportation-Cost inequalities and Fano-type inequalities. We also present an overview of known
+applications, spanning from learning theory and Bayesian risk to universal prediction.
+
+Contents
+1 Introduction
+
+2
+
+2 Preliminaries
+2.1 Rényi Entropy . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.2 Rényi Divergences . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.3 Variational Representations of KL and Rényi divergence . . . . . . . . . . . . . . . . . . . . .
+
+4
+4
+5
+6
+
+3 Definition
+3.1 Examples . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.2 Definitions Via (Quasi-)Norms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+7
+8
+10
+
+4 Properties and Known Results
+4.1 Basic properties . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.2 Capacity and Coding Theorems . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.2.1 Maximizing over Input Distributions . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.2.2 Zero-Error Capacity with Feedback . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.2.3 Sphere-Packing and Random Coding Exponents . . . . . . . . . . . . . . . . . . . . .
+4.3 Information Leakage Measures . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.3.1 Maximal Leakage . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.3.2 Maximal α-Leakage . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.4 Connection to Other Generalized Information Measures . . . . . . . . . . . . . . . . . . . . .
+4.4.1 Arimoto mutual information . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.4.2 Csiszár mutual information . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.4.3 Lapidoth-Pfister mutual information . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+11
+11
+13
+13
+14
+14
+15
+15
+15
+16
+16
+17
+18
+
+5 Variational Representations
+5.1 Sibson α-Mutual Information and Kullback-Leibler Divergence . . . . . . . . . . . . . . . . .
+5.2 Variational Representations of Sibson α-Mutual Information . . . . . . . . . . . . . . . . . . .
+
+18
+19
+19
+
+A.R. Esposito is with the Okinawa Institute of Science and Technology (OIST), Onna-son, Japan.
+M. Gastpar is with the School of Computer and Communication Sciences, École Polytechnique Fédérale de Lausanne (EPFL),
+Lausanne, Switzerland.
+I. Issa is with the American University of Beirut.
+This paper was presented in part at the 2024 IEEE International Symposium on Information Theory, Athens, Greece.
+
+1
+
+6 Applications: Concentration of Measure
+6.1 Dependence vs Independence . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.1.1 Case α > 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.1.2 Case α < 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.2 Concentration under Dependence and a Learning Setting . . . . . . . . . . . . . . . . . . . .
+6.3 Hypothesis Testing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.4 Generalized Transportation-Cost Inequalities . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+22
+22
+22
+24
+24
+26
+26
+
+7
+
+28
+28
+29
+29
+30
+31
+32
+
+Applications: Estimation Theory
+7.1 Fano-Type Inequalities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.1.1 Bound via Arimoto mutual information . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.2 Generalized Fano Method . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.3 Bayesian Risk . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.3.1 Bernoulli Bias Estimation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.4 Universal Prediction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+8 Extension to Conditional Sibson α-Mutual Information
+
+33
+
+9 Discussion, Extensions, and Open Problems
+9.1 Negative Values of α . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9.2 Probabilistic Variational Representation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+35
+35
+36
+
+10 Conclusions
+
+38
+
+A Hölder’s Inequality
+
+39
+
+B Proofs for Section 2
+
+39
+
+C Proofs for Section 4
+
+42
+
+D Proofs for Sections 5 and 6
+
+47
+
+E Proofs for Section 7
+
+51
+
+1
+
+Introduction
+
+Shannon entropy, Kullback-Leibler (KL) divergence, and mutual information play a central role in information theory and appear in a wide array of applications including (but not limited to) hypothesis testing [1],
+gambling [2, 3], probability distribution estimation [4], and machine learning [5], among others [6, 7]. The
+Rényi generalization of Shannon entropy and KL divergence [8] have subsequently extended the corresponding
+results [9], and found new applications in guessing problems [10], cut-off rates in block coding [11], nonparametric density estimation [12], image ranking [13], etc. As such, despite the existence of other generalizations,
+the Rényi generalizations are well established and well documented in the information theory literature.
+By contrast, there are multiple proposals for (Rényi type) generalizations of mutual information [14, 15,
+11, 16, 17], with no consensus in the literature on the “correct” one. We are interested in Sibson α-mutual
+information [14], which is given by
+"
+
+α  α1 #
+α
+dPXY
+(1)
+Iα (X, Y ) =
+log EPY
+E PX
+,
+α−1
+dPX PY
+dPXY
+for α ∈ (0, 1) ∪ (1, ∞). Iα (X, Y ) considers an α-th moment of the Radon-Nikodym derivative dP
+with
+X PY
+respect to PX (and then averaged over PY ). Equivalently, it is related to the cumulant generating function
+dPXY
+of log dP
+, the expectation of which yields (Shannon) mutual information; in this sense, it is a natural
+X PY
+quantity to study.
+This paper is intended to both make a case for the adoption of Sibson α-mutual information [14] as the
+“standard” generalization, and provide a reference document for it. As such, we review (and in some cases
+strengthen) existing results concerning Sibson α-mutual information, as well as provide new results.
+
+2
+
+Summary
+Definition: If α ∈ (0, 1) ∪ (1, ∞),
+
+(1, ∞), βi > 0 and
+
+Iα (X, Y ) = Dα (PXY ∥PX Q⋆Y )
+"
+α  1 #
+
+α
+α
+dPXY
+=
+log EPY
+EPX
+,
+α−1
+dPX PY
+
+
+where Q⋆Y (y) ∝ EPX PYα|X (y|X)
+
+ 1
+
+α
+
+P
+
+i 1/βi = 1,
+
+(α − 1)Iα (X, Y ) ≤
+n
+
+n 
+X
+i=1
+
+1
+α−
+βi
+
+
+Iαβi (X, Yi ).
+
+Connection to Kullback-Leibler divergence (Theorem 5.1): For α ∈ (0, 1) ∪ (1, ∞),
+
+.
+
+(1 − α)Iα (X, Y )
+I1 (X, Y ) = I(X; Y ) = mutual information
+= min {αD(RXY ∥PXY ) + (1 − α)D(RXY ∥PX RY )}
+
+
+RXY
+dPXY
+I∞ (X, Y ) = log EPY ess sup
+= maximal leakage.
+dPX PY
+PX
+Variational Representation 1 (Theorem 5.2): For
+α ∈ (0, 1) ∪ (1, ∞),
+When X and Y are discrete random variables,
+α
+!1/α
+Iα (X, Y ) = sup
+log EPXY [exp ((α − 1)f (X, Y ))]
+X X
+α
+α
+−1
+α
+f :X ×Y→R
+log
+PX (x)PY |X (y|x)
+.
+Iα (X, Y ) =
+α−1
+− E ∗ [log E [exp (αf (X, Y ))]],
+y∈Y
+x∈X
+RY
+
+Equivalent definition via norms (Theorem 3.2):
+Iα (X, Y ) = log
+
+dPY |X
+dPY
+
+(y) ∝ EPX|Y =y [exp ((α − 1)f (X, y))]
+where for α > 1,
+and for 0 < α < 1, RY∗ (y) = Q⋆Y (y).
+
+.
+Lα−1 (PX|Y )
+
+α−1
+
+L α
+
+(PY )
+
+Elementary properties (Theorem 4.1): For α ∈ (0, ∞],
+1. Asymmetry: Iα (X, Y ) ̸= Iα (Y, X);
+2. Continuity in α of the mapping α → Iα (X, Y );
+3. Non-decreasability in α: if α1 ≤
+Iα1 (X, Y ) ≤ Iα2 (X, Y ) ≤ L (X→Y );
+
+Variational Representation 2 (Theorem 5.4): For
+α ∈ (1, ∞),
+
+
+EPXY [g(X, Y )]
+α−1
+exp
+Iα (X, Y ) = sup
+1 ,
+α
++
+g:X ×Y→R maxy (EP [g β (X, y)]) β
+X
+
+α2 then
+
+4. Non-negativity: Iα (X, Y ) ≥ 0 with Iα (X, Y ) = 0 if
+and only if X and Y are independent;
+5. Additivity: if {(Xi , Yi )}n
+i=1 is a set of independent
+pairs
+of
+random
+variables
+then Iα (X n , Y n ) =
+Pn
+i=1 Iα (Xi , Yi );
+6. Data-Processing Inequality:
+if X − Y − Z
+forms a Markov Chain then, Iα (X, Z) ≤
+min{Iα (X, Y ), Iα (Y, Z)};
+7. Invariance: If f (·) and g(·) are injective, then
+Iα (f (X), g(Y )) = Iα (X, Y ).
+Bounds via Rényi entropy (Theorem 4.2): If PXY admits a pmf,
+
+if α ∈ (0, 1) replace sup with inf, and max with min.
+Dependence vs. Independence (Theorem 6.2): Let E
+be a measurable event and Ey = {x : (x, y) ∈ E}. Then,
+for α > 1,
+
+
+1
+α−1
+Iα (X, Y ) ,
+PXY (E) ≤ max PX (Ey ) β exp
+y
+α
+where 1/α + 1/β = 1. See Table 1 for more details.
+Transportation-Cost Inequality (Theorem 6.7): Let
+1
+0 < α < 1, φ(x) = α−1
+log(x), and f : X × Y → R. If for
+all y ∈ R, there exist κ, c ∈ R such that:
+log EPX [exp(κf (·, y))] ≤
+
+κ2 c
+XY
+− EntP
+(exp((α − 1)κf ))
+φ
+2
+
+then
+
+r
+
+2cIα (X, Y )
+.
+α
+Fano-type inequality (Theorem 7.2): Let X be a discrete random variable, p⋆ = maxx PX (x) and X̂MAP be
+the optimal estimator of X given Y , and p̂ = Pr(X =
+X̂MAP ). Then, for all α > 1 and γ > 0,
+ α−1
+
+
+α
+α
+Iα (X, Y ) − 1
+exp α−1
+p⋆ (γ + 1) α−1 +1 − p⋆
+α
+p̂ ≤
+γ
+EPXY [f ] − EPX PY [f ] ≤
+
+Iα (X, Y ) ≤ min{H 1 (X), H 1 (Y )}.
+α
+
+PX
+
+∗
+dRY
+dPY
+
+α
+
+Convexity (Theorem 4.4): Iα (X, Y ) is
+• convex in PY |X for α < 1 (for fixed PX ),
+• concave in PX for α ≥ 1 (for fixed PY |X ),
+
+while exp α−1
+Iα (X, Y ) is
+α
+• for α < 1: concave in PY |X (for fixed PX ),
+• for α ∈ (0, 1) : convex in PX (for fixed PY |X ),
+• for α ∈ (1, ∞) : convex in PY |X (for fixed PX ),
+concave in PX (for fixed PY |X ).
+Convexity (Theorem 5.1): For α ∈ (0, 1) ∪ (1, ∞),
+(1 − α)Iα (X, Y ) is concave in α.
+Tensorization bound for conditionally independent observations (Theorem 4.6): For α ∈ (0, 1) ∪
+
+3
+
+Bayesian Risk Lower Bound (Theorem 7.7): For every α > 1 and ρ > 0, the Bayesian risk in estimating W
+from X must satisfy
+
+
+
+α−1
+RB ≥ ρ 1 − exp
+(Iα (W, X) + log(LW (ρ)))
+,
+α
+where LW (ρ) denotes the small-ball probability of W .
+
+We give special attention to the notion of variational representations — a powerful tool for the study of
+information measures, allowing us to employ them in many different settings and fields, including: functional
+analysis [18, 19, 20, 21, 22, 23, 24, 25, 26, 27], probability theory [28, 19, 29, 30, 31, 32, 33, 34, 35, 32], geometry [36], statistics [37, 38, 39, 40, 41], etc. A well-known variational characterization is the Donsker-Varadhan
+representation of the Kullback-Leibler divergence, originally stated in [18] (see also [19, Section 10]). This
+simple but fundamental equality has been instrumental in providing groundbreaking results in probability
+theory and concentration of measure via the connection (through functional analytical arguments) to Wasserstein and total variation distances [42, 43, 29, 19, 44, 32, 45]. Moreover, it has recently been used to provide
+bounds on the exploration bias [46] and on the expected generalization error of learning algorithms [47].
+Variational representations have also been found for Rényi α-divergences [48, 23] and f -divergences [49, 50].
+Leveraging said representations allowed for the connection of most divergences to both transportation-cost
+inequalities and, consequently, the expected generalisation error of learning algorithms [27, 25]. Although
+Sibson α-mutual information stems from Rényi α-divergence, it does not currently possess a variational representation mimicking the existing ones. In this work, among the other contributions, we will provide various
+novel variational characterizations for Sibson α-mutual information:
+• one similar to the one provided for the Kullback-Leibler divergence [9], see Theorem 5.1;
+• one similar to the one advanced for Rényi divergences [48, 23], see Theorems 5.2 and 5.4.
+Moreover, we also attempted to provide a representation similar to the one1 used to define Maximal
+Leakage [53] which resulted in Theorem 9.1. However, for this representation, we cannot actually prove
+equality but only an inequality.
+The outline of the paper is as follows. Section 2 provides a brief review of basic properties of the
+Rényi entropy and divergence. Section 3 reviews the definition of Sibson α-mutual information from several
+perspectives, including a definition via norms. It also provides a number of basic examples. Section 4 reviews
+the basic properties of Sibson α-mutual information, thereby adding a number of novel properties to the
+state of the art. The properties show that Sibson α-mutual information is consistent with an axiomatic view
+of a generalized mutual information measure (e.g., data processing inequality, zero if and only if X and Y
+are independent, boundedness for finite X or Y , etc.). Section 5 contains new contributions in the shape of
+several variational representations of Sibson α-mutual information. Applications are presented in Section 6
+and Section 7. In Section 6, applications to concentration of measure are introduced. In Section 7, applications
+to estimation theory are presented, including Fano-type inequalities and lower bounds on the Bayesian risk.
+Extensions are studied in Section 8 and Section 9. Specifically, Section 8 considers the problem of defining
+a conditional version of Sibson α-mutual Information. Several definitions can be advanced and in Section 8,
+rather than advocating for a specific choice, we propose a principled method to endow every possible definition
+with an operational meaning in a corresponding hypothesis testing problem. To conclude, Section 9 considers
+the problem of extending Sibson α-mutual information to negative values of α and takes the first steps towards
+proposing yet another variational representation that is closer in spirit to the one used to define Maximal
+Leakage.
+Of the results presented, the following are, to the best of our knowledge, entirely novel: Theorem 4.2, Theorem 4.6, the results in Section 5, Theorem 6.7, Theorem 6.8, Theorem 7.2, Theorem 7.3, Theorem 7.4, Theorem 7.6 and Theorem 9.1.
+
+2
+
+Preliminaries
+
+We briefly review Rényi entropy, conditional Rényi entropy, and Rényi divergence, as they will be useful in
+the remainder of the paper.
+
+2.1
+
+Rényi Entropy
+
+Rényi entropy is a generalization of Shannon entropy; in fact it is the unique family of entropy measures that
+satisfy the additivity property (under some mild assumption on the form of the measure; for more details
+see [8] and [54]).
+1 Similar representations, stemming from the one proposed for Maximal Leakage, have also been advanced in [51, 26, 52].
+However, these representations typically involve other generalized information measures (such as Arimoto’s mutual information)
+or entirely novel objects.
+
+4
+
+Definition 2.1 (Rényi Entropy). Given a discrete random variable X ∈ X and α ∈ (0, 1) ∪ (1, ∞), the Rényi
+entropy of order α is given by
+Hα (X) =
+
+X
+1
+log
+PX (x)α .
+1−α
+
+(2)
+
+x∈X
+
+It is easy to check that Rényi entropy could be rewritten in terms of Lp norms:
+Hα (X) =
+
+α
+log ∥PX ∥α .
+1−α
+
+(3)
+
+For α ≥ 1, the quantity inside the log is a norm; but it is only a quasi norm for α ∈ (0, 1) as it does not
+satisfy the triangle inequality. This form inspired Arimoto’s defintion of conditional Rényi entropy [15]:
+Definition 2.2 (Conditional Rényi Entropy). Given a pair of discrete random variables (X, Y ) ∈ X × Y
+and α ∈ (0, 1) ∪ (1, ∞), the conditional Rényi entropy of X given Y of order α is given by
+Hα (X|Y ) =
+
+
+
+α
+log EPY PX|Y (.|Y ) α
+1−α
+
+X
+α
+log
+=
+1−α
+
+y∈Y
+
+2.2
+
+X
+
+PXY (x, y)
+
+α
+
+(4)
+! α1
+.
+
+(5)
+
+x∈X
+
+Rényi Divergences
+
+Rényi divergences [8] generalize KL divergence and are central to the study of information measures. They
+also play a pivotal role in generalizing mutual information, like in the case of Sibson α-mutual information.
+We follow the conventions discussed by van Erven and Harremoës [9] (in their review of Rényi and KullbackLeibler divergences).
+Definition 2.3. Given two distributions P and Q on a common alphabet X , and α ∈ (0, 1) ∪ (1, ∞), the
+Rényi divergence of order α between P and Q is defined as follows:
+Z
+1
+Dα (P ∥Q) =
+log
+pα q 1−α dµ,
+(6)
+α−1
+X
+dQ
+dP
+and q =
+are the Radon-Nikodym
+dµ
+dµ
+derivatives with respect to µ. For α ∈ {0, 1, ∞}, we define Dα by continuous extensions:
+where µ is any measure satisfying P ≪ µ and Q ≪ µ, and p =
+
+D0 (P ∥Q) = lim Dα (P ∥Q),
+
+(7)
+
+D1 (P ∥Q) = lim Dα (P ∥Q),
+
+(8)
+
+D∞ (P ∥Q) = lim Dα (P ∥Q).
+
+(9)
+
+α→0
+α↑1
+
+α→∞
+
+A few remarks about the definition are in order. First, it is easy to check that Equation (6) does not
+depend on the choice of µ (as long as it dominates P and Q). Second, it turns out that
+D1 (P ∥Q) = D(P ∥Q),
+
+(10)
+
+where D(·∥·) is the Kullback-Leibler divergence, so that Rényi divergence generalizes KL divergence. Furthermore, we may rewrite Equation (6) by integrating with respect to P :
+Z  α−1
+p
+dP
+q
+X
+" 
+#
+α−1
+1
+p
+=
+log EP
+;
+α−1
+q
+
+Dα (P ∥Q) =
+
+1
+log
+α−1
+
+5
+
+(11)
+(12)
+
+or with respect to Q when α ∈ (0, 1):
+Z  α
+1
+p
+log
+dQ
+α−1
+q
+X
+ α 
+1
+p
+=
+log EQ
+;
+α−1
+q
+
+Dα (P ∥Q) =
+
+or whenever
+
+dP
+exists, we can integrate with respect to either P or Q:
+dQ
+"
+α−1 #
+dP
+1
+log EP
+Dα (P ∥Q) =
+α−1
+dQ
+
+α 
+1
+dP
+=
+log EQ
+.
+α−1
+dQ
+
+(13)
+(14)
+
+(15)
+(16)
+
+Finally, if X is a finite or countably infinite alphabet, the definition reduces to:
+Dα (P ∥Q) =
+
+X
+1
+log
+P (x)α Q(x)1−α .
+α−1
+
+(17)
+
+x∈X
+
+As for the limiting cases, we have [9, Theorem 4, Theorem 6]
+
+
+p
+D∞ (P ||Q) = log ess sup
+,
+q
+P
+D0 (P ||Q) = − log Q (p > 0) .
+
+2.3
+
+(18)
+(19)
+
+Variational Representations of KL and Rényi divergence
+
+The Donsker-Varadhan variational representation of KL divergence [19, Section 10] can be stated as follows:
+let P and Q be two probability measures such that P is absolutely continuous with respect to Q (i.e., such
+that if for some event E, Q(E) = 0 then P (E) = 0 as well), one can show that [45, Theorem 5.6]
+ 
+D(P ∥Q) = sup EP [f ] − log EQ ef ,
+(20)
+f ∈B(X )
+
+where B(X ) is the space of bounded functions acting on X .
+One can derive analogous results for Rényi divergences. First, one can connect Rényi divergence to KL
+divergence via the following lemma.
+Lemma 2.1. For all α ∈ (0, 1) ∪ (1, ∞),
+(1 − α)Dα (P ∥Q) = inf {αD(R∥P ) + (1 − α)D(R∥Q)}.
+R
+
+(21)
+
+Furthermore, the objective function in braces is a convex and continuous function of R.
+In this lemma, continuity should be understood in the sense of the discussion in [9, Section III.D]. This
+lemma is well known, see e.g. [9, Theorem 30] or [55]. For completeness, a proof is included in Section B.1.
+Moreover, Rényi divergence admits a representation akin to the Donsker-Varadhan representation of KL
+divergence, first observed by [48]. Indeed, as done in [23], one can utilize Theorem 2.1 to derive:
+Lemma 2.2 (Variational Representation of Rényi divergence). For all α ∈ (0, 1) ∪ (1, ∞)
+i 1
+h
+
+
+1
+1
+Dα (P ||Q) = sup
+log EP e(α−1)f − log EQ eαf .
+α
+α
+−
+1
+α
+f
+A simplified proof of this lemma is included in Section B.2.
+
+6
+
+(22)
+
+3
+
+Definition
+
+We begin by stating the definition of Sibson’s α-mutual information.
+Definition 3.1. Let PXY be a joint distribution over X ×Y and denote with PX PY the corresponding product
+of the marginals. Let α ∈ [0, ∞], then the Sibson α-mutual information (sometimes also referred to as Sibson
+mutual information of order α) between X and Y is defined as follows:
+Iα (X, Y ) =
+
+min
+
+QY ∈P (Y)
+
+Dα (PXY ∥PX QY ),
+
+(23)
+
+where P (Y) denotes the set of probability distributions over Y.
+The definition is a generalization of Shannon’s mutual information, as I1 (X, Y ) = I(X; Y ).
+Remark 3.1. It is possible to see that Definition 3.1 represents a generalization of the notion of Information
+Radius that Sibson built starting from Rényi divergence [14, Definition 2.1]:
+Let (µ1 , . . . , µn ) be a familyPof probability measures and (w1 , . . . , wn ) be a set of weights satisfying wi ≥ 0
+n
+for i = 1, . . . , n and such that i=1 wi > 0. For α ≥ 1, the information radius of order α is defined as:
+!
+X
+1
+min log
+wi exp((α − 1)Dα (µi ∥ν)) .
+∑
+α − 1 ν≪ i wi µi
+i
+In particular, for illustrative purposes, consider a discrete setting. Assume that one has two random variables
+X, Y jointly distributed according to PXY , one can think of µi = PY |X=i and wi = PX (i). Leveraging then
+the geometric averaging present in Rényi’s information measures i.e.,
+Dα (PX PY |X ∥PX QY ) =
+
+
+
+1
+log EPX exp (α − 1)Dα (PY |X ∥QY ,
+α−1
+
+(24)
+
+one can see that the information radius is a special case of Equation (23) which we consider as our de-facto
+definition of Sibson α-mutual information.
+Note that Dα (PXY ||PX QY ) is convex in QY [9, Theorem 12]. Indeed, one can derive a closed-form
+expression for the minimizer Q⋆Y and, consequently, a simple closed-form expression for Iα (X, Y ):
+Theorem 3.1. Consider α ∈ (0, 1) ∪ (1, ∞). Then
+Iα (X, Y ) = Dα (PXY ∥PX Q⋆Y )
+"
+α  α1 #
+
+α
+dPXY
+=
+log EPY
+,
+E PX
+α−1
+dPX PY
+
+(25)
+(26)
+
+where
+h
+α i α1
+dPXY
+EPX dP
+X PY
+=
+
+h
+α i α1  .
+dPY
+dPXY
+EPY EPX dPX PY
+
+dQ⋆Y
+
+(27)
+
+If α ≥ 1 and PXY is not absolutely continuous with respect to PX PY , then Iα (X, Y ) = +∞. Moreover,
+
+
+dPXY
+I0 (X, Y ) = − ess sup log PX
+(28)
+(X, Y ) > 0 ,
+dPX PY
+PY
+and I∞ (X, Y ) = lim Iα (X, Y )
+α→∞
+
+
+dPXY
+= log EPY ess sup
+.
+dPX PY
+PX
+The proof of this theorem is given in Section B.3.
+
+7
+
+(29)
+
+Remark 3.2. A more “rigorous” way of writing Equation (26) would be to consider a dominating measure
+µ and then write the Radon-Nikodym derivatives with respect to this measure. However, we opt for the above
+form as it is more illustrative, while measure-theoretic issues may hinder readability.
+Remark 3.3. Equation (27) may not be well-defined if the denominator is infinite, in which case indeed
+Iα (X, Y ) = ∞.
+If X and Y are discrete random variables, then the expression simplifies to
+X
+α
+Iα (X, Y ) =
+log
+PY (y)
+α−1
+
+X
+
+y∈Y
+
+=
+
+X
+α
+log
+α−1
+
+y∈Y
+
+X
+
+
+PX (x)
+
+x∈X
+
+PY |X (y|x)
+PY (y)
+!1/α
+
+PX (x)PY |X (y|x)α
+
+,
+
+α !1/α
+
+(30)
+
+x∈X
+
+where, without loss of generality, we assumed that PY has full support over Y. Moreover, the minimizing
+probability mass function in Equation (25) can be expressed as
+P
+Q⋆Y (y) = P
+
+x∈X PX (x)PY |X (y|x)
+
+P
+
+ỹ∈Y
+
+
+α 1/α
+
+x∈X PX (x)PY |X (ỹ|x)
+
+
+α 1/α
+
+.
+
+(31)
+
+Similarly, if X and Y are jointly continuous random variables then we can replace sums with integrals
+and PMFs with pdfs in Equation (30). The closed-form expression can be extended to α = ∞:
+X
+PY |X=x (y) = L (X→Y ) ,
+(32)
+I∞ (X, Y ) = log
+max
+x:
+y∈Y PX (x)>0
+
+where L (X→Y ) denotes the maximal leakage between X and Y [53]. A more extensive treatise on the
+connection between Maximal Leakage and Iα is deferred to Section 4.3.1.
+Remark 3.4. One could also attempt to extend the definition of Sibson α-mutual information for negative
+values of α. An informal discussion of this extension and its potential applications is provided in Section 9.1.
+Indeed, assuming a closed-form expression analogous to the positive case, such an object could naturally arise
+in contexts like those discussed in Sections 6.1 and 7.3. However, a rigorous formulation would involve
+additional technical challenges beyond the scope of this work. We therefore refrain from a formal treatment
+and simply refer the reader to instances where such an extension has been used, e.g., [41, Appendix D.2].
+
+3.1
+
+Examples
+
+The closed-form expression for Sibson α-mutual information makes it relatively simple to compute. We
+provide a few examples.
+Example 3.1 (Binary Symmetric Channel). Assume that X = Ber(1/2), and that PY |X=x (y) = ϵ1x̸=y +
+(1 − ϵ)1x=y , i.e. one has a Binary Symmetric Channel (BSC) with error probability ϵ. If Y is the outcome
+of X after being passed through the BSC, one has that Y = Ber(1/2). Then for α ∈ (0, +∞)
+
+
+1
+1
+α
+α
+Iα (X, Y ) = Iα (Y, X) =
+(ϵ + (1 − ϵ) )
+log
+α−1
+21−α
+1
+log (ϵα + (1 − ϵ)α )
+(33)
+= log 2 +
+α−1
+= log 2 − h2,α (ϵ),
+where h2,α (ϵ) denotes the binary Rényi Entropy of the distribution (ϵ, 1 − ϵ).
+For the limiting case α = 0, we find
+I0 (X, Y ) = I0 (Y, X) = 0;
+
+8
+
+(34)
+
+Figure 1: Behaviour of Iα (X, Y ) as a function of α for the BSC(1/4) with X = Ber(1/2). The log is taken
+with base 2.
+for the case α = 1, i.e., mutual information, we find
+I1 (X, Y ) = I1 (Y, X) = I(X; Y )
+= log 2 + (1 − ϵ) log(1 − ϵ) + ϵ log(ϵ)
+= log 2 − h2 (ϵ),
+
+(35)
+
+and for the limiting case α = ∞, we find
+I∞ (X, Y ) = I∞ (Y, X) = log (2 max{ϵ, 1 − ϵ})
+= log 2 − h2,∞ (ϵ).
+
+(36)
+
+Figure 1 depicts the behavior of Iα (X, Y ) of a Binary Symmetric Channel with ϵ = 1/4 as a function of α.
+The symmetry in the previous example is due to the choice of the joint distribution (a doubly symmetric
+binary source). However, Iα (X, Y ) is not necessarily symmetric as the following example shows:
+Example 3.2 (Binary Erasure Channel). Assume that X = Ber(1/2) and that PY |X=x (y) = (1 − δ)1y=x +
+δ 1y=e , i.e., one has a Binary Erasure Channel (BEC) with erasure probability δ. Assume Y is the outcome
+of X after being passed through the BEC. Then, if α ∈ (0, +∞)
+α−1
+α
+log(δ + (1 − δ)2 α )
+α−1
+
+1
+α
+Iα (Y, X) =
+log δ + (1 − δ)2α−1 α .
+α−1
+
+Iα (X, Y ) =
+
+(37)
+(38)
+
+For the limiting case α = 0, we find
+
+I0 (X, Y ) = 0 and I0 (Y, X) = log
+
+
+2
+,
+1+δ
+
+(39)
+
+for the case α = 1, i.e., mutual information, we find
+I1 (X, Y ) = I1 (Y, X) = I(X; Y ) = (1 − δ) log 2,
+
+(40)
+
+I∞ (X, Y ) = log(2 − δ) and I∞ (Y, X) = log 2.
+
+(41)
+
+whereas
+
+Hence, this example illustrates the asymmetry of Sibson α-mutual information. Figure 2 and Figure 3
+depict the behavior of, respectively, Iα (X, Y ) and Iα (Y, X) of a Binary Erasure Channel with δ = 1/4 as a
+function of α.
+9
+
+Figure 3: Behaviour of Iα (Y, X) as a function of α
+for the BEC(1/4) with X = Ber(1/2). The log is
+taken with base 2.
+
+Figure 2: Behaviour of Iα (X, Y ) as a function of α
+for the BEC(1/4) with X = Ber(1/2). The log is
+taken with base 2.
+
+One can also compute the Sibson α-mutual information for continuous random variables.
+2
+Example 3.3 (Gaussian channel with Gaussian inputs). Assume X ∼ N (0, σX
+) i.e., X is a Gaussian
+2
+2
+random variable with mean 0 and variance σX . If Y ∼ N (0, σY ) and α ∈ (0, +∞)
+
+
+2
+1
+σX
+Iα (X, X + Y ) = log 1 + α 2 .
+(42)
+2
+σY
+
+Clearly, for α = 1, this recovers the classic and well known mutual information expression for jointly Gaussian
+random variables. Moreover, as α increases, Iα (X, X + Y ) increases without bound irrespective of the values
+2
+> 0 and σY2 .
+of σX
+As a last example, let us consider a setting in which I(X; Y ) = +∞ but Iα (X, Y ) < +∞ for 0 < α < 1.
+Example 3.4. Let Y be a discrete random variable with support on [2, +∞) ∩ N and such that P (y) =
+1
+1
+C y(log2 (y)) for y ≥ 2 and with C = 2.10974. Let now X = g(Y ) with g deterministic and bijective. One has
+
+P∞
+that I(X; Y ) = H(Y ) = C1 y=2 y log12 (y) log Cy log2 (y) = +∞ (by the integral test).
+However,
+X
+1
+α
+Iα (X, Y ) = H1/α (Y ) =
+log
+PY (y) α
+α−1
+y
+X
+1
+α
+(43)
+log
+=
+< +∞,
+2α̂
+α̂
+α̂
+α−1
+y C y log (y)
+where α̂ = 1/α. Since 0 < α < 1 one has that α̂ > 1 and the sum in Equation (43) converges for every
+0 < α < 1.
+
+3.2
+
+Definitions Via (Quasi-)Norms
+
+Another insightful perspective on Rényi α-divergence and Sibson α-mutual information is via norms. To that
+end, given a random variable X and a function f , the Lp -norm with respect to PX is defined as follows,
+∥f (X)∥Lp (PX ) = (EPX [|f (X)|p ])
+
+1/p
+
+(44)
+
+,
+
+where p ≥ 1. For p ∈ (0, 1), the above definition yields a quasi-norm. Now, Sibson α-mutual information can
+be written as:
+Corollary 3.2. For all α ∈ (0, 1) ∪ (1, ∞), we can express Iα (X, Y ) as
+(α − 1)
+Iα (X, Y ) = log
+α
+
+dPXY
+dPX PY
+
+10
+
+.
+Lα (PX ) L1 (P )
+Y
+
+(45)
+
+For α > 1, the following alternative representation holds:
+Iα (X, Y ) = log
+
+dPY |X
+dPY
+
+.
+Lα−1 (PX|Y )
+
+L
+
+(46)
+
+α−1
+α (PY )
+
+The following is well known (a proof is included for completeness in Section B.4):
+Lemma 3.3. For all 0 ≤ p ≤ q, we have ∥f ∥Lp (PX ) ≤ ∥f ∥Lq (PX ) .
+When we combine the expressions given in Theorem 3.2 with Theorem 3.3, we can conclude that Iα (X, Y )
+is a non-decreasing function of α. Another feature of the expressions given in Theorem 3.2 is a natural
+connection to Shannon information measures. To this end, we leverage the following lemma (proved, for
+completeness, in Section B.4).
+Lemma 3.4.
+lim ∥X∥Lp (PX ) = exp EPX [log |X|] .
+
+p→0+
+
+Corollary 3.5. If Iα (X, Y ) < ∞ for some α > 1, then
+
+
+
+dPY |X
+lim+ Iα (X, Y ) = log exp EPY log exp EPX|Y log
+dPY
+α→1
+
+
+dPY |X
+= EPXY log
+= I(X; Y ).
+dPY
+
+4
+
+(47)
+
+(48)
+
+Properties and Known Results
+
+We now present properties and well-known results about Sibson α-mutual information. We start by showing
+that it satisfies “axiomatic” properties of an information measure (e.g., non-negativity, data processing inequality, etc.). We further consider convexity properties, behaviour of Iα in terms of α, as well as tensorization
+results.
+In Section 4.2, we characterise the so-called Sibson capacity and relate Sibson α-MI to the zero-error
+capacity and the random coding exponent. We will conclude by presenting its connection to information
+leakage measures (Section 4.3) and other generalizations of Shannon’s mutual information that stem from
+Rényi divergences (Aritmoto, Csiszár, Lapidoth-Pfister, Section 4.4). Some of the proofs for this Section can
+be found in Section C. Other proofs will be omitted to avoid meaningful overlap with the literature. The
+material contained in this Section can also be found in [11, 14, 16, 52, 53, 56, 57, 58, 59, 60].
+
+4.1
+
+Basic properties
+
+Theorem 4.1 (Axiomatic properties). Given two jointly distributed random variables X, Y , and α ∈ (0, +∞),
+Sibson α-mutual information Iα (X, Y ) satisfies the following set of properties:
+i) Non-negativity: Iα (X, Y ) ≥ 0 with Iα (X, Y ) = 0 if and only if X and Y are independent;
+ii) Data processing inequality: Let X, Y, Z be three random variables jointly distributed according to PXY Z .
+If X − Y − Z forms a Markov Chain then,
+Iα (X, Z) ≤ min{Iα (X, Y ), Iα (Y, Z)};
+
+(49)
+
+iii) Invariance under injective transformations: Let f : X → X̃ and g : Y → Ỹ be two injective mappings,
+then
+Iα (f (X), g(Y )) = Iα (X, Y )
+(50)
+iv) Additivity:
+if {(Xi , Yi )}ni=1 is a set of independent pairs of random variables then Iα (X n , Y n ) =
+Pn
+I
+(X
+,
+i Yi ).
+i=1 α
+
+11
+
+One may argue that the above properties should be satisfied by any “reasonable” information measure,
+and they are indeed satisfied by Sibson’s mutual information. They essentially follow from the properties of
+Rényi divergence. For completeness, a proof of this theorem is included in Section C.1.
+Moreover, intuitively, a finite random variable cannot have infinite mutual information with another
+variable. This holds true for Sibson α-mutual information as well:
+Theorem 4.2 (Boundedness). Let X, Y be two random variables jointly distributed according to PXY and
+assume that PXY admits a pmf. If α ∈ (0, +∞), then
+Iα (X, Y ) ≤ min{H α1 (X), H α1 (Y )},
+
+(51)
+
+where equality to H α1 (Y ) holds if and only if Y is a deterministic function of X.
+We note that, while the upper bounds appear in the literature, to the best of our knowledge, the condition
+after Equation (51) has not been stated before. A proof is included in Section C.2.
+In the following, we provide analytical properties of Sibson α-mutual information, in terms of the parameter α, as well as in terms of PX and PY |X .
+Theorem 4.3 (Elementary properties). Given two jointly distributed random variables X, Y , and α ∈
+(0, +∞), Sibson α-mutual information Iα (X, Y ) satisfies the following set of properties:
+i) Asymmetry: Iα (X, Y ) ̸= Iα (Y, X);
+ii) Continuity in α: the mapping α → Iα (X, Y ) is continuous;
+iii) Non-decreasability in α: if α1 ≤ α2 then Iα1 (X, Y ) ≤ Iα2 (X, Y ) ≤ L (X→Y ) .
+For completeness, a proof of this theorem is included in Section C.3. It is particularly important to
+understand convexity properties for studying optimization problems involving Sibson α-mutual information:
+Theorem 4.4 (Convexity properties). Given two random variables X, Y jointly distributed according to
+PXY , Iα (X, Y ) satisfies the following convexity/concavity properties:
+i) if α ≤ 1 then, given PX , Iα (X, Y ) is convex in PY |X ;
+ii) if α ≥ 1 then, given PY |X , Iα (X, Y ) is concave in PX ;
+
+iii) exp α−1
+α Iα (X, Y ) is
+(a) convex in PY |X for a given PX if α ∈ (1, +∞);
+(b) concave in PY |X for a given PX if α ∈ (0, 1);
+(c) concave in PX for a given PY |X if α ∈ (1, +∞);
+(d) convex in PX for a given PY |X if α ∈ (0, 1).
+For completeness, a proof of this theorem is included in Section C.4.
+A statement resembling a data-processing inequality also holds for Sibson α-mutual information, namely,
+for the special case of two independent random variables X and Z, and an arbitrarily dependent third random
+variable Y.
+Theorem 4.5 ([61, Lemma 2]). If X and Z are independent, then
+Iα (X, (Y, Z)) ≤ Iα ((X, Z), Y ).
+
+(52)
+
+For completeness, a proof is included in Section C.5.
+Finally, we provide a (seemingly new) tensorization result for an ensemble of random variables satisfying
+a conditional independence property, linking Sibson α-mutual information terms of various orders.
+Theorem 4.6 (Tensorization bound in the conditionally independent case). Let Y1 , Y2 , . . . , Yn be conditionally independent given X. For α ∈ (0, 1) ∪ (1, ∞),
+
+n 
+X
+1
+(α − 1)Iα (X, Y n ) ≤
+(53)
+α−
+Iαβi (X, Yi ),
+βi
+i=1
+where βi > 0 for all i, and
+
+n
+X
+1
+i=1
+
+βi
+
+= 1.
+
+12
+
+A proof is included in Section C.6. The above bound can be seen as a composition result for Sibson
+α-mutual information. Similar composition results for mutual information measures (including Sibson’s)
+have been studied in [60], where the limit and exponential rate of convergence are derived. As done here,
+these results also assume conditionally independent observations. By contrast, the above result differs by
+deriving finite n bounds (as opposed to asymptotic bounds) and using different Sibson orders Iαβi (X, Yi ).
+Considering the case of n = 2 and taking the limit as α goes to infinity recovers the composition result of
+Maximal Leakage [53, Lemma 6]. Finite n composition bounds have been derived for a variant of Maximal
+Leakage called Binary Maximal Leakage [62].
+Moreover, composition results are particularly interesting in the context of differential privacy [63, 64]. In
+that setup however, adaptive composition is allowed, i.e., the observations are not conditionally independent
+(with constraints imposed on PYi |X,Y1 =y1 ,...,Yi−1 =yi−1 ). Adaptive composition bounds for Sibson α-mutual
+information are not discussed in the literature, except for Maximal Leakage with binary inputs [65].
+
+4.2
+
+Capacity and Coding Theorems
+
+In this section, we briefly discuss applications of Sibson α-mutual information in classical coding theorems.
+4.2.1
+
+Maximizing over Input Distributions
+
+For a fixed channel PY |X , the Shannon capacity is given by
+sup I(X; Y ) = sup inf D(PXY ||PX QY )
+PX
+
+PX Q Y
+
+= inf max D(PY |X=x ||QY ),
+QY x∈X
+
+(54)
+(55)
+
+where in the last equality, we assumed X is finite. Maximizing Sibson α-mutual information, which we may
+term the Sibson capacity, yields an analogous result:
+Theorem 4.7 ([11, Proposition 1]). Suppose X is finite and fix PY |X . Then for all α > 0,
+sup Iα (X, Y ) = inf sup Dα (PY |X=x ||QY ).
+PX
+
+QY x∈X
+
+(56)
+
+For α = 1, this is simply Equation (54). As observed by Csiszár [11], this endows Sibson capacity with a
+geometrical interpretation analogous to that of Shannon capacity: it is the smallest radius that includes all
+PY |X=x “points”, where “distance” is measured according to Dα . Csiszár’s proof can be found in Section C.7.
+For the special class of (weakly) symmetric channels, it is well known that mutual information is maximized
+by uniform inputs. This result carries over to Sibson α-mutual information with a modification of the
+definition of symmetric channels. In particular, we introduce α-weakly symmetric channels:
+Definition 4.1 (α-weakly symmetric channels). A discrete input-output channel PY |X is α-weakly
+P symmetric
+if all the rows PY |X (.|x) are permutations of each other, and all the column α-power sums x PY |X (y|x)α
+are equal.
+Now, we get:
+Theorem 4.8 (Capacity of α-weakly symmetric channels). For X, Y discrete and finite random variables
+and for any α ∈ (0, 1) ∪ (1, ∞), if PY |X is symmetric in the sense that for any x1 and x2 , p(y|x1 ) is a
+permutation of p(y|x2 ), then Iα (X, Y ) is maximized by uniform inputs.
+The proof of this theorem is given in Section C.8. Note that this recovers the result for the Shannon
+capacity for symmetric channels when α is set to 1 [7]. Nevertheless, the Sibson capacity does not have an
+operational interpretation akin to Shannon capacity. However, for α = 0, supPX I0 (X, Y ) yields the zero-error
+capacity with feedback. Moreover, for α ∈ (0, 1), the Sibson capacity is related to the sphere-packing and
+random coding exponents. For α ∈ (1, ∞), it may be given an operational interpretation in the context of
+information leakage measures, as discussed in Section 4.3.
+
+13
+
+4.2.2
+
+Zero-Error Capacity with Feedback
+
+It is well known that feedback does not increase the capacity of discrete memoryless channels [56]. However,
+the zero-error capacity with feedback can indeed be larger than the zero-error capacity (without feedback).
+Indeed, the former is given by a maximization of Sibson α-mutual information of order zero. In this setting,
+feedback is available at the encoder instantaneously, so that the choice of the next symbol can depend on
+previously received symbols. More precisely, for a channel with input alphabet X and output alphabet Y, a
+(feedback-)code of blocklength n and rate R consists of n functions {fi }ni=1 where fi : {1, 2, . . . , 2nR }×Y i−1 →
+X.
+Theorem 4.9 ([56, Theorem 7]). Consider a discrete memoryless channel PY |X . Then the zero-error capacity
+with feedback of PY |X is given by
+
+C0f PY |X = sup I0 (X, Y )
+PX
+
+
+
+X
+
+= sup min log
+PX y∈Y
+
+4.2.3
+
+−1
+PX (x)
+
+.
+
+(57)
+
+x:PY |X (y|x)>0
+
+Sphere-Packing and Random Coding Exponents
+
+The sphere-packing exponent is defined for a rate R, prior PX and conditional distribution PY |X by
+Esp (R, PX , PY |X ) =
+
+min
+
+D(QY |X ||PY |X |PX ).
+
+QY |X :
+I(PX ,QY |X )≤R
+
+(58)
+
+The supPX Esp (R, PX , PY |X ) yields an upper bound on the optimal exponent of the probability of error in
+channel coding, and it can be obtained through the following optimization involving Sibson capacities of
+order α ∈ (0, 1]:
+Theorem 4.10 ([16, Theorem 8][66]). Given a discrete memoryless channel PY |X and R ≥ 0,
+
+
+1 (X, Y ) − ρR
+.
+sup Esp (R, PX , PY |X ) = sup ρ sup I 1+ρ
+PX
+
+ρ≥0
+
+(59)
+
+PX
+
+Restricting the range of the optimization to consider Iα for α ∈ [1/2, 1] yields the random-coding exponent,
+which lower-bounds the optimal exponent of the probability of error in channel coding and is defined as
+Er (R, PX , PY |X ) = min D(QY |X ||PY |X |PX ) + [I(PX , QY |X ) − R]+ .
+QY |X
+
+(60)
+
+Then,
+Theorem 4.11 ([16, Theorem 8][67, Corollary 3]). Given a discrete memoryless channel PY |X and R ≥ 0,
+
+
+1 (X, Y ) − ρR
+sup Er (R, PX , PY |X ) = sup ρ sup I 1+ρ
+.
+(61)
+PX
+
+ρ∈[0,1]
+
+PX
+
+A more comprehensive treatment of the connection between Rényi information measures and error exponents is given by Verdú [68]. For a fixed input distribution, the sphere-packing and random-coding exponent
+functions are represented in terms of the Augustin–Csiszár mutual information (denoted by IαC herein), with
+the optimizations ranging over ρ ≥ 0 and ρ ∈ [0, 1], respectively. Maximizing over the input distribution
+and using the equality between the Augustin–Csiszár and Sibson capacities recovers the expressions in Equations (59) and (61). Verdú further treats general alphabets and average input-cost constraints, thereby
+connecting Gallager’s modified E0 formulation, the large-deviation formulation in terms of conditional relative entropy, and the formulation based on Rényi information measures. In particular, a method is given
+for computing the cost-constrained Augustin–Csiszár capacity through an optimization involving Sibson αmutual information, with applications to Gaussian and additive exponential-noise channels.
+
+14
+
+4.3
+
+Information Leakage Measures
+
+Sibson α-mutual information of order ∞ and Sibson capacities of order α ∈ (1, ∞) have been endowed with
+operational characterizations in the context of information leakage measures. In particular, Issa et al. [53]
+define an information leakage measure in a “guessing” framework which turns out to equal Sibson α-mutual
+information of order ∞. This framework was extended by Liao et al. [51] who defined a family of information
+leakage measures that turn out to correspond to Sibson capacities of order α ∈ (1, ∞).
+4.3.1
+
+Maximal Leakage
+
+For a given pair of random variables (X, Y ), Issa et al. [53] define “maximal leakage” in the terms of the
+multiplicative advantage of guessing any function of X after observing Y :
+Definition 4.2 (Maximal Leakage [53, Definition 1]). Given a joint distribution PXY on alphabets X and
+Y, the Maximal Leakage from X to Y is defined as:
+L(X→Y ) =
+
+sup
+
+U :U −X−Y
+
+log
+
+supPÛ |Y Pr(U = Û )
+maxu PU (u)
+
+,
+
+(62)
+
+where the supremum is over all U taking values in a finite, but arbitrary, alphabet.
+Maximal Leakage is motivated by the setting where X represents private/secret information (e.g., password, secret key, etc.), and Y represents information available to an adversary (typically through a “sidechannel”). The adversary attempts to guess X, or some function of X which is not necessarily known to the
+system designer. As such, Maximal Leakage adopts a (conservative) worst-case approach by considering the
+maximum multiplicative guessing advantage, over all such (randomized) functions [53]. It turns out that:
+Theorem 4.12 ([53, Theorem 1]). Given a joint distribution PXY , the Maximal Leakage from X to Y is
+given by:
+L(X→Y ) = I∞ (X, Y ).
+
+(63)
+
+Interestingly, another characterization was obtained by Braun et al. [69] who consider the advantage of
+guessing X itself from Y , maximized over the input distribution PX . That is,
+Theorem 4.13 ([69, Proposition 5.1]).
+I∞ (X, Y ) = sup log
+
+supPX̂|Y Pr(X = X̂)
+maxx PX (x)
+
+PX
+
+.
+
+(64)
+
+Maximal Leakage has subsequently received considerable attention, whether in terms of applications such
+as hypothesis testing [70], generalization error [33], biometric security [71], and others [27]; or in terms of extensions such as generalized gain functions [52], pointwise maximal leakage [72], and Maximal α-Leakage [51],
+among others.
+More recently, Maximal Leakage has also been connected to Doeblin coeﬀicients, a fundamental tool to
+study convergence of Markov chains [73]. In particular, Makur and Singh [73] introduce the “max-Doeblin”
+coeﬀicient, which equivalent to eL(X→Y ) . They show [73, Theorem 4] that max-Doeblin coeﬀicient satisfies
+a coupling result, which generalizes the classical coupling result for total variation distance [74, Proposition
+4.7].
+4.3.2
+
+Maximal α-Leakage
+
+Liao et al. [51] extend the Maximal Leakage framework by introducing a loss function parametrized by
+α ∈ (1, ∞):
+
+α−1
+α 
+1 − PX̂|Y (x|y) α .
+ℓα (x, y, PX̂|Y ) =
+(65)
+α−1
+The setting in which it was introduced assumes a Markov chain X − Y − X̂, where X̂ is an estimator of X,
+and PX̂|Y denotes the strategy used to estimate X from observations Y . In particular, PX̂|Y (x|y) represents
+15
+
+the probability of correctly estimating X = x given Y = y. The family of losses ℓα captures different ways
+of measuring the uncertainty associated with the strategy PX̂|Y . In the limit as α → 1, the loss becomes
+ℓ1 (x, y, PX̂|Y ) = log
+while as α → ∞, it reduces to
+
+1
+,
+PX̂|Y (x|y)
+
+ℓ∞ (x, y, PX̂|Y ) = 1 − PX̂|Y (x|y).
+
+If PX̂|Y (x|y) = 1, both losses (and indeed all ℓα for α ∈ [1, +∞]) are zero. However, if PX̂|Y (x|y) = 0, the two
+losses reflect uncertainty very differently: ℓ1 (x, y, 0) = +∞, while ℓ∞ (x, y, 0) = 1. For intermediate values
+α ∈ (1, +∞), the loss ℓα interpolates between these two extremes: smaller values of α penalize incorrect
+estimates more heavily. Moreover, leveraging this tunable measure of loss they define maximal α-leakage as:
+Definition 4.3 (Maximal α-Leakage [51]).
+h
+i
+α−1
+α
+E
+P
+(X|Y
+)
+sup
+P
+X̂|Y
+α
+X̂|Y
+h
+i .
+Lmax
+sup
+log
+α (X→Y ) =
+α−1
+U :U −X−Y α − 1
+supPX̂ E PX̂ (X) α
+
+(66)
+
+It turns out that
+Theorem 4.14 ([51]). Given a joint distribution PXY and α ∈ (1, ∞), maximal α-leakage is given by
+Lmax
+α (X→Y ) = sup Iα (X̂, Y ).
+
+(67)
+
+Lmax
+(X→Y ) = I(X; Y ).
+1
+
+(68)
+
+PX̂
+
+In particular,
+
+Remarkably, Sibson α-mutual information again appears as (part of) the answer. The proof of Liao
+et al. [51], in fact, uses and is stated in terms of Arimoto’s mutual information [15], rather than Sibson’s.
+However, the two notions are closely connected (they are equal when taking the supremum over PX ). We
+discuss this relationship and other generalized information measures in the next subsection.
+
+4.4
+
+Connection to Other Generalized Information Measures
+
+There have been several attempts to generalize mutual information along the same lines as Rényi’s generalization of entropy and relative entropy. We summarize noteworthy attempts here and mention connections
+to Sibson α-mutual information, where they exist.
+4.4.1
+
+Arimoto mutual information
+
+Arimoto [15] generalized mutual information based on the following characterization of Shannon mutual
+information for discrete random variables:
+I(X; Y ) = H(X) − H(X|Y ).
+
+(69)
+
+Definition 4.4 (Arimoto mutual information). Given discrete random variables X and Y and α ∈ (0, 1) ∪
+(1, ∞), the Arimoto mutual information is defined as
+IαA (X, Y ) = Hα (X) − Hα (X|Y ).
+
+(70)
+
+It follows directly from Equations (4) and (70) that
+IαA (X, Y ) =
+
+X
+α
+log
+α−1
+
+y∈Y
+
+X
+x∈X
+
+P (x)α
+P X
+P
+(y|x)α
+′ )α Y |X
+P
+(x
+′
+x ∈X X
+
+! α1
+.
+
+(71)
+
+By comparing with the expression given in Equation (30) for Sibson α-mutual information for discrete
+alphabets, we get
+16
+
+Proposition 4.15. Given two discrete random variables (X, Y ) ∈ X × Y with joint distribution PXY =
+PX PY |X and α ∈ (0, 1) ∪ (1, ∞),
+IαA (X, Y ) = Iα (Xα , Y ),
+where PXα (x) = P
+
+(72)
+
+PX (x)α
+, and PXα Y = PXα PY |X .
+′ α
+x′ ∈X PX (x )
+
+That is, Arimoto mutual information is equivalent to Sibson α-mutual information evaluated at a “tilted”
+α
+input distribution PXα which is proportional to PX
+(and the same conditional PY |X ). The tilting operation
+is reversible so that we may also write
+Iα (X, Y ) = IαA (X α1 , Y ),
+
+(73)
+
+1
+α
+
+where PX 1 is proportional to PX .
+α
+
+Corollary 4.16. Given two discrete random variables (X, Y ) ∈ X × Y and α ∈ (0, 1) ∪ (1, ∞), if PX is
+uniform, then
+Iα (X, Y ) = IαA (X, Y ).
+
+(74)
+
+sup Iα (X, Y ) = sup IαA (X, Y ).
+
+(75)
+
+Moreover, for fixed PY |X ,
+PX
+
+PX
+
+One can derive several properties of Arimoto mutual information using the equality in Theorem 4.15,
+including: non-negativity (with IαA (X, Y ) = 0 if and only if X and Y are independent), additivity, postprocessing inequality (i.e., IαA (X, Z) ≤ IαA (X, Y ) if X − Y − Z is a Markov chain), invariance under injective
+transformations, as well as convexity/concavity properties with respect to PY |X (for a fixed PX ). Moreover,
+IαA (X, Y ) = Iα (Xα , Y ) ≤ H α1 (Xα ) = Hα (X),
+
+(76)
+
+where the last equality follows from simply plugging in the relevant expressions. It is worth noting, however,
+that IαA (X, Y ) does not satisfy the “pre-processing” inequality (also called linkage inequality). That is,
+Proposition 4.17 ([60, Proposition 1]). For any α ∈ (0, 1) ∪ (1, ∞), there exists a triple of random variables
+(X, Y, Z) satisfying the Markov chain X − Y − Z and IαA (X, Z) > IαA (Y, Z).
+4.4.2
+
+Csiszár mutual information
+
+Csiszár [11] considered the following characterization of Shannon mutual information
+
+
+I(X; Y ) = min EPX D PY |X (.|X)∥QY
+QY
+
+(77)
+
+and generalized it as follows:
+Definition 4.5 (Csiszár mutual information). Given a joint distribution PXY on X ×Y and α ∈ (0, 1)∪(1, ∞),
+the Csiszár mutual information is defined as
+
+
+IαC (X, Y ) = min EPX Dα PY |X (.|X)∥QY .
+(78)
+QY
+
+As opposed to Sibson and Arimoto mutual information, there is no known closed-form formula for
+IαC (X, Y ). However, maximizing IαC (X, Y ) over PX again yields the same result:
+Proposition 4.18. Fix PY |X . Then for all α ∈ (0, 1) ∪ (1, ∞),
+sup IαC (X, Y ) = sup Iα (X, Y ) = sup IαA (X, Y ).
+PX
+
+PX
+
+(79)
+
+PX
+
+Furthermore, Sibson and Csiszár mutual information obey a strict ordering:
+Proposition 4.19. For all α > 1 and all distributions PXY ,
+Iα (X, Y ) ≥ IαC (X, Y ).
+
+(80)
+
+Moreover, for all α < 1 and all distributions PXY ,
+Iα (X, Y ) ≤ IαC (X, Y ).
+17
+
+(81)
+
+4.4.3
+
+Lapidoth-Pfister mutual information
+
+Lapidoth and Pfister considered a minimization over product-of-marginals distributions QX QY instead of
+over QY only (as done in Sibson’s definition), so that:
+Definition 4.6 (Lapidoth-Pfister mutual information [58]). Given a joint distribution PXY and α ∈ (0, 1) ∪
+(1, ∞), the Lapidoth-Pfister mutual information is defined as
+IαLP (X, Y ) = min Dα (PXY ||QX QY ).
+QX QY
+
+(82)
+
+It follows directly from the definitions that
+IαLP (X, Y ) ≤ Iα (X, Y ).
+
+(83)
+
+However, the capacities coincide for α > 1:
+Proposition 4.20 ([59, Theorem V.1]). Given a conditional distribution PY |X and α > 1,
+sup IαLP (X, Y ) = sup Iα (X, Y ).
+
+(84)
+
+PX
+
+PX
+
+Moreover, Lapidoth-Pfister mutual information possesses several desirable properties, including: it is zero
+if and only if X and Y are independent, it satisfies the data processing inequality, it is bounded by log |X |,
+and it is additive over independent pairs. However, except for some special cases, there is no closed form for
+IαLP (X, Y ).
+
+5
+
+Variational Representations
+
+Variational representations of information measures have many applications and implications. The most
+notable one is probably Donsker-Varadhan’s representation of the Kullback-Leibler divergence [18, 19]. This
+has been pivotal for linking the Kullback-Leibler divergence to hypothesis testing [28], Wasserstein distances
+(and consequently, the concentration of measure phenomenon) [29, 30, 31, 32], generalization error of learning
+algorithms [46, 47], etc. In particular, these representations highlight the connection between information
+measures and spaces of functions and provide a powerful and elegant approach to linking information measures
+to various problems of applied nature (e.g., compression, guessing, testing, etc. [25]). We will now provide
+a variational representation of Sibson α-mutual information. In order to do so, one can undertake various
+paths:
+• leverage the connection between Sibson α-mutual information and Rényi divergence (and, consequently,
+the connection between Rényi divergence and the Kullback-Leibler divergence [9, Theorem 30]). This
+is the approach undertaken to prove Theorem 5.2;
+• leverage the connection between Sibson α-mutual information and norms, like we did in Section 3.2.
+This approach leads to Theorem 5.4.
+In particular, one can see Theorem 5.4 as a corollary of Theorem 5.2. However, given the power of applicability of Theorem 5.4 and the insightful direct proof, it is stated as an independent result. Moreover,
+from Theorem 5.4 one can recover most of the results that employ Sibson’s mutual information in applied
+settings:
+• exponential concentration bounds for functions of random variables when the function is not independent with respect to the variables (see Section 6.1.1), with consequent applications in learning theory
+settings (see Section 6.2);
+• relationships with the error exponent in hypothesis testing settings (see Section 6.3);
+• bounds on the expected generalization error of learning algorithms via transportation-cost like inequalities (see Section 6.4 and Theorem 6.8);
+• applications in estimation theory via the construction of a generalized Fano’s method (see Section 7.2)
+and in Bayesian Risk Settings(see Section 7.3).
+This clearly shows the potential of these representations.
+18
+
+5.1
+
+Sibson α-Mutual Information and Kullback-Leibler Divergence
+
+By analogy to Theorem 2.1, Sibson α-mutual information can be connected to Kullback-Leibler divergence.
+This leads to the first variational representation we introduce:
+Theorem 5.1. For any α ∈ (0, 1) ∪ (1, ∞),
+(1 − α)Iα (X, Y ) = min {αD(RXY ∥PXY ) + (1 − α)D(RXY ∥PX RY )}
+RXY
+
+(85)
+
+Hence, (1 − α)Iα (X, Y ) is the minimum of linear functions of α so it is concave in α. Equality is attained
+α
+by selecting RXY ∝ PXY
+(PX Q⋆Y )1−α , where Q⋆Y is given in Equation (27), and we note that for this joint
+distribution, the marginal distribution on Y is given by Q⋆Y .
+The proof of this result is given in Section D.1.
+In [55] a variational representation for Iα in terms of Shannon information measures was also derived. In
+particular, the author introduces a variational representation for Iα (P, W ) (therein denoted as Kα (P, W ))
+in terms of maxima of sums of the Kullback-Leibler divergence and Csiszár’s α-mutual information (which,
+in turn, can be expressed as a maximum of a sum between Shannon’s mutual information and KL). See [55,
+Theorem 1].
+
+5.2
+
+Variational Representations of Sibson α-Mutual Information
+
+Theorem 5.2. Assume that PXY ≪ PX PY . For α > 1, we have
+h
+i
+h
+h
+ii
+α
+Iα (X, Y ) = sup
+log EPXY e(α−1)f (X,Y ) − ERY∗ log EPX eαf (X,Y ) ,
+f :X ×Y→R α − 1
+where
+
+h
+i
+RY∗ (y) ∝ EPX PY |X (y|X)e(α−1)f (X,y) ,
+h
+i
+dRY∗
+(y) ∝ EPX|Y =y e(α−1)f (X,y) .
+dPY
+
+(86)
+
+(87)
+(88)
+
+For 0 < α < 1, we have
+Iα (X, Y ) =
+
+h
+i
+h
+h
+ii
+α
+log EPXY e(α−1)f (X,Y ) − EQ⋆Y log EPX eαf (X,Y ) ,
+f :X ×Y→R α − 1
+sup
+
+where Q⋆Y is given in Equation (27). In both cases, equality is attained by selecting
+
+α
+dPXY
+(x,
+y)
+dP
+P
+X Y
+h
+α i .
+eαf (x,y) =
+dPXY
+EPX dP
+(X,
+y)
+X PY
+
+(89)
+
+(90)
+
+The proof of this theorem can be found in Section D.2.
+Remark 5.1. Taking the limit of Equation (86) (or Equation (89)) as α → 1 leads to the slightly strengthened
+Donsker-Varadhan representation of mutual information:
+ii
+h
+h
+I(X; Y ) = sup EPXY [f (X, Y )] − EPY log EPX ef (X,Y ) .
+(91)
+f
+
+We note that this formula can be readily obtained by applying the Donsker-Varadhan representation separately
+for every y, and then averaging over Y.
+The variational representation given in Theorem 5.2 can be complemented by a second representation in
+a slightly different spirit. The inequality part of this second representation is, in fact, a weakening of Theorem 5.2 through Jensen’s inequality. Specifically, the following variational representation is established.
+
+19
+
+Theorem 5.3. Assume that PXY ≪ PX PY . For α > 1, we have
+h
+i
+h
+i
+α
+Iα (X, Y ) = sup
+log EPXY e(α−1)f (X,Y ) − log EPX RY∗ eαf (X,Y ) ,
+f :X ×Y→R α − 1
+
+(92)
+
+where RY∗ is as in Theorem 5.2. For α > 0, we have
+Iα (X, Y ) =
+
+h
+i
+h
+i
+α
+log EPXY e(α−1)f (X,Y ) − log EPX Q⋆Y eαf (X,Y ) ,
+f :X ×Y→R α − 1
+sup
+
+(93)
+
+where Q⋆Y is given in Equation (27). In both cases, equality is attained by selecting the function f (x, y) as
+in Equation (90).
+The proof of this theorem can be found in Section D.3.
+Remark 5.2. Notice that Equation (93) can also be seen as a consequence of the variational representation of
+Rényi α-divergence (Theorem 2.2). In fact, since Iα (X, Y ) = Dα (PXY ∥PX Q⋆Y ), one can use the variational
+representation of Dα in order to recover Equation (93). To the best of our knowledge, Equation (92) instead
+cannot be recovered with this approach and thus we provide an explicit proof in Appendix D.3.
+In extension to the considerations above, we now establish a third variational representation, which is, in
+many ways, more compact and likely more useful than the previous two theorems. So far, we have consistently
+refined the various variational representations in order to render them more applicable in settings of interest.
+In going from Theorem 5.1 to Theorem 5.2 we leveraged the variational representation of Sibson α-MI in
+terms of measures and KL divergences to obtain one involving expected values of functions. In many applied
+settings, one is indeed typically interested in bounding expected values of functions (probabilities of events,
+expected errors, etc.). Thus, Theorem 5.2 is arguably easier to use than Theorem 5.1 in said settings.
+Then, we weakened Theorem 5.2 in order to achieve Theorem 5.3, approaching a form that is closer to
+what one could retrieve when providing a variational representation for Shannon’s mutual information via
+Donsker-Varadhan’s result. In particular, taking the limit of α → 1 in Theorem 5.3 one recovers exactly
+Donsker-Varadhan’s representation of mutual information, i.e.:
+h
+i
+I(X; Y ) = sup EPXY [f (X, Y )] − log EPX PY ef (X,Y ) .
+(94)
+f
+
+However, Theorem 5.3 is still not immediate to employ in practical settings as one would have to compute
+RY⋆ or Q⋆Y . We can thus weaken the result further in order to obtain yet another variational representation
+that still preserves the asymmetry between X and Y and can be easily and successfully employed in a variety
+of practical settings, as we will see in the following sections. In particular, this representation can be seen as
+a corollary of Theorem 5.3 (see Section D.3.1 for the corresponding derivation), but it can also be directly
+proved in an independent and insightful fashion via Hölder’s inequality (see Section D.4). Therefore, we
+prefer to state it as a separate theorem.
+Theorem 5.4. Let α > 1 and assume that PXY ≪ PX PY , then:
+
+
+α−1
+EPXY [g(X, Y )]
+exp
+Iα (X, Y ) = sup
+1 ,
+α
++
+g:X ×Y→R maxy (EP [g β (X, y)]) β
+X
+
+(95)
+
+α
+. Moreover, if 0 < α < 1 then:
+where β = α−1
+
+exp
+
+
+
+α−1
+EPXY [g(X, Y )]
+Iα (X, Y ) = inf +
+1 .
+α
+g:X ×Y→R min (E
+β
+β
+y
+P [g (X, y)])
+
+(96)
+
+X
+
+Taking the limit of α → ∞ one recovers a novel variational representation for Maximal Leakage, stated
+below for ease of reference:
+exp (L (X→Y )) =
+
+EPXY [g(X, Y )]
+.
+g:X ×Y→R+ maxy EPX [g(X, y)]
+sup
+
+(97)
+
+As indicated by this equivalence, Theorem 5.4 is similar to formulations of privacy and security metrics.
+Indeed, it states that Iα , for α > 1, is the multiplicative gain induced by observing Y , optimized over
+20
+
+all gain functions (the case of α < 1 can be seen as a multiplicative decrease over all non-negative cost
+functions).
+Note that the optimization over g subsumes the setup of guessing X from Y by choosing g(X, Y ) =
+
+1 X = arg maxx′ PX|Y (x′ |Y ) (where ties should be broken, but can be broken arbitrarily). It also subsumes
+the setup of guessing any (possibly randomized) function
+n of X by
+o noting that U −X −Y − Û is a Markov chain
+implies Iα (X, Y ) ≥ Iα (U, Û ) and choosing g(U, Û ) = 1 U = Û . This is in line with other recent variational
+
+approaches to privacy in general [75, 76], and using Sibson α-mutual information in particular [77, 78].
+It is worth noting here that the numerator in Theorem V.4 is an L1 -norm, whereas the denominator is
+an Lβ -norm. This is akin to hypercontractivity bounds (where different norms are used at the input and
+output). As the Lβ -norm is greater than the L1 -norm (β > 1), this choice yields a smaller value of the
+optimization, α−1
+α Iα (X, Y ) instead of L (X→Y ). As such, we get a trade-off between the choice of β and the
+induced left-hand side.
+However, the function g ⋆ achieving equality in Equation (97) is not obvious from the proof of Theorem 5.4
+and deserves an explicit treatise. One has that, in the case of Equation (97), equality is achieved by the
+following function:
+
+1{argmax dPXY (x,y)}
+
+n
+
+⋆
+
+g (x, y) =
+PX
+
+x
+
+dPX PY
+
+argmax dPXY
+X
+dPX PY (X, y)
+
+o .
+
+(98)
+
+The argument to see why Equation (98) is true follows from essentially re-writing Equation (90) as follows:
+
+α
+dPXY
+(x,
+y)
+dPX PY
+g ⋆ (x, y)β =
+.
+(99)
+α
+dPXY
+dPX PY (X, y)
+α
+L (PX )
+
+One can then take the limit of α → ∞ and retrieve Equation (98). Due to the presence of the power α,
+the denominator in Equation (99) no longer converges to an ess sup. However, for a given y the function g ⋆
+behaves (due to the presence of the norm in the denominator and the fact that the norm is taken with respect
+to a probability measure) as a normalized indicator function of argmax. Another interesting consideration
+comes from taking the limit of α → 1. Clearly, doing so naively in Equation (95) leads to a trivial bound
+of the form: EPXY [g(X, Y )] ≤ maxy EPX [g(X, Y )]. However, massaging the expressions in Theorem 5.4 and
+re-parametrising the set of functions one obtains the following:
+h
+i 1
+
+
+Iα (X, Y )
+1
+= sup
+log EPXY e(α−1)f − log max EPX eαf .
+(100)
+y
+α
+α
+f α−1
+Taking then the limit of α → 1 in Equation (100) leads to the following:
+h
+i
+I(X; Y ) = sup EPXY [f (X, Y )] − log max EPX ef (X,Y ) .
+y
+
+f
+
+(101)
+
+Equation (101) is a point-wise worse variational representation for mutual information with respect to the
+one that can be obtained with Donsker-Varadhan (see Equation (94)). Equality is achieved in both cases
+dPXY
+by f ⋆ = log dP
+. Consequently, parametrised lower-bounds on the mutual information that one could
+X PY
+achieve from Equation (95) do not represent a suitable parametrised generalisation of expressions that one
+could obtain via Equation (94), as in the limit they would provide for a smaller lower-bound. Also, the limit
+of α → ∞ in Equation (100) leads to a trivial result: ess supPXY (x,y) f (x, y) ≤ ess supPX PY f (x, y) which
+follows from the absolute-continuity constraints necessary in order to define Iα (X, Y ).
+Remark 5.3. Recent research has shown growing interest in estimating information measures via neural
+networks [79, 80]. To leverage Theorem 5.4 for deriving an estimator of Iα using polynomials or neural
+networks, it is essential to understand when the function achieving equality—namely the one in Equation (98)
+or Equation (99)—is bounded or smooth.
+The function in Equation (98) is generally not smooth. In fact, when the argmax, x⋆ , is unique, a
+discontinuity appears around x⋆ . However, it remains bounded if PX is bounded away from zero (e.g., if the
+support of X is compact).
+For the function in Equation (99), boundedness and smoothness depend on the Radon-Nikodym derivative.
+If
+
+dPXY
+dPX PY
+
+L∞ (PX )
+
+is finite, the function is bounded. In particular, boundedness holds if there exists a constant
+
+κ such that for every measurable set E ⊆ X × Y, we have PXY (E) ≤ κPX PY (E).
+21
+
+Regarding smoothness, if PX , PY , and PXY admit smooth, bounded densities with respect to a common
+dominating measure (e.g., the Lebesgue measure), then the Radon-Nikodym derivative is smooth. This is the
+case, for instance, when PX and PY have smooth and bounded densities and Y = h(X) + N , where h is
+smooth and N is independent of X and also has a smooth density.
+Empirically, it appears feasible to estimate Iα using Equations (95) and (96). Although the additional
+maximization in Equation (95) increases complexity compared to Shannon’s mutual information (see Equation (94)), this can be handled via a soft-max approximation, introducing a tunable parameter.
+A simple architecture, similar to that used in [80] for Rényi divergences, a single-hidden-layer network with
+64 hidden units and about 257 parameters, effectively approximates Iα (X, Y ) when X and Y are correlated
+Gaussians. The network used in the experiments was trained using Adam on 104 samples with mini-batches
+of size 512.
+Remark 5.4. Neural network estimators of Equation (95) (Theorem 5.4) can be leveraged for auditing
+differentially-private mechanisms [81, 82, 83, 84]: Since α−1
+α Iα (X, Y ) lower-bounds differential privacy,
+finding a function g such that the ratio in Equation (95) exceeds ε implies a differential privacy violation.
+This may yield more robust auditing compared to estimators using mutual information [82], as Iα is larger.
+Developing and testing such auditing mechanisms is left as future work.
+We will now employ Theorem 5.4 in the settings described a the beginning of Section 5 and show the
+versatility and potential it brings.
+
+6
+
+Applications: Concentration of Measure
+
+Sibson α-mutual information represents a fundamental object sitting at the intersection of Information Theory, Probability Theory, and Functional Analysis. As such, it is possible to provide fundamental results in
+concentration of measure and hypothesis testing settings. In particular, Sibson α-mutual information allows
+us to link the expected values of a function of two random variables X, Y when the random variables are
+dependent, to the expected value of the same function under independence. This connection allows us to
+employ the measure in:
+• providing concentration results extending McDiarmid/Hoeffding’s inequality to functions of random
+variables in settings where the function depends on the random variables themselves. The concentration
+result can then in turn be used to provide bounds on the probability of having a large generalization
+error in Learning Theory settings;
+• composite hypothesis testing settings in which one is testing for independence but one of the two
+marginals is not fixed.
+Similar results can be provided when one considers the conditional version of Sibson α-mutual information
+(see Section 8).
+
+6.1
+
+Dependence vs Independence
+
+6.1.1
+
+Case α > 1
+
+An interesting feature of Sibson α-mutual information comes from taking the norm-inspired perspective (Section 3.2) along with the Variational representations (Section 5). In particular, one can see Iα as nested norms
+of the Radon-Nikodym derivative. For this section, consider Equation (45). Leveraging then Theorem 5.4,
+given a function f : X × Y → R and two random variables X, Y one can prove results relating:
+• the expected value of f under a joint measure PXY ;
+• Sibson α-mutual information between X and Y ;
+• the nested norm of f under the product of the marginals PX PY ;
+Part of the results presented in this section has already appeared in [33]. One example of such a result is
+given in the following theorem:
+
+22
+
+Theorem 6.1. Let PXY be a joint measure. Let f : X × Y → R+ be a PXY -measurable function, then one
+has that for every α > 1 and denoting with β = α/(α − 1),
+
+
+1
+
+
+α−1
+EPXY [f (X, Y )] ≤ max EPβX f β (X, y) exp
+Iα (X, Y ) .
+(102)
+y
+α
+In particular, if one considers α → ∞ one recovers the following:
+EPXY [f (X, Y )] ≤ max EPX [f (X, y)] exp (L (X→Y )) .
+y
+
+(103)
+
+This result is particularly interesting when one selects f to be the indicator function of an event, which
+leads to the following corollary:
+Corollary 6.2. Let E be a measurable event, then one has that for every α > 1 and denoting with β =
+α/(α − 1),
+
+
+1
+α−1
+β
+PXY (E) ≤ max (PX (Ey )) exp
+Iα (X, Y ) .
+(104)
+y
+α
+In particular, if one considers α → ∞ one recovers the following:
+PXY (E) ≤ max PX (Ey ) exp (L (X→Y )) ,
+y
+
+(105)
+
+where, given E ⊆ X × Y, one has that for a given y ∈ Y Ey = {x : (x, y) ∈ E}.
+We will now provide three examples in which the bound expressed in Equation (105), is tight. The first
+setting represents an example in which the two random variables X and Y are independent and the bound
+is met with equality:
+Example 6.1 (independent case). Suppose that E is such that PX (Ey ) = ζ for all y ∈ Y. In that case we
+have that, if X and Y are independent then L (X→Y ) = 0 and:
+ζ = PXY (E) ≤ max PX (Ey ) exp(L (X→Y )) = ζ.
+y
+
+(106)
+
+The second example shows how even when the random variables are very dependent (e.g., X = Y ), the
+bound can still be met with equality:
+Example 6.2 (strongly dependent case). Consider the example presented in [85]: suppose X = Y ∼ U ([n])
+then we have that L (X→Y ) = log n and if E = {(x, y) ∈ [n] × [n]|x = y} then,
+1
+· n = 1.
+(107)
+n
+The last example is a classical information-theoretic setting in which the random variables are not independent nor one a deterministic function of the other:
+1 = PXY (E) ≤
+
+Example 6.3. Suppose (X, Y ) is a doubly-symmetric binary source (DSBS) with parameter p for some
+p < 1/2 i.e., X ∼Ber(1/2), PY |X is determined by a BSC(p) and, consequently, Y ∼Ber(1/2) . Let
+E = {(x, y) : x = y}. Then,
+1
+(108)
+1 − p = PXY (E) ≤ (2(1 − p)) = 1 − p.
+2
+The above examples essentially show that when the worst-case behavior (i.e., maxy PX (Ey )) matches
+with the average-case behavior (i.e., EPY [PX (Ey )] = PX PY (E)) then the bound involving maximal leakage can be tight regardless of the degree of dependence between the random variables. Moreover, the
+following proposition shows that the bound is tight in the following strong sense: if we want to bound
+the ratio PXY (E)/(ess supPY PX (Ey )) as a function of PY |X only (i.e., independently of PX and E), then
+exp{L (X→Y )} is the best bound we could get (proof in Section D.5):
+Proposition 6.3. Given finite alphabets X and Y, and a fixed conditional distribution PY |X , then there exist
+PX and E such that Equation (105) is met with equality. That is,
+max max log
+
+E⊆X ×Y PX
+
+PXY (E)
+= L (X→Y ) .
+ess supPY PX (EY )
+
+(109)
+
+Notably, the given (PX , E) which achieve the maximum is such that PX (x) > 0 ⇒ x ∈ argmaxy PY |X (y|x)
+for some y ∈ Y, and PX (Ey ) is constant.
+Unfortunately, a similar result does not seem to hold for Iα with α < ∞.
+23
+
+6.1.2
+
+Case α < 1
+
+Similarly to Section 6.1.1 one can derive a series of bounds that relate expected values of functions (measures
+of events) under a joint with the expected value of the same function under independence and Sibson α with
+negative orders. The sign of inequality will be reversed with respect to when α > 1.
+Theorem 6.4. Let PXY be a joint measure. Let f : X × Y → R+ be a PXY -measurable function, then one
+has that for every α ∈ (0, 1) and β = α−1
+α one has that
+
+
+1
+
+
+α−1
+β
+β
+EPXY [f (X, Y )] min EPX f (X, y) exp
+Iα (X, Y ) .
+(110)
+y
+α
+Recovering a bound that involves probabilities requires a bit more attention with respect to α > 1. If
+0 < α < 1 (which in turn implies β < 0) and if there exists an x with positive measure with respect to PX , such
+that for every y in the support of Y f (x, y) = 0, one recovers a trivial lower-bound on EPXY [f (X, Y )]. This
+prevents us from setting f = 1E . One can graphically compare Theorem 6.1, Theorem 6.2, and Theorem 6.4
+via Table 1.
+Table 1: Behaviour of the bounds expressed in Theorem 6.1, Theorem 6.2, Theorem 6.4
+Behaviour of the Bound EPXY [f (X, Y )] ⋚ hβ (f (X, Y )) · g(Iα (X, Y )),
+with g(Iα (X, Y )) = exp ((α − 1)/αIα (X, Y ))
+Range of α
+hβ (f (X, Y ))
+hβ ( 1 E )
+Inequality
+References
+
+6.2
+
+0 < α < 1 =⇒ β < 0
+1
+
+
+miny EPβX f (X, y)β
+cannot be provided
+EPXY [f ] ≥ hβ (f ) · g(Iα (X, Y ))
+Theorem 6.4
+
+α > 1 =⇒ β > 1
+1
+
+
+maxy EPβX f (X, y)β
+1
+maxy (PX (Ey )) β
+EPXY [f ] ≤ hβ (f ) · g(Iα (X, Y ))
+Theorem 6.1 and Theorem 6.2
+
+Concentration under Dependence and a Learning Setting
+
+The results presented in the previous section lend themselves to applications to concentration of measure
+and, consequently, to applications in Statistical Learning settings. This consideration represents the backbone
+of [33]. Consider a classical concentration of measure setting: let X1 , . . . , Xn be independent random variables
+over a metric space (X , d) and f : X n → R a κ-Lipschitz function with respect to d i.e.,
+|f (xn ) − f (x̂n )|
+= κ.
+d(xn , x̂n )
+xn ̸=x̂n
+sup
+
+One can typically prove that, under assumptions over PXi that given a constant η > 0
+ nη 
+P(|f (X n ) − E[f (X n )]| ≥ η) ≤ 2 exp − 2 ,
+cκ
+
+(111)
+
+(112)
+
+where c is a constant typically depending on the approach utilized to prove the concentration result (for a
+survey, see [32]). A natural question (arising from Statistical Learning settings) is: can one prove concentration even if f is not independent of X n ? In particular, in Statistical Learning one typically assumes that
+one has access to a learning algorithm A : Z n → H with Z = X × Y which takes as input a sequence of
+iid samples Zi ∼ PZ and produces as an output a hypothesis h ∈ H. The hypothesis is typically a function
+h : X → Y e.g., h is a classifier that takes as input a picture and produces as an outcome the corresponding
+label (the species of the animal or the category of the object one is trying to classify). For an extensive
+introduction to the topic, the reader is referred to [86]. One then typically wants to assess the performances
+of such a hypothesis h. A common way of doing so is considering the notion of generalization error. Consider a loss function
+ℓ : Y × Y → R+ one can define the empirical risk of h on Z n = (X, Y )n as follows :
+Pn
+1
+LZ n (h) = n i=1 ℓ(h(X), Y ). Similarly, one can define the expected risk LPZ (h) = EPZ [ℓ(h(X), Y )]. The
+generalization error of A is then defined as follows:
+gen-err(A, Z n ) = LZ n (A(X n )) − LPZ (A(X n )).
+24
+
+(113)
+
+One can then try to bound the generalization error in expectation, as it is done in a large body of the
+literature ([86, 47, 87] etc.). Alternatively, one can try to bound Equation (113) in probability. In this case,
+one has the following probability:
+P(|gen-err(A, Z n )| ≥ η)
+(114)
+and one can see Equation (114) as an instance of the left-hand side of Equation (112) with f = A(Z n ).
+Hence, in this case, one has that f is not independent of Z n . However, one can leverage the results presented
+in Section 6.1 and, in particular, Theorem 6.2 to provide a bound in this particular setting:
+Corollary 6.5. In a Learning setting as the one described above, if ℓ(h(x), y) = 1h(x)̸=y and for α > 1, one
+has the following:
+
+
+
+1
+Iα (Z n , A(Z n ))
+n(α − 1)
+2
+n
+β
+P(|gen-err(A, Z )| ≥ η) ≤ 2 exp −
+2η −
+.
+(115)
+α
+n
+In particular, if α → ∞ one recovers the following:
+
+
+
+
+
+L (Z n→A(Z n )))
+P(|gen-err(A, Z )| ≥ η) ≤ 2 exp −n 2η −
+n
+n
+
+2
+
+
+.
+
+(116)
+
+Remark 6.1. Theorem 6.5 holds in more general settings than the one described. In particular, the loss
+can be κ-Lipschitz with κ < ∞ however the so-called 0 − 1 loss is a very popular choice in learning settings.
+Remark 6.2. Re-considering the discussion at the beginning of the Section, one has that Theorem 6.5
+and, in particular Equation (116), represent a generalization of concentration inequalities when the function
+depends on the random variables themselves. Indeed, if Z n is independent of A(Z n ) then one has that
+Iα (Z n , A(Z n )) = 0 for every α. In particular, L (Z n→A(Z n )) = 0 and Equation (116) specialises in
+P(|gen-err(Z n , A(Z n ))| ≥ η) ≤ 2 exp(−2nη 2 )
+
+(117)
+
+i.e., it recovers McDiarmid’s Inequality.
+The behaviour of Equation (147) depends on the behaviour of Iα (Z n , A(Z n )) as a function of n. In
+general, one has that Iα (Z n , A(Z n )) is either finite and at most linear in n or infinite. For instance, if Zi is
+supported over the entire real line (e.g., Zi follows a Gaussian distribution) and A is a deterministic mapping,
+then Iα (Z n , A(Z n )) is infinite. It is possible to see that in a variety of settings that are of interest in learning
+settings (differentially-privacy algorithms, variants of Stochastic Gradient Descent algorithms, etc.) that
+Maximal Leakage (and, consequently, Sibson’s Iα for every α < ∞) are finite and sub-linear in n and thus
+provide exponential concentration in Equation (115). Let us provide some concrete examples. Consider a
+noisy version of the popular Empirical Risk Minimization (ERM) algorithm (cf. [33, Corollary 5]) i.e., an
+algorithm A such that
+A(Z n ) = argmin(LZ n (h) + Nh ),
+(118)
+h∈H
+
+where Nh is independent exponential noise. Assume that |H| is finite (or countably infinite) and indexed by
+naturals. Let bj = j 1.1 /n1/3 be the mean of noise corresponding the hypothesis hj . Then
+|H|
+X
+
+
+
+1
+L(S → A(Z )) =
+log 1 +
+bi
+j=1
+n
+
+
+.
+
+Consequently, in this case one has that:
+
+
+
+
+11
+,
+P(|gen-err(Z n , A(Z n ) ≥ η) ≤ 2 exp −n 2η 2 − 2/3
+n
+
+which will decay exponentially fast in n, for n large enough. The idea of adding carefully calibrated exponential noise is inspired by differentially private algorithms. Many such mechanisms exhibit Maximal Leakage
+that grows sub-linearly with n; see [33, Lemmata 3,4,5, Corollary 12] for formal statements. A broader
+set of examples is provided in [88], where the Maximal Leakage of a class of learning algorithms—referred
+to as “Noisy, Iterative Algorithms” is shown to be bounded under various assumptions and noise models.
+This class includes noisy versions of SGD (Stochastic Gradient Descent), such as SGLD (Stochastic Gradient
+Langevin Dynamics). Notice that leveraging Sibson α-mutual information (as opposed to Shannon’s mutual
+information) allows to provide generalization error bound for over-parametrized models (e.g., deep neural
+networks) when trained using SGD-like algorithms even if the number of samples n is finite [88].
+25
+
+6.3
+
+Hypothesis Testing
+
+Hypothesis testing is another context where both Theorem 6.2 and Theorem 8.2 can be utilized. In
+particular, composite hypothesis testing settings. Suppose one has access to a sequence of n ≥ 1 iid samples
+{(Xi , Yi )}ni=1 and suppose that one is interested in knowing, given a certain joint distribution PXY , whether:
+1. (X, Y ) are jointly distributed according to PXY (null hypothesis);
+2. X is distributed according to PX and independent of Y . I.e., the couple (X, Y ) is distributed according
+to PX QY where QY is any probability distribution over the support of Y (alternative hypothesis).
+This problem is connected to minimax converse results in channel coding theory and this connection has been
+formally stated in [89, Section II]. In these testing settings, Iα (X, Y ) can be related to the error exponent
+in the following sense. Assume that, given n ≥ 1, Tn : {X × Y}n → {0, 1} is a decision function that, upon
+observing the sequence of samples {(Xi , Yi )}ni=1 decides whether the null hypothesis is true (Tn ({(Xi , Yi )}) =
+0) or false (Tn ({(Xi , Yi )}) = 1). One can commit two types of error in this case: the type-1 error, denoted
+with p1n , represent the probability of deciding the alternative hypothesis when the null hypothesis is true i.e.,
+p1n = PXY (Tn ({(Xi , Yi )}) = 1) and the type-2 error, denoted with p2n . In the particular setting advanced
+here, with type-2 error we will denote the maximum probability (over all the possible choices of QY ) of
+choosing the null hypothesis when the alternative is true i.e., p2n = supQY PX QY (Tn ({(Xi , Yi )}) = 0). The
+relevance of Sibson’s Iα in this setting comes from asking the following question: if one assumes the type-2
+error to decay exponentially fast with the number of samples n, what happens to the type-1 error? The reply
+to this question is encapsulated in the following result:
+Theorem 6.6. Let n > 0 and Tn : {X × Y}n → {0, 1} be a deterministic test, that upon observing the
+sequence {(Xi , Yi )}ni=1 chooses either the null or the alternative hypothesis. Assume that there exists an
+R > 0 such that for all QY one has that PX QY (Tn ({(Xi , Yi )}ni=1 ) = 0) ≤ exp(−nR). If α ≥ 1,
+
+
+α−1
+1
+1 − pn ≤ exp −
+(119)
+n(R − Iα (X, Y )) .
+α
+We believe Theorem 6.6 to be known, however we could not find an appropriate reference in the literature.
+Equation (119) essentially states that if one requires an exponential decay for the type-2 error with a rate
+R larger than the Sibson α-mutual information the probability of type-1 error will approach 1. In a more
+technical sense, it is possible to define the so-called “error-exponent pairs” of the hypothesis testing problem
+(in the Hoeffding/Blahut sense [90, 67]). These pairs can then be fully characterized via Iα however, such a
+characterization is outside the scope of this work. For more information, we refer the reader to [91, 58].
+
+6.4
+
+Generalized Transportation-Cost Inequalities
+
+Leveraging the variational representations that have been provided in this work, one can provide novel
+transportation-cost-like inequalities. In particular, these results can be linked, much like the ones involving
+the Kullback-Leibler divergence, to concentration of measure. This link to concentration is different from
+the one established in Section 6. For instance, it is known that one can prove that having a sub-Gaussianlike cumulant generating function f (i.e., log EPX PY [exp(λf )] ≤ λ2 σ 2 /2) implies a result akin to Pinsker’s
+inequality:
+p
+EPXY [f ] − EPX PY [f ] ≤ 2σ 2 I(X; Y ).
+(120)
+This property has been employed to relate the expected generalization error to information measures [47, 27].
+One can do something similar for Iα for α > 0, leveraging Equation (100). Let us briefly introduce an object
+instrumental for the next result: φ-Entropies. Given a convex functional φ and a random variable X with
+measure ξ then the φ-Entropy of X under ξ is defined as follows [92]:
+Entξφ (X) = Eξ [φ(X)] − φ(Eξ [X])).
+
+(121)
+
+Notice that by Jensen’s inequality Entφ (X) ≥ 0. With a slight abuse of notation, we will utilize the same
+notation even for concave functionals φ. The positivity of Entφ changes accordingly. One can thus prove the
+following (see Section D.6):
+
+26
+
+1
+Theorem 6.7. Let 0 < α < 1 and φ(x) = α−1
+log(x). Let f : X × Y → R be a function such that there
+exists a constant c such that for every y ∈ R and κ ∈ R one has that
+
+log EPX [exp(κf (·, y))] ≤
+
+κ2 c
+XY
+− EntP
+(exp((α − 1)κf ))
+φ
+2
+
+then
+
+(122)
+
+r
+
+2cIα (X, Y )
+.
+(123)
+α
+Notice that, since 0 < α < 1, φ is a convex function and the corresponding Entropy is non-negative.
+Thus Equation (122) is more restrictive than sub-Gaussianity but Equation (123) can be tighter than EquaXY
+tion (120). Moreover, if α → 1 then EntP
+(exp((α − 1)κf )) → 0 as well as Iα (X, Y )/α → I(X; Y ) and
+φ
+then, Theorem 6.7 boils down to [47, Lemma 1] i.e. Equation (120).
+EPXY [f ] − EPX PY [f ] ≤
+
+Remark 6.3. A different version of Theorem 6.7 can be proved starting from Equation (89). In particular,
+instead of assuming that Equation (122) holds for every y one can ask for it to hold in expectation with respect
+to Q⋆Y as defined in Equation (27). This would represent a relaxation of Equation (122).
+Example 6.4. Equation (122) is hard to verify in practice. However, if one has that |f (X, Y )| ≤ M a.e.,
+c = M 2 (2 − α) satisfies Equation (122) for every κ. Indeed, assume that f is zero mean with respect to PX
+for every y, as subtracting the mean of f with respect to PX would not affect the argument we are about to
+present. The Hoeffding’s Lemma yields:
+log EPX [eκf (X,y) ] ≤
+
+κ2 M 2
+,
+2
+
+along with
+log EPXY [e(α−1)kf (X,Y ) ] ≤ (α − 1)κEPXY [f (X, Y )] +
+
+(124)
+κ2 (α − 1)2 M 2
+.
+2
+
+(125)
+
+Given Equation (125), one has that
+XY
+EntP
+((exp(α − 1)κf )) = κEPXY [f (X, Y )] −
+φ
+
+1
+log EPXY [e(α−1)κf (X,Y ) ]
+α−1
+
+κ2 (1 − α)M 2
+.
+2
+Consequently, finding a constant c such that the following holds, suﬀices:
+≤
+
+κ2 M 2
+κ2 (1 − α)M 2
++
+2
+2
+κ2 c
+≤
+.
+2
+
+XY
+log E[ekf (X,y) ] + EntP
+((exp(α − 1)κf )) ≤
+φ
+
+(126)
+
+(127)
+(128)
+
+Hence c can be chosen such that
+c ≥ M 2 (2 − α).
+
+(129)
+
+and Equation (122) would hold.
+Clearly Theorem 6.7 has been set so that one obtains a bound on the difference of expectation of some
+function f with respect to the joint and product of the marginals (see Equation (123)). This result lends
+itself well to applications in learning theory. In particular, one can use it to provide a bound on the expected generalization error of a learning algorithm by setting f to be the loss function and assuming it
+satisfies Equation (122) [47, 27].
+P
+Corollary 6.8. Let 0 < α < 1. Assume that n1 i ℓ(h, Zi ) satisfies Equation (122) under PZ n for every h
+in the hypothesis class, then
+r
+2cIα (Z n , A(Z n ))
+n
+E [|gen-err(A, Z )|] ≤
+(130)
+α
+Remark 6.4. An analogous result stemming from similar techniques to the ones employed in Theorem 6.7
+would connect the exponential integrability of a function f to the exponential integrability of the same function
+under the joint. I.e., if one can bound the cumulant generating function of f for every y under PX then
+one can bound the cumulant generating function of f under PXY with Iα (X, Y )/α. Said result would be
+reminiscent of Theorem 6.2, where an exponentially decaying bound on PX (Ey ) for every y and a bounded
+Iα /α implies an exponentially decaying bound on PXY (E) for every event E.
+27
+
+7
+
+Applications: Estimation Theory
+
+Another stream of applications comes from estimation theory. In particular, one can employ Sibson α-mutual
+information to derive a generalization of Fano’s Inequality or in Bayesian estimation settings. In both cases,
+it is possible to establish impossibility results determining when estimation is not possible regardless of the
+number of observations one has access to. Moreover, although in a strict sense it does not represent an
+estimation setting, it is possible to link Sibson α-MI to the problem of universal prediction.
+
+7.1
+
+Fano-Type Inequalities
+
+Recall that the binary Rényi divergence is defined for (p, q) ∈ [0, 1]2 as follows:
+
+1
+log pα q 1−α + (1 − p)α (1 − q)1−α .
+α−1
+
+dα (p||q) =
+
+(131)
+
+Using the data processing inequality for Rényi divergence, one can derive the following:
+Theorem 7.1 ( [93, 94]). Suppose X is discrete, and let PXY be a joint distribution on X × Y. Let εX|Y be
+the optimal probability of error of guessing X from Y (i.e., the error induced by the MAP rule). Then for
+any α ∈ [0, ∞],
+
+(132)
+Iα (X, Y ) ≥ dα εX|Y ∥1 − p⋆ ,
+where p⋆ = maxx PX (x). Moreover, dα (ε∥δ) is a non-increasing function of ε on the interval [0, δ]. Since
+εX|Y ≤ 1 − p⋆ , then
+⋆
+εX|Y ≥ d−1
+α (Iα (X, Y )∥1 − p ) ,
+
+(133)
+
+⋆
+⋆
+⋆
+where d−1
+α (·∥1 − p ) is the inverse of f : [0, 1 − p ] → R+ where f (ε) = dα (ε∥1 − p ).
+
+Remark 7.1. Note that, for a fixed δ ∈ [0, 1), f (ε) = dα (ε, δ) ≤ − log(1 − δ) since it is a non-increasing
+function of ε on the interval [0, δ]. As such, if Iα (X, Y ) ≥ − log p⋆ , the right-hand side of Equation (133)
+will be considered 0 by convention.
+Remark 7.2. Theorem 7.1 was derived for uniform PX by Polyanskiy and Verdú [93, Theorem 5.3]. The more
+general version above is due to Rioul [94, Theorem 1]. For completeness, a proof is included in Section E.1.
+A downside of the above inequality is that it does not have a closed form, so it may be diﬀicult to analyze.
+Alternatively, one could use the variational representation to obtain a parameterized family of bounds by
+choosing f = β 1{x = x̂} in Theorem 5.3. Remarkably, optimizing the bound over β may outperform the
+bound in Theorem 7.1 (as seen in Figure 4).
+Theorem 7.2. Consider a joint distribution PXY where X is a discrete random variable.
+maxx PX (x) and X̂MAP be the optimal estimator of X given Y . Then for all α > 1 and γ > 0,
+ α−1
+
+α
+p⋆ (γ + 1) α−1 +1 − p⋆ α exp α−1
+α Iα (X, Y ) − 1
+Pr(X = X̂MAP (Y )) ≤
+.
+γ
+
+Let p⋆ =
+
+(134)
+
+The proof is deferred to Section E.2. Taking the limit as γ goes to infinity yields the following corollary:
+Corollary 7.3. Under the setting of Theorem 7.2,
+ α−1
+
+α
+Pr(X = X̂MAP (Y )) ≤ p⋆ eIα (X,Y )
+.
+
+(135)
+
+Interestingly, whenever this bound is vacuous, so is the bound in Theorem 7.1, i.e., when Iα (X, Y ) ≥
+− log p⋆ . Otherwise, letting p̃ = right-hand side of Equation (135), we get
+α 
+
+
+1
+1 − p̃
+⋆
+(α−1)Iα (X,Y )
+⋆
+dα (p̃∥p ) =
+.
+log e
++(1− p )
+α−1
+1 − p⋆
+It is easy to check that p̃ > p⋆ , so that the second term inside the log is smaller than 1, and the first term
+dominates (especially for large α). As such, Theorem 7.1 and eq. (135) are very close.
+iid
+
+As an illustration, consider X n ∼ Ber(1/2), n = 3, PY |X = BSC(0.3). We plot the various bounds
+in Figure 4 as function of α. The bound in Theorem 7.1 cannot be numerically distinguished from the bound
+in Theorem 7.3, so we do not plot it here.
+28
+
+0.65
+0.6
+
+Bound
+
+0.55
+0.5
+0.45
+0.4
+0.35
+2
+
+4
+
+6
+
+8
+
+10
+
+12
+
+14
+
+16
+
+18
+
+20
+
+iid
+
+Figure 4: Comparison of Bounds of Theorems 7.1 and 7.2 as a function of α. Here, n = 3, X n ∼ Ber(1/2),
+and PY |X = BSC(0.3), so that Pr(X = X̂M AP (Y )) = 0.73 = 0.343.
+7.1.1
+
+Bound via Arimoto mutual information
+
+Moreover, using the connection to Arimoto mutual information (cf. Theorem 4.15) and the properties of
+conditional Rényi entropy, we get the following bound on the probability of error:
+Theorem 7.4. Under the same setting of Theorem 7.1, for all α ∈ (0, 1) ∪ (1, ∞),
+
+
+
+α−1
+εX|Y ≥ 1 − exp −
+Hα (X) − IαA (X, Y )
+α
+
+
+α−1
+(Hα (X) − Iα (Xα , Y )) ,
+= 1 − exp −
+α
+where PXα (x) = P
+
+(136)
+(137)
+
+PX (x)α
+.
+′ α
+x′ ∈X PX (x )
+
+It follows from Theorem 4.16 that, if X is uniform, then we may rewrite Iα (Xα , Y ) as Iα (X, Y ). The
+proof is deferred to Section E.3. In the context of the example in Figure 4, it is easy to check that the bound
+coincides with Theorem 7.3.
+
+7.2
+
+Generalized Fano Method
+
+Let P be a family of probability measures on an alphabet Y, and θ(P ) ∈ Θ be a parameter of interest. We
+are interested in estimating θ(P ), with the quality of the estimate measured according to some given loss
+function ℓ : Θ × Θ → R+ which induces a pseudo-metric space (Θ, ℓ). To that end, we observe n i.i.d samples
+Y1 , Y2 , . . . , Yn distributed according to (an unknown) P ∈ P and generate an estimate θ̂(X n ) to optimize a
+min-max objective:
+h
+i
+min max EP ℓ(θ(P ), θ̂(Y n )) .
+(138)
+ˆ P ∈P
+θ(.)
+
+We are interested in the minimum number of samples necessary to guarantee the existence of an estimator
+with a small loss. A standard method to derive converse bounds in this setting is to reduce the estimation
+problem to a hypothesis testing problem on some subset of P [95, 96, 97]. As such, probability of guessing
+error bounds, and consequently mutual information bounds on the probability of guessing, have been used
+to derive converse bounds – as in Fano’s method [98, 97]. In this section, we generalize Fano’s method using
+results of Section 7.1. First, we state a useful lemma:
+Lemma 7.5. Let α ∈ (0, ∞]. For fixed PY |X , if there exists a QY such that for all x,
+
+Dα PY |X (·|x)∥QY ≤ β,
+29
+
+(139)
+
+then for all PX ,
+Iα (X, Y ) ≤ β.
+
+(140)
+
+This is a generalization of the “standard” lemma used in the Fano method, which only considers KL
+divergence (i.e., α = 1) and assumes D(PY |X (.|x)||PY |X (.|x′ )) ≤ β for all x, x′ . That is, we slightly relax the
+condition and allow for any α ∈ (0, ∞]. The proof is deferred to Section E.4.
+We are now ready to state the generalized Fano method:
+Theorem 7.6. [Generalized Fano method] Fix α > 0. Let r ≥ 2 be an integer and set J = {1, 2, . . . , r}.
+Consider S = {P1 , P2 , . . . , Pr } ⊆ P such that there exists a distribution P ⋆ (not necessarily in P) satisfying
+Dα (Pj ||P ⋆ ) ≤ β, for all j = 1, 2, . . . , r.
+
+(141)
+
+and
+ℓ (θ(Pj ), θ(Pi )) ≥ γ, for all j ̸= i.
+Define PY |J as PY |J=j = Pj for all j ∈ J . Then, for all distributions Q on J ,
+h
+i γ
+max EPj ℓ(θ(Pj ), θ̂(Y )) ≥ εJ|Y ,
+2
+j∈{1,2,...,r}
+where εJ|Y is the optimal probability of error of guessing J from Y . In particular, for all α > 1,
+!
+
+ α−1
+h
+i γ
+α
+Iα (J,Y )
+max EPj ℓ(θ(Pj ), θ̂(Y )) ≥
+1 − max QJ (j)e
+.
+j
+2
+j∈{1,2,...,r}
+
+(142)
+
+(143)
+
+(144)
+
+In the last step, we used the bound in Equation (135) for illustrative purposes. Indeed, any bound on the
+probability of error, as given in Theorems 7.1, 7.2 and 7.4 would yield an analogous result. The proof follows
+along similar lines as [97] and is included in Section E.5.
+
+7.3
+
+Bayesian Risk
+
+Another example of application of Theorem 6.2 comes from estimation procedures in a Bayesian setting. Let
+W denote the finite parameter space and assume that we have access to a prior distribution over W, PW .
+Suppose that we observe W ∼ PW through the family of distributions P = {PX|W =w : w ∈ W}. Given
+a function ϕ : X → Ŵ, one can then estimate W from X ∼ PX|W via ϕ(X) = Ŵ . Let us denote with
+ℓ : W × Ŵ → R+ a loss function, the Bayesian risk is defined as:
+RB = inf EPW Ŵ [ℓ(W, ϕ(X))] = inf EPW Ŵ [ℓ(W, Ŵ )].
+ϕ
+
+ϕ
+
+(145)
+
+Our purpose is to lower-bound RB using Sibson α-mutual information. In particular, one can connect the
+expected value of ℓ under the joint PW Ŵ to
+• the expected value of the same function under the product of the marginals (PW PŴ ) or a “small-ball
+probability”;
+• the Sibson α-mutual information, measuring how much information the observations retain about the
+parameter.
+Small-ball probabilities date back to [99] with more recent advances and applications in [100, 101, 102]. This
+particular technique allows us to retrieve a lower bound which is independent of the specific choice of the
+estimator ϕ. Let us denote the so-called small-ball probability as follows
+LW (ρ) = sup LW (ŵ, ρ) = sup PW (ℓ(W, ŵ) < ρ).
+ŵ∈Ŵ
+
+(146)
+
+ŵ∈Ŵ
+
+Then one can prove the following:
+Theorem 7.7. Consider the Bayesian framework just described. The following must hold for every α > 1
+and ρ > 0:
+
+
+
+α−1
+RB ≥ ρ 1 − exp
+(Iα (W, X) + log(LW (ρ)))
+.
+(147)
+α
+Taking the limit of α → ∞ one recovers the following:
+RB ≥ sup ρ (1 − exp (L (W→X) + log(LW (ρ)))) .
+ρ>0
+
+30
+
+(148)
+
+7.3.1
+
+Bernoulli Bias Estimation
+
+As an example of application of Theorem 7.7 consider the following setting. Assume that W is uniformly
+distributed between 0 and 1 and that given W = w our observations Xi follow a Bernoulli
+Pn distribution with
+parameter w. It is possible to see that using the sample mean estimator i.e., Ŵ = n1 i=1 Xi :
+1
+RB ≤ √ .
+6n
+
+(149)
+
+Let us now provide a lower-bound on the problem leveraging Theorem 7.7. In this case one has that
+
+exp
+
+α−1
+Iα (W, X n )
+α
+
+
+
+
+n  
+X
+n
+Γ(kα + 1)Γ((n − k)α + 1) α
+1
+
+=
+
+k=0
+
+k
+
+Γ(nα + 2)
+
+.
+
+(150)
+
+Consider the loss function ℓ(w, ŵ) = |w − ŵ|, one can see that
+LW (ρ) = sup PW (|W − ŵ| < ρ) = 2ρ.
+
+(151)
+
+ŵ
+
+Consequently, Equation (147) specializes into:
+
+
+
+α−1
+α−1
+RB ≥ sup sup ρ 1 − (2ρ) α exp
+Iα (W, X n )
+.
+α
+ρ>0 α>1
+
+(152)
+
+For any given α > 1 the lower-bound in Equation (152) will be larger than similar lower-bounds involving
+Shannon’s mutual information (cf. [47]). In Section 7.3.1, one can see the improvement that Equation (152)
+brings over [47, Equation 19)] when numerically optimized over ρ and α. Given the diﬀiculty in assessing the
+dependence on the various parameters in Equation (150), in order to better assess the power of Theorem 7.7
+one can, for example, consider the limit of α → ∞. In that case, one can prove that
+r 
+
+πn
+n
+,
+(153)
+L (W→X ) ≤ log 2 +
+2
+leading us to the following lower-bound on the Bayesian risk:
+r  
+
+
+πn
+RB ≥ sup ρ 1 − 2 +
+2ρ .
+2
+ρ>0
+
+(154)
+
+The quantity in Equation (154) does not depend on α anymore and can now be analytically optimized over
+ρ, leading to the following lower-bound:
+RB ≥
+
+1
+p ,
+8 2 + πn
+2
+
+(155)
+
+which, for n large enough (i.e., n ≥ 127/π ≈ 41), can be further lower-bounded as follows
+1
+RB ≥ √
+.
+5 2πn
+Surprisingly, Maximal Leakage already offers a lower-bound that matches the upper-bound up to a constant
+(cf. Equation (149)) and is simple to compute. Equation (155) provides a larger lower-bound than the one
+provided using mutual information (cf. [47, Corollary 2]) for n ≥ 1. Moreover, in order to achieve a lowerbound which behaves similarly to Equation (149) in terms of the decay with respect to n, the authors in [47]
+need additional machinery and can only provide an asymptotic lower bound on the risk. Another advantage
+of using the simple expression provided by Maximal Leakage is that Maximal Leakage depends on PW only
+through the support. This means that if one has access to an upper-bound on LW (ρ) that does not employ
+any additional knowledge of PW , the resulting lower-bound on the risk would apply to any W whose support
+is the interval [0, 1]. This would render the approach even more general than it already is. For more details
+and examples of application, the reader is referred to [41].
+
+31
+
+Bernoulli Bias: Comparison of Best Lower Bounds (Exact)
+0.07
+
+Iα Bound
+Mutual Information Bound
+
+Lower Bound on R
+
+0.06
+0.05
+0.04
+0.03
+0.02
+0.01
+0
+
+10
+
+20
+30
+Number of samples n
+
+40
+
+50
+
+Figure 5: Comparison between the lower-bound provided by Equation (152) and [47, Equation (19)]. The
+quantities are analytically maximized over ρ and numerically optimized over α > 1.
+
+7.4
+
+Universal Prediction
+
+In [103, 104], Sibson α-mutual information is connected to the problem of universal prediction. The quality of
+a universal predictor p̂ is assessed by its regret with respect to a model class containing distributions pθ (xn ),
+for all θ ∈ Θ, where Θ is the set of parameters. To connect with Sibson α-mutual information, we consider
+the following generalized regret measure, defined for any α ≥ 1:
+Rα (p̂) = sup Dα (pθ ∥p̂)
+θ∈Θ
+
+
+α−1
+X
+1
+pθ (xn )
+n
+= sup
+log
+pθ (x )
+p̂(xn )
+θ∈Θ α − 1
+n
+n
+
+(156)
+
+x ∈X
+
+which we call α-regret. This regret measure itself is not standard, but interpolates between the two most
+important standard regret measures. Namely, the limit of Rα (p̂) as α → 1 is the standard average log-loss
+regret, while the limit of Rα (p̂) as α → ∞ is the standard worst-case log-loss regret (see [104] for an in-depth
+discussion). The connection is then that the minimum regret is precisely given by the maximum value of
+Sibson α-mutual information.
+Theorem 7.8. For universal prediction with respect to α-regret and a class of distributions {pθ (xn ) : θ ∈ Θ},
+assume that there exists a probability distribution p∗ (θ) on Θ such that, with W ∗ ∼ p∗ (θ),
+Iα (W ∗ , X n ) = sup Iα (V, X n ),
+
+(157)
+
+V
+
+where the supremum is over all random variables V on Θ, and the conditional distribution of X n is given by
+pθ (xn ). Then, the optimum predictor (minimizing the regret in Equation (156)) is
+R
+
+n
+
+p̂α (x ) =
+
+1/α
+
+n
+p∗ (θ)pα
+θ (x ) dθ
+o1/α ,
+P nR ∗
+α (x̃n ) dθ̃
+p
+(
+θ̃)p
+x̃n
+Θ
+θ̃
+Θ
+
+(158)
+
+which is also referred to as the α-NML with prior p∗ (θ), and the corresponding minimum regret is
+Rα (p̂α ) = Iα (W ∗ , X n ).
+
+(159)
+
+This theorem is proved in [104, Theorem 3]. The limiting cases of this theorem are well known. For the
+limit α → 1, the result is due to Gallager [105] and often referred to as the capacity-redundancy theorem.
+For the limit α → ∞, the result is due to Shtarkov [106]. In this case, the optimum predictor is commonly
+referred to as normalized maximum likelihood (NML) predictor, and the corresponding regret as the Shtarkov
+sum, which in the language used here would be referred to as the maximal leakage from the parameter set Θ
+to the sequences X n , denoted as L (Θ→X n ) , as in Equation (32) above. We note that in this limiting case,
+the distribution p∗ (θ) appearing in Theorem 7.8 is immaterial since maximal leakage does not depend on the
+marginal distribution of the input.
+32
+
+Remark 7.3. By the connection between universal prediction and universal compression, an analogous result
+can be obtained for universal compression if one studies the source coding setting advocated by Campbell [107].
+This is fully developed in [108], where it is shown that the minimal redundancy is equal to the maximum value
+of Sibson α-mutual information is a sense similar to Theorem 7.8.
+
+8
+
+Extension to Conditional Sibson α-Mutual Information
+
+There are multiple ways to define conditional mutual information, each highlighting different perspectives on
+dependence in a triplet of random variables. Given that Sibson’s α-mutual information generalizes mutual
+information, one can draw inspiration from these various approaches to formulate a conditional version. For
+example, one could define
+I(X; Y |Z) = I(X, Z; Y ) − I(Z; Y ).
+Or as another example, one can also define
+I(X; Y |Z) = D(PXY Z ∥PX PZ|X PY |Z ).
+Or, as a third class of examples, one can define
+I(X; Y |Z) = min D(PXY Z ∥PX QZ|X PY |Z ) or
+QZ|X
+
+I(X; Y |Z) = min D(PXY Z ∥PX PZ|X QY |Z ) or
+QY |Z
+
+I(X; Y |Z) = min D(PXY Z ∥QX PZ|X PY |Z ).
+QX
+
+In the case of Kullback-Leibler divergence and Shannon’s mutual information, all of these definitions (including those via minimization) coincide. However, when dealing with Rényi divergences, each of these definitions
+leads to a different quantity, as we will see in the rest of the Section.
+Given α ̸= 1, it is somewhat unclear how one should define conditional information. Several candidate
+definitions exist and are all equally promising. In this section, we briefly discuss this context and point
+to some of the operational meanings that appear naturally as a consequence of the closed-form expressions
+that these information measures admit. Mimicking the approach undertaken in Definition 3.1 along with
+the considerations made about Shannon’s mutual information just above, we will define conditional Sibson
+α-mutual information of X and Y given Z as a minimization of Rényi divergences measuring how far the
+joint is from the Markov chain X −Z −Y . Differently from the two variables case, one can choose to minimize
+over different measures i.e., one can advance any of the following definitions
+
+
+minQY |Z Dα (PXY Z ∥PX|Z QY |Z PZ ) or
+?
+Iα (X, Y |Z) = minQX|Z Dα (PXY Z ∥QX|Z PY |Z PZ ) or
+(160)
+
+
+minQZ Dα (PXY Z ∥PX|Z PY |Z QZ ).
+Moreover, one can consider different factorizations of the joint measure corresponding to the Markov chain
+X − Z − Y . Rather than making an explicit choice or analyzing every possible definition, we will briefly
+consider the similarities and the properties these objects possess. To do so, let us go through some examples
+and extrapolate said properties. We will distinguish the resulting information measure with a superscript
+indicating the family of measures over which perform the minimization. For the remainder of this section,
+consider a discrete setting. For instance, minimizing over conditional measures QY |Z leads to the following
+definition:
+Definition 8.1. Let X, Y, Z be three discrete random variables jointly distributed according to PXY Z . Denote
+with PZ the corresponding marginal over the support of Z and, for a given z, PX|Z=z the corresponding
+conditional distributions over the support of X. One can define the following conditional Sibson α-mutual
+information:
+IαY |Z (X, Y |Z) = min Dα (PXY Z ∥PX|Z QY |Z PZ ),
+(161)
+QY |Z
+
+where the minimization is over all the conditional distributions QY |Z=· over the support of Y .
+
+33
+
+Equation (161) admits a closed-form expression given in the following equation:
+
+
+
+α 
+1
+1
+α
+PXY Z
+Y |Z
+α
+α
+α
+Iα (X, Y |Z) =
+log EPZ EPY |Z EPX|Z
+.
+α−1
+PZ PX|Z PY |Z
+
+(162)
+
+Similarly, if one chooses to minimize over QZ , the following definition arises:
+Definition 8.2. Let X, Y, Z be three discrete random variables jointly distributed according to PXY Z . For a
+given z, denote with PX|Z=z the corresponding conditional distribution over the support of X and with PY |Z=z
+the corresponding conditional distribution over the support of Y . One can define the following conditional
+Sibson α-mutual information:
+IαZ (X, Y |Z) = min Dα (PXY Z ∥PX|Z PY |Z QZ ),
+
+(163)
+
+QZ
+
+where the minimization is over all the probability measures QZ over the support of Z.
+Equation (163) also admits a closed-form expression given in the following equation:
+
+α 
+
+1
+α
+PXY Z
+IαZ (X, Y |Z) =
+log EPZ EPαY |Z ,PX|Z
+.
+α−1
+PZ PX|Z PY |Z
+
+(164)
+
+The proofs of these statements follow from adaptations of the proof of Theorem 3.1: every Q{·} we are
+minimizing over in the second argument of Dα will have a corresponding expectation operator. Changing
+the measure of said expectation operator to the corresponding marginal P{·} (or conditional) obtained from
+PXY Z , along with an application of Jensen’s inequality achieves the closed-form expression. Equality can
+then be proven by selecting Q⋆{·} to be a carefully chosen tilting with respect to P{·} (cf. Equation (27)). For
+instance, if one minimizes over QZ , the corresponding Q⋆Z is the following:
+P
+α1
+PZ (z) x,y PXY |Z (x, y, z)α (PX|Z (x, z)PY |Z (y, z))1−α
+
+Q⋆Z (z) =
+ α1  .
+P
+α
+1−α
+E PZ
+x,y PXY |Z (x, y, z) (PX|Z (x, z)PY |Z (y, z))
+
+(165)
+
+Similarly, if one minimizes over QY |Z then the corresponding tilting, for a given z is given in the following:
+1
+
+P
+
+PY |Z=z (y)
+PXY |Z (x, y, z)α (PX|Z (x, z)PZ (z))1−α α
+h P x
+Q⋆Y |Z=z (y) =
+1i .
+α (P
+1−α α
+EPY |Z=z
+P
+(x,
+y,
+z)
+(x,
+z)P
+(z))
+Z
+X|Z
+x XY |Z
+
+(166)
+
+The expressions in Equation (162) and Equation (164) are clearly distinct. In particular, one can see that
+lim IαY |Z (X, Y |Z) = L (X→Y |Z) ,
+
+α→∞
+
+while the same does not hold for IαZ (X, Y |Z). However, for both of them is true that limα→1 Iα· (X, Y |Z) =
+I(X; Y |Z). Moreover, we do not know whether any of these satisfies a mutual information-like chain-rule
+i.e.,
+Iα (X, (Y, Z)) ≤ Iα (X, Z) + Iα? (X, Y |Z),
+(167)
+even though, we do know that
+I(X; (Y, Z)) = I(X; Z) + I(X; Y |Z)
+
+(168)
+
+L (X→(Y, Z)) ≤ L (X→Z) + L (X→Y |Z) .
+
+(169)
+
+Given the closed-form expressions and the technique leveraged in this work, we can, however, find applications
+for these quantities in hypothesis testing settings. Said links have been established in [91, 34]. Moreover
+with a similar approach to Section 6.1, one can see Iα (X, Y |Z) as three nested norms of the Radon-Nikodym
+derivative of the joint PXY Z with respect to a measure corresponding to the Markov chain X − Z − Y .
+Similarly to the unconditional version, conditional Iα also involves a minimization and there is a variety of
+choices with respect to which measure to minimize over, Section 8. Hence, as before, the norm corresponding
+to the measure we are minimizing over will be an L1 -norms, while the remaining two will be Lα -norms.
+Similarly to the two variables case, given PXY Z , one can relate via an inequality:
+34
+
+• the expected value of a function (probability of event) under the joint PXY Z ;
+• with the nested norms of the same function (probability of event) under the Markovity assumption
+X −Z −Y;
+• nested norms of the Radon-Nikodym derivative of the joint with respect to the measure formalizing the
+Markov chain X − Z − Y (e.g., conditional Sibson α-mutual information).
+Y |Z
+
+For illustrative purposes, let us choose as a conditional version Iα
+prove the following result:
+
+(see Equation (161)). One can thus
+
+Theorem 8.1. Let PXY Z be a joint measure. Let f : X × Y × Z → R+ be a PXY Z -measurable function,
+then one has that for every α > 1 and denoting with β = α/(α − 1),
+
+
+
+
+1
+ β
+
+α − 1 Y |Z
+β
+EPXY Z [f (X, Y, Z)] ≤ EPZ
+max
+EPX|Z f (X, y, Z) exp
+I
+(X, Y |Z) .
+(170)
+α α
+y:PY |Z (y)>0
+In particular, if one considers α → ∞ one recovers the following:
+
+
+EPXY Z [f (X, Y, Z)] ≤ EPZ
+max
+EPX|Z [f (X, y, Z)] exp (L (X→Y |Z)) .
+y:PY |Z (y)>0
+
+(171)
+
+Consequently, similarly to before, one can relate probabilities of events under different distributions (joint
+and Markovian) selecting f to be the indicator function of the event in Theorem 8.1.
+Corollary 8.2. Let E be a measurable event, then one has that for every α > 1 and denoting with β =
+α/(α − 1),
+
+
+
+
+1
+α − 1 Y |Z
+β
+PXY Z (E) ≤ EPZ
+I
+(X, Y |Z) .
+max
+PX|Z (Ey,Z ) exp
+(172)
+α α
+y:PY |Z (y)>0
+where, given E ⊆ X × Y × Z, one has that for a given y ∈ Y and z ∈ Z, Ey,z = {x : (x, y, z) ∈ E}. In
+particular, if one considers α → ∞ one recovers the following:
+
+
+PXY Z (E) ≤ EPZ
+max
+PX|Z (Ey,Z ) exp (L (X→Y |Z)) .
+(173)
+y:PY |Z (y)>0
+
+9
+
+Discussion, Extensions, and Open Problems
+
+9.1
+
+Negative Values of α
+
+In this paper, we have restricted attention to non-negative values of α. For this case, there is a rich and
+emerging literature. Needless to say, it is also tempting to consider negative values of α. Indeed, many of the
+techniques presented here can be extended to negative values of α, leading to interesting and useful results.
+However, providing a meaningful definition of Sibson α-mutual information for negative values is non-trivial.
+One can, for instance, define such an object following the classical approach, like in Definition 3.1. The
+first step in this direction would be to extend the definition of Rényi divergence to negative α. Leaving the
+definition of Dα unaltered would violate the fundamental properties of a divergence, like non-negativity and
+the data-processing inequality, see e.g. [9, Section V]. Hence, in this case, one would need to either alter the
+definition of Rényi divergence itself or that of Iα as expressed in Definition 3.1.
+Another possibility comes from undertaking the norm perspective considered in Section 3.2. Indeed, one
+could extend the nested-norm functional in Equation (45) to negative values of α. This implies that the
+corresponding object will no longer be a norm (which is already the case when 0 < α < 1). Moreover, said
+object would immediately find applications in bounds e.g., extending the result presented in Section 6.1.2 to
+negative values of α or in directly lower-bounding the Bayesian Risk (without employing Markov’s inequality
+like we did in Theorem 7.7). Some of these ideas were already advanced in [41, 40]. However, one would
+incur into measure-theoretic subtleties and absolute continuity issues which are outside the scope of this
+work. Hence, these results will be formalised and presented in a separate manuscript.
+
+35
+
+9.2
+
+Probabilistic Variational Representation
+
+Drawing inspiration from [53] one can also try to achieve a representation for Iα that mimics the one advanced
+in Definition 4.2. However, for finite α (as opposed to α → ∞ i.e., Maximal Leakage) one can only prove a
+lower bound:
+Theorem 9.1. Let X, Y be two random variables jointly distributed according to PXY and let α ∈ (1, +∞].
+The following holds true:
+h
+i
+
+
+E
+P
+P
+U
+|Y
+α
+Y
+α−1
+L (PU )
+exp
+Iα (X, Y ) ≥
+sup
+.
+(174)
+α
+U :U −X−Y
+P
+U |X Lβ (PX )
+Lα (PU )
+
+The following example shows the strictness of Equation (174) for every finite order α > 1.
+Example 9.1 (Strictness of Equation (174) for every finite order). Equality in Equation (174) does not hold
+in general for any finite α > 1. Let
+ 
+1
+X ∼ Bernoulli
+,
+Y = X almost surely,
+2
+and let β = α/(α − 1). For every auxiliary random variable U satisfying U − X − Y , we have
+"
+#
+dPU |Y
+1 dPU |X=0
+1 dPU |X=1
+E PY
+=
++
+dPU Lα (PU )
+2
+dPU
+2
+dPU
+Lα (PU )
+Lα (PU )
+#1/α
+"
+α
+α
+1 dPU |X=1
+1 dPU |X=0
++
+≤
+2
+dPU
+2
+dPU
+Lα (PU )
+Lα (PU )
+ 
+
+α
+α 1/α
+1 dPU |X=0
+1 dPU |X=1
+=
++
+,
+2
+dPU
+2
+dPU
+α
+
+(175)
+
+L (PU )
+
+where the inequality follows from the power-mean inequality i.e., given a, b ≥ 0 and α > 1 one has that due
+to Hölder’s inequality
+ α
+1/α
+a+b
+a + bα
+≤
+.
+(176)
+2
+2
+Suppose first that 1 < α ≤ 2. In this case α ≤ β, and hence, for PU -almost every u,
+α
+
+α 1/α " 
+β
+
+β #1/β
+ 
+1 dPU |X=0
+1 dPU |X=1
+1 dPU |X=1
+1 dPU |X=0
+≤
+(u)
++
+(u)
+(u) +
+(u)
+.
+2
+dPU
+2
+dPU
+2
+dPU
+2
+dPU
+Combining this inequality with Equation (175) gives
+
+dPU |Y
+E PY
+dPU
+ 
+1
+2
+
+dPU |X=0
+dPU
+
+β
+
++ 12
+
+
+
+(177)
+
+
+Lα (PU )
+
+dPU |X=1
+dPU
+
+≤ 1.
+
+β 1/β
+
+(178)
+
+Lα (PU )
+
+Taking U to be constant gives
+dPU |X=1
+dPU |X=0
+=
+= 1,
+dPU
+dPU
+so both the numerator and denominator are equal to 1. Therefore, the upper bound is attained.
+Suppose now that 2 ≤ α < ∞. For the uniform distribution on the two-point alphabet {0, 1}, one has the
+standard estimate
+∥·∥Lα (PU ) ≤ 21/β−1/α ∥·∥Lβ (PU ) = 21−2/α ∥·∥Lβ (PU ) .
+
+36
+
+Hence, for PU -almost every u,
+" 
+ 
+α
+
+α 1/α
+β
+
+β #1/β
+dPU |X=0
+dPU |X=1
+1
+1
+1 dPU |X=0
+1 dPU |X=1
+1
+1
+−
+(u)
++
+(u)
+≤ 2β α
+(u) +
+(u)
+.
+2
+dPU
+2
+dPU
+2
+dPU
+2
+dPU
+Consequently,
+
+
+
+dPU |Y
+dPU
+
+E PY
+ 
+1
+2
+
+dPU |X=0
+dPU
+
+β
+
++ 12
+
+
+
+Lα (PU )
+
+dPU |X=1
+dPU
+
+≤ 2 β − α = 21− α .
+1
+
+ 1/β
+β
+
+1
+
+2
+
+(179)
+
+Lα (PU )
+
+This upper bound is attained by taking U = X. Indeed, PU is then uniform on {0, 1} and
+dPU |X=0
+(u) = 21{u = 0},
+dPU
+
+dPU |X=1
+(u) = 21{u = 1}.
+dPU
+
+It follows that
+dPU |X=0
+dPU
+
+dPU |X=1
+dPU
+
+=
+Lα (PU )
+
+1
+
+= 21− α ,
+Lα (PU )
+
+whereas
+" 
+β
+
+β #1/β
+1 dPU |X=0
+1 dPU |X=1
++
+2
+dPU
+2
+dPU
+
+1
+
+= 2α .
+Lα (P
+
+(180)
+
+U)
+
+Thus, the resulting ratio is
+1
+
+21− α
+2
+
+1
+α
+
+2
+
+= 21− α .
+
+We have therefore shown that
+
+
+
+dPU |Y
+dPU
+
+E PY
+sup
+
+U :U −X−Y
+
+ 
+1
+2
+
+dPU |X=0
+dPU
+
+β
+
++ 12
+
+
+
+(
+
+Lα (PU )
+
+dPU |X=1
+dPU
+
+ 1/β
+
+=
+
+2
+
+β
+
+1 < α ≤ 2,
+
+1,
+2
+1− α
+
+,
+
+2 ≤ α < ∞.
+
+Lα (PU )
+
+On the other hand, since X is uniform and Y = X,
+Iα (X, Y ) = Iα (X, X) = H1/α (X) = log 2,
+and therefore
+
+
+exp
+
+α−1
+Iα (X, Y )
+α
+
+For every finite α > 1,
+
+(
+1
+1− α
+
+2
+
+>
+
+1
+
+= 21− α .
+
+1 < α ≤ 2,
+
+1,
+2
+1− α
+
+2
+
+
+
+,
+
+2 ≤ α < ∞.
+
+Hence, the inequality in Equation (174) is strict for every finite α > 1. As α → ∞, both sides converge to 2,
+consistently with the equality known for maximal leakage.
+Remark 9.1. Taking the limit of α → 1+ in Equation (174) leads to a trivial result. Consider a discrete
+setting for simplicity. One has that taking said limit in Equation (174) leads to the following inequality:
+XX
+X
+pU |Y =y (u)pY (y)pU (u) ≤
+pU (u) max pU |X=x (u).
+(181)
+y
+
+u
+
+u
+
+37
+
+x
+
+One can easily see that Equation (181) is always true as long as U − X − Y form a Markov chain. Indeed:
+X
+X
+X
+X
+X
+pY (y)
+pU (u)
+pU |X=x (u)pX|Y =y (x)
+pU |Y =y (u)pU (u) =
+pY (y)
+(182)
+y
+
+u
+
+y
+
+u
+
+≤
+
+X
+
+pY (y)
+
+y
+
+=
+
+X
+
+u
+
+x
+
+pU (u) max pU |X=x (u)
+x
+
+pU (u) max pU |X=x (u).
+x
+
+u
+
+10
+
+X
+
+X
+
+pX|Y =y (x)
+
+(183)
+
+x
+
+(184)
+
+Conclusions
+
+We provided a reference document for Sibson α-mutual information.
+In Section 4 we presented its basic properties, along with fundamental and well-established results characterising the corresponding capacity, coding theorems as well as links to other generalized information measures.
+In Section 5, we introduced a variety of variational representations for Iα that, to the best of our knowledge,
+are entirely novel: the first links Sibson α-mutual information to the KL divergence and the other representations connect it to opportune functionals. Starting from Theorem 5.1 we have consistently refined the various
+variational representations to render them more applicable in settings of interest. In going from Theorem 5.1
+to Theorem 5.4 we leveraged the variational representation of Sibson α-MI in terms of measures to obtain
+one involving expected values of functions, removing the dependence of the variational characterization on
+the measures RY⋆ and Q⋆Y . This allows us to more easily employ it in practical settings as is then shown in
+the subsequent sections.
+In particular, in Section 6 we show how to employ said representations to re-derive results in concentration of
+measure when the random variables are not independent with some more concrete applications in bounding
+the generalization error of a learning algorithm. In Section 6.3 we then highlight a link between composite
+hypothesis testing and Iα . Moreover, leveraging once again the variational representations, we could produce
+a generalized transportation-cost-like inequality.
+In Section 7 we present the link between the information measure and estimation problems. In particular,
+we produce Fano-type inequalities and a corresponding generalized Fano method (Sections 7.1 and 7.2) while
+in Section 7.3 we provide lower-bounds on the Bayesian risk via Iα . To conclude, in Section 7.4 we present
+a fundamental link between Sibson α-mutual information and universal prediction. In Section 8 we briefly
+mention a principled approach that can be undertaken to provide conditional versions of Iα . The last section,
+Section 9 considers potential extensions of Iα to negative values of α and takes a first step towards providing
+a representation similar in spirit to the one used to define Maximal Leakage.
+
+38
+
+A
+
+Hölder’s Inequality
+
+Hölder’s inequality is a standard result, see e.g. [109, p.80]. We include a statement and proof outline since
+the result is central to many of the proofs presented above and since the second case in the following theorem
+is not explicitly treated in most standard textbooks on the topic (but is of interest to us here).
+Theorem A.1 (Hölder’s Inequality). Let p and q be Hölder conjugates, which means that they satisfy
+1
+1
+p + q = 1. Two cases are possible:
+1. p, q ∈ [1, ∞]. In this case,
+1
+
+1
+
+E[|XY |] ≤ (E[|X|p ]) p (E[|Y |q ]) q .
+
+(185)
+
+In this case, the right hand side can be interpreted as the product of two norms.
+2. 0 < p < 1, and thus, q < 0. In this case,
+1
+
+1
+
+E[|XY |] ≥ (E[|X|p ]) p (E[|Y |q ]) q .
+
+(186)
+
+In both cases, equality is attained if and only if |X|p = β|Y |q (almost surely) for some real number β.
+Remark A.1. Both bounds hold not just for probability measures, but for general measures. Specifically, we
+will sometimes use the case of Lebesgue measure.
+Proof. Assume, without loss of generality, 0 < E[|Y |q ] < ∞ (otherwise the statement is trivial), and define
+|y|q
+.
+E[|Y |q ]
+
+(187)
+
+EPXY [|XY |]
+= EP̃XY [|X||Y |1−q ].
+E[|Y |q ]
+
+(188)
+
+P̃XY (x, y) = PXY (x, y)
+With this,
+
+Now, if p ≥ 1 and for x ≥ 0, xp is a convex function. Therefore, by Jensen’s inequality,
+
+p
+p
+EPXY [|XY |]
+= EP̃XY [|X||Y |1−q ] ≤ EP̃XY [|X|p |Y |p(1−q) ].
+q
+E[|Y | ]
+Using the definition of P̃XY ,
+
+p
+
+
+h
+i
+q
+EPXY [|XY |]
+1
+p
+p(1−q) |Y |
+p
+p(1−q)+q
+≤
+E
+|X|
+|Y
+|
+=
+E
+|X|
+|Y
+|
+P
+P
+XY
+XY
+E[|Y |q ]
+E[|Y |q ]
+E[|Y |q ]
+
+(189)
+
+(190)
+
+Now, note that p + q − pq = 0. Taking the p-th root on both sides gives the desired result, since 1 − 1/p = 1/q.
+For 0 ≤ p < 1, the only change in the above is that xp is a concave function (for x ≥ 0), hence Jensen’s
+inequality is in the opposite direction.
+
+B
+
+Proofs for Section 2
+
+B.1
+
+Proof of Theorem 2.1
+
+A detailed proof can be found in [9, Theorem 30]. Herein, we demonstrate the main technique. In particular,
+we focus on the case where Dα (P ||Q) < ∞. Define a distribution T such that
+dT
+=
+dP
+
+
+
+dP
+dQ
+
+α−1
+
+e−(α−1)Dα (P ||Q) ,
+
+39
+
+(191)
+
+e.g., for discrete X , we get T (x) ∝ P (x)α Q(x)1−α . Then,
+"
+α−1 #
+dP
+(1 − α)Dα (P ||Q) = − log EP
+dQ
+"
+α 
+1−α #
+dP
+dQ
+= − log ER
+dR
+dR
+"
+α
+1−α #
+
+
+dP
+dQ
+≤ ER − log
+− log
+dR
+dR
+ 
+
+ 
+
+dP
+dQ
+= −αER log
+− (1 − α)ER log
+dR
+dR
+= αD(R||P ) + (1 − α)D(R||Q),
+
+(192)
+(193)
+(194)
+(195)
+(196)
+
+where the inequality is Jensen’s inequality. Therefore, the condition for equality is simply to select R such
+α  dQ 1−α
+is a constant, that is, R = T .
+that dP
+dR
+dR
+Indeed, one can rewrite
+αD(R||P ) + (1 − α)D(R||Q) = D(R∥T ) + (1 − α)Dα (P ∥Q).
+
+(197)
+
+Finally, the convexity and continuity of (196) (as a function of R) follows from the convexity and continuity
+(in the first argument) of Kullback-Leibler divergence.
+
+B.2
+
+Proof of Theorem 2.2
+
+Proof. One has that
+h
+
+EP e
+
+(α−1)f
+
+i
+
+
+= EQ e
+
+(α−1)f dP
+
+
+
+dQ
+i
+
+1 h
+1
+β
+α
+eβ(α−1)f EQ
+≷ EQ
+
+α<1
+α>1
+
+(198)
+
+
+dP
+dQ
+
+α 
+,
+
+(199)
+
+where the direction of the inequality in eq. (199) is determined by whether α < 1 (and one uses reverse
+Hölder’s inequality) or α > 1 (and one uses regular Hölder’s inequality). Applying the logarithm on both
+1
+sides and multiplying by α−1
+leads to:
+h
+h
+i
+i D (P ∥Q)
+1
+1
+α
+log EP e(α−1)f ≤
+log EQ eβ(α−1)f +
+α−1
+β(α − 1)
+α
+ αf  Dα (P ∥Q)
+1
++
+= log EQ e
+α
+α
+
+(200)
+(201)
+
+where eq. (201) follows from the fact that β(α −1) = α (indeed α and β are Hölder’s conjugates, i.e.,
+1
+α−1
+β = α ). Equality follows from selecting f = log
+
+B.3
+
+dP
+dQ
+
+.
+
+Proof of Theorem 3.1
+
+Proof. Suppose α ≥ 1 and PXY is not absolutely continuous with respect to PX PY , then for any QY over Y:
+Dα (PXY ||PX QY ) ≥ D(PXY ||PX QY ) ≥ D(PXY ||PX PY ) = +∞.
+
+40
+
+(202)
+
+Now consider the case in which α ∈ (0, 1) or PXY ≪ PX PY . Let QY be any probability measure over Y:
+
+α 
+1
+dPXY
+Dα (PXY ∥PX QY ) =
+log EPX QY
+(203)
+α−1
+dPX QY
+
+
+α 
+dPXY
+1
+log EQY EPX
+(204)
+=
+α−1
+dPX QY
+
+α
+
+ 
+dPX|Y α
+dPY
+1
+=
+log EQY
+E PX
+(205)
+α−1
+dQY
+dPX
+
+
+α
+  αα
+
+dPX|Y α
+1
+dPY
+=
+log EQY
+E PX
+(206)
+α−1
+dQY
+dPX
+"
+
+  1 #
+
+dPX|Y α α
+α
+dPY
+≥
+log EQY
+E PX
+(207)
+α−1
+dQY
+dPX
+"
+  1 #
+
+dPX|Y α α
+α
+=
+log EPY
+(208)
+E PX
+α−1
+dPX
+(209)
+
+= Iα (X, Y ),
+
+where Equation (207) follows from Jensen’s inequality. Moreover, selecting QY = Q⋆Y as defined in Equation (27) one has that Dα (PXY ∥PX QY ) = Iα (X, Y ).
+As for the limiting cases, we have
+I∞ (X, Y ) = min D∞ (PXY ||PX QY )
+
+(210)
+
+QY
+
+= min lim Dα (PXY ||PX QY )
+
+(211)
+
+≥ lim min Dα (PXY ||PX QY )
+
+(212)
+
+QY α→∞
+
+α→∞ QY
+
+(213)
+
+= lim Iα (X, Y )
+α→∞
+
+"
+
+α
+log EPY
+E PX
+α→∞ α − 1
+
+
+dPXY
+= log EPY ess sup
+.
+dPX PY
+PX
+= lim
+
+
+
+dPXY
+dPX PY
+
+α  #
+1
+α
+
+(214)
+(215)
+
+On the other hand, by choosing Q⋆Y such that
+dPXY
+ess supPX dP
+dQ⋆Y
+X PY
+h
+i,
+=
+dPXY
+dPY
+EPY ess supPX dP
+X PY
+
+we get
+
+
+
+dPXY
+I∞ (X, Y ) ≤ log EPY ess sup
+.
+dPX PY
+PX
+
+(216)
+
+(217)
+
+Finally, for I0 (X, Y ), note that
+I0 (X, Y ) = min D0 (PXY ||PX QY )
+QY
+
+
+dPXY
+= min − log PX QY (x, y) :
+(x, y) > 0
+QY
+dPX QY
+
+
+dPX|Y
+dPY
+= min − log PX QY (x, y) :
+(x, y) > 0,
+(y) > 0
+QY
+dPX
+dQY
+
+
+dPX|Y
+= min − log PX QY (x, y) :
+(x, y) > 0
+PY ≪QY
+dPX
+
+
+dPXY
+= ess inf − log PX
+(X, Y ) > 0 .
+PY
+dPX PY
+
+41
+
+(218)
+(219)
+(220)
+(221)
+(222)
+
+B.4
+
+Proofs of Theorem 3.3 and Theorem 3.4
+
+Proof of Theorem 3.3.
+1/p
+
+∥f ∥Lp (µ) = (Eµ [|f (X)|p ])
+
+1/q
+q/p
+= (Eµ [|f (X)|p ])
+ h
+i1/q
+q/p
+≤ Eµ (|f (X)|p )
+
+(223)
+(224)
+(225)
+
+where the last step is Jensen’s inequality: observe that q/p ≥ 1, and thus, the function f (y) := y q/p is
+convex.
+Proof of Theorem 3.4. Consider φp (X) = p1 log Eµ [|X|p ] − Eµ [log |X|] . One has that φp (X) ≥ 0 by Jensen’s
+inequality i.e., p1 log Eµ [|X|p ] ≥ Eµ [log |X|] . Moreover, one has that log(x) ≤ x − 1 for every x > 0, thus
+p
+
+∥f ∥Lα (µ) − 1
+1
+log Eµ [|X|p ] ≤
+p
+p
+Eµ [|X|p − 1] p→0+
+=
+−−−−→ E[log |X|].
+p
+
+(226)
+(227)
+
+The last step follows as the function (|x|p − 1)/p is monotone non-decreasing in p > 0 and thus, by the
+monotone convergence theorem, one has that:
+
+
+E[|X|p − 1]
+|X|p − 1
+lim
+= E lim+
+= E[log |X|]
+(228)
+p
+p
+p→0+
+p→0
+
+C
+
+Proofs for Section 4
+
+C.1
+
+Proof of Theorem 4.1
+
+Proof. We provide short proofs for the individual properties given in Theorem 4.1.
+i) The non-negativity of Sibson’s α-mutual information is a direct consequence of the non-negativity of
+Rényi divergence (see [9, Theorem 8]).
+ii) To establish the data processing inequality, let X − Y − Z be a Markov chain and let KZ|Y denote
+the corresponding Markov Kernel KZ|Y : (Y, F) → (Z, F̂) induced by the transition probabilities
+PZ|Y . Given any probability distribution over Y, denoted by QY , one can construct a corresponding a
+probability distribution over Z via KZ|Y as follows, QZ = QY KZ|Y where QY KZ|Y (z) = EQY [PZ|Y (z)].
+By the Data-Processing Inequality for Dα ([9, Theorem 1]), one has that for every QY :
+Dα (PXZ ∥PX QZ ) ≤ Dα (PXY ∥PX QY )
+
+(229)
+
+Taking the min with respect to QY leads to
+Dα (PXZ ∥PX QZ ) ≤ Iα (X, Y ).
+
+(230)
+
+Moreover, since Iα (X, Z) ≤ Dα (PXZ ∥PX Q̂Z ) for every Q̂Z the statement follows by selecting Q̂Z =
+QY KZ|Y . The other inequality follows by observing that considering the Kernel determined by PXZ|XY
+and denoted by KXZ|Y Z one has that PXZ = PY Z KXZ|Y Z while PX QZ = (PX QY )KXZ|Y Z . Consequently by the Data-Processing Inequality for Dα one has that
+Dα (PXZ ∥PX QZ ) ≤ Dα (PY Z ∥PY QZ ).
+The statement follows from a similar argument as above.
+
+42
+
+(231)
+
+iii) The invariance of Sibson’s α-mutual information to injective transforms is a consequence of the data
+processing inequality. Indeed, one has that X − Y − g(Y ) form a Markov Chain, thus Iα (X, Y ) ≥
+Iα (X, g(Y )). Moreover, since g is injective and invertible, one also has X − g(Y ) − Y and, consequently
+Iα (X, g(Y )) ≥ Iα (X, Y ). We thus have that Iα (X, Y ) = Iα (X, g(Y )). Applying the same reasoning to
+X and f (X) yields the result.
+iv) The additivity of Sibson’s α-mutual information for independent pairs of random variables can be
+established by direct evaluation, as follows:
+"
+α  α1 #
+
+α−1
+dPX n Y n
+n
+n
+Iα (X , Y ) = log EPY n
+E PX n
+(232)
+α
+dPX n PY n
+
+" n
+!α #! α1 
+Y
+dPXi Yi
+(a)
+
+= log EPY n  EPX n
+(233)
+dP
+X i PY i
+i=1
+"
+
+α  α1 #
+n
+Y
+dPXi Yi
+(b)
+= log
+E PY n
+E PX n
+(234)
+dPXi PYi
+i=1
+"
+
+α  α1 #
+n
+X
+dPXi Yi
+log EPY n
+E PX n
+=
+(235)
+dPXi PYi
+i=1
+"
+α  α1 #
+
+n
+X
+dPXi Yi
+=
+log EPYi
+E PX i
+.
+(236)
+dPXi PYi
+i=1
+where (a) and (b) follow from the independence assumption.
+
+C.2
+
+Proof of Theorem 4.2
+
+Proof. By the Data-Processing Inequality of Iα (see Equation (49)) one has that:
+X
+X  PXX (x, x̃) α
+α
+Iα (X, Y ) ≤ Iα (X, X) =
+log
+PX (x)
+PX (x̃)
+α−1
+PX (X)PX (x̃)
+x
+x̃
+! α1
+X
+X  δx=x̂ α
+α
+=
+log
+PX (x)
+PX (x̃)
+α−1
+PX (x̃)
+x
+x̃
+X
+1−α
+α
+=
+log
+PX (x)PX (x) α
+α−1
+x
+X 1
+α
+=
+log
+PXα (x)
+α−1
+x
+
+! α1
+(237)
+
+(238)
+(239)
+(240)
+(241)
+
+= H α1 (X).
+Moreover,
+! α1
+X X
+α
+Iα (X, Y ) =
+log
+PX (x)PY |X (y|x)α
+α−1
+y
+x
+! α1
+X X
+(a)
+α
+≤
+log
+PX (x)PY |X (y|x)
+α−1
+y
+x
+X
+1
+α
+=
+log
+PY (y) α
+α−1
+y
+
+(242)
+
+(243)
+(244)
+(245)
+
+= H α1 (Y ).
+
+where (a) follows from the fact that sign(α − 1)PY |X (y|x)α ≤ sign(α − 1)PY |X (y|x). Equality holds if and
+only if for all (x, y), PY |X (y|x)α = PY |X (y|x), i.e., PY |X ∈ {0, 1}.
+43
+
+C.3
+
+Proof of Theorem 4.3
+
+i) The asymmetry of Sibson’s α-mutual information follows from the fact that minQY Dα (PXY ∥PX QY )
+is, in general, different from minQX Dα (PXY ∥QX PY ). An example is shown in Example 3.2.
+ii) The continuity in α if Iα follows from the continuity in α of Dα [9, Theorem 7].
+iii) The non-decreasability in α of Sibson’s α-mutual information follows from the following chain of inequalities:
+Iα1 (X, Y ) = min Dα1 (PXY ∥PX QY )
+
+(246)
+
+QY
+
+2
+)
+≤ Dα1 (PXY ∥PX Q⋆,α
+Y
+
+(247)
+
+2
+≤ Dα2 (PXY ∥PX Q⋆,α
+)
+Y
+
+(248)
+
+= Iα2 (X, Y ),
+
+(249)
+
+2
+where Q⋆,α
+= argminQY Dα2 (PXY ∥PX QY ) and Equation (248) follows from the non-decreasability of
+Y
+Dα with respect to α (see [9, Theorem 3]).
+
+C.4
+
+Proof of Theorem 4.4
+
+Proof. The convexity properties follow from relating Iα to norms i.e., from Equation (46). Indeed, for a
+given PX , convexity in PY |X , whenever the conditional exists, follows from Minkowski’s inequality. To see
+this, take λ ∈ (0, 1) and two conditional distributions on Y, PY1 |X , PY2 |X , then one has that:
+"
+#
+λPY1 |X + (1 − λ)PY2 |X
+(250)
+E PY
+PY
+Lα (PX )
+"
+#
+"
+#
+PY1 |X
+PY2 |X
+≤ λEPY
++ (1 − λ)EPY
+.
+(251)
+PY Lα (PX )
+PY Lα (PX )
+Similarly, if α ∈ (0, 1) concavity with respect to PY |X follows from reverse Minkowski’s inequality.
+Moreover,
+
+α
+log(x) is a convex non-increasing function and exp α−1
+I
+(X,
+Y
+)
+is
+concave
+in PY |X ,
+if α ∈ (0, 1), since α−1
+α
+α
+then convexity of Iα (X, Y ) in PY |X follows from the composition of the two functions
+(see
+[110,
+Eq.
+(3.10)]),
+
+α−1
+thus proving Property i). If α ∈ (1, ∞), then concavity of exp α Iα (X, Y ) in PX follows from linearity of
+PY |X
+PY
+
+α
+
+Lα (PX )
+
+1
+
+α
+with respect to PX and concavity of x α . Moreover, since α−1
+log(x) is concave non-decreasing,
+
+concavity of Iα (X, Y ) in PX follows from the composition of the two functions (see again [110, Eq. (3.10)]).
+The convexity of exp α−1
+α Iα (X, Y ) with respect to PX for α ∈ (0, 1) follows from a similar argument.
+
+C.5
+
+Proof of Theorem 4.5
+
+Proof. We write out the proof for the case of discrete and finite random variables, as follows:
+X X
+α
+Iα (X, (Y, Z)) =
+log
+PX (x)PY,Z|X (y, z|x)α
+α−1
+y,z
+x
+
+!1/α
+
+X X
+α
+=
+log
+PX (x)PZ (z)α PY |X,Z (y|x, z)α
+α−1
+y,z
+x
+
+(252)
+!1/α
+
+!1/α
+XX
+X
+α
+α
+=
+log
+PZ (z)
+PX (x)PY |X,Z (y|x, z)
+α−1
+y
+z
+x
+!1/α
+X X
+α
+α
+≤
+log
+PX (x)PZ (z)PY |X,Z (y|x, z)
+α−1
+y
+x,z
+
+(253)
+
+(254)
+
+(255)
+(256)
+
+= Iα ((X, Z), Y ),
+
+44
+
+where Equation (253) holds since X and Z are independent, and Equation (255) is due to Jensen’s inequality
+applied to the expectation taken with respect to Z and distinguishing the two cases of α ≥ 1 and 0 ≤ α < 1.
+Can this be somehow generalized?
+
+C.6
+
+Proof of Theorem 4.6
+
+Proof. This theorem can be established along the following lines:
+X X
+α−1
+Iα (X, Y n ) = log
+P (x)P (y n |x)α
+α
+yn
+x
+= log
+
+X X
+yn
+
+= log
+
+x
+
+≤ log
+
+X
+
+
+
+
+yn
+
+= log
+
+(258)
+! α1
+
+1
+βi
+
+P (yi |x)
+
+α
+
+(259)
+! β1  α1
+i
+
+P (x)P (yi |x)βi α
+
+
+
+! β1α
+i
+
+P (x)P (yi |x)
+
+βi α
+
+
+! β1α 
+i
+X X
+
+
+P (x)P (yi |x)βi α
+
+βi α
+
+(260)
+
+(261)
+
+x
+
+yi
+
+n
+X
+βi α − 1
+i=1
+
+P (yi |x)α
+
+x
+
+i=1
+
+i=1
+
+=
+
+P (x)
+
+n
+Y
+X
+
+y n i=1
+
+= log
+
+! α1
+
+x i=1
+
+n
+X
+XY
+
+n
+Y
+
+(257)
+
+i=1
+
+n
+X XY
+yn
+
+(a)
+
+P (x)
+
+n
+Y
+
+! α1
+
+(262)
+
+x
+
+(263)
+
+Iβi α (X, Yi ),
+
+where (a) follows from Hölder’s inequality (for more than two functions).
+
+C.7
+
+Proof of Theorem 4.7
+
+For completeness, we reproduce Csiszár’s proof [11]:
+sup Iα (X, Y ) = sup inf Dα (PXY ||PX QY )
+PX
+PX Q Y
+"
+#
+
+dPY |X α−1
+1
+= sup inf
+log EPXY
+dQY
+PX Q Y α − 1
+
+(264)
+(265)
+
+"
+"
+##!
+
+dPY |X α−1
+1
+= sup inf
+log sign(α − 1) · sign(α − 1) · EPX EPY |X
+dQY
+PX Q Y α − 1
+"
+"
+##!
+
+dPY |X α−1
+1
+=
+log sign(α − 1) · sup inf sign(α − 1)EPX EPY |X
+.
+α−1
+dQY
+PX Q Y
+
+(266)
+(267)
+
+It is easy to verify that
+"
+
+"
+
+sign(α − 1)EPX EPY |X
+
+45
+
+dPY |X
+dQY
+
+α−1 ##
+(268)
+
+is convex and continuous in QY and linear (hence, concave) and continuous in PX . As such, sup and inf can
+be swapped to yield:
+"
+##!
+"
+
+dPY |X α−1
+1
+sup Iα (X, Y ) =
+log sign(α − 1) · inf sup sign(α − 1)EPX EPY |X
+.
+(269)
+Q Y PX
+α−1
+dQY
+PX
+
+
+1
+=
+log sign(α − 1) · inf sup sign(α − 1)e(α−1)Dα (PY |X=x ||QY )
+(270)
+QY x∈X
+α−1
+
+(271)
+= inf sup Dα PY |X=x ||QY .
+QY x∈X
+
+C.8
+
+Proof of Theorem 4.8
+
+Proof. First, we note that for any input distribution PX ,
+Iα (X, Y ) ≤ Dα (PX PY |X ∥PX UY ),
+
+(272)
+
+where UY denotes the uniform distribution on Y. Second, we note that the right-hand side of the last equation
+does not actually depend on PX due to the symmetry of PY |X , which can be seen by writing out
+Dα (PX PY |X ∥PX UY ) =
+=
+=
+
+1
+log
+α−1
+
+X
+
+P (x)α P (y|x)α P (x)1−α U (y)1−α
+
+(x,y)∈X ×Y
+
+1
+1
+log
+α−1
+|Y|1−α
+
+X
+
+(273)
+
+P (x)P (y|x)α
+
+(274)
+
+X
+X
+1
+1
+log
+P (x)
+P (y|x)α .
+1−α
+α−1
+|Y|
+
+(275)
+
+(x,y)∈X ×Y
+
+x∈X
+
+y∈Y
+
+By the symmetry assumption on PY |X , the last sum over y is the same for all values of x. Therefore,
+Dα (PX PY |X ∥PX UY ) =
+
+X
+1
+1
+log
+P (y|x)α ,
+1−α
+α−1
+|Y|
+
+(276)
+
+y∈Y
+
+which does not depend on P (x). Finally, we observe that if PX = UX , due to the symmetry of PY |X and
+using the formula from Equation (27), the resulting Q⋆Y ({y}) is also uniform, thus attaining the upper bound
+in Equation (272) with equality.
+
+C.9
+
+Proof of Theorem 4.18
+
+Proof. The second equality was shown in Theorem 4.16. The first equality follows from noting that:
+
+
+sup IαC (X, Y ) = sup min EPX Dα PY |X (.|X)∥QY
+PX
+
+PX Q Y
+
+
+
+= min sup EPX Dα PY |X (.|X)∥QY
+Q Y PX
+
+= min max Dα PY |X=x ∥QY
+(a)
+
+QY x∈X
+
+(b)
+
+= sup Iα (X, Y ),
+
+(277)
+(278)
+(279)
+(280)
+
+PX
+
+where (a) follows from the fact that Dα (P ||Q) is convex in Q [9, Theorem 12], and the expectation is linear
+in PX , and (b) follows from Theorem 4.7.
+
+46
+
+C.10
+
+Proof of Theorem 4.19
+
+Proof. Consider α > 1. Then,
+Iα (X, Y ) = min Dα (PXY ||PX QY )
+
+(281)
+
+QY
+
+1
+log e(α−1)Dα (PXY ||PX QY )
+α−1
+h
+i
+1
+log EPX e(α−1)Dα (PY |X (.|X)||QY )
+= min
+QY α − 1
+h
+i
+1
+≥ min
+EPX log e(α−1)Dα (PY |X (.|X)||QY )
+QY α − 1
+
+
+= min EPX Dα (PY |X (.|X)||QY ) ,
+= min
+QY
+
+QY
+
+(282)
+(283)
+(284)
+(285)
+
+where the inequality follows from Jensen’s inequality. For α < 1, the proof follows along the same steps,
+except that the inequality is flipped because α − 1 < 0.
+
+D
+
+Proofs for Sections 5 and 6
+
+D.1
+
+Proof of Theorem 5.1
+
+Proof. We start by observing
+(1 − α)Iα (X, Y ) = (1 − α) min Dα (PXY ∥PX QY )
+QY
+
+(286)
+
+Consider first 0 < α < 1. Then, using Theorem 2.1,
+(1 − α)Iα (X, Y ) = min(1 − α)Dα (PXY ∥PX QY )
+
+(287)
+
+QY
+
+= min min {αD(RXY ∥PXY ) + (1 − α)D(RXY ∥PX QY )}
+
+(288)
+
+= min {αD(RXY ∥PXY ) + (1 − α) min D(RXY ∥PX QY )}
+
+(289)
+
+= min {αD(RXY ∥PXY ) + (1 − α)D(RXY ∥PX RY )}
+
+(290)
+
+QY RXY
+
+RXY
+
+QY
+
+RXY
+
+and the minimum is attained for
+α
+RXY ∝ PXY
+(PX Q∗Y )1−α ,
+
+(291)
+
+where Q∗Y is given in Equation (27). Note that for this choice of RXY , the corresponding marginal on Y is
+exactly Q∗Y .
+Likewise, for α > 1, we observe (again using Theorem 2.1)
+(1 − α)Iα (X, Y ) = (1 − α) min Dα (PXY ∥PX QY )
+
+(292)
+
+= max(1 − α)Dα (PXY ∥PX QY )
+
+(293)
+
+= max min {αD(RXY ∥PXY ) + (1 − α)D(RXY ∥PX QY )}
+
+(294)
+
+≤ min max{αD(RXY ∥PXY ) + (1 − α)D(RXY ∥PX QY )}
+
+(295)
+
+≤ min {αD(RXY ∥PXY ) + (1 − α) min D(RXY ∥PX QY )},
+
+(296)
+
+QY
+
+QY
+
+QY RXY
+
+RXY QY
+RXY
+
+QY
+
+where the last step holds since (1 − α) is negative. The inner minimum is attained for QY = RY , proving the
+inequality part of Equation (85). Again, selecting RXY as in Equation (291) attains equality throughout.
+
+47
+
+D.2
+
+Proof of Theorem 5.2
+
+Proof. Observe that
+
+
+D(RXY ∥PX RY ) = ERY D(RX|Y (·|Y )∥PX (·)) .
+
+(297)
+
+From the Donsker-Varadhan variational representation of Kullback-Leibler divergence, we have that for any
+distribution RXY and any (marginal) PX ,
+ERY [log EPX [eαf (X,Y ) ]] ≥ ERY [ERX|Y [αf (X, Y )]] − D(RXY ∥PX RY ).
+
+(298)
+
+Let X, Y be distributed according to PXY . From Lemma 5.1, for α > 1, we have
+α
+D(RXY ∥PXY ) + D(RXY ∥PX RY ).
+α−1
+
+(299)
+
+
+α
+ERY [ERX|Y [(α − 1)f (X, Y )]] − D(RXY ∥PXY ) .
+α−1
+
+(300)
+
+Iα (X, Y ) ≥ −
+Combining, we get
+ERY [log EPX [eαf (X,Y ) ]]
+≥ −Iα (X, Y ) +
+
+This bound holds for all choices of RXY . Let us select
+∗
+RXY
+(x, y) ∝ PXY (x, y)e(α−1)f (x,y)
+
+(301)
+
+and observe that the corresponding marginal RY∗ (y) is precisely as in Equation (87). For this distribution,
+one can readily verify (by plugging in and evaluating) that
+∗
+∗
+ERY∗ [ERX|Y
+[(α − 1)f (X, Y )]] − D(RXY
+∥PXY ) = log EPXY [e(α−1)f (X,Y ) ],
+
+(302)
+
+which proves the inequality part of Theorem 5.2 for the case α > 1. Equality is achieved by selecting the
+function f (x, y) to satisfy
+α
+
+α
+
+dPXY
+dPXY
+(x,
+y)
+(x,
+y)
+dPX PY
+dPX PY
+α i ,
+h
+=
+(303)
+eαf (x,y) =
+α
+dPXY
+dPXY
+E
+(
+X̃,
+y)
+PX̃
+dPX PY (X, y)
+dP
+P
+X Y
+α
+L (PX )
+
+where X̃ denotes a random variable such that PX̃ = PX . To see that with this choice, we indeed have equality,
+we first observe that the second summand in Equation (86) vanishes. For the first summand, we observe
+
+
+
+α
+
+ α−1
+α
+dPXY
+
+
+dPX PY (X, Y )
+α
+α
+
+
+α i 
+h
+(304)
+log EPXY [e(α−1)f (X,Y ) ] =
+log EPXY 
+
+
+dPXY
+α−1
+α−1
+EPX̃ dPX PY (X̃, Y )
+
+
+α
+
+
+ α−1
+α
+dPXY
+
+
+ dPXY
+
+dPX PY (X, Y )
+α
+
+
+α i 
+h
+=
+log EPY EPX 
+(X,
+Y
+)
+ dPX PY
+
+dPXY
+α−1
+EPX̃ dPX PY (X̃, Y )
+
+
+
+
+h
+α i
+dPXY
+EPX dP
+(X, Y )
+
+
+α
+X PY
+
+=
+log EPY 
+α−1 
+
+h
+
+i
+
+α
+α−1
+α
+dPXY
+EPX̃ dP
+(X̃, Y )
+X PY
+"
+
+α 1/α #
+α
+dPXY
+=
+log EPY
+E PX
+(X, Y )
+,
+α−1
+dPX PY
+which, from Equation (26), is exactly equal to Iα (X, Y ).
+48
+
+(305)
+(306)
+
+(307)
+
+To cover the case 0 < α < 1, we again start from Equation (298). Additionally, writing the DonskerVaradhan variational representation with the function −(1 − α)f (x, y),
+h
+i
+log EPXY e(α−1)f (X,Y ) ≥ −(1 − α)ERXY [f (X, Y )] − D(RXY ∥PXY ).
+(308)
+Let us now divide this by (1 − α) (which is positive). Let us also divide Equation (298) by α and add up the
+two inequalities to obtain
+h
+h
+h
+ii
+i
+1
+1
+ERY log EPX eαf (X,Y ) +
+log EPXY e(α−1)f (X,Y ) ≥
+α
+1−α
+1
+1
+D(RXY ∥PXY ).
+(309)
+− D(RXY ∥PX RY ) −
+α
+1−α
+Multiplying both sides by α(1 − α) (which is positive) gives
+h
+h
+ii
+h
+i
+(1 − α)ERY log EPX eαf (X,Y ) + α log EPXY e(α−1)f (X,Y ) ≥
+− {(1 − α)D(RXY ∥PX RY ) + αD(RXY ∥PXY )} .
+
+(310)
+
+This bound holds for all RXY . By Theorem 5.1, let us select
+∗∗
+α
+RXY
+∝ PXY
+(PX Q∗Y )1−α ,
+
+(311)
+
+where Q∗Y is given in Equation (27). Recall that for this distribution, the corresponding marginal distribution
+RY for Y is exactly Q∗Y . Then, we obtain
+h
+h
+ii
+h
+i
+(1 − α)EQ∗Y log EPX eαf (X,Y ) + α log EPXY e(α−1)f (X,Y ) ≥ −(1 − α)Iα (X, Y ).
+(312)
+Dividing on both sides by (α − 1), which is negative, leads to
+h
+i
+h
+h
+ii
+α
+log EPXY e(α−1)f (X,Y ) − EQ∗Y log EPX eαf (X,Y ) .
+Iα (X, Y ) ≥
+α−1
+
+(313)
+
+Equality is achieved by selecting f (x, y) in the same way as in the case α > 1, the derivation applies without
+any changes.
+
+D.3
+
+Proof of Theorem 5.3
+
+Proof. For the inequality part, we have that Equation (92) and Equation (93) follow directly from Equation (86) and Equation (89), respectively, by a simple application of Jensen’s inequality. What is initially less
+clear is that the representation is not only a lower bound, but is, in fact, tight, as claimed in the theorem. To
+see this for α > 1, it suﬀices to observe that if we select f (x, y) as in Equation (90), then a simple calculation
+reveals that for the second summand in Equation (92), we have
+h
+i
+(314)
+EPX RY∗ eαf (X,Y ) = 1,
+which actually holds irrespective of the choice of the distribution for Y (as long as X and Y are independent).
+For the first summand, the calculation is identical to that leading up to Equation (307), which completes the
+proof for α > 1. The proof for 0 < α < 1 is identical.
+D.3.1
+
+Derivation of Theorem 5.4 from Theorem 5.3
+
+Proof. Here, we show how the inequality part of Theorem 5.4 can be obtained from Theorem 5.3.
+For α > 1, we start from Equation (92) and further lower bound by
+i
+i
+h
+h
+α
+Iα (X, Y ) ≥
+log EPXY e(α−1)f (X,Y ) − log max EPX eαf (X,y) .
+y
+α−1
+Multiplying on both sides by (α − 1)/α (which is positive) and exponentiating leads to
+
+
+
+
+EPXY e(α−1)f (X,Y )
+α−1
+exp
+Iα (X, Y ) ≥
+
+ α−1 .
+α
+max E
+eαf (X,y) α
+y
+
+49
+
+PX
+
+(315)
+
+(316)
+
+α
+To complete the proof, we observe that β = α−1
+, and we define g(x, y) = e(α−1)f (x,y) , which implies that
+g β (x, y) = eαf (x,y) . Since (α − 1)/α is positive, we can move the maximum outside of the exponentiation in
+the denominator of the last equation, which completes the proof.
+For 0 < α < 1, we start from Equation (93) and further lower bound by
+h
+i
+h
+i
+α
+Iα (X, Y ) ≥
+(317)
+log EPXY e(α−1)f (X,Y ) − log max EPX eαf (X,y) .
+y
+α−1
+
+Multiplying on both sides by (α − 1)/α (which is negative) and exponentiating leads to
+
+
+
+
+EPXY e(α−1)f (X,Y )
+α−1
+exp
+Iα (X, Y ) ≤
+
+ α−1 .
+α
+max E
+eαf (X,y) α
+y
+
+(318)
+
+PX
+
+α
+To complete the proof, we observe that β = α−1
+, and we define g(x, y) = e(α−1)f (x,y) , which implies that
+β
+αf (x,y)
+g (x, y) = e
+. Since (α − 1)/α is negative, when we move the maximum outside of the exponentiation
+in the denominator of the last equation, it becomes a minimum, which completes the proof.
+
+D.4
+
+Proof of Theorem 5.4
+
+Given a positive-valued function g : X × Y → R+ one has that if PXY ≪ PX PY :
+
+
+dPXY
+EPXY [g] = EPX PY g
+dPX PY
+
+
+
+dPXY
+= E PY E P X g
+dPX PY
+ 1
+
+α 
+α<1
+ β  α1
+dPXY
+β
+≷ E P Y E PX g E P X
+dPX PY
+α>1
+ 1  ′ 
+ β′
+α 
+′
+1
+α <1
+α
+ β  α′
+dPXY
+β′
+β
+α
+E P Y E PX
+,
+≷ E PY E PX g
+dPX PY
+α′ >1
+
+(319)
+(320)
+(321)
+(322)
+
+where α1 + β1 = α1′ + β1′ = 1 and, moreover, if 0 < α < 1 then so is α′ . If α, α′ > 1 then β, β ′ > 1, taking the
+limit of α′ → 1 which implies that β ′ → ∞ one retrieves that:
+
+
+ 1
+
+ 
+α−1
+(323)
+EPXY [g] ≤ exp
+Iα (X, Y ) ess sup EPβX g β .
+α
+PY
+Similarly, if α, α′ < 1 then β, β ′ < 1, taking the limit of α′ → 1 which implies that β ′ → ∞ one retrieves
+that:
+
+ 1
+
+
+ 
+α−1
+Iα (X, Y ) ess inf EPβX g β .
+(324)
+EPXY [g] ≥ exp
+PY
+α
+Equality follows by selecting g as in Equation (99) and simple algebraic manipulations similar to the ones
+used to prove Theorem 5.2.
+
+D.5
+
+Proof of Theorem 6.3
+
+Proof. Define a function g : Y → X such that g(y) ∈ argmaxx∈X PY |X (y|x), and let Xg ⊆ X be the image of
+g. Now, let PX be the uniform distribution over Xg , and E = {(x, y) : x = g(y)}. Then, for any y ∈ Y,
+Ey = {g(y)} ⇒ PX (Ey ) =
+
+50
+
+1
+.
+|Xg |
+
+(325)
+
+So we get
+PXY (E) =
+
+X
+
+PXY (x, y)
+
+(326)
+
+(x,y)∈E
+
+=
+
+X X
+
+PX (x)PY |X (y|x)
+
+(327)
+
+PX (g(y))PY |X (y|g(y))
+
+(328)
+
+y∈Y x∈Ey
+
+=
+
+X
+
+y∈Y
+
+=
+
+1 X
+max PY |X (y|x),
+x
+|Xg |
+
+(329)
+
+y∈Y
+
+where the last equality follows from (325) and the definition of g.
+
+D.6
+
+Proof of Theorem 6.7
+
+Proof. Assume that EPX PY [f ] = 0. If this is not true the following argument follows by selecting f =
+f − EPX PY [f ]. By Theorem 5.4 one has that for every function f and every κ
+h
+i 1
+h
+i
+Iα (X, Y )
+1
+≥
+log EPXY e(α−1)κf − log max EPX eακf (X,y)
+(330)
+y
+α
+α−1
+α
+h
+i
+h
+i
+1
+≥
+(331)
+log EPXY e(α−1)κf − log max EPX eκf (X,y)
+y
+α−1
+h
+i κ2 c
+1
+XY
+≥
+log EPXY e(α−1)κf −
++ EntP
+(exp((α − 1)κf ).
+(332)
+φ
+α−1
+2
+This implies that:
+h
+i
+Iα (X, Y ) cκ2
+1
+XY
++
+≥
+log EPXY e(α−1)κf + EntP
+(exp((α − 1)κf )
+φ
+α
+2
+α−1
+h
+i
+h
+i
+1
+1
+=
+log EPXY e(α−1)κf + EPXY [κf ] −
+log EPXY e(α−1)κf
+α−1
+(α − 1)
+= κEPXY [f ].
+
+(333)
+(334)
+(335)
+
+1
+
+Where Equation (333) follows from Jensen’s inequality and the convexity of x α with 0 < α < 1, while Equation (334) follows from Equation (122). Thus one has the following:
+r
+2
+Iα (X,Y )
++ cκ2
+Iα (X, Y )
+α
+EPXY [f ] ≤ inf
+= 2c
+.
+(336)
+κ>0
+κ
+α
+
+E
+
+Proofs for Section 7
+
+E.1
+
+Proof of Theorem 7.1
+
+Proof. Let X̂ be the optimal estimator of X from Y . Then the Markov chain X − Y − X̂ holds. Then,
+
+
+Iα (X, Y ) ≥ Iα X, X̂
+(337)
+
+= Dα PX X̂ ||PX Q⋆X̂
+
+
+(b)
+≥ dα PX X̂ (X = X̂)∥PX Q⋆X̂ (X = X̂) ,
+(a)
+
+(338)
+(339)
+
+where in (a) Q⋆X̂ is defined as in Theorem 3.1, and (b) follows from the data processing inequality. Now note
+that,
+X
+PX Q⋆X̂ (X = X̂) =
+PX (x)Q⋆X̂ (x) ≤ max PX (x) ≤ PX X̂ (X = X̂),
+(340)
+x
+
+x∈X
+
+51
+
+where the last inequality follows from the optimality of the MAP rule. It then follows from Lemma 11 of [94]
+that
+
+
+
+
+Iα (X, Y ) ≥ dα PrPX X̂ (X = X̂)∥ max PX (x) = dα εX|Y ∥1 − max PX (x) .
+(341)
+x
+
+x
+
+The fact that dα (ε, δ) is a non-increasing function of ε on the interval [0, δ] follows from simple differentiation:
+
+∂
+∂ 1
+dα (ε, δ) =
+log εα δ 1−α + (1 − ε)α (1 − δ)1−α
+∂ε
+∂ε α − 1
+
+
+α−1  1−ε α−1
+− 1−δ
+α δε
+1
+=
+α − 1 εα δ 1−α + (1 − ε)α (1 − δ)1−α
+≤ 0,
+where the last inequality follows from the fact that, for (ε, δ) ∈ [0, 1]2 ,
+
+(342)
+
+(343)
+(344)
+
+ε
+1−ε
+≤
+if and only if ε ≤ δ.
+δ
+1−δ
+
+Note that the bound can be tightened if one can derive a tighter bound on PrPX Q⋆ (X = X̂) (compared
+X̂
+to maxx PX (x)). This is hindered by the complicated expression for Q⋆X̂ .
+
+E.2
+
+Proof of Theorem 7.2
+
+β
+Consider α > 1, β > 0, and let f (X, X̂) = α−1
+1{X = X̂}. For short, let p̂ = PrPXY (X = X̂) and
+q̂ = PrPX Q⋆Y (X = X̂). Then, by Theorem 5.3,
+
+Iα (X, Y ) ≥ Iα (X, X̂)
+
+
+
+α
+α
+log p̂eβ + 1 − p̂ − log q̂e α−1 β + 1 − q̂
+≥
+α−1
+
+
+
+α
+α
+log p̂(eβ − 1) + 1 − log p⋆ e α−1 β + 1 − p⋆ ,
+≥
+α−1
+
+(345)
+
+where the second inequality follows from the fact that eβ − 1 > 0 (for β > 0), and q̂ ≤ maxx PX (x) since Y
+is independent of X under PX Q⋆Y . Setting γ = eβ − 1 > 0 and rearranging terms yields eq. (134).
+
+E.3
+
+Proof of Theorem 7.4
+
+Proof. α−1
+α Hα (X, Y ) is monotonically increasing in α [111, Proposition 2]. As such,
+H∞ (X|Y ) ≥
+
+α−1
+α−1
+α−1
+Hα (X, Y ) =
+(Hα (X) − IαA (X, Y )) =
+(Hα (X) − Iα (Xα , Y )),
+α
+α
+α
+
+(346)
+
+where the first equality follows from the definition of Arimoto mutual information (cf. Definition 4.4) and
+the second equality follows from Theorem 4.15. The theorem follows by noting that
+
+
+
+H∞ (X|Y ) = − log EPY max PX|Y (x|Y ) = − log 1 − εX|Y .
+(347)
+x∈X
+
+E.4
+
+Proof of Theorem 7.5
+
+Proof. For α = 1, the statement is straightforward since
+
+
+I(X; Y ) = min D(PXY ||PX QY ) = min EPX D(PY |X (.|X)||QY ) ≤ β.
+QY
+
+QY
+
+52
+
+(348)
+
+For α < ∞, an elementary proof can be given by observing
+Iα (X, Y ) = min Dα (PXY ||PX QY )
+
+(349)
+
+QY
+
+1
+log exp {(α − 1)Dα (PXY ||PX QY )}
+QY α − 1
+
+
+
+1
+= min
+log EPX exp (α − 1)Dα (PY |X (.|X)||QY )
+QY α − 1
+
+
+
+1
+=
+log EPX exp (α − 1) min Dα (PY |X (.|X)||QY )
+QY
+α−1
+
+(350)
+
+= min
+
+(351)
+(352)
+
+≤ β,
+
+(353)
+
+where the last inequality follows from the hypothesis of the lemma.
+Finally, for α = ∞, then for all x
+D∞ (PY |X (.|x)||QY ) ≤ β ⇒ Dα (PY |X (.|x)||QY ) ≤ β for all α < ∞.
+
+(354)
+
+Hence, by the proof for α < ∞, we get Iα (X, Y ) ≤ β so that
+I∞ (X, Y ) = lim Iα (X, Y ) ≤ β.
+
+(355)
+
+α→∞
+
+E.5
+
+Proof of Theorem 7.6
+
+Proof. Consider a random variable J ∈ J with distribution Q and set PY |J as in the statement of the
+theorem. Let εJ|Y be the optimal probability of error of guessing J from Y . Fix any estimator θ, and
+ˆ ) as follows:
+consider a sub-optimal rule J(Y
+
+
+ˆ
+J(Y ) ∈ argmin ℓ θ̂(Y ), θ(Pj ) ,
+(356)
+j∈{1,2,...,r}
+
+where ties are broken arbitrarily. Then,
+
+ (b)
+ 
+
+h 
+i
+ (c)
+(a)
+ˆ ) ̸= J ≤ Pr ℓ θ̂(Y ), θ(PJ ) ≥ γ ≤ 2 E ℓ θ̂(Y ), θ(PJ ) ,
+(357)
+εJ|Y ≤ Pr J(Y
+2
+γ
+
+
+where (a) follows from the optimality of εJ|Y , (b) follows from the fact that ℓ θ̂(Y ), θ(PJ ) < γ/2 implies
+
+
+J = argmini∈{1,2,...,r} ℓ θ̂(Y ), θ(Pi ) by eq. (142) (and the fact that pseudo-metrics satisfy the triangle
+inequality), and (c) follows from Markov’s inequality. Now,
+h
+i
+h
+i
+max EPj ℓ(θ(Pj ), θ̂(Y )) ≥ EQPY |J ℓ(θ(PJ ), θ̂(Y ))
+
+(358)
+
+j∈{1,2,...,r}
+
+≥
+
+γ
+εJ|Y
+2
+
+γ
+≥
+2
+where the last inequality follows from Equation (135).
+
+53
+
+(359)
+ α−1 !
+
+
+
+1 − max QJ (j)eIα (J,Y )
+j
+
+α
+
+,
+
+(360)
+
+References
+[1] H. Chernoff, “A measure of asymptotic eﬀiciency for tests of a hypothesis based on the sum of observations,” The Annals of Mathematical Statistics, pp. 493–507, 1952.
+[2] J. L. Kelly, “A new interpretation of information rate,” The Bell System Technical Journal, vol. 35,
+no. 4, pp. 917–926, 1956.
+[3] H. A. Latane and D. L. Tuttle, “Criteria for portfolio building,” The Journal of Finance, vol. 22, no. 3,
+pp. 359–373, 1967.
+[4] F. Pérez-Cruz, “Kullback-Leibler divergence estimation of continuous distributions,” in 2008 IEEE
+International Symposium on Information Theory, 2008, pp. 1666–1670.
+[5] N. Tishby, F. C. Pereira, and W. Bialek, “The information bottleneck method,” in Proc. of the 37-th
+Annual Allerton Conference on Communication, Control and Computing, 1999, pp. 368–377. [Online].
+Available: https://arxiv.org/abs/physics/0004057
+[6] A. Dembo and O. Zeitouni, Large deviations techniques and applications. Springer Science & Business
+Media, 2009, vol. 38.
+[7] T. M. Cover and J. A. Thomas, Elements of information theory, 2nd ed.
+Interscience, 2006.
+
+Hoboken, N.J: Wiley-
+
+[8] A. Rényi, “On measures of entropy and information,” in Proceedings of the Fourth Berkeley Symposium
+on Mathematical Statistics and Probability, Volume 1: Contributions to the Theory of Statistics, vol. 4.
+University of California Press, 1961, pp. 547–562.
+[9] T. van Erven and P. Harremoës, “Rényi divergence and Kullback-Leibler divergence,” IEEE Transactions on Information Theory, vol. 60, no. 7, pp. 3797–3820, 2014.
+[10] E. Arıkan, “An inequality on guessing and its application to sequential decoding,” IEEE Transactions
+on Information Theory, vol. 42, no. 1, pp. 99–105, 1996.
+[11] I. Csiszár, “Generalized cutoff rates and Rényi’s information measures,” IEEE Transactions on Information Theory, vol. 41, no. 1, pp. 26–34, 1995.
+[12] S. Van de Geer, “Hellinger-consistency of certain nonparametric maximum likelihood estimators,” The
+Annals of Statistics, vol. 21, no. 1, pp. 14–44, 1993.
+[13] A. O. Hero, B. Ma, O. Michel, and J. Gorman, “Alpha-divergence for classification, indexing and
+retrieval (revised),” Communications and Signal Processing Laboratory, The University of Michigan,
+Tech. Rep. CSPL-334, 2002.
+[14] R. Sibson, “Information radius,” Zeitschrift für Wahrscheinlichkeitstheorie und verwandte Gebiete,
+no. 14, pp. 149–160, 1969.
+[15] S. Arimoto, “Information measures and capacity of order α for discrete memoryless channels,” Topics
+in Information Theory, 1977.
+[16] S. Verdú, “α-mutual information,” in 2015 Information Theory and Applications Workshop (ITA).
+IEEE, 2015, pp. 1–6.
+[17] A. Lapidoth and C. Pfister, “Two measures of dependence,” Entropy, vol. 21, no. 8, p. 778, 2019.
+[18] M. D. Donsker and S. R. S. Varadhan, “Asymptotic evaluation of certain Markov process expectations
+for large time, i,” Communications on Pure and Applied Mathematics, vol. 28, no. 1, pp. 1–47, 1975.
+[Online]. Available: https://onlinelibrary.wiley.com/doi/abs/10.1002/cpa.3160280102
+[19] S. Varadhan, Large Deviations and Applications. Philadelphia: SIAM, 1984.
+[20] J. Liu, “Information theory from a functional viewpoint,” Ph.D. dissertation, Princeton University,
+2018. [Online]. Available: https://api.semanticscholar.org/CorpusID:126120496
+
+54
+
+[21] J. Liu, T. A. Courtade, P. W. Cuff, and S. Verdú, “A forward-reverse Brascamp-Lieb inequality:
+Entropic duality and Gaussian optimality,” Entropy, vol. 20, no. 6, 2018. [Online]. Available:
+https://www.mdpi.com/1099-4300/20/6/418
+[22] M. Raginsky, “Strong data processing inequalities and ϕ-Sobolev inequalities for discrete channels,”
+IEEE Transactions on Information Theory, vol. 62, no. 6, pp. 3355–3389, 2016.
+[23] V. Anantharam, “A variational characterization of Rényi divergences,” IEEE Transactions on Information Theory, vol. 64, no. 11, pp. 6979–6989, 2018.
+[24] J. Liu, T. A. Courtade, P. Cuff, and S. Verdú, “Smoothing Brascamp-Lieb inequalities and strong
+converses of coding theorems,” IEEE Transactions on Information Theory, vol. 66, no. 2, pp. 704–721,
+2020.
+[25] A. R. Esposito, “A functional perspective on information measures,” Ph.D. dissertation, EPFL,
+Lausanne, Switzerland, 2022. [Online]. Available: http://infoscience.epfl.ch/record/294547
+[26] G. R. Kurri, O. Kosut, and L. Sankar, “A variational formula for infinity-Rényi divergence with applications to information leakage,” in 2022 IEEE International Symposium on Information Theory (ISIT),
+2022, pp. 2493–2498.
+[27] A. R. Esposito and M. Gastpar, “From generalisation error to transportation-cost inequalities and
+back,” in 2022 IEEE International Symposium on Information Theory (ISIT), 2022, pp. 294–299.
+[28] I. N. Sanov, “On the probability of large deviations of random variables,” Matematicheskii Sbornik,
+vol. 42, no. 84, pp. 11–44, 1957. [Online]. Available: https://api.semanticscholar.org/CorpusID:
+117910602
+[29] K. Marton, “A measure concentration inequality for contracting Markov chains.” Geometric and
+functional analysis, vol. 6, no. 3, pp. 556–571, 1996. [Online]. Available: http://eudml.org/doc/58236
+¯
+[30] ——, “Bounding d-distance
+by informational divergence: a method to prove measure concentration,”
+Annals of Probability, vol. 24, pp. 857–866, 1996.
+[31] ——, “Measure concentration for a class of random processes,” Probability Theory and Related Fields,
+vol. 110, p. 427–439, 1998.
+[32] M. Raginsky and I. Sason, “Concentration of measure inequalities in information theory,
+communications, and coding,” Foundations and Trends® in Communications and Information Theory,
+vol. 10, no. 1-2, pp. 1–246, 2013. [Online]. Available: http://dx.doi.org/10.1561/0100000064
+[33] A. R. Esposito, M. Gastpar, and I. Issa, “Generalization error bounds via Rényi-, f-divergences and
+maximal leakage,” IEEE Transactions on Information Theory, vol. 67, no. 8, pp. 4986–5004, 2021.
+[34] A. R. Esposito, D. Wu, and M. Gastpar, “On conditional Sibson’s α -mutual information,” in 2021
+IEEE International Symposium on Information Theory (ISIT), 2021, pp. 1796–1801.
+[35] A. R. Esposito and M. Mondelli, “Concentration without independence via information measures,”
+IEEE Transactions on Information Theory, vol. 70, no. 6, pp. 3823–3839, 2024.
+[36] S. Amari and H. Nagaoka, Methods of information geometry.
+vol. 191, originally published in Japanese in 1993.
+
+American Mathematical Society, 2000,
+
+[37] D. Guo, S. Shamai, and S. Verdu, “Mutual information and minimum mean-square error in Gaussian
+channels,” IEEE Transactions on Information Theory, vol. 51, no. 4, pp. 1261–1282, 2005.
+[38] A. Xu and M. Raginsky, “Information-theoretic lower bounds on Bayes risk in decentralized estimation,”
+IEEE Transactions on Information Theory, vol. 63, no. 3, pp. 1580–1600, 2017.
+[39] ——, “Minimum excess risk in Bayesian learning,” IEEE Transactions on Information Theory, vol. 68,
+no. 12, pp. 7935–7955, 2022.
+[40] A. R. Esposito, A. Vandenbroucque, and M. Gastpar, “On Sibson’s α-mutual information,” in 2022
+IEEE International Symposium on Information Theory (ISIT), 2022, pp. 2904–2909.
+55
+
+[41] ——, “Lower bounds on the Bayesian risk via information measures,” Journal of Machine Learning
+Research, vol. 25, no. 340, pp. 1–45, 2024.
+[42] S. Bobkov and F. Götze, “Exponential integrability and transportation cost related to logarithmic
+Sobolev inequalities,” Journal of Functional Analysis, vol. 163, no. 1, pp. 1 – 28, 1999.
+[43] K. Marton, “A simple proof of the blowing-up lemma (corresp.),” IEEE Transactions on Information
+Theory, vol. 32, no. 3, pp. 445–446, 1986.
+[44] R. Vershynin, High-Dimensional Probability: An Introduction with Applications in Data Science, ser.
+Cambridge Series in Statistical and Probabilistic Mathematics. Cambridge University Press, 2018.
+[45] F. Rassoul-Agha and T. Seppäläinen, A course on large deviations with an introduction to Gibbs
+measures, ser. Graduate Studies in Mathematics. American Mathematical Society, 2015, vol. 162.
+[46] D. Russo and J. Zou, “Controlling bias in adaptive data analysis using information theory,” in Proceedings of the 19th International Conference on Artificial Intelligence and Statistics, ser. Proceedings
+of Machine Learning Research, vol. 51. PMLR, 09–11 May 2016, pp. 1232–1240.
+[47] A. Xu and M. Raginsky, “Information-theoretic analysis of generalization capability of learning algorithms,” in Advances in Neural Information Processing Systems, 2017, p. 2521–2530.
+[48] R. Atar, K. Chowdhary, and P. Dupuis, “Robust bounds on risk-sensitive functionals via Rényi divergence,” SIAM/ASA Journal on Uncertainty Quantification, vol. 3, no. 1, pp. 18–33, 2015.
+[49] M. Broniatowski and A. Keziou, “Minimization of divergences on sets of signed measures,” Studia
+Scientiarum Mathematicarum Hungarica, vol. 43, 03 2010.
+[50] X. Nguyen, M. J. Wainwright, and M. I. Jordan, “Estimating divergence functionals and the likelihood
+ratio by penalized convex risk minimization,” in Advances in Neural Information Processing Systems
+20, J. C. Platt, D. Koller, Y. Singer, and S. T. Roweis, Eds. Curran Associates, Inc., 2008, pp.
+1089–1096.
+[51] J. Liao, O. Kosut, L. Sankar, and F. du Pin Calmon, “Tunable measures for information leakage and
+applications to privacy-utility tradeoffs,” IEEE Transactions on Information Theory, vol. 65, no. 12,
+pp. 8043–8066, 2019.
+[52] G. R. Kurri, L. Sankar, and O. Kosut, “An operational approach to information leakage via generalized
+gain functions,” IEEE Transactions on Information Theory, vol. 70, no. 2, pp. 1349–1375, 2024.
+[53] I. Issa, A. B. Wagner, and S. Kamath, “An operational approach to information leakage,” IEEE
+Transactions on Information Theory, vol. 66, no. 3, pp. 1625–1657, 2020.
+[54] Z. Daróczy, “Über Mittelwerte und Entropien vollständiger Wahrscheinlichkeitsverteilungen,” Acta
+Mathematica Hungarica, vol. 15, no. 1-2, pp. 203–210, 1964.
+[55] O. Shayevitz, “On Rényi measures and hypothesis testing,” in 2011 IEEE International Symposium on
+Information Theory Proceedings. IEEE, 2011, pp. 894–898.
+[56] C. Shannon, “The zero error capacity of a noisy channel,” IRE Transactions on Information Theory,
+vol. 2, no. 3, pp. 8–19, 1956.
+[57] S.-W. Ho and S. Verdú, “Convexity/concavity of Rényi entropy and α-mutual information,” in 2015
+IEEE International Symposium on Information Theory (ISIT), 2015, pp. 745–749.
+[58] A. Lapidoth and C. Pfister, “Testing against independence and a Rényi information measure,” in 2018
+IEEE Information Theory Workshop (ITW), 2018, pp. 1–5.
+[59] G. Aishwarya and M. Madiman, “Remarks on Rényi versions of conditional entropy and mutual information,” in 2019 IEEE International Symposium on Information Theory (ISIT). IEEE, 2019, pp.
+1117–1121.
+[60] B. Wu, A. B. Wagner, I. Issa, and G. Edward Suh, “Strong asymptotic composition theorems for mutual
+information measures,” IEEE Transactions on Information Theory, pp. 1–1, 2022.
+56
+
+[61] Y. Liu, J. Béguinot, W. Cheng, S. Guilley, L. Masure, O. Rioul, and F.-X. Standaert, “Improved
+alpha-information bounds for higher-order masked cryptographic implementations,” in 2023 IEEE Information Theory Workshop (ITW), 2023, pp. 81–86.
+[62] R. D. Cung, Y. Y. Shkel, and I. Issa, “Binary maximal leakage,” in 2024 IEEE International Symposium
+on Information Theory (ISIT). IEEE, 2024, pp. 2748–2753.
+[63] C. Dwork, G. N. Rothblum, and S. Vadhan, “Boosting and differential privacy,” in 2010 IEEE 51st
+Annual Symposium on Foundations of Computer Science. IEEE, 2010, pp. 51–60.
+[64] P. Kairouz, S. Oh, and P. Viswanath, “The composition theorem for differential privacy,” in International Conference on Machine Learning. PMLR, 2015, pp. 1376–1385.
+[65] I. Issa and A. B. Wagner, “An adaptive composition theorem for maximal leakage for binary inputs,”
+in 2022 IEEE International Symposium on Information Theory (ISIT). IEEE, 2022, pp. 2851–2855.
+[66] E. A. Haroutunian, “Estimates of the exponent of the error probability for a semicontinuous memoryless
+channel,” Problems of Information Transmission, vol. 4, pp. 29–39, 1968.
+[67] R. Blahut, “Hypothesis testing and information theory,” IEEE Transactions on Information Theory,
+vol. 20, no. 4, p. 405–417, 2006.
+[68] S. Verdú, “Error exponents and α-mutual information,” Entropy, vol. 23, no. 2, p. 199, 2021.
+[69] C. Braun, K. Chatzikokolakis, and C. Palamidessi, “Quantitative notions of leakage for one-try attacks,”
+Electronic Notes in Theoretical Computer Science, vol. 249, pp. 75–91, 2009.
+[70] J. Liao, L. Sankar, F. P. Calmon, and V. Y. F. Tan, “Hypothesis testing under maximal leakage privacy
+constraints,” in 2017 IEEE International Symposium on Information Theory (ISIT), 2017, pp. 779–783.
+[71] H. Otroshi Shahreza, Y. Y. Shkel, and S. Marcel, “Measuring linkability of protected biometric templates using maximal leakage,” IEEE Transactions on Information Forensics and Security, vol. 18, pp.
+2262–2275, 2023.
+[72] S. Saeidian, G. Cervia, T. J. Oechtering, and M. Skoglund, “Pointwise maximal leakage,” IEEE Transactions on Information Theory, vol. 69, no. 12, pp. 8054–8080, 2023.
+[73] A. Makur and J. Singh, “Doeblin coeﬀicients and related measures,” IEEE Transactions on Information
+Theory, vol. 70, no. 7, pp. 4667–4692, 2024.
+[74] D. A. Levin and Y. Peres, Markov chains and mixing times. American Mathematical Soc., 2017, vol.
+107.
+[75] W. Lin, H. Lan, and J. Cao, “Graph privacy funnel: A variational approach for privacy-preserving
+representation learning on graphs,” IEEE Transactions on Dependable and Secure Computing, 2024.
+[76] B. Rodríguez-Gálvez, R. Thobaben, and M. Skoglund, “A variational approach to privacy and fairness,”
+in 2021 IEEE Information Theory Workshop (ITW). IEEE, 2021, pp. 1–6.
+[77] A. Kamatsuka and T. Yoshida, “Several representations of α-mutual information and interpretations
+as privacy leakage measures,” arXiv preprint arXiv:2501.10099, 2025.
+[78] N. Ding, M. A. Zarrabian, and P. Sadeghi, “α-leakage by Rényi divergence and Sibson mutual information,” arXiv preprint arXiv:2405.00423, 2024.
+[79] M. I. Belghazi, A. Baratin, S. Rajeshwar, S. Ozair, Y. Bengio, A. Courville, and R. D. Hjelm, “Mutual information neural estimation,” in Proceedings of the 35th International Conference on Machine
+Learning (ICML), vol. 80. PMLR, 2018, pp. 531–540.
+[80] J. Birrell, P. Dupuis, M. A. Katsoulakis, L. Rey-Bellet, and J. Wang, “Variational representations and
+neural network estimation of Rényi divergences,” SIAM Journal on Mathematics of Data Science,
+vol. 3, no. 4, pp. 1093–1116, 2021. [Online]. Available: https://doi.org/10.1137/20M1368926
+
+57
+
+[81] C. Domingo-Enrich and Y. Mroueh, “Auditing differential privacy in high dimensions with the kernel
+quantum rényi divergence,” arXiv preprint arXiv:2205.13941, 2022.
+[82] T. Nuradha and Z. Goldfeld, “Pufferfish privacy: An information-theoretic study,” IEEE Transactions
+on Information Theory, vol. 69, no. 11, pp. 7336–7356, 2023.
+[83] A. Koskela and J. Mohammadi, “Auditing differential privacy guarantees using density estimation,” in
+IEEE Conference on Secure and Trustworthy Machine Learning, 2025, pp. 1007–1026.
+[84] M. S. Muthu Selva Annamalai and E. De Cristofaro, “Nearly tight black-box auditing of differentially
+private machine learning,” Advances in Neural Information Processing Systems, vol. 37, pp. 131 482–
+131 502, 2024.
+[85] R. Bassily, S. Moran, I. Nachum, J. Shafer, and A. Yehudayoff, “Learners that use little information,”
+in Proceedings of Algorithmic Learning Theory, ser. Proceedings of Machine Learning Research,
+F. Janoos, M. Mohri, and K. Sridharan, Eds., vol. 83. PMLR, 07–09 Apr 2018, pp. 25–55. [Online].
+Available: https://proceedings.mlr.press/v83/bassily18a.html
+[86] S. Shalev-Shwartz and S. Ben-David, Understanding machine learning: From theory to algorithms.
+Cambridge University Press, 2014.
+[87] D. S. Yeung, “Sensitivity based generalization error for supervised learning problems with application
+in feature selection,” in Advanced Data Mining and Applications, R. Huang, Q. Yang, J. Pei, J. Gama,
+X. Meng, and X. Li, Eds. Berlin, Heidelberg: Springer Berlin Heidelberg, 2009, pp. 3–3.
+[88] I. Issa, A. R. Esposito, and M. Gastpar, “Generalization error bounds for noisy, iterative algorithms
+via maximal leakage,” in Proceedings of Thirty Sixth Conference on Learning Theory, ser. Proceedings
+of Machine Learning Research, G. Neu and L. Rosasco, Eds., vol. 195. PMLR, 12–15 Jul 2023, pp.
+4952–4976. [Online]. Available: https://proceedings.mlr.press/v195/issa23a.html
+[89] Y. Polyanskiy, “Saddle point in the minimax converse for channel coding,” IEEE Transactions on
+Information Theory, vol. 59, no. 5, pp. 2576–2595, 2013.
+[90] W. Hoeffding, “Asymptotically optimal tests for multinomial distributions,” The Annals of
+Mathematical Statistics, vol. 36, no. 2, pp. 369–401, 1965. [Online]. Available:
+http:
+//www.jstor.org/stable/2238145
+[91] M. Tomamichel and M. Hayashi, “Operational interpretation of Rényi information measures via composite hypothesis testing against product and markov distributions,” IEEE Transactions on Information
+Theory, vol. 64, no. 2, pp. 1064–1082, 2018.
+[92] D. Chafai, “Entropies, convexity, and functional inequalities : On Phi-entropies and Phi-Sobolev
+inequalities,” Journal of Mathematics of Kyoto University, vol. 44, no. 2, pp. 325–363, 2004. [Online].
+Available: https://hal.science/hal-00278330
+[93] Y. Polyanskiy and S. Verdú, “Arimoto channel coding converse and Rényi divergence,” in 2010 48th
+Annual Allerton Conference on Communication, Control, and Computing (Allerton). IEEE, 2010, pp.
+1327–1333.
+[94] O. Rioul, “A primer on alpha-information theory with application to leakage in secrecy systems,” in
+Geometric Science of Information: 5th International Conference, GSI 2021, Paris, France, July 21–23,
+2021, Proceedings, 2021, pp. 459–467.
+[95] L. LeCam, “Convergence of estimates under dimensionality restrictions,” The Annals of Statistics,
+vol. 1, no. 1, pp. 38–53, 1973.
+[96] P. Assouad, “Deux remarques sur l’estimation,” Comptes rendus des séances de l’Académie des sciences.
+Série 1, Mathématique, vol. 296, no. 23, pp. 1021–1024, 1983.
+[97] B. Yu, “Assouad, Fano, and Le Cam,” in Festschrift for Lucien Le Cam: Research papers in probability
+and statistics. Springer, 1997, pp. 423–435.
+
+58
+
+[98] R. Fano, “Class notes for transmission of information, course. 6.574,” Massachusetts Institute of Technology, Tech. Rep, 1952.
+[99] J. Kuelbs and W. V. Li, “Metric entropy and the small ball problem for Gaussian measures,” Journal
+of Functional Analysis, vol. 116, pp. 133–157, 1993.
+[100] W. V. Li and Q.-M. Shao, “Small ball probabilities,” Encyclopedia of Statistical Sciences, 1999.
+[101] S. G. Bobkov and G. P. Chistyakov, “On concentration functions of random variables,”
+Journal of Theoretical Probability, vol. 28, no. 3, pp. 976–988, 2015. [Online]. Available:
+https://link.springer.com/article/10.1007/s10959-013-0504-1
+[102] A. Xu and M. Raginsky, “Information-theoretic lower bounds for distributed function computation,”
+IEEE Transactions on Information Theory, vol. 63, no. 4, pp. 2314–2337, 2017.
+[103] M. Bondaschi and M. Gastpar, “Alpha-NML universal predictors,” in 2022 IEEE International Symposium on Information Theory (ISIT), 2022, pp. 468–473.
+[104] ——, “Alpha-NML universal predictors,” IEEE Transactions on Information Theory, vol. 71, no. 2,
+pp. 1171–1183, 2025.
+[105] R. G. Gallager, “Source coding with side information and universal coding.” [Online]. Available:
+https://web.mit.edu/gallager/www/papers/paper5.pdf
+[106] Y. M. Shtarkov, “Universal sequential coding of single messages,” Problems Inform. Transmission,
+vol. 23, no. 3, pp. 175–186, 1987.
+[107] L. Campbell, “A coding theorem and Rényi’s entropy,” Information and Control, vol. 8, no. 4, pp.
+423–429, 1965.
+[108] S. Yagli, Y. Altuğ, and S. Verdú, “Minimax Rényi redundancy,” IEEE Transactions on Information
+Theory, vol. 64, no. 5, pp. 3715–3733, 2018.
+[109] P. Billingsley, Probability and Measure, 3rd ed.
+
+New York: Wiley, 1995.
+
+[110] S. Boyd and L. Vandenberghe, Convex Optimization. Cambridge University Press, March 2004.
+[111] I. Sason and S. Verdú, “Arimoto–Rényi conditional entropy and Bayesian m-ary hypothesis testing,”
+IEEE Transactions on Information theory, vol. 64, no. 1, pp. 4–25, 2017.
+
+59
+
+

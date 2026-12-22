@@ -1,0 +1,108 @@
+CarbonHelixProbe.lean:2218:21: warning: This simp argument is unused:
+  hib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [beq_self_eq_true, Bool.false_eq_true, ↓reduceIte, Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CarbonHelixProbe.lean:2218:26: warning: This simp argument is unused:
+  beq_self_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hib, Bool.false_eq_true, ↓reduceIte, Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CarbonHelixProbe.lean:2222:21: warning: This simp argument is unused:
+  beq_self_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hba, Bool.false_eq_true, ↓reduceIte, Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CarbonHelixProbe.lean:2222:39: warning: This simp argument is unused:
+  hba
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [beq_self_eq_true, Bool.false_eq_true, ↓reduceIte, Bool.xor_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CarbonHelixProbe.lean:2225:21: warning: This simp argument is unused:
+  beq_self_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CarbonHelixProbe.lean:2375:6: error: unsolved goals
+case cons.false
+tr : BTree
+h :
+  (have span :=
+      List.foldr (fun k acc => if getBTree 6 tr ↑(rrefXPivot k) = true then xorBTree 6 (rrefXBTree k) acc else acc)
+        BTree.bfalse rrefList29;
+    eqBTree 6 tr span) =
+    true
+i : Fin 60
+k : Fin 29
+rest : List (Fin 29)
+ih :
+  getBTree 6
+      (List.foldr (fun k acc => if getBTree 6 tr ↑(rrefXPivot k) = true then xorBTree 6 (rrefXBTree k) acc else acc)
+        BTree.bfalse rest)
+      ↑i =
+    spanFoldG rrefXMask rest (projCoeffsX fun j => getBTree 6 tr ↑j) i
+hc : getBTree 6 tr ↑(rrefXPivot k) = false
+⊢ spanFoldG rrefXMask rest (projCoeffsX fun j => getBTree 6 tr ↑j) i =
+    List.foldr
+      (fun k acc => BinarySign.xor (if getBTree 6 tr ↑(rrefXPivot k) = true then rrefXMask k else zeroMask 60) acc)
+      (zeroMask 60) rest i
+CarbonHelixProbe.lean:2376:6: error: unsolved goals
+case cons.true
+tr : BTree
+h :
+  (have span :=
+      List.foldr (fun k acc => if getBTree 6 tr ↑(rrefXPivot k) = true then xorBTree 6 (rrefXBTree k) acc else acc)
+        BTree.bfalse rrefList29;
+    eqBTree 6 tr span) =
+    true
+i : Fin 60
+k : Fin 29
+rest : List (Fin 29)
+ih :
+  getBTree 6
+      (List.foldr (fun k acc => if getBTree 6 tr ↑(rrefXPivot k) = true then xorBTree 6 (rrefXBTree k) acc else acc)
+        BTree.bfalse rest)
+      ↑i =
+    spanFoldG rrefXMask rest (projCoeffsX fun j => getBTree 6 tr ↑j) i
+hc : getBTree 6 tr ↑(rrefXPivot k) = true
+⊢ (rrefXMask k i ^^ spanFoldG rrefXMask rest (projCoeffsX fun j => getBTree 6 tr ↑j) i) =
+    (rrefXMask k i ^^
+      List.foldr
+        (fun k acc => BinarySign.xor (if getBTree 6 tr ↑(rrefXPivot k) = true then rrefXMask k else zeroMask 60) acc)
+        (zeroMask 60) rest i)
+CarbonHelixProbe.lean:2375:19: warning: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.false_eq_true, ↓reduceIte, condMask, BinarySign.xor, zeroMask, Bool.false_xor, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CarbonHelixProbe.lean:2376:19: warning: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [↓reduceIte, condMask, BinarySign.xor, getBTree_xorBTree, rrefXBTree_eq, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CarbonHelixProbe.lean:2395:6: error: unsolved goals
+case cons.false
+tr : BTree
+h :
+  (have span :=
+      List.foldr (fun k acc => if getBTree 6 tr ↑(rrefZPivot k) = true then xorBTree 6 (rrefZBTree k) acc else acc)
+        BTree.bfalse rrefList29;
+    eqBTree 6 tr span) =
+    true
+i : Fin 60
+k : Fin 29
+rest : List

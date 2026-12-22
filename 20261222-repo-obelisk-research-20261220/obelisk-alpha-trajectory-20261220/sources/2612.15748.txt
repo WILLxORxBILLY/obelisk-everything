@@ -1,0 +1,4277 @@
+Quantum Channel Simulation
+With Unreliable Resources
+Husein Natur and Uzi Pereg
+
+arXiv:2612.15748v1 [quant-ph] 9 Dec 2026
+
+Abstract
+We study the quantum reverse Shannon problem with unreliable resources. In the conventional setting, quantum channel
+simulation relies on noiseless quantum communication and pre-shared entanglement. However, these resources may not always
+be available, particularly since entanglement is fragile and difficult to generate and maintain. We consider a model in which the
+transmitter does not know whether the unreliable resources are available, whereas the receiver knows their status. This asymmetry
+is motivated by heralded entanglement generation. When the unreliable resources are unavailable, the receiver is required to
+reconstruct a guaranteed output of the target channel. When the resources are available, the receiver reconstructs an extended
+output. The challenge is to satisfy both reconstruction requirements using a common encoding scheme that is independent of
+resource availability. We derive one-shot achievability bounds for a fixed input state and establish regularized inner and outer
+bounds on the asymptotic quantum communication rate region. Our coding scheme employs sequential decoding. In the first
+stage, blind quantum source compression enables the receiver to reconstruct the guaranteed output along with auxiliary quantum
+information. In the second stage, quantum state redistribution enables the reconstruction of the extended output when the unreliable
+resources are available, using the systems reconstructed in the first stage and the receiver’s share of the entanglement resource as
+side information. As a tool of independent interest, we determine the optimal rate for the universal transfer of a quantum system
+to a receiver whose quantum side information is generated from the input by a given isometry.
+
+I. I NTRODUCTION
+Quantum channel simulation is a fundamental task in quantum information theory, closely related to the reverse Shannon
+theorem. Given a target quantum channel EA→B , the objective is to reproduce its action using noiseless communication and
+shared resources, while preserving the correlations between the channel output and any reference system entangled with the
+input. In contrast to channel coding, which uses a noisy channel to transmit information reliably, channel simulation seeks to
+reproduce a noisy channel using noiseless resources. The quantum reverse Shannon theorem establishes the communication
+resources required for this task in the presence of pre-shared entanglement [1]. More generally, the communication cost
+of channel simulation depends on the available auxiliary resources, leading to fundamental tradeoffs between quantum
+communication and entanglement consumption [2].
+A. The Shannon Theorem
+Shannon’s celebrated channel coding theorem [3] characterizes the capacity of a classical channel by a single-letter formula,
+given by the maximum mutual information between the channel input and output. Remarkably, this characterization remains
+valid even when the transmitter and receiver share unlimited quantum entanglement. The entanglement-assisted capacity theorem
+[4] extends this result to quantum channels, establishing an analogous single-letter characterization in terms of the quantum
+mutual information.
+Specifically, the entanglement-assisted classical capacity of a quantum channel EA→B is given by
+IEA (E) = max I(R; B)ωρ ,
+ρA
+
+(1)
+
+ρ
+ρ
+where the maximization is over the input state ρA , with ϕρRA as its purification, and ωRB
+the corresponding output, ωRB
+=
+ρ
+(idR ⊗ EA→B )(ϕRA ). The corresponding entanglement-assisted quantum capacity is
+
+QEA (E) =
+
+1
+max I(R; B)ωρ .
+2 ρA
+
+(2)
+
+The relation IEA (E) = 2QEA (E) follows from the superdense coding and quantum teleportation protocols [5], which establish
+the equivalence between classical and quantum communication in the presence of unlimited entanglement. Since (1) reduces
+to Shannon’s classical capacity formula when the channel is classical, it is regarded as a natural quantum generalization of
+Shannon’s theorem [4, p. 2640], [6, Remark 5], [7]. We therefore refer to this result as the quantum Shannon theorem.
+B. The Reverse Shannon Theorem
+The reverse Shannon theorem addresses the task of simulating a noisy channel using noiseless communication and shared
+resources [8]. In the classical setting, the reverse Shannon theorem establishes that a noisy channel can be simulated using
+noiseless classical communication at a rate equal to its Shannon capacity, provided that unlimited shared randomness is
+available [2] [9]. The quantum reverse Shannon theorem [2] extends this result to quantum channels. Given unlimited preshared entanglement, a quantum channel EA→B can be simulated using noiseless quantum communication at rate QEA (E), as
+in (2).
+
+Alice
+
+Bob
+Lossy optical link
+
+TA
+
+SA
+
+Bell measurement
+
+SB
+
+TB
+
+Outcome known to Bob
+No feedback to Alice
+Fig. 1. Heralded entanglement generation through entanglement swapping. Alice and Bob prepare entangled pairs TA SA and TB SB , respectively. Alice
+transmits through a lossy optical link, and Bob performs a Bell measurement on SA SB . A successful heralding event establishes entanglement between TA
+and TB . Bob knows the outcome, whereas Alice remains unaware since there is no feedback.
+
+The quantum setting introduces additional challenges that have no classical counterpart. In particular, the simulation of a
+quantum channel on arbitrary input states must account for entanglement spread. When the input is a coherent superposition
+of components requiring different amounts of entanglement, consuming different numbers of maximally entangled pairs can
+leave distinguishable residual resource states, thereby disrupting the coherence of the input. Embezzling states [10] allow the
+parties to approximately extract varying amounts of entanglement while leaving the shared resource nearly unchanged, and
+can be used in universal reverse Shannon protocols.
+Quantum channel simulation plays an important role in several information-processing tasks. In quantum rate-distortion
+theory, the objective is to minimize the communication cost of simulating a channel subject to a prescribed distortion constraint
+[11, 12]. More generally, channel simulation provides a framework for studying resource tradeoffs and channel conversion,
+including the use of one noisy channel to simulate another. A closely related task is measurement compression, which concerns
+the simulation of quantum-to-classical channels [13] and has applications to local-purity distillation [14] and classically assisted
+state redistribution [13].
+The standard quantum reverse Shannon framework assumes that the resources required for simulation are reliably available.
+In practice, however, establishing and maintaining entanglement, particularly over long distances, remains challenging. This
+motivates the study of simulation with unreliable resources.
+
+C. Channel Coding With Unreliable Entanglement Assistance
+While the preceding subsection focused on channel simulation, unreliable entanglement assistance has previously been
+studied in the context of channel coding, where the objective is to transmit classical information over a noisy quantum channel.
+Entanglement assistance can substantially enhance communication rates, but establishing and maintaining entanglement is
+challenging, particularly over long distances. In optical implementations, photon loss and decoherence can prevent successful
+entanglement distribution, while repeated generation attempts and feedback can introduce significant delays [15].
+A common approach to entanglement distribution is heralded entanglement generation, illustrated in Figure 1. Alice and
+Bob each prepares an entangled pair, TA SA and TB SB , respectively. Alice transmits SA to Bob through a lossy optical link,
+and Bob performs a Bell measurement on SA SB . Upon success, entanglement is swapped and established between the remote
+systems TA and TB , up to a locally correctable transformation. Since Bob performs the measurement locally, he knows whether
+entanglement generation succeeded. Without feedback, however, Alice remains unaware of the outcome. This motivates models
+in which the receiver knows whether entanglement assistance is available, whereas the sender does not.
+The absence of entanglement can render an entanglement-assisted communication scheme ineffective. Consider, for example,
+the superdense coding protocol, in which Alice and Bob initially share a maximally entangled qubit pair |Φ⟩TA TB . To transmit a
+two-bit message (m1 , m2 ), Alice applies the Pauli operators X m1 Z m2 to her qubit TA and sends the resulting system A to Bob
+through a noiseless quantum channel idA→B . Given B and TB , Bob recovers both bits perfectly through a Bell measurement,
+achieving a rate of two classical bits per transmitted qubit. However, without TB , Bob receives the maximally mixed state
+ρB = 12B , regardless of the message. Thus, the same encoding conveys no information when entanglement assistance is absent.
+Inspired by classical network models with unreliable cooperation links [16–18], the model of channel coding with unreliable
+entanglement assistance was introduced in [19]. The underlying design principle is to guarantee a baseline level of performance
+when resources are unavailable, while enabling enhanced performance when they are present. In this model, Alice does not
+know whether Bob possesses his share TB of the entangled resource. Consequently, she must employ the same encoding
+scheme regardless of resource availability. Bob, on the other hand, knows whether TB is available and can adapt his decoding
+operation accordingly.
+
+Superposition codebook
+
+Cloud center xn (m)
+
+m=1
+
+Without TB
+Decode m
+
+m=2
+
+m=3
+
+Satellite index m′
+
+With TB
+Decode (m, m′ )
+
+Fig. 2. Illustration of the layered coding scheme for communication with unreliable entanglement assistance. The guaranteed message m determines a cloud
+center, and the excess message m′ selects a satellite within the cloud. Without entanglement assistance, Bob recovers only m. When the entanglement resource
+TB is available, Bob recovers both messages.
+
+The objective is to communicate two classical messages: a guaranteed message m, at rate R, and an excess message m′ ,
+at rate R′ . When entanglement assistance is unavailable, Bob must recover the guaranteed message m. When the resource is
+available, Bob recovers both messages. The following achievable rate region was established in [19]:
+{︃
+}︃
+⋃︂
+R ≤ I(X; B)ρ
+′
+IEA∗ (E) =
+(R, R ) :
+,
+(3)
+R′ ≤ I(TB ; B|X)ρ
+pX ,φTA TB ,F
+
+where X ∼ pX is an auxiliary classical random variable, φTA TB is a pre-shared entangled state, and FTA X→A is an encoding
+map. The information quantities are evaluated with respect to the induced classical-quantum output ρXTB B . The general
+capacity region is characterized by the regularization of this expression [19].
+A simple approach to achieving both communication objectives is time division (a.k.a., time sharing), in which Alice divides
+the transmission block into two sub-blocks. An unassisted code is used in one sub-block to transmit information that Bob can
+always recover, while an entanglement-assisted code is used in the other to transmit additional information when the resource
+is available. However, this strategy need not be optimal.
+Instead, the coding scheme in [19] employs a layered construction based on superposition coding, illustrated in Figure 2.
+The guaranteed message m selects a cloud center xn (m), while the excess message m′ selects a satellite state within the
+corresponding cloud. The satellite determines the encoding operation applied to Alice’s share of the entangled resource,
+producing the quantum state transmitted through the channel. Without entanglement assistance, Bob decodes the cloud center
+and recovers the guaranteed message. When entanglement is available, he additionally exploits TB to recover the excess
+message. Unlike time division, the layered scheme jointly encodes both messages and can achieve rate pairs beyond those
+obtained by dividing the transmission block between independent codes.
+Unreliable entanglement assistance has attracted growing interest in quantum information theory, with recent studies exploring
+its implications for different communication tasks and resource models. For entanglement-breaking channels, a single-letter
+capacity characterization was established, together with examples demonstrating a strict advantage over time division [20].
+Secure communication with unreliable entanglement assistance was studied for quantum wiretap channels [21], including
+scenarios of entanglement loss and interception [22]. Hawellek et al. [23] analyzed the average rates for a stochastic model of
+entanglement availability. More recently, Liu and Xi [24] extended the framework to quantum multiple-access channels and
+their wiretap counterparts. Together, these developments reflect a growing interest in robust quantum communication systems
+that maintain guaranteed performance despite resource failures, while exploiting additional resources to achieve enhanced
+performance whenever they are available.
+D. Main Contributions
+The unreliable-resource paradigm extends naturally from channel coding to quantum channel simulation. An entanglementassisted simulation protocol may reproduce a target channel perfectly when the required resources are available, yet fail to
+preserve the desired input-output correlations when these resources are absent. To illustrate this, consider the qubit depolarizing
+channel,
+E(ρ) = (1 − p)ρ + p
+
+1
+
+(4)
+2
+where 0 ≤ p < 1. Since the depolarizing channel is teleportation covariant [25], it can be simulated by teleportation using
+its Choi state, γTA TB = (idTA ⊗ E)(ΦTA TB ), as a pre-shared correlation resource. Alice performs a Bell measurement on the
+channel input A and her share TA of the Choi state, obtaining an outcome (m1 , m2 ) ∈ {0, 1}2 . She encodes this outcome in
+a four-dimensional quantum register M and transmits it to Bob through a noiseless quantum link, at a rate of Q = 2 qubits
+
+per channel use. When Bob possesses TB , he applies the corresponding Pauli correction and reconstructs the desired channel
+output.
+However, if TB is unavailable, the Bell-measurement outcome is uniformly distributed and independent of the channel input.
+In particular, consider a maximally entangled input ΦRA . The desired reference-output state is
+ωRB = (1 − p)ΦRB + p
+
+1RB
+
+.
+(5)
+4
+Without TB , Bob receives only M , which is decoupled from the reference system R. Consequently, any decoding operation
+on M produces a product state σRB = 12R ⊗ σB , whereas the desired state ωRB is correlated for p < 1. Thus, the simulation
+fails even for this particular input, despite working perfectly when entanglement assistance is available.
+Motivated by this limitation, we introduce a model of quantum channel simulation with unreliable resources. The underlying
+design principle is to guarantee a baseline level of performance when the unreliable resources are absent, while enabling
+enhanced performance when they are available. Alice and Bob are connected by a reliable noiseless quantum link and an
+unreliable noiseless quantum link, and may share an unreliable entangled resource TA TB . Alice does not know whether the
+unreliable resources are available, whereas Bob knows their status. We consider two operational scenarios, depending on the
+joint availability of the unreliable link and the entanglement resource.
+In the pessimistic scenario, the unreliable resources are absent, and Alice and Bob must simulate the guaranteed channel
+(1)
+
+EA→B1 = TrB2 ◦ EA→B1 B2 .
+
+(6)
+
+Thus, Bob reconstructs the guaranteed output B1 . In the optimistic scenario, the unreliable resources are available, and Bob
+reconstructs the complete output B1 B2 of the target channel EA→B1 B2 . We characterize the required communication resources
+in terms of rate pairs (Q, Q′ ), where Q is the quantum communication rate over the reliable link and Q′ is the additional
+rate over the unreliable link. Since Alice is unaware of the resource status, the same encoding operation must support both
+scenarios.
+Our main result establishes regularized inner and outer bounds on the quantum communication rate region for channel
+simulation with unreliable resources. Both bounds are expressed in terms of a single-letter region that characterizes the tradeoff
+between the reliable and unreliable communication rates. This region is given by
+Q ≥ max H(B1 G1 )ωρ
+ρA
+
+Q′ ≥
+
+1
+max I(G2 ; R | B1 G1 TB )ωρ
+2 ρA
+
+(7)
+(8)
+
+where the maximization is over all input states ρA . The system R is a reference system purifying ρA and G1 and G2 are auxiliary
+quantum systems. The first rate constraint reflects the communication required to reconstruct B1 G1 , thereby guaranteeing the
+reconstruction of B1 in the pessimistic scenario. The second reflects the additional communication required to reconstruct
+G2 , using the systems reconstructed in the first stage and Bob’s share TB of the correlation resource as side information.
+Together, these systems enable the reconstruction of the extended output B1 B2 in the optimistic scenario. The precise bounds
+are presented in Section IV.
+The main technical challenge is that the two simulations cannot be designed independently. Alice must use a common encoder,
+and the guaranteed and extended reconstructions must approximate the corresponding channels, including their correlations with
+an arbitrary reference system. To establish achievability, we develop a sequential reconstruction scheme. In the first stage, blind
+quantum source compression enables Bob to reconstruct the guaranteed output along with auxiliary quantum information using
+only the reliable link. In the second stage, when the unreliable resources are available, quantum state redistribution transfers
+the additional quantum information needed to reconstruct the extended output, using the systems reconstructed in the first stage
+and Bob’s share of the entanglement resource as side information. Unlike the layered superposition-coding construction used
+for classical communication with unreliable entanglement assistance, our approach relies on the compatibility of successive
+quantum reconstruction operations. Universality is established by combining permutation-covariant source compression with
+symmetrization of the redistribution stage alone. The converse establishes necessary communication rate constraints for arbitrary
+simulation protocols. Together, these results yield regularized inner and outer bounds on the quantum communication rate region.
+A central technical ingredient of the achievability proof is a universal procedure for the transfer of quantum information with
+quantum side information at the receiver, which may be of independent interest. While state redistribution is well understood
+for tensor-power sources [26, 27] [11], universal channel simulation must accommodate arbitrary input states, including states
+that are entangled across channel uses. A direct application of the available one-shot bounds [28] leads to separate worstcase optimizations of two conditional entropies. To overcome this difficulty, we coherently estimate a conditional entropy on
+a sublinear sample and combine the resulting branch-dependent protocols with embezzling states, in the spirit of [2], [8],
+and [28]. For side information that is generated from the input by a prescribed isometry, we show that the optimal quantum
+communication rate is half the maximal conditional mutual information (Theorem 4). The estimation is performed locally by
+the sender and is reversed by the receiver, without feedback, so that the scheme remains compatible with a common encoder.
+
+The remainder of the paper is organized as follows. Section II introduces the notation and reviews the necessary preliminaries.
+Section III presents the simulation model with unreliable resources and the coding definitions. Section IV introduces the main
+results on channel simulation with unreliable resources and universal transfer with quantum side information. Section V
+demonstrates our results for the qubit depolarizing channel and erasure channel. Section VI provides the one-shot analysis.
+Sections VII and VIII provide the asymptotic achievability and converse analyses. Section IX provides the analysis for universal
+state transfer with quantum side information. Section X concludes the paper. The proofs of the technical lemmas are deferred
+to the appendix.
+II. P RELIMINARIES
+A. Notation
+We introduce the notation and conventions used throughout the paper. A quantum system A is associated with a finitedimensional Hilbert space HA , where |A| := dim HA . The space of linear operators on HA is denoted by L(HA ), and
+the set of density operators by D(HA ) := {ρA ≥ 0 : TrρA = 1}. We also denote the set of subnormalized states by
+D≤ (HA ) := {ρA ≥ 0 √: TrρA ≤ 1}. The identity operator on HA is denoted by 1A . The trace norm of an operator
+X ∈ L(H) is ∥X∥1 = Tr X† X. The (normalized) trace distance between X1 and X2 is 12 ∥X1 − X2 ∥1 . For subnormalized states
+ρ, σ ∈ D≤ (H), the generalized fidelity and purified distance are defined, respectively, as
+)︂2
+(︂⃦√ √ ⃦
+√︁
+(9)
+F (ρ, σ) := ⃦ ρ σ ⃦1 + (1 − Tr ρ)(1 − Tr σ) ,
+√︁
+P (ρ, σ) := 1 − F (ρ, σ) .
+(10)
+⃦√ √ ⃦2
+For normalized states ρ, σ ∈ D(H), the generalized fidelity reduces to F (ρ, σ) = ⃦ ρ σ ⃦1 . By the Fuchs-van de Graaf
+inequalities,
+√︁
+1
+1 − F (ρ, σ) ≤ ∥ρ − σ∥1 ≤ P (ρ, σ) .
+(11)
+2
+The purified-distance ball of radius ε around ρ is
+Bε (ρ) := {˜︁
+ρ ∈ D≤ (H) : P (˜︁
+ρ, ρ) ≤ ε} .
+
+(12)
+
+A quantum channel EA→B : L(HA ) → L(HB ) is a completely positive and trace-preserving (CPTP) linear map. A
+E
+(X) = U XU † such that EA→B = TrE ◦ UA→BE , where U is
+Stinespring isometry of EA→B is an isometric map UA→BE
+an isometry. For a linear map FA→B , the diamond norm is defined as
+∥FA→B ∥⋄ :=
+
+sup
+XAR ∈L(HA ⊗HR )
+∥XAR ∥1 =1
+
+∥(FA→B ⊗ idR )(XAR )∥1 ,
+
+(13)
+
+where R is an auxiliary system with |R| = |A|, and idR denotes the identity channel on R.
+B. Information Measures
+All logarithms are taken to base two. For nonzero positive semidefinite operators ρ and σ, the Umegaki relative entropy is
+D(ρ||σ) := Tr [ρ(log ρ − log σ)] ,
+
+(14)
+
+if supp(ρ) ⊆ supp(σ), and is +∞ otherwise. The max-relative entropy and the fidelity-based min-relative entropy are defined,
+respectively, as
+Dmax (ρ||σ) := inf{λ ∈ R : ρ ≤ 2λ σ} ,
+⃦√ √ ⃦2
+Dmin (ρ|σ) := − log ⃦ ρ σ ⃦ .
+1
+
+(15)
+(16)
+
+Here, the infimum of the empty set is +∞, and − log 0 := +∞.
+For a normalized state ρ and a positive semidefinite operator σ, the lower and upper information-spectrum relative entropies
+are defined as [29, Defs. 4.1 and 4.4]
+Dεs (ρ||σ) := sup {γ ∈ R : Tr(ρ − 2γ σ)+ ≥ 1 − ε} ,
+
+(17)
+
+ε
+Ds (ρ||σ) := inf {γ ∈ R : Tr(ρ − 2γ σ)+ ≤ ε} ,
+
+(18)
+
+where ε ∈ (0, 1), and S+ denotes the positive part of a Hermitian operator S.
+For a normalized bipartite state ρAB , the von Neumann entropy, conditional entropy, and quantum mutual information can
+be defined in terms of D(·||·) as follows:
+
+H(A)ρ := −D(ρA |1A ) ,
+
+(19)
+
+H(A|B)ρ := − inf D(ρAB |1A ⊗ σB ) ,
+
+(20)
+
+I(A; B)ρ := inf D(ρAB |ρA ⊗ σB ) ,
+
+(21)
+
+σB
+
+σB
+
+where the optimizations are over σB ∈ D(HB ). Equivalently, H(A|B)ρ = H(AB)ρ − H(B)ρ and I(A; B)ρ = H(A)ρ +
+H(B)ρ − H(AB)ρ . For a tripartite state ρABC , the conditional mutual information admits the relative-entropy representation
+I(A; B|C)ρ = D(ρABC ∥exp [log ρAC + log ρBC − log ρC ])
+
+(22)
+
+where the operators in the exponent are implicitly extended to the full system ABC, and the expression is understood on the
+appropriate supports. Equivalently, I(A; B|C)ρ = H(A|C)ρ + H(B|C)ρ − H(AB|C)ρ .
+The conditional min-entropy Hmin (A|B)ρ and max-information Imax (A; B)ρ are obtained by replacing D with Dmax in the
+corresponding expressions in (21). Similarly, the conditional max-entropy Hmax (A|B)ρ is obtained by replacing D with Dmin
+in the expression for H(A|B)ρ . These definitions extend to nonzero subnormalized states, with the optimizations over σB
+restricted to normalized density operators. The unconditional min- and max-entropies are obtained by taking the conditioning
+system to be trivial. The smooth conditional min- and max-entropies are defined as
+ε
+Hmin
+(A|B)ρ :=
+ε
+Hmax
+(A|B)ρ :=
+
+sup
+ρ
+˜︁AB ∈Bε (ρAB )
+
+inf
+
+ρ
+˜︁AB ∈Bε (ρAB )
+
+Hmin (A|B)ρ˜︁, ,
+
+(23)
+
+Hmax (A|B)ρ˜︁ .
+
+(24)
+
+The information-spectrum entropies are defined with the upper and lower divergences interchanged:
+H εs (A)ρ := −Ds (ρA ||1A ) ,
+ε
+
+1
+
+ε
+H s (A)ρ := −Dεs (ρA | A ) .
+
+(25)
+(26)
+
+C. Post-Selection
+The post-selection technique provides a useful tool for analyzing quantum protocols that are covariant under permutations
+of their input systems. It reduces the verification of a protocol on arbitrary input states to its evaluation on a purification of a
+de Finetti state [30]. This technique has been used to establish universal quantum channel simulation [8] and to extend security
+proofs in quantum key distribution to coherent attacks [31].
+In this paper, we employ post-selection to establish a diamond-norm simulation guarantee for arbitrary inputs, both when
+the unreliable resources are available and when they are absent.
+Definition 1 (De Finetti State). Let R ∼
+= A, and let dψAR denote the unitarily invariant probability measure on pure states of
+AR, induced by the Haar measure. The de Finetti state on An Rn is defined as
+∫︂
+⊗n
+ζAn Rn := ψAR
+dψAR .
+(27)
+2
+
+We denote a purification of this state by |ζ⟩An Rn R′ . The purifying system R′ can be chosen such that |R′ | ≤ (n + 1)|A| −1 .
+We now recall the post-selection theorem of Christandl, König, and Renner [30], in the form stated by Berta, Christandl, and
+Renner [8, Prop. D.4].
+Proposition 1 (Post-Selection, see [8, Prop. D.4]). Let EAn →B n and FAn →B n be CPTP maps. Suppose that for every
+permutation π ∈ Sn , there exists a CPTP map Kπ on B n such that
+(E − F) ◦ UπA = Kπ ◦ (E − F) ,
+
+(28)
+
+where UπA denotes the unitary channel implementing the permutation π on An . Then,
+⃦[︁
+⃦
+]︁
+2
+∥E − F∥⋄ ≤ (n + 1)|A| −1 ⃦ (E − F) ⊗ idRn R′ (ζAn Rn R′ )⃦1 .
+
+(29)
+
+The tools above will be employed in the formulation and analysis of quantum channel simulation with unreliable resources
+in the following sections.
+
+|ψ⟩TA TB
+
+TA
+
+|ψ⟩TA TB
+
+TB
+
+TA
+
+M
+Alice
+
+M
+Bob
+
+Alice
+
+M′
+
+Bob
+M′
+
+B1n
+
+An
+
+TB
+
+B1n B2n
+
+An
+(b) Optimistic scenario
+
+(a) Pessimistic scenario
+
+Fig. 3. Quantum channel simulation with unreliable resources. (a) In the pessimistic scenario, Bob receives only M . (b) In the optimistic scenario, he receives
+both M , M ′ , and has access to TB . Alice uses the same encoder in both scenarios.
+TABLE I
+O PERATIONAL S CENARIOS
+
+Available quantum messages
+Available correlation resource
+Reconstructed output
+Simulated channel
+
+Pessimistic scenario
+M
+None
+B1
+E (1)
+
+Optimistic scenario
+MM′
+TB
+B1 B2
+E
+
+III. C HANNEL S IMULATION WITH U NRELIABLE R ESOURCES
+In this section, we introduce the quantum channel simulation setting with unreliable resources. Consider the network
+illustrated in Figure 3, where imaginary switches represent the availability of unreliable resources. Alice and Bob wish to
+simulate a quantum channel EA→B1 B2 using two noiseless quantum communication links, one reliable and one unreliable,
+together with a bipartite correlation state ψTA TB . Alice always has access to her share TA , whereas Bob’s share TB may
+be unavailable. Alice prepares two quantum messages, M and M ′ , transmitted through the reliable and unreliable links,
+respectively. The availability of M ′ and TB is assumed to be jointly determined by the resource status, which is known to
+Bob but not to Alice. There is no restriction on the dimension of the correlation resource.
+We distinguish between two operational scenarios, summarized in Table I. In the pessimistic scenario, the unreliable resources
+are absent, and Bob uses only the reliable message M to reconstruct the system B1 . In the optimistic scenario, the unreliable
+resources are available, and Bob uses both messages, together with TB , to reconstruct the complete output B1 B2 . Alice employs
+the same encoding operation in both scenarios, independently of resource availability.
+We refer to B1 as the guaranteed output, since it must be reconstructed in both scenarios, and to B2 as the additional output,
+since it is required only in the optimistic scenario. The complete output B1 B2 is also called the extended output. Accordingly,
+we refer to EA→B1 B2 as the extended channel, and define the guaranteed channel as its marginal on B1 , namely,
+(1)
+
+EA→B1 := TrB2 ◦ EA→B1 B2 .
+
+(30)
+
+The model is motivated by the fragility of quantum communication resources, particularly entanglement, which can be
+lost or degraded during distribution and storage [15]. Our approach follows the principle of reliability by design: the system
+guarantees a baseline level of performance when the unreliable resources are absent, while enabling enhanced performance
+when they are available. Since Alice does not need to know the resource status, the protocol can operate without feedback
+or repeated resource-generation requests before encoding, avoiding the associated delays and potential further degradation of
+quantum resources. Bob’s knowledge of the resource status is physically motivated by heralded entanglement generation, as
+illustrated in Figure 1, where Bob locally determines whether entanglement distribution succeeded [19, Remark 2]. Thus, the
+model provides a robust communication architecture that adapts to resource availability without requiring the transmitter to
+know the operating scenario.
+A. One-Shot Simulation
+We first define the one-shot simulation code and its induced channels, followed by the asymptotic communication rate
+region. The code must support both operating scenarios using the same encoding operation, while allowing Bob to choose his
+decoding operation according to the availability of the unreliable resources.
+
+′
+
+Definition 2 (One-shot channel simulation code). A (2q , 2q ) one-shot channel simulation code for the channel EA→B1 B2 with
+unreliable resources consists of:
+• A bipartite pure correlation state ψTA TB = |ψ⟩⟨ψ|T T , where Alice possesses TA , and Bob has access to TB only in the
+A B
+optimistic scenario (see Table I).
+′
+• Two quantum message systems M and M , with communication costs
+q = log |M | ,
+•
+
+q ′ = log |M ′ | .
+
+An encoding CPTP map used by Alice,
+PATA →M M ′ : L (HA ⊗ HTA ) → L (HM ⊗ HM ′ ) .
+
+•
+
+(31)
+
+(32)
+
+Two decoding CPTP maps used by Bob,
+∗
+DM
+→B1 : L (HM ) → L (HB1 )
+
+(33)
+
+DM M ′ TB →B1 B2 : L (HM ⊗ HM ′ ⊗ HTB ) → L (HB1 ⊗ HB2 ) .
+
+(34)
+
+and
+
+Alice encodes the quantum message pair M M ′ regardless of resource availability. She applies the encoding map PATA →M M ′
+to the channel input A and her share TA of the correlation resource. In the pessimistic scenario, Bob receives only M and
+′
+∗
+applies the decoding map DM
+→B1 to reconstruct the guaranteed output, B1 . In the optimistic scenario, Bob receives M M
+and has access to the entanglement share TB . He then applies DM M ′ TB →B1 B2 to reconstruct the extended output, B1 B2 .
+The code induces two quantum channels, corresponding to the pessimistic and optimistic scenarios, respectively. For every
+input state ρA , they are given by
+∗
+∗
+FA→B
+(ρA ) = DM
+→B1 [TrM ′ TB [(PATA →M M ′ ⊗ idTB ) (ρA ⊗ ψTA )]]
+1
+
+(35)
+
+FA→B1 B2 (ρA ) = DM M ′ TB →B1 B2 [(PATA →M M ′ ⊗ idTB ) (ρA ⊗ ψTA TB )]
+
+(36)
+
+and
+
+where ψTA = TrTB (ψTA TB ). Both induced channels are determined by the same encoding map, while Bob’s decoding operation
+depends on resource availability.
+For a fixed input state ρA , with purification ϕρRA , we define the corresponding trace-distance simulation errors as
+⃦
+1⃦
+⃦
+⃦
+(37)
+δe∗ (ρA ) := ⃦(idR ⊗ F ∗ )(ϕρRA ) − (idR ⊗ E (1) )(ϕρRA )⃦
+2
+1
+and
+1
+δe (ρA ) := ∥(idR ⊗ F )(ϕρRA ) − (idR ⊗ E)(ϕρRA )∥1 .
+(38)
+2
+TABLE II
+S IMULATION N OTATION
+
+Symbol
+M
+M′
+Q
+Q′
+ψTA TB
+TA
+TB
+B1
+B2
+B1 B2
+(1)
+EA→B1
+EA→B1 B2
+Pessimistic scenario
+Optimistic scenario
+
+Description
+Reliable quantum message, transmitted through the reliable link
+Unreliable quantum message, transmitted through the unreliable link
+Reliable quantum communication rate
+Unreliable quantum communication rate
+Pre-shared correlation state
+Alice’s share of the correlation resource, always available
+Bob’s share of the correlation resource, which may be unavailable
+Guaranteed output
+Additional output
+Extended output
+Guaranteed channel
+Extended channel
+The unreliable resources are absent
+The unreliable resources are available
+
+The universal simulation errors are measured by the diamond norm:
+d∗e :=
+
+⃦
+1⃦
+⃦
+⃦ ∗
+⃦F − E (1) ⃦ ,
+2
+⋄
+
+de :=
+
+1
+∥F − E∥⋄ .
+2
+
+(39)
+
+Thus, δe∗ (ρA ) and δe (ρA ) quantify the simulation errors for a fixed input state, while d∗e and de quantify the worst-case
+errors over arbitrary inputs. Ultimately, the code must approximate the guaranteed channel in the pessimistic scenario and the
+extended channel in the optimistic scenario, uniformly over all input states.
+
+B. Block Simulation
+The preceding definition concerns a single use of the channel and therefore specifies communication costs q and q ′ ,
+rather than asymptotic rates. We now extend the one-shot formulation to the asymptotic setting. For each blocklength n,
+⊗n
+consider a simulation code for n uses of the extended channel EA→B
+. Let q(n) and q ′ (n) denote its reliable and unreliable
+1 B2
+∗
+communication costs, and let de (n) and de (n) denote the corresponding simulation errors.
+Definition 3 (Achievable rates). A rate pair (Q, Q′ ) is achievable for channel simulation with unreliable resources if there
+⊗n
+exists a sequence of one-shot channel simulation codes for EA→B
+such that
+1 B2
+lim sup
+n→∞
+
+q(n)
+≤ Q,
+n
+
+lim sup
+n→∞
+
+q ′ (n)
+≤ Q′
+n
+
+(40)
+
+and
+lim d∗e (n) = lim de (n) = 0 .
+
+n→∞
+
+(41)
+
+n→∞
+
+The terminology and notation used thus far are summarized in Table II. We now define the simulation rate region.
+Definition 4 (Rate region). The quantum communication rate region CQ (E) is the closure of the set of all achievable rate pairs
+(Q, Q′ ) for the simulation of EA→B1 B2 with unreliable resources.
+The rate region CQ (E) characterizes the tradeoff between the reliable and unreliable quantum communication rates required
+to satisfy both simulation objectives. In particular, the reliable rate Q guarantees the reconstruction of B1 when the unreliable
+resources are absent, while the unreliable rate Q′ enables the reconstruction of the extended output B1 B2 when these resources
+are available. Both requirements must be satisfied by a common encoder, independently of resource availability.
+Remark 1 (Elementary outer bound). Allowing entanglement assistance in both the pessimistic and optimistic scenarios can
+only enlarge the achievable rate region. Hence, by the quantum reverse Shannon theorem,
+{︃
+CQ (E) ⊆
+
+(Q, Q′ ) :
+
+Q ≥ QEA (E (1) )
+Q + Q′ ≥ QEA (E)
+
+}︃
+(42)
+
+where QEA is defined in (2). The first inequality follows from the communication requirement for simulating the guaranteed
+channel, whereas the second follows from that for simulating the extended channel.
+Remark 2 (Time sharing). The rate region CQ (E) is convex. Indeed, consider two achievable rate pairs, and let λ ∈ [0, 1]. Alice
+and Bob can apply a code for the first pair to the first λn channel uses, and a code for the second pair to the remaining (1−λ)n
+uses. The encoder of the combined code is the tensor product of the two encoders, and thus remains independent of the resource
+status. In each scenario, the induced channel is the tensor product of the two induced channels. Hence, the diamond-norm
+error of the combined code is at most the sum of the two errors, and the communication rates are the corresponding convex
+combination of the two rate pairs.
+
+IV. M AIN R ESULTS
+We now present our main results for quantum channel simulation with unreliable resources. We first introduce a layered
+extension of the target channel, which provides a common representation of the guaranteed and extended outputs. We then
+establish a one-shot achievability result based on sequential reconstruction and present regularized inner and outer bounds
+of the quantum communication rate region. Our analysis has also led to a single-letter characterization of universal quantum
+information transfer with isometrically generated side information (Theorem 4), which extends the entanglement-assisted rate
+of the quantum reverse Shannon theorem to a receiver with quantum side information.
+
+A. Layered Extensions
+The two simulation requirements impose a common structure on the encoding operation. In the pessimistic scenario, Bob
+must reconstruct the guaranteed output B1 without access to the unreliable resources. In the optimistic scenario, the same
+encoding must enable Bob to reconstruct the extended output B1 B2 , using the additional quantum message and his share of
+the correlation resource.
+We formalize this structure through the following definition.
+∗
+Definition 5 (Layered Extension). Let FA→B
+and FA→B1 B2 be two quantum channels with a common input space. A layered
+1
+∗
+extension of the channel pair (F , F) consists of:
+1) A bipartite pure state ψTA TB , representing the correlation resource,
+2) an isometric map VATA →B1 G1 G2 E , and
+3) a recovery channel KB1 G1 G2 TB →B1 B2 ,
+satisfying the following conditions:
+(i) Guaranteed-output consistency:
+∗
+TrG1 G2 ETB ◦ VATA →B1 G1 G2 E (·A ⊗ ψTA TB ) = FA→B
+.
+1
+
+(43a)
+
+KB1 G1 G2 TB →B1 B2 ◦ TrE ◦ VATA →B1 G1 G2 E (·A ⊗ ψTA TB ) = FA→B1 B2 .
+
+(43b)
+
+(ii) Extended-output recovery:
+For an input state ρA with purification ϕρRA , define
+ρ
+ωRB
+:= (idR ⊗ VATA →B1 G1 G2 E ⊗ idTB )(ϕρRA ⊗ ψTA TB ) .
+1 G1 G2 ETB
+
+(44)
+
+ρ
+ωRB
+1
+
+∗
+The first condition ensures that
+= (idR ⊗ FA→B
+)(|ϕ⟩⟨ϕ|RA ), while the second guarantees that (idR ⊗
+1
+ρ
+KB1 G1 G2 TB →B1 B2 )(ωRB
+)
+=
+(id
+⊗
+F
+)(ϕ
+).
+R
+A→B1 B2
+RA We denote a layered extension by (ψ, V, K), and let
+1 G1 G2 ETB
+
+L (F ∗ , F)
+
+(45)
+
+denote the set of all layered extensions satisfying (43a) and (43b).
+In our channel simulation scheme, we will take F ∗ = E (1) and F = E.
+Remark 3. The definition does not require F ∗ to coincide with the marginal channel TrB2 ◦F. This generality will be useful
+in the converse proof.
+B. One-Shot Achievability
+We first consider channel simulation for a fixed input state. The coding scheme is based on sequential reconstruction,
+combining blind quantum source compression for the guaranteed output with quantum state redistribution for the extended
+output.
+Theorem 2 (One-Shot Fixed-Source Achievability). Let ρA be a fixed input state with purification ϕρRA , let (ψ, V, K) ∈
+(1)
+L (E (1) , E) be a layered extension of the target channel, EA→B1 B2 , where EA→B1 ≡ TrB2 ◦ EA→B1 B2 , and let ω ρ be the state
+in (44). Let ε0 , . . . , ε4 ∈ (0, 1) be such that
+√
+√
+(46)
+εrd := 8ε1 + 8ε2 + 4 3ε3 + 3ε4 < 1 .
+Then, there exists a one-shot channel simulation code with unreliable resources such that
+ε0 /2
+
+q ≤ H s (B1 G1 )ωρ ,
+1 ε1
+1 ε2
+1
+1
+(G2 |RB1 G1 TB )ωρ + log
++ log
++ 2,
+q ′ ≤ Hmax
+(G2 |B1 G1 TB )ωρ − Hmin
+2
+2
+ε3
+ε4
+
+(47)
+(48)
+
+and
+δe∗ (ρA ) ≤
+
+√
+
+ε0 ,
+
+δe (ρA ) ≤
+
+√
+
+ε0 + εrd .
+′
+
+(49)
+′
+
+The proof of Theorem 2 is given in Section VI. Here, q = log |M | and q = log |M | are the reliable and unreliable quantum
+communication costs, respectively, while δe∗ (ρA ) and δe (ρA ) are the fixed-source simulation errors defined in Subsection III-A.
+The coding scheme proceeds in two stages. Initially, Alice holds the systems B1 G1 G2 generated by the layered extension. In
+the first stage, she applies blind quantum source compression [29, 32] to B1 G1 and transmits the compressed system through
+the reliable link. Bob decompresses the message to reconstruct B1 G1 . In the pessimistic scenario, he discards G1 , leaving
+the guaranteed output B1 . In the optimistic scenario, Bob also receives the unreliable message and has access to TB . The
+protocol then proceeds to the second stage, in which Alice transfers G2 to Bob through quantum state redistribution [28], using
+B1 G1 TB as side information at the receiver. Bob subsequently applies the recovery channel K to reconstruct the extended
+output B1 B2 .
+Theorem 2 establishes a fixed-source simulation guarantee. The extension to universal channel simulation, with vanishing
+diamond-norm errors for arbitrary input states, is addressed in the next section.
+
+|ψ⟩TA TB
+
+TA
+
+|ψ⟩TA TB
+
+TB
+M
+
+Alice
+An
+
+TA
+
+TB
+
+Bob
+
+Alice
+
+B1n
+
+An
+
+(a) Pessimistic scenario
+
+M
+
+Bob
+B1n B2n
+
+(b) Optimistic scenario
+
+Fig. 4. Limiting case Q′ = 0: Alice transmits only the reliable quantum message M . (a) In the pessimistic scenario, Bob uses M to reconstruct the
+guaranteed output B1n . (b) In the optimistic scenario, Bob additionally uses his resource share TB to reconstruct B1n B2n . Alice employs the same encoder in
+both scenarios.
+
+C. Asymptotic Rate Region
+We now consider the asymptotic simulation of the extended channel EA→B1 B2 . For a layered extension (ψ, V, K) ∈
+L (F ∗ , F), let ω ρ denote the state induced by an input state ρA , as defined in (44). Define the following single-letter region:
+⎧
+⎫
+Q ≥ max H(B1 G1 )ωρ
+⎨
+⎬
+⋃︂
+ρA
+RQ (F ∗ , F) :=
+(Q, Q′ ) :
+(50)
+1
+⎩
+Q′ ≥ max I (G2 ; R|B1 G1 TB )ωρ ⎭
+(ψ,V,K)∈L (F ∗ ,F )
+2 ρA
+Here, R is a reference system purifying the channel input ρA . The maximizations are over all input states, while the union is
+over layered extensions satisfying the consistency and recovery conditions in Definition 5.
+Our main result is regularized inner and outer bounds on the quantum communication rate region.
+Theorem 3 (Asymptotic Rate Region Bounds). Consider the simulation of a quantum channel EA→B1 B2 with unreliable
+resources. The quantum communication rate region satisfies the following.
+1) Inner Bound: The region RQ (E (1) , E) is achievable. Furthermore,
+[︄ ∞
+]︄
+⋃︂ 1
+(1)⊗n
+⊗n
+CQ (E) ⊇ cl
+RQ (E
+,E ) .
+n
+n=1
+
+(51)
+
+2) Outer Bound:
+⎡
+
+⎤
+
+⎢
+⎥
+⎢∞
+⎥
+⎢
+⎥
+⋂︂ ⎢ ⋃︂ 1
+⋃︂
+⎥
+∗
+CQ (E) ⊆
+cl ⎢
+RQ (F , F)⎥ .
+⎢
+⎥
+n
+∗
+ε>0
+⎢n=1
+⎥
+(F ,F ):
+⎣
+⎦
+∗
+(1)⊗n
+∥F −E
+∥ ≤ε ,
+
+(52)
+
+⋄
+
+∥F −E ⊗n ∥⋄ ≤ε
+The proof of Theorem 3 is given in Sections VII and VIII, where achievability is shown in Section VII and the converse part
+in Section VIII. The theorem establishes regularized inner and outer bounds. The two bounds in (50) reflect the structure of the
+sequential decoding scheme. The inner bound uses exact layered extensions of E ⊗n , whereas the outer bound includes arbitrarily
+small errors in the two channel identities through smoothing of the channel pair. The entropy H(B1 G1 )ωρ determines the
+reliable communication cost of the blind source-compression stage. The conditional mutual information I(G2 ; R|B1 G1 TB )ωρ
+determines the additional communication cost of the state-redistribution stage, where the systems reconstructed in the first
+stage serve as side information, together with Bob’s share of the correlation resource. The optimization over layered extensions
+captures the tradeoff between these two communication requirements.
+The achievability proof builds on the one-shot construction in Theorem 2, together with a universalization argument that
+ensures vanishing diamond-norm simulation errors. The converse establishes the corresponding regularized rate constraints for
+arbitrary simulation codes, without restricting their encoding and decoding operations to the sequential architecture.
+We next discuss special cases of the model.
+Remark 4 (Unreliable Entanglement Assistance). Consider the special case where quantum communication is reliable, but
+entanglement assistance remains unreliable. This setting is particularly natural, as the availability of entanglement may vary
+
+|ψ⟩TA TB
+
+TA
+
+|ψ⟩TA TB
+
+TB
+
+TA
+
+TB
+
+Alice
+
+Bob
+
+Alice
+
+An
+
+∅
+
+An
+
+(a) Pessimistic scenario
+
+M
+
+′
+
+Bob
+B2n
+
+(b) Optimistic scenario
+
+Fig. 5. Limiting case Q = 0: Alice transmits only the unreliable quantum message M ′ . (a) In the pessimistic scenario, neither M ′ nor TB is available, and
+Bob has an empty output system. (b) In the optimistic scenario, Bob uses M ′ and TB to reconstruct B2n . Alice employs the same encoder in both scenarios.
+
+independently of the communication link. It is captured by our model by setting Q′ = 0, so that Alice transmits only the
+reliable quantum message M , as illustrated in Figure 4. Choosing G2 to be trivial, the achievable rate conditions reduce to
+Q ≥ max H(B1 G1 )ωρ ,
+ρA
+
+Q′ = 0 .
+
+(53)
+
+Alice encodes the systems B1 G1 into a quantum message M , which Bob receives in both scenarios. When entanglement
+assistance is unavailable, Bob reconstructs B1 G1 and discards G1 , leaving the guaranteed output B1 . When entanglement
+assistance is available, Bob additionally uses TB to reconstruct the extended output B1 B2 . Thus, the simulation guarantees a
+partial output regardless of entanglement availability, while exploiting the correlation resource to recover the complete output
+when possible.
+Remark 5 (Quantum Reverse Shannon Theorem). Consider the special case where the guaranteed output B1 is trivial. In this
+setting, no reconstruction is required in the pessimistic scenario, and we may set Q = 0. The simulation problem then reduces
+to conventional entanglement-assisted quantum channel simulation in the optimistic scenario, as illustrated in Figure 5. By the
+quantum reverse Shannon theorem of Bennett et al. [2], the minimum unreliable quantum communication rate is
+QEA (E) =
+
+1
+max I(R; B2 )ωρ ,
+2 ρA
+
+(54)
+
+ρ
+where ωRB
+= (idR ⊗E)(ϕρRA ). This can be recovered from our rate region by choosing G1 and TB to be trivial and G2 = B2 ,
+2
+with the recovery map given by the identity. Thus, the conventional quantum reverse Shannon theorem is recovered as a special
+case of our unreliable-resource formulation.
+
+Remark 6 (Unassisted Channel Simulation). If B2 is trivial, unreliable resources are unnecessary. The setting essentially reduces
+to unassisted channel simulation. For a fixed input state, we obtain
+Q ≥ min H(B1 G1 )
+V
+
+(55)
+
+by taking G2 , TA , and TB to be trivial and optimizing over the Stinespring environment. The expression on the right-hand
+side is known as the entanglement of purification.
+Remark 7 (Relation to Previous Work). For tensor-power sources, the optimal rates of quantum state redistribution were
+established in [26, 27]. Channel simulation with quantum side information at the receiver was studied in [33] for classical
+channels and in [11] for quantum channels. For a fixed layered extension and a tensor-power input, the task of this section is
+state redistribution, and its rate is that of the feedback simulation in [11, Th. 13]. The optimization over layered extensions
+is analogous to the splitting of the environment in the non-feedback simulation of [11, Th. 14], although a layered extension
+must in addition reproduce the guaranteed output. As observed in [11, Th. 15], if the maximization is taken over unrestricted
+joint states of the input and the side information, then the worst-case rate coincides with that of the conventional quantum
+reverse Shannon theorem, so that side information offers no advantage in that formulation. In our setting, in contrast, the side
+information B1 G1 TB is generated from the input by a prescribed isometry, and the maximum in (50) is over the input state
+alone. The rate can therefore benefit from the correlations between the input and the side information. A related strategy was
+recently developed in [34] for channel simulation with classical inputs and classical side information at the receiver, where
+the parties estimate the joint type and then apply state redistribution to a type-constrained de Finetti state. The extension to
+quantum inputs was left open there. Here, we address quantum inputs and quantum side information. The task differs from
+state redistribution in the sense of [26, 27] in one respect. The correlations of the reconstructed systems B1 G1 TB G2 with an
+arbitrary reference are preserved, but the system E of the sender need not be preserved, since the simulation discards it. We
+therefore speak of a transfer of G2 , as discussed in the next section.
+
+D. A Universal Transfer Theorem
+As a consequence of our analysis, we obtain a characterization for universal state transfer. Simulation with side information
+on general sources was proposed as a direction for future work in [2, Sec. V]. Theorem 4 below addresses it for side information
+that is generated from the input by a given isometry, with unrestricted entanglement.
+The model is described below. Let WA→G2 SE be a given isometry, for some system S. Denote the corresponding map by
+W(ρ) := W ρ W † . Given an input ρA with purification ϕρRA , let
+|ω ρ ⟩RG2 SE := (1R ⊗ W ) |ϕρ ⟩RA .
+
+(56)
+
+Now, suppose that W ⊗n is applied to an input on An , then Alice receives Gn2 E n and Bob receives S n as side information.
+A universal transfer code of blocklength n consists of a bipartite pure state χ(︁TA TB , an encoding
+channel PGn2 E n TA →M and
+)︁
+⊗n
+n
+′
+n
+n
+a decoding channel DM S TB →G2 S . It induces the channel F(ρ) := (D ◦ P) W (ρ) ⊗ χ from An to Gn2 S n , with error
+de (n) = 12 ∥F − TrE n ◦ W ⊗n ∥⋄ . A rate Q′ is achievable if there is a sequence of transfer codes with
+lim sup
+n→∞
+
+1
+log |M ′ | ≤ Q′ ,
+n
+
+and
+
+lim de (n) = 0 .
+
+n→∞
+
+(57)
+
+The entanglement is unrestricted, the communication is one-way, and the sender’s system E n need not be preserved.
+Theorem 4 (Universal Transfer With Quantum Side Information). The infimum of the achievable rates is
+Q⋆ (W ) =
+
+1
+max I(G2 ; R | S)ωρ .
+2 ρA
+
+(58)
+
+The proof is given in Section IX. The formula (58) is single-letter, although the rate region of the simulation problem is
+only bounded by regularized expressions. For trivial S, it reduces to the rate of the quantum reverse Shannon theorem [2] for
+the channel TrE ◦ W (·)W † . Essentially, our simulation scheme with unreliable resources applies this primitive to the isometry
+W = V (· ⊗ |ψ⟩) with S = B1 G1 TB .
+V. E XAMPLES
+We now illustrate the achievable rate region for two fundamental quantum channels, the depolarizing channel and the erasure
+channel. Beyond providing explicit rate pairs, these examples demonstrate how the choice of layered extension can substantially
+affect the communication requirements.
+For each channel, we compare three qualitatively different constructions. The first construction is trivial, where Alice sends
+her qubit to Bob, and he applies the channel. The second keeps the reliable auxiliary register G1 in a fixed pure state, so that
+the additional information required in the optimistic scenario is carried by the unreliable layer G2 , together with the unreliable
+correlation resource TB . The last construction introduces nontrivial quantum correlations between G1 and G2 . The examples
+therefore reveal a distinctly quantum feature of layered channel simulation. Information need not be assigned separately to the
+reliable and unreliable layers. Instead, it can be encoded coherently into quantum correlations across the two layers.
+A. Depolarizing Channel
+Consider the qubit depolarizing channel. An isometric realization of the extended channel is
+√︃
+√︃
+√︃
+√︃
+3p
+p
+p
+p
+EA→B1 B2 = 1 − 1A→B1 ⊗ |0⟩B2 +
+X ⊗ |1⟩B2 +
+Y ⊗ |2⟩B2 +
+Z ⊗ |3⟩B2 .
+4
+4
+4
+4
+
+(59)
+
+(︁
+)︁
+(1)
+Tracing out B2 yields the guaranteed channel, namely the usual qubit depolarizing channel, EA→B1 (ρ) = 1 − 3p
+4 ρ +
+p
+4 (XρX + YρY + ZρZ). In the optimistic scenario, the extended output additionally provides coherent information about the
+Pauli error.
+0) Layered Extension 0 (G1 = B2 ): We begin with a trivial scheme, in which Alice sends the input qubit A directly
+through the reliable link. Bob applies the isometry of the target channel locally and obtains B1 B2 . In the pessimistic scenario,
+he discards B2 . This scheme corresponds to a layered extension in which V is the Stinespring isometry of the target channel,
+G1 is identified with B2 , and the systems G2 , TA , TB , and E are trivial. The recovery map relabels G1 as B2 . This yields
+the rate pair
+(Q, Q′ ) = (max H(A)ρ , 0) = (1, 0) ,
+
+(60)
+
+shown as the black square in Figure 6. Although simple, this point is useful: time sharing between the trivial scheme and the
+layered extensions below yields a larger achievable region.
+
+Q′ (qubits/use)
+
+p = 0.1
+
+p = 0.3
+
+1
+
+1
+
+0.75
+
+0.75
+
+0.5
+
+0.5
+
+0.25
+
+0.25
+
+0
+
+0
+
+0.5
+
+1
+
+1.5
+
+2
+
+0
+
+0
+
+0.5
+
+Q′ (qubits/use)
+
+1
+
+1
+
+0.75
+
+0.75
+
+0.5
+
+0.5
+
+0.25
+
+0.25
+
+0
+
+0.5
+
+1
+
+1.5
+
+2
+
+0
+
+0
+
+0.5
+
+Q (qubits/use)
+Extension 0
+
+Extension 1
+
+1.5
+
+2
+
+1.5
+
+2
+
+p = 0.9
+
+p = 0.5
+
+0
+
+1
+
+1
+
+Q (qubits/use)
+Extension 2
+
+Elementary Outer Bound
+
+Time Sharing Region
+
+Fig. 6. Achievable rate pairs for the depolarizing channel with a coherent error-label output. The black squares represent Extension 0 at (1, 0), the orange
+circles represent Extension 1, and the blue diamonds represent Extension 2. The light-green region is obtained through time sharing between the displayed
+constructions and upward closure, with its boundary shown in solid green. The gray dashed segments show only the effective boundary of the elementary
+outer bound. The plots show inner bounds and do not characterize the true rate-region boundary.
+
+1) Layered Extension 1 (Trivial G1 ): We first consider a layered extension in which the reliable auxiliary register G1 carries
+no information. Let the unreliable correlation resource be the maximally entangled state |ψ⟩TA TB = √12 (|00⟩ + |11⟩). Consider
+the isometry
+VATA →B1 G2 E =
+√︃
+√︃
+(︃√︃
+)︃
+p
+p
+p
+1 − 1A→B1 ⊗ |1⟩G2 +
+YA→B1 ⊗ |2⟩G2 +
+ZA→B1 ⊗ |3⟩G2 ⊗ |0⟩E ⟨0|TA
+2
+4
+4
+√︃
+√︃
+√︃
+(︃
+)︃
+√︁
+p
+p
+p
++
+1 − p1A→B1 ⊗ |0⟩G2 +
+XA→B1 ⊗ |1⟩G2 +
+YA→B1 ⊗ |2⟩G2 +
+ZA→B1 ⊗ |3⟩G2 ⊗ |1⟩E ⟨1|TA .
+2
+4
+4
+
+(61)
+
+Here, G2 and TB together identify which reversible Pauli distortion was applied to the input before it was placed in B1 . Indeed,
+conditioned on the value of TB , the nonzero branches of the encoding are
+TB
+0
+0
+0
+1
+1
+1
+1
+
+G2
+1
+2
+3
+0
+1
+2
+3
+
+state on B1
+ρ
+YρY
+ZρZ
+ρ
+XρX
+YρY
+ZρZ
+
+(62)
+
+Thus, given G2 TB , Bob knows which Pauli correction restores the original input state on B1 . Once this correction is made,
+he can locally apply the target isometry EA→B1 B2 and generate the desired extended output B1 B2 .
+This observation provides a direct way to construct the recovery channel:
+KB1 G2 TB →B1 B2 (S) = EA→B1 B2 ◦
+
+[︄
+
+(1B1 →A ⊗ ⟨1, 0|)S(1B1 →A ⊗ |1, 0⟩) + (XB1 →A ⊗ ⟨1, 1|)S(XB1 →A ⊗ |1, 1⟩)
+
++
+
+∑︂ (︂
+
+(1B1 →A ⊗ ⟨0, j|)S(1B1 →A ⊗ |0, j⟩) + (YB1 →A ⊗ ⟨2, j|)S(YB1 →A ⊗ |2, j⟩)
+
+j∈{0,1}
+
++ (ZB1 →A ⊗ ⟨3, j|)S(ZB1 →A ⊗ |3, j⟩)
+
+)︂
+
+]︄
+(63)
+
+for S ∈ D(HB1 ⊗ HG2 TB ). The recovery therefore has two conceptual steps: B1 G2 TB → A → B1 B2 . The first step uses
+G2 TB as a syndrome to undo the Pauli distortion on B1 . The second step applies the desired extended-channel isometry.
+This extension yields the achievable rate region below,
+{︄
+}︄
+Q ≥ 1,
+′
+CQ (E) ⊇ RQ (E) ⊇ (Q, Q ) :
+(64)
+(︁
+)︁
+(︁
+)︁ 1
+3p
+p
+p
+1
+Q′ ≥ 5p
+8 − 8 log2 p − 4 1 − 2 log2 1 − 2 − 4 (1 − p) log2 (1 − p)
+for 0 ≤ p ≤ 1, shown as the orange point in Figure 6. Note that the reliable-rate bound is independent of the channel parameter
+p. This is a direct consequence of keeping G1 trivial: the reliable description effectively contains only the guaranteed output
+B1 .
+To show this, observe that for the chosen extension, applying a Pauli operator to the input induces local unitaries on
+B1 and G2 in each conditional branch. Hence, all entropy quantities entering the rate bounds are invariant under Pauli
+conjugation.
+Moreover, since G1 is pure and TB identifies two equally weighted conditional branches, I(G2 ; R|B1 G1 TB )ω =
+∑︁
+1
+[H(G
+2 )ω ρ,j + H(G2 |B1 )ω ρ,j ]. The relevant entropy and conditional-entropy functions are concave in ρA . Based
+j∈{0,1}
+2
+on the twirl identity 14 (ρA + XρA X + YρA Y + ZρA Z) = 12A , and since the four Pauli-conjugated input states yield the same
+values of the rate functions, both maxima in (50) are attained at the maximally mixed input, ρA = 1A /2.
+2) Layered Extension 2 (Bell-State Encoding Across the Layers): We now allow the reliable and unreliable auxiliary registers
+to share entanglement. As before, let TA TB be maximally entangled. Define
+)︂
+∑︂ (︂
+VATA →B1 G1 G2 E =
+1B1 G1 ⊗ ZGj 2 ·
+j∈{0,1}
+
+[︄√︃
+
+√︃
+⃓ + ⟩︁
+⃓ ⟩︁
+3p
+p
+⃓
+1 − 1A→B1 ⊗ Φ G1 G2 +
+XA→B1 ⊗ ⃓Ψ+ G1 G2
+4
+4
+]︄
+√︃
+√︃
+⃓ − ⟩︁
+⃓ − ⟩︁
+p
+p
+YA→B1 ⊗ ⃓Ψ G1 G2 +
+ZA→B1 ⊗ ⃓Φ G1 G2 ⊗ |j⟩E ⟨j|TA ,
++i
+4
+4
+
+(65)
+
+where |Φ± ⟩G1 G2 and |Ψ± ⟩G1 G2 are the four Bell states. Thus, the Pauli-error information is no longer stored in a single
+unreliable register. Instead, it is encoded coherently into entanglement between G1 and G2 .
+For a purified input |ϕρ ⟩RA , the induced state is
+(︁
+)︁
+|ω ρ ⟩RB1 G1 G2 ETB = (1R ⊗ VATA →B1 G1 G2 E ⊗ 1TB ) |ϕρ ⟩RA ⊗ |ψ⟩TA TB .
+(66)
+The recovery follows directly from the Bell-state structure. First, TB identifies the phase flip Zj applied to G2 , which Bob can
+undo. Once this correction is made, the register G1 G2 is exactly one of four orthogonal Bell states identifying the Pauli-error
+label. Define
+⃓ ⟩︁⟨︁ ⃓ ⃓ ⟩︁⟨︁ ⃓
+⃓ ⟩︁⟨︁ ⃓ ⃓ ⟩︁⟨︁ ⃓
+WG1 G2 →B2 = ⃓0 Φ+ ⃓ + ⃓1 Ψ+ ⃓ − i ⃓2 Ψ− ⃓ + ⃓3 Φ− ⃓ .
+(67)
+The corresponding recovery channel is
+⎡
+KB1 G1 G2 TB →B1 B2 (S) = (idB1 ⊗ WG1 G2 →B2 ) ◦ ⎣
+
+∑︂ (︂
+
+1
+
+j
+B1 G1 ⊗ ZG2 ⊗ ⟨j|TB
+
+⎤
+)︂ (︂
+)︂
+j
+S 1B1 G1 ⊗ ZG2 ⊗ |j⟩TB ⎦
+
+(68)
+
+j∈{0,1}
+
+for S ∈ D(HB1 ⊗ HG1 G2 ⊗ HTB ). Thus, the recovery does not reconstruct the input and then apply EA→B1 B2 , as in Layered
+Extension 1. Instead, it directly uses the entangled Bell-state encoding in G1 G2 to produce the supplementary Pauli-error
+output B2 , while leaving B1 untouched. This provides a qualitatively different quantum realization of the layered simulation.
+Similar to Layered Extension 1, Pauli covariance and concavity imply that the maxima are attained at the maximally mixed
+input. The resulting achievable rate region is
+}︄
+{︄
+Q ≥ −a0 (p) log2 a0 (p) − 3a1 (p) log2 a1 (p),
+′
+(69)
+CQ (E) ⊇ RQ (E) ⊇ (Q, Q ) :
+Q′ ≥ 1 + 21 a0 (p) log2 a0 (p) + 23 a1 (p) log2 a1 (p)
+
+Q′ (qubits/use)
+
+p = 0.1
+
+p = 0.3
+
+1
+
+1
+
+0.75
+
+0.75
+
+0.5
+
+0.5
+
+0.25
+
+0.25
+
+0
+
+0
+
+0.5
+
+1
+
+1.5
+
+2
+
+0
+
+0
+
+0.5
+
+Q′ (qubits/use)
+
+1
+
+1
+
+0.75
+
+0.75
+
+0.5
+
+0.5
+
+0.25
+
+0.25
+
+0
+
+0.5
+
+1
+
+1.5
+
+2
+
+0
+
+0
+
+0.5
+
+Q (qubits/use)
+Extension 0
+
+Extension 1
+
+1.5
+
+2
+
+1.5
+
+2
+
+p = 0.9
+
+p = 0.5
+
+0
+
+1
+
+1
+
+Q (qubits/use)
+Extension 2
+
+Elementary Outer Bound
+
+Time Sharing Region
+
+Fig. 7. Achievable rate pairs for the erasure channel with its coherent complementary output. The black squares represent Extension 0 at (1, 0), the orange
+circles represent Extension 1, and the blue diamonds represent Extension 2. The light-green region is obtained through time sharing between the displayed
+constructions and upward closure, with its boundary shown in solid green. The gray dashed segments show the elementary outer bound.
+
+where
+√︃ )︄2
+3p
+p
+1−
++3
+,
+4
+4
+(︄√︃
+√︃ )︄2
+3p
+p
+1
+1−
+a1 (p) =
+−
+.
+4
+4
+4
+
+1
+a0 (p) =
+4
+
+(︄√︃
+
+(70)
+
+(71)
+
+The pair is shown for different values of p with a blue diamond in Figure 6. The elementary outer bound from Remark 1 is
+indicated by a dashed grey line. The green region is the achievable region that is obtained through time sharing between the
+three extensions (see Remark 2). The comparison with Layered Extension 1 demonstrates that the Bell-state construction can
+improve both rates simultaneously. For example, at p = 12 , the corner point is (Q, Q′ ) ≃ (1, 0.703) for Layered Extension 1,
+whereas Layered Extension 2 gives (Q, Q′ ) ≃ (0.820, 0.590). Thus, at this parameter value, introducing entanglement between
+G1 and G2 decreases both the reliable and unreliable communication requirements.
+B. Erasure Channel
+We next consider the qubit erasure channel. Let
+√︁
+√
+EA→B1 B2 = 1 − p1A→B1 ⊗ |⊥⟩B2 + p |⊥⟩B1 ⊗ 1A→B2
+(1)
+
+(72)
+
+for 0 ≤ p ≤ 1. Tracing out B2 yields the usual qubit erasure channel, EA→B1 (ρ) = (1 − p)ρ + p |⊥⟩⟨⊥|. The physical meaning
+of the extended channel is especially transparent. When the guaranteed output B1 is not erased, the input appears in B1 , while
+B2 contains an erasure symbol. When B1 is erased, the quantum input instead appears in B2 .
+0) Layered Extension 0 (G1 = B2 ): As for the depolarizing channel, the trivial scheme applies with V the isometry in (72),
+G1 = B2 , and G2 trivial. It achieves (Q, Q′ ) = (1, 0), shown as the black square in Figure 7.
+
+1) Layered Extension 1 (Trivial G1 ): Suppose that G1 , E, TA , TB are trivial and define
+√︁
+√
+VA→B1 G2 = 1 − p 1A→B1 ⊗ |⊥⟩G2 + p |⊥⟩B1 ⊗ 1A→G2 .
+
+(73)
+
+The recovery is idG2 →B2 . For any input state, H(B1 )ωρ = h2 (p) + (1 − p)H(A)ρ , H(G2 )ωρ = h2 (p) + pH(A)ρ , and
+H(G2 |B1 )ωρ = pH(A)ρ − h2 (p). The resulting achievable region is
+{︄
+}︄
+Q ≥ h2 (p) + 1 − p,
+′
+(Q, Q ) :
+,
+(74)
+Q′ ≥ p
+where the maximum is evaluated on the maximally mixed input state following the same argument as for the depolarizing
+channel. The rate pairs for different values of p are presented with an orange point in Figure 7.
+2) Layered Extension 2 (Coherent Redistribution Between the Layers): We next introduce a layered extension in which G1
+and G2 are entangled. Let G1 have basis {|0⟩ , |1⟩ , |⊥⟩}, let G2 be a qubit, and set E, TA , TB to be trivial. Define the isometry
+]︄
+[︄
+∑︂ √︁
+⃓ − ⟩︁
+√
++ p |⊥⟩ |⊥⟩ |x⟩
+1 − p |x⟩ ⃓Ψ
+⟨x| .
+(75)
+VA→B G G E =
+1
+
+1
+
+B1
+
+2
+
+G1 G2
+
+B1
+
+G1
+
+G2
+
+A
+
+x∈{0,1}
+
+This construction has a direct quantum interpretation. In the non-erased branch, B1 contains the input qubit, while G1 G2
+share a singlet. In the erased branch, B1 and G1 both carry the erasure flag, while G2 contains the input state. Thus, the
+encoding coherently redistributes quantum information and entanglement between the reliable and unreliable auxiliary layers.
+The orthogonality of the supports on G1 ensures that tracing out the auxiliary systems gives the desired erasure channel on
+B1 .
+The recovery channel is
+[︂
+]︂
+KB1 G1 G2 →B1 B2 (S) = idB1 ⊗ K0 SK0† + K1 SK1†
+(76)
+where
+⃓ ⟩︁⟨︁ ⃓
+K0 = ⃓⊥ Ψ− ⃓ + |0⟩⟨⊥, 0| + |1⟩⟨⊥, 1| ,
+⃓ ⟩︁⟨︁ ⃓
+K1 = ⃓⊥ Ψ+ ⃓ + |0⟩⟨0, 0| + |1⟩⟨1, 1| .
+
+(77)
+(78)
+
+The achievable region is
+⎧
+⎨
+⎩
+
+(Q, Q′ ) :
+
+Q ≥ −e0 (p) log2 e0 (p) − 3e1 (p) log2 e1 (p),
+
+⎫
+⎬
+
+,
+1
+3
+Q′ ≥ 1 + e0 (p) log2 e0 (p) + e1 (p) log2 e1 (p) ⎭
+2
+2
+
+(79)
+
+where
+e0 (p) =
+
+1 + 3p
+1−p
+, e1 (p) =
+.
+4
+4
+
+(80)
+
+Different rate pairs for different values of p are shown in Figure 7. Layered Extension 2 is indicated by a blue diamond. The
+figure further includes the time-sharing rate region of the three extensions and the elementary outer bound from Remark 1.
+At p = 0, we may achieve (Q, Q′ ) = (2, 0). Whereas at p = 1, we achieve (Q, Q′ ) = (0, 1). Thus, as the erasure probability
+increases, the construction continuously shifts the communication burden from the reliable layer to the unreliable layer.
+VI. O NE -S HOT A NALYSIS
+In this section, we prove Theorem 2. Recall that the simulation errors are measured in the normalized trace distance.
+Nonetheless, it suffices to bound the purified distance since 21 ∥ρ − σ∥1 ≤ P (ρ, σ) by the Fuchs–van de Graaf inequalities.
+Second, for unit vectors |ψ1 ⟩ and |ψ2 ⟩,
+√︂
+1
+2
+∥ψ1 − ψ2 ∥1 = 1 − |⟨ψ1 |ψ2 ⟩| ≤ ∥|ψ1 ⟩ − |ψ2 ⟩∥ .
+(81)
+2
+Fix ρA and (ψ, V, K). Let ϕρ be a purification, and denote the corresponding output by ω ρ = V(ϕρ ⊗ ψ) (see (44)).
+A. Elementary Tools
+We provide two elementary tools, blind source compression and state redistribution.
+
+R
+Encoder P
+Enc. Isometry
+
+Decoder D
+
+|ϕρ ⟩RA
+B̄1
+A
+
+Ḡ1
+V
+
+(d )
+
+|ψ⟩TA TB ⊗ ΦT ′inT ′
+
+Γ
+
+M
+
+Λ
+
+∗
+
+B1
+
+B1
+
+G1
+
+G1
+Λ
+
+Ḡ2
+E
+
+TA
+
+∗
+
+Γ
+
+G2
+
+M′
+
+K
+
+B1 B2
+
+TB
+
+E TA′′
+
+TA′
+
+A B
+
+TB′′
+TB , TB′
+
+Fig. 8. An illustrative scheme of the encoding and decoding performed in the channel-simulation protocol with unreliable quantum communication and
+(d )
+entanglement assistance. Alice and Bob share the correlation state |ψ⟩TA TB and the maximally entangled input resource ΦT ′inT ′ , with Bob’s shares available
+A B
+only in the optimistic scenario. Alice applies the layered isometry VATA →B̄1 Ḡ1 Ḡ2 E . She then applies the compression encoder Γ∗B̄ Ḡ →M and the
+1 1
+state-redistribution encoder ΓḠ2 ET ′ →EM ′ T ′′ . The redistribution encoder produces the unreliable message M ′ and Alice’s output entanglement share
+A
+A
+′′
+∗
+TA . Bob first applies ΛM →B1 G1 to reconstruct B1 G1 . In the optimistic scenario, both switches are closed and Bob applies the redistribution decoder
+(d
+
+)
+
+′′ T ′′ form the output maximally entangled state Φ out . Bob then applies K
+ΛM ′ B1 G1 TB T ′ →B1 G1 G2 TB T ′′ . The systems TA
+B1 G1 G2 TB →B1 B2 to obtain
+′′ T ′′
+B
+TA
+B
+B
+B
+the extended output B1 B2 . In the pessimistic scenario, the switches are open, Bob stops after Λ∗ , discards G1 , and retains the guaranteed output B1 . The
+red and blue dashed rectangles denote the encoder P and decoder D, respectively.
+
+1) Source Compression: The first decoding stage is based on the following lemma. It shows that a projector of large weight
+preserves the correlations with every purifying system, and that the resulting map can be implemented by compression and
+decompression.
+Lemma 5 (Compression with a reference [29]). Let ε ∈ [0, 1), let σA be a state with purification |σ⟩AR , and let Π be a
+projector on HA such that Tr[ΠσA ] ≥ 1 − ε. Let τ be a state supported on Π and define the channel
+N (X) := ΠXΠ + Tr [(1 − Π)X] τ .
+
+(82)
+
+Then,
+√
+1
+∥(N ⊗ idR )(σAR ) − σAR ∥1 ≤ 2ε .
+2
+∗
+Moreover, there exist channels ΓA→M and Λ∗M →A such that N = Λ∗ ◦ Γ∗ , for |M | = rank Π.
+
+(83)
+
+The lemma follows from the results of Datta and Leditzky [29]. For completeness, we provide the proof below.
+Proof. We have Tr[(Π ⊗√1R )σAR ] = Tr[ΠσA ] ≥ 1 − ε. The gentle operator lemma thus bounds the trace norm of σ √
+AR − (Π ⊗
+1R )σAR (Π ⊗ 1R ) by 2 ε, and the remaining term of (N ⊗ idR )(σAR ) has trace at most ε. This gives 12 ∥·∥1 ≤ ε + ε/2.
+Since the second term in (82) is completely positive,
+(︁
+)︁2
+2
+⟨σ| (N ⊗ idR )(|σ⟩⟨σ|) |σ⟩ ≥ |⟨σ| (Π ⊗ 1R ) |σ⟩| = Tr[ΠσA ] ≥ (1 − ε)2 ≥ 1 − 2ε .
+√︁
+For a pure state |σ⟩⟨σ| and an arbitrary state ρ we have 12 ∥ρ − |σ⟩⟨σ|∥1 ≤ 1 − ⟨σ| ρ |σ⟩, which gives the desired bound. For
+the last claim, let W : HA → HM be a partial isometry with W† W = Π and WW† = 1M , and set
+Γ∗ (X) := WXW† + Tr [(1 − Π)X] Wτ W† ,
+
+Λ∗ (Y) := W† YW .
+
+(84)
+
+Both maps are completely positive and trace preserving, and Λ∗ ◦ Γ∗ = N since τ is supported on Π.
+2) State Redistribution: The second decoding stage uses one-shot quantum state redistribution. We denote by Φ(d) a
+maximally entangled state of Schmidt rank d.
+Proposition 6 (One-shot state redistribution [28, Th. 3]). Let ρABCR be a pure state, and let ε1 , . . . , ε4 ∈ (0, 1) satisfy (46).
+There exist integers din , dout ≥ 1, a message system M ′ with
+log |M ′ | ≤
+
+1 ε1
+1 ε2
+1
+1
+Hmax (C|B)ρ − Hmin
+(C|BR)ρ + log
++ log
++ 2,
+2
+2
+ε3
+ε4
+
+(85)
+
+and channels ΓACTA′ →AM ′ TA′′ and ΛBM ′ TB′ →BCTB′′ such that
+(︂
+)︂
+(︁
+(d ) )︁
+(d )
+P (Λ ◦ Γ) ρABCR ⊗ ΦT ′inT ′ , ρABCR ⊗ ΦT ′′out
+T ′′ ≤ εrd ,
+A
+
+B
+
+A
+
+(86)
+
+B
+
+for εrd as in (46), where on the right-hand side the system C is held by Bob. The protocol is one-way: Alice applies Γ, sends
+M ′ , and Bob applies Λ.
+B. Auxiliary Codes
+The construction combines two quantum information-processing primitives: blind quantum source compression and quantum
+state redistribution. The former enables the reconstruction of B1 G1 without assistance, while the latter enables the reconstruction
+of G2 , using the systems recovered in the first decoding stage and Bob’s share of the correlation resource as side information.
+ε0 /2
+1) Compression Maps: By definition, h∗ := H s (B1 G1 )ωρ is the smallest number h for which Tr(ωB1 G1 − 2−h 1)+ ≥
+∗
+1 − ε0 /2. Let Π∗ be the spectral projector of ωB1 G1 onto the eigenvalues larger than 2−h . Then,
+[︁
+]︁
+∗
+ε0
+ρ
+, and rank Π∗ ≤ 2h .
+(87)
+Tr Π∗ ωB
+≥1−
+1 G1
+2
+Let Γ∗B̄1 Ḡ1 →M and Λ∗M →B1 G1 be the maps in (84) for this projector, with |M | = rank Π∗ . Hence, q = log |M | ≤ h∗ , which
+is (47).
+2) Redistribution Maps: Apply Proposition 6 to the pure state ωRB1 G1 G2 ETB with
+A ← E,
+
+C ← G2 ,
+
+B ← B1 G1 TB ,
+
+and reference R. This yields maps ΓĒG2 TA′ →EM ′ TA′′ and ΛB1 G1 M ′ TB TB′ →B1 G1 G2 TB TB′′ , with a message M ′ that satisfies (48)
+(d )
+
+and with a maximally entangled resource ΦT ′inT ′ .
+A
+
+B
+
+C. The Full Protocol
+We are now ready to describe the full encoding and decoding procedure. The two decoding stages are coupled through the
+systems B1 G1 , which are reconstructed in the first stage and subsequently serve as side information in the second stage.
+(d )
+The correlation resource is ψTA TB ⊗ΦT ′inT ′ . Alice always holds TA TA′ , and Bob holds TB TB′ only in the optimistic scenario.
+A B
+Encoder: Alice first applies the isometric map VATA →B̄1 Ḡ1 Ḡ2 E to the channel input A and her share TA of the correlation
+state. She then applies the compression encoder Γ∗B̄1 Ḡ1 →M to B̄1 Ḡ1 and the redistribution encoder ΓḠ2 ETA′ →EM ′ TA′′ to Ḡ2 ETA′ .
+The overall encoding channel is therefore
+P = (Γ∗ ⊗ Γ) ◦ V
+
+(88)
+
+Since the two auxiliary encoding channels act on disjoint systems, neither operation requires feedback from Bob. Alice
+transmits M and M ′ through the reliable and unreliable quantum links, respectively, independently of resource availability.
+Decoder: Bob employs a sequential decoding procedure, as described below.
+1) First Decoding Stage: Bob applies the compression decoder Λ∗M →B1 G1 to the reliable quantum message M , reconstructing
+B1 G1 . In the pessimistic scenario, Bob discards G1 , leaving the guaranteed output B1 , and the protocol concludes. The
+pessimistic decoding channel is thus
+D∗ := TrG1 ◦ Λ∗ .
+
+(89)
+
+In the optimistic scenario, Bob retains B1 G1 and proceeds to the second decoding stage.
+2) Second Decoding Stage: In the optimistic scenario, Bob has access to the unreliable quantum message M ′ and the
+correlation systems TB TB′ . He applies the redistribution decoder ΛM ′ B1 G1 TB TB′ →B1 G1 G2 TB , using B1 G1 TB as side information
+to reconstruct G2 . Finally, he applies the recovery channel KB1 G1 G2 TB →B1 B2 to generate the extended output B1 B2 . The
+optimistic decoding channel
+D := K ◦ Λ ◦ Λ∗ .
+
+(90)
+
+D. Error Analysis
+Let ω
+˜︁ ρ := (Λ∗ ◦ Γ∗ ⊗ idRG2 ETB )(ω ρ ). By Lemma 5 with A ← B1 G1 , R ← RG2 ETB and ε = ε0 /2,
+√
+1 ρ
+∥˜︁
+ω − ω ρ ∥1 ≤ ε0 .
+2
+ε0 /2
+
+By (87), q = log |M | ≤ h∗ = H s
+
+(B1 G1 )ωρ .
+
+(91)
+
+Pessimistic Scenario: Bob holds only M . The redistribution encoder acts on systems whose outputs do not reach Bob,
+and it is trace preserving. The state of RB1 after decoding is therefore ω
+˜︁RB1 . By the guaranteed-output consistency (43a),
+ωRB1 = (idR ⊗ E (1) )(ϕρRA ). By (91) and monotonicity of the trace distance,
+δe∗ (ρA ) =
+
+⃦
+1⃦
+ρ
+ρ
+⃦ ≤ √ε 0 .
+⃦ω
+˜︁RB
+− ωRB
+1
+1 1
+2
+
+(92)
+
+Optimistic Scenario: Define the redistribution channel, with its resource included, by
+(︁
+(d ) )︁
+N (θ) := (Λ ◦ Γ) θ ⊗ ΦT ′inT ′ .
+A
+
+(93)
+
+B
+
+The compression maps and the redistribution encoder act on different systems and hence commute. The state before the recovery
+channel is thus N (˜︁
+ω ρ ). By monotonicity and (91),
+√
+1 ρ
+1
+∥N (˜︁
+ω ρ ) − N (ω ρ )∥1 ≤ ∥˜︁
+ω − ω ρ ∥1 ≤ ε0 .
+2
+2
+
+(94)
+
+By (86) and the Fuchs-van de Graaf inequality,
+⃦
+1⃦
+⃦
+(d ) ⃦
+(95)
+⃦N (ω ρ ) − ω ρ ⊗ ΦT ′′out
+′′ ⃦ ≤ εrd .
+T
+A B 1
+2
+⃦
+⃦
+√
+The triangle inequality gives 21 ⃦N (˜︁
+ω ρ ) − ω ρ ⊗ Φ(dout ) ⃦1 ≤ ε0 + εrd .
+Finally, apply K ◦ TrETA′′ TB′′ to both states. By the extended-output recovery (43b), the second state is mapped to (idR ⊗
+E)(ϕρRA ). Monotonicity yields
+√
+δe (ρA ) ≤ ε0 + εrd .
+(96)
+This completes the proof of Theorem 2.
+VII. A SYMPTOTIC A NALYSIS : ACHIEVABILITY P ROOF
+In this section, we prove the inner bounds in Theorem 3. We begin with achievability of the single-letter region,
+⎫
+⎧
+Q ≥ max H(B1 G1 )ωρ
+⎬
+⎨
+⋃︂
+ρ
+.
+RQ (E (1) , E) :=
+(Q, Q′ ) :
+1
+′
+⎭
+⎩
+max
+I(G
+;
+R
+|
+B
+G
+T
+)
+Q
+≥
+ρ
+2
+1
+1
+B
+(1)
+ω
+(ψ,V,K)∈L (E ,E)
+2 ρ
+
+(97)
+
+where the maxima are over all input states and ω ρ is the state defined in (44).
+Throughout this section, we fix a layered extension (ψ, V, K) ∈ L (E (1) , E). We note that since ω ρ is pure on
+G2 , RB1 G1 TB , E, we have H(G2 |RB1 G1 TB )ωρ = −H(G2 |E)ωρ by entropy duality [35, Sec. 5.3], and therefore
+H(G2 |B1 G1 TB )ωρ + H(G2 |E)ωρ = I(G2 ; R|B1 G1 TB )ωρ .
+
+(98)
+
+A. Elementary Tools
+⃓
+⟩︁
+(n)
+1) The de Finetti Input: Let ζRn An be the de Finetti state of Definition 1, with purification ⃓ζ (n) R′ Rn An , and let gn :=
+2
+(n)
+(n + 1)|A| −1 . The state ζRn An lies in the convex hull of the tensor-power states on the symmetric subspace of (HR ⊗ HA )⊗n ,
+2
+whose dimension is at most (n + 1)|A| −1 . By Carathéodory’s theorem, as in [8],
+k(n)
+(n)
+
+ζRn An =
+
+∑︂
+
+pJ (j)ϕ⊗n
+j ,
+
+2
+
+k(n) ≤ (n + 1)2(|A| −1) ,
+
+(99)
+
+j=1
+
+for pure states ϕj on RA and a probability vector pJ (·). Let ρj := TrR ϕj and
+|ωj ⟩RB1 G1 G2 ETB := (1R ⊗ V ⊗ 1TB )(|ϕj ⟩RA ⊗ |ψ⟩TA TB ) .
+
+(100)
+
+The entropies H(G2 |B1 G1 TB )ωj and H(G2 |E)ωj depend on ϕj only through ρj .
+(n)
+⊗n
+The state ζRn An is supported on the symmetric
+, on which Uπ ⊗ Uπ acts as the identity. Every
+R⟩︁⊗ HA )
+⃓ (n) ⟩︁subspace of ⃓(H
+(n)
+⃓
+⃓
+purification therefore satisfies (1 ⊗ Uπ ⊗ Uπ ) ζ
+=
+ζ
+,
+that
+is,
+′
+n
+n
+′
+n
+n
+RR A
+RR A
+⃓
+⃓
+⟩︂
+⟩︂
+⃓
+⃓ (n)
+−1 ⊗ 1) ⃓ζ
+(1 ⊗ 1 ⊗ Uπ ) ⃓ζ (n)
+=
+(
+1
+⊗
+U
+.
+(101)
+π
+′ n n
+′ n n
+RR A
+
+RR A
+
+ε
+ε
+2) Smooth Max-Entropy: We use the duality Hmax
+(A|B)σ = −Hmin
+(A|C)σ for pure |σ⟩ABC and the following two
+lemmas.
+(︁
+)︁
+Lemma 7 (Asymptotic equipartition property [36, Th. 9]). Let σAB be a state, ε ∈ (0, 1), and n ≥ 58 log 2/ε2 . Then
+√
+ε
+Hmax
+(102)
+(An |B n )σ⊗n ≤ nH(A|B)σ + n ∆(ε, |A|) ,
+(︂ √
+)︂ √︁
+where ∆(ε, d) := 4 log 2 d + 1
+log(2/ε2 ).
+
+Lemma 7 follows from the min-entropy bound of [36, Th. 9], applied to A given a purifying system C of σAB , together
+1
+1
+with the duality property [35, Lemm. 6.4]. The convergence parameter√︁
+there is η = 2− 2 Hmin (A|C)σ + 2 2 Hmax (A|C)σ + 1. Since
+the min/max entropies are bounded between ± log |A|, we have η ≤ 2 |A| + 1. The correction term thus depends on σ only
+through |A|, and the bound is uniform over all states. This uniformity is essential below, since the decomposition (99) depends
+on n.
+Lemma
+8 (Smooth max-entropy of a mixture). Let σ1 , . . . , σn be normalized states on AB, let q1 , . . . , qn ≥ 0 with 0 <
+∑︁
+q
+≤
+1, and let ε ∈ [0, 1). Then,
+j
+j
+ε
+ε
+Hmax
+(A|B)∑︁j qj σj ≤ max Hmax
+(A|B)σj + log n .
+1≤j≤n
+
+(103)
+
+The proof of Lemma 8 is given in Appendix A.
+3) Embezzlement: Different branches of our protocol consume and produce different amounts of entanglement. As in [2]
+and [8], this is handled by embezzling states.
+Proposition 9 (Universal embezzlement [10]). For every integer d ≥ 1 and every β > 0 there exist an integer b and a bipartite
+′
+′
+pure state |µb ⟩ ∈ Cb ⊗ Cb with the following property. For every d′ ≤ d and every unit vector |ψ⟩ ∈ Cd ⊗ Cd there are
+′
+ψ
+ψ
+unitaries UA and UB on Cb ⊗ Cd , acting on Alice’s and on Bob’s systems respectively, such that
+⃦
+⃦
+)︁
+⃦
+⃦ ψ
+ψ (︁
+(104)
+⃦(UA ⊗ UB ) |µb ⟩ ⊗ |0⟩ |0⟩ − |µb ⟩ ⊗ |ψ⟩⃦ ≤ β .
+4) Universal Source Compression: The reliable layer uses a projector that works for all tensor-power sources of bounded
+entropy and commutes with permutations. The construction goes back to [37]. We include a short proof in Appendix B.
+Lemma 10 (Universal compression). Let d ≥ 1, r > 0 and n ≥ 1. There is a projector Πn ≡ Πn (r) on (Cd )⊗n such that
+(i) Uπ Πn = Πn Uπ for all π ∈ Sn ,
+(ii) log rank Πn ≤ nr + (d2 + d) log(n + 1),
+(iii) for every δ > 0 there is a constant c = c(δ, d) > 0 such that, for every state σ on Cd with H(σ) ≤ r − δ,
+[︁
+]︁
+Tr (1 − Πn )σ ⊗n ≤ (n + 1)d 2−nc .
+(105)
+B. Universal State Transfer
+In this section, we focus on the unreliable communication link. The one-shot bound (48) is a sum of two smooth maxentropies after duality. On the de Finetti input, each term is governed by its own worst input state, which in general costs
+more than max I(G2 ; R|B1 G1 TB ). We avoid this loss by estimating H(G2 |E) coherently on a small sample. On a slice where
+H(G2 |E) ≈ z, we have H(G2 |B1 G1 TB ) ≤ max I(G2 ; R|B1 G1 TB ) − z up to the slice width, so the two worst cases add up
+to max I(G2 ; R|B1 G1 TB ). Both systems G2 and E are held by Alice, hence the estimation is local and does not depend on
+the resource status. The coherent execution of branch-dependent redistribution protocols, with embezzling states that supply
+and absorb the entanglement and with the measurement outcome sent along so that the preprocessing can be undone, follows
+the approach sketched in [28] in the discussion that precedes their Eq. (4.57). There, the branches arise from flattening the
+spectrum of the system to be transferred. Here, they arise from an estimate of a conditional entropy on a sublinear sample of
+a de Finetti source.
+Lemma 11 (Entropy estimation). Let δ > 0. There exist a finite set Z ⊂ R and constants cδ > 0 and a0 ≥ 1, depending only
+on δ, |G2 | and |E|, and for every m ≥ 1 a POVM {Fz }z∈Z on (HG2 ⊗ HE )⊗m , such that for every state σG2 E ,
+∑︂
+[︁
+]︁
+Tr Fz σ ⊗m ≤ a0 e−cδ m .
+(106)
+z∈Z: |z−H(G2 |E)σ |>δ
+
+The proof is given in Appendix C as a consequence of Hoeffding’s inequality. We refer to z ∈ Z as branches. The next
+lemma combines branch protocols coherently.
+Lemma 12 (Coherent combination).
+Let
+⃓ a discrete
+{︂
+}︂ Z ∼ pZ{︂ be
+⟩︂
+}︂random variable on a finite set Z, and let Z0 ⊆ Z. Consider
+⃓ ˆ︁
+two sets of unit vectors |θ(z)⟩ABR
+and ⃓θ(z) ′ ′
+. Let ε ∈ [0, 1), and suppose that for every z ∈ Z0 there
+z∈Z
+
+AB R
+
+z∈Z
+
+are a bipartite pure state |χ(z)⟩TA TB and channels ΓATA →A′ M1′ (z) and ΛM1′ BTB →B ′ (z) such that
+(︂
+)︂
+ˆ︁ , (Λ(z) ◦ Γ(z))(θ(z) ⊗ χ(z)) ≥ 1 − ε2 .
+F θ(z)
+
+(107)
+
+Then, for every β > 0, there exist an embezzling state |µb ⟩SA SB , junk systems CA , CB , an isometry GM0′ ASA →M0′ A′ M1′ SA CA
+on Alice’s side, and an isometry LM0′ M1′ BSB →M0′ B ′ SB CB on Bob’s side such that the vectors
+⃓ ⟩︂
+⃓
+⟩︂
+∑︂ √︁
+∑︂ √︁
+⃓
+⃓
+θ(z)
+|θ⟩ :=
+pZ (z) |z⟩M ′ ⊗ |θ(z)⟩ABR , ⃓θˆ︁ :=
+pZ (z) |z⟩M ′ ⊗ ⃓ ˆ︁
+0
+
+0
+
+z∈Z
+
+z∈Z
+
+A′ B ′ R
+
+satisfy
+⃦2
+√︁
+√
+⃦
+≤ 2ε + 2β + 2 Pr(Z ∈
+⊗ |µb ⟩ ⊗ |0⟩CA |0⟩CB ⃦
+/ Z0 ) .
+⃦
+′
+′
+′
+M AB R
+
+⃦ (︂
+)︂ ⃓ ⟩︂
+⃦
+⃓
+⃦LG |θ⟩ ′
+⊗
+|µ
+⟩
+− ⃓θˆ︁
+b
+M ABR
+⃦
+0
+
+(108)
+
+0
+
+Alice sends M0′ and M1′ to Bob.
+The proof of Lemma 12 is given in Appendix D. We refer to M0′ and M1′ as the branch label and the branch message,
+respectively.
+Next, we consider state transfer for the de Finetti state. Define the pure state
+⃓
+⟩︂
+)︂
+⟩︂
+(︂⃓
+⃓ (n)
+⃓ (n)
+⊗n
+⊗n
+n
+′
+n
+⊗
+|ψ⟩
+.
+(109)
+:=
+(
+1
+⊗
+V
+⊗
+1
+)
+⃓ζ
+⃓Ω
+RR
+TB
+TA TB
+′ n n
+′ n n n n n n
+RR A
+
+R R B1 G1 G2 E TB
+
+By (99), its reduced state is a mixture of tensor-power states,
+k(n)
+(n)
+
+ΩRn B n Gn Gn E n T n =
+1
+
+1
+
+2
+
+∑︂
+
+B
+
+pJ (j)ωj⊗n .
+
+(110)
+
+j=1
+
+Proposition 13 (State transfer for the purified de Finetti input). Let δ > 0. For all sufficiently large n, there exist an embezzling
+state |µb ⟩, a message system M ′ with
+(︃
+)︃
+1
+′
+log |M | ≤ n
+max I(G2 ; R|B1 G1 TB )ωρ + δ ,
+(111)
+2 ρA
+(n)
+
+(n)
+
+and channels ΓGn E n SA →M ′ and ΛM ′ B n Gn T n SB →Gn B n Gn T n such that
+1
+1 B
+2
+1
+1 B
+2
+⃦(︂
+⃦
+(︃⃓
+)︃
+⃓
+⟩︂⟨︂
+)︂
+⃦
+⃦
+1/4
+1⃦
+⃓ (n)
+(n)
+(n) ⃓
+(n)
+′
+n
+Ω ⃓ ′ n n n n n n − Ω R ′ R n Gn B n Gn T n ⃦
+idR R ⊗N
+≤ 2−n ,
+(112)
+⃓Ω
+⃦
+2
+1
+1 B⃦
+2
+R R B1 G1 G2 E TB
+1
+⃓
+⟩︁
+(n)
+where ΩR′ Rn Gn B n Gn T n is the reduced state of ⃓Ω(n) R′ Rn B n Gn Gn E n T n , having traced out E n , and the map N (n) on
+2
+1
+1 B
+1
+1
+2
+B
+Gn2 E n B1n Gn1 TBn is defined by
+N (n) (θ) := Λ(n) ◦ Γ(n) (θ ⊗ µb ) .
+
+(113)
+
+Proof. Let
+m := ⌈n2/3 ⌉ ,
+
+ℓ := n − m .
+
+(114)
+
+We call the first m copies the sample. The first step in the proof is entropy estimation.
+a) Coherent Estimation: Let Z, {Fz }, cδ , C0 be as in Lemma 11 for δ := δ ′ /2 and sample size m. Define an isometry
+m m
+′ by
+m
+from FGm
+2 E →G2 E M0
+∑︂ √︁
+Fz ⊗ |z⟩M ′ .
+(115)
+F :=
+0
+
+z∈Z
+
+Then,
+⃓
+⟩︂ ∑︂ √︁
+⃓
+F ⃓Ω(n) =
+pZ (z) |z⟩M ′ ⊗ |θ(z)⟩ ,
+0
+
+(116)
+
+z∈Z
+
+for
+[︂
+]︂
+(n)
+pZ (z) := Tr Fz ΩGm E m ,
+
+(117)
+
+⃓
+⟩︁
+√
+( Fz ⊗ 1) ⃓Ω(n)
+√︁
+|θ(z)⟩ :=
+,
+pZ (z)
+
+(118)
+
+2
+
+and
+
+if pZ (z) > 0, and arbitrary |θ(z)⟩ otherwise.
+
+b) Branch Concentration: Next, we show that the branch states are concentrated on one slice Z0 , for which H(G2 |E)ωj ≈
+z. Let z ∈ Z with pZ (z) > 0. By (110), the reduced state of θ(z) on the remaining ℓ = n − m copies of G2 EB1 G1 TB is
+k(n)
+
+(θ(z))Gℓ2 E ℓ B1ℓ Gℓ1 TBℓ =
+
+∑︂
+
+pJ|Z (j|z) · (ωj )⊗ℓ
+G2 EB1 G1 TB
+
+(119)
+
+j=1
+
+where
+pJ|Z (j|z) :=
+
+pJ (j)Tr[Fz (ωj )⊗m
+G2 E ]
+.
+pZ (z)
+
+(120)
+
+Let
+{︃
+I(z) :=
+
+j : |H(G2 |E)ωj − z| ≤
+
+δ′
+2
+
+}︃
+,
+
+(121)
+
+and
+f (z) := Pr(J ∈
+/ I(z)|Z = z) .
+
+(122)
+
+By (106) applied to each σ = (ωj )G2 E ,
+Ef (Z) =
+
+∑︂
+
+pJ (j)
+
+∑︂
+
+Tr[Fz · (ωj )⊗m
+G2 E ]
+
+j
+
+z: j /
+∈I(z)
+≤ ηδ (n) := a0 e−cδ m .
+
+Let
+{︂
+Z0 := z ∈ Z : pZ (z) > 0 ,
+
+f (z) ≤
+
+√︁
+
+}︂
+ηδ (n) .
+
+(123)
+
+By Markov’s inequality,
+)︂
+(︂
+√︁
+Pr(Z ∈
+/ Z0 ) = Pr f (Z) > ηδ (n)
+Ef (Z)
+≤ √︁
+ηδ (n)
+√︁
+≤ ηδ (n).
+
+(124)
+
+c) Individual Branch Rate: We now analyze the cost of one branch through the one-shot redistribution theorem. Fix
+m m m m
+z ∈ Z0 . The state θ(z) is pure on Gℓ2 E ℓ B1ℓ Gℓ1 TBℓ R, where R := R′ Rn Gm
+2 E B1 G1 TB contains the reference and the
+ℓ
+sample. Apply Proposition 6 (see [28, Th. 3]) to θ(z), with A ← E , C ← Gℓ2 , B ← B1ℓ Gℓ1 TBℓ and reference R, with
+)︁1/2
+(︁ √︁
+1/3
++ β(n) (for large n, these parameters satisfy (46)). By
+ε3 = ε4 = β(n) := 2−n
+and ε1 = ε2 = ε(n) := 2 ηδ (n)
+ε(n)
+ε(n)
+ℓ
+ℓ
+ℓ
+ℓ ℓ ℓ
+duality, −Hmin (G2 |B1 G1 TB R)θ(z) = Hmax (G2 |E )θ(z) . The message M1′ (z) of this branch thus satisfies
+1 ε(n) ℓ ℓ ℓ ℓ
+1 ε(n) ℓ ℓ
+H
+(G |B G T )θ(z) + Hmax
+(G2 |E )θ(z) + 2n1/3 + 2 .
+2 max 2 1 1 B
+2
+We now bound the first term. Split the mixture (119) as
+log |M1′ (z)| ≤
+
+(θ(z))Gℓ2 B1ℓ Gℓ1 TBℓ = τ + τ bad
+
+(125)
+
+(126)
+
+with
+τ :=
+
+∑︂
+
+pJ|Z (j|z) · (ωj )⊗ℓ
+G2 B1 G1 TB
+
+(127)
+
+j∈I(z)
+
+and
+Trτ bad = f (z) = Pr(J ∈
+/ I(z)|Z = z) .
+(128)
+⃦
+⃦√
+√ ⃦
+⃦
+Since τ ≤ τ + τ bad and the square root is operator monotone, ⃦ τ + τ bad τ ⃦ ≥ Trτ = 1 − f (z). Hence, the purified
+1
+distance between (τ + τ bad ) and τ satisfies
+√︃
+⃦√︁
+√ ⃦
+⃦
+⃦2
+bad
+P (τ + τ , τ ) = 1 − ⃦ τ + τ bad τ ⃦
+1
+√︁
+2
+≤ 1 − (1 − f (z))
+√︁
+≤ 2f (z)
+
+√︁
+≤ (2 ηδ (n))1/2 ,
+
+(129)
+
+as z ∈ Z0 (see (123)). Therefore, Bβ(n) (τ ) ⊆ Bε(n) (τ + τ bad ), and
+ε(n)
+β(n)
+Hmax
+(Gℓ2 |B1ℓ Gℓ1 TBℓ )θ(z) ≤ Hmax
+(Gℓ2 |B1ℓ Gℓ1 TBℓ )τ
+
+(130)
+
+β(n)
+β(n)
+Hmax
+(Gℓ2 |B1ℓ Gℓ1 TBℓ )τ ≤ max Hmax
+(Gℓ2 |B1ℓ Gℓ1 TBℓ )(ωj )⊗ℓ + log k(n) ,
+
+(131)
+
+By Lemma 8,
+j∈I(z)
+
+and by the asymptotic equipartition property in Lemma 7 (see [36, Th. 9]),
+β(n)
+Hmax
+(Gℓ2 |B1ℓ Gℓ1 TBℓ )(ωj )⊗ℓ ≤ ℓH(G2 |B1 G1 TB )ωj +
+
+√
+
+ℓ ∆(β(n), |G2 |) .
+
+(132)
+
+Together, (130)-(132) imply
+ε(n)
+Hmax
+(Gℓ2 |B1ℓ Gℓ1 TBℓ )θ(z) ≤ ℓ max H(G2 |B1 G1 TB )ωj +
+
+√
+
+j∈I(z)
+
+ℓ ∆(β(n), |G2 |) + log k(n) .
+
+The same argument as in (130)-(133), with E in place of B1 G1 TB , gives
+√
+ε(n)
+Hmax
+(Gℓ2 |E ℓ )θ(z) ≤ ℓ max H(G2 |E)ωj + ℓ ∆(β(n), |G2 |) + log k(n) .
+j∈I(z)
+
+(133)
+
+(134)
+
+Thus, by (125) and (133)-(134),
+log |M1′ (z)| ≤
+
+1
+ℓ
+2
+
+(︃
+
+)︃
+
+max H(G2 |B1 G1 TB )ωj + max H(G2 |E)ωj
+j∈I(z)
+j∈I(z)
+√
+1/3
++ 2n + 2 + ℓ ∆(β(n), |G2 |) + log k(n)
+
+(135)
+
+For j ∈ I(z), we have
+H(G2 |E)ωj ≥ z −
+
+δ′
+2
+
+(136)
+
+(see (121)). Hence,
+H(G2 |B1 G1 TB )ωj = I(G2 ; R|B1 G1 TB )ωj − H(G2 |E)ωj
+δ′
+≤ I(G2 ; R|B1 G1 TB )ωj − z +
+2
+δ′
+≤ max I(G2 ; R|B1 G1 TB )ωρ − z + .
+ρA
+2
+
+(137)
+
+Then, (135) becomes
+(︃
+)︃
+[︁
+]︁ δ ′
+1
+ℓ max I(G2 ; R|B1 G1 TB )ωρ + max H(G2 |E)ωj − z +
+ρA
+2
+2
+j∈I(z)
+√
+1/3
++ 2n + 2 + 2 ℓ ∆(β(n), |G2 |) + 2 log k(n)
+(︃
+)︃
+1
+′
+≤ ℓ max I(G2 ; R|B1 G1 TB )ωρ + δ
+ρA
+2
+√
+1/3
++ 2n + 2 + 2 ℓ ∆(β(n), |G2 |) + 2 log k(n)
+
+log |M1′ (z)| ≤
+
+:= q1′ (n)
+
+(138)
+′
+
+where the last inequality holds since H(G2 |E)ωj − z ≤ δ2 for j ∈ I(z) (see (121)).
+Moreover, by the one-shot state redistribution result in (86), and monotonicity under the partial trace over the output
+entanglement, the channels ΓGℓ2 E ℓ SA ⃓
+(z) and ΛM1′ (z)B1ℓ Gℓ1 TBℓ SB →Gℓ2 B1ℓ Gℓ1 TBℓ (z) of this branch satisfy (107), with χ(z) =
+′
+→E ℓ M⟩︂
+1 (z)
+⃓ ˆ︁
+(din )
+Φ
+, where we identify the target ⃓θ(z) as equal to |θ(z)⟩ when Gℓ is held by Bob, and with
+2
+
+√︁
+εrd (n) := 16ε(n) + 5 3β(n)
+as the fidelity parameter in (107) (a purified distance of at most ε means a fidelity of at least 1 − ε2 ).
+
+(139)
+
+d) The Protocol: It remains to combine the branches into a single coherent protocol. To this end, apply Lemma 12 with
+m m m m
+A ← Gℓ2 E ℓ , B ← B1ℓ Gℓ1 TBℓ , A′ ← E ℓ , B ′ ← Gℓ2 B1ℓ Gℓ1 TBℓ , R as chosen above, i.e., R ← R′ Rn Gm
+2 E B1 G1 TB , and the
+′
+′
+′
+set Z0 in (123). This gives isometries G and L and a common message system M1 with log |M1 | ≤ q1 (n). The channels of
+the proposition are as follows.
+m
+Γ(n) : Alice applies F to the sample and then G to M0′ Gℓ2 E ℓ SA . She sends M ′ := (M0′ M1′ Gm
+2 E ), that is, the label, the
+branch message, and the whole sample. Her remaining systems are discarded only after G, which contains her part of the
+inverse embezzling transformation.
+(n)
+• Λ
+: Bob applies L to M0′ M1′ B1ℓ Gℓ1 TBℓ SB . He then applies the channel Finv (X) = F† XF + Tr[(1 − FF† )X] |0⟩⟨0|Gm E m to
+2
+m
+the sample Gm
+and M0′ , which inverts F on its range. He outputs Gn2 B1n Gn1 TBn and discards E m and all remaining
+2 E
+systems.
+
+•
+
+e) Error Analysis: We compare the output of the protocol with the ideal output ΩR′ Rn Gn2 B1n Gn1 TBn .
+The channel Γ(n) ends with the partial trace over the residual systems E ℓ , SA , and CA of Alice. We observe that Bob’s
+operations do not act on these systems, hence this partial trace commutes with Λ(n) . The output state on R′ Rn Gn2 B1n Gn1 TBn
+is therefore the same if Alice keeps her residual systems and they are traced out at the very end. We adopt this convention for
+the analysis. Since F, G and L are isometries, the state after L is then the unit vector
+⃓
+⟩︂
+⟩︂
+)︁
+(︁ ⃓⃓
+⃓ (n)
+:= LGF ⃓Ω(n) ⊗ |µb ⟩ .
+⃓Ψ
+By (116), the vector after F is
+⃓
+⟩︂ ∑︂ √︁
+⃓
+pZ (z) |z⟩M ′ ⊗ |θ(z)⟩ .
+F ⃓Ω(n) =
+
+(140)
+
+0
+
+z∈Z
+
+Note that
+12.
+⃓ this
+⟩︂ is the vector |θ⟩ of⃓ Lemma
+⟩︁
+√
+⃓ ˆ︁ (n)
+(n)
+⃓
+with Gℓ2 regarded as a system of Bob. The operators Fz act on the sample and not
+denote the vector Ω
+Let ⃓Ω
+on Gℓ2 . Hence, (116) also holds with hats, and the target vector of Lemma 12 is
+⃓ ⟩︂ ∑︂ √︁
+⃓
+⃓
+⟩︂
+⟩︂
+⃓ ˆ︁
+⃓
+⃓ ˆ︁ (n)
+pZ (z) |z⟩M ′ ⊗ ⃓ ˆ︁
+θ(z) = F ⃓Ω
+.
+(141)
+⃓θ =
+0
+
+z∈Z
+
+In words, the target is the ideal state after the transfer of Gℓ2 , with the estimation isometry still applied
+√︁ to the sample.
+We now apply Lemma 12. The hypothesis (107) holds for all z ∈ Z0 . We have Pr(Z ∈
+/ Z0 ) ≤ ηδ (n) by (124). Hence,
+(108) reads
+⃦⃓
+⃓
+⃦ √
+⟩︂
+⟩︂
+⃦ ⃓ (n)
+⃓ ˆ︁ (n)
+⃦
+− F ⃓Ω
+⊗ |µb ⟩ ⊗ |0⟩CA |0⟩CB ⃦ ≤ 2 εrd (n) + 2β(n) + 2ηδ (n)1/4 =: α(n) .
+(142)
+⃦ ⃓Ψ
+√
+The three terms have the following origin: 2 εrd (n) is the error of the redistribution protocol of a good branch, expressed as
+a distance of vectors, 2β(n) is the error of the two embezzling transformations, one creates the input entanglement and one
+absorbs the output entanglement, 2ηδ (n)1/4 accounts for the labels outside Z0 .
+Bob’s remaining operations are exact on the target. Let T denote
+Finv , followed by the partial
+⃓ the⟩︁⟨︁channel
+⃓ that consists of
+ˆ︁ (n) F† is supported on the range
+trace over E n , SA SB and CA CB . The output of the protocol is T (⃓Ψ(n) Ψ(n) ⃓). The state FΩ
+ˆ︁ (n) F† F = Ω
+ˆ︁ (n) . The partial trace then removes
+of F. The second term of Finv therefore vanishes, and the first term gives F† FΩ
+n
+E , the embezzling state and the junk systems. Hence,
+(︂
+)︂
+(n)
+ˆ︁ (n) F† ⊗ µb ⊗ |0⟩⟨0| ⊗ |0⟩⟨0|
+T FΩ
+= ΩR′ Rn Gn B n Gn T n ,
+CA
+CB
+2
+
+1
+
+1
+
+B
+
+which is the ideal output.
+To conclude, the two states in (112) are the images under T of two pure states, and by (142) the corresponding vectors are
+within α(n) of each other. The trace distance does not increase under T , and by (81) the trace distance of two pure states is
+at most the distance of their vectors. Hence,
+⃦
+(︁
+)︁
+1⃦
+⃦
+⃦
+(n)
+(143)
+⃦(idR′ Rn ⊗ N (n) ) Ω(n) − ΩR′ Rn Gn2 B1n Gn1 TBn ⃦ ≤ α(n) .
+2
+1
+1/4
+
+1/3
+
+It remains to bound α(n).√Since m ≥ n2/3 , the quantity ηδ (n)1/4 = C0 e−cδ m/4√decays faster than β(n) = 2−n . For large
+1/3
+n,√we thus have ε(n) = 2ηδ (n)1/4 + β(n) ≤ 2β(n) and εrd (n) ≤ 32β(n) + 5 3 · 2−n /2 . The dominant term of α(n) is
+1/3
+1/3
+1/4
+5 6 · 2−n /2 , and α(n) ≤ 13 · 2−n /2 for large n. Since ( 21 n1/3 − n1/4 ) → ∞, this is at most 2−n
+for large n, which
+proves (112).
+
+f) Rate Analysis: The message consists of the label, the branch message, and the sample. Hence,
+log |M ′ | = log |Z| + log |M1′ | + m log(|G2 ||E|)
+≤ log |Z| + q1′ (n) + m log(|G2 ||E|).
+
+(144)
+
+We note m log(|G2 ||E|) = O(n2/3 ) because m = ⌈n2/3 ⌉, while log |Z| = O(1) because the grid of Lemma 11 does not
+depend on n.
+√
+We now bound √︁
+the terms of q1′ (n) in (138). First, notice that ℓ ≤ n and ℓ∆(β(n), |G2 |) = O(n2/3 ), since ∆(β(n), |G2 |)
+is proportional to log(2/β(n)2 ) = O(n1/6 ). Whereas, log k(n) ≤ 2(|A|2 − 1) log(n + 1) = O(log n) by (99).
+Altogether,
+(︃
+)︃
+n
+max I(G2 ; R|B1 G1 TB )ωρ + δ + O(n2/3 )
+log |M ′ | ≤
+ρA
+2
+)︃
+(︃
+1
+(145)
+max I(G2 ; R|B1 G1 TB )ωρ + δ
+≤n
+2 ρA
+for large n, which is (111). The sample is sent uncompressed. This costs only O(n2/3 ) qubits.
+C. Simulation Protocol With Unreliable Resources
+We show that CQ (E) ⊇ RQ (E (1) , E). Fix a layered extension (ψ, V, K) ∈ L (E (1) , E) and δ > 0, and let
+r := max H(B1 G1 )ωρ + δ .
+ρA
+
+(146)
+
+We now describe the code construction. Let Πn ≡ Πn (r) be the projector of Lemma 10 on (HB1 ⊗HG1 )⊗n , and let Γ∗B̄ n Ḡn →M
+1
+1
+and Λ∗M →B1n Gn1 be the unassisted maps in Lemma 5 for the projector Πn and the state τ = Πn / rank Πn .
+Let ΓGn2 E n SA →M ′ , ΛM ′ B1n Gn1 TBn SB →Gn2 B1n Gn1 TBn , N and µb be as in Proposition 13, where we omit the superscript (n) in
+order to simplify the notation. The correlation resource is
+(n!)
+
+ψT⊗n
+⊗ (µb )SA SB ⊗ ΦPA PB ,
+A TB
+and Bob’s share TB SB PB is available only in the optimistic scenario. By measuring their shares of Φ(n!) in the Schmidt basis,
+Alice and Bob obtain the same uniformly distributed permutation π ∈ Sn . Note this permutation is available to Bob only in
+the optimistic scenario.
+We now describe the protocol.
+⊗n
+to the channel input An and her share TAn of the correlation
+Encoder: Alice first applies the isometric map VAT
+A →B̄1 Ḡ1 Ḡ2 E
+n n n n
+∗
+n n
+state, and obtains B̄1 Ḡ1 Ḡ2 E . She applies Γ to B̄1 Ḡ1 , which gives M . She applies Uπ to Ḡn2 E n , and then Γ, which gives
+M ′ . The overall encoding channel is therefore
+P = [Γ∗ ⊗ (Γ ◦ Uπ )] ◦ V ⊗n .
+
+(147)
+
+Since the two auxiliary encoding channels act on disjoint systems, neither operation requires feedback from Bob. Alice transmits
+M and M ′ through the reliable and unreliable quantum links, respectively, independently of resource availability.
+Decoder: Bob employs a sequential decoding procedure, as described below.
+1) First Decoding Stage: Bob applies the compression decoder Λ∗ to the reliable quantum message M , reconstructing
+B1n Gn1 . In the pessimistic scenario, he discards Gn1 , leaving the guaranteed output B1n , and the protocol concludes. The
+decoding channel for the pessimistic scenario is thus
+D∗ = TrGn1 ◦ Λ∗ .
+
+(148)
+
+In the optimistic scenario, Bob keeps B1n Gn1 and proceeds to the second stage.
+2) Second Decoding Stage: In the optimistic scenario, Bob has access to the unreliable message M ′ and the correlation
+systems TB , SB , and PB . He measures PB in order to recover the permutation π, and applies Uπ to B1n Gn1 TBn . Next,
+⊗n
+. The
+Bob applies the state-transfer decoder Λ to M ′ B1n Gn1 TBn SB , then Uπ−1 to Gn2 B1n Gn1 TBn , and finally KB
+1 G1 G2 TB →B1 B2
+decoding channel in the optimistic scenario is thus
+D = K⊗n ◦ Uπ−1 ◦ Λ ◦ Uπ ◦ Λ∗
+
+(149)
+
+Alice’s operations do not depend on the resource status. Her permutation acts on Ḡn2 E n only, and these systems reach Bob
+through M ′ alone.
+
+D. Error Analysis
+First, we show that the induced channels satisfy the conditions of the post-selection result in Proposition 1. Let F ∗ and F
+be the channels induced by this code, as in (35) and (36). Define the symmetrized transfer map
+Nsym :=
+
+1 ∑︂
+Uπ−1 ◦ N ◦ Uπ ,
+n!
+
+(150)
+
+π∈Sn
+
+where N is as in Proposition 13, the map Uπ permutes the n copies of G2 EB1 G1 TB , and the map Uπ−1 permutes the n
+copies of G2 B1 G1 TB . The compression Λ∗ ◦ Γ∗ acts on B1n Gn1 , whereas Alice’s operations for the unreliable link act on
+Gn2 E n . Hence,
+(︁
+)︁
+F ∗ (X) = TrGn1 ◦ (Λ∗ ◦ Γ∗ ) ◦ TrGn2 E n TBn ◦ V ⊗n X ⊗ ψ ⊗n ,
+(151)
+(︁
+)︁
+⊗n
+(n)
+∗
+∗
+⊗n
+⊗n
+F(X) = K ◦ Nsym ◦ (Λ ◦ Γ ) ◦ V
+X⊗ψ
+.
+(152)
+By (43a) and (43b), the target channels are E (1)⊗n (X) = TrGn1 Gn2 E n TBn ◦ V ⊗n (X ⊗ ψ ⊗n ) and E ⊗n (X) = K⊗n ◦ TrE n ◦ V ⊗n (X ⊗
+ψ ⊗n ).
+We now exploit (︁
+the covariance )︁
+of our coding scheme. The state ψ ⊗n is invariant under permutations of the n copies of
+TA TB . Hence, V ⊗n UπA (X) ⊗ ψ ⊗n = Uπ ◦ V ⊗n (X ⊗ ψ ⊗n ), where Uπ on the right permutes the n copies of B1 G1 G2 ETB .
+By part (i) of the universal compression lemma, Lemma 10, Πn and τ commute with all permutations. Thus, N = Λ∗ ◦ Γ∗
+commutes with Uπ , by (82). The symmetrized map Nsym is permutation covariant by reindexing the sum in (150), and so are
+K⊗n and the partial traces. Therefore,
+F ∗ ◦ UπA = UπB1 ◦ F ∗ ,
+
+F ◦ UπA = UπB1 B2 ◦ F ,
+
+and the same holds for the target channels. The differences F ∗ − E (1)⊗n and F − E ⊗n thus satisfy the condition (28) of
+Proposition 1.
+Next, we divide the error analysis to the pessimistic scenario and the optimistic scenario.
+1) Pessimistic Scenario: We begin with the de Finetti input. By (109), the reduced output state is
+∑︂
+ΩB1n Gn1 =
+pJ (j) (ωj )⊗n
+(153)
+B1 G 1 .
+j
+
+For all j, we have
+
+H(B1 G1 )ωj ≤ r − δ
+by (146).
+By part (iii) of the universal compression lemma with d = |B1 ||G1 | (see Lemma 10), and by linearity,
+[︁
+]︁
+Tr (1 − Πn ) ΩB1n Gn1 ≤ (n + 1)d 2−nc .
+
+(154)
+
+(155)
+
+Therefore, based on the compression result in Lemma 5 and (155),
+1
+∥(Λ∗ ◦ Γ∗ ⊗ id) (Ω) − Ω∥1 ≤
+2
+
+√︂
+
+2(n + 1)d 2−nc ,
+
+(156)
+
+by taking A ← B1n Gn1 and all other systems of Ω as the purifying system, i.e., R ← R′ Rn Gn2 E n TBn . By the expression for
+the induced channel F ∗ in (151), the states (F ∗ ⊗ id)(ζ) and (E (1)⊗n ⊗ id)(ζ) are obtained from the two states in (156) by
+the partial trace over Gn1 Gn2 E n TBn . Hence,
+√︂
+)︁(︁ (n)
+)︁⃦
+1⃦
+⃦(︁ ∗
+⃦
+(157)
+⃦ (F − E (1)⊗n ) ⊗ idRn R′ ζAn Rn R′ ⃦ ≤ 2(n + 1)d 2−nc .
+2
+1
+Based on the post-selection technique (see Proposition 1) and the covariance shown above, it follows that
+√︂
+2
+d∗e (n) ≤ (n + 1)|A| −1 2(n + 1)d · 2−nc/2
+which tends to zero as n → ∞.
+
+(158)
+
+2) Optimistic Scenario: Once again, we begin with de Finetti input. By the expression for the induced channel F in (152),
+the state (F ⊗ id)(ζ) is obtained from (Λ∗ ◦ Γ∗ ⊗ id)(Ω) by applying Nsym and then K⊗n . By the extended-output recovery
+condition (43b), the state (E ⊗n ⊗ id)(ζ) is obtained from ΩR′ Rn Gn2 B1n Gn1 TBn by applying K⊗n . Thus, by monotonicity under
+K⊗n ,
+⃦
+⃦
+⃦
+(︁
+)︁
+1⃦
+⃦ (F − E ⊗n ) ⊗ idRn R′ (ζAn Rn R′ )⃦ ≤ 1 ⃦Nsym ◦ (Λ∗ ◦ Γ∗ ⊗ id)(Ω) − ΩR′ Rn Gn B n Gn T n )⃦
+2
+1
+1 B
+1
+1
+2
+2
+⃦
+⃦
+1
+1
+≤ ∥Nsym ◦ (Λ∗ ◦ Γ∗ ⊗ id − id)(Ω)∥1 + ⃦Nsym (Ω) − ΩR′ Rn Gn2 B1n Gn1 TBn ⃦1
+2
+2
+√︂
+⃦
+⃦
+1
+≤ 2(n + 1)d 2−nc + ⃦Nsym (Ω) − ΩR′ Rn Gn2 B1n Gn1 TBn ⃦1 ,
+(159)
+2
+the second inequality is due to the triangle inequality, and the last line follows from (156) and monotonicity.
+We would like to bound the last distance. To this end, fix π. Based on the symmetry relation (101) of the de Finetti state,
+and the covariance of V ⊗n (· ⊗ ψ ⊗n ),
+n
+
+Uπ |Ω⟩ = UπR−1 |Ω⟩ .
+In words, a permutation of the n copies of G2 EB1 G1 TB acts on |Ω(n) ⟩ as the inverse permutation of the reference. The
+n
+unitary UπR−1 acts on Rn only, on which N does not act. The same identity holds for the reduced state on R′ Rn Gn2 B1n Gn1 TBn ,
+since the partial trace over E n is invariant under permutations of E n . Hence, by the unitary invariance of the trace norm,
+⃦
+⃦
+⃦
+1⃦
+⃦Uπ−1 ◦ N ◦ Uπ (Ω) − ΩR′ Rn Gn B n Gn T n ⃦ = 1 ⃦N (Ω) − ΩR′ Rn Gn B n Gn T n ⃦
+2
+1
+1 B 1
+2
+1
+1 B 1
+2
+2
+1/4
+≤ 2−n ,
+(160)
+where the inequality is (112). By the convexity of the trace norm,
+⃦
+1⃦
+⃦Nsym (Ω) − ΩR′ Rn Gn B n Gn T n ⃦ ≤ 2−n1/4 .
+2
+1
+1 B 1
+2
+Thus, by (159)-(161),
+√︂
+⃦
+(︁
+)︁
+1⃦
+⃦ (F − E ⊗n ) ⊗ idRn R′ (ζAn Rn R′ )⃦ ≤ 2(n + 1)d 2−nc + 2−n1/4 .
+1
+2
+Based on the post-selection technique and the covariance shown above,
+(︂√︂
+)︂
+2
+1/4
+de (n) ≤ (n + 1)|A| −1
+2(n + 1)d 2−nc + 2−n
+
+(161)
+
+(162)
+
+(163)
+
+which tends to zero as n → ∞.
+E. Rate Analysis
+The rate of the reliable message satisfies
+q(n)
+log rank Πn
+=
+n
+n
+1 2
+≤ r + (d + d) log(n + 1)
+n
+1
+= max H(B1 G1 )ωρ + δ + (d2 + d) log(n + 1) ,
+ρA
+n
+where the inequality holds by part (ii) of Lemma 10, and the last line is due to the definition of r in (146).
+Furthermore, according to Proposition 13, the rate of the unreliable message satisfies
+q ′ (n)
+log |M ′ |
+1
+=
+≤ max I(G2 ; R|B1 G1 TB )ωρ + δ .
+n
+n
+2 ρA
+
+(164)
+
+Since δ > 0 is arbitrary and CQ (E) is closed, every rate pair with Q ≥ maxρA H(B1 G1 )ωρ and Q′ ≥
+1
+(1)
+ρ
+, E) ⊆ CQ (E).
+2 maxρA I(G2 ; R|B1 G1 TB )ω belongs to CQ (E). Taking the union over layered extensions gives RQ (E
+⊗ℓ
+ℓ
+For any positive integer ℓ, consider the product channel E as a single channel with input A and output B1ℓ B2ℓ . Applying
+the preceding achievability argument to k uses of this channel yields a simulation code for n = kℓ uses of the original channel.
+Normalizing the communication costs by the total number of channel uses shows achievability of 1ℓ RQ (E (1)⊗ℓ , E ⊗ℓ ). Taking
+the union over ℓ and using the closure of the capacity region yields the regularized region in (51).
+Remark 8 (i.i.d. sources). If the input is known to be ρ⊗n
+A , neither entropy estimation nor embezzlement is needed. Let
+δ > 0. Consider the coding scheme of Section VI for the layered extension (ψ ⊗n , V ⊗n , K⊗n ) and the input ρ⊗n
+A , with
+1/3
+ε1 = · · · = ε4 = 2−n . Replace the spectral projector Π∗ by the projector Πn (r) of the universal compression lemma,
+
+Lemma 10, for r = H(B1 G1 )ωρ + α. By Lemma 10, by duality, and by the asymptotic equipartition property in Lemma 7,
+the resulting codes satisfy
+lim sup
+n→∞
+
+q(n)
+≤ H(B1 G1 )ωρ + α,
+n
+
+lim sup
+n→∞
+
+1
+q ′ (n)
+≤ I(G2 ; R|B1 G1 TB )ωρ ,
+n
+2
+
+⊗n
+⊗n
+with vanishing errors δe∗ (ρ⊗n
+, the only correlation resource needed is a maximally entangled
+A ) and δe (ρA ). Apart from ψ
+state. For such sources and a fixed layered extension, the rate of the second stage is the redistribution rate of [26, 27], see also
+[12, Th. 13].
+
+Remark 9 (Shared randomness). The permutation is the only place where the code uses shared randomness, and it is drawn
+from unreliable entanglement. This is possible because the reliable layer is permutation covariant by construction, so that only
+the unreliable layer needs to be symmetrized.
+VIII. A SYMPTOTIC A NALYSIS : C ONVERSE P ROOF
+We prove the outer bound in Theorem 3. Consider a sequence of simulation codes for E ⊗n with unreliable resources,
+with reliable and unreliable quantum communication costs q(n) and q ′ (n), respectively, and simulation errors d∗e (n) and de (n)
+tending to zero. We show that every such code induces an approximate layered extension of the target channel, whose associated
+∗
+information measures are bounded by the communication costs of the code. Let FA
+n →B n and FAn →B n B n denote the channels
+1
+2
+1
+induced by the simulation code in the pessimistic and optimistic scenarios, respectively.
+Let PAn TA →M M ′ E and D∗M →B n Ḡ1 be Stinespring isometries of the encoding map PAn TA →M M ′ and the pessimistic decoding
+1
+∗
+map DM
+→B1n , respectively. Furthermore, identify
+G2 := M ′ .
+
+(165)
+
+For an arbitrary input state ρAn , with purification ϕρRAn , define the pure state
+(︁
+)︁
+|τ ρ ⟩RM M ′ ETB := (1R ⊗ PAn TA →M M ′ E ⊗ 1TB ) |ϕρ ⟩RAn ⊗ |ψ⟩TA TB ,
+
+(166)
+
+Applying the Stinespring isometry of the pessimistic decoder yields
+(︂
+)︂
+|ω ρ ⟩RB n G1 G2 ETB := 1R ⊗ D∗M →B1n G1 ⊗ 1M ′ ETB |τ ρ ⟩RM M ′ ETB .
+
+(167)
+
+1
+
+Define the isometry
+(︂
+)︂
+VAn TA →B1n G1 G2 E := D∗M →B1n G1 ⊗ 1M ′ E ◦ PAn TA →M M ′ E .
+
+(168)
+
+Since D∗ is an isometry, we may define a CPTP map that reverses its action on its image:
+∗
+Dinv
+(X) = D∗† XD∗ + Tr[(1 − D∗ D∗† )X]τ0
+
+(169)
+
+for some fixed state τ0 . Define the recovery channel
+∗
+KB1n G1 G2 TB →B1n B2n := DM M ′ TB →B1n B2n ◦ (Dinv
+⊗ idG2 TB ).
+
+(170)
+
+By construction, the marginal state RB1n is
+ρ
+ρ
+∗
+ωRB
+n = (idR ⊗ F )(ϕRAn ) ,
+
+(171)
+
+ρ
+ρ
+(idR ⊗ K)(ωRB
+n G G T ) = (idR ⊗F)(ϕRAn ).
+1 2 B
+
+(172)
+
+1
+
+while the recovery channel satisfies
+1
+
+Since these identities hold for every input state ρAn , it follows that (ψ, V, K) ∈ L (F ∗ , F).
+We now bound the information measures associated with this layered extension. Since D∗ is an isometry,
+q(n) = log |M | ≥ H(M )τ ρ
+= H(B1n G1 )ωρ .
+
+(173)
+
+Similarly,
+2q ′ (n) = 2 log |M ′ | ≥ I(M ′ ; R|M TB )τ ρ
+= I(G2 ; R|B1n G1 TB )ωρ ,
+
+(174)
+
+where the inequality follows from the dimension bound on conditional mutual information, and the last equality follows from
+invariance under local isometries and the identification G2 ∼
+= M ′.
+
+Since the layered extension is determined by the simulation code and is independent of the input state, maximizing over
+ρAn yields
+q(n) ≥ max H(B1n G1 )ωρ ,
+ρAn
+
+q ′ (n) ≥
+
+1
+max I(G2 ; R|B1n G1 TB )ωρ .
+2 ρAn
+
+Hence, (q(n), q ′ (n)) ∈ RQ (F ∗ , F). By the definition of the simulation errors,
+⃦
+⃦
+⃦
+⃦
+⃦
+⃦ ∗
+⃦F − (E (1) )⊗n ⃦ = d∗e (n) , ⃦F − E ⊗n ⃦⋄ = de (n) .
+⋄
+
+Since both simulation errors vanish asymptotically, for every ε > 0 and sufficiently large n, we have
+⋃︂
+(q(n), q ′ (n)) ∈
+RQ (F ∗ , F).
+∥F ∗ −(E (1) )⊗n ∥⋄ ≤ε , ∥F −E ⊗n ∥⋄ ≤ε
+
+(175)
+
+(176)
+
+(177)
+
+Since ε > 0 is arbitrary, taking the intersection over all positive ε and using the closure of the capacity region completes the
+converse part of Theorem 3.
+IX. P ROOF OF T HEOREM 4 (U NIVERSAL T RANSFER W ITH Q UANTUM S IDE I NFORMATION )
+A. Achievability Proof
+Proposition 13 and its proof use the layered extension only through the isometric map V(· ⊗ ψ) from A to G2 E and
+B1 G1 TB . They therefore hold for W in place of V(· ⊗ ψ), with S instead of B1 G1 TB . Let δ > 0, and let the encoding map
+Γ, the decoding map Λ, the transfer map N , and the embezzling state µb be as in the proposition. The code uses the resource
+µb ⊗ Φ(n!) , from which Alice and Bob draw a uniformly distributed permutation π. Alice applies Uπ to Gn2 E n and then Γ.
+Bob applies Uπ to S n , then Λ, then Uπ−1 . The induced channel is Nsym ◦ W ⊗n , with Nsym as in (150). It is permutation
+covariant, and so is the target channel TrE n ◦ W ⊗n . By the argument that leads to (161), the error on the purified de Finetti
+1/4
+2
+1/4
+input is at most 2−n . Proposition 1 then bounds the normalized diamond distance by (n + 1)|A| −1 2−n
+→ 0, and the
+rate is at most 21 maxρA I(G2 ; R| S)ωρ + δ by Proposition 13 (see (111)).
+B. Converse Proof
+Consider a transfer code of blocklength n with error de (n) := 21 ∥F − TrE n ◦ W ⊗n ∥⋄ . Fix an input state ρA with purification
+ρ
+ϕRA , where |R| = |A|, and apply the code to (ϕρ )⊗n . Before the decoder, Bob holds M ′ S n TB . The encoder acts on Alice’s
+ρ
+systems only, hence the state of Rn S n TB is (ωRS
+)⊗n ⊗ χTB . By data processing under D,
+I(Rn ; Gn2 S n )F (ρ) ≤ I(Rn ; M ′ S n TB )P(ρ)
+= I(Rn ; S n TB )P(ρ) + I(Rn ; M ′ |S n TB )P(ρ)
+
+(178)
+
+The first term can be expressed as
+I(Rn ; S n TB )(ωρ )⊗n ⊗χ = I(Rn ; S n )(ωρ )⊗n
+= nI(R; S)ωρ
+
+(179)
+
+while the second term is bounded by I(Rn ; M ′ |S n TB )P(ρ) ≤ 2 log |M ′ |. Thus,
+I(Rn ; Gn2 S n )F (ρ) ≤ nI(R; S)ωρ + 2 log |M ′ | .
+(180)
+⃦
+⃦
+ρ
+On the other hand, 12 ⃦F(ρ) − (ωRG
+)⊗n ⃦1 ≤ de (n), and the reduced state on Rn is the same for both states. By the
+2S
+continuity of the conditional entropy [38],
+I(Rn ; Gn2 S n )F (ρ) ≥ nI(R; G2 S)ωρ − 2nde (n) log |A| − 2 .
+
+(181)
+
+nI(R; S)ωρ + 2 log |M ′ | ≥ nI(R; G2 S)ωρ − 2nde (n) log |A| − 2 .
+
+(182)
+
+Together, (180) and (181) imply
+
+Thus,
+1
+1
+1
+log |M ′ | ≥ [I(R; G2 S)ωρ − I(R; S)ωρ ] − de (n) log |A| −
+n
+2
+n
+1
+1
+= I(R; G2 |S)ωρ − de (n) log |A| − .
+2
+n
+Since de (n) → 0 and ρA is arbitrary, every achievable rate is at least the right-hand side of (58).
+
+(183)
+
+X. S UMMARY AND D ISCUSSION
+In this paper, we have studied quantum channel simulation with unreliable resources, motivated by the difficulty of establishing
+and maintaining entanglement between distant parties. In particular, heralded entanglement generation allows the receiver to
+determine whether entanglement has been successfully established (see Figure 1). In the absence of feedback, however, the
+sender may remain unaware of the availability of the resource. This motivates our assumption that Bob knows whether the
+unreliable resources are available, whereas Alice does not. From a practical perspective, it is desirable to design protocols that
+remain operational regardless of resource availability, rather than suspend communication until entanglement is successfully
+established.
+Accordingly, we consider a simulation protocol in which Alice prepares two quantum messages, M and M ′ , independently of
+resource availability. In the pessimistic scenario, where the unreliable resources are unavailable, Bob reconstructs the guaranteed
+output B1 using only the reliable message M (see Figure 3 (a)). In the optimistic scenario, where the unreliable resources are
+available, Bob also receives the unreliable message M ′ and has access to his share of the entanglement resource, enabling him
+to reconstruct the extended output B1 B2 (see Figure 3(b)). In both scenarios, the simulation must reproduce the correlations
+with reference systems induced by the target channel for arbitrary input states.
+We have derived one-shot achievability bounds for a fixed input state (Theorem 2), as well as regularized inner and outer
+bounds on the asymptotic quantum communication rate region (Theorem 3). As a consequence of our analysis, we have
+also established a single-letter characterization for universal transfer with quantum side information (Theorem 4). Central
+to our analysis is the notion of a layered extension, which provides a mathematical representation of the two reconstruction
+requirements (see Subsection IV-A). Our coding scheme combines blind quantum source compression and entanglement-assisted
+quantum state redistribution within a sequential decoding architecture. The first decoding stage guarantees the reconstruction
+of the prescribed output without assistance, while the second exploits the unreliable resources to extend the reconstruction.
+The optimization over layered extensions captures the tradeoff between the reliable and unreliable communication rates. The
+unreliable-resource setting also introduces challenges in extending fixed-source simulation to universal channel simulation. In
+particular, the application of the post-selection technique is more involved.
+Our framework is relevant to the design of quantum communication networks in which entanglement generation is
+probabilistic and entanglement storage is subject to imperfections [39]. In particular, it provides an information-theoretic basis
+for studying protocols that guarantee a baseline level of performance when entanglement generation fails, while exploiting
+successful generation to enhance their performance. Related settings arise in quantum repeater networks [15], quantum key
+distribution [40], and distributed quantum sensing [41].
+Another natural application is lossy quantum source compression, for which channel simulation provides a useful analytical
+tool [11, 12]. In the unreliable-resource setting, different distortion requirements can be imposed depending on the availability
+of entanglement assistance. A baseline reconstruction quality must be guaranteed in the absence of assistance, while a more
+stringent distortion requirement must be satisfied when assistance is available. Characterizing the corresponding communication
+rate region is a natural extension of this work.
+Several additional questions remain open. A fundamental question is whether the regularized inner and outer bounds coincide.
+It is also of interest to identify channel classes for which the communication rate region admits a single-letter characterization.
+Other directions include simulation with limited entanglement assistance, simulation over noisy communication links, and the
+role of additional correlation resources, such as reliable shared randomness. More broadly, the unreliable-resource paradigm
+motivates the study of quantum information-processing protocols that guarantee a prescribed level of performance while
+exploiting additional resources whenever they become available.
+ACKNOWLEDGMENTS
+H. Natur and U. Pereg were supported by Israel Science Foundation (ISF), Grants n. 939/23 and 2691/23, Deutsche
+Forschungsgemeinschaft (DFG) through the German-Israeli Project Cooperation (DIP) n. 2032991, Ollendorff-Minerva Center
+of the Technion n. 86160946, Nevet Program of the Helen Diller Quantum Center at the Technion n. 2033613, the Israel
+Innovation Authority (IIA) through the Post-Quantum Communications (PQC) Consortium, n. 2035868, and the Planning and
+Budgeting Committee of the Council for Higher Education of Israel (VATAT) for the QERNEL Quantum Computing Research
+Hub n. 2072651. Pereg was also supported by Chaya Chair n. 8776026.
+The authors acknowledge the use of ChatGPT 5.6 (OpenAI) and Claude Fable 5.2 (Anthropic) to assist with the preparation
+of figures, improving the clarity of the presentation, identification of relevant references, and discussion and refinement of
+mathematical arguments. The authors take full responsibility for the results and the final manuscript.
+A PPENDIX A
+P ROOF OF L EMMA 8 (S MOOTH M AX -E NTROPY OF A M IXTURE )
+∑︁
+∑︁
+ε
+Fix α > 0 and choose σ
+˜︁j ∈ Bε (σj ) with Hmax (A|B)σ˜︁j ≤ Hmax
+(A|B)σj + α. Let σ := j qj σj and σ
+˜︁ := j qj σ
+˜︁j .
+
+First, we show that σ
+˜︁ ∈ Bε (σ). For a subnormalized state θ let θ′ := θ ⊕ (1 −⃦Trθ), which
+state on a
+⃦ is a normalized ∑︁
+√︁
+⃦√︁ √︁ ⃦
+space with one more dimension. The generalized fidelity (9) satisfies F (θ1 , θ2 ) = ⃦ θ1′ θ2′ ⃦ . With q0 := 1 − j qj and
+1
+w := 0 ⊕ 1,
+∑︂
+∑︂
+σ′ =
+qj σj′ + q0 w , σ
+˜︁′ =
+qj σ
+˜︁j′ + q0 w .
+j
+
+j
+
+The root fidelity of normalized states is jointly concave. Hence,
+√︁
+∑︂ √︂
+√︁
+F (σ, ˜︁
+σ) ≥
+qj F (σj , σ
+˜︁j ) + q0 ≥ 1 − ε2 .
+j
+
+It follows that P (σ, ˜︁
+σ) ≤ ε, i.e.,
+σ
+˜︁ ∈ Bε (σ) .
+
+(184)
+
+Thus,
+ε
+Hmax
+(A|B)σ ≤ Hmax (A|B)σ˜︁ .
+
+(185)
+√
+√
+√
+Next, we bound Hmax (A|B)σ˜︁ . For positive semidefinite
+operators
+X1 , X2 we have Tr X1 + X2 ≤ Tr X1 +Tr X2 . Indeed,
+[︂
+]︂
+√
+∑︁
+∑︁
+−1/2
+−1/2
+Tr X1 + X2 = j Tr[Xj (X1 + X2 )
+] ≤ j Tr Xj Xj
+, because t ↦→ t−1/2 is operator monotone decreasing [35, Sec.
+2.2] (inverses are taken on the supports, after regularizing with a small multiple of the identity if needed). Then, for every
+τB ∈ D(HB ),
+√︄∑︂ √︁
+⃦√ √
+⃦
+√︁
+⃦
+⃦
+qj (1A ⊗ τB )˜︁
+˜︁ 1A ⊗ τB ⃦ = Tr
+σj (1A ⊗ τB )
+⃦ σ
+1
+
+j
+
+≤
+
+∑︂
+
+√︃√︂
+
+Tr
+
+qj (1A ⊗ τB )˜︁
+σj
+
+√︂
+
+qj (1A ⊗ τB )
+
+j
+
+=
+
+⃦
+∑︂ √ ⃦
+⃦√︁ √︁
+⃦
+qj ⃦ σ
+˜︁j (1A ⊗ τB )⃦
+
+1
+
+j
+
+⎛
+≤n·⎝
+≤
+
+√
+
+⎞
+⃦√︁ √︁
+⃦
+1 ∑︂ √ ⎠
+⃦
+⃦
+qj · max ⃦ σ
+˜︁j (1A ⊗ τB )⃦
+j
+n j
+1
+1
+
+n max 2 2 Hmax (A|B)σ˜︁ j ,
+
+(186)
+
+j
+
+√︂
+√︂ ∑︁
+∑︁n √
+n
+where the last step uses the definition of the max-entropy and n1 j=1 qj ≤ n1 j=1 qj ≤ n1 . Taking the supremum
+over τB gives Hmax (A|B)σ˜︁ ≤ maxj Hmax (A|B)σ˜︁j + log n. Letting α → 0 proves the claim.
+A PPENDIX B
+P ROOF OF L EMMA 10 (U NIVERSAL COMPRESSION )
+For xn ∈ {1, . . . , d}n , let Pxn denote its type, and let Xn (r) := {xn : H(Pxn ) ≤ r}. Let Πn be the projector onto
+{︁
+}︁
+An (r) := span U ⊗n |xn ⟩ : U unitary on Cd , xn ∈ Xn (r) .
+We now show each of the properties in the lemma:
+(i) A permutation maps U ⊗n |xn ⟩ to U ⊗n |π(xn )⟩, and π(xn ) has the same type as xn . Hence Uπ An = An .
+2
+(ii) The operators U ⊗n lie in the symmetric subspace of (Cd×d )⊗n , whose dimension is at most K := (n + 1)d −1 . Let {Lj }
+be a basis of this subspace. Then,
+An ⊆ span{Lj |xn ⟩ : j ∈ {1, . . . , K} , xn ∈ Xn } .
+d
+
+(187)
+
+nH(P )
+
+There are at most (n + 1) types, and a type class of type P has at most 2
+elements. Thus, |Xn | ≤ (n + 1)d 2nr
+d nr
+nr+(d2 +d) log(n+1)
+and dim An∑︁≤ K · (n + 1) 2 ≤ 2
+∑︁ .
+(iii) Write σ = x QX (x) Uσ |x⟩⟨x| Uσ† . Then, σ ⊗n = xn QnX (xn ) Uσ⊗n |xn ⟩⟨xn | Uσ⊗n† , and the vectors with xn ∈ Xn lie
+in An . By the method of types [42],
+∑︂
+−n
+min
+D(P ∥QX )
+[︁
+]︁
+Tr (1 − Πn )σ ⊗n ≤
+QnX (xn ) ≤ (n + 1)d 2 P : H(P )≥r
+.
+(188)
+xn /
+∈Xn (r)
+
+If there is no type P with H(P ) ≥ r, the left-hand side vanishes. This is the case for d = 1, where Πn = 1. Otherwise,
+consider H(QX ) ≤ r − δ and H(P ) ≥ r, and let t := 21 ∥P − QX ∥1 . By entropy continuity, δ ≤ |H(P ) − H(QX )| ≤
+t log d + h2 (t) (see [43, Th. 11.10.1]). Hence, t ≥ tδ := inf{t ∈ [0, 1] : t log d + h2 (t) ≥ δ} > 0, with the convention
+tδ := 1 if this set is empty. Pinsker’s inequality gives D(P ∥QX ) ≥ ln22 t2 ≥ ln22 t2δ =: c.
+
+A PPENDIX C
+P ROOF OF L EMMA 11 (E NTROPY E STIMATION )
+Let {Qj }j∈J be an informationally complete POVM on G2 E and let q(X) := (Tr[Qj X])j∈J . The linear map q is injective
+on Hermitian operators. Hence, there is a constant L such that ∥X∥1 ≤ L∥q(X)∥1 for all Hermitian X. By the continuity of
+the conditional entropy [43, Th. 11.10.3], there is ε > 0 such that 12 ∥σ − σ ′ ∥ ≤ ε implies |H(G2 |E)σ − H(G2 |E)σ′ | ≤ δ/2.
+Let t := ε/L and let Z be a grid of spacing δ that covers [− log |G2 |, log |G2 |].
+Measure each of the m copies with {Qj } and let pˆ︁ be the empirical distribution of the outcomes. Let σmin be a state that
+minimizes ∥q(σ) − ˆ︁
+p∥1 , i.e.,
+σmin := arg min ∥q(σ) − ˆ︁
+p∥1 .
+
+(189)
+
+σ
+
+Then, output a grid point z nearest to H(G2 |E)σmin . This defines the POVM {Fz }.
+If ∥q(σ) − ˆ︁
+p∥1 ≤ t, then ∥q(σmin ) − ˆ︁
+p∥1 ≤ t must also hold. Thus, ∥q(σmin ) − q(σ)∥1 ≤ 2t by the triangle inequality.
+Then,
+1
+∥σmin − σ∥1 ≤ Lt = ε
+(190)
+2
+and
+δ
+|H(G2 |E)σmin − H(G2 |E)σ | ≤ .
+(191)
+2
+By the grid’s definition |z − H(G2 |E)σmin | ≤ δ/2, hence
+|z − H(G2 |E)σ | ≤ δ .
+
+(192)
+
+Pr (|z − H(G2 |E)σ | > δ) ≤ Pr (∥ˆ︁
+p − q(σ)∥1 > t) .
+
+(193)
+
+We deduce that
+
+By the union bound,
+⎛
+Pr (∥ˆ︁
+p − q(σ)∥1 > t) = Pr ⎝
+
+⎞
+∑︂
+
+|ˆ︁
+pj − qj (σ)| > t⎠
+
+j∈J
+
+(︃
+)︃
+t
+≤ Pr ∃j ∈ J : |ˆ︁
+pj − qj (σ)| >
+|J |
+(︃
+)︃
+t
+≤ |J | · max Pr |ˆ︁
+pj − qj (σ)| >
+j∈J
+|J |
+Let us denote the measurement outcome of the kth copy by Xk . Then, by Hoeffding’s inequality,
+⃓
+(︄⃓
+)︄
+)︃
+(︃
+)︃
+(︃
+m
+⃓
+t
+2mt2
+t
+⃓
+⃓ 1 ∑︂
+= Pr ⃓
+1{Xk = j} − qj (σ)⃓ >
+≤ 2 exp −
+Pr |ˆ︁
+pj − qj (σ)| >
+⃓ |J |
+⃓m
+|J |
+|J |2
+
+(194)
+
+(195)
+
+k=1
+
+for j ∈ J , where 1{·} is the indicator function. Then, by (193)-(195),
+(︃
+)︃
+2mt2
+Pr (|z − H(G2 |E)σ | > δ) ≤ 2|J | exp −
+|J |2
+
+(196)
+
+which is (106) with a0 = 2|J | and cδ = 2t2 /|J |2 .
+A PPENDIX D
+P ROOF OF L EMMA 12 (C OHERENT C OMBINATION )
+First, we make all dimensions independent of the branch, z. Let din be the largest dimension of TA and TB over the branches
+z ∈ Z0 . We enlarge TA and TB to dimension din and M1′ to a common dimension, and we extend the channels Γ(z) and Λ(z)
+to the enlarged input spaces. Then, we fix Stinespring isometries GATA →A′ M1′ CA (z) and LM1′ BTB →B ′ CB (z), with environments
+CA and CB of a common dimension dout that is large enough for all branches. For z ∈ Z0 , let
+(︁
+)︁
+|ξ(z)⟩A′ B ′ RCA CB := L(z) ◦ G(z) |θ(z)⟩ABR ⊗ |χ(z)⟩TA TB .
+(197)
+Fix z ∈ Z0 . We now approximate |ξ(z)⟩ by a product state. Define
+⃓
+(︂⟨︂
+)︂
+⃓
+ˆ︁
+|g(z)⟩CA CB :=
+θ(z)⃓ ⊗ 1 |ξ(z)⟩A′ B ′ CA CB .
+
+(198)
+
+2
+
+By (107), ∥g(z)∥ ≥ 1 − ε2 . Since ε < 1, this vector is nonzero. Let |γ(z)⟩ := |g(z)⟩ /∥g(z)∥, a unit vector in HCA ⊗ HCB .
+Then,
+⃓
+⟩︂
+⟨︂
+ˆ︁ ⊗ γ(z)⃓⃓ξ(z) = ∥g(z)∥ ,
+(199)
+θ(z)
+and
+⃓
+⃦2
+⃦
+⟩︂
+⃓ ˆ︁
+⃦
+⃦
+⊗
+|γ(z)⟩
+⃦ = 2 − 2∥g(z)∥
+⃦|ξ(z)⟩A′ B ′ RCA CB − ⃓θ(z)
+C
+C
+A B
+A′ B ′ R
+√︁
+≤ 2 − 2 1 − ε2
+≤ 2ε2 .
+
+(200)
+din
+
+din
+
+Next, we use embezzlement. Based on the derivation above, χ(z) is a unit vector in C ⊗ C and γ(z) is a unit vector in
+Cdout ⊗ Cdout . Let d := max{din , dout } and let |µb ⟩SA SB be the state of Proposition 9. We apply the result for both χ(z) and
+χ(z)
+
+γ(z). The proposition provides unitaries U χ(z) = U1 ⊗ U2χ
+Define
+(︁ γ(z) )︁†
+χ(z)
+Ḡ(z) := U1
+G(z) U1 ,
+
+(z)
+
+γ(z)
+
+on SA TA SB TB and U γ(z) = U1
+
+γ(z)
+
+⊗ U2
+
+on SA CA SB CB .
+
+(︁ γ(z) )︁†
+(z)
+L̄(z) := U2
+L(z) U2χ ,
+
+where TA and TB are initialized in |0⟩. Operators of Alice and of Bob act on different systems, except that L(z) acts on the
+output M1′ of G(z). Hence,
+(︁
+)︁†
+L̄(z)Ḡ(z) = U γ(z) L(z)G(z) U χ(z) .
+(201)
+Consider the initial state |θ(z)⟩ |µb ⟩ |0⟩TA |0⟩TB . After U χ(z) is applied, the state is⃓ β-close
+⟩︂ ⃓ to ⟩︁|θ(z)⟩ |µb ⟩ |χ(z)⟩TA TB . After
+√
+⃓ ˆ︁
+L(z)G(z), the state is β-close to |ξ(z)⟩ |µb ⟩, and by (200), it is (β + 2ε)-close to ⃓θ(z) ⃓γ (z) |µb ⟩. Furthermore,
+⃦
+⃦(︁
+)︁
+⃦
+⃦ γ(z) )︁† (︁
+|µb ⟩ ⊗ |γ(z)⟩CA CB − |µb ⟩ ⊗ |0⟩CA ⊗ |0⟩CB ⃦ ≤ β .
+⃦ U
+
+(202)
+
+Since isometries preserve distances,
+⃦
+⃓
+⃦ √
+⟩︂
+⃦
+⃓
+⃦
+θ(z) ′ ′ ⊗ |µb ⟩ ⊗ |0⟩CA ⊗ |0⟩CB ⃦ ≤ 2ε + 2β
+⃦L̄(z)Ḡ(z) (|θ(z)⟩ABR ⊗ |µb ⟩) − ⃓ ˆ︁
+
+(203)
+
+for z ∈ Z0 . As for z ∈
+/ Z0 , the distance between any pair of states is bounded by 2.
+We now combine the branches. Let
+∑︂
+∑︂
+G :=
+|z⟩⟨z|M ′ ⊗ Ḡ(z) , L :=
+|z⟩⟨z|M ′ ⊗ L̄(z) .
+
+(204)
+
+AB R
+
+0
+
+0
+
+z∈Z
+
+z∈Z
+
+Alice applies G and sends M0′ and M1′ , and then Bob applies L. Since the vectors |z⟩M ′ are orthonormal,
+0
+⃦
+⃓ ⟩︂
+⃦2
+⃦
+⃓ ˆ︁
+⃦
+⃦LG (|θ⟩ABR ⊗ |µb ⟩) − ⃓θ ′ ′ ⊗ |µb ⟩ ⊗ |0⟩CA |0⟩CB ⃦
+AB R
+⃦
+⃓
+⃦2
+⟩︂
+∑︂
+⃦
+⃓
+⃦
+=
+pZ (z)⃦L̄(z)Ḡ(z) (|θ(z)⟩ |µb ⟩) − ⃓ ˆ︁
+θ(z) |µb ⟩ |0⟩ |0⟩⃦
+z∈Z
+
+≤
+
+∑︂
+z∈Z0
+
+∑︂
+√
+pZ (z) · ( 2ε + 2β)2 +
+pZ (z) · 22
+z/
+∈Z
+
+0
+√
+= ( 2ε + 2β)2 Pr(Z ∈ Z0 ) + 4 Pr(Z ∈
+/ Z0 )
+[︂ √
+]︂2
+√︁
+≤ ( 2ε + 2β) + 2 Pr(Z ∈
+/ Z0 ) .
+
+(205)
+
+R EFERENCES
+[1] C. H. Bennett, P. W. Shor, J. A. Smolin, and A. V. Thapliyal, “Entanglement-assisted classical capacity of noisy quantum
+channels,” Phys. Rev. Lett., vol. 83, no. 15, p. 3081, Oct 1999.
+[2] C. H. Bennett, I. Devetak, A. W. Harrow, P. W. Shor, and A. Winter, “The quantum reverse Shannon theorem and resource
+tradeoffs for simulating quantum channels,” IEEE Trans. Inf. Theory, vol. 60, no. 5, pp. 2926–2959, 2014.
+[3] C. E. Shannon, “A mathematical theory of communication,” The Bell system technical journal, vol. 27, no. 3, pp. 379–423,
+1948.
+[4] C. H. Bennett, P. W. Shor, J. A. Smolin, and A. V. Thapliyal, “Entanglement-assisted capacity of a quantum channel and
+the reverse Shannon theorem,” IEEE trans. Inf. Theory, vol. 48, no. 10, pp. 2637–2655, 2002.
+
+[5] I. Devetak, A. W. Harrow, and A. J. Winter, “A resource framework for quantum Shannon theory,” IEEE Trans. Inf.
+Theory, vol. 54, no. 10, pp. 4587–4618, Oct 2008.
+[6] U. Pereg, C. Deppe, and H. Boche, “Quantum channel state masking,” IEEE Trans. Inf. Theory, vol. 67, no. 4, pp.
+2245–2268, 2021.
+[7] C. H. Bennett, “Quantum information’s birth, growth, and impact on fundamental questions,” Special Session, IEEE
+International Symposium on Information Theory (ISIT), Jul. 2019, personal communication.
+[8] M. Berta, M. Christandl, and R. Renner, “The quantum reverse Shannon theorem based on one-shot information theory,”
+Comm. Math. Phys., vol. 306, pp. 579–615, 2011.
+[9] P. Cuff, “Distributed channel synthesis,” IEEE Trans. Inf. Theory, vol. 59, no. 11, pp. 7071–7096, 2013.
+[10] W. van Dam and P. Hayden, “Universal entanglement transformations without communication,” Physical Review A, vol. 67,
+no. 6, p. 060302, 2003.
+[11] M. M. Wilde, N. Datta, M.-H. Hsieh, and A. Winter, “Quantum rate-distortion coding with auxiliary resources,” IEEE
+Transactions on Information Theory, vol. 59, no. 10, pp. 6755–6773, 2013.
+[12] N. Datta, M.-H. Hsieh, and M. M. Wilde, “Quantum rate distortion, reverse Shannon theorems, and source-channel
+separation,” IEEE Transactions on Information Theory, vol. 59, no. 1, pp. 615–630, 2013.
+[13] M. M. Wilde, P. Hayden, F. Buscemi, and M.-H. Hsieh, “The information-theoretic costs of simulating quantum
+measurements,” Journal of Physics A: Mathematical and Theoretical, vol. 45, p. 453001, 2012.
+[14] I. Devetak, “Distillation of local purity from quantum states,” Physical Review A, vol. 71, p. 062303, 2005.
+[15] N. Sangouard, C. Simon, H. de Riedmatten, and N. Gisin, “Quantum repeaters based on atomic ensembles and linear
+optics,” Reviews of Modern Physics, vol. 83, no. 1, pp. 33–80, 2011.
+[16] W. Huleihel and Y. Steinberg, “Channels with cooperation links that may be absent,” IEEE Trans. Inf. Theory, vol. 63,
+no. 9, pp. 5886–5906, 2017.
+[17] U. Pereg and Y. Steinberg, “Arbitrarily varying broadcast channel with uncertain cooperation,” in Proc. Int’l Zurich Semin.
+Inf. Commun. (IZS’2020). ETH Zurich, 2020, pp. 63–67.
+[18] D. Itzhak and Y. Steinberg, “The broadcast channel with degraded message sets and unreliable conference,” IEEE Trans.
+Inf. Theory, vol. 67, no. 9, pp. 5623–5650, 2021.
+[19] U. Pereg, C. Deppe, and H. Boche, “Communication with unreliable entanglement assistance,” IEEE Trans. Inf. Theory,
+vol. 69, no. 7, pp. 4579–4599, 2023.
+[20] U. Pereg, “Communication over entanglement-breaking channels with unreliable entanglement assistance,” Phys. Rev. A,
+vol. 108, no. 4, p. 042616, 2023.
+[21] M. Lederman and U. Pereg, “Secure communication with unreliable entanglement assistance,” in Proc. IEEE Int. Symp.
+Inf. Theory (ISIT’2024), 2024, pp. 1017–1022.
+[22] ——, “Semantic security with unreliable entanglement assistance: Interception and loss,” in Proc. IEEE Inf. Theory
+Workshop (ITW’2024), 2024, pp. 693–698.
+[23] J. Hawellek, M. A. Mross, C. Deppe, and E. A. Jorswieck, “A rate analysis on channels with unreliable entanglement
+assistance,” in Proc. Global Commun. Conf. (GLOBECOM’2025), 2025, pp. 429–434.
+[24] X. Liu and Z. Xi, “Classical communication over quantum multiple-access channel with unreliable entanglement
+assistance,” IEEE Trans. Inf. Theory, vol. 72, no. 6, pp. 4073–4084, 2026.
+[25] S. Pirandola, R. Laurenza, C. Ottaviani, and L. Banchi, “Fundamental limits of repeaterless quantum communications,”
+Nature Communications, vol. 8, p. 15043, 2017.
+[26] I. Devetak and J. Yard, “Exact cost of redistributing multipartite quantum states,” Phys. Rev. Lett., vol. 100, no. 23, p.
+230501, 2008.
+[27] J. T. Yard and I. Devetak, “Optimal quantum source coding with quantum side information at the encoder and decoder,”
+IEEE Trans. Inf. Theory, vol. 55, no. 11, pp. 5339–5351, 2009.
+[28] M. Berta, M. Christandl, and D. Touchette, “Smooth entropy bounds on one-shot quantum state redistribution,” IEEE
+Transactions on Information Theory, vol. 62, no. 3, pp. 1425–1439, 2016.
+[29] N. Datta and F. Leditzky, “Second-order asymptotics for source coding, dense coding, and pure-state entanglement
+conversions,” IEEE Transactions on Information Theory, vol. 61, no. 1, pp. 582–608, 2015.
+[30] M. Christandl, R. König, and R. Renner, “Postselection technique for quantum channels with applications to quantum
+cryptography,” Physical review letters, vol. 102, no. 2, p. 020504, 2009.
+[31] S. Nahar, D. Tupkary, Y. Zhao, N. Lütkenhaus, and E. Y.-Z. Tan, “Postselection technique for optical quantum key
+distribution with improved de Finetti reductions,” PRX Quantum, vol. 5, no. 4, p. 040315, 2024.
+[32] N. Datta and F. Leditzky, “Corrections to “second-order asymptotics for source coding, dense coding, and pure-state
+entanglement conversions”,” IEEE Transactions on Information Theory, vol. 63, no. 4, pp. 2625–2627, 2017.
+[33] Z. Luo and I. Devetak, “Channel simulation with quantum side information,” IEEE Trans. Inf. Theory, vol. 55, no. 3, pp.
+1331–1342, 2009.
+[34] L. Desruisseaux, S. Ducharme, G. Padda, and D. Touchette, “Asymptotic compression of interactive quantum communication using type-constrained de finetti reduction,” arXiv preprint arXiv:2606.24746, 2026.
+
+[35] M. Tomamichel, Quantum Information Processing with Finite Resources: Mathematical Foundations, ser. SpringerBriefs
+in Mathematical Physics. Cham, Switzerland: Springer, 2016, vol. 5.
+[36] M. Tomamichel, R. Colbeck, and R. Renner, “A fully quantum asymptotic equipartition property,” IEEE Trans. Inf. Theory,
+vol. 55, no. 12, pp. 5840–5847, Dec 2009.
+[37] R. Jozsa, M. Horodecki, P. Horodecki, and R. Horodecki, “Universal quantum information compression,” Phys. Rev. Lett.,
+vol. 81, no. 8, p. 1714, 1998.
+[38] A. Winter, “Tight uniform continuity bounds for quantum entropies: conditional entropy, relative entropy distance and
+energy constraints,” Commun. Math. Phys., vol. 347, pp. 291–313, 2016.
+[39] S. Wehner, D. Elkouss, and R. Hanson, “Quantum internet: A vision for the road ahead,” Science, vol. 362, no. 6412, p.
+eaam9288, 2018.
+[40] S. Abruzzo, S. Bratzik, N. K. Bernardes, H. Kampermann, P. van Loock, and D. Bruß, “Quantum repeaters and quantum
+key distribution: Analysis of secret-key rates,” Physical Review A, vol. 87, no. 5, p. 052315, 2013.
+[41] E. A. Van Milligen, C. N. Gagatsos, E. Kaur, D. Towsley, and S. Guha, “Utilizing probabilistic entanglement between
+sensors in quantum networks,” Physical Review Applied, vol. 22, no. 6, p. 064085, 2024.
+[42] I. Csiszár and J. Körner, Information theory: coding theorems for discrete memoryless systems. Cambridge University
+Press, 2011.
+[43] M. M. Wilde, Quantum Information Theory, 2nd ed. Cambridge University Press, 2017.
+
+

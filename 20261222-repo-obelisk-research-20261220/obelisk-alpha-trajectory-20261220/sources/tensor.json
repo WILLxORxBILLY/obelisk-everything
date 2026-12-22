@@ -1,0 +1,260 @@
+{
+  "source": "arxiv",
+  "status": 200,
+  "headers": {
+    "content-type": "application/atom+xml; charset=utf-8"
+  },
+  "data": {
+    "total": 8,
+    "results": [
+      {
+        "id": "http://arxiv.org/abs/2609.11771v2",
+        "title": "Strong Converses for Quantum Channel Capacities from Blowing-Up Lemmata",
+        "abstract": "A quantum channel can transmit quantum states, classical messages, or classical messages that remain secret from its environment. We prove exponential strong converses for all three tasks over arbitrary finite-dimensional memoryless quantum channels, at their respective regularized capacities and allowing arbitrary entangled inputs across channel uses and joint decoding. Above quantum or classical capacity, entanglement fidelity or decoding success probability, respectively, decays exponentially with the number of channel uses. Above private capacity, fidelity to an ideal shared secret key decays exponentially; in particular, vanishing secrecy error forces decoding success to vanish. The proofs combine one-shot quantum blowing-up lemmas, which convert codes with low success into reliable codes with a controlled loss in code size, with a low-degree polynomial approximation of the channel's Stinespring image projector. The loss is governed by the projective tensor norm of the approximation across the receiver--environment bipartition. For memoryless channels, the polynomial construction gives exponential accuracy while keeping the rate loss arbitrarily small, turning the corresponding weak converses into strong converses.",
+        "authors": [
+          "Salman Beigi",
+          "Marco Tomamichel"
+        ],
+        "published": "2026-09-10T16:25:56Z",
+        "updated": "2026-09-30T15:50:09Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2609.11771v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2609.11771v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2609.04469v3",
+        "title": "The phase diagram of injective-to-projective tensor distortion",
+        "abstract": "Let $\\varepsilon$ and $π$ denote the injective and projective tensor norms, respectively. The asymptotic order of the norm of the canonical identity from $\\ell_p^d\\widehat{\\otimes}_{\\varepsilon}\\ell_q^d$ into $\\ell_p^d\\widehat{\\otimes}_π\\ell_q^d$ was determined by Bonet, Defant, Peris and Ramanujan. We determine the asymptotic order of the norm of the corresponding identity from $\\ell_p^n\\widehat{\\otimes}_{\\varepsilon}\\ell_q^m$ into $\\ell_p^n\\widehat{\\otimes}_π\\ell_q^m$ for all $1\\le p,q\\le\\infty$ and independently varying dimensions $n$ and $m$, up to multiplicative constants depending only on the exponents and the scalar field. Writing $p'$ for the conjugate exponent of $p$, in the range $1<p<2<q<p'$ and $n\\ge m$, we obtain the order $\\min\\{m^{1-b+c}(n/m)^β,m^{1-α}\\}$, where $b=1/q$, $c=1/p'$, $α=(b-c)(1/2-b)/(1/2-c)$ and $β=c(b-c)/(1-b-c)$. In particular, we determine the intermediate growth rate and the precise dimensional scale at which the limiting order is attained.",
+        "authors": [
+          "Daniel Nunez-Alarcon",
+          "Daniel Pellegrino",
+          "Joedson Santos"
+        ],
+        "published": "2026-09-03T20:50:38Z",
+        "updated": "2026-11-27T18:22:03Z",
+        "categories": [
+          "math.FA"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2609.04469v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2609.04469v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2503.23168v1",
+        "title": "A Novel Transformed Fibered Rank Approximation with Total Variation Regularization for Tensor Completion",
+        "abstract": "Recently, tensor fibered rank has demonstrated impressive performance by effectively leveraging the global low-rank property in all directions for low-rank tensor completion (LRTC). However, it still has some limitations. Firstly, the typical tensor fibered rank approximation based on tensor nuclear norm (TNN) processes fixed and data-independent transformation, which may not be optimal for the underlying tensor structure. Secondly, it ignores the local piecewise smoothness of the dataset. To address these limitations, we present a nonconvex learnable transformed fibered nuclear norm (NLTFNN) model for LRTC,which uses a learnable transformed fibered nuclear norm with Log-Determinant (LTFNNLog) as tensor fibered rank approximation, and employs a total variation (TV) regularization to explore local piecewise smoothness. An efficient algorithm based on the alternating direction method of multipliers (ADMM) is developed to solve NLTFNN and the convergence of the algorithm is proved theoretically. Experiments on various datasets show the superiority of NLTFNN over several existing methods.",
+        "authors": [
+          "Ziming Chen",
+          "Xiaoqing Zhang"
+        ],
+        "published": "2025-03-29T17:51:24Z",
+        "updated": "2025-03-29T17:51:24Z",
+        "categories": [
+          "math.NA"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2503.23168v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2503.23168v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2501.04565v2",
+        "title": "Learnable Scaled Gradient Descent for Guaranteed Robust Tensor PCA",
+        "abstract": "Robust tensor principal component analysis (RTPCA) aims to separate the low-rank and sparse components from multi-dimensional data, making it an essential technique in the signal processing and computer vision fields. Recently emerging tensor singular value decomposition (t-SVD) has gained considerable attention for its ability to better capture the low-rank structure of tensors compared to traditional matrix SVD. However, existing methods often rely on the computationally expensive tensor nuclear norm (TNN), which limits their scalability for real-world tensors. To address this issue, we explore an efficient scaled gradient descent (SGD) approach within the t-SVD framework for the first time, and propose the RTPCA-SGD method. Theoretically, we rigorously establish the recovery guarantees of RTPCA-SGD under mild assumptions, demonstrating that with appropriate parameter selection, it achieves linear convergence to the true low-rank tensor at a constant rate, independent of the condition number. To enhance its practical applicability, we further propose a learnable self-supervised deep unfolding model, which enables effective parameter learning. Numerical experiments on both synthetic and real-world datasets demonstrate the superior performance of the proposed methods while maintaining competitive computational efficiency, especially consuming less time than RTPCA-TNN.",
+        "authors": [
+          "Lanlan Feng",
+          "Ce Zhu",
+          "Yipeng Liu",
+          "Saiprasad Ravishankar",
+          "Longxiu Huang"
+        ],
+        "published": "2025-01-08T15:25:19Z",
+        "updated": "2025-01-17T05:13:06Z",
+        "categories": [
+          "cs.CV"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2501.04565v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2501.04565v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2412.18847v1",
+        "title": "TPCH: Tensor-interacted Projection and Cooperative Hashing for Multi-view Clustering",
+        "abstract": "In recent years, anchor and hash-based multi-view clustering methods have gained attention for their efficiency and simplicity in handling large-scale data. However, existing methods often overlook the interactions among multi-view data and higher-order cooperative relationships during projection, negatively impacting the quality of hash representation in low-dimensional spaces, clustering performance, and sensitivity to noise. To address this issue, we propose a novel approach named Tensor-Interacted Projection and Cooperative Hashing for Multi-View Clustering(TPCH). TPCH stacks multiple projection matrices into a tensor, taking into account the synergies and communications during the projection process. By capturing higher-order multi-view information through dual projection and Hamming space, TPCH employs an enhanced tensor nuclear norm to learn more compact and distinguishable hash representations, promoting communication within and between views. Experimental results demonstrate that this refined method significantly outperforms state-of-the-art methods in clustering on five large-scale multi-view datasets. Moreover, in terms of CPU time, TPCH achieves substantial acceleration compared to the most advanced current methods. The code is available at \\textcolor{red}{\\url{https://github.com/jankin-wang/TPCH}}.",
+        "authors": [
+          "Zhongwen Wang",
+          "Xingfeng Li",
+          "Yinghui Sun",
+          "Quansen Sun",
+          "Yuan Sun",
+          "Han Ling",
+          "Jian Dai",
+          "Zhenwen Ren"
+        ],
+        "published": "2024-12-25T09:22:11Z",
+        "updated": "2024-12-25T09:22:11Z",
+        "categories": [
+          "cs.LG"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2412.18847v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2412.18847v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2308.01677v1",
+        "title": "Efficiency of First-Order Methods for Low-Rank Tensor Recovery with the Tensor Nuclear Norm Under Strict Complementarity",
+        "abstract": "We consider convex relaxations for recovering low-rank tensors based on constrained minimization over a ball induced by the tensor nuclear norm, recently introduced in \\cite{tensor_tSVD}. We build on a recent line of results that considered convex relaxations for the recovery of low-rank matrices and established that under a strict complementarity condition (SC), both the convergence rate and per-iteration runtime of standard gradient methods may improve dramatically. We develop the appropriate strict complementarity condition for the tensor nuclear norm ball and obtain the following main results under this condition: 1. When the objective to minimize is of the form $f(\\mX)=g(\\mA\\mX)+\\langle{\\mC,\\mX}\\rangle$ , where $g$ is strongly convex and $\\mA$ is a linear map (e.g., least squares), a quadratic growth bound holds, which implies linear convergence rates for standard projected gradient methods, despite the fact that $f$ need not be strongly convex. 2. For a smooth objective function, when initialized in certain proximity of an optimal solution which satisfies SC, standard projected gradient methods only require SVD computations (for projecting onto the tensor nuclear norm ball) of rank that matches the tubal rank of the optimal solution. In particular, when the tubal rank is constant, this implies nearly linear (in the size of the tensor) runtime per iteration, as opposed to super linear without further assumptions. 3. For a nonsmooth objective function which admits a popular smooth saddle-point formulation, we derive similar results to the latter for the well known extragradient method. An additional contribution which may be of independent interest, is the rigorous extension of many basic results regarding tensors of arbitrary order, which were previously obtained only for third-order tensors.",
+        "authors": [
+          "Dan Garber",
+          "Atara Kaplan"
+        ],
+        "published": "2023-08-03T10:31:22Z",
+        "updated": "2023-08-03T10:31:22Z",
+        "categories": [
+          "math.OC",
+          "cs.LG",
+          "stat.ML"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2308.01677v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2308.01677v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2302.14219v1",
+        "title": "Approximating Tensor Norms via Sphere Covering: Bridging the Gap Between Primal and Dual",
+        "abstract": "The matrix spectral and nuclear norms appear in enormous applications. The generalizations of these norms to higher-order tensors is becoming increasingly important but unfortunately they are NP-hard to compute or even approximate. Although the two norms are dual to each other, the best known approximation bound achieved by polynomial-time algorithms for the tensor nuclear norm is worse than that for the tensor spectral norm. In this paper, we bridge this gap by proposing deterministic algorithms with the best bound for both tensor norms. Our methods not only improve the approximation bound for the nuclear norm, but are also data independent and easily implementable comparing to existing approximation methods for the tensor spectral norm. The main idea is to construct a selection of unit vectors that can approximately represent the unit sphere, in other words, a collection of spherical caps to cover the sphere. For this purpose, we explicitly construct several collections of spherical caps for sphere covering with adjustable parameters for different levels of approximations and cardinalities. These readily available constructions are of independent interest as they provide a powerful tool for various decision making problems on spheres and related problems. We believe the ideas of constructions and the applications to approximate tensor norms can be useful to tackle optimization problems over other sets such as the binary hypercube.",
+        "authors": [
+          "Simai He",
+          "Haodong Hu",
+          "Bo Jiang",
+          "Zhening Li"
+        ],
+        "published": "2023-02-28T00:47:33Z",
+        "updated": "2023-02-28T00:47:33Z",
+        "categories": [
+          "math.OC"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2302.14219v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2302.14219v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2206.12142v1",
+        "title": "ER: Equivariance Regularizer for Knowledge Graph Completion",
+        "abstract": "Tensor factorization and distanced based models play important roles in knowledge graph completion (KGC). However, the relational matrices in KGC methods often induce a high model complexity, bearing a high risk of overfitting. As a remedy, researchers propose a variety of different regularizers such as the tensor nuclear norm regularizer. Our motivation is based on the observation that the previous work only focuses on the \"size\" of the parametric space, while leaving the implicit semantic information widely untouched. To address this issue, we propose a new regularizer, namely, Equivariance Regularizer (ER), which can suppress overfitting by leveraging the implicit semantic information. Specifically, ER can enhance the generalization ability of the model by employing the semantic equivariance between the head and tail entities. Moreover, it is a generic solution for both distance based models and tensor factorization based models. The experimental results indicate a clear and substantial improvement over the state-of-the-art relation prediction methods.",
+        "authors": [
+          "Zongsheng Cao",
+          "Qianqian Xu",
+          "Zhiyong Yang",
+          "Qingming Huang"
+        ],
+        "published": "2022-06-24T08:18:05Z",
+        "updated": "2022-06-24T08:18:05Z",
+        "categories": [
+          "cs.AI"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2206.12142v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2206.12142v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      }
+    ]
+  }
+}

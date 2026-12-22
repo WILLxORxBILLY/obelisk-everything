@@ -1,0 +1,656 @@
+{
+  "source": "openalex",
+  "status": 200,
+  "headers": {
+    "content-type": "application/json",
+    "x-ratelimit-cost-usd": "0.0001",
+    "x-ratelimit-credits-used": "1",
+    "x-ratelimit-limit": "1000",
+    "x-ratelimit-limit-usd": "0.1",
+    "x-ratelimit-onetime-remaining": "0",
+    "x-ratelimit-prepaid-remaining-usd": "0",
+    "x-ratelimit-remaining": "848",
+    "x-ratelimit-remaining-usd": "0.0848",
+    "x-ratelimit-reset": "8587"
+  },
+  "data": {
+    "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 120,
+      "db_response_time_ms": 56,
+      "page": 1,
+      "per_page": 100,
+      "groups_count": null,
+      "x_query": {
+        "oql": "get works since 2020-01-01 citing (W1839137787), newest first",
+        "x_new_oql": "get works since 2020-01-01 citing (W1839137787), newest first",
+        "oqo": {
+          "get_rows": "works",
+          "filter_rows": [
+            {
+              "column_id": "from_publication_date",
+              "value": "2020-01-01"
+            },
+            {
+              "column_id": "referenced_works",
+              "value": "W1839137787"
+            }
+          ],
+          "sort_by": [
+            {
+              "column_id": "publication_date",
+              "direction": "desc"
+            }
+          ]
+        },
+        "url": "/works?filter=from_publication_date:2020-01-01,referenced_works:W1839137787&sort=publication_date:desc&per_page=100",
+        "order": "newest first",
+        "order_default": false
+      },
+      "cost_usd": 0.0001
+    },
+    "results": [
+      {
+        "id": "https://openalex.org/W7252839287",
+        "doi": "https://doi.org/10.5281/zenodo.25393327",
+        "title": "Matching recall on a 156-qubit processor: a four-qubit message against the best four-bit classical message found",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7252890673",
+        "doi": "https://doi.org/10.5281/zenodo.25377357",
+        "title": "Physical Limits of Knowledge Accumulation in Self-Improving Intelligence: Adaptive Experiments, Reliable Memory, and the Limits of Entropy Bounds",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7167027607",
+        "doi": "https://doi.org/10.1103/kp1b-pf1m",
+        "title": "Quantum memory advantage from contextuality",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7252549736",
+        "doi": "https://doi.org/10.5281/zenodo.25300146",
+        "title": "Complement sampling on a superconducting processor, and how far one two-qubit gate beats the classical bound",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7252553407",
+        "doi": "https://doi.org/10.83249/2meg-y078",
+        "title": "Building a Unified Theory of Information",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7252592158",
+        "doi": "https://doi.org/10.5281/zenodo.25282812",
+        "title": "The Precision and Depth Costs of Overwriting a Bit with Softmax Attention",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7252733060",
+        "doi": "https://doi.org/10.48550/arxiv.2612.26614",
+        "title": "Federated Learning Beyond Training: From Keeping Data Local to Keeping Decisions Private",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7252419575",
+        "doi": "https://doi.org/10.5281/zenodo.25242770",
+        "title": "What Must a Robot Remember Before It Knows the Return Budget?",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7250974826",
+        "doi": "https://doi.org/10.83249/s2zk-6b42",
+        "title": "Can a Physical Record Distinguish a Measurement From a Simulation? A Record Can Preserve Evidence of Origin While Losing a Prediction",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7250350475",
+        "doi": "https://doi.org/10.48550/arxiv.2612.16703",
+        "title": "Quantum Memory beyond Classical Bounds for Long-Context Language Models",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7251523003",
+        "doi": "https://doi.org/10.48550/arxiv.2612.17560",
+        "title": "The Limits of Quantum Information Reuse: Tight Direct Sums for Hidden Matching",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7249717314",
+        "doi": "https://doi.org/10.5281/zenodo.25025801",
+        "title": "Exact and Near-Exact Memory Bounds for BF16 Softmax Attention under Rounded Observation",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7248804192",
+        "doi": "https://doi.org/10.66977/xsci.2612.0014",
+        "title": "Fast active learning can require growing memory - A counterexample at inference dimension three and an exact law for reliable prediction",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7248824950",
+        "doi": "https://doi.org/10.5281/zenodo.24963272",
+        "title": "Criptografía EMQR-CTNet: acción, reentrada y confidencialidad",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7247621738",
+        "doi": "https://doi.org/10.5281/zenodo.24917113",
+        "title": "You Are Living in a Computer Simulation: A Mathematical Theory of Global Self-Projection",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7242617869",
+        "doi": "https://doi.org/10.5281/zenodo.24830869",
+        "title": "Intrinsic Causal Obstructions and the Rational Spectrum of Quantum Resource Divergence",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7242542469",
+        "doi": "https://doi.org/10.48550/arxiv.2612.05055",
+        "title": "Exact Rigidity of Optimal $(n,n-1)$ Quantum Random Access Codes",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7242074424",
+        "doi": "https://doi.org/10.5281/zenodo.24759609",
+        "title": "Drawing the next token with a photon: a saturable absorber in place of the softmax",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7242105572",
+        "doi": "https://doi.org/10.5281/zenodo.24758338",
+        "title": "Banks of gated memories and a rewritable store under the fixed-weight rule, on a public benchmark",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7242121342",
+        "doi": "https://doi.org/10.5281/zenodo.24758291",
+        "title": "A language model for pixels that count photons around passive glass",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7242128494",
+        "doi": "https://doi.org/10.5281/zenodo.24758321",
+        "title": "A writable optical store beside a fixed model: recall without attention",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7242149842",
+        "doi": "https://doi.org/10.5281/zenodo.24760132",
+        "title": "QGPT–QMPU: Model–Hardware Co-Design for Quantum-Native Artificial Intelligence on Resource-Constrained Devices",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7242181204",
+        "doi": "https://doi.org/10.5281/zenodo.24758258",
+        "title": "A language model for a fixed optical chip: the state kept in light, no gate computed",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7242303598",
+        "doi": "https://doi.org/10.5281/zenodo.24758305",
+        "title": "A registered test of a quantum memory on matching recall: the square-root law",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7242215909",
+        "doi": "https://doi.org/10.48550/arxiv.2612.01765",
+        "title": "Steady-State Coherence and Condensation under Local Dephasing",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7240944763",
+        "doi": "https://doi.org/10.5281/zenodo.24665029",
+        "title": "What must an observer remember before receiving a quantum reference frame?",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7241978768",
+        "doi": "https://doi.org/10.48550/arxiv.2611.39321",
+        "title": "Preview-Guided Memory: Learning to Reread for Long-Context Reasoning",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7239849439",
+        "doi": "https://doi.org/10.5281/zenodo.24540439",
+        "title": "Repeated quantum state generation from finite memory",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7237187326",
+        "doi": "https://doi.org/10.48550/arxiv.2611.26574",
+        "title": "Classical Oracle Separation of QMA from the QCMA Hierarchy and Quantum Cryptography Even When P = QCMA",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7239979036",
+        "doi": null,
+        "title": "Partially commutative polynomial optimisation and Semi-Device-Independent QKD",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7224759800",
+        "doi": "https://doi.org/10.48550/arxiv.2610.38429",
+        "title": "Polynomial-Time Constructions of Asymptotically Good Random Access Codes from Linear Codes",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7223440101",
+        "doi": "https://doi.org/10.5281/zenodo.23620370",
+        "title": "The Volumetric Time Model 4.0",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7223457775",
+        "doi": "https://doi.org/10.5281/zenodo.23619057",
+        "title": "Read, Compute, Renew: Persistent Registers, Workspace Dynamics, and Selective Quiescence in Open Systems",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7223068227",
+        "doi": "https://doi.org/10.5281/zenodo.23510623",
+        "title": "Given the lattice: Relational Coherence and the Keeping of the Living, a Universal Protection Theory",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7221766629",
+        "doi": "https://doi.org/10.5281/zenodo.23357639",
+        "title": "Snuffy: Relational Coherence and the Keeping of the Living (version 1)",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7221140789",
+        "doi": "https://doi.org/10.5281/zenodo.23268845",
+        "title": "ORYNTHRA-H6: Branch-Covariant Compression and an Exact Representation-Deficit Law for Bosonic Memory",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7221577026",
+        "doi": "https://doi.org/10.48550/arxiv.2610.12806",
+        "title": "Trainable Quantum-Native Language Models: Dissipative Memory, Capacity Limits, and Hardware Validation",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7213913190",
+        "doi": "https://doi.org/10.1103/6yzk-2q6j",
+        "title": "Prepare and broadcast scenario",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7220437811",
+        "doi": "https://doi.org/10.1038/s41598-026-74272-2",
+        "title": "Quantum random access codes for image transmission",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7220748537",
+        "doi": "https://doi.org/10.48550/arxiv.2610.03377",
+        "title": "No Size-Preserving Amplification with Quantum Advice",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7213894384",
+        "doi": "https://doi.org/10.1088/1367-2630/aeaa78",
+        "title": "Certified quantum advantage in entanglement-assisted prepare-measure random-access-code",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7216138370",
+        "doi": "https://doi.org/10.48550/arxiv.2610.02068",
+        "title": "Sequential Capacity of Quantum Processes with Finite Memory",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7216529786",
+        "doi": "https://doi.org/10.48550/arxiv.2610.00440",
+        "title": "Finite-blocklength classical communication over the quantum erasure channel with and without classical feedback",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7214179014",
+        "doi": "https://doi.org/10.21203/rs.3.rs-10997700/v1",
+        "title": "Finite-classical-record quantum state reconstruction: one-shot bounds and acquisition limits",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7214080388",
+        "doi": "https://doi.org/10.5281/zenodo.22907532",
+        "title": "The Cost of Recovering Information: Sharp Exactification and Optimal Retention of Gaussian Experiments",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7212302853",
+        "doi": "https://doi.org/10.5281/zenodo.22716154",
+        "title": "Marginal Information Persistence and Vanishing Accessible Information in Concatenated Entanglement-Assisted Random Access Codes.",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7212250033",
+        "doi": "https://doi.org/10.48550/arxiv.2609.11901",
+        "title": "EFI Pairs Without One-Way Puzzles: Oracle Separations from Communication Complexity",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7212176778",
+        "doi": "https://doi.org/10.48550/arxiv.2609.10289",
+        "title": "On the Limits of Quantum Multiparty Simultaneous Communication",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7211965361",
+        "doi": "https://doi.org/10.5281/zenodo.22652087",
+        "title": "Random exclusion codes as vector random walks",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7204460871",
+        "doi": "https://doi.org/10.48550/arxiv.2608.25151",
+        "title": "No Free Compression in Quantum Relaxations for Optimization",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7203996373",
+        "doi": "https://doi.org/10.5281/zenodo.22052596",
+        "title": "Marginal Information Persistence at the Tsirelson Boundary: Complete-Register Correlations and Rényi Finite-Depth Structure",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7202258508",
+        "doi": "https://doi.org/10.48550/arxiv.2608.11066",
+        "title": "Quantum Coordination Advantages in AI State-Tracking Tasks: Semantic Compilation and Latent Memory",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7202199124",
+        "doi": "https://doi.org/10.48550/arxiv.2608.09347",
+        "title": "Binary code rate bounds via classical--quantum channels",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7201834438",
+        "doi": "https://doi.org/10.48550/arxiv.2608.05240",
+        "title": "One Qubit Can Beat One Bit: Quantum Advantage for Post-Training Quantization",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7170075230",
+        "doi": "https://doi.org/10.5281/zenodo.21482593",
+        "title": "Quantum Oracle Sketching from Correlated Classical Samples",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W4403666344",
+        "doi": "https://doi.org/10.1016/j.jedc.2026.105388",
+        "title": "Consumable data via quantum communication",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7165751443",
+        "doi": "https://doi.org/10.1103/fcz5-2g3w",
+        "title": "Analytical construction of (n, n − 1) -quantum random access codes saturating the conjectured bound",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7223436642",
+        "doi": "https://doi.org/10.48550/arxiv.2607.10414",
+        "title": "Optimal Average Success Probabilities of Binary $(n,n-1)$ and $(n,n-2)$ Quantum Random Access Codes",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W4417118007",
+        "doi": "https://doi.org/10.1103/sdgn-mr8d",
+        "title": "Unbounded entanglement-sustaining sequential local quantum state discrimination",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7164497126",
+        "doi": "https://doi.org/10.48550/arxiv.2606.13559",
+        "title": "Approximate quantum error correction theory of non-isometric codes",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W4415318195",
+        "doi": "https://doi.org/10.1145/3798129.3800799",
+        "title": "Magic and Communication Complexity",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7163702280",
+        "doi": "https://doi.org/10.48550/arxiv.2606.05604",
+        "title": "Decoder-Consistent Hamiltonians for POVM-Based Quantum Relaxations",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7155569475",
+        "doi": "https://doi.org/10.48550/arxiv.2604.21274",
+        "title": "Random Access Codes: Explicit Constructions, Optimality, and Classical-Quantum Gaps",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7140309903",
+        "doi": "https://doi.org/10.48550/arxiv.2603.22427",
+        "title": "Predictive supremacy of informationally-restricted quantum perceptron",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7134138750",
+        "doi": "https://doi.org/10.5281/zenodo.18896441",
+        "title": "Why the Tsirelson Bound Emerges in Concatenated Information Causality: Exact Marginal Persistence and Local Universality",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7133331508",
+        "doi": "https://doi.org/10.48550/arxiv.2603.00544",
+        "title": "On Best-Possible One-Time Programs",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7131410743",
+        "doi": "https://doi.org/10.48550/arxiv.2602.19259",
+        "title": "Quantum Sketches, Hashing, and Approximate Nearest Neighbors",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W4417223396",
+        "doi": "https://doi.org/10.1088/2058-9565/ae426a",
+        "title": "Quantum inputs in the prepare-and-measure scenario and stochastic teleportation",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7128682014",
+        "doi": "https://doi.org/10.48550/arxiv.2602.10206",
+        "title": "Communication complexity bounds from information causality",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7128081283",
+        "doi": "https://doi.org/10.48550/arxiv.2602.05781",
+        "title": "Advanced Quantum Communication and Quantum Networks -- From basic research to future applications",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7203890623",
+        "doi": "https://doi.org/10.4230/lipics.mfcs.2026.78",
+        "title": "Randomized and Quantum Lifting for One-Way Conservative NOF Model",
+        "publication_year": 2026
+      },
+      {
+        "id": "https://openalex.org/W7115189890",
+        "doi": "https://doi.org/10.1007/s11128-025-05015-x",
+        "title": "Authenticated sublinear quantum private information retrieval",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4417114459",
+        "doi": "https://doi.org/10.1007/s00220-025-05517-w",
+        "title": "Testing and Learning Structured Quantum Hamiltonians",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4221159255",
+        "doi": "https://doi.org/10.1109/qai63978.2025.00011",
+        "title": "Information-Theoretic Limits of Quantum Learning via Data Compression",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4414757388",
+        "doi": "https://doi.org/10.1103/glty-kkbp",
+        "title": "Prepare-and-Measure Scenarios with Photon-Number Constraints",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4414591995",
+        "doi": "https://doi.org/10.48550/arxiv.2509.09813",
+        "title": "Nearly optimal algorithms to learn sparse quantum Hamiltonians in physically motivated distances",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4415057941",
+        "doi": "https://doi.org/10.48550/arxiv.2509.07255",
+        "title": "Demonstrating an unconditional separation between quantum and classical information resources",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4416874385",
+        "doi": "https://doi.org/10.1109/qce65121.2025.00015",
+        "title": "Combinatorial Optimization with Few Qubits",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4413094294",
+        "doi": "https://doi.org/10.1038/s41598-025-13543-w",
+        "title": "Non-variational quantum random access optimization with alternating operator ansatz",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4410953734",
+        "doi": "https://doi.org/10.1364/optica.551264",
+        "title": "Higher-dimensional symmetric informationally complete measurement via programmable photonic integrated optics",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4411320005",
+        "doi": "https://doi.org/10.1145/3717823.3718289",
+        "title": "Testing and Learning Structured Quantum Hamiltonians",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4414898880",
+        "doi": "https://doi.org/10.48550/arxiv.2506.01903",
+        "title": "Getting almost all the bits from a quantum random access code",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4410401214",
+        "doi": "https://doi.org/10.3390/quantum7020024",
+        "title": "Theory and Applications of Quantum Hashing",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4409994376",
+        "doi": "https://doi.org/10.1103/physreva.111.042433",
+        "title": "Binarization of multioutcome measurements in high-dimensional quantum correlation experiments",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4407943674",
+        "doi": "https://doi.org/10.22331/q-2025-02-25-1643",
+        "title": "Simple and general bounds on quantum random access codes",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4407688916",
+        "doi": "https://doi.org/10.22331/q-2025-02-18-1637",
+        "title": "Information capacity of quantum communication under natural physical assumptions",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4406403640",
+        "doi": "https://doi.org/10.22331/q-2025-01-15-1594",
+        "title": "Recursive Quantum Relaxation for Combinatorial Optimization Problems",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W7109955216",
+        "doi": null,
+        "title": "Consumable Data via Quantum Communication",
+        "publication_year": 2025
+      },
+      {
+        "id": "https://openalex.org/W4405530496",
+        "doi": "https://doi.org/10.22331/q-2024-12-18-1573",
+        "title": "Port-Based State Preparation and Applications",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4410825402",
+        "doi": "https://doi.org/10.47749/t/unicamp.2024.1456443",
+        "title": "Multipartite Bell nonlocality and communication problems",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4405022554",
+        "doi": "https://doi.org/10.1103/revmodphys.96.045006",
+        "title": "Semidefinite programming relaxations for quantum correlations",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4403426041",
+        "doi": "https://doi.org/10.1007/978-981-97-6722-9_3",
+        "title": "Quantum Point Obfuscation",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4402678425",
+        "doi": "https://doi.org/10.1103/physreva.110.032427",
+        "title": "Self-testing of semisymmetric informationally complete measurements in a qubit prepare-and-measure scenario",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4404638190",
+        "doi": "https://doi.org/10.29393/tmudec-90qf1tp90",
+        "title": "Tareas prácticas de información cuántica mediante el uso de fotones correlacionados en polarización.",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4391747191",
+        "doi": "https://doi.org/10.3390/app14041490",
+        "title": "Unary Quantum Finite State Automata with Control Language",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W3213854893",
+        "doi": "https://doi.org/10.1109/tqe.2024.3421294",
+        "title": "Approximate Solutions of Combinatorial Problems via Quantum Relaxations",
+        "publication_year": 2024
+      },
+      {
+        "id": "https://openalex.org/W4379114543",
+        "doi": "https://doi.org/10.1002/9781119905172.ch3",
+        "title": "Analysis of Design Quantum Multiplexer Using CSWAP and Controlled‐R Gates",
+        "publication_year": 2023
+      },
+      {
+        "id": "https://openalex.org/W4377690911",
+        "doi": "https://doi.org/10.1007/s11467-023-1293-3",
+        "title": "A probabilistic model of quantum states for classical data security",
+        "publication_year": 2023
+      },
+      {
+        "id": "https://openalex.org/W4367549980",
+        "doi": "https://doi.org/10.1007/s11128-023-03924-3",
+        "title": "Expanding the sharpness parameter area based on sequential $$3{\\rightarrow }1$$ parity-oblivious quantum random access code",
+        "publication_year": 2023
+      },
+      {
+        "id": "https://openalex.org/W4365451810",
+        "doi": "https://doi.org/10.22331/q-2023-04-13-976",
+        "title": "Privacy and correctness trade-offs for information-theoretically secure quantum homomorphic encryption",
+        "publication_year": 2023
+      }
+    ],
+    "group_by": []
+  }
+}

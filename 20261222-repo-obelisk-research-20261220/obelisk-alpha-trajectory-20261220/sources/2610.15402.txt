@@ -1,0 +1,3952 @@
+1
+
+Wyner’s Common Information and the
+Common Entropy are NP-Hard to compute
+Roberto Bruno
+
+Ugo Vaccaro
+
+Department of Computer Science, University of Salerno
+84084 Fisciano (SA), Italy
+
+arXiv:2610.15402v2 [cs.IT] 24 Nov 2026
+
+Email:{rbruno,uvaccaro}@unisa.it
+
+Abstract
+Wyner’s common information J(PXY ) and the common entropy G(PXY ) of a pair of finite random
+variables (X, Y ) with joint distribution PXY minimize, respectively, the mutual information I(X, Y ; W )
+and the entropy H(W ) over all auxiliary random variables W that make X and Y conditionally
+independent. We prove that both quantities are NP-hard to compute, by polynomial-time reductions
+from the Maximum Edge Biclique problem. Moreover, unless P = NP, no polynomial-time algorithm
+can approximate J(PXY ) within an additive error 1/(8N 2 ), or G(PXY ) within an additive error 1/(2N ),
+where N is the number of positive entries of PXY .
+
+Keywords: common information; common entropy; conditional independence; NP-hardness; computational complexity.
+I. I NTRODUCTION
+How much shared randomness is needed for two processors, acting independently once that randomness
+is given, to generate a prescribed joint distribution? This question leads to two related information
+measures. For a probability table PXY of finite-valued random variables (X, Y ), the first is the Wyner’s
+common information [21] defined as
+J(PXY ) =
+
+inf
+
+W : X and Y are conditionally
+independent given W
+
+I(X, Y ; W ),
+
+(1)
+
+H(W ),
+
+(2)
+
+and the second is the common entropy
+G(PXY ) =
+
+inf
+
+W : X and Y are conditionally
+independent given W
+
+2
+
+introduced by Kumar, Li, and El Gamal [13]. In both infima, the pair of random variables (X, Y ) has
+distribution PXY , the auxiliary random variable W takes finitely many values and makes X and Y
+conditionally independent.
+Wyner gave two interpretations of J(PXY ). In the Gray–Wyner source-coding network [6], J(PXY ) is
+the minimum rate of the message sent to both decoders when the total coding rate approaches H(X, Y )
+and the reconstruction errors vanish. It also characterizes the asymptotic rate of shared randomness needed
+by two separate terminals to generate independent copies of (X, Y ) with arbitrarily small error. Related
+generation and synthesis problems are surveyed in [11], [16], [25]. The common entropy G(PXY ) [13]
+concerns exact generation of a single pair (X, Y ), where the prescribed distribution must be reproduced
+without error.
+These measures also have applications beyond source coding. Kocaoglu et al. [12] used common entropy in causal inference, while Jiang and Kocaoglu [10] developed a conditional version for instrumental
+variable testing and partial identification. Common-information representations also arise in multiview
+learning and component analysis [9], [17]. A second connection is to nonnegative matrix factorization. If
+a probability table has nonnegative rank s, a factorization into s nonnegative rank-one matrices supplies
+an admissible auxiliary with at most s values. Consequently,
+J(PXY ) ≤ G(PXY ) ≤ log rank+ (PXY ).
+
+(3)
+
+Braun and Pokutta [2] used Wyner’s common information to obtain lower bounds related to extension
+complexity, whose connection to nonnegative rank goes back to Yannakakis [22]. Braun, Jain, Lee, and
+Pokutta [1] characterized J through the asymptotic behavior of nonnegative rank under tensor powers
+and small perturbations. Earlier variational bounds for J were obtained by Witsenhausen [20]. Other
+results related to the computation of the Wyner’s common information are contained in [8], [18].
+
+A. Our results
+In this paper, we prove that computing Wyner’s common information and the common entropy is
+NP-hard. More precisely, we show that the problems of deciding whether J(PXY ) or G(PXY ) is at most
+a given rational threshold are NP-hard, and that both quantities remain hard to approximate within an
+inverse-polynomial additive error.
+All the results are proved by polynomial-time reductions from the M AXIMUM E DGE B ICLIQUE
+problem, which is NP-complete [14], and the two reductions share a common construction, which we
+describe in Section III. The starting point is a simple observation. An admissible auxiliary W decomposes
+the table PXY into a sum of matrices, one for each value of W , and, since X and Y are conditionally
+
+3
+
+independent given W , the positive entries of each matrix form a rectangle, that is, a set of the form
+R × C = {(x, y) : x ∈ R, y ∈ C}, for some set R of rows and some set C of columns (Section III-A).
+
+Hence the admissible auxiliaries of PXY depend on how large the rectangles of positive entries of
+PXY can be. This naturally leads to a reduction from M AXIMUM E DGE B ICLIQUE, which asks whether
+
+a bipartite graph has a biclique with many edges, that is, whether its biadjacency matrix has a large
+rectangle of ones.
+The use of large rectangles, or equivalently bicliques, has precedents in the common-information literature. Witsenhausen’s convex-geometric treatment of J [20], developed further in [1], studies decompositions into product distributions, whose supports are rectangles. Han and Kobayashi [7] characterized the
+asymptotic sizes of rectangular subsets of partially jointly typical sets through conditional-independence
+auxiliaries, thereby connecting large rectangles to Wyner’s common information. Yu, Anantharam, and
+Chen [23] studied biclique rate regions of joint-type graphs and clarified the distinction between exact
+bicliques and the approximate rectangles arising in the earlier typicality formulation. For the common
+entropy G, the product-mixture formulation of Kumar, Li, and El Gamal [13], and the one-shot Rényi
+common-entropy characterizations of Yu and Tan [24], provide related structural connections to nonnegative factorizations and rectangular supports. These works motivated the combinatorial viewpoint adopted
+here. More precisely, we provide polynomial-time reductions from M AXIMUM E DGE B ICLIQUE for the
+finite-table Shannon objectives J and G, with explicit thresholds and inverse-polynomial gaps.
+Both reductions begin by transforming an instance of M AXIMUM E DGE B ICLIQUE into a Boolean
+matrix A with exactly d ones in each row. The original instance is a yes-instance if and only if A
+contains a rectangle of ones with more than d entries (Section III-D). From A, we then construct a
+probability table PXY whose rows have equal mass. We use W = X as a reference auxiliary, which
+corresponds to the decomposition of the table PXY into its rows. If the table PXY has n rows and each
+has mass 1/n, then the auxiliary W = X satisfies
+I(X, Y ; W ) = H(W ) = H(X) = log n.
+
+The question is whether another admissible auxiliary can achieve a smaller value of the objective being
+minimized.
+For Wyner’s common information (Section IV), we obtain PXY by dividing the Boolean matrix A by
+its total number N of ones. Thus every positive entry of PXY equals 1/N . If every rectangle of ones
+in A has at most d entries, then we show that the auxiliary W = X is optimal and J(PXY ) = log n.
+Otherwise, a rectangle with more than d entries allows us to construct an admissible auxiliary W such
+
+4
+
+that
+I(X, Y ; W ) < log n −
+
+1
+.
+4N 2
+
+This gap proves the NP-hardness of W YNER T HRESHOLD and gives an explicit hardness bound for
+approximation: unless P = NP, no polynomial-time algorithm can approximate J(PXY ) within additive
+error 1/(8N 2 ) (Theorem 1).
+For the common entropy (Section V), the preceding construction does not suffice. The entropy H(W )
+depends only on the probabilities Pr(W = w). To guarantee a decrease in H(W ), our argument requires
+the new product component supported on a rectangle to have probability mass greater than e times the
+probability mass of a single row, where e = exp(1). We therefore modify PXY in two ways. First, we
+replace each row of A by sufficiently many copies, increasing the probability mass of a large rectangle
+relative to that of an individual row. Second, for each row, we add a positive entry in a new column
+whose other entries are zero. This ensures that every admissible mixture of product distributions contains,
+for each row, at least one component supported entirely on that row. With these modifications, W = X is
+optimal whenever A contains no rectangle of ones with more than d entries. A sufficiently large rectangle,
+however, allows us to construct an admissible auxiliary W satisfying
+H(W ) < H(X) −
+
+1
+.
+N
+
+This proves both the NP-hardness of C OMMON E NTROPY T HRESHOLD and the hardness of approximating
+G(PXY ): unless P = NP, no polynomial-time algorithm can approximate G(PXY ) within additive error
+1/(2N ) (Theorem 2).
+
+Finally, in Section VI, we show that the hardness does not depend on the zero entries of the tables
+produced by the reductions, that is, the hard instances constitute a much larger class. To this end, we
+replace the zeros by a very small mass, and we show that this changes J and G only slightly. Hence
+the same thresholds still work, and both problems remain hard on strictly positive tables. Specifically,
+unless P = NP, no polynomial-time algorithm can approximate J(PXY ) within additive error 1/(16L2 ),
+or G(PXY ) within additive error 8/L, where L is the number of entries of PXY (Theorem 3).
+All our results hold in the standard bit model of computation, with rational input distributions and
+rational thresholds.
+B. Organization of the paper
+In Section II, we introduce the notation and formally define the decision problems we study. In
+Section III, we collect the common ingredients of both reductions. Namely, we show that admissible
+auxiliaries correspond to rank-one decompositions of the probability table, we introduce the auxiliary
+
+5
+
+random variable WF , constructed by extracting a rank-one matrix F from the probability table and
+splitting the remainder into its rows, and we bring the instances of M AXIMUM E DGE B ICLIQUE into a
+regular form. In Section IV, we prove the hardness of Wyner’s common information. In Section V, we
+prove the hardness of the common entropy. In Section VI, we extend these results to strictly positive
+tables. Section VII contains some concluding remarks and open problems.
+II. P RELIMINARIES
+A. Notation
+All alphabets throughout the paper are finite and nonempty. We denote by log the logarithm in base
+2, by ln the natural logarithm. Let
+ϕ(t) = −t log t
+
+(t > 0),
+
+ϕ(0) = 0,
+
+(4)
+
+and let h2 (z) = ϕ(z) + ϕ(1 − z), for z ∈ [0, 1], be the binary entropy function.
+Let X be a random variable taking values in an alphabet X . We denote by PX its probability
+distribution, that is, PX (x) = P(X = x) for each x ∈ X , and by
+X
+X
+
+H(X) =
+ϕ PX (x) = −
+PX (x) log PX (x)
+x∈X
+
+x∈X
+
+its Shannon entropy. Since H(X) depends only on PX , we also write H(PX ), and, more generally,
+P
+H(Q) =
+s ϕ(Q(s)) for any probability distribution Q on a finite set. Moreover, for a probability
+distribution Q on a finite set S , we denote by supp(Q) = {s ∈ S : Q(s) > 0} its support.
+Let (X, Y ) be a pair of random variables taking values in X × Y , with joint probability distribution
+PXY (x, y) = P(X = x, Y = y) and marginal distributions PX and PY . We denote by H(X, Y ) =
+H(PXY ) the joint entropy of (X, Y ). For every x ∈ X with PX (x) > 0, the conditional distribution of
+Y given X = x is
+PY |X (y | x) =
+
+PXY (x, y)
+,
+PX (x)
+
+(5)
+
+
+and we write H(Y | X = x) = H PY |X (· | x) for its entropy. The conditional entropy of Y given X
+is the average of these entropies, that is,
+X
+
+H(Y | X) =
+
+PX (x) H(Y | X = x).
+
+(6)
+
+x∈X : PX (x)>0
+
+The mutual information between X and Y is
+I(X; Y ) = H(X) + H(Y ) − H(X, Y ) = H(Y ) − H(Y | X).
+
+(7)
+
+Let W be a third random variable, taking values in a finite set W . All the conditional quantities given
+W are defined as above, by treating the pair (X, Y ) as a single random variable taking values in X ×Y . In
+
+6
+
+particular, for every w ∈ W with PW (w) > 0, we denote by PXY |W (·, · | w) the conditional distribution
+of (X, Y ) given W = w, and by PX|W (· | w) and PY |W (· | w) its two marginals, that is, the conditional
+distributions of X and of Y given W = w. Moreover, the mutual information between (X, Y ) and W
+can be expressed as follows
+I(X, Y ; W ) = H(X, Y ) − H(X, Y | W ) = H(W ) − H(W | X, Y ).
+
+(8)
+
+We say that the random variables X and Y are conditionally independent given W , written X ⊥⊥ Y | W ,
+if, for every w ∈ W with PW (w) > 0,
+PXY |W (x, y | w) = PX|W (x | w) PY |W (y | w)
+
+∀(x, y) ∈ X × Y.
+
+(9)
+
+Throughout the paper, it will be convenient to regard joint distributions as matrices. Thus, we identify
+a joint distribution PXY with the nonnegative matrix whose rows are indexed by X and whose columns
+are indexed by Y , and we call it a probability table. Moreover, the row x and column y of PXY are the
+vectors PXY (x, ·) and PXY (·, y), respectively. The support of PXY is the set supp(PXY ) = {(x, y) ∈
+X × Y : PXY (x, y) > 0} of its positive entries. Two size parameters of a table will be used throughout:
+N = | supp(PXY )|,
+
+L = |X ||Y|.
+
+(10)
+
+Here, N counts the positive entries of PXY and L counts all the entries, including zeros.
+P
+For a nonnegative matrix F indexed by X ×Y , we let µ(F ) = x,y F (x, y) be its mass and supp(F ) =
+{(x, y) : F (x, y) > 0} its support. For two such matrices F and F ′ , we write F ≤ F ′ if F (x, y) ≤
+F ′ (x, y) for all (x, y) ∈ X × Y . Given probability distributions Q on X and Q′ on Y , we denote by
+Q ⊗ Q′ the product distribution on X × Y , defined by (Q ⊗ Q′ )(x, y) = Q(x)Q′ (y), and we recall that
+H(Q ⊗ Q′ ) = H(Q) + H(Q′ ). For a set S , we denote by 1S its indicator function.
+
+Finally, a rectangle is a set of positions of the form R × C ⊆ X × Y , with R and C nonempty, and
+its size is |R||C|. For a nonnegative matrix F indexed by X × Y , we say that R × C is a rectangle of
+F if R × C ⊆ supp(F ), that is, if F (x, y) > 0 for all x ∈ R and y ∈ C . Moreover, we denote by
+
+
+β(F ) = max |R||C| : R × C is a rectangle of F
+
+(11)
+
+the largest size of a rectangle of F with the convention that β(F ) = 0 if supp(F ) = ∅, in which case
+F has no rectangles. In particular, since PXY is a nonnegative matrix, β(PXY ) is the largest size of a
+
+rectangle of the probability table PXY .
+
+7
+
+B. Auxiliaries, Wyner’s common information, and the common entropy
+Both Wyner’s common information and the common entropy are defined as infima over auxiliary
+random variables that make X and Y conditionally independent. We formalize an auxiliary random
+variable as follows.
+Definition 1. Let (X, Y ) be a pair of random variables with joint distribution PXY , and let W be a finite
+set. An auxiliary of (X, Y ) is a random variable W taking values in W such that the joint distribution
+PXY W of (X, Y, W ) on X × Y × W satisfies
+
+X
+
+PXY W (x, y, w) = PXY (x, y)
+
+∀(x, y) ∈ X × Y.
+
+(12)
+
+w∈W
+
+An auxiliary W is admissible if X ⊥⊥ Y | W .
+Without loss of generality, we assume that PW (w) > 0 for every w ∈ W , since values of probability
+zero can be omitted. Then, Wyner’s common information of PXY is defined as
+J(PXY ) =
+
+inf
+
+W admissible
+
+I(X, Y ; W ),
+
+(13)
+
+H(W ).
+
+(14)
+
+and the common entropy of PXY as
+G(PXY ) =
+
+inf
+
+W admissible
+
+The auxiliaries W = X and W = Y are always admissible. Indeed, given W = x, the random variable
+X is constant, and a constant random variable is independent of every random variable; the same holds
+
+for W = Y . Moreover, every admissible W satisfies I(X, Y ; W ) = H(W ) − H(W | X, Y ) ≤ H(W ).
+Taking infima over all admissible auxiliaries W , choosing W = X and W = Y in (14), and recalling
+that the entropy of a random variable is at most the logarithm of the size of its alphabet, we obtain the
+bounds
+0 ≤ J(PXY ) ≤ G(PXY ) ≤ min{H(X), H(Y )} ≤ log(min{|X |, |Y|}).
+
+(15)
+
+C. Decision problems
+In this section, we state the decision versions of the optimization problems (13) and (14), which we
+use to prove NP-hardness1 . Throughout, a probability distribution (or table) is called rational if all its
+probabilities are rational numbers.
+W YNER T HRESHOLD
+1
+
+We refer to [5] for the basics about NP-hardness.
+
+8
+
+I NPUT:
+
+A rational probability table PXY on X × Y and a rational number θ.
+
+Q UESTION :
+
+Does there exist an admissible auxiliary W of PXY such that I(X, Y ; W ) ≤ θ?
+
+C OMMON E NTROPY T HRESHOLD
+I NPUT:
+A rational probability table PXY on X × Y and a rational number θ.
+Q UESTION :
+
+Does there exist an admissible auxiliary W of PXY such that H(W ) ≤ θ?
+
+In other words, W YNER T HRESHOLD and C OMMON E NTROPY T HRESHOLD compare J(PXY ) and
+G(PXY ), defined in (13) and (14), with the threshold θ. Indeed, since both infima are attained (see [13],
+
+[21]), the two problems above ask whether J(PXY ) ≤ θ and whether G(PXY ) ≤ θ, respectively.
+We prove the NP-hardness of these problems by reductions from the M AXIMUM E DGE B ICLIQUE
+problem [14], which we now recall. A bipartite graph Γ is a triple (U, V, EΓ ), where U and V are two
+disjoint finite sets, whose elements are called left and right vertices, respectively, and EΓ ⊆ U × V is a
+set of pairs (x, y), called edges, each joining a left vertex x to a right vertex y . The degree degΓ (v) of a
+vertex v is the number of edges incident to v , and a vertex of degree zero is called isolated. A biclique
+of Γ is a set R × C ⊆ EΓ , with ∅ ̸= R ⊆ U and ∅ ̸= C ⊆ V ; that is, every left vertex in R is joined to
+every right vertex in C . A biclique R × C has |R||C| edges.
+It is convenient to describe the bipartite graph Γ by its biadjacency matrix A, that is, the Boolean
+matrix with rows indexed by U , columns indexed by V , and A(x, y) = 1 if and only if (x, y) ∈ EΓ .
+In particular, the number of ones in row x of A is degΓ (x). Since supp(A) = EΓ , the bicliques of Γ
+correspond exactly to the rectangles of A. Thus, by the definition of β(·) in (11), the largest number of
+edges of a biclique of Γ is β(A), and we also denote it by β(Γ) = β(A). The problem from which we
+reduce is the M AXIMUM E DGE B ICLIQUE defined below.
+M AXIMUM E DGE B ICLIQUE
+I NPUT:
+A bipartite graph Γ, given by its biadjacency matrix A, and a positive integer k .
+Q UESTION :
+
+Is β(Γ) ≥ k , that is, does Γ contain a biclique with at least k edges?
+
+It is well known that M AXIMUM E DGE B ICLIQUE is NP-complete [14].
+III. C OMMON INGREDIENTS OF THE REDUCTIONS
+In this section, we collect the arguments shared by the reductions for W YNER T HRESHOLD in Section IV and for C OMMON E NTROPY T HRESHOLD in Section V. The section is organized as follows. In
+Section III-A, we show that admissible auxiliaries are equivalent to decompositions of the probability table
+PXY into nonnegative matrices of rank one, and that the support of each of these matrices is a rectangle
+
+of PXY . In Section III-B, we use this correspondence to derive a lower bound on Wyner’s common
+information in terms of β(PXY ), that is, the largest size of a rectangle of PXY . In Section III-C, we
+
+9
+
+construct an admissible auxiliary by extracting a single rank-one component from PXY , and we compute
+its entropy and its mutual information with (X, Y ). Finally, in Section III-D, we show how to transform,
+in polynomial time and without changing its answer, any instance of M AXIMUM E DGE B ICLIQUE into
+a regular form, which is the starting point of both reductions.
+A. Auxiliaries as rank-one decompositions
+We now describe admissible auxiliaries in terms of matrices. To this end, we define the components
+of an auxiliary and recall the notion of rank-one decomposition of PXY .
+Definition 2. Let W be an auxiliary of (X, Y ) taking values in W . For every w ∈ W , the component
+of W at w is the nonnegative matrix Fw indexed by X × Y defined by
+(x, y) ∈ X × Y.
+
+Fw (x, y) = PXY W (x, y, w),
+
+(16)
+
+We notice that the component Fw is the part of the table PXY W produced when W = w. By (12), the
+P
+components of W sum to PXY ; moreover, the mass of Fw is µ(Fw ) = (x,y) Fw (x, y) = PW (w), and
+normalizing Fw by its mass gives the conditional distribution of the pair (X, Y ) given W = w, that is,
+Fw
+= PXY |W (·, · | w).
+µ(Fw )
+
+(17)
+
+We recall that a matrix F indexed by X × Y has rank one if F ̸= 0 and there exist vectors u ∈ RX and
+v ∈ RY such that
+F (x, y) = u(x) v(y)
+
+∀(x, y) ∈ X × Y,
+
+(18)
+
+that is, F = uv ⊤ , where v ⊤ denotes the transpose of v . A rank-one decomposition of a nonnegative
+matrix M indexed by X × Y is a finite family (Fi )i∈I of nonzero nonnegative matrices of rank one such
+that
+X
+
+Fi = M.
+
+(19)
+
+i∈I
+
+The next lemma shows that a nonzero nonnegative matrix has rank one if and only if it is a positive
+multiple of a product distribution, and that, consequently, its support is a rectangle. We notice that some
+of the main steps of the following proof also appear in the proofs of Theorems 3.1 and 4.1 of [3].
+Lemma 1. A nonzero nonnegative matrix F indexed by X × Y has rank one if and only if
+F = µ(F ) (Q ⊗ Q′ )
+
+(20)
+
+for some probability distributions Q on X and Q′ on Y . In this case, supp(F ) = supp(Q) × supp(Q′ )
+is a rectangle.
+
+10
+
+Proof. If F has the form (20), then F (x, y) = u(x)v(y) for all (x, y) ∈ X × Y , with u = µ(F )Q and
+v = Q′ . Hence, by (18), F has rank one.
+
+Conversely, assume that F has rank one. By (18), F (x, y) = u(x)v(y) for some u ∈ RX and v ∈ RY .
+We first show that u and v can be chosen to be nonnegative. Since F ̸= 0, there exists an entry (x0 , y0 )
+such that
+F (x0 , y0 ) = u(x0 ) v(y0 ) > 0,
+
+(21)
+
+so that u(x0 ) and v(y0 ) are nonzero and have the same sign. Since replacing u and v by −u and −v does
+not change their product, we may assume that u(x0 ) > 0 and v(y0 ) > 0. Now, since F is nonnegative, for
+every x ∈ X it holds that u(x) v(y0 ) = F (x, y0 ) ≥ 0, which, together with v(y0 ) > 0, gives u(x) ≥ 0. In
+the same way, for every y ∈ Y it holds that u(x0 ) v(y) = F (x0 , y) ≥ 0, which, together with u(x0 ) > 0,
+gives v(y) ≥ 0. Hence, u and v can be chosen to be nonnegative.
+P
+P
+We now normalize u and v . Let su = x∈X u(x) and sv = y∈Y v(y). Since u and v are nonnegative,
+and u(x0 ) > 0 and v(y0 ) > 0, both su and sv are positive, and therefore Q = u/su and Q′ = v/sv
+are probability distributions on X and Y , respectively. By construction, F (x, y) = su sv Q(x)Q′ (y) for
+all (x, y), that is, F = su sv (Q ⊗ Q′ ). Summing this identity over all the entries, and recalling that Q
+and Q′ sum to one, we obtain that µ(F ) = su sv , which proves (20). Finally, by (20), every entry of F
+is the product F (x, y) = µ(F ) Q(x) Q′ (y), where µ(F ) > 0 and Q(x), Q′ (y) ≥ 0. Hence F (x, y) > 0
+if and only if Q(x) > 0 and Q′ (y) > 0, that is, supp(F ) = supp(Q) × supp(Q′ ). Since Q and Q′ are
+probability distributions, supp(Q) and supp(Q′ ) are nonempty, and therefore supp(F ) is a rectangle.
+We now show that the components of an admissible auxiliary form a rank-one decomposition of PXY ,
+and that, conversely, every rank-one decomposition of PXY is obtained from some admissible auxiliary.
+This correspondence is a well known result, see [3, Section 6]. We give a proof for completeness in
+Appendix A.
+Lemma 2. Let PXY be a probability table. Then the following properties hold:
+1) If W is an admissible auxiliary of (X, Y ) ∼ PXY , then its components (Fw )w∈W form a rank-one
+decomposition of PXY . Moreover, for every w ∈ W , the component Fw satisfies Fw ≤ PXY , its
+support is a rectangle of PXY , and
+
+Fw = PW (w) PX|W (· | w) ⊗ PY |W (· | w) .
+
+(22)
+
+2) Conversely, if (Fw )w∈W is a rank-one decomposition of PXY , indexed by a finite set W , then setting
+PXY W (x, y, w) = Fw (x, y),
+
+(x, y, w) ∈ X × Y × W,
+
+(23)
+
+11
+
+defines an admissible auxiliary W of (X, Y ) taking values in W , with PW (w) = µ(Fw ) > 0 for
+every w ∈ W .
+3) For every admissible auxiliary W with components (Fw )w∈W , it holds that
+X
+
+H(W ) =
+ϕ µ(Fw ) ,
+
+(24)
+
+w∈W
+
+H(X, Y | W ) =
+
+X
+w∈W
+
+
+
+Fw
+µ(Fw ) H
+µ(Fw )
+
+
+
+X
+
+=
+
+h
+
+i
+µ(Fw ) H PX|W (· | w) + H PY |W (· | w) ,
+
+w∈W
+
+(25)
+I(X, Y ; W ) = H(X, Y ) −
+
+X
+
+
+µ(Fw ) H
+
+w∈W
+
+Fw
+µ(Fw )
+
+
+.
+
+(26)
+
+By property 2 of Lemma 2, every rank-one decomposition of PXY defines an admissible auxiliary.
+Since a nonzero matrix with a single nonzero row, or column, has rank one, splitting PXY into its nonzero
+rows, each viewed as a matrix vanishing outside that row, gives a rank-one decomposition, corresponding
+to W = X . Similarly, splitting PXY into its nonzero columns corresponds to W = Y . More generally, if
+P
+F1 , . . . , Fs are nonzero nonnegative matrices of rank one with i Fi ≤ PXY , then F1 , . . . , Fs , together
+P
+with the nonzero rows (or columns) of PXY − i Fi , form a rank-one decomposition of PXY , which
+we say is obtained by extracting F1 , . . . , Fs from PXY .
+B. A lower bound from the largest rectangle
+By Lemma 2, the support of every component of an admissible auxiliary is a rectangle of PXY , and
+hence it contains at most β(PXY ) entries. Therefore, the conditional distribution of (X, Y ) ∼ PXY given
+any value of an admissible auxiliary has entropy at most log β(PXY ). The next lemma shows that this
+yields a lower bound on Wyner’s common information.
+Lemma 3. Every admissible auxiliary W of (X, Y ) ∼ PXY satisfies H(X, Y | W ) ≤ log β(PXY ).
+Consequently, it holds that
+J(PXY ) ≥ H(X, Y ) − log β(PXY ).
+
+(27)
+
+Proof. Let W be an admissible auxiliary of (X, Y ) with components (Fw )w∈W . By property 1 of
+Lemma 2, for every w ∈ W the support of Fw is a rectangle of PXY , so that | supp(Fw )| ≤ β(PXY ).
+Moreover, by (17), it holds that PXY |W (·, · | w) = Fw /µ(Fw ), which is a probability distribution
+supported on supp(Fw ). Thus, since the entropy of a distribution is at most the logarithm of the size of
+its support, we have that
+
+
+Fw
+H(X, Y | W = w) = H
+µ(Fw )
+
+
+≤ log | supp(Fw )| ≤ log β(PXY )
+
+∀w ∈ W.
+
+(28)
+
+12
+
+Averaging (28) with weights PW (w) = µ(Fw ), we obtain that H(X, Y | W ) ≤ log β(PXY ). Substituting
+this bound into (26), we get that I(X, Y ; W ) ≥ H(X, Y ) − log β(PXY ), and taking the infimum over
+all admissible W proves (27).
+
+C. Extracting one component
+In this subsection, we show how a rank-one matrix contained in a probability table, and hence supported
+on a rectangle of the table, can be used to construct admissible auxiliaries. Specifically, in both reductions,
+we use this construction to improve on the auxiliary W = X . The idea of the construction is the following.
+We start from the auxiliary W = X , which corresponds to the decomposition of PXY into its rows and
+satisfies H(W ) = I(X, Y ; W ) = H(X). We then remove from PXY a nonnegative matrix F of rank
+one, which may take mass from several rows, and split the remainder PXY − F into its rows. This yields
+a new admissible auxiliary WF , whose components are F and the nonzero rows of PXY − F . Moreover,
+when all the rows of PXY have the same mass, as in both reductions, we give conditions on F under
+which the auxiliary WF improves on W = X .
+We now describe formally this construction. Let PXY be a probability table with n = |X | rows, each
+of mass ω = 1/n, so that H(X) = log n. Let F ≤ PXY be a nonzero nonnegative matrix of rank one,
+P
+and, for every x ∈ X , let sx = y∈Y F (x, y) be the mass that F takes from row x, so that
+X
+
+sx = µ(F ),
+
+0 ≤ sx ≤ ω.
+
+(29)
+
+x∈X
+
+Since F has rank one and every nonzero row of PXY −F has rank one, F together with the nonzero rows
+of PXY − F form a rank-one decomposition of PXY . We denote by WF the corresponding admissible
+auxiliary, given by property 2 of Lemma 2. The auxiliary WF takes a new value ⋆ ∈
+/ X , whose component
+is F , and the value x, whose component is row x of PXY − F . More formally,
+PXY WF (x, y, ⋆) = F (x, y),
+
+
+PXY WF (x, y, x′ ) = PXY (x, y) − F (x, y) 1{x′ =x} ,
+
+x′ ∈ X .
+
+(30)
+
+In other words, having observed (X, Y ) = (x, y), the auxiliary WF equals ⋆ with probability
+F (x, y)/PXY (x, y), and x otherwise. In particular, WF = X whenever (X, Y ) ∈
+/ supp(F ), while, if
+(X, Y ) = (x, y) ∈ supp(F ), then WF = ⋆ with probability F (x, y)/PXY (x, y), and WF = x otherwise.
+
+The next lemma computes the entropy of the auxiliary WF defined in (30) and its mutual information
+with (X, Y ), in terms of the mass µ(F ) of F and of the masses sx that F takes from the rows of PXY .
+Moreover, it also bounds the entropy of WF in terms of µ(F ) and of the mass ω of a row. We recall
+from (4) that ϕ(t) = −t log t for t > 0.
+
+13
+
+Lemma 4. Let PXY be a probability table with n = |X | rows, each of mass ω = 1/n, let F ≤ PXY
+be a nonzero nonnegative matrix of rank one, and let WF be the admissible auxiliary of (X, Y ) defined
+in (30). Then the following properties hold:
+1) The entropy of WF is
+ X
+H(WF ) = ϕ µ(F ) +
+ϕ(ω − sx ).
+
+(31)
+
+x∈X
+
+2) The mutual information between (X, Y ) and WF is
+X
+
+I(X, Y ; WF ) = H(WF ) −
+
+
+PXY (x, y) h2
+
+(x,y)∈supp(PXY )
+
+F (x, y)
+PXY (x, y)
+
+
+.
+
+(32)
+
+3) The entropy of WF satisfies
+H(WF ) ≤ log n + µ(F ) log
+
+
+eω
+≤ log n − µ(F ) − eω log e.
+µ(F )
+
+(33)
+
+Proof. We first prove property 1. By construction, the components of WF are F , with mass µ(F ), and,
+P
+for every x ∈ X with sx = y∈Y F (x, y) < ω , row x of PXY − F , with mass ω − sx . Hence (31)
+follows from (24), where the rows with sx = ω contribute ϕ(0) = 0.
+We now prove property 2. By (8), it holds that I(X, Y ; WF ) = H(WF ) − H(WF | X, Y ). Fix
+(x, y) ∈ supp(PXY ). By (30), given (X, Y ) = (x, y), the auxiliary WF equals ⋆ with probability
+
+F (x, y)/PXY (x, y), and x otherwise. Hence H(WF | X = x, Y = y) = h2 F (x, y)/PXY (x, y) , and
+
+averaging over (x, y) ∈ supp(PXY ) with weights PXY (x, y) gives (32).
+Finally, we prove property 3. Since ϕ is concave on [0, ∞) and differentiable at ω > 0, it lies below
+its tangent at ω , that is, ϕ(t) ≤ ϕ(ω) + ϕ′ (ω)(t − ω) for every t ≥ 0. Applying this inequality with
+t = ω − sx , and recalling that ϕ′ (ω) = − log(eω), we obtain that, for every x ∈ X ,
+ϕ(ω − sx ) ≤ ϕ(ω) − sx ϕ′ (ω) = ϕ(ω) + sx log(eω).
+
+(34)
+
+Summing (34) over the n rows, and using (29) and n ϕ(ω) = n · n1 log n = log n, we obtain that
+X
+
+ϕ(ω − sx ) ≤ log n + µ(F ) log(eω).
+
+(35)
+
+x∈X
+1
+Combining (31) and (35) with ϕ(µ(F )) = µ(F ) log µ(F
+) , we get the leftmost inequality in (33). For the
+
+eω
+rightmost inequality, it suffices to show that µ(F ) log µ(F
+) ≤ − µ(F ) − eω log e, that is,
+
+µ(F ) log
+
+
+µ(F )
+≥ µ(F ) − eω log e.
+eω
+
+(36)
+
+To this end, we use the inequality ln v ≥ 1 − 1/v , which holds for every v > 0. Evaluating it at
+v = µ(F )/(eω), we obtain that
+ln
+
+µ(F )
+eω
+≥1−
+.
+eω
+µ(F )
+
+14
+
+Multiplying both sides by µ(F )/ ln 2, and recalling that 1/ ln 2 = log e, we obtain that
+
+
+µ(F )
+eω 
+µ(F ) log
+≥ µ(F ) 1 −
+log e = µ(F ) − eω log e,
+eω
+µ(F )
+which proves (36), and consequently the rightmost inequality in (33).
+One can see that, by (33), the auxiliary WF satisfies H(WF ) < log n = H(X) whenever µ(F ) > eω ,
+that is, whenever the mass of F exceeds e times the mass of a row. This is the condition that we will
+use in the reduction for C OMMON E NTROPY T HRESHOLD. In the reduction for W YNER T HRESHOLD,
+instead, (32) gives an additional gain, since every entry (x, y) with 0 < F (x, y) < PXY (x, y) contributes
+a positive term to the sum in (32). The next lemma makes this gain explicit when the probability table
+PXY is constant on a rectangle R × C and F takes a fraction t of the mass of every entry of R × C .
+
+Lemma 5. Let PXY be a probability table with n = |X | rows, each of mass ω = 1/n, and let R × C
+be a rectangle of PXY such that PXY (x, y) = c for every (x, y) ∈ R × C , for some c > 0. Let
+P
+m = (x,y)∈R×C PXY (x, y) = c |R||C| be the mass of PXY on R × C . For 0 < t ≤ 1, let Ft be the
+matrix defined by Ft (x, y) = tc for (x, y) ∈ R × C , and Ft (x, y) = 0 otherwise. Then the admissible
+auxiliary WFt obtained from Ft , according to (30), satisfies the inequality
+
+I(X, Y ; WFt ) ≤ log n − tm log(nm) − t log e .
+
+(37)
+
+
+Proof. We first check that Ft satisfies the assumptions of Lemma 4. Since Ft (x, y) = tc 1R (x) 1C (y)
+for every (x, y) ∈ X ×Y , the matrix Ft is nonnegative and nonzero, and it has rank one by (18). Moreover,
+Ft ≤ PXY , since Ft = tc ≤ c = PXY on R × C and Ft = 0 elsewhere. Therefore, by property 2 of
+
+Lemma 4, we have that
+I(X, Y ; WFt ) = H(WFt ) −
+
+X
+
+
+PXY (x, y) h2
+
+(x,y)∈supp(PXY )
+
+Ft (x, y)
+PXY (x, y)
+
+
+.
+
+(38)
+
+We now compute the sum in the right-hand side of (38). The ratio Ft /PXY equals t on R × C and 0
+elsewhere on supp(PXY ). Thus, since h2 (0) = 0, it follows that
+
+
+X
+X
+Ft (x, y)
+PXY (x, y) h2
+=
+PXY (x, y)
+(x,y)∈supp(PXY )
+
+c h2 (t) = m h2 (t).
+
+(39)
+
+(x,y)∈R×C
+
+Substituting (39) into (38), and bounding H(WFt ) by the first inequality in (33), with µ(Ft ) = tc |R||C| =
+tm and ω = 1/n, we obtain that
+I(X, Y ; WFt ) ≤ log n + tm log
+
+e
+− m h2 (t).
+ntm
+
+(40)
+
+15
+
+1
+1
+We now bound h2 (t) from below. For 0 < t < 1, the inequality ln 1−t
+≥ t gives (1 − t) log 1−t
+≥
+
+t(1 − t) log e, and hence
+h2 (t) = t log
+
+1
+1
+1
++ (1 − t) log
+≥ t log + t(1 − t) log e.
+t
+1−t
+t
+
+(41)
+
+Inequality (41) also holds for t = 1, since both sides vanish. Substituting (41) into (40), and expanding
+the logarithm, we obtain that
+e
+1
+− tm log − t(1 − t)m log e
+ntm
+t
+1
+1
+= log n + tm log e − tm log(nm) + tm log − tm log − t(1 − t)m log e
+t
+t
+
+I(X, Y ; WFt ) ≤ log n + tm log
+
+= log n − tm log(nm) + t2 m log e
+
+= log n − tm log(nm) − t log e ,
+
+(42)
+
+which proves (37).
+Lemmas 4 and 5 give two different conditions for improving on the auxiliary W = X , whose entropy
+and mutual information are both equal to log n. On the one hand, the right-hand side of (37) is smaller
+than log n if and only if log(nm) > t log e, that is, t < ln(nm). Hence, if the mass m of the rectangle
+is larger than the mass ω = 1/n of a row, that is, nm > 1, then I(X, Y ; WFt ) < log n for every
+0 < t < min{1, ln(nm)}. On the other hand, as observed above, H(WF ) < log n is guaranteed when F
+
+is a rank-one matrix with F ≤ PXY and µ(F ) > eω , that is, when the mass of F exceeds e times the
+mass of a row. This is the reason why the reductions for W YNER T HRESHOLD and C OMMON E NTROPY
+T HRESHOLD use different tables.
+
+D. Regularization of the source instances
+Both reductions start from an instance (Γ, k) of M AXIMUM E DGE B ICLIQUE brought into a regular
+form. Specifically, from the biadjacency matrix of Γ we construct a Boolean matrix A without zero
+columns, with n rows, where n is a power of two, such that every row of A contains the same number d
+of ones. In both reductions, the probability table is then constructed from A. The properties of A ensure
+that all the rows of the constructed probability table have the same mass, and that the number of rows is
+a power of two, so that the entropy H(X) of the auxiliary W = X is an integer and the thresholds used
+in the reductions are rational. Moreover, since every row of A is a rectangle of size d, the question of
+M AXIMUM E DGE B ICLIQUE reduces to whether A has a rectangle of size larger than d. The following
+lemma summarizes these properties and shows that such a matrix A can be constructed in polynomial
+time.
+
+16
+
+Lemma 6. From an instance (Γ, k) of M AXIMUM E DGE B ICLIQUE, one can construct, in polynomial
+time, a Boolean matrix A with n rows and m columns, none of which is zero, and an integer d ≥ 1,
+such that the following properties hold:
+1) n is a power of two, and every row of A contains exactly d ones.
+2) the size β(Γ) of the largest biclique of Γ is greater or equal to k if and only if the size β(A) of the
+largest rectangle of A is strictly greater than d.
+Proof. Let Γ = (U, V, EΓ ). We consider three cases.
+Case 1: k > |EΓ |. Since every biclique of Γ is a set of edges, it has at most |EΓ | edges, so that
+β(Γ) ≤ |EΓ | < k . Hence, (Γ, k) is a no-instance of M AXIMUM E DGE B ICLIQUE. In this case, we output
+d = 1 and the 2 × 2 identity matrix A, which satisfies property 1. Moreover, every rectangle of A with
+
+two rows or two columns contains a zero entry, so that the only rectangles of A are its single positive
+entries, and β(A) = 1 = d. Therefore, both β(Γ) ≥ k and β(A) > d are false, and property 2 is satisfied.
+Case 2: k ≤ |EΓ |, and some vertex has degree at least k . If this vertex is a left vertex x, then {x} × C ,
+where C is the set of neighbours of x, is a biclique with at least k edges. Similarly, if it is a right vertex
+y , then R × {y}, where R is the set of neighbours of y , is a biclique with at least k edges. In both cases,
+(Γ, k) is a yes-instance of M AXIMUM E DGE B ICLIQUE. Thus, we output d = 2 and the 2 × 2 matrix A
+
+with all entries equal to one, which satisfies property 1 and has β(A) = 4 > d. Therefore, both β(Γ) ≥ k
+and β(A) > d are true, and property 2 is satisfied.
+Case 3: k ≤ |EΓ |, and every vertex has degree at most k − 1. The idea is to enlarge Γ by adding new
+vertices, so that every left vertex has the same degree d = k − 1 and the number of left vertices is a
+power of two. Moreover, we add only vertices that cannot belong to a biclique with more than d edges,
+so that the answer to the question of M AXIMUM E DGE B ICLIQUE does not change.
+Let us construct the matrix A. Since Γ has at least one edge, some left vertex has degree at least 1
+and, by assumption, at most k − 1. Therefore, k ≥ 2, and we let d = k − 1 ≥ 1. Next, we remove the
+isolated vertices of Γ, and we still denote by Γ the resulting graph. This does not change β(Γ), since no
+biclique contains an isolated vertex, and it does not change the degrees of the other vertices. Let n0 be
+the number of remaining left vertices of Γ. Since every edge has exactly one left endpoint, and every
+left vertex is the endpoint of at least one edge, we have that n0 ≤ |EΓ |. Moreover, n0 ≥ 2. Indeed, if
+n0 = 1, then all the edges would have the same left endpoint, and the degree of this vertex would be
+|EΓ | ≥ k , contradicting the assumption of Case 3.
+
+Let n be the least power of two with n ≥ n0 . Then, it holds that
+n0 ≤ n < 2n0 ≤ 2|EΓ |.
+
+(43)
+
+17
+
+We now construct the matrix A. For every left vertex x of Γ, we add d − degΓ (x) ≥ 0 new right vertices,
+each adjacent only to x. Then we add n − n0 new left vertices, each adjacent to d new right vertices of
+its own. Let Γ′ be the resulting graph, and let A be its biadjacency matrix, so that β(A) = β(Γ′ ). By
+construction, Γ′ contains Γ, and the new vertices satisfy the following two properties: every new right
+vertex has a single neighbour, and every new left vertex is adjacent only to new right vertices.
+We first show that A satisfies property 1. Every left vertex x of Γ has now degree degΓ (x) + d −
+
+degΓ (x) = d in Γ′ , and every new left vertex has degree d in Γ′ by construction. Hence, A has n rows,
+where n is a power of two, and every row contains exactly d ones. Moreover, A has no zero column,
+since no right vertex of Γ′ is isolated. Indeed, the right vertices of Γ are not isolated, and every new
+right vertex has exactly one neighbour.
+We now show that A satisfies property 2. Recall that Γ′ contains Γ, that every left vertex of Γ′ has
+degree d = k − 1, and that the vertices added to Γ satisfy the following two properties: every new right
+vertex has a single neighbour, and every new left vertex is adjacent only to new right vertices.
+Assume first that β(Γ) ≥ k . Since Γ is contained in Γ′ , every biclique of Γ is also a biclique of Γ′ ,
+and hence β(A) = β(Γ′ ) ≥ β(Γ) ≥ k > d.
+Assume now that β(A) > d, and let R × C be a biclique of Γ′ with more than d edges. We show that
+R × C involves only vertices of Γ. If C contained a new right vertex, then, since this vertex has a single
+
+neighbour, R would consist of a single left vertex, and R × C would have at most d edges, since every
+left vertex of Γ′ has degree d. This is a contradiction, and hence C contains only right vertices of Γ.
+As a consequence, R cannot contain a new left vertex, since such a vertex is adjacent only to new right
+vertices. Therefore R × C involves only vertices of Γ, and, since no edge was added between vertices
+of Γ, it is a biclique of Γ with more than d = k − 1 edges. Hence β(Γ) ≥ k . This proves property 2.
+Finally, we conclude by showing that the construction takes polynomial time in the size of (Γ, k).
+Deciding which case applies only requires comparing k with |EΓ | and with the degrees of the left
+vertices, which can be done in polynomial time. In Cases 1 and 2, the output has constant size. In
+Case 3, we have that d = k − 1 < |EΓ |, and, by (43), the matrix A has n < 2|EΓ | rows. Moreover,
+since A has no zero columns, every column of A contains at least one of the nd ones of A, so that the
+number of columns of A is m ≤ nd < 2|EΓ |2 . Hence A has nm < 4|EΓ |3 entries. Thus, since |EΓ | is
+at most the size of the biadjacency matrix of Γ, the matrix A has polynomial size, and can be computed
+in polynomial time.
+
+18
+
+IV. H ARDNESS OF W YNER ’ S COMMON INFORMATION
+In this section, we prove that W YNER T HRESHOLD is NP-hard, and that, unless P = NP, Wyner’s
+common information cannot be approximated in polynomial time within an additive error of order 1/N 2 ,
+where N is the number of positive entries of the probability table PXY . These results are formalized in
+the following theorem.
+Theorem 1. W YNER T HRESHOLD is NP-hard. Moreover, unless P = NP, there is no polynomial-time
+algorithm that, given a rational probability table PXY on a finite alphabet X × Y , outputs a value v
+such that
+v − J(PXY ) ≤
+
+1
+,
+8N 2
+
+(44)
+
+where N = | supp(PXY )| is the number of positive entries of PXY .
+The rest of this section is organized as follows. In Section IV-A, we describe how to construct a
+probability table PXY from a Boolean matrix A whose rows all contain the same number d of ones, and
+we show that the auxiliary W = X is optimal for this probability table when A has no rectangle of size
+larger than d, and that it can be improved otherwise. In Section IV-B, we combine these results with
+Lemma 6 to prove Theorem 1.
+
+A. A criterion for uniform-support tables
+Let A be a Boolean matrix whose rows all contain exactly d ones. In this subsection, we define a
+A from A, and we show that the auxiliary W = X is optimal for P A if and only
+probability table PXY
+XY
+
+if every rectangle of A has size at most d.
+Definition 3. Let A be a Boolean matrix with rows indexed by X , |X | = n, and columns indexed by
+Y , such that every row contains exactly d ≥ 1 ones, and let N = nd. The uniform-support table of A is
+A
+PXY
+(x, y) =
+
+A(x, y)
+,
+N
+
+(x, y) ∈ X × Y.
+
+(45)
+
+A , which follow directly from (45). The positive
+We first observe some elementary properties of PXY
+A are exactly the entries of A equal to one. Hence a set R × C is a rectangle of P A if
+entries of PXY
+XY
+
+and only if it is a rectangle of A, and
+A
+β(PXY
+) = β(A) ≥ d,
+
+(46)
+
+where the inequality holds because, for every row x of A, the set {x} × {y ∈ Y : A(x, y) = 1} is a
+A contains exactly d positive entries, each equal
+rectangle of A of size d. In addition, every row of PXY
+
+19
+
+A is
+to 1/N , so that PX (x) = d/N = 1/n for every x ∈ X , that is, X is uniform on X . Moreover, PXY
+
+uniform on its N positive entries. Therefore, we have that
+H(X) = log n,
+
+H(X, Y ) = log N = log n + log d.
+
+(47)
+
+Consequently, the auxiliary W = X satisfies I(X, Y ; X) = H(X) = log n, so that
+A
+J(PXY
+) ≤ log n.
+
+(48)
+
+The next lemma shows that, if the matrix A has no rectangle of size larger than d, then no admissible
+A
+auxiliary of (X, Y ) ∼ PXY
+improves on W = X . Intuitively, by Lemma 2, the support of every
+A , that is, a rectangle of A, and hence it
+component of an admissible auxiliary is a rectangle of PXY
+A , which
+contains at most d entries. Therefore no component can be more spread than a single row of PXY
+
+is already uniform on d entries.
+A
+Lemma 7. Let A be a Boolean matrix with n rows, each containing exactly d ≥ 1 ones, and let PXY
+A ) = log n.
+be its uniform-support table. If β(A) ≤ d, then J(PXY
+A ) ≥ H(X, Y ) − log β(P A ). Since H(X, Y ) = log N , with
+Proof. By Lemma 3, it holds that J(PXY
+XY
+A ) = β(A) ≤ d, we obtain that
+N = nd, and β(PXY
+A
+J(PXY
+) ≥ log N − log d = log n.
+
+(49)
+
+A ) ≤ log n.
+On the other hand, the auxiliary W = X satisfies I(X, Y ; X) = H(X) = log n, so that J(PXY
+A ) = log n.
+Therefore J(PXY
+
+We now show that, if A has a rectangle of size larger than d, then the auxiliary WFt of Lemma 5,
+A , improves on W = X by an amount of
+where Ft takes a fraction t of the corresponding entries of PXY
+
+order 1/N 2 .
+A
+Lemma 8. Let A be a Boolean matrix with n rows, each containing exactly d ≥ 1 ones, and let PXY
+
+be its uniform-support table. If β(A) > d, then
+A
+J(PXY
+) < log n −
+
+1
+,
+4N 2
+
+(50)
+
+where N = nd.
+A , of size σ = |R||C| ≥
+Proof. Since β(A) > d, there exists a rectangle R × C of A, and therefore of PXY
+A is constant and equal to 1/N , so that the mass of R × C is m = σ/N .
+d + 1. On this rectangle, PXY
+A have the same mass 1/n. We can therefore apply Lemma 5. For 0 < t ≤ 1,
+Moreover, all the rows of PXY
+
+let Ft be the matrix equal to t/N on R × C and to 0 elsewhere, and let WFt be the admissible auxiliary
+
+20
+
+A and splitting the remainder into its rows, as in (30). Since J(P A )
+obtained by removing Ft from PXY
+XY
+
+is the infimum of I(X, Y ; W ) over all admissible auxiliaries W , Lemma 5 gives
+
+A
+J(PXY
+) ≤ I(X, Y ; WFt ) ≤ log n − tm log(nm) − t log e .
+Since N = nd, we have that nm = σ/d. Choosing t = 1/(2(d + 1)), which belongs to (0, 1], we obtain
+that
+A
+J(PXY
+) ≤ log n −
+
+
+σt 
+σ
+log − t log e .
+N
+d
+
+(51)
+
+We now bound from below the amount subtracted from log n in (51). Since σ ≥ d + 1, and since
+ln(1 + v) ≥ v/(1 + v) for every v ≥ 0, and recalling that log z = ln z · log e, we obtain, with v = 1/d,
+
+that
+log
+
+
+σ
+1
+log e
+≥ log 1 +
+≥
+= 2t log e.
+d
+d
+d+1
+
+(52)
+
+Using (52) in (51), we have that
+
+σt
+σt2 log e
+2t log e − t log e = log n −
+N
+N
+(a)
+(b)
+1
+log e
+< log n −
+,
+≤ log n −
+4N (d + 1)
+4N 2
+
+A
+J(PXY
+) ≤ log n −
+
+where (a) follows from σt2 = σ/(4(d + 1)2 ) ≥ 1/(4(d + 1)), since σ ≥ d + 1, and (b) follows from
+A , which has
+log e > 1 and d + 1 ≤ σ ≤ N , since the rectangle R × C is contained in the support of PXY
+
+N entries. This proves (50).
+
+Combining Lemmas 7 and 8, we obtain the following criterion, which distinguishes the cases β(A) ≤ d
+and β(A) > d.
+A
+Lemma 9. Let A be a Boolean matrix with n rows, each containing exactly d ≥ 1 ones, and let PXY
+
+be its uniform-support table, with N = nd. Then, it holds that
+
+
+
+= log n,
+if β(A) ≤ d,
+A
+J(PXY )
+
+
+< log n − 1 , if β(A) > d.
+4N 2
+
+(53)
+
+A ) < log n if and only if β(A) > d.
+In particular, J(PXY
+
+B. The reduction and the proof of Theorem 1
+We now describe in full the reduction from M AXIMUM E DGE B ICLIQUE to W YNER T HRESHOLD.
+Let (Γ, k) be an instance of M AXIMUM E DGE B ICLIQUE, and let A and d be the Boolean matrix and
+the integer given by Lemma 6 applied to (Γ, k). Thus A has n rows, where n is a power of two, each
+
+21
+
+A = A/N be the uniform-support table of
+containing exactly d ones, and N = nd ones in total. Let PXY
+A is equal
+A, and let r = log n, which is an integer. By Lemma 9, Wyner’s common information of PXY
+
+to r if β(A) ≤ d, and smaller than r − 4N1 2 if β(A) > d. We place the threshold in the middle of this
+gap, that is, we let
+θ=r−
+
+1
+.
+8N 2
+
+(54)
+
+A , θ).
+Therefore, the instance of W YNER T HRESHOLD associated with (Γ, k) is the pair (PXY
+
+Proof of Theorem 1. We start by showing that W YNER T HRESHOLD is NP-hard. To this end, we show
+A , θ) described above is a polynomial-time reduction from M AXIMUM E DGE
+that the map (Γ, k) 7→ (PXY
+
+B ICLIQUE to W YNER T HRESHOLD.
+We first show that the reduction runs in polynomial time in the size of (Γ, k). By Lemma 6, the matrix
+A is constructed in polynomial time, and hence it has polynomial size. In particular, its number n of
+A has the same
+rows and its number N = nd of ones are polynomial in the size of (Γ, k). The table PXY
+
+size as A, and each of its entries is equal to 0 or to 1/N , so that it is a rational number with O(log N )
+bits. It remains to evaluate θ. Since n is a power of two, r = log n is an integer, which is the binary
+exponent of n, and, by (54), θ = r − 1/(8N 2 ) is a rational number with O(log N ) bits. Hence, the whole
+reduction runs in polynomial time.
+A , θ) is a yes-instance of W YNER T HRESHOLD
+We now show that the reduction is correct, that is, (PXY
+A , θ) is a
+if and only if (Γ, k) is a yes-instance of M AXIMUM E DGE B ICLIQUE. We recall that (PXY
+
+yes-instance of W YNER T HRESHOLD if there exists an admissible auxiliary W of (X, Y ) such that
+I(X, Y ; W ) ≤ θ, and that (Γ, k) is a yes-instance of M AXIMUM E DGE B ICLIQUE if Γ contains a
+
+biclique with at least k edges, that is, β(Γ) ≥ k . Assume first that (Γ, k) is a yes-instance, that is,
+β(Γ) ≥ k . Then β(A) > d by property 2 of Lemma 6, and hence, by Lemma 9 and by the choice of θ
+
+in (54), we have that
+A
+J(PXY
+)<r−
+
+1
+1
+<r−
+= θ.
+4N 2
+8N 2
+
+(55)
+
+A ) is the infimum of I(X, Y ; W ) over all admissible auxiliaries W of (X, Y ), it follows
+Since J(PXY
+A , θ) is a
+from (55) that there exists an admissible auxiliary W such that I(X, Y ; W ) < θ. Hence (PXY
+
+yes-instance of W YNER T HRESHOLD.
+Assume now that (Γ, k) is a no-instance, that is, β(Γ) < k . Then β(A) ≤ d by property 2 of Lemma 6,
+and hence, by Lemma 9 and by the choice of θ in (54), we have that
+A
+J(PXY
+)=r>r−
+
+1
+= θ.
+8N 2
+
+(56)
+
+22
+
+A ) is the infimum of I(X, Y ; W ) over all admissible auxiliaries W of (X, Y ), it follows
+Since J(PXY
+A ) > θ . Hence (P A , θ) is a
+from (56) that every admissible auxiliary W satisfies I(X, Y ; W ) ≥ J(PXY
+XY
+
+no-instance of W YNER T HRESHOLD. This proves that W YNER T HRESHOLD is NP-hard.
+It remains to prove the inapproximability result. Suppose, by contradiction, that there exists a
+polynomial-time algorithm that, given a rational probability table PXY , outputs a value v such that
+A , and we show that comparing
+|v − J(PXY )| ≤ 8N1 2 , as in (44). We apply this algorithm to the table PXY
+
+its output v with θ decides M AXIMUM E DGE B ICLIQUE. If (Γ, k) is a yes-instance, then, by (44)
+and (55), we obtain that
+A
+v ≤ J(PXY
+)+
+
+1
+1
+1
+1
+<r−
++
+=r−
+= θ.
+8N 2
+4N 2 8N 2
+8N 2
+
+(57)
+
+If (Γ, k) is a no-instance, then, by (44) and (56), we obtain that
+A
+v ≥ J(PXY
+)−
+
+1
+1
+=r−
+= θ.
+2
+8N
+8N 2
+
+(58)
+
+By (57) and (58), we have that v < θ if and only if (Γ, k) is a yes-instance of M AXIMUM E DGE
+A , and finally comparing v with θ
+B ICLIQUE. Therefore, running the reduction, then the algorithm on PXY
+
+would decide M AXIMUM E DGE B ICLIQUE in polynomial time, which is impossible unless P = NP.
+V. H ARDNESS OF THE COMMON ENTROPY
+In this section, we prove that C OMMON E NTROPY T HRESHOLD is NP-hard, and that, unless P = NP,
+the common entropy cannot be approximated in polynomial time within an additive error of order 1/N ,
+where N is the number of positive entries of the probability table PXY . These results are formalized in
+the following theorem.
+Theorem 2. C OMMON E NTROPY T HRESHOLD is NP-hard. Moreover, unless P = NP, there is no
+polynomial-time algorithm that, given a rational probability table PXY on a finite alphabet X × Y ,
+outputs a value v such that
+v − G(PXY ) ≤
+
+1
+,
+2N
+
+(59)
+
+where N = | supp(PXY )| is the number of positive entries of PXY .
+The table used in the reduction for W YNER T HRESHOLD cannot be used for C OMMON E NTROPY
+T HRESHOLD, as we show with an example in Appendix B. Therefore, in Section V-A, we construct,
+from a Boolean matrix A whose rows all contain the same number d of ones, a different probability table
+A , which we will use in the reduction. In Section V-B, we show that the auxiliary W = X is optimal
+PbXY
+A if β(A) ≤ d, and that it can be improved by more than 1/N otherwise. Finally, in Section V-C,
+for PbXY
+
+we combine these results with Lemma 6 to prove Theorem 2.
+
+23
+
+A. The table of the reduction
+Throughout this section, let A be a Boolean matrix with n ≥ 2 rows, where n is a power of two, and
+m columns, none of which is zero, such that every row of A contains exactly d ≥ 1 ones.
+A from the Boolean matrix
+We first explain the idea behind the construction of the probability table PbXY
+
+A. As in Section IV, we use the auxiliary W = X , whose components are the rows of the table, as a
+
+baseline, and we compare every admissible auxiliary with it. By Lemma 4, if all the rows of a probability
+table have the same mass ω , then extracting a component of mass larger than eω yields an auxiliary whose
+A
+entropy is smaller than the entropy of W = X . Following this idea, we build the probability table PbXY
+
+from A in two steps.
+First, we replace each row of A by T identical copies. In this way, a rectangle of A with d + 1 entries
+yields a rectangle with T (d + 1) entries, whose mass exceeds e times the mass of a row if T is large
+enough. However, the T copies of a row of A also form a rectangle, with T d entries, whose mass is
+T times the mass of a row. Therefore, when T > e, by Lemma 4, extracting the T copies of a row
+
+as a single component would lower the entropy, even if A has no rectangle with more than d entries.
+To prevent this, we add, for every row, a new column that is positive only in that row, and we put a
+large mass on its single positive entry. By construction, these entries cannot be covered by components
+spread over several rows. Indeed, the support of such a component would be a rectangle containing a
+new column and at least two rows. This is impossible, since each new column is positive in a single row.
+Therefore, a component spread over several rows can only take mass from the original columns of A.
+Moreover, since the new entries increase the mass of every row, the T copies of a row of A no longer
+have mass larger than e times the mass of a row. In this way, we show that the auxiliary W = X of
+A is optimal whenever β(A) ≤ d, that is, whenever A has no rectangle with more than d
+(X, Y ) ∼ PbXY
+
+entries, and it can be improved otherwise.
+A . Let T be the least power of two such that
+We now give the full details of the construction of PbXY
+
+T ≥ 16(d + 1), and let q = nT . Let B be the Boolean q × m matrix obtained by replacing each row of A
+
+by T identical copies. We index the rows of B by the pairs r = (x, j), with 1 ≤ x ≤ n and 1 ≤ j ≤ T ,
+where (x, j) is the j -th copy of row x of A, so that
+
+B (x, j), y = A(x, y)
+
+for every column y of A.
+
+(60)
+
+In particular, every row of B is a copy of a row of A, so that it contains exactly d ones. For a positive
+integer λ, which will be chosen below, let
+κ=d+λ
+
+and
+
+M = qκ,
+
+(61)
+
+24
+
+A as the q × (m + q) matrix obtained by placing
+and let Iq be the q × q identity matrix. We define PbXY
+
+the matrix λIq to the right of B , and by dividing all the entries by M , that is,
+1
+A
+PbXY
+=
+(B | λIq ) .
+M
+
+(62)
+
+A are indexed by the rows r = (x, j) of B , where r = (x, j) is the j -th copy of
+Thus, the rows of PbXY
+
+row x of A, and its columns are the m columns of B , indexed by the columns y of A, followed by q
+new columns, one for each row r of B , which we denote by σr . We call the columns of the first kind
+core columns, since they come from A, and the columns σr private columns, since each column σr has
+a single positive entry, which lies in row r, and the column is therefore private to row r. More explicitly,
+A are given, for every row r of B , by
+the entries of PbXY
+
+B(r, y)
+A
+PbXY
+(r, y) =
+M
+
+for every column y of A,
+
+A
+PbXY
+(r, σr′ ) =
+
+
+
+λ/M,
+
+if r′ = r,
+
+
+0,
+
+otherwise.
+
+(63)
+
+A contains d entries equal to 1/M in the core columns, and one entry equal
+Hence, every row r of PbXY
+
+to λ/M in the private column σr . In particular, every row has mass (d + λ)/M = κ/(qκ) = 1/q . Hence,
+A is a probability table for every positive integer λ.
+PbXY
+A have the following property. Let F be a component of an
+Moreover, the private columns of PbXY
+A that is positive at the entry (r, σ ), for some row r . By Lemma 2,
+admissible auxiliary of (X, Y ) ∼ PbXY
+r
+A , and σ ∈ C . Thus all the entries (r ′ , σ ) with r ′ ∈ R are
+the support of F is a rectangle R × C of PbXY
+r
+r
+
+positive. Since the only positive entry of the column σr lies in row r, it follows that R = {r}. Therefore
+the mass of the private columns can only be carried by components lying in a single row.
+A , it remains to specify the value of λ. The value of
+Now, in order to complete the construction of PbXY
+
+λ must satisfy two conditions. Indeed, as we will show in Section V-B, the private entries λ/M must be
+
+large enough to make W = X optimal when β(A) ≤ d, which holds if T d ≤ eλ. At the same time, to
+allow an improvement on W = X when β(A) > d, it must hold that T (d + 1) > eκ, where κ = d + λ.
+The next technical lemma, whose proof is given in Appendix C, shows that both conditions hold for a
+suitable choice of λ.
+Lemma 10. Let T be the least power of two such that T ≥ 16(d + 1), and let
+ℓ = ⌈log(2T d)⌉,
+
+eℓ =
+
+ℓ
+X
+1
+i=0
+
+i!
+
+,
+
+lTdm
+λ=
+,
+eℓ
+
+κ = d + λ.
+
+(64)
+
+Then λ can be computed in polynomial time in the bit-length of d, and the following properties hold:
+1) T d ≤ eλ and eκ < T d + T /2.
+2) κ < T (d + 1)/2 and λ > 1.
+
+25
+
+A is completely
+In the rest of this section, we fix λ and κ as in Lemma 10, so that the table PbXY
+A have mass 1/q , the auxiliary
+determined by the Boolean matrix A. Moreover, since all the rows of PbXY
+A has entropy H(X) = log q . We denote this value by
+W = X of (X, Y ) ∼ PbXY
+
+rA = log q = log(nT ) = log n + log T,
+
+(65)
+
+and we note that rA is an integer, since n and T are powers of two. The next lemma collects the properties
+A that we will use in the rest of this section.
+of PbXY
+A defined in (62), with λ and κ as in Lemma 10, satisfies the
+Lemma 11. The probability table PbXY
+
+following properties:
+A are N = q(d + 1) and
+1) The number of positive entries and the total number of entries of PbXY
+
+L = q(m + q), respectively, and L ≥ 32N .
+A , and every rectangle of P
+bA with at least two rows is
+2) Every rectangle of B is a rectangle of PbXY
+XY
+
+a rectangle of B .
+3) β(B) = T β(A).
+A contains exactly d+1 positive entries. Since
+Proof. We first prove property 1. By (63), every row of PbXY
+A has q rows and m+q columns, it follows that N = q(d+1) and L = q(m+q). Moreover, since n ≥ 2,
+PbXY
+
+T ≥ 16(d+1) and q = nT , we have that q ≥ 32(d+1). Hence, L/N = (m+q)/(d+1) ≥ q/(d+1) ≥ 32.
+A in the core columns are exactly the
+We now prove property 2. By (63), the positive entries of PbXY
+A . Conversely, let R × C
+entries where B equals one, so that every rectangle of B is a rectangle of PbXY
+A with at least two rows, that is, |R| ≥ 2. If C contained a private column σ , then
+be a rectangle of PbXY
+r
+
+all the entries (r′ , σr ) with r′ ∈ R would be positive. This is impossible, since R contains a row r′ ̸= r,
+while the only positive entry of σr lies in row r. Hence, C contains only core columns, which are the
+columns of B , and therefore R × C is a rectangle of B .
+Finally, we prove property 3. To this end, we show that β(B) ≤ T β(A) and that β(B) ≥ T β(A). We
+first show that β(B) ≤ T β(A). Let Z0 × Y0 be a rectangle of B , and let X0 be the set of rows x of
+A that have at least one copy in Z0 , that is, such that (x, j) ∈ Z0 for some 1 ≤ j ≤ T . We claim that
+X0 × Y0 is a rectangle of A. Indeed, let x ∈ X0 and y ∈ Y0 . By the definition of X0 , there exists j such
+
+that (x, j) ∈ Z0 . Since Z0 × Y0 is a rectangle of B , we have that B((x, j), y) = 1, and hence, by (60),
+A(x, y) = B((x, j), y) = 1. This proves the claim, so that |X0 ||Y0 | ≤ β(A). Moreover, since each row
+
+of A has T copies among the rows of B , we have that |Z0 | ≤ T |X0 |. Therefore
+|Z0 ||Y0 | ≤ T |X0 ||Y0 | ≤ T β(A).
+
+26
+
+Since Z0 × Y0 is an arbitrary rectangle of B , it follows that β(B) ≤ T β(A).
+We now show that β(B) ≥ T β(A). Let X0 × Y0 be a rectangle of A of size β(A). By (60), the set
+
+X0 × {1, . . . , T } × Y0 , formed by all the copies of the rows in X0 and by the columns in Y0 , is a
+rectangle of B of size T |X0 ||Y0 | = T β(A). Hence β(B) ≥ T β(A). Together, the two inequalities prove
+that β(B) = T β(A).
+B. A criterion for the table of the reduction
+A , where P
+bA is the probability
+In this subsection, we show that the auxiliary W = X of (X, Y ) ∼ PbXY
+XY
+A ) if β(A) ≤ d, and that it can be improved by more than 1/N if
+table defined in (62), reaches G(PbXY
+A . We prove these two results in
+β(A) > d, where N = q(d + 1) is the number of positive entries of PbXY
+
+Lemmas 12 and 13, respectively.
+We first consider the case β(A) ≤ d. Recall that B is the intermediate matrix obtained from A by
+replacing each row with T identical copies, defined in (60). By properties 2 and 3 of Lemma 11, every
+A with positive entries in at least two different
+component of an admissible auxiliary of (X, Y ) ∼ PbXY
+
+rows lies on a rectangle of B , and hence its support has at most T β(A) ≤ T d entries. Using this property,
+the next lemma shows that no admissible auxiliary improves on W = X .
+Lemma 12. Let A be a Boolean matrix with n ≥ 2 rows, where n is a power of two, and no zero
+A be the probability table defined
+columns, such that every row contains exactly d ≥ 1 ones, and let PbXY
+
+in (62), with λ and κ as in Lemma 10. If β(A) ≤ d, then
+A
+G(PbXY
+) = rA ,
+
+(66)
+
+where rA = log q is defined in (65).
+Proof. Since the auxiliary W = X has entropy H(X) = log q = rA , it suffices to show that every
+A satisfies H(W ) ≥ log q . Let W be such an auxiliary. We first
+admissible auxiliary W of (X, Y ) ∼ PbXY
+
+f such that H(W
+f ) ≤ H(W ), and then we prove
+simplify W , producing another admissible auxiliary W
+f ) ≥ log q .
+that H(W
+Let us simplify W . The components of W are of two kinds, namely the components whose support
+lies in a single row, and the components whose support meets at least two distinct rows. For every row
+r, we merge all the components of W whose support lies in row r into a single matrix, which we denote
+
+by Gr , while we leave the other components unchanged, and we denote them by F1 , . . . , Fs , with s ≥ 0.
+Let I = {1, . . . , s}, which is empty if s = 0.
+Each matrix Gr lies in a single row, so it has rank one. Moreover, Gr is nonzero, since, by construction
+A , the private column σ is positive only in row r . Hence, the entry (r, σ ) can only be covered by
+of PbXY
+r
+r
+
+27
+
+components whose support lies in row r. Consequently the matrices Gr , for every row r, together with the
+A . Let W
+f be the corresponding admissible
+matrices Fi , for i ∈ I , form a rank-one decomposition of PbXY
+
+auxiliary, given by property 2 of Lemma 2. For ϕ(v) = −v log v , it holds that ϕ(a + b) ≤ ϕ(a) + ϕ(b)
+for all a, b ≥ 0. Therefore, merging components does not increase the entropy of the auxiliary (see (24)).
+f ) ≤ H(W ). It therefore suffices to show that H(W
+f ) ≥ log q .
+Hence, H(W
+f . We call the matrices Gr the row components of
+We now bound the masses of the components of W
+f , and the matrices Fi its cross components.
+W
+We first bound the mass of every cross component. Let i ∈ I . By Lemma 2, the support of Fi is a
+A with at least two rows. Hence, by property 2 of Lemma 11, it is a rectangle of B .
+rectangle of PbXY
+
+Moreover, by property 3 of Lemma 11, and since β(A) ≤ d, this rectangle, and therefore the support of
+A equals 1/M on these entries. Hence, since
+Fi , has at most β(B) = T β(A) ≤ T d entries. By (63), PbXY
+A , all the entries of F are at most 1/M . Thus, we obtain that
+Fi ≤ PbXY
+i
+
+µ(Fi ) ≤
+
+Td
+M
+
+∀i ∈ I.
+
+(67)
+
+We next bound the masses of every row component. For every row r, let τr =
+
+P
+
+i∈I
+
+P
+
+y Fi (r, y) be
+
+the total mass that the cross components take from row r. Since row r has mass ω = 1/q , and it is
+covered by Gr and by the cross components, we have that µ(Gr ) = ω − τr . Moreover, summing over
+all the rows the masses τr , we obtain the total mass of the cross components, that is,
+X
+
+τr =
+
+r
+
+X
+
+µ(Fi ).
+
+(68)
+
+i∈I
+
+A , the entry (r, σ ), which is equal to λ/M by (63), can only
+As observed before, by construction of PbXY
+r
+
+be covered by components whose support lies in row r. Since all these components have been merged
+into Gr , we have that Gr (r, σr ) = λ/M . The mass of Gr is the sum of its entries, which are nonnegative,
+and hence it is at least Gr (r, σr ). Therefore, it holds that
+µ(Gr ) = ω − τr ≥
+
+λ
+M
+
+for every row r.
+
+(69)
+
+f ) ≥ log q . By (24), the entropy of W
+f is
+We can now prove that H(W
+f) =
+H(W
+
+X
+
+X
+ X
+ X
+
+ϕ µ(Gr ) +
+ϕ µ(Fi ) =
+ϕ(ω − τr ) +
+ϕ µ(Fi ) .
+
+r
+
+r
+
+i∈I
+
+(70)
+
+i∈I
+
+We bound the two sums in the right-hand side of (70) separately. For the first sum, we compare ϕ(ω −τr )
+with ϕ(ω). Since ϕ(v) = −v log v , its derivative is ϕ′ (v) = − log(ev). Hence, by the fundamental theorem
+of calculus, for every row r we have that
+Z ω
+ϕ(ω − τr ) − ϕ(ω) = −
+
+′
+
+Z ω
+
+ϕ (v) dv =
+ω−τr
+
+log(ev) dv.
+ω−τr
+
+28
+
+On the interval of integration, we have that v ≥ ω − τr ≥ λ/M by (69). Hence, it holds that log(ev) ≥
+eλ
+log M
+. Moreover, since the interval has length τr , it follows that
+
+ϕ(ω − τr ) − ϕ(ω) ≥ τr log
+
+eλ
+.
+M
+
+Summing over the q rows, and using q ϕ(ω) = q · 1q log q = log q , we obtain that
+
+X 
+X
+X
+eλ
+eλ
+ϕ(ω − τr ) ≥
+= log q +
+τr log .
+ϕ(ω) + τr log
+M
+M
+r
+r
+r
+
+(71)
+
+For the second sum, by (67), we have that, for every i ∈ I ,
+
+ϕ µ(Fi ) = µ(Fi ) log
+
+1
+M
+≥ µ(Fi ) log
+.
+µ(Fi )
+Td
+
+Summing over i ∈ I , and using (68), we obtain that
+X
+ X 
+M
+ϕ µ(Fi ) ≥
+τr log
+.
+Td
+r
+
+(72)
+
+i∈I
+
+Substituting (71) and (72) into (70), we obtain that
+X 
+ X 
+M
+eλ
+eλ
+f ) ≥ log q +
+= log q +
+H(W
++ log
+τr log
+≥ log q,
+τr log
+M
+Td
+Td
+r
+r
+f) ≥
+where the last inequality follows from T d ≤ eλ, by property 1 of Lemma 10. Hence H(W ) ≥ H(W
+A ) = log q = r .
+log q for every admissible auxiliary W , which proves that G(PbXY
+A
+
+We now consider the case β(A) > d. In this case, by property 3 of Lemma 11, B has a rectangle
+A . Its mass is thus at least T (d + 1)/M , which,
+with at least T (d + 1) entries, each equal to 1/M in PbXY
+
+by the choice of λ, exceeds e times the mass κ/M of a row. Using this, the next lemma shows that the
+auxiliary WF of Lemma 4, where F is supported on this rectangle, strictly improves on the auxiliary
+W = X.
+
+Lemma 13. Let A be a Boolean matrix with n ≥ 2 rows, where n is a power of two, and no zero
+A be the probability table defined
+columns, such that every row contains exactly d ≥ 1 ones, and let PbXY
+
+in (62), with λ and κ as in Lemma 10. If β(A) > d, then
+A
+G(PbXY
+) < rA −
+
+1
+,
+N
+
+(73)
+
+where rA is defined in (65) and N = q(d + 1).
+A ) is the infimum of H(W ) over all admissible auxiliaries W , it suffices to exhibit an
+Proof. Since G(PbXY
+
+admissible auxiliary whose entropy is smaller than rA − 1/N . We obtain it from Lemma 4, by extracting
+A a component supported on a rectangle with at least T (d + 1) entries.
+from PbXY
+
+29
+
+Since β(A) > d and β(A) is an integer, we have that β(A) ≥ d+1. Hence, by property 3 of Lemma 11,
+B has a rectangle R × C of size
+σ = β(B) = T β(A) ≥ T (d + 1).
+
+(74)
+
+A , and, by (63), P
+bA equals 1/M on all
+By property 2 of Lemma 11, R × C is also a rectangle of PbXY
+XY
+
+the entries of R × C .
+We now define the matrix F to which we apply Lemma 4. Let F be the matrix equal to 1/M on
+R × C and to 0 elsewhere. Then F is nonnegative and nonzero, and it has rank one, since F (x, y) =
+
+1
+bA
+M 1R (x) 1C (y). Moreover, F ≤ PXY and its mass is µ(F ) = σ/M .
+A has the same mass ω = (d + λ)/M = κ/M = 1/q .
+We now apply Lemma 4, since every row of PbXY
+
+Hence, by the second inequality in (33), with µ(F ) = σ/M and ω = κ/M , the auxiliary WF satisfies
+σ
+(σ − eκ) log e
+eκ 
+A
+log e = rA −
+G(PbXY
+) ≤ H(WF ) ≤ log q −
+−
+,
+(75)
+M
+M
+qκ
+where the last equality follows from log q = rA and M = qκ.
+To complete the proof, it remains to bound from below the amount subtracted from rA in (75). By (74)
+and property 1 of Lemma 10, which gives eκ < T d + T /2, we have that
+
+T T
+σ − eκ > T (d + 1) − T d +
+= .
+2
+2
+
+(76)
+
+Therefore, we have that
+(σ − eκ) log e (a) T log e (b) log e (c) log e (d) 1
+>
+>
+=
+>
+,
+qκ
+2qκ
+q(d + 1)
+N
+N
+
+(77)
+
+where (a) follows from (76), (b) follows from κ < T (d + 1)/2, by property 2 of Lemma 10, (c) follows
+from N = q(d + 1), by property 1 of Lemma 11, and (d) follows from log e > 1. Finally, combining (77)
+with (75) proves (73), which concludes the proof.
+Combining Lemmas 12 and 13, we obtain the following criterion, which distinguishes the cases β(A) ≤
+d and β(A) > d by a gap of size at least 1/N .
+
+Lemma 14. Let A be a Boolean matrix with n ≥ 2 rows, where n is a power of two, and no zero
+A be the probability table defined
+columns, such that every row contains exactly d ≥ 1 ones, let PbXY
+
+in (62), with λ and κ as in Lemma 10, and let N = q(d + 1). Then the following properties hold:
+A )=r .
+1) If β(A) ≤ d, then G(PbXY
+A
+A )<r −
+2) If β(A) > d, then G(PbXY
+A
+
+1
+.
+N
+
+30
+
+C. The reduction and the proof of Theorem 2
+We now describe the reduction from M AXIMUM E DGE B ICLIQUE to C OMMON E NTROPY T HRESH OLD . Let (Γ, k) be an instance of M AXIMUM E DGE B ICLIQUE , and let A and d be the Boolean matrix
+A be the probability table defined in (62),
+and the integer given by Lemma 6 applied to (Γ, k). Let PbXY
+
+constructed from A as in Section V-A, and let N = q(d + 1) be its number of positive entries. By
+A
+Lemma 14, the common entropy of PbXY
+is equal to rA if β(A) ≤ d, and smaller than rA − N1 if
+
+β(A) > d. We place the threshold in the middle of this gap, that is, we let
+θ = rA −
+
+1
+.
+2N
+
+(78)
+
+A , θ).
+Therefore, the instance of C OMMON E NTROPY T HRESHOLD associated with (Γ, k) is the pair (PbXY
+
+Proof of Theorem 2. We start by showing that C OMMON E NTROPY T HRESHOLD is NP-hard. To this
+A , θ) described above is a polynomial-time reduction from
+end, we show that the map (Γ, k) 7→ (PbXY
+
+M AXIMUM E DGE B ICLIQUE to C OMMON E NTROPY T HRESHOLD.
+We first show that the reduction runs in polynomial time in the size of (Γ, k). To this end, we show
+that all the parameters of the construction are polynomial in the size of (Γ, k), and that they can be
+computed in polynomial time.
+We start with the matrix A. By Lemma 6, the matrix A is constructed in polynomial time, and hence
+its number n of rows, its number m of columns, and the number d of ones in each row are polynomial
+A . Since T is the least power of
+in the size of (Γ, k). We next consider the parameters of the table PbXY
+
+two with T ≥ 16(d + 1), we have that T < 32(d + 1), and hence q = nT is polynomial in d and n. By
+Lemma 10, λ is computed in polynomial time, and, by (140), λ < T d/e + 2, so that λ, κ and M = qκ
+A has q(m + q) entries, each equal to 0, 1/M or λ/M , which
+are polynomial as well. Hence the table PbXY
+
+are rational numbers with O(log M ) bits. It remains to evaluate θ. Since n and T are powers of two,
+we have that rA = log q = log n + log T is an integer. Moreover, since N = q(d + 1) is polynomial,
+by (78), θ = rA − 1/(2N ) is a rational number with O(log N ) bits. Hence the whole reduction runs in
+polynomial time.
+A , θ) is a yes-instance of C OMMON E NTROPY
+We now show that the reduction is correct, that is, (PbXY
+
+T HRESHOLD if and only if (Γ, k) is a yes-instance of M AXIMUM E DGE B ICLIQUE. We recall that
+A , θ) is a yes-instance of C OMMON E NTROPY T HRESHOLD if there exists an admissible auxiliary
+(PbXY
+
+W of (X, Y ) such that H(W ) ≤ θ, and that (Γ, k) is a yes-instance of M AXIMUM E DGE B ICLIQUE if
+β(Γ) ≥ k .
+
+31
+
+Assume first that (Γ, k) is a yes-instance, that is, β(Γ) ≥ k . Then β(A) > d by property 2 of Lemma 6,
+and hence, by Lemma 14 and by the choice of θ in (78), we have that
+A
+G(PbXY
+) < rA −
+
+1
+1
+< rA −
+= θ.
+N
+2N
+
+(79)
+
+A ) is the infimum of H(W ) over all admissible auxiliaries W of (X, Y ), it follows from (79)
+Since G(PbXY
+A , θ) is a yes-instance of
+that there exists an admissible auxiliary W such that H(W ) < θ. Hence (PbXY
+
+C OMMON E NTROPY T HRESHOLD.
+Assume now that (Γ, k) is a no-instance, that is, β(Γ) < k . Then β(A) ≤ d by property 2 of Lemma 6,
+and hence, by Lemma 14 and by the choice of θ in (78), we have that
+A
+G(PbXY
+) = rA > rA −
+
+1
+= θ.
+2N
+
+(80)
+
+A ) is the infimum of H(W ) over all admissible auxiliaries W of (X, Y ), it follows from (80)
+Since G(PbXY
+A ) > θ . Hence (P
+bA , θ) is a no-instance of
+that every admissible auxiliary W satisfies H(W ) ≥ G(PbXY
+XY
+
+C OMMON E NTROPY T HRESHOLD. This proves that the reduction is correct and that C OMMON E NTROPY
+T HRESHOLD is NP-hard.
+It remains to prove the inapproximability result. Suppose, by contradiction, that there exists a
+polynomial-time algorithm that, given a rational probability table PXY , outputs a value v such that
+1
+A , and we show that comparing
+, as in (59). We apply this algorithm to the table PbXY
+|v − G(PXY )| ≤ 2N
+
+its output v with θ decides M AXIMUM E DGE B ICLIQUE. If (Γ, k) is a yes-instance, then, by (59)
+and (79), we obtain that
+A
+v ≤ G(PbXY
+)+
+
+1
+1
+1
+1
+< rA −
++
+= rA −
+= θ.
+2N
+N
+2N
+2N
+
+(81)
+
+If (Γ, k) is a no-instance, then, by (59) and (80), we obtain that
+1
+1
+A
+v ≥ G(PbXY
+)−
+= rA −
+= θ.
+2N
+2N
+
+(82)
+
+By (81) and (82), we have that v < θ if and only if (Γ, k) is a yes-instance of M AXIMUM E DGE
+A , and finally comparing v with θ
+B ICLIQUE. Therefore, running the reduction, then the algorithm on PbXY
+
+would decide M AXIMUM E DGE B ICLIQUE in polynomial time, which is impossible unless P = NP.
+VI. S TRICTLY POSITIVE TABLES
+The reductions of Sections IV and V produce probability tables with many zero entries. Tables with
+this property might be unlikely to arise in practice. We therefore ask whether the hardness depends on
+the presence of zero entries, or persists even when every pair of outcomes has positive probability. In this
+section, we show that W YNER T HRESHOLD and C OMMON E NTROPY T HRESHOLD remain NP-hard even
+
+32
+
+on strictly positive probability tables. To prove this, we use a natural idea, namely we remove the zero
+entries of the tables by filling them with a small amount of probability. If this amount is small enough,
+one may expect both Wyner’s common information and the common entropy of the table to change only
+slightly, so that the reductions of the previous sections still work. In what follows, we show that this is
+indeed the case.
+More precisely, we add one step at the end of each of the reductions described in Sections IV and V.
+A for W YNER T HRESHOLD and P
+bA for
+Let PXY be the table produced by either reduction, namely PXY
+XY
+
+C OMMON E NTROPY T HRESHOLD, and let N and L be its numbers of positive entries and of entries,
+respectively. We fill the zeros of PXY with a small total mass η , that is, we multiply every positive
+entry by 1 − η , and we replace every zero entry by η/(L − N ). In this way, we obtain a strictly positive
+probability table, which we denote by PeXY , and the new reduction outputs the pair (PeXY , θ), with the
+same threshold θ as before.
+The new reduction is correct as long as filling the zeros changes Wyner’s common information and
+the common entropy by less than half of the gaps of Lemmas 9 and 14, which are 1/(4N 2 ) and 1/N ,
+respectively. Indeed, in this case the threshold θ, which lies in the middle of each gap, still separates
+yes-instances from no-instances. The main technical result of this section shows that, if η is a sufficiently
+small inverse polynomial in L, both quantities change by at most 1/(16L2 ), which is smaller than half
+of each gap. This leads to the following theorem.
+Theorem 3. W YNER T HRESHOLD and C OMMON E NTROPY T HRESHOLD are NP-hard even on strictly
+positive rational tables. Moreover, unless P = NP, there is no polynomial-time algorithm that, given a
+strictly positive rational probability table PXY on a finite alphabet X × Y , approximates J(PXY ) within
+the additive error 1/(16L2 ), or G(PXY ) within the additive error 8/L, where L = |X ||Y|.
+The rest of this section is organized as follows. In Section VI-A, we show that filling the zeros of a
+table with a small mass η changes Wyner’s common information and the common entropy only slightly.
+In Section VI-B, we use this result to prove Theorem 3.
+A. Filling the zeros of a table
+Let PXY be a probability table on X × Y , with N positive entries and L = |X ||Y| entries, and assume
+η
+that N < L, that is, that PXY has at least one zero entry. For 0 < η < 1, let PXY
+be the table obtained
+
+from PXY by filling its zeros with total mass η , that is,
+
+
+(1 − η)PXY (x, y), if PXY (x, y) > 0,
+η
+PXY
+(x, y) =
+
+η/(L − N ),
+if PXY (x, y) = 0.
+
+(83)
+
+33
+
+η
+Equivalently, PXY
+= (1 − η)PXY + ηUXY , where UXY is the uniform distribution on the set (X × Y) \
+
+supp(PXY ).
+η
+η
+We now bound J(PXY
+) and G(PXY
+) from above and from below in terms of J(PXY ) and G(PXY ),
+
+respectively. Since admissible auxiliaries correspond to rank-one decompositions, by Lemma 2, we obtain
+both bounds by transforming a decomposition of one table into a decomposition of the other, with almost
+the same entropy and mutual information.
+We first collect some elementary estimates, which we will use in the proofs of the next lemmas. The
+proof of Lemma 15 is in Appendix D.
+Lemma 15. The following properties hold:
+1) For every 0 < t ≤ 1/e, it holds that h2 (t) ≤ 2t log(1/t).
+2) For every 0 ≤ b ≤ c ≤ 1, it holds that ϕ(c − b) ≤ ϕ(c) + b log e.
+3) For every c > 0, the function t 7→ t log(c/t) is increasing on (0, c/e].
+P
+4) If z1 , . . . , zs ≥ 0 have sum v > 0, then si=1 ϕ(zi ) ≤ v log(s/v).
+5) Let Q be a probability distribution on a finite set Z , let S ⊆ Z , and let ε = Q(Z \ S) ∈ (0, 1). Let
+QS and QS̄ be the conditional distributions of Q on S and on Z \ S , respectively. Then
+H(Q) = h2 (ε) + (1 − ε)H(QS ) + εH(QS̄ ),
+
+(84)
+
+and, consequently, (1 − ε)H(QS ) ≥ H(Q) − h2 (ε) − ε log |Z|.
+The next lemma shows that filling the zeros of PXY increases Wyner’s common information and the
+common entropy by at most h2 (η) + η log a, where a = min{|X |, |Y|}.
+Lemma 16. Let PXY be a probability table on X × Y with at least one zero entry, let 0 < η < 1, and
+η
+let PXY
+be the table defined in (83). Let a = min{|X |, |Y|}. Then the following properties hold:
+η
+1) J(PXY
+) ≤ J(PXY ) + h2 (η) + η log a.
+η
+2) G(PXY
+) ≤ G(PXY ) + h2 (η) + η log a.
+η
+η
+Proof. Let (X, Y ) ∼ PXY and (X ′ , Y ′ ) ∼ PXY
+. Recall that PXY
+= (1 − η)PXY + ηUXY , where UXY is
+
+the uniform distribution on the zero entries of PXY , that is, UXY (x, y) = 1/(L − N ) if PXY (x, y) = 0,
+and UXY (x, y) = 0 otherwise. Moreover, PXY and UXY have disjoint supports. Let W be an admissible
+auxiliary of (X, Y ). We construct from W an admissible auxiliary W ′ of (X ′ , Y ′ ), and we show that
+H(W ′ ) ≤ H(W ) + h2 (η) + η log a,
+
+I(X ′ , Y ′ ; W ′ ) ≤ I(X, Y ; W ) + h2 (η) + η log a.
+
+(85)
+
+η
+η
+Since G(PXY
+) ≤ H(W ′ ) and J(PXY
+) ≤ I(X ′ , Y ′ ; W ′ ), taking the infimum over W in (85) proves both
+
+properties.
+
+34
+
+Let us construct the auxiliary W ′ . Let (Fw )w∈W be the components of W , so that
+
+P
+
+w Fw = PXY . We
+
+need to handle the new mass ηUXY . To this end, we assume that a = |X |, since the other case follows
+by interchanging rows and columns. Under this assumption, we split ηUXY into its nonzero rows, so
+that we use at most a new components. Let F1′ , . . . , Fk′ be these rows, each viewed as a matrix vanishing
+outside that row, so that k ≤ |X | = a. Each Fj′ lies in a single row, and therefore has rank one. Moreover,
+it holds that
+X
+
+(1 − η)Fw +
+
+k
+X
+
+η
+Fj′ = (1 − η)PXY + ηUXY = PXY
+.
+
+(86)
+
+j=1
+
+w∈W
+
+Hence, the matrices (1 − η)Fw , for w ∈ W , and Fj′ , for 1 ≤ j ≤ k , form a rank-one decomposition of
+η
+PXY
+. By property 2 of Lemma 2, this decomposition defines an admissible auxiliary W ′ of (X ′ , Y ′ ).
+
+More explicitly, the alphabet W ′ of W ′ consists of the old values w ∈ W and of k new values, say
+1, . . . , k . The component of W ′ at an old value w is (1 − η)Fw , and the component at a new value j is
+Fj′ . Consequently, it holds that
+PW ′ (w) = (1 − η)µ(Fw )
+
+∀w ∈ W
+
+and PW ′ (j) = µ(Fj′ )
+
+∀j ∈ {1, . . . , k}.
+
+(87)
+
+We now prove the leftmost inequality in (85). Let B = 1W ′ ∈W be the indicator of the event that W ′
+takes an old value in W . Since the old components have total mass 1 − η and the new components have
+total mass η , we have that
+PB (1) = 1 − η
+
+and PB (0) = η.
+
+(88)
+
+Moreover, conditionally on B = 1, the distribution of W ′ is the same as that of W . Indeed, for every
+w ∈ W , we have that
+PW ′ |B (w | 1) =
+
+PW ′ (w)PB|W ′ (1 | w)
+PW ′ (w)
+(1 − η)µ(Fw )
+=
+=
+= PW (w).
+PB (1)
+1−η
+1−η
+
+(89)
+
+Conditionally on B = 0, the distribution of W ′ is instead given by
+PW ′ |B (j | 0) =
+
+µ(Fj′ )
+PW ′ (j)PB|W ′ (0 | j)
+PW ′ (j)
+=
+=
+,
+PB (0)
+η
+η
+
+1 ≤ j ≤ k.
+
+(90)
+
+Hence, we have that PW ′ |B=1 = PW and PW ′ |B=0 = (µ(F1′ )/η, . . . , µ(Fk′ )/η). Therefore, by (24) and
+applying property 5 of Lemma 15 to the distribution of W ′ , we obtain that
+
+
+µ(Fk′ )
+µ(F1′ )
+′
+H(W ) = h2 (η) + (1 − η)H(W ) + ηH
+,...,
+η
+η
+≤ h2 (η) + H(W ) + η log a,
+(91)
+ ′
+
+µ(Fk′ )
+1)
+where the inequality follows since H µ(F
+,
+.
+.
+.
+,
+≤ log a and (1−η)H(W ) ≤ H(W ). Hence (91)
+η
+η
+
+proves the leftmost inequality in (85).
+
+35
+
+We now prove the rightmost inequality in (85). We recall that
+I(X ′ , Y ′ ; W ′ ) = H(X ′ , Y ′ ) − H(X ′ , Y ′ | W ′ ).
+
+(92)
+
+We compute the two terms on the right-hand side of (92) separately. We first compute H(X ′ , Y ′ | W ′ ).
+To this end, from (17) we have that
+PX ′ Y ′ |W ′ (·, · | w) =
+
+and
+
+(1 − η)Fw
+Fw
+=
+(1 − η)µ(Fw )
+µ(Fw )
+
+Fj′
+PX Y |W (·, · | j) =
+µ(Fj′ )
+′
+
+′
+
+∀w ∈ W
+
+(93)
+
+∀1 ≤ j ≤ k.
+
+′
+
+(94)
+
+Using these identities together with the definition of conditional entropy, PW ′ (w) = (1 − η)µ(Fw ) and
+PW ′ (j) = µ(Fj′ ), we obtain that
+′
+
+′
+
+′
+
+H(X , Y | W ) =
+
+X
+
+′
+
+′
+
+′
+
+PW (w)H(X , Y | W = w) +
+′
+
+k
+X
+
+PW ′ (j)H(X ′ , Y ′ | W ′ = j)
+
+j=1
+
+w∈W
+
+X
+
+= (1 − η)
+
+
+µ(Fw )H
+
+w∈W
+
+= (1 − η)H(X, Y | W ) +
+
+Fw
+µ(Fw )
+k
+X
+
+
++
+
+k
+X
+
+Fj′
+µ(Fj′ )
+
+µ(Fj′ )H
+
+j=1
+
+µ(Fj′ )H
+
+j=1
+
+Fj′
+µ(Fj′ )
+
+!
+
+!
+,
+
+(95)
+
+where the last equality follows from property 3 of Lemma 2.
+We next compute H(X ′ , Y ′ ). Let B = 1(X ′ ,Y ′ )∈supp(PXY ) be the indicator of the event that (X ′ , Y ′ ) ∈
+η
+supp(PXY ). Recalling that PXY
+= (1−η)PXY +ηUXY , and since PXY and UXY have disjoint supports,
+
+we have that PB (1) = 1 − η and PB (0) = η . Moreover, conditionally on B = 1, the pair (X ′ , Y ′ ) has
+distribution PXY , while conditionally on B = 0, it has distribution UXY . Then, applying property 5 of
+Lemma 15, we obtain that
+H(X ′ , Y ′ ) = h2 (η) + (1 − η)H(X, Y ) + ηH(UXY ).
+
+(96)
+
+We now express H(UXY ) in terms of the components F1′ , . . . , Fk′ of W ′ . Let (X ′′ , Y ′′ ) ∼ UXY , and let
+R be the index j of the row of Fj′ that contains (X ′′ , Y ′′ ). Since Fj′ coincides with ηUXY on its row
+
+and vanishes elsewhere, we have that
+PR (j) =
+
+µ(Fj′ )
+η
+
+PX ′′ Y ′′ |R (·, · | j) =
+
+and
+
+Fj′
+µ(Fj′ )
+
+∀ 1 ≤ j ≤ k.
+
+(97)
+
+Since R is a function of (X ′′ , Y ′′ ), the chain rule gives H(X ′′ , Y ′′ ) = H(R) + H(X ′′ , Y ′′ | R), that is,
+H(UXY ) = H
+
+ µ(F ′ )
+1
+
+η
+
+,...,
+
+k
+µ(Fk′ )  X µ(Fj′ )  Fj′ 
++
+H
+.
+η
+η
+µ(Fj′ )
+j=1
+
+(98)
+
+36
+
+Substituting (98) into (96), we obtain that
+′
+
+′
+
+H(X , Y ) = h2 (η) + (1 − η)H(X, Y ) + ηH
+
+ µ(F ′ )
+1
+
+η
+
+k
+ F′ 
+µ(Fk′ )  X
+j
+′
+,...,
++
+µ(Fj )H
+.
+η
+µ(Fj′ )
+
+(99)
+
+j=1
+
+Finally, substituting (99) and (95) into (92), the sums over j cancel, and we obtain that
+ µ(F ′ )
+
+µ(Fk′ ) 
+1
+I(X ′ , Y ′ ; W ′ ) = h2 (η) + (1 − η) H(X, Y ) − H(X, Y | W ) + ηH
+,...,
+η
+η
+≤ h2 (η) + I(X, Y ; W ) + η log a,
+
+where the inequality follows from H(X, Y ) − H(X, Y | W ) = I(X, Y ; W ), (1 − η)I(X, Y ; W ) ≤
+′
+µ(Fk′ ) 
+1)
+I(X, Y ; W ), and H µ(F
+≤ log k ≤ log a. This proves the rightmost inequality in (85),
+η ,..., η
+which completes the proof.
+η
+η
+We now bound J(PXY
+) and G(PXY
+) from below. The idea is to turn every admissible auxiliary of
+η
+PXY
+into an admissible auxiliary of PXY with almost the same costs. In this case, the difficulty lies in
+η
+the fact that a decomposition of PXY
+is not necessarily a valid decomposition of PXY , since some of its
+
+components may put mass on the zeros of PXY . Despite this, we first show, in the next lemma, whose
+proof is in Appendix E, that a product distribution that puts a small mass on a set of entries can be
+restricted to a set of the form R × C that avoids these entries, losing only a small part of its mass. Since,
+by Lemma 1, every component of an admissible auxiliary is a positive multiple of a product distribution,
+η
+this allows us to restrict every component of a decomposition of PXY
+to a set avoiding the zeros of
+
+PXY . We then use this restriction to prove the lower bounds in Lemma 18.
+
+Lemma 17. Let a = min{|X |, |Y|}, let D ⊆ X × Y , and let Q and Q′ be probability distributions on X
+and Y , respectively. Let δ = (Q ⊗ Q′ )(D). Then there exists a set S = R × C , with R ⊆ X and C ⊆ Y
+possibly empty, that does not intersect D and such that
+√
+
+(Q ⊗ Q′ ) (X × Y) \ S ≤ 2 aδ.
+
+(100)
+
+η
+η
+The next lemma gives the lower bounds on J(PXY
+) and G(PXY
+).
+
+Lemma 18. Let PXY be a probability table on X × Y with at least one zero entry, let 0 < η < 1, and
+√
+η
+let PXY
+be the table defined in (83). Let a = min{|X |, |Y|} and γ = aη , and assume that γ ≤ 1/4.
+Then the following properties hold:
+η
+1) J(PXY ) ≤ J(PXY
+) + h2 (2γ) + (2γ + η) log L.
+ea
+η
+2) G(PXY ) ≤ G(PXY
+) + 2γ log .
+2γ
+
+37
+
+η
+Proof. Let (X, Y ) ∼ PXY and (X ′ , Y ′ ) ∼ PXY
+, and let W ′ be an admissible auxiliary of (X ′ , Y ′ ). We
+
+show that we can construct from W ′ an admissible auxiliary W of (X, Y ) such that
+H(W ) ≤ H(W ′ ) + 2γ log
+
+ea
+2γ
+
+(101)
+
+and
+I(X, Y ; W ) ≤ I(X ′ , Y ′ ; W ′ ) + h2 (2γ) + (2γ + η) log L.
+
+(102)
+
+Then, since G(PXY ) ≤ H(W ) and J(PXY ) ≤ I(X, Y ; W ), taking the infimum over W ′ in (101)
+and (102) proves properties 2 and 1, respectively.
+We first construct W . Let D = (X × Y) \ supp(PXY ) be the set of zero entries of PXY . For every
+value w ∈ W ′ of W ′ , let Fw be the component of W ′ at w, let µw = µ(Fw ) be its mass, and let
+dw =
+
+X
+
+Fw (x, y)
+
+(103)
+
+(x,y)∈D
+
+be the mass that Fw puts on D. The components Fw cannot be used directly for PXY when dw > 0,
+since every component of a decomposition of PXY must vanish on D. We therefore proceed in two steps.
+First, we restrict each component Fw to a set that avoids D. Second, we cover what is still missing from
+PXY by its rows or columns.
+
+We start with the first step. Fix a value w ∈ W ′ . By Lemma 1, we can write Fw = µw (Qw ⊗ Q′w ),
+for some probability distributions Qw on X and Q′w on Y . Moreover, the product distribution Qw ⊗ Q′w
+puts mass dw /µw on D. Hence, by Lemma 17, there exists a set Sw = Rw × Cw that does not intersect
+p
+D and such that Qw ⊗ Q′w puts mass at most 2 adw /µw outside Sw . Since Fw = µw (Qw ⊗ Q′w ),
+every mass computed under Fw is µw times the corresponding mass computed under Qw ⊗ Q′w . Hence,
+multiplying by µw the bound given by Lemma 17, we obtain that the mass that Fw puts outside Sw ,
+which we denote by rw , satisfies
+s
+rw =
+
+X
+(x,y) /
+∈Sw
+
+Fw (x, y) ≤ 2µw
+
+p
+adw
+= 2 aµw dw .
+µw
+
+(104)
+
+Now, we let Few be the restriction of Fw to Sw , that is, the matrix equal to Fw on Sw and to 0 elsewhere,
+and we call it the restricted component at w. Since Fw = µw (Qw ⊗ Q′w ) and Sw = Rw × Cw , we have
+that
+
+
+Few (x, y) = µw Qw (x)1Rw (x) Q′w (y)1Cw (y) ,
+
+(105)
+
+so that Few is, if nonzero, of rank one. Moreover, its mass is µ(Few ) = µw − rw . We now observe that the
+restricted components (Few )w∈W ′ do not exceed PXY . Indeed, by construction, they vanish on the zero
+
+38
+
+entries of PXY , and, on the positive entries of PXY , they are at most the components Fw , whose sum is
+η
+PXY
+= (1 − η)PXY ≤ PXY by (83). Hence, the remainder
+X
+F rem = PXY −
+Few
+
+(106)
+
+w∈W ′
+
+is a nonnegative matrix.
+We now carry out the second step. We assume that a = |X |, the other case being symmetric with
+rows and columns interchanged, and we split the remainder F rem into its nonzero rows. In this way, we
+obtain at most |X | = a matrices of rank one, which we denote by F1rem , . . . , Fkrem and call them the
+remainder components, and which sum to F rem . Hence, the nonzero restricted components, together with
+the remainder components, are nonnegative matrices of rank one that sum to PXY by (106). Therefore,
+they form a rank-one decomposition of PXY . By property 2 of Lemma 2, this decomposition defines an
+admissible auxiliary W of (X, Y ). Thus, we constructed from W ′ an admissible auxiliary W of (X, Y ).
+We now show that the auxiliary W satisfies (101) and (102). To this end, we first show that the
+remainder F rem has small mass. Recall that µw is the mass of the component Fw of W ′ , that rw is the
+mass removed from Fw by the restriction to Sw , and that dw is the mass that Fw puts on the zero entries
+of PXY . Since the restricted component Few has mass µw − rw , and since PXY has mass 1, the remainder
+P
+F rem = PXY − w Few has mass
+X
+X
+µ(F rem ) = 1 −
+(µw − rw ) =
+rw ,
+(107)
+w
+
+where we used
+
+w
+
+η
+′
+w µw = 1, since the components of W sum to the probability table PXY . In other
+
+P
+
+words, the remainder consists exactly of the mass removed by the restrictions. We now bound this mass.
+√
+By (104), each rw is at most 2 aµw dw . Hence, by the Cauchy–Schwarz inequality, we get that
+X
+√ X√ p
+√  X 1/2  X 1/2
+√
+rw ≤ 2 a
+µw dw ≤ 2 a
+µw
+dw
+= 2 aη,
+(108)
+w
+
+w
+
+w
+
+P
+
+w dw is the total mass that the components of
+η
+W ′ put on the zero entries of PXY , that is, the mass of PXY on the zero entries of PXY , which equals
+
+where the last equality follows because
+
+w µw = 1, and
+
+w
+
+P
+
+to η by (83). Combining (107) and (108), and recalling that γ =
+X
+µ(F rem ) =
+rw ≤ 2γ.
+
+√
+
+aη , we obtain that
+
+(109)
+
+w
+
+We now prove (101). We recall that the components of W ′ are the matrices Fw with masses µw . The
+components of W are the nonzero restricted components Few , with masses µw − rw , and the remainder
+components F1rem , . . . , Fkrem , with k ≤ a, whose masses sum to µ(F rem ). Thus, by (24), we get that
+′
+
+H(W ) =
+
+X
+w
+
+ϕ(µw ),
+
+H(W ) =
+
+X
+w
+
+ϕ(µw − rw ) +
+
+k
+X
+j=1
+
+
+ϕ µ(Fjrem ) .
+
+(110)
+
+39
+
+We bound the two sums in the expression of H(W ) separately. For the first sum, property 2 of Lemma 15,
+with c = µw and b = rw , gives ϕ(µw − rw ) ≤ ϕ(µw ) + rw log e for every w. Summing over w, and
+using (110) and (107), we obtain that
+X
+ϕ(µw − rw ) ≤ H(W ′ ) + µ(F rem ) log e.
+
+(111)
+
+w
+
+For the second sum, property 4 of Lemma 15, applied to the k ≤ a masses µ(F1rem ), . . . , µ(Fkrem ), whose
+sum is µ(F rem ), gives
+k
+X
+
+
+ϕ µ(Fjrem ) ≤ µ(F rem ) log
+
+j=1
+
+k
+a
+≤ µ(F rem ) log
+.
+rem
+µ(F )
+µ(F rem )
+
+(112)
+
+Substituting (111) and (112) into the expression of H(W ) in (110), we obtain that
+H(W ) ≤ H(W ′ ) + µ(F rem ) log
+
+ea
+ea
+≤ H(W ′ ) + 2γ log ,
+µ(F rem )
+2γ
+
+(113)
+
+where the last inequality follows from (109), since the function t 7→ t log(ea/t) is increasing for t ≤ a,
+by property 3 of Lemma 15, and 2γ ≤ 1 ≤ a. This proves (101).
+We now prove (102). Since I(X, Y ; W ) = H(X, Y )−H(X, Y | W ) and I(X ′ , Y ′ ; W ′ ) = H(X ′ , Y ′ )−
+H(X ′ , Y ′ | W ′ ), it suffices to bound H(X, Y | W ) from below in terms of H(X ′ , Y ′ | W ′ ), and H(X, Y )
+
+from above in terms of H(X ′ , Y ′ ).
+We first bound H(X, Y | W ). Applying (25) to W ′ , whose components are the matrices Fw with
+masses µw , we get that
+H(X ′ , Y ′ | W ′ ) =
+
+X
+
+µw H
+
+F 
+
+w
+
+w
+
+µw
+
+.
+
+(114)
+
+Applying (25) to W , and discarding the nonnegative contribution of the remainder components
+F1rem , . . . , Fkrem , we get that
+H(X, Y | W ) ≥
+
+
+X
+(µw − rw ) H
+w
+
+Few 
+,
+µw − rw
+
+(115)
+
+where the terms with µw = rw are zero. We now compare, for every w, the term indexed by w in (115)
+with the term indexed by w in (114). The idea is that Few is obtained from Fw by removing only a small
+fraction of its mass, so that their normalized entropies are close.
+Fix w, and let θw = rw /µw be the fraction of the mass of Fw removed by the restriction to Sw , so
+that µw − rw = (1 − θw )µw . The normalized component Fw /µw is a probability distribution on X × Y ,
+which puts mass 1 − θw on Sw and mass θw outside Sw . Since Few coincides with Fw on Sw and vanishes
+elsewhere, the conditional distribution of Fw /µw on Sw is exactly Few /(µw − rw ). Therefore, since X × Y
+has L elements, property 5 of Lemma 15 gives
+
+F 
+ Fe
+w
+w
+(1 − θw ) H
+≥H
+− h2 (θw ) − θw log L.
+µw − rw
+µw
+
+(116)
+
+40
+
+In other words, removing the mass θw decreases the entropy by at most h2 (θw )+θw log L. Inequality (116)
+also holds in the extreme cases θw = 0, where the two normalized matrices coincide, and θw = 1, where
+its left-hand side is read as 0 and its right-hand side is at most H(Fw /µw ) − log L ≤ 0.
+Multiplying (116) by µw , so that its left-hand side becomes the term indexed by w in (115), summing
+over w, and using (114), we obtain from (115) that
+H(X, Y | W ) ≥ H(X ′ , Y ′ | W ′ ) −
+
+X
+
+µw h2 (θw ) −
+
+X
+
+w
+
+
+rw log L.
+
+(117)
+
+w
+
+P
+It remains to bound the two sums on the right-hand side of (117). By (109), we have that w rw ≤ 2γ .
+P
+Moreover, since the weights µw sum to 1 and h2 is concave, Jensen’s inequality gives w µw h2 (θw ) ≤
+
+P
+P
+P
+h2
+w µw θw . Since
+w µw θw =
+w rw ≤ 2γ ≤ 1/2, and h2 is increasing on [0, 1/2], we obtain that
+X
+µw h2 (θw ) ≤ h2 (2γ).
+(118)
+w
+
+Substituting (109) and (118) into (117), we obtain that
+H(X, Y | W ) ≥ H(X ′ , Y ′ | W ′ ) − h2 (2γ) − 2γ log L.
+
+(119)
+
+η
+We next bound H(X, Y ). Recall that PXY
+= (1 − η)PXY + ηUXY , where PXY and UXY have disjoint
+η
+supports. Hence, by property 5 of Lemma 15, applied to PXY
+and to the support of PXY , we have that
+
+H(X ′ , Y ′ ) = h2 (η) + (1 − η)H(X, Y ) + ηH(UXY ) ≥ (1 − η)H(X, Y ).
+
+(120)
+
+Since H(X, Y ) ≤ log L, (120) gives
+H(X, Y ) ≤ H(X ′ , Y ′ ) + ηH(X, Y ) ≤ H(X ′ , Y ′ ) + η log L.
+
+(121)
+
+Finally, combining (119) and (121), we obtain that
+I(X, Y ; W ) = H(X, Y )−H(X, Y | W ) ≤ H(X ′ , Y ′ )−H(X ′ , Y ′ | W ′ )+h2 (2γ)+(2γ+η) log L. (122)
+
+Since H(X ′ , Y ′ ) − H(X ′ , Y ′ | W ′ ) = I(X ′ , Y ′ ; W ′ ), (122) proves (102).
+We now combine the bounds of Lemmas 16 and 18 showing that, for an appropriate value of η ,
+η
+η
+J(PXY
+) and G(PXY
+) are close to J(PXY ) and G(PXY ), respectively.
+
+Lemma 19. Let PXY be a probability table on X × Y with at least one zero entry, let L = |X ||Y|, and
+η
+let PXY
+be the table defined in (83). If L ≥ 2 and 0 < η ≤ 2−16 L−9 , then
+
+1
+1
+η
+and
+|G(PXY
+) − G(PXY )| ≤
+.
+2
+16L
+16L2
+√
+Proof. Let a = min{|X |, |Y|} and γ = aη . Since a ≤ L and η ≤ 2−16 L−9 , we have that
+η
+|J(PXY
+) − J(PXY )| ≤
+
+η≤γ≤
+
+p
+
+Lη ≤ 2−8 L−4 ≤
+
+1
+,
+2e
+
+(123)
+
+(124)
+
+41
+
+where the first inequality follows from η 2 ≤ aη . Moreover, γ ≤ 1/4 so that Lemma 18 applies. Combining
+Lemma 18 with Lemma 16 we obtain that
+η
+J(PXY ) − h2 (2γ) − (2γ + η) log L ≤ J(PXY
+) ≤ J(PXY ) + h2 (η) + η log a,
+
+(125)
+
+ea
+η
+≤ G(PXY
+) ≤ G(PXY ) + h2 (η) + η log a.
+2γ
+
+(126)
+
+G(PXY ) − 2γ log
+
+Hence, to prove the lemma, it suffices to show that the terms
+h2 (η) + η log a,
+
+h2 (2γ) + (2γ + η) log L,
+
+2γ log
+
+ea
+2γ
+
+(127)
+
+appearing in (125) and (126) are at most 1/(16L2 ). To this end, we first show that each of them is at
+2L
+2
+most 4γ log 2L
+γ , and then that 4γ log γ is at most 1/(16L ).
+
+By properties 1 and 3 of Lemma 15, we have that h2 (t) ≤ 2t log(1/t) and that t log(1/t) is increasing
+for t ≤ 1/e. Moreover, since η ≤ γ ≤ 1/e and 2γ ≤ 1/e by (124), and since a ≤ L and ea/2 ≤
+(e/2)L ≤ 2L, we obtain that
+1
+1
++ η log L ≤ 2γ log + γ log L,
+η
+γ
+1
+1
+h2 (2γ) + (2γ + η) log L ≤ 4γ log
++ 3γ log L ≤ 4γ log + 3γ log L,
+2γ
+γ
+ea
+2L
+1
+2γ log
+≤ 2γ log
+= 2γ log + 2γ log(2L).
+2γ
+γ
+γ
+h2 (η) + η log a ≤ 2η log
+
+Since log γ1 ≥ 0 and log L ≤ log(2L), each of the right-hand sides of the above inequalities is at most
+4γ log
+
+2L
+1
++ 4γ log(2L) = 4γ log
+.
+γ
+γ
+
+(128)
+
+2
+It remains to show that 4γ log 2L
+γ ≤ 1/(16L ). By property 3 of Lemma 15, applied with c = 2L, the
+
+function t 7→ t log(2L/t) is increasing for t ≤ 2L/e. Thus, since γ ≤ 2−8 L−4 ≤ 2L/e by (124), we can
+replace γ by 2−8 L−4 in (128), and we obtain that
+4γ log
+
+ 9 + 5 log L
+2L
+≤ 4 · 2−8 L−4 log 2 · 28 L5 =
+.
+γ
+64L4
+
+(129)
+
+Finally, since log L ≤ L − 1 for every L ≥ 2, we have that 9 + 5 log L ≤ 5L + 4 ≤ 4L2 . Hence, the
+2
+
+1
+4L
+2
+right-hand side of (129) is at most 64L
+4 = 16L2 . Therefore all the terms in (127) are at most 1/(16L ),
+
+and, by (125) and (126), this proves (123).
+
+B. Proof of Theorem 3
+In this subsection, we prove Theorem 3. Let (Γ, k) be an instance of M AXIMUM E DGE B ICLIQUE,
+and let (PXY , θ) be the instance produced from (Γ, k) by the reduction of Section IV or of Section V,
+A and θ = r − 1 for W YNER T HRESHOLD , as in (54), and P
+bA
+so that PXY = PXY
+XY = PXY and
+8N 2
+
+42
+
+1
+θ = rA − 2N
+for C OMMON E NTROPY T HRESHOLD, as in (78). Let N and L be the numbers of positive
+
+entries and of entries of PXY , respectively. If PXY is strictly positive, then the original reduction already
+produces a strictly positive table, and there is nothing to prove. Hence, we assume that PXY has at least
+one zero entry, that is, N < L. Let
+η = 2−16 L−9 ,
+
+(130)
+
+η
+and let PeXY = PXY
+be the table obtained from PXY by filling its zeros with total mass η , as in (83).
+
+Therefore, the instance of W YNER T HRESHOLD or of C OMMON E NTROPY T HRESHOLD associated with
+(Γ, k) is the pair (PeXY , θ), with the same threshold θ as in the original reduction.
+
+Proof of Theorem 3. The proof is along the same lines as those of Theorems 1 and 2. We start by showing
+that W YNER T HRESHOLD and C OMMON E NTROPY T HRESHOLD are NP-hard on strictly positive tables.
+To this end, we show that the map (Γ, k) 7→ (PeXY , θ) described above is a polynomial-time reduction
+from M AXIMUM E DGE B ICLIQUE to W YNER T HRESHOLD, and from M AXIMUM E DGE B ICLIQUE to
+C OMMON E NTROPY T HRESHOLD, respectively.
+We first show that the reduction runs in polynomial time in the size of (Γ, k). By the proofs of
+Theorems 1 and 2, the pair (PXY , θ) is computed in polynomial time. Thus, L is polynomial in the size
+of (Γ, k), and η = 2−16 L−9 is a rational number with O(log L) bits. Moreover, by (83), every entry
+of PeXY is either (1 − η)PXY (x, y) or η/(L − N ), where L − N ≥ 1. Hence, every entry is a rational
+number of polynomial size, computable in polynomial time. Therefore, since PeXY has L entries, the
+whole reduction runs in polynomial time.
+We now show that the reduction is correct, that is, (PeXY , θ) is a yes-instance of W YNER T HRESHOLD
+or of C OMMON E NTROPY T HRESHOLD if and only if (Γ, k) is a yes-instance of M AXIMUM E DGE
+B ICLIQUE. We first observe that filling the zeros changes J and G only slightly. Since PXY has at least
+one zero entry, we have that L ≥ 2, and hence Lemma 19 gives
+|J(PeXY ) − J(PXY )| ≤ ζ
+
+and
+
+|G(PeXY ) − G(PXY )| ≤ ζ,
+
+where ζ =
+
+1
+.
+16L2
+
+(131)
+
+A and θ = r − 1 . Since
+We prove the correctness for W YNER T HRESHOLD. In this case, PXY = PXY
+8N 2
+1
+N ≤ L, we have that ζ ≤ 16N
+2 . Assume first that (Γ, k) is a yes-instance of M AXIMUM E DGE B ICLIQUE ,
+
+that is, β(Γ) ≥ k . We prove that (PeXY , θ) is a yes-instance of W YNER T HRESHOLD. By property 2 of
+A ) < r − 1 . Thus,
+Lemma 6, we have that β(A) > d, and hence, by Lemma 9, it follows that J(PXY
+4N 2
+1
+1
+by (131) and recalling that ζ ≤ 16N
+2 and θ = r − 8N 2 , we get that
+A
+J(PeXY ) ≤ J(PXY
+)+ζ <r−
+
+1
+1
+3
++
+=r−
+< θ.
+2
+2
+4N
+16N
+16N 2
+
+(132)
+
+43
+
+Since J(PeXY ) is the infimum of I(X, Y ; W ) over all admissible auxiliaries W , it follows from (132)
+that there exists an admissible auxiliary W such that I(X, Y ; W ) < θ. Hence, (PeXY , θ) is a yes-instance
+of W YNER T HRESHOLD.
+Assume now that (Γ, k) is a no-instance of M AXIMUM E DGE B ICLIQUE, that is, β(Γ) < k . We
+prove that (PeXY , θ) is a no-instance of W YNER T HRESHOLD. By property 2 of Lemma 6, we have that
+A ) = r . Thus, by (131) and recalling that
+β(A) ≤ d, and hence, by Lemma 9, it follows that J(PXY
+1
+1
+ζ ≤ 16N
+2 and θ = r − 8N 2 , we get that
+A
+J(PeXY ) ≥ J(PXY
+)−ζ ≥r−
+
+1
+> θ.
+16N 2
+
+(133)
+
+Since J(PeXY ) is the infimum of I(X, Y ; W ) over all admissible auxiliaries W , it follows from (133) that
+every admissible auxiliary W satisfies I(X, Y ; W ) ≥ J(PeXY ) > θ. Hence, (PeXY , θ) is a no-instance of
+W YNER T HRESHOLD.
+The correctness for C OMMON E NTROPY T HRESHOLD follows in the same way, with G, rA and the
+A ,
+gap 1/N of Lemma 14 in place of J , r and the gap 1/(4N 2 ) of Lemma 9. In this case, PXY = PbXY
+1
+1
+θ = rA − 2N
+. Moreover, since L ≥ N ≥ 1, we have that L2 ≥ N 2 ≥ N , and hence ζ ≤ 16N
+. Then, by
+A ) < r − 1 if β(Γ) ≥ k , and G(P
+bA ) = rA
+property 2 of Lemma 6 and Lemma 14, we have that G(PbXY
+A
+XY
+N
+
+if β(Γ) < k . Hence, by (131), we get that
+G(PeXY ) < rA −
+
+1
+1
++
+<θ
+N
+16N
+
+if β(Γ) ≥ k,
+
+G(PeXY ) ≥ rA −
+
+1
+>θ
+16N
+
+if β(Γ) < k, (134)
+
+and the conclusion follows as for W YNER T HRESHOLD. This proves that W YNER T HRESHOLD and
+C OMMON E NTROPY T HRESHOLD are NP-hard on strictly positive tables.
+It remains to prove the inapproximability results. We first consider W YNER T HRESHOLD. Suppose,
+by contradiction, that there exists a polynomial-time algorithm that, given a strictly positive rational
+1
+probability table, outputs a value v within the additive error 16L
+2 of its Wyner’s common information.
+
+We apply this algorithm to PeXY , and we show that comparing its output v with θ decides M AXIMUM
+1
+1
+E DGE B ICLIQUE. Since N ≤ L, we have that 16L
+2 ≤ 16N 2 . If (Γ, k) is a yes-instance, then (132) gives
+
+v ≤ J(PeXY ) +
+
+1
+3
+1
+1
+<r−
++
+=r−
+= θ.
+16N 2
+16N 2 16N 2
+8N 2
+
+(135)
+
+If (Γ, k) is a no-instance, then (133) gives
+v ≥ J(PeXY ) −
+
+1
+1
+1
+1
+≥r−
+−
+=r−
+= θ.
+2
+2
+2
+16N
+16N
+16N
+8N 2
+
+(136)
+
+By (135) and (136), we have that v < θ if and only if (Γ, k) is a yes-instance of M AXIMUM E DGE
+B ICLIQUE. Therefore, running the reduction, then the algorithm on PeXY , and finally comparing v with
+θ would decide M AXIMUM E DGE B ICLIQUE in polynomial time, which is impossible unless P = NP.
+
+44
+
+The argument for C OMMON E NTROPY T HRESHOLD is the same, with an algorithm that outputs a
+value v such that |v − G(PXY )| ≤ 8/L. Since L ≥ 32N by property 1 of Lemma 11, we have that
+8
+1
+L ≤ 4N , and hence (134) gives
+
+v < rA −
+
+11
+1
+< rA −
+=θ
+16N
+2N
+
+if β(Γ) ≥ k,
+
+v ≥ rA −
+
+5
+1
+> rA −
+=θ
+16N
+2N
+
+if β(Γ) < k. (137)
+
+Again, comparing v with θ would decide M AXIMUM E DGE B ICLIQUE in polynomial time, which is
+impossible unless P = NP.
+VII. C ONCLUSIONS AND O PEN P ROBLEMS
+We have proved that Wyner’s common information and the common entropy are NP-hard to compute,
+with explicit hardness bounds for additive approximation. These results hold even for strictly positive
+rational probability tables. Both reductions exploit the relation between conditional independence and
+rectangular supports, while accounting for the different objectives I(X, Y ; W ) and H(W ).
+The main question left by these results is how accurately the two quantities can be approximated
+in polynomial time. Our hardness bounds decrease with the alphabet sizes. Can one prove, for each
+quantity, that approximation within some fixed additive error ε > 0 is already NP-hard, independently
+of those sizes? On the algorithmic side, an equally important goal is to design efficient approximation
+algorithms with explicit error guarantees. Ideally, these algorithms would also construct an admissible
+auxiliary whose objective value is provably close to the optimum.
+The extension to strictly positive tables suggests a further question. Does hardness persist when every
+entry lies between c/L and C/L, where L is the number of entries and 0 < c < 1 < C are fixed
+constants? Our perturbation argument allows much smaller probabilities and does not settle this case.
+Understanding this restriction could help identify which features of a distribution make the optimization
+difficult.
+ACKNOWLEDGEMENTS
+U. Vaccaro wants to acknowledge useful discussions with F. Cicalese and M. Kocaoglu about the
+computational complexity of computing the common entropy.
+
+45
+
+A PPENDIX A
+P ROOF OF L EMMA 2
+Proof. We first prove property 1. Let W be an admissible auxiliary of (X, Y ). We first show that each
+component of W has rank one, and then that its components form a rank-one decomposition of PXY .
+Fix w ∈ W . By the definition (16) of Fw , the chain rule, and the conditional independence (9), for every
+(x, y) ∈ X × Y we have that
+Fw (x, y) = PW (w) PXY |W (x, y | w) = PW (w) PX|W (x | w) PY |W (y | w),
+
+which proves (22). Since µ(Fw ) = PW (w) > 0, (22) is of the form (20) with Q = PX|W (· | w) and
+Q′ = PY |W (· | w). Thus, Lemma 1 implies that Fw is a nonzero matrix of rank one whose support
+P
+is a rectangle. Moreover, by (12),
+w′ ∈W Fw′ = PXY , so that the components of W form a rank-
+
+one decomposition of PXY . Finally, since the components of W are all nonnegative, we also have that
+Fw ≤ PXY . Hence supp(Fw ) ⊆ supp(PXY ), and supp(Fw ) is a rectangle of PXY .
+
+We now prove property 2. Let (Fw )w∈W be a rank-one decomposition of PXY , and let
+PXY W (x, y, w) = Fw (x, y). Since the matrices Fw are nonnegative and sum to PXY , the numbers
+PXY W (x, y, w) are nonnegative and sum to one, so that PXY W is a joint distribution of (X, Y, W )
+
+satisfying (12). Moreover, PW (w) = µ(Fw ) > 0, since each Fw is nonzero. Hence, W is an auxiliary
+of (X, Y ), and its components are the matrices Fw by construction. It remains to show that W is
+admissible. Fix w ∈ W . By Lemma 1, Fw = µ(Fw ) (Qw ⊗ Q′w ) for some probability distributions Qw
+on X and Q′w on Y , so that, by (17), we have that
+PXY |W (·, · | w) = Qw ⊗ Q′w .
+
+(138)
+
+Summing (138) over y ∈ Y , and using that Q′w sums to one, we obtain that the conditional distribution
+of X given W = w satisfies
+PX|W (x | w) =
+
+X
+
+Qw (x) Q′w (y) = Qw (x),
+
+y∈Y
+
+and, similarly, PY |W (y | w) = Q′w (y). Hence, it follows from (138) that PXY |W (x, y | w) = PX|W (x |
+w) PY |W (y | w) for all (x, y) ∈ X × Y and all w ∈ W , that is, X ⊥⊥ Y | W by (9), and W is admissible.
+
+Finally, we prove property 3. Equation (24) is the definition of H(W ), since PW (w) = µ(Fw ).
+Equation (25) follows from the definition of conditional entropy and from (17), together with H(Q⊗Q′ ) =
+H(Q) + H(Q′ ) applied to (22). Substituting (25) into the first expression in (8), we obtain (26).
+
+46
+
+A PPENDIX B
+In this section, we show that the same table used for the reduction for W YNER T HRESHOLD cannot
+be used for C OMMON E NTROPY T HRESHOLD. Indeed, by Lemma 9, a rectangle of A of size d + 1
+A below log n, whereas
+suffices to lower Wyner’s common information of the uniform-support table PXY
+
+the following example shows that the same rectangle may fail to lower the common entropy.
+Example 1. Let A be the Boolean matrix with rows (1, 1, 1, 0) and (1, 1, 0, 1), so that n = 2 and d = 3.
+Its uniform-support table is
+
+
+1 1 1 1 0
+A
+PXY
+= 
+.
+6 1 1 0 1
+A ) < log n = 1 by
+The matrix A has the rectangle {1, 2} × {1, 2}, of size 4 > d, and hence J(PXY
+A ) = 1. Since the auxiliary W = X , whose two
+Lemma 9. We now show that, nevertheless, G(PXY
+A , has entropy H(X) = 1, it suffices to show that every admissible
+components are the rows of PXY
+
+auxiliary W of (X, Y ) satisfies H(W ) ≥ 1.
+Let W be an admissible auxiliary of (X, Y ), with components (Fw )w∈W , where W is any finite set.
+A . Hence, each component is of
+By Lemma 2, the support of each component of W is a rectangle of PXY
+
+one of the following three types: its support is contained in row 1, its support is contained in row 2, or
+its support meets both rows. In the last case, the columns of the support must be positive in both rows,
+and hence the component lies in columns 1 and 2. We group the components of W according to their
+type, and we denote by S1 , S2 and S3 the sums of all the components of the first, second and third type,
+respectively, where a sum is zero if there is no component of that type. Since S3 lies in columns 1 and
+A , these three matrices have the form
+2, and S1 + S2 + S3 = PXY
+
+
+
+
+1
+1
+1
+−
+u
+−
+u
+0
+0
+0
+0
+0
+1
+2
+6
+6
+,
+ , S2 = 
+S1 =  6
+1
+1
+1
+0
+0
+0 0
+−
+v
+−
+v
+0
+1
+2
+6
+6
+6
+
+
+
+u1 u2 0 0
+,
+S3 = 
+v1 v2 0 0
+
+for some numbers u1 , u2 , v1 , v2 ∈ [0, 61 ]. Letting c1 = u1 + u2 and c2 = v1 + v2 , so that 0 ≤ c1 , c2 ≤ 31 ,
+the masses of the three matrices are
+µ(S1 ) =
+
+1
+− c1 ,
+2
+
+µ(S2 ) =
+
+1
+− c2 ,
+2
+
+µ(S3 ) = c1 + c2 .
+
+We now bound H(W ) from below in terms of these masses. By (24), H(W ) is the sum of ϕ(µ(Fw ))
+over all w ∈ W . Since ϕ(a + b) ≤ ϕ(a) + ϕ(b) for all a, b ≥ 0, we get that
+X
+
+
+
+
+H(W ) =
+ϕ µ(Fw ) ≥ ϕ µ(S1 ) + ϕ µ(S2 ) + ϕ µ(S3 )
+w∈W
+
+1
+
+1
+
+=ϕ
+− c1 + ϕ
+− c2 + ϕ(c1 + c2 ).
+2
+2
+
+(139)
+
+47
+
+Finally, we show that the right-hand side of (139) is at least 1 for all c1 , c2 ∈ [0, 13 ]. Since ϕ is concave,
+the right-hand side is a concave function of (c1 , c2 ), and hence the minimum is attained at one of its four
+vertices. If c1 = c2 = 0, the right-hand side equals ϕ( 21 )+ϕ( 12 ) = 1. If one of c1 , c2 equals 13 and the other
+one equals 0, it equals ϕ( 16 ) + ϕ( 12 ) + ϕ( 13 ) ≈ 1.46. If c1 = c2 = 13 , it equals ϕ( 16 ) + ϕ( 61 ) + ϕ( 23 ) ≈ 1.25.
+A ) = 1.
+Therefore H(W ) ≥ 1, which proves that G(PXY
+
+A PPENDIX C
+P ROOF OF L EMMA 10
+Proof. We observe that both properties of the lemma follow from the fact that λ is close to T d/e, namely
+that
+Td
+Td
+≤λ<
++ 2.
+e
+e
+
+Therefore, we first prove (140). We start by bounding the error e − eℓ =
+
+(140)
+P
+
+i≥ℓ+1 1/i! of the partial sum
+
+eℓ . The proof is a standard estimate of the tail of the series of e (see, e.g., [15, Chapter 3]). For every
+i ≥ ℓ + 1, we can write i! = (ℓ + 1)! · (ℓ + 2) · · · i, where the product (ℓ + 2) · · · i has i − ℓ − 1 factors,
+
+each at least 2. Hence i! ≥ (ℓ + 1)! 2 i−ℓ−1 , with strict inequality for i ≥ ℓ + 2. Therefore, summing the
+resulting geometric series, we obtain that
+0 < e − eℓ <
+
+X
+(a) 2 (b) 1
+1
+2
+2−k =
+≤ ℓ ≤
+,
+(ℓ + 1)!
+(ℓ + 1)!
+Td
+2
+
+(141)
+
+k≥0
+
+where (a) follows from (ℓ + 1)! ≥ 2ℓ , since (ℓ + 1)! is the product of the ℓ factors 2, 3, . . . , ℓ + 1, each
+at least 2, and (b) follows from 2ℓ ≥ 2T d, which holds by the definition of ℓ.
+We now compare λ with T d/e. Since e > eℓ , and eℓ ≥ 1 + 1 = 2 because ℓ ≥ 1, it follows from (141)
+that
+0<
+
+T d (e − eℓ )
+1
+1
+Td Td
+−
+=
+<
+< .
+eℓ
+e
+eeℓ
+eeℓ
+4
+
+(142)
+
+Moreover, since λ is the ceiling of T d/eℓ , we have that T d/eℓ ≤ λ < T d/eℓ + 1. Combining these
+inequalities with (142), we obtain that
+Td
+Td
+Td
+Td 1
+Td
+<
+≤λ<
++1<
++ +1<
++ 2,
+e
+eℓ
+eℓ
+e
+4
+e
+
+which proves (140).
+We now prove property 1. The inequality T d ≤ eλ is the lower bound in (140). For the second
+inequality, the upper bound in (140) gives eκ = ed + eλ < ed + T d + 2e = T d + e(d + 2). Since e < 3
+and T ≥ 16(d + 1), we have that e(d + 2) < 3(d + 2) < 8(d + 1) ≤ T /2, and hence eκ < T d + T /2.
+
+48
+
+We next prove property 2. By the upper bound in (140) and e > 2, we have that κ = d + λ <
+d + T d/2 + 2. Since T ≥ 16(d + 1), we have that d + 2 < T /2, and hence κ < T d/2 + T /2 = T (d + 1)/2.
+
+Moreover, by the lower bound in (140) and T d ≥ 16(d + 1) ≥ 32, we have that λ ≥ T d/e ≥ 32/e > 1.
+Finally, we show that λ can be computed in polynomial time in d. By definition, λ is obtained from eℓ ,
+which is a sum of ℓ + 1 fractions. Hence it suffices to show that ℓ = O(log(d + 1)), and that eℓ is a ratio
+of two integers whose bit lengths are polynomial in log(d + 1). Since T is the least power of two such
+that T ≥ 16(d + 1), we have that T < 32(d + 1), and hence ℓ = ⌈log(2T d)⌉ = O(log(d + 1)). Moreover,
+since i! divides ℓ! for every i ≤ ℓ, we can write all the terms of eℓ with the common denominator ℓ!,
+namely
+eℓ =
+
+where
+
+ℓ
+X
+1
+
+ℓ
+
+i=0
+
+i=0
+
+1 X ℓ!
+=
+,
+i!
+ℓ!
+i!
+
+Pℓ
+
+ℓ
+i=0 ℓ!/i! is an integer at most (ℓ + 1) ℓ!. Since ℓ! ≤ ℓ , both the numerator and the denominator
+
+of eℓ have O(ℓ log ℓ) bits, that is, O(log(d + 1) log log(d + 1)) bits, and they can be computed with O(ℓ)
+arithmetic operations. Therefore, λ = ⌈T d/eℓ ⌉ is the ceiling of a ratio of two integers of polynomial bit
+length, and it can be computed in polynomial time in the bit length of d.
+A PPENDIX D
+P ROOF OF L EMMA 15
+Proof. We prove the properties in order. We first prove property 1. We recall that h2 (t) = t log 1t + (1 −
+1
+t
+1
+t
+t) log 1−t
+. Since ln(1 + v) ≤ v for every v ≥ 0, choosing v = 1−t
+gives ln 1−t
+≤ 1−t
+. Multiplying this
+
+inequality by (1 − t) log e, and using the fact that log e ≤ log 1t , since t ≤ 1/e, we get that
+(1 − t) log
+
+1
+1
+≤ t log e ≤ t log .
+1−t
+t
+
+(143)
+
+Substituting the above inequality into the expression of h2 (t) proves property 1.
+We now prove property 2. If c = 0, then b = 0, and the property trivially holds. Thus, we assume that
+c > 0. Since ϕ is concave, it lies below its tangent at c, that is,
+
+
+ϕ(c − b) ≤ ϕ(c) + ϕ′ (c) (c − b) − c .
+
+(144)
+
+Since ϕ′ (c) = − log(ec) and since log(ec) ≤ log e because c ≤ 1, it follows that
+ϕ(c − b) ≤ ϕ(c) + b log(ec) ≤ ϕ(c) + b log e,
+
+(145)
+
+which proves property 2.
+Property 3 holds because the derivative of t log(c/t), which is log etc , is nonnegative for t ≤ c/e.
+
+49
+
+We now prove property 4. For every i, let pi = zi /v , so that p = (p1 , . . . , ps ) is a probability vector
+with s entries and zi = vpi . Then, we have that
+1
++ v ϕ(pi ).
+(146)
+v
+P
+P
+Summing (146) over i, and recalling that i pi = 1 and that i ϕ(pi ) = H(p) ≤ log s, we obtain that
+ϕ(zi ) = −vpi log(vpi ) = vpi log
+
+s
+X
+
+ϕ(zi ) = v log
+
+i=1
+
+1
+1
+s
++ v H(p) ≤ v log + v log s = v log ,
+v
+v
+v
+
+(147)
+
+which proves property 4.
+Finally, we prove property 5. Let Z ∼ Q, and let B be the indicator of the event Z ∈
+/ S , so that Pr(B =
+1) = ε. Given B = 0, the random variable Z has distribution QS , and, given B = 1, it has distribution
+QS̄ . Since B is a function of Z , the chain rule [4, Theorem 2.2.1] gives H(Z) = H(B) + H(Z | B),
+
+which is (84). Finally, bounding H(QS̄ ) ≤ log |Z| in (84) and rearranging gives the last inequality of
+property 5.
+A PPENDIX E
+P ROOF OF L EMMA 17
+Proof. We assume that a = |X |, since the other case follows by interchanging rows and columns. We
+first treat the case δ = 0. In this case, let R = supp(Q) and C = supp(Q′ ), so that S = R × C is the
+support of Q ⊗ Q′ . Since (Q ⊗ Q′ )(D) = 0, the set S does not intersect D, and the mass outside S is
+zero, which proves (100).
+Thus, assume that δ > 0. For every row x ∈ X , let Dx = {y ∈ Y : (x, y) ∈ D} be the set of columns
+where row x meets D, and let ρ(x) = Q′ (Dx ). Then, it holds that
+X
+x∈X
+
+Q(x)ρ(x) =
+
+X X
+
+Q(x)Q′ (y) = (Q ⊗ Q′ )(D) = δ.
+
+(148)
+
+x∈X y∈Dx
+
+If S contains row x, then it cannot contain any column of Dx . Hence, keeping row x in S forces us to
+remove columns of probability ρ(x). Therefore, for a threshold t > 0, which we choose below, we keep
+only the rows with ρ(x) ≤ t, and we remove the columns that meet D in one of the kept rows, that is,
+we let
+R = {x ∈ X : ρ(x) ≤ t},
+
+C=Y\
+
+[
+
+Dx ,
+
+S = R × C.
+
+(149)
+
+x∈R
+
+We observe that if x ∈ R and y ∈ C , then y ∈
+/ Dx , that is, (x, y) ∈
+/ D. Hence, S does not intersect D.
+We now bound the mass outside S . An entry outside S has its row outside R or its column outside
+C , so that
+
+
+(Q ⊗ Q′ ) (X × Y) \ S ≤ Q(X \ R) + Q′ (Y \ C).
+
+(150)
+
+50
+
+We bound the two terms on the right-hand side of (150) separately. For the first term, every row outside
+R satisfies ρ(x) > t by construction. Hence, by (148), we have that
+t Q(X \ R) ≤
+
+X
+
+Q(x)ρ(x) ≤ δ,
+
+(151)
+
+x/
+∈R
+
+which implies that
+Q(X \ R) ≤
+
+δ
+t
+
+(152)
+
+For the second term, by (149), the removed columns are exactly those that meet D in one of the kept
+S
+rows, that is, Y \ C = x∈R Dx . Hence, by the union bound, and since Q′ (Dx ) = ρ(x) ≤ t for every
+x ∈ R, we have that
+Q′ (Y \ C) = Q′
+
+[
+x∈R
+
+ X
+X
+Dx ≤
+Q′ (Dx ) =
+ρ(x) ≤ |R|t ≤ at,
+x∈R
+
+(153)
+
+x∈R
+
+where the last inequality follows from |R| ≤ |X | = a. Substituting (152) and (153) into (150), we obtain
+that
+ δ
+(Q ⊗ Q′ ) (X × Y) \ S ≤ + a t.
+t
+
+(154)
+
+p
+Finally, the right-hand side of (154) is minimized over t > 0 by choosing t = δ/a, which gives
+r
+√
+√
+√
+
+δ
+δ
+′
+(Q ⊗ Q ) (X × Y) \ S ≤ p
+= aδ + aδ = 2 aδ,
+(155)
++a
+a
+δ/a
+and proves (100).
+R EFERENCES
+[1] G. Braun, R. Jain, T. Lee, and S. Pokutta, Information-theoretic approximations of the nonnegative rank, Computational
+Complexity, vol. 26, pp. 147–197, 2017.
+[2] G. Braun and S. Pokutta, Common information and unique disjointness, Algorithmica, vol. 76, pp. 597–629, 2016.
+[3] J. E. Cohen and U. G. Rothblum, Nonnegative ranks, decompositions, and factorizations of nonnegative matrices, Linear
+Algebra and its Applications, vol. 190, pp. 149–168, 1993.
+[4] T. M. Cover and J. A. Thomas, Elements of Information Theory, 2nd ed., Wiley, 2006.
+[5] M. R. Garey and D. S. Johnson, Computers and Intractability: A Guide to the Theory of NP-Completeness, W. H. Freeman,
+1979.
+[6] R. M. Gray and A. D. Wyner, Source coding for a simple network, The Bell System Technical Journal, vol. 53, pp.
+1681–1721, 1974.
+[7] T. S. Han and K. Kobayashi, Maximal rectangular subsets contained in the set of partially jointly typical sequences for
+dependent random variables, Zeitschrift für Wahrscheinlichkeitstheorie und Verwandte Gebiete, vol. 70, pp. 15–32, 1985.
+[8] S.-L. Huang, X. Xu, L. Zheng and G. W. Wornell, A local characterization for Wyner common information, 2020 IEEE
+International Symposium on Information Theory (ISIT), pp. 2252–2257, 2020.
+[9] T.-H. Huang and H. El Gamal, Efficient solvers for Wyner common information with application to multi-modal clustering,
+IEEE Transactions on Information Theory, vol. 71, pp. 2054–2074, 2025.
+
+51
+
+[10] Z. Jiang and M. Kocaoglu, Conditional common entropy for instrumental variable testing and partial identification, in
+Proceedings of the 41st International Conference on Machine Learning (ICML), Proceedings of Machine Learning Research,
+vol. 235, pp. 21824–21843, 2024.
+[11] P.A. Karakasis and W. Saad, From common information to canonical correlation analysis and beyond: Bridging Information
+Theory, Signal Processing, and Machine Learning, Entropy 2026, 28, 1161.
+[12] M. Kocaoglu, S. Shakkottai, A. G. Dimakis, C. Caramanis, and S. Vishwanath, Applications of common entropy for causal
+inference, in Advances in Neural Information Processing Systems, vol. 33, pp. 17514–17525, 2020.
+[13] G. R. Kumar, C. T. Li, and A. El Gamal, Exact common information, in: Proceedings of the IEEE International Symposium
+on Information Theory (ISIT), pp. 161–165, 2014.
+[14] R. Peeters, The maximum edge biclique problem is NP-complete, Discrete Applied Mathematics, vol. 131, pp. 651–654,
+2003.
+[15] W. Rudin, Principles of Mathematical Analysis, 3rd ed., McGraw–Hill, 1976.
+[16] M. Sudan, H. Tyagi, and S. Watanabe, Communication for generating correlation: a unifying survey, IEEE Transactions
+on Information Theory, vol. 66, pp. 5–37, 2020.
+[17] E. Sula and M. Gastpar, Common information components analysis, Entropy, vol. 23, no. 2, article 151, 2021.
+[18] E. Sula and M. Gastpar, The Gray-Wyner network and Wyner’s common information for gaussian sources, IEEE
+Transactions on Information Theory, vol. 68, no. 2, pp. 1369–1384, 2022.
+[19] S. A. Vavasis, On the complexity of nonnegative matrix factorization, SIAM Journal on Optimization, vol. 20, pp. 1364–
+1377, 2009.
+[20] H. S. Witsenhausen, Values and bounds for the common information of two discrete random variables, SIAM Journal on
+Applied Mathematics, vol. 31, pp. 313–333, 1976.
+[21] A. D. Wyner, The common information of two dependent random variables, IEEE Transactions on Information Theory,
+vol. 21, pp. 163–179, 1975.
+[22] M. Yannakakis, Expressing combinatorial optimization problems by linear programs, Journal of Computer and System
+Sciences, vol. 43, pp. 441–466, 1991.
+[23] L. Yu, V. Anantharam, and J. Chen, Graphs of joint types, noninteractive simulation, and stronger hypercontractivity, IEEE
+Transactions on Information Theory, vol. 70, pp. 2287–2308, 2024.
+[24] L. Yu and V. Y. F. Tan, On exact and ∞-Rényi common informations, IEEE Transactions on Information Theory, vol. 66,
+pp. 3366–3406, 2020.
+[25] L. Yu and V. Y. F. Tan, Common information, noise stability, and their extensions, Foundations and Trends in
+Communications and Information Theory, vol. 19, pp. 107–389, 2022.
+
+

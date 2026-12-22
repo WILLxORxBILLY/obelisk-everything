@@ -1,0 +1,1622 @@
+{
+  "source": "arxiv",
+  "status": 200,
+  "headers": {
+    "content-type": "application/atom+xml; charset=utf-8"
+  },
+  "data": {
+    "total": 48,
+    "results": [
+      {
+        "id": "http://arxiv.org/abs/2612.08164v1",
+        "title": "DAH-GS: Degradation-Aware Hyperspectral Gaussian Splatting from Compressive Spectral Measurements",
+        "abstract": "Hyperspectral novel-view synthesis (HNVS) learns 3D scene representations with wavelength-dependent appearance from multi-view hyperspectral images (HSIs), which are often time-consuming to acquire. Coded aperture snapshot spectral imaging (CASSI) enables rapid HSI acquisition through compressive measurements. However, independent per-view HSI reconstruction is inherently ill-posed and sensitive to imaging model mismatch. For multi-view CASSI, a shared 3D representation can exploit cross-view consistency to jointly constrain scene reconstruction and degradation estimation. Motivated by this, we present Degradation-Aware Hyperspectral Gaussian Splatting (DAH-GS), which directly learns a hyperspectral 3D Gaussian representation from multi-view CASSI measurements. Specifically, DAH-GS incorporates the CASSI forward model to optimize the shared 3D representation without per-view HSI reconstruction. Additionally, DAH-GS jointly estimates global imaging parameters and frame-wise geometric corrections to account for calibration errors and perturbations during acquisition. We build a real CASSI system and evaluate DAH-GS on synthetic and real data. Experiments demonstrate that our method achieves high-quality HNVS even under time-varying geometric perturbations. The estimated imaging parameters can also be plugged into existing CASSI reconstruction methods to improve reconstruction quality. The code and dataset will be released upon publication.",
+        "authors": [
+          "Yuqiao He",
+          "Xiaoyan Liu",
+          "Jianxu Mao",
+          "Wenbin He",
+          "Ating Yin",
+          "Caiping Liu",
+          "Yaonan Wang",
+          "Hui Zhang",
+          "Yurong Chen"
+        ],
+        "published": "2026-12-03T15:50:24Z",
+        "updated": "2026-12-03T15:50:24Z",
+        "categories": [
+          "cs.CV"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2612.08164v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2612.08164v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2610.28231v1",
+        "title": "Dynamical Mean-Field Theory for Real Materials using Variational Quantum Compressed Time Evolution on a Quantum Computer",
+        "abstract": "We design a hybrid quantum-classical computational workflow, combining density functional theory and dynamical mean-field theory, to investigate the electronic properties of CaCuO2, a parent structure of high-temperature cuprate superconductors. Our approach uses a quantum algorithm as an impurity solver that is based on variational quantum compressed time evolution to compute the time-dependent Greens function on an IBM Heron quantum device. Utilizing error mitigation techniques and a Lehmann representation fitting procedure, we extract the density of states from the signal in the accessible time regime. Despite the significant challenges rooted in the residual imprecision of currently accessible NISQ devices, we successfully resolve the characteristic features of the spectral function. However, we find that the required numerical accuracy for full DMFT self-consistency exceeds current hardware capabilities, indicating that practical real-material DMFT applications will necessitate post-NISQ hardware developments.",
+        "authors": [
+          "Stefan Wolf",
+          "Johannes Selisko",
+          "Timo Eckstein",
+          "Ludwig Nützel",
+          "Maximilian Amsler",
+          "Christopher Wever",
+          "Georgy Samsonidze",
+          "Thomas Eckl",
+          "Michael J. Hartmann"
+        ],
+        "published": "2026-10-20T13:58:05Z",
+        "updated": "2026-10-20T13:58:05Z",
+        "categories": [
+          "quant-ph",
+          "cond-mat.str-el"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2610.28231v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2610.28231v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2610.14785v1",
+        "title": "Classical Communication Helps Single-Shot Quantum Compression",
+        "abstract": "Free classical communication can yield an unbounded single-shot saving in quantum compression, even though it leaves the asymptotic rate of an i.i.d. source unchanged. At every fixed error in $(0,1)$, we exhibit sources whose unassisted compression cost is arbitrarily large, yet a single qubit suffices with classical communication and no preshared entanglement. We establish this separation by determining the exact optimal source fidelity for compression through an $m$-dimensional noiseless quantum channel, with and without free classical communication, while preserving correlations with an inaccessible reference. Without classical assistance, the optimal fidelity is exactly the Ky Fan norm $\\|ρ\\|_{(m)}$, the sum of the $m$ largest eigenvalues of the source state. With classical assistance, we obtain an explicit spectral threshold formula and a protocol attaining it. Classical communication strictly improves fidelity whenever $m$ is smaller than the source rank. The corresponding compression costs are two smoothed versions of the log-rank entropy, also called max-entropy: trace-distance smoothing under local operations and quadratic smoothing under LOCC. For i.i.d. copies of a fixed source with positive entropy variance, however, the two costs have identical first-, second-, and third-order asymptotic terms. For nonlattice spectra, we determine the constant-order advantage: classical communication saves $\\log_2(e)-1$ bits per block asymptotically, and the ratio of assisted to unassisted minimum communication dimensions converges to $2/e$.",
+        "authors": [
+          "Omri Farber",
+          "Gilad Gour"
+        ],
+        "published": "2026-10-10T10:16:21Z",
+        "updated": "2026-10-10T10:16:21Z",
+        "categories": [
+          "quant-ph",
+          "math-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2610.14785v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2610.14785v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2610.08234v1",
+        "title": "Measurement Complexity of Quantum Compressed Sensing",
+        "abstract": "Conventional compressed sensing (CS) has a measurement lower bound of M = Ω(K log(N/K)) under non-adaptive measurements. Recent experiments on quantum compressed sensing (QCS) have reported numbers of measurements below this classical lower bound. In this work, we establish lower bounds on the measurement complexity of QCS from an information-theoretic and quantum-physical perspective. QCS exploits quantum parallelism, enabling a unitary domain-alignment evolution to act on a superposition of all N basis states and map the sparse basis onto the measurement basis in a one-to-one manner. Consequently, the locations of nonzero components are explicitly carried by measurement-index labels. If only basic statistical information about the K nonzero components is required, the total number of effective index samples satisfies the coarse necessary condition Ms = Ω(K). Under independent single-index projective measurements, when the support is unknown, the nonzero probabilities satisfy pn = Θ(1/K), and exact support recovery is required with a fixed success probability, the sampling-coverage requirement leads to Ms = Θ(K ln K). If each nonzero amplitude coefficient is further required to achieve a coordinate-wise relative root-mean-square error ε, the optimal effective index sample complexity is Ms = Θ(K ln K + K/ε2), which reduces to Θ(K ln K) for fixed ε. Multimode photon-number-resolving detection can reduce the number of experimental rounds but not the total effective index sample complexity. These results show that quantum parallelism is not only a core resource for quantum computing but can also play a transformative role in measurement science.",
+        "authors": [
+          "Jianyong Hu",
+          "Wei Li"
+        ],
+        "published": "2026-10-06T12:20:09Z",
+        "updated": "2026-10-06T12:20:09Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2610.08234v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2610.08234v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2610.06702v1",
+        "title": "Optimal compression with quantum retrieval",
+        "abstract": "We consider the following data compression problem. Given a string $x \\in \\{0,1\\}^m$ of Hamming weight at most $n$, compress it into a shorter string $y \\in \\{0,1\\}^s$ so that any bit $x_i$ of $x$ can be retrieved without any error using at most $t$ quantum queries to the standard oracle encoding of $y$. If queries are allowed to be adaptive we show how optimal compression up to a logarithmic factor can be achieved. If the queries are required to be made non-adaptively, we show schemes whose space is optimal in its dependence on $m$ except for a logarithmic factor, and is at most quadratically worse when compared to the optimum in its dependence on $n$.",
+        "authors": [
+          "Shyam Dhamapurkar",
+          "Mohit Garg",
+          "Manaswi Paraashar",
+          "Jaikumar Radhakrishnan"
+        ],
+        "published": "2026-10-05T17:00:30Z",
+        "updated": "2026-10-05T17:00:30Z",
+        "categories": [
+          "quant-ph",
+          "cs.DS",
+          "cs.IR",
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2610.06702v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2610.06702v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2609.28387v1",
+        "title": "Image Compression Using Quantum Wavelet Transform and Quantum Convolutional Networks",
+        "abstract": "This paper presents a hybrid quantum-classical framework for grayscale image compression and decompression, leveraging the strengths of quantum computing and deep learning. The compression pipeline integrates a Variational Quantum Daubechies Wavelet Transform (V-QDWT) and a trainable Quantum Convolutional Neural Network (QCNN) optimized end-to-end to achieve efficient, image-adaptive multi-resolution analysis and entanglement-based feature reduction. Input images are encoded using the Normal Arbitrary Superposition State (NASS) representation, enabling compact and scalable quantum storage. For decompression, we implement inverse QCNN and V-QDWT circuits to reconstruct coarse image features natively, followed by a classical Super-Resolution Generative Adversarial Network (SRGAN) to enhance perceptual quality. Experimental evaluations on benchmark grayscale datasets demonstrate the efficacy of our hybrid approach. By jointly training the quantum layers, the base quantum pipeline closely rivals classical JPEG2000 standards. Subsequent SRGAN refinement substantially pushes the boundaries of the reconstruction, achieving superior structural fidelity (PSNR: 30.0667 dB, SSIM: 0.8744, Histogram Correlation: 0.9244). Histogram analysis and qualitative comparisons further validate the restoration of fine textures and intensity distributions. Our findings highlight the potential of combining variational quantum compression with classical deep learning to enable efficient, scalable, and perceptually-aware image processing in quantum-enhanced computing environments.",
+        "authors": [
+          "Harshdeep Jadhav",
+          "Sreeraj Rajan Warrier",
+          "Jayasri Dontabhaktuni"
+        ],
+        "published": "2026-09-23T16:59:17Z",
+        "updated": "2026-09-23T16:59:17Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2609.28387v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2609.28387v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2609.27497v1",
+        "title": "Optimal low-rank compression of quantum dynamics",
+        "abstract": "Local quantum interactions generate dynamics in an exponentially large Hilbert space, yet locality and entanglement restrict the information that can spread and accumulate. Bounds on propagation and entanglement growth, together with tensor networks, exploit these restrictions to discard information unnecessary for describing the evolution. This leads to a sharper question: how much information must any low-rank representation retain? Here we determine these limits, up to logarithmic factors, for short-range interactions. For time-independent evolution, the optimal rank obeys $\\log D=\\widetilde O(t+\\sqrt{\\log(1/ε)})$, with matching lower bounds fixing the accuracy exponent $1/2$; for arbitrary driving, matching fixed-time bounds instead give $2/3$. Correspondingly, the corresponding dynamical entanglement spectra exhibit distinct small-$α$ Rényi laws, $α^{-1}$ and $α^{-2}$. In one dimension, the static limit is constructively attained by an explicit MPO algorithm, with an analogous extension to Liouvillian dynamics. Together, these results determine the irreducible information required to represent local quantum evolution and uncover distinct entanglement structures in static and driven dynamics.",
+        "authors": [
+          "Hugo Mackay",
+          "Donghoon Kim",
+          "Tan Van Vu",
+          "Tomotaka Kuwahara"
+        ],
+        "published": "2026-09-23T08:01:01Z",
+        "updated": "2026-09-23T08:01:01Z",
+        "categories": [
+          "quant-ph",
+          "cond-mat.dis-nn",
+          "cond-mat.stat-mech",
+          "math-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2609.27497v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2609.27497v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2609.07090v2",
+        "title": "Complexity Amplification from Compression in Quantum Random Access Optimization",
+        "abstract": "Compressed quantum encodings aim to overcome hardware limitations towards tackling challenging problems at scale, with many classical variables mapped onto noncommuting observables of fewer qubits. Classically, relaxations such as the semidefinite program formulation of MaxCut trade solution quality for computational efficiency. By contrast, quantum relaxations based on compression can amplify the worst-case complexity of the problem being solved. We study quantum random access optimization (QRAO), a special case of the Pauli correlation encoding (PCE) framework that assigns up to three binary variables to the Pauli $X$, $Y$, and $Z$ observables of each qubit, with the packing choices determining the compressed Hamiltonian to be optimized. We identify explicit QRAO optimal energy promise problems complete for NP, StoqMA, and QMA, with inverse-polynomial promise gaps for the latter two. Our problem reductions preserve inverse-polynomial promise gaps without requiring gadgets or ancillas. For any prescribed packing, we show that weighted MaxCut instances compress, up to a known shift and rescaling, to arbitrary nonnegative-weight pairwise Pauli couplings allowed by the packing. For QRAO, using one aligned axis gives an NP-complete energy problem. Using two or three positive aligned Pauli axes generally gives QMA-complete problems, with bipartite restrictions in BQP $\\cap$ StoqMA. We show that this computational hardness survives compilation and is practically relevant. Notably, this result applies directly to the current QRAO compiler implementation in Qiskit Optimization 0.7.0, confirming our hardness results are not artifacts of artificial or contrived packing rules. Altogether our results identify worst-case complexity barriers arising from quantum compression, while making no broad claims about typical cases or the performance and trainability of algorithm pipelines that use it.",
+        "authors": [
+          "Stuart Hadfield"
+        ],
+        "published": "2026-09-07T06:28:48Z",
+        "updated": "2026-09-29T18:14:10Z",
+        "categories": [
+          "quant-ph",
+          "cs.CC"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2609.07090v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2609.07090v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2608.25151v2",
+        "title": "No Free Compression in Quantum Relaxations for Optimization",
+        "abstract": "Qubit-efficient quantum relaxations compress classical decision variables into expectation values on substantially fewer qubits. We ask what resource tradeoffs this compression entails for quantum optimization. For the complete quadratic-Majorana encoding of $m=Θ(n^2)$ binary variables on~$n$ qubits, we define the universal margin as the smallest correlator magnitude that can be guaranteed with prescribed signs for every target sign (bit) assignment. We show that it is exactly $Δ_{\\rm Maj}(n)=\\tan\\!\\left(\\fracπ{4n}\\right)=Θ(1/n)$, whereas uniformly random sign assignments retain $Θ(1/\\sqrt n)$ target-specific margins. Arbitrary density operators and mixed fermionic Gaussian states generate the same quadratic-Majorana covariance body, so non-Gaussian state resources cannot enlarge this two-point relaxation. More generally, standard quantum random access code bounds provide general information-theoretic baselines. For any fixed family of $m$ designated binary observables on~$n$ qubits, the universal margin is at most $\\sqrt{(2\\ln2\\,n/m)}$, and random access decoding from $N$ copies with constant success probability above $1/2$ requires $nN=Ω(m)$. For a fixed Pauli correlation encoding required to work uniformly over all targets, maintaining a fixed nonzero decoded magnitude under smooth sign decoding therefore requires a rescaling parameter that grows as the available margin shrinks. Thus, while providing substantial qubit savings, compression can shift cost into restricted expectation value geometry, smaller expectation value magnitudes, or more demanding information recovery rather than eliminate it.",
+        "authors": [
+          "Stuart Hadfield"
+        ],
+        "published": "2026-08-25T20:57:14Z",
+        "updated": "2026-10-02T17:37:11Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2608.25151v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2608.25151v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2607.21688v1",
+        "title": "Explainable quantum-compressed machine learning for complex fluid flows",
+        "abstract": "Machine-learning surrogates of physical systems face a paradox: explainable models facing the challenge of expressivity to capture complex nonlinear flows, whereas expressive deep surrogates match high-fidelity simulations only through massive parameterisations that turn the learned dynamics into a black box. Here, we introduce quantum-compressed machine learning (QCML), which resolves this tension by compressing the latent propagator of a flow surrogate from $524{,}288$ trainable parameters to no more than $8$. This parameter reduction brings the learned dynamical law to the parameter scale of a physical constitutive relation rather than a black-box neural network, making the surrogate directly interpretable and controllable without sacrificing expressivity. The compression is realised by a structured quantum circuit whose unitary propagator constrains the latent spectrum to the unit circle exactly and by construction, replacing exponential error growth with linear accumulation over autoregressive rollouts. Classical regularisation only approximates this constraint: even a quantum-inspired classical baseline penalised towards unitarity collapses within one Lyapunov time on turbulent channel flow, whereas QCML remains stable over the full rollout. Shared phase and coupling angles parameterising the circuit correspond directly to modal frequencies and inter-mode interactions, giving the learned dynamics a physical interpretation in spectral space. On two patient-specific cardiovascular benchmarks, the structured QCML propagator matches the predictive accuracy of its classical counterpart on surface pressure spectra, pressure drop, and wall shear stress. These results establish QCML as a working component of scientific machine learning and a concrete contribution towards practical quantum advantage in real-world prediction.",
+        "authors": [
+          "Xiao Xue",
+          "Maida Wang",
+          "Mingyang Gao",
+          "Minh Chung",
+          "Peter V. Coveney"
+        ],
+        "published": "2026-07-23T15:05:04Z",
+        "updated": "2026-07-23T15:05:04Z",
+        "categories": [
+          "physics.flu-dyn",
+          "cs.LG",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2607.21688v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2607.21688v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2607.10566v1",
+        "title": "Quantum Compressed Sensing CT Reconstruction Algorithm Based on Penalized Weighted Least Squares and Guided Total Variation",
+        "abstract": "Objective. Existing quadratic unconstrained binary optimization (QUBO)-based sparse-view computed tomography (CT) reconstruction neglects photon-counting statistics and anatomical heterogeneity. We address both limitations within the QUBO framework.Approach. We propose a quantum compressed-sensing CT method combining penalized weighted least squares (PWLS) and guided total variation (GTV). PWLS weights projection residuals by photon-count reliability, whereas GTV uses gradients from a prior image reconstructed by the simultaneous algebraic reconstruction technique (SART) to preserve edges and suppress noise in homogeneous regions. After binary encoding, both terms form a unified QUBO model. Experiments used four 40 times 40 CT images under a 10-view fan-beam geometry with Poisson noise. Comparisons included conventional reconstruction methods, QUBO variants, gradient descent, simulated annealing, and a D-Wave hybrid quantum-classical solver.Main results. PWLS-GTV achieved the best reconstruction quality across all cases. In the representative chest case, it reached a peak signal-to-noise ratio (PSNR) of 36.64 dB, compared with 22.48 dB for SART, the best conventional baseline. GTV consistently outperformed conventional total variation. Simulated annealing and the D-Wave hybrid solver produced similar reconstructions, whereas gradient descent was ineffective. Repeated hybrid-solver runs showed stable performance.Significance. The framework incorporates photon-statistical weighting and structure-guided regularization into QUBO-based CT reconstruction without changing its quadratic form, providing a proof of concept for quantum-assisted sparse-view CT reconstruction.",
+        "authors": [
+          "Yuwen Zhang",
+          "Yujie Liu",
+          "Ao Wang",
+          "Yikuang Yuluo",
+          "Shuangyang Zhong",
+          "Haijun Yu",
+          "Yixing Huang"
+        ],
+        "published": "2026-07-12T04:48:08Z",
+        "updated": "2026-07-12T04:48:08Z",
+        "categories": [
+          "cs.CV",
+          "eess.IV"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2607.10566v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2607.10566v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2606.00806v1",
+        "title": "Computational Phase Transitions in Binary Compressed Sensing: Quantum Annealing Inside the Relaxation Gap",
+        "abstract": "We map the computational phase transition boundary in binary compressed sensing and identify a regime where D-Wave's quantum annealer recovers signals in a region where all tested classical methods fail, including Approximate Message Passing (AMP), which achieves the Bayes-optimal recovery threshold asymptotically for Gaussian matrices. In 19,775 experiments (n in {32, 64}, nine classical solvers, two D-Wave modes), we find that quantum annealing recovers sparse binary signals in the relaxation gap -- the regime below the Donoho-Tanner l1 phase transition where the l0 solution exists but convex relaxations fail. At n=32, k=5, m/n=0.19, D-Wave achieves 7% exact recovery while AMP and eight other solvers score 0% across 250 combined trials (Fisher exact p=0.018). At n=64, embedding overhead limits the QPU, but D-Wave's hybrid solver remains competitive with AMP. Energy landscape analysis reveals that the QUBO ground state contains the true signal, but incorrect solutions occupy shallower local basins that trap classical search -- a structure consistent with quantum tunneling dynamics. To our knowledge, this constitutes preliminary finite-size evidence that quantum annealing succeeds in a narrow regime where all tested classical methods, including the Bayes-optimal AMP, fail within a well-characterized combinatorial inference problem. Confirmation at larger n, higher trial counts, and with stronger classical controls remains an open problem.",
+        "authors": [
+          "William Hahn",
+          "Natalia Romero"
+        ],
+        "published": "2026-05-30T16:46:10Z",
+        "updated": "2026-05-30T16:46:10Z",
+        "categories": [
+          "cs.ET",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2606.00806v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2606.00806v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2605.15784v1",
+        "title": "Quantum compressed sensing",
+        "abstract": "How many measurements are fundamentally required to capture a signal. Shannon's information theory established the bedrock of this question in 1948, the Nyquist Shannon theorem set the first answer, and compressed sensing (CS) rewrote it in 2006 by reducing the required measurement number to M = O(Klog(N/K)) for a K sparse signal. Here, we propose quantum compressed sensing (QCS), a paradigm that reframes signal acquisition as a unitary quantum evolution. By encoding high dimensional signal information into a single quantum probe state, then introducing domain-alignment evolution,a physically realizable unitary transformation that maps the sparse basis directly onto the measurement basis. QCS executes the support-set search at the quantum level without consuming measurement trials. The logarithmic penalty vanishes, compressing the required measurement number from the classical bound to M =O(K) and reducing reconstruction from ill posed optimization to linear estimation. We experimentally validate QCS using frequency and time domain sparse signals, confirming that the measurement number scales linearly with sparsity and decouples entirely from the signal dimension. Our work provides a physical pathway toward ultimate information acquisition efficiency, with broad implications for sensing, imaging, and communication.",
+        "authors": [
+          "Jianyong Hu",
+          "Wei Li",
+          "Shuxiao Wu",
+          "Liwen Zhang",
+          "Yongchuang Sun",
+          "Jiazhao Tian",
+          "Guosheng Feng",
+          "Zhixing Qiao",
+          "Jianqiang Liu",
+          "Changgang Yang",
+          "Ruiyun Chen",
+          "Chengbing Qin",
+          "Guofeng Zhang",
+          "Liantuan Xiao",
+          "Suotang Jia"
+        ],
+        "published": "2026-05-15T09:42:54Z",
+        "updated": "2026-05-15T09:42:54Z",
+        "categories": [
+          "quant-ph",
+          "physics.optics"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2605.15784v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2605.15784v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2605.06708v2",
+        "title": "Visual Text Compression as Measure Transport",
+        "abstract": "Visual text compression (VTC) promises efficient long-context processing by rendering text into an image and re-encoding it with a vision-language model, often producing $3$--$20\\times$ fewer decoder tokens than subword tokenization. Yet token savings do not translate predictably into downstream utility: on some tasks the visual path matches or exceeds the text path, on others it collapses, and the compression ratio itself does not predict which regime will occur. The missing quantity is therefore not another summary of efficiency, but a principled measure of task-relevant information loss induced by visual encoding. We address this problem by formulating VTC in the language of measure transport. Treating text and visual tokens as empirical probability measures, we show that the ViT patch encoder induces a push-forward map whose transport cost decomposes into a precision cost from within-patch aggregation and a coverage cost from cross-patch fragmentation. Both terms are estimable from downstream-label-free probes. This formulation yields two operational consequences: a downstream-label-free routing criterion that selects whether to use the visual path for a given input or benchmark instance, and a transport-informed foveation mechanism that re-encodes high-cost regions at higher resolution. Across $24$ NLP datasets at Qwen3-4B, our label-free rule matches the per-dataset oracle on $17/24$ datasets ($70.8\\%$), and improves the average task score by $+3.3\\%$ with $-10.3\\%$ average tokens relative to a pure-LLM.",
+        "authors": [
+          "Lv Tang",
+          "Tianyi Zheng",
+          "Yang Liu",
+          "Bo Li",
+          "Xingyu Li"
+        ],
+        "published": "2026-05-06T19:02:27Z",
+        "updated": "2026-10-19T17:11:03Z",
+        "categories": [
+          "cs.CV",
+          "cs.AI"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2605.06708v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2605.06708v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2605.04271v2",
+        "title": "Quantum Compression for Distributed Entanglement",
+        "abstract": "We study compression strategies for multipartite entanglement distribution under uncertainty in the partitioning of the quantum state. When the partition is not known at the time of state preparation, we show that a joint design of the resource state and a family of compression schemes can increase the entanglement across partitions under a fixed transmission budget. We formulate this as a source coding problem and derive non-asymptotic upper and lower bounds on the achievable average entanglement subject to an average coding rate. We furthermore design an efficient method for jointly optimizing states and lossless compression maps by exploiting the inherent symmetry of weighted Dicke states. In the bipartite case, we propose practical constructions that closely approach the derived upper bound, and more generally we provide practical constructions for multipartite settings.",
+        "authors": [
+          "Jan Østergaard",
+          "Shashi Raj Pandey",
+          "Christophe Biscio",
+          "Torben Bach Pedersen",
+          "Petar Popovski"
+        ],
+        "published": "2026-05-05T20:06:25Z",
+        "updated": "2026-06-19T07:32:51Z",
+        "categories": [
+          "quant-ph",
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2605.04271v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2605.04271v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2605.01258v2",
+        "title": "Toward the Goldilocks Blind Compression of Quantum States",
+        "abstract": "Quantum autoencoders (QAEs) are learning architectures that compress quantum data into a low-dimensional latent state while preserving the information needed for reconstruction. We study blind single-copy compression of quantum states through a $k$-qubit bottleneck and investigate the minimal circuit width required to attain the information-theoretic optimum under average infidelity. Between the conventional architecture, which is narrow but nonuniversal, and fully general \\emph{completely positive and trace preserving} (CPTP) realizations, which are universal but overparameterized, we identify a balanced regime. We prove that for every distribution of pure $n$-qubit states, there exists a QAE with $k$ encoder ancillas and $n$ decoder ancillas that achieves the optimal fidelity over all CPTP encoder--decoder pairs. The encoder-side statement is sharp in that we construct source families for which every optimal scheme necessarily uses at least $k$ encoder ancillas, thereby determining the universal encoder threshold exactly. On the decoder side, we show that isometric decoders are optimal for several analytically tractable source families, but we also exhibit an explicit counterexample demonstrating that decoder isometry is not universally sufficient. Nevertheless, numerical experiments indicate that the performance gap is practically negligible.",
+        "authors": [
+          "Hyunho Cha",
+          "Chae-Yeun Park",
+          "Jungwoo Lee"
+        ],
+        "published": "2026-05-02T05:29:48Z",
+        "updated": "2026-10-01T09:03:28Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2605.01258v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2605.01258v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2604.25480v1",
+        "title": "Quantum Compressed Sensing Enables Image Classification with a Single Photon",
+        "abstract": "Image classification is a core task of intelligent sensing, conventionally follows a sequential imaging then processing pipeline. However, redundant high-dimensional image reconstruction is inherently inefficient, especially in photon limited scenarios. Here we report a photon level image classification method using quantum compressed sensing, which reformulates the classification task as a sparse signal measurement problem directly oriented toward class labels. By exploiting the parallelism of photonic quantum superposition states, a single photon can be encoded the complete spatial information of a high-dimensional image. Through a diffractive deep neural network, we physically construct a dedicated measurement basis aligned with the class space, enabling signal-dependent adaptive compressive measurement. Ideally, our method can extract class information via a single quantum projective measurement, reducing the required number of measurements from the logarithmic scaling O(Klog(N/K)) of classical compressed sensing to the constant-order information-theoretic limit M = K = 1. Experimental results show that a classification accuracy of 69.0% can be achieved by using a single-photon detection event as the decision criterion, while it increases to 95.0% with four-photon detection events. This work demonstrates image classification at the energy efficiency limit and introduces a measurement as decision framework. It provides a foundation for intelligent sensing systems that operate under extreme photon budgets and harsh environments.",
+        "authors": [
+          "Yanshan Fan",
+          "Jianyong Hu",
+          "Shuxiao Wu",
+          "Zhixing Qiao",
+          "Guosheng Feng",
+          "Changgang Yang",
+          "Jianqiang Liu",
+          "Ruiyun Chen",
+          "Chengbing Qin",
+          "Guofeng Zhang",
+          "Liantuan Xiao",
+          "Suotang Jia"
+        ],
+        "published": "2026-04-28T10:33:20Z",
+        "updated": "2026-04-28T10:33:20Z",
+        "categories": [
+          "quant-ph",
+          "physics.optics"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2604.25480v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2604.25480v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2510.22540v2",
+        "title": "qc-kmeans: A Quantum Compressive K-Means Algorithm for NISQ Devices",
+        "abstract": "Clustering on NISQ hardware is constrained by data loading and limited qubits. We present \\textbf{qc-kmeans}, a hybrid compressive $k$-means that summarizes a dataset with a constant-size Fourier-feature sketch and selects centroids by solving small per-group QUBOs with shallow QAOA circuits. The QFF sketch estimator is unbiased with mean-squared error $O(\\varepsilon^2)$ for $B,S=Θ(\\varepsilon^{-2})$, and the peak-qubit requirement $q_{\\text{peak}}=\\max\\{D,\\lceil \\log_2 B\\rceil + 1\\}$ does not scale with the number of samples. A refinement step with elitist retention ensures non-increasing surrogate cost. In Qiskit Aer simulations (depth $p{=}1$), the method ran with $\\le 9$ qubits on low-dimensional synthetic benchmarks and achieved competitive sum-of-squared errors relative to quantum baselines; runtimes are not directly comparable. On nine real datasets (up to $4.3\\times 10^5$ points), the pipeline maintained constant peak-qubit usage in simulation. Under IBM noise models, accuracy was similar to the idealized setting. Overall, qc-kmeans offers a NISQ-oriented formulation with shallow, bounded-width circuits and competitive clustering quality in simulation.",
+        "authors": [
+          "Pedro Chumpitaz-Flores",
+          "My Duong",
+          "Ying Mao",
+          "Kaixun Hua"
+        ],
+        "published": "2025-10-26T05:44:17Z",
+        "updated": "2025-11-14T19:42:09Z",
+        "categories": [
+          "quant-ph",
+          "cs.ET",
+          "cs.LG"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2510.22540v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2510.22540v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2509.07288v1",
+        "title": "Compressing Syndrome Measurement Sequences",
+        "abstract": "In this work, we analyze a framework for constructing fault-tolerant measurement schedules of varying lengths by combining stabilizer generators, and prove results about the distance of such schedules by combining according to classical codes. Using this framework, we produce explicit measurement schedules sufficient for fault-tolerant error correction of quantum codes of distance $d$ with $r$ independent stabilizer generators using only $O(d \\log{r})$ measurements if the code is LDPC, and $O(d \\log d \\log r)$ measurements if the code is produced via concatenating a smaller code with itself $O(\\log d)$ times. In both of these cases the number of measurements can be asymptotically fewer than the number of stabilizer generators which define the code. Although optimizing our construction to use the fewest measurements produces high-weight stabilizers, we also show that we can reduce the number of measurements used for specific examples while maintaining low-weight stabilizer measurements. We numerically examine the performance of our construction on the surface code under several noise models and demonstrate the exponential error suppression with increasing distance which is characteristic of weak fault tolerance.",
+        "authors": [
+          "Benjamin Anker",
+          "Milad Marvian"
+        ],
+        "published": "2025-09-08T23:48:49Z",
+        "updated": "2025-09-08T23:48:49Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2509.07288v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2509.07288v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2508.13934v2",
+        "title": "Phase-Driven Precision Boost in Quantum Compression for Postselected Metrology",
+        "abstract": "We reveal the noncyclic Pancharatnam phase--arising from the coherent system-meter interaction--as a fundamental criterion that governs the optimal performance of quantum compression channels in postselected metrology. This phase embodies a geometric connection that enables precise control over the parallel evolution of the meter state, thereby maximizing the quantum Fisher information per trial and achieving lossless compression channels. Remarkably, fine-tuning the postselection parameter just below this optimal phase incurs substantial information loss, whereas tuning it just above fully suppresses undesired parallel evolution, enhancing information retention beyond that achievable in postselected protocols lacking Pancharatnam phase effects. We further reveal that leveraging qudit meter states can unlock a substantial additional enhancement. These findings establish the Pancharatnam phase as a geometric benchmark, guiding the design of high-precision quantum parameter estimation protocols.",
+        "authors": [
+          "Aiham M. Rostom",
+          "Saeed Haddadi",
+          "Vladimir A. Tomilin"
+        ],
+        "published": "2025-08-19T15:26:26Z",
+        "updated": "2026-01-14T19:37:14Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": "10.1103/5nwb-thl9",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2508.13934v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2508.13934v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1103/5nwb-thl9",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2506.21345v1",
+        "title": "Lower Bounds on Relative Error Quantum Compression and Classical Shadows",
+        "abstract": "We study the question of how much classical communication is needed when Alice is given a classical description of a quantum state $|ψ\\rangle$ for Bob to recover any expectation value $\\langle ψ| M |ψ\\rangle$ given an observable $M$ with $M$ Hermitian and $||M||_{\\text{op}} \\leq 1$. This task, whose study was initiated by Raz (ACM 1999) and more recently investigated by Gosset and Smolin (TQC 2019), can be thought of as a fully classical version of the pure state case of the well-known classical shadows problem in quantum learning theory. We show how the hardness of these two seemingly distinct problems are connected. We first consider the relative error version of the communication question and prove a lower bound of $Ω(\\sqrt{2^{n}}ε^{-2})$ on the one-way randomized classical communication, improving upon an additive error lower bound of $Ω(\\sqrt{2^{n}})$ as shown by Gosset and Smolin. Notably, we show that this lower bound holds not only for the set of all observables but also when restricted to just the class of Pauli observables. This fact implies a $Ω(\\sqrt{2^{n}})$ versus $O(\\text{poly}(n))$ separation in the compression size between the relative and additive error settings for non-adaptive Pauli classical shadows with classical memory. Extending this framework, we prove randomized communication lower bounds for other relative error one-way classical communication tasks: an $Ω(2^{n}ε^{-2})$ lower bound when instead Alice is given an observable and Bob is given a quantum state and they are asked to estimate the expectation value, an $Ω(\\sqrt{n}ε^{-2})$ lower bound when restricted to Paulis, and an $Ω(\\sqrt{2^{n}}ε^{-2})$ lower bound when Alice and Bob are both given quantum states and asked to estimate the inner product.",
+        "authors": [
+          "Kaushik Sankar"
+        ],
+        "published": "2025-06-26T14:58:23Z",
+        "updated": "2025-06-26T14:58:23Z",
+        "categories": [
+          "quant-ph",
+          "cs.CC"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2506.21345v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2506.21345v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2506.09862v1",
+        "title": "Guided Graph Compression for Quantum Graph Neural Networks",
+        "abstract": "Graph Neural Networks (GNNs) are effective for processing graph-structured data but face challenges with large graphs due to high memory requirements and inefficient sparse matrix operations on GPUs. Quantum Computing (QC) offers a promising avenue to address these issues and inspires new algorithmic approaches. In particular, Quantum Graph Neural Networks (QGNNs) have been explored in recent literature. However, current quantum hardware limits the dimension of the data that can be effectively encoded. Existing approaches either simplify datasets manually or use artificial graph datasets. This work introduces the Guided Graph Compression (GGC) framework, which uses a graph autoencoder to reduce both the number of nodes and the dimensionality of node features. The compression is guided to enhance the performance of a downstream classification task, which can be applied either with a quantum or a classical classifier. The framework is evaluated on the Jet Tagging task, a classification problem of fundamental importance in high energy physics that involves distinguishing particle jets initiated by quarks from those by gluons. The GGC is compared against using the autoencoder as a standalone preprocessing step and against a baseline classical GNN classifier. Our numerical results demonstrate that GGC outperforms both alternatives, while also facilitating the testing of novel QGNN ansatzes on realistic datasets.",
+        "authors": [
+          "Mikel Casals",
+          "Vasilis Belis",
+          "Elias F. Combarro",
+          "Eduard Alarcón",
+          "Sofia Vallecorsa",
+          "Michele Grossi"
+        ],
+        "published": "2025-06-11T15:36:29Z",
+        "updated": "2025-06-11T15:36:29Z",
+        "categories": [
+          "cs.LG",
+          "cs.AI",
+          "hep-ex",
+          "quant-ph"
+        ],
+        "doi": "10.1088/2632-2153/adffe2",
+        "journal_reference": "Mach. Learn.: Sci. Technol. 6 035048 2025",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2506.09862v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2506.09862v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1088/2632-2153/adffe2",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2505.11286v1",
+        "title": "Quantum compressed sensing tomographic reconstruction algorithm",
+        "abstract": "Computed tomography (CT) is a non-destructive technique for observing internal images and has proven highly valuable in medical diagnostics. Recent advances in quantum computing have begun to influence tomographic reconstruction techniques. The quantum tomographic reconstruction algorithm is less affected by artifacts or noise than classical algorithms by using the square function of the difference between pixels obtained by projecting CT images in quantum superposition states and pixels obtained from experimental data. In particular, by using quantum linear systems, a fast quadratic unconstrained binary optimization (QUBO) model formulation for quantum tomographic reconstruction is possible. In this paper, we formulate the QUBO model for quantum compressed sensing tomographic reconstruction, which is a linear combination of the QUBO model for quantum tomographic reconstruction and the QUBO model for total variation in quantum superposition-state CT images. In our experiments, we used sinograms obtained by using the Radon transform of Shepp-Logan images and body CT images. We evaluate the performance of the new algorithm by reconstructing CT images using a hybrid solver with the QUBO model computed from each sinogram. The new algorithm was able to obtain a solution within 5 projection images for 30 by 30 image samples and within 6 projection images for 60 by 60 image samples, reconstructing error-free CT images. We anticipate that quantum compressed sensing tomographic reconstruction algorithms could significantly reduce the total radiation dose when quantum computing performance advances.",
+        "authors": [
+          "Arim Ryou",
+          "Kiwoong Kim",
+          "Kyungtaek Jun"
+        ],
+        "published": "2025-05-16T14:23:10Z",
+        "updated": "2025-05-16T14:23:10Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2505.11286v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2505.11286v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2505.10462v2",
+        "title": "Compressed sensing quantum state tomography for qudits: A comparison of Gell-Mann and Heisenberg-Weyl observable bases",
+        "abstract": "Quantum state tomography (QST) is an essential technique for reconstructing the density matrix of an unknown quantum state from measurement data, crucial for quantum information processing. However, conventional QST requires an exponentially growing number of measurements as the system dimension increases, posing a significant challenge for high-dimensional systems. To mitigate this issue, compressed sensing quantum state tomography (CS-QST) has been proposed, significantly reducing the required number of measurements. In this study, we investigate the impact of basis selection in CS-QST for qudit systems, which are fundamental to high-dimensional quantum information processing. Specifically, we compare the efficiency of the generalized Gell-Mann (GGM) and Heisenberg-Weyl observable (HWO) bases by numerically reconstructing density matrices and evaluating reconstruction accuracy using fidelity and trace distance metrics. Our results demonstrate that, while both bases allow for successful density matrix reconstruction, the HWO basis becomes more efficient as the qudit dimension increases. Furthermore, we find the best fitting curves that estimate the number of measurement operators required to achieve a fidelity of at least 95%. These findings highlight the significance of basis selection in CS-QST and provide valuable insights for optimizing measurement strategies in high-dimensional quantum state tomography.",
+        "authors": [
+          "Yoshiyuki Kakihara",
+          "Daisuke Yamamoto",
+          "Giacomo Marmorini"
+        ],
+        "published": "2025-05-15T16:17:26Z",
+        "updated": "2025-06-04T10:07:09Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2505.10462v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2505.10462v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2503.07666v1",
+        "title": "Classical Mechanics as an Emergent Compression of Quantum Information",
+        "abstract": "The correspondence principle states that classical mechanics emerges from quantum mechanics in the appropriate limits. However, beyond this heuristic rule, an information-theoretic perspective reveals that classical mechanics is a compressed, lower-information representation of quantum reality. Quantum mechanics encodes significantly more information through superposition, entanglement, and phase coherence, which are lost due to decoherence, phase averaging, and measurement, reducing the system to a classical probability distribution. This transition is quantified using Kolmogorov complexity, where classical systems require \\( O(N) \\) bits of information, while quantum descriptions require \\( O(2^N) \\), showing an exponential reduction in complexity. Further justification comes from Ehrenfest's theorem, which ensures that quantum expectation values obey Newton's laws, and path integral suppression, which eliminates non-classical trajectories when \\( S \\gg \\hbar \\). Thus, rather than viewing quantum mechanics as an extension of classical mechanics, we argue that classical mechanics is a lossy, computationally reduced encoding of quantum physics, emerging from a systematic loss of quantum correlations.",
+        "authors": [
+          "Krzysztof Sienicki"
+        ],
+        "published": "2025-03-09T00:51:55Z",
+        "updated": "2025-03-09T00:51:55Z",
+        "categories": [
+          "quant-ph",
+          "physics.hist-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2503.07666v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2503.07666v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2502.10031v1",
+        "title": "Enhanced Compressive Threshold Quantum State Tomography for Qudit Systems",
+        "abstract": "We propose an efficient quantum state tomography method inspired by compressed sensing and threshold quantum state tomography that can drastically reduce the number of measurement settings to reconstruct the density matrix of an $N$-qudit system. We validate our algorithm with simulations on IBMQ and demonstrate the efficient and accurate reconstruction of $N\\leq7$ qubit systems, reproducing GHZ, $W$, and random states with $O(1)$, $O(N^2)$, and $O(N)$ settings.",
+        "authors": [
+          "Giovanni Garberoglio",
+          "Maurizio Dapor",
+          "Diego Maragnano",
+          "Marco Liscidini",
+          "Daniele Binosi"
+        ],
+        "published": "2025-02-14T09:18:36Z",
+        "updated": "2025-02-14T09:18:36Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": "10.1103/PhysRevA.111.032436",
+        "journal_reference": "Phys. Rev. A 111, 032436 (2025)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2502.10031v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2502.10031v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1103/PhysRevA.111.032436",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2502.08930v2",
+        "title": "Velocity correlations of vortices and rarefaction pulses in compressible planar quantum fluids",
+        "abstract": "We present a quantitative analytical framework for calculating two-point velocity correlations in compressible quantum fluids, focusing on two key classes of superfluid excitations: vortices and rarefaction pulses. We employ two complementary approaches. First, we introduce a new ansatz for vortex cores in planar quantum fluids that enhances analytic integrability. This ansatz yields closed-form expressions for power spectra and velocity correlations for general vortex distributions. Using it, we identify distinct signatures of short- and long-range velocity correlations corresponding to vortex dipoles and vortex pairs, respectively. Second, we analyze the fast rarefaction pulse regime of the Jones-Roberts soliton. By applying the asymptotic high-velocity wavefunction, we derive analytic expressions for the velocity power spectrum and correlation function, capturing the soliton characteristic length scale. We validate our analytical results for the homogeneous system against numerical treatment of a large trapped system, finding close quantitative agreement. Our findings provide the first analytic treatment of velocity correlations for Jones-Roberts solitons in quantum fluids of light [M. Baker-Rasooli et al., Physical Review Letters, 134, 233401 (2025)], and establish a foundation for characterizing vortices and solitons in compressible quantum fluids.",
+        "authors": [
+          "Ashton S. Bradley",
+          "Nils A. Krause"
+        ],
+        "published": "2025-02-13T03:28:03Z",
+        "updated": "2025-08-18T09:49:56Z",
+        "categories": [
+          "cond-mat.quant-gas",
+          "nlin.PS",
+          "quant-ph"
+        ],
+        "doi": "10.1103/qmrs-x19w",
+        "journal_reference": "Physical Review A, 112, 033316 (2025)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2502.08930v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2502.08930v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1103/qmrs-x19w",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2501.12335v1",
+        "title": "Quantum Compressive Sensing Meets Quantum Noise: A Practical Exploration",
+        "abstract": "Compressive sensing is a signal processing technique that enables the reconstruction of sparse signals from a limited number of measurements, leveraging the signal's inherent sparsity to facilitate efficient recovery. Recent works on the Quantum Compressive Sensing (QCS) architecture, a quantum data-driven approach to compressive sensing where the state of the tensor network is represented by a quantum state over a set of entangled qubits, have shown promise in advancing quantum data-driven methods for compressive sensing. However, the QCS framework has remained largely untested on quantum computing resources or in the presence of quantum noise. In this work, we present a practical implementation of QCS on Amazon Braket, utilizing the Quantum Imaginary Time Evolution (QITE) projection technique to assess the framework's capabilities under quantum noise. We outline the necessary modifications to the QCS framework for deployment on Amazon Braket, followed by results under four types of quantum noise. Finally, we discuss potential long-term directions aimed at unlocking the full potential of quantum compressive sensing for applications such as signal recovery and image processing.",
+        "authors": [
+          "Naveed Naimipour",
+          "Collin Frink",
+          "Harry Shaw",
+          "Haleh Safavi",
+          "Mojtaba Soltanalian"
+        ],
+        "published": "2025-01-21T18:10:03Z",
+        "updated": "2025-01-21T18:10:03Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2501.12335v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2501.12335v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2410.05703v2",
+        "title": "Compressed space quantum approximate optimization algorithm for constrained combinatorial optimization",
+        "abstract": "Combinatorial optimization is a promising area for achieving quantum speedup. Quantum approximate optimization algorithm (QAOA) is designed to search for low-energy states of the Ising model, which correspond to near-optimal solutions of combinatorial optimization problems (COPs). However, effectively dealing with constraints of COPs remains a significant challenge. Existing methods, such as tailoring mixing operators, are typically limited to specific constraint types, like one-hot constraints. To address these limitations, we introduce a method for engineering a compressed space that represents the feasible solution space with fewer qubits than the original. Our approach includes a scalable technique for determining the unitary transformation between the compressed and original spaces on gate-based quantum computers. We then propose compressed space QAOA, which seeks near-optimal solutions within this reduced space, while utilizing the Ising model formulated in the original Hilbert space. Experimental results on a quantum simulator demonstrate the effectiveness of our method in solving various constrained COPs.",
+        "authors": [
+          "Tatsuhiko Shirai",
+          "Nozomu Togawa"
+        ],
+        "published": "2024-10-08T05:48:46Z",
+        "updated": "2025-08-04T06:38:43Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": "10.1109/TQE.2025.3602404",
+        "journal_reference": "IEEE Transactions on Quantum Engineering, 6, 3102214 (2025)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2410.05703v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2410.05703v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1109/TQE.2025.3602404",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2409.16361v2",
+        "title": "Deep Circuit Compression for Quantum Dynamics via Tensor Networks",
+        "abstract": "Dynamic quantum simulation is a leading application for achieving quantum advantage. However, high circuit depths remain a limiting factor on near-term quantum hardware. We present a compilation algorithm based on Matrix Product Operators for generating compressed circuits enabling real-time simulation on digital quantum computers, that for a given depth are more accurate than all Trotterizations of the same depth. By the efficient use of environment tensors, the algorithm is scalable in depth beyond prior work, and we present circuit compilations of up to 64 layers of $SU(4)$ gates. Surpassing only 1D circuits, our approach can flexibly target a particular quasi-2D gate topology. We demonstrate this by compiling a 52-qubit 2D Transverse-Field Ising propagator onto the IBM Heavy-Hex topology. For all circuit depths and widths tested, we produce circuits with smaller errors than all equivalent depth Trotter unitaries, corresponding to reductions in error by up to 4 orders of magnitude and circuit depth compressions with a factor of over 6.",
+        "authors": [
+          "Joe Gibbs",
+          "Lukasz Cincio"
+        ],
+        "published": "2024-09-24T18:00:05Z",
+        "updated": "2025-06-25T22:53:03Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": "10.22331/q-2025-07-09-1789",
+        "journal_reference": "Quantum 9, 1789 (2025)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2409.16361v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2409.16361v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.22331/q-2025-07-09-1789",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2405.10052v1",
+        "title": "Deep Neural Network-assisted improvement of quantum compressed sensing tomography",
+        "abstract": "Quantum compressed sensing is the fundamental tool for low-rank density matrix tomographic reconstruction in the informationally incomplete case. We examine situations where the acquired information is not enough to allow one to obtain a precise compressed sensing reconstruction. In this scenario, we propose a Deep Neural Network-based post-processing to improve the initial reconstruction provided by compressed sensing. The idea is to treat the estimated state as a noisy input for the network and perform a deep-supervised denoising task. After the network is applied, a projection onto the space of feasible density matrices is performed to obtain an improved final state estimation. We demonstrate through numerical experiments the improvement obtained by the denoising process and exploit the possibility of looping the inference scheme to obtain further advantages. Finally, we test the resilience of the approach to out-of-distribution data.",
+        "authors": [
+          "Adriano Macarone-Palmieri",
+          "Leonardo Zambrano",
+          "Maciej Lewenstein",
+          "Antonio Acin",
+          "Donato Farina"
+        ],
+        "published": "2024-05-16T12:41:25Z",
+        "updated": "2024-05-16T12:41:25Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": "10.1088/1402-4896/ae1ada",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2405.10052v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2405.10052v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1088/1402-4896/ae1ada",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2405.00360v1",
+        "title": "Heat capacity and quantum compressibility of dynamical spacetimes with thermal particle creation",
+        "abstract": "This work continues the investigation in two recent papers on the quantum thermodynamics of spacetimes, 1) placing what was studied in [1] for thermal quantum fields in the context of early universe cosmology, and 2) extending the considerations of vacuum compressibility of dynamical spaces treated in [2] to dynamical spacetimes with thermal quantum fields. We begin with a warning that thermal equilibrium condition is not guaranteed to exist or maintained in a dynamical setting and thus finite temperature quantum field theory in cosmological spacetimes needs more careful considerations than what is often described in textbooks. A full description requires nonequilibrium quantum field theory in dynamical spacetimes using `in-in' techniques. A more manageable subclass of dynamics is where thermal equilibrium conditions are established at both the beginning and the end of evolution are both well defined. Here we shall assume an in-vacuum state. It has been shown that if the intervening dynamics has an initial period of exponential expansion, such as in inflationary cosmology, particles created from the parametric amplification of the vacuum fluctuations in the initial vacuum will have a thermal spectrum measured at the out-state. Under these conditions finite temperature field theory can be applied to calculate the quantum thermodynamic quantities. Here we consider a massive conformal scalar field in a closed four-dimensional Friedmann-Lemaitre-Robertson-Walker universe based on the simple analytically solvable Bernard-Duncan model. We calculate the energy density of particles created from an in-vacuum and derive the partition function. From the free energy we then derive the heat capacity and the quantum compressibility of the spacetimes with thermal particle creation. We end with some discussions and suggestions for further work in this program of studies.",
+        "authors": [
+          "Jen-Tsung Hsiang",
+          "Yu-Cun Xie",
+          "Bei-Lok Hu"
+        ],
+        "published": "2024-05-01T07:31:25Z",
+        "updated": "2024-05-01T07:31:25Z",
+        "categories": [
+          "hep-th",
+          "cond-mat.stat-mech",
+          "gr-qc"
+        ],
+        "doi": "10.1103/PhysRevD.110.063504",
+        "journal_reference": "Phys. Rev. D 110, 063504 (2024)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2405.00360v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2405.00360v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1103/PhysRevD.110.063504",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2404.11177v3",
+        "title": "Compression of quantum shallow-circuit states",
+        "abstract": "Shallow quantum circuits feature not only computational advantages over their classical counterparts but also cutting-edge applications. Storing quantum information generated by shallow circuits is a fundamental question of both theoretical and practical importance that remained largely unexplored. In this work, we show that $N$ copies of an unknown $n$-qubit state generated by a fixed-depth circuit can be compressed into a hybrid memory of $O(n \\log_2 N)$ (qu)bits, which achieves the optimal scaling of memory cost. Our work shows that the computational complexity of resources can significantly impact the rate of quantum information processing, offering a unique and unified view of quantum Shannon theory and quantum computing.",
+        "authors": [
+          "Yuxiang Yang"
+        ],
+        "published": "2024-04-17T08:48:07Z",
+        "updated": "2025-01-11T07:36:36Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": "10.1103/PhysRevLett.134.010603",
+        "journal_reference": "Physical Review Letters 134.010603 (2025)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2404.11177v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2404.11177v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1103/PhysRevLett.134.010603",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2403.15372v1",
+        "title": "Machine learning-based compression of quantum many body physics: PCA and autoencoder representation of the vertex function",
+        "abstract": "Characterizing complex many-body phases of matter has been a central question in quantum physics for decades. Numerical methods built around approximations of the renormalization group (RG) flow equations have offered reliable and systematically improvable answers to the initial question -- what simple physics drives quantum order and disorder? The flow equations are a very high dimensional set of coupled nonlinear equations whose solution is the two particle vertex function, a function of three continuous momenta that describes particle-particle scattering and encodes much of the low energy physics including whether the system exhibits various forms of long ranged order. In this work, we take a simple and interpretable data-driven approach to the open question of compressing the two-particle vertex. We use PCA and an autoencoder neural network to derive compact, low-dimensional representations of underlying physics for the case of interacting fermions on a lattice. We quantify errors in the representations by multiple metrics and show that a simple linear PCA offers more physical insight and better out-of-distribution (zero-shot) generalization than the nominally more expressive nonlinear models. Even with a modest number of principal components (10 - 20), we find excellent reconstruction of vertex functions across the phase diagram. This result suggests that many other many-body functions may be similarly compressible, potentially allowing for efficient computation of observables. Finally, we identify principal component subspaces that are shared between known phases, offering new physical insight.",
+        "authors": [
+          "Jiawei Zang",
+          "Matija Medvidović",
+          "Dominik Kiese",
+          "Domenico Di Sante",
+          "Anirvan M. Sengupta",
+          "Andrew J. Millis"
+        ],
+        "published": "2024-03-22T17:51:57Z",
+        "updated": "2024-03-22T17:51:57Z",
+        "categories": [
+          "cond-mat.str-el"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2403.15372v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2403.15372v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2402.09524v2",
+        "title": "Guided Quantum Compression for High Dimensional Data Classification",
+        "abstract": "Quantum machine learning provides a fundamentally different approach to analyzing data. However, many interesting datasets are too complex for currently available quantum computers. Present quantum machine learning applications usually diminish this complexity by reducing the dimensionality of the data, e.g., via auto-encoders, before passing it through the quantum models. Here, we design a classical-quantum paradigm that unifies the dimensionality reduction task with a quantum classification model into a single architecture: the guided quantum compression model. We exemplify how this architecture outperforms conventional quantum machine learning approaches on a challenging binary classification problem: identifying the Higgs boson in proton-proton collisions at the LHC. Furthermore, the guided quantum compression model shows better performance compared to the deep learning benchmark when using solely the kinematic variables in our dataset.",
+        "authors": [
+          "Vasilis Belis",
+          "Patrick Odagiu",
+          "Michele Grossi",
+          "Florentin Reiter",
+          "Günther Dissertori",
+          "Sofia Vallecorsa"
+        ],
+        "published": "2024-02-14T19:01:51Z",
+        "updated": "2024-12-10T14:22:38Z",
+        "categories": [
+          "quant-ph",
+          "cs.LG",
+          "hep-ex"
+        ],
+        "doi": "10.1088/2632-2153/ad5fdd",
+        "journal_reference": "Mach. Learn.: Sci. Technol. 5 035010 (2024)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2402.09524v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2402.09524v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1088/2632-2153/ad5fdd",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2309.07434v2",
+        "title": "Exact and local compression of quantum bipartite states",
+        "abstract": "We study exact local compression of a quantum bipartite state; that is, applying local quantum operations to reduce the dimensions of the Hilbert spaces while perfectly preserving the correlation. We provide a closed-form expression for the minimal achievable dimensions, formulated as a minimization of the Schmidt rank of a particular pure state constructed from the given state. Numerically tractable upper and lower bounds on this rank are also obtained. As an application, we consider the exact compression of quantum channels. This method enables the analysis of a post-processing step that reduces the output dimensions while retaining the information contained in the original channel's output.",
+        "authors": [
+          "Kohtaro Kato"
+        ],
+        "published": "2023-09-14T05:32:36Z",
+        "updated": "2025-05-07T05:31:08Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": "10.1109/TIT.2025.3562884",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2309.07434v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2309.07434v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1109/TIT.2025.3562884",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2307.12024v2",
+        "title": "Efficient quantum compression for identically prepared states with arbitrary dimensio",
+        "abstract": "Identical preparation creates permutation symmetry that can be used for lossless quantum compression. For $n$ copies of an unknown $d$-dimensional pure state, the tensor-power input lies in the fully symmetric subspace, whose dimension is polynomial in $n$ for fixed local dimension. Schur--Weyl duality isolates this subspace coherently, allowing the fixed representation labels to be discarded while retaining all information needed for recovery. The resulting encoder and decoder are exact on the input family. Because tensor-power states span the symmetric subspace, the achieved memory dimension is also necessary for reversible coherent compression, so the scheme is space-optimal. The encoder is implemented recursively with Clebsch--Gordan transforms, and only the branches reached by symmetric inputs need to be reproduced. Standard efficient synthesis of these transforms yields polynomial-size circuits for fixed local dimension and arbitrary target accuracy. Thus identically prepared pure states in arbitrary dimension admit lossless, space-optimal compression with an efficient circuit implementation.",
+        "authors": [
+          "Zeyu Chen",
+          "Chunhe Xiong",
+          "Kamil Khadiev",
+          "Junde Wu"
+        ],
+        "published": "2023-07-22T09:02:23Z",
+        "updated": "2026-08-29T06:17:27Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2307.12024v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2307.12024v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2302.07235v1",
+        "title": "Compressibility-Aware Quantum Algorithms on Strings",
+        "abstract": "Sublinear time quantum algorithms have been established for many fundamental problems on strings. This work demonstrates that new, faster quantum algorithms can be designed when the string is highly compressible. We focus on two popular and theoretically significant compression algorithms -- the Lempel-Ziv77 algorithm (LZ77) and the Run-length-encoded Burrows-Wheeler Transform (RL-BWT), and obtain the results below. We first provide a quantum algorithm running in $\\tilde{O}(\\sqrt{zn})$ time for finding the LZ77 factorization of an input string $T[1..n]$ with $z$ factors. Combined with multiple existing results, this yields an $\\tilde{O}(\\sqrt{rn})$ time quantum algorithm for finding the RL-BWT encoding with $r$ BWT runs. Note that $r = \\tildeΘ(z)$. We complement these results with lower bounds proving that our algorithms are optimal (up to polylog factors). Next, we study the problem of compressed indexing, where we provide a $\\tilde{O}(\\sqrt{rn})$ time quantum algorithm for constructing a recently designed $\\tilde{O}(r)$ space structure with equivalent capabilities as the suffix tree. This data structure is then applied to numerous problems to obtain sublinear time quantum algorithms when the input is highly compressible. For example, we show that the longest common substring of two strings of total length $n$ can be computed in $\\tilde{O}(\\sqrt{zn})$ time, where $z$ is the number of factors in the LZ77 factorization of their concatenation. This beats the best known $\\tilde{O}(n^\\frac{2}{3})$ time quantum algorithm when $z$ is sufficiently small.",
+        "authors": [
+          "Daniel Gibney",
+          "Sharma V. Thankachan"
+        ],
+        "published": "2023-02-14T18:29:09Z",
+        "updated": "2023-02-14T18:29:09Z",
+        "categories": [
+          "cs.DS"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2302.07235v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2302.07235v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2207.08899v1",
+        "title": "Achievable error exponents of data compression with quantum side information and communication over symmetric classical-quantum channels",
+        "abstract": "A fundamental quantity of interest in Shannon theory, classical or quantum, is the optimal error exponent of a given channel W and rate R: the constant E(W,R) which governs the exponential decay of decoding error when using ever larger codes of fixed rate R to communicate over ever more (memoryless) instances of a given channel W. Here I show that a bound by Hayashi [CMP 333, 335 (2015)] for an analogous quantity in privacy amplification implies a lower bound on the error exponent of communication over symmetric classical-quantum channels. The resulting bound matches Dalai's [IEEE TIT 59, 8027 (2013)] sphere-packing upper bound for rates above a critical value, and reproduces the well-known classical result for symmetric channels. The argument proceeds by first relating the error exponent of privacy amplification to that of compression of classical information with quantum side information, which gives a lower bound that matches the sphere-packing upper bound of Cheng et al. [IEEE TIT 67, 902 (2021)]. In turn, the polynomial prefactors to the sphere-packing bound found by Cheng et al. may be translated to the privacy amplification problem, sharpening a recent result by Li, Yao, and Hayashi [arXiv:2111.01075 [quant-ph]], at least for linear randomness extractors.",
+        "authors": [
+          "Joseph M. Renes"
+        ],
+        "published": "2022-07-18T19:20:47Z",
+        "updated": "2022-07-18T19:20:47Z",
+        "categories": [
+          "quant-ph",
+          "cs.IT"
+        ],
+        "doi": "10.1109/ITW55543.2023.10161621",
+        "journal_reference": "2023 Information Theory Workshop",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2207.08899v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2207.08899v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1109/ITW55543.2023.10161621",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2207.02961v1",
+        "title": "Quantum compression with classically simulatable circuits",
+        "abstract": "As we continue to find applications where the currently available noisy devices exhibit an advantage over their classical counterparts, the efficient use of quantum resources is highly desirable. The notion of quantum autoencoders was proposed as a way for the compression of quantum information to reduce resource requirements. Here, we present a strategy to design quantum autoencoders using evolutionary algorithms for transforming quantum information into lower-dimensional representations. We successfully demonstrate the initial applications of the algorithm for compressing different families of quantum states. In particular, we point out that using a restricted gate set in the algorithm allows for efficient simulation of the generated circuits. This approach opens the possibility of using classical logic to find low representations of quantum data, using fewer computational resources.",
+        "authors": [
+          "Abhinav Anand",
+          "Jakob S. Kottmann",
+          "Alán Aspuru-Guzik"
+        ],
+        "published": "2022-07-06T20:36:10Z",
+        "updated": "2022-07-06T20:36:10Z",
+        "categories": [
+          "quant-ph",
+          "cs.LG",
+          "cs.NE"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2207.02961v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2207.02961v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2205.08603v1",
+        "title": "Variational Quantum Compressed Sensing for Joint User and Channel State Acquisition in Grant-Free Device Access Systems",
+        "abstract": "This paper introduces a new quantum computing framework integrated with a two-step compressed sensing technique, applied to a joint channel estimation and user identification problem. We propose a variational quantum circuit (VQC) design as a new denoising solution. For a practical grant-free communications system having correlated device activities, variational quantum parameters for Pauli rotation gates in the proposed VQC system are optimized to facilitate to the non-linear estimation. Numerical results show that the VQC method can outperform modern compressed sensing techniques using an element-wise denoiser.",
+        "authors": [
+          "Bryan Liu",
+          "Toshiaki Koike-Akino",
+          "Ye Wang",
+          "Kieran Parsons"
+        ],
+        "published": "2022-05-17T19:47:31Z",
+        "updated": "2022-05-17T19:47:31Z",
+        "categories": [
+          "eess.SP",
+          "cs.ET",
+          "cs.LG"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2205.08603v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2205.08603v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2205.03445v2",
+        "title": "Optimal compression of quantum many-body time evolution operators into brickwall circuits",
+        "abstract": "Near term quantum computers suffer from a degree of decoherence which is prohibitive for high fidelity simulations with deep circuits. An economical use of circuit depth is therefore paramount. For digital quantum simulation of quantum many-body systems, real time evolution is typically achieved by a Trotter decomposition of the time evolution operator into circuits consisting only of two qubit gates. To match the geometry of the physical system and the CNOT connectivity of the quantum processor, additional SWAP gates are needed. We show that optimal fidelity, beyond what is achievable by simple Trotter decompositions for a fixed gate count, can be obtained by compiling the evolution operator into optimal brickwall circuits for the $S = 1/2$ quantum Heisenberg model on chains and ladders, when mapped to one dimensional quantum processors without the need of additional SWAP gates.",
+        "authors": [
+          "Maurits S. J. Tepaske",
+          "Dominik Hahn",
+          "David J. Luitz"
+        ],
+        "published": "2022-05-06T18:38:51Z",
+        "updated": "2022-10-28T09:45:12Z",
+        "categories": [
+          "cond-mat.str-el",
+          "quant-ph"
+        ],
+        "doi": "10.21468/SciPostPhys.14.4.073",
+        "journal_reference": "SciPost Phys. 14, 073 (2023)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2205.03445v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2205.03445v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.21468/SciPostPhys.14.4.073",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2204.13035v2",
+        "title": "Quantum Compressive Sensing: Mathematical Machinery, Quantum Algorithms, and Quantum Circuitry",
+        "abstract": "Compressive sensing is a sensing protocol that facilitates reconstruction of large signals from relatively few measurements by exploiting known structures of signals of interest, typically manifested as signal sparsity. Compressive sensing's vast repertoire of applications in areas such as communications and image reconstruction stems from the traditional approach of utilizing non-linear optimization to exploit the sparsity assumption by selecting the lowest-weight (i.e. maximum sparsity) signal consistent with all acquired measurements. Recent efforts in the literature consider instead a data-driven approach, training tensor networks to learn the structure of signals of interest. The trained tensor network is updated to \"project\" its state onto one consistent with the measurements taken, and is then sampled site by site to \"guess\" the original signal. In this paper, we take advantage of this computing protocol by formulating an alternative \"quantum\" protocol, in which the state of the tensor network is a quantum state over a set of entangled qubits. Accordingly, we present the associated algorithms and quantum circuits required to implement the training, projection, and sampling steps on a quantum computer. We supplement our theoretical results by simulating the proposed circuits with a small, qualitative model of LIDAR imaging of earth forests. Our results indicate that a quantum, data-driven approach to compressive sensing, may have significant promise as quantum technology continues to make new leaps.",
+        "authors": [
+          "Kyle Sherbert",
+          "Naveed Naimipour",
+          "Haleh Safavi",
+          "Harry Shaw",
+          "Mojtaba Soltanalian"
+        ],
+        "published": "2022-04-27T16:20:28Z",
+        "updated": "2022-08-09T16:07:04Z",
+        "categories": [
+          "quant-ph",
+          "eess.SP"
+        ],
+        "doi": "10.3390/app12157525",
+        "journal_reference": "Appl. Sci. 2022, 12, 7525",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2204.13035v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2204.13035v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.3390/app12157525",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2204.11170v2",
+        "title": "Data compression for quantum machine learning",
+        "abstract": "The advent of noisy-intermediate scale quantum computers has introduced the exciting possibility of achieving quantum speedups in machine learning tasks. These devices, however, are composed of a small number of qubits, and can faithfully run only short circuits. This puts many proposed approaches for quantum machine learning beyond currently available devices. We address the problem of efficiently compressing and loading classical data for use on a quantum computer. Our proposed methods allow both the required number of qubits and depth of the quantum circuit to be tuned. We achieve this by using a correspondence between matrix-product states and quantum circuits, and further propose a hardware-efficient quantum circuit approach, which we benchmark on the Fashion-MNIST dataset. Finally, we demonstrate that a quantum circuit based classifier can achieve competitive accuracy with current tensor learning methods using only 11 qubits.",
+        "authors": [
+          "Rohit Dilip",
+          "Yu-Jie Liu",
+          "Adam Smith",
+          "Frank Pollmann"
+        ],
+        "published": "2022-04-24T03:03:14Z",
+        "updated": "2022-06-01T21:56:16Z",
+        "categories": [
+          "quant-ph",
+          "cond-mat.dis-nn"
+        ],
+        "doi": "10.1103/PhysRevResearch.4.043007",
+        "journal_reference": "Phys. Rev. Research 4, 043007 (2022)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2204.11170v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2204.11170v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1103/PhysRevResearch.4.043007",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2204.08847v3",
+        "title": "Compressed Empirical Measures (in finite dimensions)",
+        "abstract": "We study approaches for compressing the empirical measure in the context of finite dimensional reproducing kernel Hilbert spaces (RKHSs). In this context, the empirical measure is contained within a natural convex set and can be approximated using convex optimization methods. Such an approximation gives rise to a coreset of data points. A key quantity that controls how large such a coreset has to be is the size of the largest ball around the empirical measure that is contained within the empirical convex set. The bulk of our work is concerned with deriving high probability lower bounds on the size of such a ball under various conditions and in various settings: we show how conditions on the density of the data and the kernel function can be used to infer such lower bounds; we further develop an approach that uses a lower bound on the smallest eigenvalue of a covariance operator to provide lower bounds on the size of such a ball; we extend the approach to approximate covariance operators and we show how it can be used in the context of kernel ridge regression. We also derive compression guarantees when standard algorithms like the conditional gradient method are used and we discuss variations of such algorithms to improve the runtime of these standard algorithms. We conclude with a construction of an infinite dimensional RKHS for which the compression is poor, highlighting some of the difficulties one faces when trying to move to infinite dimensional RKHSs.",
+        "authors": [
+          "Steffen Grünewälder"
+        ],
+        "published": "2022-04-19T12:25:41Z",
+        "updated": "2024-08-27T18:32:12Z",
+        "categories": [
+          "stat.ML",
+          "cs.LG",
+          "math.ST"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2204.08847v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2204.08847v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2203.16157v2",
+        "title": "Centralised multi link measurement compression with side information",
+        "abstract": "We prove new one shot achievability results for measurement compression of quantum instruments with side information at the receiver. Unlike previous one shot results for this problem, our one shot bounds are nearly optimal and do not need catalytic randomness. In fact, we state a more general problem called centralised multi link measurement compression with quantum side information and provide one shot achievability results for it. As a simple corollary, we obtain one shot measurement compression results for quantum instruments with side information that we mentioned earlier. All our one shot results lead to the standard results for this problem in the asymptotic iid setting. We prove our achievability bounds by first proving a novel sequential classical quantum multipartite covering lemma, which should be of independent interest.",
+        "authors": [
+          "Sayantan Chakraborty",
+          "Arun Padakandla",
+          "Pranab Sen"
+        ],
+        "published": "2022-03-30T08:58:48Z",
+        "updated": "2026-09-16T09:23:47Z",
+        "categories": [
+          "quant-ph",
+          "cs.IT"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2203.16157v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2203.16157v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2203.05599v1",
+        "title": "Memory Compression with Quantum Random-Access Gates",
+        "abstract": "In the classical RAM, we have the following useful property. If we have an algorithm that uses $M$ memory cells throughout its execution, and in addition is sparse, in the sense that, at any point in time, only $m$ out of $M$ cells will be non-zero, then we may \"compress\" it into another algorithm which uses only $m \\log M$ memory and runs in almost the same time. We may do so by simulating the memory using either a hash table, or a self-balancing tree. We show an analogous result for quantum algorithms equipped with quantum random-access gates. If we have a quantum algorithm that runs in time $T$ and uses $M$ qubits, such that the state of the memory, at any time step, is supported on computational-basis vectors of Hamming weight at most $m$, then it can be simulated by another algorithm which uses only $O(m \\log M)$ memory, and runs in time $\\tilde O(T)$. We show how this theorem can be used, in a black-box way, to simplify the presentation in several papers. Broadly speaking, when there exists a need for a space-efficient history-independent quantum data-structure, it is often possible to construct a space-inefficient, yet sparse, quantum data structure, and then appeal to our main theorem. This results in simpler and shorter arguments.",
+        "authors": [
+          "Harry Buhrman",
+          "Bruno Loff",
+          "Subhasree Patro",
+          "Florian Speelman"
+        ],
+        "published": "2022-03-10T19:27:53Z",
+        "updated": "2022-03-10T19:27:53Z",
+        "categories": [
+          "quant-ph",
+          "cs.CC",
+          "cs.DS"
+        ],
+        "doi": "10.4230/LIPIcs.TQC.2022.10",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2203.05599v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2203.05599v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.4230/LIPIcs.TQC.2022.10",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2201.10999v1",
+        "title": "Implementation of quantum compression on IBM quantum computers",
+        "abstract": "Advances in development of quantum computing processors brought ample opportunities to test the performance of various quantum algorithms with practical implementations. In this paper we report on implementations of quantum compression algorithm that can efficiently compress unknown quantum information. We restricted ourselves to compression of three pure qubits into two qubits, as the complexity of even such a simple implementation is barely within the reach of today's quantum processors. We implemented the algorithm on IBM quantum processors with two different topological layouts - a fully connected triangle processor and a partially connected line processor. It turns out that the incomplete connectivity of the line processor affects the performance only minimally. On the other hand, it turns out that the transpilation, i.e. compilation of the circuit into gates physically available to the quantum processor, crucially influences the result. We also have seen that the compression followed by immediate decompression is, even for such a simple case, on the edge or even beyond the capabilities of currently available quantum processors.",
+        "authors": [
+          "Matej Pivoluska",
+          "Martin Plesch"
+        ],
+        "published": "2022-01-26T15:17:31Z",
+        "updated": "2022-01-26T15:17:31Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": "10.1038/s41598-022-09881-8",
+        "journal_reference": "Scientific Reports volume 12, Article number: 5841 (2022)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2201.10999v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2201.10999v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1038/s41598-022-09881-8",
+            "title": "doi"
+          }
+        ]
+      }
+    ]
+  }
+}

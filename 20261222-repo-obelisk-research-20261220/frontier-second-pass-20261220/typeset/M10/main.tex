@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Exact Contextuality Thresholds, Minimal Ontic Models, and Two-Qubit Operational Resources for the 24-Cell Hyperbit Subtheory}
+\author{Obelisk Formal Verification Project}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the three open questions posed for the 24-cell subtheory of the four-dimensional hyperbit in Hance~\cite{hance2026whythree}: the preparation-contextuality depolarizing threshold, the measurement-contextuality threshold, and whether the resulting contextuality serves as an operational resource for its two-qubit realization. Incorporating inter-frame operational equivalences—already spanned in full $19$-dimensional nullspace $\ker(\Omega_{24})$ by equal-weight two-state mixtures—lowers both the Spekkens preparation-contextuality threshold and the universal simplex-embeddability threshold strictly below the isolated regular-hexagon value $2/3$ to $\lambda_*^{\mathrm{P}} = \lambda_*^{\mathrm{PM}} = 1/2$. This threshold is attained for all $0 \le \lambda \le 1/2$ by an explicit $8$-ontic-state dual $16$-cell model $\Lambda_8$, and every universally noncontextual model at $\lambda = 1/2$ requires $|\Lambda| \ge 8$. Under Spekkens generalized measurement noncontextuality alone~\cite{spekkens2005contextuality}, the noiseless ($\lambda = 1$) 24-cell subtheory is noncontextual with $|\Lambda|_{\min} = 8$, whereas sharp outcome determinism is impossible and is already obstructed by six pairwise two-effect equivalences. Finally, we identify the unique equivalence-preserving two-qubit lift $\rho_{\mathbf{v}}(\lambda) = \frac{1}{4}(I_4 + \lambda \mathbf{v}\cdot\mathbf{e})$, compute its exact Robustness of Magic $R(\rho_{\mathbf{v}}(\lambda)) = \max(1, 2\lambda)$ on $\mathcal{B}\cup\mathcal{C}$, and show that $(4,1)$ Parity-Oblivious Multiplexing beats the $5/8$ noncontextual ceiling if and only if $\lambda > 1/2$. All core theorems are machine-checked in Lean~4.36.0 and independently verified in exact rational arithmetic.
+\end{abstract}
+
+\section{Introduction}
+In~\cite{hance2026whythree}, a four-dimensional hyperbit subtheory is constructed from the $24$ vertices $\mathcal{V}_{24} \subset \mathbb{R}^4$ of the regular 24-cell, partitioned into three mutually unbiased frames of $8$ states ($4$ antipodal axes) each:
+\begin{itemize}[leftmargin=2em]
+  \item Frame $\mathcal{A} = \{\pm \mathbf{e}_i : i \in \{0,1,2,3\}\}$ (axes \texttt{axis12 0..3}),
+  \item Frame $\mathcal{B} = \{\mathbf{s}/2 : \mathbf{s} \in \{\pm 1\}^4,\ \prod_i s_i = +1\}$ (axes \texttt{axis12 4..7}),
+  \item Frame $\mathcal{C} = \{\mathbf{s}/2 : \mathbf{s} \in \{\pm 1\}^4,\ \prod_i s_i = -1\}$ (axes \texttt{axis12 8..11}).
+\end{itemize}
+Under depolarizing noise $\mathbf{x} \mapsto \lambda \mathbf{x}$ ($\lambda \in [0,1]$), the Born probabilities for the $24$ sharp axis effects $E_j^{\pm}(\mathbf{x}) = \frac{1}{2}(1 \pm \mathbf{n}_j \cdot \mathbf{x})$ are
+\[
+  p(E_j^\pm \mid \mathbf{v}_a, \lambda) = \frac{1 \pm \lambda\, \mathbf{n}_j \cdot \mathbf{v}_a}{2}.
+\]
+While isolated two-dimensional regular-hexagon slices yield a preparation-contextuality threshold of $2/3$, the full 24-cell subtheory couples all three frames through inter-frame operational equivalences. Resolving the linear-programming questions left open after Theorem~4 and in the Discussion of~\cite{hance2026whythree} yields exact rational characterizations across preparation, measurement, and universal noncontextuality~\cite{schmid2021characterization,selby2024linear}.
+
+\section{Main Results}
+
+\begin{theorem}[Universal and Preparation-Contextuality Threshold]
+\label{thm:threshold}
+For the 24-cell subtheory under depolarizing parameter $\lambda \in [0,1]$:
+\begin{enumerate}[label=(\alph*)]
+  \item Both the Spekkens preparation-contextuality threshold and the universal (simultaneous preparation and measurement) simplex-embeddability threshold equal
+  \[
+    \lambda_*^{\mathrm{P}} = \lambda_*^{\mathrm{PM}} = \frac{1}{2} < \frac{2}{3}.
+  \]
+  \item Equal-weight two-state preparation equivalences $\frac{1}{2}P_{\mathbf{u}_1} + \frac{1}{2}P_{\mathbf{u}_2} \simeq \frac{1}{2}P_{\mathbf{v}_1} + \frac{1}{2}P_{\mathbf{v}_2}$ already span all $19$ dimensions of $\ker(\Omega_{24})$ and force the 12-axis average discrimination probability $S_{24}(\lambda) = \frac{1+\lambda}{2}$ to obey $S_{24} \le \frac{3}{4}$, hence $\lambda \le \frac{1}{2}$.
+  \item For every $0 \le \lambda \le \frac{1}{2}$, an explicit $8$-ontic-state model supported on the dual 16-cell $\Lambda_8 \subset \mathcal{W}_{24}$ is universally noncontextual, and every universally noncontextual model at $\lambda = \frac{1}{2}$ satisfies $|\Lambda| \ge 8$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Generalized vs.\ Outcome-Deterministic Measurement Noncontextuality]
+\label{thm:meas}
+\begin{enumerate}[label=(\alph*)]
+  \item Under Spekkens generalized measurement noncontextuality alone, the noiseless ($\lambda = 1$) 24-cell subtheory is noncontextual: every pure state $\mathbf{v} \in \mathcal{V}_{24}$ is a $\frac{1}{2}+\frac{1}{2}$ midpoint of two vertices of $\Lambda_8$, and linear functionals $\xi_{(a,\mathbf{b})}(\mathbf{w}) = a + \mathbf{b}\cdot\mathbf{w} \in [0,1]$ take values in $\{0, \frac{1}{2}, 1\}$ on the $24$ sharp effects. Every generalized measurement-noncontextual model at $\lambda = 1$ requires $|\Lambda| \ge 8$.
+  \item Under sharp outcome determinism ($\xi_{\mathrm{sharp}} \in \{0,1\}$), no measurement-noncontextual assignment exists for any $K$; six pairwise two-effect equivalences already obstruct determinism via $2(x_8 + x_3 - x_{11}) = 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Borromean Frame Hierarchy and Two-Qubit Resource]
+\label{thm:borromean}
+Frame-by-frame stripping reveals a threshold hierarchy $\{1, 3/4, 2/3, 1/2\}$: any two mutually unbiased frames ($16$ states, $8$ questions) are outcome-deterministically noncontextual at $\lambda = 1$, whereas single-frame states against the other two frames of questions have preparation-contextuality threshold $3/4$. On two qubits, $\rho_{\mathbf{v}}(\lambda) = \frac{1}{4}(I_4 + \lambda \mathbf{v}\cdot\mathbf{e})$ is the unique equivalence-preserving lift, with Robustness of Magic $R(\rho_{\mathbf{v}}(\lambda)) = \max(1, 2\lambda)$ on $\mathcal{B} \cup \mathcal{C}$ (while the $60$-state stabilizer polytope projects onto $\mathrm{conv}(\mathcal{A})$), and $(4,1)$ Parity-Oblivious Multiplexing using the $16$ tesseract states $\mathcal{B}\cup\mathcal{C}$ and four Pauli measurements $\{XX, YX, ZX, IY\}$ beats the $5/8$ noncontextual ceiling via $p_{\mathrm{succ}} = \frac{2+\lambda}{4}$ if and only if $\lambda > 1/2$.
+\end{theorem}
+
+\section{Lean 4 Formalization and Exact Rational Verification}
+
+The core ontological-model theorems are formalized in \texttt{lean/TwentyFourCellContextuality.lean} and compile cleanly under Lean~4.36.0 (\texttt{-j1 -M 8192 -DwarningAsError=true}) using only the standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}:
+\begin{itemize}[leftmargin=2em]
+  \item \texttt{prep\_noncontextual\_iff}, \texttt{universal\_noncontextual\_iff}, \texttt{strictly\_lowers\_hexagon\_threshold}: exact $\lambda \le 1/2$ characterization and strict separation from $2/3$;
+  \item \texttt{selby\_cone\_lp\_iff}, \texttt{pairwise\_prep\_noncontextual\_le\_half}, \texttt{prep\_noncontextual\_le\_half}, \texttt{antipodal\_plus\_meas\_nc\_le\_half}: dual LP characterization and pairwise equivalence bounds;
+  \item \texttt{meas\_noncontextual\_at\_one}, \texttt{no\_outcome\_det\_meas\_noncontextual}: $\lambda = 1$ generalized measurement noncontextuality and sharp outcome-determinism impossibility;
+  \item \texttt{universal\_at\_half\_min\_states}, \texttt{meas\_nc\_at\_one\_min\_states}: exact $|\Lambda| \ge 8$ ontic-state lower bounds.
+\end{itemize}
+\begin{remark}[Formal Scope]
+In \texttt{TwentyFourCellContextuality.lean}, ontological models are formalized over $\mathbb{Q}$ (\texttt{Fin K -> Rat}, \texttt{lam : Rat}) rather than $\mathbb{R}$. Constructive witnesses ($\lambda \le 1/2$ and $\lambda = 1$) embed directly into $\mathbb{R}$, while the upper bounds ($\lambda \le 1/2$, $8 \le K$) are proved over $\mathbb{Q}$-valued models (their underlying Farkas dual inequalities hold identically over $\mathbb{R}$).
+\end{remark}
+
+Independent exact rational verification (\texttt{fractions.Fraction}, zero floating-point arithmetic) is provided in \texttt{scripts/reproduce\_finding.py} and \texttt{scripts/verify\_24cell\_exact.py}, confirming all LP duals, the $19/19$ span of $\ker(\Omega_{24})$, the $0/66$ commuting two-qubit observable pairs, and the Robustness of Magic and $(4,1)$ POM bounds.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

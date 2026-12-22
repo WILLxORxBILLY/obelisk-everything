@@ -1,0 +1,2026 @@
+{
+  "source": "arxiv",
+  "status": 200,
+  "headers": {
+    "content-type": "application/atom+xml; charset=utf-8"
+  },
+  "data": {
+    "total": 62,
+    "results": [
+      {
+        "id": "http://arxiv.org/abs/2610.19801v1",
+        "title": "Delta Tokenizer: Reference-Identical Tokenization of Session Deltas and Segment-Parallelism for Long Prompts on Multicore CPUs",
+        "abstract": "An agent that drives an LLM sends the model the same conversation again and again, and each turn adds only a little text at the end. Inference engines reuse the KV cache of the shared prefix, so only the new tokens pass through the model. However, tokenization has no such shortcut. The CPU front end of the serving engine converts every request back into token IDs from its first character, which lengthens the time to first token (TTFT) and consumes CPU on every turn. We present Delta Tokenizer, a CPU tokenization front end that tokenizes only the delta between a request and the previous request of the same session. It retains the earlier token sequence, encodes again only the appended text and the short tail whose tokens the append could affect, and joins the two only at a position the tokenizer's splitting rules themselves cannot move, which keeps the result exact. For long requests with no state to reuse, it cuts the text where practical tokenizers already keep neighboring pieces independent, encodes the pieces on several cores at once, and concatenates the outputs into the reference encoding, exactly. A shared CPU pool schedules these chunks together with the short incremental updates, so an update runs between two chunks rather than behind an entire long job. The incremental path shortens the tokenization of a session turn by roughly 40x relative to the Hugging Face reference tokenizer, and on 16 cores the chunk-parallel path encodes a four-million-character request 8.2x faster than a serial encode and 1.6-2.1x faster than LoPT. Inside SGLang, Delta Tokenizer reduces the median TTFT through the chat interface by 59% at 100K tokens and brings the P99 TTFT of agent sessions down 9.5x under load and 23x when long requests tie up the front end. Every output we checked matches the reference, among them 41.8 billion documents encoded by its fast encoder.",
+        "authors": [
+          "Zhenyu Zhang",
+          "Zhichao Cao"
+        ],
+        "published": "2026-10-14T08:44:46Z",
+        "updated": "2026-10-14T08:44:46Z",
+        "categories": [
+          "cs.CL",
+          "cs.DC",
+          "cs.PF"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2610.19801v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2610.19801v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2609.20578v1",
+        "title": "NS3Learn: Transferring 5G NR Mode-2 Reception Realism from ns-3 to the Veins/SUMO Stack for Connected-Vehicle Safety Assessment",
+        "abstract": "Connected-vehicle safety evaluations rely on coupled traffic and network simulations, but standard channel models ignore radio resource competition in 5G NR sidelink Mode-2, reporting unrealistically high message delivery in dense traffic. This study introduces resource-competition losses without requiring full protocol reimplementation. We labeled 10.5 million reception outcomes from ns-3 5G-LENA traces (calibrated on 3GPP scenarios and driven by SUMO trajectories) to fit NS3Learn - a closed-form model capturing half-duplex loss, scheduling collisions, receiver capture, and decoding. Evaluation spanned two signalized urban networks, six penetration levels (1-100%), and five random seeds per condition. NS3Learn achieved a mean absolute deviation of 0.06 in per-instant delivery compared to ns-3 5G-LENA, outperforming alternative models (0.44 and 0.55 deviation). Fitted parameters transferred to a distinct intersection with only 20% additional error. Crucially, using realistic communication models reversed simulated traffic speed trends and more than doubled predicted hard-braking events. The framework transfers reception realism between simulators via model distillation instead of full reimplementation. Every stage maps directly to an explicit physical mechanism. Researchers and transportation agencies can maintain existing simulation pipelines while accurately accounting for dense-traffic packet loss and denial-of-service impacts. Adapting to new radio configurations requires only offline refitting rather than code modification.",
+        "authors": [
+          "Rasheed Bello",
+          "Arthur Mukwaya",
+          "Gurcan Comert",
+          "Varghese Vaidyan",
+          "Vijay Bendigeri",
+          "Anthony Dontoh",
+          "Jagruti Sahoo",
+          "Judith Mwakalonge"
+        ],
+        "published": "2026-09-17T15:35:42Z",
+        "updated": "2026-09-17T15:35:42Z",
+        "categories": [
+          "cs.NI",
+          "cs.LG",
+          "cs.MA",
+          "eess.SY"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2609.20578v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2609.20578v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2609.08843v1",
+        "title": "Graph-based automata",
+        "abstract": "We study graph-based automata: nondeterministic finite automata obtained from edge-colored or oriented graphs by taking every vertex as both initial and accepting, and every edge as a pair of opposite transitions. The language of these automata corresponds to the set of edge-colored or oriented paths mapping to their corresponding graphs. We develop an analogous notion for trees and characterise the languages recognised by these models. For tree languages we prove the existence of a unique size- minimal graph and, more generally, a homomorphism-minimal graph for both word and tree languages using duality methods. In order to further motivate these models, we showcase a few results at the inter- section between graph theory and automata theory: We relate graph-based automata to reversible automata, give a decomposition of graph-based languages into reversible languages, and introduce the remanent language of an undirected graph as the inter- section of all its orientations. This remanent language captures structural information on the graph such as chromatic number.",
+        "authors": [
+          "Cyril Pujol"
+        ],
+        "published": "2026-09-08T14:59:23Z",
+        "updated": "2026-09-08T14:59:23Z",
+        "categories": [
+          "cs.FL",
+          "math.CO"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2609.08843v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2609.08843v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2608.15920v1",
+        "title": "$S^3$: A Smooth Simulation Surrogate for Optimizing Discrete Abstractions of Dynamical Systems",
+        "abstract": "Intelligent systems are increasingly deployed in safety-critical settings with black-box controllers, including neural networks. The properties and behaviors of these end-to-end systems can be studied with abstraction-based methods that replace them with simpler finite models. Constructing such abstractions requires balancing the soundness of over-approximating the dynamical system against conservatism, which manifests as spurious or excessive nondeterministic behaviors. Bi-simulation theory provides principled metrics for characterizing these relationships, but does not prescribe how to construct sound abstractions with minimal conservatism. We fill this gap with a smooth simulation surrogate ($S^3$) --- a differentiable objective that approximates the reverse simulation metric used to quantify conservatism. Combined with Taylor model-based reachability, $S^3$ enables gradient-based optimization of abstraction parameters while preserving soundness by construction. We evaluate this optimization pipeline on three case studies. Our results show that $S^3$ is strongly correlated with the reverse simulation metric, is computationally faster, and serves as an effective objective for reducing abstraction conservatism.",
+        "authors": [
+          "Jordan Peper",
+          "James Mathias Gast",
+          "Vignesh Nanduri",
+          "Tanmayee Maram",
+          "Ethan Howes",
+          "Ivan Ruchkin"
+        ],
+        "published": "2026-08-16T20:31:04Z",
+        "updated": "2026-08-16T20:31:04Z",
+        "categories": [
+          "eess.SY",
+          "cs.LG"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2608.15920v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2608.15920v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2606.01441v1",
+        "title": "Dive into Ambiguity: A*-Inspired Multi-Agents Commonsense Obfuscation Attack on LLM Prompts",
+        "abstract": "Large language models (LLMs) excel in reasoning and knowledge-intensive tasks but remain vulnerable to prompt-level adversarial attacks that preserve intent while triggering commonsense hallucinations. This vulnerability is urgent, as LLMs are rapidly integrated into safety-critical domains where factual reliability is non-negotiable. Existing attack methods either lack efficiency or fail to capture the adaptive strategies of real-world adversaries. We propose an A*-inspired Factual Error Induction Framework, a framework for generating semantically aligned yet obfuscated prompts. At its core is a Hierarchical Rewrite Strategy guided by a dynamic semantic dispersion coefficient $γ$ that balances conservative edits early with aggressive obfuscations later, following a reverse simulated annealing schedule. To enhance interpretability, we further introduce Agentic Mechanism Labeling, which discovers and refines adversarial mechanisms, offering interpretable reverse optimization. Theoretically, we prove that prompt rewriting follows a contractive recurrence, leading to semantic collapse as $γ$ decreases. Empirically, across diverse LLMs, our method achieves higher attack success rates than exhaustive exploration while requiring fewer attempts, demonstrating both efficiency and effectiveness.",
+        "authors": [
+          "Boxuan Wang",
+          "Zhuoyun Li",
+          "Xiaowei Huang",
+          "Yi Dong"
+        ],
+        "published": "2026-05-31T20:20:53Z",
+        "updated": "2026-05-31T20:20:53Z",
+        "categories": [
+          "cs.AI"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2606.01441v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2606.01441v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2605.16957v1",
+        "title": "An Efficient Approach for Calculating Free Energy in Molecular Dynamics: Demineralization of Hydroxyapatite as a Case Study",
+        "abstract": "Despite the strength of Molecular Dynamics simulations in providing insights into the microscopic details of phenomenon in many fields in materials science, physics and biology, the biggest barrier is its limited timescale which is several orders of magnitude lower than the timescale of the real-world processes and phenomena being modeled. Free energy calculations are designed as a remedy to this problem that in theory can overcome this barrier. This is particularly relevant for biomineralisation processes such as tooth mineral formation and dissolution, while reflecting a broader challenge in accurately modelling rare events and long-timescale phenomena across complex molecular systems. However, due to the novelty of the field, a number of questions remain outstanding pertaining to the best practice of applying this method. The non-equilibrium work approach based on the Jarzynski equation is one of the most promising free energy calculation methods. However, the biggest challenge for the broader use of this method is the question of how many simulations are required for an accurate free energy estimation. Comparing the free energy results with very long reversible pulling simulations of atom clusters from the surface, each taking 75 days on the 48-core Intel Xeon Platinum 8268 CPUs, in this study we showed that this question is irrelevant and higher quality and better equilibrated initial structures is the proper approach than simply based on the number of simulations. We designed a new adaptive free energy calculation methodology which combines high quality, high computational cost free energy values with lower quality, lower cost values to build up the entire free energy profile. In the best case scenario this method lowers manifold the computational cost required for the non-equilibrium work free energy calculations compared to both the regular method and the reversible simulation.",
+        "authors": [
+          "Mahdi Tavakol",
+          "Jin-Chong Tan",
+          "Alexander M. Korsunsky"
+        ],
+        "published": "2026-05-16T12:18:08Z",
+        "updated": "2026-05-16T12:18:08Z",
+        "categories": [
+          "cond-mat.mtrl-sci"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2605.16957v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2605.16957v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2604.11149v1",
+        "title": "Band Tail State Broadening in IGZO TFTs After pBTI-Induced Negative VT Shift Revealed via DC and 1/f Noise Measurements",
+        "abstract": "We investigate the origin of negative threshold voltage shifts in back-gated amorphous IGZO TFTs under positive bias and high temperature stress. Combined DC and 1/f noise measurements reveal that the stress does not generate new dielectric traps but instead broadens the IGZO conduction band tail states. A recovery experiment confirms that the associated threshold voltage, subthreshold swing, and noise degradation are reversible. Simulations using an in-house Poisson solver confirm the experimental observations that high-temperature stress increases hydrogen doping and the density of sub-gap states.",
+        "authors": [
+          "R. Asanovski",
+          "P. Rinaudo",
+          "A. Chasin",
+          "Y. Zhao",
+          "H. F. W. Dekkers",
+          "M. J. van Setten",
+          "D. Matsubayashi",
+          "N. Rassoul",
+          "A. Belmonte",
+          "G. S. Kar",
+          "B. Kaczer",
+          "J. Franco"
+        ],
+        "published": "2026-04-13T08:11:30Z",
+        "updated": "2026-04-13T08:11:30Z",
+        "categories": [
+          "cond-mat.mtrl-sci"
+        ],
+        "doi": "10.1109/LED.2026.3675648",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2604.11149v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2604.11149v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1109/LED.2026.3675648",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2603.10897v2",
+        "title": "Expressive Boundedness of Authoritative DNS Response Selection",
+        "abstract": "Authoritative Domain Name System (DNS) response-selection semantics determine query-time outcomes from resolver-visible query context, authoritative candidate data, and associated metadata. Although widely deployed as traffic steering, these semantics have not been formalized independently of particular configuration languages or implementations. We show that authoritative DNS response selection inhabits a bounded semantic domain induced by protocol constraints, including finiteness, RRset atomicity, totality, termination, cacheability, and restriction to resolver-visible query context and materialized candidate data and metadata available at evaluation time. Together, these constraints determine the admissible input domain, outcome space, and function class. We formalize response selection as DNS-admissible functions over finite structured candidate domains comprising individual answers and finite answer groupings. Every such function admits a finite compositional normal form that distinguishes observationally relevant combinations of query context and metadata, then restricts and selects over the corresponding candidate domain. Here, \"normal form\" asserts existence, not uniqueness, canonicalization, or minimality. These normal forms expose an intrinsic compositional structure with a natural semiring interpretation. This supports principled reasoning about equivalence, expressiveness, approximation, semantic collapse, representability, and portability. Authoritative systems, configuration models, and serialized encodings are modeled uniformly as semantic restrictions of the shared bounded domain, grounded in protocol semantics rather than implementation detail.",
+        "authors": [
+          "Chris Bertinato"
+        ],
+        "published": "2026-03-11T15:44:22Z",
+        "updated": "2026-08-03T19:59:42Z",
+        "categories": [
+          "cs.NI"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2603.10897v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2603.10897v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2509.03910v2",
+        "title": "An invertible generative model for forward and inverse problems",
+        "abstract": "We formulate inverse problems in a Bayesian framework and aim to train an invertible generative model that is capable of simulation (i.e., sampling from the likelihood) and inference (i.e., sampling from the posterior). We call such a generative model a Reversible Simulator. We first construct an explicit instance of a reversible simulator by combining lower and upper triangular normalizing flows associated with conditional sampling into a single invertible map. We then establish basic structural properties of this construction, investigate its non-uniqueness, and derive a variational formulation that enables the generative model to be trained directly from paired samples. Finally, we illustrate the proposed framework on analytically tractable and stylized numerical examples, demonstrating its potential as a unified approach to conditional generative modeling for forward and inverse problems.",
+        "authors": [
+          "Christoph Brune",
+          "Marcello Carioni",
+          "Tristan van Leeuwen",
+          "Lasse Veenstra"
+        ],
+        "published": "2025-09-04T06:04:10Z",
+        "updated": "2026-08-10T13:07:58Z",
+        "categories": [
+          "stat.ML",
+          "cs.LG",
+          "math.PR"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2509.03910v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2509.03910v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2507.09784v2",
+        "title": "On bireversible automata and commensurators of groups in automorphisms of their Cayley graphs",
+        "abstract": "If $G$ is a finitely generated group and $X$ is a Cayley graph of $G$, denote by $\\mathcal{C}_1^X(G)$ the subgroup of all automorphisms of $X$ commensurating $G$ and fixing the vertex corresponding to the identity. Building on the work of Macedońska, Nekrashevych and Sushchansky, we observe that $\\mathcal{C}_1^X(G)$ can be expressed as a directed union of groups generated by bireversible automata. We use this to to show that every cyclic subgroup of $\\mathcal{C}_1^X(G)$ is undistorted and to obtain a necessary condition on $G$ for $\\mathcal{C}_1^X(G)$ not to be locally finite. As a consequence, we prove that several families of groups cannot be generated by bireversible automata and show that the set of groups generated by bireversible automata is strictly contained in the set of groups generated by invertible and reversible automata.",
+        "authors": [
+          "Dominik Francoeur"
+        ],
+        "published": "2025-07-13T20:47:12Z",
+        "updated": "2025-07-15T10:54:51Z",
+        "categories": [
+          "math.GR"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2507.09784v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2507.09784v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2507.00640v1",
+        "title": "Forward Reverse Kernel Regression for the Schrödinger bridge problem",
+        "abstract": "In this paper, we study the Schrödinger Bridge Problem (SBP), which is central to entropic optimal transport. For general reference processes and begin--endpoint distributions, we propose a forward-reverse iterative Monte Carlo procedure to approximate the Schrödinger potentials in a nonparametric way. In particular, we use kernel based Monte Carlo regression in the context of Picard iteration of a corresponding fixed point problem. By preserving in the iteration positivity and contractivity in a Hilbert metric sense, we develop a provably convergent algorithm. Furthermore, we provide convergence rates for the potential estimates and prove their optimality. Finally, as an application, we propose a non-nested Monte Carlo procedure for the final dimensional distributions of the Schrödinger Bridge process, based on the constructed potentials and the forward-reverse simulation method for conditional diffusions.",
+        "authors": [
+          "Denis Belomestny",
+          "John. Schoenmakers"
+        ],
+        "published": "2025-07-01T10:32:36Z",
+        "updated": "2025-07-01T10:32:36Z",
+        "categories": [
+          "stat.ML",
+          "cs.LG",
+          "math.NA"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2507.00640v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2507.00640v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2412.04374v3",
+        "title": "Reversible molecular simulation for training classical and machine learning force fields",
+        "abstract": "The next generation of force fields for molecular dynamics will be developed using a wealth of data. Training systematically with experimental data remains a challenge, however, especially for machine learning potentials. Differentiable molecular simulation calculates gradients of observables with respect to parameters through molecular dynamics trajectories. Here we improve this approach by explicitly calculating gradients using a reverse-time simulation with effectively constant memory cost and a computation count similar to the forward simulation. The method is applied to learn all-atom water and gas diffusion models with different functional forms, and to train a machine learning potential for diamond from scratch. Comparison to ensemble reweighting indicates that reversible simulation can provide more accurate gradients and train to match time-dependent observables.",
+        "authors": [
+          "Joe G Greener"
+        ],
+        "published": "2024-12-05T17:49:44Z",
+        "updated": "2025-04-14T18:32:50Z",
+        "categories": [
+          "q-bio.BM"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2412.04374v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2412.04374v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2411.14538v1",
+        "title": "A hierarchy of reversible finite automata",
+        "abstract": "In this paper, different variants of reversible finite automata are compared, and their hierarchy by the expressive power is established. It is shown that one-way reversible automata with multiple initial states (MRFA) recognize strictly more languages than sweeping reversible automata (sRFA), which are in turn stronger than one-way reversible automata with a single initial state (1RFA). The latter recognize strictly more languages than one-way permutation automata (1PerFA). It is also shown that the hierarchy of sRFA by the number of passes over the input string collapses: it turns out that three passes are always enough. On the other hand, MRFA form a hierarchy by the number of initial states: their subclass with at most $k$ initial states (MRFA$^k$) recognize strictly fewer languages than MRFA$^{k + 1}$, and also MRFA$^k$ are incomparable with sRFA. In the unary case, sRFA, MRFA$^k$ and MRFA become equal in their expressive power, and the inclusion of 1RFA into sRFA remains proper.",
+        "authors": [
+          "Maria Radionova",
+          "Alexander Okhotin"
+        ],
+        "published": "2024-11-21T19:10:08Z",
+        "updated": "2024-11-21T19:10:08Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2411.14538v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2411.14538v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2407.15870v4",
+        "title": "CIC: Circular Image Compression",
+        "abstract": "Learned image compression (LIC) is currently the cutting-edge method. However, the inherent difference between testing and training images of LIC results in performance degradation to some extent. Especially for out-of-sample, out-of-distribution, or out-of-domain testing images, the performance of LIC degrades significantly. Classical LIC is a serial image compression (SIC) approach that utilizes an open-loop architecture with serial encoding and decoding units. Nevertheless, according to the principles of automatic control systems, a closed-loop architecture holds the potential to improve the dynamic and static performance of LIC. Therefore, a circular image compression (CIC) approach with closed-loop encoding and decoding elements is proposed to minimize the gap between testing and training images and upgrade the capability of LIC. The proposed CIC establishes a nonlinear loop equation and proves that steady-state error between reconstructed and original images is close to zero by Taylor series expansion. The proposed CIC method possesses the property of Post-Training and Plug-and-Play which can be built on any existing advanced SIC methods. Experimental results including rate-distortion curves on five public image compression datasets demonstrate that the proposed CIC outperforms eight competing state-of-the-art open-source SIC algorithms in reconstruction capacity. Experimental results further show that the proposed method is suitable for out-of-sample testing images with dark backgrounds, sharp edges, high contrast, grid shapes, or complex patterns.",
+        "authors": [
+          "Honggui Li",
+          "Sinan Chen",
+          "Dingtai Li",
+          "Zhengyang Zhang",
+          "Nahid Md Lokman Hossain",
+          "Xinfeng Xu",
+          "Yinlu Qin",
+          "Ruobing Wang",
+          "Maria Trocan",
+          "Dimitri Galayko",
+          "Amara Amara",
+          "Mohamad Sawan"
+        ],
+        "published": "2024-07-18T13:53:51Z",
+        "updated": "2026-01-02T07:51:22Z",
+        "categories": [
+          "eess.IV",
+          "cs.CV",
+          "cs.LG"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2407.15870v4",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2407.15870v4",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2407.11901v1",
+        "title": "Combining Wasserstein-1 and Wasserstein-2 proximals: robust manifold learning via well-posed generative flows",
+        "abstract": "We formulate well-posed continuous-time generative flows for learning distributions that are supported on low-dimensional manifolds through Wasserstein proximal regularizations of $f$-divergences. Wasserstein-1 proximal operators regularize $f$-divergences so that singular distributions can be compared. Meanwhile, Wasserstein-2 proximal operators regularize the paths of the generative flows by adding an optimal transport cost, i.e., a kinetic energy penalization. Via mean-field game theory, we show that the combination of the two proximals is critical for formulating well-posed generative flows. Generative flows can be analyzed through optimality conditions of a mean-field game (MFG), a system of a backward Hamilton-Jacobi (HJ) and a forward continuity partial differential equations (PDEs) whose solution characterizes the optimal generative flow. For learning distributions that are supported on low-dimensional manifolds, the MFG theory shows that the Wasserstein-1 proximal, which addresses the HJ terminal condition, and the Wasserstein-2 proximal, which addresses the HJ dynamics, are both necessary for the corresponding backward-forward PDE system to be well-defined and have a unique solution with provably linear flow trajectories. This implies that the corresponding generative flow is also unique and can therefore be learned in a robust manner even for learning high-dimensional distributions supported on low-dimensional manifolds. The generative flows are learned through adversarial training of continuous-time flows, which bypasses the need for reverse simulation. We demonstrate the efficacy of our approach for generating high-dimensional images without the need to resort to autoencoders or specialized architectures.",
+        "authors": [
+          "Hyemin Gu",
+          "Markos A. Katsoulakis",
+          "Luc Rey-Bellet",
+          "Benjamin J. Zhang"
+        ],
+        "published": "2024-07-16T16:34:31Z",
+        "updated": "2024-07-16T16:34:31Z",
+        "categories": [
+          "stat.ML",
+          "cs.LG",
+          "stat.CO",
+          "stat.ME"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2407.11901v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2407.11901v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2407.05063v1",
+        "title": "Co-Scale Cross-Attentional Transformer for Rearrangement Target Detection",
+        "abstract": "Rearranging objects (e.g. vase, door) back in their original positions is one of the most fundamental skills for domestic service robots (DSRs). In rearrangement tasks, it is crucial to detect the objects that need to be rearranged according to the goal and current states. In this study, we focus on Rearrangement Target Detection (RTD), where the model generates a change mask for objects that should be rearranged. Although many studies have been conducted in the field of Scene Change Detection (SCD), most SCD methods often fail to segment objects with complex shapes and fail to detect the change in the angle of objects that can be opened or closed. In this study, we propose a Co-Scale Cross-Attentional Transformer for RTD. We introduce the Serial Encoder which consists of a sequence of serial blocks and the Cross-Attentional Encoder which models the relationship between the goal and current states. We built a new dataset consisting of RGB images and change masks regarding the goal and current states. We validated our method on the dataset and the results demonstrated that our method outperformed baseline methods on $F_1$-score and mean IoU.",
+        "authors": [
+          "Haruka Matsuo",
+          "Shintaro Ishikawa",
+          "Komei Sugiura"
+        ],
+        "published": "2024-07-06T12:47:48Z",
+        "updated": "2024-07-06T12:47:48Z",
+        "categories": [
+          "cs.RO"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2407.05063v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2407.05063v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2404.01332v4",
+        "title": "Token Noise and the Illusion of Preference: A Shapley Value Framework for Auditing LLM-Simulated Choice Experiments",
+        "abstract": "Large language models are increasingly used to simulate human respondents in choice experiments, yet their answers depend on the exact tokens of a prompt rather than on the offered products alone. I show that invisible characters, blank lines, or minor wording changes shift or reverse simulated choice probabilities. This sensitivity, which I term token noise, creates an illusion of preference and exposes studies to prompt hacking. I introduce a Shapley value audit that divides a model's choice response among the pieces of its prompt and reads each share beside the effect of removing that piece. The edit game divides the effect of several wording and formatting changes beside an actual price change. The word game divides a prompt's response across its words or tokens and summarizes the credit earned by the product attributes as the attribute share. Across four open-weight models and three product categories, wording and formatting edits could rival a substantive price change, while product attributes consistently received a minority of the word-level credit, sometimes less than the answer instruction. Framing cues could take credit from the very price they emphasized and frequently vanished or reversed across equivalent wordings of the question. A persona (even a bare statement that the respondent is a consumer) also shifted choice probabilities and the attributes' credit. Declared with its \"players,\" reference, scale, and uncertainty, my audit separates what a simulated respondent prefers from how the question was asked, the distinction a study must draw before it reads a simulated choice as a preference.",
+        "authors": [
+          "Behnam Mohammadi"
+        ],
+        "published": "2024-03-29T22:49:43Z",
+        "updated": "2026-11-21T22:12:42Z",
+        "categories": [
+          "cs.CL",
+          "cs.AI",
+          "cs.LG"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2404.01332v4",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2404.01332v4",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2403.04704v3",
+        "title": "Quantum Algorithm for Reversing Unknown Unitary Evolutions",
+        "abstract": "Reversing an unknown quantum evolution is of central importance to quantum information processing and fundamental physics, yet it remains a formidable challenge as conventional methods necessitate an infinite number of queries to fully characterize the quantum process. Here we introduce the Quantum Unitary Reversal Algorithm (QURA), a deterministic and exact approach to universally reverse arbitrary unknown unitary transformations using $\\mathcal{O}(d^2)$ calls of the unitary, where $d$ is the system dimension. Our quantum algorithm resolves a fundamental problem of time-reversal simulations for closed quantum systems by confirming the feasibility of reversing any unitary evolution without knowing the exact process. The algorithm also provides the construction of a key oracle for unitary inversion in many quantum algorithm frameworks, such as quantum singular value transformation. It notably reveals a sharp boundary between the quantum and classical computing realms and unveils a quadratic quantum advantage in computational complexity for this foundational task.",
+        "authors": [
+          "Yu-Ao Chen",
+          "Yin Mo",
+          "Yingjian Liu",
+          "Lei Zhang",
+          "Xin Wang"
+        ],
+        "published": "2024-03-07T17:59:11Z",
+        "updated": "2025-10-09T10:35:52Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2403.04704v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2403.04704v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2403.03761v2",
+        "title": "Parameterized quantum comb and simpler circuits for reversing unknown qubit-unitary operations",
+        "abstract": "Quantum combs play a vital role in characterizing and transforming quantum processes, with wide-ranging applications in quantum information processing. However, obtaining the explicit quantum circuit for the desired quantum comb remains a challenging problem. We propose PQComb, a novel framework that employs parameterized quantum circuits (PQCs) or quantum neural networks to harness the full potential of quantum combs for diverse quantum process transformation tasks. This method is well-suited for near-term quantum devices and can be applied to various tasks in quantum machine learning. As a notable application, we present two streamlined protocols for the time-reversal simulation of unknown qubit unitary evolutions, reducing the ancilla qubit overhead from six to three compared to the previous best-known method. We also extend PQComb to solve the problems of qutrit unitary transformation and channel discrimination. Furthermore, we demonstrate the hardware efficiency and robustness of our qubit unitary inversion protocol under realistic noise simulations of IBM-Q superconducting quantum hardware, yielding a significant improvement in average similarity over the previous protocol under practical regimes. PQComb's versatility and potential for broader applications in quantum machine learning pave the way for more efficient and practical solutions to complex quantum tasks.",
+        "authors": [
+          "Yin Mo",
+          "Lei Zhang",
+          "Yu-Ao Chen",
+          "Yingjian Liu",
+          "Tengxiang Lin",
+          "Xin Wang"
+        ],
+        "published": "2024-03-06T14:53:24Z",
+        "updated": "2025-02-25T08:28:19Z",
+        "categories": [
+          "quant-ph",
+          "cs.IT",
+          "cs.LG"
+        ],
+        "doi": "10.1038/s41534-025-00979-1",
+        "journal_reference": "npj Quantum Information volume 11, Article number: 32 (2025)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2403.03761v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2403.03761v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1038/s41534-025-00979-1",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2210.11715v3",
+        "title": "Empathetic Dialogue Generation via Sensitive Emotion Recognition and Sensible Knowledge Selection",
+        "abstract": "Empathy, which is widely used in psychological counselling, is a key trait of everyday human conversations. Equipped with commonsense knowledge, current approaches to empathetic response generation focus on capturing implicit emotion within dialogue context, where the emotions are treated as a static variable throughout the conversations. However, emotions change dynamically between utterances, which makes previous works difficult to perceive the emotion flow and predict the correct emotion of the target response, leading to inappropriate response. Furthermore, simply importing commonsense knowledge without harmonization may trigger the conflicts between knowledge and emotion, which confuse the model to choose incorrect information to guide the generation process. To address the above problems, we propose a Serial Encoding and Emotion-Knowledge interaction (SEEK) method for empathetic dialogue generation. We use a fine-grained encoding strategy which is more sensitive to the emotion dynamics (emotion flow) in the conversations to predict the emotion-intent characteristic of response. Besides, we design a novel framework to model the interaction between knowledge and emotion to generate more sensible response. Extensive experiments on EmpatheticDialogues demonstrate that SEEK outperforms the strong baselines in both automatic and manual evaluations.",
+        "authors": [
+          "Lanrui Wang",
+          "Jiangnan Li",
+          "Zheng Lin",
+          "Fandong Meng",
+          "Chenxu Yang",
+          "Weiping Wang",
+          "Jie Zhou"
+        ],
+        "published": "2022-10-21T03:51:18Z",
+        "updated": "2022-11-13T13:07:56Z",
+        "categories": [
+          "cs.CL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2210.11715v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2210.11715v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2203.14081v2",
+        "title": "Fermion picture for cellular automata",
+        "abstract": "How do cellular automata behave in the limit of a very large number of cells? Is there a continuum limit with simple properties? We attack this problem by mapping certain classes of automata to quantum field theories for which powerful methods exist for this type of problem. Indeed, many cellular automata admit an interpretation in terms of fermionic particles. Reversible automata on space-lattices with a local updating rule can be described by a partition function or Grassmann functional integral for interacting fermions moving in this space. We discuss large classes of automata that are equivalent to discretized fermionic quantum field theories with various types of interactions. Two-dimensional models include relativistic Thirring or Gross-Neveu type models with abelian or non-abelian continuous global symmetries, models with local gauge symmetries, and spinor gravity with local Lorentz symmetry as well as diffeomorphism invariance in the (naive) continuum limit. The limit of a very large number of cells needs a probabilistic description. Probabilistic cellular automata are characterized by a probability distribution over initial bit-configurations. They can be described by the quantum formalism with wave functions, density matrix and non-commuting operators associated to observables, which are the same for the automata and associated fermionic quantum theories. This formalism is crucial for a discussion of concepts as vacuum states, spontaneous symmetry breaking, coarse graining and the continuum limit for probabilistic cellular automata. In particular, we perform explicitly the continuum limit for an automaton that describes a quantum particle in a potential for one space dimension.",
+        "authors": [
+          "C. Wetterich"
+        ],
+        "published": "2022-03-26T13:50:11Z",
+        "updated": "2022-12-07T14:45:28Z",
+        "categories": [
+          "nlin.CG",
+          "hep-lat",
+          "hep-th",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2203.14081v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2203.14081v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2108.02251v3",
+        "title": "Nonequilibrium Time Reversibility with Maps and Walks",
+        "abstract": "Time-reversible dynamical simulations of nonequilibrium systems exemplify both Loschmidt's and Zermélo's paradoxes. That is, computational time-reversible simulations invariably produce solutions consistent with the {\\it irreversible} Second Law of Thermodynamics (Loschmidt's) as well as {\\it periodic} in the time (Zermélo's, illustrating Poincaré recurrence). Understanding these paradoxical aspects of time-reversible systems is enhanced here by studying the simplest pair of such model systems. The first is time-reversible, but nevertheless dissipative and periodic, the piecewise-linear compressible Baker Map. The fractal properties of that two-dimensional map are mirrored by an even simpler example, the one-dimensional random walk, confined to the unit interval. As a further puzzle the two models yield ambiguities in determining the fractals' information dimensions. These puzzles, including the classical paradoxes, are reviewed and explored here. We review our investigations presented in Budapest in 1997 and end with presentday questions posed as the Snook Prize Problems in 2020 and 2021.",
+        "authors": [
+          "William Graham Hoover",
+          "Carol Griswold Hoover",
+          "Edward R. Smith"
+        ],
+        "published": "2021-08-04T19:14:20Z",
+        "updated": "2021-09-19T04:12:25Z",
+        "categories": [
+          "cond-mat.stat-mech"
+        ],
+        "doi": "10.3390/e24010078",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2108.02251v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2108.02251v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.3390/e24010078",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2103.16393v1",
+        "title": "The Reversibility Of Magnetic Reconnection",
+        "abstract": "The reversibility of the transfer of energy from the magnetic field to the surrounding plasma during magnetic reconnection is examined. Trajectories of test particles in an analytic model of the fields demonstrate that irreversibility is associated with separatrix crossings and regions of weaker magnetic field. Inclusion of a guide field increases the degree of reversibility. Full kinetic simulations with a particle-in-cell code support these results and demonstrate that while time-reversed simulations at first \"un-reconnect\", they eventually evolve into a reconnecting state.",
+        "authors": [
+          "M. Xuan",
+          "M. Swisdak",
+          "J. F. Drake"
+        ],
+        "published": "2021-03-30T14:41:25Z",
+        "updated": "2021-03-30T14:41:25Z",
+        "categories": [
+          "physics.plasm-ph",
+          "physics.space-ph"
+        ],
+        "doi": "10.1063/5.0050575",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2103.16393v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2103.16393v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1063/5.0050575",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2012.07613v1",
+        "title": "Modeling sidelobe response for ground-based mm-wavelength telescopes with the geometrical theory of diffraction",
+        "abstract": "Accurate optical modeling is important for the design and characterisation of current and next-generation experiments studying the Cosmic Microwave Background (CMB). Geometrical Optics (GO) cannot model diffractive effects. In this work, we discuss two methods that incorporate diffraction, Physical Optics (PO) and the Geometrical Theory of Diffraction (GTD). We simulate the optical response of a ground-based two-lens refractor design shielded by a ground screen with time-reversed simulations. In particular, we use GTD to determine the interplay between the design of the refractor's forebaffle and the sidelobes caused by interaction with the ground screen.",
+        "authors": [
+          "Alexandre E. Adler",
+          "Jon E. Gudmundsson"
+        ],
+        "published": "2020-12-14T15:04:22Z",
+        "updated": "2020-12-14T15:04:22Z",
+        "categories": [
+          "astro-ph.IM"
+        ],
+        "doi": "10.1117/12.2576309",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2012.07613v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2012.07613v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1117/12.2576309",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2011.14856v1",
+        "title": "State complexity of halting, returning and reversible graph-walking automata",
+        "abstract": "Graph-walking automata (GWA) traverse graphs by moving between the nodes following the edges, using a finite-state control to decide where to go next. It is known that every GWA can be transformed to a GWA that halts on every input, to a GWA returning to the initial node in order to accept, and to a reversible GWA. This paper establishes lower bounds on the state blow-up of these transformations, as well as closely matching upper bounds. It is shown that making an $n$-state GWA traversing $k$-ary graphs halt on every input requires at most $2nk+1$ states and at least $2(n-1)(k-3)$ states in the worst case; making a GWA return to the initial node before acceptance takes at most $2nk+n$ and at least $2(n-1)(k-3)$ states in the worst case; Automata satisfying both properties at once have at most $4nk+1$ and at least $4(n-1)(k-3)$ states in the worst case. Reversible automata have at most $4nk+1$ and at least $4(n-1)(k-3)-1$ states in the worst case.",
+        "authors": [
+          "Olga Martynova",
+          "Alexander Okhotin"
+        ],
+        "published": "2020-11-30T14:51:37Z",
+        "updated": "2020-11-30T14:51:37Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2011.14856v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2011.14856v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2011.11180v3",
+        "title": "Time-Symmetry Breaking in Hamiltonian Mechanics. III. A Memoir for Douglas James Henderson [1934-2020]",
+        "abstract": "Following Berni Alder [1] and Francis Ree [2], Douglas Henderson was the third of Bill's California coworkers from the 1960s to die in 2020. Motivated by Doug's death we undertook better to understand Lyapunov instability and the breaking of time symmetry in continuum and atomistic simulations. Here we have chosen to extend our explorations of an interesting pair of nonequilibrium systems, the steady shockwave and the unsteady rarefaction wave. We eliminate the need for boundary potentials by simulating the collisions of pairs of mirror-images projectiles. The resulting shock and rarefaction structures are respectively the results of the compression and the expansion of simple fluids. Shockwaves resulting from compression have a steady structure while the rarefaction fans resulting from free expansions continually broaden. We model these processes using classical molecular dynamics and Eulerian fluid mechanics in two dimensions. Although molecular dynamics is time-reversible the reversed simulation of a steady shockwave compression soon results in an unsteady rarefaction fan, violating the microscopic time symmetry of the motion equations but in agreement with the predictions of macroscopic Navier-Stokes fluid mechanics. The explanations for these results are an interesting combination of two (irreversible) instabilities, Lyapunov and Navier-Stokes.",
+        "authors": [
+          "William Graham Hoover",
+          "Carol Griswold Hoover"
+        ],
+        "published": "2020-11-23T02:35:11Z",
+        "updated": "2020-12-05T03:56:25Z",
+        "categories": [
+          "physics.flu-dyn",
+          "cond-mat.stat-mech"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2011.11180v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2011.11180v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2008.08271v2",
+        "title": "Ultra-Thin SiGe in the Source Modifies Performance of Thin-Film Tunneling FET",
+        "abstract": "In this work, the source structure of an n-type thin-film tunneling FET is engineered to get better performance. An ultra-thin SiGe along with Si is used in the source of silicon-based TFET. Two structures are compared with conventional TFET, one, SiGe is located on the top of Si in the source and another one in reverse. Simulations approve these structures can reduce sub-threshold swing, OFF-current several times, and increase the ON-OFF ratio. Band diagram for conduction and valance bands are investigated and band to band tunneling (BTBT) generation rate is used to find better performance. We find current flows at Si in the source with the wider bandgap. Ge mole fraction of SiGe is varied and its effects on the performance of TFET are studied. The SiGe thickness for both structures is explored to obtain the best thickness for SiGe.",
+        "authors": [
+          "Hamed Habibi",
+          "Shoeib Babaee Touski"
+        ],
+        "published": "2020-08-19T05:22:18Z",
+        "updated": "2020-08-24T09:29:40Z",
+        "categories": [
+          "cond-mat.mes-hall",
+          "cond-mat.mtrl-sci"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2008.08271v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2008.08271v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2007.10273v1",
+        "title": "On the Orbits of Automaton Semigroups and Groups",
+        "abstract": "We investigate the orbits of automaton semigroups and groups to obtain algorithmic and structural results, both for general automata but also for some special subclasses. First, we show that a more general version of the finiteness problem for automaton groups is undecidable. This problem is equivalent to the finiteness problem for left principal ideals in automaton semigroups generated by complete and reversible automata. Then, we look at $ω$-word (i.e. right infinite words) with a finite orbit. We show that every automaton yielding an $ω$-word with a finite orbit already yields an ultimately periodic one, which is not periodic in general, however. On the algorithmic side, we observe that it is not possible to decide whether a given periodic $ω$-word has an infinite orbit and that we cannot check whether a given reversible and complete automaton admits an $ω$-word with a finite orbit, a reciprocal problem to the finiteness problem for automaton semigroups in the reversible case. Finally, we look at automaton groups generated by reversible but not bi-reversible automata and show that many words have infinite orbits under the action of such automata.",
+        "authors": [
+          "Daniele D'Angeli",
+          "Dominik Francoeur",
+          "Emanuele Rodaro",
+          "Jan Philipp Wächter"
+        ],
+        "published": "2020-07-16T08:01:25Z",
+        "updated": "2020-07-16T08:01:25Z",
+        "categories": [
+          "cs.FL",
+          "math.GR"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2007.10273v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2007.10273v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2005.10126v1",
+        "title": "State Complexity of Reversible Watson-Crick Automata",
+        "abstract": "Reversible Watson-Crick automata introduced by Chatterjee et.al. is a reversible variant of an Watson-Crick automata. It has already been shown that the addition of DNA properties to reversible automata significantly increases the computational power of the model. In this paper, we analyze the state complexity of Reversible Watson-Crick automata with respect to non-deterministic finite automata. We show that Reversible Watson-Crick automata in spite of being reversible in nature enjoy state complexity advantage over non deterministic finite automata. The result is interesting because conversion from non deterministic to deterministic automata results in exponential blow up of the number of states and classically increase in number of heads of the automata cannot compensate for non-determinism in deterministic and reversible models.",
+        "authors": [
+          "Kingshuk Chatterjee",
+          "Debayan Ganguly",
+          "Kumar Sankar Ray"
+        ],
+        "published": "2020-04-29T17:10:25Z",
+        "updated": "2020-04-29T17:10:25Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2005.10126v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2005.10126v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2005.10127v1",
+        "title": "Multi-head Watson-Crick quantum finite automata",
+        "abstract": "Watson-Crick quantum finite automata were introduced by Ganguly et.al. by combining properties of DNA and Quantum automata. In this paper we introduce a multi-head version of the above automaton. We further show that the multi-head variant is computationally more powerful than one-way multi-head reversible finite automata. In fact we also show that the multi-head variant accepts a language which is not accepted by any one-way multi-head deterministic finite automata.",
+        "authors": [
+          "Debayan Ganguly",
+          "Kingshuk Chatterjee",
+          "Kumar Sankar Ray"
+        ],
+        "published": "2020-04-20T17:07:46Z",
+        "updated": "2020-04-20T17:07:46Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2005.10127v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2005.10127v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1911.08393v1",
+        "title": "Quasigroup words and reversible automata",
+        "abstract": "This paper examines two related topics: the linearization of the reversible automata of Gvaramiya and Plotkin, and the problem of finding a faithful representation of the words in a central quasigroup that respects the triality symmetry of the language of quasigroups.",
+        "authors": [
+          "Jonathan D. H. Smith",
+          "Stefanie G. Wang"
+        ],
+        "published": "2019-11-19T16:53:21Z",
+        "updated": "2019-11-19T16:53:21Z",
+        "categories": [
+          "math.GR"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1911.08393v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1911.08393v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1907.06782v1",
+        "title": "AR(1) processes driven by second-chaos white noise: Berry-Esséen bounds for quadratic variation and parameter estimation",
+        "abstract": "In this paper, we study the asymptotic behavior of the quadratic variation for the class of AR(1) processes driven by white noise in the second Wiener chaos. Using tools from the analysis on Wiener space, we give an upper bound for the total-variation speed of convergence to the normal law, which we apply to study the estimation of the model's mean-reversion. Simulations are performed to illustrate the theoretical results.",
+        "authors": [
+          "Soukaina Douissi",
+          "Khalifa Es-Sebaiy",
+          "Fatimah Alshahrani",
+          "Frederi G. Viens"
+        ],
+        "published": "2019-07-15T22:45:05Z",
+        "updated": "2019-07-15T22:45:05Z",
+        "categories": [
+          "math.PR"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1907.06782v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1907.06782v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1906.11324v1",
+        "title": "Estimation of treatment effects following a sequential trial of multiple treatments",
+        "abstract": "When a clinical trial is subject to a series of interim analyses as a result of which the study may be terminated or modified, final frequentist analyses need to take account of the design used. Failure to do so may result in overstated levels of significance, biased effect estimates and confidence intervals with inadequate coverage probabilities. A wide variety of valid methods of frequentist analysis have been devised for sequential designs comparing a single experimental treatment with a single control treatment. It is less clear how to perform the final analysis of a sequential or adaptive design applied in a more complex setting, for example to determine which treatment or set of treatments amongst several candidates should be recommended. This paper has been motivated by consideration of a trial in which four treatments for sepsis are to be compared, with interim analyses allowing the dropping of treatments or termination of the trial to declare a single winner or to conclude that there is little difference between the treatments that remain. The approach taken is based on the method of Rao-Blackwellisation which enhances the accuracy of unbiased estimates available from the first interim analysis by taking their conditional expectations given final sufficient statistics. Analytic approaches to determine such expectations are difficult and specific to the details of the design, and instead \"reverse simulations\" are conducted to construct replicate realisations of the first interim analysis from the final test statistics. The method also provides approximate confidence intervals for the differences between treatments.",
+        "authors": [
+          "John Whitehead",
+          "Yasin Desai",
+          "Thomas Jaki"
+        ],
+        "published": "2019-06-26T20:09:40Z",
+        "updated": "2019-06-26T20:09:40Z",
+        "categories": [
+          "stat.ME"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1906.11324v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1906.11324v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1903.10428v1",
+        "title": "Parallel communicating one-way reversible finite automata system",
+        "abstract": "In this paper, we discuss the computational power of parallel communicating finite automata system with 1-way reversible finite automaton as components. We show that unlike the multi-head one way reversible finite automata model (where we are still not sure whether it accepts all the regular languages) parallel communicating one-way reversible finite automata systems can accept all the regular languages. Moreover for every multi-head one way reversible finite automaton there exist a parallel communicating one-way reversible finite automata system which accepts the same language. We also make an interesting observation that although the components of the system are reversible the system as a whole is not reversible. On the basis of which we conjecture that parallel communicating one-way reversible finite automata systems may accept languages not accepted by multi-head one way reversible finite automata.",
+        "authors": [
+          "Debayan Ganguly",
+          "Kingshuk Chatterjee",
+          "Kumar Sankar Ray"
+        ],
+        "published": "2019-03-15T09:01:08Z",
+        "updated": "2019-03-15T09:01:08Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1903.10428v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1903.10428v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1803.11534v3",
+        "title": "Simulating arbitrary Gaussian circuits with linear optics",
+        "abstract": "Linear canonical transformations of bosonic modes correspond to Gaussian unitaries, which comprise passive linear-optical transformations as effected by a multiport passive interferometer and active Bogoliubov transformations as effected by a nonlinear amplification medium. As a consequence of the Bloch-Messiah theorem, any Gaussian unitary can be decomposed into a passive interferometer followed by a layer of single-mode squeezers and another passive interferometer. Here, it is shown how to circumvent the need for active transformations. Namely, we provide a technique to simulate sampling from the joint input and output distributions of any Gaussian circuit with passive interferometry only, provided two-mode squeezed vacuum states are available as a prior resource. At the heart of the procedure, we exploit the fact that a beam splitter under partial time reversal simulates a two-mode squeezer, which gives access to an arbitrary Gaussian circuit without any nonlinear optical medium. This yields, in particular, a procedure for simulating with linear optics an extended boson sampling experiment, where photons jointly propagate through an arbitrary multimode Gaussian circuit, followed by the detection of output photon patterns.",
+        "authors": [
+          "Levon Chakhmakhchyan",
+          "Nicolas J. Cerf"
+        ],
+        "published": "2018-03-30T17:01:20Z",
+        "updated": "2018-12-11T13:27:06Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": "10.1103/PhysRevA.98.062314",
+        "journal_reference": "Phys. Rev. A 98, 062314 (2018)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1803.11534v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1803.11534v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1103/PhysRevA.98.062314",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1801.09899v3",
+        "title": "Time-Irreversibility is Hidden Within Newtonian Mechanics",
+        "abstract": "We develop a bit-reversible implementation of Milne's Fourth-order Predictor algorithm so as to generate precisely time-reversible simulations of irreversible processes. We apply our algorithm to the collision of two zero-temperature Morse-potential balls, which collide to form a warm liquid oscillating drop. The oscillations are driven by surface tension and damped by the viscosities. We characterize the \"important\" Lyapunov-unstable particles during the collision and equilibration phases in both time directions to demonstrate the utility of the Milne algorithm in exposing \"Time's Arrow\".",
+        "authors": [
+          "William Graham Hoover",
+          "Carol Griswold Hoover"
+        ],
+        "published": "2018-01-30T08:58:05Z",
+        "updated": "2018-03-08T04:25:18Z",
+        "categories": [
+          "cond-mat.stat-mech",
+          "nlin.CD",
+          "physics.class-ph",
+          "physics.comp-ph"
+        ],
+        "doi": "10.1080/00268976.2018.1453096",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1801.09899v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1801.09899v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1080/00268976.2018.1453096",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1708.08480v1",
+        "title": "Relativized Separation of Reversible and Irreversible Space-Time Complexity Classes",
+        "abstract": "Reversible computing can reduce the energy dissipation of computation, which can improve cost-efficiency in some contexts. But the practical applicability of this method depends sensitively on the space and time overhead required by reversible algorithms. Time and space complexity classes for reversible machines match conventional ones, but we conjecture that the joint space-time complexity classes are different, and that a particular reduction by Bennett minimizes the space-time product complexity of general reversible computations. We provide an oracle-relativized proof of the separation, and of a lower bound on space for linear-time reversible simulations. A non-oracle proof applies when a read-only input is omitted from the space accounting. Both constructions model one-way function iteration, conjectured to be a problem for which Bennett's algorithm is optimal.",
+        "authors": [
+          "Michael P. Frank",
+          "M. Josephine Ammer"
+        ],
+        "published": "2017-08-28T18:43:20Z",
+        "updated": "2017-08-28T18:43:20Z",
+        "categories": [
+          "cs.ET",
+          "cs.CC"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1708.08480v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1708.08480v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1708.06465v1",
+        "title": "Weakly and Strongly Irreversible Regular Languages",
+        "abstract": "Finite automata whose computations can be reversed, at any point, by knowing the last k symbols read from the input, for a fixed k, are considered. These devices and their accepted languages are called k-reversible automata and k-reversible languages, respectively. The existence of k-reversible languages which are not (k-1)-reversible is known, for each k>1. This gives an infinite hierarchy of weakly irreversible languages, i.e., languages which are k-reversible for some k. Conditions characterizing the class of k-reversible languages, for each fixed k, and the class of weakly irreversible languages are obtained. From these conditions, a procedure that given a finite automaton decides if the accepted language is weakly or strongly (i.e., not weakly) irreversible is described. Furthermore, a construction which allows to transform any finite automaton which is not k-reversible, but which accepts a k-reversible language, into an equivalent k-reversible finite automaton, is presented.",
+        "authors": [
+          "Giovanna J. Lavado",
+          "Giovanni Pighizzini",
+          "Luca Prigioniero"
+        ],
+        "published": "2017-08-22T00:50:39Z",
+        "updated": "2017-08-22T00:50:39Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": "10.4204/EPTCS.252.15",
+        "journal_reference": "EPTCS 252, 2017, pp. 143-156",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1708.06465v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1708.06465v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.4204/EPTCS.252.15",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1706.08678v2",
+        "title": "Bit-Reversible Version of Milne's Fourth-Order Time-Reversible Integrator for Molecular Dynamics",
+        "abstract": "We point out that two of Milne's fourth-order integrators are well-suited to bit-reversible simulations. The fourth-order method improves on the accuracy of Levesque and Verlet's algorithm and simplifies the definition of the velocity $v$ and energy $e = (q^2 + v^2)/2$ . ( We use this one-dimensional oscillator problem as an illustration throughout this paper ). Milne's integrator is particularly useful for the analysis of Lyapunov ( exponential ) instability in dynamical systems, including manybody molecular dynamics. We include the details necessary to the implementation of Milne's Algorithms.",
+        "authors": [
+          "William Graham Hoover",
+          "Carol Griswold Hoover"
+        ],
+        "published": "2017-06-27T06:09:56Z",
+        "updated": "2017-06-28T04:48:03Z",
+        "categories": [
+          "nlin.CD",
+          "cond-mat.stat-mech",
+          "physics.class-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1706.08678v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1706.08678v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1705.10533v2",
+        "title": "Reversible Languages Having Finitely Many Reduced Automata",
+        "abstract": "Reversible forms of computations are often interesting from an energy efficiency point of view. When the computation device in question is an automaton, it is known that the minimal reversible automaton recognizing a given language is not necessarily unique, moreover, there are languages having arbitrarily large reversible recognizers possessing no nontrivial reversible congruence. However, the exact characterization of this class of languages was open. In this paper we give a forbidden pattern capturing the reversible regular languages having only finitely many reduced reversible automata, allowing an efficient (NL) decision procedure.",
+        "authors": [
+          "Kitti Gelle",
+          "Szabolcs Iván"
+        ],
+        "published": "2017-05-30T10:30:27Z",
+        "updated": "2017-08-22T00:49:58Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": "10.4204/EPTCS.252.13",
+        "journal_reference": "EPTCS 252, 2017, pp. 114-127",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1705.10533v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1705.10533v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.4204/EPTCS.252.13",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1704.07715v2",
+        "title": "JANUS: A bit-wise reversible integrator for N-body dynamics",
+        "abstract": "Hamiltonian systems such as the gravitational N-body problem have time-reversal symmetry. However, all numerical N-body integration schemes, including symplectic ones, respect this property only approximately. In this paper, we present the new N-body integrator JANUS, for which we achieve exact time-reversal symmetry by combining integer and floating point arithmetic. JANUS is explicit, formally symplectic and satisfies Liouville's theorem exactly. Its order is even and can be adjusted between two and ten. We discuss the implementation ofJANUS and present tests of its accuracy and speed by performing and analyzing long-term integrations of the Solar System. We show that JANUS is fast and accurate enough to tackle a broad class of dynamical problems. We also discuss the practical and philosophical implications of running exactly time-reversible simulations.",
+        "authors": [
+          "Hanno Rein",
+          "Daniel Tamayo"
+        ],
+        "published": "2017-04-25T14:32:24Z",
+        "updated": "2017-09-21T14:35:52Z",
+        "categories": [
+          "astro-ph.IM",
+          "astro-ph.CO",
+          "astro-ph.EP"
+        ],
+        "doi": "10.1093/mnras/stx2479",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1704.07715v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1704.07715v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1093/mnras/stx2479",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1611.06840v1",
+        "title": "Minimal and Reduced Reversible Automata",
+        "abstract": "A condition characterizing the class of regular languages which have several nonisomorphic minimal reversible automata is presented. The condition concerns the structure of the minimum automaton accepting the language under consideration. It is also observed that there exist reduced reversible automata which are not minimal, in the sense that all the automata obtained by merging some of their equivalent states are irreversible. Furthermore, a sufficient condition for the existence of infinitely many reduced reversible automata accepting a same language is given. It is also proved that, when the language is accepted by a unique minimal reversible automaton (that does not necessarily coincide with the minimum deterministic automaton), then no other reduced reversible automata accepting it can exist.",
+        "authors": [
+          "Giovanna J. Lavado",
+          "Giovanni Pighizzini",
+          "Luca Prigioniero"
+        ],
+        "published": "2016-11-21T15:38:32Z",
+        "updated": "2016-11-21T15:38:32Z",
+        "categories": [
+          "cs.FL"
+        ],
+        "doi": "10.1007/978-3-319-41114-9_13",
+        "journal_reference": "Lectures Notes in Computer Science, 9777, pp. 168---179, Springer, 2016",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1611.06840v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1611.06840v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1007/978-3-319-41114-9_13",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1604.07736v1",
+        "title": "Boundary action of automaton groups without singular points and Wang tilings",
+        "abstract": "We study automaton groups without singular points, that is, points in the boundary for which the map that associates to each point its stabilizer, is not continuous. This is motivated by the problem of finding examples of infinite bireversible automaton groups with all trivial stabilizers in the boundary, raised by Grigorchuk and Savchuk. We show that, in general, the set of singular points has measure zero. Then we focus our attention on several classes of automata. We characterize those contracting automata generating groups without singular points, and apply this characterization to the Basilica group. We prove that potential examples of reversible automata generating infinite groups without singular points are necessarily bireversible. Then we provide some necessary conditions for such examples to exist, and study some dynamical properties of their Schreier graphs in the boundary. Finally we relate some of those automata with aperiodic tilings of the discrete plane via Wang tilings. This has a series of consequences from the algorithmic and dynamical points of view, and is related to a problem of Gromov regarding the searching for examples of CAT(0) complexes whose fundamental groups are not hyperbolic and contain no subgroup isomorphic to $\\mathbb{Z}^{2}$.",
+        "authors": [
+          "D. D'Angeli",
+          "Th. Godin",
+          "I. Klimann",
+          "M. Picantin",
+          "E. Rodaro"
+        ],
+        "published": "2016-04-26T16:16:22Z",
+        "updated": "2016-04-26T16:16:22Z",
+        "categories": [
+          "math.GR",
+          "cs.DM",
+          "cs.FL"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1604.07736v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1604.07736v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1509.01530v1",
+        "title": "Two-scale evolution during shear reversal in dense suspensions",
+        "abstract": "We use shear reversal simulations to explore the rheology of dense, non-Brownian suspensions, resolving lubrication forces between neighbouring particles and modelling particle surface contacts. The transient stress response to an abrupt reversal of the direction of shear shows rate-independent, nonmonotonic behaviour, capturing the salient features of the corresponding classical experiments. Based on analyses of the hydrodynamic and particle contact stresses and related contact networks, we demonstrate distinct responses at small and large strains, associated with contact breakage and structural re-orientation, respectively, emphasising the importance of particle contacts. Consequently, the hydrodynamic and contact stresses evolve over disparate strain scales and with opposite trends, resulting in nonmonotonic behaviour when combined. We further elucidate the roles of particle roughness and repulsion in determining the microstructure and hence the stress response at each scale.",
+        "authors": [
+          "Christopher Ness",
+          "Jin Sun"
+        ],
+        "published": "2015-09-04T17:09:45Z",
+        "updated": "2015-09-04T17:09:45Z",
+        "categories": [
+          "cond-mat.soft"
+        ],
+        "doi": "10.1103/PhysRevE.93.012604",
+        "journal_reference": "Phys. Rev. E 93, 012604 (2016)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1509.01530v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1509.01530v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1103/PhysRevE.93.012604",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1308.6619v3",
+        "title": "Backward stochastic differential equation approach to modeling of gene expression",
+        "abstract": "In this article, we introduce a novel backward method to model stochastic gene expression and protein level dynamics. The protein amount is regarded as a diffusion process and is described by a backward stochastic differential equation (BSDE). Unlike many other SDE techniques proposed in the literature, the BSDE method is backward in time; that is, instead of initial conditions it requires the specification of endpoint (\"final\") conditions, in addition to the model parametrization. To validate our approach we employ Gillespie's stochastic simulation algorithm (SSA) to generate (forward) benchmark data, according to predefined gene network models. Numerical simulations show that the BSDE method is able to correctly infer the protein level distributions that preceded a known final condition, obtained originally from the forward SSA. This makes the BSDE method a powerful systems biology tool for time reversed simulations, allowing, for example, the assessment of the biological conditions (e.g. protein concentrations) that preceded an experimentally measured event of interest (e.g. mitosis, apoptosis, etc.).",
+        "authors": [
+          "Evelina Shamarova",
+          "Roman Chertovskih",
+          "Alexandre F. Ramos",
+          "Paulo Aguiar"
+        ],
+        "published": "2013-08-29T22:50:12Z",
+        "updated": "2017-02-22T19:04:56Z",
+        "categories": [
+          "physics.bio-ph",
+          "math.PR",
+          "q-bio.MN"
+        ],
+        "doi": "10.1103/PhysRevE.95.032418",
+        "journal_reference": "Phys. Rev. E 95, 032418 (2017)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1308.6619v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1308.6619v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1103/PhysRevE.95.032418",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1302.1126v1",
+        "title": "Reversible Simulations of Elastic Collisions",
+        "abstract": "Consider a system of N identical hard spherical particles moving in a d-dimensional box and undergoing elastic, possibly multi-particle, collisions. We develop a new algorithm that recovers the pre-collision state from the post-collision state of the system, across a series of consecutive collisions, with essentially no memory overhead. The challenge in achieving reversibility for an n-particle collision (where, n << N) arises from the presence of nd-d-1 degrees of freedom during each collision, and from the complex geometrical constraints placed on the colliding particles. To reverse the collisions in a traditional simulation setting, all of the particular realizations of these degrees of freedom during the forward simulation must be saved. This limitation is addressed here by first performing a pseudo-randomization of angles, ensuring determinism in the reverse path for any values of n and d. To address the more difficult problem of geometrical and dynamic constraints, a new approach is developed which correctly samples the constrained phase space. Upon combining the pseudo-randomization with correct phase space sampling, perfect reversibility of collisions is achieved, as illustrated for n <= 3, d=2, and n=2, d=3 (and, in principle, generalizable to larger n). This result enables for the first time reversible simulations of elastic collisions with essentially zero memory accumulation. The reverse computation methodology uncovers important issues of irreversibility in conventional models, and the difficulties encountered in arriving at a reversible model for one of the most basic physical system processes, namely, elastic collisions for hard spheres. Insights and solution methodologies, with regard to accurate phase space coverage with reversible random sampling proposed in this context, can help serve as models and/or starting points for other reversible simulations.",
+        "authors": [
+          "Kalyan S. Perumalla",
+          "Vladimir A. Protopopescu"
+        ],
+        "published": "2013-02-05T17:31:00Z",
+        "updated": "2013-02-05T17:31:00Z",
+        "categories": [
+          "physics.comp-ph"
+        ],
+        "doi": "10.1145/2457459.2457461",
+        "journal_reference": "ACM Transactions on Modeling and Computer Simulation, May 2013, Volume 23, Number 2",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1302.1126v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1302.1126v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1145/2457459.2457461",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1208.6092v3",
+        "title": "One-Way Reversible and Quantum Finite Automata with Advice",
+        "abstract": "We examine the characteristic features of reversible and quantum computations in the presence of supplementary external information, known as advice. In particular, we present a simple, algebraic characterization of languages recognized by one-way reversible finite automata augmented with deterministic advice. With a further elaborate argument, we prove a similar but slightly weaker result for bounded-error one-way quantum finite automata with advice. Immediate applications of those properties lead to containments and separations among various language families when they are assisted by appropriately chosen advice. We further demonstrate the power and limitation of randomized advice and quantum advice when they are given to one-way quantum finite automata.",
+        "authors": [
+          "Tomoyuki Yamakami"
+        ],
+        "published": "2012-08-30T07:22:40Z",
+        "updated": "2014-10-11T06:09:46Z",
+        "categories": [
+          "quant-ph",
+          "cs.CC",
+          "cs.FL"
+        ],
+        "doi": "10.1016/j.ic.2014.10.003",
+        "journal_reference": "Information and Computation, vol.239, pp.122-148, 2014",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1208.6092v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1208.6092v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1016/j.ic.2014.10.003",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1208.2783v1",
+        "title": "Topology Inspired Problems for Cellular Automata, and a Counterexample in Topology",
+        "abstract": "We consider two relatively natural topologizations of the set of all cellular automata on a fixed alphabet. The first turns out to be rather pathological, in that the countable space becomes neither first-countable nor sequential. Also, reversible automata form a closed set, while surjective ones are dense. The second topology, which is induced by a metric, is studied in more detail. Continuity of composition (under certain restrictions) and inversion, as well as closedness of the set of surjective automata, are proved, and some counterexamples are given. We then generalize this space, in the sense that every shift-invariant measure on the configuration space induces a pseudometric on cellular automata, and study the properties of these spaces. We also characterize the pseudometric spaces using the Besicovitch distance, and show a connection to the first (pathological) space.",
+        "authors": [
+          "Ville Salo",
+          "Ilkka Törmä"
+        ],
+        "published": "2012-08-14T04:43:57Z",
+        "updated": "2012-08-14T04:43:57Z",
+        "categories": [
+          "nlin.CG",
+          "cs.FL",
+          "math.GN"
+        ],
+        "doi": "10.4204/EPTCS.90.5",
+        "journal_reference": "EPTCS 90, 2012, pp. 53-68",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1208.2783v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1208.2783v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.4204/EPTCS.90.5",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1106.2530v1",
+        "title": "Quantum Finite Automata and Probabilistic Reversible Automata: R-trivial Idempotent Languages",
+        "abstract": "We study the recognition of R-trivial idempotent (R1) languages by various models of \"decide-and-halt\" quantum finite automata (QFA) and probabilistic reversible automata (DH-PRA). We introduce bistochastic QFA (MM-BQFA), a model which generalizes both Nayak's enhanced QFA and DH-PRA. We apply tools from algebraic automata theory and systems of linear inequalities to give a complete characterization of R1 languages recognized by all these models. We also find that \"forbidden constructions\" known so far do not include all of the languages that cannot be recognized by measure-many QFA.",
+        "authors": [
+          "Marats Golovkins",
+          "Maksim Kravtsev",
+          "Vasilijs Kravcevs"
+        ],
+        "published": "2011-06-13T19:37:22Z",
+        "updated": "2011-06-13T19:37:22Z",
+        "categories": [
+          "cs.FL",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": "MFCS 2011, Lecture Notes in Computer Science, Vol. 6907, pp. 351-363, 2011",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1106.2530v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1106.2530v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/1101.0303v1",
+        "title": "Model-Checking Linear-Time Properties of Quantum Systems",
+        "abstract": "We define a formal framework for reasoning about linear-time properties of quantum systems in which quantum automata are employed in the modeling of systems and certain closed subspaces of state (Hilbert) spaces are used as the atomic propositions about the behavior of systems. We provide an algorithm for verifying invariants of quantum automata. Then automata-based model-checking technique is generalized for the verification of safety properties recognizable by reversible automata and omega-properties recognizable by reversible Buechi automata.",
+        "authors": [
+          "Mingsheng Ying",
+          "Yangjia Li",
+          "Nengkun Yu",
+          "Yuan Feng"
+        ],
+        "published": "2010-12-31T21:34:22Z",
+        "updated": "2010-12-31T21:34:22Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/1101.0303v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/1101.0303v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/0904.2286v1",
+        "title": "Reversible computation as a model for the quantum measurement process",
+        "abstract": "One-to-one reversible automata are introduced. Their applicability to a modelling of the quantum mechanical measurement process is discussed.",
+        "authors": [
+          "Karl Svozil"
+        ],
+        "published": "2009-04-15T11:10:19Z",
+        "updated": "2009-04-15T11:10:19Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": "Cybernetics and Systems 98 Volume I, ed. by R. Trappl (Austrian Society for Cybernetic Studies, Vienna, 1998), pp. 102-106",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/0904.2286v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/0904.2286v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/0807.0476v1",
+        "title": "Research report: State complexity of operations on two-way quantum finite automata",
+        "abstract": "This paper deals with the size complexity of minimal {\\it two-way quantum finite automata} (2qfa's) necessary for operations to perform on all inputs of each fixed length. Such a complexity measure, known as state complexity of operations, is useful in measuring how much information is necessary to convert languages. We focus on intersection, union, reversals, and catenation operations and show some upper bounds of state complexity of operations on 2qfa's. Also, we present a number of non-regular languages and prove that these languages can be accepted by 2qfa's with one-sided error probabilities within linear time. Notably, these examples show that our bounds obtained for these operations are not tight, and therefore worth improving. We give an instance to show that the upper bound of the state number for the simulation of one-way deterministic finite automata by two-way reversible finite automata is not tight in general.",
+        "authors": [
+          "Daowen Qiu"
+        ],
+        "published": "2008-07-03T02:26:17Z",
+        "updated": "2008-07-03T02:26:17Z",
+        "categories": [
+          "cs.DM",
+          "cs.CC"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/0807.0476v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/0807.0476v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/cs/0504088v1",
+        "title": "Time, Space, and Energy in Reversible Computing",
+        "abstract": "We survey results of a quarter century of work on computation by reversible general-purpose computers (in this setting Turing machines), and general reversible simulation of irreversible computations, with respect to energy-, time- and space requirements.",
+        "authors": [
+          "Paul Vitanyi"
+        ],
+        "published": "2005-04-20T17:13:33Z",
+        "updated": "2005-04-20T17:13:33Z",
+        "categories": [
+          "cs.CC"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/cs/0504088v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/cs/0504088v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/nlin/0312003v1",
+        "title": "Towards a Noether-like conservation law theorem for one dimensional reversible cellular automata",
+        "abstract": "Evidence and results suggesting that a Noether--like theorem for conservation laws in 1D RCA can be obtained. Unlike Noether's theorem, the connection here is to the maximal congruences rather than the automorphisms of the local dynamics. We take the results of Takesue and Hattori (1992) on the space of additive conservation laws in one dimensional cellular automata. In reversible automata, we show that conservation laws correspond to the null spaces of certain well-structured matrices. It is shown that a class of conservation laws exist that correspond to the maximal congruences of index 2. In all examples investigated, this is all the conservation laws. Thus we conjecture that there is an equality here, corresponding to a Noether--like theorem.",
+        "authors": [
+          "Tim Boykett"
+        ],
+        "published": "2003-12-01T11:18:27Z",
+        "updated": "2003-12-01T11:18:27Z",
+        "categories": [
+          "nlin.CG"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/nlin/0312003v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/nlin/0312003v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/math/0306259v1",
+        "title": "Automata and Square Complexes",
+        "abstract": "We introduce a new geometric tool for analyzing groups of finite automata. To each finite automaton we associate a square complex. The square complex is covered by a product of two trees iff the automaton is bi-reversible. Using this method we give examples of free groups and of Kazhdan groups which are generated by the different states of one finite (bi-reversible) automaton. We also reproduce the theorem of Macedonska, Nekrashevych, Sushchansky, on the connection between bi-reversible automata and the commensurator of a regular tree.",
+        "authors": [
+          "Yair Glasner",
+          "Shahar Mozes"
+        ],
+        "published": "2003-06-17T16:12:03Z",
+        "updated": "2003-06-17T16:12:03Z",
+        "categories": [
+          "math.GR"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/math/0306259v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/math/0306259v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/cs/0209018v2",
+        "title": "Probabilistic Reversible Automata and Quantum Automata",
+        "abstract": "To study relationship between quantum finite automata and probabilistic finite automata, we introduce a notion of probabilistic reversible automata (PRA, or doubly stochastic automata). We find that there is a strong relationship between different possible models of PRA and corresponding models of quantum finite automata. We also propose a classification of reversible finite 1-way automata.",
+        "authors": [
+          "Marats Golovkins",
+          "Maksim Kravtsev"
+        ],
+        "published": "2002-09-16T16:26:02Z",
+        "updated": "2002-09-25T16:11:20Z",
+        "categories": [
+          "cs.CC",
+          "cs.FL",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": "Lecture Notes in Computer Science, 2002, Vol. 2387, pp. 574-583",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/cs/0209018v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/cs/0209018v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/quant-ph/0209089v1",
+        "title": "Finite automata models of quantized systems: conceptual status and outlook",
+        "abstract": "Since Edward Moore, finite automata theory has been inspired by physics, in particular by quantum complementarity. We review automaton complementarity, reversible automata and the connections to generalized urn models. Recent developments in quantum information theory may have appropriate formalizations in the automaton context.",
+        "authors": [
+          "Karl Svozil"
+        ],
+        "published": "2002-09-15T14:07:39Z",
+        "updated": "2002-09-15T14:07:39Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/quant-ph/0209089v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/quant-ph/0209089v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/quant-ph/0101133v2",
+        "title": "Time and Space Bounds for Reversible Simulation",
+        "abstract": "We prove a general upper bound on the tradeoff between time and space that suffices for the reversible simulation of irreversible computation. Previously, only simulations using exponential time or quadratic space were known. The tradeoff shows for the first time that we can simultaneously achieve subexponential time and subquadratic space. The boundary values are the exponential time with hardly any extra space required by the Lange-McKenzie-Tapp method and the ($\\log 3$)th power time with square space required by the Bennett method. We also give the first general lower bound on the extra storage space required by general reversible simulation. This lower bound is optimal in that it is achieved by some reversible simulations.",
+        "authors": [
+          "Harry Buhrman",
+          "J. Tromp",
+          "Paul Vitanyi"
+        ],
+        "published": "2001-01-29T17:32:07Z",
+        "updated": "2001-04-19T14:37:29Z",
+        "categories": [
+          "quant-ph",
+          "cs.CC",
+          "cs.DS"
+        ],
+        "doi": "10.1088/0305-4470/34/35/308",
+        "journal_reference": "Journal of Physics A: Mathematical and General, 34(2001), 6821--6830.",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/quant-ph/0101133v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/quant-ph/0101133v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1088/0305-4470/34/35/308",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/cond-mat/9910470v1",
+        "title": "Generalised Fluctuation Formula",
+        "abstract": "We develop a General Fluctuation Formula for phase variables that are odd under time reversal. Simulations are used to verify the new formula.",
+        "authors": [
+          "Debra J Searles",
+          "Gary Ayton",
+          "Denis J Evans"
+        ],
+        "published": "1999-10-28T09:00:13Z",
+        "updated": "1999-10-28T09:00:13Z",
+        "categories": [
+          "cond-mat.stat-mech"
+        ],
+        "doi": "10.1063/1.1291568",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/cond-mat/9910470v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/cond-mat/9910470v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1063/1.1291568",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/quant-ph/9802062v3",
+        "title": "1-way quantum finite automata: strengths, weaknesses and generalizations",
+        "abstract": "We study 1-way quantum finite automata (QFAs). First, we compare them with their classical counterparts. We show that, if an automaton is required to give the correct answer with a large probability (over 0.98), then the power of 1-way QFAs is equal to the power of 1-way reversible automata. However, quantum automata giving the correct answer with smaller probabilities are more powerful than reversible automata. Second, we show that 1-way QFAs can be very space-efficient. Namely, we construct a 1-way QFA which is exponentially smaller than any equivalent classical (even randomized) finite automaton. This construction may be useful for design of other space-efficient quantum algorithms. Third, we consider several generalizations of 1-way QFAs. Here, our goal is to find a model which is more powerful than 1-way QFAs keeping the quantum part as simple as possible.",
+        "authors": [
+          "A. Ambainis",
+          "R. Freivalds"
+        ],
+        "published": "1998-02-25T00:34:35Z",
+        "updated": "1998-09-30T00:46:53Z",
+        "categories": [
+          "quant-ph",
+          "cs.CC"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/quant-ph/9802062v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/quant-ph/9802062v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/quant-ph/9703022v1",
+        "title": "Reversibility and Adiabatic Computation: Trading Time and Space for Energy",
+        "abstract": "Future miniaturization and mobilization of computing devices requires energy parsimonious `adiabatic' computation. This is contingent on logical reversibility of computation. An example is the idea of quantum computations which are reversible except for the irreversible observation steps. We propose to study quantitatively the exchange of computational resources like time and space for irreversibility in computations. Reversible simulations of irreversible computations are memory intensive. Such (polynomial time) simulations are analysed here in terms of `reversible' pebble games. We show that Bennett's pebbling strategy uses least additional space for the greatest number of simulated steps. We derive a trade-off for storage space versus irreversible erasure. Next we consider reversible computation itself. An alternative proof is provided for the precise expression of the ultimate irreversibility cost of an otherwise reversible computation without restrictions on time and space use. A time-irreversibility trade-off hierarchy in the exponential time region is exhibited. Finally, extreme time-irreversibility trade-offs for reversible computations in the thoroughly unrealistic range of computable versus noncomputable time-bounds are given.",
+        "authors": [
+          "Ming Li",
+          "Paul Vitanyi"
+        ],
+        "published": "1997-03-13T18:24:42Z",
+        "updated": "1997-03-13T18:24:42Z",
+        "categories": [
+          "quant-ph",
+          "cs.CC",
+          "cs.CE",
+          "cs.DS"
+        ],
+        "doi": "10.1098/rspa.1996.0039",
+        "journal_reference": "Proc. Royal Society of London, Series A, 452(1996), 769-789",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/quant-ph/9703022v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/quant-ph/9703022v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1098/rspa.1996.0039",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/quant-ph/9703009v3",
+        "title": "Reversible Simulation of Irreversible Computation by Pebble Games",
+        "abstract": "Reversible simulation of irreversible algorithms is analyzed in the stylized form of a `reversible' pebble game. While such simulations incur little overhead in additional computation time, they use a large amount of additional memory space during the computation. The reacheable reversible simulation instantaneous descriptions (pebble configurations) are characterized completely. As a corollary we obtain the reversible simulation by Bennett and that among all simulations that can be modelled by the pebble game, Bennett's simulation is optimal in that it uses the least auxiliary space for the greatest number of simulated steps. One can reduce the auxiliary storage overhead incurred by the reversible simulation at the cost of allowing limited erasing leading to an irreversibility-space tradeoff. We show that in this resource-bounded setting the limited erasing needs to be performed at precise instants during the simulation. We show that the reversible simulation can be modified so that it is applicable also when the simulated computation time is unknown.",
+        "authors": [
+          "Ming Li",
+          "John Tromp",
+          "Paul Vitanyi"
+        ],
+        "published": "1997-03-06T17:32:23Z",
+        "updated": "1997-04-11T15:02:42Z",
+        "categories": [
+          "quant-ph",
+          "cs.CC",
+          "cs.DS"
+        ],
+        "doi": "10.1016/S0167-2789(98)00052-9",
+        "journal_reference": "Physica D120 (1998) 168-176",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/quant-ph/9703009v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/quant-ph/9703009v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1016/S0167-2789(98)00052-9",
+            "title": "doi"
+          }
+        ]
+      }
+    ]
+  }
+}

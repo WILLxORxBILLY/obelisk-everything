@@ -1,0 +1,3886 @@
+Schrijver–Delsarte rigidity in association schemes and
+undecidability of quantum graph homomorphism
+Lorenzo Ciardo† , Iris Hebbeker† , Gideo Joubert‡ , Jana Kreiß‡ , and Antoine Mottet‡
+
+arXiv:2609.20678v1 [math.CO] 17 Sep 2026
+
+†
+
+‡
+
+TU Graz
+Hamburg University of Technology
+
+Abstract
+We prove RE-completeness of the quantum homomorphism problem parameterised by families
+of graphs derived from the classic metric association schemes. These include Kneser graphs, qKneser graphs, and the complements of Johnson, Grassmann, and Hamming graphs. Our proof
+develops a spectral method for establishing non-contextuality of quantum polymorphisms. It
+combines an equality analysis of Roberson’s bound on the projective packing number in terms
+of Schrijver’s theta with a structural argument inspired by Erdős–Ko–Rado theory.
+
+Contents
+1 Introduction
+
+1
+
+2 Overview of results and techniques
+2.1 Schrijver theta and projective packings . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.2 Schrijver-rigidity and tame disjointness representations . . . . . . . . . . . . . . . . .
+2.3 Non-contextuality from tame Schrijver-rigidity . . . . . . . . . . . . . . . . . . . . . .
+2.4 Schrijver-rigidity in association schemes . . . . . . . . . . . . . . . . . . . . . . . . .
+2.5 The classic metric association schemes . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.6 Outlook . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+4
+4
+6
+8
+8
+11
+12
+
+3 Preliminaries on (multi)linear algebra
+
+13
+
+4 Tame representations and Schrijver-rigidity
+14
+4.1 Decomposing the edge kernel . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+4.2 Two more edge-kernel lemmas . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+4.3 Equality in Roberson’s bound and global commutativity for tame representations . . 18
+4.4 Proving Theorem 2.13 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+5 Schrijver-rigidity in association schemes
+
+23
+
+6 The classic metric association schemes
+26
+6.1 The Johnson scheme . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+6.1.1 Kneser graphs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+6.1.2 Complements of Johnson graphs . . . . . . . . . . . . . . . . . . . . . . . . . 29
+6.2 The Grassmann scheme . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+6.2.1 q-Kneser graphs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+6.2.2 Complements of Grassmann graphs . . . . . . . . . . . . . . . . . . . . . . . . 38
+6.3 The Hamming scheme . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+6.3.1 Complements of Hamming graphs . . . . . . . . . . . . . . . . . . . . . . . . 42
+References
+
+1
+
+46
+
+Introduction
+
+Quantum graph homomorphisms provide a rich mathematical framework in which to study quantum nonlocality and contextuality (in particular, strong violations of Bell’s inequality) as well as
+the computational power afforded by entanglement. Given graphs F and G, the homomorphism
+game involves a classical verifier and two cooperating, computationally unbounded players who
+seek to convince the verifier that F admits a homomorphism to G. The verifier queries the players
+separately and checks whether their answers are locally consistent with such a homomorphism; the
+players cannot communicate during the game. A perfect classical strategy exists if, and only if, a
+homomorphism F → G exists. Quantumly, however, the players may coordinate their answers by
+replying to the verifier’s queries according to measurements of a shared entangled state. In some
+cases, this allows them to pass every check with certainty even when no classical homomorphism
+exists. This phenomenon is known as quantum pseudo-telepathy [16, 7]. In this work, we focus
+on the finite-dimensional tensor-product oracular setting, in which perfect quantum strategies for
+the cooperating provers can be represented by projective measurements over Cd for some d ∈ N,
+1
+
+indexed by vertices of F , whose outcomes are the vertices of G, with measurements associated with
+adjacent vertices commuting [1].
+When both F and G are part of the input, deciding whether a perfect classical strategy F → G
+exists is NP-complete. A richer picture emerges in the so-called non-uniform setting, where the
+target graph G is fixed. The Hell–Nešetřil theorem gives a complete dichotomy for this problem:
+for every finite loopless graph G, the problem of deciding whether an input graph admits a homomorphism to G is in P when G is bipartite and is NP-complete otherwise [22].
+The quantum side of the complexity landscape of graph homomorphism is far less understood.
+At the unrestricted level, the MIP∗ = RE theorem implies that the entangled problem is RE-complete
+[25]. In the non-uniform setting, however, establishing undecidability requires reductions that remain sound in the presence of noncommuting measurements. At the tractable end, Mančinska and
+Roberson proved that quantum homomorphism games with a bipartite target exhibit no pseudotelepathy [26]: in this case, quantum feasibility coincides with classical feasibility, and the problem
+is therefore polynomial-time solvable. At the opposite end, in [24], Ji introduced the concept of commutativity gadgets to lift some of the classical NP-hardness reductions to reductions that remain
+sound against quantum provers. Combining this technique with [32], Harris proved undecidability
+of entangled 3-colouring [21]. Culf and Mastel proved that the latter problem is in fact RE-complete
+by reducing from the protocols in MIP∗ = RE, and also extended RE-completeness to a large class of
+classically hard homomorphism problems parameterised by Boolean structures as well as so-called
+non-two-variable-falsifiable structures (which, however, do not capture the setting of loopless undirected graphs) [13]. More recently, Culf, van Dobben de Bruyn, Vernooij, and Zeman constructed
+oracular commutativity gadgets for k-colouring for every k ≥ 4, thus establishing that quantum kcolouring is RE-complete for such k, too [12]. Their work also singled out odd cycles and odd graphs
+as natural candidates beyond complete graphs, whose complexity (and, in particular, existence of
+commutativity gadgets) could not be resolved via the available theory.
+A systematic approach to study the question algebraically (in the more general context of homomorphisms between relational structures) was later developed by the first, third, and fifth authors
+in [10] through the notion of quantum polymorphisms. An m-ary quantum polymorphism of a graph
+G is a quantum homomorphism from Gm to G, where Gm denotes the direct power of G; i.e., a perfect quantum strategy for the game whose goal is to prove to a verifier the statement that Gm → G.
+This statement is trivially true, so even a classical, honest strategy exists (for instance, any mary dictator gives one such strategy). Yet, it was shown in [10] that the space of these quantum
+strategies (in particular, the algebraic structure of such space expressed in terms of so-called minor
+identities) is able to completely determine the complexity of the problem, thus lifting the analogous classical phenomenon underlying the classical CSP dichotomy theory. Concretely, quantum
+polymorphisms serve two related purposes. First, they characterise which fixed-template problems
+admit Ji’s commutativity gadgets. Second, they provide an algebraic framework for transferring
+complexity between nonlocal games, paralleling the role of ordinary polymorphisms in the classical
+theory of constraint satisfaction problems.
+A quantum polymorphism is non-contextual if all the projective measurements defining it commute. In this case, the measurements can be simultaneously diagonalised, and the quantum strategy
+decomposes into a direct sum of classical polymorphisms. The results of [10] imply, in particular,
+that if G is non-bipartite (i.e., classically NP-complete) and every quantum polymorphism of G
+is non-contextual, then a categorical power of G serves as a commutativity gadget, and the corresponding quantum homomorphism problem is thus RE-complete. This shifts the main task from
+constructing an explicit reduction (and a specific commutativity gadget) to proving a commutation
+statement about quantum operations. The method used in [10] to establish non-contextuality was
+based on contextuality bifurcations. Roughly speaking, noncommutativity among two measurements
+2
+
+forces certain non-orthogonality patterns among the projectors of a quantum polymorphism. If these
+patterns contradict the orthogonality relations required of a perfect strategy, then no contextual
+quantum polymorphism can exist. This argument, that was sufficient to prove undecidability for
+odd cycles, is inherently combinatorial : the contradiction is obtained from properties of individual
+neighbourhoods, namely vertex degrees and intersections of neighbourhoods.
+In the present work we make progress towards a quantum Hell–Nešetřil classification by developing a complementary, spectral approach for achieving non-contextuality of quantum polymorphisms
+for graphs, based on ideas from spectral graph theory. As a consequence of this approach, we prove
+the following main result.
+Theorem 1.1. Let G be one of the following graphs:
+• The Kneser graph KG(n, k) with n > 2k ≥ 2.
+• The complement J(n, k) to the Johnson graph with n > 2k ≥ 4.
+• The q-Kneser graph KGq (n, k) with n > 2k ≥ 2 and q a prime power.
+• The complement Jq (n, k) to the Grassmann graph with n > 2k ≥ 4 and q a prime power.
+• The complement H(d, q) to the Hamming graph with d ≥ 2 and q ≥ 3.
+Then determining whether an input graph admits a quantum homomorphism to G is RE-complete.
+In particular, this settles the question in [12] on odd graphs. The starting point of our method
+is Schrijver’s parameter ϑ− , which gives an upper bound on the independence number of a graph
+and strengthens the Lovász theta bound [31]. Crucially, this bound can be quantised. Roberson
+showed that ϑ− (G) also bounds the projective packing number αp (G) [29], which in turn bounds the
+quantum independence number αq (G) introduced by Mančinska and Roberson [26] as the natural
+quantum relaxation of the classical independence number. Thus, for every graph G,
+α(G) ≤ αq (G) ≤ αp (G) ≤ ϑ− (G).
+We also refer to [34] for further quantum extensions of spectral bounds on the independence number.
+Our main technical result states that the quantum graph homomorphism problem parameterised
+by a graph G is RE-complete whenever G meets a specific spectral condition that strengthens the requirement that Schrijver’s bound be tight by constraining the shape of a certificate matrix witnessing
+the tightness of the bound. If this condition holds, using that, if ϑ− = α then ϑ− = αp , an equality
+analysis of Roberson’s bound implies that all quantum polymorphisms of G are non-contextual, so
+the theory of quantum polymorphisms allows concluding that G admits a commutativity gadget and
+the corresponding problem is thus RE-complete. We apply this spectral non-contextuality criterion
+to graphs derived from symmetric association schemes. The guiding idea is that the semidefiniteprogramming constraints defining Schrijver-rigidity become more manageable linear-programming
+constraints in the Bose–Mesner algebra of a scheme; a similar strategy was adopted in [11] to study
+SDP and affine relaxations of approximate graph homomorphism problems. Schrijver proved that,
+for graphs derived from association schemes, the ϑ− bound coincides with Delsarte’s LP bound [31].
+We prove a rigidity analogue of this result, by showing that a representation of a graph derived
+from an association scheme is Schrijver-rigid if and only if it is Delsarte-rigid.
+In order to show that the equivalent Delsarte LP conditions are met for concrete graph families,
+we need to have a good picture of the spectral properties of the scheme (in particular, the matrix of
+eigenvalues, translating between the primal and dual bases of the scheme). We apply our criterion
+3
+
+to graphs arising from the three classical metric association schemes: the Johnson, Grassmann,
+and Hamming schemes, whose spectral descriptions are well known. In this way, we show that
+both the maximum-distance graphs and the complements of the distance-one graphs satisfy the
+non-contextuality condition. This yields RE-completeness for the corresponding quantum homomorphism problems, thus establishing Theorem 1.1. Using as a black box a result of [12] on the
+equivalence of oracular and non-oracular commutativity gadgets for C4 -free graphs, we also extend
+RE-completeness to the non-oracular regime for odd graphs.
+The next section contains a more detailed overview of our proof strategy. The formal proofs are
+given in the remaining part of the paper.
+
+2
+
+Overview of results and techniques
+
+For a Hilbert space H, End(H) and Proj(H) denote the sets of linear applications and projectors
+over H, respectively. All Hilbert spaces appearing in this work are nonzero and finite-dimensional.
+For a statement P, we write JPK for its Iverson bracket, which equals 1 if P is true and 0 otherwise.
+Given a graph G = (X, E) and two vertices x, y ∈ X, we write x ∼G y (or simply x ∼ y, if G is
+clear) to denote that x and y are adjacent. A projective measurement (PVM) over a P
+Hilbert space
+H with outcome set B is a family (Qb )b∈B of projectors on H with the property that b∈B Qb = I.
+A quantum function from a set A to a set B is a family of PVMs (Qa,b )b∈B on a Hilbert space H,
+one PVM for each a ∈ A.
+Definition 2.1 ([26, 1]). Let G = (X, E) and G′ = (X ′ , E ′ ) be graphs. An (oracular) quantum
+homomorphism Q : G →q G′ is a quantum function Q : X →q X ′ satisfying the following two
+conditions:
+(i) Qx1 ,x′1 Qx2 ,x′2 = 0 whenever x1 ∼G x2 and x′1 ̸∼G′ x′2 ;
+(ii) [Qx1 ,x′1 , Qx2 ,x′2 ] = 0 for each x′1 , x′2 ∈ X ′ whenever x1 ∼G x2 .
+We write CSPq (G′ ) for the following decision problem: given a finite graph G as input, decide
+whether there exists a quantum homomorphism G →q G′ .
+Remark 2.2. The notion above is sometimes referred to as the oracular version of quantum homomorphism, in that it requires commutation of the PVMs associated with adjacent vertices to
+capture oracularisable strategies in the corresponding non-local game, see e.g. [1]. In a non-oracular
+quantum homomorphism, requirement (ii) is dropped [26].
+We refer to Section 3 for further details on the notation.
+
+2.1
+
+Schrijver theta and projective packings
+
+The starting point of our analysis is Schrijver’s theta number, which we define next in the dual SDP
+formulation.
+Definition 2.3 ([31]). A dual ϑ− certificate for a graph G at value β ∈ R is a real symmetric matrix
+Q ∈ RX×X satisfying
+Q ⪰ 0,
+
+Qxx = β − 1 (x ∈ X),
+
+Qxy ≤ −1 (x, y ∈ X, x ̸= y, x ̸∼G y).
+
+We let ϑ− (G) be the minimum β for which a dual ϑ− certificate for G at value β exists.
+
+4
+
+Schrijver showed in [31] that ϑ− upper bounds the independence number α(G) of any graph G.
+In this work, we shall be interested in the regime where Schrijver’s bound is tight; i.e., ϑ− (G) =
+α(G). This regime is interesting in our quantum setting as a consequence of two results, proved
+by Roberson [29] and Mančinska–Roberson [26], which sharpen Schrijver’s bound to capture nonclassical notions of independent sets.
+Definition 2.4 ([29]). A projective packing of G on a nonzero finite-dimensional Hilbert space H
+is a family R = (Rx )x∈X ⊆ Proj(H) such that Rx Ry = 0 holds for all x ∼G y. Its value is
+val(R) =
+
+X
+1
+rank(Rx ).
+dim H
+x∈X
+
+The projective packing number of G is
+αp (G) = sup{val(R) : R is a projective packing of G},
+where the supremum is taken over all nonzero finite-dimensional Hilbert spaces.
+Definition 2.5 ([26]). The quantum independence number αq (G) of a graph G is the maximum
+n such that there exists a quantum non-oracular homomorphism from the n-clique Kn to the
+complement of G.
+It was proved in [29] that ϑ− upper bounds the projective packing number of any graph. Furthermore, in [26], it was shown that αp (G) is an upper bound on αq (G). Since αq (G) ≥ α(G) (as is
+clear by considering a 1-dimensional Hilbert space), we have the following chain of inequalities.
+Theorem 2.6 ([31, 29, 26]). For every finite graph G, α(G) ≤ αq (G) ≤ αp (G) ≤ ϑ− (G).
+In particular, if Schrijver’s bound is tight for a graph G, all quantities in Theorem 2.6 coincide.
+It shall be particularly useful, for our purposes, to understand the implication of the fact that
+αp = ϑ− . This requires a slight extension of Roberson’s argument in [29], whose proof we shall give
+in Section 4.3.
+Theorem 2.7. Suppose that αp (G) = ϑ− (G), and let this be witnessed by a projective packing
+R = (Rx )x∈X ⊆ Proj(H) and a dual ϑ− certificate Q. Then the operator-valued function x 7→ Rx ,
+seen as an element of CX ⊗ End(H), lies in ker Q ⊗ End(H); equivalently, each of its scalar matrix
+entries belongs to ker Q.
+The intuition is as follows. Suppose that α(G) = ϑ− (G) (i.e., the classical Schrijver’s bound is
+tight), and let Q be an optimal dual ϑ− certificate. Letting vS be the indicator vector of a maximum
+independent set S of G, we have
+X
+
+
+
+Qxy ≤ |S| ϑ− (G) − 1 − |S| |S| − 1 = |S| ϑ− (G) − |S| = 0.
+vS⊤ Q vS =
+x,y∈S
+
+Since Q is positive semidefinite, the left-hand side vanishes, and therefore vS ∈ ker Q. A special
+case of this is the classical statement for the Hoffman bound [18, Theorem 2.4.2], asserting that the
+characteristic vector of any maximum independent set of a regular graph attaining Hoffman bound
+is a linear combination of the all-ones vector and an eigenvector relative to the minimum eigenvalue
+of the graph. Theorem 2.7 is an operator-version of this phenomenon, describing the structure of
+projective packings attaining equality in Roberson’s bound.
+5
+
+At a high level, we aim to use this information as follows. Recall that our final goal (Theorem 1.1)
+is to prove RE-completeness of the quantum homomorphism problem parameterised by G. To that
+end, since the homomorphism problem for G is classically hard, it is enough to show that all
+quantum polymorphisms of G are non-contextual. Our strategy is then to use Theorem 2.7 to
+force the configurations generated by the system of projectors in a perfect quantum strategy for the
+polymorphism game of G to lie in some restricted subspace. This produces nontrivial linear identities
+among the projectors, which, in turn, can be used to force commutation across all measurements. In
+the following subsection, we shall add to G the extra structure that is needed to force this restriction.
+
+2.2
+
+Schrijver-rigidity and tame disjointness representations
+
+The rigidity condition following from Theorem 2.7 alone is not sufficient to prove commutation. To
+strengthen it, we use an idea from the theory of (generalised) Erdős–Ko–Rado theorems, see the
+treatment in [18]. Intuitively, we want to have some explicit description of the large independent
+sets of G that achieve Schrijver’s bound. We formalise this idea as follows. Henceforth, we fix a
+graph G = (X, E) and let v = |X| be its order.
+Definition 2.8. Fix a finite set P (whose elements we call features) and an integer 1 ≤ r ≤ |P |. A
+(P, r)-disjointness representation of G consists of an injective map
+ 
+P
+T: X →
+,
+x 7→ Tx ,
+r
+such that
+x ∼G y
+
+(1)
+
+Tx ∩ Ty = ∅,
+
+=⇒
+
+S
+and P = x∈X Tx . Equivalently, the map T is an injective homomorphism from G to the Kneser
+graph KG(|P |, r) with no unused features.
+The above can be viewed as an injective variant of a fractional colouring of a graph, see e.g. [30,
+§ 3.1], or as a weaker version of Kneser representations of graphs in the sense of [20, 15]. The
+difference from the latter is that a Kneser representation also requires the converse implication
+of eq. (1) to hold and therefore captures graphs that are induced subgraphs of Kneser graphs.
+Fix a (P, r)-disjointness representation T of G. Given an element p ∈ P , define the feature fibre
+of p as the set Sp = {x ∈ X | p ∈ Tx }. Moreover, define the feature function of p as the indicator
+function of Sp ; i.e., the function χp : X → {0, 1} given by χp (x) = Jp ∈ Tx K.
+
+Observation 2.9. Note that
+
+X
+
+(2)
+
+χp = r1.
+
+p∈P
+
+and, thus,
+X
+p∈P
+
+|Sp | =
+
+XX
+p∈P x∈X
+
+χp (x) =
+
+XX
+x∈X p∈P
+
+χp (x) =
+
+X
+
+r = rv.
+
+x∈X
+
+Since it follows from Definition 2.8 that Sp is a nonempty independent set of G for each p ∈ P , it
+rv
+is clear that, if G admits a (P, r)-disjointness representation, then α(G) ≥ |P
+|.
+
+6
+
+We let the incidence space of a (P, r)-disjointness representation of G be the space
+L = span{χp | p ∈ P } ⊆ CX .
+It follows from (2) that 1 ∈ L. Hence, we write L = C1 ⊕ U with U := L ∩ 1⊥ .
+In the following, we regard CX×X as the space of square matrices indexed by X and identify
+f ⊗ g with f g ⊤ .
+Definition 2.10. The edge kernel of a disjointness representation T is the set
+K(T ) = {F ∈ L ⊗ L | F (x, y) = 0 whenever x ∼G y}.
+We shall often abbreviate it to K when T is clear.
+Consider now the constant-diagonal subspace
+D = {F ∈ K | F (x, x) is independent of x}.
+We denote the neighbourhood of a vertex x ∈ X by NG (x) = {a ∈ X | a ∼G x}; we write N (x)
+when G is clear. Consider the map ∆x : D → CNG (x)×NG (x) given by
+(3)
+
+∆x (F )a,b = F (a, a) − F (a, b)
+for all a, b ∈ NG (x).
+Definition 2.11. A disjointness representation is tame if the following two conditions hold:
+1. every F ∈ D is symmetric:
+
+(R1)
+
+F (x, y) = F (y, x);
+2. for every x ∈ X, the map ∆x is injective:
+F ∈ D,
+
+F (a, b) = F (a, a) for each a, b ∈ NG (x)
+
+=⇒
+
+F = 0.
+
+(R2)
+
+The quantum polymorphisms of G are quantum homomorphisms from powers of G to G. Hence,
+we need to understand the structure of disjointness representations of powers of G. In particular, for
+any disjointness representation T of G and any positive integer m, there exists a canonical disjointness representation T [m] of Gm defined by T [m] (x1 , . . . , xm ) := {(i, p) | p ∈ Txi }, see Lemma 4.1.
+In the following, we write L[m] , K[m] , and D[m] for L(T [m] ), K(T [m] ), and D(T [m] ) when T is clear
+from context. In particular, we have
+n
+o
+⊗(i−1)
+⊗(m−i)
+L[m] = span 1X
+⊗ χp ⊗ 1X
+i ∈ [m], p ∈ P ,
+where, recall, χp (x) = Jp ∈ Tx K.
+In this work we consider disjointness representations whose corresponding incidence spaces (in
+any dimension m) are precisely the kernel of an optimal Schrijver dual certificate, as formalised in
+the following definition.
+Definition 2.12. A (P, r)-disjointness representation T of G is Schrijver-rigid if, for every m ≥ 1,
+m
+[m] .
+the graph Gm has a dual ϑ− certificate Qm at value βm = rv
+|P | such that ker Qm = L
+Combining Theorem 2.6 and Observation 2.9, we note that, for any graph G admitting a
+Schrijver-rigid representation, Schrijver’s bound must be tight, in the sense that α(G) = ϑ− (G).
+We can now state the following main technical result.
+Theorem 2.13. Let G be a connected non-bipartite graph. Suppose that G has a Schrijver-rigid
+tame disjointness representation. Then G has a commutativity gadget and CSPq (G) is RE-complete.
+7
+
+2.3
+
+Non-contextuality from tame Schrijver-rigidity
+
+We next outline the proof of Theorem 2.13. The key to the proof is the following result.
+Lemma 2.14. Let G be a connected non-bipartite graph admitting a (P, r)-disjointness tame representation with incidence space L. Let also H be a finite-dimensional Hilbert space. Take a family
+of projectors Px,p ∈ Proj(H) for x ∈ X m , p ∈ P satisfying the following conditions:
+1. the assignment x 7→ Px,p belongs to L[m] ⊗ End(H) for every p ∈ P ;
+2. [Px,p , Px,q ] = 0 for every x ∈ X m and every p, q ∈ P ;
+3. [Px,p , Py,q ] = 0 for every p, q ∈ P whenever x ∼Gm y.
+Then all projectors in the family commute with each other.
+Once the lemma above is established, Theorem 2.13 can be easily derived from the theory of
+quantum polymorphisms from [10], see Section 4.4.
+We are left to prove Lemma 2.14. Our strategy here is to first prove that, for any x ∈ X, the dual
+space of D is generated by the linear functionals δ −ϵa,b for a, b neighbours of x in G, where δ and ϵa,b
+assign to F ∈ D its common diagonal and the (a, b)-th entry, respectively. In particular, the span Lx
+of the latter functionals is independent of x. Then, for fixed p, q ∈ P , we consider the commutator
+map Cp,q : X m × X m → End(H) defined by Cp,q (x, y) := [Px,p , Py,q ] and we show that Cp,q belongs
+to K[m] ⊗ End(H). In particular, we can decompose the commutator as a linear combination of
+elements whose first factor lies in the edge kernel K[m] of the canonical power of the disjointness
+representation. This means that we need to understand the shape of K[m] . The main technical part
+of our proof is to show that K[m] in fact factors along its m one-dimensional components. More
+m
+precisely, letting ιi be the embedding CX → CX defined by ιi (f ) = 1⊗(i−1) ⊗ f ⊗ 1⊗(m−i) , we show
+the following.
+L
+Lemma 2.15. Fix m ≥ 1. Assume that G is connected and non-bipartite. Then K[m] = i∈[m] ιi (K).
+It is then immediate to show that each factor of Cp,q according to this decomposition belongs
+to D ⊗ End(H). From this, a straightforward argument using Jacobi identity shows that the commutator Cp,q trivialises and, thus, all projectors in the family commute with each other. This
+proves Lemma 2.14.
+
+2.4
+
+Schrijver-rigidity in association schemes
+
+In order to use the RE-completeness condition of Theorem 2.13 in practice, it is convenient to
+focus on particularly symmetric graph classes where Schrijver-rigidity can be rephrased in terms of
+spectral conditions. Graphs derived from association schemes give a nice framework for constructing
+such families. We start by recalling some standard notions from the theory of association schemes,
+see e.g. [14, 4, 5, 2, 18, 8, 17].
+Definition 2.16. A (symmetric) association scheme on a finite set X is a family X = {A0 , A1 , . . . , As }
+of nonzero symmetric Boolean X × X matrices such that
+A0 = I,
+
+s
+X
+
+Ai = J,
+
+Ai Aj = Aj Ai ∈ spanC {A0 , . . . , As } (i, j ∈ {0, . . . , s}).
+
+i=0
+
+8
+
+All schemes appearing in this paper are symmetric, and by the expression “association scheme”
+we mean a symmetric association scheme. Observe that the matrices Ai in X can be seen as the
+adjacency matrices of a partition X × X = R0 ⊔ · · · ⊔ Rs . The complex span C[X] of the matrices
+in X is the Bose–Mesner algebra of X. It has a second distinguished
+Ps basis of pairwise orthogonal
+−1
+real projection matrices E0 = |X| J, E1 , . . . , Es , which satisfy j=0 Ej = I. Note that the set
+{E0 , E1 , . . . , Es } is a PVM onto the Hilbert space CX with outcome set {0, . . . , s}.
+It will be useful to keep in mind that both the primal basis (Ai )i and the dual basis (Ej )j are
+orthogonal with respect to the Frobenius inner product (see e.g. [18, § 3.5]). Indeed, since the
+relations Ri are pairwise disjoint,
+X
+⟨Ai , Ak ⟩ = Tr(Ai Ak ) =
+(Ai )xy (Ak )xy = δik |Ri |.
+(4)
+x,y∈X
+
+Moreover, since the dual basis consists of mutually orthogonal idempotents, we have
+⟨Ej , Eℓ ⟩ = Tr(Ej Eℓ ) = δjℓ Tr(Ej ) = δjℓ rank(Ej ).
+
+(5)
+
+The spaces Ej CX are called the primitive modules of X, and since Ei , Ej are orthogonal for i ̸= j,
+the modules Ei CX and Ej CX are orthogonal for the standard inner product on CX . Moreover,
+E0 CX is C1X . We shall consider the change-of-basis matrix P := (Pji )0≤j,i≤s satisfying
+Ai =
+
+s
+X
+
+Pji Ej ,
+
+j=0
+
+so that Pji is the eigenvalueP
+of Ai on Ej CX . For Γ ⊆ [s], the derived graph GΓ has vertex set X
+and adjacency matrix AΓ = i∈Γ Ai .
+The independence number of GΓ admits the following upper bound, due to Delsarte. Define
+αDel (GΓ ) := min
+
+b∈Rs+1
+
+1⊤ b
+
+subject to b0 = 1,
+b ≥ 0,
+
+(6)
+
+(P ⊤ b)i ≤ 0 (i ∈ [s] \ Γ).
+Theorem 2.17 ([14]). Let X be an association scheme, and let GΓ be a derived graph of X. Then
+α(GΓ ) ≤ αDel (GΓ ).
+It was shown in [31] that, in fact, Delsarte’s bound αDel (which is formulated via a linear
+program) is equal to Schrijver’s SDP bound ϑ− for any GΓ . Our goal is to prove a “rigidity”
+version of this fact: we aim to define a Delsarte rigidity condition (fully in terms of LP constraints)
+which coincides with Schrijver’s rigidity when the latter is restricted to graph classes derived from
+association schemes.
+First of all, we need to define what it means for a disjointness representation to preserve the
+scheme structure. Let T be a (P, r)-disjointness representation of a derived graph G = GΓ , with
+incidence space L = C1 ⊕ U .
+Definition
+2.18. The representation T is scheme-compatible if there is a set Λ ⊆ [s] such that
+L
+U = j∈Λ Ej CX . We call Λ the index set of T .
+As in Section 2.2, we need to take higher powers of a given association scheme, see e.g. [33, §3].
+9
+
+Definition 2.19 ([33]). Let X be an association scheme over X. For m ≥ 1, the tensor-power
+scheme (or direct-power scheme) X[m] is the association scheme over the set X m whose primal and
+dual bases are
+Ej := Ej1 ⊗ · · · ⊗ Ejm ,
+Ai := Ai1 ⊗ · · · ⊗ Aim ,
+where i = (i1 , . . . , im ) and j = (j1 , . . . , jm ) belong to {0, . . . , s}m .
+For a scheme-compatible representation, we set Λ[m] = {0} ∪ {jei | j ∈ Λ, i ∈ [m]}, so
+M
+m
+L[m] =
+Ej CX .
+
+(7)
+
+j∈Λ[m]
+
+Note that the eigenvalue of Ai on Ej CX
+
+Ai Ej = 
+
+
+O
+
+Aiℓ  
+
+ℓ∈[m]
+
+m
+
+is Pj,i :=
+
+Q
+
+ℓ∈[m] Pjℓ iℓ . Indeed,
+
+Aiℓ Ejℓ =
+
+O
+
+
+O
+
+O
+
+Ejℓ  =
+
+ℓ∈[m]
+
+Pjℓ iℓ Ejℓ =
+
+O
+
+Pjℓ iℓ
+
+ℓ∈[m]
+
+ℓ∈[m]
+
+ℓ∈[m]
+
+Y
+
+Ejℓ = Pj,i Ej . (8)
+
+ℓ∈[m]
+
+Every matrix Fm in the Bose–Mesner algebra of the m-th tensor-power scheme has unique expansions
+X (m)
+X (m)
+X (m)
+(m)
+Fm =
+fi Ai =
+λj Ej ,
+λj =
+fi Pj,i .
+(9)
+i
+
+j
+
+i
+
+Observe that
+⟨Ai , Fm ⟩ =
+
+X
+
+(m)
+
+λj
+
+⟨Ai , Ej ⟩ =
+
+X
+
+j
+
+(m)
+
+λj
+
+Tr(Ai Ej ) =
+
+j
+
+X
+
+(m)
+
+λj
+
+Pj,i Tr(Ej ) =
+
+j
+
+X
+
+(m)
+
+λj
+
+Pj,i rank(Ej ),
+
+j
+
+(10)
+where the first equality comes from eq. (9), the third comes from eq. (8), and the fourth is true
+since Ej is a projector. We can now define a version of Schrijver-rigidity for association schemes.
+Let µ = r/|P |.
+Definition 2.20. A scheme-compatible disjointness representation of GΓ with index set Λ is
+Delsarte-rigid if, for every m ≥ 1, there exists a real symmetric matrix Fm in the Bose–Mesner
+algebra of the m-th tensor-power scheme such that, expressing Fm as in eq. (9),
+(m)
+
+λ0
+
+= 1,
+
+(m)
+
+(m)
+
+= µ,
+
+fi
+
+(m)
+
+=0
+
+⇐⇒
+
+f0
+λj
+
+(D1)
+
+≥ 0 (j ̸= 0),
+
+λj
+
+(m)
+
+≤0
+
+i∈
+/ Γm ∪ {0} ,
+
+j ∈ Λ[m] \ {0}.
+
+
+
+(D2)
+(D3)
+
+It is easy to see directly from the definition above that, if GΓ admits a Delsarte-rigid representation, then Delsarte’s bound in Theorem 2.17 must be tight. Indeed, take the certificate F1 for
+(1)
+m = 1, and define bj := λj rank(Ej ) for j ∈ {0, . . . , s}. Since rank(E0 ) = rank(J) = 1, (D1)
+implies b0 = 1 and b ≥ 0. Moreover, for each i ∈ [s] \ Γ,
+X
+(1)
+(1)
+(P ⊤ b)i =
+Pji λj rank(Ej ) = ⟨Ai , F1 ⟩ = fi ⟨Ai , Ai ⟩,
+j
+
+10
+
+where we have used eq. (10) and eq. (4). This is nonpositive by virtue of (D2). Finally, using (D2)
+again,
+X (1)
+(1)
+1⊤ b =
+λj rank(Ej ) = Tr(F1 ) = vf0 = µv.
+j
+
+It follows that αDel (GΓ ) ≤ µv, while Observation 2.9 implies that α(GΓ ) ≥ µv. Hence, Theorem 2.17
+implies α(GΓ ) = αDel (GΓ ).
+We can now lift the equality between ϑ− and αDel to the level of rigid disjointness representations:
+for any GΓ , Delsarte-rigidity and Schrijver-rigidity coincide.
+Lemma 2.21. Let G = GΓ be a derived graph of an association scheme. Then a disjointness
+representation of G is Delsarte-rigid if, and only if, it is Schrijver-rigid.
+A consequence of this is that checking applicability of our RE-completeness criterion Theorem 2.13 is particularly simple if the given graph is derived from an association scheme: the SDP
+condition of Definition 2.12 can be safely replaced by the LP condition of Definition 2.20; the latter
+can be easily checked as long as the matrix P of eigenvalues of the scheme is known (which will
+be the case for the families of graphs we will consider in Section 6). We point out that the same
+mechanism was used in [11] to simplify the problem of exhibiting fooling certificates for a relaxation
+combining SDP and affine integer programming applied to the approximate graph homomorphism
+problem [6].
+
+2.5
+
+The classic metric association schemes
+
+Finally, we apply our framework to graphs derived from the Johnson, Grassmann, and Hamming
+schemes. In each scheme, we consider two natural derived graphs: the maximum-distance graph
+and the complement of the distance-one graph.
+For the maximum-distance graphs of the Johnson and Grassmann schemes, which are the Kneser
+and q-Kneser graphs, our spectral condition has a particularly simple witness, given by a disjointness
+representation such that the non-constant part U of the incidence space is the eigenspace of the
+adjacency matrix corresponding to its least eigenvalue τ . We call such a representation Hoffmanrigid, as formalised in Definition 5.2. (In particular, similarly to the Schrijver and Delsarte cases,
+the existence of a Hoffman-rigid representation implies that the Hoffman ratio bound [19] on the
+independence number is tight.) The maximum-distance Hamming graph is the categorical power
+Kqd . Since it is homomorphically equivalent to Kq , its quantum homomorphism problem is equivalent
+to quantum q-colouring, whose RE-completeness for q ≥ 3 is already known [13, 12].
+The complements of the distance-one graphs require more flexible certificates. Indeed, when the
+scheme has diameter at least three (so that the two classes of derived graphs do not coincide), we
+show that Hoffman’s ratio bound is not tight, so no Hoffman-rigid representation can exist and we
+need to use the full power of Delsarte. We construct representations using (k − 1)-subsets in the
+Johnson case, (k − 1)-dimensional subspaces in the Grassmann case, and axis-parallel lines in the
+Hamming case. In general, the resulting incidence spaces contain several primitive modules on which
+the adjacency matrix has different eigenvalues. We therefore construct a suitable linear combination
+of the edge-relation matrices that acts as the common scalar −1 on all these nonconstant incidence
+modules, while keeping the remaining eigenvalues in the required interval.
+Finally, the Kneser family includes the odd graphs On = KG(2n − 1, n − 1), for n ≥ 2. These
+graphs are C4 -free, so a result of [12] allows us to pass from oracular to non-oracular commutativity
+gadgets. Our construction therefore settles the question posed therein about commutativity gadgets
+for odd graphs in the non-oracular setting, too, and establishes RE-completeness in both models.
+11
+
+2.6
+
+Outlook
+
+The main technical contribution of this work is a spectral method for establishing non-contextuality
+of quantum polymorphisms, combining an equality analysis of Schrijver’s bound on the projectivepacking number with structural ideas from Erdős–Ko–Rado theory. While this method allows us
+to make progress towards a quantum Hell–Nešetřil classification by settling the complexity of some
+natural graph classes, it provably does not capture the whole landscape of RE-complete quantum
+graph homomorphism problems for two reasons:
+• Some graphs admit no commutativity gadget and nevertheless give rise to an RE-complete
+quantum homomorphism problem. The diamond graph K4 minus an edge is a simple example: it admits contextual quantum endomorphisms [12, Example 5.12], but it is homomorphically equivalent to K3 , so its quantum homomorphism problem is RE-complete [21, 13].
+The diamond graph is not a core but, as shown below by the Moser spindle example, this
+phenomenon persists even for cores.
+• Other graphs admit commutativity gadgets but fail our spectral criterion. Odd cycles of
+length at least five provide examples: they admit commutativity gadgets [10] and are thus REcomplete, but Schrijver’s bound is not tight on them. Consequently, they admit no Schrijverrigid representation, and Theorem 2.13 does not apply.
+The Moser spindle. Let M be the Moser spindle [28], obtained from C5 by replacing two nonadjacent vertices by copies of K2 . More explicitly, its vertices are partitioned into cyclically ordered
+fibres
+F0 = {a0 , a1 },
+F1 = {b},
+F2 = {c0 , c1 },
+F3 = {d},
+F4 = {e},
+each fibre inducing a clique, consecutive fibres being completely joined, and with no other edges. An
+independent set meets at most two fibres and contains at most one vertex from each, so α(M ) = 2
+and χ(M ) ≥ 4. Since M − v is 3-colourable for every vertex v, the graph is 4-vertex-critical and
+hence a core.
+Within each fibre of size 2, the two vertices can be swapped and this can be done in a way
+that the two swappings on F0 and F2 are not simultaneously diagonalisable. More precisely, choose
+noncommuting projectors P, R on C2 , and define a quantum function U by
+Uai ,ai = P,
+
+Uai ,a1−i = I − P,
+
+Uci ,ci = R,
+
+Uci ,c1−i = I − R
+
+(i ∈ {0, 1}),
+
+with Ux,x = I for x ∈ {b, d, e} and all unlisted entries zero. It is easy to see that this is a contextual
+quantum endomorphism, so M admits no commutativity gadget. Nevertheless, CSPq (M ) is REcomplete: the graph M ′ that coincides with M except that the edge between d and e is removed
+admits a q-definition in M (see [10] for the introduction to this concept) and therefore CSPq (M ′ )
+reduces to CSPq (M ), and M ′ is homomorphically equivalent to K3 , whose CSPq is RE-complete.
+Two classification problems. These examples distinguish a quantum Hell–Nešetřil classification
+from a characterisation of commutativity gadgets. The former asks whether CSPq (G) is RE-complete
+for every finite non-bipartite graph G; the latter asks which graphs have only non-contextual quantum polymorphisms.
+For the existence of commutativity gadgets, we believe a spectral characterisation remains a
+possibility (although, as argued above, it must necessarily go beyond our condition in Theorem 2.13).
+Commutativity gadgets are intrinsically “global”, in the sense that the same gadget should work for
+12
+
+any pair of vertices where commutation is required. This global requirement makes spectral rigidity
+properties natural candidates for a characterisation. Concretely, we ask the following question:
+Question 2.22. Is there a hierarchy of semidefinite relaxations for projective packings such that
+the existence of commutativity gadgets for graphs is characterised by a suitable rigidity condition
+at some finite level?
+In contrast, quantum-sound reductions can in principle make use of more general, “non-uniform”
+versions of Ji’s commutativity gadgets, whose existence appears unlikely to be captured via spectral
+tools alone. Hence, we expect progress towards a complexity classification to come from combining
+spectral arguments with combinatorial methods, such as the contextuality bifurcations of [10]. We
+leave this direction to future work.
+
+Acknowledgements
+The third, fourth, and fifth authors acknowledge funding from the project “Hamburg Quantum
+Computing”, co-financed by ERDF of the European Union and by the Fonds of the Hamburg
+Ministry of Science, Research, Equalities and Districts (BWFGB).
+
+AI statement
+During the preparation of this work, the authors used ChatGPT to assist with literature search,
+exploration and checking of mathematical arguments, and drafting and revision of the manuscript.
+Early partial results concerning Kneser graphs were obtained with the support of ChatGPT and
+subsequently improved by the authors. The connection with association schemes, Erdős-Ko-Rado
+theory, Schrijver’s theta number, and Roberson’s projective packings is due to the authors. The
+authors take full responsibility for the results, proofs, references, and final text.
+
+3
+
+Preliminaries on (multi)linear algebra
+
+Throughout the paper, graphs are finite, undirected, and loopless. For a positive integer m,
+ we
+write [m] = {1, . . . , m}. We let KG(n, k) denote the Kneser graph on the vertex set [n]
+k , in
+which two vertices are adjacent exactly when the corresponding sets are disjoint. α(G) denotes the
+independence number of G, i.e., the size of the largest independent set of G.
+For m ≥ 1, the categorical power Gm of G has vertex set X m , with
+(x1 , . . . , xm ) ∼Gm (y1 , . . . , ym )
+
+⇐⇒
+
+xi ∼G yi
+
+(i ∈ [m]).
+
+We let 1 denote the all-one vector of suitable size. J = 11⊤ denotes the square all-one matrix.
+We denote the zero vector by 0 and the zero matrix of suitable size by 0. We denote the identity
+matrix of suitable size by I. Given two square matrices A and B, we write A ⪯ B (or B ⪰ A) to
+indicate that the matrix B − A is positive semidefinite (PSD). We let Tr(A) denote the trace of A.
+For two complex matrices of the same size, their Frobenius inner product is ⟨A, B⟩ = Tr(A∗ B). We
+shall use the following standard result.
+Lemma 3.1 ([23, §2.4 Problem 12(c)]). Let A, B be square complex matrices and suppose that A is
+diagonalisable. Then [A, B] = 0 if, and only if, [A, [A, B]] = 0.
+
+13
+
+Proof. The forward implication is clear, so we prove the opposite one. Choose a basis in which
+A = diag(λ1 , . . . , λn ), and write B = (bij ). Then [A, B]ij = (λi − λj )bij and, consequently,
+[A, [A, B]]ij = (λi − λj )2 bij .
+The hypothesis therefore gives (λi − λj )2 bij = 0 for every i, j. If λi = λj , then [A, B]ij = 0; if
+λi ̸= λj , then bij = 0, and again [A, B]ij = 0. Hence, [A, B] = 0.
+For linear applications A, B, C on the same vector space, the commutator [A, B] = AB − BA
+satisfies the Jacobi identity [A, [B, C]] + [B, [C, A]] + [C, [A, B]] = 0.
+Given a complex vector space V , its dual space is V ∗ = HomC (V, C), the vector space of complexlinear functionals on V . Given a subspace S ⊆ V , the annihilator of S in V ∗ , denoted S 0 , is the
+space of functionals f ∈ V ∗ such that f |S = 0. If V is finite-dimensional and W is any complex
+vector space, there is a canonical linear isomorphism
+ΘV,W : V ⊗ W → Hom(V ∗ , W ),
+
+ΘV,W (v ⊗ w)(f ) := f (v) w.
+
+Taking W = C and identifying V ⊗ C with V , this specialises to the canonical double-dual isomorphism V ∼
+= V ∗∗ , which sends v ∈ V to the functional f 7→ f (v) on V ∗ .
+For a finite set X, we write CX for the space of complex-valued functions on X, with its standard
+Euclidean inner product denoted by ⟨−, −⟩. Given a space Z ⊆ CX and a finite-dimensional complex
+vector space W , we shall also identify Z ⊗ W with a space of W -valued functions on X via
+
+Z ⊗ W → W X,
+f ⊗ w 7→ x 7→ f (x) w .
+Concretely, this map sends u to x 7→ ΘZ,W (u)(evx ), where evx ∈ Z ∗ is the evaluation at x.
+Equivalently,
+P if w1 , . . . , wd is any basis of W , then a function F : X → W , written uniquely as
+F (x) = di=1 fi (x)wi , belongs to Z ⊗ W if, and only if, fi ∈ Z for every i ∈ [d]; note that this
+condition is independent of the chosen basis of W . Taking Z = W = CX , we also obtain the
+identification
+CX ⊗ CX ∼
+(f ⊗ g)(x, y) = f (x)g(y).
+= CX×X ,
+
+4
+
+Tame representations and Schrijver-rigidity
+
+In this section, we give a proof of Theorem 2.13. First, we shall derive some structural properties of
+the edge kernels of disjointness representations. Then, we will use them to obtain non-contextuality
+of quantum polymorphisms for any graph admitting a Schrijver-rigid tame representation.
+
+4.1
+
+Decomposing the edge kernel
+
+First of all, as anticipated in Section 2.2, we show that any disjointness representation of a graph
+can be naturally lifted to a representation of its powers.
+Lemma 4.1. Let G = (X, E) be an undirected graph with a (P, r)-disjointness representation T .
+Then the map T [m] : X m → [m]×P
+defined by T [m] (x1 , . . . , xm ) := {(i, p) | p ∈ Txi } is a disjointness
+r
+m
+representation of G .
+Proof. If S := T [m] (x1 , . . . , xm ) = T [m] (y1 , . . . , ym ), then {p | (i, p) ∈ S} = Txi = Tyi so by
+injectivity of T we get xi = yi for all i ∈ [m]. It follows that T [m] is injective. Furthermore, if
+(x1 , . . . , xm ) and (y1 , . . . , ym ) are adjacent in Gm , then Txi ∩ Tyi = ∅ for all i ∈ [m] and, thus,
+T [m] (x1 , . . . , xm ) ∩ T [m] (y1 , . . . , ym ) = ∅. Finally, given an arbitrary feature (i, p) ∈S[m] × P , there
+exists x ∈ X such that p ∈ Tx and therefore (i, p) ∈ T [m] (x, . . . , x) so that [m]×P = x T [m] (x).
+14
+
+m
+
+Let L[m] = L(T [m] ) = span{χ(i,p) | i ∈ [m], p ∈ P } ⊆ CX be the incidence space of the
+m
+X ⊗m
+disjointness representation T [m] . Recall that CX ∼
+= (CX )⊗m by
+Qmidentifying f1 ⊗ · · · ⊗ fm ∈ (C )
+with the vector whose component indexed by (x1 , . . . , xm ) is i=1 fi (xi ). Let ιi be the embedding
+m
+CX → CX defined by ιi (f ) = 1⊗(i−1) ⊗ f ⊗ 1⊗(m−i) . As a vector, the coefficient of (x1 , . . . , xm ) in
+ιi (f ) is therefore simply f (xi ). We also use the notation ιi for the induced embedding CX ⊗ CX →
+m
+m
+CX ⊗ CX . Note that we have χ(i,p) = ιi (χp ) and that ιi preserves orthogonality, from which the
+next lemma follows.
+L
+Lemma 4.2. L[m] = C1 ⊕ m
+i=1 Ui , where Ui = ιi (U ).
+P
+P
+Proof. We have L[m] = span{χi,p | i ∈ [m], p ∈ P } P
+=
+ιi (L) = C1X m + ιi (U ) and it remains to
+m
+prove that the sum is direct. Suppose that λ1X m +
+, um ∈ U . P
+Fix j ∈
+1 , . . .P
+P i=1 ιi (ui ) = 0 for some um−2
+[m]. Note that for i ̸= j we have ⟨ιi (ui ), ιj (uj )⟩ = x∈X m ui (xi )uj (xj ) = |X|
+( x ui (x))( x uj (x)) =
+0 since ui is orthogonal to C1X . Similarly, ⟨λ1X m , ιj (uj )⟩ = 0. It follows that ⟨ιj (uj ), ιj (uj )⟩ = 0
+and thus ιj (uj ) = 0.
+We next show that for all m ≥ 1, the edge kernel K[m] = K(T [m] ) can be decomposed into m
+summands from the edge kernel K.
+L
+Lemma 2.15. Fix m ≥ 1. Assume that G is connected and non-bipartite. Then K[m] = i∈[m] ιi (K).
+⃗ = {(x, y) | x ∼G y} for the set of oriented edges of G and set R = CE⃗ . Consider
+Proof. Write E
+the linear maps α, β : U → R defined by α(u)(x, y) = u(x) and β(u)(x, y) = u(y) for u ∈ U and
+(x, y) ∈ ⃗
+E. Since G has no isolated vertices, both maps are injective.
+We first show that C1E⃗ + α(U ) + β(U ) is a direct sum. Suppose that c1E⃗ + α(u) + β(v) = 0 for
+some c ∈ C and u, v ∈ U . Suppose that x, x′ are joined by a walk of length 2, say x ∼G y ∼G x′ .
+⃗ and (x′ , y) ∈ E,
+⃗ we obtain c1 ⃗ + u(x) + v(y) =
+Then evaluating the previous identity at (x, y) ∈ E
+E
+′
+′
+c1E⃗ + u(x ) + v(y) and therefore u(x) = u(x ). Iterating this argument shows that u(x) = u(x′ )
+whenever x, x′ are connected by a walk of even length. Since G is connected and non-bipartite, any
+two vertices are connected by such a walk and therefore u is constant on X. Since U ⊥ 1, it follows
+that u = 0. Similarly, we get v = 0 and then c = 0, hence the sum is direct.
+Choose a linear complement Z so that
+(11)
+
+R = C1E⃗ ⊕ α(U ) ⊕ β(U ) ⊕ Z.
+
+Let S = {C1E⃗ , α(U ), β(U ), Z}. Taking the m-fold tensor product of this decomposition gives the
+direct-sum decomposition
+!
+m
+M
+O
+m
+⃗
+CE ∼
+Sk .
+(12)
+= R⊗m =
+(S1 ,...,Sm )∈S m
+
+k=1
+
+L
+Recall that L[m] = C1 ⊕ i∈[m] Ui by Lemma 4.2. Distributing the tensor product L[m] ⊗ L[m]
+over these direct sums shows that any F ∈ K[m] ⊆ L[m] ⊗ L[m] admits a unique expression
+X
+X
+X
+F = λJ +
+Ai ⊗ 1 X m +
+1X m ⊗ B j +
+Hij ,
+(13)
+i∈[m]
+
+j∈[m]
+
+i,j∈[m]
+
+where λ ∈ C, Ai ∈ Ui , Bj ∈ Uj , and Hij ∈ Ui ⊗ Uj .
+m
+m
+For K ∈ CX ⊗ C X , define ρ(K) to be ρ(K)(e1 , . . . , em ) := K(x, y) where ei = (xi , yi ) for all
+i ∈ [m]. Write F̂ = ρ(F ) and use analogous notation for the restrictions of the terms in eq. (13).
+15
+
+⃗ for every k ∈ [m], the hypothesis of the lemma says that
+Since x ∼Gm y exactly when (xk , yk ) ∈ E
+F̂ = 0.
+Fix distinct i, j ∈ [m]. Let Pij be the direct summand in eq. (12) having α(U ) in coordinate i,
+β(U ) in coordinate j, and C1E⃗ in every other coordinate. Let πij denote the coordinate projection
+onto Pij associated with the direct-sum decomposition in eq. (12).
+We claim that πij (F̂ ) = Ĥij . Indeed, fix a, b ∈ [m] and choose a rank-1 tensor decomposition
+P
+⃗m
+Hab = N
+ℓ=1 ιa (uℓ ) ⊗ ιb (vℓ ), where uℓ , vℓ ∈ U . For e = (e1 , . . . , em ) ∈ E , with ei = (xi , yi ) for
+i ∈ [m], we have
+Ĥab (e) =
+
+=
+
+=
+
+N
+X
+ℓ=1
+N
+X
+ℓ=1
+N
+X
+
+ιa (uℓ )(x)ιb (vℓ )(y)
+
+uℓ (xa )vℓ (yb )
+(14)
+
+α(uℓ )(ea )β(vℓ )(eb ).
+
+ℓ=1
+
+P
+⊗(a−1) ⊗ α(u ) ⊗ 1⊗(b−a−1) ⊗ β(v ) ⊗ 1⊗(m−b)
+If a ̸= b (say, a < b), this shows that Ĥab = N
+ℓ
+ℓ
+ℓ=1 1
+and thus Ĥab belongs to Pab . Its component in Pij is therefore zero unless (a, b) = (i, j). Suppose
+now a = b. By eq. (14), Ĥaa (e) depends only on ea , so
+Ĥaa ∈ C1⊗a−1
+⊗ R ⊗ C1⊗m−a
+.
+⃗
+⃗
+E
+
+E
+
+This shows that every summand occurring in Ĥaa has C1E⃗ in every tensor-coordinate other than
+a. Hence πij (Ĥaa ) = 0, because every nonzero element of Pij has nonconstant factors in the two
+distinct coordinates i and j.
+Similarly, ρ(λ1X m ×X m ) ∈ C1E⃗ m , ρ(Aa ⊗ 1X m ) ∈ C1⊗a−1
+⊗ R ⊗ C1⊗m−a
+, and ρ(1X m ⊗ Bb ) ∈
+⃗
+⃗
+E
+
+E
+
+C1⊗b−1
+⊗ R ⊗ C1⊗m−b
+. None of these terms has a component in Pij . It follows that πij (F̂ ) = Ĥij .
+⃗
+⃗
+E
+E
+Let ιij : α(U ) ⊗ β(U ) → Pij be the canonical isomorphism obtained by inserting 1E⃗ in every
+coordinate other than i and j. By eq. (14), we have 0 = πij (F̂ ) = Ĥij = ιij ((α ⊗ β)(Hij )) . The
+maps α and β are injective, and tensor products of injective linear maps between complex vector
+spaces are injective. Since ιij is also injective, we conclude that Hij = 0. This holds for every i ̸= j.
+For each i ∈ [m], define hi = A′i ⊗ 1X + 1X ⊗ Bi′ + Hii′ , where A′i , Bi′ ∈ U and Hii′ ∈ U ⊗ U are
+such that Ai = ιi (A′i ), Bi = ιi (Bi′ ), and Hii = ιi (Hii′ ). Then hi ∈ L ⊗ L, and eq. (13) reduces to
+X
+F = λJ +
+ιi (hi ).
+(15)
+i∈[m]
+
+For an element k of CX ⊗ CX , define similarly as above k̂ ∈ R to be k̂(e) = k(x, y) for every e = (x, y) ∈ ⃗
+E. Note that (ρ ◦ ιi )(k)(e1 , . . . , em ) = k̂(e) for all e1 , . . . , em ∈ ⃗
+E. We claim
+′
+⃗
+⃗
+that each ĥi is constant on E. Fix i ∈ [m] and two ordered edges e, e ∈ E. For each a ̸= i,
+choose an ordered edge ea ∈ ⃗
+E. Evaluate eq. (15) P
+on the tuples (e1 , . . . , ei−1 , e, ei+1
+, . . . , em ) and
+P
+′
+′
+(e1 , . . . , ei−1 , e , ei+1 , . . . , em ). This gives λ+ ĥi (e)+ a̸=i ĥa (ea ) = 0 and λ+ ĥi (e )+ a̸=i ĥa (ea ) =
+0, since ρ(F ) = 0 by assumption. Subtracting gives hi (e) = hi (e′ ). Thus there is some
+λi ∈ C such
+⃗ gives λ+ P
+that ĥi (e) = λi for every e ∈ ⃗
+E. Evaluating eq. (15) on any (e1 , . . . , em ) ∈ E
+i∈[m] λi = 0.
+
+16
+
+Define Di = hi − λi (1X ⊗ 1X ). Then Di ∈ L ⊗ L and Di (x, y) = 0 whenever x ∼G y, thus
+Di ∈ K. Moreover,
+X
+X
+
+ιi (Di ),
+ιi Di + λi (1X ⊗ 1X ) =
+F = λ1X m ×X m +
+i∈[m]
+
+i∈[m]
+
+S
+which proves that K[m] = span i
+Lιi (K).
+We now argue that the sum
+ιi (K) is indeed direct. Suppose that
+X
+ιi (Di ) = 0
+
+(16)
+
+i
+
+for some D1 , . . . , Dm ∈ K. Fix edges ea = (xa , ya ) for all a ∈ [m]. Let i ∈ [m], and x, x′ , y, y ′ ∈ X
+be arbitrary. Let x = (x1 , . . . , xi−1 , x, xi+1 , . . . , xm ) and x′ = (x1 , . . . , xi−1 , x′ , xi+1 , . . . , xm ) and
+similarly for y and y′ . Considering the coefficients of the tensor in eq. (16) at (x, y) and (x′ , y′ ),
+we obtain Di (x, y) = Di (x′ , y ′ ) and thus Di is a constant tensor. Moreover, since Di ∈ K, it must
+be the zero tensor, which concludes the proof.
+A way to understand Lemma 2.15 in elementary terms is the following. Suppose that F : X m ×
+X m → C is a function such that F (x, y) = 0 whenever x and y are adjacent in Gm , and such
+that F is a linear combination of functions of the form (x, y) 7→ Jp ∈ Txi KJq ∈ Tyj K for i, j ∈ [m]
+and p, q ∈ P . Then there exist F1 , . . . , Fm : X × X → C such that Fi (x, y) = 0 for every i ∈ [m]
+whenever x and y are adjacentP
+in G; each is in the span of the functions (x, y) 7→ Jp ∈ Tx KJq ∈ Ty K
+m
+for p, q ∈ P ; and F (x, y) =
+i=1 Fi (xi , yi ) holds. We also note the following simple corollary
+of Lemma 2.15.
+Corollary 4.3.
+L Let W be a vector space, and suppose that G is connected and non-bipartite. Then
+K[m] ⊗ W = m
+i=1 ιi (K) ⊗ W.
+
+4.2
+
+Two more edge-kernel lemmas
+
+We next prove two simple facts on the edge kernel of a disjointness representation, which shall be
+useful later in Section 6. They are not needed for the proof of Theorem 2.13, so readers who wish
+to proceed directly to that proof may skip ahead to Section 4.3.
+Lemma 4.4. Let T be a (P, r)-disjointness representation of a graph G. Suppose that (i) for every
+y ∈ X the functions in L supported on X \ NG (y) are precisely span{χp | p ∈ Ty }; (ii) every Sp
+contains at least three vertices; and (iii) Tx ∩ Ty = {p} for any distinct x, y ∈ Sp . Then the edge
+kernel of T is
+K = span{χp ⊗ χp | p ∈ P }.
+In particular, every matrix in K is symmetric.
+Proof. Observe first that, for each p ∈ P and each pair x, y of adjacent vertices of G, we have
+(χp ⊗χp )(x, y) = χp (x)χp (y) = 0 since every feature fibre of T is independent. Hence, span{χp ⊗χp |
+p ∈ P } ⊆ K. Conversely, take F ∈ K. For each x, y ∈ X, consider the functions ϑy , φx ∈ CX defined
+by ϑy (z) = F (z, y) and φx (z) := F (x, z). Since F ∈ K, both ϑy and φx belong to L. Moreover, ϑy
+is supported on X \ NG (y) and φx is supported on X \ NG (x). Hence, by (i), there exist coefficients
+cp (y) and ep (x) for p ∈ P such that
+X
+X
+ϑy =
+cp (y)χp
+and
+φx =
+ep (x)χp .
+p∈Tx
+
+p∈Ty
+
+17
+
+It follows that
+F (x, y) = ϑy (x) =
+
+X
+
+cp (y)χp (x) =
+
+X
+
+cp (y)
+
+p∈Tx ∩Ty
+
+p∈Ty
+
+= φx (y) =
+
+X
+
+ep (x)χp (y) =
+
+X
+
+ep (x).
+
+p∈Tx ∩Ty
+
+p∈Tx
+
+Now fix some p ∈ P . Pick any z ̸= z ′ ∈ Sp , and choose z ′′ ∈ Sp \ {z, z ′ }, which exists by (ii). Using
+(iii), we find cp (z) = F (z ′′ , z) = ep (z ′′ ) = F (z ′′ , z ′ ) = cp (z ′ ) and, thus, cp is constant over Sp . By
+the same argument, ep is constant over Sp . Moreover, the two values are equal; call them γp . As a
+consequence,
+X
+X
+F (x, y) =
+γp =
+γp χp (x)χp (y),
+p∈Tx ∩Ty
+
+p∈P
+
+whence we deduce that F ∈ span{χp ⊗ χp | p ∈ P }.
+Lemma 4.5. Let T be a (P, r)-disjointness representation of a graph G. Suppose that its feature
+functions are linearly independent and K = span{χp ⊗ χp | p ∈ P }. Then D = CωT , where
+ωT ∈ CX×X is the matrix defined by ωT (x, y) := |Tx ∩ Ty |. Moreover, if every vertex of G has degree
+at least two, then T is tame.
+P
+P
+Proof. If F = p cp χp ⊗χp has constant diagonal λ, then the identity (2) gives p (cp −λ/r)χp = 0.
+P
+Linear independence therefore gives cp = λ/r for every p, and hence F = λr p χp ⊗ χp = λr ωT .
+This shows that D ⊆ CωT , and the converse inclusion is trivial.
+Suppose now that the minimum degree of G is at least two. Note first that ωT is symmetric. Fix
+a vertex u and choose distinct a, b ∈ NG (u). Suppose, for the sake of contradiction, that ∆u (ωT ) is
+0, so that in particular ωT (a, b) = ωT (a, a) and therefore |Ta ∩ Tb | = |Ta |. Since each Tx has size r,
+this means that Ta = Tb , which contradicts injectivity of T . Hence, K satisfies both (R1) and (R2),
+so T is tame.
+
+4.3
+
+Equality in Roberson’s bound and global commutativity for tame representations
+
+A key ingredient of our proof of Theorem 2.13 is a tightness analysis of Roberson’s bound in Theorem 2.6, which describes the case where the inequality involving the projective packing number and
+Schrijver theta is crisp. Recall the identification
+CX ⊗ W ∼
+= {W -valued functions on X}
+
+(17)
+
+described in Section 3.
+Theorem 2.7. Suppose that αp (G) = ϑ− (G), and let this be witnessed by a projective packing
+R = (Rx )x∈X ⊆ Proj(H) and a dual ϑ− certificate Q. Then the operator-valued function x 7→ Rx ,
+seen as an element of CX ⊗ End(H), lies in ker Q ⊗ End(H); equivalently, each of its scalar matrix
+entries belongs to ker Q.
+P
+Proof. Let d = dim H, let t = val(R) = d1 x∈X Tr(Rx ), and consider the X × X matrix M whose
+xy-entry is Mxy = d1 Tr(Rx Ry ). Set also P = M/t. It was proved in [29, Lemma 6.8.2] that P is
+feasible for the primal SDP formulation of ϑ− (G), in that it satisfies Tr(P ) = 1, Pxy = 0 whenever
+x ∼G y, P ≥ 0 entrywise, and P ⪰ 0. Moreover, the same proof shows that ⟨J, P ⟩ ≥ t. On the
+other hand, since Q is a dual ϑ− certificate at value t, weak duality gives ⟨J, P ⟩ ≤ t. Consequently,
+18
+
+⟨J, P ⟩ = t, so P and Q are both optimal. Complementary slackness then gives ⟨Q, P ⟩ = 0, and
+hence ⟨Q, M ⟩ = 0.
+P
+Consider now the tensor Ξ ∈ CX ⊗ End(H) associated with R; explicitly, Ξ = x∈X ex ⊗ Rx .
+Taking the inner product on CX ⊗ End(H) given by the tensor product of the standard Euclidean
+inner product ⟨−, −⟩ on CX and the usual Frobenius inner product ⟨A, B⟩H = Tr(A∗ B) on End(H),
+we find
+X
+
+
+Ξ, Q ⊗ idEnd(H) Ξ =
+ex ⊗ Rx , Q ⊗ idEnd(H) ey ⊗ Ry
+x,y∈X
+
+=
+
+X
+
+⟨ex ⊗ Rx , Qey ⊗ Ry ⟩
+
+x,y∈X
+
+=
+
+X
+
+Qxy Tr(Rx Ry ) = d⟨Q, M ⟩ = 0.
+
+(18)
+
+x,y∈X
+
+Since Q ⪰ 0, the operator Q ⊗ idEnd(H) is positive semidefinite. The vanishing of its quadratic form
+in eq. (18) therefore implies
+
+Ξ ∈ ker Q ⊗ idEnd(H) = (ker Q) ⊗ End(H),
+as required.
+The next lemma shall be used to prove that the projectors in a perfect quantum strategy
+associated with an m-ary quantum polymorphism (see Definition 4.6 in Section 4.4) must be fully
+commuting whenever the first factor of each “section” of the strategy (i.e., each function x 7→ Px,p )
+belongs to the m-dimensional incidence space L[m] of a tame disjointness representation.
+Lemma 2.14. Let G be a connected non-bipartite graph admitting a (P, r)-disjointness tame representation with incidence space L. Let also H be a finite-dimensional Hilbert space. Take a family
+of projectors Px,p ∈ Proj(H) for x ∈ X m , p ∈ P satisfying the following conditions:
+1. the assignment x 7→ Px,p belongs to L[m] ⊗ End(H) for every p ∈ P ;
+2. [Px,p , Px,q ] = 0 for every x ∈ X m and every p, q ∈ P ;
+3. [Px,p , Py,q ] = 0 for every p, q ∈ P whenever x ∼Gm y.
+Then all projectors in the family commute with each other.
+Proof. Recall that D is the subspace of the edge kernel K consisting of all F ∈ K whose diagonal is
+constant. Let D∗ be the dual space of D, and consider the linear functional δ ∈ D∗ that associates to
+F ∈ D the common diagonal value of F . Also, for a, b ∈ X, consider the linear functional εa,b ∈ D∗
+defined by εa,b (F ) := F (a, b). Thus, δ = εa,a and the choice does not depend on a ∈ X. For fixed
+x ∈ X, consider the space
+Lx = span{δ − εa,b | a, b ∈ NG (x)} ⊆ D∗ .
+Recall also the definition of the operator ∆x : D → CNG (x)×NG (x) given in eq. (3), and note that
+
+19
+
+∆x (−)a,b = δ − εa,b . The annihilator of Lx in D∗∗ ≃ D is the space
+L0x = {ϕ ∈ D∗∗ | ϕ|Lx = 0}
+= {ϕ : D∗ → C | ϕ(δ − εa,b ) = 0 ∀a, b ∈ NG (x)}
+≃ {F ∈ D | (δ − εa,b )(F ) = 0 ∀a, b ∈ NG (x)}
+= {F ∈ D | (∆x F )a,b = 0 ∀a, b ∈ NG (x)}
+= {F ∈ D | ∆x F = 0}
+= ker ∆x .
+Since D is finite-dimensional, L0x is isomorphic to the orthogonal complement of Lx in D∗ . The
+fact that the representation is tame requires that ∆x is injective for each x; i.e., ker ∆x = {0}. It
+follows that L0x = {0}, so Lx = D∗ .
+Next, fix p, q ∈ P , and consider the commutator map Cp,q : X m × X m → End(H) defined by
+Cp,q (x, y) := [Px,p , Py,q ]. We claim that Cp,q belongs to L[m] ⊗ L[m] ⊗ End(H). To see why, observe
+that by condition 1. there
+(fi )i∈I , (gj )j∈J ⊆ L[m] and (Ai )i∈I , (Bj )j∈J ⊆
+P exist finite collections P
+End(H) such that Px,p = i∈I fi (x)Ai and Py,q = j∈J gj (y)Bj for each x, y ∈ X m . By bilinearity
+of the commutator,
+X
+Cp,q (x, y) = [Px,p , Py,q ] =
+fi (x)gj (y)[Ai , Bj ].
+i,j
+
+This means that Cp,q admits the decomposition
+X
+Cp,q =
+fi ⊗ gj ⊗ [Ai , Bj ] ∈ L[m] ⊗ L[m] ⊗ End(H),
+i,j
+
+which proves the claim. Furthermore, condition 3. states that Cp,q (x, y) = 0 whenever x ∼Gm y.
+It follows that Cp,q ∈ K[m] ⊗ End(H). We can then apply Corollary 4.3 with W
+P = End(H), from
+which we get that there exist Dip,q ∈ K ⊗ End(H) for i ∈ [m] such that Cp,q = i (ιi ⊗ idW )(Dip,q ).
+Thus,
+[Px,p , Py,q ] =
+
+m
+X
+
+Dip,q (xi , yi ).
+
+(19)
+
+i=1
+
+P
+Furthermore, condition 2. implies that i Dip,q (xi , xi ) = 0 for each x ∈ X m . We can now vary one
+coordinate at a time to see that each Dip,q has constant diagonal. Indeed, for any i ∈ [m], choose
+x, y ∈ X m that only differ at position i. Evaluating the previous sum at x and y and subtracting,
+we get Dip,q (xi , xi ) = Dip,q (yi , yi ). Thus, Dip,q ∈ D ⊗ End(H).
+If p = q, condition (R1) makes the right side of eq. (19) symmetric in x, y, whereas the left side
+is antisymmetric. Hence,
+[Px,p , Py,p ] = 0
+
+(20)
+
+for each x, y ∈ X m .
+Suppose now that p ̸= q. Let Θ(Dip,q ) : D∗ → End(H) correspond to Dip,q under the canonical
+identification Θ : D ⊗ End(H) ∼
+= Hom(D∗ , End(H)) described in Section 3, so that in particular
+Θ(Dip,q )(εa,b ) = Dip,q (a, b).
+
+(21)
+
+Fix a tuple z ∈ X m and a coordinate j ∈ [m]. We claim that
+[Pz,p , Djp,q (a, b)] = 0
+20
+
+(22)
+
+for each a, b ∈ X. For any x, y ∈ X m , eq. (20) and the Jacobi identity give
+[Pz,p , [Px,p , Py,q ]] = [Px,p , [Pz,p , Py,q ]].
+
+(23)
+
+Choose now a, b ∈ NG (zj ). By definition of the edge kernel, εzj ,a − εzj ,b is the zero functional on D,
+and thus
+Θ(Djp,q )(εzj ,a − εzj ,b ) = 0.
+
+(24)
+
+Take two tuples y, y′ such that yj = a, yj′ = b, and yi = yi′ for each i ̸= j. We find
+[Pz,p , Py,q ] − [Pz,p , Py′ ,q ] =
+
+X
+
+(Dip,q (zi , yi ) − Dip,q (zi , yi′ )) =
+
+X
+
+Θ(Dip,q )(εzi ,yi − εzi ,yi′ ) = 0 (25)
+
+i∈[m]
+
+i∈[m]
+
+by eq. (24), so that [Pz,p , Py,q ] = [Pz,p , Py′ ,q ]. Choosing x so that xj = a and using that ϵa,a = δ,
+we deduce from the above and (23) that
+[Pz,p , [Px,p , Py,q ]] = [Pz,p , [Px,p , Py′ ,q ]]
+and, thus, by eq. (25),
+
+[Pz,p , Θ(Djp,q )(δ − εa,b )] = 0.
+
+Recalling that Lzj = D∗ , this means that [Pz,p , Θ(Djp,q )(ε)] = 0 for each ε ∈ D∗ . Applying eq. (21)
+with ε = εa,b for arbitrary a, b ∈ X, this proves the claimed eq. (22).
+Combining eq. (19) and eq. (22), we deduce that [Px,p , Py,q ] commutes with Px,p for each x, y ∈
+X m . Since projectors are diagonalisable, we can conclude via Lemma 3.1 that [Px,p , Py,q ] = 0, and
+the proof is finished.
+
+4.4
+
+Proving Theorem 2.13
+
+We can finally complete the proof of the main technical result of this paper, which we restate below
+for convenience.
+Theorem 2.13. Let G be a connected non-bipartite graph. Suppose that G has a Schrijver-rigid
+tame disjointness representation. Then G has a commutativity gadget and CSPq (G) is RE-complete.
+First, we describe the needed polymorphic tools.
+Definition 4.6 ([10]). Let G = (X, E) be a graph. An m-ary quantum polymorphism of G, for
+m ≥ 1, is a quantum homomorphism Q : Gm →q G. Explicitly, Q is a quantum function X m →q X
+satisfying the following two conditions:
+• Q(x1 ,...,xm ),x Q(y1 ,...,ym ),y = 0 whenever {xi , yi } ∈ E for each i ∈ [m] and {x, y} ̸∈ E;
+• [Q(x1 ,...,xm ),x , Q(y1 ,...,ym ),y ] = 0 for each x, y ∈ X whenever {xi , yi } ∈ E for each i ∈ [m].
+A quantum polymorphism is non-contextual if all its projectors commute.
+Definition 4.7 ([24]; see also [13, 12, 10]). Fix a graph H = (XH , EH ). A commutativity gadget
+for H is a graph G = (XG , EG ) with two distinguished vertices u, v ∈ XG satisfying the following
+properties:
+• For any quantum function Q : {u, v} →q XH such that Qu,a and Qv,b commute for all a, b ∈
+XH , there exists a quantum homomorphism Q′ : G →q H extending Q.
+21
+
+• For every quantum homomorphism Q : G →q H and all a, b ∈ XH , it holds that [Qu,a , Qv,b ] =
+0.
+We shall use the following result, which holds in the more general setting of arbitrary relational
+structures.
+Theorem 4.8 ([10]). A graph G admits a commutativity gadget if, and only if, all of its quantum
+polymorphisms are non-contextual.
+Non-bipartite graphs give rise to NP-complete CSPs [22]. In particular, unconditionally on
+P ̸= NP, it was shown in [9] that any non-bipartite graph pp-constructs 3-SAT; see, e.g., [3] for
+the terminology. Combining this with [10, Corollary 46] and [10, Theorem 50] we have that, if G
+additionally admits a commutativity gadget, then CSPq (3-SAT) (which is known to be RE-complete
+by [25, 27]) reduces in logspace to CSPq (G). As a consequence, we obtain the following.
+Corollary 4.9. If all quantum polymorphisms of a non-bipartite graph G are non-contextual, then
+CSPq (G) is RE-complete.
+Proof of Theorem 2.13. Let T be a tame Schrijver-rigid (P, r)-disjointness representation of G. Recall that v = |X|, µ = |Pr | , and Sp denotes the feature fibre of p ∈ P . Fix m ≥ 1, and let
+Q : Gm →q G be an m-ary quantum polymorphism of G over a nontrivial Hilbert space H. For
+x ∈ X m and p ∈ P , define the operators
+X
+Px,p :=
+Qx,a .
+a∈Sp
+
+Each Px,p is a projector, since it is a sum of projectors lying in a single PVM. Note also that
+[Px,p , Px,q ] = 0 for each p, q ∈ P . Moreover, since |Ta | = r for every a ∈ X,
+X
+X
+Px,p =
+|Ta |Qx,a = rI.
+p∈P
+
+a∈X
+
+The oracular condition also gives [Px,p , Py,q ] = 0 whenever x ∼Gm y. We now aim to prove that
+condition (1) of Lemma 2.14 holds. To that end, we use the projective-packing bound. Observe
+that, for any fixed p ∈ P , we have Px,p Py,p = 0 whenever x ∼Gm y, since any two vertices in the
+independent set Sp are non-adjacent. Hence, the family (Px,p )x∈X m is a projective packing of Gm ,
+whose value is
+X
+1
+Tr(Px,p ).
+tp :=
+dim H
+m
+x∈X
+
+Let now Qm be a dual ϑ− certificate of Gm at value µv m with ker Qm = L[m] witnessing that T is
+Schrijver-rigid. We know from Theorem 2.6 that
+tp ≤ αp (Gm ) ≤ ϑ− (Gm ) ≤ µv m
+
+(26)
+
+for each p ∈ P . On the other hand, summing over p gives
+X
+p∈P
+
+tp =
+
+X
+1
+Tr(rI) = rv m = |P |µv m ,
+dim H
+m
+x∈X
+
+so eq. (26) holds with equality for every p. We can then apply Theorem 2.7 to conclude that the
+function x 7→ Px,p lies in ker Qm ⊗ End(H) = L[m] ⊗ End(H) for each p. This means that the
+22
+
+projectors Px,p verify all conditions of Lemma 2.14, and we deduce that they all commute with each
+other.
+Fix x ∈ X m and a ∈ X, and label the elements of Ta by p1 , . . . , pr . Orthogonality and idempotency of the members of the PVM (Qx,b )b∈X gives
+
+ 
+
+
+
+Y
+Y X
+X
+X
+X
+Qx,b = 
+Qx,b1  · 
+Qx,b2  · · · · · 
+Px,p =
+Qx,br 
+p∈Ta
+
+p∈Ta b∈Sp
+
+b1 ∈Sp1
+
+X
+
+X
+
+=
+b∈
+
+T
+
+Qx,b =
+
+b2 ∈Sp2
+
+br ∈Spr
+
+Qx,b .
+
+b∈X
+Ta ⊆Tb
+
+j∈[r] Spj
+
+All sets Tb have size r, so Ta ⊆ Tb implies Ta = Tb . Injectivity of the disjointness representation
+then gives b = a. Thus,
+Y
+Qx,a =
+Px,p .
+p∈Ta
+
+Every projector Qx,a is then a product of globally commuting projectors. Therefore, all projectors
+in the family (Qx,a )x∈X m ,a∈X commute with each other, and Q is non-contextual. Applying Corollary 4.9, we deduce that CSPq (G) is RE-complete.
+
+5
+
+Schrijver-rigidity in association schemes
+
+In this section, we shall fix a (symmetric) association scheme X = {A0 , A1 , . . . , As } and follow the
+notation of Section 2.4. P
+Recall that, for a set Γ ⊆ [s], the derived graph GΓ has vertex
+P set X and
+X
+adjacency matrix AΓ = i∈Γ Ai . It is regular, and its eigenvalue on Ej C is ηj (Γ) = i∈Γ Pji . Its
+complement is also derived, with relation set [s] \ Γ. Note that, if GΓ is derived from the original
+m
+scheme and Gm
+Γ is its m-th categorical power, then the adjacency matrix of GΓ is
+!⊗m
+⊗m
+A(Gm
+=
+Γ ) = A(GΓ )
+
+X
+
+Ai
+
+=
+
+i∈Γ
+
+X
+
+Ai ,
+
+i∈Γm
+
+[m] with relation set Γm ⊆ [s]m . We write
+so Gm
+Γ is derived from the tensor-power scheme X
+(m)
+
+E0
+
+:= E0 = E0⊗m = |X|−m J
+
+when the underlying set X and the value of m are clear.
+Let T be a (P, r)-disjointness representation of a derived graph G = GΓ , with incidence space
+L = C1 ⊕ U . As always, write v = |X| and µ = r/|P |. Recall the definition of a scheme-compatible
+representation given in Section 2.4. Observe that, for such a representation,
+M
+m
+Ui = (E0 CX )⊗(i−1) ⊗ U ⊗ (E0 CX )⊗(m−i) =
+Ejei CX ,
+j∈Λ
+
+where Ui is given in Lemma 4.2 and Λ is the index set of the representation (see Definition 2.18).
+Lemma 2.21. Let G = GΓ be a derived graph of an association scheme. Then a disjointness
+representation of G is Delsarte-rigid if, and only if, it is Schrijver-rigid.
+
+23
+
+Proof. Suppose first that T is a Delsarte-rigid (P, r)-disjointness representation. Fix m ≥ 1, put
+N = v m , and let Fm be a a witness of Delsarte-rigidity (as in Definition 2.20). Set Qm := N Fm − J.
+Since J = N E0 , condition (D1) gives Qm ⪰ 0, while (D2) gives diagonal entries µN − 1 and entries
+at most −1 on distinct nonadjacent pairs. Hence, Qm is a dual ϑ− certificate for Gm at value
+m
+µN = rv
+|P | . Furthermore, by (D3) and (7),
+ker Qm =
+
+M
+
+Ej CX
+
+m
+
+= L[m] .
+
+j∈Λ[m]
+
+Thus Qm is the certificate required by Schrijver-rigidity in Definition 2.12.
+Conversely, suppose that T is Schrijver-rigid. Since every feature fibre Sp is independent and the
+certificate Q1 gives ϑ− (G) ≤ µv,PTheorem 2.6 implies that |Sp | ≤ α(G) ≤ ϑ− (G) ≤ µv. Reasoning
+as in Observation 2.9, we find p∈P |Sp | = rv = |P |µv, and it follows that |Sp | = µv for every
+p ∈ P.
+For each i ∈ {0, . . . , s}m , let Ri denote the binary relation over X m corresponding to Ai , and let
+Πm be the Frobenius-orthogonal projection onto the Bose–Mesner algebra C[X[m] ] of X[m] . Recall
+from Section 2.4 that both families (Ai )i and (Ej )j are Frobenius-orthogonal bases of C[X[m] ]. Hence,
+m
+m
+for each matrix M ∈ CX ×X , we have
+
+
+X ⟨Ai , M ⟩
+X 1
+X
+X ⟨Ej , M ⟩
+X Tr(Ej M )
+
+Πm M =
+Ai =
+Mu,v  Ai =
+Ej =
+Ej , (27)
+⟨Ai , Ai ⟩
+|Ri |
+⟨Ej , Ej ⟩
+rank(Ej )
+i
+
+i
+
+j
+
+(u,v)∈Ri
+
+j
+
+where the last equality holds since the Ej ’s are Hermitian and idempotents. Define Qm := Πm Qm .
+The primal expansion in eq. (27) shows that Qm is obtained by averaging the entries of Qm on each
+relation of the tensor scheme. Hence, Qm has diagonal µN − 1 and entries at most −1 on every
+nondiagonal nonedge relation. The dual expansion shows that Qm ⪰ 0, because
+2
+
+(28)
+
+Tr(Ej Qm ) = Q1/2
+m Ej F ≥ 0.
+
+Thus Qm is again a dual ϑ− certificate for Gm at value µN . Moreover, the quantity in eq. (28)
+m
+vanishes if and only if Ej CX ⊆ ker Qm . It follows that ker Qm ⊆ ker Qm = L[m] . We now prove
+[m]
+the converse inclusion. For i ∈ [m] and p ∈ P , define the set Si,p := X i−1 × Sp × X m−i . This is an
+independent set of Gm of size |Sp |v m−1 = µN , and its indicator is ιi (χp ) = χi,p . The span of these
+vectors is L[m] by the discussion in Section 4.1. Since Qm is a dual ϑ− certificate, we find
+[m]
+[m] 
+0 ≤ 1⊤[m] Qm 1S [m] ≤ |Si,p | µN − |Si,p | = 0.
+Si,p
+
+i,p
+
+[m]
+
+Since Qm ⪰ 0, this implies 1S [m] ∈ ker Qm . Since the indicators of the sets Si,p span L[m] , we
+i,p
+
+deduce that L[m] ⊆ ker Qm and, consequently,
+ker Qm = L[m] .
+
+(29)
+
+Taking m = 1, we see that L is the kernel of an element of the Bose–Mesner algebra
+and is
+L
+therefore a direct sum of primitive modules. Hence, there is a set Λ ⊆ [s] such that U = j∈Λ Ej CX .
+Thus T is scheme-compatible, with index set Λ. Define now
+Fm :=
+
+
+1
+Qm + J .
+N
+24
+
+Note that Fm is real and symmetric, and it lies in the Bose–Mesner algebra C[X[m] ]. Take primal
+m
+and dual decompositions of Fm as in (9), and let qj be the eigenvalue of Qm on Ej CX . Since
+q
+(m)
+(m)
+J = N E0 , we have λ0 = 1 and λj = Nj ≥ 0 whenever j ̸= 0, thus proving (D1). For j ̸= 0,
+(m)
+
+(m)
+
+the kernel identity eq. (29) gives λj = 0 if, and only if, j ∈ Λ[m] \ {0}. Since λ0
+proves (D3). In the primal decomposition, the coefficient of A0 in Fm is
+
+= 1, this
+
+
+1
+(µN − 1) + 1 = µ,
+N
+while every coefficient corresponding to a nondiagonal nonedge relation is nonpositive. Thus (D2)
+also holds, and T is Delsarte-rigid.
+The description of Delsarte rigidity in Definition 2.20 is quantified over every tensor power m.
+In the examples of Section 6, we shall use a slightly stronger condition, formulated entirely in the
+primal and dual bases of the Bose–Mesner algebra of the first power (i.e., of the original scheme).
+Proposition 5.1. Let T be a scheme-compatible disjointness representation of G = GΓ with index
+set Λ. Suppose that there exists some matrix B ∈ span{Ai | i ∈ Γ} acting on Ej CX as the scalar
+θj ∈ R, where
+θ0 = κ,
+
+κ > 1,
+
+θj = −1
+
+(j ∈ Λ),
+
+−1 < θj < κ
+
+(j ∈
+/ Λ ∪ {0}).
+
+(30)
+
+1
+Then µ = κ+1
+, and T is a Delsarte-rigid representation. Moreover, one may take
+
+Fm =
+
+µ
+κm−1
+
+(B ⊗m + κm−1 A0 )
+
+as the m-th certificate in Definition 2.20.
+Proof. Fix p ∈ P (where P is the feature set of T ) and define µp :=
+L
+X
+j∈Λ Ej C , we find B(χp − µp 1) = −χp + µp 1 and, thus,
+
+|Sp |
+v .
+
+Since χp − µp 1 ∈ U =
+
+Bχp = µp B1 − χp + µp 1 = (κ + 1)µp 1 − χp .
+Recall that Sp ̸= ∅, and take x ∈ Sp ; by independence of Sp , no member of Sp is adjacent to x. The
+support condition on B therefore gives (Bχp )(x) = 0, and hence µp = 1/(κ + 1). Averaging over
+1
+the feature fibres using (2) then shows that µ = |Pr | = κ+1
+, as required.
+⊗m
+The matrix B
+is supported on the edge relation of Gm . Thus Fm has diagonal relation coefficient µ and zero coefficients on every nondiagonal nonedge relation, proving (D2). Its eigenvalue
+on the primitive module indexed by j = (j1 , . . . , jm ) is
+!
+m
+Y
+1
+(m)
+m−1
+λj =
+θjℓ + κ
+.
+(κ + 1)κm−1
+ℓ=1
+
+At j = 0, this is 1. If exactly one coordinate of j lies in Λ and all others are zero (i.e., if j ∈ Λ[m] \{0}),
+Q
+(m)
+we get λj = 0. Furthermore, suppose j is not in such form and the product m
+ℓ=1 θjℓ is negative.
+m−1
+Then the absolute value of the product is strictly smaller than κ
+, as the negative factors have
+absolute value at most 1, with equality only on j ∈ Λ, whereas positive factors have value at most
+(m)
+κ, with equality only on j = 0. Also, if the product is nonnegative, then λj > 0. Altogether, this
+proves (D1) and (D3).
+25
+
+A particularly simple case occurs when the nonconstant part U of the incidence space of a
+scheme-compatible representation is precisely the eigenspace of the adjacency matrix A(GΓ ) corresponding to its least eigenvalue.
+Definition 5.2. Let τ = min0≤j≤s ηj (Γ) and Λτ = {j ∈ [s] | ηj (Γ) = τ }. A scheme-compatible
+disjointness representation of GΓ is Hoffman-rigid if its index set is Λτ ; equivalently, if
+M
+L ∩ 1⊥ =
+Ej CX .
+j∈Λτ
+
+Proposition 5.3. Suppose that G = GΓ is connected and non-bipartite. Every Hoffman-rigid
+representation of G is Delsarte-rigid.
+Proof. Define d = η0 (Γ), and note that GΓ is d-regular. Since G is connected, d is a simple
+adjacency eigenvalue. Since G is non-bipartite, −d is not an adjacency eigenvalue. Moreover, the
+least eigenvalue τ is negative. Set B := − A(G)
+and κ := − τd > 1. Note that B is an element of
+τ
+span{Ai | i ∈ Γ} and, on Ej CX , it has eigenvalue −ηj (Γ)/τ . This equals −1 precisely for j ∈ Λτ ,
+while every remaining nonconstant eigenvalue lies strictly between −1 and κ. Hence, Proposition 5.1
+applies.
+Remark 5.4. Just like for Schrijver and Delsarte rigidity, a Hoffman-rigid representation forces
+Hoffman’s ratio bound (see [19]) on the independence number to be tight. More precisely, every
+τv
+feature fibre of a Hoffman-rigid representation is a maximum independent set of size − d−τ
+, where
+d is the common degree of the vertices of the (regular) graph G.
+To see this, let A be the adjacency matrix of G, and let τ < 0 be its least eigenvalue. For each
+|S |
+p ∈ P , write µp = vp . Since χp ∈ L, χp − µp 1 belongs to L ∩ 1⊥ , which is the τ -eigenspace of A
+by Hoffman rigidity. Hence, using A1 = d1,
+
+Aχp = dµp 1 + τ χp − µp 1 = (d − τ )µp 1 + τ χp .
+Evaluating this identity at any x ∈ Sp and using that the set Sp is independent gives
+0 = (Aχp )x = (d − τ )µp + τ
+−τ
+and, thus, µp = d−τ
+. Hence, Sp meets Hoffman ratio bound with equality.
+
+6
+
+The classic metric association schemes
+
+In this section, we consider the Johnson, Grassmann, and Hamming schemes, and apply the results
+of the previous sections to obtain commutativity gadgets for certain graphs derived from these
+association schemes, see Table 1. In particular, we prove Theorem 1.1.
+
+The Johnson scheme for parameters n and k is given by vertex set X = nk and relations
+Rs = {(x, y) | |x ∩ y| = k − s}. The Grassmann scheme for parameters q, n, k (where q is a prime
+power) is obtained by taking vertex set X = {U ≤ Fnq | dim U = k} and letting Rs = {(U, V ) |
+dim(U ∩ V ) = k − s}. The Hamming scheme for parameters d and q is given by X = [q]d and
+Rs = {(x, y) | h(x, y) = s}, where h(x, y) = |{i ∈ [d] | xi ̸= yi }| is the Hamming distance.
+For each of these association schemes, we consider the graphs given by their maximum-distance
+relations and the complement of the graph given by their distance-one relations, and we show that
+commutativity gadgets exist within natural parameter ranges.
+When the scheme has two classes (i.e. k = 2 or d = 2), the two selected graphs coincide, since
+the complement of R1 is R2 ; for k ≥ 3 (or d ≥ 3) they are distinct.
+26
+
+Scheme
+
+Relation Rs
+
+Johnson
+Grassmann
+Hamming
+
+|x ∩ y| = k − s
+dim(U ∩ W ) = k − s
+h(x, y) = s
+
+Maximum-distance
+graph
+Rk = KG(n, k)
+Rk = KGq (n, k)
+Rd = Xd (q)
+
+Complement of the distanceone graph
+R2 ∪ · · · ∪ Rk = J(n, k)
+R2 ∪ · · · ∪ Rk = Jq (n, k)
+R2 ∪ · · · ∪ Rd = H(d, q)
+
+Table 1: The Johnson, Grassmann, and Hamming schemes, and their derived graphs.
+
+6.1
+
+The Johnson scheme
+
+We consider the two families of derived graphs arising from the Johnson scheme. The common tool
+is the expression of incidence spaces through inclusion modules Wj , whose decomposition into the
+dual basis is given in Lemma 6.1. For the Kneser graph, the identity feature map has incidence space
+W1 , leading directly to Hoffman-rigidity. For the complement of the Johnson graph, the natural
+features are the (k − 1)-subsets, and the incidence space is Wk−1 ; in this case we construct a matrix
+in the Bose–Mesner algebra to satisfy the finite Delsarte-rigidity criterion.
+n
+
+o
+[n]
+:=
+For 0 ≤ j ≤ k, take n > 2k ≥ 2, and let X = [n]
+.
+We
+define
+W
+span
+χ
+|
+R
+∈
+,
+j
+R
+j
+k
+where χR (x) = JR ⊆ xK. The next result follows from the known properties of the Johnson
+scheme [18, § 6].
+Lemma 6.1. For 0 ≤ j ≤ k,
+Wj =
+
+j
+M
+
+ 
+n
+dim Wj =
+.
+j
+
+X
+
+Ei C ,
+
+i=0
+
+Consequently, the functions χR , R ∈
+
+[n]
+j , form a basis of Wj .
+
+
+
+Proof. By [18, Theorem 6.3.3]1 , the i-th primitive
+module
+of the Johnson scheme is Ei CX = Wi ∩
+
+
+n
+n
+⊥ , where W
+X
+Wi−1
+−1 = 0 and dim(Ei C ) = i − i−1 . Also, by [18, Corollary 6.3.4], E0 + · · · + Ej is
+
+L
+P  
+n
+the orthogonal projection onto Wj . Thus, Wj = ji=0 Ei CX and dim Wj = ji=0 ni − i−1
+=
+
+n
+j .
+6.1.1
+
+Kneser graphs
+
+Recall that the Kneser graph KG(n, k) is the graph with vertices X and where x ∼ y if, and only
+if, x ∩ y = ∅. The edges of KG(n, k) form the maximum-distance relation of the Johnson scheme,
+and thus the adjacency matrix is Ak .
+By the i = k case of [18, Theorem 6.5.2], the primitive modules are eigenspaces of Ak (the
+adjacency matrix of KG(n, k)), and the eigenvalue corresponding to Ej CX is
+
+
+j n−k−j
+λj = (−1)
+,
+0 ≤ j ≤ k.
+k−j
+Since the lambdas are distinct, the eigenspace of KG(n, k) with eigenvalue λj is precisely Ej CX .
+
+X
+In particular, the least eigenvalue is τ = λ1 = − n−k−1
+k−1 , with eigenspace E1 C . Moreover,
+
+n−k
+λ0 = k is the degree and has multiplicity one, while −λ0 is not an eigenvalue. Thus KG(n, k)
+is connected, regular, and non-bipartite.
+Our goal is to show that the Kneser graph KG(n, k) has a tame Hoffman-rigid disjointness
+representation. The next elementary matrix lemma will determine said edge kernel.
+1
+
+⊤
+In the notation of Godsil and Meagher [18], Wj = col(Wj,k
+).
+
+27
+
+{1,2,4} {1,2,3} {2,3,5}
+{1,2,5}
+
+{3,5,7}
+
+{1,2,6}
+
+{3,4,5}
+
+{1,2,7}
+
+{3,5,6}
+
+{1,3,7}
+
+{5,6,7}
+
+{1,3,4}
+
+{4,5,7}
+
+{1,3,5}
+
+{2,5,7}
+
+{1,3,6}
+
+{2,5,6}
+
+{1,4,6}
+
+{2,4,5}
+
+{1,4,5}
+
+{4,5,6}
+
+{1,4,7}
+
+{4,6,7}
+
+{1,5,7}
+
+{3,4,7}
+
+{1,5,6}
+
+{2,4,7}
+
+{1,6,7}
+
+{2,4,6}
+{2,6,7}
+
+{2,3,4}
+{2,3,6}
+
+{2,3,7} {3,6,7}
+
+{3,4,6}
+
+Figure 1: The Kneser graph KG(7, 3). Its vertex labels are the 3-subsets of [7] = {1, . . . , 7}, and
+two vertices are adjacent precisely when the corresponding subsets are disjoint. The graph has 35
+vertices and 70 edges.
+Lemma 6.2. Let n > 2k and consider a matrix M = (mij ) ∈ Cn×n . If
+
+every two disjoint x, y ∈ [n]
+k , then M is diagonal.
+
+P
+
+i∈x
+
+P
+
+j∈y mij = 0 for
+
+Proof. We first prove
+ Y ⊆ [n] with |Y | > k and any family of numbers
+P the following claim: for any
+(ui )i∈Y such that i∈b ui = 0 for every b ∈ Yk , we have ui = 0 for every i ∈ Y . Indeed, for any
+distinct i, j ∈ Y , choose k-sets bi , bj ⊆ Y such that bi \ bj = {i}, and bj \ bi = {j}. Subtracting the
+two vanishing sums gives that ui = uj and hence, every ui has a common value c. Considering a
+sum over any k-set yields that kc = 0, so P
+c = 0 proving the claim. Now fix any x ∈ X, we let j ∈
+/x
+and apply the claim to [n] \ xPwith uj = i∈x mi,j . The hypothesis of the claim is the assumption
+of the lemma, so this yields i∈x mi,j = 0 for every j ∈
+/ x since |[n] \ x| = n − k > k. Finally, fix
+any j ∈ [n] and apply the claim to [n] \ j with ui = mi,j , the hypothesis of the claim now holds by
+the previous paragraph. We conclude that mi,j = 0 for every i ̸= j, completing the proof.
+Proposition 6.3. For every n > 2k ≥ 2, the identity map x 7→ Tx = x is a Hoffman-rigid
+tame representation of KG(n, k). Consequently, the graph admits a commutativity gadget and the
+corresponding CSPq is RE-complete.
+Proof. For the proposed representation we have that P = [n], r = k and one can easily see for any
+28
+
+P
+i ∈ [n] that Si = {x ∈ X | i ∈ x}, χi (x) = Ji ∈ xK, and i χi = k1. Every Si is a nonempty
+independent set, since two k-sets containing i cannot be disjoint and for this representation we have
+L = W1 . Hence, by Lemma 6.1, L = E0 CX ⊕ E1 CX with L ∩ 1⊥ = E1 CX , and the functions χi ,
+i ∈ [n], form a basis of L. Therefore, this is a Hoffman-rigid representation with index set {1}.
+Consider any F ∈ L ⊗ L, and note that {χi | i ∈ [n]} forms a basis for L by Lemma 6.1. We write
+X
+X
+X X
+mi,j (χi ⊗ χj )
+cf,ℓ,i cg,ℓ,j (χi ⊗ χj ) =
+F =
+fℓ ⊗ gℓ =
+ℓ
+
+ℓ i,j∈[n]
+
+i,j∈[n]
+
+so, for any x, y ∈ X, F (x, y) has the (unique) expression
+X
+XX
+X
+mi,j (χi ⊗ χj )(x, y) =
+mi,j =
+mi,j .
+F (x, y) =
+i∈x
+j∈y
+
+i,j∈[n]
+
+i∈x j∈y
+
+The map F belongs to the edge kernel K precisely when the requirements for Lemma
+P 6.2 hold. This
+is equivalent to MF being diagonal and, in particular, symmetric. Also, since F = i,j∈[n] mi,j (χi ⊗
+χj ), the statement “F ∈ K if, and only if, MF is diagonal” is equivalent to
+K = span{χi ⊗ χi | i ∈ [n]}.
+For every x ∈ X, the set [n] \ x has n − k ≥ k + 1 elements and therefore contains two distinct
+k-sets; both are neighbours of x. Hence Lemma 4.5 applies and proves tameness. By Proposition 5.3, the Hoffman-rigid representation is Delsarte-rigid. By Lemma 2.21, it is Schrijver-rigid.
+Theorem 2.13 therefore applies.
+Corollary 6.4. For every n ≥ 2, the odd graph On = KG(2n − 1, n − 1) admits both an oracular
+and a non-oracular commutativity gadgets, and the corresponding CSPq is RE-complete in both the
+oracular and non-oracular settings.
+Proof. The oracular statement is clear from Proposition 6.3. Since On is C4 -free, it follows from [12,
+Corollary 5.28] that the commutativity gadget from Proposition 6.3 also works as a non-oracular
+commutativity gadget. The RE-completeness of the non-oracular CSPq is then proved in a similar
+way as in [10, Proposition 103], by observing that On pp-defines itself via a tree gadget and, thus,
+it q-no-defines itself (see [10, Proposition 100] and [10, Definition 93] for the terminology). By [10,
+Proposition 98], CSPq (On ) reduces to its non-oracular version, and the proof is concluded.
+This answers the question on the existence of commutativity gadgets and complexity for odd
+graphs that was posed in [12, Question 5], in both the oracular and non-oracular settings.
+6.1.2
+
+Complements of Johnson graphs
+
+Let J(n, k) be the Johnson graph on [n]
+k , whose edges join pairs with intersection of size k − 1. Its
+complement has adjacency relation x ∼ y ⇐⇒ |x ∩ y| ≤ k − 2. P
+As shown in Table 1, the adjacency matrix of J(n, k) equals ki=2 Ai and it therefore arises
+from the Johnson scheme with Γ = {2, . . . , k}. We show that this graph has a Delsarte-rigid
+representation. Note that the full power of the Delsarte machinery is needed in this case: we show
+in Proposition 6.6, that J(n, k) does not admit a Hoffman-rigid representation.
+We will need to express elements from the dual basis in terms of the primal basis. To this end,
+we write the normalised change of basis matrix Q = (Qij ) defined by
+
+29
+
+{1,2,4} {1,2,3} {2,3,5}
+{1,2,5}
+
+{3,5,7}
+
+{1,2,6}
+
+{3,4,5}
+
+{1,2,7}
+
+{3,5,6}
+
+{1,3,7}
+
+{5,6,7}
+
+{1,3,4}
+
+{4,5,7}
+
+{1,3,5}
+
+{2,5,7}
+
+{1,3,6}
+
+{2,5,6}
+
+{1,4,6}
+
+{2,4,5}
+
+{1,4,5}
+
+{4,5,6}
+
+{1,4,7}
+
+{4,6,7}
+
+{1,5,7}
+
+{3,4,7}
+
+{1,5,6}
+
+{2,4,7}
+
+{1,6,7}
+
+{2,4,6}
+{2,6,7}
+
+{2,3,4}
+{2,3,6}
+
+{2,3,7} {3,6,7}
+
+{3,4,6}
+
+Figure 2: The complement J(7, 3) of the Johnson graph. Its vertex labels are the 3-subsets of
+[7] = {1, . . . , 7}, and two distinct vertices x, y are adjacent precisely when |x ∩ y| ≤ 1. The graph
+has 35 vertices and 385 edges.
+s
+
+1X
+Qij Ai ,
+v
+
+Ej =
+
+i=0
+
+so that P Q = vI, where, as usual, v = |X|. We determine Q; using eq. (4) and expanding Ej gives
+* s
++
+1X
+1
+⟨Ej , Ai ⟩ =
+Qℓj Aℓ , Ai = Qij |Ri |.
+v
+v
+ℓ=0
+
+Pji is the eigenvalue of Ai on Ej CX .
+Pji rank(Ej ), thus
+
+Hence, Ai Ej = Pji Ej and taking traces gives ⟨Ej , Ai ⟩ =
+
+Qij =
+
+v rank(Ej )
+Pji .
+|Ri |
+
+
+The j = k case of [18, Theorem 6.5.2] gives Pki = (−1)i ki . So, since |Ri | =
+
+ 
+n
+mk
+i k
+k mk
+Qik = n k N  (−1)
+= (−1)i N  ,
+i
+i
+k i
+i
+30
+
+(31)
+n
+k
+
+ k N 
+i
+
+i
+
+, we get
+(32)
+
+where mk = rank(Ek ) =
+
+n
+k
+
+
+
+
+n
+.
+− k−1
+
+
+x
+Proposition 6.5. If n > 2k ≥ 4, then T : x 7→ Tx = k−1
+is a Delsarte-rigid tame representation
+of J(n, k). Consequently, the graph admits a commutativity gadget and the corresponding CSPq is
+RE-complete.
+Proof. We claim that the map T given in the proposition statement is a (P, r)-disjointness repre[n] 
+sentation. The feature set of this representation is P = k−1
+, and the characteristic vectors span
+
+[n]
+n
+L = Wk−1 , with r = k. Put N = n − k, v = k , and X = k .
+Two vertices x, y ∈ J(n, k) are adjacent if, and only if, they do not share a (k
+or,
+S− 1)-subset
+S
+equivalently, Tx ∩ Ty = ∅. Thus, T is a homomorphism. Also, if Tx = Ty , then x = Tx = Ty = y
+so T is a disjointness representation with µ = kn = Nv+1 .
+(k−1)
+L
+X
+Since L = Wk−1 we get by Lemma 6.1 that L = C1⊕ k−1
+i=1 Ei C . Thus, T is scheme-compatible
+with index set {1, . . . , k − 1}.
+In order to use Proposition 5.1 to prove the Delsarte-rigidity of T , define
+B = κE0 −
+
+k−1
+X
+
+Ej + θEk ,
+
+j=1
+
+for some κ > 1 and −1 < θ < κ to be determined and suchP
+that B ∈ span{Ai | i ∈ Γ}. Note that
+the conditions in eq. (30) are satisfied by definition. Since ki=0 Ei = I, we get B = (κ + 1)E0 +
+(θ + 1)Ek − I.
+We perform a change of basis and use the coefficients Qik defined in eq. (32) to impose that B
+lies in span{Ai | i ∈ Γ}. Using Qi0 = 1 for all 0 ≤ i ≤ k we get
+B=
+
+k
+
+k
+
+i=0
+
+i=0
+
+(κ + 1) X
+(θ + 1) X
+Ai +
+Qik Ai − A0 .
+v
+v
+
+Substituting i = 0 into eq. (32) and reordering gives us
+mk
+κ + 1 + (θ + 1)mk
+,
+c0 =
+− 1,
+1
+v
+where c0 is the coefficient of A0 in B; repeating for i = 1 gives
+Q0k =
+
+mk
+κ + 1 − (θ + 1)mk /N
+,
+c1 =
+.
+N
+v
+P
+We write B as ki=0 ci Ai ; now the condition that B ∈ span{Ai | i ∈ Γ} is that c0 = c1 = 0.
+Thus, we get the conditions
+Q1k = −
+
+κ + 1 + (θ + 1)mk = v,
+
+κ+1=
+
+(θ + 1)mk
+N
+
+and solving for (κ + 1) and (θ + 1) results in
+B=
+
+v
+N
+E0 +
+Ek − I.
+N +1
+N +1−k
+
+By construction, B ∈ span{Ai | i ∈ Γ}, while its eigenvalues on E0 , on E1 ⊕ · · · ⊕ Ek−1 , and on Ek ,
+respectively, are κ = Nv+1 − 1, −1, and θ = N k−1
++1−k . Note that
+ 
+v
+1
+n
+1 (N + k) . . . (N + 1)
+(N + k) . . . (N + 2)
+κ+1=
+=
+=
+=
+,
+N +1
+N +1 k
+N +1
+k!
+(k) . . . (2)
+31
+
+so
+κ+1=
+
+k
+Y
+N +i
+i=2
+
+i
+
+
+
+N +2
+N
+.
+≥
+> max 2,
+2
+N +1−k
+
+Here the last inequality uses N > k ≥ 2. Hence κ > max{1, (k − 1)/(N + 1 − k)}. This is eq. (30)
+for Λ = {1, . . . , k − 1}, so Proposition 5.1 applies and T is a Delsarte-rigid representation.
+In order to complete the proof we still need to show that the representation is tame. For this,
+we apply Lemma 4.4. Note that for the given representation, we know that SR = {x ∈ X | R ⊆ x}
+[n] 
+and χR (x) = Jx ∈ SR K for any R ∈ k−1
+.
+The second and third assumptions of this lemma can easily be seen to be true: every SR has
+n − k + 1 ≥ 3 elements and if x, y ∈ SR are distinct then they have R as their unique common
+(k − 1)-subset; so, Tx ∩ Ty = {R}.
+Fix z ∈ X; we investigate those functions that are supported on the non-neighbours of z. Let
+Cz = X \ NJ(n,k) (z) = {x ∈ X : |x ∩ z| ≥ k − 1}; we show that
+{f ∈ L | supp(f ) ⊆ Cz } = span{χR | R ∈
+
+z
+k−1 }.
+
+
+
+For this we will use that L = ker Ek and work with the principal submatrix Ek,z = [(Ek )x,y ]x,y∈Cz .
+Any function f supported on Cz satisfies ⟨f, Ek f ⟩ = ⟨f |Cz , Ek,z f |Cz ⟩ and, since Ek is an orthogonal projection, this scalar is zero exactly when Ek f = 0. Hence, if we identify every function f
+supported on Cz with f |Cz , the space {f ∈ L | supp(f ) ⊆ Cz } is exactly ker Ek,z . Set M = mvk Ek,z .
+For two elements x, y of Cz , we have that |x ∩ y| ≥ k − 2. Thus, we use eq. (32) to write
+M=
+
+Q0k
+Q1k
+Q2k
+1
+1
+A0,z +
+A1,z +
+A2,z = I − A1,z + N  A2,z
+mk
+mk
+mk
+N
+2
+
+(33)
+
+where As,z denotes the restriction of As to Cz . We will compute ker M . Every element of Cz is
+either z or a neighbour of z in J(n, k) that can be written as zi,j = (z \ {i}) ∪ {j} for i ∈ z and
+j ∈ [n] \ z. We get Cz = {z} ∪ {zi,j | i ∈ z, j ∈
+/ z}. Let f ∈ ker M , we write a = f (z) and
+ui,j = f (zi,j ) and we define the row sums, column sums, and total sum
+ri =
+
+X
+
+ui,j ,
+
+cj =
+
+X
+
+ui,j ,
+
+s=
+
+i∈z
+
+j/
+∈z
+
+X
+
+ui,j .
+
+i∈z
+j/
+∈z
+
+Thus, since |z ∩ zi,j | = k − 1 for every i and j, eq. (33) gives
+0 = (M f )(z) = a −
+
+X ui,j
+i∈z
+j/
+∈z
+
+N
+
++0=a−
+
+s
+N
+
+and thus, a = Ns .
+Now evaluating at zi,j ; we want those vertices w ∈ Cz \ {z} such that |zi,j ∩ w| = k − 1. These
+are exactly z , those zi,ℓ such that j ̸= ℓ (we are replacing i with a different ℓ) and zh,j with i ̸= h
+(we are replacing a different h with j). The sum over these neighbours is a + ri + cj − 2ui,j .
+We also know that |zi,j ∩ zh,ℓ | = k − 2 precisely when i ̸= h and j ̸= ℓ, so the sum over these
+neighbours is s − ri − cj + ui,j and thus we write
+0 = (M f )(zi,j ) = ui,j −
+
+a + ri + cj − 2ui,j
+2(s − ri − cj + ui,j )
++
+.
+N
+N (N − 1)
+
+32
+
+Simplifying and substituting a = s/N gives
+s
+.
+(34)
+N
+Summing eq. (34) over i ∈ z gives N cj = s + kcj − ks/N and thus cj = s/N since N ̸= k for every
+j∈
+/ z. Substituting back into eq. (34) yields
+ri
+ui,j =
+= φi ,
+N
+where φi depends only on i. In particular,
+X ri
+X
+s
+a=
+=
+=
+φi .
+N
+N
+N ui,j = ri + cj −
+
+i∈z
+
+i∈z
+
+Thus, any f ∈ ker M is determined by the k parameters
+(φi )i∈z , and dim(ker M ) is at most k.
+
+z
+} and fix x ∈ NJ(n,k) (z). Since x is a neighbour
+Now consider any f ∈ span{χR : R ∈ k−1
+of z, Tx ∩ Tz = ∅. Hence, χR (x) = 0 for every component χR of f . Thus f (x) = 0 for every
+x ∈ NJ(n,k) (z). Therefore, f is supported on the non-neighbours of z and thus ker M contains, as a
+
+z
+}. By Lemma 6.1, the k functions χR are linearly independent and
+subspace, span{χR | R ∈ k−1
+thus ker M has dimension at least k. Thus,
+
+z
+}
+(35)
+{f ∈ L | supp(f ) ⊆ Cz } = ker M = span{χR | R ∈ k−1
+and the representation T fulfils the hypotheses of Lemma 4.4. By said lemma, K = span{χR ⊗ χR |
+[n] 
+R ∈ k−1
+}.
+The functions χR are linearly independent by Lemma 6.1. Moreover, for every x ∈ X, the
+set [n] \ x has N > k elements and contains two distinct k-sets, both of which are neighbours
+of x. Therefore Lemma 4.5 applies and proves tameness. The connected non-bipartite graph
+KG(n, k) is a spanning subgraph of J(n, k). Hence the latter graph is connected and non-bipartite.
+By Lemma 2.21, this Delsarte-rigid representation is Schrijver-rigid, and Theorem 2.13 applies.
+Proposition 6.6. If k ≥ 3, then J(n, k) has no Hoffman-rigid representation. For k = 2, the
+disjointness representation in Proposition 6.5 is Hoffman-rigid.
+Proof. An independent set in J(n, k) is a family of k-sets with pairwise intersections of size at
+least k − 1. Consider distinct x, y in any such family F. There are two cases. The first case
+is that every z ∈ F contains x ∩ y and so it has maximum size N + 1. The
+ second case is
+that z ⊆ x ∪ y for every z ∈ F, and it then has a maximum size of k+1
+= k + 1. Thus
+k
+α(J(n, k)) = max{N + 1, k + 1} = N + 1.
+ N
+k
+The graph J(n, k) has degree v − 1 − k−1
+1 = v − 1 − kN and from [18, Theorem 6.3.2],
+the Johnson graph has eigenvalues Pj1 = kN − j(n + 1 − j) on the spaces Ej , and these decrease
+strictly with j. Since the adjacency matrix of J(n, k) is J − I − A1 and J = vE0 , its eigenvalue on
+Ej CX is vδj,0 − 1 − Pj,1 . Hence the least eigenvalue of J(n, k) is attained only on E1 CX and equals
+τ = −1 − P1,1 = −1 − kN + n = −(k − 1)(N − 1).
+The Hoffman bound of J(n, k) is therefore
+(k − 1)(N − 1)v
+(k − 1)(N − 1)v
+v(k − 1)(N − 1)
+=
+=
+.
+(v − 1 − kN ) + (k − 1)(N − 1)
+v−k−N
+v−n
+This equals N + 1 for k = 2, and is strictly larger for k ≥ 3. When k = 2, the graph is KG(n, 2) and
+the representation in Proposition 6.5 is the representation from Proposition 6.3 which is Hoffmanrigid. When k ≥ 3, the Hoffman bound is not tight, so J(n, k) admits no Hoffman-rigid representation by Remark 5.4.
+33
+
+6.2
+
+The Grassmann scheme
+
+For a prime power q and V = Fnq , write
+Grq (n, k) := {U ≤ V | dim U = k},
+which is the vertex set for the Grassmann scheme on parameters q,n, and k; we study here the two
+derived graphs shown in Table 1 in the range n > 2k.
+Define
+ 
+ 
+b−1
+Y q a−i − 1
+a
+a
+:=
+,
+[a]q :=
+b−i
+b q
+1 q
+q
+−1
+i=0
+
+as the Gaussian binomial coefficient (number of b-dimensional
+subspaces of Faq ) and the number of
+
+
+a
+one-dimensional subspaces of Faq , respectively. Also, b q = 0 when b > a.
+For a j-subspace R ≤ V , let χR (U ) = JR ≤ U K, and put
+Wj := span{χR | dim R = j} ⊆ CX ,
+
+W−1 := 0.
+
+By [18, Theorem 9.4.1], we get the following lemma.
+Lemma 6.7. For 0 ≤ j ≤ k,
+Wj =
+
+j
+M
+
+ 
+n
+dim Wj =
+.
+j q
+
+X
+
+Ei C ,
+
+i=0
+
+Consequently, the functions χR form a basis of Wj .
+This is a direct analogue to Lemma 6.1 for use in the proofs of Theorem 6.8 and Proposition 6.11
+in Section 6.2.1 and Section 6.2.2. Hence, the methods we use for the proofs of this section are
+analogous to those in Section 6.1. In addition, the proof proceeds in the same manner in both cases;
+the key difference between them being that all binomial coefficients of the first version are to be
+replaced with q-binomial coefficients in the latter version. Lemma 6.1 is obtained from [18, § 6],
+while Lemma 6.7 adapts results from [18, § 9.4].
+6.2.1
+
+q-Kneser graphs
+
+For every subspace W ≤ V , let P(W ) := {p ≤ W | dim p = 1}. Recall that the q-Kneser graph
+KGq (n, k) has the k-dimensional subspaces of V as its vertices, with U ∼ W if and only if U ∩W = 0.
+
+2
+It is q k n−k
+k q -regular.
+Theorem 6.8. For every n > 2k ≥ 2, the map U 7→ P(U ) for U ∈ Grq (n, k) is a Hoffman-rigid
+tame representation of KGq (n, k). Consequently, the graph admits a commutativity gadget and the
+corresponding CSPq is RE-complete.
+The proof of this theorem uses the following lemma to compute the edge kernel of the representation.
+Lemma 6.9. Let Z ≤ V have dimension s, let t ≥ 1, and suppose that n > s + t. Form the zero-one
+matrix C whose columns are indexed by the points p ∈ P(V ) not contained in Z, whose rows are
+indexed by the t-subspaces W ≤ V satisfying W ∩ Z = 0, and whose (W, p)-entry is 1 precisely when
+p ≤ W . Then C has full column rank over C.
+
+34
+
+{0,1,
+2,3}
+
+{0,1,
+4,5}
+
+{0,1,
+6,7}
+
+{0,3,
+5,6}
+
+{0,6,
+11,13}
+
+{0,1,
+8,9}
+
+{0,6,
+10,12}
+
+{0,1,
+10,11}
+
+{0,6,
+9,15}
+
+{0,1,
+12,13}
+
+{0,6,
+8,14}
+
+{0,1,
+14,15}
+
+{0,5,
+11,14}
+
+{0,2,
+12,14}
+
+{0,5,
+10,15}
+
+{0,2,
+4,6}
+
+{0,5,
+9,12}
+
+{0,2,
+5,7}
+
+{0,5,
+8,13}
+
+{0,2,
+8,10}
+
+{0,3,
+13,14}
+
+{0,2,
+9,11}
+
+{0,3,
+12,15}
+
+{0,2,
+13,15}
+
+{0,3,
+9,10}
+{0,4,
+9,13}
+
+{0,3,
+8,11}
+{0,4,
+8,12}
+
+{0,7,
+11,12}
+{0,4,
+10,14}
+
+{0,4,
+11,15}
+
+{0,3,
+4,7}
+
+{0,7,
+8,15}
+
+{0,7,
+9,14}
+
+{0,7,
+10,13}
+
+Figure 3: The graph KG2 (4, 2) = J2 (4, 2), which is both a q-Kneser graph and the complement
+of a Grassmann graph. Its 35 vertices are the two-dimensional subspaces of F42 . We identify each
+integer r ∈ {0, . . . , 15} with its four-bit binary representation in F42 ; each vertex label lists the four
+elements of the corresponding subspace. Two vertices are adjacent precisely when the corresponding
+subspaces intersect only in 0. The graph has 280 edges.
+Proof. Choose a linear complement Y of Z, and put m = dim Y = n − s > t. For each ℓ ∈ P(Y ),
+fix 0 ̸= yℓ ∈ ℓ. Each of the |P(Y )| · |Z| points outside Z has a unique expression
+pℓ,z = span{yℓ + z}
+for each of the ℓ ∈ P(Y ) and z ∈ Z. If t = 1, its rows and columns are both indexed by the points
+outside Z, and thus C is the identity matrix. Assume henceforth that t ≥ 2.
+Every t-subspace W of V disjoint from Z is the graph of a linear map L : A → Z, where A ≤ Y
+has dimension t and W := {a + L(a) | a ∈ A}. Now, with the definition of C, construct the Gram
+matrix C ∗ C, where
+X
+C ∗ Cpℓ,z ,pℓ′ ,z′ =
+CW,pℓ,z CW,pℓ′ ,z′ .
+W
+
+Thus, the (pℓ,z , pℓ′ ,z
+
+∗
+′ )-entry of C C counts pairs (A, L) such that
+
+ℓ, ℓ′ ≤ A,
+
+L(yℓ ) = z,
+35
+
+L(yℓ′ ) = z ′ .
+
+Put h = |Z| = q s and u = |P(Y )| = [m]q . There are three possibilities:
+• If (ℓ, z) = (ℓ′ , z ′ ), the entry is on the diagonal of C ∗ C. Thus, only the one-dimensional
+subspace ℓ ≤ A is fixed, which gives entry
+
+
+m−1
+a = ht−1
+.
+t−1 q
+• If ℓ = ℓ′ but z ̸= z ′ , computing the entry would require L(yℓ ) = z and L(yℓ ) = z ′ for some yℓ .
+This is impossible, thus the entry is 0.
+• If ℓ ̸= ℓ′ , then yℓ and yℓ′ are linearly independent. Hence, the entry is
+
+
+t−2 m − 2
+b=h
+.
+t−2 q
+These numbers are obtained by first choosing A and then counting linear maps L : A → Z with
+respectively one or two prescribed values. Grouping the entries of C ∗ C into blocks according to
+ℓ, ℓ′ ∈ P(Y ), we address two cases:
+• If ℓ = ℓ′ , then according to the first two cases above, the entry is a if z = z ′ (the diagonal
+entries) and 0 otherwise. Thus, in this case, we obtain the block matrix aIh .
+• If ℓ ̸= ℓ′ , then according to case 3 from the above listing, all entries are b. Thus, we obtain
+the all-b matrix bJh .
+Altogether, we have
+
+C ∗ C = aI + b J − Iu ⊗ Jh ,
+where I and J are the uh × uh identity and all-ones matrices, respectively. We now compute the
+spectrum of C ∗ C. Note first that J and Iu ⊗ Jh commute, so the spectrum of J − Iu ⊗ Jh is
+{h(u − 1), (−h)(u−1) , 0(u(h−1)) }
+(where the exponent denotes the multiplicity). Thus, the spectrum of C ∗ C is
+{a + bh(u − 1), (a − bh)(u−1) , a(u(h−1)) }.
+The positivity of the first and third types of eigenvalues follows immediately, while
+
+
+
+
+t−1 m − 1
+t−2 m − 2
+a − bh = h
+−h
+h
+t−1 q
+t−2 q
+
+
+
+ !
+m
+−
+1
+m
+−
+2
+= ht−1
+−
+t−1 q
+t−2 q
+
+
+m−2
+= ht−1 q t−1
+> 0,
+t−1 q
+where the inequality holds because of m > t. Hence, C ∗ C is positive definite, so C has full column
+rank.
+36
+
+Proof of Theorem 6.8. Put X = Grq (n, k) and P = P(V ). For p ∈ P set
+Sp = {U ∈ X | p ≤ U },
+
+χp (U ) = JU ∈ Sp K.
+
+Each Sp is a nonempty independent set, and every U ∈ X belongs to exactly [k]q of these independent sets. Thus
+X
+χp = [k]q 1.
+(36)
+p∈P
+
+Moreover, the feature set of U is exactly its set of one-dimensional subspaces, so the feature map is
+injective.
+We next verify the spectral condition. By [18, § 9.7.1], the eigenvalues of KGq (n, k) are
+
+
+j (2j )+k(k−j) n − k − j
+λj = (−1) q
+,
+(37)
+k−j q
+with corresponding eigenspaces
+
+⊥
+Ej = Wj ∩ Wj−1
+.
+
+(38)
+
+As all the eigenvalues λj are distinct, they are the primitive modules Ei CX of the Grassmann scheme.
+Furthermore, eq. (37) shows that λ1 is the least eigenvalue, with eq. (38) giving its corresponding
+eigenspace Eτ = W1 ∩ W0⊥ .
+Since W1 = span{χp | p ∈ P } and eq. (36) puts 1 in W1 , Lemma 6.7 and eq. (38) show that
+L := span{χp | p ∈ P } = C1 ⊕ Eτ .
+Thus the feature map is a Hoffman-rigid representation. Since the graph is connected and nonbipartite, Proposition 5.3 makes it a Delsarte-rigid representation. Lemma 6.7 also shows that the
+functions (χp )p∈P are linearly independent, as they form a basis.
+We now determine the edge kernel. Because the χp are linearly independent, every F ∈ L ⊗ L
+has a unique expression
+X
+F (U, W ) =
+cp,r χp (U )χr (W ).
+(39)
+p,r∈P
+
+Suppose that F (U, W ) = 0 whenever U ∩ W = 0. Fix U and define, for r ̸≤ U ,
+X
+fU (r) =
+cp,r .
+p≤U
+
+For every k-subspace W disjoint from U , eq. (39) says
+X
+fU (r) = 0.
+r≤W
+
+Apply Lemma
+6.9 with Z = U and t = k; this is possible as the hypothesis is that n > 2k. We
+P
+obtain p≤U cp,r = 0 whenever r ̸≤ U . Now fix r. Applying the same lemma with Z = r and t = k
+to the above gives cp,r = 0 for p ̸= r. Consequently,
+K = span{χp ⊗ χp | p ∈ P }.
+One inclusion is immediate: if U ∩ W = 0, no point p is contained in both U and W .
+
+37
+
+(40)
+
+For every Z ∈ X, a complement of Z has dimension n − k > k and therefore contains two
+distinct k-subspaces, both of which are neighbours of Z. Hence Lemma 4.5 applies, which proves
+tameness and gives
+X
+D = CωT ,
+ωT (U, W ) =
+χp (U )χp (W ) = [dim(U ∩ W )]q .
+p∈P
+
+By Lemma 2.21, the Delsarte-rigid representation is Schrijver-rigid, so Theorem 2.13 completes the
+proof.
+Remark 6.10. The strict inequality n > 2k is essential to this proof when k ≥ 2. If n = 2k, dim Z =
+k, and k ≥ 2, then dim Y = t = k, so in Lemma 6.9, the last inequality used to prove that the
+eigenvalue a − bh is positive does not hold. Thus, the full-rank conclusion, and hence Equation (40),
+does not follow by this method.
+6.2.2
+
+Complements of Grassmann graphs
+
+Let Jq (n, k) be the Grassmann graph on the k-subspaces of V , where two vertices are adjacent when
+their intersection has dimension k − 1.
+Proposition 6.11. If n > 2k ≥ 4, then Jq (n, k) has a Delsarte-rigid tame representation. Consequently, the graph admits a commutativity gadget and the corresponding CSPq is RE-complete.
+ 
+Proof. Put N = n − k, X = Grq (n, k), and v = nk q . Similarly as in the case of the complement of
+the Johnson graph, we use the (k − 1)-subspaces of Fnq as features and let SR = {A ∈ X | R ≤ A}
+and TA = {R ≤ A | dim R = k − 1}. This is an injective disjointness representation, because two
+adjacent vertices of Jq (n, k) have no common (k − 1)-subspace, and a k-space is determined by its
+hyperplanes. Moreover,
+[N + 1]q
+[k]q
+|TA | = [k]q ,
+µ=  n  =
+.
+v
+k−1
+q
+
+This, together with Lemma 6.7, gives
+L = span{χR | R ≤ V, dim R = k − 1} = E0 CX ⊕ · · · ⊕ Ek−1 CX .
+
+(41)
+
+Thus, T is scheme-compatible with index set {1, . . . , k − 1}. Additionally, the feature functions are
+linearly independent.
+We now build the matrix B ∈ C[X] in order to prove Delsarte-rigidity using Proposition 5.1.
+Put
+
+
+n
+mk = rank(Ek ) = v −
+k−1 q
+as well as
+B = κE0 −
+
+k−1
+X
+
+Ei + θEk ,
+
+i=1
+
+where P
+we want to determine values for κ > 1 and −1 < θ < κ so that B ∈ span{Ai | i ∈ Γ}. As we
+know ki=0 Ei = I, this can be rewritten as
+B = (κ + 1)E0 + (θ + 1)Ek − I.
+
+(42)
+
+We will now compute the change of basis from (Ej )j to (Ai )i in order to determine κ and θ.
+i  
+Using j = k with [18, Theorem 9.6.3] gives P = (−1)i q (2) k , and from [18, Corollary 9.3.3] we see
+ki
+
+i q
+
+38
+
+that |Ri | = vq i
+we get
+
+2
+
+k N 
+
+i q i q . By substituting these values into 31 (which holds for arbitrary schemes),
+
+Qik = (−1)i
+
+mk
+i+1   .
+(
+q 2) N
+
+(43)
+
+i q
+
+We can now compute B with a change of basis:
+B=
+
+k
+
+k
+
+i=0
+
+i=0
+
+(θ + 1) X
+(κ + 1) X
+Ai +
+Qik Ai − A0 .
+v
+v
+
+Substituting i = 0 and i = 1 into eq. (43) yields
+Q1k = −
+
+Q0k = mk ,
+
+mk
+.
+q[N ]q
+
+Furthermore, we get the following coefficients corresponding to each substitution:
+c0 =
+
+κ + 1 + (θ + 1)mk
+− 1,
+v
+
+c1 =
+
+κ + 1 − (θ + 1)(mk /(q[N ]q ))
+.
+v
+
+Since B ∈ span{A2 , . . . , Ak }, it follows that c0 = c1 = 0. This gives
+κ + 1 + (θ + 1)mk = v,
+
+(θ + 1)mk
+= κ + 1.
+q[N ]q
+
+Solving for (κ + 1) and (θ + 1) and then substituting into Equation (42), we get
+B=
+
+[N ]q
+v
+E0 + q 1−k
+Ek − I.
+[N + 1]q
+[N − k + 1]q
+
+By construction, B ∈ span{A2 , . . . , Ak } and its eigenvalues on E0 , E1 ⊕ · · · ⊕ Ek−1 and Ek respectively are
+[k − 1]q
+v
+κ=
+− 1,
+−1,
+θ = q 1−k
+.
+[N + 1]q
+[N − k + 1]q
+For κ + 1, this yields
+n
+ 
+k
+Y
+[N + k]q · · · [N + 1]q
+v
+1
+n
+1
+q N +i − 1
+k q
+κ+1 =
+=
+=
+=
+=
+> 2.
+[N + 1]q
+[N + 1]q
+[N + 1]q k q
+[N + 1]q
+[k]q !
+qi − 1
+i=2
+
+It follows that, when we consider θ, we get:
+0 < q 1−k
+
+[k − 1]q
+< q 1−k [k − 1]q < 1 < κ.
+[N − k + 1]q
+
+Thus, κ > 1 and 0 < θ < κ. Together with Equation (41), this verifies Equation (30) for Λ =
+{1, . . . , k − 1}, so Proposition 5.1 proves that the representation TA is Delsarte-rigid.
+In order to complete the proof we still need to show that the representation is tame. For this,
+we want to apply Lemma 4.4, so we should investigate those functions supported on
+CY = X \ NJq (n,k) (Y ) = {A ∈ X | dim(A ∩ Y ) ≥ k − 1}.
+39
+
+Since two distinct k-subspaces cannot intersect in dimension greater than k − 1, we have
+CY = {Y } ∪ NJq (n,k) (Y ).
+We now specify an arbitrary vertex in NJq (n,k) (Y ). Fix a subspace C ≤ V such that V = Y ⊕ C.
+Consider any R ≤ Y with dim(R) = k − 1, any point p = span{xp } of C, and an element α ∈ Fq .
+If we fix a representative eR such that Y = R ⊕ span{eR }, then the subspaces
+YR,p,α = R ⊕ span{xp + αeR }
+are exactly the Grassmann neighbours of Y . In particular, |CY \ {Y }| = [k]q q[N ]q .
+Next we consider distinct vertices A = YR,p,α and A′ = YR′ ,p′ ,α′ in NJq (n,k) (Y ) and determine
+their intersection sizes. If R = R′ , then R ≤ A ∩ A′ . Since A and A′ are distinct k-subspaces, their
+intersection has dimension k − 1 and so A ∼ A′ in Jq (n, k). Suppose now that p = p′ and R ̸= R′ .
+Then dim(R ∩ R′ ) = k − 2 and R + R′ = Y . Write
+A′ = R′ ⊕ span{xp + α′ eR′ }.
+
+A = R ⊕ span{xp + αeR },
+
+Since α′ eR′ − αeR ∈ Y = R + R′ , there exist r ∈ R and r′ ∈ R′ such that α′ eR′ − αeR = r − r′ .
+We can therefore define the vector w = xp + αeR + r = xp + α′ eR′ + r′ . Then w ∈ A ∩ A′ , since
+r ∈ R ≤ A and r′ ∈ R′ ≤ A′ . Moreover, w ∈
+/ Y , because its C-component is the nonzero vector xp .
+Hence, (A ∩ A′ ) ⊇ (R ∩ R′ ). The right-hand side has dimension k − 2 and, since A ̸= A′ , we also
+have dim(A ∩ A′ ) = k − 1, so A ∼ A′ in Jq (n, k).
+Finally, suppose that R ̸= R′ and p ̸= p′ . If w ∈ A ∩ A′ , then the C-component of w lies in
+p ∩ p′ = 0, so w ∈ Y . Consequently,
+A ∩ A′ = (A ∩ Y ) ∩ (A′ ∩ Y ) = R ∩ R′ ,
+and hence dim(A ∩ A′ ) = k − 2. We can therefore deduce that dim(A ∩ A′ ) = k − 1 if, and only if,
+R = R′ or p = p′ . In particular, the field elements α and α′ have no influence on adjacency. For
+fixed R and p, the q vertices YR,p,α form a clique.
+With this analysis in hand, the rest of the argument is that of Proposition 6.5. We prove
+{f ∈ L : supp(f ) ⊆ CY } = span{χR | R ≤ Y, dim R = k − 1}.
+
+(44)
+
+By eq. (41), L = ker(Ek ), so a function supported on CY lies in L exactly when the restriction to
+CY lies in ker Ek,Y . We set
+v
+M=
+Ek,Y .
+mk
+As before, any two elements of CY intersect in dimension at least k − 2, so we use eq. (43) to deduce
+that
+1
+1
+M =I−
+A1,Y + N  A2,Y
+(45)
+3
+q[N ]q
+q 2 q
+where As,Y denotes the restriction of As to CY .
+Let f ∈ ker(M ) and write f (Y ) = a and f (YR,p,α ) = uR,p,α ; we use the following sums in our
+calculation:
+X
+X
+X
+X
+wR,p =
+uR,p,α ,
+rR =
+wR,p ,
+cp =
+wR,p ,
+s=
+wR,p .
+α
+
+p
+
+R
+
+Evaluating eq. (45) at Y gives 0 = (M f )(Y ) = a − q[Ns ]q and thus a = q[Ns ]q .
+40
+
+R,p
+
+Now fix a subspace R and a point p; by the previous analysis, the elements of CY such that
+dim(YR,p,α ∩ YR′ ,p′ ,α′ ) = k − 1 are Y and those vertices such that R = R′ or p = p′ . Thus the sum of
+neighbours is a+rR +cp −wR,p −uR,p,α at intersection-one and s−rR −cp +wR,p at intersection-two.
+Thus,
+0 = (M f )(YR,p,α ) = uR,p,α −
+
+a + rR + cp − wR,p − uR,p,α s − rR − cp + wR,p
++
+.
+ 
+q[N ]q
+q 3 N2
+
+(46)
+
+q
+
+Now for the only new step in the proof: subtracting the equations at YR,p,α and YR,p,β gives
+(uR,p,α −uR,p,β )(1+ q[N1 ]q ) = 0, so uR,p,α = uR,p,β for all α, β ∈ Fq . We conclude that uR,p,α does not
+depend on α and, so, uR,p,α = wR,p/q . Substituting this together with a = s/(q[N ]q ) into eq. (46)
+and collecting the terms (using N2 q = [N ]q [N − 1]q /(q + 1) and [N ]q = 1 + q[N − 1]q ) gives
+
+
+q[N ]q + 1
+s
+0= 2
+[N ]q wR,p − rR − cp +
+,
+q [N ]q ([N ]q − 1)
+[N ]q
+and the prefactor is nonzero, so [N ]q wR,p = rR + cp − s/[N ]q .
+Summing over the [k]q spaces R ≤ Y gives [N ]q cp = s + [k]q cp − [k]q s/[N ]q ; since N > k,
+cp = s/[N ]q . Substituting back yields uR,p,α = rR /(q[N
+P ]q ) = φR , where φR is some parameter that
+depends only on R. In particular, a = s/(q[N ]q ) = R φR , so any f ∈ ker M is determined by the
+[k]q arbitrary parameters (φR )R≤Y and thus dim(ker M ) is at most [k]q .
+We finish by showing that ker M contains, as a subspace, the [k]q -dimensional space span{χR |
+R ≤ Y, dim R = k − 1}. Consider any f in the given span and fix Z ∈ NJq (n,k) (Y ). Since Z ∼ Y
+in Jq (n, k), TZ ∩ TY = ∅, so χR (Z) = 0 for every component χR of f . Thus f (Z) = 0 for every
+Z ∈ NJq (n,k) (Y ). Therefore, f is supported on the non-neighbours of Y and thus f ∈ ker M (since
+f ∈ ker Ek ). By Lemma 6.7, the [k]q functions χR are linearly independent and thus
+{f ∈ L : supp(f ) ⊆ CY } = ker M = span{χR | R ≤ Y, dim R = k − 1}.
+The second and third assumptions of Lemma 4.4 can easily be seen to be true: every SR has
+[N + 1]q ≥ 3 elements and if A, A′ ∈ SR are distinct, then A ∩ A′ = R so, TA ∩ TA′ = {R}. Hence
+the representation T fulfils the hypotheses of Lemma 4.4. By said lemma, K = span{χR ⊗ χR |
+R ≤ V, dim R = k − 1}. The functions χR are linearly independent by Lemma 6.7. Moreover,
+for every A ∈ X, a complement of A has dimension N > k and contains two distinct k-subspaces,
+both of which are neighbours of A. Therefore Lemma 4.5 applies and proves tameness. The
+connected non-bipartite graph KGq (n, k) is a spanning subgraph of Jq (n, k). Hence the latter graph
+is connected and non-bipartite. By Lemma 2.21, this Delsarte-rigid representation is Schrijver-rigid,
+and Theorem 2.13 applies.
+Proposition 6.12. If k ≥ 3, then Jq (n, k) has no Hoffman-rigid representation. For k = 2, the
+disjointness representation in Proposition 6.11 is Hoffman-rigid.
+Proof. An independent family in Jq (n, k) is a family of k-spaces meeting pairwise in dimension at
+least k − 1. Consider distinct k-spaces U, V in any such family F. Then, for every Z ∈ F, there are
+two cases: if Z contains U ∩ V then it has maximum size [N + 1]q . On the other hand, if this is not
+true, then Z ∩ U and Z ∩ V span Z, so for basis {ui | i ∈ [k]} of U and basis {vi | i ∈ [k]} of V we
+get Z ≤ span{{ui | i ∈ [k]} ∪ {vi | i ∈ [k]}} and its size is [k + 1]q . It follows that
+α(Jq (n, k)) = max{[N + 1]q , [k + 1]q } = [N + 1]q .
+
+41
+
+Furthermore, we write Pij1 for the eigenvalues on spaces Ej for graph Jq (n, i). From [18, Chapter
+9], the Grassmann graph has the following eigenvalues on Ej :
+Pkj1 = P(k−1)j1 + [n − k + 1]q − [k]q
+k
+X
+
+= Pjj1 +
+
+[n − i + 1]q − [i]q
+
+i=j+1
+
+q N −j − 1 j+1
+q [k − j]q
+q−1
+= q j+1 [k − j]q [N − j]q − [j]q .
+= −[j]q +
+
+These strictly decrease with j. Thus, the complement has degree v − 1 − q[k]q [N ]q .
+Since the adjacency matrix of Jq (n, k) is J − I − A1 , where J = vE0 , its eigenvalue on Ej CX
+is vδj,0 − 1 − Pj,1 . Hence, the least eigenvalue of Jq (n, k) is attained only on E1 CX and equals
+−q 2 [k − 1]q [N − 1]q . Therefore, the Hoffman bound of Jq (n, k) is
+vq 2 [k − 1]q [N − 1]q
+vq 2 [k − 1]q [N − 1]q
+=
+.
+v − 1 − q[k]q [N ]q + q 2 [k − 1]q [N − 1]q
+v − [n]q
+For k = 2, this equals [N + 1]q , and the graph is KGq (n, 2), meaning that the representation
+in Proposition 6.11 is the representation from Theorem 6.8, which is Hoffman-rigid. For k ≥ 3, the
+Hoffman bound is strictly larger than [N + 1]q . Thus, the Hoffman bound is not tight, so Jq (n, k)
+admits no Hoffman-rigid representation by Remark 5.4.
+
+6.3
+
+The Hamming scheme
+
+For d ≥ 1 and q ≥ 2, let X := [q]d . For x, y ∈ X, define their Hamming distance
+h(x, y) = |{i ∈ [d] | xi ̸= yi }|.
+The Hamming scheme on X, denoted by X, has relation classes indexed by Hamming distance.
+The distance-one graph is the Hamming graph H(d, q), in which two words are adjacent when they
+differ in exactly one coordinate. We consider its complement Gd,q := H(d, q), where two words are
+S
+adjacent precisely when their Hamming distance is at least two. Since Gd,q has edge set di=2 Ri , it
+arises from the Hamming scheme.
+Remark 6.13. In the maximum-distance graph Xd (q) of the Hamming scheme, two words x, y ∈
+X are adjacent if, and only if, xi ̸= yi for all i ∈ [d]. Thus, Xd (q) ∼
+= (Kq )d . This graph is
+homomorphically equivalent to Kq (see [18, p. 10.9.1]), which for q ≥ 3 has a commutativity gadget
+and is RE-complete by [12].
+6.3.1
+Write
+
+Complements of Hamming graphs
+C[q] = C1 ⊕ U,
+
+U = {u | ⟨u, 1⟩ = 0},
+
+and let Vj = Ej CX be the sum of the tensor subspaces having a factor U in exactly j coordinates.
+Theorem 6.14. For every d ≥ 2 and q ≥ 3, the graph Gd,q has a tame Delsarte-rigid representation.
+Consequently, the graph admits a commutativity gadget and the corresponding CSPq is RE-complete.
+42
+
+111
+
+112
+
+311
+
+113
+
+313
+
+123
+
+333
+
+121
+
+323
+
+122
+
+321
+
+132
+
+331
+
+131
+
+332
+
+133
+
+312
+
+233
+
+322
+
+213
+
+222
+223
+
+212
+221
+
+232
+211
+
+231
+
+Figure 4: The complement H(3, 3) of the Hamming graph H(3, 3). The label x1 x2 x3 denotes the
+word (x1 , x2 , x3 ) ∈ {1, 2, 3}3 , and two distinct words are adjacent precisely when their Hamming
+distance is at least 2. The graph has 27 vertices and 270 edges.
+Proof. Since d ≥ 2 and q ≥ 3, the graph (Kq )d is connected and non-bipartite. It is a spanning
+subgraph of Gd,q , hence Gd,q is connected and non-bipartite.
+For x ∈ X, define
+x−i = (xj )j∈[d]\{i} ,
+Tx = {(i, x−i ) | i ∈ [d]}.
+The map x 7→ Tx is injective since d ≥ 2. Adjacent words agree in at most d − 2 coordinates, and
+hence have no common features. Thus, x 7→ Tx defines a disjointness representation with feature
+set
+P = {(i, a) | i ∈ [d], a ∈ [q][d]\{i} }
+and with
+|Tx | = d,
+
+|P | = dq d−1 ,
+
+µ = q −(d−1) .
+
+For i ∈ [d] and a ∈ [q][d]\{i} , the feature fibre and feature function of T are
+Si,a = {x ∈ [q]d | x−i = a},
+For a fixed i ∈ [d], we have
+
+χi,a (x) = Jx ∈ Si,a K.
+
+span{χi,a | a ∈ [q][d]\{i} } = C[q] ⊗ . . . C[q] ⊗ C1 ⊗ C[q] ⊗ · · · ⊗ C[q] ,
+43
+
+(47)
+
+where the factor C1 is in the i-th position. Taking all i gives
+L = V0 ⊕ · · · ⊕ Vd−1 .
+Since V0 = C1, the representation is scheme-compatible with index set {1, . . . , d − 1}.
+In order to show Delsarte-rigidity using Proposition 5.1, we construct a suitable matrix B ∈ C[X].
+Recall that Ei is the projector onto Vi , and put
+d−1
+X
+
+B := κE0 −
+
+Ej + θEd ,
+
+j=1
+
+where κ and θ are to be determined in such a way that κ > 1, −1 < θ < κ, and
+B ∈ span{Ai | i ∈ {2, . . . , d}}.
+Using
+
+(48)
+
+Pd
+
+i=0 Ei = I, we can rewrite B as
+
+B = (κ + 1)E0 + (θ + 1)Ed − I.
+Since B ∈ C[X] by definition, eq. (48) is satisfied if B vanishes on R0 and R1 . If x, y have Hamming
+distance s, then
+(Ed )x,y = q −d (−1)s (q − 1)d−s .
+Furthermore, E0 = q −d J. Evaluating Bx,x and Bx,y for x, y with h(x, y) = 1 results in the constraints
+0 = Bx,x = (κ + 1)q −d + (θ + 1)q −d (q − 1)d − 1,
+0 = Bx,y = (κ + 1)q −d − (θ + 1)q −d (q − 1)d−1 .
+Solving for (κ + 1) and (θ + 1) yields
+B=q
+
+d−1
+
+which has eigenvalues q d−1 − 1, −1 and
+
+
+E0 +
+
+
+q
+q−1
+
+q
+q−1
+
+d−1
+Ed − I,
+
+d−1
+
+− 1 on the spaces V0 , V1 ⊕ · · · ⊕ Vd−1 and Vd ,
+
+d−1
+q
+− 1 > −1.
+respectively. Since q ≥ 3 and d ≥ 2, we have q d−1 − 1 > 1 and q d−1 − 1 > q−1
+Thus, B satisfies the conditions of Proposition 5.1 with Λ = {1, . . . , d − 1}, which proves that the
+representation is Delsarte-rigid.
+We next determine the edge kernel. We claim that
+{f ∈ L | supp(f ) ⊆ X \ NGd,q (y)} = span{χi,y−i | i ∈ [d]}.
+
+(49)
+
+The inclusion from right to left is immediate. For the reverse inclusion, fix y ∈ [q]d and let f ∈ L
+vanish outside X \ NGd,q (y). For arbitrary ai ̸= yi , the identity
+*
+f,
+
+d
+O
+i=1
+
++
+J{yi }K − J{ai }K
+
+44
+
+
+
+=0
+
+follows from L = V0 ⊕ · · · ⊕ Vd−1 = Vd⊥ . Expanding it and using that f (x) = 0 whenever h(y, x) ≥ 2
+yields
+d
+X
+f (y) =
+f (y1 , . . . , yi−1 , ai , yi+1 , . . . , yd ).
+(50)
+i=1
+
+Varying one ai at a time shows that f is constant on each set of the form Si,y−i \ {y}, and eq. (50)
+states that its value at y is the sum of those d constants. This proves eq. (49).
+Every feature fibre has q ≥ 3 vertices, and two distinct words in the feature fibre share exactly
+that feature. Hence Lemma 4.4, applied to eq. (49), gives
+K = span{χi,a ⊗ χi,a | (i, a) ∈ P }.
+In particular, every element of K is symmetric, establishing (R1).
+It remains to prove (R2). Expand F as
+X
+F =
+γi,a χi,a ⊗ χi,a ∈ D.
+(i,a)∈P
+
+Recall from eq. (3) that ∆z : D → CN (z)×N (z) is given by ∆z (F )a,b = F (a, a) − F (a, b). Suppose
+that ∆z (F ) = 0, and let λ be the common diagonal value of F . There exist u, v ∈ N (z) with
+h(u, v) = 2: for i = 1, 2 choose ui ̸= vi distinct from zi , and leave all other coordinates equal to
+those of z. Since u ∼ v,
+0 = F (u, v) = F (u, u) = λ.
+Now take a feature fibre Si,a not containing z. Choose two distinct points x, y ∈ Si,a such that
+xi ̸= zi ̸= yi . This is possible since q ≥ 3. Because z ∈
+/ Si,a , there is at least one other coordinate
+j ̸= i where x and y differ from z. We thus obtain distinct x, y ∈ Si,a ∩ N (z), and they share exactly
+the feature (i, a). Therefore, evaluating F at (x, y) gives
+γi,a = F (x, y) = F (x, x) = λ = 0.
+Only the d feature fibres containing z can remain. Changing only coordinate i of z produces a word
+that is contained in exactly the i-th one of those fibres. Evaluating its zero diagonal therefore kills
+the coefficient of the corresponding feature function. Thus F = 0, and ∆z is injective.
+By Lemma 2.21, the Delsarte-rigid representation is Schrijver-rigid, so Theorem 2.13 proves that
+the graph admits a commutativity gadget.
+Remark 6.15. In Theorem 6.14, we cannot use Lemma 4.5 to prove tameness of the representation
+since the feature functions are linearly dependent. Indeed,
+X
+X
+χ1,a = 1 =
+χ2,a .
+a∈[q][d]\{1}
+
+a∈[q][d]\{2}
+
+Proposition 6.16. If d ≥ 3, then Gd,q has no Hoffman-rigid representation. For d = 2, the
+disjointness representation in Theorem 6.14 is Hoffman-rigid.
+Proof. The degree of Gd,q and its least adjacency eigenvalue are
+D = q d − 1 − d(q − 1),
+
+τ = −(d − 1)(q − 1).
+
+Indeed, the distance-one Hamming graph has eigenvalue d(q − 1) − qj on Vj (see [18]). Taking the
+complement of a regular graph changes every nonprincipal eigenvalue θ to −1 − θ, since A(Gc ) =
+J − I − A(G). Thus Hoffman’s bound is
+45
+
+α(Gd,q ) ≤
+
+q d (d − 1)(q − 1)
+.
+qd − q
+
+(51)
+
+A feature fibre has size q, while the associated dual ϑ− certificate and eq. (47) give α(Gd,q ) ≤
+µ|X| = q. Hence α(Gd,q ) = q. The right-hand side of eq. (51) equals q when d = 2 and is strictly
+larger than q when d ≥ 3. By Remark 5.4, no Hoffman-rigid representation exists in the latter
+case. When d = 2, then L = V0 ⊕ V1 and V1 is the least adjacency eigenspace. Therefore, the
+representation in Theorem 6.14 is Hoffman-rigid.
+
+References
+[1]
+
+Samson Abramsky, Rui Soares Barbosa, Nadish de Silva, and Octavio Zapata. “The Quantum
+Monad on Relational Structures”. In: LIPIcs 83 (2017). Ed. by Kim G. Larsen, Hans L.
+Bodlaender, and Jean-François Raskin, 35:1–35:19. doi: 10.4230/LIPICS.MFCS.2017.35.
+url: https://doi.org/10.4230/LIPIcs.MFCS.2017.35.
+
+[2]
+
+Eiichi Bannai and Tatsuro Ito. Algebraic Combinatorics I. Association Schemes. Benjamin /
+Cummings Publishing, 1984.
+
+[3]
+
+Libor Barto, Andrei A. Krokhin, and Ross Willard. “Polymorphisms, and How to Use Them”.
+In: The Constraint Satisfaction Problem: Complexity and Approximability. Ed. by Andrei
+A. Krokhin and Stanislav Zivný. Vol. 7. Dagstuhl Follow-Ups. Schloss Dagstuhl - LeibnizZentrum für Informatik, 2017, pp. 1–44. doi: 10.4230/DFU.VOL7.15301.1. url: https:
+//doi.org/10.4230/DFU.Vol7.15301.1.
+
+[4]
+
+Raj Chandra Bose and K. Raghavan Nair. “Partially balanced incomplete block designs”. In:
+Sankhyā 4.3 (1939), pp. 337–372. url: https://www.jstor.org/stable/40383923.
+
+[5]
+
+Ray Chandra Bose and Takatsugu Shimamoto. “Classification and analysis of partially balanced incomplete block designs with two associate classes”. In: J. Am. Stat. Assoc. 47.258
+(1952), pp. 151–184. doi: 10.2307/2280741.
+
+[6]
+
+Joshua Brakensiek and Venkatesan Guruswami. “Promise Constraint Satisfaction: Structure
+Theory and a Symmetric Boolean Dichotomy”. In: Proceedings of the Twenty-Ninth Annual
+ACM-SIAM Symposium on Discrete Algorithms, SODA 2018, New Orleans, LA, USA, January 7-10, 2018. Ed. by Artur Czumaj. SIAM, 2018, pp. 1782–1801. doi: 10 . 1137 / 1 .
+9781611975031.117. url: https://doi.org/10.1137/1.9781611975031.117.
+
+[7]
+
+Gilles Brassard, Anne Broadbent, and Alain Tapp. “Quantum pseudo-telepathy”. In: Foundations of Physics 35.11 (2005), pp. 1877–1907.
+
+[8]
+
+A.E. Brouwer, A.M. Cohen, and A. Neumaier. Distance-Regular Graphs. Springer, Heidelberg,
+1989.
+
+[9]
+
+Andrei A. Bulatov. “H-Coloring dichotomy revisited”. In: Theor. Comput. Sci. 349.1 (2005),
+pp. 31–39. doi: 10.1016/J.TCS.2005.09.028. url: https://doi.org/10.1016/j.tcs.
+2005.09.028.
+
+[10]
+
+Lorenzo Ciardo, Gideo Joubert, and Antoine Mottet. “Quantum Polymorphisms and Commutativity Gadgets”. In: CoRR abs/2511.23445 (2025). doi: 10.48550/ARXIV.2511.23445.
+arXiv: 2511.23445. url: https://doi.org/10.48550/arXiv.2511.23445.
+
+46
+
+[11]
+
+Lorenzo Ciardo and Stanislav Zivný. “Semidefinite Programming and Linear Equations vs.
+Homomorphism Problems”. In: SIAM J. Comput. 54.3 (2025), pp. 545–584. doi: 10.1137/
+24M1638628. url: https://doi.org/10.1137/24m1638628.
+
+[12]
+
+Eric Culf, Josse van Dobben de Bruyn, Matthijs Vernooij, and Peter Zeman. “Existence and
+nonexistence of commutativity gadgets for entangled CSPs”. In: CoRR abs/2509.07835 (2025).
+doi: 10.48550/ARXIV.2509.07835. arXiv: 2509.07835. url: https://doi.org/10.48550/
+arXiv.2509.07835.
+
+[13]
+
+Eric Culf and Kieran Mastel. “RE-completeness of entangled constraint satisfaction problems”.
+In: 66th IEEE Annual Symposium on Foundations of Computer Science, FOCS 2025, Sydney,
+Australia, December 14-17, 2025. IEEE, 2025, pp. 2194–2230. doi: 10 . 1109 / FOCS63196 .
+2025.00116. url: https://doi.org/10.1109/FOCS63196.2025.00116.
+
+[14]
+
+Philippe Delsarte. “An algebraic approach to the association schemes of coding theory”. In:
+Philips Res. Rep. Suppl. 10 (1973), pp. vi+–97.
+
+[15]
+
+Zoltan Furedi and Ida Kantor. “Kneser ranks of random graphs and minimum difference
+representations”. In: SIAM Journal on Discrete Mathematics 32.2 (2018), pp. 1016–1028.
+
+[16]
+
+Viktor Galliard and Stefan Wolf. “Pseudo-telepathy, entanglement, and graph colorings”. In:
+Proceedings IEEE International Symposium on Information Theory, IEEE. 2002, p. 101.
+
+[17]
+
+Chris Godsil. Association Schemes. 2010. url: https://www.math.uwaterloo.ca/~cgodsil/
+pdfs/assoc2.pdf.
+
+[18]
+
+Christopher Godsil and Karen Meagher. Erdős-Ko-Rado Theorems: Algebraic Approaches.
+Cambridge studies in advanced mathematics 149. Cambridge University Press, 2016.
+
+[19]
+
+Willem H Haemers. “Hoffman’s ratio bound”. In: Linear Algebra and its Applications 617
+(2021), pp. 215–219.
+
+[20]
+
+Peter Hamburger, Attila Por, and Matt Walsh. “Kneser representations of graphs”. In: SIAM
+Journal on Discrete Mathematics 23.2 (2009), pp. 1071–1081.
+
+[21]
+
+Samuel J Harris. “Universality of Graph Homomorphism Games and the Quantum Coloring
+Problem: SJ Harris”. In: Annales Henri Poincaré. Vol. 25. 10. Springer. 2024, pp. 4321–4356.
+
+[22]
+
+Pavol Hell and Jaroslav Nesetril. “On the complexity of H -coloring”. In: J. Comb. Theory B
+48.1 (1990), pp. 92–110. doi: 10.1016/0095-8956(90)90132-J. url: https://doi.org/10.
+1016/0095-8956(90)90132-J.
+
+[23]
+
+Roger A. Horn and Charles R. Johnson. Matrix analysis. Cambridge university press, 2012.
+
+[24]
+
+Zhengfeng Ji. “Binary constraint system games and locally commutative reductions”. In: arXiv
+preprint arXiv:1310.3794 (2013).
+
+[25]
+
+Zhengfeng Ji, Anand Natarajan, Thomas Vidick, John Wright, and Henry Yuen. “MIP*=
+RE”. In: Communications of the ACM 64.11 (2021), pp. 131–138.
+
+[26]
+
+Laura Mancinska and David E. Roberson. “Quantum homomorphisms”. In: J. Comb. Theory
+B 118 (2016), pp. 228–267. doi: 10.1016/J.JCTB.2015.12.009. url: https://doi.org/10.
+1016/j.jctb.2015.12.009.
+
+[27]
+
+Kieran Mastel and William Slofstra. “Two Prover Perfect Zero Knowledge for MIP”. In: Proceedings of the 56th Annual ACM Symposium on Theory of Computing, STOC 2024, Vancouver, BC, Canada, June 24-28, 2024. Ed. by Bojan Mohar, Igor Shinkar, and Ryan O’Donnell.
+ACM, 2024, pp. 991–1002. doi: 10.1145/3618260.3649702. url: https://doi.org/10.
+1145/3618260.3649702.
+47
+
+[28]
+
+L. Moser. “Solution to problem 10, Problems for Solution”. In: (1961), 4: 187–189.
+
+[29]
+
+David E Roberson. “Variations on a theme: Graph homomorphisms”. In: (2013).
+
+[30]
+
+Edward R Scheinerman and Daniel H Ullman. Fractional graph theory: a rational approach to
+the theory of graphs. Courier Corporation, 2011.
+
+[31]
+
+Alexander Schrijver. “A comparison of the Delsarte and Lovász bounds”. In: IEEE Transactions on Information Theory 25.4 (1979), pp. 425–429.
+
+[32]
+
+William Slofstra. “The set of quantum correlations is not closed”. In: Forum Math. Pi. Vol. 7.
+Cambridge University Press. 2019.
+
+[33]
+
+Sung Y Song. “Fusion relation in products of association schemes”. In: Graphs and combinatorics 18.3 (2002), pp. 655–665.
+
+[34]
+
+Pawel Wocjan, Clive Elphick, and Aida Abiad. “Spectral upper bound on the quantum kindependence number of a graph”. In: arXiv preprint arXiv:1910.07339 (2019).
+
+48
+
+

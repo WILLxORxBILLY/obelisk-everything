@@ -1,0 +1,24 @@
+--- 
++++ 
+@@ -2372,8 +2372,8 @@
+     | cons k rest ih =>
+       dsimp only [List.foldr, spanFoldG, projCoeffsX]
+       cases hc : getBTree 6 tr (rrefXPivot k).val
+-      · simp only [hc, Bool.false_eq_true, ↓reduceIte, condMask, BinarySign.xor, zeroMask, Bool.false_xor, ih]
+-      · simp only [hc, ↓reduceIte, condMask, BinarySign.xor, getBTree_xorBTree, rrefXBTree_eq, ih]
++      · simp only [hc, Bool.false_eq_true, ↓reduceIte, condMask, BinarySign.xor, zeroMask, Bool.false_xor, ih] <;> rfl
++      · simp only [hc, ↓reduceIte, condMask, BinarySign.xor, getBTree_xorBTree, rrefXBTree_eq, ih] <;> rfl
+   funext i
+   rw [eqBTree_imp_get 6 tr _ h i.val (fin60_lt_pow2B6 i), hspan rrefList29 i]
+   rfl
+@@ -2392,8 +2392,8 @@
+     | cons k rest ih =>
+       dsimp only [List.foldr, spanFoldG, projCoeffsZ]
+       cases hc : getBTree 6 tr (rrefZPivot k).val
+-      · simp only [hc, Bool.false_eq_true, ↓reduceIte, condMask, BinarySign.xor, zeroMask, Bool.false_xor, ih]
+-      · simp only [hc, ↓reduceIte, condMask, BinarySign.xor, getBTree_xorBTree, rrefZBTree_eq, ih]
++      · simp only [hc, Bool.false_eq_true, ↓reduceIte, condMask, BinarySign.xor, zeroMask, Bool.false_xor, ih] <;> rfl
++      · simp only [hc, ↓reduceIte, condMask, BinarySign.xor, getBTree_xorBTree, rrefZBTree_eq, ih] <;> rfl
+   funext i
+   rw [eqBTree_imp_get 6 tr _ h i.val (fin60_lt_pow2B6 i), hspan rrefList29 i]
+   rfl

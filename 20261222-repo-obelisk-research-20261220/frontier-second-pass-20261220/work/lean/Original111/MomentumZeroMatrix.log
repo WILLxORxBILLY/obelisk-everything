@@ -1,0 +1,46 @@
+MomentumZeroMatrix.lean:2:0: warning: 
+'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+MomentumZeroMatrix.lean:29:4: error: linarith failed to find a contradiction
+case h2
+hs : √2 ^ 2 = 2
+hs_ne : √2 ≠ 0
+a✝ : √2 ^ 2 < 2 ^ 2
+⊢ False
+failed
+MomentumZeroMatrix.lean:33:8: warning: This simp argument is unused:
+  Matrix.zero_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Pplus, D, Matrix.mul_apply, Matrix.add_apply, Matrix.one_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MomentumZeroMatrix.lean:36:41: warning: This simp argument is unused:
+  Matrix.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Pminus, D, Matrix.mul_apply, Matrix.one_apply, Matrix.zero_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MomentumZeroMatrix.lean:37:8: warning: This simp argument is unused:
+  Matrix.zero_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Pminus, D, Matrix.mul_apply, Matrix.add_apply, Matrix.one_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MomentumZeroMatrix.lean:43:45: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Pplus, Pminus, Matrix.add_apply, Matrix.zero_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+MomentumZeroMatrix.lean:43:63: warning: This simp argument is unused:
+  Matrix.zero_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Pplus, Pminus, Matrix.add_apply, Matrix.one_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

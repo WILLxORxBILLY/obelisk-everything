@@ -1,0 +1,39 @@
+--- /Users/will/open-probs/gauging-kramers-wannier-symmetry-in-critical-ising-model/momentum-zero/MomentumZeroMatrix.lean
++++ /Users/will/Developer/obelisk-v6-wt/frontier-second-pass-20261220/work/repairs/MomentumZeroMatrix.lean
+@@ -22,24 +22,17 @@
+     Pminus * Pminus = Pminus ∧
+     Pplus * Pminus = 0 ∧
+     Pplus + Pminus = 1 := by
+-  have hs : (Real.sqrt 2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+-  have hs_ne : Real.sqrt 2 ≠ 0 := by positivity
+-  have hcalc : (Real.sqrt 2)⁻¹ * (Real.sqrt 2)⁻¹ * 2 = 1 / 2 := by
+-    field_simp [hs_ne]
+-    nlinarith [hs]
+-  constructor
+-  · ext i j <;> fin_cases i <;> fin_cases j <;>
+-      simp [Pplus, D, Matrix.mul_apply, Matrix.add_apply, Matrix.one_apply,
+-        Matrix.zero_apply] <;> ring_nf <;> nlinarith [hs]
+-  constructor
+-  · ext i j <;> fin_cases i <;> fin_cases j <;>
+-      simp [Pminus, D, Matrix.mul_apply, Matrix.add_apply, Matrix.one_apply,
+-        Matrix.zero_apply] <;> ring_nf <;> nlinarith [hs]
+-  constructor
+-  · ext i j <;> fin_cases i <;> fin_cases j <;>
+-      simp [Pplus, Pminus, D, Matrix.mul_apply, Matrix.add_apply, Matrix.one_apply,
+-        Matrix.zero_apply] <;> ring_nf <;> nlinarith [hs]
+-  · ext i j <;> fin_cases i <;> fin_cases j <;>
+-      simp [Pplus, Pminus, Matrix.add_apply, Matrix.one_apply, Matrix.zero_apply] <;> ring
++  have h : Real.sqrt 2 ≠ 0 := by positivity
++  have hp : Pplus = !![(1 : ℝ), 0; 0, 0] := by
++    ext i j
++    fin_cases i <;> fin_cases j <;>
++      simp [Pplus, D, Matrix.one_apply, h] <;> norm_num
++  have hm : Pminus = !![(0 : ℝ), 0; 0, 1] := by
++    ext i j
++    fin_cases i <;> fin_cases j <;>
++      simp [Pminus, D, Matrix.one_apply, h] <;> norm_num
++  rw [hp, hm]
++  refine ⟨?_, ?_, ?_, ?_⟩ <;> ext i j <;> fin_cases i <;> fin_cases j <;>
++    norm_num [Matrix.mul_apply, Matrix.one_apply, Fin.sum_univ_two]
+ 
+ end MomentumZero

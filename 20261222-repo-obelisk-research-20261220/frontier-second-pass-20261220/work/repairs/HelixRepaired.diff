@@ -1,0 +1,37 @@
+--- 
++++ 
+@@ -3104,7 +3104,7 @@
+     fastCl2ToCl2 (compFastCl2 c1 c2) = compCl2 (fastCl2ToCl2 c1) (fastCl2ToCl2 c2) := by
+   dsimp only [fastCl2ToCl2, compFastCl2, compCl2]
+   rw [fastW2ToWord_evalFastCl2, fastW2ToWord_evalFastCl2,
+-      fastW2ToWord_evalFastCl2, fastW2ToWord_evalFastCl2]
++      fastW2ToWord_evalFastCl2, fastW2ToWord_evalFastCl2] <;> rfl
+ 
+ def idFastCl2 : FastCl2 :=
+   ⟨⟨true, false, false, false, 0⟩, ⟨false, true, false, false, 0⟩,
+@@ -4393,7 +4393,7 @@
+       have h00 := bits16AndSignsToTok4_tok4SympBits (withSigns4 (cl2ToTok4 c) ⟨false, false, false, false⟩)
+       have hbs : tok4SympBits (withSigns4 (cl2ToTok4 c) ⟨false, false, false, false⟩) = tok4SympBits (cl2ToTok4 c) := rfl
+       rw [hbs] at h00
+-      dsimp only at h00
++      change bits16AndSignsToTok4 (tok4SympBits (cl2ToTok4 c)) false false false false = some (withSigns4 (cl2ToTok4 c) ⟨false, false, false, false⟩) at h00
+       rw [h00]
+       rfl
+     change (match bits16AndSignsToTok4 (tok4SympBits (cl2ToTok4 c)) sg.s0 sg.s1 sg.s2 sg.s3 with
+@@ -4734,13 +4734,13 @@
+   have hbs : tok4SympBits (cl2ToTok4 c1.1) = tok4SympBits (cl2ToTok4 c2.1) :=
+     tok4SympBits_eq_of_same_symp c1.1 c2.1 c1.2 c2.2 hsymp
+   unfold optPenaltyCH at hrank
+-  unfold optQecCostCH optUnsignedCostCH lookupTok4 at hrank ⊢
++  unfold optQecCostCH lookupTok4 at hrank ⊢
+  unfold optUnsignedCostCH at hrank
+   rw [← hbs] at hrank ⊢
+   cases hlk : lookupTrie16 chTrie16 (tok4SympBits (cl2ToTok4 c1.1)) with
+   | none => rfl
+   | some packed =>
+     rw [hlk] at hrank
+-    dsimp only at hrank ⊢
++    try dsimp only at hrank ⊢
+     have hinj := trieAllLeaves2BitInjective_lookup chTrie16 _ packed chTrie16_leaves_2bit_injective hlk
+     unfold leaf2BitInjective at hinj
+     rw [List.all_eq_true] at hinj

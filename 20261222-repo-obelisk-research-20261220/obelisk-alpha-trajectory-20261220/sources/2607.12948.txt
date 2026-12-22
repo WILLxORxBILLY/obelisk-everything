@@ -1,0 +1,1602 @@
+Logical Entangling with Phantom Codes in Hypergraph Products
+Keming He,1, 2, ∗ Ziao Tang,2, ∗ Zetong Li,2 Ge Bai,2, † and Xin Wang2, ‡
+1
+QudeLeap Research, Shanghai 200030, China.
+Thrust of Artificial Intelligence, Information Hub,
+The Hong Kong University of Science and Technology (Guangzhou), Guangdong 511453, China.
+2
+
+arXiv:2607.12948v1 [quant-ph] 14 Jul 2026
+
+Logical entangling gates are a major source of physical spacetime overhead in fault-tolerant quantum computation. Phantom codes reduce this cost by implementing every ordered in-block logical CNOT through physical
+qubit permutations and Pauli-frame updates. Whether this mechanism can coexist with the low-weight stabilizer structure of qLDPC codes is a central question for low-overhead fault-tolerant architectures. We give a
+deterministic answer within binary CSS hypergraph product (HGP) codes. Up to natural equivalences, the simplex–repetition family is the unique HGP family satisfying the phantom condition. We then evaluate this family
+under circuit-level noise in logical GHZ-state preparation and Trotterized many-body quantum simulation. The
+codes retain low-weight stabilizer checks and yield concrete advantages over rotated surface-code baselines
+in both benchmarks. Reconfigurable neutral-atom arrays offer a natural setting for this approach, supporting
+nonlocal qLDPC operations while enabling in-block logical CNOTs without additional physical operations. Together, these results make precise how permutation-based logical entangling constrains code design within the
+HGP framework, demonstrate the circuit-level benefits of the unique family, and guide the search for phantom
+qLDPC families with better asymptotic parameters for low-overhead fault tolerance on neutral-atom hardware.
+
+Introduction.— Quantum error correction has recently
+achieved major experimental advances across multiple hardware platforms, particularly superconducting, neutral-atom,
+and trapped-ion systems [1–13]. These advances are bringing
+fault-tolerant logical devices to the center of quantum computing research. Fault tolerance enables long computations
+by encoding information into quantum error-correcting codes
+and repeatedly correcting errors before they accumulate into
+logical faults [14, 15]. In this regime, the physical spacetime
+volume required to implement encoded computation becomes
+a central component of its cost. Syndrome extraction, decoding, routing, idle protection, and additional error-correction
+rounds all contribute to this overhead. Reducing these physical resources is therefore essential for scaling fault-tolerant
+quantum computation.
+A major approach to this challenge develops sparse quantum codes with low-weight stabilizer checks, favorable encoding rates, and scalable decoding, most notably within the
+qLDPC program [16–21]. Within this landscape, hypergraph
+product (HGP) codes provide a particularly natural setting.
+They construct sparse CSS stabilizer codes from classical
+parity-check matrices and admit a transparent algebraic description of their logical operator spaces [22, 23]. These features make HGP codes a natural setting for studying how code
+structure constrains and enables the physical implementation
+of logical gates.
+Logical entangling layers are indispensable to fault-tolerant
+Clifford computation, logical state preparation, entanglement
+generation, and measurement-based routines, and they can
+contribute substantially to the physical spacetime overhead of
+these tasks. Their implementation commonly uses transversal
+gates between code blocks, homological gadgets, code deformation, or other architecture-dependent procedures [24–28].
+
+∗ These authors contributed equally to this work.
+† gebai@hkust-gz.edu.cn
+‡ felixxinwang@hkust-gz.edu.cn
+
+This overhead has motivated logical-gate constructions that
+exploit additional structure already present in the code. Addressable logical gates, automorphism gates, and structured
+physical permutations can realize nontrivial logical operations
+through code symmetries [29–31]. Such constructions can
+substantially reduce the cost of logical gates, while typically
+retaining active physical operations.
+Phantom codes use code symmetries to implement every
+ordered in-block logical CNOT by a physical qubit permutation together with a Pauli-frame update. Ref. [32] introduced
+this concept, constructed explicit families, and demonstrated
+its possible circuit-level advantages. Other work has shown
+that this mechanism strongly constrains the available code parameters. Morris and Malz [33] derived strong upper bounds
+on the number of logical qubits that can be encoded by binary
+phantom codes. Guyot and Jaques [34] derived related limitations on implementing logical gates by physical qubit permutations in high-rate CSS codes. Together, these results show
+that implementing logical gates by physical qubit permutations places strong constraints on qLDPC code design. They
+motivate asking how much design freedom remains when the
+phantom condition is imposed within a standard qLDPC construction.
+In this work, we give a complete classification of binary
+CSS HGP phantom codes. We prove that, up to natural equivalences, the simplex–repetition family is the unique binary
+CSS HGP family satisfying the phantom condition. This result reduces a broad search over arbitrary HGP inputs to a single family and complements existing constructions and general bounds for permutation-based logical gates by providing
+an exact classification. We then test the circuit-level performance of this family in logical GHZ preparation and Trotterized many-body quantum simulation. The simplex–repetition
+HGP codes retain low-weight stabilizer checks and yield concrete advantages over distance-matched rotated surface-code
+baselines in both benchmarks because their in-block logical CNOTs are implemented by physical qubit permutations
+and Pauli-frame updates. This combination is well suited
+
+2
+
+𝜋
+
+Phantomness
+
+…
+…
+
+𝑍 … 𝑍
+
+𝑋 … 𝑋
+
+…
+…
+…
+
+𝑋 … 𝑋
+
+…
+
+…
+
+…
+
+…
+…
+
+HGP 𝑯𝟏 , 𝑯𝟐
+
+…
+
+…
+
+…
+…
+
+𝐻" : Repetition code
+
+𝑍 … 𝑍
+…
+
+…
+…
+
+𝐻! : Simplex code
+
+Definition 1 (CSS phantom code [32])
+A [[n, k, d]] CSS code is a CSS phantom code if the logical gate CNOTab for every ordered pair of logical qubits
+(a, b) ∈ [k]2 can be implemented via qubit permutations, for
+some choice of logical basis.
+
+Simplex-repetition
+HGP code
+
+Arbitrary binary 𝑯𝟏 , 𝑯𝟐
+
+𝜋
+𝜋: Physical-qubit permutation
+CNOT = 𝜋 + frame update
+
+FIG. 1. Schematic illustration of the simplex–repetition HGP phantom code. The gray funnel represents the classification result. Up
+to natural equivalences, the phantom condition selects the simplex–
+repetition family among binary CSS HGP constructions. The two
+classical seed codes H1 , H2 are the simplex code and the repetition
+code. Their hypergraph product gives the corresponding HGP phantom code. Black dots denote physical qubits, while orange and blue
+squares denote X- and Z-checks, respectively. Orange arrows depict
+a physical qubit permutation π. For each ordered in-block logical
+CNOT, an appropriate permutation π and a Pauli-frame update realize the logical operation.
+
+to neutral-atom architectures: reconfigurable connectivity can
+support the nonlocal operations required by qLDPC circuits,
+while the phantom in-block CNOTs are handled through classical relabelling and Pauli-frame tracking. By reducing the
+full HGP design space to a single family, our classification
+makes precise how permutation-based logical entangling constrains code design within a standard qLDPC framework. It
+also motivates the search for phantom code families with better asymptotic parameters in broader qLDPC constructions.
+Figure 1 gives a schematic view of this family and the implementation of its logical CNOTs by physical qubit permutations.
+Uniqueness of phantom codes in HGP codes.— We now
+classify binary CSS hypergraph product (HGP) codes satisfying the phantom condition. Let H1 ∈ Fr21 ×n1 and
+H2 ∈ F2r2 ×n2 be two binary parity-check matrices, and let
+C = HGP(H1 , H2 ) denote the corresponding HGP code. Its
+check matrices are
+
+
+HX = H1 ⊗ In2 Ir1 ⊗ H2T ,
+
+
+(1)
+HZ = In1 ⊗ H2 H1T ⊗ Ir2 .
+For a binary matrix M , row(M ) and ker M denote its row
+space and kernel, respectively. The X- and Z-stabilizer
+spaces are
+SX = row(HX ),
+
+SZ = row(HZ ).
+
+(2)
+
+The X-logical and Z-logical operator spaces are
+LX = ker HZ /SX ,
+
+LZ = ker HX /SZ .
+
+(3)
+
+Following Ref. [32], we recall the definition of a CSS phantom code.
+
+A physical qubit permutation is called CSS-preserving if
+it maps X-type stabilizers to X-type stabilizers and Z-type
+stabilizers to Z-type stabilizers. Such a permutation induces
+a well-defined linear action on the logical Pauli quotients. In
+this work, we consider the stronger condition that the induced
+action is transitive on the nonzero logical classes.
+The main result of this section is the following. Here and
+below, trivial transformations mean exchanging the two input
+codes, passing to the transpose-side variant, and adding or removing zero or repeated coordinates.
+Theorem 2 (Uniqueness of HGP phantom codes)
+Up to trivial transformations, the HGP phantom codes are
+exactly the HGPs of a simplex code and a repetition code.
+Theorem 2 shows that, within binary CSS HGP codes, requiring all ordered in-block logical CNOTs to be implemented
+by physical qubit permutations singles out the simplex–
+repetition family.
+The theorem below provides the structural input behind this
+main result.
+Theorem 3 (Transitive permutation actions in HGP codes)
+Let C = HGP(H1 , H2 ). Let Autperm (C) be its permutation
+automorphism group, and let
+ρX : Autperm (C) → GL(LX )
+
+(4)
+
+be the induced action of qubit permutations on X-logical operators. If ρX (Autperm (C)) acts transitively on LX \ {0},
+then, up to trivial transformations, the X-logical sector is the
+one obtained from the HGP of a simplex code and a repetition
+code. The same statement holds for Z-logical operators.
+We first sketch the proof of Theorem 3, from which Theorem 2 follows immediately. The key quantity is the minimum
+coset weight. For x ∈ ker HZ , let [x] ∈ LX denote its logical
+class, and define
+ω([x]) := min wt(x + s).
+s∈SX
+
+(5)
+
+Physical qubit permutations preserve Hamming weight and
+map logical cosets to logical cosets, so ω([x]) is invariant under the induced action on logical classes. Therefore, if the permutation action is transitive on LX \{0}, then all nonzero logical classes must have the same minimum logical coset weight.
+The proof of Theorem 3 compares this constant weight condition with the Künneth decomposition of the HGP logical
+space. First, the two Künneth sectors cannot both be nonzero:
+if they were, then the sum of a nonzero class from each sector
+would necessarily carry irreducible contributions from both
+sides, forcing its minimum logical coset weight to be strictly
+larger than the common value above. This gives a contradiction. Hence only one Künneth sector can remain.
+
+3
+It then remains to analyze the active tensor sector. If
+both tensor factors had dimension at least two, then rank-two
+tensors would produce nonzero logical classes whose minimum representatives cannot stay in the same weight orbit as
+the decomposable tensors. This gives a second contradiction. Therefore one factor must be one-dimensional. After
+removing zero coordinates, repeated coordinates, and redundant checks, the one-dimensional factor is the repetition code,
+while the remaining factor is the simplex code. This proves
+Theorem 3. The full argument is given in Appendix A.
+We now explain Theorem 2. After choosing a logical
+X-basis, logical CNOT gates act on LX as the elementary
+transvections. For k = 1 there is nothing to prove, while
+for k ≥ 2 the elementary transvections act transitively on
+LX \ {0}. Theorem 3 therefore implies that, up to trivial
+transformations, the HGP construction must be the HGP of
+a simplex code and a repetition code. Conversely, the HGP of
+a simplex code and a repetition code is phantom by [32]. This
+proves Theorem 2.
+Theorem 2 therefore places a sharp HGP restriction on the
+search for phantom qLDPC codes. Ref. [32] pointed out that
+phantom codes realize the zero-overhead limit for logical entangling gates and suggested that this regime may exclude
+high-rate qLDPC codes. Our classification turns this general concern into an exact structural statement within binary
+CSS HGP codes. Requiring every ordered in-block logical
+CNOT to be implemented by a physical qubit permutation
+leaves only the HGP of a simplex code and a repetition code.
+This result complements the broader constraints established in
+Refs. [33, 34]. Ref. [33] proves the bound k ≤ log2 (n + 1)
+for binary phantom codes with d ≥ 2 and k ̸= 4. Ref. [34]
+shows that high-rate CSS codes do not generally support logical permutations through physical permutations and derives a
+related no-go result for logical CNOT and CZ gates between
+two such codes under a more restrictive circuit assumption.
+These works characterize general rate and addressability constraints, while Theorem 2 classifies all binary CSS HGP codes
+satisfying the phantom condition. A natural next step is to
+determine whether phantom qLDPC families with genuinely
+scalable parameters can exist in broader code constructions.
+Canonical simplex–repetition HGP family.— Theorem 2
+identifies the simplex–repetition HGP family as the unique
+family to study. We choose H1 as a parity-check matrix
+for the binary simplex code. Its columns are indexed by the
+nonzero vectors in Fk2 , and its weight-three rows are supported
+on triples of the form {u, v, u + v}. Hence
+(2k − 1)(2k−1 − 1)
+.
+(6)
+3
+We choose H2 as the standard parity-check matrix of the
+length-d repetition code, with each row supported on two
+neighboring coordinates. Thus
+n1 = 2k − 1,
+
+n2 = d,
+
+m1 =
+
+m2 = d − 1.
+
+(7)
+
+This family already appears in Ref. [32, Appendix G.1]; here
+it arises as the unique HGP family selected by Theorem 2.
+The resulting HGP code has parameters
+[[n1 n2 + m1 m2 , k, min{2k−1 , n2 }]].
+
+(8)
+
+The main operational feature of this family is that every ordered in-block logical CNOT can be implemented by a physical qubit permutation and a Pauli-frame update while the stabilizer checks remain low weight. The weight-three checks
+of the simplex code and the weight-two checks of the repetition code give an X-check weight of at most 5 and a Zcheck weight of 2k−1 + 1. The parameter k therefore controls both the number of logical qubits encoded in each block
+and the complexity of syndrome extraction and decoding. The
+construction details and the complete row and column weight
+bounds are given in Appendix B.
+For the circuit-level study, we focus on k = 4, which
+provides a practical balance between the number of logical
+qubits per block and the stabilizer-check and column weights.
+Each block encodes four logical qubits, allowing the fourqubit GHZ seed to be prepared entirely within one HGP block,
+while the X- and Z-check weights are 5 and 9. For k = 4,
+the code distance is min{8, d}. We therefore choose d = 8,
+which reaches the full distance supported by the simplex code
+and permits a distance-matched comparison with the distanceeight rotated surface-code baseline. In this case,
+nHGP = 15 · 8 + 35 · 7 = 365,
+
+(9)
+
+so the primary HGP instance in the benchmark is the
+[[365, 4, 8]] code.
+Circuit benchmarks— We now evaluate the simplex–
+repetition HGP family at the circuit level. For k = 4, the
+family has parameters
+[[50d − 35, 4, d]],
+
+d = 3, . . . , 8.
+
+The low stabilizer-check weights and moderate column
+weights allow these codes to be compiled directly into
+syndrome-extraction circuits.
+We generate HGP syndrome-extraction circuits using the
+cardinal construction of Ref. [35] together with the balanced
+sign assignment of Ref. [36]. Each edge of the product Tanner graph is assigned one of the four directions E, N, S, W ,
+and edge coloring partitions the corresponding CNOTs into
+collision-free parallel layers. The balanced assignment distributes incident edges between opposite directions to reduce the circuit depth. This produces bare-ancilla syndromeextraction circuits and the corresponding Stim detector error
+models [37]. We use this pipeline to study logical GHZ-state
+preparation and Trotterized many-body quantum simulation.
+Both benchmarks compare the k = 4 simplex–repetition
+HGP family with rotated surface-code baselines under the
+circuit-level noise model of Ref. [32]. In the HGP circuits, in-block logical CNOTs are implemented by physical qubit permutations and Pauli-frame updates, while logical CNOTs between different HGP blocks are implemented
+transversally. The surface-code baseline uses one rotated
+surface-code block per logical qubit and implements every logical CNOT by transversal physical CNOTs between
+blocks. For each benchmark, the two implementations follow the same logical gate schedule, with one QEC cycle
+performed after each transversal CNOT layer between code
+blocks. Both use ideal logical initialization and noiseless final
+
+4
+
+where N is the number of Monte Carlo shots and m is the total number of decoded logical-observable outcomes that differ
+from their ideal values. Thus the logical infidelity is the average mismatch probability per target logical observable. It
+should be distinguished from a per-shot logical failure probability. Further details are given in Appendix C.
+For logical GHZ preparation, the target state is
+| GHZK ⟩L =
+
+|0⟩⊗K
++ |1⟩⊗K
+L
+L
+√
+,
+2
+
+K = 8, 16, 32, 64.
+
+(11)
+Each HGP block encodes four logical qubits. We first prepare
+the four-qubit in-block GHZ seed using phantom CNOTs.
+The state is then expanded across HGP blocks using interblock transversal CNOT layers arranged in a logarithmicdepth binary-tree schedule.
+Figure 2 compares the HGP phantom construction with rotated surface-code baselines at p = 10−3 and p = 5 × 10−4
+under the circuit-level noise model and decoder choices considered here. The distance-eight HGP code outperforms the
+distance-eight surface-code baseline for all simulated GHZ
+sizes at both physical error rates. At p = 10−3 and K = 64,
+the logical infidelities are 1.25 × 10−4 for the HGP code
+and 7.14 × 10−4 for the surface-code baseline. At p =
+5 × 10−4 and K = 64, the corresponding logical infidelities
+are 1.64 × 10−5 and 4.65 × 10−5 .
+For the Trotterized many-body benchmark, we follow
+Ref. [32] and consider eight-body Ising interactions arranged
+in an open-boundary brickwork pattern and interleaved with
+transverse-field terms. At θ = ϕ = π/2, the logical circuit is
+Clifford and can be simulated at the stabilizer level. We retain
+the compiled representation rather than algebraically simplifying the ideal unitary: each eight-body interaction is implemented by a forward CNOT ladder, a logical Z rotation, and
+the inverse CNOT ladder. This preserves the entangling structure of the benchmark while enabling efficient stabilizer-level
+simulation. Figure 3 shows the resulting comparison.
+The distance-eight HGP code consistently improves over
+the distance-eight surface-code baseline for all simulated K
+and p. At K = 32, the logical infidelities are 1.39 × 10−2
+versus 3.17 × 10−2 at p = 10−3 , and 2.93 × 10−3 versus
+4.40 × 10−3 at p = 5 × 10−4 , for HGP and surface-code implementations respectively. The improvement is more modest than in GHZ preparation because the Trotterized workload
+contains a denser inter-block entangling schedule: after the inblock logical CNOTs are absorbed into phantom relabellings,
+
+(a) p = 0.0005
+
+(b) p = 0.001
+
+Logical infidelity
+
+10−3
+10−3
+
+10−4
+
+10−5
+
+10−4
+
+10−6
+
+10−5
+
+10−7
+8
+
+16
+
+32
+
+64
+
+8
+
+16
+
+32
+
+64
+
+Logical qubits
+HGP d=5
+HGP d=8
+
+HGP d=6
+Surface d=6
+
+HGP d=7
+Surface d=8
+
+FIG. 2. Logical GHZ-state preparation with the simplex–repetition
+HGP phantom family. Left: p = 5 × 10−4 . Right: p = 10−3 .
+For each K-qubit GHZ target, HGP data use K/4 four-logical-qubit
+phantom blocks, whereas the surface-code baseline uses K rotated
+surface-code blocks. HGP distances are d = 5, 6, 7, 8, and surfacecode baselines use d = 6, 8. The HGP implementation absorbs
+in-block CNOTs into phantom relabellings, leaving only transversal inter-block CNOT layers followed by QEC cycles.
+(a) p = 0.0005
+
+Logical infidelity
+
+logical readout. The HGP detector error models are decoded
+with BP+LSD [38]. The surface-code circuits are decoded
+with the logical-observable MWPM decoder implemented in
+the open-source lomatching package [39]. The two benchmarks therefore test the benefit of the permutation-based implementation in logical entanglement generation and in a circuit with repeated many-body interactions.
+For both benchmarks, let S denote the task-specific set of
+decoded final logical observables with known ideal outcomes.
+We define the logical infidelity by
+m
+1−F =
+,
+(10)
+N |S|
+
+(b) p = 0.001
+
+10−2
+10−3
+
+10−3
+10−4
+
+8
+
+16
+
+32
+
+8
+
+16
+
+32
+
+Logical qubits
+HGP d=5
+HGP d=8
+
+HGP d=6
+Surface d=6
+
+HGP d=7
+Surface d=8
+
+FIG. 3. Trotterized many-body benchmark. Left: p = 5 × 10−4 .
+Right: p = 10−3 . The HGP and surface-code configurations match
+those of the GHZ benchmark: K/4 four-logical-qubit HGP phantom
+blocks are compared with K rotated surface-code blocks, using HGP
+distances d = 5, 6, 7, 8 and surface-code distances d = 6, 8.
+
+many Trotter entangling layers and intervening QEC cycles
+still remain physically active. Even so, the data show that
+absorbing in-block logical CNOTs into relabellings remains
+useful in a many-body circuit with active Trotter layers and
+interleaved QEC.
+Together, the GHZ-preparation and Trotterized many-body
+benchmarks provide circuit-level validation of the simplex–
+repetition HGP phantom family identified by Theorem 2. In
+
+5
+both tasks, replacing in-block logical CNOT layers with physical qubit permutations and Pauli-frame updates reduces the
+exposure to noisy entangling operations and their associated
+QEC cycles. These circuit results complement the classification by demonstrating the operational value of the simplex–
+repetition family across logical state preparation and manybody quantum simulation.
+Conclusion and outlook— We have resolved, within binary
+CSS hypergraph product codes, a central question about phantom logical entangling in fault-tolerant quantum computation.
+Up to natural equivalences, the simplex–repetition family is
+the unique HGP family satisfying the phantom condition. This
+classification shows that requiring every ordered in-block logical CNOT to be implemented by a physical qubit permutation
+imposes a strong restriction on qLDPC code design.
+We then studied this family at the circuit level through
+logical GHZ preparation and Trotterized many-body quantum simulation. The simplex–repetition family retains lowweight stabilizer checks and yields concrete advantages over
+rotated surface-code baselines in both benchmarks because its
+in-block logical CNOTs are implemented by physical qubit
+permutations and Pauli-frame updates. More broadly, this
+mechanism suggests a hardware–software co-design strategy
+in which selected logical entangling operations are shifted
+from the quantum circuit to classical control through relabelling of the data qubits. Such schemes may reduce two-
+
+qubit-gate depth, routing and calibration overhead, and exposure to crosstalk and decoherence. Neutral-atom qLDPC
+architectures provide a promising setting for this approach,
+with reconfigurable hardware supporting the remaining nonlocal operations and phantom in-block CNOTs handled through
+classical relabelling. The theorem and the two circuit benchmarks give a concrete HGP answer to the broader question
+of combining phantom logical entangling with qLDPC-style
+structure.
+A natural next step is to determine whether phantom
+qLDPC families with better asymptotic parameters can arise
+from other standard constructions, such as balanced-product
+codes [19] and lifted-product codes [17]. It would also be interesting to determine whether weak phantom codes, which
+support all permutation-based logical CNOTs on a selected
+subset of logical qubits, can form qLDPC families with scalable parameters. Such a relaxation may retain useful zerooverhead logical entangling operations while allowing greater
+freedom in code design, motivating the search for phantom
+qLDPC families with improved asymptotic parameters for
+low-overhead fault tolerance on neutral-atom hardware.
+Acknowledgements.— This work was partially supported
+by the National Natural Science Foundation of China
+(Grant Nos. 92576114, 12447107) and the Guangdong
+Provincial Quantum Science Strategic Initiative (Grant
+Nos. GDZX2403008, GDZX2503001, and GDZX2403001).
+
+[1] E. Tham, M. L. Goldman, S. Debnath, A. N. Patel, J. Saraladevi, J. Nguyen, E. Nielsen, N. Pisenti, K. Wright, J. Gamble, and N. Delfosse, Breakeven demonstration of quantum low-density parity-check codes (2026), arXiv:2606.06455
+[quant-ph].
+[2] M. A. Perlin, Z. He, A. A. Armenakas, P. AndresMartinez, T. Hao, D. Herman, Y. Jin, K. Mayer, C. Self,
+D. Amaro, C. Ryan-Anderson, and R. Shaydulin, Faulttolerant execution of error-corrected quantum algorithms
+(2026), arXiv:2603.04584 [quant-ph].
+[3] W. Lin, S. Guo, Y. Ma, Z. Yi, K. Zhang, J. Bei, J. Cai, S. Cao,
+D. Chen, G. Chen, et al., Surface code logical operations on a
+superconducting quantum processor (2026), arXiv:2607.01473
+[quant-ph].
+[4] A. Computing and Collaborators, Quantum error correction
+with the toric code (2026), arXiv:2606.04079 [quant-ph].
+[5] K. Wang, Z. Lu, C. Zhang, G. Liu, J. Chen, Y. Wang, Y. Wu,
+S. Xu, X. Zhu, F. Jin, et al., Demonstration of low-overhead
+quantum error correction codes, Nature Physics 22, 308–314
+(2026).
+[6] E. Rosenfeld, C. Gidney, G. Roberts, A. Morvan, N. Lacroix,
+D. Kafri, J. Marshall, M. Li, V. Sivak, D. Abanin, et al.,
+Magic state cultivation on a superconducting quantum processor (2025), arXiv:2512.13908 [quant-ph].
+[7] S. Dasu, M. DeCross, A. Y. Guo, A. Lavasani, J. Behrends,
+A. Benhemou, Y.-H. Chen, K. Mayer, C. N. Self, S. Simsek,
+et al., Computing with many encoded logical qubits beyond
+break-even (2026), arXiv:2602.22211 [quant-ph].
+[8] Google Quantum AI and Collaborators, Quantum error correction below the surface code threshold, Nature 638, 920 (2025).
+[9] D. Bluvstein, S. J. Evered, A. A. Geim, S. H. Li, H. Zhou,
+
+T. Manovitz, S. Ebadi, M. Cain, M. Kalinowski, D. Hangleiter,
+J. P. Bonilla Ataides, N. Maskara, I. Cong, X. Gao,
+P. Sales Rodriguez, T. Karolyshyn, G. Semeghini, M. J. Gullans, M. Greiner, V. Vuletić, and M. D. Lukin, Logical quantum processor based on reconfigurable atom arrays, Nature 626,
+58–65 (2023).
+[10] D. Bluvstein, A. A. Geim, S. H. Li, S. J. Evered, J. P.
+Bonilla Ataides, G. Baranes, A. Gu, T. Manovitz, M. Xu,
+M. Kalinowski, et al., A fault-tolerant neutral-atom architecture
+for universal quantum computation, Nature 649, 39 (2026).
+[11] N. Lacroix, A. Bourassa, F. J. H. Heras, L. M. Zhang, J. Bausch,
+A. W. Senior, T. Edlich, N. Shutty, V. Sivak, A. Bengtsson,
+et al., Scaling and logic in the colour code on a superconducting
+quantum processor, Nature 645, 614 (2025).
+[12] H. Putterman, K. Noh, C. T. Hann, G. S. MacCabe,
+S. Aghaeimeibodi, R. N. Patel, M. Lee, W. M. Jones,
+H. Moradinejad, R. Rodriguez, et al., Hardware-efficient quantum error correction via concatenated bosonic qubits, Nature
+638, 927 (2025).
+[13] C. Ryan-Anderson, N. C. Brown, C. H. Baldwin, J. M. Dreiling,
+C. Foltz, J. P. Gaebler, T. M. Gatterman, N. Hewitt, C. Holliman, C. V. Horst, J. Johansen, D. Lucchetti, T. Mengle,
+M. Matheny, Y. Matsuoka, K. Mayer, M. Mills, S. A. Moses,
+B. Neyenhuis, J. Pino, P. Siegfried, R. P. Stutz, J. Walker, and
+D. Hayes, High-fidelity teleportation of a logical qubit using
+transversal gates and lattice surgery, Science 385, 1327 (2024).
+[14] P. W. Shor, Fault-tolerant quantum computation, in Proceedings
+of the 37th Annual Symposium on Foundations of Computer Science (IEEE Computer Society, 1996) pp. 56–65.
+[15] D. Aharonov and M. Ben-Or, Fault-tolerant quantum computation with constant error rate, SIAM Journal on Computing 38,
+
+6
+1207 (2008).
+[16] S. Bravyi and M. B. Hastings, Homological product codes,
+in Proceedings of the forty-sixth annual ACM symposium on
+Theory of computing (Association for Computing Machinery,
+2014) p. 273–282.
+[17] P. Panteleev and G. Kalachev, Quantum ldpc codes with almost
+linear minimum distance, IEEE Transactions on Information
+Theory 68, 213–229 (2022).
+[18] P. Panteleev and G. Kalachev, Asymptotically good quantum
+and locally testable classical ldpc codes, in Proceedings of the
+54th Annual ACM SIGACT Symposium on Theory of Computing, STOC 2022 (Association for Computing Machinery, New
+York, NY, USA, 2022) p. 375–388.
+[19] N. P. Breuckmann and J. N. Eberhardt, Balanced product
+quantum codes, IEEE Transactions on Information Theory 67,
+6653–6674 (2021).
+[20] A. Leverrier and G. Zemor, Quantum Tanner codes , in 2022
+IEEE 63rd Annual Symposium on Foundations of Computer
+Science (FOCS) (IEEE Computer Society, Los Alamitos, CA,
+USA, 2022) pp. 872–883.
+[21] I. Dinur, M.-H. Hsieh, T.-C. Lin, and T. Vidick, Good quantum
+ldpc codes with linear time decoders, in Proceedings of the 55th
+Annual ACM Symposium on Theory of Computing, STOC 2023
+(Association for Computing Machinery, New York, NY, USA,
+2023) p. 905–918.
+[22] J.-P. Tillich and G. Zémor, Quantum ldpc codes with positive
+rate and minimum distance proportional to the square root of
+the blocklength, IEEE Transactions on Information Theory 60,
+1193 (2014).
+[23] A. Krishna and D. Poulin, Fault-tolerant gates on hypergraph
+product codes, Phys. Rev. X 11, 011023 (2021).
+[24] A. G. Fowler, M. Mariantoni, J. M. Martinis, and A. N. Cleland,
+Surface codes: Towards practical large-scale quantum computation, Phys. Rev. A 86, 032324 (2012).
+[25] D. Horsman, A. G. Fowler, S. Devitt, and R. V. Meter, Surface code quantum computing by lattice surgery, New Journal
+of Physics 14, 123011 (2012).
+[26] A. Cowtan, Z. He, D. J. Williamson, and T. J. Yoder, Parallel
+logical measurements via quantum code surgery, PRX Quantum
+7, 020325 (2026).
+[27] Q. Xu, H. Zhou, G. Zheng, D. Bluvstein, J. P. B. Ataides, M. D.
+Lukin, and L. Jiang, Fast and parallelizable logical computation with homological product codes, Phys. Rev. X 15, 021065
+(2025).
+[28] B. Ide, M. G. Gowda, P. J. Nadkarni, and G. Dauphinais, Faulttolerant logical measurements via homological measurement,
+Phys. Rev. X 15, 021088 (2025).
+
+[29] Z. He, V. Vaikuntanathan, A. Wills, and R. Y. Zhang, Asymptotically good quantum codes with addressable and transversal
+non-clifford gates (2025), arXiv:2507.05392 [quant-ph].
+[30] H. Sayginel, S. Koutsioumpas, M. Webster, A. Rajput, and
+D. E. Browne, Fault-tolerant logical clifford gates from code
+automorphisms, PRX Quantum 6, 030343 (2025).
+[31] M. Davydova, N. Tantivasadakarn, S. Balasubramanian, and
+D. Aasen, Quantum computation from dynamic automorphism
+codes, Quantum 8, 1448 (2024).
+[32] J. M. Koh, A. Gong, A. C. Diaconu, D. B. Tan, A. A. Geim,
+M. J. Gullans, N. Y. Yao, M. D. Lukin, and S. Majidy, Entangling logical qubits without physical operations (2026),
+arXiv:2601.20927 [quant-ph].
+[33] A. S. Morris and D. Malz, Constraints on phantom codes from
+automorphism group bounds (2026), arXiv:2604.15111 [quantph].
+[34] J. Guyot and S. Jaques, On the Addressability Problem on CSS
+Codes, Quantum 10, 2145 (2026).
+[35] M. A. Tremblay, N. Delfosse, and M. E. Beverland, Constantoverhead quantum error correction with thin planar connectivity, Phys. Rev. Lett. 129, 050504 (2022).
+[36] M. Kang, Y. Lin, H. Yao, M. Gökduman, A. Meinking, and
+K. R. Brown, QUITS: A modular Qldpc code circUIT Simulator, Quantum 9, 1931 (2025).
+[37] C. Gidney, Stim: a fast stabilizer circuit simulator, Quantum 5,
+497 (2021).
+[38] T. Hillmann, L. Berent, A. O. Quintavalle, J. Eisert, R. Wille,
+and J. Roffe, Localized statistics decoding for quantum lowdensity parity-check codes, Nature Communications 16 (2025).
+[39] M. Serra-Peralta, M. H. Shaw, and B. M. Terhal, Decoding
+across transversal clifford gates in the surface code, PRX Quantum 7 (2026).
+[40] A. Bonisoli, Every equidistant linear code is a sequence of dual
+hamming codes, Ars Combinatoria 18, 181 (1984).
+[41] M. Kiermaier and S. Kurz, Classification of ∆-divisible linear
+codes spanned by codewords of weight ∆, IEEE Transactions
+on Information Theory 69, 3544–3551 (2023).
+
+7
+
+Appendix — Logical Entangling with Phantom Codes in Hypergraph Products
+APPENDIX A: PROOF OF THEOREM 3
+
+Proof of Theorem 3. The proof uses the Künneth form of the HGP logical space. Since physical qubit permutations preserve
+minimum logical coset weight, transitivity forces all nonzero logical classes to have the same minimum coset weight. This
+weight constraint first eliminates one of the two Künneth terms, then forces the remaining term to have dimensions 1 × k or
+k × 1. After zero and repeated coordinates are removed, the k-dimensional classical component is a binary one-weight code and
+hence a simplex code.
+Let H1 ∈ Fr21 ×n1 , H2 ∈ Fr22 ×n2 be two binary parity-check matrices. Denote the column and row index sets of Hi by
+Vi = {1, . . . , ni }, Ci = {1, . . . , ri }. The qubits of the hypergraph product code are divided into two disjoint sets,
+QL = V1 × V2 ,
+
+QR = C1 × C2 .
+
+(12)
+
+Thus an X-type Pauli operator is represented by a pair of binary matrices (XL , XR ) ∈ Fn2 1 ×n2 ⊕ Fr21 ×r2 , where XL is indexed
+by V1 × V2 , and XR is indexed by C1 × C2 .
+With this convention, the standard X-check matrix of the corresponding HGP code is
+
+
+HX = H1 ⊗ In2 Ir1 ⊗ H2T .
+(13)
+Its rows are indexed by C1 × V2 . Also denote HZ as the Z-check matrix of the corresponding HGP code.
+We systematically identify vectors indexed by Cartesian products with matrices. Let
+rvec(X) := vec(X T )
+
+(14)
+
+denote row-wise vectorization. For compatible matrices A, X, B, the vectorization gives
+(A ⊗ B) rvec(X) = rvec(AXB T ).
+
+(15)
+
+u ⊗ v = rvec(uv T ).
+
+(16)
+
+n
+In particular, for vectors u ∈ Fm
+2 and v ∈ F2 ,
+
+Hence, throughout the proof, we freely pass between tensor-product vectors and their reshaped matrix forms.
+We first apply this convention to the row space of HX . Any binary linear combination of the rows of HX represents an X-type
+stabilizer. Write its coefficient vector as rvec(Λ), where Λ ∈ Fr21 ×n2 is indexed by C1 × V2 . Although the rows of HX are
+written as row vectors, it is convenient to compute the transpose of their linear combination using Eq. (15). The left component
+is
+(H1 ⊗ In2 )T rvec(Λ) = (H1T ⊗ In2 ) rvec(Λ) = rvec(H1T Λ),
+
+(17)
+
+(Ir1 ⊗ H2T )T rvec(Λ) = (Ir1 ⊗ H2 ) rvec(Λ) = rvec(ΛH2T ).
+
+(18)
+
+and the right component is
+
+Therefore, after reshaping the vectorized components back into matrices, the X-stabilizer space is
+
+
+SX = row(HX ) = H1T Λ, ΛH2T : Λ ∈ Fr21 ×n2 .
+
+(19)
+
+The X-logical space has the Künneth decomposition
+
+
+
+LX ∼
+= Fn2 1 / im H1T ⊗ ker H2 ⊕ ker H1T ⊗ (Fr22 / im H2 ) ,
+
+(20)
+
+with corresponding logical class denoted as
+[a] ⊗ b,
+
+[a] ∈ Fn2 1 / im H1T ,
+
+c ⊗ [d],
+
+c ∈ ker H1T ,
+
+b ∈ ker H2 ,
+
+[d] ∈ Fr22 / im H2 .
+
+(21)
+
+The X-logical space is also given by
+LX = ker HZ /SX .
+
+(22)
+
+8
+For x ∈ ker HZ , write
+[x] = x + SX ∈ LX .
+
+(23)
+
+ω([x]) := min wt(x + s).
+
+(24)
+
+Define the minimum coset weight of [x] by
+s∈SX
+
+Next, we will show that the weight is well-defined on equivalence classes under permutation automorphism group
+Autperm (C). If x′ = x + s0 for some s0 ∈ SX , then [x′ ] = [x], and
+ω([x′ ]) = min wt(x + s0 + s) = min wt(x + u) = ω([x]).
+s∈SX
+
+u∈SX
+
+(25)
+
+Now let π ∈ Autperm (C). Since π(SX ) = SX , the induced action on LX is
+ρX (π)([x]) = [π(x)].
+
+(26)
+
+Therefore
+ω(ρX (π)([x])) = ω([π(x)])
+= min wt(π(x) + t)
+t∈SX
+
+= min wt(π(x) + π(s))
+s∈SX
+
+= min wt(π(x + s))
+
+(27)
+
+s∈SX
+
+= min wt(x + s)
+s∈SX
+
+= ω([x]).
+
+The fifth equality uses that a physical qubit permutation preserves Hamming weight. Since the group ρX Autperm (C) acts
+transitively on LX \ {0}, the quantity ω([x]) is constant on all nonzero logical classes. We denote this common value by
+ω([x]) = w0 > 0,
+
+∀0 ̸= [x] ∈ LX .
+
+(28)
+
+We next compute the minimum coset weight of decomposable logical classes in each Künneth summand. Consider [a] ∈
+Fn2 1 / im H1T , b ∈ ker H2 , where a ∈ Fn2 1 is a representative of the quotient class [a]. Define the minimum coset weight among
+all representatives of the quotient class [a]
+δ([a]) = min
+wt(a + H1T γ).
+r
+γ∈F21
+
+(29)
+
+Using the reshaped matrix convention in Eq. (16), the tensor-product vector a ⊗ b, indexed by V1 × V2 , is written as the rank-one
+matrix abT ∈ F2n1 ×n2 . Thus the Künneth summand [a] ⊗ b is represented on QL by abT . It has no support on QR , so its logical
+class in LX is represented by
+[(abT , 0)].
+
+(30)
+
+We claim that the minimum coset weight satisfies ω([(abT , 0)]) = δ([a]) wt(b). After adding an arbitrary X-stabilizer, a representative of the same logical class has the form
+
+abT + H1T Λ, ΛH2T ,
+Λ ∈ Fr21 ×n2 .
+(31)
+Let Λj ∈ Fr21 be the j-th column of Λ. The j-th column of the left-sector matrix is bj a + H1T Λj . If bj = 1, this column is a
+representative of the quotient class [a], and hence has weight at least δ([a]). There are exactly wt(b) indices j with bj = 1, and
+different columns occupy disjoint physical qubits in QL . Therefore
+wt(abT + H1T Λ) ≥ δ([a]) wt(b).
+
+(32)
+
+Since QL and QR are disjoint, we have
+
+wt abT + H1T Λ, ΛH2T = wt(abT + H1T Λ) + wt(ΛH2T )
+≥ δ([a]) wt(b) + wt(ΛH2T )
+≥ δ([a]) wt(b).
+
+(33)
+
+9
+Since this holds for every stabilizer coefficient matrix Λ, taking the minimum over all representatives gives
+ω([(abT , 0)]) ≥ δ([a]) wt(b).
+
+(34)
+
+Conversely, choose γ ∈ Fr21 attaining the minimum in Eq. (29), so that
+wt(a + H1T γ) = δ([a]).
+
+(35)
+
+Choose the particular X-stabilizer coefficient matrix satisfying
+Λmin = γbT ∈ Fr21 ×n2 .
+
+(36)
+
+Then
+H1T Λmin = H1T γ bT ,
+
+Λmin H2T = γbT H2T = γ(H2 b)T = 0,
+
+(37)
+
+for b ∈ ker H2 . Therefore adding the stabilizer corresponding to Λmin gives the representative
+
+(a + H1T γ)bT , 0 .
+
+(38)
+
+The weight of this representative is
+
+wt (a + H1T γ)bT = wt(a + H1T γ) wt(b) = δ([a]) wt(b).
+
+(39)
+
+ω([(abT , 0)]) ≤ δ([a]) wt(b).
+
+(40)
+
+Thus
+
+Combining this with the lower bound in Eq. (34) gives
+ω([(abT , 0)]) = δ([a]) wt(b).
+
+(41)
+
+Similarly, consider c ∈ ker H1T , [d] ∈ Fr22 / im H2 , where d ∈ Fr22 is a representative of [d]. Define
+δ([d]) = min
+wt(d + H2 η).
+n
+
+(42)
+
+ω([(0, cdT )]) = wt(c)δ([d]).
+
+(43)
+
+η∈F2 2
+
+The same argument gives
+
+While we have calculated the minimum coset weight of each Künneth summand, we now show that they cannot both be
+nonzero, i.e., one of them must be zero. Suppose, for contradiction, that both types occur:
+0 ̸= [a] ∈ Fn2 1 / im H1T ,
+0 ̸= c ∈ ker H1T ,
+
+0 ̸= b ∈ ker H2 ,
+
+0 ̸= [d] ∈ Fr22 / im H2 ,
+
+(44)
+
+with representatives a ∈ Fn2 1 and d ∈ Fr22 . The corresponding nonzero logical classes are [(abT , 0)] and [(0, cdT )]. By Eq. (28),
+for all nonzero X-logical classes, we have
+ω([(abT , 0)]) = ω([(0, cdT )]) = w0 .
+
+(45)
+
+Now consider the logical class obtained by adding these two contributions,
+[(abT , cdT )].
+
+(46)
+
+It is nonzero because the two contributions lie in different sectors. After adding an arbitrary X-stabilizer, a representative of this
+class has the form
+
+abT + H1T Λ, cdT + ΛH2T .
+(47)
+The lower-bound parts of the proofs of Eqs. (41) and (43) imply that, for every Λ,
+wt(abT + H1T Λ) ≥ δ([a]) wt(b) = w0 ,
+wt(cdT + ΛH2T ) ≥ wt(c)δ([d]) = w0 .
+
+(48)
+
+10
+Since QL and QR are disjoint, every representative of [(abT , cdT )] has weight at least 2w0 . Hence
+ω([(abT , cdT )]) ≥ 2w0 .
+
+(49)
+
+ω([(abT , cdT )]) = w0 .
+
+(50)
+
+But [(abT , cdT )] ̸= 0, so Eq. (28) requires
+
+This is a contradiction. Therefore at most one Künneth summand is nonzero.
+Next we will show that the unique active tensor sector cannot have both factors of dimension greater than one. Without loss
+of generality, suppose that the first Künneth summand is the active one, with decomposable classes represented by
+[a] ∈ Fn2 1 / im H1T ,
+
+[(abT , 0)],
+
+b ∈ ker H2 .
+
+(51)
+
+dim ker H2 > 1.
+
+(52)
+
+Assume, for contradiction, that
+
+dim Fn2 1 / im H1T > 1,
+
+For every nonzero [a] and every nonzero b, the class [(abT , 0)] is nonzero. Fixing any nonzero b0 ∈ ker H2 , we get δ([a]) =
+w0
+wt(b0 ) for every nonzero [a]. Thus δ([a]) is constant on nonzero quotient classes. Similarly, fixing any nonzero [a0 ], we get that
+wt(b) is constant on nonzero b ∈ ker H2 . Therefore there exist constants α, β > 0 such that
+∀ 0 ̸= [a] ∈ Fn2 1 / im H1T ,
+∀ 0 ̸= b ∈ ker H2 .
+
+(53)
+
+ω([(abT , 0)]) = δ([a]) wt(b) = αβ = w0 .
+
+(54)
+
+δ([a]) = α
+wt(b) = β
+Then
+
+Choose linearly independent quotient classes [a], [a′ ] ∈ Fn2 1 / im H1T and linearly independent vectors b, b′ ∈ ker H2 . Consider
+[(abT + a′ (b′ )T , 0)].
+
+(55)
+
+This class is nonzero because the tensor [a] ⊗ b + [a′ ] ⊗ b′ is nonzero in the active Künneth summand. After adding an arbitrary
+X-stabilizer, a representative has the form
+(abT + a′ (b′ )T + H1T Λ, ΛH2T ).
+
+(56)
+
+bj a + b′j a′ + H1T Λj .
+
+(57)
+
+bj [a] + b′j [a′ ] ∈ Fn2 1 / im H1T .
+
+(58)
+
+The j-th column of the left part is
+
+Modulo im H1T , this column represents
+
+Whenever (bj , b′j ) ̸= (0, 0), this quotient class is nonzero because [a] and [a′ ] are linearly independent. Hence the j-th column
+has weight at least α. Therefore
+wt(abT + a′ (b′ )T + H1T Λ, ΛH2T ) = wt(abT + a′ (b′ )T + H1T Λ) + wt(ΛH2T )
+≥ α |supp(b) ∪ supp(b′ )| .
+
+(59)
+
+ω([(abT + a′ (b′ )T , 0)]) ≥ α |supp(b) ∪ supp(b′ )| .
+
+(60)
+
+Thus
+
+Since b, b′ , and b + b′ are nonzero elements of ker H2 , and every nonzero element of ker H2 has weight β, we have
+wt(b) = wt(b′ ) = wt(b + b′ ) = β.
+
+(61)
+
+11
+In particular, this also shows that β is even. For binary vectors,
+wt(b + b′ ) = wt(b) + wt(b′ ) − 2 |supp(b) ∩ supp(b′ )| .
+
+(62)
+
+Therefore
+β
+,
+2
+
+(63)
+
+β
+3β
+=
+.
+2
+2
+
+(64)
+
+3
+3β
+= w0 > w0 .
+2
+2
+
+(65)
+
+|supp(b) ∩ supp(b′ )| =
+and hence
+|supp(b) ∪ supp(b′ )| = 2β −
+Using Eq. (60), we get
+ω([(abT + a′ (b′ )T , 0)]) ≥ α
+But [(abT + a′ (b′ )T , 0)] ̸= 0, so Eq. (28) requires
+
+ω([(abT + a′ (b′ )T , 0)]) = w0 .
+
+(66)
+
+This is a contradiction. Therefore the unique active tensor sector must have one factor of dimension one:
+
+dim Fn2 1 / im H1T = 1, dim ker H2 = k
+
+or
+
+
+dim ker H2 = 1, dim Fn2 1 / im H1T = k.
+
+(67)
+
+The same argument applies when the second Künneth summand [(0, cdT )] is active.
+Finally, we identify the classical codes in the remaining case. We now show that, after zero coordinates and repeated coordinate
+copies are removed, the construction is precisely the HGP construction of a repetition code and a simplex code. Assume first
+that the active Künneth summand is represented by
+[(abT , 0)],
+
+[a] ∈ Fn2 1 / im H1T ,
+
+b ∈ ker H2 ,
+
+(68)
+
+dim ker H2 = k.
+
+(69)
+
+with
+
+dim Fn2 1 / im H1T = 1,
+Equation (69) and rank–nullity give
+
+dim Fn2 1 / im H1T = n1 − rank H1 = dim ker H1 = 1.
+
+(70)
+
+After deleting coordinates that are identically zero on ker H1 , the unique nonzero codeword of ker H1 has full support. Thus,
+up to a coordinate permutation, ker H1 is generated by the all-one vector and is a repetition code.
+We next identify the k-dimensional code. Let 0 ̸= [a0 ] ∈ Fn2 1 / im H1T be the unique nonzero class, and choose a representative
+a0 ∈ Fn2 1 . For every nonzero b ∈ ker H2 , the logical class [(a0 bT , 0)] is nonzero. Hence Eqs. (41) and (28) imply
+ω([(a0 bT , 0)]) = δ([a0 ]) wt(b) = w0 .
+
+(71)
+
+Since δ([a0 ]) > 0 is fixed, all nonzero codewords of ker H2 have the same Hamming weight. Hence ker H2 is a binary linear
+one-weight code. By the classification of linear one-weight codes [40, 41], it is permutation-equivalent to a replication of the
+binary simplex code, possibly with additional zero coordinates. Therefore, after deleting zero coordinates and retaining one
+k
+k−1
+representative from each repeated coordinate class, ker H2 is the binary
+].
+ simplex code [2 − 1, k, 2
+n1
+T
+The case with dimensions dim ker H2 = 1, dim F2 / im H1 = k, as well as the cases represented by [(0, cdT )], are
+obtained by exchanging the two input matrices or by passing to the transpose-side representation. Thus, apart from zero coordinates and repeated coordinate copies, the only possibility compatible with the transitive logical permutation action is the HGP
+construction built from a simplex code and a repetition code. This completes the proof.
+□
+
+12
+APPENDIX B: THE SIMPLEX–REPETITION HGP FAMILY
+B.1
+
+The simplex–repetition HGP construction
+
+We give a description of the simplex–repetition construction used in the main text, following Ref. [32, Appendix G.1]. For
+distinct u, v ∈ Fk2 \ {0}, define
+ℓ(u, v) = {u, v, u + v}.
+
+(72)
+
+Over F2 , each such set contains three distinct nonzero vectors. We define H1 to have columns indexed by the nonzero vectors in
+Fk2 and rows indexed by the distinct sets ℓ(u, v), with
+(
+1, p ∈ ℓ,
+(H1 )ℓ,p =
+(73)
+0, p ∈
+/ ℓ.
+There are n1 = 2k − 1 columns. Each line is generated by six ordered pairs of distinct nonzero vectors, giving
+m1 =
+
+(2k − 1)(2k−1 − 1)
+(2k − 1)(2k − 2)
+=
+.
+6
+3
+
+(74)
+
+Every row of H1 has weight three, while every column has weight 2k−1 − 1. Although this presentation contains redundant
+parity checks, it is useful for the HGP construction because it combines weight-three rows with a permutation action of the full
+group GL(k, F2 ).
+A vector f : Fk2 \ {0} −→ F2 lies in ker H1 precisely when
+f (u) + f (v) + f (u + v) = 0
+
+(75)
+
+for every pair of distinct nonzero vectors u, v. Extending f by f (0) = 0, this condition becomes
+f (u + v) = f (u) + f (v)
+
+(76)
+
+for all u, v ∈ Fk2 . Hence f is a linear functional on Fk2 . It follows that ker H1 is the binary simplex code with parameters
+[2k − 1, k, 2k−1 ].
+For the second classical code, we use the standard parity-check matrix of the length-n2 repetition code,
+(
+1, j ∈ {i, i + 1},
+(H2 )i,j =
+1 ≤ i ≤ n2 − 1.
+0, otherwise,
+
+(77)
+
+(78)
+
+Thus m2 = n2 − 1. Every row of H2 has weight two, and ker H2 is the repetition code with parameters [n2 , 1, n2 ]. Since H2
+has full row rank, the transpose-side logical contribution in the HGP construction vanishes. For this pair of classical codes, the
+HGP construction has parameters
+[[n1 n2 + m1 m2 , k, min{2k−1 , n2 }]].
+
+(79)
+
+The logical dimension is inherited from the k-dimensional simplex code, while the distance is limited by the smaller of the
+simplex-code distance and the repetition-code length.
+We next describe the physical permutations responsible for the phantom logical CNOTs. For any A ∈ GL(k, F2 ), the map
+p 7−→ Ap
+
+(80)
+
+permutes the nonzero vectors in Fk2 . It also permutes the weight-three checks because
+{u, v, u + v} 7−→ {Au, Av, A(u + v)}.
+
+(81)
+
+Let σA denote the induced permutation of the columns of H1 , and let πA denote the corresponding permutation of its rows.
+Their compatibility is expressed by
+H1 σA = πA H1 .
+
+(82)
+
+13
+To lift this symmetry of H1 to a physical qubit permutation of the HGP code, recall that the HGP qubits are indexed by the
+disjoint union
+(V1 × V2 ) ⊔ (C1 × C2 ),
+
+(83)
+
+where V1 and C1 are the column and row index sets of H1 , and V2 and C2 are those of H2 . Thus, a qubit of the first type is
+labelled by (p, j), where p is a nonzero vector in Fk2 and j is a coordinate of the repetition code. A qubit of the second type is
+labelled by (ℓ, i), where ℓ is a simplex-code check and i is a repetition-code check.
+Since A permutes both the points and the projective lines associated with H1 , it induces the following permutation of the HGP
+qubits:
+(p, j) 7−→ (Ap, j),
+
+(ℓ, i) 7−→ (Aℓ, i),
+
+(84)
+
+where
+Aℓ = {Au, Av, A(u + v)}
+
+(85)
+
+for ℓ = {u, v, u+v}. The transformation acts only on the simplex-code indices and leaves the repetition-code indices unchanged.
+We now verify that this qubit permutation preserves the CSS stabilizer group. Under this permutation, the columns of
+HX = [ H1 ⊗ In2 | Im1 ⊗ H2T ]
+
+(86)
+
+indexed by V1 × V2 are permuted by σA on the V1 coordinate, while those indexed by C1 × C2 are permuted by πA on the C1
+coordinate. The relation H1 σA = πA H1 shows that the transformed matrix differs from HX only by a permutation of its rows
+on the C1 coordinate. Therefore its row space is preserved.
+Similarly, for
+HZ = [ In1 ⊗ H2 | H1T ⊗ Im2 ],
+
+(87)
+
+the transformed matrix differs from HZ only by a permutation of its rows on the V1 coordinate. Hence the row spaces of both
+HX and HZ are preserved, and every A ∈ GL(k, F2 ) induces a CSS-preserving physical qubit permutation of the HGP code.
+Choose a logical basis and label the logical Pauli operators by a, b ∈ Fk2 , writing them as X(a) and Z(b). The induced logical
+action is
+X(a) 7−→ X(Aa),
+
+Z(b) 7−→ Z(A−T b).
+
+(88)
+
+For any ordered pair i ̸= j, choose the elementary transvection
+A = I + ej eTi .
+
+(89)
+
+This transformation sends ei to ei + ej and fixes every eℓ with ℓ ̸= i. It therefore induces the logical action of CNOTij . Varying
+i and j realizes every ordered in-block logical CNOT through a physical qubit permutation, with the logical Pauli frame updated
+accordingly. This establishes the phantom property of the simplex–repetition HGP family.
+B.2
+
+Check-weight bounds and representative family members
+
+For a CSS code, the maximum row weights determine the largest stabilizer checks and the number of two-qubit gates required
+for their direct syndrome measurement. The maximum column weights count how many stabilizer checks are incident on a
+physical qubit and therefore influence circuit scheduling and the complexity of the corresponding decoding problem. We now
+evaluate these quantities for the simplex–repetition HGP family.
+For a binary matrix M , let max rowwt(M ) and max colwt(M ) denote the maximum row weight and maximum column
+weight of M , respectively.
+Theorem 4 (Row and column weight bounds)
+Let H1 be the simplex parity-check matrix whose weight-three rows are supported on triples {u, v, u + v}, and let H2 be
+the standard nearest-neighbor parity-check matrix of the repetition code. Then the X- and Z-check matrices of the simplex–
+repetition HGP construction satisfy
+(
+4, n2 = 2,
+max rowwt(HX ) =
+(90)
+5, n2 ≥ 3,
+
+14
+
+n1 − 1
+,2 ,
+2
+
+(91)
+
+max colwt(HZ ) = 3.
+
+(92)
+
+
+max colwt(HX ) = max
+
+max rowwt(HZ ) =
+
+n1 + 3
+,
+2
+
+Proof. For
+HX = [ H1 ⊗ In2 | Im1 ⊗ H2T ],
+each row contains the three qubits supported by a simplex check together with the qubits incident on the corresponding coordinate
+of the repetition code. An endpoint coordinate contributes one additional qubit, while an interior coordinate contributes two.
+The maximum X-check weight is therefore 5 for n2 ≥ 3. When n2 = 2, both repetition-code coordinates are endpoints, giving
+a maximum weight of 4. A column in the first block of HX has weight equal to the number of simplex checks containing a fixed
+coordinate. Every nonzero vector in Fk2 belongs to (n1 − 1)/2 triples of the form {u, v, u + v}. Acolumn in the second block
+has weight 2, inherited from the repetition-code parity checks. This gives max colwt(HX ) = max n12−1 , 2 .
+For
+HZ = [ In1 ⊗ H2 | H1T ⊗ Im2 ],
+each row receives weight 2 from H2 and weight (n1 − 1)/2 from the column weight of H1 , so max rowwt(HZ ) = (n1 + 3)/2.
+Columns in the first block have weight at most 2, while columns in the second block inherit the weight-three simplex checks,
+which gives max colwt(HZ ) = 3.
+□
+Theorem 4 separates the roles of the simplex dimension and the repetition length. Once n2 ≥ 3, the maximum X-check weight
+remains 5, and the maximum Z-column weight remains 3, independently of n2 . Increasing the repetition length therefore raises
+the block length and the code distance, up to n2 = 2k−1 , without increasing these local weights.
+The dependence on k is different. Since n1 = 2k − 1, for k ≥ 3 the maximum X-column weight and Z-check weight are
+max colwt(HX ) = 2k−1 − 1,
+
+max rowwt(HZ ) = 2k−1 + 1.
+
+(93)
+
+Increasing k provides more logical qubits in each HGP block, while also increasing the number of checks incident on some qubits
+and the size of the largest Z-checks. This tradeoff directly affects syndrome-extraction scheduling and decoding complexity.
+For k = 4, the maximum row weights of HX and HZ are 5 and 9, while the corresponding maximum column weights are 7
+and 3. These values remain unchanged as the repetition length increases from n2 = 3 to n2 = 8. The k = 4 family therefore
+provides four logical qubits per block while retaining moderate check and column weights. Its distance-eight member also
+reaches the maximum distance 2k−1 = 8 supported by the simplex code, which motivates the [[365, 4, 8]] instance used as the
+primary circuit-level benchmark.
+Table I lists representative members across several values of k and d. At fixed k, increasing d changes the block length and
+distance while leaving the check and column weights unchanged for d ≥ 3. The k = 5, 6 examples illustrate the stronger growth
+with the number of logical qubits per block.
+
+APPENDIX C: NUMERICAL BENCHMARK DETAILS
+
+We use the circuit-level noise model of Ref. [32], reproduced in Table II. The model includes idle, one-qubit gate, two-qubit
+gate, measurement, and reset errors with the relative rates listed below.
+Both benchmarks compare the k = 4 simplex–repetition HGP family with rotated surface-code baselines under the noise
+model in Table II. Each HGP block encodes four logical qubits. In-block logical CNOTs are implemented by physical qubit
+permutations and Pauli-frame updates, while logical CNOTs between different HGP blocks are implemented transversally. One
+QEC cycle is performed on the participating HGP blocks after each inter-block transversal CNOT layer. The HGP syndromeextraction circuits are generated using the sign-balanced cardinal construction, and the resulting detector error models are decoded using BP+LSD with LSD order zero.
+For the surface-code baseline, each logical qubit is encoded in one rotated surface-code block, and every logical CNOT is
+implemented by transversal physical CNOTs between the corresponding blocks. The surface-code circuits follow the same
+logical circuits and QEC cadence as their HGP counterparts. Standard rotated surface-code syndrome-extraction circuits are
+generated using Stim, and the resulting detector data are decoded with the logical-observable MWPM decoder implemented in
+the open-source lomatching package [39]. Both implementations use ideal logical initialization and noiseless final logical
+readout.
+
+15
+n
+7
+21
+35
+49
+65
+115
+165
+215
+265
+315
+365
+1333
+2821
+5061
+10773
+22197
+
+k
+2
+3
+3
+3
+4
+4
+4
+4
+4
+4
+4
+5
+5
+6
+6
+6
+
+d
+2
+2
+3
+4
+2
+3
+4
+5
+6
+7
+8
+8
+16
+8
+16
+32
+
+max rowwt(HX )
+4
+4
+5
+5
+4
+5
+5
+5
+5
+5
+5
+5
+5
+5
+5
+5
+
+max colwt(HX )
+2
+3
+3
+3
+7
+7
+7
+7
+7
+7
+7
+15
+15
+31
+31
+31
+
+max rowwt(HZ )
+3
+5
+5
+5
+9
+9
+9
+9
+9
+9
+9
+17
+17
+33
+33
+33
+
+max colwt(HZ )
+3
+3
+3
+3
+3
+3
+3
+3
+3
+3
+3
+3
+3
+3
+3
+3
+
+TABLE I. Representative members of the simplex–repetition HGP family. The k = 4, d = 5, 6, 7, 8 rows are the instances used in the
+circuit-level benchmark, with the [[365, 4, 8]] code serving as the primary representative. The k = 5, 6 rows illustrate the growth of the block
+length and of the dominant check and column weights as the number of logical qubits per block is increased.
+Error mechanism Model
+
+Relative rate
+
+Idle error
+1-qubit depolarizing p/300
+1-qubit gate error 1-qubit depolarizing p/15
+2-qubit gate error 2-qubit depolarizing p
+Measurement error Classical bit-flip
+5p/3
+Reset error
+Qubit bit-/phase-flip p
+TABLE II. Circuit-level noise model used in Ref. [32] and adopted here.
+
+For both benchmarks, let S denote the task-specific set of decoded final logical stabilizer observables with outcomes fixed by
+the ideal noiseless circuit. We report the logical infidelity
+1−F =
+
+m
+,
+N |S|
+
+(94)
+
+where N is the number of Monte Carlo shots and m is the total number of decoded logical-observable outcomes that differ
+from their ideal values. Thus the logical infidelity is the average mismatch probability per target logical observable. Binomial
+standard errors are computed directly from the same mismatch counts.
+We consider the two tasks as stated in the main text.
+a. Logical GHZ preparation. The target state is
+|GHZK ⟩L =
+
+|0⟩⊗K
++ |1⟩⊗K
+L
+L
+√
+,
+2
+
+K = 8, 16, 32, 64.
+
+(95)
+
+The initial logical state is
+| + 000⟩L |0000⟩L · · · |0000⟩L .
+
+(96)
+
+Within the first HGP block, a four-qubit logical GHZ seed is prepared using the in-block CNOTs 1 → 2, 1 → 3, and 2 → 4. The
+state is then expanded across the remaining HGP blocks using inter-block transversal CNOT layers arranged in a logarithmicdepth binary-tree schedule.
+For each Monte Carlo shot, we decode the K logical GHZ stabilizers
+SGHZ = {Z̄1 Z̄2 , Z̄2 Z̄3 , . . . , Z̄K−1 Z̄K , X̄1 X̄2 · · · X̄K }.
+
+(97)
+
+All ideal outcomes are +1. For this benchmark, S = SGHZ and |SGHZ | = K.
+The plotted values are computed directly from the observable-mismatch counts. For example, at p = 10−3 and K = 64, the
+[[365, 4, 8]] HGP code has 160 mismatches out of 1.28×106 decoded observables, giving a logical infidelity of 1.25×10−4 . The
+
+16
+distance-eight surface-code baseline has 146143 mismatches out of 2.048 × 108 decoded observables, giving a logical infidelity
+of 7.14 × 10−4 . At p = 5 × 10−4 and K = 64, the corresponding logical infidelities are 1.64 × 10−5 for the HGP code and
+4.65 × 10−5 for the surface-code baseline.
+b. Trotterized many-body simulation. We follow the circuit family of Ref. [32]. The logical circuit simulates Trotterized
+time evolution generated by eight-body Ising interaction terms interleaved with single-qubit transverse-field terms. Each interaction layer contains terms of the form
+
+(j)
+UZ (θ) = exp −iθ Z̄j Z̄j+1 · · · Z̄j+7 ,
+
+(98)
+
+together with the transverse-field layer
+UX (ϕ) =
+
+Y
+
+exp(−iϕX̄j ).
+
+(99)
+
+j
+
+We retain the compiled forward-ladder–rotation–inverse-ladder circuit at the Clifford-compatible angles θ = ϕ = π/2, rather
+than algebraically simplifying the resulting ideal unitary. This preserves the entangling-gate structure of the Trotter workload
+while enabling stabilizer-level noisy-circuit simulation.
+The initial logical state is
+| + + + +0000 · · · + + + +0000⟩L .
+
+(100)
+
+The eight-body interactions are arranged in an open-boundary brickwork pattern. The first interaction layer acts on the disjoint
+groups {1, . . . , 8}, {9, . . . , 16}, . . . , and the shifted layer acts on {5, . . . , 12}, {13, . . . , 20}, . . . , with groups extending beyond
+the logical chain omitted. One Trotter cycle consists of the unshifted interaction layer, the shifted interaction layer, and the
+transverse-field layer. We simulate 2 Trotter cycles.
+Each eight-body interaction is decomposed into a forward logical CNOT ladder, a logical Z rotation on the parity qubit, and
+the inverse CNOT ladder. The single-logical-qubit X and Z operations arising from the Clifford-angle circuit are tracked in the
+logical Pauli frame and incorporated into the expected outcomes of the final logical observables.
+At the end of the circuit, we decode the complete set of logical stabilizer observables
+STrotter = {X̄1 , X̄2 , X̄3 , X̄4 , Z̄5 , Z̄6 , Z̄7 , Z̄8 , . . . , Z̄K−3 , Z̄K−2 , Z̄K−1 , Z̄K }.
+
+(101)
+
+For each Monte Carlo shot, we compare their decoded outcomes with the noiseless expected values, including the accumulated
+Pauli frame. For this benchmark, S = STrotter in Eq. (94).
+We simulate two Trotter cycles for K = 8, 16, 32 logical qubits at p = 10−3 and p = 5 × 10−4 . The distance-eight HGP
+code improves over the distance-eight surface-code baseline for all simulated instances. At p = 10−3 and K = 32, the logical
+infidelities are 1.39 × 10−2 for the HGP code and 3.17 × 10−2 for the surface-code baseline. At p = 5 × 10−4 and K = 32, the
+corresponding logical infidelities are 2.93 × 10−3 and 4.40 × 10−3 .
+The separation is more modest than in the GHZ benchmark, as expected from the structure of the workload. In GHZ preparation, the in-block fanout seed is a large part of the entangling structure and is directly absorbed into phantom relabellings and
+Pauli-frame updates. In the Trotterized circuit, by contrast, many Trotter entangling layers and intervening QEC cycles remain
+active after the in-block phantom relabellings are applied. The benchmark therefore probes a less favorable regime for phantomness than GHZ fanout, but the HGP data still show a consistent circuit-level reduction in logical infidelity. This indicates that the
+phantom advantage is not limited to GHZ-style state preparation, while also showing that its size is controlled by the fraction of
+the workload that can be converted into relabellings.
+
+

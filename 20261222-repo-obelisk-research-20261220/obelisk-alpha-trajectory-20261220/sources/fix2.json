@@ -1,0 +1,922 @@
+{
+  "source": "arxiv",
+  "status": 200,
+  "headers": {
+    "content-type": "application/atom+xml; charset=utf-8"
+  },
+  "data": {
+    "total": 27,
+    "results": [
+      {
+        "id": "http://arxiv.org/abs/2612.15906v1",
+        "title": "Phantom-Vertex QAOA",
+        "abstract": "We introduce Phantom-Vertex QAOA (PV-QAOA), a QAOA variant that augments the phase separator with one auxiliary vertex and weighted couplings to an original problem instance while evaluating solutions using only the original objective. This separation preserves the optimization problem while expanding the state-preparation ansatz. At QAOA depth 1 for MaxCut, we derive a closed-form edge expectation and establish a constant approximation ratio separation on star graphs. After finding no empirical evidence of an improvement for general families of graphs from real, uniform phantom-edge weights, we optimize layer-independent, nonuniform phantom-edge weights in noiseless statevector simulations of 20 connected 12-node Erdős--Rényi graphs. At depth 1, learned-weight PV-QAOA numerically attains an approximation ratio of 1 on all tested instances. Rather than a quantum advantage, we attribute these results to the effective encoding of optimal solutions in the learned couplings between the phantom vertex and the original graph vertices.",
+        "authors": [
+          "Jose Falla",
+          "Elijah Pelofske",
+          "Reuben Tate",
+          "Ilya Safro"
+        ],
+        "published": "2026-12-09T23:39:08Z",
+        "updated": "2026-12-09T23:39:08Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2612.15906v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2612.15906v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2612.10900v1",
+        "title": "From quantum to classical evolution of the early universe",
+        "abstract": "Condition under which a quantum cosmological system can be described in terms of general relativity is studied. Taking the Friedmann-Robertson-Walker universe as an example, it is shown that the equations of quantum geometrodynamics for the minisuperspace model can be exactly reduced to a modified Hamilton-Jacobi equation with a quantum potential for the momentum field expressed as a function of the scale factor. When the quantum potential vanishes, the modified equation reduces to the classical Hamilton-Jacobi equation, which leads to the Einstein-Friedmann equations. From the condition of vanishing quantum potential, a non-linear differential equation for the momentum field follows. Particular and general solutions to this equation are found. Explicit expressions are derived for the energy densities that generate the corresponding momentum fields. It is shown that, for a bounded domain of the scale factor, the energy density can be expressed as the sum of relativistic (radiation) and non-relativistic matter (dust), with an additional contribution from various types of exotic matter (string-like matter, domain-wall-like matter, cosmological constant, phantom-energy components).",
+        "authors": [
+          "V. E. Kuzmichev",
+          "V. V. Kuzmichev"
+        ],
+        "published": "2026-12-07T11:59:52Z",
+        "updated": "2026-12-07T11:59:52Z",
+        "categories": [
+          "gr-qc",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2612.10900v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2612.10900v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2611.18879v1",
+        "title": "Landauer erasure and horizon information in an expanding universe",
+        "abstract": "We investigate the thermodynamic cost of information erasure in Friedmann--Robertson--Walker cosmology by combining Landauer's principle with the thermodynamics of the apparent horizon. Adopting the apparent-horizon temperature as an effective cosmological temperature, we find that for standard non-phantom expansion, the minimum heat required to erase one bit decreases while the entropy-equivalent information content of the horizon increases. We further compare the Landauer heat with the Misner--Sharp energy and show that, despite their simple thermodynamic relation, they have distinct physical meanings. These results provide a simple connection between information erasure, horizon thermodynamics, and gravitational energy in an expanding universe.",
+        "authors": [
+          "Babak Vakili"
+        ],
+        "published": "2026-11-13T19:34:22Z",
+        "updated": "2026-11-13T19:34:22Z",
+        "categories": [
+          "gr-qc",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2611.18879v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2611.18879v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2609.16542v1",
+        "title": "Phantom Codes: Hardness, Rate Optimal qLDPC Constructions, and Distance Limits",
+        "abstract": "An $[[n,k,d]]$ stabilizer code is phantom if every in-block logical CNOT gate can be realized by a permutation of its physical qubits. This eliminates the large and complicated physical overhead normally required for logical entangling gates. Yet this symmetry is highly restrictive: phantom codes are rare, the number of logical qubits is limited to $k=O(\\log n)$, and no phantom qLDPC family with growing logical dimension was previously known. We make three contributions. 1. We prove that recognizing phantomness of a given stabilizer code is at least as hard as Graph Isomorphism, even for CSS codes encoding only $k=2$ logical qubits. 2. We propose the first rate optimal phantom qLDPC families: for every fixed $D$, our CSS families achieve the maximal logical scaling $k=Θ(\\log n)$ and distance $d\\geq D$. 3. We prove a distance no-go theorem: every phantom code family with $k=ω(\\sqrt{\\log n})$ and check weight $w=O(1)$ satisfies $d\\leq w$ for sufficiently large $n$. Thus our fixed-distance qLDPC families are distance-scaling optimal at the maximal logical scaling $k=Θ(\\log n)$.",
+        "authors": [
+          "Rui Mao",
+          "Weixiao Sun",
+          "Shengyu Zhang"
+        ],
+        "published": "2026-09-15T02:37:22Z",
+        "updated": "2026-09-15T02:37:22Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2609.16542v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2609.16542v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2609.00663v2",
+        "title": "Separating perception from reasoning in vision-language models: a model-free render ceiling for crystal structures",
+        "abstract": "Vision-language models (VLMs) often predict plausible structural labels from images without recovering the three-dimensional geometry behind them. End-to-end scores cannot tell whether an error comes from ambiguous views, lost visual information, or flawed reasoning. Multi-view 3D reconstruction faces its own trade-off: rigid symmetry priors erase genuine distortions, while unconstrained triangulation absorbs measurement outliers. We separate visual perception from structural reasoning through an inspectable 3D geometric intermediate. Its foundation is a model-free render ceiling: an exact reference for what calibrated, species-labeled projections determine, obtained by ruling out projective phantoms. Across a 1,950-structure census, every tested combination of four or five calibrated views uniquely determined the 3D sites from complete, species-labeled centroids. Against this reference, replacing images with exact text coordinates lowers the error rate of all 17 evaluated VLMs on crystals. The three frontier models gain 10.0-19.5 percentage points yet still miss 8.1-21.0% of cases. To recover geometry from imperfect observations, our symmetry-aware split reconstruction jointly estimates a symmetric base, coherent 3D physical displacements, and view-specific 2D corruption, adaptively selecting between atomic and collective distortion modes. Relative to Huber triangulation, it reduces coordinate error by 36.7% under Gaussian noise and 41.2% under corruption. Adaptive mode selection further cuts collective error up to 30.4% relative to atomic split across two external cohorts without sacrificing localized fidelity. Given reconstructed rather than Huber coordinates, downstream models improve. Geometric recovery thus becomes an explicit, testable foundation for structural understanding.",
+        "authors": [
+          "Can Polat",
+          "Mustafa Kurban",
+          "Erchin Serpedin",
+          "Hasan Kurban"
+        ],
+        "published": "2026-09-01T03:42:37Z",
+        "updated": "2026-11-14T15:51:27Z",
+        "categories": [
+          "cs.CV",
+          "cond-mat.mtrl-sci",
+          "physics.chem-ph",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2609.00663v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2609.00663v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2607.12948v1",
+        "title": "Logical Entangling with Phantom Codes in Hypergraph Products",
+        "abstract": "Logical entangling gates are a major source of physical spacetime overhead in fault-tolerant quantum computation. Phantom codes reduce this cost by implementing every ordered in-block logical CNOT through physical qubit permutations and Pauli-frame updates. Whether this mechanism can coexist with the low-weight stabilizer structure of qLDPC codes is a central question for low-overhead fault-tolerant architectures. We give a deterministic answer within binary CSS hypergraph product (HGP) codes. Up to natural equivalences, the simplex-repetition family is the unique HGP family satisfying the phantom condition. We then evaluate this family under circuit-level noise in logical GHZ-state preparation and Trotterized many-body quantum simulation. The codes retain low-weight stabilizer checks and yield concrete advantages over rotated surface-code baselines in both benchmarks. Reconfigurable neutral-atom arrays offer a natural setting for this approach, supporting nonlocal qLDPC operations while enabling in-block logical CNOTs without additional physical operations. Together, these results make precise how permutation-based logical entangling constrains code design within the HGP framework, demonstrate the circuit-level benefits of the unique family, and guide the search for phantom qLDPC families with better asymptotic parameters for low-overhead fault tolerance on neutral-atom hardware.",
+        "authors": [
+          "Keming He",
+          "Ziao Tang",
+          "Zetong Li",
+          "Ge Bai",
+          "Xin Wang"
+        ],
+        "published": "2026-07-14T16:35:36Z",
+        "updated": "2026-07-14T16:35:36Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2607.12948v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2607.12948v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2605.29472v1",
+        "title": "High-Fidelity ROI CT Reconstruction with Limited Quantum Resources via Hybrid Classical-Quantum Refinement",
+        "abstract": "Quantum optimization for computed tomography (CT) reconstruction is constrained by the number of binary variables required for image representation, making direct whole-image quantum reconstruction difficult for large or structurally complex objects. We propose a hybrid region-of-interest (ROI) refinement framework in which a coarse global image is first reconstructed by quantum tomographic reconstruction (QTR) and quantum compressed sensing tomographic reconstruction (QCSTR), filtered backprojection (FBP), or simultaneous algebraic reconstruction technique (SART), and quantum optimization is then applied only to the selected ROI through a residual projection-image formulation. This strategy reduces the effective QUBO size while preserving high-fidelity reconstruction in the target region. Experiments on three discrete phantom samples show that both QTR/QCSTR+QTR/QCSTR and SART+QTR/QCSTR achieve accurate ROI reconstruction for moderate-size cases under a reduced-angle setting. For the largest and most complex sample, the quality of the coarse global estimate becomes critical, and the best result is obtained when a stable classical coarse reconstruction is combined with second-stage ROI-only QTR/QCSTR. Among the tested pipelines, SART+QTR/QCSTR achieves the lowest average ROI RMSE and MAE. The results indicate that the practical advantage of quantum-assisted CT reconstruction lies in reserving quantum optimization for local refinement while using classical reconstruction to stabilize the global background.",
+        "authors": [
+          "Hyunju Lee",
+          "Jeonghwa Lee",
+          "Kyungtaek Jun"
+        ],
+        "published": "2026-05-28T07:04:45Z",
+        "updated": "2026-05-28T07:04:45Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2605.29472v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2605.29472v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2605.00117v2",
+        "title": "Dispersion Relations Across the Unitarity Boundary",
+        "abstract": "Kramers-Kronig (KK) relations rest on a binary premise: a response function is either analytic in the upper half-plane or it is not. We show that a single reduced-state transform organizes both outcomes into a sharp dichotomy controlled by microscopic unitarity. One closed-form function carries, simultaneously, a zero and a pole in the upper half-plane; the spectral abscissa alpha of the reduced propagator decides which is realized. For alpha < 0 (unitary reduction) the upper-half-plane object is a protected zero: KK holds, yet the zero is directly measurable from a finite-time coherence record by a damped Fourier transform (no analytic continuation), obeying a closed law Im(zeta) = 0.3092 g. For alpha > 0 (gain-driven non-unitary reduction) the zero is replaced by a genuine pole, the Blaschke winding number jumps from 0 to 1, and KK acquires a Lorentzian residue correction scaling as a power law with negative exponent nu ~ -1.08, peaking at threshold. The protected zero is not inert: any scalar single-channel kernel extraction is forced to reproduce a phantom resonance -- a refractive feature with no absorptive origin, at a protocol-independent frequency -- without any initial system-bath correlation. We give the closed-form criteria, a measurable terahertz signature (31-1391 GHz), and the solvable dimer and Jaynes-Cummings models that realize both sides of the boundary.",
+        "authors": [
+          "Kejun Liu"
+        ],
+        "published": "2026-04-30T18:17:35Z",
+        "updated": "2026-06-27T15:59:26Z",
+        "categories": [
+          "quant-ph",
+          "math-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2605.00117v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2605.00117v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2604.22537v1",
+        "title": "Fusion of light nuclei in a multicluster realization of the three-body problem",
+        "abstract": "This work describes a few-body dynamics method based on the Faddeev integral equations in momentum space for determining the total cross sections of fusion and breakup reactions with two- and three-body final channels in the continuum, employing a cluster representation of the colliding nuclei. Total cross sections were obtained for the reactions $^3\\text{He}(T,D)^4\\text{He}$, $^3\\text{He}(T,np)^4\\text{He}$, $^3\\text{He}(T,nD)^3\\text{He}$, $^3\\text{He}(^3\\text{He},2p)^4\\text{He}$, $^3\\text{He}(^3\\text{He},pD)^3\\text{He}$, $^7\\text{Li}(^3\\text{He},\\phantom{0}^4\\text{He})^6\\text{Li}$, $^7\\text{Li}(^3\\text{He},D^4\\text{He})^4\\text{He}$, and $^7\\text{Li}(^3\\text{He},T^3\\text{He})^4\\text{He}$, in which both the projectile and the target nucleus were treated in a cluster representation. The work also implements a two-potential method to determine the Coulomb $t-$matrix and to account for Coulomb effects in short-range dynamics in momentum space. Calculations of the initial-state Coulomb interaction were performed; furthermore, an estimate was obtained for the magnitude of the off-shell effect of the Coulomb $t-$matrix, as well as the magnitude of the atomic electron anti-screening effect on the Coulomb interaction of the colliding nuclei. The calculated contribution of the cluster mechanism to the total cross section of the considered fusion reactions in the kinetic energy range $T\\in[1~\\text{keV},20~\\text{MeV}]$ is in good agreement with known experimental data.",
+        "authors": [
+          "Mikhail Egorov"
+        ],
+        "published": "2026-04-24T13:23:24Z",
+        "updated": "2026-04-24T13:23:24Z",
+        "categories": [
+          "nucl-th",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2604.22537v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2604.22537v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2604.15111v1",
+        "title": "Constraints on phantom codes from automorphism group bounds",
+        "abstract": "Executing a logical quantum circuit fault-tolerantly incurs a large spacetime overhead. Recent work has proposed and investigated phantom codes, defined by the property that every in-block logical $\\mathrm{CNOT}$ circuit can be implemented with a physical permutation, a property that has the potential to greatly reduce the depth of compiled circuits. Here we show that phantomness comes at the cost of low encoding rate. Specifically, we prove that any binary phantom code encoding $k$ logical qubits into $n$ physical qubits with distance $d\\geq 2$ obeys the bound $k\\leq \\log_2(n+1)$ for all $k\\neq 4$. For $k=4$ we explicitly construct a nonstabiliser $(\\!(8, 2^4, 2)\\!)$ phantom code that violates the bound and has a transversal non-Clifford gate. We further show that, within the class of nontrivial CSS phantom codes with $k\\neq 4$, there is a unique family of codes saturating this bound. In addition, we prove that this logarithmic ceiling cannot be circumvented by permitting additional local unitary gates, or by making use of subsystem codes: any subspace or subsystem code admitting a $\\mathrm{SWAP}$-transversal implementation of every logical $\\mathrm{CNOT}$ circuit is constrained to satisfy the same bound. These bounds follow from a general theorem relating the length of a quantum code to the structure of its automorphism group, a result which may find applications beyond phantom codes.",
+        "authors": [
+          "Arthur S. Morris",
+          "Daniel Malz"
+        ],
+        "published": "2026-04-16T15:04:53Z",
+        "updated": "2026-04-16T15:04:53Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2604.15111v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2604.15111v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2604.09257v4",
+        "title": "Quadratic Quantum Polarimetry with Entangled Photon Pairs",
+        "abstract": "Conventional polarimetry characterizes a sample through the linear action of a Mueller matrix on one polarization state. Here we establish two-photon probing polarimetry, in which both photons of an entangled pair traverse statistically equivalent depolarizing channels. Their correlation tensor undergoes the operator congruence transformation, directly accessing the two-use response encoded by products of Mueller-matrix elements and thereby probing polarization-correlation transport. We show that when the two paths are statistically independent and equivalent, the transfer of polarization correlations depends quadratically on the elements of the Mueller matrix. Measurements in tissue-mimicking scattering phantoms reveal changes in entanglement and purity consistent with the enhanced response predicted by this quadratic transfer law. Fisher information analysis further shows that probing with both photons can improve the precision of weak depolarization measurements for a given number of detected pairs and reduce acquisition times under sufficiently low losses. For a calibrated source and an isotropic depolarizing medium, the same quadratic law enables conventional polarimetric measurements to predict how much entanglement survives when both photons scatter. Two-photon probing therefore provides a direct and resource-quantified method for characterizing polarization-correlation transport through complex optical media.",
+        "authors": [
+          "Jinliang Ren",
+          "Vira Besaga",
+          "Ivan Lopushenko",
+          "Jinyong Ma",
+          "Alexander Bykov",
+          "Igor Meglinski",
+          "Frank Setzpfandt",
+          "Andrey A. Sukhorukov"
+        ],
+        "published": "2026-04-10T12:17:06Z",
+        "updated": "2026-12-14T08:05:54Z",
+        "categories": [
+          "quant-ph",
+          "physics.bio-ph",
+          "physics.optics"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2604.09257v4",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2604.09257v4",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2603.13754v1",
+        "title": "A Highly Sensitive Diamond NV Magnetometer Using Ramsey Interferometry with a Short Sensor-to-Sample Distance",
+        "abstract": "In this study, we developed a diamond quantum magnetometer based on Ramsey interferometry with a short sensor-to-sample distance. Conventional biomagnetic sensors with ensemble nitrogen-vacancy centers using continuous-wave optically detected magnetic resonance and Ramsey methods typically rely on watt-level lasers to achieve high sensitivity, resulting in thermal issues. In contrast, by employing the light-trapping diamond waveguide technique in a high-pressure and high-temperature diamond sample treated with electron beam irradiation, we obtained a high photon conversion efficiency of 9.5%, enabling us to simultaneously achieve a high sensitivity of 2.93(7) pT/Hz^1/2 in the 100-400 Hz frequency range and a minimal temperature increase of only approximately 13 K at a low laser power of 210 mW. Using a dry phantom designed to mimic magnetoencephalography signals, we measured a weak magnetic field of 77.7(2) pT without signal averaging at a sensor-to-sample distance of 2.5 mm. This short-distance measurement prevents severe spatial signal attenuation, yielding a high signal-to-noise ratio. The development here is crucial for practical biomagnetic applications based on Ramsey interferometry.",
+        "authors": [
+          "Yuta Araki",
+          "Takeharu Sekiguchi",
+          "Yuji Hatano",
+          "Naota Sekiguchi",
+          "Chikara Shinei",
+          "Masashi Miyakawa",
+          "Takashi Taniguchi",
+          "Tokuyuki Teraji",
+          "Hiroshi Abe",
+          "Shinobu Onoda",
+          "Takeshi Ohshima",
+          "Takayuki Shibata",
+          "Mutsuko Hatano",
+          "Takayuki Iwasaki"
+        ],
+        "published": "2026-03-14T05:03:07Z",
+        "updated": "2026-03-14T05:03:07Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2603.13754v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2603.13754v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2601.20927v1",
+        "title": "Entangling logical qubits without physical operations",
+        "abstract": "Fault-tolerant logical entangling gates are essential for scalable quantum computing, but are limited by the error rates and overheads of physical two-qubit gates and measurements. To address this limitation, we introduce phantom codes-quantum error-correcting codes that realize entangling gates between all logical qubits in a code block purely through relabelling of physical qubits during compilation, yielding perfect fidelity with no spatial or temporal overhead. We present a systematic study of such codes. First, we identify phantom codes using complementary numerical and analytical approaches. We exhaustively enumerate all $2.71 \\times 10^{10}$ inequivalent CSS codes up to $n=14$ and identify additional instances up to $n=21$ via SAT-based methods. We then construct higher-distance phantom-code families using quantum Reed-Muller codes and the binarization of qudit codes. Across all identified codes, we characterize other supported fault-tolerant logical Clifford and non-Clifford operations. Second, through end-to-end noisy simulations with state preparation, full QEC cycles, and realistic physical error rates, we demonstrate scalable advantages of phantom codes over the surface code across multiple tasks. We observe a one-to-two order-of-magnitude reduction in logical infidelity at comparable qubit overhead for GHZ-state preparation and Trotterized many-body simulation tasks, given a modest preselection acceptance rate. Our work establishes phantom codes as a viable architectural route to fault-tolerant quantum computation with scalable benefits for workloads with dense local entangling structure, and introduces general tools for systematically exploring the broader landscape of quantum error-correcting codes.",
+        "authors": [
+          "Jin Ming Koh",
+          "Anqi Gong",
+          "Andrei C. Diaconu",
+          "Daniel Bochen Tan",
+          "Alexandra A. Geim",
+          "Michael J. Gullans",
+          "Norman Y. Yao",
+          "Mikhail D. Lukin",
+          "Shayan Majidy"
+        ],
+        "published": "2026-01-28T19:00:00Z",
+        "updated": "2026-01-28T19:00:00Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2601.20927v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2601.20927v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2601.16703v2",
+        "title": "Dirac-Bergmann algorithm and canonical quantization of $k$-essence cosmology",
+        "abstract": "We develop a general canonical quantization scheme for $k$-essence cosmology in scalar-tensor theory. Utilizing the Dirac-Bergmann algorithm, we construct the Hamiltonian associated with the cosmological field equations and identify the first- and second-class constraints. The introduction of appropriate canonically conjugate variables with respect to Dirac brackets, allows for the canonical quantization of the model. In these new variables, the Hamiltonian constraint reduces to a quadratic function with no potential term. Its quantum realization leads to a Wheeler-DeWitt equation reminiscent of the massless Klein-Gordon case. As an illustrative example, we consider the action of a tachyonic field and investigate the conditions under which a phantom crossing can occur as a quantum tunneling effect. For the simplified constant potential case, we investigate the consequences of different boundary conditions on the singularity avoidance and to the mean expansion rate.",
+        "authors": [
+          "Andrés Lueiza-Colipí",
+          "Andronikos Paliathanasis",
+          "Nikolaos Dimakis"
+        ],
+        "published": "2026-01-23T12:44:17Z",
+        "updated": "2026-03-05T18:46:12Z",
+        "categories": [
+          "gr-qc",
+          "hep-th",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2601.16703v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2601.16703v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2601.16423v3",
+        "title": "Quantum Sensing MRI for Detecting Neuronal Electrical Activity in Humans",
+        "abstract": "Neuronal electrical activity (firing) underlies human cognition, yet its direct, noninvasive measurement in the living human remains a fundamental challenge. Existing neuroimaging techniques, including EEG, MEG, and fMRI, face inherent trade-offs in sensitivity and spatial or temporal resolution. Here, we propose quantum sensing MRI (qsMRI), a noninvasive approach for detecting neuronal firing using a clinical MRI system. qsMRI exploits endogenous proton (1H) nuclear spins in tissue water as intrinsic quantum sensors and utilizes time-resolved phase of the free induction decay (FID) signals emitted from an ensemble of these micro quantum sensors to estimate neuronal firing-associated magnetic fields. We validated this technique through numerical simulations, phantom experiments, and human studies conducted at rest and during motor tasks. We also provided open experimental procedures to facilitate independent replication and validation. Furthermore, a case study is presented to illustrate the potential application of qsMRI to neurological disorders. This study represents a first-in-human demonstration of quantum sensing using endogenous quantum seniors and a clinical 3T MRI scanner and introduces a potential non-BOLD functional imaging approach for investigating neuronal firing dynamics in humans. Key words: quantum sensing, MRI, non-BOLD fMRI, neuronal electrical activity, human cognition",
+        "authors": [
+          "Yongxian Qian",
+          "Ying-Chia Lin",
+          "Seyedehsara Hejazi",
+          "Kamri Clarke",
+          "Kennedy Watson",
+          "Xingye Chen",
+          "Nahbila-Malikha Kumbella",
+          "Justin Quimbo",
+          "Abena Dinizulu",
+          "Simon Henin",
+          "Yulin Ge",
+          "Arjun Masurkar",
+          "Anli Liu",
+          "Yvonne W. Lui",
+          "Fernando E. Boada"
+        ],
+        "published": "2026-01-23T03:26:43Z",
+        "updated": "2026-12-03T22:58:01Z",
+        "categories": [
+          "physics.med-ph",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2601.16423v3",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2601.16423v3",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2510.15735v1",
+        "title": "Scalar fields with power-law potentials in quantum cosmology",
+        "abstract": "A homogeneous and isotropic quantum cosmological system (universe) initially filled with a uniform scalar field that has a potential in the power law representation is considered. Depending on the epoch, this scalar field yields barotropic matter in the form of stiff matter, perfect gas, radiation, dust, cosmic strings, domain walls, de Sitter vacuum, or phantom matter. The proposed approach is based on quantum geometrodynamics for the maximally symmetric space. The relevant differential equations for the separate power-law summands of the scalar field potential and the corresponding quantum Hamiltonian constraint equations, which describe the universe that can be viewed as dominated by one form or another of barotropic matter, were obtained. The solutions to these equations have been found in analytical form.",
+        "authors": [
+          "V. E. Kuzmichev",
+          "V. V. Kuzmichev"
+        ],
+        "published": "2025-10-17T15:26:52Z",
+        "updated": "2025-10-17T15:26:52Z",
+        "categories": [
+          "gr-qc",
+          "math-ph",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2510.15735v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2510.15735v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2510.06498v1",
+        "title": "Non-Gaussian states via pump-depleted SPDC",
+        "abstract": "We develop a model for non-Gaussian state generation via spontaneous parametric down-conversion (SPDC) in InGaP microring resonators. The nonlinear Hamiltonian is written in terms of the asymptotic fields for the system, which includes a phantom channel to handle scattering loss. The full ket for the system is written as a Gaussian unitary acting on a residual non-Gaussian ket, which is vacuum initially and evolves according to a non-Gaussian Hamiltonian. We show that for realistic parameters we can access the pump depletion regime, where the Wigner function for the residual non-Gaussian ket has negativity. But we find that the non-Gaussian features for the full ket could be unobservable due to the large amount of squeezing required to lead to pump depletion. We show that a potential solution in the low-loss regime is to implement an inverse Gaussian unitary on the accessible modes to remove most of the squeezing and reveal the non-Gaussian features. This work provides a foundation for modeling pump-depleted SPDC in integrated lossy microring resonators, opening a path toward a scalable on-chip non-Gaussian source.",
+        "authors": [
+          "Colin Vendromin",
+          "Samuel E. Fontaine",
+          "J. E. Sipe"
+        ],
+        "published": "2025-10-07T22:30:31Z",
+        "updated": "2025-10-07T22:30:31Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2510.06498v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2510.06498v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2508.17339v1",
+        "title": "Phantom BTZ Black Holes: Thermal Properties Under Perturbative Corrections",
+        "abstract": "This study investigates the thermodynamics of phantom BTZ black holes by incorporating leading-order perturbative corrections arising from small statistical fluctuations around equilibrium. Starting from the phantom BTZ black holes review, we describe a modified action in three-dimensional spacetime that includes coupling with a Maxwell or phantom field. The analysis derives the corresponding field equations and obtains exact solutions for the metric and thermodynamic quantities. The corrected entropy is computed using the steepest descent method. It is expressed in terms of the leading-order entropy and Hawking temperature. Standard thermodynamic relations yield the corrected mass, Helmholtz free energy, specific heat, and Gibbs free energy. These corrections reveal significant deviations from classical results, particularly in the small black hole regime where statistical effects become prominent. Graphical analysis shows that the corrected entropy becomes negative for sufficiently small black holes, indicating potential limitations in thermodynamic stability under perturbative corrections. Furthermore, the influence of thermal fluctuations proves substantial for the small black holes and negligible for larger black holes. In this work, we have also calculated critical points and critical compressibility factor ($Z_{c}$) of the phantom BTZ black hole, treating it as a Van der Waals fluid. This work provides a comprehensive understanding of how statistical fluctuations modify the thermodynamics of phantom BTZ black holes. It underscores the necessity of including such corrections in realistic models of black hole thermodynamics in $(2+1)$ dimensions.",
+        "authors": [
+          "Kumar Sambhav Upadhyay",
+          "Sudhaker Upadhyay",
+          "Bhabani Prasad Mandal"
+        ],
+        "published": "2025-08-24T12:48:38Z",
+        "updated": "2025-08-24T12:48:38Z",
+        "categories": [
+          "hep-th",
+          "gr-qc",
+          "quant-ph"
+        ],
+        "doi": "10.1016/j.nuclphysb.2025.117078",
+        "journal_reference": "Nucl. Phys B 1018, 117078 (2025)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2508.17339v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2508.17339v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1016/j.nuclphysb.2025.117078",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2506.04550v1",
+        "title": "Classical and quantum trace-free Einstein cosmology",
+        "abstract": "Trace-free Einstein gravity, in the absence of matter fields and using the Friedmann-Robertson-Walker (FRW) metric, is solvable both classically and quantum mechanically. This is achieved by using the conformal time as the time variable and the negative or positive of the inverse of the scale factor as configuration variable to write the classical equation of motion, which turns out to be the one of a free particle ($k=0$), a harmonic oscillator ($k=1$), and a repulsive oscillator ($k=-1$) in the real half-line. In all cases, the observable identified as the cosmological constant is six times the Hamiltonian. In particular, for a closed Universe ($k=1$), spacetime exhibits a cyclic evolution along which the scalar curvature is constant and finite, thereby avoiding singularities. The quantum theory is reached by using canonical quantization. We calculate the spectrum of the observable corresponding to the cosmological constant. Remarkably, for the closed Universe ($k=1$), the spectrum is discrete and positive while for flat ($k=0$) and open ($k=-1$) universes, the spectra are continuous. Heisenberg's uncertainty principle imposes limitations on the simultaneous measurement of the Hubble expansion (momentum variable) and the configuration variable. We also report the observable identified as the cosmological constant for inflaton, phantom and perfect fluids coupled to trace-free Einstein gravity in the FRW metric.",
+        "authors": [
+          "Merced Montesinos",
+          "Abdel Pérez-Lorenzana",
+          "Jorge Meza",
+          "Diego Gonzalez"
+        ],
+        "published": "2025-06-05T01:54:50Z",
+        "updated": "2025-06-05T01:54:50Z",
+        "categories": [
+          "gr-qc",
+          "hep-th",
+          "math-ph",
+          "quant-ph"
+        ],
+        "doi": "10.1088/1361-6382/add5b5",
+        "journal_reference": "Class. Quantum Grav. 42, 105014 (2025)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2506.04550v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2506.04550v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1088/1361-6382/add5b5",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2504.20654v1",
+        "title": "Quantum-Assisted Tomographic Image Refinement with Limited Qubits for High-Resolution Imaging",
+        "abstract": "We propose a quantum-assisted reconstruction framework for high-resolution tomographic imaging that significantly reduces both qubit requirements and radiation exposure. Conventional quantum reconstruction methods require solving QUBO (Quadratic Unconstrained Binary Optimization) problems over full-resolution image grids, which limits scalability under current hardware constraints. Our method addresses this by combining sinogram downscaling with region-wise iterative refinement, allowing reconstruction to begin from a reduced-resolution sinogram and image, then progressively upscaled and optimized region by region. Experimental validation on binary and integer-valued Shepp-Logan phantoms demonstrates accurate reconstructions under both dense and sparsely sampled projection conditions using significantly fewer qubits. We observed that nearest-neighbor interpolation may cause edge artifacts that hinder convergence, which can be mitigated by smoother interpolation and Gaussian filtering. Notably, reconstructing a 500 by 500 image from a 50 by 50 initialization demonstrates the potential for up to 90% reduction in projection data, corresponding to a similar reduction in radiation dose. These findings highlight the practicality and scalability of the proposed method for quantum-enhanced tomographic reconstruction, offering a promising direction for low-dose, high-fidelity imaging with current-generation quantum devices.",
+        "authors": [
+          "Hyunju Lee",
+          "Kyungtaek Jun"
+        ],
+        "published": "2025-04-29T11:25:59Z",
+        "updated": "2025-04-29T11:25:59Z",
+        "categories": [
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2504.20654v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2504.20654v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2503.22609v1",
+        "title": "Quantum Entropy-Driven Modifications to Holographic Dark Energy in $f(G,T)$ Gravity",
+        "abstract": "We present a $f(G,T)$ gravity-based reconstruction of Barrow Holographic Dark Energy (BHDE). This approach extends the conventional HDE model by replacing the Bekenstein-Hawking entropy with Barrow entropy, which encapsulates quantum gravitational corrections to the geometry of black hole horizons. We explore the cosmological dynamics of a flat FRW background filled with a pressureless dust fluid, considering both conserved and non-conserved energy-momentum tensor models. To this end, we employ the Hubble horizon as the infrared cutoff and adopt a power-law ansatz for the scale factor. We then investigate the evolution of key cosmological parameters, including the equation-of-state parameter \\( ω_{GT} \\), the deceleration parameter \\( q \\), and the squared sound speed $v_s^2$. Furthermore, we explore the dynamical behavior in the $ω_{GT}-ω'_{GT}$ space. In the case of conserved energy-momentum tensor, our findings indicate that the BHDE model evolves from a quintessence-like regime into the phantom domain. This transition supports the current accelerated expansion of the Universe and offers an improvement over the original HDE model, which does not adequately account for the observed phenomenology. The corresponding $ω_{GT}-ω'_{GT}$ trajectory lies within the freezing region. On the other hand, within the non-conserved framework, the BHDE model exhibits phantom-like behavior in the early Universe, subsequently evolving toward either a cosmological constant-like state or a quintessence-like regime. Notably, unlike the conserved scenario, the squared sound speed $v_s^2$ asymptotically attains positive values in the far future. Moreover, the trajectory in the $ω_{GT}-ω'_{GT}$ phase space displays a thawing behavior. Finally, we evaluate the observational viability of our results and compare them with predictions from alternative reconstructed DE models.",
+        "authors": [
+          "Giuseppe Gaetano Luciano"
+        ],
+        "published": "2025-03-28T16:53:54Z",
+        "updated": "2025-03-28T16:53:54Z",
+        "categories": [
+          "gr-qc",
+          "hep-th",
+          "quant-ph"
+        ],
+        "doi": "10.1140/epjc/s10052-025-14272-0",
+        "journal_reference": "Eur. Phys. J. C (2025) 85: 572",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2503.22609v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2503.22609v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1140/epjc/s10052-025-14272-0",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2503.08425v4",
+        "title": "Accurate myocardial T1 mapping at 5T using an improved MOLLI method: A validation study",
+        "abstract": "Background: Accurate myocardial T1 mapping at 5T remains a technical challenge due to field inhomogeneity and prolonged T1 values. The aim of this study is to develop an accurate and clinically applicable myocardial T1 mapping technique for 5T magnetic resonance imaging (MRI) systems and validate its performance in a multicenter study. Methods: The proposed method is based on a 5-(3)-3 MOLLI sequence, dubbed combined-correction MOLLI (coMOLLI), which corrects for both inversion efficiency and readout-induced signal disturbances. Specifically, coMOLLI employs a gradient recalled echo (GRE) readout rather than the commonly used bSSFP readout. Its signal evolution is modeled to estimate T1 values, which incorporates both inversion efficiency and readout disturbances to improve fitting accuracy. To further enhance accuracy, the inversion pulse was redesigned under hardware constraints and the observed B0 and B1 variations over the heart at 5T, using adiabatic hyperbolic secant (HSn) and tangent/hyperbolic tangent (Tan/Tanh) pulses. The method was validated in phantom experiments, as well as in 21 healthy volunteers and 9 patients. Results: The optimized inversion pulse at 5T is the Tan/Tanh pulse with A = 10 kHz, K_s = 4, k = 22, and T_p = 8 ms. In phantom studies, coMOLLI showed high accuracy versus reference IR-FSE, yielding relative errors within 5% for all nine vials. In vivo studies, the average native myocardial T1 values across 21 healthy volunteers were 1468 +/- 48 ms, 1514 +/- 39 ms, and 1545 +/- 50 ms, and blood T1 values were 2182 +/- 132 ms, 2124 +/- 153 ms, and 2131 +/- 158 ms for apical, middle, and base slices, respectively. Conclusion: The coMOLLI method demonstrated high accuracy in phantom studies and feasibility in vivo studies. By adopting the widely used 5-(3)-3 MOLLI acquisition scheme, it shows potential for clinical cardiac imaging at 5T.",
+        "authors": [
+          "Linqi Ge",
+          "Yinuo Zhao",
+          "Yubo Guo",
+          "Yuanyuan Liu",
+          "Yihang Zhou",
+          "Haifeng Wang",
+          "Dong Liang",
+          "Hairong Zheng",
+          "Yining Wang",
+          "Yanjie Zhu"
+        ],
+        "published": "2025-03-11T13:39:14Z",
+        "updated": "2025-10-15T02:29:15Z",
+        "categories": [
+          "physics.med-ph",
+          "quant-ph"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2503.08425v4",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2503.08425v4",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2411.07298v1",
+        "title": "Two-stage relaxation of operators through domain wall and magnon dynamics",
+        "abstract": "The out-of-time ordered correlator (OTOC) has become a popular probe for quantum information spreading and thermalization. In systems with local interactions, the OTOC defines a characteristic butterfly lightcone that separates a regime not yet disturbed by chaos from one where time-evolved operators and the OTOC approach their equilibrium value. This relaxation has been shown to proceed in two stages, with the first stage exhibiting an extensive timescale and a decay rate slower than the gap of the transfer matrix -- known as the ``phantom eigenvalue\". In this work, we investigate the two-stage relaxation of the OTOC towards its equilibrium value in various local quantum circuits. We apply a systematic framework based on an emergent statistical model, where the dynamics of two single-particle modes -- a domain wall and a magnon -- govern the decay rates. Specifically, a configuration with coexisting domain wall and magnon modes generates the phantom rate in the first stage, and competition between these modes determines the second stage. We also examine this relaxation within the operator cluster picture. The magnon modes translates into a bound state of clusters and domain wall into a random operator, giving consistent rates. Finally, we extend our findings from random in time circuits to a broad class of Floquet models.",
+        "authors": [
+          "Cheryne Jonay",
+          "Cathy Li",
+          "Tianci Zhou"
+        ],
+        "published": "2024-11-11T19:00:10Z",
+        "updated": "2024-11-11T19:00:10Z",
+        "categories": [
+          "quant-ph",
+          "cond-mat.dis-nn",
+          "cond-mat.stat-mech"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2411.07298v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2411.07298v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2411.06134v1",
+        "title": "Bridging classical and quantum approaches in optical polarimetry: Predicting polarization-entangled photon behavior in scattering environments",
+        "abstract": "We explore quantum-based optical polarimetry as a potential diagnostic tool for biological tissues by developing a theoretical and experimental framework to understand polarization-entangled photon behavior in scattering media. We investigate the mathematical relationship between Wolf's coherency matrix in classical optics and the density matrix formalism of quantum mechanics which allows for the extension of classical Monte Carlo method to quantum states. The developed generalized Monte Carlo approach uniquely integrates the Bethe-Salpeter equation for classical scattering, the Jones vector formalism for polarization, and the density matrix approach for quantum state representation. Therefore, this unified framework can model both classical and quantum polarization states, handle multi-photon states, and account for varying degrees of entanglement. Additionally, it facilitates the prediction of quantum state evolution in scattering media based on classical optical principles. The validity of the computational model is experimentally confirmed through high-fidelity agreement between predicted and measured quantum state evolution in tissue-mimicking phantoms. This work bridges the gap between classical and quantum optical polarimetry by developing and validating a comprehensive theoretical framework that unifies these traditionally distinct domains, paving the way for future quantum-enhanced diagnostics of tissues and other turbid environments.",
+        "authors": [
+          "Vira R. Besaga",
+          "Ivan V. Lopushenko",
+          "Oleksii Sieryi",
+          "Alexander Bykov",
+          "Frank Setzpfandt",
+          "Igor Meglinski"
+        ],
+        "published": "2024-11-09T10:17:47Z",
+        "updated": "2024-11-09T10:17:47Z",
+        "categories": [
+          "physics.optics",
+          "quant-ph"
+        ],
+        "doi": "10.1002/lpor.202501172",
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2411.06134v1",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2411.06134v1",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1002/lpor.202501172",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2411.05216v2",
+        "title": "Phantom Edges in the Problem Hamiltonian: A Method for Increasing Performance and Graph Visibility for QAOA",
+        "abstract": "The Quantum Approximate Optimization Algorithm (QAOA) is a variational quantum algorithm that can be used to approximately solve combinatorial optimization problems. However, a major limitation of QAOA is that it is a \"local\" algorithm for finite circuit depths, meaning it can only optimize over local properties of the graph. In this paper, we present Phantom-QAOA, a new QAOA ansatz that introduces only one additional parameter to the standard ansatz -- regardless of system size -- allowing QAOA to \"see\" more of the graph at a given depth $p$. We achieve this by modifying the target graph to include additional $α$-weighted edges, with $α$ serving as a tunable parameter. This modified graph is then used to construct the phase operator and allows QAOA to explore a wider range of the graph's features. We derive a general formula for our new ansatz at $p=1$ and analytically show an improvement in the approximation ratio for cycle graphs. We also provide numerical experiments that demonstrate significant improvements in the approximation ratio for the Max-Cut problem over the standard QAOA ansatz for $p=1$ and $p=2$ on random regular graphs up to 16 nodes.",
+        "authors": [
+          "Quinn Langfitt",
+          "Reuben Tate",
+          "Stephan Eidenbenz"
+        ],
+        "published": "2024-11-07T22:20:01Z",
+        "updated": "2025-04-08T19:18:48Z",
+        "categories": [
+          "quant-ph",
+          "math.OC"
+        ],
+        "doi": null,
+        "journal_reference": null,
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2411.05216v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2411.05216v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2408.04008v2",
+        "title": "Generalized Josephson effect with arbitrary periodicity in quantum magnets",
+        "abstract": "Easy-plane quantum magnets are strikingly similar to superconductors, allowing for spin supercurrent and an effective superconducting phase stemming from their $U(1)$ rotation symmetry around the $z$-axis. We uncover a generalized fractional Josephson effect with a periodicity that increases linearly with system size in one-dimensional spin-$1/2$ chains at selected anisotropies and phase-fixing boundary fields. The effect combines arbitrary integer periodicities in a single system, exceeding the $4π$ and $8π$ periodicity of superconducting Josephson effects of Majorana zero modes and other exotic quasiparticles. We reveal a universal energy-phase relation and connect the effect to the recently discovered phantom helices.",
+        "authors": [
+          "Anshuman Tripathi",
+          "Felix Gerken",
+          "Peter Schmitteckert",
+          "Michael Thorwart",
+          "Mircea Trif",
+          "Thore Posske"
+        ],
+        "published": "2024-08-07T18:00:16Z",
+        "updated": "2025-02-12T16:52:22Z",
+        "categories": [
+          "cond-mat.str-el",
+          "cond-mat.supr-con",
+          "quant-ph"
+        ],
+        "doi": "10.1103/PhysRevResearch.7.013272",
+        "journal_reference": "Phys. Rev. Research 7, 013272 (2025)",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2408.04008v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2408.04008v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1103/PhysRevResearch.7.013272",
+            "title": "doi"
+          }
+        ]
+      },
+      {
+        "id": "http://arxiv.org/abs/2407.13820v2",
+        "title": "Emergence of phantom cold dark matter from spacetime diffusion",
+        "abstract": "General relativity can be reconciled with quantum field theory without quantising the geometry only if the metric evolves stochastically. In this article, we explore the consequences of such a proposal at early cosmological times. We find the stochastic evolution results in the spatial metric diffusing away from its deterministic value, generating phantom cold dark matter (CDM). It is produced primarily at the end of the inflationary phase of the Universe's evolution, with a statistical distribution that depends on the specifics of the early-times cosmological model. We find the energy density of this phantom cold dark matter is positive on average, a necessary condition to reproduce the cosmological phenomenology of CDM, although further work is required to calculate its mean density and spatial distribution. If the density is cosmologically significant, phantom dark matter acts on the geometry in a way that is indistinguishable from conventional CDM. As such, it has the potential to reproduce phenomenology such as structure formation, lensing, and galactic rotation curves. We conclude by discussing the possibility of testing hybrid theories of gravity by combining measurements of the cosmic microwave background with tabletop experiments.",
+        "authors": [
+          "Jonathan Oppenheim",
+          "Emanuele Panella",
+          "Andrew Pontzen"
+        ],
+        "published": "2024-07-18T18:00:02Z",
+        "updated": "2026-05-28T14:48:46Z",
+        "categories": [
+          "gr-qc",
+          "hep-th",
+          "quant-ph"
+        ],
+        "doi": "10.1103/7whh-9j22",
+        "journal_reference": "Phys.Rev.D 113 (2026) 10, 103521",
+        "links": [
+          {
+            "href": "https://arxiv.org/abs/2407.13820v2",
+            "rel": "alternate",
+            "type": "text/html"
+          },
+          {
+            "href": "https://arxiv.org/pdf/2407.13820v2",
+            "rel": "related",
+            "type": "application/pdf",
+            "title": "pdf"
+          },
+          {
+            "rel": "related",
+            "href": "https://doi.org/10.1103/7whh-9j22",
+            "title": "doi"
+          }
+        ]
+      }
+    ]
+  }
+}

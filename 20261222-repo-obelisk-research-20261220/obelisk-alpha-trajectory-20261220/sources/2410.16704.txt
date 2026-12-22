@@ -1,0 +1,1985 @@
+M. HAYASHI, L. GAO, AND H.-C. CHENG: RESOLVABILITY OF CQ CHANNELS
+
+1
+
+Resolvability of classical-quantum channels
+Masahito Hayashi, Hao-Chung Cheng, and Li Gao
+
+arXiv:2410.16704v1 [quant-ph] 22 Oct 2024
+
+Abstract
+Channel resolvability concerns the minimum resolution for approximating the channel output. We study the
+resolvability of classical-quantum channels in two settings, for the channel output generated from the worst input,
+and form the fixed independent and identically distributed (i.i.d.) input. The direct part of the worst-input setting
+is derived from sequential hypothesis testing as it involves of non-i.i.d. inputs. The strong converse of the worstinput setting is obtained via the connection to identification codes. For the fixed-input setting, while the direct part
+follows from the known quantum soft covering result, we exploit the recent alternative quantum Sanov theorem
+to solve the strong converse.
+Index Terms
+Channel resolvability, classical-quantum channel, identification code, worst-input formulation, fixed-input formulation
+
+I. I NTRODUCTION
+Channel resolvability is a problem to approximate or simulate the channel output by using limited number of
+input symbols. For classical channels, this problem dates back to Wyner [1] for investigating common information
+between correlated random variables [1]–[5], and Han and Verdú’s study of approximating output statistics [6],
+[7, § 3]. The nature of this problem is closed related the fundamental concept of covering. Hence it constitutes a
+key tool in information theory with applications to a wealth of cryptographic and simulation problems, including
+secrecy for a wiretap channel [8]–[13], identification via channels [14], channel synthesis based on the soft
+covering lemma [13], [15]–[19], rate distortion theory [20], random binning [21], [22], as well as noise stability
+[5], [23]. The aforementioned covering problems can be broadly subsumed under the umbrella of the reverse
+Shannon theorem [24]–[27] as the problem nature is to simulate a stochastic object. This is dual to Shannon’s
+noisy coding theorem for communication over noisy channels as a packing problem, for which the aim is to
+discriminate among stochastic objects.
+The history of the channel resolvability for classical-quantum (CQ) channel goes back to the papers [28],
+[29], which discussed approximations of the output states under CQ wiretap channels. The work [30] explicitly
+formulated the problem of resolvability of CQ channels with a fixed input distribution, and obtained the exponential decay of the approximation error in (independent and identically distributed) i.i.d. limits. Later, the paper [30]
+applied it to CQ wiretap channels for the derivation of the exponential decreasing rate of information leakage.
+Also, the papers [31], [32] addressed identification codes for CQ channels based on a probability deviation
+bound for operators (see also [33, § 17]). Recently, several researchers studied the topic of soft covering for
+CQ channels [28]–[30], [34]–[39], [40, § 9], which gives a random coding approach to direct part of channel
+resolvability [30]. Such a technique applies to secret key generation from quantum states [34], [36], [41], [42],
+measurement compression [35], private communication over quantum channels [28]–[30], [43], [44], privacy
+amplification against quantum side information [38], [39], quantum channel simulation [24], [26], [45], convex
+split lemma [44], [46]–[49], and distributed quantum source simulation [40, Theorem 8.13], [50], [51]. Last year,
+the paper [52] studied the channel resolvability for quantum to quantum channels.
+The work of MH was supported in part by the National Natural Science Foundation of China (Grant No. 62171212). HC is supported
+by NSTC 113-2119-M-001-009, No. NSTC 113-2628-E-002-029, No. NTU-113V1904-5, No. NTU-CC-113L891605, and No. NTU113L900702. LG is partially supported by the National Natural Science Foundation of China.
+Masahito Hayashi is with School of Data Science, The Chinese University of Hong Kong, Shenzhen, Longgang District, Shenzhen, 518172,
+China and the Graduate School of Mathematics, Nagoya University, Nagoya, 464-8602, Japan (E-mail: hmasahito@cuhk.edu.cn ).
+Li Gao is with the School of Mathematics and Statistics, Wuhan University, Wuhan, 430072, China (E-mail: gao.li@whu.edu.cn ).
+Hao-Chung Cheng is with the Department of Electrical Engineering, the Graduate Institute of Communication Engineering, the Department
+of Mathematics, and the Institute of Applied Mathematical Sciences, and the Center for Quantum Science and Engineering, National Taiwan
+University, Taipei 10617, Taiwan, and the Physics Division, National Center for Theoretical Sciences, Taipei 10617, Taiwan and with the
+Hon Hai (Foxconn) Quantum Computing Center, New Taipei City 236, Taiwan (E-mail: haochung@ntu.edu.tw).
+
+M. HAYASHI, L. GAO, AND H.-C. CHENG: RESOLVABILITY OF CQ CHANNELS
+
+2
+
+In this paper, we consider the optimal rate of channel resolvability, namely, the resolution rate required
+to approximate the channel output via optimal codes with asymptotically vanishing error. This problem admits
+two settings. The first one considers channel output being generated from a memoryless and stationary channel
+with i.i.d. input from a fixed distribution, for which we call the fixed-input setting; see Figure 1 below. The
+second one is the worst-input setting, where we consider the outputs coming from a memoryless and stationary
+channel with the worst possible input distribution (possibly correlated non-i.i.d.); see Figure 2 below. In other
+words, the worst-input setting concerns the channel output that is the hardest to approximate. Originally, the
+worst-input setting for classical channels was introduced for the strong converse of identification codes [6]. That
+is, by deriving the direct part of the worst-input channel resolvability, the paper [6] showed the strong converse
+part of identification codes. At the same time, the strong converse of the worst-input channel resolvability was
+also obtained by the achievability of identification capacity. An essential tool introduced in above analysis is the
+information spectrum method, which enables us to handle a general sequence of channels and sources. The other
+setting regarding the fixed-input formulation was used for achieving strong secrecy for classical wiretap channel,
+which derives the exponential decreasing rate for the amount of information leakage [10] while the papers [28],
+[29], [43] implicitly used similar techniques for CQ channels. The strong converse and second order asymptotics
+for the fixed-input setting was shown in [53].
+The main contributions of this paper is to establish the optimal rate of CQ channel resolvability for both the
+worst-input and the fixed-input settings. For the worst-input setting, we show that the optimal rate is given by the
+maximum mutual information between the CQ channel input-output over all input distributions. This quantity
+coincides with the channel capacity of message transmission over the CQ channel [54]–[56] and also with its
+identification capacity [31], [32]. We establish the result by employing two key tools: CQ channel version of
+information spectrum [57] for the direct part, and the identification codes for CQ channel for its strong converse.
+For the fixed-input setting, we show that the optimal rate is given by the minimum mutual information
+between the CQ channel input-output over all input distributions yielding the same target output state. Here we
+focus on the strong converse, as the direct part can be shown via the classical-quantum soft covering lemma
+[30], [37], [38]. Our strategy is an extension of the method by the paper [53] for the classical case, where the
+key idea is a separation of good codewords and bad codewords, classified based on the empirical distribution.
+Nevertheless, a direct adaption to quantum setting does not works. The main issue is the failure of Lemma 2 in
+[53], which states if a codeword has the empirical output distribution away from the target distribution (hence a
+bad codeword), then its typical set is disjoint of the typical set of the target distribution so that one distinguishes
+the good and bad codes by some natural test. Such a nice separation does not exist in quantum because the output
+quantum states have different eigenbasis to the target state, then one cannot easily conclude the orthogonality of
+typical subspaces based on the separation of codewords.
+We note that the classical approach in [53] implicitly uses the Sanov theorem, which states that in the
+i.i.d. asymptotic setting, the probability that the empirical distribution is different from the true distribution
+approaches zero exponentially. However, a well-known quantum version of the Sanov theorem [58], [59] does
+not discuss a quantum counterpart of empirical distributions. Armed with the latest paper [60] formulating another
+quantum version of the Sanov theorem, we manage to adopt the quantum analogue of the strategy in [53]. We
+remark that the strong converse for the fixed-input setting is more technical challenging as the method for the
+worst-input setting and the standard strong converse analysis for packing problems via data-processing inequality
+(see e.g., [61]) do not apply here.
+Lastly, we explain why channel resolvability of a fully quantum channel does not cover that of a CQ channel.
+An entanglement breaking (EB) channel is given by a measurement and state preparation process. When using a
+projective measurement over a computation basis, an EB channel becomes essentially a CQ channel for the aim
+of message transmission. That is, a code for message transmission with such an EB channel can be considered
+as a code for message transmission with the corresponding CQ channel. However, this relation does not hold for
+channel resolvability. This is because, a pure input state for an EB channel often works as a randomized input
+over a CQ channel. That is, a channel resolvability code over an EB channel cannot be simulated by a code over
+CQ channel of the same rate. Therefore, the result in [52] for fully quantum channels does not directly apply to
+channel resolvability for CQ channels. We refer the readers to Remark 11 for a more detailed discussion.
+The remaining part of this paper is organized as follows. In Section II, we first formulates the problem of the
+worst-input and the fixed-input settings of channel resolvability for CQ channels. Section III reviews the results
+
+M. HAYASHI, L. GAO, AND H.-C. CHENG: RESOLVABILITY OF CQ CHANNELS
+
+3
+
+for classical channels. We show the direct part for the worst-input setting in Section IV. The strong converse
+of the fixed-input setting is proved in Section V. Section VI studies identification codes for classical-quantum
+channels. Section VI-B is devoted to the strong converse of the worst-input setting. We end the paper with a
+discussion in Section VII.
+Notations. We write {A ≤ B} for the support projection of the non-negative part of B − A. Given a state
+ρ, we sometimes use the short notation ρ{A ≤ B} = Tr(ρ{A ≤ B}). The trace norm of a hermitian matrix is
+defined as ∥A∥1 := Tr(|A|). The logarithm in this paper is always with base 2.
+II. F ORMULATION OF C HANNEL R ESOLVABILITY AND OUR RESULTS
+Let X be a finite alphabet corresponding to the input system. and H be a finite-dimensional Hilbert space
+corresponding to the output system, which is described by B. We denote the set of density matrices over H by
+S(H). Let W : X → S(H), x 7→ Wx be a classical-quantum channel, where {Wx }x∈X ⊂ S(H) is the family
+of output states on H. We denote by P(X ) the set of probability distribution on X,
+(
+)
+X
+P(X ) = p : X → [0, ∞)
+p(x) = 1 .
+x∈X
+
+Given an input distribution p ∈ P(X ), we write
+W (p) :=
+
+X
+
+p(x)Wx
+
+x∈X
+
+as the induced output state, and
+W × p :=
+
+X
+
+p(x)|x⟩⟨x| ⊗ Wx ,
+
+x
+
+ρ × p :=
+
+X
+
+p(x)|x⟩⟨x| ⊗ ρ,
+
+x
+
+for the joint input-output states. The key information quantities is quantum relative entropy and mutual information, which are defined as follows. Given two density matrices ρ and σ with supp(ρ) ⊆ supp(σ), the quantum
+relative entropy [62] is defined as
+D(ρ∥σ) := Tr ρ(log ρ − log σ).
+
+(1)
+
+The mutual information under the joint state W × p is given as
+X
+I(X; B)W ×p :=
+p(x)D(Wx ∥W (p)).
+
+(2)
+
+x∈X
+
+Let M ∈ N+ be a positive integer. We define the optimal resolution error of M -types to the input p as
+1
+∥ WC − W (p) ∥1 ,
+|C|=M 2
+
+ε(p, W, M ) := inf
+
+1
+where the infimum is over all codebook C = (x1 , · · · , xM ) ∈ X M of cardinality M and WC := M
+Denote the set of M -types probability distributions
+
+(3)
+PM
+
+m=1 Wxm .
+
+PM (X ) = {p ∈ P(X ) | M p(x) ∈ Z for all x ∈ X }.
+The optimal resolution error can be equivalently formulated as
+ε(p, W, M ) =
+
+inf
+
+1
+
+q∈PM (X ) 2
+
+ε(W, M ) := sup
+
+inf
+
+∥ W (p) − W (q) ∥1 ,
+1
+
+p∈P(X ) q∈PM (X ) 2
+
+∥ W (p) − W (q) ∥1 ,
+
+where ε(W, M ) is the worst case error over all input distributions.
+In the i.i.d. n-shot setting, a memoryless and stationary channel maps each n-letter input xn ∈ X n to an
+output product state, namely,
+W ⊗n : x1 x2 . . . xn 7→ Wx⊗n
+n := Wx1 ⊗ Wx2 ⊗ · · · ⊗ Wxn .
+
+M. HAYASHI, L. GAO, AND H.-C. CHENG: RESOLVABILITY OF CQ CHANNELS
+
+4
+
+Then, we define the corresponding optimal resolution error as
+1
+∥ W ⊗n (pn ) − W ⊗n (q n ) ∥1 ,
+2
+q ∈PM
+1
+ε(W ⊗n , M ) = sup
+inf
+∥ W ⊗n (pn ) − W ⊗n (q n ) ∥1 .
+n ∈P (X n ) 2
+n
+n
+q
+M
+p ∈P(X )
+
+ε(pn , W ⊗n , M ) = n inf
+
+(X n )
+
+The resolvability rate for a fixed input p (resp. the worst-input) are given by the minimum achievable rate
+such that the optimal resolution error vanishes, i.e.,
+R(p, W ) := inf{R > 0 | ∀γ > 0, lim inf ε(p⊗n , W ⊗n , ⌊2n(R+γ) ⌋) = 0},
+n→∞
+
+R(W ) := inf{R > 0 | ∀γ > 0, lim inf ε(W ⊗n , ⌊2n(R+γ) ⌋, n) = 0}.
+n→∞
+
+The quantity R(p, W ) corresponds to the optimal rate of CQ channel resolvability for the fixed-input setting
+(see Figure 1), while R(W ) is the optimal rate for the worst-input setting (see Figure 2).
+
+Fig. 1. A schematic diagram of channel resolvability for the fixed-input case. The goal is to employ nR-bit uniform randomness and an
+optimal codebook of size 2nR to simulate the target state W ⊗n (p⊗n ), which is generated from a fixed i.i.d. input distribution p⊗n . The
+1
+minimum asymptotic rate lim inf n→∞ n
+log M for an ϵ-approximation is Rϵ (p, W ) defined in (8).
+
+Fig. 2. A schematic diagram of channel resolvability for the worst-input case. The goal is to nR-bit uniform randomness and an optimal
+codebook of size 2nR to simulate the target state W ⊗n (pn ), which is generated from a worst (probably non-i.i.d.) input distribution
+1
+pn ∈ P(X n ). The minimum asymptotic rate lim inf n→∞ n
+log M for an ϵ-approximation is Rϵ (W ) defined in (9).
+
+Our main results can be stated as follows
+R(p, W ) =
+
+inf
+q:W (q)=W (p)
+
+I(X; B)W ×q ,
+
+R(W ) = C(W ) := sup I(X; B)W ×p ,
+
+(4)
+(5)
+
+p∈P(X )
+
+where C(W ) is channel capacity of W , and the infimum in (4) is over all input distribution q whose output
+W (q) coincides with the target state W (p). Moreover, we have the strong converse,
+lim inf ε(p⊗n , W ⊗n , ⌊2nR ⌋) → 1 , if R < R(p, W ),
+
+(6)
+
+lim inf ε(W ⊗n , ⌊2nR ⌋) → 1 , if R < R(W ).
+
+(7)
+
+n→∞
+
+n→∞
+
+To state the strong converse in another word, for fixed ϵ ∈ (0, 1), we define
+Rϵ (p, W ) := lim inf
+n→∞
+
+1
+log Mϵ (p⊗n , W ⊗n ) ,
+n
+
+Mϵ (p, W ) := min{M ∈ N+ | ε(p, W, M ) ≤ ϵ},
+
+(8)
+
+M. HAYASHI, L. GAO, AND H.-C. CHENG: RESOLVABILITY OF CQ CHANNELS
+
+1
+log Mϵ (W ⊗n ) ,
+n
+Clearly, for all 0 < ϵ < 1, we have
+Rϵ (W ) := lim inf
+n→∞
+
+5
+
+Mϵ (W ) := min{M ∈ N+ | ε(W, M ) ≤ ϵ}.
+
+(9)
+
+Rϵ (W ) ≤ R(W ),
+
+(10)
+
+Rϵ (p, W ) ≤ R(p, W ).
+
+(11)
+
+Therefore, the strong converse parts (6) and (7) can be restated as the equalities in (10) and (11), which can be
+derived by showing
+Rϵ (W ) ≥ C(W ),
+Rϵ (p, W ) ≥
+
+(12)
+
+inf
+q:W (q)=W (p)
+
+I(X; B)W ×q .
+
+(13)
+
+That is, the aim of the remaining part of the paper is to prove the part ≤ in (4),(5) (i.e., the direct part) and to
+prove (12), (13) (i.e., the strong converse). Note that here we do not consider the zero error resolvality ϵ = 0,
+which is different with the vanishing error case R(W ), and in most of case, an exact resolvability is not feasible
+for finite code length n ∈ N+ .
+The following theorems summarize our main results.
+Theorem 1 (Worst-Input Setting). For any classical-quantum channel W : X → S(H), the resolvability rate
+for the worst-input setting, defined in (5) and (9), is given by
+R(W ) = Rϵ (W ) = C(W ) := sup I(X; B)W ×p ,
+
+∀ϵ ∈ (0, 1).
+
+p∈P(X )
+
+Theorem 2 (Fixed-Input Setting). For any classical-quantum channel W : X → S(H) and any input distribution
+p ∈ P(X ), the resolvability rate for the fixed-input setting, defined in (4) and (8), is given by
+R(p, W ) = Rϵ (p, W ) =
+
+inf
+q:W (q)=W (p)
+
+I(X; B)W ×q ,
+
+∀ϵ ∈ (0, 1).
+
+Moreover, for R < R(p, W ), we have lim inf ε(p⊗n , W ⊗n , ⌊2nR ⌋) → 1 exponentially.
+n→∞
+
+III. C LASSICAL C HANNEL R ESOLVABILITY
+For classical channels, i.e., W : x 7→ Wx with Wx ∈ P(Y) being probability distributions over some finite
+alphabet Y, the worst-input channel resolvability rate was shown to coincide with Shannon capacity (see [6],
+[63] and also [10])
+R(W ) = C(W ) = sup I(X; Y )W ×p
+
+(14)
+
+p∈P(X )
+
+P
+where I(X; Y ) =
+x∈X p(x)D(Wx ∥W (p)) is the mutual information of the joint input-output distribution
+W × p. Later, the reference [53] proved that for a fixed input p ∈ P(X ),
+R(p, W ) =
+
+inf
+q:W (q)=W (p)
+
+I(X; Y )W ×q .
+
+(15)
+
+Here, the infimum is over all possible input q such that W (q) = W (p). Such infimum is needed as the resolution
+error only depends the output W (p) but not directly depend on the input p. Moreover, the reference [53] actually
+proved the strong converse that for any R < R(p, W ),
+lim 1 − ε(p, W ⊗n , ⌊2nR ⌋) = 0 exponentially .
+
+n→∞
+
+For the relation between R(p, W ) and R(W ), one has
+sup R(p, W ) = sup
+p∈P(X )
+
+inf
+
+p∈P(X ) q:W (q)=W (p)
+
+I(X; Y )W ×q ≤ sup I(X; Y )W ×p = R(W ).
+
+(16)
+
+p∈P(X )
+
+Here we emphasis that (the converse of) the fixed-input case (15) does not imply (the converse of) the worst
+case (14). One can consider the case that there are two distributions p and q such that
+W (p) = W (q),
+
+I(X; Y )W ×q < I(X; Y )W ×p = C(W ).
+
+which gives a strict inequality supp∈P(X ) R(p, W ) < R(W ) in (16). Hence, even taking maximum of fixed-input
+rate R(p, W ) over all inputs p ∈ P(X ), one cannot recover the channel resolvability rate R(W ) for the worst
+
+M. HAYASHI, L. GAO, AND H.-C. CHENG: RESOLVABILITY OF CQ CHANNELS
+
+6
+
+input (14). For this reason, we cannot say that the converse for R(W ) is an easier problem than the converse
+for R(p, W ).
+Example 3. Consider the classical channel W : {0, 1, e} → {0, 1}.
+X
+
+0
+
+1
+
+e
+
+1−ϵ
+ϵ
+
+ϵ
+1−ϵ
+
+1/2
+1/2
+
+Y
+0
+1
+
+(17)
+
+Given an input distribution p = (1/2, 1/2, 0) that puts 50% − 50% weights on letter 0 and 1, we calculate
+1
+is the binary entropy function on (ϵ, 1 − ϵ).
+I(X; Y )W ×p = 1 − h(ϵ), where h(ϵ) := ϵ log 1ϵ + (1 − ϵ) log 1−ϵ
+On the other hand,
+D(W0 ∥W (p)) = D(W1 ∥W (p)) = 1 − h(ϵ),
+D(We ∥W (p)) = 0.
+Hence, the channel capacity of W is given by C(W ) = 1 − h(ϵ).
+The capacity-achieving output distribution W (p) = (1/2, 1/2) can be exactly simulated by another input
+distribution q = (0, 0, 1) putting all weights on the letter e, i.e., W (q) = W (p) = (1/2, 1/2). In this case,
+I(X; Y )W ×q = 0. This showcases a strict separation for the inequality in (16) unless ϵ = 1/2 (for which
+D(W0 ∥W (p)) = D(W1 ∥W (p)) = D(We ∥W (p)) = 0). The readers are referred to Figure 3 for an illustration.
+
+1
+0.9
+
+supp I(X;Y)W
+
+0.8
+
+supp infq: W(q) = W(p) I(X;Y)W
+
+p
+q
+
+0.7
+0.6
+0.5
+0.4
+0.3
+0.2
+0.1
+0
+0
+
+0.2
+
+0.4
+
+0.6
+
+0.8
+
+1
+
+Fig. 3. An illustration of the separation for (16) via the channel given in (17). The upper curve is the channel capacity 1 + ϵ log ϵ + (1 −
+ϵ) log(1 − ϵ); the lower dotted curve is always 0. The two curves coincide only when ϵ = 1/2.
+
+IV. D IRECT PART FOR CQ-C HANNEL R ESOLVABILITY
+The direct part of the fixed-input setting (which is also called the achievability part) follows from random
+coding strategies studied in [30, § IV], [37, § III], [38, § IV] under the name quantum soft covering. The idea
+is to employ a random codebook C = {x1 , x2 , . . . , xM } of size M , where each codeword xm is pairwiseindependently drawn from a distribution q ∈ P(X ) satisfying W (q) = W (p). Then, one can relax the optimal
+resolution error introduced in (3) as follows:
+1
+ε(p, W, M ) ≤ EC∼q ∥ WC − W (q) ∥1 .
+2
+It was proved in [37, Theorem 1] that for any α ∈ (1, 2],
+α−1
+2
+1
+EC∼q ∥WC − W (q)∥1 ≤ 2 α −2 2 α Iα (X;B)W ×q −log M ,
+2
+
+(18)
+
+M. HAYASHI, L. GAO, AND H.-C. CHENG: RESOLVABILITY OF CQ CHANNELS
+
+7
+
+P
+1−α
+1−α
+1
+where Iα (X; B)W ×q := inf σ α−1
+log( x q(x)∥σ 2α Wx σ 2α ∥α
+α ) is the sandwiched Rényi mutual information
+[64]–[67]. Since lim Iα (X; B)W ×q = I(X; B)W ×q , (18) implies (see also [30, Lemma 10] and [38, Proposition
+α→1
+14]) that, if R > I(X; B)W ×q ,
+ε(p⊗n , W ⊗n , ⌈2nR ⌉) ≤ 2−n supα∈(1,2]
+
+α−1
+α (R−Iα (X;B)W ×q )
+
+→ 0.
+
+Minimizing all input distribution q satisfying W (q) = W (p) gives the direct part for the fixed-input setting, i.e.,
+the part of ≤ in (4) and Theorem 2.
+The remaining part of this section studies the part of ≤ in (5) and Theorem 1. In the worst-input setting, the
+analysis for R(W ) is more involved because it requires the analysis for non-i.i.d. inputs. Moreover, as illustrated
+in (16) and Example 3, there are channels W such that supp inf q:W (q)=W (p) I(X; B)W ×q < supp I(X; B)W ×p .
+Hence, the direct part of the fixed-input setting, i.e., R(p, W ) ≤ inf q:W (q)=W (p) I(X; B)W ×q is not sufficient
+to prove the direct part of the worst-input setting.
+To solve the worst-input case in the classical case, the paper [10] employs its Eq. (19) for R(p, W ), and
+its Eq. (20) for R(W ). Both are one-shot error bounds for classical-quantum channel communication. The soft
+covering lemma employed in [30, Lemma 10], [37, Theorem 1], and [38, (27)] can be considered as quantum
+extensions of [10, Eq. (19)]. Here, we develop a quantum extension of [10, Eq. (20)]. We first recall the following
+lemma from the book [40].
+Lemma 4 ([40, Lemma 9.2]). For any state σ, we have
+min ∥W (p) − W (q)∥1
+s
+s
+X
+v′ X
+≤4
+p(x) Tr Wx {Eσ (Wx ) ≥ Cσ} +
+p(x) Tr σ −1 Eσ (Wx )2 {Eσ (Wx ) < Cσ},
+M
+x
+x
+
+q∈PM (X)
+
+(19)
+
+where Eσ is the pinching map of the spectrum of σ and v ′ is the number of distinct eigenvalues of σ.
+To use above lemma, we prepare several notations as follows. Let ρ be a state with spectral decomposition
+P
+as ρ =
+j sj Ej , where s1 > s2 > · · · > sw are its distinct eigenvalues in decreasing order. We write
+smax (ρ) = s1 = ∥ρ∥ as the maximum eigenvalue of ρ and smin (ρ) be the minimum eigenvalue of ρ. Based on
+the idea in [68, Theorem 24] and [30, Lemmas 8 and 9], for positive λ > 0 and positive integer v > 0, we
+define the positive operator as the spectral calculus of ρ
+X
+log sj /s1
+⌈ρ⌉λ,v :=
+s1 2λ·max(−v,⌈ λ ⌉) Ej = fv,λ (ρ),
+j
+
+where fv,λ is the piecewise function
+(
+s1 2−kλ , if (k − 1)λ < log(s1 /t) ≤ kλ & t > s1 2⌊−v⌋λ
+fv,λ (t) =
+s1 2−vλ , if t ≤ s1 2⌊−v⌋λ .
+We note that t < fv,λ (t) ≤ t2λ + 2−vλ . Based on Lemma 4, we have the following quantum extension of [10,
+Eq. (19)].
+Lemma 5. We have
+r
+s
+X
+vL
+min ∥W (p) − W (q)∥1 ≤ 4
+p(x) Tr Wx {E⌈W (p)⌉λ,v (Wx ) ≥ L⌈W (p)⌉λ,v } +
+.
+M
+q∈PM (X)
+x
+
+(20)
+
+Proof. Let the dimension of output Hilbert space H be d. We choose σ in Lemma 4 to be ⌈W (p)⌉λ,v / Tr⌈W (p)⌉λ,v ,
+and C to be L/ Tr⌈W (p)⌉λ,v . Then, we have
+{Eσ (Wx ) ≥ Cσ} = {E⌈W (p)⌉λ,v (Wx ) ≥ L⌈W (p)⌉λ,v }.
+Since
+1 ≤ Tr⌈W (p)⌉λ,v ≤ Tr(W (p)2λ + 2−vλ I) = 2λ + 2−vλ d,
+we have
+L(2λ + 2−vλ |d|)−1 ≤ C ≤ L.
+
+M. HAYASHI, L. GAO, AND H.-C. CHENG: RESOLVABILITY OF CQ CHANNELS
+
+8
+
+Then, for the second term in Lemma 4, we have
+X
+p(x) Tr σ −1 Eσ (Wx )2 {Eσ (Wx ) < Cσ}
+≤
+
+x
+X
+
+p(x) Tr Eσ (Wx )C{Eσ (Wx ) < Cσ}
+
+x
+
+≤
+
+X
+
+p(x) Tr Eσ (Wx )C = C ≤ L.
+
+(21)
+
+x
+
+We obtain (20).
+To show the direct part for R(W ), i.e., the part of ≤ in (5) and Theorem 1, we have to handle states that
+do not have an i.i.d. form. For this aim, we introduce the following notations for a general sequence of quantum
+states, which are originally formulated in the papers [57], [69]. Note that the original statements from [57], [69]
+are of logarithm and exponential with base by the natural number e. Here we convert them to base 2 to match
+with our discussion.
+Given a sequence p⃗ of distributions pn on X n , according to the paper [57], for 0 < ϵ ≤ 1, we define
+(
+)
+X
+†
+⊗n
+n
+⊗n
+⊗n
+na
+⊗n
+pn (x )Wxn {Wxn ≤ 2 W (pn )} ≥ ϵ
+I (ϵ | p⃗, W ) := inf a lim inf
+n→∞
+
+xn ∈X n
+
+(
+= inf
+
+)
+X
+
+a lim sup
+n→∞
+
+pn (x
+
+n
+
+⊗n
+na
+)Wx⊗n
+W ⊗n (pn )} ≤ 1 − ϵ
+n {Wxn > 2
+
+xn ∈X n
+
+
+
+= inf a lim sup W ⊗n × pn {W ⊗n × pn > 2na W ⊗n (pn ) × pn } ≤ 1 − ϵ .
+
+(22)
+
+n→∞
+
+This quantity is related to strong converse for channel coding.
+As its modification, for 0 < ε ≤ 1, λ > 0, and a sequence of positive integers ⃗v := (v(n)), we define the
+following.
+(
+)
+X
+†
+⊗n
+n
+⊗n
+⊗n
+na
+⊗n
+I λ,⃗v (ϵ|⃗
+p, W ) := inf a lim sup
+pn (x )Wxn {Wxn > 2 ⌈W (pn )⌉λ,v(n) } ≤ 1 − ϵ
+n→∞
+
+xn ∈X n
+
+
+= inf a lim sup W
+
+⊗n
+
+× pn {W
+
+⊗n
+
+na
+
+× pn > 2 ⌈W
+
+n→∞
+
+⊗n
+
+
+(pn )⌉λ,v(n) × pn } ≤ 1 − ϵ .
+
+(23)
+
+For 0 < ϵ ≤ 1, the paper [57, Theorem 1] showed that
+†
+
+sup I (ϵ|⃗
+p, W ⊗n ) = C(W ).
+
+(24)
+
+p
+⃗
+
+According to the paper [69], for 0 < ϵ ≤ 1, we consider the hypothesis-testing exponent for two general
+sequences of states ρ
+⃗ := (ρn ) and ⃗σ := (σn ) as
+n
+o
+1
+(25)
+B † (ϵ|⃗
+ρ∥⃗σ ) := min lim inf − log Tr σn Tn lim inf Tr ρn (I − Tn ) ≥ ϵ .
+n→∞
+n→∞
+Tn
+n
+In this setting, σn do not need to be normalized while the states ρn need to be normalized. The paper [69]
+defines
+
+D† (ϵ|⃗
+ρ∥⃗σ ) := inf a lim inf ρn {ρn ≤ 2na σn } ≥ ϵ ,
+(26)
+n→∞
+
+and showed the following lemma.
+Lemma 6 ([69, Theorem 1]). For 0 < ϵ ≤ 1, we have
+D† (ϵ|⃗
+ρ∥⃗σ ) = B † (ϵ|⃗
+ρ∥⃗σ ).
+
+(27)
+
+We shall now prove the direct part of channel resolvability in the worst-input setting, i.e., the part of ≤ in
+(5) and Theorem 1.
+Theorem 7 (Direct Part of Worst-Input Setting). For any classical-quantum channel W : X → S(H), we have
+R(W ) ≤ C(W ).
+
+(28)
+
+M. HAYASHI, L. GAO, AND H.-C. CHENG: RESOLVABILITY OF CQ CHANNELS
+
+9
+
+Proof. Fix some λ > 0. Let dimH = d. We choose positive integers v(n) such that
+lim
+
+n→∞
+
+v(n)λ
+− log d > B † (ϵ|(W ⊗n × pn )∥(W ⊗n (pn ) × pn )),
+n
+log v(n)
+lim
+= 0.
+n→∞
+n
+
+(29)
+(30)
+
+Since W ⊗n (pn ) ≤ ⌈W ⊗n (pn )⌉λ,v(n) ≤ 2λ W ⊗n (pn ) + 2−v(n)λ I, for 0 ≤ ϵ < 1, we have the following relation
+B † (ϵ|(W ⊗n × pn )∥(W ⊗n (pn ) × pn )) = B † (ϵ|(W ⊗n × pn )∥(⌈W ⊗n (pn )⌉λ,v(n) × pn )).
+
+(31)
+
+This is because by assumption (29), for any test (Tn ), there is a large enough n0 such that for any n ≥ n0 ,
+
+Tr (⌈W ⊗n (pn )⌉λ,v(n) × pn )Tn ≤ 2v Tr((W ⊗n (pn ) × pn )Tn ) + 2−v(n)λ dn ≤ (2 + 2v ) Tr((W ⊗n (pn ) × pn )Tn )
+which does not change the limit exponent value as n → ∞. Since the application of the completely-positive and
+trace-preserving map E⌈W ⊗n (pn )⌉λ,v(n) decreases the performance of hypothesis testing, we have
+B † (ϵ|(E⌈W ⊗n (pn )⌉λ,v(n) (W ⊗n × pn ))∥(⌈W ⊗n (pn )⌉λ,v(n) × pn ))
+≤B † (ϵ|(W ⊗n × pn )∥(⌈W ⊗n (pn )⌉λ,v(n) × pn )).
+
+(32)
+
+Combining with Lemma 6, (24) and (26),
+D† (ϵ|(E⌈W ⊗n (pn )⌉λ,v(n) (W ⊗n × pn ))∥(⌈W ⊗n (pn )⌉λ,v(n) × pn ))
+≤D† (ϵ|(W ⊗n × pn )∥(⌈W ⊗n (pn )⌉λ,v(n) × pn ))
+=D† (ϵ|(W ⊗n × pn )∥(W ⊗n (pn ) × pn )
+=C(W )
+
+(33)
+
+In the same way as (23), we have
+D† (1 − ϵ|(E⌈W ⊗n (pn )⌉λ,v(n) (W ⊗n × pn )∥(⌈W ⊗n (pn )⌉λ,v(n) × pn ))
+)
+(
+X
+
+n
+n
+n
+na
+⊗n
+= inf a lim sup
+pn (x )E⌈W ⊗n (pn )⌉λ,v(n) (Wxn ) E⌈W ⊗n (pn )⌉λ,v(n) (Wx ) > 2 ⌈W (pn )⌉λ,v(n) ≤ ϵ .
+n→∞
+
+xn ∈X n
+
+(34)
+Take ϵ = 0 for the vanishing error and choose
+p⃗ := (pn ) , pn = argmax
+
+inf
+
+n
+pn ∈P(X n ) q∈P⌈2nR′ ⌉ (X )
+
+1
+∥ W ⊗n (pn ) − W ⊗n (qn ) ∥1 ,
+2
+
+and R, R′ such that
+R > R′ > sup D† (1|(E⌈W ⊗n (pn )⌉λ,v(n) (W ⊗n × pn ))∥(⌈W ⊗n (pn )⌉λ,v(n) × pn )).
+
+(35)
+
+p
+⃗
+
+Since the condition (30) implies
+r
+
+v(n)2nR′
+→ 0,
+2nR
+
+(36)
+
+′
+
+Lemma 5 with L = ⌊2nR ⌋, M = ⌈2nR ⌉ guarantees
+max n
+
+inf
+
+pn ∈P(X ) qn ∈P2nR
+
+(X n )
+
+1
+∥ W ⊗n (pn ) − W ⊗n (qn ) ∥1 → 0.
+2
+
+(37)
+
+Since R, R′ are arbitrary real numbers satisfying the condition (35), together with (33) we have
+R(W ) ≤ sup D† (1|(E⌈W ⊗n (pn )⌉λ,v(n) (W ⊗n × pn ))∥(⌈W ⊗n (pn )⌉λ,v(n) × pn )) ≤ C(W ).
+p
+⃗
+
+That finishes the proof.
+
+(38)
+
+M. HAYASHI, L. GAO, AND H.-C. CHENG: RESOLVABILITY OF CQ CHANNELS
+
+10
+
+V. S TRONG CONVERSE FOR C HANNEL R ESOLVABILITY WITH FIXED INPUT
+A. Quantum Sanov theorem
+The goal of this section is to show the strong converse for channel resolvability with fixed-input, basically,
+the inequality (13)
+Rϵ (p, W ) ≥
+inf
+I(X; B)W ×q , ∀ϵ ∈ (0, 1)
+q:W (q)=W (p)
+
+in Theorem 2. For this aim, we employ an alternative quantum version of Sanov theorem by [60], which is
+different from quantum Sanov theorem by [70], [71]. The quantum extension by [60] is based on empirical
+distributions in the same spirit as the original Sanov theorem in the classical system [72], [73]. To state the
+above type of quantum Sanov theorem, we prepare several notations.
+Let B = {|vj ⟩}dj=1 be the basis that diagonalizes the state W (p). We assume that our observation is based
+on the basis B, and when our system is H⊗n , our observation is given as a basis |v[xn ]⟩ := |vx1 , . . . , vxn ⟩
+Pn
+with a data xn = (x1 , . . . , xn ). In this case, we obtain the data xn . The state j=1 n1 |vxj ⟩⟨vxj | is called its
+empirical state under the basis B, and is denoted by eB (xn ). When H is a classical system, we only have state
+vectors like |xn ⟩ := |x1 , . . . , xn ⟩. The state eB (xn ) is simplified to e(xn ) and can be considered as the empirical
+distribution.
+In the n-fold tensor product case, we denote the set of empirical states under the basis B by
+
+
+n
+
+X
+1
+|vxj ⟩⟨vxj | (x1 , . . . , xn ) ∈ X n .
+Sn [B] =
+
+
+n
+j=1
+
+Given an empirical state ρ ∈ Sn [B], we consider the projection
+X
+n
+Tρ,B
+:=
+|v[xn ]⟩⟨v[xn ]|.
+xn :eB (xn )=ρ
+n
+When ρ ∈
+/ Sn [B], Tρ,B
+is defined to be 0.
+Let Sn be the permutation group over [n] := {1, . . . , n}. For g ∈ Sn , we denote the unitary operation for
+changing the order of the tensor product based on g by Ug . We define the twirling WSn as
+1 X
+Ug ρUg† .
+(39)
+WSn (ρ) :=
+n!
+g∈Sn
+
+Next, similar to the papers [70], [74]–[84], we employ Schur duality of H⊗n . A sequence of monotoneincreasing non-negative integers λ = (λ1 , . . . , λd ) is called Young index. Although many references [83], [85],
+[86] define Young index as monotone-decreasing non-negative integers, here we define it in the opposite way
+Pd
+for notational convenience. We denote the set of Young indices λ with condition j=1 λj = n by Ydn . Also,
+the set of probability distributions p = (pj )dj=1 with the condition p1 ≤ p2 ≤ . . . ≤ pd by Pd . For any density
+ρ on H, the eigenvalues of ρ forms an element of Pd , which is denoted by p(ρ). Let Pdn be the set of elements
+p of Pd such that pj is an integer times of 1/n. We define the majorization relation ≻ in two elements of Pd
+and Ydn . For two elements p, p′ of Pd , we say that p ≻ p′ when
+k
+X
+
+pj ≥
+
+k
+X
+
+j=1
+
+p′j
+
+(40)
+
+j=1
+
+for k = 1, . . . , d − 1, and the majorization relation ≻ for two elements of Ydn is defined in the same way.
+As explained in [83, Section 6.2], one has
+M
+H⊗n =
+Uλ ⊗ V λ ,
+(41)
+λ∈Ydn
+
+where Uλ expresses the irreducible subspace of SU(d) and Vλ expresses the irreducible subspace of the
+representation π of the permutation group Sn . Denote
+dλ := dim Uλ , d′λ := dim Vλ .
+As shown in [83, (6.16)], the dimension dλ is upper bounded as
+dλ ≤ (n + 1)
+
+d(d−1)
+2
+
+.
+
+(42)
+
+M. HAYASHI, L. GAO, AND H.-C. CHENG: RESOLVABILITY OF CQ CHANNELS
+
+11
+
+We denote the projection to the subspace Uλ ⊗ Vλ by Pλ . For λ ∈ Ydn and ρ ∈ Sn [B], we define the projection
+n
+n
+Tλ,ρ,B
+:= Pλ Tρ,B
+.
+
+(43)
+
+λ ≻ np(ρ).
+
+(44)
+
+n
+Note that Tλ,ρ,B
+̸= 0 holds if and only if
+
+Since λ is the highest weight vector, weight vector np(ρ) contained in the space Uλ needs to satisfy the condition
+(44). We also define the set
+R[B] := {(p, ρ) ∈ Pd × S[B] | p ≻ p(ρ)},
+
+(45)
+
+Rn [B] := R[B] ∩ (Pdn × Sn [B]).
+
+(46)
+
+n
+That is, the decomposition {Tλ,ρ,B
+}( λ ,ρ)∈Rn [B] is the measurement to get the empirical distribution based on the
+n
+basis B and the Schur sampling [76]–[81], [84]. The following subset of R[B] plays a key role in our quantum
+analogue of Sanov theorem. For ρ ∈ S[B] and r > 0, we define
+
+Sρ,r := (p′ , ρ′ ) ∈ R[B] D(ρ′ ∥ρ) + H(ρ′ ) − H(p′ ) ≤ r ,
+(47)
+c
+as its complement, where H(ρ) := − Tr(ρ log ρ).
+and Sρ,r
+The property of the set Sρ,r is characterized as follows. The readers are referred to [60] for its proof.
+
+Proposition 8 ([60, Lemma 1]). For ρ ∈ S[B] and r > 0, we have
+
+
+X
+(d+4)(d−1)
+n
+ ≤ (n + 1)
+2
+Tr ρ⊗n 
+Tnp
+2−nr ,
+′ ,ρ′ ,B
+
+(48)
+
+c ∩R [B]
+(p′ ,ρ′ )∈Sρ,r
+n
+
+and hence
+
+1
+lim − log Tr ρ⊗n 
+n→∞
+n
+
+
+X
+
+n
+ = r.
+Tnp
+′ ,ρ′ ,B
+
+(49)
+
+c ∩R [B]
+(p′ ,ρ′ )∈Sρ,r
+n
+
+To study this case, we recall the sandwiched Rényi relative entropy [64], [65]
+ϕ(−s|ρ∥σ)
+,
+s
+s
+s
+ϕ(s|ρ∥σ) := log Tr(σ 2(1−s) ρσ 2(1−s) )1−s .
+
+D1+s (ρ∥σ) :=
+
+(50)
+(51)
+
+The quantum relative entropy D(ρ∥σ) is characterized as
+D(ρ∥σ) = lim D1+s (ρ∥σ).
+
+(52)
+
+X
+
+(53)
+
+s→0
+
+We define the pinching map EB as
+EB (X) :=
+
+n
+n
+Tρ,B
+XTρ,B
+,
+
+ρ∈Sn [B]
+
+where X is an operator over H⊗n . The reference [40, Next equation of (3.156)] showed that
+−ϕ(s|EB (σ ⊗n )∥ρ⊗n ) ≤ −ϕ(s|σ ⊗n ∥ρ⊗n ) ≤ −ϕ(s|EB (σ ⊗n )∥ρ⊗n ) + s(d − 1) log(n + 1).
+
+(54)
+
+Then, we have the following version of quantum Sanov theorem.
+Proposition 9 ([60, Theorem 4]). Let B be the eigenbasis of ρ. For states ρn ∈ Sn [B] and Young index λn ∈ Ydn
+with the condition λ ≻ np(ρn ), we have
+1
+log Tr σ ⊗n Tλnn ,ρn ,B
+n
+−(1 − s)rn − ϕ(1 − s|σ∥ρ) d(d + 3)
+≥
+−
+log(n + 1),
+s
+2sn
+−
+
+where rn := D(ρn ∥ρ) + H(ρn ) − H( λnn ).
+
+(55)
+
+M. HAYASHI, L. GAO, AND H.-C. CHENG: RESOLVABILITY OF CQ CHANNELS
+
+12
+
+B. Strong converse of fixed-input resolvability
+This subsection aims to prove the strong converse for channel resolvability with fixed-input, i.e., the inequality
+(13), which is derived from the following theorem.
+Theorem 10. Let p be an input distribution satisfying the condition I(X; B)W ×p = inf q:W (q)=W (p) I(X; B)W ×q .
+1
+Let Cn be a sequence of codebook Cn ⊂ X n with size |Cn | = Mn . Suppose that R1 := lim inf log Mn <
+n→∞ n
+I(X; B)W ×p . Then,
+1
+− W (p)⊗n ∥1 = 1.
+lim sup ∥WC⊗n
+n
+n→∞ 2
+
+(56)
+
+We divide our proof into 6 steps. The initial two steps are preparations for latter steps.
+Step 1: Throughout the proof, we fix two positive numbers R2 , R3 such that I(X; B)W ×p > R3 > R2 > R1 .
+In the first step, we will divide our codes into two subsets using information quantities. For an element
+Pn
+n
+x ∈ X n , we write W [xn ] := n1 j=1 Wxj as the empirical output, and define the set
+Bn (δ, p) := {xn ∈ X n | ∥W [xn ] − W (p)∥1 ≥ δ}.
+
+(57)
+
+Bn (δ, p) is the set of bad codewords whose empirical output states are away from W (p).
+Since p satisfies I(X; B)W ×p = inf q:W (q)=W (p) I(X; B)W ×q , we can choose δ > 0 small enough to satisfy
+the following conditions: for any element xn = (x1 , . . . , xn ) ∈ Bn (δ, p), the empirical distribution e(xn ) defined
+in the beginning of Section V-A satisfies
+n
+
+1X
+D(Wxj ∥W (p)) = I(X; B)W ×e(xn ) > R3 > R2 .
+n j=1
+
+(58)
+
+Furthermore, by the continuity of sandwiched Rényi relative entropy over the parameter s 7→ D1+s , we choose
+s0 ∈ (0, 1) such that
+n
+n
+1X 1
+1X
+− ϕ(s0 |Wxj ∥W (p)) =
+D1−s0 (Wxj ∥W (p)) > R2
+n j=1 s0
+n j=1
+
+(59)
+
+for any element xn ∈ Bn (δ, p).
+We define the set
+S(δ, p) := {σ ∈ S(H) | ∥σ − W (p)∥1 ≥ δ}.
+
+(60)
+
+Then, for any s ∈ (0, 1), we have
+− max ϕ(1 − s|σ∥W (p)) > 0.
+σ∈S(δ,p)
+
+(61)
+
+Given the chosen s0 ∈ (0, 1), we choose r > 0 sufficiently small such that
+R4 :=
+
+−(1 − s0 )r − maxσ∈S(δ,p) ϕ(1 − s0 |σ∥W (p))
+> 0.
+s0
+
+(62)
+
+Step 2: In this proof, two projections play key roles. The aim of this step is to introduce these two projections,
+and to outline the structure of our proof.
+We fix the basis B = {|vj ⟩}dj=1 that diagonalizes the state W (p). Define the first projection:
+X
+n
+Tr,n :=
+Tnp
+.
+(63)
+n ,ρn ,B
+(pn ,ρn )∈SW (p),r ∩Rn [B]
+
+For α > 0, we define the second projection Qn := {EB (WC⊗n
+) ≥ 2α Tr,n W (p)⊗n }. In the latter part, we will
+n
+evaluate the traces
+Tr W (p)⊗n Tr,n Qn , Tr W (p)⊗n (I − Tr,n )Qn , and Tr Wxnn (I − Qn ),
+n
+separably. In particular, the trace Tr Wx⊗n
+∈ Cn ∩ Bn (δ, p),
+n (I − Qn ) will be evaluated depending on whether x
+i.e., whether the codeword xn is bad or good.
+
+Step 3: The aim of this step is to show the traces Tr W (p)⊗n Tr,n Qn and Tr W (p)⊗n (I − Tr,n )Qn are small.
+
+M. HAYASHI, L. GAO, AND H.-C. CHENG: RESOLVABILITY OF CQ CHANNELS
+
+13
+
+Since (I − Tr,n )Tr,n W (p)⊗n = 0, we have
+Qn (I − Tr,n ) = (I − Tr,n ).
+
+(64)
+
+Tr W (p)⊗n Tr,n Qn ≤ Tr EW ⊗n (p⊗n ) (WC⊗n
+)e−α Qn ≤ 2−α .
+n
+
+(65)
+
+Also,
+
+Using (48) of Proposition 8, we have
+Tr W (p)⊗n (I − Tr,n )Qn ≤ Tr W (p)⊗n (I − Tr,n ) ≤ β2,n := (n + 1)
+
+(d+4)(d−1)
+2
+
+2−nr .
+
+(66)
+
+n
+Step 4: The aim of this step is to show the trace Tr Wx⊗n
+∈ Cn ∩Bn (δ, p).
+n (I −Qn ) is small for a bad codeword x
+2(d−1)
+Since |SW (p),r ∩ Rn [B]| ≤ (n + 1)
+, using (55) of Proposition 9 and (62), we have for any state σ,
+d(d+3)
+
+Tr σ ⊗n Tr,n ≤(n + 1)2(d−1) (n + 1)− 2s0 2−n
+
+−(1−s0 )r−ϕ(1−s0 |σ∥W (p))
+s0
+
+d(d+3)
+
+≤(n + 1)2(d−1) (n + 1)− 2s0 2−nR4 .
+
+(67)
+
+For an element xn ∈ Bn (δ, p), the empirical state e(xn ) defined in the beginning of Section V-A satisfies
+WSn (|xn ⟩⟨xn |) ≤ (n + 1)|X |−1 e(xn )⊗n .
+
+(68)
+
+Thus, we have
+⊗n
+⊗n
+⊗n
+Tr Wx⊗n
+(WSn (|xn ⟩⟨xn |))Tr,n
+n Tr,n = Tr Wxn WSn (Tr,n ) = Tr WSn (Wxn )Tr,n = Tr W
+(a)
+
+≤ (n + 1)|X |−1 Tr W ⊗n (e(xn )⊗n )Tr,n
+=(n + 1)|X |−1 Tr W (e(xn ))⊗n Tr,n
+
+(b)
+
+d(d+3)
+
+≤(n + 1)|X |−1 (n + 1)2(d−1) (n + 1)− 2s0
+
+:= β1,n 2−nR4 .
+
+(69)
+
+Here, (a) follows from (68), (b) follows from (67) and ∥ e(xn )−W (p) ∥1 > δ by the assumption that xn ∈ Bn (δ, p)
+is a bad codeword.
+For a bad codeword xn ∈ Cn ∩ Bn (δ, p), using (69) and (64), we have
+⊗n
+⊗n
+Tr Wx⊗n
+n Qn ≥ Tr Wxn (I − Tr,n )Qn = Tr Wxn (I − Tr,n ) ≥ 1 − β1,n .
+
+(70)
+
+Tr Wx⊗n
+n (I − Qn ) ≤ β1,n .
+
+(71)
+
+Thus, we have
+
+n
+∈ Cn ∩ Bn (δ, p)c .
+Step 5: The aim of this step is the evaluation of Tr Wx⊗n
+n (I − Qn ) for a good codeword x
+Define the pinching En as
+
+En (X) := Qn XQn + (I − Qn )X(I − Qn ).
+
+(72)
+
+Mn EB (WC⊗n
+) ≥ EB (Wx⊗n
+n ),
+n
+
+(73)
+
+Denote Mn = |Cn |. Since
+
+and the application of the pinching En preserves the matrix inequality, we have
+Mn EB (WC⊗n
+) ≥ En ◦ EB (Wx⊗n
+n ).
+n
+
+(74)
+
+Thus
+I − Qn = {EB (WC⊗n
+) < 2α Tr,n W (p)⊗n } ≤
+n
+
+
+
+
+1
+⊗n
+α
+⊗n
+En ◦ EB (Wxn ) < 2 Tr,n W (p)
+.
+Mn
+
+Because Tr,n , W (p)⊗n , and En ◦ EB (Wx⊗n
+n ) are commutative with each other, we have
+−s
+(En ◦ EB (Wx⊗n
+(Tr,n W (p)⊗n )s
+n ))
+−s
+≤(En ◦ EB (Wx⊗n
+(W (p)⊗n )s
+n ))
+−s
+=(W (p)⊗n )s/2 (En ◦ EB (Wx⊗n
+(W (p)⊗n )s/2
+n ))
+
+(75)
+
+M. HAYASHI, L. GAO, AND H.-C. CHENG: RESOLVABILITY OF CQ CHANNELS
+
+14
+
+(c)
+
+−s
+≤ 2−s (W (p)⊗n )s/2 (EB (Wx⊗n
+(W (p)⊗n )s/2 .
+n ))
+
+(76)
+
+⊗n
+Here, (c) follows from the pinching inequality EB (Wx⊗n
+n ) ≤ 2En ◦ EB (Wxn ). Hence, we have
+
+Tr Wx⊗n
+n (I − Qn )
+
+
+(d)
+1
+⊗n
+⊗n
+α
+⊗n
+En ◦ EB (Wxn ) < 2 Tr,n W (p)
+≤ Tr Wxn
+Mn
+
+(77)
+
+(e)
+
+⊗n −s0
+(Tr,n W (p)⊗n )s0
+≤ 2s0 α Mns0 Tr Wx⊗n
+n (En ◦ EB (Wxn ))
+
+(f )
+
+⊗n s0 /2
+−s0
+(W (p)⊗n )s0 /2
+)
+(EB (Wx⊗n
+≤ 2−s0 2s0 α Mns0 Tr Wx⊗n
+n (W (p)
+n ))
+⊗n s0 /2
+−s0
+=2−s0 2s0 α Mns0 Tr EB (Wx⊗n
+(W (p)⊗n )s0 /2
+)
+(EB (Wx⊗n
+n )(W (p)
+n ))
+1−s0
+(W (p)⊗n )s0
+=2−s0 2s0 α Mns0 Tr(EB (Wx⊗n
+n ))
+⊗n
+
+=2−s0 2s0 α Mns0 2ϕ(s0 |EB (Wxn )∥W (p)
+(g)
+
+⊗n
+
+)
+⊗n
+
+n
+
+≤ (n + 1)s0 (d−1) 2−s0 2s0 α Mns0 2ϕ(s0 |Wxn ∥W (p)
+
+)
+
+Pn
+
+j=1 ϕ(s0 |Wxj ∥W (p))
+
+=(n + 1)s0 (d−1) 2−s0 2s0 α Mns0 2
+(h)
+
+≤ (n + 1)s0 (d−1) 2−s0 2s0 α Mns0 2−ns0 R2 =: β3,n .
+
+(78)
+
+Here, (d) follows from (75), (e) follows from the fact that the condition
+1
+−s0
+α
+⊗n
+(Tr,n W (p)⊗n )s0 ,
+En ◦ EB (Wx⊗n
+=⇒ I ≤ 2sα Mns0 (En ◦ EB (Wx⊗n
+n ))
+n ) < 2 Tr,n W (p)
+Mn
+(f ) follows from (76), (g) follows from (54), and (h) follows from (59). By the choice of R2 , we have
+lim sup −
+n→∞
+
+1
+log β3,n = s(R2 − R1 ) > 0 ⇒ lim inf β3,n = 0.
+n→∞
+n
+
+(79)
+
+Step 6: As the final step, we evaluate the desired trace norm by using the above evaluations. We have
+1
+− W (p)⊗n ∥1
+1 − ∥WC⊗n
+n
+2
+≤1 − Tr(WC⊗n
+− W (p)⊗n )Qn
+n
+
+(80)
+
+= Tr WC⊗n
+(I − Qn ) + Tr W (p)⊗n Qn
+n
+=
+
+1
+Mn
+
+X
+
+Tr Wx⊗n
+n (I − Qn ) +
+
+xn ∈Cn ∩Bn (δ,p)c
+⊗n
+
+⊗n
+
++ Tr W (p) Tr,n Qn + Tr W (p)
+X
+1
+1
+≤
+β3,n +
+Mn n
+M
+n n
+c
+
+(i)
+
+x ∈Cn ∩Bn (δ,p)
+
+1
+Mn
+
+X
+
+Tr Wx⊗n
+n (I − Qn )
+
+xn ∈Cn ∩Bn (δ,p)
+
+(I − Tr,n )Qn
+X
+β1,n + 2−α + β2,n
+
+x ∈Cn ∩Bn (δ,p)
+
+≤ max(β1,n , β3,n ) + 2−α + β2,n .
+
+(81)
+
+(i) follows from (65), (66), (71), and (78). Therefore, combining (69), (66), (79), and (81), we have
+1
+− W (p)⊗n ∥1 ≤ 2−α .
+lim inf 1 − ∥WC⊗n
+n
+n→∞
+2
+Since α > 0 is arbitrary, we obtain
+
+(82)
+
+1
+lim inf 1 − ∥WC⊗n
+− W (p)⊗n ∥1 = 0.
+(83)
+n
+n→∞
+2
+Although the paper [53] discussed the second-order asymptotics for classical channels, our method does not
+work with the second-order asymptotics for the CQ case in the following reason. First, in our method, we apply
+the pinching map En . There is a possibility that the pinching map En might cause an unexpected behavior of
+⊗n
+1
+α
+⊗n
+}. To avoid this problem, we evaluate the Rényi
+the probability Tr Wx⊗n
+n {
+Mn En ◦ EB (Wxn ) < 2 Tr,n W (p)
+relative entropy, which enables us to show the strong converse. However, it cannot derive the second-order
+asymptotics.
+
+M. HAYASHI, L. GAO, AND H.-C. CHENG: RESOLVABILITY OF CQ CHANNELS
+
+15
+
+Remark 11. Here we discuss the relation with the approach by [52]. The paper [52] studied the channel
+resolvability for fully quantum channels. Theorem 31 of [52] gives a lower bound of Rϵ (p, W ) for a quantum
+channel from system A to the system B by the smoothing of conditional entropy −H(AR |B), where AR is the
+reference system of the input system A.
+Nevertheless, the channel resolvability of a fully quantum channel does not cover that of a CQ channel.
+For the aim of message transmission, a CQ channel is equivalent to an entanglement breaking (EB) channel
+given by a projective measurement over the computation basis and a state preparation process. Nevertheless, this
+equivalence does not hold for channel resolvability. When we treat a CQ channel as an entanglement breaking
+channel in quantum to quantum channel setting, we are allowed to input a superposition pure state for the
+computation basis as a deterministic input. However, such an input works as a randomized input over a CQ
+channel because the outcome of the projective measurement over the computation basis is probabilistic. Hence it
+cannot be considered as a deterministic input in the framework of CQ channel. Therefore, a quantum resolvability
+code over an EB channel cannot be simulated by a resolvability code over CQ channel at the same rate. This is
+one of the difficulties of channel resolvability.
+Indeed, for the entanglement-breaking channel, the state over the joint system between the output system B
+and the reference AR is a separable state. Hence, the conditional entropy H(AR |B) is always a non-negative
+value [87]. Hence, −H(AR |B) is not even a positive value. Thus, the method [52] does not give an effective
+lower bound for Rϵ (p, W ) for classical-quantum channels.
+VI. S TRONG CONVERSE FOR CHANNEL RESOLVABILITY OF WORST INPUT
+The goal of this section is to show the strong converse for channel resolvability with worst-input, i.e.,
+inequality (12)
+Rϵ (W ) ≥ C(W ),
+by using identification codes. For classical channels, the channel resolvability was introduced to show the strong
+converse of the identification code, and the converse of channel resolvability can be proved using the direct part
+of identification code. For CQ channels, the identification codes and its capacity have been studied in [31].
+A. Identification codes
+The aim of this subsection is to summarize basic facts for identification codes for CQ-channels, which works
+as our preparation for strong converse of channel resolvability for the worst-input setting.
+Let W : x 7→ Wx be a CQ channel and 0 < λ1 , λ2 < 1. An (N, λ1 , λ2 ) identification (ID) code (pi , Di )N
+i=1
+of W consists of a family of probability distribution pi ∈ P(X ) and corresponding measurement operator Di
+on H with 0 ≤ Di ≤ I such that for all i, j = 1, · · · , N and i ̸= j
+Tr(W (pi )Di ) ≥ 1 − λ1 , Tr(W (pi )Dj ) ≤ λ2 .
+If in additional, there exists a common refinement of Di , that is, there exists a POVM {Ej }kj=1 , 0 ≤ Ej ≤
+P
+I, j Ej = I such that
+X
+Dj =
+Ej for some subset Aj ⊂ [k] ,
+j∈Aj
+
+then (pi , Di )N
+i=1 is called a simultaneous (N, λ1 , λ2 ) ID code for W . In the n-shot setting, a (N, λ1 , λ2 ) code
+for the product channel W ⊗n is called a code (n, N, λ1 , λ2 ) for W .
+Denote N (n, λ1 , λ2 ) (resp. Nsim (n, λ1 , λ2 )) as the maximum N such that there exists a (n, N, λ1 , λ2 ) (resp.
+simultaneous) ID-code and the (resp. simultaneous) ID capacity is defined as
+log log N (n, λ1 , λ2 )
+n
+log log Nsim (n, λ1 , λ2 )
+Csim,λ1 ,λ2 (W ) = lim inf
+.
+n→∞
+n
+From the definition, we find that
+Cλ1 ,λ2 (W ) = lim inf
+n→∞
+
+Cλ1 ,λ2 (W ) ≥ Csim,λ1 ,λ2 (W ).
+
+(84)
+
+M. HAYASHI, L. GAO, AND H.-C. CHENG: RESOLVABILITY OF CQ CHANNELS
+
+16
+
+It was proved by [31], [32] that for a CQ channel,the simultaneous identification capacity and the identification
+capacity coincides and are given by
+Cλ1 ,λ2 (W ) = Csim,λ1 ,λ2 (W ) = C(W )
+
+(85)
+
+for any 0 < λ1 , λ2 < 1.
+The connection between ID code and overall channel resolvability is provided by the following lemma,
+whose classical version is due to Han and Verdú [6], and the quantum version is used by Loeber [31] in his
+proof of achievability of ID code.
+Lemma 12. Let W : X → S(H), x 7→ Wx be a classical quantum channel. If there exists an (N, λ1 , λ2 )
+identification code C = (pi , Di )N
+i=1 for W and an integer M satisfy
+1 − λ1 − λ2 > ε(W, M )
+then
+|X |M ≥ N.
+Proof. The proof is essentially in Lober’s paper [31, Lemma 4.10 and Theorem 4.11]. We repeat it here for
+completeness. Denote Di : S(H) → l∞ ({0, 1}) as the binary measurement
+Di (ρ) = (Tr(ρDi ), Tr(ρ(I − Di ))).
+Then for any i ̸= j, we have
+∥ W (pi ) − W (pj ) ∥1 ≥∥ Di ◦ (W (pi )) − Di ◦ W (pj ) ∥1 ≥ 2(1 − λ1 − λ2 ) > 2ε.
+By the definition of ε(M, W ), there exists M -type distribution (q1 , · · · , qN ) such that
+1
+∥ W (pi ) − W (qi ) ∥1 ≤ ε.
+2
+In total, there are less than |X |M many M -types in P (X ). Now, suppose N > |X |M , there must be some i ̸= j
+such that qi = qj . It follows that
+1
+∥ W (pi ) − W (pj ) ∥1 ≤∥ W (pi ) − W (qi ) ∥1 + ∥ W (pj ) − W (qj ) ∥1 ≤ 2ε
+2
+which is a contradiction. This finishes the proof.
+The above lemma says if there exists an (N, λ1 , λ2 ) identification code C = (pi , Di )N
+i=1 with
+N > |X |M ,
+then
+ε(M, W ) ≤ 1 − λ1 − λ2 .
+Let us denote the optimal error for identification code as
+εID (N, W ) := inf{λ1 + λ2 | ∃(N, λ1 , λ2 ) ID code }.
+Then the above lemma gives the following one shot estimate between the minimum error of identification codes
+and the minimum error of channel resolvability for CQ-channels;
+j log N k
+
+, W ≥ 1 − εID (N, W ).
+ε
+log |X |
+
+M. HAYASHI, L. GAO, AND H.-C. CHENG: RESOLVABILITY OF CQ CHANNELS
+
+17
+
+B. Strong converse for Channel Resolvability
+Next, we proceed to the strong converse for channel resolvability for CQ channels. To prove this statement,
+we show the following relation between the identification capacity and the capacity for channel resolvability for
+CQ channels.
+Theorem 13. For ϵ ≥ 1 − λ1 − λ2 , we have
+Cλ1 ,λ2 (W ) ≤ Rϵ (W ).
+
+(86)
+
+C(W ) ≤ Rϵ (W ).
+
+(87)
+
+Thus, for 0 < ϵ < 1,
+
+The above theorem implies the strong converse for channel resolvability for CQ channels as follows.
+Summarizing Theorems 7 and 13 with (10), we obtain our main claim in Theorem 1, i.e.,
+R(W ) = Rϵ (W ) = C(W )
+
+(88)
+
+for 0 < ϵ < 1.
+Proof. Recall the notation that
+Mϵ (W ) := min{M ∈ N+ | ε(W, M ) ≤ ϵ}.
+Lemma 12 implies that
+N (n, λ1 , λ2 ) ≤ (|X |n )Mϵ (W
+
+⊗n
+
+)
+
+.
+
+(89)
+
+Taking the logarithm, we have
+log N (n, λ1 , λ2 ) ≤ Mϵ (W ⊗n ) log(|X |n ) = nMϵ (W ⊗n ) log |X |.
+
+(90)
+
+Taking the logarithm, again, we have
+log log N (n, λ1 , λ2 ) ≤ log n + log Mϵ (W ⊗n ) + log log |X |.
+
+(91)
+
+Thus,
+1
+1
+1
+1
+log log N (n, λ1 , λ2 ) ≤ log n + log Mϵ (W ⊗n ) + log log |X |.
+n
+n
+n
+n
+Taking the limit, we have
+Cλ1 ,λ2 (W ) = lim inf
+n→∞
+
+(92)
+
+1
+1
+log log N (n, λ1 , λ2 ) ≤ lim inf log Mϵ (W ⊗n ) = Rϵ (W ).
+n→∞ n
+n
+VII. D ISCUSSION
+
+We have studied channel resolvability for CQ channels under the two problem settings, the worst-input
+formulation and the fixed-input formulation. To address the worst-input formulation, similar to existing studies
+[6], we focus on its relation to identification codes for CQ channels. While the simultaneous identification codes
+is a special case of identification codes, we have observed that the direct part of identification codes with both
+simultaneous and non-simultaneous settings works as the strong converse of the worst-input channel resolvability
+for CQ channels. The direct part of worst-input is shown by employing the information spectrum method for CQ
+channels formulated in [57]. To address the fixed-input formulation, we extend the approach from [53] to the
+case with CQ channels, in which we have used the latest result for a new version of quantum Sanov theorem,
+which focuses on a quantum version of empirical distributions.
+Here, we emphasize the difference between two settings. The fixed-input formulation with the input p has
+the minimum rate given by inf q:W (q)=W (p) I(X; B)W ×q , whereas the worst-input formulation has the minimum
+rate supp I(X; B)W ×p . That is, the maximum value of the minimum rate of the fixed-input formulation does
+not equal the minimum rate of the worst-input formulation, in general (see Example 3). This fact means that
+the worst-input in the n-shot setting could be achieved by a non-i.i.d. input, which shows the difficulty of the
+worst-input formulation. The ideas and techniques used in the work may shed a light on other converse for
+covering type problems such as quantum decoupling.
+
+M. HAYASHI, L. GAO, AND H.-C. CHENG: RESOLVABILITY OF CQ CHANNELS
+
+18
+
+Recently, the paper [52] studies channel resolvability for quantum-quantum channels. This topic is more
+difficult and challenging so that the results [52], when restricted to CQ channels, are limited to partial results.
+Our results of channel resolvability for CQ channels cannot be included in that for fully quantum channels as
+explained in Remark 11. Therefore, further development of covering lemma and channel resolvability for fully
+quantum channels is an interesting open problem.
+ACKNOWLEDGEMENT
+HC and LG are very grateful to Yu-Chen Shen for helpful discussions throughout the project.
+R EFERENCES
+[1] A. Wyner, “The common information of two dependent random variables,” IEEE Transactions on Information Theory, vol. 21, no. 2,
+pp. 163–179, mar 1975.
+[2] P. Cuff, “Communication requirements for generating correlated random variables,” in 2008 IEEE International Symposium on
+Information Theory. IEEE, 2008.
+[3] L. Yu and V. Y. F. Tan, “Wyner’s common information under Rényi divergence measures,” IEEE Transactions on Information Theory,
+vol. 64, no. 5, pp. 3616–3632, May 2018.
+[4] ——, “Corrections to “Wyner’s common information under Rényi divergence measures”,” IEEE Transactions on Information Theory,
+vol. 66, no. 4, pp. 2599–2608, 2020.
+[5] ——, “Common information, noise stability, and their extensions,” Foundations and Trends® in Communications and Information
+Theory, vol. 19, no. 2, pp. 107–389, 2022.
+[6] T. S. Han and S. Verdú, “Approximation theory of output statistics,” IEEE Transactions on Information Theory, vol. 39, no. 3, pp.
+752–772, 1993.
+[7] T. S. Han, Information-Spectrum Methods in Information Theory. Springer Berlin Heidelberg, 2003.
+[8] A. D. Wyner, “The wire-tap channel,” Bell System Technical Journal, vol. 54, no. 8, pp. 1355–1387, October 1975.
+[9] I. Csiszar and J. Korner, “Broadcast channels with confidential messages,” IEEE Transactions on Information Theory, vol. 24, no. 3,
+pp. 339–348, May 1978.
+[10] M. Hayashi, “General nonasymptotic and asymptotic formulas in channel resolvability and identification capacity and their application
+to the wiretap channel,” IEEE Transactions on Information Theory, vol. 52, no. 4, pp. 1562–1575, 2006.
+[11] ——, “Exponential decreasing rate of leaked information in universal random privacy amplification,” IEEE Transactions on Information
+Theory, vol. 57, no. 6, pp. 3989–4001, June 2011.
+[12] M. R. Bloch and J. N. Laneman, “Strong secrecy from channel resolvability,” IEEE Transactions on Information Theory, vol. 59,
+no. 12, pp. 8077–8098, 2013.
+[13] M. B. Parizi, E. Telatar, and N. Merhav, “Exact random coding secrecy exponents for the wiretap channel,” IEEE Transactions on
+Information Theory, vol. 63, no. 1, pp. 509–531, jan 2017.
+[14] R. Ahlswede and G. Dueck, “Identification via channels,” IEEE Transactions on Information Theory, vol. 35, no. 1, pp. 15–29, 1989.
+[15] P. Cuff, “Distributed channel synthesis,” IEEE Transactions on Information Theory, vol. 59, no. 11, pp. 7071–7096, nov 2013.
+[16] ——, “Soft covering with high probability,” in 2016 IEEE International Symposium on Information Theory (ISIT), 2016, pp. 2963–2967.
+[17] J. Liu, P. Cuff, and S. Verdu, “Eγ -resolvability,” IEEE Transactions on Information Theory, no. 5, pp. 1–1, Mar 2017.
+[18] S. Yagli and P. Cuff, “Exact exponent for soft covering,” IEEE Transactions on Information Theory, vol. 65, no. 10, pp. 6234–6262,
+2019.
+[19] M. H. Yassaee, “Almost exact analysis of soft covering lemma via large deviation,” in 2019 IEEE International Symposium on
+Information Theory (ISIT), 2019, pp. 1387–1391.
+[20] Y. Steinberg and S. Verdú, “Simulation of random processes and rate-distortion theory,” IEEE Transactions on Information Theory,
+vol. 42, no. 1, pp. 63–86, 1996.
+[21] M. H. Yassaee, M. R. Aref, and A. Gohari, “Achievability proof via output statistics of random binning,” IEEE Transactions on
+Information Theory, vol. 60, no. 11, p. 6760–6786, November 2014.
+[22] M. M. Mojahedian, S. Beigi, A. Gohari, M. H. Yassaee, and M. R. Aref, “A correlation measure based on vector-valued lp -norms,”
+IEEE Transactions on Information Theory, vol. 65, no. 12, pp. 7985–8004, December 2019.
+[23] L. Yu, “Rényi resolvability, noise stability, and anti-contractivity,” 2024. [Online]. Available: https://arxiv.org/abs/2402.07660
+[24] C. Bennett, P. Shor, J. Smolin, and A. Thapliyal, “Entanglement-assisted capacity of a quantum channel and the reverse Shannon
+theorem,” IEEE Transactions on Information Theory, vol. 48, no. 10, pp. 2637–2655, oct 2002.
+[25] M. Berta, M. Christandl, and R. Renner, “The quantum reverse Shannon theorem based on one-shot information theory,” Communications
+in Mathematical Physics, vol. 306, no. 3, pp. 579–615, August 2011.
+[26] C. H. Bennett, I. Devetak, A. W. Harrow, P. W. Shor, and A. Winter, “The quantum reverse shannon theorem and resource tradeoffs
+for simulating quantum channels,” IEEE Transactions on Information Theory, vol. 60, no. 5, pp. 2926–2959, May 2014.
+[27] A. Oufkir, M. X. Cao, H.-C. Cheng, and M. Berta, “Exponents for shared randomness-assisted channel simulation,” 2024. [Online].
+Available: https://arxiv.org/abs/2410.07051
+[28] I. Devetak, “The private classical capacity and quantum capacity of a quantum channel,” IEEE Transactions on Information Theory,
+vol. 51, no. 1, pp. 44–55, 2005.
+[29] N. Cai, A. Winter, and R. W. Yeung, “Quantum privacy and quantum wiretap channels,” Problems of Information Transmission, vol. 40,
+no. 4, pp. 318–336, 2004.
+[30] M. Hayashi, “Quantum wiretap channel with non-uniform random number and its exponent and equivocation rate of leaked information,”
+IEEE Transactions on Information Theory, vol. 61, no. 10, pp. 5595–5622, 2015.
+[31] P. Löber, “Quantum channels and simultaneous ID coding,” 1999. [Online]. Available: https://arxiv.org/abs/quant-ph/9907019
+[32] R. Ahlswede and A. Winter, “Strong converse for identification via quantum channels,” IEEE Transactions on Information Theory,
+vol. 48, no. 3, pp. 569–579, 2002.
+
+M. HAYASHI, L. GAO, AND H.-C. CHENG: RESOLVABILITY OF CQ CHANNELS
+
+19
+
+[33] M. M. Wilde, Quantum Information Theory. Cambridge University Press, 2017.
+[34] I. Devetak and A. Winter, “Distillation of secret key and entanglement from quantum states,” Proceedings of the Royal Sciety A, vol.
+461, no. 2053, pp. 207–235, 2005.
+[35] A. Winter, “Extrinsic and intrinsic data in quantum measurements: Asymptotic convex decomposition of positive operator valued
+measures,” Communications in Mathematical Physics, vol. 244, no. 1, pp. 157–185, January 2004.
+[36] ——, “Secret, public and quantum correlation cost of triples of random variables,” in 2005 IEEE International Symposium on Information
+Theory (ISIT). IEEE, 2005.
+[37] H.-C. Cheng and L. Gao, “Error exponent and strong converse for quantum soft covering,” IEEE Transactions on Information Theory,
+vol. 70, no. 5, pp. 3499–3511, May 2024.
+[38] Y.-C. Shen, L. Gao, and H.-C. Cheng, “Optimal second-order rates for quantum soft covering and privacy amplification,” IEEE
+Transactions on Information Theory, vol. 70, no. 7, p. 5077–5091, 2024.
+[39] ——, “Privacy amplification against quantum side information via regular random binning,” in 2023 59th Annual Allerton Conference
+on Communication, Control, and Computing (Allerton). IEEE, September 2023.
+[40] M. Hayashi, Quantum Information Theory: Mathematical Foundation. United States: Springer Cham, 2017.
+[41] E. Chitambar, M.-H. Hsieh, and A. Winter, “The private and public correlation cost of three random variables with collaboration,”
+IEEE Transactions on Information Theory, vol. 62, no. 4, pp. 2034–2043, 2016.
+[42] S. Khatri, E. Kaur, S. Guha, and M. M. Wilde, “Second-order coding rates for key distillation in quantum key distribution.” [Online].
+Available: https://arxiv.org/abs/1910.03883
+[43] A. Winter, A. C. A. Nascimento, and H. Imai, “Commitment capacity of discrete memoryless channels,” in Cryptography and Coding,
+K. G. Paterson, Ed. Berlin, Heidelberg: Springer Berlin Heidelberg, 2003, pp. 35–51.
+[44] M. M. Wilde, “Position-based coding and convex splitting for private communication over quantum channels,” Quantum Information
+Processing, vol. 16, no. 10, sep 2017.
+[45] Z. Luo and I. Devetak, “Channel simulation with quantum side information,” IEEE Transactions on Information Theory, vol. 55, no. 3,
+pp. 1331–1342, mar 2009.
+[46] A. Anshu, V. K. Devabathini, and R. Jain, “Quantum communication using coherent rejection sampling,” Phys. Rev. Lett., vol. 119, p.
+120506, Sep 2017.
+[47] A. Anshu, R. Jain, and N. A. Warsi, “Convex-split and hypothesis testing approach to one-shot quantum measurement compression
+and randomness extraction,” IEEE Transactions on Information Theory, Volume 65 , Issue 9, 2019.
+[48] H.-C. Cheng and L. Gao, “Tight one-shot analysis for convex splitting with applications in quantum information theory,” 2023.
+[Online]. Available: https://arxiv.org/abs/2304.12055
+[49] H.-C. Cheng, L. Gao, and M. Berta, “Quantum broadcast channel simulation via multipartite convex splitting,” 2023. [Online].
+Available: https://arxiv.org/abs/2304.12056
+[50] I. George, M.-H. Hsieh, and E. Chitambar, “One-shot distributed source simulation: As quantum as it can get,” 2023. [Online].
+Available: https://arxiv.org/abs/2301.04301
+[51] I. George and H.-C. Cheng, “Coherent distributed source simulation as multipartite quantum state splitting,” in 2024 IEEE International
+Symposium on Information Theory (ISIT). IEEE, 2024, pp. 1221–1226.
+[52] T. A. Atif, S. S. Pradhan, and A. Winter, “Quantum soft-covering lemma with applications to rate-distortion coding, resolvability and
+identification via quantum channels,” International Journal of Quantum Information, 2024.
+[53] S. Watanabe and M. Hayashi, “Strong converse and second-order asymptotics of channel resolvability,” in 2014 IEEE International
+Symposium on Information Theory. IEEE, 2014, pp. 1882–1886.
+[54] A. Holevo, “The capacity of the quantum channel with general signal states,” IEEE Transaction on Information Theory, vol. 44, no. 1,
+pp. 269–273, 1998.
+[55] T. Ogawa and H. Nagaoka, “Strong converse to the quantum channel coding theorem,” IEEE Transaction on Information Theory,
+vol. 45, no. 7, pp. 2486–2489, 1999.
+[56] A. Winter, “Coding theorem and strong converse for quantum channels,” IEEE Transaction on Information Theory, vol. 45, no. 7, pp.
+2481–2485, 1999.
+[57] M. Hayashi and H. Nagaoka, “General formulas for capacity of classical-quantum channels,” IEEE Transactions on Information Theory,
+vol. 49, no. 7, pp. 1753–1768, 2003.
+[58] I. Bjelaković, J.-D. Deuschel, T. Krüger, R. Seiler, R. Siegmund-Schultze, and A. Szkoła, “A quantum version of sanov’s theorem,”
+Communications in mathematical physics, vol. 260, pp. 659–671, 2005.
+[59] J. Nötzel, “Hypothesis testing on invariant subspaces of the symmetric group: part i. quantum sanov’s theorem and arbitrarily varying
+sources,” Journal of Physics A: Mathematical and Theoretical, vol. 47, no. 23, p. 235303, 2014.
+[60] M. Hayashi, “Another quantum version of sanov theorem,” arXiv preprint arXiv:2407.18566, 2024.
+[61] H.-C. Cheng and L. Gao, “On strong converse theorems for quantum hypothesis testing and channel coding,” 2024. [Online].
+Available: https://arxiv.org/abs/2403.13584
+[62] H. Umegaki, “Conditional expectation in an operator algebra, I,” Tohoku Mathematical Journal, vol. 6, no. 2-3, pp. 177–181, jan 1954.
+[63] S. Verdú et al., “A general formula for channel capacity,” IEEE Transactions on Information Theory, vol. 40, no. 4, pp. 1147–1157,
+1994.
+[64] M. Müller-Lennert, F. Dupuis, O. Szehr, S. Fehr, and M. Tomamichel, “On quantum Rényi entropies: A new generalization and some
+properties,” Journal of Mathematical Physics, vol. 54, no. 12, p. 122203, 2013.
+[65] M. M. Wilde, A. Winter, and D. Yang, “Strong converse for the classical capacity of entanglement-breaking and Hadamard channels
+via a sandwiched Rényi relative entropy,” Communications in Mathematical Physics, vol. 331, no. 2, pp. 593–622, Jul 2014.
+[66] M. Hayashi and M. Tomamichel, “Correlation detection and an operational interpretation of the Rényi mutual information,” Journal
+of Mathematical Physics, vol. 57, no. 10, p. 102201, Oct 2016.
+[67] H.-C. Cheng, L. Gao, and M.-H. Hsieh, “Properties of noncommutative rényi and Augustin information,” Communications in
+Mathematical Physics, feb 2022.
+[68] M. Hayashi, “Large deviation analysis for quantum security via smoothing of renyi entropy of order 2,” IEEE Transactions on
+Information Theory, vol. 60, no. 10, pp. 6702–6732, 2014.
+[69] H. Nagaoka and M. Hayashi, “An information-spectrum approach to classical and quantum hypothesis testing for simple hypotheses,”
+IEEE Transactions on Information Theory, vol. 53, no. 2, pp. 534–549, 2007.
+
+M. HAYASHI, L. GAO, AND H.-C. CHENG: RESOLVABILITY OF CQ CHANNELS
+
+20
+
+[70] J. Notzel, “Hypothesis testing on invariant subspaces of the symmetric group: part i. quantum sanov’s theorem and arbitrarily
+varying sources,” Journal of Physics A: Mathematical and Theoretical, vol. 47, no. 23, p. 235303, may 2014. [Online]. Available:
+https://dx.doi.org/10.1088/1751-8113/47/23/235303
+[71] I. Bjelaković, J.-D. Deuschel, T. Krüger, R. Seiler, R. Siegmund-Schultze, and A. Szkoła, “A quantum version of sanov’s theorem,”
+Commun. Math. Phys., vol. 260, pp. 659 – 671, 2005.
+[72] J. A. Bucklew, Large Deviation Techniques in Decision, Simulation, and Estimation. John Wiley & Sons, 1990.
+[73] A. Dembo and O. Zeitouni, Large Deviations Techniques and Applications. Springer, 2010.
+[74] M. Hayashi, “Asymptotics of quantum relative entropy from a representation theoretical viewpoint,” Journal of Physics A:
+Mathematical and General, vol. 34, no. 16, p. 3413, apr 2001. [Online]. Available: https://dx.doi.org/10.1088/0305-4470/34/16/309
+[75] ——, “Optimal sequence of quantum measurements in the sense of stein’s lemma in quantum hypothesis testing,” Journal of Physics
+A: Mathematical and General, vol. 35, no. 50, p. 10759, dec 2002. [Online]. Available: https://dx.doi.org/10.1088/0305-4470/35/50/307
+[76] M. Keyl and R. F. Werner, “Estimating the spectrum of a density operator,” Phys. Rev. A, vol. 64, p. 052311, Oct 2001. [Online].
+Available: https://link.aps.org/doi/10.1103/PhysRevA.64.052311
+[77] M. Christandl and G. Mitchison, “The spectra of quantum states and the kronecker coefficients of the symmetric group,” Commun.
+Math. Phys., vol. 261, pp. 789 – 797, 2006.
+[78] M. C. amd A.W. Harrow and G. Mitchison, “Nonzero kronecker coefficients and what they tell us about spectra,” Commun. Math.
+Phys., vol. 270, pp. 575 – 585, 2007.
+[79] R. O’Donnell and J. Wright, “Quantum spectrum testing,” Commun. Math. Phys., vol. 387, pp. 1 – 75, 2021.
+[80] M. Hayashi and K. Matsumoto, “Quantum universal variable-length source coding,” Phys. Rev. A, vol. 66, p. 022311, Aug 2002.
+[Online]. Available: https://link.aps.org/doi/10.1103/PhysRevA.66.022311
+[81] M. Hayashi, “Exponents of quantum fixed-length pure-state source coding,” Phys. Rev. A, vol. 66, p. 032321, Sep 2002. [Online].
+Available: https://link.aps.org/doi/10.1103/PhysRevA.66.032321
+[82] M. Hayashi and Y. Ito, “Entanglement measures for detectability,” 2024.
+[83] M. Hayashi, Group Representation for Quantum Theory. United States: Springer Cham, 2017.
+[84] J. Acharya, I. Issa, N. V. Shende, and A. B. Wagner, “Estimating quantum entropy,” IEEE Journal on Selected Areas in Information
+Theory, vol. 1, no. 2, pp. 454–468, 2020.
+[85] M. Hayashi, A Group Theoretic Approach to Quantum Information,. United States: Springer Cham, 2017.
+[86] R. Goodman and N. R. Wallach, Representations and Invariants of the Classical Groups. Cambridge, UK: Cambridge University
+Press, 1999.
+[87] M. A. Nielsen and J. Kempe, “Separable states are more disordered globally than locally,” Physical Review Letters, vol. 86, no. 22, p.
+5184, 2001.
+
+

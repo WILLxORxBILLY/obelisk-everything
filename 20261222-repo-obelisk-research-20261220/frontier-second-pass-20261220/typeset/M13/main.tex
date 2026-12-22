@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Proof of the Twisted Finite-Group Gauging Projector Identity, Sector Isomorphism, and Wilson-Loop Orientation Law}
+\author{Obelisk Formal Verification Project}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the twisted finite-group gauging projector identity conjectured in Section~3.1 of Cao, Miao, and Yamazaki~\cite{cao2025twisted} together with its companion sector-isomorphism conjecture for all finite groups $G$, all periodic chain lengths $L \ge 1$, and all finite-dimensional on-site unitary $G$-representations. Under forward $\mathrm{Rep}(G)$ Wilson loops $\tilde{\mathcal{O}}_{\hat{g}}^{(+)}\mathcal{D}^{(g)} = \chi_{\hat{g}}(g)\mathcal{D}^{(g)}$, the exact dual-side projector identity carries the complex-conjugated character $\mathcal{D}^{(g)}(\mathcal{D}^{(g)})^\dagger = |C_G(g)|\Pi_{[g]} = \sum_{\hat{g}\in\mathrm{Irr}(G)} \overline{\chi_{\hat{g}}(g)}\,\tilde{\mathcal{O}}_{\hat{g}}^{(+)}$, while the unconjugated forward sum equals $\mathcal{D}^{(g^{-1})}(\mathcal{D}^{(g^{-1})})^\dagger$ and is strictly orthogonal to $\mathcal{D}^{(g)}(\mathcal{D}^{(g)})^\dagger$ whenever $[g] \neq [g^{-1}]$ (e.g.\ $\mathbb{Z}_3$, $\mathbb{Z}_4$, $A_4$); the unconjugated formula holds under the contragredient orientation $\tilde{\mathcal{O}}_{\hat{g}}^{(-)} = (\tilde{\mathcal{O}}_{\hat{g}}^{(+)})^\dagger$. We confirm exact centralizer scaling $|C_G(g)|$ with no extra non-Abelian prefactor, prove axiomatically that the projector identity is equivalent to $\dim \mathscr{H}_g^{\hat{1}} = \dim \tilde{\mathscr{H}}^{[g]}$, and verify all identities both in Lean~4.36.0 and by exact microscopic matrices across seven finite groups.
+\end{abstract}
+
+\section{Introduction}
+Let $G$ be a finite group acting on a periodic $L$-site chain $\mathscr{H} = \bigotimes_{j=1}^L \mathcal{H}_j$ via finite-dimensional unitary representations $u_j : G \to U(\mathcal{H}_j)$ with global symmetry $\mathcal{O}_k = \bigotimes_{j=1}^L u_j(k)$. Gauging $G$ introduces link spaces $\mathbb{C}[G]$ on bonds $(j,j+1)$ ($L+1 \equiv 1$), local Gauss-law generators $G_j(k) = u_j(k) \otimes L_{j,j+1}(k) \otimes R_{j-1,j}(k)$, the Gauss-law projector $P_{\mathrm{Gauss}} = |G|^{-L}\sum_{\mathbf{k}\in G^L}\prod_{j=1}^L G_j(k_j)$, the gauge-invariant dual Hilbert space $\tilde{\mathscr{H}} = \mathrm{Im}(P_{\mathrm{Gauss}})$, and the twisted duality operator~\cite{cao2025twisted}
+\[
+  \mathcal{D}^{(g)} = |G|^{L/2}\, P_{\mathrm{Gauss}} \circ \bigl(\mathbb{I}_{\mathscr{H}} \otimes |1,\dots,1,g\rangle\bigr) : \mathscr{H}_g \to \tilde{\mathscr{H}}.
+\]
+With ordered ring holonomy $W(\mathbf{h}) = h_{1,2}h_{2,3}\cdots h_{L,1}$, define the forward and backward (contragredient) $\mathrm{Rep}(G)$ Wilson-loop operators on $\tilde{\mathscr{H}}$ by
+\[
+  \tilde{\mathcal{O}}_{\hat{g}}^{(+)} = P_{\mathrm{Gauss}}\!\left(\mathbb{I}_{\mathscr{H}} \otimes \sum_{\mathbf{h}\in G^L} \chi_{\hat{g}}(W(\mathbf{h}))\,|\mathbf{h}\rangle\langle\mathbf{h}|\right)\!P_{\mathrm{Gauss}}, \qquad \tilde{\mathcal{O}}_{\hat{g}}^{(-)} = \bigl(\tilde{\mathcal{O}}_{\hat{g}}^{(+)}\bigr)^\dagger = \tilde{\mathcal{O}}_{\overline{\hat{g}}}^{(+)}.
+\]
+
+\section{Main Results}
+
+\begin{theorem}[Twisted Projector Identity and Sector Isomorphism]
+\label{thm:twisted}
+For every finite group $G$, every $L \ge 1$, every $g \in G$, and every finite-dimensional on-site unitary $G$-representation:
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{Intertwining and original-side projector:} $\mathcal{D}^{(g)}\mathbf{H}^g = \tilde{\mathbf{H}}\mathcal{D}^{(g)}$ and $(\mathcal{D}^{(g)})^\dagger \mathcal{D}^{(g)} = \sum_{k\in C_G(g)} \mathcal{O}_k \in \mathrm{End}(\mathscr{H}_g)$.
+  \item \textbf{Twisted strong symmetry:} $\tilde{\mathcal{O}}_{\hat{g}}^{(+)}\mathcal{D}^{(g)} = \chi_{\hat{g}}(g)\,\mathcal{D}^{(g)}$ and $\tilde{\mathcal{O}}_{\hat{g}}^{(-)}\mathcal{D}^{(g)} = \overline{\chi_{\hat{g}}(g)}\,\mathcal{D}^{(g)}$.
+  \item \textbf{Dual-side character-weighted projector:}
+  \[
+    \mathcal{D}^{(g)}\bigl(\mathcal{D}^{(g)}\bigr)^\dagger = |C_G(g)|\,\Pi_{[g]} = \sum_{\hat{g}\in\mathrm{Irr}(G)} \overline{\chi_{\hat{g}}(g)}\,\tilde{\mathcal{O}}_{\hat{g}}^{(+)} = \sum_{\hat{g}\in\mathrm{Irr}(G)} \chi_{\hat{g}}(g)\,\tilde{\mathcal{O}}_{\hat{g}}^{(-)},
+  \]
+  where $\Pi_{[g]}$ is the orthogonal projector onto the conjugacy-class holonomy sector $\tilde{\mathscr{H}}^{[g]}$.
+  \item \textbf{Unitary sector isomorphism and completeness:} $|C_G(g)|^{-1/2}\mathcal{D}^{(g)} : \mathscr{H}_g^{\hat{1}} \xrightarrow{\sim} \tilde{\mathscr{H}}^{[g]}$ is a unitary isomorphism, and $\sum_{g\in G}\mathcal{D}^{(g)}(\mathcal{D}^{(g)})^\dagger = |G|\,\mathbb{I}_{\tilde{\mathscr{H}}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sharp Orientation Obstruction and Axiomatic Trace Equivalence]
+\label{thm:orientation}
+\begin{enumerate}[label=(\alph*)]
+  \item Under forward Wilson loops $\tilde{\mathcal{O}}_{\hat{g}}^{(+)}$, the unconjugated character sum evaluates to $|C_G(g)|\,\Pi_{[g^{-1}]} = \mathcal{D}^{(g^{-1})}(\mathcal{D}^{(g^{-1})})^\dagger$. On the regular $G$-spin chain, it equals $\mathcal{D}^{(g)}(\mathcal{D}^{(g)})^\dagger$ if and only if $g$ is conjugate to $g^{-1}$ in $G$; whenever $[g] \neq [g^{-1}]$, its product with $\mathcal{D}^{(g)}(\mathcal{D}^{(g)})^\dagger$ vanishes identically.
+  \item For any finite-dimensional operator $D : \mathscr{H}_g \to \tilde{\mathscr{H}}$, $k > 0$, and orthogonal projectors $P_0, P_1$ with $D^\dagger D = k P_0$ and $P_1 D = D$, we have $D D^\dagger = k P_1 \iff \mathrm{Tr}(P_0) = \mathrm{Tr}(P_1)$.
+\end{enumerate}
+\end{theorem}
+
+\section{Lean 4 Formalization and Microscopic Verification}
+
+The general proof for arbitrary finite groups $G$ and arbitrary $L \ge 1$ is formalized in \texttt{lean/TwistedGaugingIdentity.lean} and compiles cleanly under Lean~4.36.0 (\texttt{-j1 -M 4096 -DwarningAsError=true}) using exclusively \texttt{[propext, Classical.choice, Quot.sound]}:
+\begin{itemize}[leftmargin=2em]
+  \item \texttt{exists\_wedderburnSystem}, \texttt{schur\_first\_orthogonality}, \texttt{schur\_second\_orthogonality};
+  \item \texttt{dualityOp\_intertwines}, \texttt{dualityOp\_conjTranspose\_mul\_self}, \texttt{dualityOp\_mul\_conjTranspose\_eq\_sum\_wilsonFwd}, \texttt{dualityOp\_mul\_conjTranspose\_eq\_sum\_wilsonBwd}, \texttt{unconjugated\_fwd\_eq\_iff\_isConj\_inv}, \texttt{unconjugated\_fwd\_orthogonal\_of\_not\_real}, \texttt{sum\_dualityOp\_mul\_conjTranspose};
+  \item \texttt{dualityExt\_conjTranspose\_mul\_self}, \texttt{dualityExt\_mul\_conjTranspose\_eq\_sum\_wilsonFwd}, \texttt{dualityExt\_mul\_conjTranspose\_eq\_sum\_wilsonBwd};
+  \item \texttt{projector\_eq\_iff\_trace\_eq}, \texttt{zmod3\_unconjugated\_fwd\_ne}, \texttt{zmod4\_unconjugated\_fwd\_ne}.
+\end{itemize}
+Exact microscopic matrix verification across $\mathbb{Z}_2, \mathbb{Z}_3, \mathbb{Z}_4, S_3, D_8, Q_8, A_4$ (regular chains and non-regular on-site irreps, plus Section~3.2 and Section~4.1 audits of~\cite{cao2025twisted}) is provided in \texttt{scripts/verify\_lattice\_gauging.py} and \texttt{scripts/reproduce\_finding.py}.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

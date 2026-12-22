@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Exact Residual Paulis, Four-Bit Frame Obstruction, and Zero-Residual Clifford Synthesis for the $[[20,2,6]]$ $\mathrm{C}_4$-Helix Code}
+\author{Obelisk Formal Verification Project}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We completely determine the residual Pauli operators and signed logical Clifford group structure of the $[[20,2,6]]$ $\mathrm{C}_4$-Helix CSS code~\cite{c4helix2026}. Evaluating exact $20$-qubit Heisenberg conjugation $P \mapsto U P U^\dagger$ modulo the $2^{18}$-element stabilizer group $S$ on the five physical gadgets of~\cite{c4helix2026} shows that $g_{\mathrm{SWAP}}$, $g_{\mathrm{CXSWAP}}$, and $g_{\mathrm{HSWAP}}$ are Pauli-free, whereas $g_{\mathrm{CZ}}$ implements $\overline{\mathrm{CZ}}_{0,1}\overline{Z}_1$ (residual $\overline{Z}_1$) and $g_{\mathrm{SS}}$ implements $(\overline{S}_0\otimes\overline{S}_1)(\overline{Z}_0\otimes\overline{Z}_1)$ (residual $\overline{Z}_0\overline{Z}_1$). Under canonical $\mathrm{Sp}_4(\mathbb{F}_2)$ words, $673/720$ ($93.47\%$) symplectic classes acquire nontrivial residual Paulis. We prove that $4$ extra Pauli-frame bits are strictly necessary and sufficient for any decoder, that the $g_{\mathrm{SS}}$-free subgroup $G_{\mathrm{aut}}$ has order $576$ and already contains all $16$ logical Paulis (word length $\le 9$), and that the native signed Clifford group has full order $|G_{\mathrm{native}}| = 11{,}520$ with zero-residual synthesis for every element and minimal $g_{\mathrm{SS}}$-count distribution $\{0:576,\ 1:5184,\ 2:5184,\ 3:576\}$. Finally, we give zero-overhead Pauli-free replacements $\widetilde{g}_{\mathrm{CZ}}$ and $\widetilde{g}_{\mathrm{SS}}$ and prove a non-split Frattini obstruction for multi-gate composition.
+\end{abstract}
+
+\section{Introduction}
+In~\cite{c4helix2026}, a $[[20,2,6]]$ self-dual CSS $\mathrm{C}_4$-Helix code is defined by $10$ self-dual CSS supports (\texttt{tableISupports}, $\mathbb{F}_2$-rank $9$, $|S| = 2^{18} = 262{,}144$ stabilizers with exact $+1$ phase) and weight-$6$ logical Pauli operators
+\[
+  \overline{X}_0 = X_{\{2,3,8,11,12,15\}},\quad
+  \overline{X}_1 = X_{\{0,3,6,7,18,19\}},\quad
+  \overline{Z}_0 = Z_{\{0,3,6,7,18,19\}},\quad
+  \overline{Z}_1 = Z_{\{2,3,8,11,12,15\}}.
+\]
+Physical gadget circuits (Fig.~4 and Fig.~5c of~\cite{c4helix2026}) realize elements of the two-qubit symplectic group $\mathrm{Sp}_4(\mathbb{F}_2)$ up to residual logical Pauli operators. Determining the exact residual Paulis across all $720$ symplectic classes—and whether the physical gadgets generate the full $11{,}520$-element signed logical Clifford group $\mathcal{C}_2/U(1)$—is resolved below.
+
+\section{Main Results}
+
+\begin{theorem}[Physical Gadget Actions and Stabilizer Preservation]
+\label{thm:gadgets}
+All five physical circuits $g_{\mathrm{SWAP}}$, $g_{\mathrm{CXSWAP}}$, $g_{\mathrm{HSWAP}}$, $g_{\mathrm{CZ}}$ (across all five $\mathrm{C}_4$ blocks $i \in \{0,\dots,4\}$), and $g_{\mathrm{SS}}$ preserve the stabilizer group $S$ and act on $(\overline{X}_0,\overline{X}_1,\overline{Z}_0,\overline{Z}_1)$ as:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Gadget & Realized Logical Unitary & Residual Pauli \\
+\midrule
+$g_{\mathrm{SWAP}}$ & $\overline{\mathrm{SWAP}}_{0,1}$ & $\overline{I}$ \\
+$g_{\mathrm{CXSWAP}}$ & $\overline{\mathrm{CNOT}}_{0\to 1}\overline{\mathrm{SWAP}}_{0,1}$ & $\overline{I}$ \\
+$g_{\mathrm{HSWAP}}$ & $\overline{\mathrm{SWAP}}_{0,1}(\overline{H}_0 \otimes \overline{H}_1)$ & $\overline{I}$ \\
+$g_{\mathrm{CZ}}$ & $\overline{\mathrm{CZ}}_{0,1}\,\overline{Z}_1$ & $\overline{Z}_1$ \\
+$g_{\mathrm{SS}}$ & $(\overline{S}_0 \otimes \overline{S}_1)(\overline{Z}_0 \otimes \overline{Z}_1)$ & $\overline{Z}_0\overline{Z}_1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Furthermore, truncating $g_{\mathrm{CZ}}$ to $i \in \{0,\dots,3\}$ (as typeset in Fig.~4, Row~4 of~\cite{c4helix2026}) violates four weight-$4$ stabilizers.
+\end{theorem}
+
+\begin{theorem}[Four-Bit Pauli-Frame Necessity and Sufficiency]
+\label{thm:frame}
+No unsigned symplectic decoder $\mathrm{Sp}_4(\mathbb{F}_2) \to \mathcal{C}_2/U(1)$ can recover the exact signed logical action of native gadget words, whereas a $4$-bit Pauli-frame decoder $(a_0,a_1,b_0,b_1) \in \mathbb{F}_2^4$ is both necessary and sufficient. Under canonical $\mathrm{Sp}_4(\mathbb{F}_2)$ words, $673/720$ ($93.47\%$) classes acquire nontrivial residual Paulis.
+\end{theorem}
+
+\begin{theorem}[Full Signed Clifford Synthesis and Optimal $g_{\mathrm{SS}}$ Distribution]
+\label{thm:synthesis}
+\begin{enumerate}[label=(\alph*)]
+  \item The $g_{\mathrm{SS}}$-free subgroup $G_{\mathrm{aut}} = \langle g_{\mathrm{SWAP}}, g_{\mathrm{CXSWAP}}, g_{\mathrm{HSWAP}}, g_{\mathrm{CZ}}\rangle$ has order $|G_{\mathrm{aut}}| = 576$ ($16 \times 36$) and contains all $16$ logical Pauli operators with word length $\le 9$ and zero $g_{\mathrm{SS}}$ gates.
+  \item The full native group $G_{\mathrm{native}} = \langle G_{\mathrm{aut}}, g_{\mathrm{SS}}\rangle$ equals all of $\mathcal{C}_2/U(1)$ ($|G_{\mathrm{native}}| = 11{,}520$), achieving zero-residual synthesis for every signed Clifford with maximum word length $14$ and exact minimal $g_{\mathrm{SS}}$-count histogram $\{0:576,\ 1:5184,\ 2:5184,\ 3:576\}$.
+  \item Zero-overhead Pauli-free replacements $\widetilde{g}_{\mathrm{CZ}} = g_{\mathrm{CXSWAP}}\,g_{\mathrm{CZ}}\,g_{\mathrm{CXSWAP}}^{-1} = \overline{\mathrm{CZ}}_{0,1}$ and $\widetilde{g}_{\mathrm{SS}} = g_{\mathrm{SS}}^\dagger = \overline{S}_0\otimes \overline{S}_1$ exist at identical physical gate count and depth, yet the extension $1 \to \overline{\mathcal{P}}_2/U(1) \to \mathcal{C}_2/U(1) \to \mathrm{Sp}_4(\mathbb{F}_2) \to 1$ is non-split ($\overline{\mathcal{P}}_2/U(1) \le \Phi(\mathcal{C}_2/U(1))$), so multi-gate compilation still requires tracking the $4$-bit Pauli frame.
+\end{enumerate}
+\end{theorem}
+
+\section{Lean 4 Formalization and Two-Way Verification}
+
+The complete proof is formalized in \texttt{lean/Probe.lean} (module \texttt{C4HelixStudy}) and compiles cleanly under Lean~4.36.0 (\texttt{-j1 -M 4096 -DwarningAsError=true}) using only standard Lean axioms (\texttt{[propext, Classical.choice, Quot.sound]} or subsets thereof):
+\begin{itemize}[leftmargin=2em]
+  \item \texttt{all\_gadgets\_preserve\_stab20}, \texttt{physCZ\_typo3\_breaks\_stabilizer}, \texttt{physical\_gadget\_logical\_actions}, \texttt{bridge\_20q\_to\_2q};
+  \item \texttt{no\_unsigned\_symplectic\_decoder}, \texttt{attaining\_4bit\_pauli\_frame\_decoder}, \texttt{four\_bits\_strictly\_necessary};
+  \item \texttt{all\_16\_paulis\_in\_G\_aut}, \texttt{sp720BST\_certificates}, \texttt{full\_signed\_clifford\_zero\_residual\_synthesis}, \texttt{optimal\_ssCount\_lower\_bound}, \texttt{exact\_G\_aut\_characterization}.
+\end{itemize}
+Two-way independent verification in \texttt{scripts/reproduce\_c4\_helix\_paulis.py} (Method~1: $20$-qubit signed-Pauli normalizer; Method~2: $4\times 4$ symbolic unitary BFS in $U(4)/U(1)$) reproduces all counts, histograms, and word lengths identically.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

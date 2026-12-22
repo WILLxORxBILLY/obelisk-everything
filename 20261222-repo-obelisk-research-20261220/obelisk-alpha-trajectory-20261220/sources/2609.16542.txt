@@ -1,0 +1,1433 @@
+Phantom Codes: Hardness, Rate Optimal qLDPC Constructions,
+and Distance Limits
+Rui Mao1 , Weixiao Sun1 , and Shengyu Zhang ∗1
+
+arXiv:2609.16542v1 [quant-ph] 15 Sep 2026
+
+1
+
+Tencent Quantum Laboratory
+September 16, 2026
+
+Abstract
+An [[n, k, d]] stabilizer code is phantom if every in-block logical CNOT gate can be realized
+by a permutation of its physical qubits. This eliminates the large and complicated physical
+overhead normally required for logical entangling gates. Yet this symmetry is highly restrictive:
+phantom codes are rare, the number of logical qubits is limited to k = O(log n), and no phantom
+qLDPC family with growing logical dimension was previously known.
+We make three contributions.
+1. We prove that recognizing phantomness of a given stabilizer code is at least as hard as
+Graph Isomorphism, even for CSS codes encoding only k = 2 logical qubits.
+2. We propose the first rate optimal phantom qLDPC families: for every fixed D, our CSS
+families achieve the maximal logical scaling k = Θ(log n) and distance d ≥ D.
+√
+3. We show a distance no-go theorem: every phantom code family with k = ω( log n) and
+check weight w = O(1) satisfies d ≤ w for sufficiently large n.
+Thus our fixed-distance qLDPC families are distance-scaling optimal at the maximal logical
+scaling k = Θ(log n).
+
+Contents
+1 Introduction
+
+2
+
+2 Preliminaries
+
+3
+
+3 GI-hardness of recognizing phantom stabilizer codes
+6
+3.1 A connectivity gadget . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+3.2 Encoding a graph as a binary code . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+3.3 The reduction map . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+3.4 GI-hardness of logical relabelling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+4 Fixed-distance phantom qLDPC codes
+11
+4.1 A sparse outer family . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+4.2 Concatenation with a fixed inner code . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+∗
+
+shengyzhang@tencent.com
+
+1
+
+5 Distance no-go theorems
+5.1 Sunflowers and canonical low-weight atoms . . . . . . . . . . . . . . . . . . . . . . .
+5.2 The unique logically active incidence component . . . . . . . . . . . . . . . . . . . .
+5.3 Bounded degree forces large quotient groups into large vertex orbits . . . . . . . . .
+5.4 The CSS form of the no-go theorem . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.5 General stabilizer codes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+15
+15
+17
+18
+19
+21
+
+6 Conclusions and open questions
+
+24
+
+1
+
+Introduction
+
+Fault-tolerant logical entangling gates are a major source of overhead in quantum computation
+[KGD+ 26]. Code symmetries offer a way to reduce this overhead: a permutation of physical qubits
+that preserves the code can implement a nontrivial logical operation. Such an operation requires only
+a change of qubit labels, with no additional quantum operation. Sayginel et al. developed systematic
+methods for extracting logical Clifford gates from code automorphisms, while Guyot and Jaques
+studied the addressability of logical operations through physical permutations [SKW+ 25, GJ26].
+Koh et al. took this idea further by introducing phantom codes, in which every logical CNOT gate
+within a single code block can be implemented by relabelling physical qubits [KGD+ 26].
+However, this convenience of phantom codes comes with restrictions. First, phantom codes
+are rare, and their numerical discovery is computationally demanding. Writing n for the number
+of physical qubits and k for the number of logical qubits. Koh et al. exhaustively enumerated
+approximately 2.71 × 1010 inequivalent CSS codes with n ≤ 14, finding only 132 305 phantom
+codes with distance at least two [KGD+ 26, App. C]. Reaching this modest block length required
+approximately 10 000 computational cores running for 1.5 months [KGD+ 26, App. C.4]. These
+limitations motivate the question of how difficult it is to recognize phantomness in a given code,
+whose computational complexity remained open.
+Second, phantomness severely limits the number of logical qubits that can be encoded. Morris
+and Malz proved that binary phantom codes of distance at least two satisfy k ≤ log2 (n + 1)
+when k ̸= 4, and classified the nontrivial CSS codes saturating this bound [MM26]. Thus the
+largest possible asymptotic logical scaling is k = Θ(log n). The next natural question is whether
+phantom codes at this maximal logical scaling can also achieve favorable error-correction parameters,
+particularly sparse checks and large distance.
+Third, no phantom quantum low-density parity-check (qLDPC) family with growing logical
+dimension was previously known [KGD+ 26, HTL+ 26, MM26]. A qLDPC family keeps both check
+weights (the number of qubits involved in each stabilizer check) and qubit degrees (the number of
+checks involving each qubit) bounded independently of the code length. The simplex–repetition HGP
+construction does give qLDPC families of growing code length when k is fixed, but its check weights
+and qubit degrees increase with k [HTL+ 26, App. B]. It remained unclear whether a phantom
+qLDPC family with growing logical dimension exists and, if so, whether it can achieve maximal
+logical scaling, large distance, or both.
+In this paper, we address three questions arising from these restrictions. How hard is it to
+recognize phantomness? Do growing phantom qLDPC families exist at maximal logical scaling? If
+so, what distance can they achieve? Our results can be summarized as follows.
+Main results. First, we show that deciding whether a code is phantom is at least as hard as the
+Graph Isomorphism (GI) problem.
+
+2
+
+Theorem 1.1 (GI-hardness of recognizing phantomness). Graph Isomorphism admits a polynomialtime many-one reduction to recognizing binary phantom stabilizer codes, even when the input is CSS
+and the logical dimension is fixed to k = 2.
+Second, we construct phantom qLDPC families with any prescribed constant distance d and the
+maximal logical scaling k = Θ(log n). Here distance d is the smallest number of qubits supporting a
+nontrivial logical Pauli operation and measures the code’s protection against errors.
+Theorem 1.2 (Phantom qLDPC codes at arbitrary fixed distance). For every fixed integer D ≥ 1,
+there is a family of binary phantom qLDPC CSS codes satisfying k = Θ(log n) and d ≥ D.
+Third, we show that these families are optimal in distance scaling: in the regime below, the
+distance is eventually bounded by the check weight.
+Theorem 1.3 (Distance no-go). Let {St } be an √
+unbounded family of binary phantom stabilizer
+codes with lengths nt , logical dimensions kt = ω( log nt ), generator weights w(St ) = O(1), and
+distances d(St ). Then d(St ) ≤ w(St ) for all sufficiently large t.
+The second theorem constructs phantom qLDPC families with any prescribed constant distance
+√
+at the maximal logical scaling k = Θ(log n). The third theorem applies already when k = ω( log n)
+and implies that distance cannot grow without check weight also growing. In particular, it makes
+the construction optimal in distance scaling.
+Relation to prior work On the complexity side, our reduction is closely related in spirit to
+the classical result of Petrank and Roth that binary code equivalence is GI-hard [PR97]. However,
+the decision problem in the quantum case is different: rather than asking whether two codes are
+permutation-equivalent, we ask whether the physical permutation group of a single stabilizer code
+realizes the full standard logical CNOT group. The reduction shows that this global logical-action
+question remains GI-hard even when the code is CSS and the logical dimension is two.
+Our qLDPC construction combines various ingredients in a phantom-compatible way. Motivated
+by earlier phantom constructions [KGD+ 26, HTL+ 26], we realize the dual Hamming stabilizer space
+using the variable-copying degree-reduction gadget of [Has21, HHO21], and then use fixed-block
+concatenation [KL96, KGD+ 26] to raise both sector distances. To our knowledge, this gives the
+first growing-k phantom family with both bounded check weight and bounded qubit degree, and the
+first such family at every prescribed constant distance.
+Organization. Section 2 gives the formal definitions, notation, and elementary facts. Section 3
+proves GI-hardness. Section 4 constructs explicit phantom qLDPC families with maximal logical
+scaling and arbitrary constant distance. Section 5 proves the distance no-go theorem first for CSS
+codes and then for general stabilizer codes. Section 6 summarizes the implications of these results
+and discusses open problems.
+
+2
+
+Preliminaries
+
+Throughout, all vector spaces are over F2 . For a binary vector v, its support is supp(v) := {i : vi ̸= 0},
+and its Hamming weight is wt(v) := | supp(v)|. The standard bilinear form is
+⟨x, y⟩ =
+
+n
+X
+
+xi yi
+
+i=1
+
+3
+
+(mod 2).
+
+For a subspace C ≤ Fn2 , its orthogonal complement is
+C ⊥ = {x ∈ Fn2 : ⟨x, c⟩ = 0 for all c ∈ C}.
+A coordinate permutation π ∈ Sn acts on Fn2 by permuting coordinates. Such permutations preserve
+Hamming weight and the bilinear form.
+For a finite set I, write
+P(I) := FI2 ⊕ FI2
+(1)
+for the binary Pauli space modulo phases, with symplectic form
+⟨(x, z), (x′ , z ′ )⟩s := ⟨x, z ′ ⟩ + ⟨z, x′ ⟩.
+For p = (x, z), define its qubit support and weight by
+suppq (p) := supp(x) ∪ supp(z),
+
+wtq (p) := | suppq (p)|.
+
+For a subspace S ≤ P([n]), its symplectic orthogonal complement is
+S ⊥s := {p ∈ P([n]) : ⟨p, s⟩s = 0 for every s ∈ S}.
+Definition 2.1 (Phantom stabilizer code). A phase-free binary stabilizer code is specified by an
+isotropic subspace S ≤ P([n]).1 It encodes k = n − dim S qubits and has the nondegenerate logical
+Pauli space
+L := S ⊥s /S.
+A physical coordinate permutation acts diagonally on the X and Z coordinates of P([n]): π((x, z)) =
+(π(x), π(z)). The permutation automorphism group of S is
+PAut(S) := {π ∈ Sn : π(S) = S}.
+Fix a k-dimensional space V and a symplectic identification L ∼
+= V ⊕ V ∗ , with restricted symplectic
+form
+ω((x, f ), (y, g)) = g(x) + f (y).
+(2)
+The standard logical CNOT subgroup is
+ρ(GL(V )) ≤ Sp(V ⊕ V ∗ ),
+
+ρ(F )(x, f ) := (F x, f ◦ F −1 ).
+
+We call S a phantom stabilizer code, or simply phantom, if the image of PAut(S) on L contains
+ρ(GL(V )) for some such identification.
+When S is CSS, Definition 2.1 reduces to surjectivity on the logical X quotient introduced below,
+and the action on the logical Z quotient is contragredient.
+Definition 2.2 (Phantom CSS code). A phase-free binary CSS code is specified by its X- and
+Z-type stabilizer spaces VX , VZ ≤ Fn2 satisfying VX ⊆ VZ⊥ . It encodes k = n − dim VX − dim VZ
+qubits and has logical quotients
+QX := VZ⊥ /VX ,
+1
+
+QZ := VX⊥ /VZ .
+
+For a bilinear form B on a space W , a subspace U is isotropic if B(U, U ) = 0 and Lagrangian if maximal isotropic.
+
+4
+
+The permutation automorphism group of the CSS code is
+PAut(VX , VZ ) := {π ∈ Sn : π(VX ) = VX , π(VZ ) = VZ }.
+Every π ∈ PAut(VX , VZ ) induces an automorphism of QX , giving a homomorphism
+A : PAut(VX , VZ ) −→ GL(QX ) ∼
+= GL(k, F2 ).
+We call A the induced quotient action; and (VX , VZ ) a phantom CSS code, or simply phantom, if A
+is surjective.
+The next lemma shows that surjectivity on QX automatically gives surjectivity on QZ .
+Lemma 2.3. If A is surjective on QX , then the induced action on QZ is also surjective.
+Proof. The standard bilinear form induces a perfect pairing
+QX × QZ −→ F2 ,
+
+(x + VX , z + VZ ) 7→ ⟨x, z⟩.
+
+Indeed, the annihilator of VX is VX⊥ , and quotienting by VZ and VX removes precisely the radicals.2
+Thus QZ identifies with the dual vector space Q∗X . A coordinate permutation preserves the pairing,
+so the action on QZ is the contragredient of the action on QX . The contragredient map g 7→ g −⊤ is
+an automorphism of GL(k, F2 ).3 Therefore surjectivity on QX implies surjectivity on QZ .
+Check sparsity. For a stabilizer generating basis B ⊆ S, sparsity is measured by the maximum
+row and column weights of its support-incidence matrix. Explicitly, define
+w(B) := max | suppq (b)|,
+
+∆(B) := max {b ∈ B : i ∈ suppq (b)} ,
+
+b∈B
+
+i∈[n]
+
+where suppq denotes the qubit support defined above. Thus w(B) is the maximum number of qubits
+in a stabilizer check, while ∆(B) is the maximum number of checks incident on a qubit. A family
+is qLDPC if it admits stabilizer generating sets with w = O(1) and ∆ = O(1). We also use the
+intrinsic check weight
+w(S) :=
+min
+w(B).
+B: basis of S
+
+For a CSS pair (VX , VZ ) we similarly set
+w(VX , VZ ) := max{w(VX ), w(VZ )},
+Code Distance.
+
+w(V ) :=
+
+min
+
+max | supp(b)|.
+
+B: basis of V b∈B
+
+For a general stabilizer code, the distance is
+d(S) := min{wtq (p) : p ∈ S ⊥s \ S}.
+
+For CSS codes, this becomes the minimum of the two sector distances
+dX := min{wt(x) : x ∈ VZ⊥ \ VX },
+2
+3
+
+dZ := min{wt(z) : z ∈ VX⊥ \ VZ },
+
+d := min{dX , dZ }.
+
+For a bilinear pairing B : E × F → F, the left radical is {e : B(e, F ) = 0}. The right radical is similarly defined.
+Here g −⊤ := (g −1 )⊤ = (g ⊤ )−1 denotes the inverse transpose of g.
+
+5
+
+Phase convention We suppress scalar Pauli phases in Definitions 2.1 and 2.2 because, after
+fixing a reference signed lift Sb0 of a binary stabilizer space S (the canonical all-+ lift in the CSS
+case) every other signed lift Sb satisfies
+Sb0 = P b
+SP †
+for some physical Pauli string P [Got97, DM03]. Thus the phase-free binary description entails no
+loss for the code parameters or logical actions considered below.
+Phases matter only if one requires the bare coordinate permutation to preserve the signed
+b can be a strict subgroup of PAut(S). All results
+stabilizer group exactly. In such case, PAut(S)
+below concerning n, k, distance, generator weight, qLDPC sparsity, constructions, GI-hardness, and
+no-go bounds remain valid under the Pauli-frame convention. Under the stricter bare-permutation
+convention, the constructions remain valid for the canonical all-+ lift, while the no-go results continue
+to hold because every exact phase-preserving symmetry is also an element of the corresponding
+binary permutation automorphism group.
+
+3
+
+GI-hardness of recognizing phantom stabilizer codes
+
+It is enough to prove hardness on CSS inputs, for which the phantom condition of Definition 2.2 is
+the following quotient-surjectivity problem.
+Problem 3.1 (Surjective quotient action). An instance consists of generator matrices for binary
+linear codes VX , VZ ≤ Fn2 satisfying VX ⊆ VZ⊥ . Decide whether
+A(PAut(VX , VZ )) = GL(k, F2 ),
+
+k = n − dim VX − dim VZ .
+
+Let SURJ-QAk denote the restriction to instances with quotient dimension k.
+The main result of this section is the following.
+Theorem 1.1 (GI-hardness of recognizing phantomness). Graph Isomorphism admits a polynomialtime many-one reduction to recognizing binary phantom stabilizer codes, even when the input is CSS
+and the logical dimension is fixed to k = 2.
+The proof of Theorem 1.1 breaks into Sections 3.1 to 3.3. In Section 3.4, we prove a similar theorem showing that GI-hardness persists even for the weaker requirement that physical permutations
+realize every logical SWAP.
+
+3.1
+
+A connectivity gadget
+
+For a graph X, write X ∨ K2 for the join of X with a two-vertex clique: add two new adjacent
+vertices and connect each of them to every vertex of X.
+Lemma 3.2. For non-empty simple graphs X, Y ,
+X∼
+=Y
+
+⇐⇒
+
+X ∨ K2 ∼
+= Y ∨ K2 .
+
+Moreover, X ∨ K2 is connected and has minimum degree at least 2.
+Proof. The forward implication is immediate. For the converse, observe
+X ∨ K2 = X̄ ⊔ 2K1 .
+6
+
+Thus an isomorphism X ∨ K2 ∼
+= Y ∨ K2 yields
+X̄ ⊔ 2K1 ∼
+= Ȳ ⊔ 2K1 .
+By uniqueness of the decomposition of a finite graph into connected components, the multisets of
+nontrivial connected components of X̄ and Ȳ agree, and the number of isolated vertices in X̄ and
+Ȳ also agrees because both sides have had exactly two isolated vertices added. Hence X̄ ∼
+= Ȳ , and
+∼
+therefore X = Y .
+The two new vertices are adjacent to one another and to all old vertices. Every old vertex is
+adjacent to both new vertices, so every vertex has degree at least 2, and the graph is connected.
+Given a GI instance (X, Y ), if the graphs have different numbers of vertices we may map it to a
+fixed no-instance. Hence assume they have the same number of vertices and set
+X ′ = X ∨ K2 ,
+
+Y ′ = Y ∨ K2 .
+
+Now form
+Z = X ′ ⊔ Y ′ ⊔ Y ′.
+Let the three connected components be H1 = X ′ , H2 = Y ′ , and H3 = Y ′ .
+Lemma 3.3. Let P (Z) ≤ S3 be the permutation group induced by Aut(Z) on the set of connected
+components {H1 , H2 , H3 }. Then
+(
+S3 ,
+X∼
+= Y,
+P (Z) =
+∼
+⟨(23)⟩ = C2 , X ̸∼
+= Y.
+Proof. If X ∼
+= Y , then X ′ ∼
+= Y ′ by Lemma 3.2; all three connected components are isomorphic,
+and any permutation of the components can be realized by choosing componentwise isomorphisms.
+Hence P (Z) = S3 .
+If X ̸∼
+̸= Y ′ . An automorphism of a graph maps connected components to isomorphic
+= Y , then X ′ ∼
+connected components, so H1 must be fixed, while the two copies H2 , H3 may be interchanged.
+Hence the induced group is exactly ⟨(23)⟩.
+
+3.2
+
+Encoding a graph as a binary code
+
+Let Z have N vertices and M edges, and let
+×N
+DZ ∈ FM
+2
+
+be the unoriented edge–vertex incidence matrix: the row indexed by e = {u, v} has ones in columns
+u, v. Following [PR97], define
+MZ = [IM | IM | IM | DZ ]
+and
++N
+C(Z) := rowspan(MZ ) ≤ F3M
+.
+2
+
+The first 3M coordinates will be called private coordinates; each edge has one private coordinate in
+each of the three identity blocks. The final N coordinates are the vertex coordinates.
+For an edge e, let re denote the corresponding row of MZ .
+Lemma 3.4. The weight-five codewords of C(Z) are exactly the rows re , one for each edge e ∈ E(Z).
+7
+
+Proof. Each row re has one nonzero coordinate in each identity block and two nonzero vertex
+coordinates, hence wt(re ) = 5.
+Every codeword of C(Z) is the sum of a set S of rows. If |S| = t, then in each identity block the
+sum contains exactly the t private coordinates indexed by S; since those coordinates are distinct,
+there is no cancellation. Therefore the contribution of the three identity blocks to the total weight
+is exactly 3t. If t ≥ 2, this is at least 6, regardless of the vertex part. Hence a weight-five codeword
+must have t = 1 and is one of the rows.
+Lemma 3.5. Assume every vertex of Z has degree at least 2, i.e., δ(Z) ≥ 2. Then the partition of
+the coordinates of C(Z) into private coordinates and vertex coordinates is intrinsic to the code.
+Proof. By Lemma 3.4, the set of weight-five codewords is intrinsic. A private coordinate belongs
+to exactly one such codeword: the edge row associated with that private coordinate. A vertex
+coordinate v belongs to exactly degZ (v) ≥ 2 weight-five codewords, namely the rows corresponding to
+incident edges. Thus one can distinguish the two types of coordinates solely by counting membership
+in weight-five codewords.
+Proposition 3.6. Assume δ(Z) ≥ 2. Restriction to the vertex coordinates defines a surjective
+homomorphism
+ν : PAut(C(Z)) ↠ Aut(Z).
+Its kernel acts trivially on the vertex coordinates and, independently for each edge, permutes the
+three private coordinates attached to that edge. In particular,
+ker ν ∼
+= (S3 )M .
+Proof. Let π ∈ PAut(C(Z)). By Lemma 3.4, π permutes the set {re : e ∈ E(Z)}; by Lemma 3.5,
+it preserves the set of vertex coordinates. Hence π induces a permutation σ of the vertices and a
+permutation of the edges.
+The support of re on vertex coordinates is precisely the two endpoints of e. Since coordinate
+permutations preserve incidence between codewords and coordinates, if π(re ) = re′ , then the two
+vertex coordinates in the support of re are carried to the two vertex coordinates in the support of
+re′ . Therefore σ preserves adjacency and lies in Aut(Z). This defines the homomorphism ν.
+Conversely, let σ ∈ Aut(Z). It induces a permutation τ of the edge set. Permute the vertex
+coordinates by σ, and in each of the three identity blocks permute the private coordinates by the
+same edge permutation τ . Then re is sent to rτ (e) , so the row space is preserved. Thus ν is surjective.
+Finally, if ν(π) = 1, then all vertex coordinates are fixed. Since the vertex support of re is the
+unordered endpoint pair of e, each row re must be fixed as a vector. The only freedom is therefore
+to permute its three private support coordinates among themselves. These choices are independent
+across edges because the private supports of distinct rows are disjoint. Hence ker ν ∼
+= (S3 )M .
+
+3.3
+
+The reduction map
+
++N
+For i = 1, 2, 3, let si ∈ F3M
+be the indicator vector of the vertex coordinates belonging to
+2
+component Hi , with all private coordinates equal to zero. Define
+
+L0 := span{s1 + s2 , s1 + s3 }.
+Lemma 3.7. We have
+span{s1 , s2 , s3 } ∩ C(Z) = {0}.
+In particular L0 ∩ C(Z) = {0} and dim L0 = 2.
+8
+
+Proof. Every nonzero codeword of C(Z) is the sum of a nonempty set of edge rows. In each of
+the three identity blocks, such a sum has a nonzero private coordinate for every selected edge.
+Thus every nonzero codeword of C(Z) has nonzero private part. By contrast, every vector in
+span{s1 , s2 , s3 } has zero private part. Hence the intersection is zero. The vectors s1 , s2 , s3 have
+disjoint nonempty supports and are linearly independent, so the two displayed pairwise sums are
+independent.
+Set
+W := C(Z) ⊕ L0 ,
+
+VX := C(Z),
+
+VZ := W ⊥ .
+
+Then VX ⊆ W = VZ⊥ , and by Lemma 3.7
+VZ⊥ /VX = W/C(Z) ∼
+= F22 .
+= L0 ∼
+Hence the quotient dimension is exactly k = 2.
+Lemma 3.8. For the pair (VX , VZ ) constructed above,
+PAut(VX , VZ ) = PAut(C(Z)).
+Proof. By definition, π ∈ PAut(VX , VZ ) if and only if it preserves VX = C(Z) and VZ . Since
+coordinate permutations preserve the bilinear form,
+π(VZ ) = VZ ⇐⇒ π(VZ⊥ ) = VZ⊥ ⇐⇒ π(W ) = W.
+Thus PAut(VX , VZ ) is the subgroup of PAut(C(Z)) preserving W .
+Let π ∈ PAut(C(Z)). By Proposition 3.6, its action on vertex coordinates is an automorphism
+of Z, hence permutes the three connected components according to some τ ∈ P (Z) ≤ S3 . Therefore
+π(si ) = sτ (i) .
+The space L0 is the even-weight subspace of the three-dimensional space span{s1 , s2 , s3 } with respect
+to the coefficient vector on the basis (s1 , s2 , s3 ), and is invariant under all permutations of the three
+basis vectors. Hence π(L0 ) = L0 . Since π(C(Z)) = C(Z), it follows that π(W ) = W . Thus every
+permutation automorphism lies in PAut(VX , VZ ), proving equality.
+The quotient W/C(Z) has precisely three nonzero elements,
+q12 = (s1 + s2 ) + C(Z),
+
+q13 = (s1 + s3 ) + C(Z),
+
+q23 = (s2 + s3 ) + C(Z).
+
+A component permutation τ ∈ S3 acts by
+qij 7→ qτ (i)τ (j) .
+Lemma 3.9. The permutation action of S3 on the three unordered pairs {12, 13, 23} identifies S3
+with GL(2, F2 ) acting on the three nonzero vectors of F22 .
+Proof. A two-dimensional vector space over F2 has exactly three nonzero vectors. Every invertible
+linear map permutes them, giving an injective homomorphism
+GL(2, F2 ) ,→ S3 .
+Since
+| GL(2, F2 )| = (22 − 1)(22 − 2) = 6 = |S3 |,
+the map is an isomorphism. Under the basis q12 , q13 , the third nonzero vector is q23 = q12 + q13 , so
+the component-pair action is exactly this standard action.
+9
+
+Proposition 3.10. For the constructed pair,
+A(PAut(VX , VZ )) ∼
+= GL(2, F2 ).
+= P (Z) ≤ S3 ∼
+More precisely, under the identification in Lemma 3.9, the image A(PAut(VX , VZ )) equals P (Z).
+Proof. By Lemma 3.8, PAut(VX , VZ ) = PAut(C(Z)). The kernel of ν from Proposition 3.6 fixes every
+vertex coordinate and therefore fixes every si , hence acts trivially on W/C(Z). Thus the quotient
+action factors through ν(PAut(VX , VZ )) = Aut(Z) and depends only on the induced component
+permutation. Every component permutation in P (Z) is realized by some graph automorphism and
+therefore by some permutation automorphism. By Lemma 3.9, the resulting linear action on the
+quotient is exactly the corresponding subgroup of GL(2, F2 ).
+Proof of Theorem 1.1. Given non-empty graphs (X, Y ), construct X ′ , Y ′ , Z, then C(Z), L0 , W ,
+and finally the pair (VX , VZ ) as above. By Proposition 3.10 and Lemma 3.3,
+A(PAut(VX , VZ )) = GL(2, F2 ) ⇐⇒ P (Z) = S3 ⇐⇒ X ∼
+= Y.
+Thus the construction is a correct many-one reduction.
+It remains to check polynomial time. The join with K2 adds two vertices and 2|V (X)| + 1 edges.
+The disjoint union Z therefore has size polynomial in the input. If Z has M edges and N vertices,
+the generator matrix MZ has dimensions M × (3M + N ), hence polynomial size. The space W is
+generated by the rows of MZ together with two additional rows s1 + s2 and s1 + s3 . A generator
+matrix for VZ = W ⊥ is obtained by Gaussian elimination over F2 , in polynomial time. The quotient
+dimension is exactly two by Lemma 3.7. Therefore the reduction is polynomial-time and maps into
+SURJ-QA2 .
+Remark 3.11 (Why this is not an NP-completeness proof). The theorem proves GI-hardness, not
+NP-hardness. Graph Isomorphism is not known to be NP-complete. Thus the reduction cannot by
+itself establish NP-hardness or NP-completeness of SURJ-QA. This distinction is essential. The
+classical code-equivalence literature similarly uses reductions from Graph Isomorphism to establish
+GI-hardness without implying NP-completeness.
+
+3.4
+
+GI-hardness of logical relabelling
+
+We now consider the weaker requirement that physical permutations realize every permutation of a
+fixed logical basis, corresponding to all logical SWAP gates.
+Definition 3.12 (Full logical relabelling). Let (VX , VZ ) be a CSS code with logical X quotient
+QX of dimension k, and fix an ordered basis E = (e1 , . . . , ek ) of QX . Let S(E) ≤ GL(QX ) be
+the subgroup that permutes the basis vectors in E, so S(E) ∼
+= Sk . The code supports full logical
+relabelling with respect to E if
+S(E) ≤ A(PAut(VX , VZ )).
+Theorem 3.13 (GI-hardness of logical relabelling). For every fixed k ≥ 2, deciding whether a
+binary CSS code with k logical qubits and a specified basis of QX supports full logical relabelling is
+GI-hard.
+Proof. We reduce from Graph Isomorphism on non-empty graphs of equal order; unequal orders are
+immediate no-instances. Given (X, Y ), set
+X ′ := X ∨ K2 ,
+
+Y ′ := Y ∨ K2 .
+10
+
+By Lemma 3.2, both graphs are connected with minimum degree at least two, and X ′ ∼
+= Y ′ if and
+only if X ∼
+=Y.
+Form the disjoint union
+Z := H1 ⊔ H2 ⊔ · · · ⊔ Hk ,
+where H1 := X ′ and H2 , . . . , Hk are independent copies of Y ′ . Construct the incidence code C(Z)
+as above. For each i ∈ [k], let si be the indicator vector of the vertex coordinates in Hi , with all
+private coordinates equal to zero, and set
+W := C(Z) ⊕ span{s1 , . . . , sk }.
+This sum is direct because every nonzero word of C(Z) has a nonzero private part, whereas every
+vector in span{s1 , . . . , sk } has zero private part. Define
+VZ := W ⊥ .
+
+VX := C(Z),
+Then VX ⊆ VZ⊥ = W , and the logical X quotient is
+
+QX = VZ⊥ /VX = W/C(Z).
+It has dimension k with specified basis
+
+E := s1 + VX , . . . , sk + VX .
+We claim that the induced action on QX is exactly the permutation action of Aut(Z) on the
+connected components H1 , . . . , Hk . Certainly PAut(VX , VZ ) ≤ PAut(C(Z)) because VX = C(Z).
+Conversely, Proposition 3.6 shows that every element of PAut(C(Z)) induces an automorphism of
+Z and hence permutes its connected components. It therefore permutes s1 , . . . , sk , preserves W ,
+and consequently preserves VZ = W ⊥ . Thus
+PAut(VX , VZ ) = PAut(C(Z)).
+The kernel of the map ν : PAut(C(Z)) ↠ Aut(Z) fixes every vertex coordinate and hence every
+si , so it acts trivially on QX . Therefore A(PAut(VX , VZ )) is precisely the component-permutation
+group acting on E.
+If X ∼
+= Y , then all k components of Z are isomorphic, and componentwise isomorphisms realize
+every permutation of them. Hence
+A(PAut(VX , VZ )) = S(E) ∼
+= Sk .
+If X ̸∼
+̸= Hi for every i ≥ 2, so every automorphism of Z fixes H1 and can only permute
+= Y , then H1 ∼
+the other k − 1 components. The induced image therefore fixes s1 + VX and does not contain S(E).
+Thus the constructed code supports full logical relabelling if and only if X ∼
+=Y.
+Since k is fixed, the graph Z, the generator matrix of C(Z), the CSS spaces, and the specified
+quotient basis all have size polynomial in the input. This completes the reduction.
+
+4
+
+Fixed-distance phantom qLDPC codes
+
+The main result of this section is the following.
+Theorem 1.2 (Phantom qLDPC codes at arbitrary fixed distance). For every fixed integer D ≥ 1,
+there is a family of binary phantom qLDPC CSS codes satisfying k = Θ(log n) and d ≥ D.
+We prove Theorem 1.2 in two steps. First, a degree-split Hamming presentation gives a boundeddegree outer CSS family with full logical action and k = Θ(log n), but with one sector distance equal
+to one (Section 4.1). Second, block concatenation with a fixed one-logical-qubit CSS code preserves
+the full logical action and bounded sparsity while multiplying both sector distances (Section 4.2).
+11
+
+4.1
+
+A sparse outer family
+
+Fix k ≥ 2 and set
+P := Fk2 \ {0},
+
+N := |P | = 2k − 1.
+
+Coordinates of FP2 are indexed by the nonzero vectors x ∈ Fk2 . Define the simplex code and its dual
+Hamming code by
+Sk := {sa = (a · x)x∈P : a ∈ Fk2 },
+Hk := Sk⊥ .
+Proposition 4.1 ([MS77, ZSF12]). The following standard facts hold.
+1. The dimensions are dim Sk = k and dim Hk = N − k.
+2. Every nonzero word of Sk has weight 2k−1 .
+3. The code Hk has a basis consisting of weight-three codewords.
+Proof. For a ̸= 0, the map x 7→ a · x is a nonzero linear functional on Fk2 , so it equals one on exactly
+2k−1 vectors, all of which lie in P . Hence a 7→ sa is injective, dim Sk = k, every nonzero sa has
+weight 2k−1 , and dim Hk = N − k by orthogonality.
+For the final claim, let e1 , . . . , ek be the standard basis of Fk2 , and for each non-unit x ∈ P choose
+an index i(x) with xi(x) = 1 and set
+bx := δx + δx+ei(x) + δei(x) .
+The three coordinates are distinct and sum to zero, so bx ∈ Hk and wt(bx ) = 3. Order the non-unit
+coordinates by nondecreasing Hamming weight; in the corresponding submatrix, the row bx has a
+one in column x, while its only possible other nonzero entry is in column x + ei(x) , of strictly smaller
+weight. This submatrix is triangular with unit diagonal, so the N − k vectors bx are independent
+and therefore form a basis of Hk .
+We apply the variable-copying degree-reduction gadget of [Has21, HHO21], specialized here to
+the weight-three Hamming presentation. Set
+R := N − k = dim Hk
+and fix a weight-three basis B = {b1 , . . . , bR } as in Proposition 4.1. For each x ∈ P , let
+Ix := {j ∈ [R] : x ∈ supp(bj )}
+and choose an injection
+ρx : Ix ,→ [R].
+Replace every coordinate x by R copies, giving
+Ω := P × [R],
+
+M := |Ω| = N R = (2k − 1)(2k − 1 − k).
+
+For x ∈ P and 1 ≤ r < R, define the equality check
+ex,r := δ(x,r) + δ(x,r+1) .
+If bj = δx + δy + δz , define its split lift by
+bbj := δ(x,ρ (j)) + δ(y,ρ (j)) + δ(z,ρ (j)) .
+x
+y
+z
+Define the outer CSS pair by
+VXout := 0,
+
+
+VZout := span {ex,r : x ∈ P, 1 ≤ r < R} ∪ {bbj : j ∈ [R]} .
+12
+
+Theorem 4.2 (Sparse outer phantom family). The pair (VXout , VZout ) is a phantom CSS code encoding
+k logical qubits. The displayed generators have maximum row weight and column degree at most
+three. Moreover,
+k
+(VZout )⊥ = RepR (Sk ) := {c ∈ FΩ
+2 : c(x,r) = (sa )x for some a ∈ F2 and all x, r},
+
+and the code satisfies
+dX = R2k−1 ,
+
+
+A PAut(VXout , VZout ) = GL(k, F2 ).
+
+dZ = 1,
+
+Its length and logical dimension satisfies
+M = Θ(4k ),
+
+k = Θ(log M ).
+
+Proof. Every equality check has weight two and every split Hamming check has weight three. A
+copied coordinate lies in at most two equality checks and, by injectivity of ρx , at most one split
+Hamming check. Hence the displayed presentation has maximum row weight and column degree at
+most three.
+If c ∈ (VZout )⊥ , orthogonality to the equality checks makes c constant on the R copies of every
+x, say c(x,r) = ax . Orthogonality to every bbj then gives ⟨a, bj ⟩ = 0. Since the bj form a basis of
+Hk , we have a ∈ Hk⊥ = Sk . Conversely, every repeated simplex word is orthogonal to all displayed
+generators, proving the claimed description of (VZout )⊥ .
+The space (VZout )⊥ has dimension k, so the pair encodes k qubits because VXout = 0. Its logical X
+quotient is (VZout )⊥ , whose nonzero words have weight R2k−1 by Proposition 4.1, giving the stated
+dX . For every (x, r) ∈ Ω, some repeated simplex word is nonzero at (x, r), so δ(x,r) ∈
+/ VZout and
+hence dZ = 1.
+For T ∈ GL(k, F2 ), the coordinate permutation
+πT : (x, r) 7−→ (T x, r)
+sends the repeated word sa to sT −⊤ a . It therefore preserves (VZout )⊥ , and hence preserves VZout ,
+while fixing VXout = 0. On the logical X quotient these permutations realize all of GL(k, F2 ), so the
+pair is phantom. Finally, M = N R = Θ(4k ).
+Remark 4.3. The injections ρx need not respect the GL(k, F2 ) action, so the sparse generators
+themselves need not be permuted by every πT . Phantomness is nevertheless preserved because the
+permutations preserve the stabilizer space through its orthogonal complement.
+
+4.2
+
+Concatenation with a fixed inner code
+
+The outer family already has full logical action and bounded sparsity, but its Z-distance is one. We
+repair this single defect by concatenating every outer coordinate with the same fixed one-logicalqubit CSS code. This is the standard concatenated-code construction of [KL96], specialized to CSS
+codes with a one-logical-qubit inner block. In the phantom setting, the product parameters and
+preservation of outer-level phantomness are stated explicitly in [KGD+ 26].
+Let UX , UZ ≤ Fm
+2 satisfy
+UX ⊆ UZ⊥ ,
+
+m − dim UX − dim UZ = 1.
+
+Choose minimum-weight logical representatives
+x ∈ UZ⊥ \ UX ,
+
+⊥
+z ∈ UX
+\ UZ ,
+
+13
+
+and set
+δX := wt(x),
+
+δZ := wt(z).
+
+The perfect pairing between the one-dimensional inner logical quotients gives ⟨x, z⟩ = 1.
+Let (VX , VZ ) be an outer CSS pair of length n0 . Replace each outer coordinate by a block of m
+coordinates and define
+LX (a1 , . . . , an0 ) := (a1 x, . . . , an0 x),
+
+LZ (a1 , . . . , an0 ) := (a1 z, . . . , an0 z).
+
+The concatenated CSS spaces are
+⊕n0
+VeX := UX
++ LX (VX ),
+
+VeZ := UZ⊕n0 + LZ (VZ ).
+
+Proposition 4.4 (Standard block concatenation). The concatenated pair has the following properties.
+(i) It is a CSS pair with the same logical dimension as (VX , VZ ).
+(ii) Its logical quotients identify naturally with those of the outer pair.
+(iii) Its distances satisfy
+deX = δX dX ,
+
+deZ = δZ dZ .
+
+(iv) Every element of PAut(VX , VZ ) lifts by permuting the inner blocks, with the same induced
+logical action.
+(v) If the chosen inner and outer generating sets have row-weight bounds win , wout and columndegree bounds ∆in , ∆out , then the natural concatenated generators satisfy
+w
+e ≤ max{win , δX wout , δZ wout },
+
+e ≤ ∆in + ∆out .
+∆
+
+Proof. Items (i)–(iii) are the standard CSS specialization of quantum-code concatenation [KL96]:
+the one-dimensional inner logical quotients label each block by a bit, thereby identifying the
+concatenated logical quotients with the outer ones, and every occupied block contributes minimum
+weight δX or δZ . For (iv), an outer coordinate permutation lifts by permuting whole inner blocks,
+preserves the concatenated spaces, and acts on their quotient labels exactly as it acts on the outer
+code [KGD+ 26]. For (v), an internal generator retains weight at most win , while a lifted outer
+generator has its weight multiplied by δX or δZ . A physical coordinate belongs to at most ∆in
+internal generators and to lifts of at most ∆out outer generators, proving the sparsity bounds.
+Proof of Theorem 1.2. Fix D ≥ 1 and choose a one-logical-qubit CSS code with
+δX , δZ ≥ D.
+Such a code exists for every D, for example as a sufficiently large planar surface-code block [DKLP02].
+Because D is fixed, its length, generator weights, column degree, and chosen logical representative
+weights are constants depending only on D.
+For each k ≥ 2, concatenate this inner code with the outer pair of Theorem 4.2. By Proposition 4.4,
+the resulting CSS code encodes k qubits, remains phantom, and has bounded row and column
+degrees depending only on D. Its sector distances satisfy
+deX = δX R2k−1 ≥ D,
+
+deZ = δZ ≥ D.
+
+If the fixed inner block has length mD , then the total length is
+n = mD (2k − 1)(2k − 1 − k) = ΘD (4k ),
+and hence k = Θ(log n).
+14
+
+The Steane code gives a concrete instance of the construction at distance three.
+Corollary 4.5 (Explicit distance-three family). For every k ≥ 2 there is a binary phantom qLDPC
+CSS code with
+n = 7(2k − 1)(2k − 1 − k),
+K = k,
+d = 3,
+and a stabilizer presentation with maximum row weight and column degree at most nine. More
+precisely,
+dX = 3(2k − 1 − k)2k−1 ,
+dZ = 3.
+Proof. Take UX = UZ to be the [7, 3, 4] simplex code and choose a weight-three representative of its
+unique logical class, giving the Steane [[7, 1, 3]] CSS code [Ste96]. Its standard presentation has row
+weight at most four and combined column degree at most six, while the chosen logical representatives
+have weight three. Applying Proposition 4.4 to the outer presentation of Theorem 4.2 gives the
+stated distances and the bounds
+w ≤ max{4, 3 · 3} = 9,
+
+5
+
+∆ ≤ 6 + 3 = 9.
+
+Distance no-go theorems
+
+We now prove the complementary obstruction for arbitrary binary phantom stabilizer codes.
+Theorem 1.3 (Distance no-go). Let {St } be an √
+unbounded family of binary phantom stabilizer
+codes with lengths nt , logical dimensions kt = ω( log nt ), generator weights w(St ) = O(1), and
+distances d(St ). Then d(St ) ≤ w(St ) for all sufficiently large t.
+In Sections 5.1 to 5.4, we first prove the obstruction for CSS codes, where the separate logical
+X- and Z-quotients make the underlying structure clear. Then Section 5.5 extends the argument to
+general stabilizer codes and completes the proof of Theorem 1.3.
+Throughout the CSS part of this section, fix an integer W ≥ 1 and suppose
+VX ⊆ VZ⊥ ≤ Fn2 ,
+
+w(VX , VZ ) ≤ W,
+
+A(PAut(VX , VZ )) = GL(k, F2 ).
+
+For brevity, write PAut := PAut(VX , VZ ) throughout this part. Write dX , dZ , d as in Section 2.
+
+5.1
+
+Sunflowers and canonical low-weight atoms
+
+We begin with the classical sunflower lemma in a form sufficient for our purposes [ER60].
+Lemma 5.1 (Sunflower lemma). Let s ≥ 0 and r ≥ 2. If a finite family F of distinct sets, each of
+cardinality at most s, has more than
+s!(r − 1)s
+members, then it contains distinct sets S1 , . . . , Sr and a set C such that
+Sa = C ⊔ Pa
+with pairwise disjoint petals P1 , . . . , Pr .
+
+15
+
+Proof. Pad every S ∈ F to cardinality exactly s by adjoining s − |S| new dummy elements that
+occur in no other padded set. An r-sunflower among the padded sets has no dummy element in
+its common core, so deleting all dummies gives an r-sunflower in the original family. It therefore
+suffices to treat an s-uniform family.
+We argue by induction on s. The case s = 0 is vacuous because there is only one distinct empty
+set. For s ≥ 1, choose a maximal pairwise disjoint subfamily M ⊆ F. If |M| ≥ r, any r members
+form a sunflower with empty core. Otherwise
+[
+X :=
+M
+M ∈M
+
+has at most s(r − 1) elements. Maximality implies that every member of F meets X. Hence some
+x ∈ X belongs to more than
+s!(r − 1)s
+= (s − 1)!(r − 1)s−1
+s(r − 1)
+members of F. Delete x from all those sets. The resulting sets remain distinct and are (s−1)-uniform,
+so induction gives an r-sunflower. Restoring x adds it to the common core.
+For a nonzero binary word a, its support determines the word uniquely. This lets us define an
+intrinsic set of minimal low-weight generators.
+Definition 5.2 (Atom). For i ∈ {X, Z}, a nonzero word a ∈ Vi of weight at most W is an atom if
+no nonzero word of Vi has support strictly contained in supp(a). Let Ai be the set of all atoms of
+Vi having weight at most W .
+We call Ai canonical because it is determined solely by Vi and support containment, without
+any choice of basis or generating set. Equivalently, a is atomic if it cannot be written as a sum
+a = b + c of two nonzero codewords of Vi with disjoint supports.
+Lemma 5.3 (Atomic incidence bound). Assume dX , dZ > W . Then each Ai is a canonical PAutinvariant spanning set of Vi , every atom has weight at most W , and every physical coordinate belongs
+to the supports of at most
+F (W ) := W !W W
+atoms from Ai .
+Proof. Take a basis of Vi whose words have weight at most W . Whenever a basis word is not atomic,
+split it as a disjoint sum of two nonzero words of strictly smaller support. Iterating terminates
+and expresses every basis word as a sum of atoms of weight at most W . Hence Ai spans Vi . The
+definition depends only on the subspace and support containment, so every coordinate permutation
+preserving Vi permutes Ai .
+Fix a coordinate q and suppose more than F (W ) atoms of AZ contain q. By Lemma 5.1 with
+s = W and r = W + 1, there are distinct atomic supports
+Sa = C ⊔ Pa ,
+
+1 ≤ a ≤ W + 1,
+
+whose petals are pairwise disjoint. Since q ∈ C, the core is nonempty.
+Choose a basis BX of VX whose words have weight at most W . For any x ∈ BX , at least one
+of the W + 1 petals is disjoint from supp(x): a weight-W vector cannot meet all W + 1 pairwise
+disjoint nonempty petals, and an empty petal is automatically missed. If Pa is missed, then, writing
+1S for the binary indicator of a support S,
+0 = ⟨x, 1Sa ⟩ = ⟨x, 1C ⟩ + ⟨x, 1Pa ⟩ = ⟨x, 1C ⟩,
+16
+
+because 1Sa ∈ VZ ⊆ VX⊥ . Applying the same equality to each Sb gives
+⟨x, 1Pb ⟩ = 0
+Since this holds for every x ∈ BX ,
+
+for all b.
+
+1C , 1Pb ∈ VX⊥ .
+
+Now 0 < |C| ≤ W < dZ , so 1C cannot represent a nontrivial Z-logical class and therefore lies in VZ .
+At least one petal, say Pb , is nonempty because the supports Sa are distinct. Again |Pb | ≤ W < dZ
+implies 1Pb ∈ VZ . Consequently
+1Sb = 1C + 1Pb
+is a disjoint sum of two nonzero words of VZ , contradicting atomicity. Thus at most F (W ) atoms of
+AZ contain q.
+Interchanging VZ and VX and using dX > W proves the same bound for AX .
+
+5.2
+
+The unique logically active incidence component
+
+Form the sector-labelled bipartite incidence graph Γ: its vertices are the n physical coordinates and
+the atoms in AX ⊔ AZ , and an atom is adjacent to every coordinate in its support. The sector label
+records whether an atom belongs to AX or AZ .
+Lemma 5.4 (Active component). Assume dX , dZ > W and k > 0. Then precisely one connected
+component Γ∗ of Γ has nonzero logical quotient. This component is PAut-invariant, and the image
+H ≤ Aut(Γ∗ )
+of the restriction map from PAut has a quotient isomorphic to GL(k, F2 ). Moreover,
+|V (Γ)| ≤ (1 + 2F (W ))n,
+
+∆(Γ) ≤ ∆(W ) := max{W, 2F (W )}.
+
+Proof. Every atom has degree at most W . By Lemma 5.3, each coordinate is incident with at most
+F (W ) atoms of either sector and hence has degree at most 2F (W ). The total number of atom
+vertices is at most the total number of incidences, which is at most 2F (W )n. This proves the size
+and degree bounds.
+For a connected component C and i ∈ {X, Z}, let IC be its physical-coordinate set and let
+Vi,C ≤ FI2C be the span of the sector-i atoms in C. Since the atoms span Vi and different graph
+components have disjoint coordinate sets,
+M
+Vi =
+Vi,C .
+C
+
+Taking orthogonal complements component-wise gives
+M
+⊥
+QX = VZ⊥ /VX =
+QC ,
+QC := VZ,C
+/VX,C ,
+C
+
+where the orthogonal complement in QC is taken inside FI2C .
+The atom sets AX and AZ are PAut-invariant, so PAut acts on the sector-labelled graph Γ. The
+group PAut permutes graph components and therefore permutes the family of nonzero subspaces
+QC . Because the induced action is all of GL(QX ), and this full linear group must preserve that
+direct-sum system, there cannot be two nonzero summands. Indeed, if x ∈ QC and y ∈ QD are
+17
+
+nonzero with C ̸= D, extend x, y to a basis of QX and take the invertible linear map sending x
+to x + y while fixing the other basis vectors. It does not permute the summands QC , therefore
+cannot be an induced action, contradicting surjectivity. Hence there is a unique component Γ∗ with
+Q∗ = QX ̸= 0, and uniqueness makes it PAut-invariant.
+Let H be the image of PAut → Aut(Γ∗ ). If two elements of PAut have the same restriction to
+Γ∗ , they induce the same action on Q∗ = QX ; every other component has zero quotient. Therefore
+the quotient action PAut ↠ GL(k, F2 ) factors through a surjection
+H ↠ GL(k, F2 ).
+
+5.3
+
+Bounded degree forces large quotient groups into large vertex orbits
+
+For a positive integer m and a threshold ∆, write m>∆ for the largest divisor of m all of whose
+prime factors are greater than ∆. For a finite group G acting on a set Ω and x ∈ Ω, write
+Gx := {g ∈ G : g(x) = x} for the stabilizer of x and Gx := {g(x) : g ∈ G} for its orbit. The
+orbit-stabilizer theorem gives |Gx| = [G : Gx ].
+Lemma 5.5 (Prime support of a vertex stabilizer). Let Γ be a finite connected graph of maximum
+degree at most ∆ ≥ 2, let H ≤ Aut(Γ), and suppose ϕ : H ↠ S is surjective. Then for every vertex
+v:
+(i) every prime divisor of |Hv | is at most ∆;
+(ii) the orbit size satisfies
+|Hv| ≥ |S|>∆ .
+Proof. Let Bi (v) be the radius-i ball around v, and let Ki be the pointwise stabilizer of Bi (v) in Hv .
+Thus K0 = Hv , and Ki = 1 once the ball is the whole connected graph. If Si (v) = Bi (v) \ Bi−1 (v),
+then an element of Ki fixes every u ∈ Si (v) and permutes its neighbors in Si+1 (v). Recording these
+permutations gives an injection
+Y
+
+Ki /Ki+1 ,→
+Sym N (u) ∩ Si+1 (v) .
+u∈Si (v)
+
+Every symmetric group on the right has degree at most ∆, so every prime divisor of every section
+Ki /Ki+1 is at most ∆. The same is therefore true of Hv .
+Put J = ϕ(Hv ). It is a quotient of Hv , so |J| has no prime divisor greater than ∆. Since ϕ is
+surjective,
+|Hv| = [H : Hv ] = [S : J] [ker ϕ : ker ϕ ∩ Hv ].
+For each prime p > ∆, the full p-primary part of |S| divides [S : J], and hence divides |Hv|. Taking
+the product over all such primes gives |Hv| ≥ |S|>∆ .
+It remains to estimate the large-prime part of | GL(k, F2 )|. For a prime p and an integer a with
+p ∤ a, let ordp (a) denote the least positive integer r such that ar ≡ 1 (mod p). For a nonzero integer
+m, let vp (m) := max{e ≥ 0 : pe | m} denote its p-adic valuation.
+Lemma 5.6 (Large-prime part of GL(k, F2 )). For every fixed ∆ ≥ 2 there is a constant C∆ such
+that
+| GL(k, F2 )|>∆ ≥ 2k(k−1)/2−C∆ k
+for all k ≥ 1.
+18
+
+Proof. The order formula can be written as
+| GL(k, F2 )| = 2
+
+k(k−1)/2
+
+k
+Y
+(2i − 1).
+i=1
+
+Set
+
+k
+Y
+Pk :=
+(2i − 1).
+i=1
+
+Since 2i − 1 ≥ 2i−1 ,
+Pk ≥ 2k(k−1)/2 .
+We show that the part of the odd number Pk supported on the finitely many odd primes p ≤ ∆ is
+only 2O∆ (k) .
+Fix an odd prime p ≤ ∆ and let r = ordp (2). A factor 2i − 1 is divisible by p exactly when r | i.
+The standard lifting-the-exponent calculation gives
+vp (2rm − 1) = vp (2r − 1) + vp (m)
+
+(m ≥ 1).
+
+With M = ⌊k/r⌋,
+vp (Pk ) = M vp (2r − 1) + vp (M !) = Op (k).
+Summing over the finitely many odd primes p ≤ ∆ shows that the base-two logarithm of the ≤ ∆
+prime part of Pk is O∆ (k). Removing it leaves a divisor supported only on primes greater than ∆
+of size at least
+2k(k−1)/2−C∆ k .
+This divisor also divides | GL(k, F2 )|, proving the claim.
+
+5.4
+
+The CSS form of the no-go theorem
+
+We can now combine the three ingredients.
+Lemma 5.7 (CSS length lowerbound). For every integer W ≥ 1 there is a constant CW such that
+the following holds. If
+w(VX , VZ ) ≤ W,
+
+A(PAut(VX , VZ )) = GL(k, F2 ),
+
+d > W,
+
+then
+(1 + 2W !W W )n ≥ 2k(k−1)/2−CW k .
+
+(3)
+
+In particular,
+log n = ΩW (k 2 ).
+Proof. Because d = min{dX , dZ } > W , Lemma 5.3 applies. By Lemma 5.4, there is a connected
+graph component Γ∗ such that
+|V (Γ∗ )| ≤ (1 + 2W !W W )n,
+
+∆(Γ∗ ) ≤ ∆(W ),
+
+and a subgroup H ≤ Aut(Γ∗ ) admitting a surjection
+H ↠ GL(k, F2 ).
+19
+
+Apply Lemma 5.5 to any vertex v ∈ V (Γ∗ ) and then Lemma 5.6 with ∆ = ∆(W ). Since the orbit
+Hv is contained in V (Γ∗ ),
+(1 + 2W !W W )n ≥ |V (Γ∗ )| ≥ |Hv| ≥ | GL(k, F2 )|>∆(W ) ≥ 2k(k−1)/2−C∆(W ) k .
+Renaming the last constant as CW gives (3).
+The CSS argument already gives the promised distance ceiling on this subclass.
+Theorem 5.8 (CSS distance no-go). Let
+(t)
+
+(t)
+
+{(VX , VZ )}t≥1
+be an unbounded family of binary CSS pairs with lengths nt , logical dimensions kt , generator weights
+wt , and distances dt . Suppose
+p
+(t)
+(t)
+A(PAut(VX , VZ )) = GL(kt , F2 ),
+kt = ω( log nt ),
+wt = O(1).
+Then, for all sufficiently large t,
+dt ≤ wt .
+√
+In particular, every bounded-check-weight phantom family with k = ω( log n) has bounded distance.
+Proof. Choose
+W with wt ≤ W for all sufficiently large t. Since the family is unbounded and
+√
+kt = ω( log nt ), we have kt → ∞.
+Suppose, for contradiction, that dt > wt for infinitely many t. The integer wt takes values in
+the finite set {0, 1, . . . , W }, so after passing to an infinite subsequence it is constant, say wt = W0 .
+(t)
+(t)
+The case W0 = 0 cannot
+√ occur on an unbounded subsequence: then VX = VZ = 0, so kt = nt ,
+contradicting kt = ω( log nt ). Thus W0 ≥ 1.
+Along this subsequence, dt > W0 . By Lemma 5.7,
+log2 nt ≥
+
+kt (kt − 1)
+− CW0 kt − OW0 (1) = ΩW0 (kt2 ).
+2
+
+√
+But kt = ω( log nt ) also gives log nt = o(kt2 ), a contradiction as kt → ∞. Hence only finitely many
+members can satisfy dt > wt .
+Remark 5.9 (Where logical scaling enters). The local combinatorial part of the proof does not use an
+asymptotic hypothesis on k. The stronger finite-length√statement is Lemma 5.7: whenever d > W ,
+one must pay log n = ΩW (k 2 ). The hypothesis k = ω( log n) is used only to contradict this lower
+bound.
+Remark 5.10 (Relation to qLDPC). The theorem assumes only a bounded-weight basis for each
+stabilizer space. It therefore applies a fortiori to standard qLDPC families, which additionally
+require bounded qubit degree. No bounded-degree hypothesis is needed for the no-go. In particular,
+the qLDPC families of Corollary 4.5 and Theorem 1.2 lie above the square-root-logarithmic threshold
+and necessarily remain at constant distance, exactly as their construction does.
+
+20
+
+5.5
+
+General stabilizer codes
+
+We now prove the obstruction in the full setting of Definition 2.1. The preceding CSS argument
+remains in the paper because its unique-active-component step is particularly easy to understand:
+it uses only the fact that the natural GL(k, F2 )-module has no invariant direct-sum system. For an
+arbitrary stabilizer code, the corresponding step uses the symplectic logical module V ⊕ V ∗ and the
+following observation.
+Lemma 5.11 (Invariant logical subspaces). Let k = dim V ≥ 3 and let GL(V ) act on L = V ⊕ V ∗
+through ρ (see Definition 2.1). The only invariant subspaces of L are
+0,
+
+0 ⊕ V ∗,
+
+V ⊕ 0,
+
+L.
+
+The middle two are Lagrangian and, in particular, degenerate under the restricted symplectic form.
+Proof. The natural modules V and V ∗ are irreducible: the orbit of any nonzero vector spans the
+whole module. They are not isomorphic as GL(V )-modules when k ≥ 3. Indeed, an equivariant
+isomorphism T : V → V ∗ would define a nonzero bilinear form B(x, y) := T (x)(y) satisfying
+
+B(F x, F y) = T (F x)(F y) = T (x) ◦ F −1 (F y) = B(x, y),
+for F ∈ GL(V ).
+In a basis {e1 , . . . , ek } ⊂ V , invariance under coordinate permutations would force
+B(ei , ei ) = B(e1 , e1 ) =: a,
+
+B(ei , ej ) = B(e1 , e2 ) =: b,
+
+for all i and j ̸= i.
+
+For the transvection τ (e1 ) = e1 + e2 fixing the other basis vectors, invariance gives
+a = B(e1 , e1 ) = B(e1 + e2 , e1 + e2 ) = a + b + b + a = 0
+and, since k ≥ 3,
+b = B(e1 , e3 ) = B(e1 + e2 , e3 ) = b + b = 0.
+Thus B = 0, contradicting that T is an isomorphism, and hence V ̸∼
+= V ∗ as GL(V )-modules.
+∗
+Now let U ≤ V ⊕ V be invariant, and denote the coordinate projections by πV and πV ∗ . By
+irreducibility, each image is either zero or the entire corresponding module. If one image is zero,
+irreducibility gives one of 0, V ⊕ 0, or 0 ⊕ V ∗ . Suppose instead that both images are surjective. The
+projection kernels are invariant and satisfy
+ker(πV |U ) = U ∩ (0 ⊕ V ∗ ) ∈ {0, 0 ⊕ V ∗ },
+
+ker(πV ∗ |U ) = U ∩ (V ⊕ 0) ∈ {0, V ⊕ 0}.
+
+If either kernel is nonzero, U contains the corresponding summand, and surjectivity of the other
+projection then gives U = L. If both kernels vanish, both projections are isomorphisms and
+T := πV ∗ |U ◦ (πV |U )−1 : V −→ V ∗
+is a GL(V )-equivariant isomorphism, contradicting V ∼
+̸= V ∗ . This proves the list.
+Finally, for x, y ∈ V and f, g ∈ V ∗ , eq. (2) gives
+ω((x, 0), (y, 0)) = 0,
+
+ω((0, f ), (0, g)) = 0.
+
+Thus the restricted form on either middle subspace is identically zero. Each has dimension
+k = 12 dim L, so both are maximal isotropic, equivalently Lagrangian.
+21
+
+General Pauli words with the same support can have different X, Y , and Z labels. The sunflower
+step must therefore remember the labels on the common core.
+Definition 5.12 (Stabilizer atom). A nonzero a ∈ S of weight wtq (a) ≤ W is a stabilizer atom if
+it cannot be written as a = b + c with nonzero b, c ∈ S such that suppq (b) ∩ suppq (c) = ∅. Let
+A(S, W ) denote the set of stabilizer atoms of weight at most W .
+Lemma 5.13 (Stabilizer atomic incidence bound). Suppose w(S) ≤ W and d(S) > W . Then
+A(S, W ) is a canonical PAut(S)-invariant spanning set of S, and every physical coordinate belongs
+to the supports of at most
+Fstab (W ) := 3W W ! (W + 1)3W − 1
+
+W
+
+.
+
+(4)
+
+atoms from A(S, W ).
+Proof. The spanning, canonicity, and PAut(S)-invariance assertions follow from the recursivesplitting argument, just as in the proof of Lemma 5.3.
+Fix a coordinate q. A fixed support of size at most W carries at most 3W nonzero Pauli labellings.
+If more than Fstab (W ) atoms contain q, their supports therefore include more than
+W ! (W + 1)3W − 1
+
+W
+
+distinct sets. By Lemma 5.1, these contain a sunflower of (W + 1)3W supports
+C ⊔ Pj ,
+where q ∈ C and the petals are pairwise disjoint. There are at most 3|C| ≤ 3W possible Pauli
+restrictions to C. We may consequently choose W +1 atoms aj with the same nonzero core restriction
+c and write
+aj = c + pj ,
+suppq (pj ) = Pj .
+From this point, the sunflower contradiction proceeds exactly as in the proof of Lemma 5.3: a
+weight-W basis of S and isotropy imply that c, pi ∈ S ⊥s , while W < d(S) forces every nonzero such
+word into S, contradicting atomicity for any nonempty petal.
+Form the bipartite incidence graph Γ(S, W ) whose vertices are the physical coordinates and the
+atoms in A(S, W ), with adjacency given by support incidence.
+Lemma 5.14 (Active stabilizer component). Let S be a phantom stabilizer code with k ≥ 3,
+w(S) ≤ W , and d(S) > W . Precisely one connected component Γ∗ of Γ(S, W ) has nonzero logical
+Pauli space. It is invariant under the subgroup of PAut(S) realizing the standard logical GL(k, F2 ),
+and the image H ≤ Aut(Γ∗ ) of the restriction map has a quotient isomorphic to GL(k, F2 ). Moreover,
+|V (Γ)| ≤ (1 + Fstab (W ))n,
+
+∆(Γ) ≤ ∆stab (W ) := max{W, Fstab (W )}.
+
+Proof. The size and degree estimates follow immediately from Lemma 5.13, just as in the CSS case.
+For a connected component C, let IC be its physical-coordinate set and let SC ≤ P(IC ) be the span
+of its atoms (see eq. (1)). Since the atoms span S,
+M
+M
+S=
+SC ,
+L = S ⊥s /S =
+LC ,
+LC := SC⊥s /SC .
+C
+
+C
+
+22
+
+Every LC is nondegenerate. Indeed, if a class represented by u ∈ SC⊥s is orthogonal to all of SC⊥s /SC ,
+then u ∈ (SC⊥s )⊥s = SC , so the class is zero.
+Let PAut0 ≤ PAut(S) be the inverse image of the standard subgroup ρ(GL(V )) under the logical
+action. It permutes the nonzero summands LC . Let r be the number of nonzero summands. The
+kernel of PAut0 ↠ GL(V ) acts trivially on L and hence fixes every LC , so the permutation action
+factors as
+PAut0 ↠ GL(V ) −→ Sr .
+Every nonzero LC is nondegenerate and therefore has dimension at least two, giving 2k ≥ r · 2
+and hence r ≤ k. For k ≥ 3, the group GL(V ) ∼
+= GL(k, F2 ) is simple. A nontrivial homomorphism
+GL(k, F2 ) → Sr would therefore be injective, which is impossible because r ≤ k and | GL(k, F2 )| > k!.
+Hence every LC is individually GL(V )-invariant.
+By Lemma 5.11, a proper nonzero invariant candidate is V ⊕ 0 or 0 ⊕ V ∗ . Both are Lagrangian
+and have degenerate restricted symplectic form, whereas every LC is nondegenerate. Thus any
+nonzero LC must equal all of L. There is consequently a unique logically active component Γ∗ , and
+it is PAut0 -invariant.
+Let H be the image of PAut0 → Aut(Γ∗ ). Two elements having the same restriction to Γ∗
+induce the same action on L∗ = L. The logical action therefore factors through a surjection
+H ↠ GL(k, F2 ).
+The remainder of the CSS proof is insensitive to the CSS decomposition: it uses only the
+bounded-degree graph and its large logical quotient. We therefore obtain the generalized length
+lowerbound.
+Lemma 5.15 (Stabilizer length lowerbound). For every integer W ≥ 1, there is a constant CW such
+that every binary phantom stabilizer code S encoding k ≥ 3 qubits with w(S) ≤ W and d(S) > W
+satisfies
+n ≥ 2k(k−1)/2−CW k .
+In particular, log n = ΩW (k 2 ).
+Proof. By Lemma 5.14, the active component Γ∗ has maximum degree at most ∆stab (W ), at most
+(1 + Fstab (W ))n vertices, and an automorphism subgroup H surjecting onto GL(k, F2 ). Apply
+Lemmas 5.5 and 5.6 to any vertex of Γ∗ , with ∆ = ∆stab (W ). This gives
+(1 + Fstab (W ))n ≥ |V (Γ∗ )| ≥ 2k(k−1)/2−C∆stab (W ) k ,
+and the factor depending only on W can be absorbed by enlarging the constant in the exponent.
+Theorem 1.3 (Distance no-go). Let {St } be an √
+unbounded family of binary phantom stabilizer
+codes with lengths nt , logical dimensions kt = ω( log nt ), generator weights w(St ) = O(1), and
+distances d(St ). Then d(St ) ≤ w(St ) for all sufficiently large t.
+Proof. The proof of Theorem 5.8 applies verbatim after passing to an infinite subsequence on
+which the bounded integer w(St ) is constant and using Lemma 5.15. The hypothesis kt ≥ 3 holds
+automatically for all sufficiently large t because there are only finitely many stabilizer codes of
+bounded length.
+
+23
+
+6
+
+Conclusions and open questions
+
+The results give a sharp scaling-level picture of binary phantom stabilizer codes. The hardness and
+constructions are witnessed within the CSS subclass, while the distance obstruction holds for the
+full stabilizer class.
+Regime for phantom stabilizer codes
+
+Status established here
+
+Recognition, even for k = 2
+
+GI-hard, already on CSS inputs
+
+w, ∆ ≤ 9, k = Θ(log n), d = 3
+
+CSS qLDPC witnesses, n = 7(2k − 1)(2k − 1 − k)
+
+w, ∆ = O(1), k = Θ(log n), d ≥ D
+√
+w = O(1), k = ω( log n)
+
+CSS qLDPC witnesses at distance at least any fixed D
+General stabilizers satisfy d ≤ w eventually
+
+The construction and no-go theorem are complementary statements about phantom stabilizer
+codes. For any prescribed constant distance D, the degree-split CSS construction followed by fixedblock concatenation yields a rate optimal qLDPC family of phantom stabilizer codes with both check
+weight and qubit degree bounded in terms of D alone. Conversely,
+in every bounded-check-weight
+√
+family of binary phantom stabilizer codes with k = ω( log n), the distance cannot exceed the
+intrinsic check weight eventually. Thus qLDPC sparsity and maximal logarithmic logical scaling are
+compatible with phantomness, but only at bounded distance; more generally, any growing distance
+above the square-root-logarithmic threshold forces stabilizer-generator weight itself to grow.
+There are several natural directions beyond the present work.
+Problem 6.1 (Exact complexity). Determine which complexity class the phantomness recognition
+problem belongs to, or identify a specific decision problem to which it is polynomial-time equivalent.
+Theorem 1.1 proves GI-hardness even for k = 2 and CSS inputs, but does not settle this classification.
+Problem 6.2 (Below the no-go threshold). The quantitative theorem allows d > W only when n is
+2
+at least 2ΩW (k ) . Is this scale attainable? More generally,√characterize the optimal tradeoff among
+n, k, w, and d for phantom stabilizer codes when k = O( log n).
+Problem 6.3 (Full phantomness beyond the present model). Can either obstruction be avoided
+while retaining the full standard logical GL(k, F2 ) action by enlarging the coding or implementation
+model? In particular, consider the following possibilities.
+1. Consider more general, possibly non-stabilizer subspace codes or subsystem codes.
+2. Enlarge the admissible physical permutations by introducing Floquet-style code switching.
+Problem 6.4 (Partial phantomness). Can either obstruction be avoided by requiring only a
+task-specific subgroup rather than full phantomness? Two natural targets are:
+(i) SWAP phantomness, in which physical permutations realize every permutation of a fixed
+logical basis, as in Section 3.4;
+(ii) GHZ-preparation phantomness, in which a physical permutation need only realize the logical
+transformation
+|0k ⟩ + |1k ⟩
+√
+|+⟩|0⟩⊗(k−1) 7−→
+.
+2
+
+24
+
+Acknowledgment
+We thank Jonathan Allcock for helpful discussions. The GI-hardness result for SWAP phantomness
+(Section 3.4) and the open problem on partial phantomness are due to him.
+The results of this paper were developed primarily through interactions with ChatGPT and
+Rethlas [JGJ+ 26], which provided the main technical approaches. Initial prompts about the
+authors’ conjecture that phantomness recognition is NP-complete led ChatGPT 5.6-Sol to suggest
+classical code equivalence; a follow-up request produced the GI-hardness reduction. Prompts about
+the authors’ conjecture that bounded check weight forces bounded logical dimension produced a
+counterexample, and further requests for bounded qubit degree led to the qLDPC construction.
+Attempts to obtain growing distance yielded only constant-distance constructions, prompting
+the authors to conjecture the distance no-go theorem. Rethlas, using Codex with gpt-5.6-sol,
+produced the CSS proof, and further interactions in ChatGPT extended it to general stabilizer
+codes. The initial manuscript draft was also generated by ChatGPT, which the authors manually
+checked and revised.
+With Archon’s assistance [JGJ+ 26], the authors formalized and machine-checked in Lean the
+many-one reduction (excluding its polynomial-time assertion), the complete qLDPC construction,
+and the CSS distance no-go theorem. The Lean repository will be made public soon.
+Throughout the investigation, the authors formulated questions and conjectures, evaluated
+proposed arguments, and redirected unsuccessful approaches. The authors take full responsibility
+for the correctness and presentation of the final manuscript.
+
+References
+[DKLP02] Eric Dennis, Alexei Kitaev, Andrew Landahl, and John Preskill. Topological quantum memory. Journal of Mathematical Physics, 43(9):4452–4505, 2002. DOI:
+10.1063/1.1499754.
+[DM03] Jeroen Dehaene and Bart De Moor. The clifford group, stabilizer states, and linear
+and quadratic operations over GF(2). Physical Review A, 68(4):042318, 2003. DOI:
+10.1103/PhysRevA.68.042318.
+[ER60] Paul Erdős and Richard Rado. Intersection theorems for systems of sets. Journal of the
+London Mathematical Society, 35(1):85–90, 1960. DOI: 10.1112/jlms/s1-35.1.85.
+[GJ26] Jérôme Guyot and Samuel Jaques. On the addressability problem on CSS codes.
+Quantum, 10:2145, 2026. DOI: 10.22331/q-2026-06-30-2145.
+[Got97] Daniel Gottesman. Stabilizer Codes and Quantum Error Correction. PhD thesis,
+California Institute of Technology, 1997. DOI: 10.7907/rzr7-dt72.
+[Has21] Matthew B. Hastings. On quantum weight reduction, 2021.
+arXiv:2102.10030 [quant-ph].
+
+arXiv preprint
+
+[HHO21] Matthew B. Hastings, Jeongwan Haah, and Ryan O’Donnell. Fiber bundle codes:
+breaking the N 1/2 polylog(N ) barrier for quantum LDPC codes. In Proceedings of the
+53rd Annual ACM SIGACT Symposium on Theory of Computing, pages 1276–1288,
+2021. DOI: 10.1145/3406325.3451005.
+
+25
+
+[HTL+ 26] Keming He, Ziao Tang, Zetong Li, Ge Bai, and Xin Wang. Logical entangling with
+phantom codes in hypergraph products, 2026. arXiv preprint arXiv:2607.12948 [quantph].
+[JGJ+ 26] Haocheng Ju, Guoxiong Gao, Jiedong Jiang, Bin Wu, Zeming Sun, Shurui Liu, Leheng
+Chen, Yutong Wang, Yuefeng Wang, Zichen Wang, Wanyi He, Peihao Wu, Liang Xiao,
+Ruochuan Liu, Bryan Dai, and Bin Dong. Automated conjecture resolution with formal
+verification, 2026. arXiv preprint arXiv:2604.03789 [cs.LG].
+[KGD+ 26] Jin Ming Koh, Anqi Gong, Andrei C. Diaconu, Daniel Bochen Tan, Alexandra A. Geim,
+Michael J. Gullans, Norman Y. Yao, Mikhail D. Lukin, and Shayan Majidy. Entangling
+logical qubits without physical operations, 2026. arXiv preprint arXiv:2601.20927
+[quant-ph].
+[KL96] Emanuel Knill and Raymond Laflamme. Concatenated quantum codes, 1996. arXiv
+preprint arXiv:quant-ph/9608012 [quant-ph].
+[MM26] Arthur S. Morris and Daniel Malz. Constraints on phantom codes from automorphism
+group bounds. Physical Review Letters, 2026. DOI: 10.1103/m79r-w9dr. Accepted for
+publication.
+[MS77] Florence J. MacWilliams and Neil J. A. Sloane. The Theory of Error-Correcting Codes,
+volume 16 of North-Holland Mathematical Library. North-Holland, Amsterdam, 1977.
+DOI: 10.1016/S0924-6509(08)X7030-8.
+[PR97] Erez Petrank and Ron M. Roth. Is code equivalence easy to decide? IEEE Transactions
+on Information Theory, 43(5):1602–1604, 1997. DOI: 10.1109/18.623157.
+[SKW+ 25] Hasan Sayginel, Stergios Koutsioumpas, Mark Webster, Abhishek Rajput, and Dan E.
+Browne. Fault-tolerant logical clifford gates from code automorphisms. PRX Quantum,
+6:030343, 2025. DOI: 10.1103/vf7v-cpq9.
+[Ste96] A. M. Steane. Error correcting codes in quantum theory. Physical Review Letters,
+77(5):793–797, 1996. DOI: 10.1103/PhysRevLett.77.793.
+[ZSF12] Jens Zumbrägel, Vitaly Skachek, and Mark F. Flanagan. On the pseudocodeword
+redundancy of binary linear codes. IEEE Transactions on Information Theory, 58(7):4848–
+4861, 2012. DOI: 10.1109/TIT.2012.2193661.
+
+26
+
+
