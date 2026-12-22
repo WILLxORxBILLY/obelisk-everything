@@ -1,0 +1,75 @@
+{
+  "default": {
+    "wave facet (s=1)": {
+      "restarts": 8,
+      "iters": 400,
+      "val_mean_sq_err": 0.03615609735107973,
+      "val_mean_tv": 0.1759891819976946,
+      "val_ratio_to_identity": 2.0372710860129097
+    },
+    "classical per-axis chain": {
+      "restarts": 8,
+      "iters": 400,
+      "val_mean_sq_err": 0.03914081232040552,
+      "val_mean_tv": 0.1742864304305899,
+      "val_ratio_to_identity": 2.2054494557067765
+    },
+    "wave facet (s=gap_years)": {
+      "restarts": 8,
+      "iters": 400,
+      "val_mean_sq_err": 0.059316668564451044,
+      "val_mean_tv": 0.207336937349397,
+      "val_ratio_to_identity": 3.3422892026082627
+    },
+    "pooled 8x8 operator": {
+      "restarts": 1,
+      "iters": 3000,
+      "val_mean_sq_err": 0.02399153879126699,
+      "val_mean_tv": 0.12874525524563687,
+      "val_ratio_to_identity": 1.3518402667688836
+    }
+  },
+  "tuned": {
+    "classical per-axis chain": {
+      "restarts": 4,
+      "iters": 200,
+      "val_mean_sq_err": 0.03914081232040552,
+      "val_mean_tv": 0.1742864304305899,
+      "val_ratio_to_identity": 2.2054494557067765
+    },
+    "pooled 8x8 operator": {
+      "restarts": 1,
+      "iters": 6000,
+      "val_mean_sq_err": 0.023735537762571653,
+      "val_mean_tv": 0.12832583214394255,
+      "val_ratio_to_identity": 1.3374154938547516
+    },
+    "wave facet (s=1)": {
+      "restarts": 4,
+      "iters": 200,
+      "val_mean_sq_err": 0.03603010010426065,
+      "val_mean_tv": 0.1756807236472819,
+      "val_ratio_to_identity": 2.030171576755335
+    },
+    "wave facet (s=gap_years)": {
+      "restarts": 16,
+      "iters": 200,
+      "val_mean_sq_err": 0.048610744406813046,
+      "val_mean_tv": 0.1765807225195441,
+      "val_ratio_to_identity": 2.739047389101206
+    }
+  },
+  "baselines": {
+    "identity": {
+      "mean_sq_err": 0.017747317771951446,
+      "mean_tv": 0.08537575481256915,
+      "n": 8
+    },
+    "uniform": {
+      "mean_sq_err": 0.39999347005527364,
+      "mean_tv": 0.6436720922935222,
+      "n": 8
+    }
+  },
+  "chosen": "pooled 8x8 operator"
+}

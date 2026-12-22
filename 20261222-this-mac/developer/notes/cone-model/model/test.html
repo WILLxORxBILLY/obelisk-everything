@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cone model tests</title>
+<style>
+  body { background: #fff; color: #111; font: 14px/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; margin: 16px; max-width: 900px; }
+  h1 { font-size: 18px; font-weight: 600; }
+  table { border-collapse: collapse; margin: 8px 0; }
+  td, th { border-bottom: 1px solid #ddd; padding: 3px 10px; text-align: left; font-variant-numeric: tabular-nums; }
+  #summary { font-size: 16px; font-weight: 600; }
+  .fail { color: #a00; } .pass { color: #060; }
+  pre { white-space: pre-wrap; font-size: 12px; background: #f6f6f6; padding: 8px; }
+</style>
+</head>
+<body>
+<h1>Cone model tests</h1>
+<p>Loads <code>model.js</code>, <code>state.js</code> and <code>tests/vectors.json</code> (written by <code>tests/gen_vectors.py</code> from <code>py/cone_model.py</code> and <code>py/wave_facet.py</code>) and runs every vector, then the pipeline and schema properties, through <code>tests/checks.js</code>. Tolerance 1e-9, absolute or relative, whichever is larger. Agent-written 2026-11-07; version 3 checks 2026-11-08.</p>
+<p id="summary">running…</p>
+<table id="groups"><tr><th>group</th><th>run</th><th>passed</th><th>failed</th></tr></table>
+<h2 style="font-size:15px">First failures</h2>
+<pre id="fails">none</pre>
+<script src="model.js"></script>
+<script src="state.js"></script>
+<script src="tests/checks.js"></script>
+<script>
+(function () {
+  fetch('tests/vectors.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (V) {
+    var R = window.ConeChecks.run(window.ConeModel, V, window.ConeState), tbl = document.getElementById('groups');
+    R.groups.forEach(function (g) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + g.name + '</td><td>' + g.run + '</td><td>' + g.pass + '</td><td class="' + (g.fail ? 'fail' : 'pass') + '">' + g.fail + '</td>';
+      tbl.appendChild(tr);
+    });
+    var sm = document.getElementById('summary');
+    sm.textContent = R.run + ' run, ' + (R.run - R.failed) + ' passed, ' + R.failed + ' failed';
+    sm.className = R.failed ? 'fail' : 'pass';
+    document.getElementById('fails').textContent = R.fails.length ? R.fails.join('\n') : 'none';
+    window.TEST_RESULT = { run: R.run, failed: R.failed, groups: R.groups };
+  }).catch(function (e) {
+    document.getElementById('summary').textContent = 'could not load tests/vectors.json: ' + e.message;
+    document.getElementById('summary').className = 'fail';
+  });
+})();
+</script>
+</body>
+</html>

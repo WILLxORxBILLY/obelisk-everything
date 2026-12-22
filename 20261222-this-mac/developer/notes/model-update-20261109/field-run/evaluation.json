@@ -1,0 +1,90 @@
+{
+ "F1": {
+  "C1": true,
+  "C2": false,
+  "C3": true,
+  "P1": false,
+  "P2": false
+ },
+ "arrivals": {
+  "C1": {
+   "outer": 11,
+   "input": 15,
+   "inner": 21,
+   "output": 27
+  },
+  "C2": {
+   "outer": 11,
+   "input": 15,
+   "inner": 20,
+   "output": 14
+  },
+  "C3": {
+   "outer": 11,
+   "input": 15,
+   "inner": 21,
+   "output": 27
+  },
+  "P1": {
+   "outer": 11,
+   "input": 14,
+   "inner": 19,
+   "output": 13
+  },
+  "P2": {
+   "outer": 11,
+   "input": 14,
+   "inner": 19,
+   "output": 13
+  }
+ },
+ "sustained": {
+  "C1": true,
+  "C2": false,
+  "C3": true
+ },
+ "F2_C1": true,
+ "F2_detail": {
+  "firstM": 11,
+  "firstK": 13,
+  "K_total": 298
+ },
+ "F3": false,
+ "F3_detail": {
+  "p_C1": 0.6496598639455783,
+  "p_C3": 0.6181229773462783
+ },
+ "F2_F3_family_P": "not expressible: the walk is closed and unitary (no load, no fading, no second species)",
+ "sanity": {
+  "no_trigger_activity": {
+   "C1b": 0,
+   "C2b": 0,
+   "C3b": 0
+  },
+  "P_norm_error": {
+   "P1": 6.661338147750939e-16,
+   "P2": 1.2212453270876722e-15
+  },
+  "P_outside_cone": {
+   "P1": 0.0,
+   "P2": 0.0
+  }
+ },
+ "activity_totals": {
+  "C1": {
+   "M": 290,
+   "K": 298,
+   "last_M_moment": 300
+  },
+  "C2": {
+   "M": 48,
+   "K": 90,
+   "last_M_moment": 49
+  },
+  "C3": {
+   "M": 290,
+   "K": 328,
+   "last_M_moment": 300
+  }
+ }
+}

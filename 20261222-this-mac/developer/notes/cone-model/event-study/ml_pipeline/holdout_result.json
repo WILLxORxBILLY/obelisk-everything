@@ -1,0 +1,180 @@
+{
+  "no_response": {
+    "mse": 0.2026597893527464,
+    "ratio_to_no_response": 1.0,
+    "per_channel": {
+      "outer": {
+        "mse": 0.030246054339659958,
+        "cells": 60
+      },
+      "counter_search": {
+        "mse": 0.014047990006195514,
+        "cells": 60
+      },
+      "output": {
+        "mse": 0.18996209944635242,
+        "cells": 60
+      },
+      "counter": {
+        "mse": 0.5763830136187776,
+        "cells": 60
+      }
+    }
+  },
+  "persistence": {
+    "mse": 0.18121982225930816,
+    "ratio_to_no_response": 0.8942070986952416,
+    "per_channel": {
+      "outer": {
+        "mse": 0.023526165901738373,
+        "cells": 60
+      },
+      "counter_search": {
+        "mse": 0.011886606018098133,
+        "cells": 60
+      },
+      "output": {
+        "mse": 0.24254578510673616,
+        "cells": 60
+      },
+      "counter": {
+        "mse": 0.44692073201066,
+        "cells": 60
+      }
+    }
+  },
+  "average_response": {
+    "mse": 0.20572177512287101,
+    "ratio_to_no_response": 1.0151089951287524,
+    "per_channel": {
+      "outer": {
+        "mse": 0.023643176538708562,
+        "cells": 60
+      },
+      "counter_search": {
+        "mse": 0.011888279167098365,
+        "cells": 60
+      },
+      "output": {
+        "mse": 0.21097263116689957,
+        "cells": 60
+      },
+      "counter": {
+        "mse": 0.5763830136187776,
+        "cells": 60
+      }
+    }
+  },
+  "law_directed": {
+    "mse": 0.1947082285309861,
+    "ratio_to_no_response": 0.9607639934534821,
+    "per_channel": {
+      "outer": {
+        "mse": 0.05402449087192473,
+        "cells": 60
+      },
+      "counter_search": {
+        "mse": 0.012504625770587982,
+        "cells": 60
+      },
+      "output": {
+        "mse": 0.2653830654707717,
+        "cells": 60
+      },
+      "counter": {
+        "mse": 0.44692073201066,
+        "cells": 60
+      }
+    }
+  },
+  "law_undirected": {
+    "mse": 0.16613785413146948,
+    "ratio_to_no_response": 0.8197869674200272,
+    "per_channel": {
+      "outer": {
+        "mse": 0.10968024093066035,
+        "cells": 60
+      },
+      "counter_search": {
+        "mse": 0.011886606018098133,
+        "cells": 60
+      },
+      "output": {
+        "mse": 0.09606383756645943,
+        "cells": 60
+      },
+      "counter": {
+        "mse": 0.44692073201066,
+        "cells": 60
+      }
+    }
+  },
+  "per_episode": [
+    {
+      "start": "2022-02-24",
+      "first_event": "A federal jury convicted Thao, Kueng and Lane of depriving Floyd of hi",
+      "no_response": 0.5170409141838989,
+      "persistence": 0.11953662362858732,
+      "average_response": 0.5124892936722383,
+      "law_directed": 0.11961700939343718,
+      "law_undirected": 0.13626148840590094
+    },
+    {
+      "start": "2023-01-03",
+      "first_event": "Keenan Anderson, a Black teacher and cousin of Black Lives Matter co-f",
+      "no_response": 0.24979312555134014,
+      "persistence": 0.41244789920036123,
+      "average_response": 0.2550432247430076,
+      "law_directed": 0.4793982084914657,
+      "law_undirected": 0.32609473146293716
+    },
+    {
+      "start": "2023-01-27",
+      "first_event": "The City of Memphis released body-camera and surveillance video of the",
+      "no_response": 0.12503889468423265,
+      "persistence": 0.23502709815621695,
+      "average_response": 0.14166018496212618,
+      "law_directed": 0.23440433495124757,
+      "law_undirected": 0.19516032262154573
+    },
+    {
+      "start": "2023-11-16",
+      "first_event": "A federal judge declared a mistrial in Brett Hankison's civil rights t",
+      "no_response": 0.08773433562471568,
+      "persistence": 0.10355583592185648,
+      "average_response": 0.08827543974123502,
+      "law_directed": 0.10280934801226231,
+      "law_undirected": 0.11334953258831597
+    },
+    {
+      "start": "2025-07-21",
+      "first_event": "A federal judge sentenced Brett Hankison to 33 months in prison, rejec",
+      "no_response": 0.03369167671954458,
+      "persistence": 0.03553165438951896,
+      "average_response": 0.03114073249574803,
+      "law_directed": 0.03731224180651779,
+      "law_undirected": 0.05982319557864776
+    }
+  ],
+  "sign_tests_holdout": {
+    "counter_search peaks after outer": {
+      "episodes": 5,
+      "after": 5,
+      "before": 0,
+      "same_week": 0
+    },
+    "counter peaks after output": {
+      "episodes": 5,
+      "after": 4,
+      "before": 1,
+      "same_week": 0
+    },
+    "output peaks after outer": {
+      "episodes": 5,
+      "after": 2,
+      "before": 3,
+      "same_week": 0
+    }
+  },
+  "holdout_episodes": 5
+}

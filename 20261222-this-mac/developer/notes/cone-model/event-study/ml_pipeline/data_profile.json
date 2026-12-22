@@ -1,0 +1,117 @@
+{
+  "schema_version": "1",
+  "created": "2026-11-08",
+  "shape": {
+    "n_rows": 709,
+    "n_cols": 7,
+    "memory_mb": 0.04,
+    "sampled": false,
+    "sample_rows": null
+  },
+  "target": {
+    "name": "output_next",
+    "task": "regression",
+    "n_classes": null,
+    "class_balance": null,
+    "minority_frac": null
+  },
+  "columns": {
+    "week": {
+      "kind": "datetime",
+      "missing_frac": 0.0,
+      "n_unique": 709,
+      "unique_frac": 1.0,
+      "start": "2012-05-28",
+      "end": "2025-12-22"
+    },
+    "outer": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 71,
+      "unique_frac": 0.1001,
+      "min": 0.0,
+      "median": 0.4199,
+      "max": 4.6151,
+      "skew": 2.453,
+      "outlier_frac": 0.0395
+    },
+    "counter_search": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 124,
+      "unique_frac": 0.1749,
+      "min": 1.9901,
+      "median": 2.8904,
+      "max": 4.9273,
+      "skew": 0.8324,
+      "outlier_frac": 0.0324
+    },
+    "output": {
+      "kind": "numeric",
+      "missing_frac": 0.2638,
+      "n_unique": 153,
+      "unique_frac": 0.2158,
+      "min": 0.0,
+      "median": 3.5259,
+      "max": 8.1859,
+      "skew": -0.0803,
+      "outlier_frac": 0.0
+    },
+    "counter": {
+      "kind": "numeric",
+      "missing_frac": 0.3385,
+      "n_unique": 29,
+      "unique_frac": 0.0409,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 4.0073,
+      "skew": 1.9549,
+      "outlier_frac": 0.0874
+    },
+    "input": {
+      "kind": "numeric",
+      "missing_frac": 0.0437,
+      "n_unique": 30,
+      "unique_frac": 0.0423,
+      "min": 2.1972,
+      "median": 3.1355,
+      "max": 3.6636,
+      "skew": -0.5584,
+      "outlier_frac": 0.0088
+    },
+    "output_next": {
+      "kind": "numeric",
+      "missing_frac": 0.2638,
+      "n_unique": 153,
+      "unique_frac": 0.2158,
+      "min": 0.0,
+      "median": 3.5259,
+      "max": 8.1859,
+      "skew": -0.0803,
+      "outlier_frac": 0.0
+    }
+  },
+  "duplicates": {
+    "exact_row_frac": 0.0
+  },
+  "constant_columns": [],
+  "high_cardinality_categoricals": [],
+  "datetime_columns": [
+    "week"
+  ],
+  "time_col": "week",
+  "group_col": null,
+  "entity_candidates": [],
+  "leakage_suspects": [],
+  "traits": {
+    "n_rows": 709,
+    "n_features": 6,
+    "task": "regression",
+    "minority_frac": null,
+    "has_datetime": true,
+    "has_groups": false,
+    "small_data": true,
+    "imbalanced": false,
+    "high_card_categoricals": []
+  }
+}

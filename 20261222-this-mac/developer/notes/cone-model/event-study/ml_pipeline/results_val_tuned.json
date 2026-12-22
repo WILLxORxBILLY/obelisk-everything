@@ -1,0 +1,68 @@
+{
+  "law_directed": {
+    "loop": true,
+    "with_org": false,
+    "h": 4,
+    "scale": 12,
+    "gains": {
+      "outer": 0.270466890529601,
+      "counter_search": 2.104767733336545,
+      "output": -7.058478874104719,
+      "counter": 0.0
+    },
+    "train_sse": 201.53967019821783,
+    "mse": 1.1480899404833282,
+    "ratio_to_no_response": 0.7965818551939627,
+    "per_channel": {
+      "outer": {
+        "mse": 0.489476258408804,
+        "cells": 120
+      },
+      "counter_search": {
+        "mse": 0.4507760227985314,
+        "cells": 120
+      },
+      "output": {
+        "mse": 2.1836575159624494,
+        "cells": 120
+      },
+      "counter": {
+        "mse": 1.4684499647635285,
+        "cells": 120
+      }
+    }
+  },
+  "law_undirected": {
+    "loop": false,
+    "with_org": false,
+    "h": 3,
+    "scale": 2,
+    "gains": {
+      "outer": 1.599251134883778,
+      "counter_search": 0.0,
+      "output": 118.97215166390093,
+      "counter": 0.0
+    },
+    "train_sse": 228.32415754309653,
+    "mse": 0.9761406599604958,
+    "ratio_to_no_response": 0.6772778947215959,
+    "per_channel": {
+      "outer": {
+        "mse": 0.5233246690656816,
+        "cells": 120
+      },
+      "counter_search": {
+        "mse": 0.169141558067447,
+        "cells": 120
+      },
+      "output": {
+        "mse": 1.7436464479453258,
+        "cells": 120
+      },
+      "counter": {
+        "mse": 1.4684499647635285,
+        "cells": 120
+      }
+    }
+  }
+}

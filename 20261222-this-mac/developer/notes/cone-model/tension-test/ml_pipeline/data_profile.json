@@ -1,0 +1,185 @@
+{
+  "schema_version": "1",
+  "created": "2026-11-08",
+  "shape": {
+    "n_rows": 31,
+    "n_cols": 12,
+    "memory_mb": 0.0,
+    "sampled": false,
+    "sample_rows": null
+  },
+  "target": {
+    "name": "persist_outer",
+    "task": "multiclass",
+    "n_classes": 12,
+    "class_balance": {
+      "0.7436990482184938": 0.0833,
+      "2.074767944467789": 0.0833,
+      "-0.6400419323774944": 0.0833,
+      "-0.000994775433839255": 0.0833,
+      "0.32072500923331515": 0.0833,
+      "-0.04142883736654315": 0.0833,
+      "-0.5555555555555556": 0.0833,
+      "0.5124821610879626": 0.0833,
+      "0.1299916668269236": 0.0833,
+      "0.9226332645976096": 0.0833,
+      "-0.10581948432136312": 0.0833,
+      "-0.6230849148248149": 0.0833
+    },
+    "minority_frac": 0.0833
+  },
+  "columns": {
+    "start": {
+      "kind": "datetime",
+      "missing_frac": 0.0,
+      "n_unique": 31,
+      "unique_frac": 1.0,
+      "start": "2012-02-26",
+      "end": "2025-07-21"
+    },
+    "priming": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 31,
+      "unique_frac": 1.0,
+      "min": 0.0,
+      "median": 4.4436,
+      "max": 9.4292,
+      "skew": -0.0716,
+      "outlier_frac": 0.0
+    },
+    "load_claims": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 31,
+      "unique_frac": 1.0,
+      "min": -0.886,
+      "median": -0.0482,
+      "max": 1.1615,
+      "skew": 0.5712,
+      "outlier_frac": 0.2258
+    },
+    "load_epu": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 31,
+      "unique_frac": 1.0,
+      "min": -0.8275,
+      "median": -0.0916,
+      "max": 1.0934,
+      "skew": 0.7063,
+      "outlier_frac": 0.129
+    },
+    "load_vix": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 31,
+      "unique_frac": 1.0,
+      "min": -0.4319,
+      "median": -0.0173,
+      "max": 0.8317,
+      "skew": 0.8859,
+      "outlier_frac": 0.0323
+    },
+    "tension_claims": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 31,
+      "unique_frac": 1.0,
+      "min": -2.0016,
+      "median": -0.2911,
+      "max": 2.7113,
+      "skew": 0.3013,
+      "outlier_frac": 0.0
+    },
+    "tension_epu": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 31,
+      "unique_frac": 1.0,
+      "min": -2.2742,
+      "median": 0.0109,
+      "max": 2.166,
+      "skew": -0.1571,
+      "outlier_frac": 0.0
+    },
+    "tension_vix": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 31,
+      "unique_frac": 1.0,
+      "min": -2.7633,
+      "median": 0.2927,
+      "max": 2.0163,
+      "skew": -0.4058,
+      "outlier_frac": 0.0
+    },
+    "rise_outer": {
+      "kind": "numeric",
+      "missing_frac": 0.0645,
+      "n_unique": 19,
+      "unique_frac": 0.6129,
+      "min": -1.1744,
+      "median": 0.0,
+      "max": 3.922,
+      "skew": 2.7365,
+      "outlier_frac": 0.1034
+    },
+    "persist_outer": {
+      "kind": "numeric",
+      "missing_frac": 0.6129,
+      "n_unique": 12,
+      "unique_frac": 0.3871,
+      "min": -0.64,
+      "median": 0.0645,
+      "max": 2.0748,
+      "skew": 1.1704,
+      "outlier_frac": 0.0833
+    },
+    "rise_output": {
+      "kind": "numeric",
+      "missing_frac": 0.3871,
+      "n_unique": 19,
+      "unique_frac": 0.6129,
+      "min": -0.439,
+      "median": 0.6915,
+      "max": 6.24,
+      "skew": 1.9824,
+      "outlier_frac": 0.1053
+    },
+    "persist_output": {
+      "kind": "numeric",
+      "missing_frac": 0.5161,
+      "n_unique": 15,
+      "unique_frac": 0.4839,
+      "min": -3.0968,
+      "median": 0.3759,
+      "max": 1.267,
+      "skew": -1.4496,
+      "outlier_frac": 0.0667
+    }
+  },
+  "duplicates": {
+    "exact_row_frac": 0.0
+  },
+  "constant_columns": [],
+  "high_cardinality_categoricals": [],
+  "datetime_columns": [
+    "start"
+  ],
+  "time_col": "start",
+  "group_col": null,
+  "entity_candidates": [],
+  "leakage_suspects": [],
+  "traits": {
+    "n_rows": 31,
+    "n_features": 11,
+    "task": "multiclass",
+    "minority_frac": 0.0833,
+    "has_datetime": true,
+    "has_groups": false,
+    "small_data": true,
+    "imbalanced": true,
+    "high_card_categoricals": []
+  }
+}

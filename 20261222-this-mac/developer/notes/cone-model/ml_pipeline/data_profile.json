@@ -1,0 +1,281 @@
+{
+  "schema_version": "1",
+  "created": "2026-11-07",
+  "shape": {
+    "n_rows": 40,
+    "n_cols": 22,
+    "memory_mb": 0.01,
+    "sampled": false,
+    "sample_rows": null
+  },
+  "target": {
+    "name": "q1_7",
+    "task": "regression",
+    "n_classes": null,
+    "class_balance": null,
+    "minority_frac": null
+  },
+  "columns": {
+    "fact": {
+      "kind": "text",
+      "missing_frac": 0.0,
+      "n_unique": 7,
+      "unique_frac": 0.175,
+      "median_length": 32
+    },
+    "time_from": {
+      "kind": "datetime",
+      "missing_frac": 0.0,
+      "n_unique": 8,
+      "unique_frac": 0.2,
+      "start": "2013-01-01",
+      "end": "2023-01-01"
+    },
+    "time_to": {
+      "kind": "datetime",
+      "missing_frac": 0.0,
+      "n_unique": 8,
+      "unique_frac": 0.2,
+      "start": "2014-01-01",
+      "end": "2025-01-01"
+    },
+    "slice_index": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 8,
+      "unique_frac": 0.2,
+      "min": 1.0,
+      "median": 5.5,
+      "max": 8.0,
+      "skew": -0.385,
+      "outlier_frac": 0.0
+    },
+    "gap_years": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 6,
+      "unique_frac": 0.15,
+      "min": 0.2519,
+      "median": 1.9986,
+      "max": 2.4148,
+      "skew": -0.6597,
+      "outlier_frac": 0.0
+    },
+    "q0_0": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 34,
+      "unique_frac": 0.85,
+      "min": 0.0,
+      "median": 0.3133,
+      "max": 1.0,
+      "skew": 0.6933,
+      "outlier_frac": 0.0
+    },
+    "q0_1": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 34,
+      "unique_frac": 0.85,
+      "min": 0.0,
+      "median": 0.0003,
+      "max": 0.526,
+      "skew": 3.0404,
+      "outlier_frac": 0.2
+    },
+    "q0_2": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 39,
+      "unique_frac": 0.975,
+      "min": 0.0,
+      "median": 0.1383,
+      "max": 0.8407,
+      "skew": 0.7465,
+      "outlier_frac": 0.0
+    },
+    "q0_3": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 40,
+      "unique_frac": 1.0,
+      "min": 0.0,
+      "median": 0.1542,
+      "max": 0.9998,
+      "skew": 1.3268,
+      "outlier_frac": 0.025
+    },
+    "q0_4": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 34,
+      "unique_frac": 0.85,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0465,
+      "skew": 5.4513,
+      "outlier_frac": 0.15
+    },
+    "q0_5": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 34,
+      "unique_frac": 0.85,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.2333,
+      "skew": 3.9699,
+      "outlier_frac": 0.25
+    },
+    "q0_6": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 38,
+      "unique_frac": 0.95,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0538,
+      "skew": 3.3749,
+      "outlier_frac": 0.225
+    },
+    "q0_7": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 40,
+      "unique_frac": 1.0,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0,
+      "skew": 2.0928,
+      "outlier_frac": 0.1
+    },
+    "q1_0": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 35,
+      "unique_frac": 0.875,
+      "min": 0.0,
+      "median": 0.2862,
+      "max": 0.9915,
+      "skew": 0.6425,
+      "outlier_frac": 0.0
+    },
+    "q1_1": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 35,
+      "unique_frac": 0.875,
+      "min": 0.0,
+      "median": 0.0003,
+      "max": 0.526,
+      "skew": 2.7253,
+      "outlier_frac": 0.225
+    },
+    "q1_2": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 39,
+      "unique_frac": 0.975,
+      "min": 0.0,
+      "median": 0.1949,
+      "max": 0.8411,
+      "skew": 0.6397,
+      "outlier_frac": 0.0
+    },
+    "q1_3": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 39,
+      "unique_frac": 0.975,
+      "min": 0.0,
+      "median": 0.159,
+      "max": 0.7434,
+      "skew": 1.0481,
+      "outlier_frac": 0.025
+    },
+    "q1_4": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 35,
+      "unique_frac": 0.875,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0466,
+      "skew": 3.9497,
+      "outlier_frac": 0.2
+    },
+    "q1_5": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 35,
+      "unique_frac": 0.875,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.2333,
+      "skew": 3.5836,
+      "outlier_frac": 0.175
+    },
+    "q1_6": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 39,
+      "unique_frac": 0.975,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0926,
+      "skew": 3.0468,
+      "outlier_frac": 0.25
+    },
+    "q1_7": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 39,
+      "unique_frac": 0.975,
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0,
+      "skew": 1.8073,
+      "outlier_frac": 0.125
+    },
+    "tv_moved": {
+      "kind": "numeric",
+      "missing_frac": 0.0,
+      "n_unique": 40,
+      "unique_frac": 1.0,
+      "min": 0.0,
+      "median": 0.1278,
+      "max": 0.8135,
+      "skew": 2.1646,
+      "outlier_frac": 0.05
+    }
+  },
+  "duplicates": {
+    "exact_row_frac": 0.0
+  },
+  "constant_columns": [],
+  "high_cardinality_categoricals": [],
+  "datetime_columns": [
+    "time_from",
+    "time_to"
+  ],
+  "time_col": "time_to",
+  "group_col": "fact",
+  "entity_candidates": [],
+  "leakage_suspects": [
+    {
+      "column": "q0_7",
+      "reason": "|corr| with target = 0.96"
+    }
+  ],
+  "traits": {
+    "n_rows": 40,
+    "n_features": 21,
+    "task": "regression",
+    "minority_frac": null,
+    "has_datetime": true,
+    "has_groups": true,
+    "small_data": true,
+    "imbalanced": false,
+    "high_card_categoricals": []
+  }
+}

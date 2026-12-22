@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Space: Living 3D Movement Observatory & Wave Manifold</title>
+<!-- The Space, Version 8 + Living Wave Dynamics (THE-SPACE.md, PROOF-HORIZONTAL-PLANE.md, UNIFIED-MODEL-20261109.md)
+     Inside the cone: FACTSPACE (determinate facts at ontological coordinates, hyperbolic levels, causal edges, plumb lines).
+     Outside the cone: EXPRESSIONSPACE (standards, de Sitter wave manifold, Levin mind-meld cluster, chiral circulation).
+     Three.js r152. -->
+<style>
+  :root {
+    --bg: #090b10;
+    --panel: #111520;
+    --panel-border: #1e2638;
+    --text: #e2e8f0;
+    --text-mute: #8e9bb0;
+    --within: #14b8a6;   /* teal: within standard */
+    --beyond: #f97316;   /* orange: beyond standard */
+    --expr: #a855f7;     /* purple: expression */
+    --gold: #eab308;     /* gold: latent charge */
+    --cyan: #38bdf8;     /* cyan: movement wave */
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: var(--bg); color: var(--text);
+    font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+  }
+  #app {
+    display: grid;
+    grid-template-columns: 1fr 430px;
+    grid-template-rows: 56px 1fr 145px;
+    height: 100vh;
+  }
+  header {
+    grid-column: 1 / 3;
+    background: var(--panel);
+    border-bottom: 1px solid var(--panel-border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px;
+  }
+  header h1 {
+    font-size: 15px; margin: 0; font-weight: 600;
+    display: flex; align-items: center; gap: 10px;
+  }
+  header .badge {
+    background: rgba(168, 85, 247, 0.18); color: var(--expr);
+    font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 500;
+    border: 1px solid rgba(168, 85, 247, 0.3);
+  }
+  header .meta {
+    color: var(--text-mute); font-size: 12px; display: flex; gap: 20px;
+  }
+  #view {
+    position: relative;
+    background: radial-gradient(circle at 50% 45%, #131826 0%, #06080d 100%);
+    overflow: hidden; cursor: grab;
+  }
+  #view:active { cursor: grabbing; }
+  #labels {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 10;
+  }
+  .lbl {
+    position: absolute; transform: translate(-50%, -50%);
+    font-size: 11px; font-weight: 600; text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+    pointer-events: none; white-space: nowrap; user-select: none;
+  }
+  .lbl.pole { color: #cbd5e1; font-weight: 700; letter-spacing: 0.05em; font-size: 11px; }
+  .lbl.A { color: #ffffff; font-size: 13px; font-weight: 700; text-shadow: 0 0 8px rgba(255,255,255,0.8); }
+  .lbl.fact-tag {
+    background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px; padding: 2px 6px; font-size: 10px; color: #f1f5f9;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  }
+  #panel {
+    background: var(--panel);
+    border-left: 1px solid var(--panel-border);
+    padding: 16px;
+    overflow-y: auto;
+    display: flex; flex-direction: column; gap: 13px;
+  }
+  .sec-h {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--text-mute); margin-bottom: 6px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .card {
+    background: rgba(255,255,255,0.02); border: 1px solid var(--panel-border);
+    border-radius: 6px; padding: 10px;
+  }
+  .btn-row {
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  button {
+    background: #1c2233; color: var(--text); border: 1px solid #2d374e;
+    padding: 5px 9px; border-radius: 4px; font-size: 11px; font-weight: 500;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  button:hover { background: #262e45; border-color: #475569; }
+  button.active { background: #0284c7; border-color: #0369a1; color: #fff; }
+  .pills {
+    display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px;
+  }
+  .pill-btn {
+    background: #161d2d; border: 1px solid #26334d; font-size: 10px;
+    padding: 3px 7px; border-radius: 12px; color: var(--text-mute); cursor: pointer;
+  }
+  .pill-btn:hover { background: #222d44; color: #fff; border-color: #38bdf8; }
+  .table-box {
+    max-height: 200px; overflow-y: auto; border: 1px solid var(--panel-border); border-radius: 4px;
+  }
+  table {
+    border-collapse: collapse; width: 100%; font-size: 11px;
+  }
+  th, td {
+    padding: 4px 6px; text-align: left; border-bottom: 1px solid #1a2234;
+  }
+  th { background: #161c2c; color: var(--text-mute); font-weight: 600; position: sticky; top: 0; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.selected { background: rgba(56, 189, 248, 0.15); }
+  .dot {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle;
+  }
+  #footer {
+    grid-column: 1 / 3;
+    background: var(--panel);
+    border-top: 1px solid var(--panel-border);
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    padding: 10px 20px;
+    gap: 20px;
+  }
+  .timeline-ctrl {
+    display: flex; flex-direction: column; justify-content: center; gap: 6px;
+  }
+  .slider-row {
+    display: flex; align-items: center; gap: 10px;
+  }
+  input[type=range] {
+    flex: 1; accent-color: var(--cyan); height: 5px; background: #222b40; border-radius: 3px; cursor: pointer;
+  }
+  #chartCanvas {
+    width: 100%; height: 100%; display: block;
+  }
+  .formula-box {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px; background: #0c0f17; padding: 6px 8px; border-radius: 4px;
+    border: 1px solid #1a2234; color: #93c5fd; margin-top: 6px; line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>
+      The Space: Living Movement Observatory
+      <span class="badge">Model Version 8 + Levin Mind-Meld Dynamics</span>
+    </h1>
+    <div class="meta">
+      <span>Date: <b id="curYear" style="color:#fff; font-size:13px">Jul 2013</b></span>
+      <span>Shock: <b id="curEvent" style="color:var(--cyan)">Zimmerman Acquittal</b></span>
+      <span>Wave Centroid: <b id="curCentroid" style="color:var(--expr)">Input 270°</b></span>
+      <span>Latent Reservoir (Q): <b id="curLatent" style="color:var(--gold)">0%</b></span>
+    </div>
+  </header>
+
+  <div id="view"><div id="labels"></div></div>
+
+  <div id="panel">
+    <div>
+      <div class="sec-h">Ontological Camera</div>
+      <div class="btn-row">
+        <button onclick="setCam('perspective')" class="active" id="btn_persp">Perspective</button>
+        <button onclick="setCam('top')" id="btn_top">Compass (Top)</button>
+        <button onclick="setCam('side')" id="btn_side">Levels (Side)</button>
+        <button onclick="togglePlay()" id="btnPlay">Play Timeline</button>
+      </div>
+      <div class="pills">
+        <span style="font-size:10px; color:var(--text-mute); line-height:22px;">Jump Shock:</span>
+        <button class="pill-btn" onclick="jumpWeek(2)">'13 Zimmerman</button>
+        <button class="pill-btn" onclick="jumpWeek(57)">'14 Ferguson</button>
+        <button class="pill-btn" onclick="jumpWeek(157)">'16 Dallas</button>
+        <button class="pill-btn" onclick="jumpWeek(260)">'17-19 Dormancy</button>
+        <button class="pill-btn" onclick="jumpWeek(360)">'20 Floyd Surge</button>
+        <button class="pill-btn" onclick="jumpWeek(407)">'21 Chauvin</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-h">
+        <span>The Mind-Meld & Persuasion Field (Outside)</span>
+        <button class="pill-btn" onclick="toggleWaveMesh()" id="btnWave">Toggle Sheet</button>
+      </div>
+      <div class="card" style="font-size:12px; color:var(--text-mute)">
+        <div><b>Levin Bioelectric Mind-Meld (Proposition P4 / &pi;-E2):</b></div>
+        <div style="margin:4px 0 6px;">
+          When persuasion &pi; opens, gap-junction coupling <i>g<sub>ij</sub> = &pi;<sub>i</sub> &pi;<sub>j</sub></i> fuses cells into a single collective agent. Watch the purple/cyan melded cluster orbit: <b>Input &rarr; Inside &rarr; Output &rarr; Outside</b>.
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+          <span>Metastability Factor:</span>
+          <b id="valMeldStatus" style="color:var(--cyan)">100&times; Metastable (P4)</b>
+        </div>
+        <div style="display:flex; justify-content:space-between;">
+          <span>Wake Damping (Fatigue Veil):</span>
+          <b id="valFatigueWake" style="color:var(--expr)">Relaxing (F &rarr; 0)</b>
+        </div>
+        <div class="formula-box">
+          ds² = -dD² + c⁻²(dX² + dZ²)<br>
+          g_ij = π_i · π_j &nbsp;|&nbsp; τ_meld = 100 × τ_single
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-h">
+        <span>Factspace: Status & Standing of Claims</span>
+        <button class="pill-btn" onclick="toggleFactLabels()" id="btnFactLbls">Toggle Tags</button>
+      </div>
+      <div class="table-box">
+        <table id="factsTbl">
+          <thead>
+            <tr><th>Fact / Claim</th><th>Height (y)</th><th>Standing</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div style="font-size:11px; color:var(--text-mute); margin-top:5px; display:flex; gap:10px;">
+        <span><span class="dot" style="background:var(--within)"></span> Within Standard</span>
+        <span><span class="dot" style="background:var(--beyond)"></span> Beyond Standard</span>
+        <span><span class="dot" style="background:var(--expr)"></span> Expression</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-h">Dormancy & Latent Reservoir (C-036, C-037)</div>
+      <div class="card" style="font-size:12px;">
+        <div style="color:var(--text-mute); margin-bottom:6px;">
+          During quiet spans (2017–2019), programmatic routines persist beneath the surface, charging the golden latent reservoir (<i>Q</i><sub>latent</sub>).
+        </div>
+        <div class="slider-row">
+          <span style="font-size:11px;"><i>Q</i><sub>latent</sub> Reservoir:</span>
+          <div style="flex:1; height:8px; background:#1e273c; border-radius:4px; overflow:hidden;">
+            <div id="barLatent" style="width:0%; height:100%; background:linear-gradient(90deg, #ca8a04, #facc15);"></div>
+          </div>
+          <span id="txtLatent" style="color:var(--gold); font-weight:700">0%</span>
+        </div>
+        <div class="formula-box">
+          dQ/dt = κ_dormant · (1 - A_macro) - γ_leak · Q<br>
+          Week 360 Surge Amplification = 1.0 + 3.2 × Q_latent
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer">
+    <div class="timeline-ctrl">
+      <div style="display:flex; justify-content:space-between; font-size:12px;">
+        <span>Timeline Scrubber: <b>2013 &mdash; 2025</b></span>
+        <span id="lblWeekNum">Week 0 / 651</span>
+      </div>
+      <div class="slider-row">
+        <input type="range" id="timeSlider" min="0" max="651" step="1" value="0">
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--text-mute)">
+        <span>2013 (Trayvon)</span>
+        <span>2014 (Ferguson)</span>
+        <span>2016 (Dallas)</span>
+        <span>2017–19 (Dormancy)</span>
+        <span>2020 (Floyd Surge)</span>
+        <span>2025</span>
+      </div>
+    </div>
+
+    <div style="position:relative; width:100%; height:100%;">
+      <canvas id="chartCanvas"></canvas>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js"></script>
+<script>
+(function() {
+  'use strict';
+  const T = THREE, C = 0.5; // Slope of Obelisk right cone
+
+  // ---------------- Movement Ontology: Facts Inside Factspace ----------------
+  // Based on THE-SPACE.md Version 8 & BLM Coded Chronology
+  const FACTS = [
+    { id: 0, name: "A: Axiom of Human Dignity & Equal Protection", short: "Axiom A", isA: true,
+      rec: [[0, 1.0, [0.25, 0.25, 0.25, 0.25]]] },
+    { id: 1, name: "Systemic Injustice in Policing (The Core Claim)", short: "Systemic Injustice",
+      rec: [[0, -0.71, [.30,.15,.40,.15]], [55, -0.14, [.30,.20,.30,.20]], [360, 0.43, [.33,.22,.23,.22]]] },
+    { id: 2, name: "Black Lives Matter as a Plural Subject (We)", short: "Plural Subject",
+      rec: [[0, -1.0, [.05,.10,.75,.10]], [55, -0.43, [.05,.18,.57,.20]], [360, -0.14, [.10,.27,.48,.15]]] },
+    { id: 3, name: "Public Speech Norm & Accountability Standard", short: "Speech Norm",
+      rec: [[55, -0.71, [.12,.12,.31,.45]], [360, -0.71, [.30,.13,.17,.40]], [550, -0.71, [.20,.20,.30,.30]]] },
+    { id: 4, name: "Defund the Police & Structural Divestment", short: "Defund Demands",
+      rec: [[360, -0.71, [.10,.10,.25,.55]], [450, -0.71, [.10,.35,.20,.35]], [550, -0.71, [.10,.50,.25,.15]]] },
+    { id: 5, name: "Statutory Reform (State Use-of-Force Statutes)", short: "Statute Reforms",
+      rec: [[360, -1.0, [.45,.05,.05,.45]], [450, -1.0, [.65,.05,.05,.25]], [550, -1.0, [.65,.20,.05,.10]]] },
+    { id: 6, name: "Juneteenth Federal Holiday (Constitutive Ratchet)", short: "Juneteenth Holiday",
+      rec: [[410, -1.0, [.70,.05,.05,.20]], [550, -1.0, [.80,.10,.05,.05]]] }
+  ];
+
+  // Directed Presupposition Edges [g, f]: g presupposes f
+  const CAUSAL_EDGES = [
+    [1, 0], [2, 0], [2, 1], [3, 1], [3, 2], [4, 1], [5, 0], [5, 1], [6, 0], [6, 1], [6, 5]
+  ];
+
+  // Dated historical triggers that spark the loop
+  const SHOCKS = [
+    { week: 2, name: "Zimmerman Acquittal", target: "S", amp: 6.5 },
+    { week: 57, name: "Ferguson: Michael Brown Killed", target: "S", amp: 8.5 },
+    { week: 72, name: "Grand Juries (Ferguson, Garner)", target: "S", amp: 7.0 },
+    { week: 93, name: "Baltimore: Freddie Gray", target: "S", amp: 6.5 },
+    { week: 156, name: "Alton Sterling & Philando Castile", target: "S", amp: 7.5 },
+    { week: 157, name: "Dallas Police Ambush (Counter)", target: "C", amp: 7.0 },
+    { week: 360, name: "Minneapolis: George Floyd Killed", target: "S", amp: 10.0 }, // Massive Dormant Explosion
+    { week: 407, name: "Derek Chauvin Guilty Verdict", target: "E", amp: 5.5 }
+  ];
+
+  // ---------------- The Space: Metric & Coordinate Functions ----------------
+  function met(p) { return [1.0 - p.y, p.x / C, p.z / C]; } // (D, X', Z')
+  function ip(u, v) { return -u[0] * v[0] + u[1] * v[1] + u[2] * v[2]; }
+  function standing(f, w) {
+    const a = met(f), b = w;
+    const ta = -ip(a, a), sb = ip(b, b);
+    if (ta <= 1e-12 || sb <= 1e-12) return 0;
+    return -Math.asinh(ip(b, a) / (Math.sqrt(sb) * Math.sqrt(ta)));
+  }
+
+  // Expression mirror across cone boundary: Krioukov reflection
+  function mirrorDrawn(p) {
+    const f = met(p), r = Math.hypot(f[1], f[2]);
+    if (r < 1e-9) return null;
+    return { x: (f[0] / r) * p.x, y: 1.0 - r, z: (f[0] / r) * p.z };
+  }
+
+  // ---------------- Three.js Scene Setup ----------------
+  const viewEl = document.getElementById('view');
+  const labelsEl = document.getElementById('labels');
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(38, viewEl.clientWidth / viewEl.clientHeight, 0.1, 100);
+  const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setSize(viewEl.clientWidth, viewEl.clientHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  viewEl.insertBefore(renderer.domElement, labelsEl); // Keep labels on top of WebGL canvas
+
+  scene.add(new T.AmbientLight(0xffffff, 0.8));
+  const sun = new T.DirectionalLight(0xffffff, 0.6);
+  sun.position.set(6, 12, 8);
+  scene.add(sun);
+
+  const world = new T.Group();
+  scene.add(world);
+
+  // 1. Boundary Cube [-1, 1]^3
+  const cubeLine = new T.LineSegments(
+    new T.EdgesGeometry(new T.BoxGeometry(2, 2, 2)),
+    new T.LineBasicMaterial({ color: 0x222e47, transparent: true, opacity: 0.45 })
+  );
+  world.add(cubeLine);
+
+  // 2. The Obelisk Right Cone (A's Reach, slope C = 0.5)
+  for (let k = 1; k <= 8; k++) {
+    const D = 2.0 * k / 8, r = C * D, y = 1.0 - D, pts = [];
+    for (let i = 0; i <= 64; i++) {
+      const a = (i / 64) * Math.PI * 2;
+      pts.push(new T.Vector3(r * Math.cos(a), y, r * Math.sin(a)));
+    }
+    const ringGeo = new T.BufferGeometry().setFromPoints(pts);
+    world.add(new T.Line(ringGeo, new T.LineBasicMaterial({ color: 0x475569, transparent: true, opacity: k === 8 ? 0.7 : 0.3 })));
+  }
+
+  // Generators (16 rays from A to material floor)
+  for (let j = 0; j < 16; j++) {
+    const a = (j / 16) * Math.PI * 2;
+    const rayGeo = new T.BufferGeometry().setFromPoints([new T.Vector3(0, 1, 0), new T.Vector3(Math.cos(a), -1, Math.sin(a))]);
+    world.add(new T.Line(rayGeo, new T.LineBasicMaterial({ color: 0x475569, transparent: true, opacity: j % 4 === 0 ? 0.8 : 0.25 })));
+  }
+
+  // 3. Reality's Hyperbolic Levels (pale blue bowls inside the cone: D^2 - (rho/C)^2 = tau^2)
+  [0.4, 0.8, 1.2, 1.6].forEach(tau => {
+    const prof = [], rmax = C * Math.sqrt(4.0 - tau * tau);
+    for (let i = 0; i <= 32; i++) {
+      const r = rmax * i / 32;
+      const D = Math.sqrt(tau * tau + (r / C) * (r / C));
+      prof.push(new T.Vector2(r, 1.0 - D));
+    }
+    const bowlMesh = new T.Mesh(
+      new T.LatheGeometry(prof, 48),
+      new T.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.08, side: T.DoubleSide, depthWrite: false })
+    );
+    world.add(bowlMesh);
+  });
+
+  // Expressions' Hyperbolic Levels Outside: (rho/C)^2 - D^2 = sigma^2
+  [0.35, 0.8, 1.3].forEach(sig => {
+    const prof = [];
+    for (let i = 0; i <= 32; i++) {
+      const D = 2.0 * i / 32, r = C * Math.sqrt(sig * sig + D * D);
+      if (r > 1.0) break;
+      prof.push(new T.Vector2(r, 1.0 - D));
+    }
+    const sigMesh = new T.Mesh(
+      new T.LatheGeometry(prof, 48),
+      new T.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.05, side: T.DoubleSide, depthWrite: false })
+    );
+    world.add(sigMesh);
+  });
+
+  // 4. Apex A
+  const aMesh = new T.Mesh(new T.SphereGeometry(0.048, 16, 16), new T.MeshBasicMaterial({ color: 0xffffff }));
+  aMesh.position.set(0, 1.0, 0);
+  world.add(aMesh);
+
+  // 5. De Sitter Wave Sheet Outside: Expressionspace
+  const NH = 24, NA = 96;
+  const sheetVerts = [], sheetCols = [], sheetIdx = [];
+  const SIG = 0.8;
+  for (let h = 0; h < NH; h++) {
+    const D = 1.8 * h / (NH - 1), rho = C * Math.sqrt(SIG * SIG + D * D) + 0.15;
+    for (let a = 0; a < NA; a++) {
+      const th = (2 * Math.PI * a) / NA;
+      sheetVerts.push(rho * Math.cos(th), 1.0 - D, rho * Math.sin(th));
+      sheetCols.push(0.05, 0.08, 0.15);
+    }
+  }
+  for (let h = 0; h < NH - 1; h++) {
+    for (let a = 0; a < NA; a++) {
+      const p = h * NA + a, q = h * NA + ((a + 1) % NA);
+      sheetIdx.push(p, p + NA, q,  q, p + NA, q + NA);
+    }
+  }
+  const sheetGeo = new T.BufferGeometry();
+  sheetGeo.setAttribute('position', new T.Float32BufferAttribute(sheetVerts, 3));
+  sheetGeo.setAttribute('color', new T.Float32BufferAttribute(sheetCols, 3));
+  sheetGeo.setIndex(sheetIdx);
+  const sheetMesh = new T.Mesh(sheetGeo, new T.MeshBasicMaterial({
+    vertexColors: true, transparent: true, blending: T.AdditiveBlending, side: T.DoubleSide, depthWrite: false
+  }));
+  world.add(sheetMesh);
+
+  // 6. Traveling Levin Mind-Meld Arc
+  const meldGeo = new T.BufferGeometry();
+  const meldMat = new T.LineBasicMaterial({ color: 0x38bdf8, linewidth: 3, transparent: true, opacity: 0.9 });
+  const meldLine = new T.Line(meldGeo, meldMat);
+  world.add(meldLine);
+
+  // 7. Golden Latent Reservoir Breathing Field
+  const latentMesh = new T.Mesh(
+    new T.SphereGeometry(0.12, 24, 24),
+    new T.MeshBasicMaterial({ color: 0xfacc15, transparent: true, opacity: 0.0, blending: T.AdditiveBlending })
+  );
+  latentMesh.position.set(0, 1.0, 0);
+  world.add(latentMesh);
+
+  // 8. Facts (Inside) and Expressions (Outside)
+  const factMeshes = [];
+  const exprMeshes = [];
+  const mirrorLines = [];
+  const plumbLines = [];
+  const factTagEls = [];
+
+  FACTS.forEach((f, idx) => {
+    if (f.isA) return;
+    // Fact Marker inside (Sphere)
+    const m = new T.Mesh(new T.SphereGeometry(0.040, 16, 16), new T.MeshStandardMaterial({ color: 0x14b8a6, roughness: 0.2, metalness: 0.1 }));
+    world.add(m);
+    factMeshes.push(m);
+
+    // Vertical Plumb Line down to floor y = -1
+    const pGeo = new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()]);
+    const pl = new T.Line(pGeo, new T.LineBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.45 }));
+    world.add(pl);
+    plumbLines.push(pl);
+
+    // Projected Expression Marker outside (Octahedron / Diamond)
+    const em = new T.Mesh(new T.OctahedronGeometry(0.046), new T.MeshBasicMaterial({ color: 0xa855f7 }));
+    world.add(em);
+    exprMeshes.push(em);
+
+    // Dotted projection line connecting fact to its expression
+    const lGeo = new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()]);
+    const l = new T.Line(lGeo, new T.LineDashedMaterial({ color: 0x64748b, dashSize: 0.03, gapSize: 0.02 }));
+    world.add(l);
+    mirrorLines.push(l);
+
+    // Floating text label element
+    const tag = document.createElement('div');
+    tag.className = 'lbl fact-tag';
+    tag.textContent = f.short;
+    labelsEl.appendChild(tag);
+    factTagEls.push(tag);
+  });
+
+  // Causal Tree Edges inside Factspace
+  const causalLineGeo = new T.BufferGeometry();
+  const causalLineMat = new T.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.35 });
+  const causalLines = new T.LineSegments(causalLineGeo, causalLineMat);
+  world.add(causalLines);
+
+  // 9. Moving Standard Plane through A (cuts Factspace)
+  let planeMesh = null;
+  function updateStandardPlane(w) {
+    if (planeMesh) { world.remove(planeMesh); planeMesh.geometry.dispose(); }
+    const n = new T.Vector3(w[1] / C, w[0], w[2] / C);
+    const h = new T.Vector3(-n.z, 0, n.x).normalize();
+    const m = new T.Vector3().crossVectors(n, h).normalize();
+    const pos = [], N1 = 28;
+    for (let i = 0; i < N1; i++) {
+      for (let j = 0; j < N1; j++) {
+        const s0 = -2.2 + 4.4 * i / N1, s1 = -2.2 + 4.4 * (i + 1) / N1;
+        const t0 = -2.2 + 4.4 * j / N1, t1 = -2.2 + 4.4 * (j + 1) / N1;
+        const pA = new T.Vector3().addScaledVector(h, s0).addScaledVector(m, t0).add(new T.Vector3(0, 1, 0));
+        const pB = new T.Vector3().addScaledVector(h, s1).addScaledVector(m, t0).add(new T.Vector3(0, 1, 0));
+        const pC = new T.Vector3().addScaledVector(h, s1).addScaledVector(m, t1).add(new T.Vector3(0, 1, 0));
+        const pD = new T.Vector3().addScaledVector(h, s0).addScaledVector(m, t1).add(new T.Vector3(0, 1, 0));
+        const ok = pt => { const D = 1.0 - pt.y; return D >= 0 && D <= 2.0 && Math.hypot(pt.x, pt.z) <= C * D + 0.05; };
+        if (ok(pA) && ok(pB) && ok(pC)) pos.push(pA.x,pA.y,pA.z, pB.x,pB.y,pB.z, pC.x,pC.y,pC.z);
+        if (ok(pA) && ok(pC) && ok(pD)) pos.push(pA.x,pA.y,pA.z, pC.x,pC.y,pC.z, pD.x,pD.y,pD.z);
+      }
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+    planeMesh = new T.Mesh(g, new T.MeshBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.18, side: T.DoubleSide, depthWrite: false }));
+    world.add(planeMesh);
+  }
+
+  // 10. Labels
+  const labels = [];
+  function addTag(txt, cls, pos) {
+    const el = document.createElement('div'); el.className = 'lbl ' + cls; el.textContent = txt;
+    labelsEl.appendChild(el); labels.push({ el, pos });
+  }
+  addTag('Apex A (Human Dignity & Equal Protection)', 'A', new T.Vector3(0, 1.08, 0));
+  addTag('GLOBAL (Outside) 0°', 'pole', new T.Vector3(1.35, -1.04, 0));
+  addTag('OUTPUT (Protest) 90°', 'pole', new T.Vector3(0, -1.04, 1.35));
+  addTag('LOCAL (Inside) 180°', 'pole', new T.Vector3(-1.35, -1.04, 0));
+  addTag('INPUT (Triggers) 270°', 'pole', new T.Vector3(0, -1.04, -1.35));
+
+  // ---------------- Camera Controls ----------------
+  const cam = { r: 5.6, th: 2.35, ph: 0.32, target: new T.Vector3(0, 0, 0) };
+  function updateCam() {
+    camera.position.set(cam.r * Math.cos(cam.ph) * Math.sin(cam.th), cam.r * Math.sin(cam.ph), cam.r * Math.cos(cam.ph) * Math.cos(cam.th));
+    camera.lookAt(cam.target);
+  }
+  updateCam();
+
+  let drag = null;
+  viewEl.addEventListener('pointerdown', e => drag = { x: e.clientX, y: e.clientY, th: cam.th, ph: cam.ph });
+  window.addEventListener('pointermove', e => {
+    if (!drag) return;
+    cam.th = drag.th - (e.clientX - drag.x) * 0.007;
+    cam.ph = Math.max(-0.3, Math.min(1.45, drag.ph + (e.clientY - drag.y) * 0.007));
+    updateCam();
+  });
+  window.addEventListener('pointerup', () => drag = null);
+  viewEl.addEventListener('wheel', e => {
+    e.preventDefault();
+    cam.r = Math.max(2.5, Math.min(11.0, cam.r * Math.exp(e.deltaY * 0.001)));
+    updateCam();
+  }, { passive: false });
+
+  window.setCam = function(preset) {
+    document.querySelectorAll('.btn-row button').forEach(b => b.classList.remove('active'));
+    if (preset === 'perspective') { cam.r = 5.6; cam.th = 2.35; cam.ph = 0.32; document.getElementById('btn_persp').classList.add('active'); }
+    else if (preset === 'top') { cam.r = 5.2; cam.th = Math.PI / 2; cam.ph = 1.52; document.getElementById('btn_top').classList.add('active'); }
+    else if (preset === 'side') { cam.r = 5.6; cam.th = 0; cam.ph = 0.08; document.getElementById('btn_side').classList.add('active'); }
+    updateCam();
+  };
+
+  let showFactTags = true;
+  window.toggleFactLabels = function() {
+    showFactTags = !showFactTags;
+    document.getElementById('btnFactLbls').style.color = showFactTags ? '#fff' : 'var(--text-mute)';
+    factTagEls.forEach(el => el.style.display = showFactTags ? 'block' : 'none');
+  };
+
+  let showSheet = true;
+  window.toggleWaveMesh = function() {
+    showSheet = !showSheet;
+    sheetMesh.visible = showSheet;
+    document.getElementById('btnWave').style.color = showSheet ? '#fff' : 'var(--text-mute)';
+  };
+
+  window.jumpWeek = function(w) {
+    updateState(w);
+    drawChart();
+  };
+
+  // ---------------- Movement Dynamics & Timeline Simulation ----------------
+  let curWeek = 0;
+  let playing = false;
+  const latentState = { Q: 0.0 };
+  let currentPositions = [{ x: 0, y: 1.0, z: 0 }];
+
+  function getFactPosAtWeek(f, w) {
+    let r = f.rec[0];
+    for (let k = 0; k < f.rec.length; k++) {
+      if (w >= f.rec[k][0]) r = f.rec[k];
+    }
+    const shares = r[2]; // E, S, I, O
+    const x = shares[0] - shares[2]; // p_E - p_I
+    const z = shares[3] - shares[1]; // p_O - p_S
+    const y = r[1];
+    return { name: f.name, short: f.short, x: x * 0.65, y: y, z: z * 0.65 };
+  }
+
+  function getWaveAtWeek(w) {
+    let activeShock = null;
+    let shockAmp = 0;
+    for (let s of SHOCKS) {
+      if (w >= s.week && w < s.week + 14) {
+        activeShock = s;
+        shockAmp = s.amp * Math.exp(-(w - s.week) * 0.15);
+      }
+    }
+
+    // Dormancy buildup between 2017 and 2020 (weeks 160 to 360)
+    if (w >= 160 && w < 360) {
+      latentState.Q = Math.min(1.0, (w - 160) / 180.0);
+    } else if (w >= 360 && w < 410) {
+      latentState.Q = Math.max(0.0, 1.0 - (w - 360) * 0.05);
+    } else {
+      latentState.Q = Math.max(0.0, latentState.Q - 0.01);
+    }
+
+    let baseAngle = (w * 0.12) % (Math.PI * 2);
+    if (activeShock) {
+      if (activeShock.target === 'S') baseAngle = 3 * Math.PI / 2; // Input
+      else if (activeShock.target === 'C') baseAngle = 1.75 * Math.PI; // Counter
+    }
+
+    return {
+      shock: activeShock,
+      amp: shockAmp,
+      angle: baseAngle,
+      latent: latentState.Q
+    };
+  }
+
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function formatWeekDate(w) {
+    const d = new Date(2013, 6, 13);
+    d.setDate(d.getDate() + w * 7);
+    return `${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+  }
+
+  // ---------------- Update & Render Loop ----------------
+  function updateState(w) {
+    curWeek = w;
+    document.getElementById('timeSlider').value = w;
+    document.getElementById('lblWeekNum').textContent = `Week ${w} / 651`;
+
+    document.getElementById('curYear').textContent = formatWeekDate(w);
+
+    const waveState = getWaveAtWeek(w);
+    document.getElementById('curEvent').textContent = waveState.shock ? waveState.shock.name : 'Routine Lull';
+    document.getElementById('curLatent').textContent = Math.round(waveState.latent * 100) + '%';
+    document.getElementById('txtLatent').textContent = Math.round(waveState.latent * 100) + '%';
+    document.getElementById('barLatent').style.width = Math.round(waveState.latent * 100) + '%';
+
+    const deg = ((waveState.angle * 180 / Math.PI) + 360) % 360;
+    let poleName = 'Global 0°';
+    if (deg > 45 && deg <= 135) poleName = 'Output 90°';
+    else if (deg > 135 && deg <= 225) poleName = 'Local 180°';
+    else if (deg > 225 && deg <= 315) poleName = 'Input 270°';
+    document.getElementById('curCentroid').textContent = `${poleName} (${Math.round(deg)}°)`;
+
+    // 1. Update Golden Latent Breathing Field
+    latentMesh.material.opacity = waveState.latent * 0.7;
+    latentMesh.scale.setScalar(1.0 + waveState.latent * 0.6);
+
+    // 2. Active Expression Standard (w) from wave
+    const waveTilt = 0.28;
+    const wMetric = [Math.sinh(waveTilt), Math.cosh(waveTilt) * Math.cos(waveState.angle), Math.cosh(waveTilt) * Math.sin(waveState.angle)];
+    updateStandardPlane(wMetric);
+
+    // 3. Update Facts (Inside) and Expressions (Outside)
+    currentPositions = [{ x: 0, y: 1.0, z: 0 }]; // 0 is A
+    let tblRows = '';
+
+    factMeshes.forEach((mesh, idx) => {
+      const fData = FACTS[idx + 1];
+      const p = getFactPosAtWeek(fData, w);
+      currentPositions.push(p);
+
+      mesh.position.set(p.x, p.y, p.z);
+
+      // Plumb line to material floor
+      const pPos = plumbLines[idx].geometry.attributes.position.array;
+      pPos[0] = p.x; pPos[1] = p.y; pPos[2] = p.z;
+      pPos[3] = p.x; pPos[4] = -1.0; pPos[5] = p.z;
+      plumbLines[idx].geometry.attributes.position.needsUpdate = true;
+
+      // Standing of fact under active wave standard
+      const s = standing(p, wMetric);
+      const isWithin = s >= 0;
+      mesh.material.color.setHex(isWithin ? 0x14b8a6 : 0xf97316);
+
+      // Projected Expression Outside
+      const mir = mirrorDrawn(p);
+      if (mir) {
+        exprMeshes[idx].position.set(mir.x, mir.y, mir.z);
+        const lPos = mirrorLines[idx].geometry.attributes.position.array;
+        lPos[0] = p.x; lPos[1] = p.y; lPos[2] = p.z;
+        lPos[3] = mir.x; lPos[4] = mir.y; lPos[5] = mir.z;
+        mirrorLines[idx].geometry.attributes.position.needsUpdate = true;
+        mirrorLines[idx].computeLineDistances();
+      }
+
+      const sBadge = isWithin ? '<span style="color:var(--within); font-weight:600">Within Standard</span>' : '<span style="color:var(--beyond); font-weight:600">Beyond Standard</span>';
+      tblRows += `<tr><td><span class="dot" style="background:${isWithin ? 'var(--within)' : 'var(--beyond)'}"></span>${fData.short}</td><td class="num">${p.y.toFixed(2)}</td><td>${sBadge}</td></tr>`;
+    });
+    document.querySelector('#factsTbl tbody').innerHTML = tblRows;
+
+    // Update Causal Edges inside cone
+    const cPos = [];
+    CAUSAL_EDGES.forEach(edge => {
+      const pG = currentPositions[edge[0]];
+      const pF = currentPositions[edge[1]];
+      if (pG && pF) {
+        cPos.push(pG.x, pG.y, pG.z, pF.x, pF.y, pF.z);
+      }
+    });
+    causalLineGeo.setAttribute('position', new T.Float32BufferAttribute(cPos, 3));
+
+    // 4. Update De Sitter Wave Sheet Colors & Levin Traveling Meld Arc
+    const colAttr = sheetMesh.geometry.attributes.color;
+    const meldPts = [];
+    const meldHalfWidth = Math.PI / 4;
+
+    for (let h = 0; h < NH; h++) {
+      const D = 1.8 * h / (NH - 1);
+      const depthDecay = Math.exp(-D * 0.7);
+
+      for (let a = 0; a < NA; a++) {
+        const idx = h * NA + a;
+        const th = (2 * Math.PI * a) / NA;
+        let dTheta = Math.abs(th - waveState.angle);
+        if (dTheta > Math.PI) dTheta = 2 * Math.PI - dTheta;
+
+        const waveIntensity = Math.exp(-(dTheta * dTheta) / 0.18) * (1.0 + waveState.amp * 0.4);
+        const meldGlow = (dTheta < meldHalfWidth) ? 0.35 : 0.0;
+
+        const r = (0.05 + waveIntensity * 0.8 + meldGlow * 0.4) * depthDecay;
+        const g = (0.08 + waveIntensity * 0.6) * depthDecay;
+        const b = (0.15 + waveIntensity * 0.9 + meldGlow * 0.8) * depthDecay;
+
+        colAttr.setXYZ(idx, r, g, b);
+
+        if (h === 8 && dTheta < meldHalfWidth) {
+          const rho = C * Math.sqrt(SIG * SIG + D * D) + 0.18;
+          meldPts.push(new T.Vector3(rho * Math.cos(th), 1.0 - D, rho * Math.sin(th)));
+        }
+      }
+    }
+    colAttr.needsUpdate = true;
+    meldGeo.setFromPoints(meldPts);
+  }
+
+  function updateLabels() {
+    const wW = viewEl.clientWidth, hH = viewEl.clientHeight;
+    labels.forEach(l => {
+      const pr = l.pos.clone().project(camera);
+      if (pr.z < 1.0 && pr.z > -1.0) {
+        l.el.style.display = 'block';
+        l.el.style.left = `${((pr.x + 1) / 2) * wW}px`;
+        l.el.style.top = `${((1 - pr.y) / 2) * hH}px`;
+      } else {
+        l.el.style.display = 'none';
+      }
+    });
+
+    if (showFactTags) {
+      factTagEls.forEach((el, i) => {
+        const p = currentPositions[i + 1];
+        if (!p) return;
+        const v = new T.Vector3(p.x, p.y + 0.05, p.z).project(camera);
+        if (v.z < 1.0 && v.z > -1.0) {
+          el.style.display = 'block';
+          el.style.left = `${((v.x + 1) / 2) * wW}px`;
+          el.style.top = `${((1 - v.y) / 2) * hH}px`;
+        } else {
+          el.style.display = 'none';
+        }
+      });
+    } else {
+      factTagEls.forEach(el => el.style.display = 'none');
+    }
+  }
+
+  // ---------------- Sparkline Timeline Chart ----------------
+  const chartCanvas = document.getElementById('chartCanvas');
+  const chartCtx = chartCanvas.getContext('2d');
+  function drawChart() {
+    chartCanvas.width = chartCanvas.clientWidth * window.devicePixelRatio;
+    chartCanvas.height = chartCanvas.clientHeight * window.devicePixelRatio;
+    const w = chartCanvas.width, h = chartCanvas.height;
+    chartCtx.clearRect(0, 0, w, h);
+
+    chartCtx.fillStyle = '#141a29';
+    chartCtx.fillRect(0, 0, w, h);
+
+    // Dormancy reservoir background shading (weeks 160-360)
+    const xDormStart = (160 / 651) * w;
+    const xDormEnd = (360 / 651) * w;
+    chartCtx.fillStyle = 'rgba(234, 179, 8, 0.08)';
+    chartCtx.fillRect(xDormStart, 0, xDormEnd - xDormStart, h);
+
+    // Draw Shocks as vertical markers
+    SHOCKS.forEach((s, i) => {
+      const x = (s.week / 651) * w;
+      chartCtx.strokeStyle = s.week === 360 ? '#facc15' : '#38bdf8';
+      chartCtx.lineWidth = s.week === 360 ? 3 : 1.5;
+      chartCtx.beginPath(); chartCtx.moveTo(x, 0); chartCtx.lineTo(x, h); chartCtx.stroke();
+
+      // Shock name staggered vertically
+      chartCtx.fillStyle = s.week === 360 ? '#facc15' : '#94a3b8';
+      chartCtx.font = '10px sans-serif';
+      const yText = (i % 2 === 0) ? 14 : 26;
+      chartCtx.fillText(s.name.split(':')[0], x + 4, yText);
+    });
+
+    // Draw current scrubber line
+    const curX = (curWeek / 651) * w;
+    chartCtx.strokeStyle = '#ffffff';
+    chartCtx.lineWidth = 2.5;
+    chartCtx.beginPath(); chartCtx.moveTo(curX, 0); chartCtx.lineTo(curX, h); chartCtx.stroke();
+  }
+
+  // ---------------- Controls ----------------
+  document.getElementById('timeSlider').addEventListener('input', e => {
+    updateState(parseInt(e.target.value));
+    drawChart();
+  });
+
+  window.togglePlay = function() {
+    playing = !playing;
+    document.getElementById('btnPlay').textContent = playing ? 'Pause' : 'Play Timeline';
+    document.getElementById('btnPlay').classList.toggle('active', playing);
+  };
+
+  let lastFrameTime = performance.now();
+  function animate(now) {
+    requestAnimationFrame(animate);
+    if (playing && now - lastFrameTime > 45) {
+      lastFrameTime = now;
+      let nextW = curWeek + 1;
+      if (nextW > 651) nextW = 0;
+      updateState(nextW);
+      drawChart();
+    }
+    renderer.render(scene, camera);
+    updateLabels();
+  }
+
+  window.addEventListener('resize', () => {
+    renderer.setSize(viewEl.clientWidth, viewEl.clientHeight);
+    camera.aspect = viewEl.clientWidth / viewEl.clientHeight;
+    camera.updateProjectionMatrix();
+    drawChart();
+  });
+
+  // Initial render
+  const urlParams = new URLSearchParams(window.location.search);
+  const startW = parseInt(urlParams.get('w') || '0');
+  updateState(startW);
+  drawChart();
+  requestAnimationFrame(animate);
+
+})();
+</script>
+</body>
+</html>

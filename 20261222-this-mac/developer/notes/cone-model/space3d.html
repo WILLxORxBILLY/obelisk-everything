@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The space, version 8</title>
+<!-- Agent-written 2026-11-08: the 3D drawing of THE-SPACE.md version 8 and PROOF-HORIZONTAL-PLANE.md.
+     Every position is the ontological coordinates themselves, drawn to scale. three.js r152 from cdnjs; nothing else. -->
+<style>
+  :root { --paper:#fff; --ink:#111; --mute:#666; --rule:#ddd; --within:#1b6e6a; --beyond:#c0561b; --expr:#5a2a82; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--paper); color:var(--ink); font:14px/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  header { padding:10px 16px 6px; border-bottom:1px solid var(--rule); }
+  header h1 { font-size:16px; margin:0 0 3px; }
+  header p { margin:0; color:var(--mute); max-width:1100px; font-size:13px; }
+  main { display:grid; grid-template-columns:minmax(0,1fr) 340px; height:calc(100% - 92px); }
+  @media (max-width:860px) { main { grid-template-columns:minmax(0,1fr); height:auto; } #view { height:70vh; } }
+  #view { position:relative; overflow:hidden; touch-action:none; cursor:grab; }
+  #labels { position:absolute; inset:0; pointer-events:none; }
+  .lbl { position:absolute; transform:translate(-50%,-50%); white-space:nowrap; font-size:12px; color:#666; }
+  .lbl.pole { font-weight:600; color:#444; }
+  .lbl.link { font-style:italic; color:#888; font-size:11px; }
+  .lbl.A { font-weight:700; color:#111; font-size:15px; }
+  .lbl.v { font-style:italic; }
+  .lbl.fact { color:#222; font-size:11px; background:rgba(255,255,255,.75); padding:0 3px; }
+  #panel { border-left:1px solid var(--rule); padding:8px 14px 30px; overflow:auto; }
+  #panel h2 { font-size:14px; margin:12px 0 4px; }
+  .row { display:flex; gap:8px; align-items:center; margin:5px 0; }
+  .row input[type=range] { flex:1; }
+  table { border-collapse:collapse; width:100%; font-size:12px; }
+  td, th { border-bottom:1px solid #eee; padding:2px 3px; text-align:left; vertical-align:top; }
+  td.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
+  .key div { margin:3px 0; font-size:12px; color:#555; }
+  .sw { display:inline-block; width:20px; height:3px; vertical-align:middle; margin-right:6px; }
+  .note { font-size:12px; color:#666; }
+  button { border:1px solid #111; background:#fff; font:inherit; padding:3px 9px; cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>The space, version 8: one local system</h1>
+  <p><b>Inside the cone: facts</b>, what the system is (teal or orange dots). <b>Outside the cone: expressions</b>, each fact read against the axiom: the standard that fact sets (purple diamonds). A fact and its expression are mirror images across the cone, and the cone itself is the ideal both are measured against (dotted lines). <b>Up</b> is how much else rests on something, from constitutive (everything rests on it) down to material (nothing does). <b>Around</b> is which part of the system's loop it concerns: outside (global), coming in (input), inside (local), going out (output). Pale blue bowls are reality's levels; pale purple sheets are the expressions' levels. They close in on the cone from both sides and never touch it. Worked system: a galaxy as a gas regulator.</p>
+</header>
+<main>
+  <div id="view"><div id="labels"></div></div>
+  <div id="panel">
+    <h2>View</h2>
+    <div class="row"><button id="vSide">from the side</button><button id="vTop">from above</button></div>
+    <label class="row"><input type="checkbox" id="showLevels" checked> reality's levels (equal light-time from A)</label>
+    <label class="row"><input type="checkbox" id="showNames"> fact names</label>
+    <h2>Judge every fact against one expression</h2>
+    <div class="row"><select id="judge" style="max-width:100%"></select></div>
+    <div class="note" id="judgeNote"></div>
+    <h2 id="freeHead">A free-standing standard</h2>
+    <div class="row">direction <input id="eDir" type="range" min="0" max="345" step="15" value="45"><span id="eDirV"></span></div>
+    <div class="row">tilt toward material <input id="eTilt" type="range" min="-1.2" max="1.4" step="0.05" value="0.3"><span id="eTiltV"></span></div>
+    <div class="note" id="eNote"></div>
+    <h2>Facts and their standing under it</h2>
+    <table id="tbl"></table>
+    <h2>Key</h2>
+    <div class="key">
+      <div><span class="sw" style="background:#111"></span>the cone: A's reach; its surface is the ideal</div>
+      <div><span class="sw" style="background:#9db3c6"></span>reality's levels</div>
+      <div><span class="dot" style="background:var(--expr);border-radius:0;transform:rotate(45deg)"></span>an expression: the standard a fact sets, outside A's reach</div>
+      <div><span class="sw" style="border-top:2px dotted #888;background:none"></span>a fact and its expression, mirror images across the cone</div>
+      <div><span class="sw" style="background:#cdb8e0;height:6px"></span>the expressions' levels: equal separation from A, widening toward the material</div>
+      <div><span class="sw" style="background:#b9a3d4;height:8px"></span>its dividing plane through A's reach</div>
+      <div><span class="dot" style="background:var(--within)"></span>a fact within the standard</div>
+      <div><span class="dot" style="background:var(--beyond)"></span>a fact beyond it</div>
+      <div><span class="sw" style="background:#ccc"></span>the cube: the coordinates, −1 to 1 on each axis</div>
+    </div>
+    <p class="note">Where this comes from: the vertical axis and A at the top, THE-SPACE §1 and pass 3; the compass and A at its centre, PROOF-HORIZONTAL-PLANE Theorem 3; the round cone, Theorem 5 and Billy's "perfect right cone"; levels, standards and standing, THE-SPACE §§3–4. A fact's height is the share of the system's facts that rest on it; its place on the compass is its share in each part of the loop. Reach speed c = 1/2 is a declared unit.</p>
+  </div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var T = THREE, C = 0.5;
+  // ---------------- the worked system (PROOF-HORIZONTAL-PLANE Example 7; py/test_plane.py) ----------------
+  var FACTS = [
+    ['A: the galaxy persists as a regulated reservoir', { E: .25, O: .25, I: .25, S: .25 }],
+    ['mass conservation of the gas', { E: .25, O: .25, I: .25, S: .25 }],
+    ['inflow is set by halo accretion', { E: .5, O: 0, I: 0, S: .5 }],
+    ['stars form in proportion to gas', { E: 0, O: .15, I: .7, S: .15 }],
+    ['winds carry mass out with star formation', { E: 0, O: .6, I: .4, S: 0 }],
+    ['enriched gas returns to the halo', { E: .5, O: .5, I: 0, S: 0 }],
+    ['a measured halo gas temperature', { E: .85, O: .05, I: .05, S: .05 }],
+    ['an observed infalling cloud', { E: .05, O: .05, I: .05, S: .85 }],
+    ['a measured gas mass', { E: .05, O: .05, I: .85, S: .05 }],
+    ['an observed outflowing wind', { E: .05, O: .85, I: .05, S: .05 }]
+  ];
+  var EDGES = [];   // [g, f]: g rests on (presupposes) f
+  for (var i = 1; i < 10; i++) EDGES.push([i, 0]);
+  for (i = 2; i < 10; i++) EDGES.push([i, 1]);
+  EDGES.push([6, 2], [7, 2], [8, 3], [9, 4], [9, 5], [6, 5]);
+  function heights() {
+    var up = FACTS.map(function () { return []; });
+    EDGES.forEach(function (e) { up[e[1]].push(e[0]); });
+    return FACTS.map(function (_, f) { var seen = {}, stack = up[f].slice(); while (stack.length) { var g = stack.pop(); if (!seen[g]) { seen[g] = 1; stack = stack.concat(up[g]); } } return Object.keys(seen).length; });
+  }
+  var H = heights(), N = FACTS.length;
+  var PTS = FACTS.map(function (f, k) {
+    var p = f[1], y = k === 0 ? 1 : 2 * H[k] / (N - 1) - 1;
+    return { name: f[0], x: p.E - p.I, y: y, z: p.O - p.S, h: H[k] };
+  });
+  // ---------------- the model ----------------
+  function met(p) { return [1 - p.y, p.x / C, p.z / C]; }                   // (D, X', Z')
+  function ip(u, v) { return -u[0] * v[0] + u[1] * v[1] + u[2] * v[2]; }
+  function standing(f, w) {
+    var a = met(f), b = w, ta = -ip(a, a), sb = ip(b, b);
+    if (ta <= 1e-12) return null;                                            // A itself, or a fact on the surface
+    return -Math.asinh(ip(b, a) / (Math.sqrt(sb) * Math.sqrt(ta)));
+  }
+  var S = { dir: 45, tilt: 0.3, levels: true, names: false, judge: 3 };
+  function mirrorMetric(p) { var f = met(p), r = Math.hypot(f[1], f[2]); if (r < 1e-9) return null; return [r, f[0] / r * f[1], f[0] / r * f[2]]; }
+  function mirrorDrawn(p) { var f = met(p), r = Math.hypot(f[1], f[2]); if (r < 1e-9) return null; return { x: (f[0] / r) * p.x, y: 1 - r, z: (f[0] / r) * p.z }; }
+  function exprMetric() { var th = S.dir * Math.PI / 180, t = S.tilt; return [Math.sinh(t), Math.cosh(t) * Math.cos(th), Math.cosh(t) * Math.sin(th)]; }
+  function exprDrawn() {    // a point on the expression's ray from A that fits in the cube
+    var w = exprMetric(), D = w[0], x = C * w[1], z = C * w[2];
+    var lam = 0.92 / Math.max(Math.abs(x), Math.abs(z), D > 0 ? D / 1.9 : 0, 1e-9);
+    return { x: lam * x, y: 1 - lam * D, z: lam * z };
+  }
+  // ---------------- scene ----------------
+  var view = document.getElementById('view'), labelsEl = document.getElementById('labels');
+  var renderer = new T.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setClearColor(0xffffff, 1);
+  view.insertBefore(renderer.domElement, labelsEl);
+  var scene = new T.Scene(), camera = new T.PerspectiveCamera(35, 1, 0.1, 100);
+  var cam = { th: 2.45, ph: 0.25, r: 6.2 };
+  function placeCamera() { camera.position.set(cam.r * Math.cos(cam.ph) * Math.sin(cam.th), cam.r * Math.sin(cam.ph), cam.r * Math.cos(cam.ph) * Math.cos(cam.th)); camera.lookAt(0, 0, 0); }
+  function V(x, y, z) { return new T.Vector3(x, y, z); }
+  function line(pts, col, op) { var g = new T.BufferGeometry().setFromPoints(pts); var m = new T.LineBasicMaterial({ color: col, transparent: op != null, opacity: op == null ? 1 : op }); return new T.Line(g, m); }
+  var statics = new T.Group(), dyn = new T.Group(); scene.add(statics); scene.add(dyn);
+  // cube
+  (function () { var b = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(2, 2, 2)), new T.LineBasicMaterial({ color: 0xcccccc })); statics.add(b); })();
+  // cone: rings and generators; radius = C * D, D = 1 - y
+  (function () {
+    for (var k = 1; k <= 8; k++) { var D = 2 * k / 8, r = C * D, y = 1 - D, pts = []; for (var i = 0; i <= 96; i++) { var a = i / 96 * 2 * Math.PI; pts.push(V(r * Math.cos(a), y, r * Math.sin(a))); } statics.add(line(pts, 0x111111, k === 8 ? 1 : 0.55)); }
+    for (var j = 0; j < 16; j++) { var b = j / 16 * 2 * Math.PI; statics.add(line([V(0, 1, 0), V(Math.cos(b), -1, Math.sin(b))], 0x111111, j % 4 === 0 ? 0.9 : 0.35)); }
+  })();
+  // reality's levels: D^2 - (rho/C)^2 = tau^2, lathe surfaces
+  var levelGroup = new T.Group(); statics.add(levelGroup);
+  [0.4, 0.8, 1.2, 1.6].forEach(function (tau) {
+    var prof = [], rmax = C * Math.sqrt(4 - tau * tau);
+    for (var i = 0; i <= 40; i++) { var r = rmax * i / 40, D = Math.sqrt(tau * tau + (r / C) * (r / C)); prof.push(new T.Vector2(r, 1 - D)); }
+    var g = new T.LatheGeometry(prof, 72);
+    levelGroup.add(new T.Mesh(g, new T.MeshBasicMaterial({ color: 0x9db3c6, transparent: true, opacity: 0.16, side: T.DoubleSide, depthWrite: false })));
+    var rim = []; for (var k = 0; k <= 96; k++) { var a = k / 96 * 2 * Math.PI; rim.push(V(rmax * Math.cos(a), -1, rmax * Math.sin(a))); }
+    var ring = []; for (k = 0; k <= 96; k++) { a = k / 96 * 2 * Math.PI; ring.push(V(0.5 * rmax * Math.cos(a), 1 - Math.sqrt(tau * tau + (0.5 * rmax / C) * (0.5 * rmax / C)), 0.5 * rmax * Math.sin(a))); }
+    levelGroup.add(line(ring, 0x7f9bb3, 0.6));
+  });
+  // A
+  var aMesh = new T.Mesh(new T.SphereGeometry(0.035, 16, 12), new T.MeshBasicMaterial({ color: 0x111111 })); aMesh.position.set(0, 1, 0); statics.add(aMesh);
+  // facts
+  var factMeshes = PTS.map(function (p, k) { if (k === 0) return null; var m = new T.Mesh(new T.SphereGeometry(0.032, 14, 10), new T.MeshBasicMaterial({ color: 0x888888 })); m.position.set(p.x, p.y, p.z); statics.add(m); statics.add(line([V(p.x, p.y, p.z), V(p.x, -1, p.z)], 0xbbbbbb, 0.6)); return m; });
+  // the expressions' levels: (rho/C)^2 - D^2 = sigma^2, from a ring at A's level widening toward the material (kept inside radius 1)
+  [0.35, 0.8, 1.3].forEach(function (sig) {
+    var prof = [];
+    for (var i = 0; i <= 40; i++) { var D = 2 * i / 40, r = C * Math.sqrt(sig * sig + D * D); if (r > 1.0) break; prof.push(new T.Vector2(r, 1 - D)); }
+    if (prof.length > 1) levelGroup.add(new T.Mesh(new T.LatheGeometry(prof, 72), new T.MeshBasicMaterial({ color: 0xb79bd6, transparent: true, opacity: 0.09, side: T.DoubleSide, depthWrite: false })));
+  });
+  // each fact's expression: its mirror across the cone, the standard it sets (THE-SPACE Theorem 7.2)
+  var mirrorMeshes = PTS.map(function (p, k) {
+    if (k === 0) return null; var m = mirrorDrawn(p); if (!m) return null;
+    var mesh = new T.Mesh(new T.OctahedronGeometry(0.05), new T.MeshBasicMaterial({ color: 0x5a2a82 })); mesh.position.set(m.x, m.y, m.z); statics.add(mesh);
+    var g = new T.BufferGeometry().setFromPoints([V(p.x, p.y, p.z), V(m.x, m.y, m.z)]);
+    var l = new T.Line(g, new T.LineDashedMaterial({ color: 0x555555, dashSize: 0.03, gapSize: 0.02 })); l.computeLineDistances(); statics.add(l);
+    return mesh;
+  });
+  // labels
+  var LABELS = [];
+  function addLabel(text, cls, pos) { var el = document.createElement('div'); el.className = 'lbl ' + cls; el.textContent = text; labelsEl.appendChild(el); LABELS.push({ el: el, pos: pos }); return el; }
+  addLabel('A', 'A', V(0.07, 1.06, 0));
+  addLabel('constitutive: everything rests on it', 'v', V(0, 1.2, 0));
+  addLabel('material: nothing rests on it', 'v', V(0, -1.22, 0));
+  [[0, 'global · outside'], [90, 'output · going out'], [180, 'local · inside'], [270, 'input · coming in']].forEach(function (p) { var a = p[0] * Math.PI / 180; addLabel(p[1], 'pole', V(1.18 * Math.cos(a), -1, 1.18 * Math.sin(a))); });
+  [[45, 'output acts on outside'], [135, 'inside drives output'], [225, 'input reaches inside'], [315, 'outside acts on input']].forEach(function (p) { var a = p[0] * Math.PI / 180; addLabel(p[1], 'link', V(1.1 * Math.cos(a), -1.08, 1.1 * Math.sin(a))); });
+  var factLabels = PTS.map(function (p, k) { return k === 0 ? null : addLabel(p.name, 'fact', V(p.x, p.y + 0.06, p.z)); });
+  var exprLabel = addLabel('standard', 'pole', V(0, 0, 0)); exprLabel.style.color = '#5a2a82';
+  addLabel('outside: expressions', 'link', V(-1.0, 0.75, -1.0)); addLabel('inside: facts', 'link', V(0, -0.55, 0));
+  var judgeSel = document.getElementById('judge');
+  PTS.forEach(function (p, k) { if (k > 0 && mirrorDrawn(p)) { var o = document.createElement('option'); o.value = k; o.textContent = 'the expression of: ' + p.name; judgeSel.appendChild(o); } });
+  (function () { var o = document.createElement('option'); o.value = -1; o.textContent = 'a free-standing standard (sliders below)'; judgeSel.appendChild(o); })();
+  judgeSel.value = S.judge;
+  // ---------------- the standard and its plane (rebuilt on change) ----------------
+  var exprMesh = new T.Mesh(new T.SphereGeometry(0.045, 16, 12), new T.MeshBasicMaterial({ color: 0x5a2a82 })); dyn.add(exprMesh);
+  var planeMesh = null;
+  function rebuildStandard() {
+    if (planeMesh) { dyn.remove(planeMesh); planeMesh.geometry.dispose(); }
+    var free = S.judge < 0, w = free ? exprMetric() : mirrorMetric(PTS[S.judge]), e = free ? exprDrawn() : mirrorDrawn(PTS[S.judge]);
+    exprMesh.visible = free; exprMesh.position.set(e.x, e.y, e.z); exprLabel.textContent = free ? 'free standard' : 'judging expression';
+    mirrorMeshes.forEach(function (mm, k) { if (mm) mm.scale.setScalar(k === S.judge ? 2.2 : 1); });
+    document.getElementById('eDir').disabled = document.getElementById('eTilt').disabled = !free;
+    document.getElementById('judgeNote').textContent = free
+      ? 'A standard you place by hand: drag the sliders.'
+      : 'This is the standard "' + PTS[S.judge].name + '" sets. Its plane passes through A and through that fact itself, which stands exactly on it. Facts on A\u2019s side are within it (teal). Facts past it (orange) lean further toward that part of the loop, for their depth, than this fact does: they go beyond the standard it sets.'; LABELS[LABELS.indexOf(LABELS.filter(function (l) { return l.el === exprLabel; })[0])].pos = V(e.x, e.y + 0.09, e.z);
+    // plane through A: -D_w D + X'_w X' + Z'_w Z' = 0, in drawn coords n = (w1/C, w0, w2/C) . (x, y - 1 ... )
+    var n = V(w[1] / C, w[0], w[2] / C);   // normal for (x, y, z) with D = 1 - y: -w0 (1-y) + w1 x/C + w2 z/C = 0
+    var h = new T.Vector3(-n.z, 0, n.x); if (h.length() < 1e-9) h.set(1, 0, 0); h.normalize();
+    var m = new T.Vector3().crossVectors(n, h).normalize();
+    var pos = [], N1 = 60;
+    function P(s, t) { return V(h.x * s + m.x * t, 1 + h.y * s + m.y * t, h.z * s + m.z * t); }
+    function ok(p) { var D = 1 - p.y; return D >= -1e-9 && p.y >= -1 && Math.hypot(p.x, p.z) <= C * D + 1e-9; }
+    for (var i = 0; i < N1; i++) for (var j = 0; j < N1; j++) {
+      var s0 = -3 + 6 * i / N1, s1 = -3 + 6 * (i + 1) / N1, t0 = -3 + 6 * j / N1, t1 = -3 + 6 * (j + 1) / N1;
+      var a = P(s0, t0), b = P(s1, t0), c = P(s1, t1), d = P(s0, t1);
+      if (ok(a) && ok(b) && ok(c)) pos.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z);
+      if (ok(a) && ok(c) && ok(d)) pos.push(a.x, a.y, a.z, c.x, c.y, c.z, d.x, d.y, d.z);
+    }
+    var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+    planeMesh = new T.Mesh(g, new T.MeshBasicMaterial({ color: 0x8e6bb8, transparent: true, opacity: 0.22, side: T.DoubleSide, depthWrite: false }));
+    dyn.add(planeMesh);
+    // facts: colour by standing
+    var rows = '<tr><th>fact</th><th class="n">height</th><th class="n">standing</th></tr>';
+    PTS.forEach(function (p, k) {
+      var s = standing(p, w); if (s != null && Math.abs(s) < 1e-9) s = 0; var col = s == null ? '#111' : (s >= 0 ? '#1b6e6a' : '#c0561b');
+      if (factMeshes[k]) factMeshes[k].material.color.set(col);
+      rows += '<tr><td><span class="dot" style="background:' + col + '"></span>' + p.name + '</td><td class="n">' + p.y.toFixed(2) + '</td><td class="n">' + (s == null ? '—' : (s >= 0 ? '' : '−') + Math.abs(s).toFixed(2)) + '</td></tr>';
+    });
+    document.getElementById('tbl').innerHTML = rows;
+    document.getElementById('eDirV').textContent = S.dir + '°';
+    document.getElementById('eTiltV').textContent = S.tilt.toFixed(2);
+    var part = ['global (outside)', 'output acting on outside', 'output', 'inside driving output', 'local (inside)', 'input reaching inside', 'input', 'outside acting on input'][Math.round(S.dir / 45) % 8];
+    document.getElementById('eNote').textContent = 'This standard concerns the ' + part + ' part of the loop. Its plane passes through A and splits A’s reach: facts on A’s side are within it, facts on the far side are beyond it. Tilt it toward the material and its plane swings out toward the cone’s edge in that direction; at the edge it becomes the ideal there, and every fact is within it.';
+  }
+  // ---------------- interaction and render ----------------
+  function size() { var w = view.clientWidth, h = view.clientHeight || 500; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  var drag = null;
+  view.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, th: cam.th, ph: cam.ph }; view.setPointerCapture(e.pointerId); });
+  view.addEventListener('pointermove', function (e) { if (!drag) return; cam.th = drag.th - (e.clientX - drag.x) * 0.008; cam.ph = Math.max(-1.4, Math.min(1.5, drag.ph + (e.clientY - drag.y) * 0.008)); });
+  view.addEventListener('pointerup', function () { drag = null; });
+  view.addEventListener('wheel', function (e) { e.preventDefault(); cam.r = Math.max(3, Math.min(14, cam.r * Math.exp(e.deltaY * 0.001))); }, { passive: false });
+  document.getElementById('vSide').onclick = function () { cam.th = 2.45; cam.ph = 0.18; };
+  document.getElementById('vTop').onclick = function () { cam.th = 0; cam.ph = 1.5; };
+  judgeSel.onchange = function () { S.judge = +judgeSel.value; rebuildStandard(); };
+  document.getElementById('eDir').oninput = function (e) { S.dir = +e.target.value; rebuildStandard(); };
+  document.getElementById('eTilt').oninput = function (e) { S.tilt = +e.target.value; rebuildStandard(); };
+  document.getElementById('showLevels').onchange = function (e) { levelGroup.visible = e.target.checked; };
+  document.getElementById('showNames').onchange = function (e) { S.names = e.target.checked; };
+  function frame() {
+    placeCamera(); renderer.render(scene, camera);
+    var w = view.clientWidth, h = view.clientHeight;
+    LABELS.forEach(function (l) {
+      var isFact = factLabels.indexOf(l.el) >= 0; if (isFact && !S.names) { l.el.style.display = 'none'; return; }
+      var p = l.pos.clone().project(camera); l.el.style.display = p.z < 1 ? '' : 'none';
+      l.el.style.left = ((p.x + 1) / 2 * w) + 'px'; l.el.style.top = ((1 - p.y) / 2 * h) + 'px';
+    });
+    requestAnimationFrame(frame);
+  }
+  window.addEventListener('resize', size);
+  size(); rebuildStandard(); frame();
+  window.Space8 = { PTS: PTS, standing: standing, exprMetric: exprMetric, met: met, ip: ip, S: S, cam: cam, rebuild: rebuildStandard };
+})();
+</script>
+</body>
+</html>

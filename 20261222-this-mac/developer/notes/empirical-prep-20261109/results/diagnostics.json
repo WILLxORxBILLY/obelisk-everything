@@ -1,0 +1,4997 @@
+{
+ "meta": {
+  "module_sha256": {
+   "clock_gate.py": "c14063bd79523f8fa48c2b75e3d19dde2aab7678a2f773c473252e18429543e8",
+   "compass_spectral.py": "d47381895aa5641a20cbb466f603921e9cd0d6e7e8ab41a4e5df5098c255cfcd"
+  },
+  "module_sha256_as_declared": {
+   "clock_gate.py": false,
+   "compass_spectral.py": true
+  },
+  "function_source_sha256_16": {
+   "arc_clock": "08627053665c7f3c",
+   "forbidden_firings": "78332701ddee30f5"
+  },
+  "R": 3,
+  "seed": 20261109,
+  "ring_order": [
+   "Trig",
+   "M",
+   "Inst",
+   "K"
+  ]
+ },
+ "known_answer": {
+  "loop order (Trig->K->Inst->M)": {
+   "A1 {Trig:0, K:270}": {
+    "direction": 1,
+    "circulation": 3.8369,
+    "ambiguous": false
+   },
+   "A2 {Trig:0, M:270}": {
+    "direction": -1,
+    "circulation": -3.8369,
+    "ambiguous": false
+   },
+   "A3 {Trig:0, Inst:180}": {
+    "direction": 1,
+    "circulation": 3.8369,
+    "ambiguous": true
+   },
+   "lead_order": "Trig -> K -> Inst -> M"
+  },
+  "reverse (Trig->M->Inst->K)": {
+   "A1 {Trig:0, K:270}": {
+    "direction": -1,
+    "circulation": -3.85523,
+    "ambiguous": false
+   },
+   "A2 {Trig:0, M:270}": {
+    "direction": 1,
+    "circulation": 3.85523,
+    "ambiguous": false
+   },
+   "A3 {Trig:0, Inst:180}": {
+    "direction": 1,
+    "circulation": 3.85523,
+    "ambiguous": true
+   },
+   "lead_order": "Trig -> M -> Inst -> K"
+  },
+  "passed": true
+ },
+ "movements": {
+  "blm": {
+   "firings": {
+    "CAL-D|counts|ordered": {
+     "ring": [
+      4980,
+      16228,
+      0.3068770027113631
+     ],
+     "per_channel": {
+      "Trig": [
+       1,
+       3291,
+       0.00030385900941962927
+      ],
+      "M": [
+       4650,
+       5949,
+       0.7816439737771054
+      ],
+      "Inst": [
+       6,
+       3301,
+       0.0018176310209027568
+      ],
+      "K": [
+       323,
+       3687,
+       0.0876050989964741
+      ]
+     },
+     "ticks_total": 3278,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-D|lit|ordered": {
+     "ring": [
+      2560,
+      16228,
+      0.15775203352230713
+     ],
+     "per_channel": {
+      "Trig": [
+       1,
+       3291,
+       0.00030385900941962927
+      ],
+      "M": [
+       2383,
+       5949,
+       0.40057152462598755
+      ],
+      "Inst": [
+       1,
+       3301,
+       0.0003029385034837928
+      ],
+      "K": [
+       175,
+       3687,
+       0.04746406292378628
+      ]
+     },
+     "ticks_total": 3278,
+     "windows_with_zero_ticks": 0
+    },
+    "ARC-D|counts|ordered": {
+     "ring": [
+      4980,
+      16228,
+      0.3068770027113631
+     ],
+     "per_channel": {
+      "Trig": [
+       1,
+       3291,
+       0.00030385900941962927
+      ],
+      "M": [
+       4650,
+       5949,
+       0.7816439737771054
+      ],
+      "Inst": [
+       6,
+       3301,
+       0.0018176310209027568
+      ],
+      "K": [
+       323,
+       3687,
+       0.0876050989964741
+      ]
+     },
+     "ticks_total": 2730,
+     "windows_with_zero_ticks": 594
+    },
+    "ARC-D|lit|ordered": {
+     "ring": [
+      2560,
+      16228,
+      0.15775203352230713
+     ],
+     "per_channel": {
+      "Trig": [
+       1,
+       3291,
+       0.00030385900941962927
+      ],
+      "M": [
+       2383,
+       5949,
+       0.40057152462598755
+      ],
+      "Inst": [
+       1,
+       3301,
+       0.0003029385034837928
+      ],
+      "K": [
+       175,
+       3687,
+       0.04746406292378628
+      ]
+     },
+     "ticks_total": 2730,
+     "windows_with_zero_ticks": 594
+    },
+    "EVT-D|counts|ordered": {
+     "ring": [
+      2585,
+      13728,
+      0.18830128205128205
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3282,
+       0.0
+      ],
+      "M": [
+       2582,
+       3875,
+       0.6663225806451613
+      ],
+      "Inst": [
+       1,
+       3280,
+       0.0003048780487804878
+      ],
+      "K": [
+       2,
+       3291,
+       0.0006077180188392585
+      ]
+     },
+     "ticks_total": 37679,
+     "windows_with_zero_ticks": 594
+    },
+    "EVT-D|lit|ordered": {
+     "ring": [
+      315,
+      13728,
+      0.022945804195804196
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3282,
+       0.0
+      ],
+      "M": [
+       315,
+       3875,
+       0.08129032258064516
+      ],
+      "Inst": [
+       0,
+       3280,
+       0.0
+      ],
+      "K": [
+       0,
+       3291,
+       0.0
+      ]
+     },
+     "ticks_total": 37679,
+     "windows_with_zero_ticks": 594
+    },
+    "CAL-W|counts|ordered": {
+     "ring": [
+      1171,
+      2552,
+      0.4588557993730408
+     ],
+     "per_channel": {
+      "Trig": [
+       4,
+       479,
+       0.008350730688935281
+      ],
+      "M": [
+       935,
+       937,
+       0.9978655282817502
+      ],
+      "Inst": [
+       9,
+       489,
+       0.018404907975460124
+      ],
+      "K": [
+       223,
+       647,
+       0.3446676970633694
+      ]
+     },
+     "ticks_total": 469,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-W|lit|ordered": {
+     "ring": [
+      587,
+      2552,
+      0.23001567398119122
+     ],
+     "per_channel": {
+      "Trig": [
+       2,
+       479,
+       0.0041753653444676405
+      ],
+      "M": [
+       468,
+       937,
+       0.4994663820704376
+      ],
+      "Inst": [
+       3,
+       489,
+       0.006134969325153374
+      ],
+      "K": [
+       114,
+       647,
+       0.17619783616692428
+      ]
+     },
+     "ticks_total": 469,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-D|counts|shuffled": {
+     "ring": [
+      4623,
+      16228,
+      0.2848779886615726
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3291,
+       0.0
+      ],
+      "M": [
+       4428,
+       5949,
+       0.7443267776096822
+      ],
+      "Inst": [
+       5,
+       3301,
+       0.001514692517418964
+      ],
+      "K": [
+       190,
+       3687,
+       0.051532411174396525
+      ]
+     },
+     "ticks_total": 3278,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-D|lit|shuffled": {
+     "ring": [
+      2203,
+      16228,
+      0.13575301947251664
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3291,
+       0.0
+      ],
+      "M": [
+       2161,
+       5949,
+       0.3632543284585645
+      ],
+      "Inst": [
+       0,
+       3301,
+       0.0
+      ],
+      "K": [
+       42,
+       3687,
+       0.011391375101708706
+      ]
+     },
+     "ticks_total": 3278,
+     "windows_with_zero_ticks": 0
+    },
+    "ARC-D|counts|shuffled": {
+     "ring": [
+      4621,
+      16225,
+      0.2848073959938367
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3290,
+       0.0
+      ],
+      "M": [
+       4427,
+       5948,
+       0.7442837928715534
+      ],
+      "Inst": [
+       5,
+       3301,
+       0.001514692517418964
+      ],
+      "K": [
+       189,
+       3686,
+       0.051275094953879545
+      ]
+     },
+     "ticks_total": 2730,
+     "windows_with_zero_ticks": 594
+    },
+    "ARC-D|lit|shuffled": {
+     "ring": [
+      2201,
+      16225,
+      0.1356548536209553
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3290,
+       0.0
+      ],
+      "M": [
+       2160,
+       5948,
+       0.36314727639542704
+      ],
+      "Inst": [
+       0,
+       3301,
+       0.0
+      ],
+      "K": [
+       41,
+       3686,
+       0.01112316874660879
+      ]
+     },
+     "ticks_total": 2730,
+     "windows_with_zero_ticks": 594
+    },
+    "EVT-D|counts|shuffled": {
+     "ring": [
+      2428,
+      13438,
+      0.18068164905491887
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3279,
+       0.0
+      ],
+      "M": [
+       2425,
+       3598,
+       0.6739855475264036
+      ],
+      "Inst": [
+       1,
+       3279,
+       0.0003049710277523635
+      ],
+      "K": [
+       2,
+       3282,
+       0.0006093845216331506
+      ]
+     },
+     "ticks_total": 37679,
+     "windows_with_zero_ticks": 594
+    },
+    "EVT-D|lit|shuffled": {
+     "ring": [
+      158,
+      13438,
+      0.011757702038993898
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3279,
+       0.0
+      ],
+      "M": [
+       158,
+       3598,
+       0.04391328515842134
+      ],
+      "Inst": [
+       0,
+       3279,
+       0.0
+      ],
+      "K": [
+       0,
+       3282,
+       0.0
+      ]
+     },
+     "ticks_total": 37679,
+     "windows_with_zero_ticks": 594
+    },
+    "CAL-W|counts|shuffled": {
+     "ring": [
+      1126,
+      2551,
+      0.4413955311642493
+     ],
+     "per_channel": {
+      "Trig": [
+       2,
+       479,
+       0.0041753653444676405
+      ],
+      "M": [
+       935,
+       937,
+       0.9978655282817502
+      ],
+      "Inst": [
+       6,
+       489,
+       0.012269938650306749
+      ],
+      "K": [
+       183,
+       646,
+       0.28328173374613
+      ]
+     },
+     "ticks_total": 469,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-W|lit|shuffled": {
+     "ring": [
+      542,
+      2551,
+      0.2124656997255978
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       479,
+       0.0
+      ],
+      "M": [
+       468,
+       937,
+       0.4994663820704376
+      ],
+      "Inst": [
+       0,
+       489,
+       0.0
+      ],
+      "K": [
+       74,
+       646,
+       0.11455108359133127
+      ]
+     },
+     "ticks_total": 469,
+     "windows_with_zero_ticks": 0
+    }
+   },
+   "correlations": {
+    "dark_day_share": 0.18120805369127513,
+    "active_days": 2684,
+    "calendar day": {
+     "Trig->M": {
+      "lag1": 0.060145854043153334,
+      "max_1_14": 0.09507535855082329,
+      "argmax_lag": 7
+     },
+     "K->M": {
+      "lag1": 0.3911910918388068,
+      "max_1_14": 0.4014282906426496,
+      "argmax_lag": 7
+     },
+     "M->K": {
+      "lag1": 0.40088473252895884,
+      "max_1_14": 0.43230967859423214,
+      "argmax_lag": 7
+     },
+     "Inst->M": {
+      "lag1": 0.12167367031110299,
+      "max_1_14": 0.12347982797964302,
+      "argmax_lag": 2
+     },
+     "Trig_all->M": {
+      "lag1": 0.10551738988192617,
+      "max_1_14": 0.11714026047217771,
+      "argmax_lag": 5
+     }
+    },
+    "calendar week": {
+     "Trig->M": {
+      "lag1": 0.14098193297552428,
+      "max_1_14": 0.15311971260517196,
+      "argmax_lag": 14
+     },
+     "K->M": {
+      "lag1": 0.5653900056283211,
+      "max_1_14": 0.5653900056283211,
+      "argmax_lag": 1
+     },
+     "M->K": {
+      "lag1": 0.590332862386484,
+      "max_1_14": 0.590332862386484,
+      "argmax_lag": 1
+     },
+     "Inst->M": {
+      "lag1": 0.2331118222504833,
+      "max_1_14": 0.2331118222504833,
+      "argmax_lag": 1
+     },
+     "Trig_all->M": {
+      "lag1": 0.19642477339994902,
+      "max_1_14": 0.19642477339994902,
+      "argmax_lag": 1
+     }
+    },
+    "moment (active days)": {
+     "Trig->M": {
+      "lag1": 0.05841954593662376,
+      "max_1_14": 0.12025720247832591,
+      "argmax_lag": 8
+     },
+     "K->M": {
+      "lag1": 0.40194584724664034,
+      "max_1_14": 0.4170537893198907,
+      "argmax_lag": 7
+     },
+     "M->K": {
+      "lag1": 0.41790290760039384,
+      "max_1_14": 0.4570045162623859,
+      "argmax_lag": 7
+     },
+     "Inst->M": {
+      "lag1": 0.1302872719225595,
+      "max_1_14": 0.13274270776748692,
+      "argmax_lag": 2
+     },
+     "Trig_all->M": {
+      "lag1": 0.1094544989514265,
+      "max_1_14": 0.13991771783873608,
+      "argmax_lag": 8
+     }
+    }
+   },
+   "compass": {
+    "daily": {
+     "eigenvalues": [
+      [
+       0.01692,
+       0.0
+      ],
+      [
+       0.06661,
+       0.0
+      ],
+      [
+       0.40425,
+       0.0
+      ],
+      [
+       0.84166,
+       0.0
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.84166,
+     "largest_abs_complex_eigenvalue": 0.0,
+     "chi_declared": {
+      "circulation_std": -0.13245,
+      "rel": -0.609,
+      "links": {
+       "M leads Trig": -0.0182,
+       "Inst leads M": -0.0822,
+       "K leads Inst": -0.0089,
+       "Trig leads K": -0.0233
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": 0.1699
+     },
+     "mode": null
+    },
+    "weekly": {
+     "eigenvalues": [
+      [
+       0.57848,
+       0.0
+      ],
+      [
+       0.90576,
+       0.0
+      ],
+      [
+       0.27408,
+       0.0
+      ],
+      [
+       -0.07795,
+       0.0
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.90576,
+     "largest_abs_complex_eigenvalue": 0.0,
+     "chi_declared": {
+      "circulation_std": -0.10249,
+      "rel": -0.2865,
+      "links": {
+       "M leads Trig": -0.0437,
+       "Inst leads M": -0.1569,
+       "K leads Inst": 0.0492,
+       "Trig leads K": 0.0489
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": 0.1431
+     },
+     "mode": null
+    },
+    "moment (active days)": {
+     "eigenvalues": [
+      [
+       0.01207,
+       0.0
+      ],
+      [
+       0.06858,
+       0.0
+      ],
+      [
+       0.36664,
+       0.0
+      ],
+      [
+       0.81125,
+       0.0
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.81125,
+     "largest_abs_complex_eigenvalue": 0.0,
+     "chi_declared": {
+      "circulation_std": -0.16223,
+      "rel": -0.7388,
+      "links": {
+       "M leads Trig": -0.0406,
+       "Inst leads M": -0.0846,
+       "K leads Inst": -0.0137,
+       "Trig leads K": -0.0233
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": 0.1737
+     },
+     "mode": null
+    },
+    "daily first half (to 2021-06-27)": {
+     "eigenvalues": [
+      [
+       0.02482,
+       0.0
+      ],
+      [
+       0.06826,
+       0.0
+      ],
+      [
+       0.42334,
+       0.0
+      ],
+      [
+       0.85945,
+       0.0
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.85945,
+     "largest_abs_complex_eigenvalue": 0.0,
+     "chi_declared": {
+      "circulation_std": -0.14876,
+      "rel": -0.3712,
+      "links": {
+       "M leads Trig": 0.0189,
+       "Inst leads M": -0.1638,
+       "K leads Inst": -0.0195,
+       "Trig leads K": 0.0156
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": 0.2053
+     },
+     "mode": null
+    },
+    "daily second half (from 2021-06-28)": {
+     "eigenvalues": [
+      [
+       -0.00796,
+       0.0
+      ],
+      [
+       0.04186,
+       0.01186
+      ],
+      [
+       0.04186,
+       -0.01186
+      ],
+      [
+       0.58725,
+       -0.0
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.58725,
+     "largest_abs_complex_eigenvalue": 0.04351,
+     "chi_declared": {
+      "circulation_std": -0.14116,
+      "rel": -0.8025,
+      "links": {
+       "M leads Trig": -0.0326,
+       "Inst leads M": 0.0077,
+       "K leads Inst": -0.0363,
+       "Trig leads K": -0.08
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": 0.0894
+     },
+     "mode": {
+      "lambda": [
+       0.04186,
+       0.01186
+      ],
+      "abs_lambda": 0.04351,
+      "omega_deg_per_window": 15.815,
+      "rel_phase_to_Trig": {
+       "Trig": 0.0,
+       "M": -168.75,
+       "Inst": -179.97,
+       "K": 15.3
+      },
+      "weight": {
+       "Trig": 0.146,
+       "M": 0.598,
+       "Inst": 0.122,
+       "K": 1.0
+      },
+      "lead_order_from_Trig": "Trig -> M -> Inst -> K"
+     },
+     "anchored": {
+      "A1 {Trig:0, K:270}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 168.8,
+        "Inst": 180.0,
+        "K": 344.7
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 2,
+        "K": 0
+       },
+       "mirrored": true,
+       "misfit_deg": 74.7,
+       "other_misfit_deg": 105.3,
+       "ambiguous": false,
+       "direction_chi_sign": -1,
+       "circulation": null
+      },
+      "A2 {Trig:0, M:270}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 191.2,
+        "Inst": 180.0,
+        "K": 15.3
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 2,
+        "K": 0
+       },
+       "mirrored": false,
+       "misfit_deg": 78.75,
+       "other_misfit_deg": 101.25,
+       "ambiguous": false,
+       "direction_chi_sign": 1,
+       "circulation": null
+      },
+      "A3 {Trig:0, Inst:180}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 191.2,
+        "Inst": 180.0,
+        "K": 15.3
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 2,
+        "K": 0
+       },
+       "mirrored": false,
+       "misfit_deg": 0.03,
+       "other_misfit_deg": 0.03,
+       "ambiguous": true,
+       "direction_chi_sign": 1,
+       "circulation": null
+      }
+     }
+    }
+   },
+   "chi_declared_by_year": {
+    "2017": null,
+    "2018": null,
+    "2019": null,
+    "2020": {
+     "circulation_std": -0.34016,
+     "rel": -0.4767,
+     "links": {
+      "M leads Trig": -0.0133,
+      "Inst leads M": -0.2833,
+      "K leads Inst": -0.0945,
+      "Trig leads K": 0.051
+     },
+     "M_leads_K_minus_K_leads_M (off the ring)": 0.3786
+    },
+    "2021": {
+     "circulation_std": -0.14365,
+     "rel": -0.3397,
+     "links": {
+      "M leads Trig": -0.0045,
+      "Inst leads M": 0.0056,
+      "K leads Inst": -0.0555,
+      "Trig leads K": -0.0893
+     },
+     "M_leads_K_minus_K_leads_M (off the ring)": 0.0869
+    },
+    "2022": null,
+    "2023": {
+     "circulation_std": -0.18396,
+     "rel": -0.4128,
+     "links": {
+      "M leads Trig": -0.1032,
+      "Inst leads M": 0.103,
+      "K leads Inst": 0.0041,
+      "Trig leads K": -0.1879
+     },
+     "M_leads_K_minus_K_leads_M (off the ring)": 0.0715
+    },
+    "2024": null,
+    "2025": null
+   }
+  },
+  "gun": {
+   "firings": {
+    "CAL-D|counts|ordered": {
+     "ring": [
+      1884,
+      15107,
+      0.12471039915271066
+     ],
+     "per_channel": {
+      "Trig": [
+       2,
+       3353,
+       0.0005964807634953773
+      ],
+      "M": [
+       1781,
+       4950,
+       0.3597979797979798
+      ],
+      "Inst": [
+       0,
+       3294,
+       0.0
+      ],
+      "K": [
+       101,
+       3510,
+       0.028774928774928776
+      ]
+     },
+     "ticks_total": 3278,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-D|lit|ordered": {
+     "ring": [
+      1113,
+      15107,
+      0.0736744555504071
+     ],
+     "per_channel": {
+      "Trig": [
+       2,
+       3353,
+       0.0005964807634953773
+      ],
+      "M": [
+       1068,
+       4950,
+       0.21575757575757576
+      ],
+      "Inst": [
+       0,
+       3294,
+       0.0
+      ],
+      "K": [
+       43,
+       3510,
+       0.01225071225071225
+      ]
+     },
+     "ticks_total": 3278,
+     "windows_with_zero_ticks": 0
+    },
+    "ARC-D|counts|ordered": {
+     "ring": [
+      1884,
+      15107,
+      0.12471039915271066
+     ],
+     "per_channel": {
+      "Trig": [
+       2,
+       3353,
+       0.0005964807634953773
+      ],
+      "M": [
+       1781,
+       4950,
+       0.3597979797979798
+      ],
+      "Inst": [
+       0,
+       3294,
+       0.0
+      ],
+      "K": [
+       101,
+       3510,
+       0.028774928774928776
+      ]
+     },
+     "ticks_total": 1835,
+     "windows_with_zero_ticks": 1505
+    },
+    "ARC-D|lit|ordered": {
+     "ring": [
+      1113,
+      15107,
+      0.0736744555504071
+     ],
+     "per_channel": {
+      "Trig": [
+       2,
+       3353,
+       0.0005964807634953773
+      ],
+      "M": [
+       1068,
+       4950,
+       0.21575757575757576
+      ],
+      "Inst": [
+       0,
+       3294,
+       0.0
+      ],
+      "K": [
+       43,
+       3510,
+       0.01225071225071225
+      ]
+     },
+     "ticks_total": 1835,
+     "windows_with_zero_ticks": 1505
+    },
+    "EVT-D|counts|ordered": {
+     "ring": [
+      1419,
+      14525,
+      0.09769363166953528
+     ],
+     "per_channel": {
+      "Trig": [
+       1,
+       3325,
+       0.0003007518796992481
+      ],
+      "M": [
+       1362,
+       4515,
+       0.3016611295681063
+      ],
+      "Inst": [
+       0,
+       3286,
+       0.0
+      ],
+      "K": [
+       56,
+       3399,
+       0.016475433951162105
+      ]
+     },
+     "ticks_total": 13202,
+     "windows_with_zero_ticks": 1505
+    },
+    "EVT-D|lit|ordered": {
+     "ring": [
+      669,
+      14525,
+      0.046058519793459554
+     ],
+     "per_channel": {
+      "Trig": [
+       1,
+       3325,
+       0.0003007518796992481
+      ],
+      "M": [
+       652,
+       4515,
+       0.1444075304540421
+      ],
+      "Inst": [
+       0,
+       3286,
+       0.0
+      ],
+      "K": [
+       16,
+       3399,
+       0.004707266843189173
+      ]
+     },
+     "ticks_total": 13202,
+     "windows_with_zero_ticks": 1505
+    },
+    "CAL-W|counts|ordered": {
+     "ring": [
+      1077,
+      2580,
+      0.4174418604651163
+     ],
+     "per_channel": {
+      "Trig": [
+       14,
+       539,
+       0.025974025974025976
+      ],
+      "M": [
+       901,
+       937,
+       0.9615795090715048
+      ],
+      "Inst": [
+       1,
+       484,
+       0.002066115702479339
+      ],
+      "K": [
+       161,
+       620,
+       0.25967741935483873
+      ]
+     },
+     "ticks_total": 469,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-W|lit|ordered": {
+     "ring": [
+      561,
+      2580,
+      0.21744186046511627
+     ],
+     "per_channel": {
+      "Trig": [
+       10,
+       539,
+       0.01855287569573284
+      ],
+      "M": [
+       467,
+       937,
+       0.4983991462113127
+      ],
+      "Inst": [
+       0,
+       484,
+       0.0
+      ],
+      "K": [
+       84,
+       620,
+       0.13548387096774195
+      ]
+     },
+     "ticks_total": 469,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-D|counts|shuffled": {
+     "ring": [
+      1628,
+      15106,
+      0.10777174632596319
+     ],
+     "per_channel": {
+      "Trig": [
+       3,
+       3353,
+       0.000894721145243066
+      ],
+      "M": [
+       1554,
+       4949,
+       0.314002828854314
+      ],
+      "Inst": [
+       0,
+       3294,
+       0.0
+      ],
+      "K": [
+       71,
+       3510,
+       0.020227920227920228
+      ]
+     },
+     "ticks_total": 3278,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-D|lit|shuffled": {
+     "ring": [
+      857,
+      15106,
+      0.05673242420230372
+     ],
+     "per_channel": {
+      "Trig": [
+       3,
+       3353,
+       0.000894721145243066
+      ],
+      "M": [
+       841,
+       4949,
+       0.1699333198625985
+      ],
+      "Inst": [
+       0,
+       3294,
+       0.0
+      ],
+      "K": [
+       13,
+       3510,
+       0.003703703703703704
+      ]
+     },
+     "ticks_total": 3278,
+     "windows_with_zero_ticks": 0
+    },
+    "ARC-D|counts|shuffled": {
+     "ring": [
+      1628,
+      15106,
+      0.10777174632596319
+     ],
+     "per_channel": {
+      "Trig": [
+       3,
+       3353,
+       0.000894721145243066
+      ],
+      "M": [
+       1554,
+       4949,
+       0.314002828854314
+      ],
+      "Inst": [
+       0,
+       3294,
+       0.0
+      ],
+      "K": [
+       71,
+       3510,
+       0.020227920227920228
+      ]
+     },
+     "ticks_total": 1835,
+     "windows_with_zero_ticks": 1505
+    },
+    "ARC-D|lit|shuffled": {
+     "ring": [
+      857,
+      15106,
+      0.05673242420230372
+     ],
+     "per_channel": {
+      "Trig": [
+       3,
+       3353,
+       0.000894721145243066
+      ],
+      "M": [
+       841,
+       4949,
+       0.1699333198625985
+      ],
+      "Inst": [
+       0,
+       3294,
+       0.0
+      ],
+      "K": [
+       13,
+       3510,
+       0.003703703703703704
+      ]
+     },
+     "ticks_total": 1835,
+     "windows_with_zero_ticks": 1505
+    },
+    "EVT-D|counts|shuffled": {
+     "ring": [
+      1323,
+      14623,
+      0.09047391096218287
+     ],
+     "per_channel": {
+      "Trig": [
+       1,
+       3332,
+       0.00030012004801920766
+      ],
+      "M": [
+       1278,
+       4584,
+       0.2787958115183246
+      ],
+      "Inst": [
+       0,
+       3288,
+       0.0
+      ],
+      "K": [
+       44,
+       3419,
+       0.01286926001754899
+      ]
+     },
+     "ticks_total": 13202,
+     "windows_with_zero_ticks": 1505
+    },
+    "EVT-D|lit|shuffled": {
+     "ring": [
+      573,
+      14623,
+      0.03918484579087739
+     ],
+     "per_channel": {
+      "Trig": [
+       1,
+       3332,
+       0.00030012004801920766
+      ],
+      "M": [
+       568,
+       4584,
+       0.12390924956369982
+      ],
+      "Inst": [
+       0,
+       3288,
+       0.0
+      ],
+      "K": [
+       4,
+       3419,
+       0.00116993272886809
+      ]
+     },
+     "ticks_total": 13202,
+     "windows_with_zero_ticks": 1505
+    },
+    "CAL-W|counts|shuffled": {
+     "ring": [
+      1042,
+      2579,
+      0.40403257076386195
+     ],
+     "per_channel": {
+      "Trig": [
+       19,
+       539,
+       0.03525046382189239
+      ],
+      "M": [
+       900,
+       936,
+       0.9615384615384616
+      ],
+      "Inst": [
+       2,
+       484,
+       0.004132231404958678
+      ],
+      "K": [
+       121,
+       620,
+       0.19516129032258064
+      ]
+     },
+     "ticks_total": 469,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-W|lit|shuffled": {
+     "ring": [
+      526,
+      2579,
+      0.2039550213260954
+     ],
+     "per_channel": {
+      "Trig": [
+       15,
+       539,
+       0.027829313543599257
+      ],
+      "M": [
+       466,
+       936,
+       0.49786324786324787
+      ],
+      "Inst": [
+       1,
+       484,
+       0.002066115702479339
+      ],
+      "K": [
+       44,
+       620,
+       0.07096774193548387
+      ]
+     },
+     "ticks_total": 469,
+     "windows_with_zero_ticks": 0
+    }
+   },
+   "correlations": {
+    "dark_day_share": 0.4591214154972544,
+    "active_days": 1773,
+    "calendar day": {
+     "Trig->M": {
+      "lag1": 0.08893267740091079,
+      "max_1_14": 0.08893267740091079,
+      "argmax_lag": 1
+     },
+     "K->M": {
+      "lag1": 0.15949958285332436,
+      "max_1_14": 0.15949958285332436,
+      "argmax_lag": 1
+     },
+     "M->K": {
+      "lag1": 0.11010958507953808,
+      "max_1_14": 0.14413393954332845,
+      "argmax_lag": 7
+     },
+     "Inst->M": {
+      "lag1": 0.07259076558259463,
+      "max_1_14": 0.07503815181275701,
+      "argmax_lag": 5
+     },
+     "Trig_all->M": {
+      "lag1": 0.10990817704084889,
+      "max_1_14": 0.10990817704084889,
+      "argmax_lag": 1
+     }
+    },
+    "calendar week": {
+     "Trig->M": {
+      "lag1": 0.22305062356570446,
+      "max_1_14": 0.22305062356570446,
+      "argmax_lag": 1
+     },
+     "K->M": {
+      "lag1": 0.28989109927981643,
+      "max_1_14": 0.28989109927981643,
+      "argmax_lag": 1
+     },
+     "M->K": {
+      "lag1": 0.3004872834241737,
+      "max_1_14": 0.31150279432659955,
+      "argmax_lag": 2
+     },
+     "Inst->M": {
+      "lag1": 0.11411288614447614,
+      "max_1_14": 0.2250346136528119,
+      "argmax_lag": 8
+     },
+     "Trig_all->M": {
+      "lag1": 0.2533009173444489,
+      "max_1_14": 0.2533009173444489,
+      "argmax_lag": 1
+     }
+    },
+    "moment (active days)": {
+     "Trig->M": {
+      "lag1": 0.06172112154291771,
+      "max_1_14": 0.075821129026259,
+      "argmax_lag": 3
+     },
+     "K->M": {
+      "lag1": 0.07379061117312204,
+      "max_1_14": 0.07379061117312204,
+      "argmax_lag": 1
+     },
+     "M->K": {
+      "lag1": 0.03565183893760065,
+      "max_1_14": 0.07729190250362976,
+      "argmax_lag": 10
+     },
+     "Inst->M": {
+      "lag1": 0.07738854222388611,
+      "max_1_14": 0.07738854222388611,
+      "argmax_lag": 1
+     },
+     "Trig_all->M": {
+      "lag1": 0.08868441963589412,
+      "max_1_14": 0.08868441963589412,
+      "argmax_lag": 1
+     }
+    }
+   },
+   "compass": {
+    "daily": {
+     "eigenvalues": [
+      [
+       -0.00043,
+       0.0257
+      ],
+      [
+       -0.00043,
+       -0.0257
+      ],
+      [
+       0.06441,
+       -0.0
+      ],
+      [
+       0.46028,
+       0.0
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.46028,
+     "largest_abs_complex_eigenvalue": 0.0257,
+     "chi_declared": {
+      "circulation_std": -0.15407,
+      "rel": -0.5632,
+      "links": {
+       "M leads Trig": -0.071,
+       "Inst leads M": 0.0006,
+       "K leads Inst": -0.0785,
+       "Trig leads K": -0.0052
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": 0.0324
+     },
+     "mode": {
+      "lambda": [
+       -0.00043,
+       0.0257
+      ],
+      "abs_lambda": 0.0257,
+      "omega_deg_per_window": 90.952,
+      "rel_phase_to_Trig": {
+       "Trig": 0.0,
+       "M": -160.68,
+       "Inst": 90.73,
+       "K": -50.2
+      },
+      "weight": {
+       "Trig": 0.527,
+       "M": 0.844,
+       "Inst": 0.311,
+       "K": 1.0
+      },
+      "lead_order_from_Trig": "Trig -> K -> M -> Inst"
+     },
+     "anchored": {
+      "A1 {Trig:0, K:270}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 199.3,
+        "Inst": 90.7,
+        "K": 309.8
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 1,
+        "K": 3
+       },
+       "mirrored": false,
+       "misfit_deg": 39.8,
+       "other_misfit_deg": 140.2,
+       "ambiguous": false,
+       "direction_chi_sign": 1,
+       "circulation": -0.57105
+      },
+      "A2 {Trig:0, M:270}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 199.3,
+        "Inst": 90.7,
+        "K": 309.8
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 1,
+        "K": 3
+       },
+       "mirrored": false,
+       "misfit_deg": 70.68,
+       "other_misfit_deg": 109.32,
+       "ambiguous": false,
+       "direction_chi_sign": 1,
+       "circulation": -0.57105
+      },
+      "A3 {Trig:0, Inst:180}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 199.3,
+        "Inst": 90.7,
+        "K": 309.8
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 1,
+        "K": 3
+       },
+       "mirrored": false,
+       "misfit_deg": 89.27,
+       "other_misfit_deg": 89.27,
+       "ambiguous": true,
+       "direction_chi_sign": 1,
+       "circulation": -0.57105
+      }
+     }
+    },
+    "weekly": {
+     "eigenvalues": [
+      [
+       -0.11738,
+       0.0
+      ],
+      [
+       -0.00066,
+       0.0
+      ],
+      [
+       0.34945,
+       0.0
+      ],
+      [
+       0.60825,
+       0.0
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.60825,
+     "largest_abs_complex_eigenvalue": 0.0,
+     "chi_declared": {
+      "circulation_std": -0.30957,
+      "rel": -0.4882,
+      "links": {
+       "M leads Trig": -0.0787,
+       "Inst leads M": -0.2026,
+       "K leads Inst": -0.0161,
+       "Trig leads K": -0.0122
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": 0.0688
+     },
+     "mode": null
+    },
+    "moment (active days)": {
+     "eigenvalues": [
+      [
+       -0.00123,
+       0.02412
+      ],
+      [
+       -0.00123,
+       -0.02412
+      ],
+      [
+       0.12684,
+       0.0
+      ],
+      [
+       0.41549,
+       -0.0
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.41549,
+     "largest_abs_complex_eigenvalue": 0.02415,
+     "chi_declared": {
+      "circulation_std": -0.15156,
+      "rel": -0.4235,
+      "links": {
+       "M leads Trig": -0.112,
+       "Inst leads M": 0.0309,
+       "K leads Inst": -0.0792,
+       "Trig leads K": 0.0087
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": -0.0166
+     },
+     "mode": {
+      "lambda": [
+       -0.00123,
+       0.02412
+      ],
+      "abs_lambda": 0.02415,
+      "omega_deg_per_window": 92.916,
+      "rel_phase_to_Trig": {
+       "Trig": 0.0,
+       "M": -131.55,
+       "Inst": 105.97,
+       "K": -48.23
+      },
+      "weight": {
+       "Trig": 0.706,
+       "M": 1.0,
+       "Inst": 0.459,
+       "K": 0.877
+      },
+      "lead_order_from_Trig": "Trig -> K -> M -> Inst"
+     },
+     "anchored": {
+      "A1 {Trig:0, K:270}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 228.5,
+        "Inst": 106.0,
+        "K": 311.8
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 3,
+        "Inst": 1,
+        "K": 3
+       },
+       "mirrored": false,
+       "misfit_deg": 41.77,
+       "other_misfit_deg": 138.23,
+       "ambiguous": false,
+       "direction_chi_sign": 1,
+       "circulation": null
+      },
+      "A2 {Trig:0, M:270}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 228.5,
+        "Inst": 106.0,
+        "K": 311.8
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 3,
+        "Inst": 1,
+        "K": 3
+       },
+       "mirrored": false,
+       "misfit_deg": 41.55,
+       "other_misfit_deg": 138.45,
+       "ambiguous": false,
+       "direction_chi_sign": 1,
+       "circulation": null
+      },
+      "A3 {Trig:0, Inst:180}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 228.5,
+        "Inst": 106.0,
+        "K": 311.8
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 3,
+        "Inst": 1,
+        "K": 3
+       },
+       "mirrored": false,
+       "misfit_deg": 74.03,
+       "other_misfit_deg": 74.03,
+       "ambiguous": true,
+       "direction_chi_sign": 1,
+       "circulation": null
+      }
+     }
+    },
+    "daily first half (to 2021-06-27)": {
+     "eigenvalues": [
+      [
+       0.02849,
+       0.0
+      ],
+      [
+       -0.01893,
+       0.0
+      ],
+      [
+       0.07581,
+       0.0
+      ],
+      [
+       0.43769,
+       0.0
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.43769,
+     "largest_abs_complex_eigenvalue": 0.0,
+     "chi_declared": {
+      "circulation_std": -0.13426,
+      "rel": -0.3419,
+      "links": {
+       "M leads Trig": -0.0412,
+       "Inst leads M": 0.0596,
+       "K leads Inst": -0.1473,
+       "Trig leads K": -0.0055
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": 0.0282
+     },
+     "mode": null
+    },
+    "daily second half (from 2021-06-28)": {
+     "eigenvalues": [
+      [
+       -0.01741,
+       0.03086
+      ],
+      [
+       -0.01741,
+       -0.03086
+      ],
+      [
+       0.04811,
+       0.0
+      ],
+      [
+       0.48209,
+       0.0
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.48209,
+     "largest_abs_complex_eigenvalue": 0.03544,
+     "chi_declared": {
+      "circulation_std": -0.16615,
+      "rel": -0.723,
+      "links": {
+       "M leads Trig": -0.1093,
+       "Inst leads M": -0.0552,
+       "K leads Inst": -0.0052,
+       "Trig leads K": 0.0036
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": 0.0233
+     },
+     "mode": {
+      "lambda": [
+       -0.01741,
+       0.03086
+      ],
+      "abs_lambda": 0.03544,
+      "omega_deg_per_window": 119.434,
+      "rel_phase_to_Trig": {
+       "Trig": 0.0,
+       "M": -164.25,
+       "Inst": 99.97,
+       "K": 71.45
+      },
+      "weight": {
+       "Trig": 0.664,
+       "M": 1.0,
+       "Inst": 0.282,
+       "K": 0.663
+      },
+      "lead_order_from_Trig": "Trig -> M -> Inst -> K"
+     },
+     "anchored": {
+      "A1 {Trig:0, K:270}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 164.2,
+        "Inst": 260.0,
+        "K": 288.5
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 3,
+        "K": 3
+       },
+       "mirrored": true,
+       "misfit_deg": 18.55,
+       "other_misfit_deg": 161.45,
+       "ambiguous": false,
+       "direction_chi_sign": -1,
+       "circulation": null
+      },
+      "A2 {Trig:0, M:270}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 195.8,
+        "Inst": 100.0,
+        "K": 71.5
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 1,
+        "K": 1
+       },
+       "mirrored": false,
+       "misfit_deg": 74.25,
+       "other_misfit_deg": 105.75,
+       "ambiguous": false,
+       "direction_chi_sign": 1,
+       "circulation": null
+      },
+      "A3 {Trig:0, Inst:180}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 195.8,
+        "Inst": 100.0,
+        "K": 71.5
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 1,
+        "K": 1
+       },
+       "mirrored": false,
+       "misfit_deg": 80.03,
+       "other_misfit_deg": 80.03,
+       "ambiguous": true,
+       "direction_chi_sign": 1,
+       "circulation": null
+      }
+     }
+    }
+   },
+   "chi_declared_by_year": {
+    "2017": {
+     "circulation_std": -0.05605,
+     "rel": -0.3942,
+     "links": {
+      "M leads Trig": -0.0651,
+      "Inst leads M": 0.0084,
+      "K leads Inst": 0.0062,
+      "Trig leads K": -0.0056
+     },
+     "M_leads_K_minus_K_leads_M (off the ring)": -0.1028
+    },
+    "2018": {
+     "circulation_std": -0.31603,
+     "rel": -0.3869,
+     "links": {
+      "M leads Trig": -0.1096,
+      "Inst leads M": 0.0702,
+      "K leads Inst": -0.2495,
+      "Trig leads K": -0.0271
+     },
+     "M_leads_K_minus_K_leads_M (off the ring)": 0.1294
+    },
+    "2019": {
+     "circulation_std": -0.1788,
+     "rel": -0.5087,
+     "links": {
+      "M leads Trig": -0.0628,
+      "Inst leads M": 0.012,
+      "K leads Inst": 0.0047,
+      "Trig leads K": -0.1327
+     },
+     "M_leads_K_minus_K_leads_M (off the ring)": -0.0944
+    },
+    "2020": null,
+    "2021": {
+     "circulation_std": 0.01574,
+     "rel": 0.0409,
+     "links": {
+      "M leads Trig": -0.0621,
+      "Inst leads M": 0.1152,
+      "K leads Inst": -0.1093,
+      "Trig leads K": 0.0718
+     },
+     "M_leads_K_minus_K_leads_M (off the ring)": -0.0599
+    },
+    "2022": {
+     "circulation_std": -0.21459,
+     "rel": -0.5095,
+     "links": {
+      "M leads Trig": -0.1031,
+      "Inst leads M": -0.0957,
+      "K leads Inst": -0.0083,
+      "Trig leads K": -0.0075
+     },
+     "M_leads_K_minus_K_leads_M (off the ring)": 0.0384
+    },
+    "2023": {
+     "circulation_std": -0.19473,
+     "rel": -0.549,
+     "links": {
+      "M leads Trig": -0.1653,
+      "Inst leads M": -0.0245,
+      "K leads Inst": -0.0036,
+      "Trig leads K": -0.0013
+     },
+     "M_leads_K_minus_K_leads_M (off the ring)": 0.0322
+    },
+    "2024": {
+     "circulation_std": -0.2274,
+     "rel": -0.9319,
+     "links": {
+      "M leads Trig": -0.0791,
+      "Inst leads M": -0.0637,
+      "K leads Inst": -0.0115,
+      "Trig leads K": -0.073
+     },
+     "M_leads_K_minus_K_leads_M (off the ring)": -0.2138
+    },
+    "2025": null
+   }
+  },
+  "abortion": {
+   "firings": {
+    "CAL-D|counts|ordered": {
+     "ring": [
+      2902,
+      15586,
+      0.18619273707173103
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3281,
+       0.0
+      ],
+      "M": [
+       1550,
+       4534,
+       0.3418614909572122
+      ],
+      "Inst": [
+       0,
+       3328,
+       0.0
+      ],
+      "K": [
+       1352,
+       4443,
+       0.304298897141571
+      ]
+     },
+     "ticks_total": 3278,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-D|lit|ordered": {
+     "ring": [
+      1553,
+      15586,
+      0.09964070319517515
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3281,
+       0.0
+      ],
+      "M": [
+       766,
+       4534,
+       0.1689457432730481
+      ],
+      "Inst": [
+       0,
+       3328,
+       0.0
+      ],
+      "K": [
+       787,
+       4443,
+       0.17713256808462752
+      ]
+     },
+     "ticks_total": 3278,
+     "windows_with_zero_ticks": 0
+    },
+    "ARC-D|counts|ordered": {
+     "ring": [
+      2902,
+      15586,
+      0.18619273707173103
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3281,
+       0.0
+      ],
+      "M": [
+       1550,
+       4534,
+       0.3418614909572122
+      ],
+      "Inst": [
+       0,
+       3328,
+       0.0
+      ],
+      "K": [
+       1352,
+       4443,
+       0.304298897141571
+      ]
+     },
+     "ticks_total": 1710,
+     "windows_with_zero_ticks": 1626
+    },
+    "ARC-D|lit|ordered": {
+     "ring": [
+      1553,
+      15586,
+      0.09964070319517515
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3281,
+       0.0
+      ],
+      "M": [
+       766,
+       4534,
+       0.1689457432730481
+      ],
+      "Inst": [
+       0,
+       3328,
+       0.0
+      ],
+      "K": [
+       787,
+       4443,
+       0.17713256808462752
+      ]
+     },
+     "ticks_total": 1710,
+     "windows_with_zero_ticks": 1626
+    },
+    "EVT-D|counts|ordered": {
+     "ring": [
+      1393,
+      13963,
+      0.0997636611043472
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3278,
+       0.0
+      ],
+      "M": [
+       804,
+       3707,
+       0.2168869705961694
+      ],
+      "Inst": [
+       0,
+       3296,
+       0.0
+      ],
+      "K": [
+       589,
+       3682,
+       0.15996740901683867
+      ]
+     },
+     "ticks_total": 13050,
+     "windows_with_zero_ticks": 1626
+    },
+    "EVT-D|lit|ordered": {
+     "ring": [
+      268,
+      13963,
+      0.019193583040893792
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3278,
+       0.0
+      ],
+      "M": [
+       92,
+       3707,
+       0.02481791205826814
+      ],
+      "Inst": [
+       0,
+       3296,
+       0.0
+      ],
+      "K": [
+       176,
+       3682,
+       0.047800108636610536
+      ]
+     },
+     "ticks_total": 13050,
+     "windows_with_zero_ticks": 1626
+    },
+    "CAL-W|counts|ordered": {
+     "ring": [
+      1196,
+      2645,
+      0.45217391304347826
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       472,
+       0.0
+      ],
+      "M": [
+       612,
+       840,
+       0.7285714285714285
+      ],
+      "Inst": [
+       13,
+       515,
+       0.02524271844660194
+      ],
+      "K": [
+       571,
+       818,
+       0.6980440097799511
+      ]
+     },
+     "ticks_total": 469,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-W|lit|ordered": {
+     "ring": [
+      622,
+      2645,
+      0.23516068052930056
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       472,
+       0.0
+      ],
+      "M": [
+       320,
+       840,
+       0.38095238095238093
+      ],
+      "Inst": [
+       9,
+       515,
+       0.017475728155339806
+      ],
+      "K": [
+       293,
+       818,
+       0.3581907090464548
+      ]
+     },
+     "ticks_total": 469,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-D|counts|shuffled": {
+     "ring": [
+      2249,
+      15584,
+      0.144314681724846
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3281,
+       0.0
+      ],
+      "M": [
+       1260,
+       4533,
+       0.27796161482461945
+      ],
+      "Inst": [
+       0,
+       3328,
+       0.0
+      ],
+      "K": [
+       989,
+       4442,
+       0.22264745610085548
+      ]
+     },
+     "ticks_total": 3278,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-D|lit|shuffled": {
+     "ring": [
+      900,
+      15584,
+      0.057751540041067764
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3281,
+       0.0
+      ],
+      "M": [
+       476,
+       4533,
+       0.10500772115596735
+      ],
+      "Inst": [
+       0,
+       3328,
+       0.0
+      ],
+      "K": [
+       424,
+       4442,
+       0.09545249887438091
+      ]
+     },
+     "ticks_total": 3278,
+     "windows_with_zero_ticks": 0
+    },
+    "ARC-D|counts|shuffled": {
+     "ring": [
+      2249,
+      15584,
+      0.144314681724846
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3281,
+       0.0
+      ],
+      "M": [
+       1260,
+       4533,
+       0.27796161482461945
+      ],
+      "Inst": [
+       0,
+       3328,
+       0.0
+      ],
+      "K": [
+       989,
+       4442,
+       0.22264745610085548
+      ]
+     },
+     "ticks_total": 1710,
+     "windows_with_zero_ticks": 1626
+    },
+    "ARC-D|lit|shuffled": {
+     "ring": [
+      900,
+      15584,
+      0.057751540041067764
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3281,
+       0.0
+      ],
+      "M": [
+       476,
+       4533,
+       0.10500772115596735
+      ],
+      "Inst": [
+       0,
+       3328,
+       0.0
+      ],
+      "K": [
+       424,
+       4442,
+       0.09545249887438091
+      ]
+     },
+     "ticks_total": 1710,
+     "windows_with_zero_ticks": 1626
+    },
+    "EVT-D|counts|shuffled": {
+     "ring": [
+      1285,
+      14111,
+      0.09106370916306428
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3279,
+       0.0
+      ],
+      "M": [
+       786,
+       3781,
+       0.20788151282729436
+      ],
+      "Inst": [
+       0,
+       3303,
+       0.0
+      ],
+      "K": [
+       499,
+       3748,
+       0.1331376734258271
+      ]
+     },
+     "ticks_total": 13050,
+     "windows_with_zero_ticks": 1626
+    },
+    "EVT-D|lit|shuffled": {
+     "ring": [
+      160,
+      14111,
+      0.011338671958046914
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3279,
+       0.0
+      ],
+      "M": [
+       74,
+       3781,
+       0.01957154192012695
+      ],
+      "Inst": [
+       0,
+       3303,
+       0.0
+      ],
+      "K": [
+       86,
+       3748,
+       0.02294557097118463
+      ]
+     },
+     "ticks_total": 13050,
+     "windows_with_zero_ticks": 1626
+    },
+    "CAL-W|counts|shuffled": {
+     "ring": [
+      1126,
+      2645,
+      0.42570888468809076
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       472,
+       0.0
+      ],
+      "M": [
+       586,
+       840,
+       0.6976190476190476
+      ],
+      "Inst": [
+       4,
+       515,
+       0.007766990291262136
+      ],
+      "K": [
+       536,
+       818,
+       0.6552567237163814
+      ]
+     },
+     "ticks_total": 469,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-W|lit|shuffled": {
+     "ring": [
+      552,
+      2645,
+      0.20869565217391303
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       472,
+       0.0
+      ],
+      "M": [
+       294,
+       840,
+       0.35
+      ],
+      "Inst": [
+       0,
+       515,
+       0.0
+      ],
+      "K": [
+       258,
+       818,
+       0.3154034229828851
+      ]
+     },
+     "ticks_total": 469,
+     "windows_with_zero_ticks": 0
+    }
+   },
+   "correlations": {
+    "dark_day_share": 0.49603416717510673,
+    "active_days": 1652,
+    "calendar day": {
+     "Trig->M": {
+      "lag1": 0.061850851264682316,
+      "max_1_14": 0.0620881664642853,
+      "argmax_lag": 12
+     },
+     "K->M": {
+      "lag1": 0.49546540841935155,
+      "max_1_14": 0.49546540841935155,
+      "argmax_lag": 1
+     },
+     "M->K": {
+      "lag1": 0.4190306291228534,
+      "max_1_14": 0.4644276390390999,
+      "argmax_lag": 7
+     },
+     "Inst->M": {
+      "lag1": 0.10069954144482321,
+      "max_1_14": 0.10069954144482321,
+      "argmax_lag": 1
+     },
+     "Trig_all->M": {
+      "lag1": 0.11268247955787147,
+      "max_1_14": 0.11268247955787147,
+      "argmax_lag": 1
+     }
+    },
+    "calendar week": {
+     "Trig->M": {
+      "lag1": 0.10915992794662072,
+      "max_1_14": 0.14428216260237733,
+      "argmax_lag": 7
+     },
+     "K->M": {
+      "lag1": 0.6809590793338401,
+      "max_1_14": 0.6809590793338401,
+      "argmax_lag": 1
+     },
+     "M->K": {
+      "lag1": 0.6424355163395024,
+      "max_1_14": 0.6424355163395024,
+      "argmax_lag": 1
+     },
+     "Inst->M": {
+      "lag1": 0.16857244500967036,
+      "max_1_14": 0.18766147852702758,
+      "argmax_lag": 4
+     },
+     "Trig_all->M": {
+      "lag1": 0.19130580519198453,
+      "max_1_14": 0.2067454397994277,
+      "argmax_lag": 4
+     }
+    },
+    "moment (active days)": {
+     "Trig->M": {
+      "lag1": 0.05537500204184697,
+      "max_1_14": 0.06697611751977826,
+      "argmax_lag": 12
+     },
+     "K->M": {
+      "lag1": 0.2909023595453481,
+      "max_1_14": 0.2909023595453481,
+      "argmax_lag": 1
+     },
+     "M->K": {
+      "lag1": 0.16590635777629176,
+      "max_1_14": 0.21489011503443545,
+      "argmax_lag": 3
+     },
+     "Inst->M": {
+      "lag1": 0.05446744080301971,
+      "max_1_14": 0.05446744080301971,
+      "argmax_lag": 1
+     },
+     "Trig_all->M": {
+      "lag1": 0.0663321837240832,
+      "max_1_14": 0.0663321837240832,
+      "argmax_lag": 1
+     }
+    }
+   },
+   "compass": {
+    "daily": {
+     "eigenvalues": [
+      [
+       -0.02023,
+       0.0
+      ],
+      [
+       -0.00129,
+       0.0
+      ],
+      [
+       0.18879,
+       0.0
+      ],
+      [
+       0.62351,
+       0.0
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.62351,
+     "largest_abs_complex_eigenvalue": 0.0,
+     "chi_declared": {
+      "circulation_std": -0.004,
+      "rel": -0.0135,
+      "links": {
+       "M leads Trig": -0.0373,
+       "Inst leads M": 0.0548,
+       "K leads Inst": -0.0703,
+       "Trig leads K": 0.0489
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": -0.0542
+     },
+     "mode": null
+    },
+    "weekly": {
+     "eigenvalues": [
+      [
+       0.02483,
+       0.03791
+      ],
+      [
+       0.02483,
+       -0.03791
+      ],
+      [
+       0.42522,
+       -0.0
+      ],
+      [
+       0.81423,
+       -0.0
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.81423,
+     "largest_abs_complex_eigenvalue": 0.04532,
+     "chi_declared": {
+      "circulation_std": -0.41709,
+      "rel": -0.7722,
+      "links": {
+       "M leads Trig": -0.1276,
+       "Inst leads M": -0.1854,
+       "K leads Inst": 0.0597,
+       "Trig leads K": -0.1638
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": -0.0963
+     },
+     "mode": {
+      "lambda": [
+       0.02483,
+       0.03791
+      ],
+      "abs_lambda": 0.04532,
+      "omega_deg_per_window": 56.778,
+      "rel_phase_to_Trig": {
+       "Trig": 0.0,
+       "M": 178.14,
+       "Inst": 48.37,
+       "K": 5.86
+      },
+      "weight": {
+       "Trig": 0.225,
+       "M": 0.307,
+       "Inst": 1.0,
+       "K": 0.053
+      },
+      "lead_order_from_Trig": "Trig -> M -> Inst -> K"
+     },
+     "anchored": {
+      "A1 {Trig:0, K:270}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 181.9,
+        "Inst": 311.6,
+        "K": 354.1
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 3,
+        "K": 0
+       },
+       "mirrored": true,
+       "misfit_deg": 84.14,
+       "other_misfit_deg": 95.86,
+       "ambiguous": false,
+       "direction_chi_sign": -1,
+       "circulation": null
+      },
+      "A2 {Trig:0, M:270}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 181.9,
+        "Inst": 311.6,
+        "K": 354.1
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 3,
+        "K": 0
+       },
+       "mirrored": true,
+       "misfit_deg": 88.14,
+       "other_misfit_deg": 91.86,
+       "ambiguous": false,
+       "direction_chi_sign": -1,
+       "circulation": null
+      },
+      "A3 {Trig:0, Inst:180}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 178.1,
+        "Inst": 48.4,
+        "K": 5.9
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 1,
+        "K": 0
+       },
+       "mirrored": false,
+       "misfit_deg": 131.63,
+       "other_misfit_deg": 131.63,
+       "ambiguous": true,
+       "direction_chi_sign": 1,
+       "circulation": null
+      }
+     }
+    },
+    "moment (active days)": {
+     "eigenvalues": [
+      [
+       -0.00497,
+       0.00534
+      ],
+      [
+       -0.00497,
+       -0.00534
+      ],
+      [
+       0.24402,
+       0.0
+      ],
+      [
+       0.47207,
+       0.0
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.47207,
+     "largest_abs_complex_eigenvalue": 0.0073,
+     "chi_declared": {
+      "circulation_std": -0.01155,
+      "rel": -0.0321,
+      "links": {
+       "M leads Trig": -0.0658,
+       "Inst leads M": 0.1094,
+       "K leads Inst": -0.0999,
+       "Trig leads K": 0.0447
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": -0.0816
+     },
+     "mode": {
+      "lambda": [
+       -0.00497,
+       0.00534
+      ],
+      "abs_lambda": 0.0073,
+      "omega_deg_per_window": 132.955,
+      "rel_phase_to_Trig": {
+       "Trig": 0.0,
+       "M": 112.61,
+       "Inst": -93.33,
+       "K": 155.65
+      },
+      "weight": {
+       "Trig": 0.172,
+       "M": 0.608,
+       "Inst": 0.469,
+       "K": 1.0
+      },
+      "lead_order_from_Trig": "Trig -> Inst -> K -> M"
+     },
+     "anchored": {
+      "A1 {Trig:0, K:270}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 247.4,
+        "Inst": 93.3,
+        "K": 204.4
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 3,
+        "Inst": 1,
+        "K": 2
+       },
+       "mirrored": true,
+       "misfit_deg": 65.65,
+       "other_misfit_deg": 114.35,
+       "ambiguous": false,
+       "direction_chi_sign": -1,
+       "circulation": 1.13994
+      },
+      "A2 {Trig:0, M:270}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 247.4,
+        "Inst": 93.3,
+        "K": 204.4
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 3,
+        "Inst": 1,
+        "K": 2
+       },
+       "mirrored": true,
+       "misfit_deg": 22.61,
+       "other_misfit_deg": 157.39,
+       "ambiguous": false,
+       "direction_chi_sign": -1,
+       "circulation": 1.13994
+      },
+      "A3 {Trig:0, Inst:180}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 247.4,
+        "Inst": 93.3,
+        "K": 204.4
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 3,
+        "Inst": 1,
+        "K": 2
+       },
+       "mirrored": true,
+       "misfit_deg": 86.67,
+       "other_misfit_deg": 86.67,
+       "ambiguous": true,
+       "direction_chi_sign": -1,
+       "circulation": 1.13994
+      }
+     }
+    },
+    "daily first half (to 2021-06-27)": {
+     "eigenvalues": [
+      [
+       -0.0195,
+       0.0
+      ],
+      [
+       0.23862,
+       0.0
+      ],
+      [
+       0.41137,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.41137,
+     "largest_abs_complex_eigenvalue": 0.0,
+     "chi_declared": null,
+     "mode": null
+    },
+    "daily second half (from 2021-06-28)": {
+     "eigenvalues": [
+      [
+       -0.01927,
+       0.0
+      ],
+      [
+       -0.00212,
+       0.0
+      ],
+      [
+       0.15499,
+       0.0
+      ],
+      [
+       0.53923,
+       0.0
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.53923,
+     "largest_abs_complex_eigenvalue": 0.0,
+     "chi_declared": {
+      "circulation_std": 0.00551,
+      "rel": 0.0176,
+      "links": {
+       "M leads Trig": -0.0533,
+       "Inst leads M": 0.0909,
+       "K leads Inst": -0.0925,
+       "Trig leads K": 0.0604
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": -0.1094
+     },
+     "mode": null
+    }
+   },
+   "chi_declared_by_year": {
+    "2017": null,
+    "2018": null,
+    "2019": null,
+    "2020": null,
+    "2021": null,
+    "2022": {
+     "circulation_std": 0.07973,
+     "rel": 0.1759,
+     "links": {
+      "M leads Trig": -0.1218,
+      "Inst leads M": 0.1567,
+      "K leads Inst": -0.0391,
+      "Trig leads K": 0.0838
+     },
+     "M_leads_K_minus_K_leads_M (off the ring)": 0.105
+    },
+    "2023": null,
+    "2024": null,
+    "2025": {
+     "circulation_std": 0.21628,
+     "rel": 0.2933,
+     "links": {
+      "M leads Trig": 0.0046,
+      "Inst leads M": 0.1749,
+      "K leads Inst": -0.1785,
+      "Trig leads K": 0.2153
+     },
+     "M_leads_K_minus_K_leads_M (off the ring)": 0.0284
+    }
+   }
+  },
+  "immigration": {
+   "firings": {
+    "CAL-D|counts|ordered": {
+     "ring": [
+      3958,
+      16055,
+      0.24652756150731858
+     ],
+     "per_channel": {
+      "Trig": [
+       1,
+       3299,
+       0.0003031221582297666
+      ],
+      "M": [
+       3787,
+       5855,
+       0.646797608881298
+      ],
+      "Inst": [
+       0,
+       3316,
+       0.0
+      ],
+      "K": [
+       170,
+       3585,
+       0.04741980474198047
+      ]
+     },
+     "ticks_total": 3278,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-D|lit|ordered": {
+     "ring": [
+      2203,
+      16055,
+      0.13721582061663035
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3299,
+       0.0
+      ],
+      "M": [
+       2105,
+       5855,
+       0.3595217762596072
+      ],
+      "Inst": [
+       0,
+       3316,
+       0.0
+      ],
+      "K": [
+       98,
+       3585,
+       0.027336122733612273
+      ]
+     },
+     "ticks_total": 3278,
+     "windows_with_zero_ticks": 0
+    },
+    "ARC-D|counts|ordered": {
+     "ring": [
+      3956,
+      16052,
+      0.24644904061799153
+     ],
+     "per_channel": {
+      "Trig": [
+       1,
+       3298,
+       0.00030321406913280777
+      ],
+      "M": [
+       3786,
+       5854,
+       0.6467372736590365
+      ],
+      "Inst": [
+       0,
+       3316,
+       0.0
+      ],
+      "K": [
+       169,
+       3584,
+       0.047154017857142856
+      ]
+     },
+     "ticks_total": 2683,
+     "windows_with_zero_ticks": 654
+    },
+    "ARC-D|lit|ordered": {
+     "ring": [
+      2201,
+      16052,
+      0.13711687017194119
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3298,
+       0.0
+      ],
+      "M": [
+       2104,
+       5854,
+       0.3594123676118893
+      ],
+      "Inst": [
+       0,
+       3316,
+       0.0
+      ],
+      "K": [
+       97,
+       3584,
+       0.027064732142857144
+      ]
+     },
+     "ticks_total": 2683,
+     "windows_with_zero_ticks": 654
+    },
+    "EVT-D|counts|ordered": {
+     "ring": [
+      2650,
+      14569,
+      0.18189306060814056
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3281,
+       0.0
+      ],
+      "M": [
+       2573,
+       4620,
+       0.5569264069264069
+      ],
+      "Inst": [
+       0,
+       3286,
+       0.0
+      ],
+      "K": [
+       77,
+       3382,
+       0.022767593140153756
+      ]
+     },
+     "ticks_total": 16970,
+     "windows_with_zero_ticks": 654
+    },
+    "EVT-D|lit|ordered": {
+     "ring": [
+      916,
+      14569,
+      0.06287322396870067
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3281,
+       0.0
+      ],
+      "M": [
+       896,
+       4620,
+       0.19393939393939394
+      ],
+      "Inst": [
+       0,
+       3286,
+       0.0
+      ],
+      "K": [
+       20,
+       3382,
+       0.0059136605558840925
+      ]
+     },
+     "ticks_total": 16970,
+     "windows_with_zero_ticks": 654
+    },
+    "CAL-W|counts|ordered": {
+     "ring": [
+      1133,
+      2566,
+      0.44154325798908806
+     ],
+     "per_channel": {
+      "Trig": [
+       7,
+       489,
+       0.014314928425357873
+      ],
+      "M": [
+       932,
+       935,
+       0.9967914438502674
+      ],
+      "Inst": [
+       9,
+       504,
+       0.017857142857142856
+      ],
+      "K": [
+       185,
+       638,
+       0.28996865203761757
+      ]
+     },
+     "ticks_total": 469,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-W|lit|ordered": {
+     "ring": [
+      576,
+      2566,
+      0.2244738893219018
+     ],
+     "per_channel": {
+      "Trig": [
+       5,
+       489,
+       0.010224948875255624
+      ],
+      "M": [
+       466,
+       935,
+       0.4983957219251337
+      ],
+      "Inst": [
+       6,
+       504,
+       0.011904761904761904
+      ],
+      "K": [
+       99,
+       638,
+       0.15517241379310345
+      ]
+     },
+     "ticks_total": 469,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-D|counts|shuffled": {
+     "ring": [
+      3839,
+      16055,
+      0.23911554033011523
+     ],
+     "per_channel": {
+      "Trig": [
+       1,
+       3299,
+       0.0003031221582297666
+      ],
+      "M": [
+       3730,
+       5855,
+       0.637062339880444
+      ],
+      "Inst": [
+       0,
+       3316,
+       0.0
+      ],
+      "K": [
+       108,
+       3585,
+       0.0301255230125523
+      ]
+     },
+     "ticks_total": 3278,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-D|lit|shuffled": {
+     "ring": [
+      2084,
+      16055,
+      0.12980379943942696
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3299,
+       0.0
+      ],
+      "M": [
+       2048,
+       5855,
+       0.3497865072587532
+      ],
+      "Inst": [
+       0,
+       3316,
+       0.0
+      ],
+      "K": [
+       36,
+       3585,
+       0.0100418410041841
+      ]
+     },
+     "ticks_total": 3278,
+     "windows_with_zero_ticks": 0
+    },
+    "ARC-D|counts|shuffled": {
+     "ring": [
+      3839,
+      16055,
+      0.23911554033011523
+     ],
+     "per_channel": {
+      "Trig": [
+       1,
+       3299,
+       0.0003031221582297666
+      ],
+      "M": [
+       3730,
+       5855,
+       0.637062339880444
+      ],
+      "Inst": [
+       0,
+       3316,
+       0.0
+      ],
+      "K": [
+       108,
+       3585,
+       0.0301255230125523
+      ]
+     },
+     "ticks_total": 2683,
+     "windows_with_zero_ticks": 654
+    },
+    "ARC-D|lit|shuffled": {
+     "ring": [
+      2084,
+      16055,
+      0.12980379943942696
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3299,
+       0.0
+      ],
+      "M": [
+       2048,
+       5855,
+       0.3497865072587532
+      ],
+      "Inst": [
+       0,
+       3316,
+       0.0
+      ],
+      "K": [
+       36,
+       3585,
+       0.0100418410041841
+      ]
+     },
+     "ticks_total": 2683,
+     "windows_with_zero_ticks": 654
+    },
+    "EVT-D|counts|shuffled": {
+     "ring": [
+      2608,
+      14514,
+      0.1796885765467824
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3283,
+       0.0
+      ],
+      "M": [
+       2547,
+       4569,
+       0.5574523965856861
+      ],
+      "Inst": [
+       0,
+       3288,
+       0.0
+      ],
+      "K": [
+       61,
+       3374,
+       0.018079430942501484
+      ]
+     },
+     "ticks_total": 16970,
+     "windows_with_zero_ticks": 654
+    },
+    "EVT-D|lit|shuffled": {
+     "ring": [
+      874,
+      14514,
+      0.06021772082127601
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3283,
+       0.0
+      ],
+      "M": [
+       870,
+       4569,
+       0.19041365725541695
+      ],
+      "Inst": [
+       0,
+       3288,
+       0.0
+      ],
+      "K": [
+       4,
+       3374,
+       0.0011855364552459987
+      ]
+     },
+     "ticks_total": 16970,
+     "windows_with_zero_ticks": 654
+    },
+    "CAL-W|counts|shuffled": {
+     "ring": [
+      1082,
+      2566,
+      0.421667965705378
+     ],
+     "per_channel": {
+      "Trig": [
+       3,
+       489,
+       0.006134969325153374
+      ],
+      "M": [
+       930,
+       935,
+       0.9946524064171123
+      ],
+      "Inst": [
+       6,
+       504,
+       0.011904761904761904
+      ],
+      "K": [
+       143,
+       638,
+       0.22413793103448276
+      ]
+     },
+     "ticks_total": 469,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-W|lit|shuffled": {
+     "ring": [
+      525,
+      2566,
+      0.20459859703819175
+     ],
+     "per_channel": {
+      "Trig": [
+       1,
+       489,
+       0.002044989775051125
+      ],
+      "M": [
+       464,
+       935,
+       0.49625668449197863
+      ],
+      "Inst": [
+       3,
+       504,
+       0.005952380952380952
+      ],
+      "K": [
+       57,
+       638,
+       0.08934169278996865
+      ]
+     },
+     "ticks_total": 469,
+     "windows_with_zero_ticks": 0
+    }
+   },
+   "correlations": {
+    "dark_day_share": 0.19951189749847464,
+    "active_days": 2624,
+    "calendar day": {
+     "Trig->M": {
+      "lag1": 0.08758061111791642,
+      "max_1_14": 0.14636461479288557,
+      "argmax_lag": 8
+     },
+     "K->M": {
+      "lag1": 0.037136712622608245,
+      "max_1_14": 0.06698621936553295,
+      "argmax_lag": 3
+     },
+     "M->K": {
+      "lag1": 0.042293405600722436,
+      "max_1_14": 0.07785720147767333,
+      "argmax_lag": 11
+     },
+     "Inst->M": {
+      "lag1": 0.06416552583937411,
+      "max_1_14": 0.09934783226417532,
+      "argmax_lag": 10
+     },
+     "Trig_all->M": {
+      "lag1": 0.10192957600930878,
+      "max_1_14": 0.14499409906274963,
+      "argmax_lag": 5
+     }
+    },
+    "calendar week": {
+     "Trig->M": {
+      "lag1": 0.35600463857683856,
+      "max_1_14": 0.35600463857683856,
+      "argmax_lag": 1
+     },
+     "K->M": {
+      "lag1": 0.1068811005201379,
+      "max_1_14": 0.1068811005201379,
+      "argmax_lag": 1
+     },
+     "M->K": {
+      "lag1": 0.08635952964101534,
+      "max_1_14": 0.10496729266550875,
+      "argmax_lag": 8
+     },
+     "Inst->M": {
+      "lag1": 0.25581999718042514,
+      "max_1_14": 0.25581999718042514,
+      "argmax_lag": 1
+     },
+     "Trig_all->M": {
+      "lag1": 0.3832658174308872,
+      "max_1_14": 0.3832658174308872,
+      "argmax_lag": 1
+     }
+    },
+    "moment (active days)": {
+     "Trig->M": {
+      "lag1": 0.08413944427115796,
+      "max_1_14": 0.15189614990434752,
+      "argmax_lag": 5
+     },
+     "K->M": {
+      "lag1": -0.027291480836940853,
+      "max_1_14": 0.02065927866005452,
+      "argmax_lag": 9
+     },
+     "M->K": {
+      "lag1": -0.019097974054068767,
+      "max_1_14": 0.026258700539370204,
+      "argmax_lag": 11
+     },
+     "Inst->M": {
+      "lag1": 0.0515018256979968,
+      "max_1_14": 0.10428264553744858,
+      "argmax_lag": 10
+     },
+     "Trig_all->M": {
+      "lag1": 0.09031218495798937,
+      "max_1_14": 0.15147894984406793,
+      "argmax_lag": 5
+     }
+    }
+   },
+   "compass": {
+    "daily": {
+     "eigenvalues": [
+      [
+       0.30833,
+       0.0
+      ],
+      [
+       0.50783,
+       0.0
+      ],
+      [
+       -0.02207,
+       0.03344
+      ],
+      [
+       -0.02207,
+       -0.03344
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.50783,
+     "largest_abs_complex_eigenvalue": 0.04007,
+     "chi_declared": {
+      "circulation_std": 0.04337,
+      "rel": 0.1689,
+      "links": {
+       "M leads Trig": 0.0518,
+       "Inst leads M": -0.0149,
+       "K leads Inst": -0.0092,
+       "Trig leads K": 0.0157
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": 0.018
+     },
+     "mode": {
+      "lambda": [
+       -0.02207,
+       0.03344
+      ],
+      "abs_lambda": 0.04007,
+      "omega_deg_per_window": 123.426,
+      "rel_phase_to_Trig": {
+       "Trig": 0.0,
+       "M": 154.22,
+       "Inst": -93.87,
+       "K": -179.4
+      },
+      "weight": {
+       "Trig": 0.449,
+       "M": 0.625,
+       "Inst": 1.0,
+       "K": 0.22
+      },
+      "lead_order_from_Trig": "Trig -> Inst -> K -> M"
+     },
+     "anchored": {
+      "A1 {Trig:0, K:270}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 154.2,
+        "Inst": 266.1,
+        "K": 180.6
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 3,
+        "K": 2
+       },
+       "mirrored": false,
+       "misfit_deg": 89.4,
+       "other_misfit_deg": 90.6,
+       "ambiguous": false,
+       "direction_chi_sign": 1,
+       "circulation": null
+      },
+      "A2 {Trig:0, M:270}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 205.8,
+        "Inst": 93.9,
+        "K": 179.4
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 1,
+        "K": 2
+       },
+       "mirrored": true,
+       "misfit_deg": 64.22,
+       "other_misfit_deg": 115.78,
+       "ambiguous": false,
+       "direction_chi_sign": -1,
+       "circulation": null
+      },
+      "A3 {Trig:0, Inst:180}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 154.2,
+        "Inst": 266.1,
+        "K": 180.6
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 3,
+        "K": 2
+       },
+       "mirrored": false,
+       "misfit_deg": 86.13,
+       "other_misfit_deg": 86.13,
+       "ambiguous": true,
+       "direction_chi_sign": 1,
+       "circulation": null
+      }
+     }
+    },
+    "weekly": {
+     "eigenvalues": [
+      [
+       0.47372,
+       0.0
+      ],
+      [
+       0.65741,
+       0.0
+      ],
+      [
+       0.0575,
+       0.0086
+      ],
+      [
+       0.0575,
+       -0.0086
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.65741,
+     "largest_abs_complex_eigenvalue": 0.05814,
+     "chi_declared": {
+      "circulation_std": 0.11427,
+      "rel": 0.1282,
+      "links": {
+       "M leads Trig": 0.1246,
+       "Inst leads M": 0.0024,
+       "K leads Inst": -0.1126,
+       "Trig leads K": 0.0998
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": -0.0095
+     },
+     "mode": {
+      "lambda": [
+       0.0575,
+       0.0086
+      ],
+      "abs_lambda": 0.05814,
+      "omega_deg_per_window": 8.505,
+      "rel_phase_to_Trig": {
+       "Trig": 0.0,
+       "M": -172.23,
+       "Inst": 15.32,
+       "K": -167.67
+      },
+      "weight": {
+       "Trig": 0.272,
+       "M": 1.0,
+       "Inst": 0.389,
+       "K": 0.107
+      },
+      "lead_order_from_Trig": "Trig -> K -> M -> Inst"
+     },
+     "anchored": {
+      "A1 {Trig:0, K:270}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 187.8,
+        "Inst": 15.3,
+        "K": 192.3
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 0,
+        "K": 2
+       },
+       "mirrored": false,
+       "misfit_deg": 77.67,
+       "other_misfit_deg": 102.33,
+       "ambiguous": false,
+       "direction_chi_sign": 1,
+       "circulation": null
+      },
+      "A2 {Trig:0, M:270}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 187.8,
+        "Inst": 15.3,
+        "K": 192.3
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 0,
+        "K": 2
+       },
+       "mirrored": false,
+       "misfit_deg": 82.23,
+       "other_misfit_deg": 97.77,
+       "ambiguous": false,
+       "direction_chi_sign": 1,
+       "circulation": null
+      },
+      "A3 {Trig:0, Inst:180}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 187.8,
+        "Inst": 15.3,
+        "K": 192.3
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 0,
+        "K": 2
+       },
+       "mirrored": false,
+       "misfit_deg": 164.68,
+       "other_misfit_deg": 164.68,
+       "ambiguous": true,
+       "direction_chi_sign": 1,
+       "circulation": null
+      }
+     }
+    },
+    "moment (active days)": {
+     "eigenvalues": [
+      [
+       0.30389,
+       0.0
+      ],
+      [
+       -0.02321,
+       0.0333
+      ],
+      [
+       -0.02321,
+       -0.0333
+      ],
+      [
+       0.52519,
+       -0.0
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.52519,
+     "largest_abs_complex_eigenvalue": 0.04058,
+     "chi_declared": {
+      "circulation_std": 0.04886,
+      "rel": 0.1981,
+      "links": {
+       "M leads Trig": 0.0549,
+       "Inst leads M": -0.0052,
+       "K leads Inst": -0.0118,
+       "Trig leads K": 0.011
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": 0.002
+     },
+     "mode": {
+      "lambda": [
+       -0.02321,
+       0.0333
+      ],
+      "abs_lambda": 0.04058,
+      "omega_deg_per_window": 124.876,
+      "rel_phase_to_Trig": {
+       "Trig": 0.0,
+       "M": 163.94,
+       "Inst": -94.59,
+       "K": -173.21
+      },
+      "weight": {
+       "Trig": 0.438,
+       "M": 0.45,
+       "Inst": 1.0,
+       "K": 0.225
+      },
+      "lead_order_from_Trig": "Trig -> Inst -> K -> M"
+     },
+     "anchored": {
+      "A1 {Trig:0, K:270}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 163.9,
+        "Inst": 265.4,
+        "K": 186.8
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 3,
+        "K": 2
+       },
+       "mirrored": false,
+       "misfit_deg": 83.21,
+       "other_misfit_deg": 96.79,
+       "ambiguous": false,
+       "direction_chi_sign": 1,
+       "circulation": null
+      },
+      "A2 {Trig:0, M:270}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 196.1,
+        "Inst": 94.6,
+        "K": 173.2
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 1,
+        "K": 2
+       },
+       "mirrored": true,
+       "misfit_deg": 73.94,
+       "other_misfit_deg": 106.06,
+       "ambiguous": false,
+       "direction_chi_sign": -1,
+       "circulation": null
+      },
+      "A3 {Trig:0, Inst:180}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 163.9,
+        "Inst": 265.4,
+        "K": 186.8
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 3,
+        "K": 2
+       },
+       "mirrored": false,
+       "misfit_deg": 85.41,
+       "other_misfit_deg": 85.41,
+       "ambiguous": true,
+       "direction_chi_sign": 1,
+       "circulation": null
+      }
+     }
+    },
+    "daily first half (to 2021-06-27)": {
+     "eigenvalues": [
+      [
+       0.31104,
+       0.0
+      ],
+      [
+       0.40773,
+       0.0
+      ],
+      [
+       -0.03748,
+       0.05392
+      ],
+      [
+       -0.03748,
+       -0.05392
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.40773,
+     "largest_abs_complex_eigenvalue": 0.06566,
+     "chi_declared": {
+      "circulation_std": 0.02825,
+      "rel": 0.0608,
+      "links": {
+       "M leads Trig": 0.0409,
+       "Inst leads M": -0.0076,
+       "K leads Inst": -0.0367,
+       "Trig leads K": 0.0316
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": -0.0037
+     },
+     "mode": {
+      "lambda": [
+       -0.03748,
+       0.05392
+      ],
+      "abs_lambda": 0.06566,
+      "omega_deg_per_window": 124.805,
+      "rel_phase_to_Trig": {
+       "Trig": 0.0,
+       "M": 97.32,
+       "Inst": -101.05,
+       "K": 162.17
+      },
+      "weight": {
+       "Trig": 0.308,
+       "M": 1.0,
+       "Inst": 0.983,
+       "K": 0.441
+      },
+      "lead_order_from_Trig": "Trig -> Inst -> K -> M"
+     },
+     "anchored": {
+      "A1 {Trig:0, K:270}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 262.7,
+        "Inst": 101.0,
+        "K": 197.8
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 3,
+        "Inst": 1,
+        "K": 2
+       },
+       "mirrored": true,
+       "misfit_deg": 72.17,
+       "other_misfit_deg": 107.83,
+       "ambiguous": false,
+       "direction_chi_sign": -1,
+       "circulation": 0.02241
+      },
+      "A2 {Trig:0, M:270}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 262.7,
+        "Inst": 101.0,
+        "K": 197.8
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 3,
+        "Inst": 1,
+        "K": 2
+       },
+       "mirrored": true,
+       "misfit_deg": 7.32,
+       "other_misfit_deg": 172.68,
+       "ambiguous": false,
+       "direction_chi_sign": -1,
+       "circulation": 0.02241
+      },
+      "A3 {Trig:0, Inst:180}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 262.7,
+        "Inst": 101.0,
+        "K": 197.8
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 3,
+        "Inst": 1,
+        "K": 2
+       },
+       "mirrored": true,
+       "misfit_deg": 78.95,
+       "other_misfit_deg": 78.95,
+       "ambiguous": true,
+       "direction_chi_sign": -1,
+       "circulation": 0.02241
+      }
+     }
+    },
+    "daily second half (from 2021-06-28)": {
+     "eigenvalues": [
+      [
+       0.25447,
+       0.0
+      ],
+      [
+       -0.02316,
+       0.02732
+      ],
+      [
+       -0.02316,
+       -0.02732
+      ],
+      [
+       0.58488,
+       0.0
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.58488,
+     "largest_abs_complex_eigenvalue": 0.03582,
+     "chi_declared": {
+      "circulation_std": 0.0567,
+      "rel": 0.2805,
+      "links": {
+       "M leads Trig": 0.0611,
+       "Inst leads M": -0.0195,
+       "K leads Inst": 0.0011,
+       "Trig leads K": 0.014
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": 0.0098
+     },
+     "mode": {
+      "lambda": [
+       -0.02316,
+       0.02732
+      ],
+      "abs_lambda": 0.03582,
+      "omega_deg_per_window": 130.286,
+      "rel_phase_to_Trig": {
+       "Trig": 0.0,
+       "M": -175.79,
+       "Inst": -98.15,
+       "K": -127.41
+      },
+      "weight": {
+       "Trig": 0.574,
+       "M": 0.516,
+       "Inst": 1.0,
+       "K": 0.236
+      },
+      "lead_order_from_Trig": "Trig -> Inst -> K -> M"
+     },
+     "anchored": {
+      "A1 {Trig:0, K:270}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 184.2,
+        "Inst": 261.8,
+        "K": 232.6
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 3,
+        "K": 3
+       },
+       "mirrored": false,
+       "misfit_deg": 37.41,
+       "other_misfit_deg": 142.59,
+       "ambiguous": false,
+       "direction_chi_sign": 1,
+       "circulation": null
+      },
+      "A2 {Trig:0, M:270}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 184.2,
+        "Inst": 261.8,
+        "K": 232.6
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 3,
+        "K": 3
+       },
+       "mirrored": false,
+       "misfit_deg": 85.79,
+       "other_misfit_deg": 94.21,
+       "ambiguous": false,
+       "direction_chi_sign": 1,
+       "circulation": null
+      },
+      "A3 {Trig:0, Inst:180}": {
+       "angles": {
+        "Trig": 0.0,
+        "M": 184.2,
+        "Inst": 261.8,
+        "K": 232.6
+       },
+       "cells": {
+        "Trig": 0,
+        "M": 2,
+        "Inst": 3,
+        "K": 3
+       },
+       "mirrored": false,
+       "misfit_deg": 81.85,
+       "other_misfit_deg": 81.85,
+       "ambiguous": true,
+       "direction_chi_sign": 1,
+       "circulation": null
+      }
+     }
+    }
+   },
+   "chi_declared_by_year": {
+    "2017": {
+     "circulation_std": -0.13543,
+     "rel": -0.136,
+     "links": {
+      "M leads Trig": -0.0726,
+      "Inst leads M": 0.0129,
+      "K leads Inst": -0.0836,
+      "Trig leads K": 0.0079
+     },
+     "M_leads_K_minus_K_leads_M (off the ring)": -0.0305
+    },
+    "2018": {
+     "circulation_std": 0.18408,
+     "rel": 0.5734,
+     "links": {
+      "M leads Trig": 0.195,
+      "Inst leads M": -0.0187,
+      "K leads Inst": -0.0002,
+      "Trig leads K": 0.008
+     },
+     "M_leads_K_minus_K_leads_M (off the ring)": 0.0935
+    },
+    "2019": {
+     "circulation_std": -0.09002,
+     "rel": -0.2543,
+     "links": {
+      "M leads Trig": -0.0337,
+      "Inst leads M": -0.0506,
+      "K leads Inst": -0.0035,
+      "Trig leads K": -0.0022
+     },
+     "M_leads_K_minus_K_leads_M (off the ring)": -0.0305
+    },
+    "2020": null,
+    "2021": {
+     "circulation_std": 0.10138,
+     "rel": 0.2104,
+     "links": {
+      "M leads Trig": 0.0246,
+      "Inst leads M": 0.0605,
+      "K leads Inst": 0.0063,
+      "Trig leads K": 0.0099
+     },
+     "M_leads_K_minus_K_leads_M (off the ring)": 0.0722
+    },
+    "2022": null,
+    "2023": null,
+    "2024": null,
+    "2025": {
+     "circulation_std": 0.02595,
+     "rel": 0.0973,
+     "links": {
+      "M leads Trig": -0.0324,
+      "Inst leads M": 0.0864,
+      "K leads Inst": -0.0152,
+      "Trig leads K": -0.013
+     },
+     "M_leads_K_minus_K_leads_M (off the ring)": 0.0669
+    }
+   }
+  },
+  "israel_palestine": {
+   "firings": {
+    "CAL-D|counts|ordered": {
+     "ring": [
+      3596,
+      15513,
+      0.2318055824147489
+     ],
+     "per_channel": {
+      "Trig": [
+       3,
+       3324,
+       0.0009025270758122744
+      ],
+      "M": [
+       2452,
+       4843,
+       0.5062977493289283
+      ],
+      "Inst": [
+       0,
+       3284,
+       0.0
+      ],
+      "K": [
+       1141,
+       4062,
+       0.28089611029049727
+      ]
+     },
+     "ticks_total": 3278,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-D|lit|ordered": {
+     "ring": [
+      1754,
+      15513,
+      0.11306646038806163
+     ],
+     "per_channel": {
+      "Trig": [
+       2,
+       3324,
+       0.0006016847172081829
+      ],
+      "M": [
+       1124,
+       4843,
+       0.23208754903985132
+      ],
+      "Inst": [
+       0,
+       3284,
+       0.0
+      ],
+      "K": [
+       628,
+       4062,
+       0.15460364352535697
+      ]
+     },
+     "ticks_total": 3278,
+     "windows_with_zero_ticks": 0
+    },
+    "ARC-D|counts|ordered": {
+     "ring": [
+      3593,
+      15510,
+      0.23165699548678273
+     ],
+     "per_channel": {
+      "Trig": [
+       2,
+       3323,
+       0.0006018657839301836
+      ],
+      "M": [
+       2451,
+       4842,
+       0.5061957868649318
+      ],
+      "Inst": [
+       0,
+       3284,
+       0.0
+      ],
+      "K": [
+       1140,
+       4061,
+       0.2807190347205122
+      ]
+     },
+     "ticks_total": 1679,
+     "windows_with_zero_ticks": 1687
+    },
+    "ARC-D|lit|ordered": {
+     "ring": [
+      1751,
+      15510,
+      0.1128949065119278
+     ],
+     "per_channel": {
+      "Trig": [
+       1,
+       3323,
+       0.0003009328919650918
+      ],
+      "M": [
+       1123,
+       4842,
+       0.2319289549772821
+      ],
+      "Inst": [
+       0,
+       3284,
+       0.0
+      ],
+      "K": [
+       627,
+       4061,
+       0.1543954690962817
+      ]
+     },
+     "ticks_total": 1679,
+     "windows_with_zero_ticks": 1687
+    },
+    "EVT-D|counts|ordered": {
+     "ring": [
+      1470,
+      13704,
+      0.10726795096322242
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3282,
+       0.0
+      ],
+      "M": [
+       1461,
+       3829,
+       0.3815617654740141
+      ],
+      "Inst": [
+       0,
+       3281,
+       0.0
+      ],
+      "K": [
+       9,
+       3312,
+       0.002717391304347826
+      ]
+     },
+     "ticks_total": 36671,
+     "windows_with_zero_ticks": 1687
+    },
+    "EVT-D|lit|ordered": {
+     "ring": [
+      133,
+      13704,
+      0.00970519556333917
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3282,
+       0.0
+      ],
+      "M": [
+       133,
+       3829,
+       0.03473491773308958
+      ],
+      "Inst": [
+       0,
+       3281,
+       0.0
+      ],
+      "K": [
+       0,
+       3312,
+       0.0
+      ]
+     },
+     "ticks_total": 36671,
+     "windows_with_zero_ticks": 1687
+    },
+    "CAL-W|counts|ordered": {
+     "ring": [
+      1226,
+      2564,
+      0.4781591263650546
+     ],
+     "per_channel": {
+      "Trig": [
+       22,
+       510,
+       0.043137254901960784
+      ],
+      "M": [
+       937,
+       937,
+       1.0
+      ],
+      "Inst": [
+       0,
+       475,
+       0.0
+      ],
+      "K": [
+       267,
+       642,
+       0.4158878504672897
+      ]
+     },
+     "ticks_total": 469,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-W|lit|ordered": {
+     "ring": [
+      618,
+      2564,
+      0.24102964118564743
+     ],
+     "per_channel": {
+      "Trig": [
+       17,
+       510,
+       0.03333333333333333
+      ],
+      "M": [
+       468,
+       937,
+       0.4994663820704376
+      ],
+      "Inst": [
+       0,
+       475,
+       0.0
+      ],
+      "K": [
+       133,
+       642,
+       0.2071651090342679
+      ]
+     },
+     "ticks_total": 469,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-D|counts|shuffled": {
+     "ring": [
+      2794,
+      15515,
+      0.18008378988076054
+     ],
+     "per_channel": {
+      "Trig": [
+       1,
+       3324,
+       0.00030084235860409147
+      ],
+      "M": [
+       2068,
+       4844,
+       0.4269199009083402
+      ],
+      "Inst": [
+       0,
+       3284,
+       0.0
+      ],
+      "K": [
+       725,
+       4063,
+       0.17843957666748708
+      ]
+     },
+     "ticks_total": 3278,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-D|lit|shuffled": {
+     "ring": [
+      952,
+      15515,
+      0.061359974218498224
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3324,
+       0.0
+      ],
+      "M": [
+       740,
+       4844,
+       0.152766308835673
+      ],
+      "Inst": [
+       0,
+       3284,
+       0.0
+      ],
+      "K": [
+       212,
+       4063,
+       0.05217819345311346
+      ]
+     },
+     "ticks_total": 3278,
+     "windows_with_zero_ticks": 0
+    },
+    "ARC-D|counts|shuffled": {
+     "ring": [
+      2794,
+      15515,
+      0.18008378988076054
+     ],
+     "per_channel": {
+      "Trig": [
+       1,
+       3324,
+       0.00030084235860409147
+      ],
+      "M": [
+       2068,
+       4844,
+       0.4269199009083402
+      ],
+      "Inst": [
+       0,
+       3284,
+       0.0
+      ],
+      "K": [
+       725,
+       4063,
+       0.17843957666748708
+      ]
+     },
+     "ticks_total": 1679,
+     "windows_with_zero_ticks": 1687
+    },
+    "ARC-D|lit|shuffled": {
+     "ring": [
+      952,
+      15515,
+      0.061359974218498224
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3324,
+       0.0
+      ],
+      "M": [
+       740,
+       4844,
+       0.152766308835673
+      ],
+      "Inst": [
+       0,
+       3284,
+       0.0
+      ],
+      "K": [
+       212,
+       4063,
+       0.05217819345311346
+      ]
+     },
+     "ticks_total": 1679,
+     "windows_with_zero_ticks": 1687
+    },
+    "EVT-D|counts|shuffled": {
+     "ring": [
+      1411,
+      13582,
+      0.10388749815932852
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3283,
+       0.0
+      ],
+      "M": [
+       1400,
+       3707,
+       0.37766387914755867
+      ],
+      "Inst": [
+       0,
+       3280,
+       0.0
+      ],
+      "K": [
+       11,
+       3312,
+       0.003321256038647343
+      ]
+     },
+     "ticks_total": 36671,
+     "windows_with_zero_ticks": 1687
+    },
+    "EVT-D|lit|shuffled": {
+     "ring": [
+      74,
+      13582,
+      0.005448387571786188
+     ],
+     "per_channel": {
+      "Trig": [
+       0,
+       3283,
+       0.0
+      ],
+      "M": [
+       72,
+       3707,
+       0.01942271378473159
+      ],
+      "Inst": [
+       0,
+       3280,
+       0.0
+      ],
+      "K": [
+       2,
+       3312,
+       0.0006038647342995169
+      ]
+     },
+     "ticks_total": 36671,
+     "windows_with_zero_ticks": 1687
+    },
+    "CAL-W|counts|shuffled": {
+     "ring": [
+      1132,
+      2565,
+      0.4413255360623782
+     ],
+     "per_channel": {
+      "Trig": [
+       7,
+       510,
+       0.013725490196078431
+      ],
+      "M": [
+       937,
+       937,
+       1.0
+      ],
+      "Inst": [
+       0,
+       475,
+       0.0
+      ],
+      "K": [
+       188,
+       643,
+       0.29237947122861585
+      ]
+     },
+     "ticks_total": 469,
+     "windows_with_zero_ticks": 0
+    },
+    "CAL-W|lit|shuffled": {
+     "ring": [
+      524,
+      2565,
+      0.20428849902534113
+     ],
+     "per_channel": {
+      "Trig": [
+       2,
+       510,
+       0.00392156862745098
+      ],
+      "M": [
+       468,
+       937,
+       0.4994663820704376
+      ],
+      "Inst": [
+       0,
+       475,
+       0.0
+      ],
+      "K": [
+       54,
+       643,
+       0.08398133748055987
+      ]
+     },
+     "ticks_total": 469,
+     "windows_with_zero_ticks": 0
+    }
+   },
+   "correlations": {
+    "dark_day_share": 0.5146430750457596,
+    "active_days": 1591,
+    "calendar day": {
+     "Trig->M": {
+      "lag1": 0.17031477082622992,
+      "max_1_14": 0.1789438627342978,
+      "argmax_lag": 7
+     },
+     "K->M": {
+      "lag1": 0.7843311503453513,
+      "max_1_14": 0.8046150494906054,
+      "argmax_lag": 5
+     },
+     "M->K": {
+      "lag1": 0.8045130957061802,
+      "max_1_14": 0.8107531280567223,
+      "argmax_lag": 2
+     },
+     "Inst->M": {
+      "lag1": 0.022299007702940535,
+      "max_1_14": 0.03913058842336017,
+      "argmax_lag": 2
+     },
+     "Trig_all->M": {
+      "lag1": 0.16815142308332065,
+      "max_1_14": 0.17465342626155045,
+      "argmax_lag": 9
+     }
+    },
+    "calendar week": {
+     "Trig->M": {
+      "lag1": 0.45231523920459454,
+      "max_1_14": 0.45231523920459454,
+      "argmax_lag": 1
+     },
+     "K->M": {
+      "lag1": 0.9383100336378493,
+      "max_1_14": 0.9383100336378493,
+      "argmax_lag": 1
+     },
+     "M->K": {
+      "lag1": 0.9316457890172583,
+      "max_1_14": 0.9316457890172583,
+      "argmax_lag": 1
+     },
+     "Inst->M": {
+      "lag1": 0.05858681853321,
+      "max_1_14": 0.05964567590557105,
+      "argmax_lag": 4
+     },
+     "Trig_all->M": {
+      "lag1": 0.4504450584274407,
+      "max_1_14": 0.4504450584274407,
+      "argmax_lag": 1
+     }
+    },
+    "moment (active days)": {
+     "Trig->M": {
+      "lag1": 0.1335003098796662,
+      "max_1_14": 0.13881261853140076,
+      "argmax_lag": 7
+     },
+     "K->M": {
+      "lag1": 0.7327145940924965,
+      "max_1_14": 0.7687516299477952,
+      "argmax_lag": 5
+     },
+     "M->K": {
+      "lag1": 0.7718736130441387,
+      "max_1_14": 0.775434691072715,
+      "argmax_lag": 2
+     },
+     "Inst->M": {
+      "lag1": -0.004451386870543942,
+      "max_1_14": 0.01771959150881593,
+      "argmax_lag": 2
+     },
+     "Trig_all->M": {
+      "lag1": 0.12452604287209616,
+      "max_1_14": 0.13281497061001482,
+      "argmax_lag": 8
+     }
+    }
+   },
+   "compass": {
+    "daily": {
+     "eigenvalues": [
+      [
+       0.00345,
+       0.0
+      ],
+      [
+       -0.00829,
+       0.0
+      ],
+      [
+       0.18952,
+       0.0
+      ],
+      [
+       0.90462,
+       0.0
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.90462,
+     "largest_abs_complex_eigenvalue": 0.0,
+     "chi_declared": {
+      "circulation_std": -0.05576,
+      "rel": -0.2246,
+      "links": {
+       "M leads Trig": 0.0476,
+       "Inst leads M": -0.0251,
+       "K leads Inst": 0.0186,
+       "Trig leads K": -0.0969
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": 0.291
+     },
+     "mode": null
+    },
+    "weekly": {
+     "eigenvalues": [
+      [
+       -0.03581,
+       0.0
+      ],
+      [
+       0.23809,
+       0.0
+      ],
+      [
+       0.35485,
+       0.0
+      ],
+      [
+       0.97173,
+       0.0
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.97173,
+     "largest_abs_complex_eigenvalue": 0.0,
+     "chi_declared": {
+      "circulation_std": 0.08424,
+      "rel": 0.1721,
+      "links": {
+       "M leads Trig": 0.1222,
+       "Inst leads M": -0.0411,
+       "K leads Inst": 0.0671,
+       "Trig leads K": -0.0639
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": 0.3974
+     },
+     "mode": null
+    },
+    "moment (active days)": {
+     "eigenvalues": [
+      [
+       0.00719,
+       0.0
+      ],
+      [
+       -0.01073,
+       0.0
+      ],
+      [
+       0.13908,
+       0.0
+      ],
+      [
+       0.89371,
+       0.0
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.89371,
+     "largest_abs_complex_eigenvalue": 0.0,
+     "chi_declared": {
+      "circulation_std": -0.05382,
+      "rel": -0.2899,
+      "links": {
+       "M leads Trig": 0.0171,
+       "Inst leads M": 0.0095,
+       "K leads Inst": -0.0042,
+       "Trig leads K": -0.0763
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": 0.431
+     },
+     "mode": null
+    },
+    "daily first half (to 2021-06-27)": {
+     "eigenvalues": [
+      [
+       -0.0018,
+       0.0
+      ],
+      [
+       0.00623,
+       0.0
+      ],
+      [
+       -0.02285,
+       0.0
+      ],
+      [
+       0.51234,
+       0.0
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.51234,
+     "largest_abs_complex_eigenvalue": 0.0,
+     "chi_declared": {
+      "circulation_std": -0.03756,
+      "rel": -0.1742,
+      "links": {
+       "M leads Trig": -0.0059,
+       "Inst leads M": 0.0001,
+       "K leads Inst": -0.002,
+       "Trig leads K": -0.0298
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": -0.0159
+     },
+     "mode": null
+    },
+    "daily second half (from 2021-06-28)": {
+     "eigenvalues": [
+      [
+       0.00513,
+       0.0
+      ],
+      [
+       -0.0109,
+       0.0
+      ],
+      [
+       0.22255,
+       0.0
+      ],
+      [
+       0.90488,
+       0.0
+      ]
+     ],
+     "largest_abs_eigenvalue": 0.90488,
+     "largest_abs_complex_eigenvalue": 0.0,
+     "chi_declared": {
+      "circulation_std": -0.07698,
+      "rel": -0.2844,
+      "links": {
+       "M leads Trig": 0.0317,
+       "Inst leads M": -0.0479,
+       "K leads Inst": 0.0229,
+       "Trig leads K": -0.0837
+      },
+      "M_leads_K_minus_K_leads_M (off the ring)": 0.4012
+     },
+     "mode": null
+    }
+   },
+   "chi_declared_by_year": {
+    "2017": {
+     "circulation_std": 0.08052,
+     "rel": 0.5607,
+     "links": {
+      "M leads Trig": -0.0056,
+      "Inst leads M": 0.0839,
+      "K leads Inst": -0.0025,
+      "Trig leads K": 0.0047
+     },
+     "M_leads_K_minus_K_leads_M (off the ring)": -0.0744
+    },
+    "2018": null,
+    "2019": null,
+    "2020": null,
+    "2021": null,
+    "2022": null,
+    "2023": null,
+    "2024": {
+     "circulation_std": -0.0087,
+     "rel": -0.0207,
+     "links": {
+      "M leads Trig": -0.0302,
+      "Inst leads M": 0.0152,
+      "K leads Inst": 0.0029,
+      "Trig leads K": 0.0034
+     },
+     "M_leads_K_minus_K_leads_M (off the ring)": 0.2583
+    },
+    "2025": {
+     "circulation_std": -0.10098,
+     "rel": -0.3021,
+     "links": {
+      "M leads Trig": -0.0624,
+      "Inst leads M": -0.0753,
+      "K leads Inst": 0.1167,
+      "Trig leads K": -0.0799
+     },
+     "M_leads_K_minus_K_leads_M (off the ring)": 0.58
+    }
+   }
+  }
+ }
+}

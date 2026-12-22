@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cone model</title>
+<style>
+  :root { --ink:#000; --paper:#fff; --faint:#888; --panel:#f4f4f2; }
+  html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:13px/1.4 Menlo,Consolas,monospace}
+  #wrap{display:flex;height:100%}
+  #view{flex:1;position:relative;min-width:0}
+  canvas{display:block}
+  #panel{width:360px;max-width:45vw;overflow:auto;border-left:1px solid var(--ink);padding:10px 12px;background:var(--panel);box-sizing:border-box}
+  h1{font-size:14px;margin:0 0 6px}
+  h2{font-size:12px;margin:14px 0 4px;border-bottom:1px solid var(--ink);padding-bottom:2px}
+  label{display:block;margin:4px 0}
+  input[type=number]{width:70px;font:inherit}
+  input[type=range]{width:100%}
+  button{font:inherit;background:#fff;border:1px solid var(--ink);padding:2px 8px;margin:2px 2px 2px 0;cursor:pointer}
+  button:hover{background:#eee}
+  textarea{width:100%;height:80px;font:11px Menlo,monospace;box-sizing:border-box}
+  table{border-collapse:collapse;width:100%;font-size:11px}
+  td,th{border-bottom:1px solid #ccc;padding:2px 4px;text-align:left;vertical-align:top}
+  .small{font-size:11px;color:#333}
+  .warn{color:#8a1c1c}
+  #readout{white-space:pre;font-size:11px;background:#fff;border:1px solid #ccc;padding:6px;margin-top:6px}
+  .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  @media (max-width:700px){#wrap{flex-direction:column}#view{min-height:55vh}#panel{width:100%;max-width:none;border-left:0;border-top:1px solid var(--ink);max-height:45vh}}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="view"></div>
+  <div id="panel">
+    <h1>Cone model of a localized social system</h1>
+    <div class="small">Implements <code>FORMAL-MODEL.md</code> v2. Space: hyperbolic plane (Poincaré disc inscribed in each square slice) × flat depth. Every drawn element is a quantity of the model; nothing is decorative. Coordinates are centred, [−1, 1] on each axis; y = 1 is the constitutive ceiling, depth d = 1 − y.</div>
+
+    <h2>Cone (S2, S5, S6; Thm 4.2)</h2>
+    <label>slope κ: <input id="kappa" type="number" step="0.1" min="0.1" value="4"> <span class="small">λ = κ for a 2-d slice</span></label>
+    <div class="row"><label>apex x<sub>A</sub> <input id="ax" type="number" step="0.05" min="-0.99" max="0.99" value="0"></label>
+    <label>apex z<sub>A</sub> <input id="az" type="number" step="0.05" min="-0.99" max="0.99" value="0"></label></div>
+    <label><input id="showSurface" type="checkbox" checked> surface (drawn radius tanh(κd/2) about the apex, Fact 3.4)</label>
+    <label><input id="showIdeal" type="checkbox" checked> ideal boundary (the walls at infinity, Cor 4.6)</label>
+    <label><input id="showQuad" type="checkbox" checked> quadrant geodesics through the apex at the inspected depth (Rem 4C.4)</label>
+    <label><input id="showEuclid" type="checkbox"> compare: same cone, Euclidean slice (Thm 4.3), dotted</label>
+    <label><input id="apexChart" type="checkbox" checked> chart centred on the apex: every slice is drawn in the coordinates that put the apex at the origin (Thm 3A.1, Thm 6.3). The cone is then symmetric by construction; the cube's original x = 0 and z = 0 lines appear as the two faint geodesic arcs at the inspected depth.</label>
+
+    <h2>Inspect a depth</h2>
+    <input id="depth" type="range" min="0" max="2" step="0.01" value="0.6">
+    <div id="readout"></div>
+
+    <h2>Facts (Lemma 1, Cor 2.2)</h2>
+    <div class="row">
+      <label>x <input id="fx" type="number" step="0.05" value="0.3"></label>
+      <label>y <input id="fy" type="number" step="0.05" value="0.4"></label>
+      <label>z <input id="fz" type="number" step="0.05" value="-0.2"></label>
+    </div>
+    <div class="row"><input id="fname" placeholder="name" style="flex:1;font:inherit"><button id="addFact">add</button></div>
+    <table id="facts"><thead><tr><th>name</th><th>d</th><th>ρ to axis</th><th>κd</th><th>status</th><th></th></tr></thead><tbody></tbody></table>
+    <div class="small">ρ is hyperbolic distance from the fact to the apex's axis in its own slice, 2·artanh|(p−c)/(1−c̄p)|. Inside iff ρ ≤ κd. A fact with |p| ≥ 1 lies in the drawn corners outside the disc: beyond infinity, not a position of the space.</div>
+
+    <h2>Time series (content lines, §6)</h2>
+    <div id="seriesBox" class="small">none loaded</div>
+    <input id="time" type="range" min="0" max="0" step="1" value="0" disabled>
+    <div class="row"><button id="playBtn" disabled>play</button><span id="timeLabel" class="small"></span></div>
+    <label><input id="showShells" type="checkbox" checked> density shells: 1σ (three principal ellipses) and 2σ fainter, opacity = weight; grey floor ellipse = 1σ (x,z) marginal; clipped at the cube and the clipping left visible</label>
+    <label><input id="apexFollow" type="checkbox"> apex follows the selected fact's mean x (Claim 6.2, drift)</label>
+    <select id="apexFact" disabled></select>
+    <div class="small">Nothing is interpolated between slices. Play dwells on each recorded slice (Remark 4C.3: a fact's standing is a measure, drawn as its mixture components).</div>
+
+    <h2>Octant operator (Remark 4C.4)</h2>
+    <div class="small">States: the eight octants, sign of (x, z) about the apex's axis and sign of depth about its midpoint. With the apex at the centre these are the hyperbolic quadrants bounded by the two geodesics through the apex, times the sign of depth. Each component's mass per octant is the product of its three one-axis normal tail probabilities (axis spreads are independent in the record). Consecutive slices give transitions; all facts are pooled; the row-stochastic P minimising the squared one-step error is found by projected gradient descent on the mean squared error (3000 steps). Rows for octants that never carried mass are held at stay-put.</div>
+    <div class="row"><button id="estimateBtn" disabled>estimate P from series</button><label>trace steps <input id="opSteps" type="number" min="1" max="60" value="12"></label><label><input id="showOp" type="checkbox" checked> draw</label></div>
+    <div id="opReport" class="small"></div>
+    <table id="opTable"></table>
+    <div class="small">Drawn: octant centres as small crosshairs; the stationary distribution π embedded affinely, e(π) = Σ πᵢ posᵢ, as a solid anchor; the trace x₍ₜ₊₁₎ = xₜ P from the selected fact's first-slice octant masses, as sharp segments with nodes. Eigenvalues beyond the dominant one are not drawn here.</div>
+
+    <h2>Wave facet (§6C)</h2>
+    <div class="small">Cells are the eight octants; each holds a complex amplitude. Evolution over a moment s is the unitary U(s) = ⊗ₐ exp(−i s (Jₐσₓ + hₐσ_z)): J moves amplitude across an axis, h shifts phase between its sides. The source state is the selected fact's octant masses at the current slice, read as real amplitudes √q (stipulation 6C.2). Drawn at each octant centre: a crosshair whose half-length squared is the Born probability |ψᵢ|², and a tick at angle arg ψᵢ in the x–z plane (phase). The solid anchor is the embedded mean Σ|ψᵢ|² posᵢ; the sharp trace is that mean over n re-measured steps of length s.</div>
+    <div class="row">
+      <label>Jx <input id="wJx" type="number" step="0.1" value="1"></label><label>hx <input id="wHx" type="number" step="0.1" value="0"></label>
+      <label>Jy <input id="wJy" type="number" step="0.1" value="1"></label><label>hy <input id="wHy" type="number" step="0.1" value="0"></label>
+      <label>Jz <input id="wJz" type="number" step="0.1" value="1"></label><label>hz <input id="wHz" type="number" step="0.1" value="0"></label>
+    </div>
+    <label>moment s: <span id="wSval">0.00</span> <input id="wS" type="range" min="0" max="3.1416" step="0.01" value="0"></label>
+    <div class="row"><label>steps <input id="wSteps" type="number" min="1" max="40" value="8"></label><label><input id="showWave" type="checkbox" checked> draw</label><label><input id="wVertex" type="checkbox"> source = single cell 0 instead of the fact</label></div>
+    <div id="wReadout" class="small" style="white-space:pre;background:#fff;border:1px solid #ccc;padding:6px"></div>
+
+    <h2>Import / export</h2>
+    <div class="small">Accepts this page's JSON, a playground layout (<code>objects[]</code> points and segments) or a playground density series (<code>series</code>). Files without <code>"range":[-1,1]</code> are read as [0,1] and mapped by v′ = 2v − 1.</div>
+    <textarea id="io" placeholder="paste JSON here"></textarea>
+    <div class="row"><button id="importBtn">import</button><button id="exportBtn">export</button><input id="fileIn" type="file" accept=".json,application/json"><button id="clearBtn">clear facts</button></div>
+    <div id="msg" class="small"></div>
+
+    <h2>Count law</h2>
+    <div class="small">N(d) = 2π(cosh κd − 1), unit hyperbolic area per representation (Thm 4.2). Euclidean comparison πκ²d² (Thm 4.3). Three-coordinate slice π(sinh 2κd − 2κd), rate 2κ (Thm 4C.1).</div>
+    <canvas id="plot" width="330" height="170" style="width:100%;border:1px solid #ccc;background:#fff"></canvas>
+
+    <div class="small" style="margin-top:12px">Mouse: drag orbits, wheel zooms, shift-drag pans. State is kept in this browser (localStorage) and comes back on reload. Agent-written 2026-11-07.</div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+var INK=0x000000, FAINT=0x999999, CONE=0x000000;
+var state={kappa:4, ax:0, az:0, depth:0.6, facts:[], series:null, t:0, showSurface:true, showIdeal:true, showQuad:true, showEuclid:false, apexFollow:false, apexFact:0, showShells:true, showOp:true, opSteps:12, P:null, apexChart:true, showWave:true, wS:0, wSteps:8, wVertex:false, wPar:null};
+try{ var saved=localStorage.getItem('cone-model-v1'); if(saved){ var o=JSON.parse(saved); Object.assign(state,o); } }catch(e){}
+
+// ---------- hyperbolic geometry in the Poincaré disc (complex numbers as [re,im]) ----------
+function cmul(a,b){return [a[0]*b[0]-a[1]*b[1], a[0]*b[1]+a[1]*b[0]];}
+function cdiv(a,b){var d=b[0]*b[0]+b[1]*b[1]; return [(a[0]*b[0]+a[1]*b[1])/d, (a[1]*b[0]-a[0]*b[1])/d];}
+function cabs(a){return Math.hypot(a[0],a[1]);}
+function mobiusToApex(w,c){ // isometry sending 0 to c: f(w)=(w+c)/(1+conj(c)w)
+  var num=[w[0]+c[0], w[1]+c[1]]; var den=[1+c[0]*w[0]+c[1]*w[1], c[0]*w[1]-c[1]*w[0]]; return cdiv(num,den); }
+function hypDist(p,c){ // distance between p and c in the disc
+  var num=[p[0]-c[0],p[1]-c[1]]; var den=[1-(c[0]*p[0]+c[1]*p[1]), -(c[0]*p[1]-c[1]*p[0])];
+  var r=cabs(cdiv(num,den)); if(r>=1) return Infinity; return 2*Math.atanh(r); }
+function hypCircle(c,rho){ // Euclidean centre and radius of the hyperbolic circle of radius rho about c
+  var t=Math.tanh(rho/2), c2=c[0]*c[0]+c[1]*c[1], den=1-c2*t*t;
+  return {cx:c[0]*(1-t*t)/den, cz:c[1]*(1-t*t)/den, r:t*(1-c2)/den}; }
+function toChart(x,z){ // the isometry sending the apex to the origin: g(w) = (w - c)/(1 - conj(c) w); identity when the chart is not apex-centred
+  if(!state.apexChart) return [x,z]; var c=[state.ax,state.az]; var num=[x-c[0],z-c[1]]; var den=[1-(c[0]*x+c[1]*z), -(c[0]*z-c[1]*x)]; var q=cdiv(num,den); return [q[0],q[1]]; }
+function chartP(p){ var q=toChart(p[0],p[2]); return [q[0],p[1],q[1]]; }
+function chartApex(){ return state.apexChart? [0,0] : [state.ax,state.az]; }
+function areaH2(rho){return 2*Math.PI*(Math.cosh(rho)-1);}
+function volH3(rho){return Math.PI*(Math.sinh(2*rho)-2*rho);}
+
+// ---------- scene ----------
+var view=document.getElementById('view');
+var renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(window.devicePixelRatio||1); view.appendChild(renderer.domElement);
+var scene=new THREE.Scene(); scene.background=new THREE.Color(0xffffff);
+var camera=new THREE.PerspectiveCamera(35,1,0.01,100);
+var orbit={theta:0.7, phi:1.2, dist:9.5, target:new THREE.Vector3(0,0,0)};
+function placeCamera(){ var s=Math.sin(orbit.phi); camera.position.set(orbit.target.x+orbit.dist*s*Math.sin(orbit.theta), orbit.target.y+orbit.dist*Math.cos(orbit.phi), orbit.target.z+orbit.dist*s*Math.cos(orbit.theta)); camera.lookAt(orbit.target); }
+function resize(){ var w=view.clientWidth, h=view.clientHeight; renderer.setSize(w,h,true); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+window.addEventListener('resize',function(){resize();render();});
+
+var frame=new THREE.Group(); scene.add(frame);
+var dyn=new THREE.Group(); scene.add(dyn);
+function lineMat(color,opacity){ var m=new THREE.LineBasicMaterial({color:color}); if(opacity!==undefined&&opacity<1){m.transparent=true;m.opacity=opacity;} return m; }
+function addLines(group,pts,color,opacity){ var g=new THREE.BufferGeometry().setFromPoints(pts.map(function(p){return new THREE.Vector3(p[0],p[1],p[2]);})); group.add(new THREE.LineSegments(g,lineMat(color,opacity))); }
+function addStrip(group,pts,color,opacity,dashed){ var g=new THREE.BufferGeometry().setFromPoints(pts.map(function(p){return new THREE.Vector3(p[0],p[1],p[2]);})); var m=dashed? new THREE.LineDashedMaterial({color:color,dashSize:0.03,gapSize:0.03}) : lineMat(color,opacity); var l=new THREE.Line(g,m); if(dashed) l.computeLineDistances(); group.add(l); }
+
+// cube edges and centred axes (fixed)
+(function(){ var e=[],c=[-1,1]; c.forEach(function(a){c.forEach(function(b){ e.push([-1,a,b],[1,a,b]); e.push([a,-1,b],[a,1,b]); e.push([a,b,-1],[a,b,1]); });}); addLines(frame,e,INK,1);
+  addLines(frame,[[-1,0,0],[1,0,0],[0,-1,0],[0,1,0],[0,0,-1],[0,0,1]],INK,0.5); })();
+
+function circlePts(cx,cz,r,y,n){ var pts=[]; for(var i=0;i<=n;i++){var a=i/n*2*Math.PI; pts.push([cx+r*Math.cos(a),y,cz+r*Math.sin(a)]);} return pts; }
+
+function rebuild(){
+  while(dyn.children.length) dyn.remove(dyn.children[0]);
+  var k=state.kappa, c=[state.ax,state.az];
+  // ideal boundary: the unit disc's edge at ceiling, floor and a few heights, plus verticals
+  if(state.showIdeal){ [1,0.5,0,-0.5,-1].forEach(function(y){ addStrip(dyn,circlePts(0,0,1,y,96),FAINT,0.6); }); for(var i=0;i<8;i++){var a=i/8*2*Math.PI; addLines(dyn,[[Math.cos(a),1,Math.sin(a)],[Math.cos(a),-1,Math.sin(a)]],FAINT,0.35);} }
+  // apex and axis
+  var ca=chartApex();
+  var apexPts=[[ca[0]-0.03,1,ca[1]],[ca[0]+0.03,1,ca[1]],[ca[0],1,ca[1]-0.03],[ca[0],1,ca[1]+0.03]]; addLines(dyn,apexPts,INK,1);
+  addStrip(dyn,[[ca[0],1,ca[1]],[ca[0],-1,ca[1]]],INK,1,true);
+  if(state.apexChart&&(state.ax!==0||state.az!==0)){ // images of the cube's original x=0 and z=0 lines at the inspected depth
+    [[0,1],[1,0]].forEach(function(dir){ var pts=[]; for(var i=-60;i<=60;i++){ var sv=i/60*0.999; var q=toChart(sv*dir[0],sv*dir[1]); pts.push([q[0],1-state.depth,q[1]]); } addStrip(dyn,pts,FAINT,0.8); }); }
+  // cone surface: rings at depths, connected by meridians
+  if(state.showSurface){
+    var nd=40, na=48, rings=[];
+    for(var i=0;i<=nd;i++){ var d=2*i/nd; var hc=hypCircle(ca,k*d); rings.push(circlePts(hc.cx,hc.cz,hc.r,1-d,na)); }
+    for(var i=0;i<=nd;i+=4){ addStrip(dyn,rings[i],CONE,0.9); }
+    var mer=[]; for(var j=0;j<na;j+=4){ for(var i=0;i<nd;i++){ mer.push(rings[i][j],rings[i+1][j]); } } addLines(dyn,mer,CONE,0.35);
+  }
+  if(state.showEuclid){ var pts=[]; for(var i=0;i<=40;i++){ var d=2*i/40; var r=k*d; if(r>1.6) break; addStrip(dyn,circlePts(ca[0],ca[1],r,1-d,64),FAINT,0.9,true);} }
+  // inspected depth: hyperbolic disc boundary and quadrant geodesics
+  var d0=state.depth, y0=1-d0, hc0=hypCircle(ca,k*d0);
+  addStrip(dyn,circlePts(hc0.cx,hc0.cz,hc0.r,y0,96),INK,1);
+  if(state.showQuad){ [0,Math.PI/2].forEach(function(phi){ var pts=[]; for(var i=-60;i<=60;i++){ var s=i/60*0.999; var w=[s*Math.cos(phi),s*Math.sin(phi)]; var q=mobiusToApex(w,ca); pts.push([q[0],y0,q[1]]); } addStrip(dyn,pts,INK,0.7); }); }
+  // facts
+  state.facts.forEach(function(f){ var col=f.color?new THREE.Color(f.color).getHex():INK; var p=chartP([f.x,f.y,f.z]); var h=0.025; addLines(dyn,[[p[0]-h,p[1],p[2]],[p[0]+h,p[1],p[2]],[p[0],p[1]-h,p[2]],[p[0],p[1]+h,p[2]],[p[0],p[1],p[2]-h],[p[0],p[1],p[2]+h]],col,1); addStrip(dyn,[[p[0],p[1],p[2]],[p[0],-1,p[2]]],col,0.3,true); });
+  // series at time t: component means as crosshairs, density shells, floor marginal
+  if(state.series){ var S=state.series, tk=S.times[state.t]; S.facts.forEach(function(F){ var col=new THREE.Color(F.colour||'#000').getHex(); F.components.forEach(function(C){ var m0=C.m[tk]; if(!m0) return; var m=chartP(m0); var wv=(C.w&&typeof C.w==='object')? (C.w[tk]||0) : (C.w==null?1:C.w); var h=0.03, op=0.35+0.65*wv; addLines(dyn,[[m[0]-h,m[1],m[2]],[m[0]+h,m[1],m[2]],[m[0],m[1]-h,m[2]],[m[0],m[1]+h,m[2]],[m[0],m[1],m[2]-h],[m[0],m[1],m[2]+h]],col,op);
+      var sg=C.s&&C.s[tk]; if(state.showShells&&sg){ [[1,op],[2,op*0.4]].forEach(function(lv){ var k=lv[0], o=lv[1];
+        addClipped(dyn,ellipse3(m0,sg,k,'xy').map(chartP),col,o); addClipped(dyn,ellipse3(m0,sg,k,'yz').map(chartP),col,o); addClipped(dyn,ellipse3(m0,sg,k,'xz').map(chartP),col,o); });
+        addClipped(dyn,ellipse3([m0[0],-1,m0[2]],sg,1,'xz').map(chartP),FAINT,0.8); } }); }); }
+  // octant operator
+  if(state.showOp&&state.P){ var pos=octantCentres(); pos.forEach(function(q){ var h=0.02; addLines(dyn,[[q[0]-h,q[1],q[2]],[q[0]+h,q[1],q[2]],[q[0],q[1]-h,q[1]*0+q[2]],[q[0],q[1]+h,q[2]],[q[0],q[1],q[2]-h],[q[0],q[1],q[2]+h]],FAINT,0.9); });
+    var pi=stationary(state.P); var e=embed(pi,pos); var H=0.045; addLines(dyn,[[e[0]-H,e[1],e[2]],[e[0]+H,e[1],e[2]],[e[0],e[1]-H,e[2]],[e[0],e[1]+H,e[2]],[e[0],e[1],e[2]-H],[e[0],e[1],e[2]+H]],INK,1);
+    var x0=firstSliceMasses(); if(x0){ var pts=[], x=x0; for(var i=0;i<=state.opSteps;i++){ var q=embed(x,pos); pts.push(q); var hh=0.012; addLines(dyn,[[q[0]-hh,q[1],q[2]],[q[0]+hh,q[1],q[2]],[q[0],q[1]-hh,q[2]],[q[0],q[1]+hh,q[2]]],INK,1); x=stepP(x,state.P); } addStrip(dyn,pts,INK,1); } }
+  drawWave();
+  render(); readout(); factsTable(); plot(); persist();
+}
+function render(){ placeCamera(); renderer.render(scene,camera); }
+
+// ---------- readout ----------
+function readout(){ var k=state.kappa,d=state.depth; var rho=k*d; var w=Math.tanh(rho/2);
+  var lines=['depth d = '+d.toFixed(2)+'   (y = '+(1-d).toFixed(2)+')',
+    'intrinsic radius  rho = kappa d = '+rho.toFixed(3),
+    'drawn radius      tanh(rho/2) = '+w.toFixed(4)+'   (about the apex; '+(1-w).toExponential(2)+' short of the wall)',
+    'N(d) hyperbolic   2pi(cosh rho - 1) = '+areaH2(rho).toFixed(2),
+    'N(d) Euclidean    pi (kappa d)^2 = '+(Math.PI*rho*rho).toFixed(2),
+    'N(d) 3-coord      pi(sinh 2rho - 2rho) = '+volH3(rho).toExponential(3),
+    'rate lambda       '+k.toFixed(2)+' (2-d slice), '+(2*k).toFixed(2)+' (3-d slice), 0 (Euclidean)'];
+  document.getElementById('readout').textContent=lines.join('\n'); var tl=document.getElementById('timeLabel'); tl.textContent = state.series? ('slice '+(state.t+1)+' of '+state.series.times.length+': '+state.series.times[state.t]) : ''; }
+
+// ---------- facts ----------
+function factStatus(f){ var d=1-f.y; var c=[state.ax,state.az]; var p=[f.x,f.z]; if(Math.hypot(p[0],p[1])>=1) return {d:d,rho:Infinity,kd:state.kappa*d,status:'beyond the ideal boundary'}; var rho=hypDist(p,c); var kd=state.kappa*d; var st= d<0? 'above the ceiling' : (rho<=kd? 'inside' : 'outside'); return {d:d,rho:rho,kd:kd,status:st}; }
+function factsTable(){ var tb=document.querySelector('#facts tbody'); tb.innerHTML=''; state.facts.forEach(function(f,i){ var s=factStatus(f); var tr=document.createElement('tr'); tr.innerHTML='<td>'+esc(f.name||('f'+i))+'</td><td>'+s.d.toFixed(2)+'</td><td>'+(isFinite(s.rho)?s.rho.toFixed(3):'∞')+'</td><td>'+s.kd.toFixed(3)+'</td><td>'+s.status+'</td><td><button data-i="'+i+'">×</button></td>'; tb.appendChild(tr); }); tb.querySelectorAll('button').forEach(function(b){ b.onclick=function(){ state.facts.splice(+b.dataset.i,1); rebuild(); }; }); }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];}); }
+
+// ---------- plot ----------
+function plot(){ var cv=document.getElementById('plot'), g=cv.getContext('2d'); var W=cv.width,H=cv.height; g.clearRect(0,0,W,H); g.strokeStyle='#000'; g.fillStyle='#000'; g.font='10px Menlo';
+  var lo=Math.log10(0.05), hi=Math.log10(1e5); var k=state.kappa;
+  function X(d){return 34+(W-44)*d/2;} function Y(N){var v=Math.log10(Math.max(N,1e-9)); return 8+(H-26)*(1-(v-lo)/(hi-lo));}
+  g.lineWidth=1; g.strokeRect(34,8,W-44,H-26);
+  for(var e=-1;e<=5;e++){ var v=Math.pow(10,e); if(v<Math.pow(10,lo)||v>Math.pow(10,hi)) continue; g.fillText('1e'+e,2,Y(v)+3); g.beginPath(); g.moveTo(34,Y(v)); g.lineTo(38,Y(v)); g.stroke(); }
+  [0,0.5,1,1.5,2].forEach(function(d){ g.fillText(String(d),X(d)-4,H-4); });
+  function curve(f,dash,lw){ g.setLineDash(dash); g.lineWidth=lw; g.beginPath(); var started=false; for(var i=1;i<=200;i++){ var d=2*i/200, N=f(d); if(N<Math.pow(10,lo)||N>Math.pow(10,hi)){ continue;} if(!started){g.moveTo(X(d),Y(N)); started=true;} else g.lineTo(X(d),Y(N)); } g.stroke(); g.setLineDash([]); }
+  curve(function(d){return areaH2(k*d);},[],2); curve(function(d){return Math.PI*k*k*d*d;},[1.5,3],1); curve(function(d){return volH3(k*d);},[6,4],1);
+  g.lineWidth=1; g.beginPath(); g.moveTo(X(state.depth),8); g.lineTo(X(state.depth),H-18); g.stroke();
+}
+
+// ---------- series ----------
+function setSeries(S){ state.series=S; state.t=0; var sl=document.getElementById('time'); var box=document.getElementById('seriesBox'); var sel=document.getElementById('apexFact');
+  if(!S){ sl.disabled=true; sl.max=0; box.textContent='none loaded'; sel.disabled=true; sel.innerHTML=''; document.getElementById('playBtn').disabled=true; document.getElementById('estimateBtn').disabled=true; state.P=null; renderOpTable(null); if(playTimer) togglePlay(); return; }
+  sl.disabled=false; sl.max=S.times.length-1; sl.value=0; box.textContent=S.facts.length+' facts, '+S.times.length+' slices: '+S.times.join(', '); document.getElementById('playBtn').disabled=false; document.getElementById('estimateBtn').disabled=false;
+  sel.disabled=false; sel.innerHTML=S.facts.map(function(F,i){return '<option value="'+i+'">'+esc(F.label||('fact '+i))+'</option>';}).join(''); sel.value=String(state.apexFact||0); }
+function applyApexFollow(){ if(!state.series||!state.apexFollow) return; var F=state.series.facts[state.apexFact]; if(!F) return; var tk=state.series.times[state.t]; var sw=0,sx=0,sz=0; F.components.forEach(function(C){ var m=C.m[tk]; if(!m) return; var w=(C.w&&typeof C.w==='object')? (C.w[tk]||0) : (C.w==null?1:C.w); sw+=w; sx+=w*m[0]; sz+=w*m[2]; }); if(sw>0){ state.ax=Math.max(-0.99,Math.min(0.99,sx/sw)); state.az=Math.max(-0.99,Math.min(0.99,sz/sw)); document.getElementById('ax').value=state.ax.toFixed(3); document.getElementById('az').value=state.az.toFixed(3); } }
+
+// ---------- density shells ----------
+function ellipse3(m,sg,k,plane){ var pts=[]; for(var i=0;i<=72;i++){ var a=i/72*2*Math.PI, c=Math.cos(a), s=Math.sin(a);
+  if(plane==='xy') pts.push([m[0]+k*sg[0]*c, m[1]+k*sg[1]*s, m[2]]);
+  else if(plane==='yz') pts.push([m[0], m[1]+k*sg[1]*c, m[2]+k*sg[2]*s]);
+  else pts.push([m[0]+k*sg[0]*c, m[1], m[2]+k*sg[2]*s]); } return pts; }
+function inCube(p){ return p[0]>=-1&&p[0]<=1&&p[1]>=-1&&p[1]<=1&&p[2]>=-1&&p[2]<=1 && (!state.apexChart || Math.hypot(p[0],p[2])<1); }
+function addClipped(group,pts,color,opacity){ var seg=[]; for(var i=0;i<pts.length-1;i++){ if(inCube(pts[i])&&inCube(pts[i+1])) seg.push(pts[i],pts[i+1]); } if(seg.length) addLines(group,seg,color,opacity); }
+
+// ---------- octant operator ----------
+function Phi(z){ // standard normal cdf, Abramowitz and Stegun 7.1.26, |error| < 1.5e-7
+  var t=1/(1+0.3275911*Math.abs(z)/Math.SQRT2), y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-z*z/2); return z>=0? 0.5*(1+y) : 0.5*(1-y); }
+function octantIndex(sx,sy,sz){ return (sx>0?4:0)+(sy>0?2:0)+(sz>0?1:0); }
+function octantCentres(){ var out=[]; for(var i=0;i<8;i++){ out.push([ (i&4)?0.5:-0.5, (i&2)?0.5:-0.5, (i&1)?0.5:-0.5 ]); } return out; }
+function componentMasses(m,sg){ // mass of an axis-independent normal in each octant about the apex axis (x_A, z_A) and depth midpoint y=0
+  var px=1-Phi((state.ax-m[0])/Math.max(sg[0],1e-9)), py=1-Phi((0-m[1])/Math.max(sg[1],1e-9)), pz=1-Phi((state.az-m[2])/Math.max(sg[2],1e-9));
+  var q=new Array(8).fill(0); for(var i=0;i<8;i++){ q[i]=((i&4)?px:1-px)*((i&2)?py:1-py)*((i&1)?pz:1-pz); } return q; }
+function factMasses(F,tk){ var q=new Array(8).fill(0), sw=0; F.components.forEach(function(C){ var m=C.m[tk], sg=C.s&&C.s[tk]; if(!m) return; var w=(C.w&&typeof C.w==='object')? (C.w[tk]||0) : (C.w==null?1:C.w); sw+=w; var qc=sg? componentMasses(m,sg) : (function(){var z=new Array(8).fill(0); z[octantIndex(m[0]-state.ax,m[1],m[2]-state.az)]=1; return z;})(); for(var i=0;i<8;i++) q[i]+=w*qc[i]; }); if(sw>0) for(var i=0;i<8;i++) q[i]/=sw; return sw>0? q : null; }
+function projectSimplex(v){ var n=v.length, u=v.slice().sort(function(a,b){return b-a;}), css=0, rho=-1, theta=0; for(var i=0;i<n;i++){ css+=u[i]; var tt=(css-1)/(i+1); if(u[i]-tt>0){ rho=i; theta=tt; } } return v.map(function(x){return Math.max(x-theta,0);}); }
+function estimateP(){ var S=state.series; if(!S) return null; var pairs=[]; S.facts.forEach(function(F){ var prev=null; S.times.forEach(function(tk){ var q=factMasses(F,tk); if(q&&prev) pairs.push([prev,q]); if(q) prev=q; }); });
+  var P=[]; for(var i=0;i<8;i++){ P.push(new Array(8).fill(0)); P[i][i]=1; }
+  var rowMass=new Array(8).fill(0); pairs.forEach(function(pr){ for(var i=0;i<8;i++) rowMass[i]+=pr[0][i]; });
+  function err(M){ var e=0; pairs.forEach(function(pr){ var y=stepP(pr[0],M); for(var j=0;j<8;j++){ var d=y[j]-pr[1][j]; e+=d*d; } }); return e; }
+  var base=err(P), lr=0.5, npairs=Math.max(pairs.length,1);
+  for(var it=0;it<3000;it++){ var G=[]; for(var i=0;i<8;i++) G.push(new Array(8).fill(0));
+    pairs.forEach(function(pr){ var y=stepP(pr[0],P); for(var i=0;i<8;i++){ if(pr[0][i]===0) continue; for(var j=0;j<8;j++){ G[i][j]+=2*pr[0][i]*(y[j]-pr[1][j])/npairs; } } });
+    for(var i=0;i<8;i++){ if(rowMass[i]<=1e-12) continue; var row=P[i].map(function(v,j){return v-lr*G[i][j];}); P[i]=projectSimplex(row); } }
+  var fin=err(P); return {P:P, pairs:pairs.length, base:base, fin:fin, held:rowMass.map(function(m){return m<=1e-12;})}; }
+function stepP(x,P){ var y=new Array(8).fill(0); for(var i=0;i<8;i++){ if(!x[i]) continue; for(var j=0;j<8;j++) y[j]+=x[i]*P[i][j]; } return y; }
+function stationary(P){ var x=new Array(8).fill(1/8); for(var k=0;k<2000;k++){ x=stepP(x,P); } return x; }
+function embed(x,pos){ var e=[0,0,0]; for(var i=0;i<8;i++){ e[0]+=x[i]*pos[i][0]; e[1]+=x[i]*pos[i][1]; e[2]+=x[i]*pos[i][2]; } return e; }
+function firstSliceMasses(){ var S=state.series; if(!S) return null; var F=S.facts[state.apexFact]||S.facts[0]; if(!F) return null; return factMasses(F,S.times[0]); }
+function renderOpTable(res){ var tb=document.getElementById('opTable'); var rep=document.getElementById('opReport'); if(!res){ tb.innerHTML=''; rep.textContent=''; return; }
+  rep.textContent=res.pairs+' pooled transitions. Squared one-step error: identity baseline '+res.base.toFixed(4)+', fitted '+res.fin.toFixed(4)+'. Held rows (no mass ever): '+res.held.map(function(h,i){return h?i:null;}).filter(function(v){return v!==null;}).join(', ')+'. Octant index bits: 4 = x above apex, 2 = y above midpoint, 1 = z above apex.';
+  var h='<tr><th>from\\to</th>'+[0,1,2,3,4,5,6,7].map(function(j){return '<th>'+j+'</th>';}).join('')+'</tr>';
+  res.P.forEach(function(row,i){ h+='<tr><th>'+i+(res.held[i]?'*':'')+'</th>'+row.map(function(v){return '<td>'+v.toFixed(2)+'</td>';}).join('')+'</tr>'; }); tb.innerHTML=h; }
+
+// ---------- wave facet (section 6C): complex numbers as [re,im] ----------
+function cadd(a,b){return [a[0]+b[0],a[1]+b[1]];}
+function axisU(J,h,s){ var w=Math.hypot(J,h); if(w===0) return [[[1,0],[0,0]],[[0,0],[1,0]]]; var c=Math.cos(w*s), sn=Math.sin(w*s)/w;
+  return [[[c, -sn*h],[0, -sn*J]],[[0, -sn*J],[c, sn*h]]]; }
+function kron2(A,B){ var n=A.length,m=B.length,out=[]; for(var i=0;i<n*m;i++){ var row=[]; for(var j=0;j<n*m;j++){ row.push(cmul(A[Math.floor(i/m)][Math.floor(j/m)],B[i%m][j%m])); } out.push(row);} return out; }
+function waveU(par,s){ return kron2(kron2(axisU(par[0],par[1],s),axisU(par[2],par[3],s)),axisU(par[4],par[5],s)); }
+function waveApply(U,psi){ var out=[]; for(var i=0;i<8;i++){ var acc=[0,0]; for(var j=0;j<8;j++){ acc=cadd(acc,cmul(U[i][j],psi[j])); } out.push(acc);} return out; }
+function waveSource(){ var q; if(state.wVertex||!state.series){ q=[1,0,0,0,0,0,0,0]; } else { var S=state.series, F=S.facts[state.apexFact]||S.facts[0]; q=factMasses(F,S.times[state.t])||[1,0,0,0,0,0,0,0]; } return q.map(function(v){return [Math.sqrt(Math.max(v,0)),0];}); }
+function waveParams(){ return ['wJx','wHx','wJy','wHy','wJz','wHz'].map(function(id){ var v=parseFloat(document.getElementById(id).value); return isNaN(v)?0:v; }); }
+function drawWave(){ if(!state.showWave) return; var par=waveParams(), s=state.wS||0, pos=octantCentres(); var psi0=waveSource(); var U=waveU(par,s); var psi=waveApply(U,psi0);
+  var probs=psi.map(function(a){return a[0]*a[0]+a[1]*a[1];});
+  pos.forEach(function(q,i){ var p=probs[i]; var h=0.02+0.14*Math.sqrt(p); addLines(dyn,[[q[0]-h,q[1],q[2]],[q[0]+h,q[1],q[2]],[q[0],q[1]-h,q[2]],[q[0],q[1]+h,q[2]],[q[0],q[1],q[2]-h],[q[0],q[1],q[2]+h]],INK,0.9);
+    if(p>1e-6){ var ang=Math.atan2(psi[i][1],psi[i][0]); addLines(dyn,[[q[0],q[1],q[2]],[q[0]+0.08*Math.cos(ang),q[1],q[2]+0.08*Math.sin(ang)]],INK,1); } });
+  var e=embed(probs,pos); var H=0.045; addLines(dyn,[[e[0]-H,e[1],e[2]],[e[0]+H,e[1],e[2]],[e[0],e[1]-H,e[2]],[e[0],e[1]+H,e[2]],[e[0],e[1],e[2]-H],[e[0],e[1],e[2]+H]],INK,1);
+  var pts=[], cur=psi0; for(var k=0;k<=(state.wSteps||8);k++){ var pr=cur.map(function(a){return a[0]*a[0]+a[1]*a[1];}); pts.push(embed(pr,pos)); var nxt=waveApply(U,cur); cur=nxt.map(function(a){return [Math.sqrt(a[0]*a[0]+a[1]*a[1]),0];}); } addStrip(dyn,pts,INK,1);
+  var lines=['s = '+s.toFixed(2)+'   source: '+(state.wVertex||!state.series?'cell 0':'selected fact at current slice'),'Born masses per octant (bits 4=x,2=y,1=z above apex/midpoint):'];
+  lines.push('  '+probs.map(function(p,i){return i+':'+p.toFixed(3);}).join('  ')); lines.push('  sum = '+probs.reduce(function(a,b){return a+b;},0).toFixed(6)+'  (Thm 6C.4: conserved)');
+  var allJ1 = par[0]===1&&par[2]===1&&par[4]===1&&par[1]===0&&par[3]===0&&par[5]===0; if(allJ1&&(state.wVertex||!state.series)){ var byk=[0,0,0,0]; probs.forEach(function(p,i){ byk[((i&4)?1:0)+((i&2)?1:0)+(i&1)]+=p; }); var c2=Math.cos(s)*Math.cos(s), s2=Math.sin(s)*Math.sin(s); var pred=[c2*c2*c2,3*c2*c2*s2,3*c2*s2*s2,s2*s2*s2]; lines.push('  Hamming check (Thm 6C.5): drawn '+byk.map(function(v){return v.toFixed(3);}).join(' ')+'  formula '+pred.map(function(v){return v.toFixed(3);}).join(' ')); }
+  document.getElementById('wReadout').textContent=lines.join('\n'); }
+
+// ---------- play ----------
+var playTimer=null;
+function togglePlay(){ var b=document.getElementById('playBtn'); if(playTimer){ clearInterval(playTimer); playTimer=null; b.textContent='play'; return; } if(!state.series) return; b.textContent='stop'; playTimer=setInterval(function(){ state.t=(state.t+1)%state.series.times.length; document.getElementById('time').value=state.t; applyApexFollow(); rebuild(); },1200); }
+
+// ---------- import / export ----------
+function conv(v,range){ return range? v : 2*v-1; }
+function importJSON(txt){ var msg=document.getElementById('msg'); var o; try{ o=JSON.parse(txt); }catch(e){ msg.textContent='not JSON: '+e.message; msg.className='small warn'; return; }
+  var centred = Array.isArray(o.range) && o.range[0]===-1 && o.range[1]===1;
+  var added=0;
+  if(o.coneModel){ Object.assign(state,o.coneModel); if(o.coneModel.series) setSeries(o.coneModel.series); msg.textContent='restored cone-model state'; }
+  else if(o.series){ var S=o.series; if(!centred){ S.facts.forEach(function(F){F.components.forEach(function(C){ for(var tk in C.m){ C.m[tk]=C.m[tk].map(function(v){return 2*v-1;}); } if(C.s) for(var tk in C.s){ C.s[tk]=C.s[tk].map(function(v){return 2*v;}); } });}); } setSeries(S); msg.textContent='loaded density series ('+(centred?'centred':'converted from [0,1]')+')'; }
+  else if(Array.isArray(o.objects)){ o.objects.forEach(function(ob){ if(ob.type==='point'&&ob.p){ state.facts.push({name:ob.name||ob.id, color:ob.color||ob.colour, x:conv(ob.p.x,centred), y:conv(ob.p.y,centred), z:conv(ob.p.z,centred)}); added++; } else if(ob.type==='segment'&&ob.a&&ob.b){ ['a','b'].forEach(function(kk){ var q=ob[kk]; state.facts.push({name:(ob.name||ob.id)+' '+kk, color:ob.color||ob.colour, x:conv(q.x,centred), y:conv(q.y,centred), z:conv(q.z,centred)}); added++; }); } }); msg.textContent='imported '+added+' points from a playground layout ('+(centred?'centred':'converted from [0,1]')+'); planes, boxes and operators are not part of this model and were skipped'; }
+  else { msg.textContent='unrecognised JSON shape'; msg.className='small warn'; return; }
+  msg.className='small'; syncInputs(); rebuild(); }
+function exportJSON(){ var o={coneModel:{kappa:state.kappa,ax:state.ax,az:state.az,depth:state.depth,facts:state.facts,series:state.series,t:state.t,P:state.P,opRes:state.opRes||null}, range:[-1,1], v:2}; document.getElementById('io').value=JSON.stringify(o,null,1); }
+function persist(){ try{ localStorage.setItem('cone-model-v1', JSON.stringify(state)); }catch(e){} }
+
+// ---------- controls ----------
+function syncInputs(){ document.getElementById('kappa').value=state.kappa; document.getElementById('ax').value=state.ax; document.getElementById('az').value=state.az; document.getElementById('depth').value=state.depth; ['showSurface','showIdeal','showQuad','showEuclid','apexFollow','showShells','showOp','apexChart'].forEach(function(id){document.getElementById(id).checked=!!state[id];}); document.getElementById('opSteps').value=state.opSteps||12; if(state.wPar){ ['wJx','wHx','wJy','wHy','wJz','wHz'].forEach(function(id,i){ document.getElementById(id).value=state.wPar[i]; }); } document.getElementById('wS').value=state.wS||0; document.getElementById('wSval').textContent=(state.wS||0).toFixed(2); document.getElementById('wSteps').value=state.wSteps||8; document.getElementById('showWave').checked=state.showWave!==false; document.getElementById('wVertex').checked=!!state.wVertex; if(state.P&&state.opRes){ renderOpTable({P:state.P,pairs:state.opRes.pairs,base:state.opRes.base,fin:state.opRes.fin,held:state.opRes.held}); } if(state.series){ var t0=state.t; setSeries(state.series); state.t=Math.min(t0||0, state.series.times.length-1); document.getElementById('time').value=state.t; } }
+['kappa','ax','az'].forEach(function(id){ document.getElementById(id).addEventListener('input',function(e){ var v=parseFloat(e.target.value); if(isNaN(v)) return; if(id==='kappa') v=Math.max(0.05,v); else v=Math.max(-0.99,Math.min(0.99,v)); state[id]=v; rebuild(); }); });
+document.getElementById('depth').addEventListener('input',function(e){ state.depth=parseFloat(e.target.value); rebuild(); });
+['showSurface','showIdeal','showQuad','showEuclid'].forEach(function(id){ document.getElementById(id).addEventListener('change',function(e){ state[id]=e.target.checked; rebuild(); }); });
+document.getElementById('apexFollow').addEventListener('change',function(e){ state.apexFollow=e.target.checked; applyApexFollow(); rebuild(); });
+document.getElementById('apexFact').addEventListener('change',function(e){ state.apexFact=+e.target.value; applyApexFollow(); rebuild(); });
+document.getElementById('time').addEventListener('input',function(e){ state.t=+e.target.value; applyApexFollow(); rebuild(); });
+document.getElementById('playBtn').onclick=togglePlay;
+['wJx','wHx','wJy','wHy','wJz','wHz'].forEach(function(id){ document.getElementById(id).addEventListener('input',function(){ state.wPar=waveParams(); rebuild(); }); });
+document.getElementById('wS').addEventListener('input',function(e){ state.wS=parseFloat(e.target.value); document.getElementById('wSval').textContent=state.wS.toFixed(2); rebuild(); });
+document.getElementById('wSteps').addEventListener('input',function(e){ var v=parseInt(e.target.value,10); if(!isNaN(v)){ state.wSteps=Math.max(1,Math.min(40,v)); rebuild(); } });
+document.getElementById('showWave').addEventListener('change',function(e){ state.showWave=e.target.checked; rebuild(); });
+document.getElementById('wVertex').addEventListener('change',function(e){ state.wVertex=e.target.checked; rebuild(); });
+document.getElementById('showShells').addEventListener('change',function(e){ state.showShells=e.target.checked; rebuild(); });
+document.getElementById('apexChart').addEventListener('change',function(e){ state.apexChart=e.target.checked; rebuild(); });
+document.getElementById('showOp').addEventListener('change',function(e){ state.showOp=e.target.checked; rebuild(); });
+document.getElementById('opSteps').addEventListener('input',function(e){ var v=parseInt(e.target.value,10); if(!isNaN(v)) { state.opSteps=Math.max(1,Math.min(60,v)); rebuild(); } });
+document.getElementById('estimateBtn').onclick=function(){ var res=estimateP(); if(!res) return; state.P=res.P; state.opRes={pairs:res.pairs,base:res.base,fin:res.fin,held:res.held}; renderOpTable(res); rebuild(); };
+document.getElementById('addFact').onclick=function(){ var f={name:document.getElementById('fname').value||('fact '+(state.facts.length+1)), x:parseFloat(document.getElementById('fx').value), y:parseFloat(document.getElementById('fy').value), z:parseFloat(document.getElementById('fz').value)}; if([f.x,f.y,f.z].some(isNaN)) return; state.facts.push(f); rebuild(); };
+document.getElementById('importBtn').onclick=function(){ importJSON(document.getElementById('io').value); };
+document.getElementById('exportBtn').onclick=exportJSON;
+document.getElementById('clearBtn').onclick=function(){ state.facts=[]; setSeries(null); rebuild(); };
+document.getElementById('fileIn').addEventListener('change',function(e){ var f=e.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(){ document.getElementById('io').value=r.result; importJSON(r.result); }; r.readAsText(f); });
+
+// orbit
+(function(){ var el=renderer.domElement, down=false, mode='rot', lx=0, ly=0;
+  el.addEventListener('pointerdown',function(e){down=true; mode=(e.shiftKey||e.button===2)?'pan':'rot'; lx=e.clientX; ly=e.clientY; el.setPointerCapture(e.pointerId);});
+  el.addEventListener('pointerup',function(){down=false;}); el.addEventListener('pointercancel',function(){down=false;});
+  el.addEventListener('pointermove',function(e){ if(!down) return; var dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY;
+    if(mode==='rot'){ orbit.theta-=dx*0.006; orbit.phi=Math.max(0.05,Math.min(Math.PI-0.05,orbit.phi-dy*0.006)); }
+    else { var s=orbit.dist*0.0015; var right=new THREE.Vector3(); camera.getWorldDirection(right); var up=camera.up.clone(); right.cross(up).normalize(); orbit.target.addScaledVector(right,-dx*s); orbit.target.addScaledVector(up,dy*s); }
+    render(); });
+  el.addEventListener('wheel',function(e){ e.preventDefault(); orbit.dist=Math.max(1.5,Math.min(20,orbit.dist*Math.exp(e.deltaY*0.001))); render(); },{passive:false});
+  el.addEventListener('contextmenu',function(e){e.preventDefault();});
+})();
+
+syncInputs(); resize(); rebuild();
+window.__coneModel={state:state, hypDist:hypDist, hypCircle:hypCircle, areaH2:areaH2, factStatus:factStatus};
+})();
+</script>
+</body>
+</html>

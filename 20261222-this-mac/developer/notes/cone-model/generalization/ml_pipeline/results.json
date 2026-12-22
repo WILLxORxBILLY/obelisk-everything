@@ -1,0 +1,94 @@
+{
+  "data": {
+    "gun": {
+      "episodes": 55,
+      "qualifying_events": 95,
+      "movement_events": 20611,
+      "opposing_events": 432
+    },
+    "abortion": {
+      "episodes": 37,
+      "qualifying_events": 55,
+      "movement_events": 10771,
+      "opposing_events": 5326
+    },
+    "immigration": {
+      "episodes": 32,
+      "qualifying_events": 60,
+      "movement_events": 80238,
+      "opposing_events": 501
+    },
+    "israel_palestine": {
+      "episodes": 26,
+      "qualifying_events": 53,
+      "movement_events": 39207,
+      "opposing_events": 2802
+    }
+  },
+  "H1": {
+    "after": 31,
+    "before": 22,
+    "same_week": 23,
+    "p": 0.13583958303275168,
+    "p_holm": 0.5433583321310067,
+    "movements_same_sign": 3,
+    "generalizes": false
+  },
+  "H2": {
+    "n": 141,
+    "rho": -0.18944578999345263,
+    "p": 0.987001299870013,
+    "p_holm": 1.0,
+    "movements_same_sign": 1,
+    "generalizes": false
+  },
+  "H3": {
+    "n": 108,
+    "rho": 0.07522364171596788,
+    "p": 0.22087791220877911,
+    "p_holm": 0.6626337366263373,
+    "movements_same_sign": 3,
+    "generalizes": false
+  },
+  "H4": {
+    "episodes": 142,
+    "law_better": 61,
+    "persistence_better": 81,
+    "law_mse_mean": 1.3580968495878218,
+    "persistence_mse_mean": 1.1872106239662723,
+    "p": 0.961173392991189,
+    "p_holm": 1.0,
+    "movements_same_sign": 1,
+    "generalizes": false
+  },
+  "per_movement": {
+    "gun": {
+      "H1_after_minus_before": 2,
+      "H2_rho": -0.08446781437763316,
+      "H3_rho": 0.08663967611336032,
+      "H4_law_better_minus_worse": 7,
+      "episodes": 51
+    },
+    "abortion": {
+      "H1_after_minus_before": -1,
+      "H2_rho": -0.1628965617833224,
+      "H3_rho": 0.19846153846153847,
+      "H4_law_better_minus_worse": -11,
+      "episodes": 35
+    },
+    "immigration": {
+      "H1_after_minus_before": 5,
+      "H2_rho": 0.11975806451612905,
+      "H3_rho": 0.13076923076923078,
+      "H4_law_better_minus_worse": -13,
+      "episodes": 31
+    },
+    "israel_palestine": {
+      "H1_after_minus_before": 3,
+      "H2_rho": -0.7607692307692308,
+      "H3_rho": -0.13684210526315788,
+      "H4_law_better_minus_worse": -3,
+      "episodes": 25
+    }
+  }
+}

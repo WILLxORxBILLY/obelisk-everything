@@ -1,0 +1,248 @@
+{
+  "validation_episodes": 10,
+  "training_episodes": 16,
+  "average_response_learnable": {
+    "outer": true,
+    "counter_search": true,
+    "output": true,
+    "counter": false
+  },
+  "no_response": {
+    "mse": 1.4412705147593092,
+    "ratio_to_no_response": 1.0,
+    "per_channel": {
+      "outer": {
+        "mse": 0.9753456257286414,
+        "cells": 120
+      },
+      "counter_search": {
+        "mse": 0.3704094532162171,
+        "cells": 120
+      },
+      "output": {
+        "mse": 2.909120619961611,
+        "cells": 120
+      },
+      "counter": {
+        "mse": 1.5102063601307671,
+        "cells": 120
+      }
+    }
+  },
+  "persistence": {
+    "mse": 0.8560822105222367,
+    "ratio_to_no_response": 0.5939774676270274,
+    "per_channel": {
+      "outer": {
+        "mse": 0.4589084539605595,
+        "cells": 120
+      },
+      "counter_search": {
+        "mse": 0.169141558067447,
+        "cells": 120
+      },
+      "output": {
+        "mse": 1.327828865297412,
+        "cells": 120
+      },
+      "counter": {
+        "mse": 1.4684499647635285,
+        "cells": 120
+      }
+    }
+  },
+  "average_response": {
+    "mse": 1.2353902475827037,
+    "ratio_to_no_response": 0.8571536258680853,
+    "per_channel": {
+      "outer": {
+        "mse": 0.5180084673832139,
+        "cells": 120
+      },
+      "counter_search": {
+        "mse": 0.24181258383144238,
+        "cells": 120
+      },
+      "output": {
+        "mse": 2.6715335789853913,
+        "cells": 120
+      },
+      "counter": {
+        "mse": 1.5102063601307671,
+        "cells": 120
+      }
+    }
+  },
+  "law_directed": {
+    "loop": true,
+    "with_org": false,
+    "h": 4,
+    "scale": 4,
+    "gains": {
+      "outer": 0.5389560701961749,
+      "counter_search": 0.35638092694410767,
+      "output": 9.383312935635605,
+      "counter": 0.0
+    },
+    "train_sse": 236.05135716122155,
+    "mse": 0.8256535456619839,
+    "ratio_to_no_response": 0.5728650778649054,
+    "per_channel": {
+      "outer": {
+        "mse": 0.4730502679185783,
+        "cells": 120
+      },
+      "counter_search": {
+        "mse": 0.16315330057045302,
+        "cells": 120
+      },
+      "output": {
+        "mse": 1.1979606493953756,
+        "cells": 120
+      },
+      "counter": {
+        "mse": 1.4684499647635285,
+        "cells": 120
+      }
+    }
+  },
+  "law_directed_with_org": {
+    "loop": true,
+    "with_org": true,
+    "h": 4,
+    "scale": 4,
+    "gains": {
+      "outer": 0.5396882130084385,
+      "counter_search": 0.31169583666242445,
+      "output": 9.383312935635605,
+      "counter": 0.0
+    },
+    "train_sse": 236.07234356376065,
+    "mse": 0.8258075151613082,
+    "ratio_to_no_response": 0.5729719068728866,
+    "per_channel": {
+      "outer": {
+        "mse": 0.47309837534513205,
+        "cells": 120
+      },
+      "counter_search": {
+        "mse": 0.16384745303820505,
+        "cells": 120
+      },
+      "output": {
+        "mse": 1.1978342674983673,
+        "cells": 120
+      },
+      "counter": {
+        "mse": 1.4684499647635285,
+        "cells": 120
+      }
+    }
+  },
+  "law_undirected": {
+    "loop": false,
+    "with_org": false,
+    "h": 4,
+    "scale": 1,
+    "gains": {
+      "outer": 2.3548393647586106,
+      "counter_search": 0.0,
+      "output": 257.61040920279737,
+      "counter": 0.0
+    },
+    "train_sse": 226.1817834204899,
+    "mse": 1.0824877119969982,
+    "ratio_to_no_response": 0.7510649117648622,
+    "per_channel": {
+      "outer": {
+        "mse": 0.49372220510775333,
+        "cells": 120
+      },
+      "counter_search": {
+        "mse": 0.169141558067447,
+        "cells": 120
+      },
+      "output": {
+        "mse": 2.198637120049264,
+        "cells": 120
+      },
+      "counter": {
+        "mse": 1.4684499647635285,
+        "cells": 120
+      }
+    }
+  },
+  "law_undirected_with_org": {
+    "loop": false,
+    "with_org": true,
+    "h": 4,
+    "scale": 1,
+    "gains": {
+      "outer": 2.3547361174202863,
+      "counter_search": -0.4039609227984944,
+      "output": 257.61040920279737,
+      "counter": 0.0
+    },
+    "train_sse": 226.17505270918113,
+    "mse": 1.0846876843977251,
+    "ratio_to_no_response": 0.7525913236203732,
+    "per_channel": {
+      "outer": {
+        "mse": 0.4937718400214139,
+        "cells": 120
+      },
+      "counter_search": {
+        "mse": 0.16890577525120812,
+        "cells": 120
+      },
+      "output": {
+        "mse": 2.2076231575547496,
+        "cells": 120
+      },
+      "counter": {
+        "mse": 1.4684499647635285,
+        "cells": 120
+      }
+    }
+  },
+  "sign_tests_validation": {
+    "counter_search peaks after outer": {
+      "episodes": 10,
+      "after": 4,
+      "before": 1,
+      "same_week": 5
+    },
+    "counter peaks after output": {
+      "episodes": 10,
+      "after": 4,
+      "before": 4,
+      "same_week": 2
+    },
+    "output peaks after outer": {
+      "episodes": 10,
+      "after": 6,
+      "before": 1,
+      "same_week": 3
+    }
+  },
+  "sign_tests_training": {
+    "counter_search peaks after outer": {
+      "episodes": 14,
+      "after": 9,
+      "before": 3,
+      "same_week": 2
+    },
+    "counter peaks after output": {
+      "episodes": 0,
+      "after": 0,
+      "before": 0,
+      "same_week": 0
+    },
+    "output peaks after outer": {
+      "episodes": 5,
+      "after": 1,
+      "before": 2,
+      "same_week": 2
+    }
+  }
+}

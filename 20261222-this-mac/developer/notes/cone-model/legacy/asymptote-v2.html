@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cone cut through</title>
+<!-- Agent-written 2026-11-08 for Billy: a single-purpose view of FORMAL-MODEL §12 and the survey's finding
+     (survey-20261108/SYNTHESIS.md), cut through the axis like the cosmic light-cone diagram.
+     Version 2 of this page: adds the outside levels (de Sitter, expanding) and the mirror map across the cone
+     (Krioukov et al. 2012) from a fact to its expression. Self-contained: no libraries, no network. -->
+<style>
+  :root { --paper:#fff; --ink:#111; --mute:#666; --rule:#ddd; --level:#1f5f8b; --levelpale:#a9c4d8; --out:#5a2a82; --outpale:#cdb8e0; --gap:#b0392b; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 14px 16px 30px; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  .lede { margin: 0 0 10px; color: var(--mute); }
+  .controls { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; margin: 8px 0; }
+  .seg { display:inline-flex; border:1px solid var(--ink); }
+  .seg button { border:0; border-right:1px solid var(--ink); background:var(--paper); color:var(--ink); font:inherit; padding:6px 12px; cursor:pointer; }
+  .seg button:last-child { border-right:0; }
+  .seg button.on { background:var(--ink); color:var(--paper); }
+  .seg button:disabled { color:#bbb; cursor:default; }
+  button.plain { border:1px solid var(--ink); background:var(--paper); font:inherit; padding:6px 12px; cursor:pointer; }
+  label.walk { display:flex; align-items:center; gap:8px; min-width: 240px; flex:1; }
+  label.walk input { flex:1; }
+  canvas { display:block; width:100%; height:auto; border:1px solid var(--rule); touch-action: none; }
+  .read { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:8px 18px; margin:10px 0; }
+  .read div { border-left:3px solid var(--rule); padding:2px 8px; }
+  .read div.in { border-left-color: var(--level); }
+  .read div.out { border-left-color: var(--out); }
+  .read b { display:block; font-size:21px; font-variant-numeric: tabular-nums; }
+  .verdict { font-size:17px; font-weight:600; margin:8px 0; }
+  .key { font-size:13px; color:var(--mute); }
+  .key span { display:inline-block; width:22px; height:3px; vertical-align:middle; margin-right:6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The cone, cut open through its axis</h1>
+  <p class="lede">A is at the top. Going down is going downstream of the axiom, toward the material. Left is contingent, right is necessary. The black lines are the cone, the ideal. Blue: levels of reality, where facts sit, inside the cone. Purple: levels outside the cone, where expressions sit.</p>
+
+  <div class="controls">
+    <span>Depth reads as</span>
+    <span class="seg" id="reading"><button data-v="time" class="on">like time</button><button data-v="dist">like plain distance</button></span>
+    <span class="seg" id="view"><button data-v="sizes" class="on">with sizes</button><button data-v="order">order only</button></span>
+    <span class="seg" id="outside"><button data-v="on" class="on">outside shown</button><button data-v="off">outside hidden</button></span>
+  </div>
+  <div class="controls">
+    <button class="plain" id="play">Walk outward</button>
+    <label class="walk">the fact's position on its level <input id="walk" type="range" min="0" max="1" step="0.001" value="0.35"></label>
+  </div>
+
+  <canvas id="c" width="1100" height="660"></canvas>
+
+  <div class="verdict" id="verdict"></div>
+  <div class="read">
+    <div class="in">fact (inside): its gap to the cone<b id="gapIn">–</b></div>
+    <div class="out" id="boxOut">expression (outside): its gap to the cone<b id="gapOut">–</b></div>
+    <div class="out" id="boxRoom">room around the expression's ring<b id="room">–</b></div>
+    <div>what the levels hold equal<b id="held" style="font-size:15px">–</b></div>
+  </div>
+  <p class="key"><span style="background:var(--ink)"></span>the cone (the ideal) &nbsp; <span style="background:var(--level)"></span>reality's level, with the fact &nbsp; <span style="background:var(--out)"></span>the expression's level &nbsp; <span style="background:#888;height:1px;border-top:2px dotted #888"></span>fact mirrored to its expression &nbsp; <span style="background:var(--gap)"></span>a gap to the cone</p>
+  <p class="key" id="note"></p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var cv = document.getElementById('c'), cx = cv.getContext('2d');
+  var S = { reading: 'time', view: 'sizes', outside: 'on', m: 0, mTarget: 0, walk: 0.35, playing: false };
+  var DMAX = 6;                    // the model's material floor, in the model's units
+  var DDRAW = DMAX * 1.12;         // the drawing runs a little past the floor so the curves visibly continue
+  var K = DMAX / Math.PI;          // order-only scale
+  var LEVELS_TIME = [0.3, 0.6, 1.0, 1.6, 2.4];  // light-time from A of reality's levels (and the outside levels)
+  var LEVELS_DIST = [1, 2, 3, 4, 5];            // distance from A, plain-distance reading
+  var ACTIVE = 2;                               // index of the dark level
+  function levels() { return S.reading === 'time' ? LEVELS_TIME : LEVELS_DIST; }
+  function outsideOn() { return S.reading === 'time' && S.outside === 'on'; }
+
+  // ---------------------------------------------------------------- geometry
+  // A point is (D, x): depth below A and signed distance from the axis (x > 0 toward necessary).
+  function compact(D, x) {          // Penrose: keep only the order of what can reach what
+    var s = x < 0 ? -1 : 1, r = Math.abs(x);
+    var U = Math.atan(D - r), V = Math.atan(D + r);
+    return { D: K * (U + V), x: s * K * (V - U) };
+  }
+  function show(D, x) {
+    if (S.m <= 0) return { D: D, x: x };
+    var c = compact(D, x);
+    return { D: (1 - S.m) * D + S.m * c.D, x: (1 - S.m) * x + S.m * c.x };
+  }
+  function insideLevel(L) {         // reality: D^2 - x^2 = L^2 (time) or D^2 + x^2 = L^2 inside the cone (plain)
+    var pts = [], i, n = 500;
+    if (S.reading === 'time') for (i = 0; i <= n; i++) { var e = -10 + 20 * i / n; pts.push([L * Math.cosh(e), L * Math.sinh(e)]); }
+    else for (i = 0; i <= n; i++) { var a = -Math.PI / 4 + (Math.PI / 2) * i / n; pts.push([L * Math.cos(a), L * Math.sin(a)]); }
+    return pts;
+  }
+  function outsideLevel(L, side) {  // expressions: x^2 - D^2 = L^2, D >= 0 (de Sitter; expanding rings)
+    var pts = [], i, n = 300;
+    for (i = 0; i <= n; i++) { var e = 10 * i / n; pts.push([L * Math.sinh(e), side * L * Math.cosh(e)]); }
+    return pts;
+  }
+  function mirror(D, x) {           // reflection across the cone, keeping direction (Krioukov et al. 2012): (D, x) -> (|x|, sign(x) D)
+    var s = x < 0 ? -1 : 1; return [Math.abs(x), s * D];
+  }
+  function walkMax(L) {             // with sizes the walk ends at the drawn floor; order only, it goes on
+    if (S.reading !== 'time') return Math.PI / 4;
+    return S.view === 'order' ? 9 : Math.acosh(DMAX / L);
+  }
+  function fact(L, w) {
+    if (S.reading === 'time') { var e = walkMax(L) * w; return { D: L * Math.cosh(e), x: L * Math.sinh(e), gap: L * Math.exp(-e), eta: e }; }
+    var a = walkMax(L) * w; var D = L * Math.cos(a), x = L * Math.sin(a); return { D: D, x: x, gap: D - x, eta: a };
+  }
+
+  // ---------------------------------------------------------------- drawing
+  var W, H, pad = 36, scale, ox, oy;
+  function size() {
+    var w = cv.clientWidth || 1100, h = Math.round(w * 0.6);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + 'px';
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0); W = w; H = h;
+    scale = Math.min((W - 2 * pad) / (2 * DDRAW * 1.08), (H - 2 * pad - 24) / DDRAW);
+    ox = W / 2; oy = pad + 18;
+  }
+  function P(D, x) { var p = show(D, x); return [ox + p.x * scale, oy + p.D * scale]; }
+  function inView(D, x) { var p = show(D, x); return p.D <= DDRAW && Math.abs(p.x) <= DDRAW * 1.08; }
+  function poly(pts, color, width, dash, alpha) {
+    cx.save(); if (alpha != null) cx.globalAlpha = alpha;
+    cx.beginPath(); var on = false;
+    for (var i = 0; i < pts.length; i++) {
+      var d = pts[i][0], x = pts[i][1];
+      if (!inView(d, x)) { on = false; continue; }
+      var q = P(d, x); if (!on) { cx.moveTo(q[0], q[1]); on = true; } else cx.lineTo(q[0], q[1]);
+    }
+    cx.strokeStyle = color; cx.lineWidth = width; cx.setLineDash(dash || []); cx.stroke(); cx.restore();
+  }
+  function text(s, x, y, align, color, size, italic) {
+    cx.font = (italic ? 'italic ' : '') + (size || 13) + 'px -apple-system, "Helvetica Neue", Arial, sans-serif';
+    cx.fillStyle = color || '#111'; cx.textAlign = align || 'left'; cx.fillText(s, x, y);
+  }
+  function dot(D, x, r, fill, stroke) {
+    var q = P(D, x); cx.beginPath(); cx.arc(q[0], q[1], r, 0, 7);
+    if (fill) { cx.fillStyle = fill; cx.fill(); }
+    if (stroke) { cx.lineWidth = 3; cx.strokeStyle = stroke; cx.stroke(); }
+  }
+
+  function draw() {
+    cx.clearRect(0, 0, W, H);
+    var i, L, LV = levels();
+    // the model's material floor
+    if (S.m < 0.5) {
+      var fl = oy + DMAX * scale;
+      cx.save(); cx.setLineDash([6, 5]); cx.strokeStyle = '#bbb'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(pad, fl); cx.lineTo(W - pad, fl); cx.stroke(); cx.restore();
+      text(S.reading === 'time' ? 'the model’s material floor: the closing-in needs depth to run on past it' : 'the material floor', ox, fl + 15, 'center', '#888', 12, true);
+    }
+    text('constitutive', ox, oy - 18, 'center', '#777', 12, true);
+    text('contingent', pad, oy + 4, 'left', '#777', 12, true);
+    text('necessary', W - pad, oy + 4, 'right', '#777', 12, true);
+    poly([[0, 0], [DDRAW * 3, 0]], '#ccc', 1, [4, 4]);
+    // outside levels (expressions)
+    if (outsideOn()) {
+      for (i = 0; i < LV.length; i++) {
+        L = LV[i];
+        poly(outsideLevel(L, 1), i === ACTIVE ? '#5a2a82' : '#cdb8e0', i === ACTIVE ? 3 : 1.5);
+        poly(outsideLevel(L, -1), i === ACTIVE ? '#5a2a82' : '#cdb8e0', i === ACTIVE ? 3 : 1.5);
+      }
+    } else if (S.reading === 'time') {
+      text('outside: expressions (hidden)', pad + 4, oy + DMAX * scale * 0.55, 'left', '#aaa', 12);
+    } else {
+      text('outside: version 4’s stretched ring (not drawn here)', pad + 4, oy + DMAX * scale * 0.55, 'left', '#aaa', 12);
+    }
+    // reality's levels
+    for (i = 0; i < LV.length; i++) {
+      L = LV[i];
+      poly(insideLevel(L), i === ACTIVE ? '#1f5f8b' : '#a9c4d8', i === ACTIVE ? 3 : 1.5);
+      if (S.reading === 'dist') { dot(L / Math.SQRT2, L / Math.SQRT2, i === ACTIVE ? 5 : 3, i === ACTIVE ? '#1f5f8b' : '#a9c4d8'); dot(L / Math.SQRT2, -L / Math.SQRT2, i === ACTIVE ? 5 : 3, i === ACTIVE ? '#1f5f8b' : '#a9c4d8'); }
+    }
+    // the cone
+    var big = S.m > 0 ? 80 : DDRAW * 1.1, gen = [], genL = [];
+    for (i = 0; i <= 800; i++) { var t = big * i / 800; gen.push([t, t]); genL.push([t, -t]); }
+    poly(gen, '#111', 2.5); poly(genL, '#111', 2.5);
+    if (S.m < 0.5) { var lp = P(DMAX * 0.42, DMAX * 0.42); text('the cone: the ideal', lp[0] + 12, lp[1] - 2, 'left', '#111', 13); }
+    if (S.m > 0.95) {
+      cx.globalAlpha = (S.m - 0.95) / 0.05;
+      [1, -1].forEach(function (s) {
+        var q = [ox + s * K * (Math.PI / 2) * scale, oy + K * (Math.PI / 2) * scale];
+        cx.beginPath(); cx.arc(q[0], q[1], 8, 0, 7); cx.strokeStyle = '#111'; cx.lineWidth = 2.5; cx.stroke();
+        text('the cone’s end at infinity', q[0] + (s > 0 ? 13 : -13), q[1] + 4, s > 0 ? 'left' : 'right', '#111', 13);
+      });
+      cx.globalAlpha = 1;
+    }
+    var a = P(0, 0); cx.beginPath(); cx.arc(a[0], a[1], 6, 0, 7); cx.fillStyle = '#111'; cx.fill();
+    text('A', a[0] + 10, a[1] + 4, 'left', '#111', 15);
+    // the fact, its gap, and its expression
+    var f = fact(LV[ACTIVE], S.walk), ex = mirror(f.D, f.x);
+    if (outsideOn() && inView(ex[0], ex[1]) && inView(f.D, f.x)) {
+      var q1 = P(f.D, f.x), q2 = P(ex[0], ex[1]);
+      cx.save(); cx.setLineDash([2, 5]); cx.strokeStyle = '#777'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(q1[0], q1[1]); cx.lineTo(q2[0], q2[1]); cx.stroke(); cx.restore();
+    }
+    if (inView(f.D, f.x)) {
+      var g1 = P(f.D, f.x), g2 = P(f.D, Math.abs(f.D) * (f.x < 0 ? -1 : 1));
+      cx.strokeStyle = '#b0392b'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(g1[0], g1[1]); cx.lineTo(g2[0], g2[1]); cx.stroke();
+      dot(f.D, f.x, 7, '#fff', '#1f5f8b');
+      text('fact', g1[0] - 10, g1[1] - 10, 'right', '#1f5f8b', 13);
+    }
+    if (outsideOn() && inView(ex[0], ex[1])) {
+      var h1 = P(ex[0], ex[1]), h2 = P(ex[0], ex[0] * (ex[1] < 0 ? -1 : 1));
+      cx.strokeStyle = '#b0392b'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(h1[0], h1[1]); cx.lineTo(h2[0], h2[1]); cx.stroke();
+      dot(ex[0], ex[1], 7, '#fff', '#5a2a82');
+      text('its expression', h1[0] + 11, h1[1] + 4, 'left', '#5a2a82', 13);
+    }
+    readout(f, ex);
+  }
+
+  function fmt(v) { if (v === 0) return '0'; if (v < 1e-3) return v.toExponential(2); return v.toFixed(v < 0.1 ? 4 : 3); }
+  function readout(f, ex) {
+    var touching = S.reading === 'dist' && S.walk >= 0.9999;
+    document.getElementById('gapIn').textContent = touching ? '0 (touching)' : fmt(Math.max(0, f.gap));
+    var o = outsideOn();
+    document.getElementById('boxOut').style.display = o ? '' : 'none';
+    document.getElementById('boxRoom').style.display = o ? '' : 'none';
+    if (o) {
+      document.getElementById('gapOut').textContent = fmt(Math.abs(ex[1]) - ex[0]);
+      document.getElementById('room').textContent = (2 * Math.PI * Math.abs(ex[1])).toFixed(2) + '  (×' + Math.cosh(f.eta).toFixed(2) + ' its start)';
+    }
+    document.getElementById('held').textContent = S.reading === 'time'
+      ? 'inside: light-time from A; outside: separation from A'
+      : 'distance from A (plain)';
+    var v = document.getElementById('verdict');
+    if (S.reading === 'time') v.textContent = o
+      ? 'Like time: both sides close in on the cone and never touch it. Reality from inside, expressions from outside, with the same gap. The expression’s ring keeps widening. In “order only”, every level on both sides ends at the cone’s end.'
+      : 'Like time: reality’s levels close in on the cone and never touch it. In “order only”, every level ends at the cone’s end.';
+    else v.textContent = 'Like plain distance: every level runs into the cone at a definite rim and stops there. Nothing is asymptotic.';
+    document.getElementById('note').textContent = S.reading === 'time'
+      ? 'Inside, each level is a stretched (hyperbolic) plane; outside, each level is an expanding (de Sitter) one. That slicing of a light cone is standard (de Boer & Solodukhin 2003). The dotted line is the mirror across the cone that keeps direction (Krioukov et al. 2012, “Network cosmology”): a fact on the axis maps to a ring level with A; a fact further out maps further down. Under this reading the outside is expanding space, not stretched space; that is the decision in survey-20261108/SYNTHESIS.md.'
+      : 'The blue arcs are levels at distance 1 to 5 from A; the dots are where each meets the cone. “Order only” and the outside levels need depth to read like time, so they are off here. FORMAL-MODEL §12, Proposition 12.6.';
+    document.querySelector('#view [data-v=order]').disabled = S.reading !== 'time';
+    document.querySelectorAll('#outside button').forEach(function (b) { b.disabled = S.reading !== 'time'; });
+  }
+
+  // ---------------------------------------------------------------- controls
+  function seg(id, key, cb) {
+    document.querySelectorAll('#' + id + ' button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.disabled) return;
+        document.querySelectorAll('#' + id + ' button').forEach(function (o) { o.classList.toggle('on', o === b); });
+        S[key] = b.dataset.v; cb && cb(); draw();
+      });
+    });
+  }
+  function setView(v) { S.view = v; document.querySelectorAll('#view button').forEach(function (o) { o.classList.toggle('on', o.dataset.v === v); }); S.mTarget = v === 'order' ? 1 : 0; }
+  seg('reading', 'reading', function () { if (S.reading !== 'time' && S.view === 'order') setView('sizes'); });
+  seg('view', 'view', function () { S.mTarget = S.view === 'order' ? 1 : 0; });
+  seg('outside', 'outside');
+  var walkIn = document.getElementById('walk');
+  walkIn.addEventListener('input', function () { S.walk = +walkIn.value; S.playing = false; draw(); });
+  document.getElementById('play').addEventListener('click', function () { S.walk = 0; S.playing = true; });
+
+  var last = 0;
+  function tick(t) {
+    var dt = Math.min(0.05, (t - last) / 1000 || 0); last = t; var dirty = false;
+    if (S.m !== S.mTarget) { var step = dt / 1.2; S.m = S.mTarget > S.m ? Math.min(1, S.m + step) : Math.max(0, S.m - step); dirty = true; }
+    if (S.playing) { S.walk = Math.min(1, S.walk + dt / 6); walkIn.value = S.walk; if (S.walk >= 1) S.playing = false; dirty = true; }
+    if (dirty) draw();
+    requestAnimationFrame(tick);
+  }
+  window.addEventListener('resize', function () { size(); draw(); });
+  size(); draw(); requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The space</title>
+<!-- Agent-written 2026-11-08: the drawing of THE-SPACE.md (model version 7). Every position drawn is the fact's or
+     expression's own ontological coordinates (x or z, and y), with no squeeze or stretch. Self-contained. -->
+<style>
+  :root { --paper:#fff; --ink:#111; --mute:#666; --rule:#ddd; --level:#9db3c6; --expr:#5a2a82; --within:#1b6e6a; --beyond:#c0561b; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 14px 16px 30px; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  .lede { margin: 0 0 8px; color: var(--mute); max-width: 900px; }
+  .grid { display:grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items:start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: minmax(0,1fr); } }
+  canvas { display:block; width:100%; height:auto; border:1px solid var(--rule); touch-action:none; cursor: crosshair; }
+  .panel h2 { font-size: 14px; margin: 10px 0 4px; }
+  .row { display:flex; gap:8px; align-items:center; margin:6px 0; }
+  .row input[type=range] { flex:1; }
+  .read div { display:flex; justify-content:space-between; gap:10px; font-variant-numeric: tabular-nums; border-bottom:1px solid #f0f0f0; padding:2px 0; }
+  .read span:first-child { color: var(--mute); }
+  .key { font-size:13px; color:var(--mute); }
+  .key li { margin: 3px 0; list-style:none; }
+  .key ul { padding:0; margin:4px 0; }
+  .sw { display:inline-block; width:22px; height:3px; vertical-align:middle; margin-right:6px; }
+  .dotsw { display:inline-block; width:10px; height:10px; border-radius:50%; vertical-align:middle; margin-right:8px; }
+  button { border:1px solid var(--ink); background:var(--paper); font:inherit; padding:4px 10px; cursor:pointer; }
+  .note { font-size:13px; color:var(--mute); }
+</style>
+</head>
+<body>
+<main>
+  <h1>The space, cut through A</h1>
+  <p class="lede">Every mark sits at its own ontological coordinates. Up is constitutive and down is material. Across is the lean in the chosen direction: at 0° it runs from contingent to necessary, at 90° from one to many. The black lines are A's reach, the cone. Inside are the places A's facts can be; outside are the places they cannot. Drag the purple expression, a standard. Its dashed line divides A's reach, and every fact is coloured by its standing under it. Click inside the cone to add a fact.</p>
+  <div class="grid">
+    <canvas id="c" width="900" height="900"></canvas>
+    <div class="panel">
+      <h2>Cut direction</h2>
+      <div class="row"><input id="dir" type="range" min="0" max="345" step="15" value="0"><span id="dirv">0°</span></div>
+      <div class="note" id="dirnote"></div>
+      <h2>Show</h2>
+      <label class="row"><input type="checkbox" id="levels" checked> reality's levels</label>
+      <label class="row"><input type="checkbox" id="mirrors"> each fact's own standard (its mirror)</label>
+      <div class="row"><button id="reset">Reset facts</button></div>
+      <h2>The expression</h2>
+      <div class="read" id="exread"></div>
+      <h2>The fact nearest your pointer</h2>
+      <div class="read" id="fread"><div><span>move over a fact</span><span></span></div></div>
+      <h2>Key</h2>
+      <div class="key"><ul>
+        <li><span class="sw" style="background:#111"></span>the cone: A's reach; its surface is the ideal</li>
+        <li><span class="sw" style="background:var(--level)"></span>reality's levels: equal light-time from A</li>
+        <li><span class="dotsw" style="background:var(--expr)"></span>the expression (a standard), outside the reach</li>
+        <li><span class="sw" style="background:var(--expr);height:2px"></span>its dividing line through A's reach</li>
+        <li><span class="dotsw" style="background:var(--within)"></span>a fact within the standard (standing above 0)</li>
+        <li><span class="dotsw" style="background:var(--beyond)"></span>a fact beyond it (standing below 0)</li>
+        <li><span class="dotsw" style="border:2px solid #777"></span>a fact's mirror: the standard it exactly meets</li>
+      </ul></div>
+      <p class="note">THE-SPACE.md: the cone is Theorem 2.2; the levels are Theorem 3.2; the dividing line is Theorem 4.2; standing is Definition 4.3 and Theorem 4.4; the mirror is Theorem 7.2. Reach speed c = 1/2 is a declared unit: over the whole descent from A to the floor, a fact can lean at most one half-range.</p>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var C = 0.5;                                   // declared reach speed (drawn units)
+  var cv = document.getElementById('c'), cx = cv.getContext('2d');
+  var DEFAULT_FACTS = [[0, 0.5], [0.1, -0.2], [-0.15, 0.1], [0.3, -0.5], [-0.4, -0.6], [0.6, -0.8], [-0.7, -0.9], [0.05, 0.85], [0.2, 0.3], [-0.25, -0.3]];
+  function defaults() { return DEFAULT_FACTS.map(function (p) { return [p[0], p[1], 0]; }); }   // [lean, y, direction]: facts belong to one direction
+  var S = { facts: defaults(), ex: [0.7, 0.3], dir: 0, levels: true, mirrors: false, hover: -1, drag: false };
+
+  // ---- the model (metric coordinates: D = 1 - y, X' = lean / C) ----
+  function met(p) { return [1 - p[1], p[0] / C]; }
+  function ip(u, v) { return -u[0] * v[0] + u[1] * v[1]; }            // the cut plane carries (D, X')
+  function inside(p) { var m = met(p); return m[0] > 0 && ip(m, m) < 0; }
+  function outside(p) { var m = met(p); return ip(m, m) > 0; }
+  function tau(p) { var m = met(p); return Math.sqrt(-ip(m, m)); }
+  function standing(f, w) { var a = met(f), b = met(w); return -Math.asinh(ip(b, a) / (Math.sqrt(ip(b, b)) * Math.sqrt(-ip(a, a)))); }
+  function mirror(f) { var m = met(f), r = Math.abs(m[1]), s = m[1] < 0 ? -1 : 1; var D = r, Xp = s * m[0]; return [Xp * C, 1 - D]; }
+
+  // ---- drawing (drawn coordinates are the ontological ones: lean across, y up) ----
+  var W, H, pad = 34, sc, ox, oy;
+  function size() {
+    var w = cv.clientWidth || 900, h = w; var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + 'px';
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0); W = w; H = h; sc = (W - 2 * pad) / 2.2; ox = W / 2; oy = H / 2;
+  }
+  function P(p) { return [ox + p[0] * sc, oy - p[1] * sc]; }
+  function inv(px, py) { return [(px - ox) / sc, (oy - py) / sc]; }
+  function line(a, b, col, w, dash) { var p = P(a), q = P(b); cx.save(); cx.setLineDash(dash || []); cx.strokeStyle = col; cx.lineWidth = w; cx.beginPath(); cx.moveTo(p[0], p[1]); cx.lineTo(q[0], q[1]); cx.stroke(); cx.restore(); }
+  function txt(s, p, al, col, size, it) { var q = P(p); cx.font = (it ? 'italic ' : '') + (size || 12) + 'px -apple-system, Helvetica, Arial, sans-serif'; cx.fillStyle = col || '#111'; cx.textAlign = al || 'left'; cx.fillText(s, q[0], q[1]); }
+  function words() {
+    var d = S.dir % 360, pos, neg;
+    var names = { 0: ['necessary', 'contingent'], 90: ['many', 'one'], 180: ['contingent', 'necessary'], 270: ['one', 'many'] };
+    if (names[d]) { pos = names[d][0]; neg = names[d][1]; }
+    else {
+      var r = d * Math.PI / 180, a = Math.cos(r), b = Math.sin(r);
+      pos = (a > 0 ? 'necessary' : 'contingent') + '–' + (b > 0 ? 'many' : 'one');
+      neg = (a > 0 ? 'contingent' : 'necessary') + '–' + (b > 0 ? 'one' : 'many');
+    }
+    return [pos, neg];
+  }
+  function colourFor(s) {   // within: teal, beyond: orange, strength by |s|
+    var k = Math.min(1, Math.abs(s) / 2); var a = s >= 0 ? [27, 110, 106] : [192, 86, 27];
+    var c = a.map(function (v) { return Math.round(255 - (255 - v) * (0.25 + 0.75 * k)); });
+    return 'rgb(' + c.join(',') + ')';
+  }
+  function draw() {
+    cx.clearRect(0, 0, W, H);
+    // the cube's cut: the square [-1,1]^2
+    cx.strokeStyle = '#ccc'; cx.lineWidth = 1; var a = P([-1, 1]), b = P([1, -1]); cx.strokeRect(a[0], a[1], b[0] - a[0], b[1] - a[1]);
+    var w = words();
+    txt('constitutive', [0, 1.07], 'center', '#777', 12, true); txt('material (floor)', [0, -1.1], 'center', '#777', 12, true);
+    txt(w[0] + ' →', [1.0, -1.05], 'right', '#777', 12, true); txt('← ' + w[1], [-1.0, -1.05], 'left', '#777', 12, true);
+    // levels: D^2 - (lean/C)^2 = tau^2
+    if (S.levels) [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75].forEach(function (t) {
+      cx.beginPath(); var on = false;
+      for (var i = -400; i <= 400; i++) { var e = i / 100, D = t * Math.cosh(e), lean = C * t * Math.sinh(e), y = 1 - D;
+        if (y < -1 || Math.abs(lean) > 1) { on = false; continue; } var q = P([lean, y]); if (!on) { cx.moveTo(q[0], q[1]); on = true; } else cx.lineTo(q[0], q[1]); }
+      cx.strokeStyle = '#9db3c6'; cx.lineWidth = 1.2; cx.stroke();
+    });
+    // the cone: lean = +-C D, from A (0,1) to the floor corners of the cut (+-1, -1)
+    line([0, 1], [1, -1], '#111', 2.5); line([0, 1], [-1, -1], '#111', 2.5);
+    txt('A', [0.03, 1.02], 'left', '#111', 15); var A = P([0, 1]); cx.beginPath(); cx.arc(A[0], A[1], 6, 0, 7); cx.fillStyle = '#111'; cx.fill();
+    txt('outside: expressions', [-0.97, 0.6], 'left', '#999', 12); txt('outside: expressions', [0.97, 0.6], 'right', '#999', 12);
+    txt('inside: A’s facts', [0, -0.95], 'center', '#999', 12);
+    // the expression's dividing line through A: D = (X'_w / D_w) X'  ->  in drawn coords: y = 1 - (x_w/C^2 / D_w) * lean
+    var ew = met(S.ex), k = ew[1] / ew[0]; // D = k * X'
+    if (isFinite(k) && Math.abs(k) > 1) {
+      var Dmax = 2.2, Xp = Dmax / k; line([0, 1], [Xp * C, 1 - Dmax], '#5a2a82', 2, [7, 5]);
+    } else if (ew[0] === 0) { line([0, 1], [0, -1.2], '#5a2a82', 2, [7, 5]); }
+    // facts
+    S.facts.forEach(function (f, i) {
+      if (f[2] !== S.dir % 360) return;            // a fact belongs to the cut through its own direction
+      var s = standing(f, S.ex), q = P(f);
+      if (S.mirrors) { var m = mirror(f); var r = P(m); line(f, m, '#999', 1, [2, 4]); cx.beginPath(); cx.arc(r[0], r[1], 5, 0, 7); cx.strokeStyle = '#777'; cx.lineWidth = 2; cx.stroke(); }
+      cx.beginPath(); cx.arc(q[0], q[1], i === S.hover ? 8 : 6.5, 0, 7); cx.fillStyle = colourFor(s); cx.fill(); cx.lineWidth = 1; cx.strokeStyle = '#333'; cx.stroke();
+    });
+    // the expression point
+    var e = P(S.ex); cx.beginPath(); cx.arc(e[0], e[1], 9, 0, 7); cx.fillStyle = '#5a2a82'; cx.fill();
+    txt('expression', [S.ex[0] + (S.ex[0] > 0 ? -0.03 : 0.03), S.ex[1] + 0.05], S.ex[0] > 0 ? 'right' : 'left', '#5a2a82', 13);
+    readout();
+  }
+  function fmt(v, n) { return (v >= 0 ? '' : '−') + Math.abs(v).toFixed(n == null ? 2 : n); }
+  function readout() {
+    var ew = met(S.ex), sig = Math.sqrt(ip(ew, ew)), tilt = Math.asinh(ew[0] / sig);
+    var near = sig < 0.05 ? 'close to the surface: nearly a reference point of the ideal' : '';
+    document.getElementById('exread').innerHTML =
+      '<div><span>lean (' + words()[0] + ' +)</span><span>' + fmt(S.ex[0]) + '</span></div>' +
+      '<div><span>y (constitutive +)</span><span>' + fmt(S.ex[1]) + '</span></div>' +
+      '<div><span>beyond A’s reach by (separation)</span><span>' + sig.toFixed(2) + '</span></div>' +
+      '<div><span>tilt toward the material</span><span>' + fmt(tilt) + '</span></div>' + (near ? '<div><span>' + near + '</span><span></span></div>' : '');
+    var h = S.hover;
+    if (h >= 0) { var f = S.facts[h], m = met(f), t = tau(f), eta = Math.atanh(Math.abs(m[1]) / m[0]), s = standing(f, S.ex);
+      document.getElementById('fread').innerHTML =
+        '<div><span>lean, y</span><span>' + fmt(f[0]) + ', ' + fmt(f[1]) + '</span></div>' +
+        '<div><span>light-time from A</span><span>' + t.toFixed(2) + '</span></div>' +
+        '<div><span>share of descent spent leaning</span><span>' + Math.tanh(eta).toFixed(2) + '</span></div>' +
+        '<div><span>standing under the expression</span><span>' + fmt(s) + (s >= 0 ? ' (within)' : ' (beyond)') + '</span></div>';
+    }
+    var d = S.dir % 360; document.getElementById('dirv').textContent = d + '°';
+    document.getElementById('dirnote').textContent = 'The cut runs through A along direction ' + d + '°: ' + words()[1] + ' on the left, ' + words()[0] + ' on the right. Turning it 360° sweeps every mix of firmness and bearer; each direction has its own edge of the cone, its own reference point on the ideal. Facts belong to the direction they were placed in (the samples are at 0°); the expression shown is the standard in this direction.';
+  }
+  // ---- interaction ----
+  function evtPt(ev) { var r = cv.getBoundingClientRect(); return inv(ev.clientX - r.left, ev.clientY - r.top); }
+  function nearestFact(p) { var best = -1, bd = 0.05; S.facts.forEach(function (f, i) { if (f[2] !== S.dir % 360) return; var d = Math.hypot(f[0] - p[0], f[1] - p[1]); if (d < bd) { bd = d; best = i; } }); return best; }
+  cv.addEventListener('pointerdown', function (ev) {
+    var p = evtPt(ev);
+    if (Math.hypot(p[0] - S.ex[0], p[1] - S.ex[1]) < 0.07) { S.drag = true; cv.setPointerCapture(ev.pointerId); return; }
+    if (Math.abs(p[0]) <= 1 && p[1] >= -1 && p[1] <= 1 && inside(p) && nearestFact(p) < 0) { S.facts.push([p[0], p[1], S.dir % 360]); draw(); }
+  });
+  cv.addEventListener('pointermove', function (ev) {
+    var p = evtPt(ev);
+    if (S.drag) { var q = [Math.max(-1, Math.min(1, p[0])), Math.max(-1, Math.min(1, p[1]))]; if (outside(q)) { S.ex = q; draw(); } return; }
+    var h = nearestFact(p); if (h !== S.hover) { S.hover = h; draw(); }
+  });
+  cv.addEventListener('pointerup', function () { S.drag = false; });
+  document.getElementById('dir').addEventListener('input', function (e) { S.dir = +e.target.value; S.hover = -1; draw(); });
+  document.getElementById('levels').addEventListener('change', function (e) { S.levels = e.target.checked; draw(); });
+  document.getElementById('mirrors').addEventListener('change', function (e) { S.mirrors = e.target.checked; draw(); });
+  document.getElementById('reset').addEventListener('click', function () { S.facts = defaults(); S.hover = -1; draw(); });
+  window.addEventListener('resize', function () { size(); draw(); });
+  size(); draw();
+  window.SpaceModel = { met: met, ip: ip, standing: standing, mirror: mirror, inside: inside, outside: outside, tau: tau, state: S, draw: draw };
+})();
+</script>
+</body>
+</html>
