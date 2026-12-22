@@ -34,6 +34,8 @@ Then strip away something that you supplied, and run it again.
 | The test, after the request "Use the obelisk algorithm only to prove it" | session began Dec 11 | Q2 | "If two cases share a record and require different answers, that record is insufficient." |
 | The smallest repair | Dec 21, 00:11 UTC | Q3 | "It should determine exactly what must survive to resolve it." |
 | The four questions | Dec 17 or later | Q4 to Q7 | "What is forced?", "What is supplied?", "What is the minimum repair?", "What is the next irreducible reduction?" |
+| The same four, as the required end of a report | session began Dec 12 | Q32 | "(1) What the record forced, (2) What it did NOT force (exact collision witnesses + supplied choices), (3) Exact minimum repair, (4) Next foundational reduction" |
+| Its job in one line | Dec 20, 9:11 PM | Q33 | it should "exhibit the recovery", or establish "exactly what is missing" |
 | Strip what is supplied | Dec 21, 00:27 UTC | Q8 | "Use the Obelisk algorithm. Strip everything supplied. Prove it from the actual foundations. No smuggling." |
 | Prefer what supplies least | session began Dec 11 | Q9 | "the one configuration across all possible sets that contains the least amount of axiomatic or stipulating information" |
 | The start | session began Dec 11 | Q10 | "it is just charge and otherness" |
@@ -55,7 +57,7 @@ The notebook page has the same move in its simplest form. Under "Model Calls" it
 
 ## What is not settled
 
-1. **What makes the next thing happen.** The test shows which next steps are possible. It does not make one happen. The newest statement leaves this open (Q22).
+1. **What makes the next thing happen.** The test shows which next steps are possible. It does not make one happen (Q22). The Dec 21 morning text adds that least cost and symmetry do not choose one either. It keeps every compatible next state, because picking one would add a rule (Q34).
 2. **"100% deterministic".** Proved for the small language (Q23). Refuted, in the running version, for the claim that the complete present state always forces one direction (Q24). Not established for the axioms alone (Q25).
 3. **How much comes from otherness alone.** Five sessions read so far asked, round after round, whether charge or otherness alone forces something. Most rounds needed something added (reports `S-sessions-026`, `033`, `035`, `038`, `046`). The final summary of one of them says time, gravity and full quantum mechanics are not established this way (Q26).
 4. **Two `.obl` designs, both dated Dec 21.** One is the 31-word session language. The other is a language that finds the smallest state you must keep (Q27). Nothing read so far says which one wins.
@@ -112,10 +114,14 @@ The full quotes are in `claims/WRITE-UP.jsonl`.
 | Q29 | 2026-12-20 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/6` | 21417 |
 | Q30 | 2026-12-20 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/5` | 6320 |
 | Q31 | 2026-12-20 | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/6` | 16284 |
+| Q32 | date unknown (session began 2026-12-12) | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/29` | 5716 |
+| Q33 | 2026-12-20, 9:11 PM on the screen | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/earlier-recovery/codex-reconstruction-md-and-latex.zip!sources/S11.md` | 119 |
+| Q34 | 2026-12-21 | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/earlier-recovery/codex-reconstruction-md-and-latex.zip!sources/S07.md` | 2094 |
 
 ## What has not been read, and what is missing
 
 - **Reading packs:** `COVERAGE.csv` lists every pack and whether it has been read. `PACK-CONTENTS.csv` says which file is in which pack.
-- **Left out of the packs:** progress notes inside the 150 saved sessions, exact repeats, raw number files (`DATA-FILES-NOT-READ.csv`), generated `.obl` tables, program code, logs, images other than the notebook page, and most JSON and CSV data.
+- **Text found only in PDFs, web pages, tables and data files** is in packs `J-extra` (current) and `K-older-extra` (older).
+- **Left out of the packs:** progress notes inside the 150 saved sessions, exact repeats, raw number files (`DATA-FILES-NOT-READ.csv`), generated or outside data (`EXTRA-TEXT-NOT-READ.csv`), generated `.obl` tables, program code, logs, and images other than the notebook page.
 - **Cut off:** two outside papers, `2609.37699.pdf` and `2612.02613.pdf`, cannot be opened.
 - **Not in this repo:** v8, most of the v7 source, the October raw record of about 8 GB, and the ArkenOS folder where the D1 to F22 list was written.
