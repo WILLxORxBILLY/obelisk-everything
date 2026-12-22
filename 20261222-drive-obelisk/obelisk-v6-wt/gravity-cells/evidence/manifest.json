@@ -1,0 +1,197 @@
+{
+  "schema_version": 2,
+  "claim_id": "obelisk-cell-characteristic-grid-20261211",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-W",
+    "error",
+    "replay.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "Python",
+        "version": "3.9.6"
+      },
+      {
+        "name": "SymPy",
+        "version": "1.14.0"
+      }
+    ],
+    "hardware": "macOS-26.7.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "Re-emit exact ordered table and port data. Test independent curvature readout and controls in protocol.md. Check delayed mixing, symbolic geometry and dimension samples separately.",
+    "coefficient_domain": "Integer counts and exact rational arithmetic. Symbolic derivatives in SymPy. Rounding for display only.",
+    "conventions": "Signature -+++, stationary readings from polarized negative determinants. Basis order time radial polar azimuthal. Tangent of unit local frequency. Centered differences of metric entries.",
+    "inputs": [
+      "backend.py",
+      "emit.py",
+      "score.py",
+      "wires.py",
+      "continuum.py",
+      "dimensions.py",
+      "replay.py",
+      "protocol.md",
+      "protocol.sha256",
+      "readings.json"
+    ],
+    "bounds": {
+      "resolutions": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "nominal_radii": [
+        4,
+        8
+      ],
+      "trials": 20,
+      "stencil_width": 3,
+      "maximum_nonapex_labels": 129,
+      "tree_sizes": "all 1 through 16",
+      "angular_dimensions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "non_claims": [
+      "No validation on gravitational observations",
+      "No derivation of physical clocks, source energy, row wiring or spacetime from bare predicates",
+      "No prediction of Newton's constant in SI units",
+      "No arbitrary-source gravitational evolution"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-12T01:52:01.533083+00:00",
+    "runtime_seconds": 26.5162,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 180.0,
+    "max_output_bytes": 131072,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "backend.py",
+    "emit.py",
+    "score.py",
+    "wires.py",
+    "continuum.py",
+    "dimensions.py",
+    "replay.py",
+    "protocol.md",
+    "protocol.sha256",
+    "readings.json"
+  ],
+  "input_artifacts": [
+    {
+      "path": "backend.py",
+      "sha256": "91404490040ea5501bcf00bd61a27e1ecdccc0568c66bd623214d9ed1c1c1810",
+      "sha256_after": "91404490040ea5501bcf00bd61a27e1ecdccc0568c66bd623214d9ed1c1c1810"
+    },
+    {
+      "path": "emit.py",
+      "sha256": "f4b2bbbca0108fe8e930122c8c42e38912034f8100fce534415327580a40e1c1",
+      "sha256_after": "f4b2bbbca0108fe8e930122c8c42e38912034f8100fce534415327580a40e1c1"
+    },
+    {
+      "path": "score.py",
+      "sha256": "18f69d1282d99ecaaaa8e25a34e07854e1bf537b5d9dfd411513baf1492f0d13",
+      "sha256_after": "18f69d1282d99ecaaaa8e25a34e07854e1bf537b5d9dfd411513baf1492f0d13"
+    },
+    {
+      "path": "wires.py",
+      "sha256": "169d017d75527fd97e251a02d8885df9383da0a7b7311fbccb2c4e18b8c083c7",
+      "sha256_after": "169d017d75527fd97e251a02d8885df9383da0a7b7311fbccb2c4e18b8c083c7"
+    },
+    {
+      "path": "continuum.py",
+      "sha256": "602debd7560b338e61fceb57b2e6438773dd4152d0690c78080ac631942e6425",
+      "sha256_after": "602debd7560b338e61fceb57b2e6438773dd4152d0690c78080ac631942e6425"
+    },
+    {
+      "path": "dimensions.py",
+      "sha256": "8628bc466fe1e147d512942c455b9c4d3e6f93ac08a6aa077dc3cd9f14d1829c",
+      "sha256_after": "8628bc466fe1e147d512942c455b9c4d3e6f93ac08a6aa077dc3cd9f14d1829c"
+    },
+    {
+      "path": "replay.py",
+      "sha256": "854e2137efcf0454720d0758dd2b50ef6cdf2cf125cc452b90b5162a8c0bff7a",
+      "sha256_after": "854e2137efcf0454720d0758dd2b50ef6cdf2cf125cc452b90b5162a8c0bff7a"
+    },
+    {
+      "path": "protocol.md",
+      "sha256": "270709b71cd3ac41a20623891b7c056daad97f862ab8a3ab6a909711c2e2261b",
+      "sha256_after": "270709b71cd3ac41a20623891b7c056daad97f862ab8a3ab6a909711c2e2261b"
+    },
+    {
+      "path": "protocol.sha256",
+      "sha256": "2443c30061a4e092bcd5d840e012ab41dd6a7413d0cd3f47afad5bf5cc10fc47",
+      "sha256_after": "2443c30061a4e092bcd5d840e012ab41dd6a7413d0cd3f47afad5bf5cc10fc47"
+    },
+    {
+      "path": "readings.json",
+      "sha256": "3e5c90b8423149be257f53ffbb265b9d41d692181a3a56a2bcb62a72a36c888c",
+      "sha256_after": "3e5c90b8423149be257f53ffbb265b9d41d692181a3a56a2bcb62a72a36c888c"
+    }
+  ],
+  "output_directory": "evidence",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "evidence/stdout.txt",
+      "sha256": "085ad247446d571efaa607bf84323a938d7115dcccfcdaa86bb31a9dbc0a5dc6",
+      "kind": "log"
+    },
+    {
+      "path": "evidence/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

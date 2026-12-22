@@ -1,0 +1,68 @@
+b52ee00427ee9f7ac1e694f1b616ac3aac4450c8
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+Checking Bit
+'Obelisk.Bisection.obstruction_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Bisection.half_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Bisection.unique_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Bisection.all_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Bisection.tower_of_halves' depends on axioms: [Classical.choice]
+'Obelisk.Bisection.depths_of_tower' depends on axioms: [propext]
+'Obelisk.Bisection.tower_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Orbit
+'Obelisk.Bisection.conjugate_iff_square' depends on axioms: [propext]
+'Obelisk.Bisection.orbit_iff_root' depends on axioms: [propext]
+'Obelisk.Bisection.oneOrbit_iff' depends on axioms: [propext, Quot.sound]
+'Obelisk.Bisection.square_bit' depends on axioms: [propext]
+
+Checking Records
+'Obelisk.Bisection.Raw.inverseX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Bisection.Raw.inverseZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Bisection.Raw.sphere' depends on axioms: [propext, Quot.sound]
+'Obelisk.Bisection.Raw.scoresX' depends on axioms: [propext, Quot.sound]
+'Obelisk.Bisection.Raw.scoresZ' depends on axioms: [propext, Quot.sound]
+'Obelisk.Bisection.Raw.no_half_at_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Infinite
+'Obelisk.Bisection.Raw.trace_mod_three' depends on axioms: [propext, Quot.sound]
+'Obelisk.Bisection.Raw.trace_no_return' depends on axioms: [propext, Quot.sound]
+'Obelisk.Bisection.Raw.scores_no_return' depends on axioms: [propext, Quot.sound]
+
+Checking Counting
+'Obelisk.Bisection.orbit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Parity
+'Obelisk.Bisection.Parity.D.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Bisection.Parity.D.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Bisection.Parity.half_absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Bisection.Parity.D.no_half_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Bisection.Parity.Entries.word' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Word
+'Obelisk.Bisection.Parity.of_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Bisection.Parity.no_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Bisection.Parity.no_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Sum
+'Obelisk.Bisection.bisect_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Bisection.bisect_of_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Bisection.bisect_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Swap
+'Obelisk.Bisection.swap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Bisection.swap_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Supplementary exact checks
+Signed controls: 24. Centralizer: 4. No square root. Orbit of P under centralizer: 2.
+All 64 cyclic orders divisible by 4 through 256: parity, depth and all pair products passed.
+Reduction modulo sqrt(2): MX,MZ -> identity. F,G -> odd permutations.
+624 signed integer bags: both raw substitutions agree with the rotations.
+MX^7 approximates the positive half, uniform error < 1/10.
+F^2 MX^104 approximates the positive half, uniform error < 1/1000.
+MX^349 approximates the positive half, uniform error < 1/100.
+MX^520 approximates the positive half, uniform error < 1/1000.
+Exact midpoint V reaches (B+C)/sqrt(2), conjugates P to FP, and moves A.
+Both candidate lift squares have field norm 1/8, excluding either exact root in the lift group.
+
+Clean replay passed.

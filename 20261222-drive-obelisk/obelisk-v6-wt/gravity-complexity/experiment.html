@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twelve readings, two histories · Obelisk</title>
+<style>
+:root{--paper:#faf8f2;--ink:#1e302f;--muted:#516563;--rule:#cbd4cd;--teal:#08655b;--wash:#e2f0e9;--rust:#99401f;--peach:#fce7d9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:clamp(15px,4vw,42px)}
+header,.line,.summary,.switch{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{flex-wrap:wrap}
+a{color:var(--teal);text-underline-offset:3px}
+header a{font-size:14px;font-weight:600}
+.kicker{font-weight:700;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--rust)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.13}
+h1{font-size:clamp(35px,5vw,56px);letter-spacing:-.04em;margin:20px 0 12px}
+h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.024em}
+h3{font-size:24px}
+.lead{max-width:70ch;font-size:clamp(16px,2vw,18px)}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin:24px 0;padding:18px 0;border-block:1px solid var(--rule)}
+.prompt{display:block;font-size:14px;font-weight:650;margin-bottom:8px}
+button{cursor:pointer;font:600 14px system-ui,sans-serif;min-height:42px;border:1px solid #879f96;border-radius:7px;color:var(--ink);background:transparent}
+button:hover{background:var(--wash)}
+button:disabled{opacity:.42;cursor:default;background:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid #4176a6;outline-offset:3px}
+.switch{width:100%;padding:6px 11px}
+.switch i{position:relative;width:34px;flex-shrink:0;height:20px;border-radius:10px;background:#71817c}
+.switch i::after{content:"";position:absolute;width:14px;height:14px;left:3px;top:3px;border-radius:100%;background:white}
+.switch[aria-checked=true] i{background:var(--teal)}
+.switch[aria-checked=true] i::after{left:17px}
+.pair{display:flex}
+.pair button{flex:1;border-radius:7px 0 0 7px}
+.pair button+button{border-radius:0 7px 7px 0;border-left:0}
+.pair button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.timing{margin-bottom:28px;border-bottom:2px solid var(--rule);padding-bottom:16px}
+.timing .summary{background:#304750;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.timing .summary b{white-space:normal}
+.timing h2,.timing p{margin:9px 0}
+.timing .caption{max-width:84ch}
+#verdict{color:var(--teal);font-weight:650}
+.stage{margin:0 0 13px}
+@media(max-width:540px){.timing .summary{grid-template-columns:1fr}.timing .summary div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}}
+.board{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,4vw,44px);align-items:start}
+.caption{font-size:14px;color:var(--muted);margin:8px 0 14px}
+table{width:100%;border-spacing:5px;border-collapse:separate;table-layout:fixed}
+th{font-size:13px;font-weight:600;color:var(--muted)}
+thead th:first-child{width:16px}
+tbody th{font:italic 17px Georgia,serif}
+td{position:relative;padding:10px 1px;border:1px solid #d7ded9;background:#fffefa;border-radius:7px;text-align:center}
+.expr{display:flex;align-items:center;justify-content:center;gap:4px;color:#596762;font-size:15px}
+.token{border-radius:5px;padding:2px 4px;font:italic 18px Georgia,serif;color:#5e706b}
+sub{font:normal .68em system-ui,sans-serif;vertical-align:sub;line-height:0}
+.on{color:var(--teal);background:var(--wash);font-weight:bold}
+.neg{color:var(--rust);background:var(--peach)}
+.reading{font:600 18px system-ui,sans-serif;display:block;margin-top:5px;color:var(--ink)}
+.key{display:flex;gap:10px 18px;flex-wrap:wrap;margin-top:9px;font-size:13px;color:var(--muted)}
+.dot{display:inline-block;border-radius:50%;width:9px;height:9px;background:var(--teal);margin-right:5px}
+.dot.rust{background:var(--rust)}
+.summary{background:var(--ink);color:white;border-radius:8px;padding:14px 16px;margin:12px 0;gap:20px}
+.summary span{display:block;font-size:13px;color:#d7e6dd}
+.summary b{font-size:clamp(20px,2.4vw,25px);font-weight:500;white-space:nowrap}
+.history{border-top:1px solid var(--rule);padding:13px 0}
+.history:last-child{border-bottom:1px solid var(--rule)}
+.tag{font-size:12px;color:var(--muted);font-weight:650}
+.actual{color:var(--teal)}
+.out .tag{color:var(--rust)}
+.out{color:#66736f;background:#f1efe9}
+.packets{margin:10px 0 8px;display:flex;align-items:center;gap:6px}
+.packet{display:inline-block;text-align:center;min-width:36px;padding:3px 7px}
+.stats{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:14px}
+.stats strong{font-size:16px}
+#explain{background:var(--wash);border-left:3px solid var(--teal);padding:13px 16px;margin:22px 0}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:26px;font-size:14px;color:var(--muted);padding-top:5px}
+.notes b{color:var(--ink)}
+.math{font-family:Georgia,serif;font-size:1.13em;white-space:nowrap}
+footer{font-size:14px;padding-top:21px;margin-top:24px;border-top:1px solid var(--rule);color:var(--muted)}
+@media(max-width:800px){.controls{gap:12px}.board{grid-template-columns:1fr}.notes{grid-template-columns:1fr;gap:12px}td{padding:7px 1px}.reading{margin-top:2px}.expr{gap:3px}.history{padding:11px 0}.summary{justify-content:space-around}}
+@media(max-width:640px){.controls{grid-template-columns:1fr;gap:12px;margin:17px 0}.control{display:grid;grid-template-columns:minmax(104px,1fr) minmax(156px,1.42fr);align-items:center;gap:8px}.prompt{margin:0;font-size:13px}button{font-size:13px;min-height:40px}.switch{padding:5px 8px;gap:5px}table{border-spacing:3px}.token{padding:2px 3px}.expr{gap:0}.caption{margin:6px 0 10px}.summary{padding:10px;gap:12px}th{font-size:12px}.kicker{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="Inevitable.html">← Back to the argument</a><span class="kicker">Obelisk · Exact search · q = 1</span></header>
+<h1>What twelve counters leave out</h1>
+<p class="lead">Each counter reads one. Switch the actual history and see which packets made those readings. Then give the search one extra measurement.</p>
+
+<section class="controls" aria-label="Experiment settings">
+<div class="control"><span class="prompt">1 · Candidate triple</span>
+<button class="switch" id="triple" role="switch" aria-checked="true" aria-label="Include the triple x"><span id="tripleLabel">Include x</span><i aria-hidden="true"></i></button></div>
+<div class="control"><span class="prompt" id="who">2 · Actual history</span>
+<div class="pair" role="group" aria-labelledby="who"><button id="base" aria-pressed="true">Baseline</button><button id="cover" aria-pressed="false">Cover</button></div></div>
+<div class="control"><span class="prompt">3 · Extra reading</span>
+<button class="switch" id="reveal" role="switch" aria-checked="false" aria-label="Reveal whether packet c zero fired"><span id="revealLabel">Reveal c₀</span><i aria-hidden="true"></i></button></div>
+</section>
+
+<section class="timing" aria-labelledby="timingTitle">
+<p class="kicker">01 · Earlier quiet interval · n = 6</p>
+<h2 id="timingTitle">Was the region already curved?</h2>
+<p>All packets have equal energy and unit gain. The z and c packets arrive early, then the system is quiet. The b and x packets arrive later. We read the counters only after they all close.</p>
+<div role="status" aria-live="polite" aria-atomic="true">
+<div class="summary">
+<div><span>Earlier neutral value</span><b id="early"></b></div>
+<div><span>Scaled curvature · 12u²</span><b id="invariant"></b></div>
+<div><span>Final neutral value</span><b id="finalSix"></b></div>
+</div>
+<p id="verdict"></p>
+<p id="timingDetail"></p>
+<p class="caption">Possible outgoing speeds <strong id="speed"></strong>. <span id="additivity"></span> <a href="Inevitable.html#consistency">Why estimates can double-count</a></p>
+</div>
+<p class="caption">The scaled curvature is r⁴ times the squared Riemann tensor contracted with the metric. The earlier value is <span class="math">u = k<sub>early</sub>/6</span>. In the assumed spherical model with inverse-radius response, a nonzero earlier value means a curved exterior. The outgoing coordinate speed is <span class="math">dr/dt = (1 − u)/(1 + u)</span>. At the end all four packets have arrived and <span class="math">k/6 = 2/3</span> in every history.</p>
+
+</section>
+<p class="kicker stage">02 · Same counters, signed memory · n = 12</p>
+<div class="board">
+<section>
+<h2>What fired</h2>
+<p class="caption">The shading shows the actual history. The search receives only the twelve sums and the list of candidates unless you reveal c₀.</p>
+<table aria-label="Twelve counter sums for three elements">
+<thead><tr><th scope="col"></th><th scope="col">Element 0</th><th scope="col">Element 1</th><th scope="col">Element 2</th></tr></thead>
+<tbody id="counters"></tbody>
+</table>
+<div class="key"><span><i class="dot"></i>Fired with mark +1</span><span><i class="dot rust"></i>Fired with mark −1</span></div>
+<p class="caption" id="candidateNote"></p>
+</section>
+
+<section>
+<h2>What the search can infer</h2>
+<p class="caption" id="searched"></p>
+<div class="summary" aria-live="polite"><div><span>Neutral</span><b id="neutral"></b></div><div><span>Possible signed values</span><b id="signed"></b></div></div>
+<div id="histories"></div>
+</section>
+</div>
+<p id="explain" aria-live="polite"></p>
+<div class="notes">
+<p><b>Count each packet once.</b> Every packet touches three counters. All twelve sums are one, so the number of firings is <span class="math">k = 12/3 = 4</span>. The signed total <i>w</i> adds the marks of the fired packets. Only c₀ has mark −1. The S row wraps from element 2 back to 0.</p>
+<p><b>Two prediction rules.</b> With a fixed denominator of 12 the neutral value is <span class="math">k/12</span>. The signed value is <span class="math">u = k/12 − (w/12)²</span>. The signed rule is a separate experiment. Every displayed fraction is reduced using integer arithmetic.</p>
+</div>
+<p><a href="#triple">↑ Change the candidates or reveal c₀</a></p>
+<footer>This small instance is solved by enumerating every subset. The hypothesis P = NP concerns computation time. Even an immediate list of every compatible history would leave the actual history undetermined when two survive. This example proves no physical law. <a href="ThreePorts.lean">Formal counter model</a></footer>
+<noscript>Enable JavaScript to enumerate the histories. The baseline gives 11/36 and the cover gives 2/9. Both have neutral value 1/3.</noscript>
+</main>
+<script>
+'use strict';
+const get=id=>document.getElementById(id);
+const state={hasX:true,actual:'base',revealed:false};
+const indices=[0,1,2];
+function incidence(hasX){
+ return [
+  ['E',indices.map(i=>hasX?['z'+i,'x']:['z'+i])],
+  ['R',indices.map(i=>['z'+i,'b'+i])],
+  ['S',indices.map(i=>['b'+i,'z'+((i+1)%3)])],
+  ['T',indices.map(i=>['b'+i,'c0'])]
+ ];
+}
+function readings(wires,fired){
+ return wires.flatMap(row=>row[1].map(ports=>ports.reduce((t,k)=>t+Number(fired.has(k)),0)));
+}
+function gcd(a,b){return b?gcd(b,a%b):Math.abs(a)}
+function fraction(p,q){const d=gcd(p,q);return q===d?String(p/d):p/d+'/'+q/d}
+function search(hasX){
+ const wires=incidence(hasX);
+ const names=[...new Set(wires.flatMap(row=>row[1].flat()))];
+ const limit=2**names.length,hits=[];
+ for(let mask=0;mask<limit;mask++){
+  const fired=new Set(names.filter((a,i)=>mask&(1<<i)));
+  if(!readings(wires,fired).every(x=>x===1))continue;
+  const k=fired.size,w=[...fired].reduce((n,p)=>n+(p==='c0'?-1:1),0);
+  const countEarly=[...fired].filter(p=>p.startsWith('z')||p.startsWith('c')).length;
+  hits.push({fired,k,w,countEarly,early:fraction(countEarly,6),invariant:fraction(12*countEarly*countEarly,36),speed:fraction(6-countEarly,6+countEarly),finalSix:fraction(k,6),id:fired.has('x')?'cover':'base',
+    neutral:fraction(k,12),signed:fraction(12*k-w*w,144)});
+ }
+ hits.sort((a,b)=>a.id.localeCompare(b.id));
+ return {wires,names,limit,hits};
+}
+function token(name,on,card=false){
+ const text=name[0]+(name.length===2?'<sub>'+name[1]+'</sub>':'');
+ return '<span class="token'+(on?' on':'')+(on&&name==='c0'?' neg':'')+(card?' packet':'')+'">'+text+'</span>';
+}
+function paint(){
+ const {wires,names,limit,hits}=search(state.hasX);
+ const truth=hits.find(h=>h.id===state.actual);
+ const bit=Number(truth.fired.has('c0'));
+ const compatible=hits.filter(h=>!state.revealed||Number(h.fired.has('c0'))===bit);
+ const keep=key=>[...new Set(compatible.map(h=>h[key]))].join(' or ');
+ get('triple').setAttribute('aria-checked',String(state.hasX));
+ get('reveal').setAttribute('aria-checked',String(state.revealed));
+ get('base').setAttribute('aria-pressed',String(state.actual==='base'));
+ get('cover').setAttribute('aria-pressed',String(state.actual==='cover'));
+ get('cover').disabled=!state.hasX;
+ get('tripleLabel').textContent=state.hasX?'x available':'x absent';
+ get('revealLabel').textContent=state.revealed?'c₀ = '+bit:'Reveal c₀';
+ const sums=readings(wires,truth.fired);
+ get('counters').innerHTML=wires.map(([label,row],i)=>
+  '<tr><th scope="row">'+label+'</th>'+row.map((ports,j)=>
+   '<td><div class="expr">'+ports.map(p=>token(p,truth.fired.has(p))).join(' + ')+'</div>'+
+   '<span class="reading">= '+sums[3*i+j]+'</span></td>').join('')+'</tr>').join('');
+ get('candidateNote').textContent=state.hasX?'The single triple x covers elements 0, 1 and 2 together.':'With x removed, the three E counters each require their own z packet.';
+ get('searched').textContent=limit+' subsets of '+names.length+' packets searched. '+compatible.length+' compatible '+(compatible.length===1?'history.':'histories.');
+ get('neutral').textContent=keep('neutral');
+ get('signed').textContent=keep('signed');
+ for(const field of ['early','speed','finalSix','invariant'])get(field).textContent=keep(field);
+ const verdict=compatible.every(h=>h.countEarly>0)?'inevitable':compatible.some(h=>h.countEarly>0)?'ambiguous':'impossible';
+ get('verdict').textContent='Earlier curvature is '+verdict+' among the compatible histories.';
+ const a=Math.max(...compatible.map(h=>h.countEarly)),b=Math.max(...compatible.map(h=>h.k-h.countEarly));
+ get('additivity').textContent='Separate early and late maxima give '+a+' + '+b+' = '+(a+b)+' packets. The total is '+truth.k+'.';
+ get('timingDetail').textContent=compatible.map(h=>
+  (h.id==='base'?'Baseline':'Cover')+(h===truth?' (actual)':'')+' has '+h.countEarly+
+  ' early packets. The earlier value is '+h.early+' and the speed is '+h.speed+'.').join(' ');
+ get('histories').innerHTML=hits.map(h=>{
+  const ok=compatible.includes(h);
+  const tag=!ok?'Excluded by c₀':h===truth?'Actual history':'Also possible';
+  const packets=[...h.fired].sort((a,b)=>Number(a==='c0')-Number(b==='c0'));
+  return '<div class="history'+(ok?'':' out')+'"><div class="line"><h3>'+(h.id==='base'?'Baseline':'Cover')+
+   '</h3><span class="tag'+(h===truth?' actual':'')+'">'+tag+'</span></div>'+
+   '<div class="packets">'+packets.map(p=>token(p,true,true)).join('')+'</div>'+
+   '<div class="stats"><span>k = '+h.k+'</span><span>w = '+h.w+'</span><span>Signed <strong>'+h.signed+'</strong></span></div></div>';
+ }).join('');
+ get('explain').textContent=!state.hasX?'Without an exact cover, the baseline is forced. Measuring c₀ confirms the same history.':
+  state.revealed?'The extra reading c₀ = '+bit+' identifies the '+(bit?'baseline':'cover')+'. The twelve original sums are unchanged.':
+  'The two histories give the same twelve sums and the same neutral value. Their signed values differ by 1/12. Switch histories or reveal c₀ to see which information changes the prediction.';
+}
+get('triple').addEventListener('click',()=>{state.hasX=!state.hasX;if(!state.hasX)state.actual='base';paint()});
+get('reveal').addEventListener('click',()=>{state.revealed=!state.revealed;paint()});
+for(const id of ['base','cover'])get(id).addEventListener('click',()=>{if(id==='base'||state.hasX){state.actual=id;paint()}});
+paint();
+</script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Parity Gap Theorem · Obelisk</title>
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#0b1929;--line:#24384e;--text:#edf5ff;--muted:#abc0d5;--mint:#62eac6;--pink:#ff849e;--x:#62d9ff;--z:#ffbd6b;--y:#af9cff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 14% 4%,#10273a4f,transparent 46%),var(--bg);color:var(--text);font:16px/1.53 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:auto;padding:0 34px}
+nav,footer,.bar,.controls,.between,.fields label,.key,.subhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{padding:22px 0;border-bottom:1px solid var(--line)}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+nav a{font-size:14px;font-weight:600}
+.kicker,.mini,.formula{font-family:var(--mono)}
+.kicker,.mini{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:600}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(36px,4.8vw,62px);line-height:1.07;font-weight:630;letter-spacing:-.055em;margin:28px 0 11px}
+h2{font-size:22px;letter-spacing:-.03em;line-height:1.22;font-weight:610}
+p{color:var(--muted)}
+.lead{font-size:clamp(16px,1.5vw,19px);max-width:860px;line-height:1.55}
+strong{color:var(--text);font-weight:600}
+.x{color:var(--x)}.z{color:var(--z)}.y{color:var(--y)}
+.even{color:var(--mint)}.odd{color:var(--pink)}
+.examples{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:23px 0 15px}
+.examples .mini{margin-right:6px}
+button{font:inherit;color:var(--text);border:1px solid #304860;background:#102033;border-radius:8px;min-height:37px;padding:7px 13px;font-size:13px;cursor:pointer;font-weight:550;line-height:1.25}
+button:hover:not(:disabled){border-color:#88adc8;background:#173049}
+button:disabled{cursor:default;opacity:.45}
+button[aria-pressed=true]{background:#123735;border-color:#389881;color:var(--mint)}
+:focus-visible{outline:3px solid #93d6ff;outline-offset:4px}
+.workspace{display:grid;grid-template-columns:minmax(0,1.53fr) minmax(365px,1fr);gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;min-width:0}
+.figure{display:flex;flex-direction:column;margin:0;background:#091726}
+.bar{padding:15px 19px}
+.bar .mini{color:#c8d8e9}
+.tools{display:flex;align-items:center;gap:5px}
+.tools button{background:#122338;padding:7px 10px;min-width:36px;line-height:1.1}
+.tools .symbol{font-size:20px;padding:5px}
+#camera{touch-action:none;display:block;width:100%;margin:auto 0;cursor:grab;user-select:none;-webkit-user-select:none}
+#camera:active{cursor:grabbing}
+.key{flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);padding:14px 19px;border-top:1px solid var(--line)}
+.key span{display:flex;align-items:center;gap:7px}
+.dot,.edge{display:inline-block;width:10px;height:10px;background:var(--mint);border-radius:50%}
+.edge{background:#62eac61a;border:1px solid var(--mint);border-radius:2px;transform:rotate(45deg)}
+.dot{background:var(--accent);box-shadow:0 0 0 3px #d1ebff15}
+.control{padding:22px 24px 21px}
+.fields{display:grid;gap:8px;margin:17px 0}
+.fields label{font-size:14px;gap:13px;font-weight:570}
+.fields label b{min-width:16px;font:600 16px var(--mono);color:var(--tone)}
+.fields label span{display:flex;align-items:center;gap:8px;min-width:73px}
+output{font:600 17px var(--mono);color:var(--tone);min-width:2.2ch;text-align:right}
+input[type=range]{width:100%;min-width:0;accent-color:var(--tone);cursor:pointer;display:block;margin:0;min-height:31px}
+input[type=range]:disabled{opacity:.65;cursor:default}
+.rule{height:1px;background:var(--line);margin:17px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.stats>div{border-left:1px solid var(--line);padding-left:14px}
+.stats>div:first-child{padding:0;border:none}
+.stats .mini{font-size:10px;letter-spacing:.09em}
+.value{font-size:30px;letter-spacing:-.035em;display:block;line-height:1.35;font-weight:570}
+#low{color:var(--accent)}
+#summary{margin-top:18px}
+#reason{font-size:14px;line-height:1.6;margin-top:6px}
+#status{font-size:18px;line-height:1.26;letter-spacing:-.015em;margin:0;color:var(--accent)}
+#range{font-size:13px;margin-top:11px;color:#cedeee}
+.result{font:550 14px var(--mono);color:var(--text);overflow-wrap:anywhere}
+.align{margin-top:16px;padding:24px;display:grid;grid-template-columns:1fr 1.27fr;gap:38px;align-items:center}
+.align p,#evidence{font-size:14px;margin-top:8px}
+.selector{display:flex;align-items:center;gap:9px;margin:14px 0 0}
+.selector label{min-width:max-content;font-size:14px}
+#b{--tone:var(--pink)}
+#selected{color:var(--pink);min-width:2.2ch}
+#evidence{color:var(--muted);font-size:13px}
+.witness{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.entry{background:#0d2230;border:1px solid #213849;border-radius:8px;padding:10px 9px;display:flex;flex-direction:column;gap:5px;align-items:center}
+.entry.odd{background:#221b2c;border-color:#463246}
+.entry .bits{font:600 16px var(--mono);letter-spacing:.15em}
+.entry .count{font:600 14px var(--mono);color:var(--text)}
+.entry.empty{background:#0c1929;border-color:#233349}
+.entry.empty span{color:#8ba1b7}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:34px 0 28px}
+.explain p{margin:11px 0;font-size:15px}
+.formula{font-size:14px;line-height:1.7;color:var(--text)}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+footer span{display:flex;gap:20px}
+#camera:focus-visible{outline-offset:-3px}
+@media(min-width:961px) and (max-width:1090px){main{padding:0 20px}.workspace{gap:12px}.control{padding:19px}.key{font-size:11px;padding:14px}.align{gap:22px}}
+@media(max-width:960px){main{max-width:780px;padding:0 21px}.workspace{grid-template-columns:1fr}.control{display:grid;grid-template-columns:1fr 1fr;gap:21px}.fields{margin:16px 0 0}.control .rule{display:none}.align{grid-template-columns:1fr;gap:19px}.explain{gap:22px;grid-template-columns:1fr}.figure{position:relative}.stats .mini{font-size:9px}}
+@media(max-width:670px){main{padding:0 14px}nav{padding:16px 0}.kicker{font-size:10px;letter-spacing:.07em}h1{margin-top:25px}.lead{font-size:15px}.control{display:block;padding:19px}.control .rule{display:block}.align{padding:19px}.bar{padding:11px 12px;gap:3px}.tools button{min-width:33px;padding:7px 8px;font-size:12px}.tools{gap:4px}.bar .mini{font-size:10px;letter-spacing:.04em}.examples .mini{width:100%;font-size:10px}.examples{gap:6px;margin:20px 0 13px}.examples button{font-size:12px;padding:6px 10px}.key{padding:13px;font-size:11px}.key span:last-child{width:100%}.witness{gap:5px}.entry{padding:9px 3px}.entry .bits{font-size:14px}.selector{gap:7px}.formula{font-size:13px}.fields label{gap:9px}.lead strong{font-weight:600}}
+@media(max-width:370px){.bar .mini{font-size:9px}.tools button{min-width:30px}.control,.align{padding:15px}.key{padding:10px}.kicker{letter-spacing:0}.mini{letter-spacing:.08em}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">← Change the question</a><span class="kicker">Obelisk &nbsp; / &nbsp; Geometry</span></nav>
+<h1>The Parity Gap Theorem</h1>
+<p class="lead">Three columns of answers survive, but the row names are gone. Rearrange the columns independently. <strong>How many rows must still contain an odd number of yes answers?</strong></p>
+<div class="examples" role="group" aria-label="Example counts">
+<span class="mini">Compare</span>
+<button data-case="3,1,1,1">Parity only</button>
+<button data-case="6,2,2,2">Same point, doubled</button>
+<button data-case="10,9,3,2">One count dominates</button>
+<button data-case="10,8,9,9">Too many yeses</button>
+<button data-case="5,5,5,5">All odd</button>
+</div>
+<div class="workspace">
+<figure class="panel figure">
+<div class="bar"><span class="mini">Response cube</span><div class="tools">
+<button class="symbol" id="minus" aria-label="Zoom out">−</button>
+<button class="symbol" id="plus" aria-label="Zoom in">+</button>
+<button id="reset" aria-label="Reset camera" title="Reset camera">Reset</button>
+<button id="export">Save SVG ↓</button></div></div>
+<svg id="camera" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 490" tabindex="0" role="img" aria-label="Response cube" aria-describedby="how"></svg>
+<figcaption class="key"><span><i class="edge"></i>Even profiles</span><span><i class="dot"></i>Observed fractions</span><span id="how">Drag or use arrow keys to rotate · + / − to zoom</span></figcaption>
+</figure>
+<section class="panel control" aria-label="Response counts">
+<div>
+<h2>Recorded answers</h2>
+<div class="fields">
+<label style="--tone:#edf5ff"><span><b>N</b> Rows</span><input id="n" type="range" min="0" max="64" value="3" aria-label="Total rows"><output id="on" for="n">3</output></label>
+<label style="--tone:var(--x)"><span><b>X</b> Yes</span><input id="x" type="range" min="0" max="3" value="1" aria-label="Yes answers to X"><output id="ox" for="x">1</output></label>
+<label style="--tone:var(--z)"><span><b>Z</b> Yes</span><input id="z" type="range" min="0" max="3" value="1" aria-label="Yes answers to Z"><output id="oz" for="z">1</output></label>
+<label style="--tone:var(--y)"><span><b>Y</b> Yes</span><input id="y" type="range" min="0" max="3" value="1" aria-label="Yes answers to Y"><output id="oy" for="y">1</output></label>
+</div></div>
+<div aria-live="polite" aria-atomic="true">
+<div class="rule"></div>
+<div class="mini" style="margin-bottom:8px">Odd rows in an alignment</div>
+<div class="stats">
+<div><span class="mini">Minimum</span><span id="low" class="value"></span></div>
+<div><span class="mini">Maximum</span><span id="high" class="value"></span></div>
+<div><span class="mini">Parity</span><span id="parity" class="value"></span></div>
+</div>
+<div id="summary"><h3 id="status"></h3><p id="reason"></p><p id="range"></p></div>
+</div>
+</section>
+</div>
+<section class="panel align" aria-label="Constructive alignment">
+<div>
+<h2>Build an alignment</h2>
+<p>Choose any attainable count. Each group shows a row in <strong class="x">X</strong>, <strong class="z">Z</strong>, <strong class="y">Y</strong> order and how many times it occurs. A 1 means yes.</p>
+<div class="selector"><label for="b">Odd rows</label><input type="range" id="b" step="2" min="1" max="3" value="1"><output id="selected" for="b"></output></div>
+<div id="evidence" aria-live="polite"></div>
+</div>
+<div id="witness" class="witness" role="list" aria-label="Counts of the eight row profiles"></div>
+</section>
+<section class="explain">
+<div><h2>Why a tetrahedron?</h2>
+<p>One profile can answer all three questions when <strong>Y is the exclusive OR of X and Z</strong>. That gives four possible rows, <span class="even">000, 011, 101 and 110</span>. The neutral row 000 is allowed.</p>
+<p>The point (x/N, z/N, y/N) is the average row. The tetrahedron contains exactly the averages obtainable by mixing the four even profiles with arbitrary real weights. Outside it, some odd rows are unavoidable. Inside it, a finite number of rows adds one more restriction.</p>
+<p>These bounds describe possible alignments. The counts alone cannot identify individuals or establish that any physical switch occurred.</p></div>
+<div><h2>Why every other count?</h2>
+<p>Let <strong>S = x + z + y</strong> and <strong>M = max(x, z, y)</strong>. Each even row contributes zero or two yeses. Each odd row contributes one or three. So the total S and the number of odd rows must have the same parity.</p>
+<div class="formula">L(x, z, y) = max(S mod 2, 2M − S, S − 2N)<br>U(x, z, y) = N − L(x, z, N − y)</div>
+<p>A dominant column forces at least 2M − S odd rows. A total above 2N forces at least S − 2N. Flipping every Y bit exchanges odd and even rows, giving the upper bound. Every other integer from L through U is attainable, including both endpoints.</p></div>
+</section>
+<footer><a href="index.html">← Back to Change the question</a><span><a href="Anonymous.md">Derivation</a><a href="Anonymous.lean">Lean proof</a><a href="Anonymous.log">Verification</a></span></footer>
+<noscript>Enable JavaScript to explore the counts and rotate the cube.</noscript>
+</main>
+<script>
+'use strict'
+const el=id=>document.getElementById(id)
+const svg=el('camera'), mint='#62eac6',pink='#ff849e',white='#edf5ff',axis=['#62d9ff','#ffbd6b','#af9cff']
+const clamp=(n,low,high)=>Math.max(low,Math.min(n,high))
+const least=(n,x,z,y)=>{const s=x+z+y;return Math.max(s%2,2*Math.max(x,z,y)-s,s-2*n)}
+const bits=['000','011','101','110','100','010','001','111']
+const vertices=bits.map(s=>[...s].map(Number))
+let state,frame,view
+function alignment(n,x,z,y,b){
+  const d=Math.max(Math.abs(x-z),Math.abs(y-b)),t=(x+z-d)/2,j=(d+y-b)/2
+  let inD=j, outD=y-j
+  const counts=Object.fromEntries(bits.map(k=>[k,0]))
+  for(const [k,len] of [['11',t],['10',x-t],['01',z-t],['00',n-x-z+t]]){
+    const take=Math.min(len,k[0]===k[1]?outD:inD)
+    if(k[0]===k[1])outD-=take
+    else inD-=take
+    counts[k+'1']=take
+    counts[k+'0']=len-take
+  }
+  return counts
+}
+function witness(){
+  const {n,x,z,y,lo,hi}=state, b=+el('b').value, c=alignment(n,x,z,y,b)
+  el('selected').value=b
+  el('witness').innerHTML=['000','011','101','110','001','010','100','111'].map((k,i)=>
+    '<div role="listitem" class="entry '+(i<4?'even':'odd')+(c[k]?'':' empty')+'" aria-label="'+(i<4?'Even':'Odd')+' profile '+k+' occurs '+c[k]+' times"><span class="bits">'+k+'</span><span class="count">× '+c[k]+'</span></div>').join('')
+  el('evidence').textContent=(n-b)+' even · '+b+' odd · '+n+' total'+(lo===hi?' · Only one possible count':'')
+}
+function update(){
+  const n=+el('n').value
+  for(const id of ['x','z','y']){el(id).max=n; el(id).disabled=!n}
+  const [x,z,y]=['x','z','y'].map(id=>+el(id).value)
+  for(const id of ['n','x','z','y'])el('o'+id).value=el(id).value
+  const s=x+z+y, m=Math.max(x,z,y), lo=least(n,x,z,y),hi=n-least(n,x,z,n-y)
+  const gap=Math.max(0,2*m-s,s-2*n), color=lo?pink:mint
+  state={n,x,z,y,s,lo,hi,gap,color}
+  document.documentElement.style.setProperty('--accent',color)
+  for(const button of document.querySelectorAll('[data-case]'))button.setAttribute('aria-pressed',String(button.dataset.case===[n,x,z,y].join(',')))
+  el('low').textContent=lo
+  el('high').textContent=hi
+  el('parity').textContent=s%2?'Odd':'Even'
+  const face=(x===z+y||z===x+y||y===x+z||s===2*n)
+  let status,reason
+  if(!n){status='No rows';reason='Both endpoints are zero. A normalized point needs a positive number of rows.'}
+  else if(gap){
+    status='Outside the tetrahedron'
+    reason=s>2*n?'The total of '+s+' exceeds the limit of '+2*n+' yes answers for all-even rows by '+gap+'.':
+      ['X','Z','Y'][[x,z,y].indexOf(m)]+' has '+m+' yeses, exceeding the other two columns combined by '+gap+'.'
+    reason+=lo===n?' Every row must be odd.':' At least '+lo+' of '+n+' rows must be odd.'
+  }else if(lo){
+    status='Inside, with a parity gap'
+    reason='The total of '+s+' is odd. Even profiles can mix to this point, but an integer alignment needs at least one odd row. Doubling all four counts removes the gap.'
+  }else{
+    status=face?'On the boundary':'Inside the tetrahedron'
+    reason='The total of '+s+' is even. An alignment using only even profiles exists. The minimum stays zero if every count is doubled.'
+  }
+  el('status').textContent=status;el('reason').textContent=reason
+  const possible=Array.from({length:(hi-lo)/2+1},(_,i)=>lo+2*i)
+  el('range').innerHTML='Attainable counts &nbsp;<span class="result">'+(possible.length>8?possible.slice(0,3).join(', ')+' … '+possible.slice(-2).join(', '):possible.join(', '))+'</span>'
+  el('b').min=lo;el('b').max=hi;el('b').value=lo;el('b').disabled=lo===hi
+  svg.setAttribute('aria-label','Normalized response cube. '+status+'. '+reason+' Minimum '+lo+', maximum '+hi+'.')
+  witness();queue()
+}
+function setCase(n,x,z,y){
+  el('n').value=n
+  for(const [id,v] of [['x',x],['z',z],['y',y]]){el(id).max=n;el(id).value=v}
+  update()
+}
+for(const id of ['n','x','z','y'])el(id).addEventListener('input',update)
+el('b').addEventListener('input',witness)
+for(const button of document.querySelectorAll('[data-case]'))button.onclick=()=>setCase(...button.dataset.case.split(',').map(Number))
+
+// A right-handed orthographic camera. The coordinates remain (X,Z,Y).
+function queue(){if(!frame)frame=requestAnimationFrame(draw)}
+function draw(){
+  frame=0
+  const {n,x,z,y,lo,hi,gap,color}=state
+  const {yaw,pitch,zoom}=view
+  const ca=Math.cos(yaw),sa=Math.sin(yaw),cb=Math.cos(pitch),sb=Math.sin(pitch)
+  const scale=253*zoom
+  function project(v){
+    const [a,b,c]=v.map(k=>k-.5),t=sa*a+ca*b
+    return [340+scale*(ca*a-sa*b),246+scale*(sb*t-cb*c),cb*t+sb*c]
+  }
+  const pts=vertices.map(project),sample=n?[x/n,z/n,y/n]:null
+  const marker=sample&&project(sample)
+  const style='font-family="ui-monospace,SFMono-Regular,Consolas,monospace"'
+  let html='<title>The Parity Gap Theorem</title><desc>'+svg.getAttribute('aria-label')+'</desc>'
+  html+='<defs><radialGradient id="space"><stop stop-color="#112c3e"/><stop offset="1" stop-color="#091726"/></radialGradient><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="0.75" fill="#547596" opacity=".36"/></pattern></defs>'
+  html+='<rect width="680" height="490" fill="url(#space)"/><rect width="680" height="490" fill="url(#dots)"/>'
+  function line(a,b,stroke,width,opacity=1,dash=''){
+    html+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+stroke+'" stroke-width="'+width+'" opacity="'+opacity+'" stroke-linecap="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>'
+  }
+  function circle(p,r,fill,stroke='none',w=0,opacity=1){
+    html+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" opacity="'+opacity+'"/>'
+  }
+  function text(x,y,s,fill,size=16,anchor='middle',weight='600'){
+    html+='<text '+style+' x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="'+weight+'" text-anchor="'+anchor+'" fill="'+fill+'" paint-order="stroke" stroke="#091726" stroke-width="4" stroke-linejoin="round">'+s+'</text>'
+  }
+  // A reference grid on the Y = 0 plane and the twelve cube edges.
+  for(const t of [.25,.5,.75]){
+    line(project([t,0,0]),project([t,1,0]),'#49647e',1,.35)
+    line(project([0,t,0]),project([1,t,0]),'#49647e',1,.35)
+  }
+  for(let i=0;i<4;i++)for(let j=4;j<8;j++){
+    if(vertices[i].reduce((s,a,k)=>s+Math.abs(a-vertices[j][k]),0)!==1)continue
+    const rear=pts[i][2]+pts[j][2]<0
+    line(pts[i],pts[j],'#7996b5',1.35,rear?.53:.78,rear?'4 5':'')
+  }
+  // Distances use the four signed facet inequalities of the tetrahedron.
+  const planes=[{id:0,normal:[1,1,1],k:2},{id:1,normal:[1,-1,-1],k:0},
+    {id:2,normal:[-1,1,-1],k:0},{id:3,normal:[-1,-1,1],k:0}]
+  for(const f of planes){
+    f.ids=[0,1,2,3].filter(i=>i!==f.id)
+    f.depth=f.ids.reduce((s,i)=>s+pts[i][2],0)/3
+    f.dist=sample?sample.reduce((s,a,i)=>s+a*f.normal[i],-f.k):0
+    f.hit=gap>0&&f.dist>1e-8
+  }
+  for(const f of planes.sort((a,b)=>a.depth-b.depth)){
+    const edge=f.hit?pink:mint
+    html+='<polygon points="'+f.ids.map(i=>pts[i].slice(0,2).join(',')).join(' ')+'" fill="'+edge+'" fill-opacity="'+(f.hit?.2:f.depth>0?.105:.045)+'"/>'
+    if(f.hit){
+      const foot=project(sample.map((a,i)=>a-f.dist*f.normal[i]/3))
+      line(foot,marker,pink,2.5,.9,'5 4')
+      circle(foot,4,'#0a1626',pink,1.8)
+    }
+  }
+  for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
+    const f=planes.filter(face=>face.ids.includes(i)&&face.ids.includes(j))
+    const near=f.some(face=>face.depth>=0)
+    line(pts[i],pts[j],f.some(face=>face.hit)?pink:mint,near?2.6:1.9,near?.95:.55,near?'':'6 5')
+  }
+  for(let i=0;i<3;i++){
+    const stop=vertices[i+4]
+    line(pts[0],pts[i+4],axis[i],2.3,.85)
+    for(const tick of [.25,.5,.75])circle(project(stop.map(k=>k*tick)),2,axis[i])
+  }
+  if(sample)for(let i=0;i<3;i++){
+    const foot=project(sample.map((a,k)=>k===i?0:a))
+    line(marker,foot,axis[i],1.7,.9,'3 5')
+    circle(foot,2.7,axis[i])
+  }
+  const occupied=[]
+  function reserve(x,y,w,h){occupied.push([x,y,w,h])}
+  const small=svg.getBoundingClientRect().width<510
+  const font=small?22:16
+  if(marker)reserve(marker[0],marker[1],36,36)
+  for(const [x,y] of pts)reserve(x,y,18,18)
+  reserve(176,17,350,31);reserve(588,17,184,34);reserve(207,475,411,32)
+  // Labels seek open space around each projected corner as the camera turns.
+  for(let i=0;i<8;i++){
+    const p=pts[i],even=i<4,ax=i>=4&&i<=6
+    const ink=even?mint:ax?axis[i-4]:'#93aac0'
+    if(even)circle(p,10,mint,'none',0,.13)
+    circle(p,even?5.6:3.6,even?mint:'#0b1827',even?'#b4ffed':ink,even?1.3:1.6)
+    const caption=(ax?['X ','Z ','Y '][i-4]:'')+bits[i]
+    const w=caption.length*font*.62+9,h=font+6
+    const dir=Math.atan2(p[1]-246,p[0]-340)
+    let best=null
+    for(let s=0;s<18;s++){
+      const angle=dir+(s%2?1:-1)*Math.ceil(s/2)*Math.PI/9
+      const dx=Math.cos(angle),dy=Math.sin(angle)
+      for(const radius of [1,1.7,2.5]){
+        const a=p[0]+dx*(w/2+13)*radius,b=p[1]+dy*(h/2+13)*radius
+        if(a<w/2+6||a>674-w/2||b<h/2+4||b>486-h/2)continue
+        let cost=s*.4+radius*2
+        for(const [u,v,ww,hh] of occupied)if(2*Math.abs(a-u)<w+ww&&2*Math.abs(b-v)<h+hh)cost+=100
+        if(!best||cost<best.cost)best={a,b,cost,radius}
+      }
+    }
+    if(best){
+      const {a,b,radius}=best
+      if(radius>1.5)line(p,[a,b],ink,1,.6)
+      text(a,b+font*.33,caption,ink,font)
+      reserve(a,b,w,h)
+    }
+  }
+  if(marker){
+    circle(marker,19,color,'none',0,.13)
+    circle(marker,12,'#0b1929',color,2.5)
+    circle(marker,6,color,white,1.6)
+  }
+  const top=n?'('+[x,z,y].map(q=>q+'/'+n).join(', ')+')':'No point for N = 0'
+  text(20,23,top,white,small?22:16,'start')
+  if(n)text(660,23,'Min '+lo+'/'+n,color,small?22:16,'end')
+  text(20,477,'Odd rows   '+(lo===hi?lo:lo+' to '+hi)+'   ·   '+(state.s%2?'odd':'even')+' parity',color,small?20:15,'start')
+  svg.innerHTML=html
+}
+function reset(){view={yaw:-.32,pitch:.41,zoom:1};queue()}
+function zoom(d){view.zoom=clamp(view.zoom*d,.58,1.65);queue()}
+function rotate(dx,dy){view.yaw+=dx;view.pitch=clamp(view.pitch+dy,-1.555,1.555);queue()}
+el('reset').onclick=reset
+el('plus').onclick=()=>zoom(1.12)
+el('minus').onclick=()=>zoom(1/1.12)
+const pointers=new Map()
+function span(){const [a,b]=pointers.values();return Math.hypot(a[0]-b[0],a[1]-b[1])}
+svg.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'&&e.button!==0)return
+  svg.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY])
+})
+svg.addEventListener('pointermove',e=>{
+  const p=pointers.get(e.pointerId)
+  if(!p)return
+  const old=pointers.size===2?span():0
+  pointers.set(e.pointerId,[e.clientX,e.clientY])
+  if(pointers.size===1)rotate((e.clientX-p[0])*.009,(e.clientY-p[1])*.009)
+  else if(old>2)zoom(span()/old)
+})
+for(const event of ['lostpointercapture','pointercancel','pointerup'])svg.addEventListener(event,e=>pointers.delete(e.pointerId))
+svg.addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.metaKey)return
+  e.preventDefault()
+  zoom(Math.exp(-clamp(e.deltaY,-140,140)*.0016))
+},{passive:false})
+svg.addEventListener('keydown',e=>{
+  const keys={ArrowLeft:()=>rotate(-.13,0),ArrowRight:()=>rotate(.13,0),ArrowUp:()=>rotate(0,-.11),ArrowDown:()=>rotate(0,.11),'+':()=>zoom(1.12),'=':()=>zoom(1.12),'-':()=>zoom(1/1.12),Home:reset}
+  if(Object.hasOwn(keys,e.key)){e.preventDefault();keys[e.key]()}
+})
+el('export').onclick=()=>{
+  draw()
+  const copy=svg.cloneNode(true)
+  copy.removeAttribute('tabindex');copy.removeAttribute('aria-describedby')
+  copy.setAttribute('width','1360');copy.setAttribute('height','980')
+  const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml;charset=utf-8'}))
+  const a=document.createElement('a')
+  a.download='parity-gap-'+[state.n,state.x,state.z,state.y].join('-')+'.svg';a.href=url
+  document.body.appendChild(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+window.addEventListener('resize',queue)
+reset();update()
+</script>
+</body>
+</html>

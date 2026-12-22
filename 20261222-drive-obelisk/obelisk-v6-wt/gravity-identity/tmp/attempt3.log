@@ -1,0 +1,50 @@
+b52ee00427ee9f7ac1e694f1b616ac3aac4450c8
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'GravityIdentity.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityIdentity.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityIdentity.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityIdentity.recoverScan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityIdentity.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityIdentity.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityIdentity.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+/Users/will/Developer/obelisk-v6-wt/gravity-identity/Threshold.lean:236:36: error: Tactic `tauto` failed
+
+a b c d : ℝ
+h : sameProfile a b c d
+x y : ℝ
+u : x ^ 2 + y ^ 2 = 1
+z : a * x + b * y = 0
+e : (1 ≤ a * x + b * y ↔ 1 ≤ a) ↔ (1 ≤ c * x + d * y ↔ 1 ≤ c)
+f : (1 ≤ a * -x + b * -y ↔ 1 ≤ a) ↔ (1 ≤ c * -x + d * -y ↔ 1 ≤ c)
+n : ¬1 ≤ a * x + b * y
+m : ¬1 ≤ a * -x + b * -y
+k : ¬(1 ≤ c * x + d * y ∧ 1 ≤ c * -x + d * -y)
+⊢ 1 ≤ a ↔ 1 ≤ c
+/Users/will/Developer/obelisk-v6-wt/gravity-identity/Threshold.lean:239:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/will/Developer/obelisk-v6-wt/gravity-identity/Threshold.lean:224:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/will/Developer/obelisk-v6-wt/gravity-identity/Threshold.lean:255:46: error: (kernel) unknown constant 'GravityIdentity.names'
+/Users/will/Developer/obelisk-v6-wt/gravity-identity/Threshold.lean:274:2: error: linarith failed to find a contradiction
+s p m : ℝ
+hs : 1 < s
+a : |s * p - m / s| ≤ 2
+b : |s * m - p / s| ≤ 2
+hp : 0 < s
+lt : 1 / s < 1
+pos : 0 < s - 1 / s
+k : 0 < s + 1 / s
+key : (s - 1 / s) * (s + 1 / s) * p = s * (s * p - m / s) + (s * m - p / s) / s
+t : (s - 1 / s) * (s + 1 / s) * |p| ≤ s * |s * p - m / s| + |s * m - p / s| / s
+a✝ : 2 * (s + 1 / s) < |p| * (s - 1 / s) * (s + 1 / s)
+⊢ False
+failed
+'GravityIdentity.names' does not depend on any axioms
+'GravityIdentity.compact' depends on axioms: [propext, Classical.choice, Quot.sound, compact._simp_1_4]
+'GravityIdentity.finiteRange' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

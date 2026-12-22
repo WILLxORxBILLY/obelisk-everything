@@ -1,0 +1,54 @@
+b52ee00427ee9f7ac1e694f1b616ac3aac4450c8
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+Checking ChargeRefinements
+'ChargeReduction.neutral' does not depend on any axioms
+'ChargeReduction.fusion' does not depend on any axioms
+'ChargeReduction.from_otherness' does not depend on any axioms
+'ChargeReduction.unique_mark' does not depend on any axioms
+'ChargeReduction.valid' does not depend on any axioms
+'ChargeReduction.mark_iff' does not depend on any axioms
+'ChargeReduction.identified' does not depend on any axioms
+'ChargeReduction.otherness' does not depend on any axioms
+
+Checking Binary
+'Obelisk.Computation.binary_parity' does not depend on any axioms
+'Obelisk.Computation.no_binary_nand' does not depend on any axioms
+
+Checking ChargeGate
+'Obelisk.Computation.unique_wiring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Computation.gate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ChargeCircuit
+'Obelisk.Computation.Wire.exact_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Computation.Wire.correct' depends on axioms: [propext, Quot.sound]
+'Obelisk.Computation.Wire.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Fan
+'Obelisk.Computation.fan_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Computation.truth_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Computation.distribute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Computation.fusion_forgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking minimality by enumeration
+0 internal vertices, 1 column sets, 0 successful maximal graphs
+1 internal vertices, 75 column sets, 0 successful maximal graphs
+2 internal vertices, 2,775 column sets, 0 successful maximal graphs
+3 internal vertices, 67,525 column sets, 0 successful maximal graphs
+4 internal vertices, 1,215,450 column sets, 2 successful maximal graphs
+Edges after fixing the frame and guards: Ba Fb Tc ab ad bc bd xb xc yd za
+x y z | a b c d
+F F T | F T B B
+F T T | F T B B
+T F T | F B F T
+T T F | T B F F
+Edges after fixing the frame and guards: Ba Fb Tc ab ad bc bd xd yb yc za
+x y z | a b c d
+F F T | F T B B
+F T T | F B F T
+T F T | F T B B
+T T F | T B F F
+Minimum: four internal vertices. Both solutions have unique extensions.
+All eleven inner constraints and three Boolean guards are essential.
+
+Clean replay passed.

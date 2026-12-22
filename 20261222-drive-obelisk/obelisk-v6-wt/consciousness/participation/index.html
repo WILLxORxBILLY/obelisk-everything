@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which turn matters? · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f6ef;color:#122e35;font:16px/1.5 system-ui;margin:0}main{max-width:990px;margin:auto;padding:4vw 22px}header,footer,section{display:flex;align-items:center;justify-content:space-between;gap:11px;flex-wrap:wrap}header,footer{font:600 12px/1.6 system-ui;letter-spacing:.08em;border-bottom:1px solid #bcc7c0;padding-bottom:12px}footer{padding-top:14px;border-top:1px solid #bcc7c0;border-bottom:none;margin-top:34px;letter-spacing:0}a{color:#00675e}h1{font:normal clamp(35px,6vw,62px)/1.03 Georgia;margin:34px 0 15px;letter-spacing:-.035em}p{max-width:740px}button{border:1px solid #96aaa4;background:transparent;color:inherit;font:inherit;padding:8px 15px;border-radius:6px;cursor:pointer}button:hover,button:focus-visible{outline:2px solid #cea253}section{justify-content:flex-start;margin:25px 0 16px;font-size:14px}#rows{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px;align-items:center;text-align:center;font:500 clamp(15px,2.2vw,22px)/1.2 ui-monospace,monospace}#rows>*{padding:12px 0;border-radius:5px}#rows small{font:12px system-ui;color:#5c706c}#rows strong{grid-column:1/-1;text-align:left;font:600 14px system-ui;padding:10px 0 3px}.v{background:#dcebe5}.miss{background:#ffdbb9;color:#8b310a;font-weight:bold}.reg{background:#116762;color:white}.off{background:#fff2dc;text-decoration:line-through;color:#88420c;border:1px dashed #ad6e38}.tag{font:600 12px/1.4 system-ui;letter-spacing:.09em;color:#516860}aside{margin:22px 0;background:#122e35;color:#f8f6ef;padding:19px 23px;border-radius:9px}h2{font:normal 26px/1.2 Georgia;margin:0 0 8px}aside p{margin:0;font-size:15px}#explain{font-size:14px;color:#405b5e} @media(max-width:550px){main{padding:22px 12px}#rows{gap:2px}section{gap:5px}button{font-size:13px;padding:7px 9px}#rows small{font-size:10px}#rows button{font-size:16px}}
+</style><main><header><span>OBELISK &nbsp; / &nbsp; OTHERNESS</span><a href="README.md">Read the proof ↗</a></header>
+<h1>Which turn matters?</h1>
+<p>Two histories have the same present charge A and opposite old answers. Each green <b>e</b> acts on the register. Tap one to skip it, then skip its partner. Watch the next <b>K</b> exchange.</p>
+<section><button id="reset">Keep all</button><button id="single">Skip one</button><button id="pair">Skip a pair</button><button id="all">Skip all four</button></section>
+<div id="rows"></div>
+<aside aria-live="polite"><h2 id="result"></h2><p id="detail"></p></aside>
+<p id="explain">Column 0 shows the starting answer. The intact sequence comes from a controller that reads the present charge and one extra bit. Skipping a turn holds the remaining instructions fixed so you can isolate its effect. A skipped slot repeats the previous reading.</p>
+<footer><a href="Participation.lean">Lean proof</a><a href="check.log">Verification log</a><a href="recovery.json">Obelisk recovery trials</a></footer></main>
+<script>
+const word='BACeBeKCeAeK',axes={A:1,B:2,C:4,K:24,e:32},slots=[4,6,9,11];
+const by=id=>document.getElementById(id), rows=by('rows');
+function parity(a){let v=0;while(a){v^=1;a&=a-1}return v}
+function turn(x,q){const y=axes[q];let v=parity(x&y&15)^(parity(x&15)&parity(y&15))^((x>>4)&(y>>5)&1)^((x>>5)&(y>>4)&1);return v?x^y:x}
+let skip=new Set();
+function replay(x){let readings=[0],active=[];for(let i=1;i<=12;i++){let y=skip.has(i)?x:turn(x,word[i-1]);if(y!==x&&word[i-1]==='e')active.push(i);x=y;readings.push(x>>3&1)}return {readings,active}}
+function cell(t,c='',tag='span'){const s=document.createElement(tag);s.textContent=t;s.className=c;rows.append(s);return s}
+function draw(focus){rows.replaceChildren();let a=replay(1),b=replay(17),diff=a.readings.map((x,i)=>x!==b.readings[i]);
+for(let i=0;i<=12;i++)cell(i,'','small');cell('–');
+[...word].forEach((q,t)=>{let i=t+1;if(q!=='e'){cell(q);return}
+let btn=cell('e',skip.has(i)?'off':'reg','button');btn.setAttribute('aria-label','Keep register turn '+i);btn.setAttribute('aria-pressed',!skip.has(i));btn.onclick=()=>{if(skip.has(i))skip.delete(i);else skip.add(i);draw(i)};if(focus===i)btn.focus()});
+[a,b].forEach(({readings,active},n)=>{cell('Old answer '+n+'   ·   '+(active.length?'Register changes at '+active.join(', '):'No register change'),'','strong');readings.forEach((x,i)=>cell(x,diff[i]?'miss':'v'))});
+let k=diff.indexOf(true);by('result').textContent=k<0?'The visible answers agree.':'First disagreement at turn '+k+'.';
+by('detail').textContent=k>=0?'An odd number of register turns survived before this K. The old difference changes a present answer.':skip.size===0?'Each register turn changes exactly one history. Its partner undoes the change before K. Both starting states return after turn 12, so this agreement repeats forever.':'Each interval ending at K contains an even number of register turns. They cancel in pairs, leaving the original visible record.'}
+for(const [id,v] of Object.entries({reset:[],single:[4],pair:[4,6],all:slots}))by(id).onclick=()=>{skip=new Set(v);draw()};draw()
+</script></html>

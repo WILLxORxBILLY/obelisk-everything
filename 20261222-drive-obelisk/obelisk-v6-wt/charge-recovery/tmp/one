@@ -1,0 +1,6 @@
+#!/bin/bash
+set -eu
+here=$PWD
+cd ../../obelisk-v6
+export LEAN_PATH="$here/tmp/cache:$PWD/.lake/build/lib/lean:$(echo "$PWD"/.lake/packages/*/.lake/build/lib/lean | tr ' ' ':')"
+exec lean -j2 -DwarningAsError=true --root="$here" -o "$here/tmp/cache/$1.olean" "$here/$1.lean"

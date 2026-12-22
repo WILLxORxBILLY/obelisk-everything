@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can the present tell us the past? · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f6f0;color:#172e32;margin:0;font:16px/1.5 system-ui,sans-serif}main{max-width:1030px;padding:32px 5%;margin:auto}header,nav,footer,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+header,footer,.label,.small,button,.num{font:13px/1.4 ui-monospace,monospace}a{color:#126051}h1,h2{font:normal clamp(35px,5vw,54px)/1.07 Georgia;letter-spacing:-.035em;margin:26px 0 8px}h2{font-size:29px;margin-top:20px}p{max-width:78ch;margin:10px 0 18px}button{border:1px solid #b1bfb7;background:#fffdfa;color:#1c3837;border-radius:5px;padding:7px 10px;cursor:pointer;min-height:36px}button:hover{border-color:#0c534d}button[aria-pressed=true]{background:#135c53;color:white;border-color:#135c53}
+.label{color:#4a6362;text-transform:uppercase;font-size:12px;letter-spacing:.05em;font-weight:600}
+#states{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:8px 0 16px}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.case{border:1px solid #c1cdc5;border-top:3px solid #116257;padding:16px;background:#fffefa;border-radius:6px}.case:nth-child(2){border-top-color:#ae512b}.case strong{display:block;margin:10px 0 8px;font:24px Georgia;overflow-wrap:anywhere}.case p{margin:4px 0 8px}.case b{color:#a54322}
+#reply{background:#183f40;color:#f8faf6;padding:15px 20px;border-radius:5px;margin:12px 0 20px}.note{color:#455e5a;font-size:14px}.controls{display:flex;flex-wrap:wrap;gap:5px}#panel{border-top:1px solid #bbc6bf;margin-top:22px}#probes button{font-size:14px;min-width:40px}#graph svg{display:block;width:100%;height:auto}#graph{margin:12px auto;max-width:640px}.line{font:14px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}footer{border-top:1px solid #b9c8bd;padding:18px 0;margin-top:18px}
+@media(max-width:640px){main{padding:20px 4%}#states{grid-template-columns:repeat(4,1fr)}.flow{gap:6px}#states button{font-size:12px;padding:6px 2px}.case{padding:11px 8px}.case strong{font-size:20px}.case p,.small{font-size:13px}.case .label{font-size:11px}.case strong{line-height:1.35}#reply{padding:12px}.label{font-size:11px}button{padding:6px 8px}}
+</style>
+<main>
+<header>OBELISK / PERSISTENCE<a href="README.md">Proofs and assumptions ↗</a></header>
+<h1>Can the present tell us the past?</h1>
+<p>The same charge can arrive with two different histories. Choose a final charge, then choose a probe. Can it tell whether the input originally required something beyond A, B and C?</p>
+<div class="row"><span class="label">Final charge</span><span class="small">16 charges · 31 possible records</span></div>
+<div id="states"></div>
+<div class="flow" id="cases"></div>
+<div class="row" style="margin-top:16px"><span class="label">Compare the two records</span><div id="probes" class="controls"></div></div>
+<div id="reply" role="status"></div>
+<div class="note">The register starts blank. A turn around D writes a mark d whenever the verdict changes. Two marks cancel. The probe j = A + B + C reads the present. Its reading combined with e, the register's partner, gives the original answer.</div>
+<div id="panel"><h2>When can the hidden charge act?</h2>
+<p>Every ordinary recorded turn swaps two of the eight positions below. So do the register controls and the probe for the past. Select an operation to see which positions it uses.</p>
+<div class="controls" id="axes"></div>
+<div id="graph"></div>
+<div id="detail" role="status"></div>
+<p class="note">The seven connecting lines generate every pair swap. The four highlighted positions for a split can be replaced by their complement. This gives 28 different pairs and 35 different splits.</p>
+<div class="label">One program for the hidden exchange when bare D is available</div>
+<div class="line">(D + d) → e → d → (j + e) → D → (j + e) → d → e → (D + d)</div>
+</div>
+<footer><a href="../execution/index.html">The three writes</a><a href="check.log">Verification log</a><a href="Four.lean">Lean replay</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), letters='ABCDde', axes=[1,2,4,8,16,32],label=x=>axes.map((a,i)=>x&a?letters[i]:'').filter(Boolean).join('+')||'0';
+function parity(x){let r=0;while(x){r^=1;x&=x-1}return r}
+function test(x,y){return parity(x&y&15)^(parity(x&15)&parity(y&15))^parity((x>>1)&y&16)^parity((y>>1)&x&16)}
+function turn(x,q){return test(x,q)?x^q:x}
+const paths=new Map(),queue=Array.from({length:16},(_,i)=>[i,i,[]]);
+for(let n=0;n<queue.length;n++){
+ const [s,y,w]=queue[n],key=(y<<1)+test(s,7);if(paths.has(key))continue;
+ paths.set(key,[s,w]);for(let q of [1,2,4,8])queue.push([s,turn(y,q),w.concat(q)]);
+}
+let y=1,q=7,op=8;
+function buttons(id,values,selected,change){let el=$(id);if(!el.children.length)for(let [k,v] of values){let b=document.createElement('button');b.textContent=v;b.onclick=()=>{change(k);draw()};b.dataset.code=k;el.append(b)}
+for(let b of el.children)b.setAttribute('aria-pressed',Number(b.dataset.code)===selected)}
+function draw(){
+ buttons('states',Array.from({length:16},(_,n)=>[n,label(n)]),y,k=>y=k);
+ buttons('probes',[[1,'A'],[2,'B'],[4,'C'],[8,'D'],[7,'j'],[16,'d'],[32,'e'],[39,'j + e']],q,k=>q=k);
+ const replies=[];
+ $('cases').innerHTML=[0,1].map(b=>{
+ const r=paths.get(2*y+b);if(!r)return '<div class="case"><div class="label">Original answer 1</div><strong>Impossible</strong><p>Only silence can reach silence.</p></div>';
+ const [x,w]=r,flag=b^test(y,7),p=test(y+16*flag,q);replies.push(p);
+ return '<div class="case"><div class="label">Original answer '+b+'</div><strong>'+label(x)+' → '+label(y)+'</strong><p>Turns &nbsp; '+(w.map(label).join(' → ')||'None')+'</p><div class="small">Trace '+(flag?'d':'0')+' &nbsp;·&nbsp; Probe reads <b>'+p+'</b></div></div>'
+ }).join('');
+ $('reply').textContent=!y?'There is only one history class for silence.':replies[0]===replies[1]?'Same reading. All 31 reachable records would also fail as probes. Try e or j + e.':q===32?'Different readings. Probe e reads the change. Combine it with the present verdict to recover the past.':'Different readings. This probe recovers the original answer in both cases.';
+ const ops=[[1,'A'],[2,'B'],[4,'C'],[24,'D + d'],[32,'e'],[16,'d'],[39,'j + e'],[8,'Bare D'],[7,'Hidden j']];
+ buttons('axes',ops,op,k=>op=k);
+ const [a,b,c,t,g,h]=axes.map(k=>Number(!!(k&op))),m=g^t;
+ let sites=[a^b^c^t,a,b,c,t^h,h^m,m,0];if(sites.reduce((a,b)=>a+b)>4)sites=sites.map(x=>1-x);
+ const points=[[120,91],[43,30],[43,91],[43,152],[231,91],[342,91],[453,91],[564,91]];
+ let svg='<svg viewBox="0 0 600 182" role="img" aria-label="Eight positions, selected marks '+sites.join('')+'">';
+ [[0,1],[0,2],[0,3],[0,4],[4,5],[5,6],[6,7]].forEach(([i,l],r)=>{
+ const [x1,y1]=points[i],[x2,y2]=points[l];svg+='<path stroke="#78928b" stroke-width="2" d="M'+x1+' '+y1+' L'+x2+' '+y2+'"/><text font-family="monospace" text-anchor="middle" x="'+((x1+x2)/2)+'" y="'+((y1+y2)/2-10)+'" font-size="16" fill="#324d44">'+ops[r][1]+'</text>'
+ });
+ points.forEach(([x,t],i)=>{svg+='<circle cx="'+x+'" cy="'+t+'" r="18" fill="'+(sites[i]?'#ae512b':'#e1e9e3')+'"/><text x="'+x+'" y="'+(t+6)+'" text-anchor="middle" font-size="17" fill="'+(sites[i]?'white':'#173a35')+'">'+i+'</text>'});
+ $('graph').innerHTML=svg+'</svg>';
+ $('detail').textContent=op===8?'Bare D occupies four positions. It changes the present just as the recorded D turn does on blank inputs, but leaves no mark. Adding this operation makes the hidden exchange possible.':op===7?'The hidden axis j occupies four positions. Its turn can send a pair to a four-position split. A permutation of positions can never do that.':'Two positions. This turn is a swap, so it preserves the number of marked positions up to complementation.';
+}
+draw()
+</script></html>

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obelisk · The Nine-Question Theorem</title>
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#0b1929;--line:#25394e;--text:#edf5ff;--muted:#aac0d5;--mint:#62eac6;--pink:#ff849e;--x:#62d9ff;--z:#ffbd6b;--y:#af9cff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top left,#10263b99,transparent 50%),var(--bg);color:var(--text);font:16px/1.53 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1460px;margin:auto;padding:0 3.6% 30px}
+header,.row,.ends,.key,.legend,.controls,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.ends{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding:19px 0}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+button,input{font:inherit}button{background:#112337;color:var(--muted);border:1px solid #2c435a;border-radius:8px;padding:7px 12px;font-size:14px;font-weight:550;cursor:pointer}
+button:hover,button:focus-visible{background:#203b55;color:#fff}
+button[aria-pressed=true],button.go{color:var(--bg);background:var(--mint);border-color:var(--mint)}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid white;outline-offset:2px}
+nav{display:flex;gap:5px;flex-wrap:wrap}nav button{padding:7px 11px;border-color:transparent;background:transparent}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(32px,4vw,60px);letter-spacing:-.055em;font-weight:630;line-height:1.09;margin:23px 0 8px}h2{font-weight:570;letter-spacing:-.03em;font-size:23px;line-height:1.23}p{color:var(--muted)}
+#intro{max-width:960px;font-size:clamp(15px,1.28vw,19px);margin-bottom:22px}
+small,.caps{font:550 11px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.125em;color:var(--muted)}
+.brand{font-size:13px;color:var(--mint);letter-spacing:.2em}
+.grid{display:grid;grid-template-columns:1.28fr 1fr;gap:18px;align-items:stretch}
+figure,section{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);min-width:0}
+figure{display:flex;flex-direction:column;background:#081523;position:relative}
+.bar{padding:16px 18px 0;justify-content:space-between}
+.bar button{padding:5px 10px;font-size:12px}
+.stage{margin:auto 0;width:100%;position:relative}svg{display:block;width:100%;height:auto;touch-action:none;cursor:grab;user-select:none}svg:active{cursor:grabbing}
+figcaption{padding:8px 20px 18px;color:var(--muted);font-size:13px}
+.legend{gap:18px;margin-bottom:7px;font:600 13px var(--mono)}.x{color:var(--x)}.z{color:var(--z)}.y{color:var(--y)}.mint{color:var(--mint)}.pink{color:var(--pink)}
+section{padding:20px 22px}section p{font-size:14px;line-height:1.55}#keys{display:flex;gap:5px;margin:12px 0 14px}
+#keys button{flex:1;font:650 21px var(--mono);padding:9px 0;background:#081523;color:var(--q);border-color:#263d54}
+#keys button[aria-pressed=true]{color:#07111e;background:var(--q);border-color:var(--q)}
+#keys button.faded{opacity:.55}
+#info{border:1px solid #244058;background:#081523;border-radius:10px;padding:12px 14px;margin:14px 0}
+#path{font:600 clamp(19px,2vw,26px)/1.4 var(--mono);letter-spacing:.035em;color:var(--mint)}
+#detail{color:var(--muted);margin-top:4px}
+hr{border:0;border-bottom:1px solid var(--line);margin:16px 0}
+.legend i{width:9px;height:9px;border-radius:50%;background:currentColor;display:inline-block;margin-right:5px}
+.controls{gap:7px}#play{min-width:74px}.word{display:flex;align-items:center;gap:6px}
+#score{margin:12px 0}.trace{display:grid;grid-template-columns:66px 1fr 1fr;gap:8px;text-align:center;align-items:center;padding:5px 0;width:100%;border:1px solid transparent;background:transparent;font:600 clamp(13px,1.3vw,18px)/1.3 var(--mono);color:var(--text)}
+.trace[aria-pressed=true]{background:#122e3c;color:white;border-color:#367775}
+.trace.tags{font:500 11px var(--mono);letter-spacing:.025em;color:var(--muted);padding-bottom:9px}
+.trace b{color:var(--mint)}.trace mark{background:transparent;color:var(--pink)}
+#verdict{font-weight:550;font-size:16px;color:var(--mint);margin:8px 0}
+#compare{margin:3px 0 11px}#compare button,.controls button{padding:6px 10px}
+#lens{border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px}
+article{padding:20px 22px}article+article{border-left:1px solid var(--line)}
+article p{font-size:14px;margin:7px 0 0}article h2{font-size:19px}
+footer{margin:20px 0 10px;font-size:14px;color:var(--muted)}
+#export{gap:5px}#turn{vertical-align:middle;accent-color:var(--mint);width:78px}
+@media(max-width:1060px){.grid{grid-template-columns:1.1fr 1fr}section{padding:16px}main{padding:0 2.4% 20px}}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.stage{max-width:730px;align-self:center}.trace{font-size:18px}#lens{grid-template-columns:1fr}article+article{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:550px){header{padding:13px 0}main{padding:0 12px 20px}nav button{font-size:12px;padding:6px}nav{gap:2px}.bar{padding:12px 12px 0}.legend{gap:10px}.trace{font-size:15px;grid-template-columns:45px 1fr 1fr;gap:3px}.controls button{padding:6px 9px}.row{gap:6px}#keys{gap:3px}#keys button{font-size:17px}section{padding:14px}h1{margin-top:17px}figcaption{padding:6px 14px 14px}.controls{gap:5px}#compare button{font-size:13px;padding:6px 8px}}
+</style>
+<main>
+<header><div class="brand caps">OBELISK &nbsp; / &nbsp; OTHERNESS</div><nav id="chapters"><button data-m="0">01 &nbsp; Nine questions</button><button data-m="1">02 &nbsp; First question</button><button data-m="2">03 &nbsp; Fifth state</button><button data-m="3">04 &nbsp; Invariant</button></nav><a href="anonymous.html">05 &nbsp; Parity gap ↗</a></header>
+<h1 id="name"></h1><p id="intro"></p>
+<div class="grid">
+<figure>
+ <div class="bar"><div class="row"><small>3D · response space</small><input aria-label="Zoom" type="range" min="55" max="175" value="100" id="turn"></div>
+ <div class="row" id="export"><button id="reset">Reset view</button><button id="svg">SVG ↓</button><button id="png">8K ↓</button></div></div>
+ <div class="stage"><svg role="img" id="scene" tabindex="0" aria-label="Rotatable 3D answer cube. Drag or use arrow keys to turn." viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg"></svg></div>
+ <figcaption><div class="legend"><span class="x"><i></i>X</span><span class="z"><i></i>Z</span><span class="y"><i></i>Y</span><span class="mint" id="tag"></span></div><span id="caption"></span> Drag to rotate. Scroll to zoom.</figcaption>
+</figure>
+<section>
+ <div class="ends"><small id="step"></small><small id="word"></small></div>
+ <div id="keys"></div>
+ <div class="ends"><div class="controls"><button id="prev" aria-label="Previous question">←</button><button id="play" class="go">Play</button><button id="next" aria-label="Next question">→</button></div><div class="row" id="choices"></div></div>
+ <div id="info"><div id="path"></div><p id="detail"></p></div>
+ <div class="ends"><small>Show in 3D</small><div id="compare" class="row"><button id="normal"></button><button id="other"></button></div></div>
+ <h2>What survives erasure?</h2><div id="score"></div>
+ <p id="verdict"></p><p id="reason"></p>
+</section>
+</div>
+<div id="lens"></div>
+<footer class="ends"><span>Each step reads the current answer, then changes the state. The coordinates are answer bits in X, Z, Y order.</span><div class="row"><a href="README.md">Derivation</a> · <a href="Nine.lean">Lean</a> · <a href="check.log">Replay</a></div></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const names=['X','Z','Y'],colors=['#62d9ff','#ffbd6b','#af9cff'],mint='#62eac6',pink='#ff849e',white='#edf5ff'
+const big='XZYZYXYXZ',bits=i=>[(i>>1)&1,i&1,((i>>1)^i)&1],fmt=v=>v.join(''),truth=[0,1,2,3]
+const chapters=[
+ {name:'The Nine-Question Theorem',lead:'Ask the same nine questions from different starts. Keep only whether each answer changed. These four specific records determine a deterministic machine with at most four internal states, up to renaming the states and reversing all answers together.',tags:['Obelisk','Eight-step rival'],w:big,n:9,words:[],caption:'The three coordinates are the answers available before a question. Colored edges join the states exchanged by that question. A halo marks the selected move.',
+ cards:[['Why the ninth matters','Choose First 8. Both machines give exactly the same records through eight questions. Z breaks the tie on the final comparison for every start.'],['Why four states matter','Four records require four starts. Their last two change bits still distinguish all four. No update in the first six steps could have merged two starts.'],['What remains free','You can rename the four states or reverse every answer together. No observation here identifies a physical object or selects which answer means yes.']]},
+ {name:'The First-Question Theorem',lead:'A fixed uniform population can imitate every sequence exactly. Reuse one start for XZ and ZX, and the imitation fails on every row.',tags:['Ordinary','Entry layer'],w:'XZ',n:2,words:['XZ','ZX','XXZ',big],caption:'Pink diamonds are the entry states. The dashed links separate identical answers along a projected fourth coordinate for memory. The first step enters the ordinary layer.',
+ cards:[['One question chooses the match','For a word starting with X, the entry state behaves like an ordinary start with its last two bits flipped. For Z or Y, it behaves like the same profile.'],['Equal counts forever','Either assignment permutes four equally weighted starts. The full answer counts agree at every length, including every continuation of the first question.'],['The missing joint observation','Compare XZ with ZX from the same start. For an ordinary state the two change bits agree. For each entry state they differ. Two separate histograms cannot give that pairing.']]},
+ {name:'The Fifth State Theorem',lead:'Two states can have identical answers to every single question and different futures. A reversible cycle reveals the extra state at the third reading.',tags:['Still','Five-state cycle'],w:'XXZ',n:3,words:['XZ','XXZ','ZXY','XXXZ'],caption:'The two states reading 000 are separated along a projected memory coordinate. X cycles 000a → 000b → 011 → 000a. Z and Y leave every state fixed.',
+ cards:[['Two silent moves','From 000a, every experiment of length one or two agrees with the still machine. XXZ gives 001 in the moving machine and 000 in the still one.'],['A precise boundary','At four states, immediate repetition and all four XZ answer pairs force X twice to restore the state. This reversible example has one additional state.'],['Two kinds of data','The full answer histograms match on every pair of questions. An individual comparison at a known start and a count over anonymous starts carry different information.']]}
+]
+chapters.push({name:'The Relative Charge Theorem',lead:'Move two states by the same question. Both change. Their difference survives every step. Try giving the second state a different question and watch the invariant break.',tags:['Same question','Split questions'],w:'XZY',n:1,words:['XZY','XX','ZZ','YY',big],caption:'A circle and a diamond mark the two destinations. Each arrow shows one update. The dashed line joins the starting pair for this step.',
+ cards:[['The complete invariant','Any quantity preserved when both states follow the same questions can depend only on their difference. Move the first state to 000 and the second becomes exactly that difference.'],['Three questions predict the future','The first two change bits on XZY select a unique reference state. If every continuation after XZY admits a reference, that same reference works for all of them. This prediction allows arbitrary hidden memory.'],['The necessary link','For two different questions, the difference acquires the sum of those two questions. Keeping a difference fixed therefore requires matching the updates within this translation model.']]})
+let mode=0,alt=false,word=big,n=8,row=0,angle=-.57,pitch=.43,zoom=1,playing=null,dr=null
+const eye=()=>chapters[mode]
+function profile(i,other){
+ let v=bits(i&3)
+ if(mode===0&&other)v[1]^=1
+ return v
+}
+function label(i,other){
+ return fmt(profile(i,other))+(mode===2&&i%4===0?(i===4?'b':'a'):mode===1&&i>3?'′':'')
+}
+function move(p,q,other){
+ if(mode===0&&other)return p^[0,3,2][q]
+ if(mode===2)return other&&q===0?({0:4,4:1,1:0}[p]??p):p
+ if(p>3&&mode===1&&q===0)return p-4
+ return (p&3)^(q+1)
+}
+function run(i,other,w=word){
+ let p=i+(mode===1&&other?4:0),a=[],d=[],path=[p]
+ for(const letter of w){let q=names.indexOf(letter);a.push(profile(p,other)[q]);if(a.length>1)d.push(a.at(-2)^a.at(-1));p=move(p,q,other);path.push(p)}
+ return {a,d,path}
+}
+const starts=()=>mode===2?[0,4,1,2,3]:truth
+const buttons=(id,label,on)=>{let t=$(id);t.textContent=label;t.setAttribute('aria-pressed',on)}
+function select(m){
+ stop();mode=m;alt=m===1||m===2;row=m===3?2:0;word=eye().w;n=eye().n;resetView()
+ $('name').textContent=eye().name;$('intro').textContent=eye().lead;document.title='Obelisk · '+eye().name
+ $('chapters').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===m))
+ $('caption').textContent=eye().caption
+ $('lens').innerHTML=eye().cards.map(([h,t])=>'<article><h2>'+h+'</h2><p>'+t+'</p></article>').join('')
+ render()
+}
+function render(){
+ let r=run(row,alt),p=r.path[n-1],t=r.path[n],q=names.indexOf(word[n-1])
+ $('step').textContent='Question '+n+' of '+word.length
+ $('word').textContent=word
+ $('keys').innerHTML=[...word].map((k,i)=>'<button aria-label="Question '+(i+1)+' '+k+'" data-j="'+(i+1)+'" class="'+(i+1>n?'faded':'')+'" aria-pressed="'+(i+1===n)+'" style="--q:'+colors[names.indexOf(k)]+'">'+k+'</button>').join('')
+ $('choices').innerHTML=mode===0?'<button data-j="8" aria-pressed="'+(n===8)+'">First 8</button><button data-j="9" aria-pressed="'+(n===9)+'">All 9</button>':eye().words.map(w=>'<button data-w="'+w+'" aria-pressed="'+(word===w)+'">'+(w===big?'All 9':w)+'</button>').join('')
+ buttons('normal',eye().tags[0],!alt);buttons('other',eye().tags[1],alt)
+ $('tag').textContent=eye().tags[+alt]+'  /  '+label(r.path[0],alt)+' start'
+ $('path').innerHTML=label(p,alt)+' <span style="color:'+colors[q]+'"> ─'+word[n-1]+'→ </span>'+label(t,alt)
+ $('detail').textContent='Reads '+r.a[n-1]+' before the move. '+(n===1?'The first answer alone gives no change bit.':'Change bit '+r.d[n-2]+(r.d[n-2]?' · different answers.':' · equal answers.'))
+ if(mode===3){
+  const [l,b]=duo(row),a0=l.path[n-1],a1=l.path[n],b0=b.path[n-1],b1=b.path[n]
+  const show=(i)=>fmt(bits(i)),mask=(u,v)=>show(u^v)
+  $('tag').textContent='Pair  /  000 and '+show(row)
+  $('path').textContent=mask(a0,b0)+' → '+mask(a1,b1)+'   '+(alt?'changed':'held')
+  $('detail').textContent=show(a0)+' → '+show(a1)+' via '+word[n-1]+',   '+show(b0)+' → '+show(b1)+' via '+(alt?names[(q+1)%3]:word[n-1])+'.'
+  $('score').innerHTML='<div class="trace tags"><span>Pair</span><span>Before step</span><span>After step</span></div>'+truth.map(i=>{
+    let [l,b]=duo(i)
+    return '<button class="trace" data-r="'+i+'" aria-pressed="'+(i===row)+'"><span>'+String.fromCharCode(65+i)+'</span><span>'+mask(l.path[n-1],b.path[n-1])+'</span><span class="'+(alt?'pink':'mint')+'">'+mask(l.path[n],b.path[n])+'</span></button>'
+  }).join('')
+  $('verdict').textContent=alt?'Every difference changes at this step.':'All four differences are preserved.'
+  $('verdict').style.color=alt?pink:mint
+  $('reason').textContent='Each digit records whether the two states would answer that question differently. Pair A begins with identical states. The other pairs begin with state 000 and one of the other three.'
+  draw();return
+ }
+ let table='<div class="trace tags"><span>Row</span><span>'+eye().tags[0]+'</span><span>'+eye().tags[1]+'</span></div>'
+ let sets=[[],[]]
+ for(let i of starts()){
+  const left=run(i,false).d.slice(0,n-1),right=run(i,true).d.slice(0,n-1)
+  let cols=[left,right].map((arr,j)=>{sets[j].push(fmt(arr));return arr.map((b,k)=>b!==left[k]?'<mark>'+b+'</mark>':k===n-2?'<b>'+b+'</b>':b).join('')||'–'})
+  table+='<button class="trace" aria-pressed="'+(row===i)+'" data-r="'+i+'"><span>'+String.fromCharCode(65+starts().indexOf(i))+'</span><span>'+cols[0]+'</span><span>'+cols[1]+'</span></button>'
+ }
+ $('score').innerHTML=table
+ const same=sets[0].sort().join('/')===sets[1].sort().join('/')
+ $('verdict').textContent=mode===0?(n===9?'The last bit separates all four rows.':'The two sets still coincide.'):(same?'The anonymous counts agree.':'The anonymous counts now differ.')
+ $('verdict').style.color=same?mint:pink
+ $('reason').textContent=mode===0?'Each 1 marks a changed answer. Row names are for display only. Select a row to follow its path.':mode===1?'For row '+String.fromCharCode(65+row)+', XZ and ZX give '+['XZ','ZX'].map(w=>run(row,false,w).d[0]).join(' and ')+' in the ordinary model, '+['XZ','ZX'].map(w=>run(row,true,w).d[0]).join(' and ')+' at entry. Row identities are discarded in each histogram.':'From row '+String.fromCharCode(65+starts().indexOf(row))+', the first '+n+' answers are '+fmt(run(row,false).a.slice(0,n))+' and '+fmt(run(row,true).a.slice(0,n))+'. Only the changes appear in the table.'
+ draw()
+}
+function duo(i){
+ const second=alt?[...word].map(c=>names[(names.indexOf(c)+1)%3]).join(''):word
+ return [run(0,false),run(i,false,second)]
+}
+const rot=(v,layer=0)=>{
+ const [i,j,k]=v.map(b=>b-.5),c=Math.cos(angle),s=Math.sin(angle),f=Math.cos(pitch),g=Math.sin(pitch)
+ const side=c*i+s*k,depth=c*k-s*i,up=f*j-g*depth
+ const scale=zoom*((mode===0||mode===3)?307:263)
+ return [400+scale*side+layer*68*zoom,280-scale*up+layer*30*zoom,f*depth+g*j]
+}
+function draw(){
+ let r=run(row,alt),from=r.path[n-1],to=r.path[n],q=names.indexOf(word[n-1]),points=(mode===0||mode===3)?truth:mode===2?[0,1,2,3,4]:[0,1,2,3,4,5,6,7]
+ let extra=null
+ if(mode===3){
+  const [l,b]=duo(row);from=l.path[n-1];to=l.path[n];extra=[b.path[n-1],b.path[n],alt?(q+1)%3:q]
+ }
+ const proj=i=>rot(profile(i,alt),(mode===0||mode===3)?0:i>3?1:-1),pro=points.map(proj)
+ let body='<title>'+eye().name+' · '+word.slice(0,n)+'</title><defs><radialGradient id="bg"><stop stop-color="#102c42"/><stop offset="1" stop-color="#081523"/></radialGradient>'
+ for(let [j,col] of [...colors,mint,pink,white].entries()){
+  body+='<radialGradient cx=".3" cy=".23" r=".83" id="s'+j+'"><stop stop-color="white"/><stop offset=".42" stop-color="'+col+'"/><stop offset="1" stop-color="'+col+'" stop-opacity=".48"/></radialGradient>'
+ }
+ body+='</defs><rect width="800" height="560" fill="url(#bg)"/>'
+ const line=(p,t,col,width,op=1,dash='')=>{body+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+t[0]+'" y2="'+t[1]+'" stroke="'+col+'" stroke-width="'+width+'" opacity="'+op+'" stroke-linecap="round" stroke-dasharray="'+dash+'"/>'}
+ const text=(x,y,str,col,size=18,anchor='middle')=>{body+='<text x="'+x+'" y="'+y+'" fill="'+col+'" text-anchor="'+anchor+'" font-family="ui-monospace,monospace" font-size="'+size+'" font-weight="600" stroke="#081523" stroke-width="5" stroke-linejoin="round" paint-order="stroke">'+str+'</text>'}
+ const circ=(p,r,col,sw,fill='none',op=1)=>{body+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" stroke="'+col+'" stroke-width="'+sw+'" fill="'+fill+'" opacity="'+op+'"/>'}
+ const layer=(mode===0||mode===3)?0:-1
+ for(let i=0;i<8;i++)for(let j of [1,2,4])if(!(i&j)){
+  let a=[(i>>2)&1,(i>>1)&1,i&1],b=[...a],k=2-Math.log2(j);b[k]=1
+  const p=rot(a,layer),t=rot(b,layer)
+  line(p,t,colors[k],i===0?2.1:1.1,i===0?.64:.27,i===0?'':'5 6')
+  if(i===0)text(p[0]+.53*(t[0]-p[0]),p[1]+.53*(t[1]-p[1])+6,names[k],colors[k],19)
+ }
+ const links=[]
+ if(mode===1||mode===2)for(let i=4;i<points.length;i++)line(pro[i-4],pro[i],pink,2,.65,'4 6')
+ if(mode===0||mode===1||mode===3){
+   for(let j=0;j<3;j++) for(let i=0;i<4;i++){
+    const t=mode===1?i^(j+1):move(i,j,alt)
+    if(t>i)links.push([i,t,j])
+   }
+ }else if(alt)links.push([0,4,0],[4,1,0],[1,0,0])
+ links.sort((u,v)=>pro[u[0]][2]+pro[u[1]][2]-pro[v[0]][2]-pro[v[1]][2])
+ for(let [i,t,k] of links)line(pro[i],pro[t],colors[k],k===q?4:2.2,k===q?.86:.46)
+ if(extra)line(pro[from],pro[extra[0]],white,2,.66,'6 7')
+ function arrow(f,h,j,shift){
+ const p=pro[f].slice(),t=pro[h].slice(),d=Math.hypot(t[0]-p[0],t[1]-p[1]),col=colors[j]
+ if(d>1&&shift){const a=shift*(p[1]-t[1])/d,b=shift*(t[0]-p[0])/d;p[0]+=a;p[1]+=b;t[0]+=a;t[1]+=b}
+ if(d>1){
+  let u=(t[0]-p[0])/d,v=(t[1]-p[1])/d
+  line(p,t,col,20,.12);line(p,t,col,6)
+  let end=[p[0]+(t[0]-p[0])*.63,p[1]+(t[1]-p[1])*.63]
+  let poly=[[0,0],[-25,12],[-20,0],[-25,-12]].map(([a,b])=>[end[0]+u*a-v*b,end[1]+v*a+u*b].join(',')).join(' ')
+  body+='<polygon fill="'+col+'" stroke="'+col+'" stroke-width="3" stroke-linejoin="round" points="'+poly+'"/>'
+ }else{
+  circ(p,35,col,4);text(p[0],p[1]+58,'fixed',col,18)
+ }
+ }
+ const together=extra&&from===extra[0]&&to===extra[1]
+ arrow(from,to,q,together?7:0)
+ if(extra)arrow(...extra,together?-7:0)
+ const col=colors[q],size=innerWidth<520?26:21
+ let labels=[]
+ for(let i of [...points].sort((a,b)=>pro[a][2]-pro[b][2])){
+  const u=pro[i],start=i===from,end=i===to,shade=i>3?pink:end?mint:white
+  let rad=Math.max(10,13+u[2]*2)+(end||start?4:0)
+  if(end||start){circ(u,32,col,0,col,.11);circ(u,rad+8,end?mint:col,3)}
+  if(i>3||(extra&&extra[1]===i)){
+    body+='<rect x="'+(u[0]-rad*.8)+'" y="'+(u[1]-rad*.8)+'" width="'+rad*1.6+'" height="'+rad*1.6+'" transform="rotate(45 '+u[0]+' '+u[1]+')" fill="url(#s4)" stroke="'+pink+'" stroke-width="1.7"/>'
+  }else circ(u,rad,shade,1.4,'url(#s'+(end?3:start?q:5)+')')
+  let offset=(mode===0||mode===3)?(u[0]>400?1:-1):i>3?1:-1
+  if(u[0]<110)offset=1
+  if(u[0]>690)offset=-1
+  const xx=u[0]+offset*(rad+17),yy=u[1]+size*.34
+  labels.push([xx,yy,label(i,alt),shade,size,offset>0?'start':'end'])
+ }
+ for(const args of labels)text(...args)
+ text(24,32,eye().tags[+alt]+'  /  '+word.slice(0,n),white,18,'start')
+ text(775,532,label(from,alt)+' → '+label(to,alt),colors[q],20,'end')
+ if(extra)text(775,504,label(extra[0],alt)+' → '+label(extra[1],alt),pink,20,'end')
+ $('scene').innerHTML=body
+}
+function resetView(){angle=-.57;pitch=.43;zoom=1;$('turn').value=100}
+function stop(){clearInterval(playing);playing=null;$('play').textContent='Play'}
+function jump(j){stop();n=(j+word.length-1)%word.length+1;render()}
+$('play').onclick=()=>{if(playing)return stop();if(n===word.length||n===8)n=0;$('play').textContent='Pause';const tick=()=>{n++;render();if(n===word.length)stop()};playing=setInterval(tick,1020);tick()}
+$('prev').onclick=()=>jump(n-1);$('next').onclick=()=>jump(n+1)
+$('normal').onclick=()=>{alt=false;render()};$('other').onclick=()=>{alt=true;render()}
+document.addEventListener('click',e=>{
+ const d=e.target.dataset
+ if(!d)return
+ if(d.m!=null){if(location.hash==='#'+pages[+d.m])select(+d.m);else location.hash=pages[+d.m]}
+ if(d.j!=null)jump(+d.j)
+ if(d.w){word=d.w;jump(word.length)}
+ if(d.r!=null){row=+d.r;render()}
+})
+$('turn').oninput=e=>{zoom=+e.target.value/100;draw()}
+$('reset').onclick=()=>{resetView();draw()}
+const scene=$('scene')
+scene.onpointerdown=e=>{dr=[e.clientX,e.clientY,angle,pitch];scene.setPointerCapture(e.pointerId)}
+scene.onpointermove=e=>{if(dr){angle=dr[2]+(e.clientX-dr[0])*.009;pitch=dr[3]+(e.clientY-dr[1])*.009;draw()}}
+scene.onlostpointercapture=scene.onpointerup=scene.onpointercancel=()=>dr=null
+scene.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();angle+=e.key==='ArrowLeft'?-.1:e.key==='ArrowRight'?.1:0;pitch+=e.key==='ArrowUp'?-.1:e.key==='ArrowDown'?.1:0;draw()}}
+scene.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.55,Math.min(1.75,zoom-e.deltaY*.001));$('turn').value=zoom*100;draw()},{passive:false})
+function save(blob,ext){
+ const el=document.createElement('a');el.href=URL.createObjectURL(blob);el.download='Obelisk-'+word.slice(0,n)+'-'+eye().tags[+alt].replaceAll(' ','-')+'.'+ext;el.click();setTimeout(()=>URL.revokeObjectURL(el.href),30000)
+}
+function vector(){
+ const svg=scene.cloneNode(true);svg.setAttribute('width','8000');svg.setAttribute('height','5600')
+ return new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml;charset=utf-8'})
+}
+$('svg').onclick=()=>save(vector(),'svg')
+$('png').onclick=()=>{
+ const im=new Image(),url=URL.createObjectURL(vector())
+ im.onload=()=>{const canvas=document.createElement('canvas');canvas.width=8000;canvas.height=5600;canvas.getContext('2d').drawImage(im,0,0);canvas.toBlob(b=>save(b,'png'));URL.revokeObjectURL(url)}
+ im.src=url
+}
+const pages=['nine','first','fifth','invariant']
+window.addEventListener('hashchange',()=>select(Math.max(0,pages.indexOf(location.hash.slice(1)))))
+select(Math.max(0,pages.indexOf(location.hash.slice(1))))
+</script>
+</html>

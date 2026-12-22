@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Unnamed Direction Theorem</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1280px;background:#081323;color:#eaf3fc;padding:3vw;font:16px/1.5 system-ui}h1{font:normal clamp(34px,4vw,56px) Georgia;margin:10px 0}small,label{color:#a4c1d8}header,footer{display:flex;gap:18px;flex-wrap:wrap;align-items:center}select,button{background:#18304a;border:1px solid #396181;color:white;border-radius:7px;padding:9px;font-size:16px}button{cursor:pointer}b{color:#6ee9ce}p{max-width:880px}svg{width:100%;background:#0d2036;touch-action:none;border-radius:15px;margin:14px 0;cursor:grab}text{user-select:none}#status{padding:12px 18px;background:#14304a;border-left:3px solid #6ee9ce}i{font-style:normal;color:#ffc676}
+</style>
+<small>OBELISK　 /　 05　　 COMPOSITION</small>
+<h1>The Unnamed Direction Theorem</h1>
+<p>Two flips act on every mark x. Compare x with its image F(x). Can one direction give exactly the same fifteen answers? A white ring marks each of the two controls.</p>
+<header><label>First flip　<select id="a"></select></label><label>Second flip　<select id="b"></select></label><button id="mode">Try interacting flips</button><button id="save">Save SVG</button></header>
+<svg id="view" viewBox="0 0 1150 500" aria-label="Two rotatable cubes of four-bit marks with fifth parity bit implicit"></svg>
+<footer><span><b>●</b> Basis or generated flip</span><span><i>●</i> Outside ordinary closure</span><span>◎ Signature match</span><span>Line connects x and F(x)</span></footer>
+<p id="status"></p><small>Drag to rotate. The high bit selects the cube. The other three bits give its coordinates. Append the implicit even-parity bit before taking dot products. Each node shows x and the comparison bit x · F(x). Arrows show cycles of length three. Two-way exchanges use plain lines. Fixed points have no line.</small>
+<script>
+const $=id=>document.getElementById(id), all=Array.from({length:15},(_,i)=>i+1),w=x=>x.toString(2).split('1').length-1,mask=x=>x+16*(w(x)%2),bits=x=>x.toString(2).padStart(4,'0'),B=(x,y)=>w(mask(x)&mask(y))%2,T=(a,x)=>B(x,a)?x^a:x,D=all.filter(x=>w(mask(x))==2),svg=$('view')
+for(let x of D)for(let id of ['a','b'])$(id).add(new Option(bits(x),x))
+$('a').value=3;$('b').value=12
+let yaw=.52,pitch=.35
+function draw(){
+ let a=+$('a').value,b=+$('b').value
+ if(a==b){b=D.find(x=>x!=a&&!B(a,x));$('b').value=b}
+ for(let o of $('b').options)o.disabled=+o.value==a
+ let F=x=>T(b,T(a,x)),sig=x=>B(x,F(x)),matches=all.filter(c=>all.every(x=>B(x,c)==sig(x))),c=matches[0],pts={}
+ let s='<defs><marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path fill="#adc5dd" d="M0 0 L8 4 L0 8Z"/></marker></defs>'
+ for(let n of all){
+ let x=n&1?1:-1,y=n&2?1:-1,z=n&4?1:-1,h=z*Math.cos(yaw)-x*Math.sin(yaw)
+ pts[n]=[(n&8?850:300)+142*(x*Math.cos(yaw)+z*Math.sin(yaw)),250+140*(y*Math.cos(pitch)-h*Math.sin(pitch))]
+ }
+ for(let n of all){
+ let m=F(n)
+ if(m==n||(!B(a,b)&&n>m))continue
+ let [x,y]=pts[n],[u,v]=pts[m],d=Math.hypot(x-u,y-v)||1
+ s+='<line x1="'+x+'" y1="'+y+'" x2="'+(u-36*(u-x)/d)+'" y2="'+(v-36*(v-y)/d)+'" stroke="#adc5dd" stroke-width="2.3" '+(B(a,b)?'marker-end="url(#tip)"':'')+'/>'
+ }
+ for(let n of all){
+ let [x,y]=pts[n],col=D.includes(n)?'#6ee9ce':'#ffc676'
+ s+='<g transform="translate('+x+' '+y+')">'
+ if(n==a||n==b||n==c)s+='<circle r="35" fill="#0d2036" stroke="'+(n==c?'#ffc676':'white')+'" stroke-width="2.5"/>'
+ if(n==c)s+='<circle r="40" fill="none" stroke="#ffc676" stroke-width="2"/>'
+ s+='<circle r="29" fill="'+col+'"/><g font-family="monospace" text-anchor="middle" fill="#081323"><text font-size="16" y="-3">'+bits(n)+'</text><text font-weight="bold" font-size="19" y="18">'+sig(n)+'</text></g></g>'
+ }
+ svg.innerHTML=s
+ $('mode').textContent=c?'Try interacting flips':'Try commuting flips'
+ $('status').innerHTML=c?'<b>Commuting · 1 match</b>　Only <i>'+bits(c)+'</i> reproduces all 15 bits. Reusing its flip expands the available directions from 10 to 15.':'<b>Interacting · 0 matches</b>　The bits on '+[a,b,a^b].map(bits).join(', ')+' are all 1. A linear response would have to give 0 on the third mark.'
+}
+$('mode').onclick=()=>{let a=+$('a').value,b=+$('b').value;$('b').value=D.find(x=>x!=a&&B(a,x)!=B(a,b));draw()}
+$('a').onchange=$('b').onchange=draw
+svg.onpointerdown=e=>svg.setPointerCapture(e.pointerId)
+svg.onpointermove=e=>{if(svg.hasPointerCapture(e.pointerId)){yaw+=e.movementX*.008;pitch-=e.movementY*.008;draw()}}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 500"><rect width="1150" height="500" fill="#0d2036"/>'+svg.innerHTML+'</svg>'],{type:'image/svg+xml'}));a.download='signature.svg';a.click()}
+draw()
+</script>

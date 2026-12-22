@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which difference survives? · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#142f37;font:16px/1.5 system-ui}main{max-width:960px;padding:22px;margin:auto}header,footer,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}header,footer{font-size:12px;letter-spacing:.08em;font-weight:650;padding:12px 0;border-bottom:1px solid #c1cac6}footer{border:0;border-top:1px solid #c1cac6;margin-top:24px}a{color:#056960}h1,h2{font:normal clamp(35px,6vw,52px)/1.06 Georgia;letter-spacing:-.035em;margin:26px 0 12px}h2{font-size:24px;margin:0}p{max-width:770px;margin:0 0 16px}nav{justify-content:flex-start;margin:16px 0;font-size:14px}button{font:inherit;cursor:pointer;color:inherit;background:#fffefa;border:1px solid #9daea9;border-radius:6px;padding:8px 13px}button[aria-pressed=true]{background:#143941;color:white}button:hover{outline:2px solid #a36630}
+#plots{display:grid;grid-template-columns:1fr 1fr;gap:12px}article{padding:18px;background:white;border:1px solid #d4dbd4;border-radius:10px}svg{width:100%;display:block}text{text-anchor:middle;dominant-baseline:central;font:600 14px system-ui;fill:#16323a}text.small{font:12px system-ui}article b{display:block;font-size:15px;text-align:center;padding:8px;border-radius:6px}.yes{background:#d8eae0;color:#045445}.no{background:#ffe1c6;color:#863b0c}.tag{font-size:11px;font-weight:700;letter-spacing:.08em;margin-bottom:6px}.legend{color:#395861;font-size:14px;margin-top:12px}aside{padding:20px;background:#133841;color:white;border-radius:9px}aside p{margin:8px 0 0;font-size:15px}.dot{font-weight:bold}.green{color:#006c63}.amber{color:#9c4b17}details{margin-top:16px;font-size:14px}summary{cursor:pointer;font-weight:600}table{border-collapse:collapse;width:100%;margin-top:12px}th,td{border-bottom:1px solid #bdc9c7;text-align:left;padding:6px}@media(max-width:650px){main{padding:13px}#plots{grid-template-columns:1fr}article{padding:12px}svg{max-height:175px}nav span{width:100%}h2{font-size:22px}}
+</style><main><header><span>OBELISK &nbsp; / &nbsp; VALENCE</span><a href="README.md">Proof and assumptions ↗</a></header>
+<h1>Which difference survives?</h1>
+<p>Hold the current state at 7. Compare two ways of running the next three rounds. Only the timing of one message changes. Choose which other state must remain distinguishable from 7.</p>
+<nav><span>Keep 7 distinct from</span><button id="five">State 5</button><button id="nine">State 9</button><button id="all">Both</button></nav>
+<div id="plots"></div>
+<p class="legend"><span class="dot green">●</span> State 7 &nbsp; <span class="dot amber">●</span> Alternative &nbsp; · &nbsp; Numbers label complete states on the original ten-state cycle. A shared endpoint means the two histories have become identical.</p>
+<aside><h2 id="result"></h2><p id="why"></p></aside>
+<details><summary>Inspect the charges and the one-bit test</summary><p>Each state is a pair of cell charges. The last column is the left charge’s comparison with B+C. For the two single-alternative trials, take the XOR of that column for state 7 and its alternative. Choose early for 1 and late for 0.</p><table><thead><tr><th>State</th><th>Left</th><th>Right</th><th>Probe</th></tr></thead><tbody></tbody></table></details>
+<footer><a href="Valence.lean">Policy proof</a><a href="Sign.lean">Symmetry proof</a><a href="check.log">Verification</a></footer></main>
+<script src="paths.js"></script><script>
+const $=id=>document.getElementById(id),modes=['five','nine','all'];
+function draw(k){
+ modes.forEach((id,i)=>$(id).setAttribute('aria-pressed',i===k));
+ const alternatives=[[5],[9],[5,9]][k];$('plots').replaceChildren();
+ for(const w of ['RSS','SSR']){
+ const ids=[7,...alternatives],card=document.createElement('article'),early=w==='RSS';
+ let body='',nodes=new Map(),merged=[];
+ for(const [n,id] of ids.entries()){
+ let path=paths[w][id],prev;
+ for(let i=0;i<4;i++){
+ let x=33+100*i,s=path[i][0],last=i===3,hit=n>0&&last&&s===paths[w][7][3][0],y=hit?65:[65,133,198][n];
+ if(hit)merged.push(id);
+ if(i)body+='<path d="M'+(x-100)+' '+prev+' L'+x+' '+y+'" fill="none" stroke="'+(n?'#b76527':'#00776c')+'" stroke-width="2.7" '+(n?'stroke-dasharray="5 3"':'')+'/>';
+ if(!n)body+='<text class="small" x="'+x+'" y="19">'+(i===0?'Start':w[i-1]==='R'?'Right first':'Together')+'</text>';
+ nodes.set(x+','+y,'<circle cx="'+x+'" cy="'+y+'" r="19" fill="'+(hit?'#16343c':n?'#ffe1c6':'#d1ece4')+'"/><text x="'+x+'" y="'+y+'" style="fill:'+(hit?'white':'#15343c')+'">'+s+'</text>');prev=y;
+ }}
+ card.innerHTML='<div class="tag">'+w+'</div><h2>Right first in round '+(early?'1':'3')+'</h2><svg role="img" aria-label="State paths" viewBox="0 0 366 '+(k===2?234:169)+'">'+body+[...nodes.values()].join('')+'</svg><b class="'+(merged.length?'no':'yes')+'">'+(merged.length?'7 merges with '+merged[0]:'Distinction survives')+'</b>';
+ $('plots').append(card);
+ }
+ $('result').textContent=['Only the early change works.','Only the late change works.','Neither choice preserves both.'][k];
+ $('why').textContent=k===2?'Allow all three rounds to run together and all ten states stay distinguishable. That third option changes what persistence requires.':'The two forecasts for 7 stay fixed. Changing which alternative matters reverses the required choice. Both schedules keep the two original memory bits intact.';
+}
+const states=paths.SSS.map(p=>p[0]);document.querySelector('tbody').innerHTML=states.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+modes.forEach((id,k)=>$(id).onclick=()=>draw(k));draw(0)
+</script></html>

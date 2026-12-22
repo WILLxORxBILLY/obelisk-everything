@@ -1,0 +1,13 @@
+SymPy 1.14.0
+Massless -det(H') = P**2/r**2 + Q**2/(r**2*sin(theta)**2) - R**2*u(v, r) + R**2 + 2*R*V
+Massive block determinant = (g^ab k_a k_b + m^2)^2
+Inverse metric from half Hessian: Matrix([[0, 1, 0, 0], [1, 1 - u(v, r), 0, 0], [0, 0, r**(-2), 0], [0, 0, 0, 1/(r**2*sin(theta)**2)]])
+Metric: Matrix([[u(v, r) - 1, 1, 0, 0], [1, 0, 0, 0], [0, 0, r**2, 0], [0, 0, 0, r**2*sin(theta)**2]])
+Mixed Einstein tensor for arbitrary u(v,r): Matrix([[(-r*Derivative(u(v, r), r) - u(v, r))/r**2, 0, 0, 0], [Derivative(u(v, r), v)/r, (-r*Derivative(u(v, r), r) - u(v, r))/r**2, 0, 0], [0, 0, -Derivative(u(v, r), (r, 2))/2 - Derivative(u(v, r), r)/r, 0], [0, 0, 0, -Derivative(u(v, r), (r, 2))/2 - Derivative(u(v, r), r)/r]])
+Verified all 16 entries. G^v_v = G^r_r = -(r u)_r/r^2, G^theta_theta = G^phi_phi = -(r u)_rr/(2r), G^r_v = u_v/r.
+Pure ingoing dust forces u=2 G E(v)/r. All four source divergences vanish.
+Only mixed residual: (r,v) = 2 G (E'(v)-L(v))/r^2. Initial E is free.
+Controls: +c/r^2 gives traceless extra stress diag(1,1,-1,-1)*c/r^4 in G^a_b. +Lambda*r^2/3 contributes -Lambda times identity.
+Post-pulse K = 3 G E0 sin(alpha)^2/r^3 diag(-1,1). Radial K=0.
+Unit tangential K11-K22 = -6*E0*G/r**3
+All exact symbolic checks passed.

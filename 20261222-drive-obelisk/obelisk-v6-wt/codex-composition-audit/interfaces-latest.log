@@ -1,0 +1,238 @@
+bccd86d3b7fe6d399ba24b95b8c645ccd1f27be7
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking minimum-recovery/recursive-otherness/Terms
+'Recursive.only_bit' depends on axioms: [Quot.sound]
+'Recursive.first_triangle' depends on axioms: [propext, Quot.sound]
+'Recursive.unique' depends on axioms: [propext, Quot.sound]
+'Recursive.alternating' does not depend on any axioms
+'Recursive.triangle' does not depend on any axioms
+'Recursive.no_cut' does not depend on any axioms
+'Recursive.complete' does not depend on any axioms
+'Recursive.consistent' does not depend on any axioms
+'Recursive.fusion' does not depend on any axioms
+'Recursive.stable' depends on axioms: [Quot.sound]
+Checking minimum-recovery/four-probes/Four
+'Four.endpoint' depends on axioms: [propext]
+'Four.twoPoint' does not depend on any axioms
+'Four.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.untwisted' depends on axioms: [propext]
+'Four.actual' depends on axioms: [propext]
+'Four.incompatibility' depends on axioms: [propext, Quot.sound]
+'Four.eachDeletion' depends on axioms: [propext]
+'Four.twoRows' depends on axioms: [propext]
+'Four.noUnary' depends on axioms: [propext, Quot.sound]
+'Four.split' depends on axioms: [propext]
+'Four.signed' depends on axioms: [propext]
+Checking minimum-recovery/presence/Presence
+'Presence.valid' does not depend on any axioms
+'Presence.conservative' depends on axioms: [propext]
+'Presence.exactPresence' depends on axioms: [propext, Quot.sound]
+'Presence.forced' depends on axioms: [Quot.sound]
+Checking minimum-recovery/presence/Example
+'TwoWorlds.missing' depends on axioms: [propext, Quot.sound]
+'TwoWorlds.gMissing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoWorlds.whereDifferent' depends on axioms: [propext]
+'TwoWorlds.sameInput' depends on axioms: [propext]
+'TwoWorlds.opposite' depends on axioms: [propext, Quot.sound]
+'TwoWorlds.sound' depends on axioms: [propext]
+Checking minimum-recovery/visibility/Blind
+'Visibility.blind' depends on axioms: [propext, Quot.sound]
+'Visibility.single' depends on axioms: [propext]
+'Visibility.noDecoder' depends on axioms: [propext, Quot.sound]
+'Visibility.joint' depends on axioms: [propext]
+Checking minimum-recovery/occurrence/Dependence
+'Occurrence.threeColors' depends on axioms: [Quot.sound]
+'Occurrence.allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking minimum-recovery/occurrence/Occurrence
+'Occurrence.avoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occurrence.invisible' depends on axioms: [propext]
+'Occurrence.unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occurrence.noOccurrence' depends on axioms: [propext, Quot.sound]
+'Occurrence.noOrder' depends on axioms: [Quot.sound]
+Checking minimum-recovery/occurrence/Trace
+'Occurrence.same_answer_different_trace' depends on axioms: [propext]
+'Occurrence.no_answer_decoder' does not depend on any axioms
+'Occurrence.one_trace_bit_suffices' does not depend on any axioms
+'Occurrence.trace_is_otherness' depends on axioms: [propext]
+Checking minimum-recovery/occurrence/Join
+'Occurrence.original_witness_join' depends on axioms: [propext]
+'Occurrence.no_answer_formula_for_join' depends on axioms: [propext]
+'Occurrence.unit_classification' depends on axioms: [Quot.sound]
+'Occurrence.both_laws' does not depend on any axioms
+'Occurrence.persistence_iff' depends on axioms: [propext, Quot.sound]
+'Occurrence.reversibility_iff' depends on axioms: [Quot.sound]
+Checking minimum-recovery/occurrence/Composition
+'Occurrence.two_othernesses_cancel' does not depend on any axioms
+'Occurrence.parity_loses_nonempty' does not depend on any axioms
+'Occurrence.persistent_recovers_nonempty' depends on axioms: [propext]
+Checking minimum-recovery/occurrence/Witness
+'Occurrence.oppositeSigns' depends on axioms: [propext]
+'Occurrence.fullAgreement' depends on axioms: [propext, Quot.sound]
+'Occurrence.noOperand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occurrence.noSign' depends on axioms: [propext, Quot.sound]
+Checking minimum-recovery/occurrence/Code
+'Occurrence.exhaustive' depends on axioms: [propext]
+'Occurrence.allCodes' depends on axioms: [propext]
+Checking otherness/Otherness
+'Otherness.quotient_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.matching_iff' does not depend on any axioms
+'Otherness.match_involutive' does not depend on any axioms
+'Otherness.two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.three_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.unary_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.no_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.unequal_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.interpret_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.pair_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.selector_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.exact_classes' depends on axioms: [Classical.choice]
+Checking otherness/Rules
+'Otherness.Rules.exhaustive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Rules.code_inverse' does not depend on any axioms
+'Otherness.Rules.name_inverse' does not depend on any axioms
+'Otherness.Rules.exactly_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Rules.dualities' does not depend on any axioms
+'Otherness.Rules.one_question' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking otherness/Forest
+'Otherness.Independent.forest' does not depend on any axioms
+'Otherness.Forest.toggle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Forest.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.independent_iff_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking otherness/Admissible
+'Otherness.RealizesBinary.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.FreeOnForests.realizesBinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.free_iff_realizesBinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking forcing/Cohen
+'Forcing.Cond.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forcing.Cond.generic_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forcing.split_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forcing.missing_is_cohen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forcing.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking minimum-recovery/perp/Perp
+'Perp.double_perp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perp.idempotent' depends on axioms: [propext, Quot.sound]
+'Perp.all_questions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perp.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perp.cohen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perp.essential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perp.paired' does not depend on any axioms
+'Perp.record_perp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perp.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Perp.meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking minimum-recovery/composition/FourRules
+'Otherness.Rules.exactly_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticComposition.row' does not depend on any axioms
+'StaticComposition.col' does not depend on any axioms
+'StaticComposition.pairings' depends on axioms: [propext, Quot.sound]
+'StaticComposition.enough' depends on axioms: [propext]
+'StaticComposition.anonymous' depends on axioms: [propext, Quot.sound]
+'StaticComposition.coarsest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticComposition.compose' does not depend on any axioms
+'StaticComposition.unique_join' depends on axioms: [Quot.sound]
+'StaticComposition.actual_names' does not depend on any axioms
+Checking minimum-recovery/realization/Family
+'Occurrence.pattern' depends on axioms: [propext, Quot.sound]
+'Occurrence.small_present' depends on axioms: [propext, Quot.sound]
+'Occurrence.full_present' does not depend on any axioms
+'Occurrence.unrestricted' does not depend on any axioms
+'Occurrence.ten_baseline' depends on axioms: [propext, Quot.sound]
+'Occurrence.one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occurrence.overlay_iff' does not depend on any axioms
+'Occurrence.forests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occurrence.small_neutral' depends on axioms: [propext, Quot.sound]
+'Occurrence.small_substitution' does not depend on any axioms
+Checking minimum-recovery/realization/PairViews
+'Occurrence.first_support' depends on axioms: [propext, Quot.sound]
+'Occurrence.second_support' depends on axioms: [propext, Quot.sound]
+'Occurrence.pair_tables' depends on axioms: [propext, Quot.sound]
+'Occurrence.size' does not depend on any axioms
+'Occurrence.forest_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occurrence.opposite' depends on axioms: [propext, Quot.sound]
+'Occurrence.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occurrence.no_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occurrence.ambiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occurrence.no_static_decoder' depends on axioms: [propext, Quot.sound]
+Checking minimum-recovery/realization/Bounds
+'StaticCounts.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticCounts.forces_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticCounts.examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking charge-separation/BlockDeletion
+'Otherness.Block.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.paired_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.same_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.silent_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.silent_top' depends on axioms: [propext, Quot.sound]
+'Otherness.Block.rank_mod_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.even_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.one_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Charge.bit_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Charge.bit_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Charge.fuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Charge.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Charge.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Charge.missing_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking charge-separation/Transvection
+'Otherness.Return.reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Return.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Return.involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Return.isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Return.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Return.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking charge-separation/Motion
+'Separation.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.spectator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.binding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking charge-separation/Cone
+'Separation.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.noRoute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Otherness-Invariant/Invariant
+Checking Otherness-Propagation/Branch
+Checking Otherness-Propagation/Memory
+Checking Otherness-Propagation/Confinement
+Checking Otherness-Propagation/Controls
+Checking Otherness-Propagation/Schedule
+Checking Otherness-Propagation/Native
+'Otherness.Controls.native' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Controls.edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Otherness-Propagation/Link
+Checking memory-from-composition/Core
+'Core.induced_right' does not depend on any axioms
+'Core.induced_full' does not depend on any axioms
+'Core.hidden' does not depend on any axioms
+'Core.summary_separates' does not depend on any axioms
+'Core.three_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Core.right_congruence_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking memory-without-readout/Cuts
+Checking codex-composition-audit/Interfaces
+Occurrence.no_recovery (p q : ObeliskV6.Cocycles.Z2xZ2.G) (h : ¬Occurrence.elementary p q) :
+  ¬Forcing.Recovers (Perp.answers Occurrence.pairQuestions) (Occurrence.happens p q)
+Occurrence.noOperand :
+  ¬∃ decode,
+      ∀ (a b : Four.Idx),
+        Four.D a b = true →
+          (∀ (t : Four.Idx), Four.F t = Four.diff Four.D a b t) → decode (Occurrence.profile a b) = (a == 4 || b == 4)
+Otherness.Memory.noNewDirection {V : Type} [AddCommGroup V] [Module Otherness.Return.F V]
+  {B : LinearMap.BilinForm Otherness.Return.F V} (nd : B.Nondegenerate) (H : List V → V)
+  (eq : ∀ (q : V) (l : List V), H (List.map (Otherness.Return.turn B q) l) = Otherness.Return.turn B q (H l))
+  (l : List V) : H l ∈ Submodule.span Otherness.Return.F {v | v ∈ l}
+Otherness.Memory.cycle {V : Type} [AddCommGroup V] [Module Otherness.Return.F V]
+  {B : LinearMap.BilinForm Otherness.Return.F V} {G : V → V → V} (a : B.IsAlt) (nd : B.Nondegenerate)
+  (cov : Otherness.Memory.Natural B G) {s t : V} (edge : (B s) t = 1) (nz : G s t ≠ 0) (new : G s t ≠ s)
+  (moves : G s t ≠ t) {x y : V} (e : (B x) y = 1) : G x y = x + y ∧ G y (x + y) = x ∧ G (x + y) x = y
+Otherness.Link.fromOneMove {V A : Type} [AddCommGroup V] [Module Otherness.Return.F V]
+  {B : LinearMap.BilinForm Otherness.Return.F V} (S : A → Module.End Otherness.Return.F V) [Finite V] (alt : B.IsAlt)
+  (nd : B.Nondegenerate) (symmetry : Otherness.Branch.Covariant B (Otherness.Link.allows S))
+  (change : Otherness.Branch.Live (Otherness.Link.allows S)) (rev : ∀ (i : A), Function.Injective ⇑(S i)) :
+  ∃ w, Otherness.Schedule.universal S w
+'CodexCompositionAudit.occurrence_cannot_follow_from_static_postprocessing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CodexCompositionAudit.old_edge_join_survives_extension' depends on axioms: [propext]
+'CodexCompositionAudit.joined_occurrence_from_tagged_plans' depends on axioms: [propext]
+PASS 37 modules in one import environment

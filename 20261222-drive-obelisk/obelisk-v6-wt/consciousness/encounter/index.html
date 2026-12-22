@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When the past makes a difference · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#173535;font:16px/1.54 system-ui,sans-serif}main{max-width:1090px;padding:26px 5%;margin:auto}header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}header,footer,.tag,.small,button,code{font:13px/1.36 ui-monospace,monospace}header,.tag{letter-spacing:.05em;text-transform:uppercase;color:#456363}a{color:#146258}h1,h2{font:normal clamp(34px,4.5vw,54px)/1.06 Georgia;letter-spacing:-.03em;margin:28px 0 10px}h2{font-size:28px;margin-top:18px}p{margin:10px 0 16px;max-width:78ch}.small{color:#516464}.tag{font-size:12px;font-weight:600}.buttons{display:flex;gap:6px;flex-wrap:wrap}button{border:1px solid #9faeaa;background:#fffdf8;color:#173535;border-radius:6px;padding:8px 11px;cursor:pointer}button[aria-pressed=true],#end{background:#104f48;color:white}button:disabled{opacity:.45}button:hover{border-color:#0e433d}.layout{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;margin:18px 0 4px}.panel{background:#fffefa;border:1px solid #bbc9c1;border-radius:9px;padding:16px;min-width:0}svg{display:block;width:100%;max-height:316px}.note{color:#41605b;font-size:14px}strong{font-weight:600}#impact{color:#a54526}#verdict{background:#183f3d;color:#f8f8f1;border-radius:7px;padding:13px 15px;margin:12px 0}.count{font:30px Georgia}#stat{font-size:14px}.rail{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin:12px 0 8px}input{accent-color:#175c57;width:100%;min-width:0}#tape{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}#tape button{padding:5px 8px;min-width:26px}#tape button.used{background:#dceae0}#tape button.current{background:#a14622;color:white}.track{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}.track code{overflow-wrap:anywhere;letter-spacing:.06em;font-size:15px}.track span{width:42px;color:#5a6d65}mark{color:#8a3616;background:#ffddc8}footer{border-top:1px solid #b7c1ba;margin-top:22px;padding-top:13px}#proof{font-size:15px}details{margin-top:16px}summary{cursor:pointer;color:#12615a}
+@media(max-width:740px){.layout{grid-template-columns:1fr;gap:10px}.panel{padding:12px}svg{max-height:240px}main{padding:20px 4%}button{padding:7px 8px}.tag{font-size:11px}h2{font-size:23px}}
+</style>
+<main><header>Obelisk / Otherness <a href="README.md">Derivation ↗</a></header>
+<h1>When the past makes a difference</h1>
+<p>Two histories end at the same charge A. Only the second carries the memory mark d. Watch the same question after every exchange. When do the answers diverge, and when can we recover the original answer for every possible history?</p>
+<div class="buttons" id="presets"></div>
+<div class="layout"><div class="panel">
+<div class="row"><span class="tag">Comparisons seen</span><div class="count" id="count"></div></div>
+<svg id="graph" viewBox="0 0 340 306" role="img" aria-label="Pairs of original positions viewed through the changing question"></svg>
+<div class="note" id="legend"></div></div>
+<div class="panel">
+<div class="tag">Two histories · one question</div>
+<div class="track"><span>A</span><code id="zero"></code></div><div class="track"><span>A+d</span><code id="one"></code></div>
+<div id="impact"></div>
+<div id="verdict" aria-live="polite"></div>
+<div class="small" id="stat"></div>
+<h2>Why this order matters</h2><div id="proof"></div>
+</div></div>
+<div class="rail"><button id="home">Start</button><input id="time" type="range" min="0" aria-label="Number of turns"><button id="end">Finish</button></div>
+<div class="row"><div class="buttons"><button id="back">←</button><button id="next">→</button></div><span class="small" id="position"></span><button id="clear">Clear</button></div>
+<div id="tape"></div>
+<div class="row"><span class="tag">Append a turn</span><div class="buttons" id="add"></div></div>
+<p class="note">K is the recorded D turn, with axis D + d. Lowercase e acts on the register. The other turns A, B and C move internal charges. Each step below the slider can be selected. Appending replaces any remaining steps after the current position.</p>
+<details open><summary>How to read the six positions</summary>
+<p class="note">The question follows two original positions at a time. Each line joins one such pair. A colour split that puts an odd number of positions on each side and crosses every line is an ambiguity. Flipping all marks on one side reverses the old bit but leaves every answer unchanged. A triangle rules out every such split. The three answers around it give the old bit by XOR.</p></details>
+<footer><a href="../persistence/index.html">The original collision</a><a href="recovery.json">Obelisk trials</a><a href="check.log">Proof checks</a></footer></main>
+<script>
+const $=id=>document.getElementById(id), steps={A:[0,1],B:[0,2],C:[0,3],K:[0,4],e:[4,5]};
+const presets=[['Three-turn loop','KeK'],['Every turn, still blind','ABCKeAeBKC'.repeat(2)],['Fixed order','ABCKe'.repeat(6)],['Nine pairs','KAKBeKAeKBKCeKBeKCK'],['Ten pairs','KAKBeKAeKBKCeKBeKCKAK']];
+const par=x=>x.toString(2).split('1').length%2===0?1:0;
+function slots(x){const [a,b,c,f,g,t]=[1,2,4,8,16,32].map(v=>+(!!(x&v)));return [a^b^c^f,a,b,c,f^t,t^g^f]}
+function sig(x,P){const z=slots(x),b=par(z.reduce((n,v,i)=>n+(v<<i),0));return P.map(([i,k])=>b^z[i]^z[k]).join('')}
+let word='',n=0;
+function pick(w,i=w.length){word=w;n=Math.min(w.length,Math.max(0,i));draw()}
+function button(text,host,action){const b=document.createElement('button');b.textContent=text;b.onclick=action;$(host).append(b);return b}
+for(let [t,w] of presets)button(t,'presets',()=>pick(w));for(let a in steps)button(a,'add',()=>pick(word.slice(0,n)+a));
+function draw(){
+ const s=[0,1,2,3,4,5], pair=()=>s.slice(4).sort(),P=[pair()];
+ for(const t of word.slice(0,n)){let [i,k]=steps[t];[s[i],s[k]]=[s[k],s[i]];P.push(pair())}
+ const E=[...new Map(P.map(a=>[a.join(''),a])).values()];
+ let cut=Array.from({length:64},(_,i)=>i).find(x=>par(x)&&E.every(([i,k])=>((x>>i)^(x>>k))&1));
+ const u=sig(1,P),v=sig(17,P),hit=[...u].findIndex((a,i)=>a!==v[i]);
+ for(const [key,val] of [['zero',u],['one',v]])$(key).innerHTML=[...val].map((c,i)=>u[i]!==v[i]?'<mark>'+c+'</mark>':c).join('');
+ $('impact').textContent=hit===-1?'Same answers through step '+n+'.':'First difference at step '+hit+'.';
+ const records=new Map();
+ for(let x=0;x<32;x++)if(x!==16){let r=sig(x,P);records.set(r,(records.get(r)||0)|(1<<(((x>>3)^(x>>4))&1)))}
+ const amb=[...records.values()].filter(v=>v===3).length;
+ if(!!amb!==(cut!==undefined))throw Error('cut mismatch');
+ $('verdict').textContent=!amb?'The readings determine the old bit on all 31 states.':hit<0?'The stored mark is still invisible.':'The mark affects the answer. The old bit is still ambiguous.';
+ $('stat').textContent=records.size+' distinct answer strings · '+amb+' ambiguous';
+ $('proof').textContent=!amb?'No odd-sized split crosses every comparison. A decoder that knows this sequence can recover the original answer.':hit<0?'Every pair seen so far touches position 5. The memory difference cancels out of each reading.':'All lines cross the two colours shown. Both colours occur an odd number of times. Two opposite past answers can still give the same string.';
+ $('legend').textContent=(cut===undefined?'No hiding split remains. ':'Colours show a surviving ambiguity. ')+'Orange marks the current comparison.';
+ const points=s.map((_,i)=>[170+133*Math.sin(i*Math.PI/3),153-127*Math.cos(i*Math.PI/3)]);
+ let svg='';for(let [i,k] of [...E,P[n]]){let hot=String([i,k])===String(P[n]);svg+='<line x1="'+points[i][0]+'" y1="'+points[i][1]+'" x2="'+points[k][0]+'" y2="'+points[k][1]+'" stroke="'+(hot?'#ae4c25':'#69948e')+'" stroke-width="'+(hot?5:2.5)+'"/>'}
+ points.forEach(([x,y],i)=>{const fill=cut===undefined?'#214545':cut>>i&1?'#79548c':'#156f6d';svg+='<circle cx="'+x+'" cy="'+y+'" r="20" fill="'+fill+'" stroke="#fff" stroke-width="2"/><text x="'+x+'" y="'+(y+6)+'" fill="white" text-anchor="middle" font-size="18">'+i+'</text>'});
+ $('graph').innerHTML=svg;$('count').textContent=E.length+' / 15';
+ [...$('presets').children].forEach((b,i)=>b.setAttribute('aria-pressed',presets[i][1]===word));
+ $('time').max=word.length;$('time').value=n;$('position').textContent='Step '+n+' / '+word.length+' · pair '+P[n].join('–');
+ $('home').disabled=$('back').disabled=!n;$('end').disabled=$('next').disabled=n===word.length;$('tape').replaceChildren();
+ [...word].forEach((c,i)=>{const b=button(c,'tape',()=>{pick(word,i+1);$('tape').children[i].focus()});b.className=i+1===n?'current':i<n?'used':'';b.setAttribute('aria-label','Step '+(i+1)+' '+c)});
+}
+$('home').onclick=()=>pick(word,0);$('end').onclick=()=>pick(word);$('back').onclick=()=>pick(word,n-1);$('next').onclick=()=>pick(word,n+1);$('time').oninput=()=>pick(word,+$('time').value);$('clear').onclick=()=>pick('');
+pick('KeK')
+</script></html>

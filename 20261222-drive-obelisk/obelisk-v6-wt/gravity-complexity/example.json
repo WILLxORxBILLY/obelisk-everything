@@ -1,0 +1,96 @@
+{
+  "counters": [
+    "R0",
+    "R1",
+    "R2",
+    "S0",
+    "S1",
+    "S2",
+    "E0",
+    "E1",
+    "E2",
+    "T0",
+    "T1",
+    "T2"
+  ],
+  "packets": {
+    "z0": {
+      "hits": [
+        "R0",
+        "S2",
+        "E0"
+      ],
+      "early": true,
+      "sign": 1
+    },
+    "b0": {
+      "hits": [
+        "R0",
+        "S0",
+        "T0"
+      ],
+      "early": false,
+      "sign": 1
+    },
+    "z1": {
+      "hits": [
+        "R1",
+        "S0",
+        "E1"
+      ],
+      "early": true,
+      "sign": 1
+    },
+    "b1": {
+      "hits": [
+        "R1",
+        "S1",
+        "T1"
+      ],
+      "early": false,
+      "sign": 1
+    },
+    "z2": {
+      "hits": [
+        "R2",
+        "S1",
+        "E2"
+      ],
+      "early": true,
+      "sign": 1
+    },
+    "b2": {
+      "hits": [
+        "R2",
+        "S2",
+        "T2"
+      ],
+      "early": false,
+      "sign": 1
+    },
+    "x0": {
+      "hits": [
+        "E0",
+        "E1",
+        "E2"
+      ],
+      "early": false,
+      "sign": 1
+    },
+    "c0": {
+      "hits": [
+        "T0",
+        "T1",
+        "T2"
+      ],
+      "early": true,
+      "sign": -1
+    }
+  },
+  "baseline": [
+    "z0",
+    "z1",
+    "z2",
+    "c0"
+  ]
+}

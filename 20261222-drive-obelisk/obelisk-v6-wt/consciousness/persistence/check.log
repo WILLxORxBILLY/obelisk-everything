@@ -1,0 +1,90 @@
+Obelisk v6 b52ee00427ee9f7ac1e694f1b616ac3aac4450c8
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking BlockDeletion
+'Otherness.Block.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.paired_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.same_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.silent_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.silent_top' depends on axioms: [propext, Quot.sound]
+'Otherness.Block.rank_mod_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.even_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.one_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Charge.bit_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Charge.bit_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Charge.fuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Charge.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Charge.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Charge.missing_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Transvection
+'Otherness.Return.reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Return.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Return.involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Return.isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Return.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Return.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Device
+'Device.hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Device.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Device.twenty_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Device.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Device.obstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Device.words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Device.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Device.imperfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Device.invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Recall
+'Recall.recover' does not depend on any axioms
+'Recall.history_only' depends on axioms: [Quot.sound]
+'Recall.flatten' does not depend on any axioms
+'Recall.no_internal' depends on axioms: [Quot.sound]
+'Recall.dependence' depends on axioms: [propext]
+'Recall.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recall.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recall.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recall.exact_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Four
+'Four.two_paths' does not depend on any axioms
+'Four.all_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.reader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.never' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.enabled' depends on axioms: [propext, Classical.choice, Quot.sound]
+The four named turns give 120 permutations.
+0 historical bits, 16 reachable records, 1 history-only labels
+1 historical bits, 31 reachable records, 5 history-only labels
+2 historical bits, 56 reachable records, 20 history-only labels
+3 historical bits, 91 reachable records, 60 history-only labels
+4 historical bits, 126 reachable records, 120 history-only labels
+All histories represented by 126 source and joint-output pairs.
+31 states with all starts, 21 with original weight at most two.
+Current charge, two starting charges with opposite answers, shortest named routes
+0 (0, '0', 'idle') absent
+A (0, 'A', 'idle') (1, 'AD', 'D')
+B (0, 'B', 'idle') (1, 'BD', 'D')
+AB (0, 'AB', 'idle') (2, 'AD', 'DB')
+C (0, 'C', 'idle') (1, 'CD', 'D')
+AC (0, 'AC', 'idle') (2, 'AD', 'DC')
+BC (0, 'BC', 'idle') (2, 'BD', 'DC')
+ABC (0, 'ABC', 'idle') (1, 'ABCD', 'D')
+D (2, 'A', 'DA') (0, 'D', 'idle')
+AD (1, 'A', 'D') (0, 'AD', 'idle')
+BD (1, 'B', 'D') (0, 'BD', 'idle')
+ABD (2, 'ABC', 'DC') (0, 'ABD', 'idle')
+CD (1, 'C', 'D') (0, 'CD', 'idle')
+ACD (2, 'ABC', 'DB') (0, 'ACD', 'idle')
+BCD (2, 'ABC', 'DA') (0, 'BCD', 'idle')
+ABCD (1, 'ABC', 'D') (0, 'ABCD', 'idle')
+Exact historical probes: ABCe ABCde
+All three trace lines give exactly two choices per generator and 48 total lift menus.
+Controls A B C Dd : 120 maps, no hidden exchange
+Controls A B C Dd d e : 5040 maps, no hidden exchange
+Controls A B C Dd e d ABCe : 40320 maps, no hidden exchange
+All 35 missing nonzero axes individually suffice. Nine-turn word checked on 64 inputs.
+n = 4 one-bit state count 31 all historical coordinates 126 full cycle, every k checked
+n = 6 one-bit state count 127 all historical coordinates 1716 full cycle, every k checked
+n = 8 one-bit state count 511 all historical coordinates 24310 full cycle, every k checked
+n = 10 one-bit state count 2047 all historical coordinates 352716 full cycle, every k checked

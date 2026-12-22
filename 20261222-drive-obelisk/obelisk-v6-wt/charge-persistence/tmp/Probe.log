@@ -1,0 +1,30 @@
+Finset.preimage.{u, v} {α : Type u} {β : Type v} (s : Finset β) (f : α → β) (hf : Set.InjOn f (f ⁻¹' ↑s)) : Finset α
+/Users/will/Developer/obelisk-v6-wt/charge-persistence/Probe.lean:3:7: error(lean.unknownIdentifier): Unknown constant `Finset.card_preimage_of_injective`
+/Users/will/Developer/obelisk-v6-wt/charge-persistence/Probe.lean:4:7: error(lean.unknownIdentifier): Unknown constant `Finset.card_preimage_of_bijective`
+Finset.coe_preimage.{u, v} {α : Type u} {β : Type v} {f : α → β} (s : Finset β) (hf : Set.InjOn f (f ⁻¹' ↑s)) :
+  ↑(s.preimage f hf) = f ⁻¹' ↑s
+Finset.card_le_card.{u_1} {α : Type u_1} {s t : Finset α} : s ⊆ t → s.card ≤ t.card
+Finset.eq_of_subset_of_card_le.{u_1} {α : Type u_1} {s t : Finset α} (h : s ⊆ t) (h₂ : t.card ≤ s.card) : s = t
+hasSum_sum_of_ne_finset_zero.{u_1, u_2} {α : Type u_1} {β : Type u_2} [AddCommMonoid α] [TopologicalSpace α]
+  {L : SummationFilter β} {f : β → α} {s : Finset β} (hf : ∀ b ∉ s, f b = 0) [L.LeAtTop] : HasSum f (∑ b ∈ s, f b) L
+HasSum.nonneg.{u_1, u_3} {ι : Type u_1} {α : Type u_3} {L : SummationFilter ι} [AddCommMonoid α] [Preorder α]
+  [IsOrderedAddMonoid α] [TopologicalSpace α] [OrderClosedTopology α] {g : ι → α} {a : α} [L.NeBot]
+  (h : ∀ (i : ι), 0 ≤ g i) (ha : HasSum g a L) : 0 ≤ a
+Nat.find {p : ℕ → Prop} [DecidablePred p] (H : ∃ n, p n) : ℕ
+Nat.find_min {p : ℕ → Prop} [DecidablePred p] (H : ∃ n, p n) {m : ℕ} : m < Nat.find H → ¬p m
+Nat.find_min' {p : ℕ → Prop} [DecidablePred p] (H : ∃ n, p n) {m : ℕ} (h : p m) : Nat.find H ≤ m
+exists_nat_gt.{u_1} {R : Type u_1} [Semiring R] [PartialOrder R] [IsStrictOrderedRing R] [Archimedean R] (x : R) :
+  ∃ n, x < ↑n
+exists_lt_of_csInf_lt.{u_1} {α : Type u_1} [ConditionallyCompleteLinearOrder α] {s : Set α} {b : α} (hs : s.Nonempty)
+  (hb : sInf s < b) : ∃ a ∈ s, a < b
+Set.indicator_of_mem.{u_1, u_3} {α : Type u_1} {M : Type u_3} [Zero M] {s : Set α} {a : α} (h : a ∈ s) (f : α → M) :
+  s.indicator f a = f a
+Set.indicator_of_notMem.{u_1, u_3} {α : Type u_1} {M : Type u_3} [Zero M] {s : Set α} {a : α} (h : a ∉ s) (f : α → M) :
+  s.indicator f a = 0
+Set.indicator_singleton.{u_6, u_7} {ι : Type u_6} [DecidableEq ι] {M : Type u_7} [Zero M] (i : ι) (f : ι → M) :
+  {i}.indicator f = Pi.single i (f i)
+Set.indicator.{u_1, u_3} {α : Type u_1} {M : Type u_3} [Zero M] (s : Set α) (f : α → M) (x : α) : M
+Finset.sum_le_card_nsmul.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [AddCommMonoid N] [Preorder N] [AddLeftMono N]
+  (s : Finset ι) (f : ι → N) (n : N) (h : ∀ x ∈ s, f x ≤ n) : s.sum f ≤ s.card • n
+Set.not_subset.{u} {α : Type u} {s t : Set α} : ¬s ⊆ t ↔ ∃ a ∈ s, a ∉ t
+Finset.not_subset.{u_1} {α : Type u_1} {s t : Finset α} : ¬s ⊆ t ↔ ∃ x ∈ s, x ∉ t

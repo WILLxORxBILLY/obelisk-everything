@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a comparison be the last?</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f3ed;color:#162932;margin:0;font:17px/1.45 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:4vw 20px}
+small,.label{font:700 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}
+h1{font:normal clamp(36px,5vw,62px)/1.04 Georgia,serif;margin:.35em 0}
+p{max-width:78ch;margin:12px 0 20px}nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+button{font:inherit;cursor:pointer;border:1px solid #b4b8b5;background:#fffdf8;color:inherit;border-radius:6px;padding:8px 12px}
+button:hover,button:focus-visible{outline:2px solid #384f89;outline-offset:2px}
+section{background:white;border:1px solid #dcdcd1;border-radius:12px;margin-bottom:12px;padding:20px}
+.line{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:10px 0 16px}
+.line button{display:grid;text-align:left;gap:6px;background:#e5f3f0;color:#095b51;border-color:#acccc3}
+.line button[aria-pressed=false]{background:#fbe9dc;color:#913d1e;border-color:#e4b392}
+strong,output{font:600 19px/1.4 ui-monospace,monospace}
+output{display:block;overflow-wrap:anywhere}section p{margin:6px 0 0}
+footer{margin-top:24px;border-top:2px solid;padding-top:16px}
+@media(max-width:635px){.line{grid-template-columns:1fr;gap:7px}.line button{grid-template-columns:auto 1fr;align-items:center}.line span{text-align:right}body{font-size:15px}strong,output{font-size:16px}section{padding:13px}}
+</style>
+<main>
+<small>Obelisk &nbsp; / &nbsp; Internal comparison</small>
+<h1>Can a comparison be the last?</h1>
+<p>Each cell turns about the other. Both can read the original pair together, or the second can read the first cell’s fresh answer. Change the timing for any pair below. The rule repeats whenever that pair returns. Here Z = A + B.</p>
+<nav><button id="none">All together</button><button id="mixed">One interruption</button><button id="all">All fresh</button></nav>
+<div id="panels"></div>
+<footer aria-live="polite"><small>From all six live starts</small><h2 id="total"></h2><p id="proof"></p></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),names=['0','A','B','Z'],show=([x,y])=>'('+names[x]+', '+names[y]+')'
+const live=([x,y])=>!!(x&&y&&x!==y)
+const rows=[[[1,2],[3,1],[2,3]],[[2,1],[3,2],[1,3]]]
+const states=rows.flat(),choices=[]
+function step(s){
+ if(!live(s))return s
+ const [x,y]=s,i=states.findIndex(t=>show(t)===show(s))
+ return [x^y,choices[i]?x:x^y]
+}
+function path(s){
+ let p=[s]
+ for(let j=0;j<3;j++)p.push(step(p[j]))
+ return p
+}
+rows.forEach((row,r)=>{
+ const box=document.createElement('section')
+ box.innerHTML='<div class="label">From '+show(row[0])+'</div><div class="line"></div><output></output><p></p>'
+ row.forEach((s,j)=>{
+  let b=document.createElement('button'),i=3*r+j
+  b.innerHTML='<strong>'+show(s)+'</strong><span></span>'
+  b.onclick=()=>{choices[i]=!choices[i];draw()}
+  box.querySelector('.line').appendChild(b)
+ })
+ el('panels').appendChild(box)
+})
+function draw(){
+ document.querySelectorAll('.line button').forEach((b,i)=>{
+  b.setAttribute('aria-pressed',String(choices[i]))
+  b.querySelector('span').textContent=choices[i]?'Fresh read':'Together'
+ })
+ document.querySelectorAll('section').forEach((box,r)=>{
+  const p=path(rows[r][0])
+  box.querySelector('output').textContent=p.map(show).join(' → ')
+  box.querySelector('p').textContent=live(p[3])?'Four response profiles remain. The cycle repeats.':'One response profile remains. Every internal pairing now gives zero.'
+ })
+ const n=states.filter(s=>live(path(s)[3])).length
+ el('total').textContent=n+' of 6 can keep distinguishing forever.'
+ const lost=states.find(s=>!live(step(s)))
+ el('proof').textContent=lost?'Could the final pair tell you if comparison was possible one step ago? Both '+show(lost)+' and the already silent '+show(step(lost))+' end at '+show(step(lost))+'. They give opposite answers.':'The current pairing answers a question about the past. It is one exactly when an internal distinction was available one step ago. All ten silent starts stay silent.'
+}
+function set(mask){states.forEach((s,i)=>choices[i]=!!(mask&(1<<i)));draw()}
+el('all').onclick=()=>set(63);el('none').onclick=()=>set(0);el('mixed').onclick=()=>set(61);set(61)
+</script></html>

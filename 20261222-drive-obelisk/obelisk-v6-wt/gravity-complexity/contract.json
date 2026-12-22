@@ -1,0 +1,50 @@
+{
+  "claim_id": "obelisk-inference-20261211",
+  "mathematics": {
+    "assertion_tested": "Check the finite counter reduction independently against subset enumeration, predictions against actual port congruences, squared-error bounds against explicit sign histories and all small allocations.",
+    "coefficient_domain": "Integers and exact rational arithmetic",
+    "conventions": "One hit required per counter. z and c early. Signed variant c negative. Standard basis (a,b,p,q). Sum of squared operator entries.",
+    "inputs": [
+      "backend.py",
+      "emit.py",
+      "records.py",
+      "example.json",
+      "checks.py"
+    ],
+    "bounds": {
+      "tripartite_groups": 3,
+      "group_sizes": [
+        1,
+        2
+      ],
+      "q2_test": "all 256 subfamilies of 8 triples",
+      "walk_orders": "0 through 6",
+      "minimax_row_sizes": "2 through 5",
+      "allocations": "all totals at most K for K=0 through 6"
+    },
+    "non_claims": [
+      "No empirical gravity test",
+      "No proof or disproof of P=NP",
+      "No algorithmic time bound inferred from search",
+      "No selection of physical dynamics from computation"
+    ]
+  },
+  "execution_artifacts": [
+    "backend.py",
+    "emit.py",
+    "records.py",
+    "example.json",
+    "checks.py"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.9.6"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

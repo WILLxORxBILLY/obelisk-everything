@@ -1,0 +1,50 @@
+{
+  "claim_id": "exchange-memory-decoder",
+  "mathematics": {
+    "assertion_tested": "Every ordered injective table of sizes two through five on infinity,-1,0,1,2 is inverted by m gates. Check the saved inverse circuits and exact cover witnesses, control grids and numerical bounds.",
+    "coefficient_domain": "Rational projective slopes, integer grid indices and exact integers",
+    "conventions": "None means infinity. S skips equal anchors. A label selects a straight-line decoder.",
+    "inputs": [
+      "All ordered injective tables on the five-point pool",
+      "Ten ports infinity and -3 through 5, rounds 1 through 5",
+      "Positive 2..9, symmetric infinity and -3..3, cluster 17*j for j=1..10, rounds 1 and 2",
+      "Modular grids 2 through 128"
+    ],
+    "bounds": {
+      "table_size": [
+        2,
+        5
+      ],
+      "gate_solver_budget": [
+        0,
+        1
+      ],
+      "grid_rounds": [
+        0,
+        10
+      ],
+      "ten_grid_max": 24
+    },
+    "non_claims": [
+      "No search over 2^64 inputs or all ten-gate programs. General arguments are written separately.",
+      "Finite grid control checks use angle indices."
+    ]
+  },
+  "execution_artifacts": [
+    "check.py",
+    "one_gate.py",
+    "interpolate.py",
+    "evidence/reference.py"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.16"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

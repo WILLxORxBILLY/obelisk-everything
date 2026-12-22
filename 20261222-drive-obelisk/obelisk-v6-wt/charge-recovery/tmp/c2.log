@@ -1,0 +1,22 @@
+'Forcing.Closure.recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forcing.Closure.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forcing.Closure.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+/Users/will/Developer/obelisk-v6-wt/charge-recovery/Closure.lean:196:32: error: unsolved goals
+case false.true.true
+⊢ (-(1 / 2 * Complex.I * Complex.I) + -(1 / 2 * Complex.I * Complex.I) = 1 ∨
+      2 * (-(1 / 2 * Complex.I * Complex.I) + -(1 / 2 * Complex.I * Complex.I)) = -2) ∧
+    ¬2 * (-(1 / 2 * Complex.I * Complex.I) + -(1 / 2 * Complex.I * Complex.I)) = -1
+
+case true.true.true
+⊢ (1 / 2 * Complex.I * Complex.I + 1 / 2 * Complex.I * Complex.I = 1 ∨
+      2 * (1 / 2 * Complex.I * Complex.I + 1 / 2 * Complex.I * Complex.I) = -2) ∧
+    ¬2 * (1 / 2 * Complex.I * Complex.I + 1 / 2 * Complex.I * Complex.I) = -1
+/Users/will/Developer/obelisk-v6-wt/charge-recovery/Closure.lean:204:19: error: unexpected token 'ᴴ'; expected ':=', 'where' or '|'
+/Users/will/Developer/obelisk-v6-wt/charge-recovery/Closure.lean:204:4: error: Type mismatch
+  B * rhoPlus * B
+has type
+  Matrix (Fin 2) (Fin 2) ℂ
+but is expected to have type
+  Prop
+'Forcing.Closure.from_scores' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Forcing.Closure.crossed_reference' does not depend on any axioms

@@ -1,0 +1,1 @@
+- 2026-12-12 — [Backup versus exchange count](research/records/2026-12-12-exchange-memory.md) — **Proved under the stated hypotheses.** The worst-case dyadic law is exact and the terminal backup cost can fall back to zero after an arbitrarily high earlier requirement.

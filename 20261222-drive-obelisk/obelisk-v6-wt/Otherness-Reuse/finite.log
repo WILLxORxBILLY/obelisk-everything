@@ -1,0 +1,19 @@
+2 bits, required stop codes 3 if current visible to encoder 2
+stop capacity 0 legal / exact / exact with symmetric status 1 1 1
+stop capacity 1 legal / exact / exact with symmetric status 8 4 1
+stop capacity 2 legal / exact / exact with symmetric status 27 13 1
+stop capacity 3 legal / exact / exact with symmetric status 64 34 7
+stop capacity 4 legal / exact / exact with symmetric status 125 73 25
+4 bits, required stop codes 15 if current visible to encoder 8
+6 bits, required stop codes 63 if current visible to encoder 32
+8 bits, required stop codes 255 if current visible to encoder 128
+Core 2 archived pair 6 states ['decoder']
+Core 2 report frozen 3 states ['decoder']
+Core 2 report followed by another report 6 states ['decoder']
+Core 2 blank stop with current retained 3 states ['collision']
+Core 2 one privileged stop 6 states ['decoder']
+Core 4 archived pair 120 states ['decoder']
+Core 4 report frozen 15 states ['decoder']
+Core 4 report followed by another report 120 states ['decoder']
+Core 4 blank stop with current retained 15 states ['collision']
+Core 4 one privileged stop 120 states ['decoder']

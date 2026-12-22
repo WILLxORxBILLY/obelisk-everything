@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The turn the cell did not take · Obelisk</title>
+<style>
+:root{--paper:#faf8f1;--ink:#132e30;--quiet:#485f60;--green:#007160;--accent:#ab4525;--light:#e2eee6;--line:#c9d5cb;--mono:ui-monospace,'SF Mono',Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);scroll-padding-top:1.3rem}
+body{margin:0;font:clamp(18px,1.28vw,21px)/1.65 Georgia,'Iowan Old Style',serif}
+nav,footer{display:flex;justify-content:space-between;align-items:center;font:600 14px var(--sans);max-width:1020px;margin:0 auto;padding:20px 25px;gap:14px;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--line)}nav a,footer a{text-decoration:none}
+a{color:var(--green);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+main{max-width:730px;width:calc(100% - 44px);margin:0 auto}
+header{padding:clamp(40px,7vw,85px) 0 0}
+.eyebrow,.caps,figcaption,.tiny,.key,output,button{font:600 12px/1.5 var(--mono);letter-spacing:.035em}
+.eyebrow,.caps{color:var(--green);letter-spacing:.09em;text-transform:uppercase}
+h1,h2,h3{line-height:1.09;text-wrap:balance;margin:0;letter-spacing:-.035em;font-weight:500}
+h1{font-size:clamp(3rem,7.9vw,5.4rem);line-height:.985;margin:.28em 0 .35em}
+header p{font-size:1.3em;line-height:1.4;color:var(--quiet);max-width:650px}
+h2{font-size:clamp(1.8em,4.5vw,2.55em);margin:1.65em 0 .45em}
+h3{font-size:1.6em;margin-top:1.45em}
+p{margin:.8em 0 1em}
+li{margin:.65em 0}
+ol,ul{padding-left:1.3em}li::marker{color:var(--green)}
+.math{overflow:auto;margin:1.2em auto;padding:3px;font-size:clamp(.85em,2.4vw,1.22em)}
+math{min-width:max-content}
+figure{margin:1.8em 0;border-top:2px solid var(--green);border-bottom:1px solid var(--line);padding:1em 0}
+figure.wide{background:#f1f4ec;padding:24px;border-bottom:2px solid var(--green)}
+@media(min-width:960px){figure.wide{margin-left:-85px;margin-right:-85px;padding:28px 35px}}
+figure h3{font-size:1.65em;margin:.32em 0 .25em}
+figure p,figure label,figure summary,figure table{font:400 16px/1.45 var(--sans)}
+figure p{margin:.55em 0 .8em;color:var(--quiet)}
+figcaption{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--quiet);letter-spacing:0;margin-top:1em}
+button{cursor:pointer;font-family:var(--sans);font-size:14px;letter-spacing:0;border:1px solid var(--green);color:var(--green);background:transparent;border-radius:5px;padding:8px 12px}
+button.major,button[aria-pressed=true]{color:white;background:var(--green)}
+button:hover{box-shadow:0 0 0 2px #97c9b7}
+:focus-visible{outline:3px solid #c44b0b;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:15px 28px;margin:16px 0 18px}
+.controls label{display:grid;grid-template-columns:auto auto;align-items:center;font-weight:600}
+output{font-size:15px;text-align:right;color:var(--green)}
+input[type=range]{width:100%;margin:8px 0 4px;grid-column:1/3;accent-color:var(--green);cursor:pointer}
+.spinview{display:grid;grid-template-columns: .87fr 1.13fr;align-items:center;gap:12px}
+svg{display:block;width:100%;overflow:visible}
+svg text{font:13px var(--mono);fill:var(--quiet)}
+.stroke{stroke:var(--line);fill:none}
+.key{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;color:var(--quiet);letter-spacing:0}
+.rust{color:var(--accent)}.teal{color:var(--green)}
+.numeric{font-variant-numeric:tabular-nums}
+.score{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:16px;border-top:1px solid var(--line);padding:12px 0 0}
+.score>div{padding:0 14px;border-left:1px solid var(--line)}
+.score>div:first-child{padding-left:0;border:0}
+.score b{display:block;font:500 clamp(21px,4vw,32px)/1.4 var(--mono)}
+.tiny{font-family:var(--sans);font-size:13px;letter-spacing:0;color:var(--quiet)}
+.sentence{padding:12px 14px;border-left:3px solid var(--green);color:var(--ink);background:var(--light)}
+.worlds{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.worlds>div{text-align:center}
+.worlds svg{max-width:280px;margin:auto}
+.worlds p{font-size:14px;margin:0}
+.worlds h4{font:600 15px var(--sans);margin:8px 0 3px}
+main>table{font:15px/1.5 var(--sans);overflow-wrap:anywhere}.slot-wrap{margin:1em 0;overflow-x:auto}.slot-wrap svg{min-width:480px}#raster text{font:13px var(--mono)}.lamp{color:#9d3f24}
+table{border-collapse:collapse;width:100%;color:var(--ink);font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:8px 5px;text-align:left}
+td:nth-child(n+2),th:nth-child(n+2){text-align:right}
+th{font-weight:600}
+.tip{padding-top:8px}
+tbody tr:last-child td{border:0}
+footer{border-top:1px solid var(--line);margin-top:65px;padding:30px 24px 60px;color:var(--quiet)}
+@media(max-width:700px){
+nav{padding:14px 16px;gap:10px;font-size:13px}.spinview,.controls{grid-template-columns:1fr}
+.spinview>div:first-child{max-width:270px;justify-self:center;width:100%}
+.spinview>div:last-child{width:100%}
+figure.wide{margin-left:-12px;margin-right:-12px;padding:16px 12px}.worlds{gap:2px}.worlds svg text{font-size:16px}
+.score b{font-size:19px}.score>div{padding:0 6px}.tiny{font-size:12px}
+figure table{font-size:14px}.controls{gap:6px}.row button{padding:8px;font-size:13px}.key{font-size:11px}
+h1{font-size:clamp(2.95rem,12vw,4rem)}header p{font-size:1.13em}
+}
+@media print{body{font-size:11pt}nav,button,input,footer{display:none}figure{break-inside:avoid}h2,h3{break-after:avoid}figure.wide{margin-left:0;margin-right:0;padding:12px}header{padding:0}a{text-decoration:none}figure h3{margin:0}figure p,figcaption{font-size:11pt}h1{font-size:44pt}svg{max-height:185px}}
+</style>
+</head>
+<body>
+<nav id="top" aria-label="Sections"><a href="#timing">Observation</a><a href="#sign">The sign</a><a href="#roll">Spin ↗</a><a href="#twoworlds">Memory ↗</a><a href="#slots">One loop ↗</a><a href="#test">Tests</a></nav>
+<noscript>JavaScript enables the three diagrams. All of the reasoning is available below.</noscript>
+<main><header><div class="eyebrow">OBELISK &nbsp; / &nbsp; THE LIGHT INQUIRY &nbsp; + &nbsp; 01</div><h1>The turn the cell did not take</h1>
+<p><em>If a living thing can turn, the same light can tell it more. If it can remember the turn, can it learn something about a movement it has yet to make?</em></p>
+</header><h2 id="body">What belongs to the cell?</h2>
+<p><strong>This is an application.</strong> The <a href="../otherness/Otherness.html">foundation in otherness</a> asks which comparisons can be specified independently. Here we add an actual organism, light, physical motion, elapsed time and conditions for measuring behavior. The distinction between two possible readings is mathematical. A cell that remembers either reading needs a physical explanation.</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://classics.mit.edu/Aristotle/soul.2.ii.html">Aristotle, <em>On the Soul</em> II.7</a>, puts something between the coloured object and the eye. He asks what has to happen in the medium for the object to be seen. Give the eye to a creature that can swim. Now the creature itself can change what lies between its receptor and the light. The medium belongs in the explanation twice. It carries the influence in, and it is where the consequences of acting come back.</p>
+<p>Consider a single green alga, <em>Chlamydomonas reinhardtii</em>. It swims with two flagella and rolls around its long axis. Its light-sensitive apparatus sits on one side. <strong>When the body rotates, a steady light from the side becomes a succession of brighter and dimmer moments at the receptor.</strong> A change in the relative beating of its flagella at the right phase of the roll steers the cell. In a study of three immobilized cells, the estimated turning response peaked broadly around two cycles per second, close to the typical roll rate of free swimmers. It has made a spatial difference available in time. <a target="_blank" rel="noopener noreferrer" href="https://www.damtp.cam.ac.uk/user/gold/pdfs/Phototaxis.pdf">Leptos and colleagues, 2023, introduction and Fig. 13</a>.</p>
+<p>Imagine watching only the lamp. Nothing happens. Watch the receptor and there is a rhythm. Watch the swimmer and there is a route. Which is the signal? It depends which of these physical relations the receiving machinery can use.</p>
+<h2 id="voltage">Electricity has a definite job</h2>
+<p>Light opens ion channels, charged particles move, and the voltage across the membrane changes. A <strong>current</strong> measures charge per unit time. <strong>Voltage</strong> measures a difference in electric potential, in energy per unit charge. The same voltage can accompany different ion flows. This matters because a cell can respond both to a voltage and to the presence of a particular ion in a particular place. <a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2483371/">Berthold et al., 2008</a> identify an early light-dependent electrical event in the alga. <a target="_blank" rel="noopener noreferrer" href="https://pubmed.ncbi.nlm.nih.gov/9284306/">Holland et al., 1997</a> distinguish the receptor current from a fast flagellar current in a separate response, a sudden reversal following a light shock.</p>
+<p>A ciliate makes the point especially clearly. When <em>Paramecium</em> bumps something at the front, calcium enters, the membrane depolarizes and the cilia can reverse, sending it backward. At the rear, potassium leaves, the membrane hyperpolarizes and the cell speeds forward. <strong>A push can mean back up or hurry along, according to where the body met the world.</strong> <a target="_blank" rel="noopener noreferrer" href="https://pubmed.ncbi.nlm.nih.gov/5768366/">Naitoh and Eckert, 1969</a>.</p>
+<p>Now look inside that single cell. The voltage change spreads so quickly that opposite ends are nearly at the same electric potential. Even so, anterior cilia reverse sooner and more strongly than posterior cilia. A theory that assigns each cilium its motion from the same instantaneous voltage alone misses this difference. Local sensitivity and regional currents remain possible explanations. <a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2203010/">Eckert and Naitoh, 1970, Fig. 5 and discussion</a>.</p>
+<p>In the alga the loop runs through light, charge, motion and the next encounter. In the ciliate the loop can begin with contact. No individual charge has to make that trip. The photons bring energy as well as directional structure. Equal energy over a turn can support different courses. There is no need to detach light from energy, or to equate entropy with either.</p>
+<h2 id="timing">What changes before the turn?</h2>
+<p>In <a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12184369/">Wang and Tsang, 2025, Figs. 1–2</a>, individual green algae repeatedly swam toward and away from a steady light source at intermediate intensity. A change in the light at the source was unnecessary. The actual light reaching the rolling eyespot could still change.</p>
+<p>The researchers measured how the roll of the eyespot lined up with the helix of the swimming path. Call the offset between those two cycles α. While cells were still swimming <strong>away</strong>, the estimated mean α differed between the first and second halves of that leg.</p>
+<figure>
+<div class="caps">01 &nbsp; / &nbsp; Measured phase offset</div>
+<table aria-label="Mean phase offset in radians and standard error">
+<thead><tr><th>Direction</th><th>Portion of leg</th><th>Mean α ± SEM (rad)</th></tr></thead>
+<tbody>
+<tr><td>Away</td><td>First half</td><td>4.54 ± 0.30</td></tr>
+<tr><td>Away</td><td>Second half</td><td>2.24 ± 0.44</td></tr>
+<tr><td>Toward</td><td>Whole leg</td><td>1.89 ± 0.36</td></tr>
+</tbody></table>
+<figcaption>Wang and Tsang, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12184369/" target="_blank" rel="noopener noreferrer">Fig. 2C–D and Results</a>. Six cells supplied 34 samples during retreat and 21 during approach. SEM denotes standard error of the mean.</figcaption>
+</figure>
+
+
+<p>The second value was already close to the value during approach. The phase relation was changing while the old direction of travel persisted. The authors explain the delay using adaptation and swimming dynamics. A physical change can predict an upcoming turn without the cell having predicted anything.</p>
+<p>These are averages over portions of trajectories. The halves were defined using the eventual turning times. That retrospective alignment matters. A real-time forecast would have to succeed on new cells without knowing when the turn will come. The α measured here relates two motions. The adjustable delay in the model below is a different quantity.</p>
+<p>Why would approaching the light sometimes be useful and sometimes costly? <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1073/pnas.1100592108">Wakabayashi et al., 2011</a> link reversals in the alga to internal redox conditions. <a target="_blank" rel="noopener noreferrer" href="https://pubmed.ncbi.nlm.nih.gov/27122315/">Ueki et al., 2016</a> show that cell optics can invert the relationship. Even a simple claim like “the cell wants more light” runs together how much light reaches it, which direction it registers, and what more light would do to it.</p>
+<h2 id="sign">When does a current become a sign?</h2>
+<p><a target="_blank" rel="noopener noreferrer" href="https://www.sholetteseminars.com/wp-content/uploads/2020/01/Uexkull-A-Stroll-Through-the-Worlds-of-Animals-and-Men-1.pdf#page=4">Jakob von Uexküll’s functional circle, Fig. 3</a>, closes through an object in the world. Something the organism can detect leads to something it can do, changing the next encounter. Its <em>Umwelt</em> is the world available through those powers. <a target="_blank" rel="noopener noreferrer" href="https://equilibrium-uamc.com.mx/wp-content/uploads/2011/05/canguilhemlivingmilieu.pdf#page=15">Georges Canguilhem, <em>The Living and Its Milieu</em></a>, adds a question about value. Which differences matter to a living thing with needs of its own?</p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://cspeirce.com/menu/library/bycsp/ms7/ms7gf.htm">Charles S. Peirce</a> gives us a reason to keep the words <em>signal</em>, <em>sign</em> and <em>symbol</em> apart. In his account something stands for an object through a further interpretation. An index owes its reference to a real connection, as a weathercock does to the wind. A symbol works through a general rule or habit. A sign can have more than one of these aspects. Conscious speech is a demanding example, hardly the starting condition. <a target="_blank" rel="noopener noreferrer" href="https://colorysemiotica.wordpress.com/wp-content/uploads/2014/08/peirce-collectedpapers.pdf">Peirce, CP 2.248–249</a>.</p>
+<p>Here is my proposed reading of the swimmer.</p>
+<ul>
+<li><strong>Signal.</strong> The timing of the current varies with the direction of light, and the organism can use that timing to steer.</li>
+<li><strong>Candidate index.</strong> The timing stands for a bearing to the extent that the rest of the swimming system treats it as evidence of where the light is. A misleading optical arrangement could preserve the motor response while sending it the wrong way.</li>
+<li><strong>Biological value.</strong> “Light comes from there” and “going there will help me” can come apart. To establish the second reading, specify an independent outcome, such as subsequent physiological performance. Show why the cue usually tracks it and how an intact response can lead to a worse outcome when the relation fails.</li>
+<li><strong>Symbol.</strong> Evidence that a system can use the same rule across distinct carriers, or acquire a changed mapping and transfer it to new cases, would strengthen a symbolic reading. That is a proposed evidential test. A reversal by itself establishes very little about a general interpretive habit.</li>
+</ul>
+<p>Here is the philosophical gain. A current can flow perfectly while the guidance it supplies is wrong. That possibility of error forces us to say what the guidance was about and in relation to whose condition it counted as good.</p>
+<h2 id="spin">What rotation buys</h2>
+<p>Take a flat mathematical detector with one directional sensor. Give it a constant background b, a fixed contrast a and a source at bearing θ. At body angle φ it reads</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>s</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003D5;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>b</mi><mo>&#x0002B;</mo><mi>a</mi><mi>cos</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003D5;</mi><mo>&#x02212;</mo><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mi>b</mi><mo>&#x02265;</mo><mi>a</mi><mo>&#x0003E;</mo><mn>0</mn><mo>&#x0002E;</mo></mrow></math></div>
+
+<p>This is an idealization. A real eyespot has directional screening, and a swimmer has three-dimensional mechanics, adaptation and delays. Here <em>spin</em> means ordinary rotation. We need no hypothesis about intrinsic quantum spin.</p>
+
+<figure class="wide" id="roll">
+<div class="caps">02 &nbsp; / &nbsp; Mathematical model</div>
+<h3>One eye turning in steady light</h3>
+<p>Watch the black dot sample the light. Change the delay by half a turn. The green arrow shows twice the average push over one full cycle.</p>
+<div class="spinview">
+<div><svg viewBox="0 0 305 290" role="img" aria-label="Rotating sensor, direction of light and net response drawn from one center">
+<defs>
+<marker id="arrow" markerWidth="6" markerHeight="6" orient="auto" refX="5" refY="3"><path d="M0 0L6 3L0 6Z" fill="#007160"/></marker>
+</defs>
+<g transform="translate(152 144)">
+<circle r="120" class="stroke"/><path class="stroke" d="M-120 0H120M0 -120V120" stroke-dasharray="3 4"/>
+<circle r="67" stroke="#b2c4ba" stroke-width="1.6" fill="#e0eae2"/>
+<g id="sun"><path d="M0 0H120" stroke="#ab4525" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="120" r="10" fill="#c4572e"/><circle cx="120" r="15" fill="none" stroke="#de8e6a"/></g>
+<g id="axis"><path d="M0 0H67" stroke="#132e30" stroke-width="2.3"/><circle cx="67" r="8.5" fill="#132e30" stroke="#fff" stroke-width="2"/></g>
+<path id="push" d="M0 0H92" stroke="#007160" stroke-width="4" marker-end="url(#arrow)"/>
+<circle r="4.5" fill="#132e30"/>
+</g></svg>
+<div class="key"><span>● sensor</span><span class="rust">● light</span><span class="teal">➜ response</span></div></div>
+<div><svg viewBox="0 0 410 234" role="img" aria-label="Light level and delayed drive over one rotation">
+<path class="stroke" d="M36 14V198H394M36 106H394M215 14V198M36 22H394M36 190H394" stroke-dasharray="4 4"/>
+<text x="28" text-anchor="end" y="27">2</text><text x="28" text-anchor="end" y="111">1</text><text x="28" text-anchor="end" y="195">0</text>
+<text x="36" y="218">0°</text><text x="215" text-anchor="middle" y="218">180°</text><text x="394" text-anchor="end" y="218">360°</text>
+<path id="wave" stroke="#ab4525" stroke-width="3.5" fill="none"/>
+<path id="late" stroke="#007160" stroke-width="3" stroke-dasharray="7 5" fill="none"/>
+<path id="cursor" stroke="#132e30" stroke-width="1.2" d="M36 14V198"/><circle id="read" r="5" fill="#ab4525"/><circle id="act" r="4.5" fill="#007160" stroke="white"/>
+</svg><div class="key"><span class="rust">━ sensor level</span><span class="teal">┅ delayed level</span></div></div>
+</div>
+<div class="controls">
+<label>Light bearing θ <output id="thetaOut" for="theta"></output><input type="range" id="theta" min="0" max="360" step="1" value="40"></label>
+<label>Response delay δ <output id="deltaOut" for="delta"></output><input type="range" id="delta" min="0" max="360" step="1" value="0"></label>
+</div>
+<div class="row"><button class="major" id="play">Start rotation</button><button id="zero">No delay</button><button id="quarter">Quarter turn</button><button id="half">Half turn</button></div>
+<div class="score">
+<div><span class="tiny">Mean light</span><b class="rust">1.00</b></div>
+<div><span class="tiny">Response angle</span><b id="dir"></b></div>
+<div><span class="tiny">Toward light</span><b id="proj" class="teal"></b></div>
+</div>
+<p class="sentence" id="result" aria-live="polite"></p>
+<figcaption>Angles increase counterclockwise. The sensor level runs from 0 to 2. The signed drive is the delayed level minus 1. Rotation is slowed for viewing. These are model units, independent of the observations in Table 1.</figcaption>
+</figure>
+
+
+<p><strong>What we can prove.</strong> Over a complete uniform sweep, changing θ only shifts the waveform around a circle. Even the entire distribution of brightness is identical for every source bearing. Erase the phase reference and no statistic of that distribution can recover the direction. Keep the pairing with body angle and let e(φ) be the unit vector at angle φ. The angle brackets denote the average over one revolution.</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>2</mn><mi>&#x027E8;</mi><mi>s</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003D5;</mi><mo stretchy="false">&#x00029;</mo><mi>e</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003D5;</mi><mo stretchy="false">&#x00029;</mo><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mi>a</mi><mspace width="0.167em" /><mi>e</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></div>
+
+<p>Expand the cosine of a difference. The averages of sine, cosine and their product vanish. Each square averages to one half. This also works with three or more equally spaced samples over a full cycle. The assertion about <em>identical distributions</em> above concerns the continuous sweep.</p>
+<p>Suppose an actuator pushes along the rotating body axis in proportion to the signed deviation of the earlier reading from the background. Let δ be its phase delay. Twice the mean push is</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>D</mi><mo>&#x0003D;</mo><mn>2</mn><mi>&#x027E8;</mi><mo stretchy="false">[</mo><mi>s</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003D5;</mi><mo>&#x02212;</mo><mi>&#x003B4;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>b</mi><mo stretchy="false">]</mo><mi>e</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003D5;</mi><mo stretchy="false">&#x00029;</mo><mi>&#x027E9;</mi><mo>&#x0003D;</mo><mi>a</mi><mspace width="0.167em" /><mi>e</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo>&#x0002B;</mo><mi>&#x003B4;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></div>
+
+<p>Its component toward the source is a cos δ. A half-cycle delay reverses that component. The total input over a cycle, the input waveform and the mean square of the response all stay fixed. <strong>The timing of the coupling alone can reverse the result.</strong> The product in this equation could be realized just by a force being applied in a rotating direction. No one inside has to calculate a bearing.</p>
+<p>This construction shows active sampling with a prescribed roll. A fully closed steering loop also lets the resulting motion change the next input. The moving alga supplies that further link. The diagram isolates one cycle so we can see what the phase contributes.</p>
+<h2 id="bit">One bit after the body comes back</h2>
+<p>Imagine two possible worlds. There is one light, either β above the horizontal or β below it. Take 0 &lt; β &lt; 180°. Call the unknown side σ, either +1 or −1. The background and contrast are known. The detector starts at angle zero, makes a complete turn, and returns to zero. It may keep a trace. Now cover the sensor. Only <strong>after</strong> the return do we ask what it would have read at some other angle u in the unchanged scene.</p>
+
+<figure class="wide" id="twoworlds">
+<div class="caps">03 &nbsp; / &nbsp; Mathematical model</div>
+<h3>Which side was the light on?</h3>
+<p>Both sensors have returned to the right. The two black dots now read the same. The open dots mark a proposed turn. The reader only gets the final reading and, if you allow it, a single stored bit.</p>
+<div class="worlds">
+<div><h4>World A &nbsp; / &nbsp; above</h4><svg viewBox="0 0 270 236" role="img" aria-label="Source above horizontal with proposed sensor angle" id="upper"></svg><p class="numeric" id="pastA"></p></div>
+<div><h4>World B &nbsp; / &nbsp; below</h4><svg viewBox="0 0 270 236" role="img" aria-label="Source below horizontal with proposed sensor angle" id="lower"></svg><p class="numeric" id="pastB"></p></div>
+</div>
+<div class="key"><span class="rust">● light</span><span>● now</span><span class="teal">○ proposed turn</span><span>× earlier sample</span></div>
+<div class="controls">
+<label>Mirror angle β <output id="betaOut" for="beta"></output><input type="range" id="beta" min="5" max="175" step="1" value="60"></label>
+<label>Proposed turn u <output id="turnOut" for="turn"></output><input type="range" id="turn" min="-180" max="180" step="1" value="90"></label>
+</div>
+<div class="row"><button id="keep" aria-pressed="true">Keep bit</button><button id="forget" aria-pressed="false">Erase bit</button><button id="other">Reverse turn</button><button id="blind">Try 180°</button></div>
+<table aria-label="Available information and forecasts" class="tip"><thead><tr><th>At the return</th><th>World A</th><th>World B</th></tr></thead>
+<tbody><tr><td>Present reading</td><td id="xa"></td><td id="xb"></td></tr>
+<tr><td>Stored bit</td><td id="ba"></td><td id="bb"></td></tr>
+<tr class="teal"><td>Predicted level</td><td id="fa"></td><td id="fb"></td></tr>
+<tr><td>True level after turn</td><td id="ta"></td><td id="tb"></td></tr></tbody></table>
+<p class="sentence" id="gap" aria-live="polite"></p>
+<figcaption>The diagrams show you both worlds. The predictor cannot see the lights. It uses a = b = 1. With the bit erased, it reports the midpoint of the possible answers to minimize the largest absolute error. Values are rounded only for display.</figcaption>
+</figure>
+
+
+<p><strong>Static reading.</strong> The two angular profiles agree at zero. They differ at a quarter-turn. One additional binary answer distinguishes those profiles, even without motion. The following memory problem adds an actual sweep and a retained trace.</p>
+<p><strong>Claim.</strong> The present reading cannot answer even the question “Which quarter-turn would be brighter?” One additional binary distinction from the sweep suffices to answer <em>every</em> angular query exactly in this family. This is a statement about a specified input and a noiseless memory channel.</p>
+<p><strong>Proof.</strong> The common final reading is b + a cos β. Subtract b and call the result x. Both worlds give the same x. One quarter-turn before the end, at 270°, the reading was b − σa sin β. Store just whether that reading was below or above b. This gives the sign σ. Since a is known, the missing component is</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>y</mi><mo>&#x0003D;</mo><mi>&#x003C3;</mi><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>&#x02212;</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></msqrt><mo>&#x0002E;</mo></mrow></math></div>
+
+<p>Every proposed turn u now has a predicted consequence</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mi>s</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>b</mi><mo>&#x0002B;</mo><mi>x</mi><mi>cos</mi><mi>u</mi><mo>&#x0002B;</mo><mi>y</mi><mi>sin</mi><mi>u</mi><mo>&#x0002E;</mo></mrow></math></div>
+
+<p>The addition formula proves equality with the actual reading at that angle. For u = +90° the two correct answers differ by 2a sin β. A reader given only x has identical input in the two worlds. It cannot answer both correctly. For equally likely worlds its best chance of choosing the brighter quarter-turn is one half. Two distinguishable retained states suffice and one fails. <strong>That is the exact sense in which one bit is necessary and sufficient.</strong> At β = 0° or 180° the worlds coincide, so the lower bound disappears.</p>
+<p>For a single requested angle u, the best worst-case absolute error without the bit is a sin β |sin u|. The two possible answers are twice that far apart, and their midpoint attains the bound. At 180° the trace is worthless. At 90° it matters most. A memory can exist while the chosen question makes it impossible to detect.</p>
+<p>The known contrast fixes the magnitude of the missing component even if the minimum light level is positive. The one-bit result applies inside the cone as well as on its boundary. <a href="../fusion-turn/README.md">What the boundary adds</a> is maximal possible sideways contrast at fixed front and back readings.</p>
+<p>The bit is <em>additional</em> to the retained real-valued final sensor reading and the known calibration. If β is fixed and known, the reading can be hard-coded too. Unknown contrast, a changing scene, noise or extra harmonics would change the problem. This example gives no universal physical memory cost.</p>
+<h3>Where simulation could enter</h3>
+<p>Let the two components (x, y) summarize the scene relative to the body. After a proposed rotation u they would become</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>T</mi><mi>u</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mi>cos</mi><mi>u</mi><mo>&#x0002B;</mo><mi>y</mi><mi>sin</mi><mi>u</mi><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><mi>y</mi><mi>cos</mi><mi>u</mi><mo>&#x02212;</mo><mi>x</mi><mi>sin</mi><mi>u</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></div>
+
+<p>The same rule works twice. Direct multiplication gives T(v) T(u) = T(u + v). Its first component predicts what the sensor would encounter, after adding the background. We can now locate a precise difference between three operations.</p>
+<ol>
+<li><strong>Move.</strong> The physical detector turns. The world supplies the next reading.</li>
+<li><strong>Keep.</strong> The detector returns, preserving a distinction that the present reading has lost.</li>
+<li><strong>Try a move internally.</strong> Apply the transformation to a copy of the retained state. Apply another proposed turn to the same starting state. Use the predicted consequences to choose before moving.</li>
+</ol>
+<p>The first operation is close to the emphasis on exploration in <a target="_blank" rel="noopener noreferrer" href="https://pubmed.ncbi.nlm.nih.gov/12239892/">O’Regan and Noë’s sensorimotor account of perception</a>. A formal relative of the third is <a target="_blank" rel="noopener noreferrer" href="https://papers.neurips.cc/paper_files/paper/2001/file/1e4d36177d71bbb3558e43af9577d70e-Paper.pdf#page=3">Littman, Sutton and Singh’s predictive representation of state</a>, in which predictions about what observations would follow specified actions characterize the present state. Knowing those predictions and consulting them to select an action are separate capacities.</p>
+<p>In the third case, the rule connecting successive physical views can also connect successive possible views. The simulation is a capacity to run that rule while withholding the movement. The event that affects the decision now is the present physical representation of an alternative. No causal influence from the future is required.</p>
+<p><strong>A trap.</strong> To choose between +90° and −90° for maximum light, simply turn toward the remembered side. This rule makes every choice correctly and never evaluates either consequence. Even extending the test to every symmetric pair ±u with 0 &lt; u &lt; 180° fails to catch it, because the difference is always 2y sin u. A whole continuum of successful choices is compatible with a single fixed response rule.</p>
+<p>There is also a limit in principle. For a finite horizon and finite observation and action alphabets, take any deterministic simulator with a fixed initial state. List its next action for every possible observation history, including previous actions if needed. A table that returns those entries reproduces its behavior for <strong>every</strong> adaptive external test using only those histories. Induct on the step number. The same history gives the same next action, so the tester supplies the same next input when its own randomness is held fixed. The table might be enormous. The proof concerns what behavior alone establishes when memory and computation are unconstrained. It does not identify the underlying mechanism.</p>
+<h2 id="capacity">How many bits are in one loop?</h2>
+<p>Here is a more general obstacle to treating a cycle as a unit of information. Give the detector a binary aperture. One half of each revolution is bright, the other half dark. The source direction determines where that bright half begins. One turn takes a fixed time with constant angular speed. The bright level is fixed. Only the angular resolution and the questions we permit will change.</p>
+<p>Divide a turn into 2N equal slots numbered from 0. The first bright slot k can be any of 1 through N. Exactly the slots k through k + N − 1 are bright. The detector starts and finishes in slot 0, always dark. It has a phase reference while it sweeps. At the end we disconnect the source, and we can ask <strong>one</strong> question of the stored state.</p>
+
+<figure class="wide" id="slots">
+<div class="caps">04 &nbsp; / &nbsp; A fixed sweep</div>
+<h3>One turn, three possible demands</h3>
+<p>Read one row from left to right. Each row is an alternative history of the very same detector. Orange means bright. Every row starts in the dark, passes through the same amount of light and returns to dark slot zero.</p>
+<div class="row"><button id="total">Total only</button><button id="early">One fixed slot</button><button id="lateQ">Any later slot</button></div>
+<div class="controls">
+<label>Possible starts N <output id="countOut" for="count"></output><input type="range" id="count" min="1" max="4" step="1" value="3"></label>
+<label id="jlabel">Ask about slot j <output id="askOut" for="ask"></output><input type="range" id="ask" min="0" max="15" step="1" value="4"></label>
+</div>
+<div class="slot-wrap"><svg id="raster" viewBox="0 0 760 230" role="img" aria-label="Every possible phase of the bright half-turn and the answer for each possible start"></svg></div>
+<div class="score"><div><span class="tiny">Turns per history</span><b>1</b></div><div><span class="tiny">Required states</span><b id="kstates"></b></div><div><span class="tiny">Retained bits</span><b id="bits" class="teal"></b></div></div>
+<p class="sentence" id="verdict" aria-live="polite"></p>
+<figcaption>Each outlined column shows the requested slot. A query chosen late requires a record capable of answering any column, including ones you have yet to select. Narrow screens can scroll the diagram horizontally.</figcaption>
+</figure>
+
+
+<p><strong>Proposition.</strong> For a finite family of histories, write down the answers each history gives to every permitted later question. If there are K distinct rows of answers, the least possible number of retained states for exact answers is K. We count all history-dependent resources available at readout. The cost of taking measurements, temporary working memory and the size of a fixed decoder are outside this count.</p>
+<p><strong>Proof.</strong> Two histories with different rows disagree on at least one question. If they leave the same state, the reader cannot be right on both when that question is asked. Conversely, keep the row number and look up the requested entry. This proves necessity and sufficiency. In a fixed-width binary register the answer is the ceiling of log₂ K bits.</p>
+<p>This is the standard counting argument from <a target="_blank" rel="noopener noreferrer" href="https://theory.stanford.edu/~tim/w15/l/l2.pdf#page=6">one-way communication complexity</a>. Here the sender is the detector during its turn and the receiver is the same detector later. Apply it to the bright half-turn, with N any even integer at least two.</p>
+<table>
+<thead>
+<tr>
+<th>Permitted question</th>
+<th style="text-align: right;">Distinct rows</th>
+<th style="text-align: right;">Bits at N = 16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How many slots were bright?</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Was slot N/2 bright?</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Was slot j bright, with j revealed after the sweep?</td>
+<td style="text-align: right;">N</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<p>For the last row, take any two starts k &lt; ℓ. A query at j = k separates them. Storing k suffices to answer every query. Even if the eventual answer is a <strong>single yes or no</strong>, those possibilities have to remain distinguishable until the question arrives. With sixteen starts, the register must have sixteen distinguishable states. If the query angle is announced in advance, a single latch can record the answer.</p>
+<p>Every history uses the same one revolution, duration, total illumination, distribution of readings and final reading. The difference lies in <em>when</em> light arrived and which distinctions must survive. At N = 16 the same apparatus faces all three tasks. As N grows, the third requirement grows without bound in this idealized family. Increasing N demands increasingly fine timing. Fixed noise, bandwidth or phase precision could cap it.</p>
+<h3>Could a quantum memory use fewer dimensions?</h3>
+<p>For exact answers, the same lower bound K holds on the dimension of the <strong>whole accessible quantum record</strong>, assuming no additional correlated resource. Pick one state for each distinct row. For every pair there is a question and an outcome that must occur with probability one in the first state and zero in the second. Let E be the measurement effect for that outcome. It obeys 0 ≤ E ≤ I.</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>E</mi><mi>&#x003C1;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002C;</mo><mspace width="2em" /><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>E</mi><mi>&#x003C4;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>0</mn><mo>&#x0002E;</mo></mrow></math></div>
+
+<p>Diagonalize E. In the first state the average eigenvalue is the largest allowed value, so its support lies entirely in the eigenvalue-one subspace. In the second, it lies entirely in the eigenvalue-zero subspace. Positivity ensures that zero diagonal weights have zero off-diagonal entries in their rows. The two supports are orthogonal. The separating measurement can differ from pair to pair and the supports are still pairwise orthogonal. Thus K states require at least K dimensions. Conversely, K orthogonal basis states work. At sixteen possible starts, four qubits are necessary and sufficient for the late-query task. Approximate answers are a different problem.</p>
+<p>This is a counterexample to inferring an accessible memory capacity from a turn count alone. The original light inquiry concerned a mathematical cycle in a graph of overlapping observations. A rotating body and a graph cycle are different objects. The counterexample here concerns a physical sweep and its readout. It neither prices a write in joules nor refutes the conditional graph theorem.</p>
+<h2 id="traces">Memory can lie on either side of a membrane</h2>
+<p>The toy detector carried a trace. A living system has more options.</p>
+<p><strong>In altered responsiveness.</strong> The ciliate <em>Stentor coeruleus</em> can stop contracting in response to repeated mechanical taps. <a target="_blank" rel="noopener noreferrer" href="https://pubmed.ncbi.nlm.nih.gov/42025171/">Rajan et al., 2026</a> report habituation that can persist through cell division. Their results implicate calcium signaling and protein modification. The proposed receptor mechanism remains an interpretation. Past touches change what a new touch can do.</p>
+<p><strong>In the shape of the body.</strong> The plasmodial stage of <em>Physarum polycephalum</em> is a giant single cell with many nuclei. <a target="_blank" rel="noopener noreferrer" href="https://www.bpm.ph.tum.de/wp-content/uploads/2023/07/2021-PNAS-Memory-Hierarchy-Alim-Kramar.pdf">Kramar and Alim, 2021</a>, describe how the relative widths of its tubes preserve information about a former food location. Tube width also shapes subsequent flow. The same physical feature can serve as the record and part of the means of reading it.</p>
+<p><strong>In the milieu.</strong> <a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3491460/">Reid et al., 2012</a> report that <em>Physarum</em> tends to avoid the extracellular slime it leaves on explored surfaces. That trail helped it navigate around a barrier. The organism changed the world it would later have to sense. If we count only internal states, an apparent feat of memory can seem to come from nowhere. Whether to call the trail part of the mind is a further philosophical dispute. <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1016/j.cogsys.2021.12.001">Sims and Kiverstein</a> examine that inference.</p>
+<p><strong>In a rhythm.</strong> <a target="_blank" rel="noopener noreferrer" href="https://eprints.lib.hokudai.ac.jp/repo/huscap/all/33004/PhysRevLett_100_018101.pdf#page=3">Saigusa et al., 2008, Fig. 2</a>, observed slowing in <em>Physarum</em> near the first expected return of a periodic adverse event that had actually been omitted. Their comparison used 43 test and 39 control examples. Responses varied. The authors proposed coupled oscillators. A later <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2505.02114">computational preprint by Bruna and Gyllingberg</a> offers another model. An oscillation can carry the time of an absent event forward. The ability to anticipate <strong>when</strong> leaves open the ability to ask <strong>what if I do something else</strong>.</p>
+<p>The first three cases locate a trace in distinct places. None requires us to assume that the organisms can live independently of electrical processes. What differs is which physical variable we have to follow to explain why the next encounter unfolds differently.</p>
+<h2 id="test">What would count as a discovery?</h2>
+<p><a target="_blank" rel="noopener noreferrer" href="https://link.springer.com/article/10.1007/s42087-024-00460-z">Kenneth Craik’s 1943 proposal, in historical context</a>, gives an internal model an unusually useful job. It lets an organism try alternatives before committing itself. <a target="_blank" rel="noopener noreferrer" href="https://researchmgt.monash.edu/ws/portalfiles/portal/310204691/309566547_oa.pdf">Corcoran, Pezzulo and Hohwy</a> make a related distinction between biological regulation and the ability to consider counterfactuals in active inference. An analyst can fit a model to a cell. Showing that the cell itself uses a model demands a further argument.</p>
+<p>For Obelisk, I would start with a controlled mathematical task. Specify the body, its environment and the permitted memory separately. Require the visible state to return. Then test what survives.</p>
+<ol>
+<li><strong>Close the ordinary route.</strong> After the turn, block fresh sampling and external records. Present the same final reading in both histories. If that alone suffices, there is an unaccounted-for cue.</li>
+<li><strong>Change the question late.</strong> Supply a pair of previously unasked, asymmetric turns and a target brightness. Require numerical predictions for both and a choice. Change the target after the predictions. Score the predictions separately from the decision. A fixed approach reflex should lose here.</li>
+<li><strong>Test the proposed mechanism.</strong> In an inspectable artificial agent, hold the sensory history fixed and flip the retained sign. The predicted response curve should reflect across zero. Alter only one internal candidate outcome after it has been calculated. A choice should change just when that outcome crosses the other option in value. A fixed side rule has no such intermediate outcome to alter.</li>
+<li><strong>Try to break the claim.</strong> Compare a direct controller, a phase oscillator, a table and a model that composes turns. Match available history, precision, memory, time and energy budgets. Include unexpected turn sequences and a case where the scene changes during occlusion. If the simple rivals do as well, withdraw the claim that explicit simulation explains the advantage.</li>
+</ol>
+<p>The reflection prediction is exact in the model. The agent comparison is a proposal. I would treat the greatest delay and range of alternative actions over which a retained state still improves control as one measurable aspect of what <a target="_blank" rel="noopener noreferrer" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8988303/">Michael Levin calls a cognitive light cone</a>. Its extent depends on the task and the allowed probes. It supplies no measurement of subjective experience.</p>
+<h2 id="first">What would a cell have to supply?</h2>
+<p>The displayed relations between possible views give no preferred order to those views. A swimming cell supplies an order through its actual motion. Tube width, voltage and chemical traces can make one state bear on another under specific physical laws. These are discoveries about living systems. They do not establish that memory, a self or succession is primitive.</p>
+<p>If “simulation” means that the entire universe runs on another substrate, a version that preserves every possible observation has no distinguishing experiment. Such a proposal needs to predict something different before this inquiry can test it.</p>
+<p>Within a living system, simulation is a more specific possibility. A loop that ordinarily passes through the world can acquire an internal route along which some consequences of action are available before the action. Then a creature can be guided by the turn it never takes.</p>
+<p>The observations discussed here support several kinds of regulation and retention. Whether any of these organisms compares internally generated consequences of alternative actions remains open. I withdraw the suggestion that the onset of cognition, imagination or consciousness follows from the boundary equations.</p></main>
+<footer><span>Obelisk &nbsp; / &nbsp; 11 December 2026</span><a href="#top">Back to the start ↑</a></footer>
+<script>'use strict';
+// Model units. Angles are in degrees for the controls, radians for the proofs.
+const RAD = Math.PI / 180;
+const cs = d => Math.cos(RAD * d);
+const sn = d => Math.sin(RAD * d);
+const mod360 = d => ((d % 360) + 360) % 360;
+const light = (angle, source) => 1 + cs(angle - source);
+const push = (source, delay) => ({direction:mod360(source + delay), projection:cs(delay)});
+function writeBit(earlier) { return earlier < 1 ? 1 : -1; }
+function imagine(x, y, u) {
+  return [x * cs(u) + y * sn(u), y * cs(u) - x * sn(u)];
+}
+function forecast(present, retained, u) {
+  const x = present - 1;
+  // A lost sign gives the midpoint, with no access to the true source.
+  const y = retained === null ? 0 : retained * Math.sqrt(Math.max(0,1-x*x));
+  return 1 + imagine(x,y,u)[0];
+}
+function scene(bearing, u, keep) {
+  const present = light(0,bearing);
+  const earlier = light(270,bearing);
+  const bit = keep ? writeBit(earlier) : null;
+  return {present, earlier, bit, prediction:forecast(present,bit,u), truth:light(u,bearing)};
+}
+function slotRows(n){
+  return Array.from({length:n},(_,i)=>Array.from({length:2*n},(_,j)=>+(j>=i+1 && j<=i+n)));
+}
+function classes(rows,mode) {
+  const count = rows.length;
+  const signatures=rows.map(r=>mode==='total'?r.reduce((a,b)=>a+b,0):
+    mode==='early'?r[count/2]:r.join(''));
+  return new Set(signatures).size;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {cs,sn,light,push,imagine,forecast,scene,slotRows,classes};
+}
+function mount(){
+  const $ = id => document.getElementById(id);
+  const val = id => Number($(id).value);
+  const put = (id,s) => $(id).textContent = s;
+  const set = (id,attr,value) => $(id).setAttribute(attr,value);
+  const fmt = (x,n=2) => (Math.abs(x) < 0.5*10**(-n) ? 0 : x).toFixed(n).replace('-','−');
+  const deg = x => String(x).replace('-','−')+'°';
+  const spin = (id,d) => set(id,'transform','rotate('+(-d)+')');
+  const xPos = phase => 36 + 358 * phase/360;
+  const yPos = (phase,theta) => 190 - 84 * light(phase,theta);
+  const plot = theta => Array.from({length:181},(_,i) =>
+    (i?'L':'M')+xPos(2*i).toFixed(2)+' '+yPos(2*i,theta).toFixed(2)).join(' ');
+  let phase=0,running=false,last=null,frame=null;
+  function tick(){
+    const theta=val('theta'), delay=val('delta');
+    spin('axis',phase);
+    set('cursor','transform','translate('+(xPos(phase)-36)+' 0)');
+    for(const [id,d] of [['read',theta],['act',theta+delay]]){
+      set(id,'cx',xPos(phase)); set(id,'cy',yPos(phase,d));
+    }
+  }
+  function refresh(){
+    const theta=val('theta'), delay=val('delta'), d=push(theta,delay);
+    put('thetaOut',deg(theta)); put('deltaOut',deg(delay));
+    spin('sun',theta); spin('push',d.direction);
+    set('wave','d',plot(theta)); set('late','d',plot(d.direction));
+    put('dir',deg(d.direction)); put('proj',fmt(d.projection));
+    put('result', Math.abs(d.projection)<1e-10 ? 'The push is sideways. Its component toward the light is zero.' :
+      d.projection>0 ? 'The average push has a component toward the light. The total light over the turn stays fixed.' :
+      'The average push has a component away from the light. The total light over the turn stays fixed.');
+    tick();
+  }
+  function step(t){
+    if(!running) return;
+    if(last!==null) phase=mod360(phase+Math.min(100,t-last)*.06);
+    last=t; tick(); frame=requestAnimationFrame(step);
+  }
+  $('play').onclick=()=>{
+    running=!running; put('play',running?'Pause rotation':'Start rotation'); last=null;
+    if(running) frame=requestAnimationFrame(step);
+    else cancelAnimationFrame(frame);
+  };
+  for(const [id,d] of [['zero',0],['quarter',90],['half',180]]){
+    $(id).onclick=()=>{ $('delta').value=d; refresh(); };
+  }
+  $('theta').oninput=$('delta').oninput=refresh;
+  refresh();
+  let mode='lateQ',lastQuestion=4;
+  function raster(){
+    const n=2**val('count'), rows=slotRows(n), k=classes(rows,mode);
+    const j=mode==='total'?-1:mode==='early'?n/2:Math.min(2*n-1,lastQuestion);
+    $('ask').max=2*n-1; $('ask').disabled=mode!=='lateQ'; $('ask').value=Math.max(0,j);
+    $('jlabel').style.opacity=mode==='total'?'0.5':'1';
+    for(const id of ['total','early','lateQ'])set(id,'aria-pressed',String(mode===id));
+    put('countOut',n); put('askOut',j<0?'—':j);
+    put('kstates',k); put('bits',Math.ceil(Math.log2(k)));
+    const w=594/(2*n), h=23, L=68, T=29;
+    const label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+t+'</text>';
+    let drawing=label(25,16,'start')+label(713,16,'reply');
+    for(let c=0;c<2*n;c++)drawing+=label(L+(c+.5)*w,16,c);
+    rows.forEach((r,i)=>{
+      const y=T+i*h;
+      drawing+=label(25,y+15,i+1);
+      r.forEach((b,c)=>{drawing+='<rect rx="2" x="'+(L+c*w)+'" y="'+y+'" width="'+(w-2)+'" height="20" fill="'+(b?'#c55e35':'#d9dfdc')+'"/>';});
+      drawing+=label(713,y+15,j<0?n:r[j]?'yes':'no');
+    });
+    if(j>=0)drawing+='<rect x="'+(L+j*w-1)+'" y="'+(T-3)+'" width="'+w+'" height="'+(n*h+3)+'" fill="none" stroke="#00433b" stroke-width="3"/>';
+    set('raster','viewBox','0 0 760 '+(n*h+T+5)); $('raster').innerHTML=drawing;
+    put('verdict',mode==='total'?'Every sweep gives the same total. The reader can answer without retaining any part of this sweep.':
+      mode==='early'?'The question was fixed before the turn. One yes or no is enough.':
+      'The column was unknown during the turn. Every pair of rows can be separated by some column, so all '+n+' starts must remain distinguishable.');
+  }
+  for(const id of ['total','early','lateQ'])$(id).onclick=()=>{mode=id;raster();};
+  $('count').oninput=raster; $('ask').oninput=()=>{lastQuestion=val('ask');raster();}; raster();
+  let keep=true;
+  function showWorld(id,b,u){
+    // The diagram displays ground truth to the reader of the essay.
+    const rot = v => 'transform="rotate('+(-v)+')"';
+    $(id).innerHTML='<g transform="translate(135 118)">'+
+      '<path d="M-109 0H109 M0 -100V100" stroke="#becbc4" stroke-dasharray="3 5"/>'+
+      '<circle class="stroke" r="94"/><circle r="61" stroke="#b2c4ba" fill="#e0eae2"/>'+
+      '<g '+rot(b)+'><path d="M0 0H94" stroke="#ab4525" stroke-dasharray="5 4" stroke-width="2.6"/>'+
+      '<circle cx="94" r="9" fill="#c4572e"/><circle cx="94" r="13" stroke="#de8e6a" fill="none"/></g>'+
+      '<path d="M0 0H61" stroke="#132e30" stroke-width="2.5"/><circle cx="61" r="6.5" fill="#132e30"/>'+
+      '<path d="M-5 56L5 66 M-5 66L5 56" stroke="#132e30" stroke-width="2.5"/>'+
+      '<g '+rot(u)+'><path d="M0 0H51" stroke="#007160" stroke-width="2.5" stroke-dasharray="3 3"/>'+
+      '<circle cx="61" r="10" fill="none" stroke="#007160" stroke-width="3"/></g>'+
+      '<circle r="3.5" fill="#132e30"/></g>';
+  }
+  function update(){
+    const beta=val('beta'), u=val('turn');
+    put('betaOut',deg(beta)); put('turnOut',deg(u));
+    set('keep','aria-pressed',String(keep)); set('forget','aria-pressed',String(!keep));
+    showWorld('upper',beta,u); showWorld('lower',-beta,u);
+    for(const [suffix,side] of [['a',beta],['b',-beta]]){
+      const w=scene(side,u,keep);
+      put('past'+suffix.toUpperCase(),'Earlier '+fmt(w.earlier,3));
+      put('x'+suffix,fmt(w.present,3)); put('b'+suffix,w.bit===null?'erased':(w.bit>0?'+':'−'));
+      put('f'+suffix,fmt(w.prediction,3)); put('t'+suffix,fmt(w.truth,3));
+    }
+    const error=Math.abs(sn(beta)*sn(u));
+    put('gap',error<1e-10?'Both worlds give the same answer to this question. The bit can be present and still make no visible difference.' :
+      keep?'The bit resolves a difference of '+fmt(2*error,3)+' between the two possible answers. Both predictions are exact.' :
+      'Without the bit, the same prediction must serve both worlds. Even the best common answer misses by '+fmt(error,3)+' in the worse case.');
+  }
+  $('beta').oninput=$('turn').oninput=update;
+  $('keep').onclick=()=>{keep=true;update();}; $('forget').onclick=()=>{keep=false;update();};
+  $('other').onclick=()=>{$('turn').value=-val('turn');update();};
+  $('blind').onclick=()=>{$('turn').value=180;update();}; update();
+}
+if (typeof document!=='undefined') mount();
+</script>
+</body>
+</html>

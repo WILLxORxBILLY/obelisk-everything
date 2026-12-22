@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The fate of a charge population</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09141f;color:#f2f6f8;font:16px system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:3%}header,.controls,footer,.tab{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #344453;padding-bottom:17px}h1{font-size:clamp(24px,4vw,36px);font-weight:550;letter-spacing:-.04em;margin:4px 0}p{color:#bccad6;margin:8px 0;line-height:1.5}button{border:none;padding:12px 16px;border-radius:8px;font:inherit;color:#d4e5ef;background:#1c2c3d;cursor:pointer}button[aria-pressed=true]{background:#dceef6;color:#0b1b2c}button:disabled{opacity:.4}section{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(235px,1fr);align-items:center;gap:22px}h2{font-size:16px;font-weight:500;margin:14px 0}svg{width:100%;display:block;font-variant-numeric:tabular-nums}#j{touch-action:pan-y;cursor:grab}#j:active{cursor:grabbing}.metric{display:flex;justify-content:space-between;align-items:center;font-variant-numeric:tabular-nums}b{font-size:23px;font-weight:500}.rail{margin:6px 0 17px;background:#233745;height:6px;border-radius:3px}.rail div{height:100%;border-radius:3px}small{font-size:13px;letter-spacing:.04em;color:#a3bccd}footer{border-top:1px solid #344453;padding-top:16px}#view{max-width:100%;accent-color:#65dbd0}#desc{min-height:72px}#num{font-size:20px}#calc{color:#edf0f3}a{color:#8edddc}@media(max-width:700px){main{padding:16px}section{grid-template-columns:1fr;gap:0}button{font-size:14px;padding:12px}#desc{min-height:0}.tab{gap:6px}.metric b{font-size:19px}.rail{margin-bottom:10px}}
+</style>
+<main><header><div><small>OBELISK &nbsp; / &nbsp; ONE BINARY PLANE</small><h1>One turn, two futures</h1></div>
+<div class="tab"><button id="keep" aria-pressed="true">Reuse controller</button><button id="fresh" aria-pressed="false">Draw independently</button></div></header>
+<section><div><h2>Joint probability after the turn</h2><svg viewBox="0 0 600 452" id="j" role="img" aria-label="Three by three joint distribution. Height gives the probability of the target and controller pair."></svg>
+<label><small>View angle &nbsp;</small><input id="view" type="range" min="24" max="66" value="41"></label></div>
+<div><div class="controls"><button id="back" aria-label="Previous turn">←</button><span id="num"></span><button id="next" aria-label="Next turn">→</button></div>
+<h2>Target probabilities</h2><div id="m" aria-live="polite"></div>
+<h2>Chance two independent targets match</h2><svg id="curve" viewBox="0 0 360 136" role="img" aria-label="Match probability by turn"></svg>
+<p id="desc"></p></div></section>
+<footer><small>Initial target and controller &nbsp; A 60% &nbsp; B 30% &nbsp; C 10%</small><button id="reset">Initial state</button></footer>
+<p>Equal labels stay fixed. Distinct labels send the target to the third label. The controller stays unchanged within each turn.</p></main>
+<script>
+const el=id=>document.getElementById(id), colors=['#49ddd2','#ffb962','#b5a3ff'], labels=['A','B','C'];
+const prod=p=>p.map(q=>p.map(x=>q*x)),marg=j=>[0,1,2].map(x=>j.reduce((a,row)=>a+row[x],0)),turn=j=>j.map((r,q)=>r.map((_,x)=>r[q===x?x:3-q-x]));
+let mode='keep',n=2;
+function path(m){
+ let j=prod([.6,.3,.1]),history=[j];
+ for(let i=0;i<6;i++){j=turn(m==='keep'?j:prod(marg(j)));history.push(j)}return history
+}
+const data={keep:path('keep'),fresh:path('fresh')};
+function pct(p){return (p*100).toFixed(2)+'%'}
+function draw(){
+ const hist=data[mode],J=hist[n],w=marg(J),a=+el('view').value*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+ const project=(x,y,z)=>[300+125*(c*(x-1)-s*(y-1)),285+54*(s*(x-1)+c*(y-1))-500*z];
+ const points=ps=>ps.map(v=>project(...v).join(',')).join(' ');
+ const face=(ps,col,op=1)=>'<polygon points="'+points(ps)+'" fill="'+col+'" fill-opacity="'+op+'"/>';
+ const text=(x,y,t,col='#d0dfea',sz=17)=>'<text x="'+x+'" y="'+y+'" font-size="'+sz+'" text-anchor="middle" fill="'+col+'">'+t+'</text>';
+ let grid='',cells=[];
+ for(let x=0;x<3;x++)for(let q=0;q<3;q++){
+ grid+=face([[x-.49,q-.49,0],[x+.49,q-.49,0],[x+.49,q+.49,0],[x-.49,q+.49,0]],'#1b3043');
+ cells.push([x,q,J[q][x]])}
+ cells.sort((u,v)=>s*(u[0]-v[0])+c*(u[1]-v[1]));
+ for(let [x,q,h] of cells){
+ let i=x-.31,k=x+.31,l=q-.31,r=q+.31,col=colors[x],P=project(x,q,h);
+ grid+='<g><title>Target '+labels[x]+' · Controller '+labels[q]+' · '+pct(h)+'</title>'+face([[i,r,0],[k,r,0],[k,r,h],[i,r,h]],col,.49)+face([[k,l,0],[k,r,0],[k,r,h],[k,l,h]],col,.72)+face([[i,l,h],[k,l,h],[k,r,h],[i,r,h]],col)+text(P[0],P[1]+6,(100*h).toFixed(1)+'%','#071825',15)+'</g>'}
+ for(let i=0;i<3;i++){
+ grid+=text(...project(i,2.78,0),labels[i],colors[i],21)+text(...project(2.78,i,0),labels[i],'#e5eaf2',21)}
+ grid+=text(117,425,'Target', '#bbcde1',19)+text(474,425,'Controller','#bbcde1',19);
+ el('j').innerHTML=grid;
+ el('m').innerHTML=w.map((p,i)=>'<div class="metric"><span style="color:'+colors[i]+'">'+labels[i]+'</span><b>'+pct(p)+'</b></div><div class="rail"><div style="background:'+colors[i]+';width:'+p*100+'%"></div></div>').join('');
+ el('num').textContent='Turn '+n+' / 6';
+ let line=hist.map((z,i)=>[40+i*47,109-(marg(z).reduce((a,t)=>a+t*t,0)-1/3)*680]);
+ el('curve').innerHTML='<path d="M40 109H330 M40 23H330" stroke="#3e5062"/>'+text(15,113,'⅓','#c2d3e4',15)+text(15,27,'46%','#c2d3e4',13)+'<polyline points="'+line.map(p=>p.join(',')).join(' ')+'" stroke="#65c9e8" stroke-width="2.5" fill="none"/>'+line.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(n===i?6:3)+'" fill="'+(n===i?'#fff':'#65c9e8')+'"/>'+text(x,132,i,'#bccad6',13)).join('');
+ el('desc').textContent=mode==='keep'?'The same two charges act again. Every second turn restores the entire joint distribution.':'Each turn takes two independent samples from the previous target distribution. All three probabilities approach one third.';
+ for(let id of ['keep','fresh'])el(id).setAttribute('aria-pressed',String(id===mode));
+ el('back').disabled=n===0;el('next').disabled=n===6;
+}
+for(let id of ['keep','fresh'])el(id).onclick=()=>{mode=id;draw()};
+el('next').onclick=()=>{n++;draw()};el('back').onclick=()=>{n--;draw()};el('reset').onclick=()=>{n=0;draw()};el('view').oninput=draw;
+let anchor;el('j').onpointerdown=e=>{anchor=[e.clientX,+el('view').value];el('j').setPointerCapture(e.pointerId)};el('j').onpointermove=e=>{if(anchor){el('view').value=anchor[1]+(e.clientX-anchor[0])/5;draw()}};el('j').onlostpointercapture=()=>anchor=null;draw()
+</script></html>

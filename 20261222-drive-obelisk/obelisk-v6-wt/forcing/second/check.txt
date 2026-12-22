@@ -1,0 +1,52 @@
+b52ee00427ee9f7ac1e694f1b616ac3aac4450c8
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+Checking Profiles
+'Obelisk.Second.profile_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Second.profile_eq_iff_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Changes
+'Obelisk.Second.probe' depends on axioms: [propext]
+'Obelisk.Second.fusion_probe' does not depend on any axioms
+'Obelisk.Second.chain' depends on axioms: [propext, Quot.sound]
+'Obelisk.Second.unique_fusion' depends on axioms: [propext, Quot.sound]
+'Obelisk.Second.group_laws' does not depend on any axioms
+'Obelisk.Second.one_common' depends on axioms: [propext, Quot.sound]
+'Obelisk.Second.activity' does not depend on any axioms
+'Obelisk.Second.bilinear' does not depend on any axioms
+'Obelisk.Second.separates' does not depend on any axioms
+'Obelisk.Second.polarization' does not depend on any axioms
+'Obelisk.Second.unique_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Realization
+'Obelisk.Second.no_raw_composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Second.unique_at_ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Second.four_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking ChargeBridge
+'Obelisk.Second.decode_encode' does not depend on any axioms
+'Obelisk.Second.encode_decode' does not depend on any axioms
+'Obelisk.Second.labels_v6' does not depend on any axioms
+'Obelisk.Second.fusion_v6' does not depend on any axioms
+'Obelisk.Second.otherness_v6' does not depend on any axioms
+'Obelisk.Second.refinement_v6' does not depend on any axioms
+'Obelisk.Second.another_refinement' does not depend on any axioms
+
+Checking Pauli
+'Obelisk.Second.Pauli.product' does not depend on any axioms
+'Obelisk.Second.Pauli.anticommutation' does not depend on any axioms
+'Obelisk.Second.Pauli.squares' does not depend on any axioms
+'Obelisk.Second.Pauli.distinct_up_to_sign' does not depend on any axioms
+'Obelisk.Second.Pauli.cocycle' does not depend on any axioms
+
+Finite checks
+First comparison: O followed by O admits I, O or D.
+27 chains yield 16 ordered products with one output each.
+Chains per product: {1: 6, 2: 9, 3: 1}
+SQL joins match the set calculation, including witness multiplicities.
+All six active labelings agree with v6 add, chiB and qCone.
+Refinements on (0,X,Z,XZ): [(0, 0, 0, 1), (0, 0, 1, 0), (0, 1, 0, 0), (0, 1, 1, 1)]
+Only (0,1,1,1) gives all active changes equal values.
+Matrix lift: 8 signed elements, all products, squares and commutation signs verified.
+
+Clean replay passed.

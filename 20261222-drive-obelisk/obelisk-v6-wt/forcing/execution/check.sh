@@ -1,0 +1,26 @@
+#!/bin/bash
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+cd "${1:-"$HOME/Developer/obelisk-v6"}"
+work=$(mktemp -d)
+trap 'python3 -c "import shutil,sys; shutil.rmtree(sys.argv[1])" "$work"' EXIT
+export LEAN_PATH="$work:$PWD/.lake/build/lib/lean:$(echo "$PWD"/.lake/packages/*/.lake/build/lib/lean | tr ' ' ':')"
+git rev-parse HEAD
+lean --version
+for m in Carry Displacements Progression Generated Gap Prime Free One Derive Axiom Unbounded Partner Linear Copy Threshold Slice Local Fiber Preserve Collapse Detector Terms Register Transport Compiler Capacity Diagonal Replacement Readout Evaluator Residual; do
+  case "$m" in
+    Carry|Displacements|Progression|Generated|Gap) dir="$here/../universal";;
+    Prime|Free|One|Derive|Axiom|Unbounded) dir="$here/../axiom";;
+    Partner) dir="$here/../consequences";;
+    Linear) dir="$here/../recursion";;
+    Copy|Threshold|Slice) dir="$here/../duplication";;
+    Local|Fiber|Preserve|Collapse|Detector) dir="$here/../composition";;
+    *) dir="$here";;
+  esac
+  printf '\nChecking %s\n' "$m"
+  lean -j1 -DwarningAsError=true --root="$dir" -o "$work/$m.olean" "$dir/$m.lean" | tee "$work/$m.log"
+  if grep -q 'sorryAx' "$work/$m.log"; then exit 1; fi
+done
+printf '\nSupplementary checks\n'
+python3 "$here/verify.py"
+printf '\nClean replay passed.\n'

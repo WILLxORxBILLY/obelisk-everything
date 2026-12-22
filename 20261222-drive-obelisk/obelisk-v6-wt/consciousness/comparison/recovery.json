@@ -1,0 +1,407 @@
+{
+  "state14": {
+    "request": {
+      "tool": "recovery",
+      "input": {
+        "records": [
+          [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "targets": [
+          0,
+          1,
+          1,
+          0
+        ]
+      }
+    },
+    "response": {
+      "verdict": "collision",
+      "scope": "supplied rows only",
+      "cases": 4,
+      "distinct_records": 3,
+      "distinct_targets": 2,
+      "ambiguous_records": 1,
+      "minimum_auxiliary_symbols": 2,
+      "minimum_auxiliary_bits": 1,
+      "classes": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "target_ids": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "collision": [
+        1,
+        3
+      ],
+      "auxiliary_codes": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "repaired_decoder_rows": [
+        [
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2
+        ]
+      ]
+    }
+  },
+  "state15": {
+    "request": {
+      "tool": "recovery",
+      "input": {
+        "records": [
+          [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        "targets": [
+          0,
+          1,
+          1,
+          0
+        ]
+      }
+    },
+    "response": {
+      "verdict": "recovers",
+      "scope": "supplied rows only",
+      "cases": 4,
+      "distinct_records": 4,
+      "distinct_targets": 2,
+      "ambiguous_records": 0,
+      "minimum_auxiliary_symbols": 1,
+      "minimum_auxiliary_bits": 0,
+      "classes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "target_ids": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "collision": null,
+      "decoder_rows": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "action15": {
+    "request": {
+      "tool": "recovery",
+      "input": {
+        "records": [
+          [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        "targets": [
+          0,
+          1,
+          1,
+          0
+        ]
+      }
+    },
+    "response": {
+      "verdict": "collision",
+      "scope": "supplied rows only",
+      "cases": 4,
+      "distinct_records": 2,
+      "distinct_targets": 2,
+      "ambiguous_records": 2,
+      "minimum_auxiliary_symbols": 2,
+      "minimum_auxiliary_bits": 1,
+      "classes": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "target_ids": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "collision": [
+        0,
+        1
+      ],
+      "auxiliary_codes": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "repaired_decoder_rows": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    }
+  },
+  "action16": {
+    "request": {
+      "tool": "recovery",
+      "input": {
+        "records": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "targets": [
+          0,
+          1,
+          1,
+          0
+        ]
+      }
+    },
+    "response": {
+      "verdict": "recovers",
+      "scope": "supplied rows only",
+      "cases": 4,
+      "distinct_records": 3,
+      "distinct_targets": 2,
+      "ambiguous_records": 0,
+      "minimum_auxiliary_symbols": 1,
+      "minimum_auxiliary_bits": 0,
+      "classes": [
+        0,
+        1,
+        2,
+        0
+      ],
+      "target_ids": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "collision": null,
+      "decoder_rows": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "action18": {
+    "request": {
+      "tool": "recovery",
+      "input": {
+        "records": [
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        "targets": [
+          0,
+          1,
+          1,
+          0
+        ]
+      }
+    },
+    "response": {
+      "verdict": "recovers",
+      "scope": "supplied rows only",
+      "cases": 4,
+      "distinct_records": 2,
+      "distinct_targets": 2,
+      "ambiguous_records": 0,
+      "minimum_auxiliary_symbols": 1,
+      "minimum_auxiliary_bits": 0,
+      "classes": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "target_ids": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "collision": null,
+      "decoder_rows": [
+        0,
+        1
+      ]
+    }
+  }
+}

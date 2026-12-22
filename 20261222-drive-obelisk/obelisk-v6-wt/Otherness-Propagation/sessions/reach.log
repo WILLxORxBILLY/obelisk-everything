@@ -1,0 +1,9 @@
+all menus and probes, dimension 2 cases 24 by (rank, min steps) [((1, 0), 6), ((2, 1), 18)]
+all menus and probes, dimension 4 cases 491520 by (rank, min steps) [((1, 0), 1920), ((2, 1), 2880), ((3, 2), 6480), ((3, 3), 2160), ((4, 3), 362880), ((4, 4), 97200), ((4, 5), 11520), ((4, 6), 6480)]
+path 2 bits, ranks (1, 2) steps 1 controls [2]
+path 4 bits, ranks (1, 2, 3, 4) steps 6 controls [2, 4, 2, 8, 4, 2]
+path 6 bits, ranks (1, 2, 3, 4, 5, 6) steps 15 controls [2, 4, 2, 8, 4, 2, 16, 8, 4, 2, 32, 16, 8, 4, 2]
+path 8 bits, ranks (1, 2, 3, 4, 5, 6, 7, 8) steps 28 controls [2, 4, 2, 8, 4, 2, 16, 8, 4, 2, 32, 16, 8, 4, 2, 64, 32, 16, 8, 4, 2, 128, 64, 32, 16, 8, 4, 2]
+four names, probe 7, controls (1, 2, 4) ranks (1,) run []
+four names, probe 7, controls (1, 2, 4, 8) ranks (1, 2, 4) run [8, 1, 8, 2, 8]
+PASS all ranks and minimum costs by actual difference-set search

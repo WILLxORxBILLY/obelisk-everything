@@ -1,0 +1,207 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.99in,bottom=0.98in,headsep=17pt,headheight=18pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{152E42}
+\definecolor{sea}{HTML}{006956}
+\definecolor{copper}{HTML}{A54626}
+\definecolor{muted}{HTML}{41586A}
+\definecolor{pale}{HTML}{E9F4F1}
+\definecolor{cream}{HTML}{FBF3E9}
+\hypersetup{pdftitle={Obelisk | What must a comparison remember?},pdfsubject={Cancellation, aggregation and the signed record table},pdfpagemode=UseOutlines,colorlinks=true,urlcolor=sea,linkcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.1pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.19}\renewcommand{\baselinestretch}{1.03}
+\makeatletter
+\def\ps@folio{\def\@oddhead{\vbox{\hbox to\textwidth{\color{sea}\sffamily\bfseries\small OBELISK\quad\color{muted}\mdseries EXCHANGE AND RECONSTRUCTION\hfill\hyperlink{rule}{Test}\quad/\quad\hyperlink{five}{Table}\quad/\quad\hyperlink{count}{Count}}\vskip6pt\color{sea}\hrule height .7pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\vbox{\color{muted}\hrule height .35pt\vskip 6pt\hbox to\textwidth{\sffamily\small Formula atlas companion\quad/\quad 12 December 2026\hfill\color{ink}\bfseries\thepage\quad/\quad6}}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{folio}
+\newcommand{\head}[4]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#2. #3}{b#1}{\sffamily\small\bfseries\color{copper}#2\quad /\quad\MakeUppercase{#4}\par}\vspace{3pt}{\sffamily\bfseries\color{ink}\fontsize{22}{25}\selectfont\raggedright #3\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\panel}[2]{\par\smallskip\begingroup\setlength\fboxsep{10pt}\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#2}\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\law}[1]{\panel{pale}{\centering$\displaystyle #1$\par}}
+\newcommand{\trail}[1]{\par\vfill{\color{sea}\hrule height .5pt}\vspace{3pt}{\raggedright\small\color{muted}\textsf{\textbf{Proofs}}\enspace #1\par}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\nil}{\bot}
+\newcommand{\K}{\mathcal K}
+\newcommand{\prof}{\mathcal P}
+\begin{document}
+\color{ink}
+\head{start}{01}{What must a comparison remember?}{The obstruction}
+If all observations forget parentheses, no observation can recover them. A different question decides aggregation. After two pieces have been compared separately, can the two replies replace the pieces for the purpose of comparing the whole?
+
+\panel{pale}{\textbf{Result.} Even complete loss of order and grouping leaves this question open. For reversible inputs, a test of which triples cancel gives an exact criterion under the reference conditions on page 2. It also identifies the least information a reply must keep.}
+
+\sub{One probe, two experiments}
+Take four record classes with representatives \(a,b,s,t\) for \emph{is}, \emph{isn't}, \emph{both}, \emph{neither}. Marking a representative in reverse contributes its negative. For this example grant the entire signed collection model \(\Z^4\). Write \(B(x,y)=x^{\mathsf T}Hy\) for the atlas comparison on page 4. Define a second reading \(K\) by a single change.
+
+\begin{quote}
+Double the reading if both single-slot types \(a,b\) occur with nonzero net multiplicity somewhere across the two inputs. Otherwise keep it.
+\end{quote}
+A type occurs if at least one input has a nonzero count of that type. Against probe \(a\), we have \(B(x,a)=x_s+x_t\). Thus the two trials are
+\[
+\begin{array}{c|cc|c|c}
+\text{pieces}&\text{first reply}&\text{second reply}&B(\text{whole},a)&K(\text{whole},a)\\ \hline
+a,\ s&0&1&1&1\\
+b,\ s&0&1&1&2
+\end{array}
+\]
+A function of the two \(K\)-replies would have to send \((0,1)\) to both 1 and 2. The probe, number of records and grouping are identical.
+
+\sub{What survives the change}
+The readings agree on all 64 ordered pairs of signed atoms. When both single-slot types occur in such a pair its comparison is zero. They agree on every sign and every zero for arbitrary collections. Both obey the record exchanges, antisymmetry and exact signed copy scaling. Adding the probe itself is invisible because \(x_j+y_j=y_j=0\) is equivalent to \(x_j=y_j=0\). The probes \(a+b,a-b,a+b+s,a+b+t\) always double the reading. Their four independent replies distinguish every pair of inputs.
+
+\panel{cream}{The one-operator axiom concerns exchanges of ports. Either reading can be attached to the same derived record frame without changing any port exchange. The example rules out a universal inference for unrestricted readouts. A specific rule for constructing admissible readouts could impose more.}
+\trail{\code{Counter.lean}, \code{RecoverH.lean}, \code{ExchangeTests.lean}. The frame is defined in \code{consequences/Quarter.lean}. All counterexample claims above hold for arbitrary signed bags.}
+
+\head{rule}{02}{When three replies suffice}{A test using only silence}
+Let the inputs be a group of reversible blocks with empty block \(1\). Products retain their order. An instrument \(K\) takes two blocks and returns a label in a set \(D\). One label \(\nil\) means silence. Assume
+\[
+K(1,p)=K(p,1)=K(p,p)=\nil,\qquad
+\text{some reference }r\text{ realizes every label as }K(u,r).
+\]
+No operation on labels is given. Choose one reading \(L\) from \(K(-,p)\) and \(K(p,-)\) at any probe \(p\). Use that same reading for all three pieces.
+
+\panel{pale}{\textbf{The three-block test.} Whenever
+\[
+\big(L(A),L(B),L(C)\big)=\big(K(U,r),K(V,r),K(W,r)\big),
+\]
+require just the implication \(\ L(ABC)=\nil\ \Longrightarrow\ K(UVW,r)=\nil.\)
+It must hold for every such choice, including tests at the reference itself.}
+
+\sub{Theorem 1 \quad Exact criterion}
+The test is equivalent to the existence of a recoding \(e\) of replies and one binary operation on its image that combine replies in either input and detect silence exactly. Writing \(F=e\circ K\), the requirements are
+\[
+e(d)=e(\nil)\iff d=\nil,\qquad
+\begin{aligned}
+ F(AB,P)&=F(A,P)*F(B,P),\\
+ F(P,AB)&=F(P,A)*F(P,B).
+\end{aligned}
+\]
+On the least informative sufficient code the operation is unique, makes the codes an abelian group and turns interchange of the two arguments into inversion.
+
+\sub{What a reply keeps}
+Use the set of all continuations that cancel it at \(r\). For \(d=K(U,r)\), set
+\law{\prof(d)=\{T\mid K(UT,r)=\nil\}.}
+Padding with an empty block turns the triple test into a pair test. Hence changing the representative \(U\) cannot change this set. The empty continuation recognizes silence. Any working code identifying two replies must identify their sets, since it must compute silence after every continuation. Page 3 proves sufficiency.
+
+\panel{cream}{Minimality is by inclusion of distinctions retained. It concerns only recodings of individual labels with one common rule and exact detection of silence. A description length, sampling procedure or physical cost would require a separate definition.}
+\trail{\code{Threshold.lean} proves necessity and sufficiency. \code{Profiles.lean} proves minimality. \code{Silence.lean} treats recovery of the original labels when a common cancelling continuation already guarantees equality.}
+
+\head{proof}{03}{Why the third block matters}{Proof and sharpness}
+\sub{Proof of Theorem 1}
+Write \([U]=\prof(K(U,r))\). Then
+\[
+ [U]=[V]\quad\Longleftrightarrow\quad K(UV^{-1},r)=\nil .
+\]
+For the forward implication test \(V^{-1}\). Conversely, a silent prefix can be exchanged for the empty block in any test of pair silence at \(r\). Apply this to \((UV^{-1})(VT)\). The triple test also permits replacing a silent middle block in \(X\,1\,X^{-1}\). Thus conjugation preserves silence. Since \((XUY)(XVY)^{-1}=X(UV^{-1})X^{-1}\), equality of \([U]\) and \([V]\) implies \([XUY]=[XVY]\). Products \([U]*[V]=[UV]\) are well defined and inherit the input group laws.
+
+For any reading \(L\) from page 2 take \(C=(AB)^{-1}\). At the reference choose \(U,V,W,J\) realizing the labels of \(A,B,C,AB\), respectively. The triple test sends \(ABC\) to \(UVW\) and \((AB)\,1\,C\) to \(J\,1\,W\). Both are silent. Therefore
+\law{[UV]=[W^{-1}]=[J].}
+This proves both split laws. The reference realizes all replies, so the law is unique. Expanding \(F(AB,AB)\) gives \(F(A,B)*F(B,A)=e(\nil)\). Expanding \(F(AB,CD)\) in either order and cancelling the outside factors gives
+\[
+ F(A,D)*F(B,C)=F(B,C)*F(A,D).
+\]
+Conversely, two applications of any common combination rule give equal codes for matched triples. Exact detection of silence gives the test. \(\square\)
+
+\sub{Two-block silence is insufficient in this class}
+Use the 16 subsets of four letters, joined by symmetric difference. The checked table in \code{Colors.lean} uses the four membership bits as a label for each input. For each nonempty probe \(p\), two inputs share a color exactly when they coincide or differ by \(p\). All eight colors occur. A pair goes silent exactly when its two colors agree, independently of the probe.
+\[
+\begin{array}{c|c|c|c|c}
+p&\text{input masks}&\text{colors}&\text{first two joined}&\text{all three joined}\\\hline
+1&2,4,6&1,2,3&3&0\\
+8&4,2,5&1,2,3&5&7
+\end{array}
+\]
+Each probe has consistent aggregation on its own. Even the silence of the whole triple disagrees across probes. The lower bound concerns the general reversible class. It does not establish a lower bound for every restricted signed model.
+\trail{\code{Colors.lean}, \code{Threshold.lean}, \code{Extra.lean}. The last file also gives raw labels that pass the triple test but need to be merged. The theorem concerns the resulting code.}
+
+\head{five}{04}{Five silences recover the table}{The signed record model}
+Now specialize to the free signed collections on \(a,b,s,t\). Use the background conditions on page 2, leaving the three-block test open. Let every nonzero collection be detectable by at least one probe. Impose the following five observations, each with reply \(\nil\).
+\law{(a,b),\quad (s,t),\quad(s-t,a),\quad(s,a-b),\quad(t,a+b)}
+The minus sign here means reversal of the indicated record. Page 5 gives an alternative using just the two exchanges and a test of orientation.
+
+\sub{Theorem 2 \quad A unique integer reading}
+Under these background conditions, the three-block test is equivalent to the existence of a unique decoding \(d:D\to\Z\) satisfying
+\[
+ d(w)=0\iff w=\nil,\qquad d(K(x,y))=B(x,y)=x^{\mathsf T}Hy,
+ \qquad
+ H=\begin{pmatrix}
+ 0&0&-1&-1\\
+ 0&0&-1&1\\
+ 1&1&0&0\\
+ 1&-1&0&0
+ \end{pmatrix}.
+\]
+The convention \(B(s,a)=1\) fixes orientation. Reversing this choice negates the entire reading. Raw labels with identical cancellation behavior may decode to the same integer.
+
+\sub{Proof}
+Write the code operation additively and put \(g=F(s,a)\). The first two tests give zero entries. The last three force
+\[
+ F(t,a)=g,\qquad F(s,b)=g,\qquad F(t,b)=-g .
+\]
+Antisymmetry fills the transposed entries. Expansion in the four generators gives \(F(x,y)=B(x,y)\,g\) even if the code group has torsion. Thus every code is a multiple of \(g\). If \(ng=0\), then \(F(ns,y)=0\) at every \(y\). Detection and exact silence imply \(ns=0\), so \(n=0\). The multiple representing each code is unique. All labels occur at \(r\), fixing their decoding. Conversely, decoding into this bilinear table lets addition combine the decoded replies, so Theorem 1 applies. \(\square\)
+
+\sub{How much information went in?}
+Alternating forms on four generators have six independent entries over the rationals. Each prescribed silent pair gives one homogeneous linear equation. Fewer than five cannot isolate a single direction in this six-dimensional space by such equations alone. The displayed tests have rank five, with a maximal minor of absolute value one. This bound counts scalar zero constraints only.
+\trail{\code{Five.lean} works in any abelian group. \code{RecoverH.lean} composes the three-block proof with detection. \code{verify.py} computes the signed maximal minors directly.}
+
+\head{exchange}{05}{What the exchanges contribute}{Orientation and scale}
+Let \(X\) exchange the two slots of a record and \(Z\) reverse only its second slot. Their actions on the representatives are
+\[
+\begin{array}{c|rrrr}
+ &a&b&s&t\\ \hline
+ X&b&a&s&-t\\
+ Z&a&-b&t&s
+\end{array}
+\qquad C=XZXZ .
+\]
+Assume simultaneous application of each exchange to both inputs preserves the reply. Also assume that a comparison indistinguishable from its transpose is silent,
+\[
+ K(x,y)=K(y,x)\quad\Longrightarrow\quad K(x,y)=\nil .
+\]
+This is a condition on readings. The undirected fact that two ports differ does not imply it.
+
+\sub{An alternative to the five observations}
+The exchange \(X\) interchanges \(a,b\), and \(Z\) interchanges \(s,t\). The transpose test supplies the first two silences. On the additive codes from page 3, \(Z\) gives \(F(t,a)=F(s,a)\), \(X\) gives \(F(s,b)=F(s,a)\), and \(Z\) gives \(F(t,-b)=F(s,b)\). These give the last three silences. This derivation needs no exchange rule for arithmetic on raw replies.
+
+The counterexample on page 1 obeys the exchanges and the transpose test. It fails the three-block test. In fact, against \(a\), the same raw answer 2 is produced by \(s+s\) and \(b+s\). Appending \(-s-s\) cancels only the former.
+
+\sub{A factor of two in the reversal contrast}
+For a raw skew integer table \(R\) invariant under \(X,Z\), joint reversal satisfies \(R(Cp,Cq)=R(p,q)\). Put \(\Delta R(p,q)=R(p,q)-R(Cp,q)\). Then
+\law{R(p,q)-R(Cp,q)-R(p,Cq)+R(Cp,Cq)=2\Delta R(p,q).}
+If \(R\) is already odd in one argument, this four-term expression is \(4R(p,q)\). Invariance imposed only after taking the contrast need not force doubling.
+
+A direct unit construction counts a hit when the first record fills both slots and agrees with the second at its sole filled slot. Subtract the count with arguments exchanged to obtain \(R\). On all eight signed records, \(\Delta R\) gives the primitive table \(H\) without division.
+
+\trail{\code{ExchangeTests.lean}, \code{Incidence.lean}, \code{Orbit.lean}. For arbitrary abelian coefficients the symmetry calculation alone permits two extra entries with \(2x=0\), at \((a,b)\) and \((s,t)\). The transpose test removes them.}
+
+\head{count}{06}{From the table to the quadratic count}{What is still conditional}
+The recovered integer table satisfies \(H^2=-2I\). Introduce the signed match count \(D(u,v)=\sum_j u_jv_j\). It counts matches minus reversed matches with multiplicity. The table has two relevant identities,
+\[
+ D(u,Hv)=-D(Hu,v),\qquad D(Hu,Hv)=2D(u,v).
+\]
+The first follows from the skew entries of \(H\). Substituting \(Hu\) for \(u\) and using \(H^2=-2I\) gives the second. The square of the operator by itself would leave the first identity unproved.
+
+\sub{Compare the response columns}
+Choose a reference \(u\). Write \(A=D(u,v)\), \(B'=D(Hu,v)\). The responses to \(v\) and \(Hv\) are the columns below. Any separately additive integer comparison of two integer columns that vanishes on equal columns is a multiple of the determinant. Indeed, expanding in the two basis columns leaves one freely chosen off-diagonal value.
+\law{\det\begin{pmatrix}A&-B'\\B'&2A\end{pmatrix}=2A^2+(B')^2}
+Requiring no common nonunit divisor fixes the magnitude of that value. Nonnegative outcomes fix the sign, since one of the actual response pairs yields a unit count.
+
+\sub{The atlas convention}
+Use \(\Pi z=(-z_b,z_a,-z_t,z_s)\) as the reference. The determinant becomes
+\[
+ N_z(v)=2D(\Pi z,v)^2+D(H\Pi z,v)^2 .
+\]
+Both responses to \(z\) itself vanish. Hence \(N_z(z+v)=N_z(v)\). Doubling under \(H\) and the parallelogram identity for the two squares give the bracket and the complementary total,
+\[
+\begin{aligned}
+ N_z(x+y)+N_z(x-y)&=N_z(z+Hx)+N_z(Hy),\\
+ N_z(v)+N_{\Pi z}(v)&=2D(z,z)D(v,v).
+\end{aligned}
+\]
+The total is positive for nonzero \(z,v\). Replacing \(Hy\) in the first line by \(z+Hy\) gives the same result.
+\panel{cream}{\textbf{Scope.} The choice of records, reversible composition, a full reference and the three-block test are substantive inputs. The signed model adds detection and the table tests. The match count, complementary reference and second comparison are additional constructions. Assigning physical probability by normalization still requires an operational argument.}
+\trail{\code{CountFromContrast.lean}. The accompanying script compares the formulas with \code{reduction/Copies.lean} and \code{reduction/Count.lean}. The replay log and theorem index accompany this note.}
+\end{document}

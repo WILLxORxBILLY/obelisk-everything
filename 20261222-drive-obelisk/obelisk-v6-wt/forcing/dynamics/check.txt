@@ -1,0 +1,86 @@
+b52ee00427ee9f7ac1e694f1b616ac3aac4450c8
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+Checking Profiles
+'Obelisk.Second.profile_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Second.profile_eq_iff_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Changes
+'Obelisk.Second.probe' depends on axioms: [propext]
+'Obelisk.Second.fusion_probe' does not depend on any axioms
+'Obelisk.Second.chain' depends on axioms: [propext, Quot.sound]
+'Obelisk.Second.unique_fusion' depends on axioms: [propext, Quot.sound]
+'Obelisk.Second.group_laws' does not depend on any axioms
+'Obelisk.Second.one_common' depends on axioms: [propext, Quot.sound]
+'Obelisk.Second.activity' does not depend on any axioms
+'Obelisk.Second.bilinear' does not depend on any axioms
+'Obelisk.Second.separates' does not depend on any axioms
+'Obelisk.Second.polarization' does not depend on any axioms
+'Obelisk.Second.unique_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Pauli
+'Obelisk.Second.Pauli.product' does not depend on any axioms
+'Obelisk.Second.Pauli.anticommutation' does not depend on any axioms
+'Obelisk.Second.Pauli.squares' does not depend on any axioms
+'Obelisk.Second.Pauli.distinct_up_to_sign' does not depend on any axioms
+'Obelisk.Second.Pauli.cocycle' does not depend on any axioms
+
+Checking Tangent
+'Obelisk.Dynamics.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Dynamics.tangent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Dynamics.linear_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Lifted
+'Obelisk.Dynamics.lifted_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Dynamics.no_finite_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Dynamics.no_preferred_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Flow
+'Obelisk.Dynamics.U_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Dynamics.U_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Dynamics.U_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Dynamics.evolve_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Dynamics.evolve_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Dynamics.evolve_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Dynamics.U_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Dynamics.U_from_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Dynamics.evolve_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Dynamics.evolve_from_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Derivation
+'Obelisk.Dynamics.dynamics' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Trace
+'Obelisk.Dynamics.trace_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Dynamics.trace_no_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Dynamics.cos_trace_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Dynamics.cos_no_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Subdivision
+'Obelisk.Dynamics.Split.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Dynamics.Split.infinite_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Roots
+'Obelisk.Dynamics.Split.root_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Dynamics.Split.any_root_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Clock
+'Obelisk.Dynamics.Clock.angle_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Dynamics.Clock.exists_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Dynamics.Clock.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Obelisk.Dynamics.Clock.unique_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Supplementary exact checks
+SymPy 1.14.0
+Cyclic products 1 possible ranks [4]
+Cyclic products 2 possible ranks [7]
+Cyclic products 3 possible ranks [9]
+The kernel equals the three-dimensional commutator image.
+Whole exchanges: 24 maps, no square root of F.
+axis sign 1 transverse sign 1 word trace -1/2 axis orbit rank 3, same-answer probability sqrt(2)/4 + 1/2
+axis sign 1 transverse sign -1 word trace -1/2 axis orbit rank 3, same-answer probability 1/2 - sqrt(2)/4
+axis sign -1 transverse sign 1 word trace -1/2 axis orbit rank 3, same-answer probability sqrt(2)/4 + 1/2
+axis sign -1 transverse sign -1 word trace -1/2 axis orbit rank 3, same-answer probability 1/2 - sqrt(2)/4
+Integer observations agree for all n. Half-step yes rates: [sqrt(2)/4 + 1/2, 1/2 - sqrt(2)/4]
+
+Clean replay passed.

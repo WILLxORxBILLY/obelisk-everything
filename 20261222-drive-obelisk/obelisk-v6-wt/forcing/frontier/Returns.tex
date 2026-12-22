@@ -1,0 +1,263 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.98in,bottom=0.96in,headsep=17pt,headheight=18pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,hyperref}
+\definecolor{ink}{HTML}{102C43}
+\definecolor{sea}{HTML}{006559}
+\definecolor{mint}{HTML}{008473}
+\definecolor{copper}{HTML}{AB4822}
+\definecolor{flame}{HTML}{CE5823}
+\definecolor{muted}{HTML}{435C70}
+\definecolor{grid}{HTML}{CAD9DF}
+\definecolor{pale}{HTML}{E8F5F1}
+\definecolor{cream}{HTML}{FBF2E7}
+\definecolor{blue}{HTML}{226ACC}
+\definecolor{plum}{HTML}{784CAA}
+\definecolor{rose}{HTML}{B42E64}
+\hypersetup{pdftitle={Obelisk | Counting returns},pdfsubject={Recovering silent histories, weights and compact programs},pdfpagemode=UseOutlines,colorlinks=true,linkcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.8pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.19}\renewcommand{\baselinestretch}{1.025}
+\makeatletter
+\def\ps@folio{\def\@oddhead{\vbox{\hbox to\textwidth{\color{sea}\sffamily\bfseries\small OBELISK\quad\color{muted}\mdseries COUNTING RETURNS\hfill\hyperlink{law}{Silence}\quad/\quad\hyperlink{index}{Count}\quad/\quad\hyperlink{select}{Tests}\quad/\quad\hyperlink{code}{Program}}\vskip6pt\color{sea}\hrule height .7pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\vbox{\color{muted}\hrule height .35pt\vskip 6pt\hbox to\textwidth{\sffamily\small Research note\quad/\quad 12 December 2026\hfill\color{ink}\bfseries\thepage\quad/\quad8}}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{folio}
+\newcommand{\head}[4]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#2. #3}{b#1}{\sffamily\small\bfseries\color{copper}#2\quad /\quad\MakeUppercase{#4}\par}\vspace{3pt}{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\raggedright #3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\panel}[2]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#2}\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\law}[1]{\panel{pale}{\centering$\displaystyle #1$\par}}
+\newcommand{\trail}[1]{\par\vfill{\color{sea}\hrule height .5pt}\vspace{3pt}{\raggedright\small\color{muted}\textsf{\textbf{Proof record}}\enspace #1\par}}
+\newcommand{\captiontext}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\kpair}[2]{[#1,#2]}
+\begin{document}\color{ink}
+\newcommand{\D}{\mathrel{\sim}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\oR}{\mathcal O}
+\newcommand{\cl}{\mathcal L}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Span}{\operatorname{span}_{\Z}}
+\head{start}{01}{The Return Count Theorem}{What fixes the two?}
+Group histories together when every possible continuation gives them identical answers. Keep a class if each further history returns it to itself after some positive number of repetitions. Within the signed record model and the silence law on page 2, this finite number is exactly
+\law{\#\{\text{returning classes}\}=2\alpha^2+\beta^2.}
+The left side is defined on page 5 using only addition, reversal and the silence relation. The right side is the proposed Obelisk count. The equality holds for arbitrary signed histories.
+
+\sub{The selected experiment \(\boldsymbol{a}\) against \(\boldsymbol{bbs}\)}
+Write \(a,b,s,t\) for the four record types. A word records signed copies, so \(bbs=2b+s\). For this trial the operations identify \(a,s+t,2b+s\) and \(2s-2t-a-b\) with the empty history. Substitution gives
+\[
+  a=0,\qquad s=-2b,\qquad t=2b,\qquad 9b=0 .
+\]
+No shorter positive repetition of \(b\) returns. The map sending \(a,b,s,t\) to \(0,1,-2,2\) modulo nine kills all four generators and reaches all nine residues. Each further history therefore returns on repetition.
+\begin{center}
+\begin{tikzpicture}[x={(1.13cm,-.07cm)},y={(.47cm,.46cm)},z={(0cm,.39cm)},font=\sffamily\small]
+\foreach \i in {0,...,9}{\draw[grid] (\i,0,0)--(\i,4,0);}
+\foreach \j in {0,...,4}{\draw[grid] (0,\j,0)--(9,\j,0);}
+\foreach \i in {0,...,9}\foreach \j in {0,...,4}{
+\pgfmathtruncatemacro{\k}{mod(\i-2*\j+9,9)}
+\draw[grid] (\i,\j,0)--(\i,\j,\k);
+\ifnum\i<8\ifnum\j<4\draw[muted!35] (\i,\j,\k)--(\i+2,\j+1,\k);\fi\fi
+\fill[muted!67] (\i,\j,\k) circle (1.95pt);}
+\draw[blue,line width=1.7pt] (0,0,0)--(8,4,0);
+\foreach \i in {0,...,4}\fill[blue] ({2*\i},\i,0) circle (3.1pt);
+\fill[blue] (9,0,0) circle (3.1pt);
+\node[below left] at (0,0,0) {Empty};
+\node[blue,below] at (2,1,0) {\(bbs\)};
+\node[blue,below] at (9,0,0) {\(9b\)};
+\node[muted,left] at (0,4,0) {\(4s\)};
+\draw[muted,->] (-.3,0,0)--(-.3,0,8) node[above] {Class};
+\end{tikzpicture}
+\end{center}
+\captiontext{Across and back are the multiplicities of \(b,s\). Height labels the surviving residue. The blue points represent the same class. Vertical separation is for display only.}
+
+\panel{cream}{\textbf{Scope.} This is a cardinality result. A zero test alone admits many other numerical scores. Counting each returning class once fixes the observable. The signed histories and the closure law are assumptions here. A physical probability rule would require further justification.}
+\trail{\code{Profiles.lean} proves the general formula and the trial. The explicit nine-residue calculation above is also checked by \code{trace.py}.}
+
+\head{law}{02}{The Silent Closure Theorem}{One rule for the silent histories}
+Use \(L=\Z^4\), the group of signed histories with basis \(a,b,s,t\). The four records are \emph{is}, \emph{isn't}, \emph{both} and \emph{neither}, respectively. The following substitution extends by collecting signed copies.
+\[
+  Ha=s+t,\quad Hb=s-t,\quad Hs=-a-b,\quad Ht=-a+b .
+\]
+It changes a single-slot record to its two completions. The reverse direction has the opposite signs. Applying it twice cancels the cross terms and leaves two reversed copies, \(H^2x=-2x\). Pages 6 and 7 explain how a small set of tests can select the same closure without supplying this table.
+
+Write \(z\D v\) for a silent pair and \(Z_z=\{v:z\D v\}\). Assume each history is silent with itself, silence is symmetric, and only the empty history is silent with everything. Require each \(Z_z\) to be closed under the one operation
+\law{M(x,y,w)=x-y+H(x-w).}
+Then \emph{exactly one} silence relation works. To state it, use the following bookkeeping functions in the proof. The brackets denote a signed sum of matches, \([z,v]=\sum_i z_i v_i\).
+\[
+ \Pi z=(-z_b,z_a,-z_t,z_s),\qquad
+ \alpha=[\Pi z,v],\qquad\beta=[H\Pi z,v].
+\]
+\panel{pale}{\centering \(z\D v\quad\Longleftrightarrow\quad\alpha=\beta=0.\)}
+Indeed \(M(x,y,x)=x-y\), and then \(M(x,x,0)=Hx\). Conversely a subgroup closed under \(H\) is closed under \(M\). In particular the candidate relation works. Both forms are alternating, and applying \(H\) to the second entry sends the pair of readings to \((-\beta,2\alpha)\). Every nonempty record is detected since even the first form pairs it nontrivially with some basis element.
+
+\sub{The Copy Reciprocity Theorem}
+If \(z\D nx\) then \(nz\D x\). Both \(z\) and \(x\) belong to \(Z_{nx}\). Thus \(nx\) belongs to \(Z_{z+x}\), which already contains \(n(z+x)\). Subtract to get \(nz\in Z_{z+x}\). By symmetry \(z+x\in Z_{nz}\). That subgroup contains \(z\), so it contains \(x\).
+
+If \(z\D v\), then \(Z_z\) contains \(\cl=\Span\{z,Hz,v,Hv\}\). If \(\cl\) has finite index \(n\), every \(nx\) belongs to it. Reciprocity makes \(nz\) invisible to everything, forcing \(z=0\), inconsistent with finite index. The determinant on page 5 therefore vanishes. Page 3 proves the converse.
+\trail{\code{SilenceLaw.lean} and \code{Descent.lean}. The two clauses about self-comparison and detection keep the relation from being empty or universal.}
+
+\head{descent}{03}{The Remainder Theorem}{Why repeated histories cannot escape}
+To prove the missing implication, suppose \(\alpha=\beta=0\). We show \(z\D v\) using only the rules on page 2. Define \(E(u)=[u,u]\) for this termination argument. This integer is never tested by the silence rule.
+
+For \(z=0\) use symmetry and the empty history in every subgroup. Otherwise put \(d=E(z)>0\). Choose integers \(m,n\) nearest to \([z,v]/d\) and \([Hz,v]/(2d)\), respectively. Subtract \(mz+nHz\) from \(v\) to obtain \(w\). Both zero readings persist under this subtraction. The two integer remainders satisfy
+\[
+  2|[z,w]|\le d,\qquad |[Hz,w]|\le d .
+\]
+Expanding the four signed coordinates gives
+\[
+  2dE(w)=2[z,w]^2+[Hz,w]^2+2[\Pi z,w]^2+[H\Pi z,w]^2 .
+\]
+The last two terms vanish. Consequently \(E(w)\le 3d/4<d\). Induction on the first history gives \(w\D z\). Symmetry and adding back \(mz+nHz\) give \(z\D v\). In particular, no division of a silent history was presumed legitimate.
+
+\sub{The Ternary Minimum Theorem}
+Within the language of fixed terms built from addition, reversal and \(H\), no single binary closure rule can replace \(M\) under the same three background requirements. This claim allows the zero constant in terms. There is no separate requirement that every history accept zero.
+
+Write \(\oR=\Z[r]\) with \(r^2=-2\), acting by \(r=H\). The group is a free \(\oR\)-module with basis \(a,s\), because \(a,Ha,s,Hs\) generate \(L\) with determinant one. The silent pairs are precisely the pairs dependent over the fraction field of \(\oR\), by the determinant test on page 5.
+
+A binary term is \(Au+Bv\) with \(A,B\in\oR\). For ordinary integers \(A,B\), ordinary rational dependence gives a different valid relation. Otherwise we may take \(A\) to have nonzero \(r\)-coefficient. It is a nonunit, since the multiplicative integer norm of \(c+dr\) is \(c^2+2d^2\).
+\begin{itemize}\setlength\itemsep{1pt}
+\item If \(I=(A,B)\) is proper, take dependence \emph{or} both histories in \(IL\). Outside \(IL\) the silent partners form a line for a nonzero history. Inside \(IL\) every term value lies in \(IL\). This adds the independent pair \(Aa,As\).
+\item Otherwise require dependence \emph{and} equal membership status in \(AL\). Modulo \(AL\) the term gives \(Bv\), with \(B\) invertible there. Membership is preserved. This removes the pair \(a,Aa\).
+\end{itemize}
+Both rivals are reflexive and symmetric. For the ideal examples a nonzero history is detected by at least one of \(a,s\), since those are independent and both lie outside any proper ideal times \(L\).
+\trail{The descent is formalized in \code{Descent.lean}. The arity lower bound is a written proof, restricted to one term with the stated background requirements.}
+
+\head{moves}{04}{The Three-Anchor Theorem}{Recovering operations from silence}
+Now forget the table of \(H\). Retain signed histories and the silence relation. Call any function \(F:L\to L\) a permitted move if it fixes zero and
+\law{x-y\D F(x)-F(y)\qquad\text{for all }x,y.}
+No additivity, continuity or bijectivity of \(F\) has been assumed. Every permitted move has the exact form
+\[
+                     F(x)=m x+nHx\qquad (m,n\in\Z).
+\]
+It even suffices to test differences from the three origins \(0,a,b\).
+
+\sub{Proof}
+Testing at zero shows \(F(a)\in Z_a\). In coordinates \(Z_a=\{(m,0,n,n)\}\), so choose the unique scalar expression \(P=mI+nH\) matching \(F(a)\). This expression passes all difference tests by closure.
+
+Whenever \(y\) is already matched and \(x\) is active against \(y\), put \(w=F(x)-P(x)\). The tests imply \(x\D w\) and \(x-y\D w\). Hence \(y\D w\). Silence with two independent histories forces \(w=0\). Indeed, their joint subgroup has finite index, so copy reciprocity and detection force \(w\) to vanish as on page 2.
+
+Apply this first to \(y=a,x=b\), then to every other \(x\) using \(y=a\) or \(b\). Only zero is silent with both, and it is fixed. This also explains why two origins including zero are insufficient. For a second origin \(c\ne0\), set \(F(2c)=c\) and \(F(x)=0\) elsewhere. It passes both families of tests and fails additivity.
+
+\sub{The Seven-Probe Theorem}
+If additivity \emph{is} assumed, seven individual tests \(x\D F(x)\) suffice.
+\[
+               a,\ b,\ s,\ t,\ a+b,\ a+s,\ a+t .
+\]
+Match \(P\) at \(a\) as above. For each \(x=b,s,t\), use the tests at \(x\) and \(x+a\). The same discrepancy is silent with \(x\) and \(x+a\). Thus it is zero. This fixes every column of \(F\).
+
+Each probe imposes at most two linear constraints on sixteen entries. Six probes leave at least four rational dimensions, while \(mI+nH\) occupies only two. Clearing denominators gives an integral rival. Exact elimination gives rank fourteen for the seven displayed probes.
+\trail{\code{Recover.lean} proves sufficiency for arbitrary functions. The two-origin counterexample and the seven-probe bound are written proofs. \code{index\_check.py} verifies the ranks.}
+
+\head{index}{05}{The Residual Index Theorem}{Counting only what a continuation can tell apart}
+Given the two input histories \(z,v\), form the set of reachable histories
+\[
+ \cl(z,v)=\{F(z)+G(v):F,G\text{ permitted moves}\}.
+\]
+By the Three-Anchor Theorem this is exactly the subgroup generated by \(z,Hz,v,Hv\). Thus the same set is obtained either from silence alone on the signed group or from the substitution rule directly.
+
+\sub{When is memory necessary?}
+The profile of \(x\) answers, for each continuation \(w\), whether \(x+w\) belongs to \(\cl\). Two profiles agree exactly when \(x-y\) belongs to \(\cl\). Subgroup closure gives sufficiency. For necessity, use the single continuation \(w=-y\). Consequently any state encoding supporting all these tests needs at least one distinct state per coset, and the coset itself suffices.
+
+Call a profile \emph{returning} if for every \(w\) some positive number of copies of \(w\) restores that profile. Write \(R(z,v)\) for the set of distinct returning profiles.
+
+\sub{Why the relative coefficient is two}
+The generator matrix has columns \(z,Hz,v,Hv\). Expansion gives
+\law{\det\begin{bmatrix}z&Hz&v&Hv\end{bmatrix}=2[\Pi z,v]^2+[H\Pi z,v]^2 .}
+For a shorter check, use the ordered basis \(a,Ha,s,Hs\) of determinant one. Multiplication by \(r\) sends each coordinate pair \((c,d)\) to \((-2d,c)\). The coordinates of \(z\) over \(\oR\) are \(z_a-z_b+r z_t,\ z_s-z_t-r z_b\). The two-column determinant over \(\oR\) is \(\beta-r\alpha\). Multiplication by this element has integer determinant \(\beta^2+2\alpha^2\).
+
+If the four columns are independent, integer column reduction gives a finite quotient whose size is the absolute determinant. Every element of a finite group returns under repetition. If the rank drops, some integer vector \(w\) lies outside the rational span of the columns. No nonzero repetition of that \(w\) can return any profile. The quotient is infinite and \(R\) is empty.
+
+\panel{pale}{\textbf{Consequence.} The identity \(\#R=2\alpha^2+\beta^2\) has no special convention for infinite cardinality. In particular \(a,b\) leave two returning classes, and \(a,s\) leave one. Any proposed score \(k\alpha^2+\beta^2\) counting these classes must have \(k=2\).}
+\trail{\code{QuotientSize.lean} proves the determinant and quotient statements. \code{Returns.lean} and \code{Profiles.lean} prove the continuation test, finite returning set and exact cardinality.}
+
+\head{select}{06}{The Eight-Letter Theorem}{Selecting the substitution with two questions}
+Can the closure be identified if the table of \(H\) is hidden? Consider additive maps \(T:L\to L\) commuting with the two record operations
+\[
+ X(a,b,s,t)=(b,a,s,-t),\qquad Z(a,b,s,t)=(a,-b,t,s).
+\]
+Here the tuples list the images of the basis. The fixed coordinates of \(Ta,Ts\) and the identities \(Tb=XTa,\ Tt=ZTs\) give \(T=pI+S\), where
+\[
+ S(x)=
+ \begin{pmatrix}
+ e(x_s+x_t)\\e(x_s-x_t)\\f(x_a+x_b)+d x_s\\ f(x_a-x_b)+d x_t
+ \end{pmatrix},\qquad e,f,d,p\in\Z.
+\]
+Adding any scalar multiple of the identity leaves stable subgroups unchanged. Since \(S^2=dS+2efI\), the smallest \(T\)-stable subgroup containing \(z,v\) is generated by \(z,Sz,v,Sv\). Denote the determinant of these columns by \(\Delta\).
+
+\panel{pale}{\textbf{The two observations}\par
+\begin{tabular}{@{}lll@{}}
+Histories & Answer & Determinant\\
+\(\ a+s,\ -a-b+s+t\ \) & Infinite index & \(2(e+f)^2+d^2\)\\
+\(\ a,\ s\ \) & Generate all histories\qquad & \(-ef\)
+\end{tabular}}
+These are qualitative inputs to the selection problem. The first says \(\Delta=0\), forcing \(e=-f,\ d=0\). The second says \(|\Delta|=1\), forcing \(f=\pm1\). Thus
+\law{T=pI\pm H.}
+Every such operator gives exactly the same stable subgroups and the same silence law. No experiment observing just those subgroups can distinguish their signs or scalar offsets.
+
+\sub{The Six-Letter Theorem}
+If \(T\) is known to be nonscalar, the first answer alone forces \(T=pI+fH\) with \(f\ne0\). This fixes the full pattern of infinite-index answers, since its determinants are \(f^2\) times the original ones. The finite indices themselves can differ. If one now uses only the reconstructed silence relation, the intrinsic move construction on page 4 recovers the primitive closure.
+
+\panel{cream}{\textbf{Budget.} A letter costs one per occurrence, including a reversed occurrence. Costs add across queries. The first test costs six and the second costs two. No subexpressions are shared. Page 7 proves that both budgets are sharp in their respective models.}
+\trail{\code{Selection.lean} verifies the parameterization, quadratic relation and two determinant tests. \code{mixed.py} independently evaluates the actual columns.}
+
+\head{cost}{07}{The Ten-Letter Theorem}{What the observer is allowed to ask}
+Suppose each query reports just whether the two histories generate everything under \(T\). No infinite-index answer is available separately. The following three tests suffice.
+\[
+\begin{array}{c|c|c|c}
+(z,v)&\text{Generate?}&\text{Cost}&\Delta\\\hline
+(a,s)&\text{yes}&2&-ef\\
+(b-t,a-b+s)&\text{yes}&5&2e^2+2f^2+3ef+d^2-d(e-f)\\
+(a,b+s)&\text{no}&3&2f^2-ef+df
+\end{array}
+\]
+The first forces \(e,f=\pm1\). The second excludes equal signs and then requires \((d+f)^2=1\). This leaves \(d=0\) or \(d=-2f\). The third determinant is respectively three or one. The negative answer excludes the latter.
+
+\sub{Finite certificates for the three lower bounds}
+To rule out every shorter test suite it suffices to exhibit rival operators the suite cannot separate. Cancel opposite letters and discard zero vectors, since a zero vector always gives determinant zero. Negating either input or exchanging the inputs preserves each answer. Enumerate every remaining pair up to the stated cost, using the sum of absolute net multiplicities. This includes the reduced form of every word pair in budget.
+
+\textbf{Six.} The rival \((e,f,d)=(-2,2,1)\) agrees with \(H\) on all 1,474 reduced pairs through five letters when asked only about infinite index. It fails the six-letter test.
+
+\textbf{Eight.} Allow both answers on each query. Use the three rivals \((-1,1,-2),(-1,1,2),(-2,2,0)\). Assign them lower bounds of three, three and two letters respectively. For every one of 13,040 reduced pairs through cost seven the sum of the bounds on rivals rejected by that pair is at most its cost. Any identifying suite must reject all three.
+
+\textbf{Ten.} With just the generation answer, take \(e=-f\) and \((f,d)=(1,\pm1),(1,\pm2),(2,\pm1)\). Over 73,472 reduced pairs through cost nine, record the cheapest query for each subset of rivals it excludes. Combining subsets by union gives minimum total cost ten. Adaptive tests face the same lower bound on the branch giving the answers of \(H\).
+
+\panel{cream}{The tests identify the operator up to the unavoidable ambiguity within this family. They do not force the test answers themselves from the existence of an other. Costs would change for shared words, different operators or a richer observation.}
+\trail{Written upper bound and exhaustive finite lower certificates in \code{generators.py} and \code{mixed.py}. Both check the determinants against the literal integer columns.}
+
+\head{code}{08}{The Shortest Shift Theorem}{Compiling a count into exchanges}
+The two-register exchange chain realizes \(U(n,t)=(n,t+n)\) and \(V(n,t)=(n+1,t)\), and their inverses. Programs compose right to left. A prefix has coefficients \((a,b,c)\) if it sends \((n,t)\) to \((n+b,t+an+c)\). Multiplication of written prefixes gives
+\[
+ (a,b,c)(d,e,f)=(a+d,b+e,c+f+ae).
+\]
+For a translation by \(q\) on every start, the shortest word over these four gates has length
+\law{\ell(q)=2\min\{k\ge0:\lfloor k^2/4\rfloor\ge |q|\}.}
+\textbf{Lower bound.} A closed word uses \(m\) positive and \(m\) negative shears, and \(n\) advances in each direction. The running shear varies across a range of width at most \(m\). The shift sums its values at the positive advances and subtracts its values at the negative ones. Thus \(|q|\le mn\le\lfloor(m+n)^2/4\rfloor\).
+
+\textbf{Construction.} For \(q>0\) choose the least such \(k\). Put \(m=\lfloor k/2\rfloor,\ n=k-m,\ r=mn-q\). Minimality gives \(0\le r<m\). Use
+\[
+                 U^{m-r}V U^r V^{n-1} U^{-m}V^{-n}.
+\]
+Its shift is \(m-r+m(n-1)=q\). Reverse all advance signs for negative \(q\), and use the empty word for zero.
+
+\begin{center}
+\begin{tikzpicture}[x={(1.45cm,.35cm)},y={(-.89cm,.46cm)},z={(0cm,.34cm)},font=\sffamily\small]
+\foreach \i in {0,...,3}{\draw[grid] (\i,0,0)--(\i,5,0);}
+\foreach \j in {0,...,5}{\draw[grid] (0,\j,0)--(3,\j,0);}
+\draw[muted] (0,0,0)--(0,0,10);
+\draw[flame,very thick] (0,0,0)--(2,0,0)--(2,5,10)--(1,5,10)--(1,4,9)--(-1,4,9)--(0,4,9)--(0,0,9);
+\draw[blue,line width=1.7pt] (0,0,0)--(3,0,0)--(3,3,9)--(0,3,9)--(0,0,9);
+\foreach \i in {0,...,3}{\fill[blue] (\i,0,0) circle (2.3pt);\fill[blue] (\i,3,9) circle (2.3pt);\fill[blue] (3,\i,3*\i) circle (2.3pt);\fill[blue] (0,\i,9) circle (2.3pt);}
+\foreach \j in {1,...,5}{\fill[flame] (2,\j,2*\j) circle (2pt);}
+\fill[ink] (0,0,0) circle (2.8pt) node[below] {Start};
+\fill[ink] (0,0,9) circle (2.8pt) node[below left] {Shift 9};
+\node[blue,right] at (3,3,9) {12 gates};
+\node[flame,above] at (2,5,10) {16 gates};
+\end{tikzpicture}
+\end{center}
+\captiontext{The trial on page 1 gives \(U^3V^3U^{-3}V^{-3}\). The orange path is the table word \(LRL^{-1}R^{-1}\), with \(L=UUV,\ R=VVVVU^{-1}\). The axes show the two running exponents and the shift. Coincident segments overlap.}
+
+\trail{\code{CompileReturn.lean} connects profiles, the earlier five-symbol decoder and the port operations in the formal model. The optimality proof above is written. \code{trace.py} checks all 27,905 program states through depth sixteen and 20,001 signed shifts.}
+
+\end{document}

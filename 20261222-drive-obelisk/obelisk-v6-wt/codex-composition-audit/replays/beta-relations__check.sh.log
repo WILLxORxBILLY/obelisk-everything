@@ -1,0 +1,33 @@
+Zero construction: {'labels': 35, 'dimension': 8, 'spaces': 26, 'trials': 336, 'extra': (2215644163, 18341238147), 'form': 26844900}
+Unique dependency [10, 11, 13, 15, 16, 17, 19, 25]
+Core rank 8 candidates 128 nonsingular 16 maximal 12
+Outside classes [[5, 20, 21], [4], [3], [6, 18], [9], [8], [2, 22], [23], [1, 7, 24], [26], [12, 14]]
+Minimal continuation states 25856
+Costs {8: 66889852, 16: 219012}
+Minimal expensive menus 85 [(10, 7), (11, 3), (12, 42), (13, 33)]
+One-line pivotal counts [1756, 34060, 6044, 4588, 7068, 2172, 1756, 32628, 3996, 219012, 219012, 0, 219012, 0, 219012, 219012, 219012, 2172, 219012, 7068, 7068, 34060, 4316, 1756, 219012, 3708]
+Dimension 16 by number of lines [(10, 7), (11, 106), (12, 785), (13, 3622), (14, 10935), (15, 23036), (16, 35883), (17, 43014), (18, 40590), (19, 30432), (20, 18107), (21, 8463), (22, 3045), (23, 815), (24, 153), (25, 18), (26, 1)]
+Outside test 12 forced to 16 by [[12, 49, 61], [28, 40, 52], [5, 16, 21], [12, 16, 28], [5, 49, 52], [21, 40, 61]]
+Outside test 14 forced to 16 by [[13, 32, 45], [17, 47, 62], [15, 19, 28], [13, 17, 28], [15, 32, 47], [19, 45, 62]]
+Signed zero permutation checked directly on all 26 products.
+32768 native forms, 13888 nonsingular, 16 realizing the eight lines.
+Maximal floor menus 20 minimal failures 85 intersections 25856
+Both outside probes give full four-direction grids.
+672256 single-line updates and 517120 distinguishing tests passed.
+17 distinct patterns after equivalent substitutions: [(1, 2, 4, 6, 9), (1, 2, 4, 26), (1, 2, 6, 23), (1, 2, 9, 23, 26), (1, 4, 8, 23), (1, 6, 8, 26), (1, 8, 9), (2, 3, 4, 6), (2, 3, 4, 9, 26), (2, 3, 6, 9, 23), (2, 3, 23, 26), (2, 5), (3, 8), (4, 5, 6, 8), (4, 5, 8, 9, 26), (5, 6, 8, 9, 23), (5, 8, 23, 26)]
+64 grades of size 5. 320 basis elements. All products closed and adjoints checked.
+262144 moments. 26 zero products. Both scalar trace supports have equal ranks.
+Gram rank 128 commutator rank for the chosen simple-spectrum element 112 difference 16
+67108864 menus. 66889852 at dimension 8. 219012 at dimension 16. All 25856 records attained.
+All menus agree with both monotone closures and the tetrahedron formula.
+Three-cell sample without compiled lookup (exact, lower, upper) [((8, 8, 8), 119), ((16, 16, 16), 67), ((16, 16, 32), 3), ((16, 16, 64), 17)]
+Both outside examples are exactly 8 -> 16.
+Graphs on 2 cells: 2 all exact.
+Graphs on 3 cells: 8 all exact.
+Graphs on 4 cells: 64 all exact.
+Two-cell (exact, lower, upper) -> count [((4, 4, 4), 28626), ((8, 8, 8), 6), ((16, 16, 16), 4136)]
+'PairMemory.Cert.grid_swap' depends on axioms: [propext]
+'PairMemory.Cert.eleventh_line' depends on axioms: [propext, Quot.sound]
+'Beta.continuation' depends on axioms: [propext]
+'Beta.necessary' depends on axioms: [propext]
+PASS

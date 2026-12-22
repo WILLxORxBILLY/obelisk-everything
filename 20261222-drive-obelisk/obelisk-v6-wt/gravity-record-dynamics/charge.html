@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charge and otherness · Obelisk</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142d43;--green:#006554;--red:#a93b22;--gray:#546777;--line:#ccdad9;--faint:#eff5f1}
+body{background:#fafbf8;color:var(--ink);font:16px/1.55 system-ui,sans-serif;margin:0}
+main{max-width:1020px;margin:auto;padding:32px 28px 45px}
+header,footer,.row,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--green)}
+footer{border-top:1px solid var(--line);border-bottom:0;margin-top:30px}
+strong,.small{font-size:12px;letter-spacing:.12em;font-weight:720;text-transform:uppercase}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+h1{font:normal clamp(38px,5.3vw,60px)/1.13 Georgia,serif;letter-spacing:-.03em;margin:25px 0 6px}
+h2{margin:8px 0 12px;font:normal 29px/1.13 Georgia,serif}
+h3{font-weight:630;font-size:17px;margin:0 0 12px}
+p{margin:9px 0 17px;max-width:780px}
+.intro{font:19px/1.55 Georgia,serif;margin:10px 0 26px}
+button{color:var(--green);border:1px solid var(--green);border-radius:22px;font:600 14px system-ui;padding:9px 15px;background:#fff;cursor:pointer;transition:background .12s ease}
+button:hover,button.active{background:var(--green);color:white}
+#reverse{background:var(--ink);color:white;border-color:var(--ink)}
+#reverse:hover{background:#345772}
+.group{display:flex;gap:6px;flex-wrap:wrap}
+a{color:var(--green);text-underline-offset:4px}
+label{display:flex;justify-content:space-between;font-size:14px;font-weight:640;margin:6px 0 4px}
+label span{color:var(--green);font:600 16px ui-monospace,monospace}
+input[type=range]{width:100%;accent-color:var(--green);padding:0;margin:8px 0}
+.box,.chart{border:1px solid var(--line);background:#fff;border-radius:14px;padding:20px}
+.chart{padding:18px 20px 12px}
+.controls,.cols,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));border-radius:12px;background:var(--faint);padding:16px 20px}
+.stats b{font:500 clamp(22px,3vw,32px) ui-monospace,monospace;display:block;letter-spacing:-.06em}
+small,.notes,.legend{font-size:13px;color:var(--gray)}
+.controls{gap:28px;margin-bottom:0}
+.legend{gap:14px;justify-content:flex-start}
+.key{width:16px;border-top:3px solid var(--green);display:inline-block;vertical-align:middle;margin-right:5px}
+svg{display:block;max-width:100%;width:100%;overflow:visible;margin:10px 0}
+svg text{font-family:system-ui,sans-serif;fill:var(--gray);font-size:12px}
+.alt{border-color:var(--red);border-top-style:dashed}
+main section{margin-top:32px}
+#read{color:var(--green);font-weight:600}
+output{font:600 26px/1.6 ui-monospace,monospace;color:var(--green)}
+.formula{background:var(--faint);padding:12px 16px;border-radius:8px;font-family:Georgia,serif;font-size:18px}
+summary{cursor:pointer;font-weight:630}
+summary+div{font-size:15px;color:var(--gray)}
+@media(max-width:700px){
+main{padding:16px}.box,.chart{padding:16px}.cols,.controls{grid-template-columns:1fr;gap:12px}
+.stats{padding:12px;gap:10px;grid-template-columns:1fr 1fr}.stats div:last-child{grid-column:span 2}
+.legend{font-size:12px}.small{font-size:11px}button{padding:9px 12px}}
+</style>
+<main>
+<header><strong>Obelisk  /  Charge and otherness</strong><span>Conditional model · κ = 1</span></header>
+<h1>Reverse the charge. Watch the tide.</h1>
+<p class="intro">Two comparisons follow the same pulse. An alternating pair records a signed phase. A Hermitian form records gravitational transport. Reverse the entire charge history and compare their readings.</p>
+<div class="box">
+<div class="row"><div class="group" role="group" aria-label="Pulse stage">
+<button data-t="-1">Before</button><button data-t="15">Halfway</button><button class="active" data-t="36">After</button></div>
+<div class="group"><button id="neutral">Zero charge</button><button id="reverse">Reverse charge</button></div></div>
+<div class="controls">
+<div><label for="time">Advanced time v <span id="v"></span></label><input type="range" id="time" min="-5" max="40" value="36" step=".25"></div>
+<div><label for="radius">Areal radius r <span id="r"></span></label><input type="range" id="radius" min="10" max="30" value="10" step=".25"></div>
+</div>
+<div class="stats" aria-live="polite"><div><small>Signed field E</small><b id="field"></b></div><div><small>Radial tide −f″/2</small><b id="tide"></b></div><div><small>Metric function f</small><b id="metric"></b></div></div>
+<div class="row"><small id="state"></small><span id="read"></span></div></div>
+<div class="cols">
+<div class="chart"><h3>The pair sees a reversal</h3>
+<div class="legend"><span><i class="key"></i>Selected history</span><span><i class="key alt"></i>Reversed</span></div>
+<svg id="plot1" role="img" aria-label="Electric field over time. Opposite histories have opposite signs." viewBox="0 0 400 216"></svg>
+<small>Electric field in units of 10⁻³. The oriented determinant phase per unit area is 2E.</small></div>
+<div class="chart"><h3>The two tides coincide</h3>
+<div class="legend"><span><i class="key"></i>Both signs</span><span><i class="key alt"></i>Neutral control</span></div>
+<svg id="plot2" role="img" aria-label="Radial tidal acceleration over time for a charged and a neutral pulse." viewBox="0 0 400 216"></svg>
+<small>Radial curvature in units of 10⁻³. Charge magnitude matters. The mass history is held fixed.</small></div>
+</div>
+<section class="box">
+<div class="small" style="color:var(--green)">A separate experiment</div><h2>Change the detector, keep the geometry</h2>
+<p>A weak three-component signal reaches a single Bell pair through three commuting phase gates. Give each gate one third of the total exposure. Change how often the phase is interrogated and watch what changes.</p>
+<div class="controls"><div><label for="exposure">Calibrated exposure W <span id="w"></span></label>
+<input type="range" id="exposure" min="0" max="4" step=".125" value="1">
+<button id="once">Once</button> <button id="twice">Twice</button></div>
+<div><small>Leading memory savings relative to W = 1</small><br><output id="power"></output>
+<br><small>Fixed radial tide</small> &nbsp; <code id="fixed"></code></div></div>
+<p class="formula">Q = (2W/3)² ‖x‖² &nbsp; · &nbsp; savings ≈ N s² Q / (2 ln 2) bits</p>
+<div class="row"><p style="margin:0">Conditional maximum κ = 4W² / (9 ln 2)</p><output id="kmax"></output></div>
+<p id="bound"></p>
+<div class="notes">The exposure ratio refers to a nonzero calibration signal x. It varies independently of the pulse. The asymptotic formula assumes vanishing error with −ln ε = o(Ns²), a fresh maximally mixed marginal and Ns² growing without bound. Arbitrary detector settings cannot by themselves define gravitational coupling.</div>
+</section>
+<section><details><summary>Inputs, calculations and limitations</summary><div>
+<p>At x = v/30 clipped to [0,1], take P = 10x³ − 15x⁴ + 6x⁵, charge q = ±P or zero, and luminosity per solid angle 2P′. The analytic solution has m = P, E = q/r² and f = 1 − 2m/r + q²/(2r²). The radial curvature is 2m/r³ − 3q²/(2r⁴). These plots use the closed forms. The separate Python experiment evolves f from flux, builds finite spin links and checks convergence.</p>
+<p>The detector assumes controlled coherent comparisons. The gravitational calculation assumes one metric, a local covariant response and conserved total stress. The exposure unit and overall coupling are chosen. These are mathematical predictions in that model. No measured data enter.</p>
+</div></details></section>
+<footer><span>11 December 2026 · Standalone research demonstration</span><a href="output/pdf/charge.pdf">Read the derivation ↗</a></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), set=(id,v)=>el(id).textContent=v;
+let sign=1;
+function pulse(v){let t=Math.max(0,Math.min(1,v/30)); return t**3*(10-15*t+6*t*t)}
+const num=(x,d=6)=>x.toFixed(d).replace('-','−');
+function chart(id,F,G,lo,hi,v){
+ const X=x=>40+(x+5)*348/45,Y=y=>14+(hi-y)*160/(hi-lo);
+ let p='',line=(x,y,u,w,c)=>'<path d="M'+x+' '+y+'L'+u+' '+w+'" stroke="'+c+'" stroke-width="1"/>';
+ for(let a of [lo,(lo+hi)/2,hi]){
+ p+=line(40,Y(a),388,Y(a),'#dce3e4')+'<text x="34" y="'+(Y(a)+4)+'" text-anchor="end">'+num(a,1)+'</text>'}
+ for(let t of [0,15,30,40])p+='<text x="'+X(t)+'" y="194" text-anchor="middle">'+t+'</text>';
+ p+='<text x="214" y="214" text-anchor="middle">Advanced time</text>';
+ const trace=(fn,c,d)=>'<path fill="none" stroke="'+c+'" stroke-width="2.8" stroke-dasharray="'+d+'" d="'+Array.from({length:181},(_,i)=>{let x=-5+i/4;return (i?'L':'M')+X(x)+' '+Y(fn(pulse(x)))}).join(' ')+'"/>';
+ p+=trace(G,'#a93b22','5,5')+trace(F,'#006554','none')+line(X(v),11,X(v),174,'#67808f');
+ p+='<circle r="5.5" fill="#006554" stroke="white" stroke-width="2" cx="'+X(v)+'" cy="'+Y(F(pulse(v)))+'"/>';
+ el(id).innerHTML=p;
+}
+function draw(){
+ const v=+el('time').value,r=+el('radius').value,w=+el('exposure').value,m=pulse(v),q=sign*m;
+ const E=x=>sign*x/r**2,T=x=>2*x/r**3-1.5*(sign*x)**2/r**4;
+ set('v',num(v,2));set('r',num(r,2));set('field',num(E(m)));set('tide',num(T(m)));set('metric',num(1-2*m/r+q*q/(2*r*r)));
+ set('state','Mass '+num(m,4)+'   ·   Charge '+num(q,4));set('read',sign==0?'Neutral control':sign>0?'Positive history':'Negative history');
+ el('neutral').textContent=sign?'Zero charge':'Restore charge'; el('reverse').disabled=!sign;
+ el('reverse').style.opacity=sign?1:.5;
+ document.querySelectorAll('[data-t]').forEach(b=>{b.classList.toggle('active',+b.dataset.t===v);b.setAttribute('aria-pressed',+b.dataset.t===v)});
+ chart('plot1',x=>1000*E(x),x=>-1000*E(x),-10,10,v);
+ chart('plot2',x=>1000*T(x),x=>2000*x/r**3,0,2,v);
+ const cap=4*w*w/(9*Math.log(2));
+ set('kmax',num(cap,4));set('bound',cap<1?'At this exposure the detector cannot support κ = 1 on every beam under the area assumption. The threshold is W ≈ 1.249.':'This exposure can support κ = 1 at leading order. It does not force the geometry to use all available sensitivity.');
+ set('w',num(w,3));set('power',num(w*w,3)+' ×');set('fixed',num(T(m)));
+}
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{el('time').value=b.dataset.t;draw()});
+el('reverse').onclick=()=>{sign*=-1;draw()};
+el('neutral').onclick=()=>{sign=sign?0:1;draw()};
+el('once').onclick=()=>{el('exposure').value=1;draw()};
+el('twice').onclick=()=>{el('exposure').value=2;draw()};
+document.querySelectorAll('input').forEach(x=>x.oninput=draw);draw();
+</script>
+</html>

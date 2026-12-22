@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The closed loop · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#142f36;font:16px/1.45 system-ui}main{max-width:960px;margin:auto;padding:26px 23px}header,footer,nav,.bar,.settings,.cells{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px}header,footer{font-size:12px;letter-spacing:.06em;font-weight:600;padding:10px 0;border-bottom:1px solid #b8c6c2}footer{border-bottom:0;border-top:1px solid #b8c6c2;margin-top:25px}a{color:#066960}h1{font:normal clamp(32px,5vw,55px)/1.1 Georgia;letter-spacing:-.035em;margin:24px 0 12px}p{max-width:790px;margin:0 0 18px}button,select{background:#fffef9;border:1px solid #a2b2ad;border-radius:6px;padding:7px 11px;color:inherit;font:inherit;cursor:pointer}button:hover,select:hover{border-color:#115a56}button[aria-pressed=true],#step{background:#13343b;color:white}nav{justify-content:start}.settings{font-size:14px;margin:20px 0}.cells{background:#12343b;color:white;border-radius:13px;padding:24px 28px;display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center}article{display:grid;gap:6px;justify-items:center}.tag{font:600 12px/1.45 system-ui;letter-spacing:.08em}.cells .tag{color:#a7dcd2}.state{font:normal 29px/1.3 Georgia;letter-spacing:.01em}.route{color:#8dded0;font:16px/1.2 ui-monospace,monospace;width:100%}.route div{margin:7px 0}.line{height:1px;background:currentColor;position:relative}.line:after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border-width:1px 1px 0 0;border-style:solid;transform:rotate(45deg)}.back{transform:rotate(180deg)}.off{color:#ffb17e}.axis{border:1px solid #688287;border-radius:5px;padding:4px 10px;font-size:14px}.bar{margin:14px 0 20px;font-size:14px}input{accent-color:#007264;min-width:55px;flex:1}#grid{display:grid;grid-template-columns:1.55fr repeat(10,1fr);gap:4px;align-items:stretch;font:14px/1.35 ui-monospace,monospace;text-align:center;margin:12px 0}#grid>*{display:grid;place-items:center;min-height:36px;border-radius:4px}#grid button{border:0;background:none;font:inherit;min-height:20px;padding:0}#grid .bit{background:#d9e8e2}#grid .diff{background:#ffd4ab}#grid .now{box-shadow:inset 0 0 0 2px #0b7164}#grid .chosen{font-weight:bold;background:#12343b;color:white}#status{font:normal 25px/1.3 Georgia;margin:12px 0 8px}.note{font-size:14px;color:#36575a}#reveal{font-size:14px} @media(max-width:580px){main{padding:12px}.cells{padding:16px 6px}.state{font-size:19px}.settings{margin:12px 0}#grid{gap:2px;font-size:11px}#grid>*{min-height:30px}.axis{padding:3px 5px}.route{font-size:13px}button,select{padding:6px 9px}.bar{gap:6px}.tag{font-size:10px}nav{gap:5px}#status{font-size:21px}}
+</style><main><header><span>OBELISK &nbsp; / &nbsp; OTHERNESS</span><a href="README.md">Proof and assumptions ↗</a></header>
+<h1>Can two memories hide each other?</h1>
+<p>Choose two old bits. Each cell uses its own charge and the other cell’s public answer to decide its next turn. Compare the four records, then cut a connection or reveal the register turns.</p>
+<div class="settings"><nav id="secrets"><b>Old bits</b></nav><select id="mode" aria-label="Communication"><option value="2">Both signals connected</option><option value="0">Hold input to left at 0</option><option value="1">Hold input to right at 0</option></select></div>
+<div class="cells">
+<article><span class="tag" id="l"></span><span class="state" id="x"></span><span id="ql" class="axis"></span></article>
+<div class="route"><div id="toR"></div><div class="line" id="rightLine"></div><br><div class="line back" id="leftLine"></div><div id="toL"></div></div>
+<article><span class="tag" id="r"></span><span class="state" id="y"></span><span id="qr" class="axis"></span></article>
+</div>
+<div class="bar"><span id="time"></span><input type="range" id="slider" min="0" max="9" value="0" aria-label="Turn index"><button id="reset">Reset</button><button id="step">Next →</button></div>
+<div class="bar"><span class="tag">OBSERVER’S RECORD &nbsp; · &nbsp; LEFT THEN RIGHT</span><label id="reveal"><input type="checkbox" id="seen"> Mark e turns with *</label></div><div id="grid"></div>
+<div id="status" aria-live="polite"></div><p id="detail" class="note"></p>
+<p class="note">The top panel shows the internal charges for the selected pair. Each column below shows what an observer sees before that turn. Orange marks a difference between histories. The intact loop repeats after ten turns. Reset starts the demonstration again.</p>
+<footer><a href="Close.lean">Lean proof</a><a href="check.log">Verification log</a><a href="recovery.json">Recovery trials</a></footer>
+</main><script src="rule.js"></script><script>
+const el=id=>document.getElementById(id),keys=['00','01','10','11'],p=x=>x>>3&1;
+const name=x=>[...'ABCDde'].filter((z,i)=>x>>i&1).join('');let key='00';
+const mask=(x,r)=>rule.choose[x][r];
+function run(k,mode){
+let x=1+16*(+k[0]),y=2+16*(+k[1]),out=[];
+for(let t=0;t<10;t++){
+ let a=mode===0?0:p(y),b=mode===1?0:p(x),l=mask(x,a),r=mask(y,b);
+ out.push({x,y,a,b,l,r});x^=rule.axes[l];y^=rule.axes[r]
+}return out}
+function show(o,mark){return p(o.x)+(mark&&o.l==='e'?'*':'')+p(o.y)+(mark&&o.r==='e'?'*':'')}
+function draw(){
+ const mode=+el('mode').value,t=+el('slider').value,mark=el('seen').checked;
+ let logs=keys.map(k=>run(k,mode)),z=logs[keys.indexOf(key)][t];
+ el('time').textContent='Turn '+t+' / 9';
+ el('x').textContent=name(z.x);el('y').textContent=name(z.y);
+ el('l').textContent='LEFT · OLD '+key[0];el('r').textContent='RIGHT · OLD '+key[1];
+ el('ql').textContent='Apply '+z.l;el('qr').textContent='Apply '+z.r;
+ el('toR').textContent=mode===1?'fixed 0':z.b;el('toL').textContent=mode===0?'fixed 0':z.a;
+ el('rightLine').classList.toggle('off',mode===1);el('leftLine').classList.toggle('off',mode===0);
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===key));
+ let cells=logs.map(log=>log.map(o=>show(o,mark))),g=el('grid');g.replaceChildren();
+ function add(text,c='',tag='span'){const b=document.createElement(tag);b.className=c;b.textContent=text;g.append(b);return b}
+ add('Old');for(let j=0;j<10;j++)add(j,j===t?'now':'','button').onclick=()=>{el('slider').value=j;draw()};
+ let diff=cells[0].map((a,i)=>cells.some(row=>row[i]!==a));
+ cells.forEach((row,i)=>{add(keys[i],keys[i]===key?'chosen':'');row.forEach((val,j)=>add(val,'bit '+(diff[j]?'diff ':'')+(j===t?'now':'')))});
+ let n=new Set(cells.map(row=>row.join('/'))).size;
+ el('status').textContent=n===1?'Four different pasts give one public record.':n+' distinct records. First difference at turn '+diff.indexOf(true)+'.';
+ el('detail').textContent=n===1?'Both old bits survive. The cells exchange only the two public answers shown below each turn number.':mark?'Each cell can take an active e turn only when its old bit is the opposite of its public answer. The asterisk reveals when this happens.':'At turn 8 the '+(mode===0?'left':'right')+' cell’s answer reveals its own old bit for these starting states.';
+}
+for(const k of keys){let b=document.createElement('button');b.textContent=k;b.onclick=()=>{key=k;draw()};el('secrets').append(b)}
+el('slider').oninput=el('mode').onchange=el('seen').onchange=draw;
+el('step').onclick=()=>{el('slider').value=(+el('slider').value+1)%10;draw()};
+el('reset').onclick=()=>{el('slider').value=0;el('seen').checked=false;el('mode').value=2;key='00';draw()};draw()
+</script></html>

@@ -1,0 +1,145 @@
+{
+  "schema_version": 2,
+  "claim_id": "obelisk-inference-20261211",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-W",
+    "error",
+    "checks.py"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "Python",
+        "version": "3.9.6"
+      }
+    ],
+    "hardware": "macOS-26.7.2-arm64-arm-64bit"
+  },
+  "mathematics": {
+    "assertion_tested": "Check the finite counter reduction independently against subset enumeration, predictions against actual port congruences, squared-error bounds against explicit sign histories and all small allocations.",
+    "coefficient_domain": "Integers and exact rational arithmetic",
+    "conventions": "One hit required per counter. z and c early. Signed variant c negative. Standard basis (a,b,p,q). Sum of squared operator entries.",
+    "inputs": [
+      "backend.py",
+      "emit.py",
+      "records.py",
+      "example.json",
+      "checks.py"
+    ],
+    "bounds": {
+      "tripartite_groups": 3,
+      "group_sizes": [
+        1,
+        2
+      ],
+      "q2_test": "all 256 subfamilies of 8 triples",
+      "walk_orders": "0 through 6",
+      "minimax_row_sizes": "2 through 5",
+      "allocations": "all totals at most K for K=0 through 6"
+    },
+    "non_claims": [
+      "No empirical gravity test",
+      "No proof or disproof of P=NP",
+      "No algorithmic time bound inferred from search",
+      "No selection of physical dynamics from computation"
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-12T02:14:29.130903+00:00",
+    "runtime_seconds": 0.612676,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 90.0,
+    "max_output_bytes": 131072,
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "backend.py",
+    "emit.py",
+    "records.py",
+    "example.json",
+    "checks.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "backend.py",
+      "sha256": "91404490040ea5501bcf00bd61a27e1ecdccc0568c66bd623214d9ed1c1c1810",
+      "sha256_after": "91404490040ea5501bcf00bd61a27e1ecdccc0568c66bd623214d9ed1c1c1810"
+    },
+    {
+      "path": "emit.py",
+      "sha256": "f4b2bbbca0108fe8e930122c8c42e38912034f8100fce534415327580a40e1c1",
+      "sha256_after": "f4b2bbbca0108fe8e930122c8c42e38912034f8100fce534415327580a40e1c1"
+    },
+    {
+      "path": "records.py",
+      "sha256": "460d32aef642350605267af4aae2efe707c4fcfe9fc4c6b5a8fa3ea468cc532a",
+      "sha256_after": "460d32aef642350605267af4aae2efe707c4fcfe9fc4c6b5a8fa3ea468cc532a"
+    },
+    {
+      "path": "example.json",
+      "sha256": "6afbb925818b518bd88f6cb3d89d4b03f7289f504167b92bb4334964ab0b2002",
+      "sha256_after": "6afbb925818b518bd88f6cb3d89d4b03f7289f504167b92bb4334964ab0b2002"
+    },
+    {
+      "path": "checks.py",
+      "sha256": "1d6c25ba63108736d49bb7053c93db9b7a2df49ab22cb68d704fc8225615a208",
+      "sha256_after": "1d6c25ba63108736d49bb7053c93db9b7a2df49ab22cb68d704fc8225615a208"
+    }
+  ],
+  "output_directory": "evidence",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "evidence/stdout.txt",
+      "sha256": "1ff012c41d06e8041d11fc5ad41acb66e43f2d56d1588d2201c1a26f6181912d",
+      "kind": "log"
+    },
+    {
+      "path": "evidence/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions."
+  ]
+}

@@ -1,0 +1,151 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk · The Tetrahedron Theorem</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071219;color:#f5f4e9;font:16px/1.54 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--gold:#ffcd78;--teal:#6ce6cb;--blue:#87bdff;--stroke:#2a424f}main{max-width:1440px;margin:auto;padding:2.5vw}header,nav,.row,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header,.row{justify-content:space-between}header,.overline,small{font:600 12px/1.5 ui-monospace,monospace;color:#abc1cf;letter-spacing:.075em;text-transform:uppercase}a{color:var(--teal);text-underline-offset:4px}h1,h2,p{margin:0}h1{font:400 clamp(34px,4vw,66px)/1.06 Georgia,serif;letter-spacing:-.042em;margin:24px 0 12px}h2{font:normal 24px Georgia,serif}p{color:#bbced8;max-width:910px}button{cursor:pointer;color:inherit;font:inherit;border:1px solid #3a5260;border-radius:7px;background:#142631;padding:8px 12px;font-size:14px}button:hover{border-color:white}button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);background:#103334}button:focus-visible{outline:2px solid var(--gold)}nav{margin:24px 0 12px}nav button{font-size:15px}#center{margin-left:auto}.wrap{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(350px,1fr);gap:14px}.canvas,aside{border-radius:14px;background:#0d202c;border:1px solid var(--stroke);min-width:0;overflow:hidden;display:flex;flex-direction:column}.canvas{background:#091924}#stage{width:100%;aspect-ratio:820/586;max-height:68vh;cursor:grab;touch-action:none;flex:1}#stage:active{cursor:grabbing}.bar{padding:12px 15px;border-top:1px solid var(--stroke);font-size:13px;color:#b6cbd8}.bar span{margin-right:auto}.bar button{font-size:12px}aside{padding:20px;gap:14px}aside p,footer p{font-size:14px}.result{display:grid;grid-template-columns:1.2fr 1fr;gap:8px}.value{font:normal 40px/1.2 Georgia,serif;color:var(--gold);white-space:nowrap}#formula{font:600 16px ui-monospace,monospace;color:var(--teal);padding:10px 0;border-block:1px solid var(--stroke)}.btns{display:flex;flex-wrap:wrap;gap:6px}.btns button{flex:auto;padding:7px 9px}.links{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.links button{padding:8px 0;font:600 14px ui-monospace,monospace}.links button[aria-pressed=false]{color:#97afbd}#explain{color:#d3e1e7;min-height:64px}footer{display:grid;gap:20px;grid-template-columns:1fr 1fr 1fr;margin-top:24px}article{border-top:1px solid var(--stroke);padding:14px 0}article p{margin:8px 0}#sequence{display:flex;gap:7px}#sequence button{flex:1;padding:10px 2px;font-size:14px}#sequence strong{display:block;font-size:20px}b{color:#eff5f4}#extra{font-size:14px;color:#b9cfd9}
+@media(max-width:970px){.wrap{grid-template-columns:1fr}#stage{max-height:none}footer{grid-template-columns:1fr}aside{gap:10px}.value{font-size:36px}#explain{min-height:auto}}
+@media(max-width:550px){main{padding:13px}nav{gap:5px}nav button,.btns button{font-size:12px;padding:7px}#center{margin:0}.bar{padding:9px}aside{padding:14px}header{font-size:10px}.value{font-size:30px}#sequence button{font-size:12px}#formula{font-size:14px}}
+#stage{flex:none;max-height:none}#note{padding:13px 18px;border-top:1px solid var(--stroke);font-size:15px;flex:1;color:#c2d6df}.canvas{justify-content:center}aside{gap:12px;padding:17px}.lines{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.lines button{font:600 14px ui-monospace,monospace;padding:7px 0}.lines button.core{border-style:dashed}.lines button.silent{opacity:.6}.lines button[aria-pressed=true]{background:#16453f;border-color:#79efd3}.lines button.hot{color:var(--gold);border-color:var(--gold)}.lines button[aria-pressed=true].hot{background:#463927}.value{font-size:34px}#stat{font-size:14px;color:var(--teal)}#reason{font-size:15px;min-height:54px}#presets button{font-size:13px}.bar button{padding:6px 9px}#read{color:#ffcf86;font:500 13px ui-monospace,monospace;min-height:16px}.toggles{display:flex;flex-wrap:wrap;gap:6px}#groups{font-size:13px}#groups b{color:var(--teal)}#formula{font-size:14px;line-height:1.5}#help{margin-top:10px}footer{margin-top:20px}header a{font-size:11px}.pill{color:#f2e6ba}#reset{margin-left:auto}#stage [data-node]{cursor:pointer}#pairs{display:flex;flex-wrap:wrap;gap:5px}#pairs button{padding:5px 9px;font-size:13px}.bar span{font-size:13px}@media(max-width:520px){#reset{margin:0}.bar{gap:6px}.value{font-size:28px}}
+</style></head><body><main>
+<header><span>◈ &nbsp; Obelisk &nbsp; / &nbsp; Memory under additions</span><a href="README.md">Read the proofs ↗</a></header>
+<h1 id="title">The Tetrahedron Theorem</h1>
+<p id="lead">Which relationships force a fourth qubit? Start with “Before 9” and add line 9. The same two selected vertices now trigger a different memory cost.</p>
+<nav><button id="tetra">Opposite edges</button><button id="future">Possible extensions</button><button id="reset">Reset camera</button></nav>
+<div class="wrap">
+<div class="canvas">
+<svg id="stage" viewBox="0 0 820 586" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rotatable diagram of the cost rule"></svg>
+<div class="bar"><span>Drag to rotate · Scroll to zoom</span><button id="svg">SVG ↓</button><button id="png">8K PNG ↓</button></div>
+<div id="note"></div></div>
+<aside>
+<div class="result"><div><small>Dimension β</small><div class="value" id="cost"></div></div><div><small>Record / 15 bits</small><div class="value" id="state"></div></div></div>
+<div id="formula"></div>
+<div class="btns" id="presets"></div>
+<div class="overline" id="ask"></div>
+<div id="cards2" class="lines"></div>
+<div id="read"></div>
+<p id="reason"></p>
+<div id="pairs"></div>
+<div id="stat"></div>
+<p id="groups">Dashed borders mark the eight required lines. Amber marks additions or removals that change β immediately. Lines 12 and 14 are dimmed because they have no effect within this family.</p>
+</aside></div>
+<footer><article><h2>Three ways to pair</h2><p>Each tetrahedron color joins two pairs of opposite edges. Solid edges have both endpoints selected. Lit edge tests can raise the cost when all eight required lines are present.</p><a href="README.md#the-tetrahedron-theorem">Exact rule</a></article>
+<article><h2>The next question</h2><p>From “Core + 2”, add line 5. Try the same addition from “Core + 1”. Both start at β = 8. Only one rises to 16.</p><a href="Continuation.lean">Lean proof of distinguishability</a></article>
+<article><h2>The boundary</h2><p>All 67,108,864 selections have been checked. Allowing new triples from outside this set can make a previously irrelevant line decisive.</p><a href="census.log">Full scan</a> · <a href="lines.json">Input triples</a></article></footer>
+</main><script>
+const data={"lines":[[5,43,46],[7,19,20],[7,32,39],[8,34,42],[8,35,43],[9,33,40],[9,39,46],[11,32,43],[11,53,62],[12,19,31],[12,35,47],[12,49,61],[13,17,28],[13,32,45],[13,33,44],[15,19,28],[15,35,44],[17,39,54],[17,47,62],[19,38,53],[19,42,57],[21,35,54],[28,40,52],[30,42,52],[31,33,62],[31,43,52]],"zero":{"labels":35,"dimension":8,"spaces":26,"trials":336,"extra":[2215644163,18341238147],"form":26844900,"perm":[0,1,2,4,8,14,41,11,21,20,16,17,29,28,60,61,5,39,7,6,13,40,43,42,51,22,18,19,59,25,26,27,38,3,35,34,46,12,15,45,23,50,54,55,31,58,57,63,36,37,33,32,44,9,10,47,49,48,52,53,62,56,24,30],"negative":[11,20,28,31,33,34,35,38,39,40,42,44,45,46,53,54,57,61]},"core":17159680,"forms":[11716,11726,11728,11738,11748,11758,11760,11770,7876,7886,7888,7898,7908,7918,7920,7930],"facets":[67108351,67107839,67104767,67092479,67076095,67043327,66846719,50331647,22937496,23592486,27786987,31457009,31850319,52428720,52821518,57147306,60686041,61341543,65011581,65404611],"masks":[990463,710399,414463,382463,338431,438015,990463,634367,438783,1048574,1048573,1048575,1048571,1048575,1048567,1048559,1048543,438015,1048511,338431,338431,710399,826367,990463,1048447,1040639],"classes":[0,1,2,4,8,9,12,16,18,20,32,33,40,64,80,128,129,130,132,136,144,160,161,172,192,212,256,257,260,264,288,297,384,389,512,514,516,528,576,594,640,646,656,1024,1025,1026,1028,1032,1033,1040,1042,1056,1057,1064,1088,1104,1152,1156,1162,1169,1280,1281,1288,1300,1312,1321,1472,1493,1536,1538,1548,1552,1600,1618,1696,1710,1713,2048,2052,2056,2064,2176,2180,2185,2194,2304,2316,2464,2477,2560,2580,2752,2774,3072,3096,3200,3227,3840,3868,4064,4095],"groups":[[5,20,21],[4],[3],[6,18],[9],[8],[2,22],[23],[1,7,24],[26],[12,14]],"minima":[17159698,17159726,17159812,17159864,17159979,17160042,17160065,17160128,17290766,17290904,17291019,17291082,17683970,17684136,17815176,18208258,18208424,18339464,19256848,19256876,19257129,19257192,19387916,19388169,19388232,19781120,20305408,21354019,21354082,21354121,21354184,21354278,21354416,21485059,21485122,21485318,21485456,21878688,22009728,22402976,22534016,23451169,23451232,23451428,23582209,23582272,23582468,25548586,25548672,25679626,27645736,27776776,29742626,29742728,29873666,31839776,31970816,50714123,50714186,50714273,50714336,50714382,50714520,50845313,50845376,51238792,51763080,52811273,52811336,52811532,54908422,54908560,54908675,54908738,55432832,55957120,57005572,57005825,57005888,59102730,59102880,59233920,61199880,63297282,65394432],"impacts":[1756,34060,6044,4588,7068,2172,1756,32628,3996,219012,219012,0,219012,0,219012,219012,219012,2172,219012,7068,7068,34060,4316,1756,219012,3708],"hist":{"10":7,"11":106,"12":785,"13":3622,"14":10935,"15":23036,"16":35883,"17":43014,"18":40590,"19":30432,"20":18107,"21":8463,"22":3045,"23":815,"24":153,"25":18,"26":1},"probes":[[[12,23],[[5,16,21],[12,16,28],[5,49,52],[21,40,61]]],[[14,19,16,13],[[15,32,47],[19,45,62]]]]};
+const $=x=>document.getElementById(x),stage=$('stage'),A='#ffcb74',T='#73ebd4',B='#86bbff',P='#c0a6ff',F='#eff5f6',D='#8ca8bb',bg='#091924';
+const lab=(x,y,t,c=F,sz=18,anc='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anc+'" fill="'+c+'" font-family="Menlo,Consolas,monospace" font-size="'+sz+'" font-weight="600">'+t+'</text>';
+function proj([x,y,z]){
+ let u=Math.cos(angle)*x+Math.sin(angle)*z,w=Math.cos(angle)*z-Math.sin(angle)*x;
+ let v=Math.cos(tilt)*y-Math.sin(tilt)*w,h=Math.cos(tilt)*w+Math.sin(tilt)*y;
+ let a=zoom*960/(960-h);
+ return [410+a*u,291+a*v,h,Math.sqrt(a)]
+}
+let angle=0,tilt=0,zoom=1,mode=0;
+const red='#ff8285',blue='#7ec2ff',gold='#ffce6d',colors=[red,blue,gold],names=['Coral','Blue','Gold'],caps=['4','6 / 18','23','26'];
+const mask=(...ids)=>ids.reduce((n,i)=>n|1<<(i-1),0);
+const core=data.core,all=2**26-1,full=2**20-1;
+const presets={'Before 9':core|mask(1,2,4,6),'Core + 2':core|mask(2),'Core + 1':core|mask(1),'Core':core,'All':all,'None':0};
+let selected=presets['Before 9'],focus=9;
+const pc=m=>{let c=0;while(m){c++;m&=m-1}return c};
+const list=m=>data.lines.map((_,i)=>i+1).filter(i=>m>>(i-1)&1);
+function compute(m){
+ let b=full;
+ for(let t=m;t;t&=t-1)b&=data.masks[31-Math.clz32(t&-t)];
+ const id=data.classes.indexOf(b>>8)*256+(b&255);
+ const has=(...x)=>!!(m&mask(...x));
+ let a=has(1,7,24),b2=has(2,22),c=has(3),e=has(5,20,21),g=has(8),h=has(9);
+ let v=[has(4),has(6,18),has(23),has(26)];
+ let [w,x,y,z]=v,ab=a&&b2,ce=(b2&&c)||(e&&g),ag=a&&g;
+ let edges=[w&&z||x&&y,w&&x||y&&z,w&&y||x&&z];
+ let armed=[ab||h&&ce,ce||h&&ab,ag];
+ let direct=b2&&e?'2/22 with 5/20/21':c&&g?'3 with 8':ag&&h?'1/7/24 with 8 and 9':'';
+ let missing=core&~m,hit=edges.findIndex((e,i)=>e&&armed[i]);
+ if((!missing&&(!!direct||hit>=0))!==(b===0))throw Error('boundary mismatch');
+ return {b,id,v,edges,armed,missing,hit,direct,h,cost:b===0?16:8}
+}
+function draw(){
+ const s=compute(selected);
+ let out='<rect width="820" height="586" fill="'+bg+'"/>',ln=[],nodes=[],text=[];
+ function node(xyz,title,col,r,id,on){nodes.push({p:proj(xyz),title,col,r,id,on})}
+ function link(i,j,c,w,alpha,dashed){
+    let a=nodes[i].p,b=nodes[j].p;
+    ln.push('<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-linecap="round" stroke-width="'+w+'" opacity="'+alpha+'" '+(dashed?'stroke-dasharray="9 10"':'')+'/>')
+ }
+ if(!mode){
+   [[-248,114,-52],[-39,-170,-87],[39,127,176],[269,41,-58]].forEach((p,i)=>node(p,caps[i],s.v[i]?T:D,i===1?42:31,[4,6,23,26][i],s.v[i]));
+   [[[0,3],[1,2]],[[0,1],[2,3]],[[0,2],[1,3]]].forEach((pair,i)=>{
+    for(let [u,v] of pair){
+      const live=s.v[u]&&s.v[v];
+      link(u,v,colors[i],live?(s.armed[i]?10:6):3,live?1:.68,!live)
+    }
+   });
+   for(let i=0;i<3;i++)text.push(lab((i+.5)*820/3,548,names[i].toUpperCase()+'  '+(s.armed[i]?'ON':'OFF'),colors[i],18));
+ }else{
+   for(let i=0;i<20;i++){
+    let inner=i<8,j=inner?i:i-8,n=inner?8:12,a=j*2*Math.PI/n-Math.PI/2;
+    let on=!!(s.b>>i&1);
+    node([Math.cos(a)*(inner?156:322),Math.sin(a)*(inner?103:201),inner?64:-47],(inner?'C':'M')+(j+1),on?(inner?T:B):D,inner?23:25,i,on)
+   }
+   for(let i=0;i<20;i++)link(i,i<8?(i+1)%8:8+(i-7)%12,i<8?T:B,1.7,.55,false);
+   text.push(lab(204,553,'CORE GAPS  '+pc(s.b&255),T,18),lab(610,553,'OTHER MAXIMA  '+pc(s.b>>8),B,18))
+ }
+ out+=ln.join('');
+ for(let {p:[x,y,z,h],title,col,r,id,on} of nodes.sort((a,b)=>a.p[2]-b.p[2])){
+  let rad=r*h;
+  out+='<g data-node="'+id+'"><circle cx="'+x+'" cy="'+y+'" r="'+(rad+5)+'" fill="'+bg+'" stroke="'+col+'" stroke-width="1.4"/><circle cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="'+(on?col:'#122838')+'"/>'+lab(x,y+6*h,title,on?bg:col,(mode?16:20)*h)+'</g>';
+ }
+ out+='<rect width="820" height="54" fill="'+bg+'"/><rect y="522" width="820" height="64" fill="'+bg+'"/>'+text.join('');
+ out+=lab(22,35,mode?'FUTURES LEFT   '+pc(s.b)+' / 20':'REQUIRED   '+(8-pc(s.missing))+' / 8',T,17,'start')+lab(798,35,'β = '+s.cost+'   /   '+Math.log2(s.cost)+' QUBITS',gold,17,'end');
+ stage.innerHTML=out;
+}
+function set(m,i){selected=m;focus=i||0;render()}
+function btn(id,t,active,action){
+ let e=document.createElement('button');e.textContent=t;e.onclick=action;e.setAttribute('aria-pressed',active);$(id).append(e);return e
+}
+function render(){
+ const s=compute(selected);
+ $('title').textContent=mode?'The Continuation Theorem':'The Tetrahedron Theorem';
+ $('lead').textContent=mode?'Each circle stands for a maximal selection that fits in eight dimensions. A filled circle is still possible. Select a circle to inspect its full set of lines.':'Which relationships force a fourth qubit? Start with “Before 9” and add line 9. The same two selected vertices now trigger a different memory cost.';
+ $('tetra').setAttribute('aria-pressed',!mode);$('future').setAttribute('aria-pressed',!!mode);
+ $('cost').textContent=s.cost+' · '+Math.log2(s.cost)+'q';$('state').textContent=s.id.toLocaleString('en-US');
+ $('formula').textContent=pc(s.b)+' of 20 maxima remain  /  '+(8-pc(s.missing))+' of 8 required';
+ $('ask').textContent='Toggle triples · '+pc(selected)+' of 26';
+ for(let id of ['presets','cards2','pairs'])$(id).replaceChildren();
+ for(let [t,m] of Object.entries(presets))btn('presets',t,m===selected,()=>set(m,t==='Before 9'?9:0));
+ let hot=[];
+ for(let i=1;i<=26;i++){
+   let bit=mask(i),ch=compute(selected^bit).cost!==s.cost;
+   const e=btn('cards2',String(i).padStart(2,'0'),!!(selected&bit),()=>set(selected^bit,i));
+   e.title='Line '+i+' · '+data.lines[i-1].join(', ');e.setAttribute('aria-label',e.title);
+   if(core&bit)e.classList.add('core');
+   if(ch){e.classList.add('hot');hot.push(i)}
+   if(i===12||i===14)e.classList.add('silent');
+ }
+ $('read').textContent=focus?'Line '+focus+'  { '+data.lines[focus-1].join(', ')+' }   '+(selected&mask(focus)?'included':'absent'):'Select a line to read its three labels.';
+ $('reason').textContent=s.missing?'Missing required lines '+list(s.missing).join(', ')+'. Eight dimensions still suffice.':s.direct?'Direct trigger from '+s.direct+'. No tetrahedron edge is needed.':s.hit>=0?names[s.hit]+' is on and a complete edge of that color is selected. Four qubits are necessary.':'No direct trigger or complete enabled edge. Three qubits suffice.';
+ $('stat').textContent=hot.length?'Cost-changing toggles · '+hot.join(', '):'No single toggle changes the cost.';
+ $('note').innerHTML=mode?'<b>Two rings, 20 possible extensions.</b> Each inner circle omits a single required line. The outer twelve contain all eight required lines. A selection costs 16 exactly when every circle is empty. These are sets, not physical directions.':'<b>Vertices are line groups.</b> Either 6 or 18 activates their shared vertex. Solid edges have both endpoints. Line 9 '+(s.h?'is present. Coral and blue now share their on/off status.':'is absent. Coral and blue are checked separately.')+' Click a vertex to toggle it. The positions show incidence only.';
+ btn('pairs','Toggle 9',s.h,()=>set(selected^mask(9),9));
+ btn('pairs','Complete core',!s.missing,()=>set(selected|core,0));
+ draw()
+}
+function choose(id){
+ if(mode)set(data.facets[id],0);
+ else if(id===6&&selected&mask(6,18))set(selected&~mask(6,18),6);
+ else set(selected^mask(id),id)
+}
+function home(){angle=tilt=0;zoom=1;draw()}
+$('tetra').onclick=()=>{mode=0;home();render()};$('future').onclick=()=>{mode=1;home();render()};$('reset').onclick=home;
+let drag=null;
+stage.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,moved:false,ix:e.target.closest('[data-node]')?.dataset.node};stage.setPointerCapture(e.pointerId)};
+stage.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.abs(dx)+Math.abs(dy)<4)return;drag.moved=true;angle+=dx*.008;tilt+=dy*.008;drag.x=e.clientX;drag.y=e.clientY;draw()};
+stage.onpointerup=()=>{if(drag&&!drag.moved&&drag.ix!==undefined)choose(+drag.ix);drag=null};
+stage.onpointercancel=stage.onlostpointercapture=()=>drag=null;
+stage.onwheel=e=>{e.preventDefault();zoom=Math.max(.52,Math.min(1.8,zoom*Math.exp(-e.deltaY*.001)));draw()};
+function vector(){let v=stage.cloneNode(true);v.setAttribute('width',8200);v.setAttribute('height',5860);return new Blob([new XMLSerializer().serializeToString(v)],{type:'image/svg+xml;charset=utf-8'})}
+function save(b,s){let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Beta-'+mode+'-'+selected+'.'+s;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+$('svg').onclick=()=>save(vector(),'svg');
+$('png').onclick=()=>{let im=new Image(),url=URL.createObjectURL(vector());im.onload=()=>{let c=document.createElement('canvas');c.width=8200;c.height=5860;c.getContext('2d').drawImage(im,0,0);URL.revokeObjectURL(url);c.toBlob(b=>save(b,'png'))};im.src=url};
+render()
+</script></body></html>

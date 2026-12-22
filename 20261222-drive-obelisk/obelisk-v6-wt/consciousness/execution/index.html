@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the memory leaves behind · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192722;background:#faf8f2;font:16px/1.48 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:30px 5% 60px}header,footer,.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}header,footer{font:13px ui-monospace,monospace;color:#465650}a{color:#155852}h1,h2{font:normal clamp(32px,5vw,54px)/1.04 Georgia;letter-spacing:-.035em;margin:30px 0 10px}h2{font-size:30px;margin:22px 0 8px}p{max-width:78ch;margin:10px 0 18px}.small{font-size:14px;color:#455650}.cap,th{font:600 12px/1.25 ui-monospace,monospace;color:#586860;text-transform:uppercase;letter-spacing:.06em}button,select{font:inherit;color:inherit;border:1px solid #a7b3a9;border-radius:6px;background:#fffdf8;padding:6px 10px;cursor:pointer;max-width:100%}button[aria-pressed=true],button.active{background:#0e5149;color:white}button:disabled{opacity:.42}button:hover:not(:disabled){border-color:#163829}#bits{display:flex;gap:5px}#bits button{font:18px ui-monospace,monospace;width:40px}#bits button:nth-child(5){margin-left:10px}.controls{padding:12px 0;border-top:1px solid #adbcb3}.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 15px}.twin{background:#fffdf9;border:1px solid #d3d9d0;border-top:3px solid #166158;padding:16px;border-radius:6px}.twin:nth-child(2){border-top-color:#a0502e}.twin b{font:normal 22px Georgia}.twin em{font:15px ui-monospace,monospace;font-style:normal;display:block;margin:10px 0}.twin strong{font:600 15px ui-monospace,monospace}.twin span{color:#47574c;font-size:14px}.twin .last{color:#9d4227}#out{background:#173c37;color:#fffdf8;padding:16px 20px;border-radius:6px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}#out span{display:block;font:bold 20px ui-monospace,monospace}#out small{color:#ceded5}#tape{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:12px 0}#tape button{font:14px ui-monospace,monospace;padding:7px 0}#tape button.used{background:#e0ece4}#tape button.active{background:#a0502e}#nav{display:flex;gap:6px;flex-wrap:wrap}#note{min-height:44px}footer{border-top:1px solid #b8c1ba;margin-top:22px;padding-top:16px}
+@media(max-width:640px){.twins{grid-template-columns:1fr}main{padding:20px 4%}#tape button{font-size:clamp(10px,2.6vw,14px)}#bits button{width:36px}.twin{padding:12px}select{font-size:14px}#out{gap:10px;padding:12px}#out span{font-size:17px}}
+</style><main>
+<header>OBELISK / OTHERNESS <a href="README.md">Proof and assumptions ↗</a></header>
+<h1>What the memory leaves behind</h1>
+<p>Three probes see the same readings. Two ways of writing the outside bit give the same flag. Only the fourth probe, D, can tell what happened to the original charge.</p>
+<div class="bar controls"><div><div class="cap">Input charge and register</div><div id="bits"></div></div><button id="reset">Restore example</button></div>
+<div id="start" class="small"></div>
+<div class="twins"><div class="twin"><b>Restore the charge</b><div id="clean"></div></div><div class="twin"><b>Restore the readings</b><div id="dirty"></div></div></div>
+<div class="small" id="why"></div>
+<h2>Build the hidden exchange</h2>
+<p>Each tile applies one turn. Ad means the single joint axis A + d. The lower-case letters belong to the register. Choose a tile to see the result through that step.</p>
+<div class="bar"><select aria-label="Program" id="menu"><option>24 turns · one joint axis</option><option>56 turns · all seven tables</option><option>8 turns · write the bit</option></select><div id="nav"><button id="home">Start</button><button id="prev">Back</button><button id="next">Next</button><button id="end">Finish</button></div></div>
+<div id="tape"></div><div id="out" aria-live="polite"></div>
+<p class="small" id="note"></p>
+<footer><a href="../critical/index.html">The exponential threshold</a><a href="check.log">Verification log</a><a href="Device.lean">Lean proof</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),names='ABCDde',axes=[1,2,4,8,16,32];
+const label=n=>axes.map((a,i)=>a&n?names[i]:'').join('')||'0';
+const parity=x=>{let p=0;while(x){p^=1;x&=x-1}return p};
+const test=(x,y)=>parity(x&y&15)^(parity(x&15)&parity(y&15))^parity((x>>1)&y&16)^parity((y>>1)&x&16);
+const turn=(q,x)=>test(q,x)?x^q:x;
+const readings=x=>[1,2,4].map(a=>test(a,x)).join('');
+const rot=q=>(q&48)^((q&3)<<1)^(q&4?3:0);
+let u=[17,18,17,32,19,18,23,17],long=[];
+for(let t=0;t<7;t++){long.push(...u);u=u.map(rot)}
+let inputs=8,step=24;
+const programs=[Array(3).fill([1,4,16,17,4,32,17,2]).flat(),long,[1,2,17,4,1,2,17,4]];
+function writer(x,v){return x^(test(x,7)?v:0)^(test(x,v)?7:0)}
+const menu=()=>$('menu').selectedIndex;
+const tape=()=>programs[menu()];
+function seek(n){step=Math.min(Math.max(0,n),tape().length);draw()}
+function draw(){
+ let x=inputs,p=test(x,7),w=tape(),y=x;
+ for(let i=0;i<step;i++)y=turn(w[i],y);
+ [...$('bits').children].forEach((b,i)=>b.setAttribute('aria-pressed',!!(inputs&axes[i])));
+ $('start').textContent='Initial charge '+label(x&15)+'  ·  register '+label(x&48)+'  ·  ABC readings '+readings(x)+'  ·  D reading '+test(x,8)+'  ·  outside bit '+p;
+ for(let [id,weak] of [['clean',false],['dirty',true]]){
+  let z=x;
+  const write=v=>{z=writer(z,v);if(weak)z=turn(7,z)};
+  write(16);
+  let html='<em>ABC '+readings(z)+' · register '+label(z&48)+' · D '+test(z,8)+'</em><span>After one write</span> <strong>'+label(z&15)+'</strong><br>';
+  write(32);write(48);
+  $(id).innerHTML=html+'<span>After three</span> <strong class="'+(z===x?'':'last')+'">'+label(z&15)+' · register '+label(z&48)+'</strong>'
+ }
+ $('why').textContent=(x&48?'The original restoration promise applies to a blank register. Here the full reversible actions are shown. ':'')+(p?'Write along d, e and d + e. Both registers return home. The first sequence adds A + B + C to the charge. The second leaves it unchanged.':'This input has outside bit zero. Both three-write sequences return it unchanged. Switch on D to separate them.');
+ $('tape').replaceChildren(...w.map((q,i)=>{let b=document.createElement('button');b.textContent=label(q);b.className=i+1===step?'active':i<step?'used':'';b.setAttribute('aria-label','Step '+(i+1)+' '+label(q));b.onclick=()=>{seek(i+1);$('tape').children[i].focus()};return b}));
+ $('home').disabled=$('prev').disabled=!step;$('end').disabled=$('next').disabled=step===w.length;
+ $('out').innerHTML=[['Step',step+' / '+w.length],['Charge',label(y&15)],['Register',label(y&48)],['ABC readings',readings(y)],['D reading',test(y,8)]].map(([k,v])=>'<div><small>'+k+'</small><span>'+v+'</span></div>').join('');
+ $('note').textContent=['Three repetitions of the same eight turns. The only shared control is A + d.','This replay displays the all-positive table. The same sequence works for all seven nonzero tables, using the lifted axes and e.','Two repetitions write the outside bit while preserving the original charge on a blank register.'][menu()]+' Final joint result for this input is '+label(menu()===2?writer(x,16):turn(7,x))+'.';
+}
+axes.forEach((a,i)=>{let b=document.createElement('button');b.textContent=names[i];b.onclick=()=>{inputs^=a;draw()};$('bits').append(b)});
+$('reset').onclick=()=>{inputs=8;$('menu').selectedIndex=0;seek(24)};
+$('menu').onchange=()=>seek(56);$('home').onclick=()=>seek(0);$('end').onclick=()=>seek(56);$('prev').onclick=()=>seek(step-1);$('next').onclick=()=>seek(step+1);draw();
+</script></html>

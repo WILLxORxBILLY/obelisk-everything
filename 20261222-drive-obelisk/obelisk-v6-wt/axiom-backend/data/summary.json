@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "revision": "ceac0e4a57cbd69af78431688a9c2bbad9e34909",
+  "lean": "leanprover/lean4:v4.36.0",
+  "lockedSHA256": "7bcdaf759718b27d5813f75bc4fb4ccb9b5c6be0a9db620fd20ebb91d3c2959c",
+  "live": {
+    "theorems": 10934,
+    "axiomSets": {
+      "Classical.choice, Quot.sound, propext": 8718,
+      "Quot.sound, propext": 749,
+      "propext": 726,
+      "none": 700,
+      "Quot.sound": 25,
+      "Classical.choice, propext": 11,
+      "Classical.choice": 4,
+      "Classical.choice, Quot.sound": 1
+    },
+    "union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "intersection": [],
+    "definitions": 5675,
+    "matchedGuardAxioms": 10934,
+    "noOtherGuardedReference": 579,
+    "withPremises": 4828,
+    "premises": 10499,
+    "unreducedLambdaChecks": 331,
+    "external": {
+      "cited": 77,
+      "conjecture": 4,
+      "certificate": 5
+    },
+    "distinctConditional": 82,
+    "distinctExternalLabels": 34,
+    "syntacticCandidates": 73,
+    "strengthened": 72,
+    "dropped": 88,
+    "sameTypeFewerAxioms": [
+      {
+        "id": "ObeliskV6.Bridges.LadderThree.add_assoc'",
+        "alternate": [
+          "ObeliskV6.Bridges.EmergentTriality.add_assoc_G"
+        ]
+      },
+      {
+        "id": "ObeliskV6.Cocycles.Hexagon.fin_add_comm'",
+        "alternate": [
+          "ObeliskV6.Sums.fadd_comm"
+        ]
+      }
+    ],
+    "reaches": {
+      "lockedDefinitions": {
+        "roots": [
+          "Obelisk.InCone",
+          "Obelisk.InInterior",
+          "Obelisk.InStrictInterior",
+          "Obelisk.IsCell",
+          "Obelisk.IsExteriorSite",
+          "Obelisk.OnLateralInterface",
+          "Obelisk.Pt",
+          "Obelisk.TwoSetpointAdmissible",
+          "Obelisk.apex",
+          "Obelisk.radialSetpoint",
+          "Obelisk.sampleCell",
+          "Obelisk.sampleInterfacePt",
+          "Obelisk.sampleInteriorPt",
+          "Obelisk.verticalSetpoint"
+        ],
+        "count": 439
+      },
+      "distinctions": {
+        "roots": [
+          "ObeliskV6.Bridges.DistinctionGroup.Name"
+        ],
+        "count": 8
+      },
+      "nameExchanges": {
+        "roots": [
+          "ObeliskV6.Bridges.DistinctionGroup.onIs",
+          "ObeliskV6.Bridges.DistinctionGroup.onBoth"
+        ],
+        "count": 2
+      },
+      "portExchanges": {
+        "roots": [
+          "Obelisk.Distinctions.exchIs",
+          "Obelisk.Distinctions.exchBoth"
+        ],
+        "count": 17
+      },
+      "fourStateExchanges": {
+        "roots": [
+          "ObeliskV6.Bridges.FourStates.d1",
+          "ObeliskV6.Bridges.FourStates.d2"
+        ],
+        "count": 5
+      },
+      "braid": {
+        "roots": [
+          "ObeliskV6.Bridges.FourStates.Bq"
+        ],
+        "count": 8
+      },
+      "cell": {
+        "roots": [
+          "Obelisk.IsCell"
+        ],
+        "count": 77
+      },
+      "interface": {
+        "roots": [
+          "Obelisk.OnLateralInterface"
+        ],
+        "count": 44
+      },
+      "signedWord": {
+        "roots": [
+          "ObeliskV6.Forms.HarmonicQuadruple.Word"
+        ],
+        "count": 26
+      },
+      "wordProduct": {
+        "roots": [
+          "ObeliskV6.Forms.HarmonicQuadruple.Word.mul"
+        ],
+        "count": 13
+      },
+      "concretePair": {
+        "roots": [
+          "ObeliskV6.Forms.HarmonicQuadruple.X",
+          "ObeliskV6.Forms.HarmonicQuadruple.Z"
+        ],
+        "count": 31
+      },
+      "realChart": {
+        "roots": [
+          "ObeliskV6.Bridges.FormBoundary.Reads"
+        ],
+        "count": 29
+      },
+      "complexChart": {
+        "roots": [
+          "ObeliskV6.Bridges.HermitianBoundary.Reads3"
+        ],
+        "count": 13
+      },
+      "statePositivity": {
+        "roots": [
+          "ObeliskV6.Forms.BinaryForm.Form.PSD"
+        ],
+        "count": 13
+      },
+      "energySign": {
+        "roots": [
+          "ObeliskV6.Cited.EnergySign.PositiveEnergy"
+        ],
+        "count": 2
+      },
+      "metricRule": {
+        "roots": [
+          "ObeliskV6.Cited.PremetricLightCone.ClosureSymmetryGivesMetric"
+        ],
+        "count": 1
+      }
+    }
+  },
+  "archive": {
+    "theorems": 6751,
+    "axiomSets": {
+      "Classical.choice, Quot.sound, propext": 6612,
+      "Quot.sound, propext": 55,
+      "none": 49,
+      "propext": 25,
+      "Quot.sound": 9,
+      "Classical.choice": 1
+    },
+    "union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "intersection": [],
+    "definitions": 1635,
+    "evidence": "guards only"
+  },
+  "theory": {
+    "groups": 102,
+    "distinctIds": 730,
+    "theoremIds": 722
+  }
+}

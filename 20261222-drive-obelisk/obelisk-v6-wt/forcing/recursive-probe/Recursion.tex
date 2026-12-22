@@ -1,0 +1,132 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.98in,bottom=0.96in,headsep=17pt,headheight=18pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,hyperref}
+\definecolor{ink}{HTML}{102C43}
+\definecolor{sea}{HTML}{006559}
+\definecolor{mint}{HTML}{008473}
+\definecolor{copper}{HTML}{AB4822}
+\definecolor{flame}{HTML}{CE5823}
+\definecolor{muted}{HTML}{435C70}
+\definecolor{grid}{HTML}{CAD9DF}
+\definecolor{pale}{HTML}{E8F5F1}
+\definecolor{cream}{HTML}{FBF2E7}
+\definecolor{blue}{HTML}{226ACC}
+\definecolor{plum}{HTML}{784CAA}
+\definecolor{rose}{HTML}{B42E64}
+\hypersetup{pdftitle={Obelisk | What can recursive otherness see?},pdfsubject={The boundary between questions and histories},pdfpagemode=UseOutlines,colorlinks=true,linkcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.8pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.19}\renewcommand{\baselinestretch}{1.025}
+\makeatletter
+\def\ps@folio{\def\@oddhead{\vbox{\hbox to\textwidth{\color{sea}\sffamily\bfseries\small OBELISK\quad\color{muted}\mdseries RECURSION\hfill\hyperlink{one}{Questions}\quad/\quad\hyperlink{two}{Histories}\quad/\quad\hyperlink{three}{Range}\quad/\quad\hyperlink{four}{Cost}}\vskip6pt\color{sea}\hrule height .7pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\vbox{\color{muted}\hrule height .35pt\vskip 6pt\hbox to\textwidth{\sffamily\small Research note\quad/\quad 12 December 2026\hfill\color{ink}\bfseries\thepage\quad/\quad4}}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{folio}
+\newcommand{\head}[4]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#2. #3}{b#1}{\sffamily\small\bfseries\color{copper}#2\quad /\quad\MakeUppercase{#4}\par}\vspace{3pt}{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\raggedright #3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\panel}[2]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#2}\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\law}[1]{\panel{pale}{\centering$\displaystyle #1$\par}}
+\newcommand{\trail}[1]{\par\vfill{\color{sea}\hrule height .5pt}\vspace{3pt}{\raggedright\small\color{muted}\textsf{\textbf{Proof record}}\enspace #1\par}}
+\newcommand{\captiontext}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\kpair}[2]{[#1,#2]}
+\begin{document}\color{ink}
+\newcommand{\D}{\mathrel{\sim}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\oR}{\mathcal O}
+\newcommand{\cl}{\mathcal L}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Span}{\operatorname{span}_{\Z}}
+\newcommand{\op}{\mathbin{\oplus_k}}
+\newcommand{\ask}{\mathsf{L}}
+\newcommand{\diff}[2]{[#1,#2]}
+\head{one}{01}{The Unrepresented Question Theorem}{What recursion forces}
+\textbf{Recursion determines how questions combine. It leaves open how histories combine.} The difference already appears in the question formed from the two records $s,t$ in the earlier experiment.
+
+Use the repository's rule for recursive otherness. A question keeps an open place for a probe $p$. The comparison $\diff{x}{y}$ asks whether the answers of $x$ and $y$ differ at that same probe. On two Boolean answers this is XOR. Write $\ask=1$ when the comparison is live, $0$ when silent. Then
+\law{\ask(\diff{x}{y},p)=0\quad\Longleftrightarrow\quad\ask(x,p)=\ask(y,p).}
+This gives relative agreement directly in the space of questions. Symmetry gives the same recursion in the other slot. The answers flatten to the parity of all live leaf pairs. Equal answers at every primitive probe imply equal answers at every composite probe.
+
+\sub{Try to represent the question by a history}
+Grant the signed records and silence table of the earlier return experiment. Distinct nonzero directions are live with one another. Zero is silent with everything. The four letters $a,b,s,t$ have distinct directions. The following readings are exact.
+\begin{center}
+\begin{tabular}{l|ccc}
+Input & $a$ & $b$ & $s$\\ \hline
+History $s$ & 1 & 1 & 0\\
+History $t$ & 1 & 1 & 1\\
+Question $\diff{s}{t}$ & \textbf{0} & \textbf{0} & \textbf{1}\\
+Ordinary history $s+t$ & 0 & 1 & 1
+\end{tabular}
+\end{center}
+A history silent with both $a$ and $b$ must be zero. Zero cannot give the final 1. Thus \emph{no history} answers like $\diff{s}{t}$, even if the choice of history is unrestricted.
+
+\panel{cream}{The first column alone masks the problem. It predicts silence for $[s,t]$ and the ordinary join also gives silence. The second column already separates the two.}
+The starting phrase is \emph{charge and otherness}. The signed model is a stronger test case. Its coordinates belong to the proof. No metric, numerical scale or geometric object is assumed at the start.
+\trail{The comparison rule, uniqueness and flattening are in the earlier \code{recursive-otherness/Terms.lean}. The new file \code{Separation.lean} imports it directly and checks relative agreement and the obstruction.}
+
+\head{two}{02}{The Two Probe Theorem}{How soon can the mismatch be seen?}
+To rule out every history as a representative of $\diff{s}{t}$ requires exactly three ordinary probes or exactly two recursive probes.
+
+\sub{Ordinary probes}
+For nonzero probes, $\diff{s}{t}$ answers 1 exactly on the directions of $s$ and $t$. Let $p,q$ be any two original probes. For two zeros as answers choose the empty history. For two ones choose $a$. For answers $1,0$, take the history $q$ if $q\ne 0$. Its direction differs from $p$'s. If $q=0$, choose either $s$ or $t$ from the direction opposite to $p$ within that pair. Reverse the roles for $0,1$. Page 1 gives the matching upper bound.
+
+\sub{Recursive probes}
+Use $[s,a]$ and $[t,b]$. Their positive responses on nonzero histories are confined respectively to the two disjoint pairs of directions $\{s,a\}$ and $\{t,b\}$. No history answers yes to both. The question $[s,t]$ does. One probe, however deeply nested, cannot do this. For a negative answer the empty history matches. For a positive one, exactly one of $s,t$ matches.
+
+\sub{Why more recursion cannot select a join}
+In the prior construction write $r^2=-2$ and give each signed record two entries
+\[
+ B=x_b-x_a-rx_t,\qquad S=x_s+x_t-rx_a.
+\]
+Silence is $B_xS_y=S_xB_y$. Apply $T_k(B,S)=(B+kS,S)$ where $B,S$ are rationally dependent and the identity elsewhere. Transport addition by $x\op y=T_{-k}(T_kx+T_ky)$. All even $k$ give the same charge fusion, static silence, reversal, copying and substitution $H$. They also agree on every silent sum. Yet
+\law{s\op t=s+t+kb,\qquad D(a,s\op t)\ \Longleftrightarrow\ k=0.}
+Here $D$ denotes silence and the right side of the first equation uses the reference coordinates. The complete static recursive table is the same for all $k$. Any decoder of that table receives identical input for the two opposite answers. This remains true even with the common static data alongside it.
+\trail{The two recursive probes, one-probe lower bound and decoder obstruction are Lean-checked. The ordinary two-probe lower bound is written. See also \code{endpoint} in \code{OneJoin.lean} and the previous \emph{Unbounded Return Theorem}.}
+
+\head{three}{03}{The Finite Exception Theorem}{Exactly what one join unlocks}
+Now explicitly allow a real join. Form any fixed words from named records by join, reversal and $H$. Compare any two words for silence. Finally allow arbitrary finite recursion on those comparisons in both slots. For this language over the family $k\in\Z$, the possible Boolean answer functions are precisely
+\law{\{f:\Z\longrightarrow\{0,1\}\mid f\text{ is constant outside a finite set}\}.}
+The same characterization holds on restriction to even $k$. The positive construction needs just the output $s\op t$ of one join and a supply of fixed reference histories.
+
+\sub{Each ordinary comparison has at most one exception}
+In the coordinates after applying $T_k$, every fixed record has the form $(B_0+kC,S_0)$. By induction so does every word. Joining adds both entries, reversal negates them and $H$ multiplies both by $r$. The determinant for two words is therefore
+\[
+ (B_0+kC)S'_0-S_0(B'_0+kC').
+\]
+It vanishes everywhere, nowhere or at one integer. A finite recursive comparison is XOR over a finite list of these ordinary comparisons. Outside the union of their exceptions the answer is constant. This also proves the upper bound if the individual bits are postprocessed in any fixed way.
+
+\sub{Construct every finite exception set}
+Take reference records $R_i=(0,i,1,1)$ in the original signed basis. The one observed join $z=s\op t$ equals $R_k$. The records $R_i$ have distinct directions. Thus $D(z,R_i)$ holds exactly for $k=i$. Since $\ask(z,s)=1$ for every $k$, the question $[R_i,s]$ is live against $z$ exactly for $k=i$.
+
+Combine these questions by recursive disagreement over a finite set of indices. At most one is live, so the answer is exact membership. Use the empty history for the empty set and compare with $s$ once more for the complement. If only letters and arbitrary joins are accessible, $D(a,((-i)b+s)\op t)$ also tests $k=i$ since the $b,s$ plane keeps ordinary addition.
+
+\panel{pale}{\textbf{Zero joins versus one.} Without any join the answer is constant across the family. One join suffices for any finite selection when the specified reference points are available.}
+\trail{\code{Atomic.lean} checks the affine calculation and ordinary tests. \code{Range.lean} proves the exact range for nested comparisons. \code{OneJoin.lean} checks the construction with a single joined input.}
+
+\head{four}{04}{The Reply Cost Theorem}{How much recursion saves}
+Suppose a hidden rule belongs to a known list of $N\ge 1$ distinct even shifts. Each reply is one Boolean observation. A comparison of two evaluated words is ordinary. A recursive reply may combine many ordinary comparisons against common probes. Only comparison answers are observed. Direct inspection of coordinates is excluded.
+
+\begin{center}
+\begin{tabular}{l|c|c}
+Worst case & $N$ candidates & Eight candidates\\ \hline
+Ordinary replies & $N-1$ & 7\\
+Recursive replies & $\lceil\log_2 N\rceil$ & 3\\
+Ordinary comparisons needed, adaptive & $N-1$ & 7
+\end{tabular}
+\end{center}
+
+\sub{Lower bounds}
+An ordinary comparison can isolate at most one candidate. Follow the branch preserving every other candidate until only one remains. This costs at least $N-1$ comparisons. Expanding any recursive strategy into its underlying comparisons gives an ordinary strategy, so the same work bound applies. A binary reply tree of depth $d$ has at most $2^d$ leaves.
+
+\sub{Achieve both minima together}
+Ask whether the shift lies in a smaller half of the remaining list. Combine the live bits for those reference points by XOR. Decode the result using the known parity of the list size. For $m$ references this costs $m$ ordinary comparisons. At each stage retain at most $\lceil N/2\rceil$ possibilities. Induction gives worst case work $\lfloor N/2\rfloor+\lceil N/2\rceil-1=N-1$. This counts expanded comparisons and allows the decoder to interpret the answer bit. It excludes building questions and preparing references.
+
+\sub{The example behind the eight codes}
+For $k=-2,0,2,4,6,8,10,12$ the earlier $a$ versus $\texttt{bbs}$ trial gives $1,9,33,73,129,201,289,393$ returning profiles. Number the choices from zero. Each of the three binary digits is a membership question on four choices. Asking those three fixed questions separately costs twelve comparison occurrences. Adaptive halving uses four, then two, then one.
+
+\panel{cream}{On the entire infinite family, finitely many replies cannot identify every rule. Any finite comparison has only finitely many exceptions. Even the alternating partition of even $k$ by $k\bmod 4$ lies outside this language.}
+\trail{Written proof with \code{audit.py} checking all binary splits through ten candidates. The family witnesses nonuniqueness. These bounds concern identification within that family, with no physical cost or universality claim.}
+\end{document}

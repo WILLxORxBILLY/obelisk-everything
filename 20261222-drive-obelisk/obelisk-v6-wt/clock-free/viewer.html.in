@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk · Time without a clock</title>
+<style>
+:root{color-scheme:dark;--bg:#09131d;--text:#f5f2eb;--dim:#b0bfd0;--rule:#293c4c;--mint:#6de6c0;--indigo:#afa3ff;--orange:#ffb264}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1580px;margin:auto;padding:22px clamp(16px,4vw,68px) 40px}
+header,nav,.strip,footer,.switch,.frame,.line{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.strip,footer,.line{justify-content:space-between}header{border-bottom:1px solid var(--rule);padding-bottom:15px;margin-bottom:24px}
+small,.mono,.tag{font:13px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.02em}.tag{letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}small{color:var(--dim)}
+h1,h2,p{margin:0}h1{font:normal clamp(33px,4.2vw,66px)/1.04 Georgia,serif;letter-spacing:-.038em} h2{font-size:20px;font-weight:540;letter-spacing:-.02em}
+p{color:var(--dim);margin-top:10px;text-wrap:pretty}#dek{max-width:860px;font-size:17px}
+a{color:var(--mint);text-underline-offset:4px}button,select,input{font:inherit}button,select{background:transparent;color:var(--text);border:1px solid #405466;cursor:pointer;padding:8px 14px;border-radius:6px;font-size:14px}
+button:hover,select:hover{background:#192938}button:focus-visible,select:focus-visible,svg:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+button[aria-pressed=true]{color:var(--bg);background:var(--mint);border-color:var(--mint);font-weight:600}
+nav{margin:22px 0 0;gap:6px;border-bottom:1px solid var(--rule);padding-bottom:16px}
+.scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(305px,28%);border-bottom:1px solid var(--rule)}
+figure{margin:0;min-width:0;padding:10px 20px 18px 0;align-self:center}svg{display:block;width:100%;aspect-ratio:4/3;cursor:grab;touch-action:none;user-select:none}
+svg:active{cursor:grabbing}.strip button{padding:6px 12px;font-size:13px}aside{min-width:0;border-left:1px solid var(--rule);padding:26px 0 24px 26px}
+section+section{border-top:1px solid var(--rule);padding-top:20px;margin-top:22px}select{width:100%;padding:10px;background:#0f1d2b}
+input[type=range]{width:100%;margin:14px 0;accent-color:var(--mint)}label{margin:13px 0 6px;display:block;color:var(--dim);font-size:14px}
+output{font-variant-numeric:tabular-nums;color:var(--text);float:right}.metric{font-size:clamp(29px,3vw,44px);font-weight:500;letter-spacing:-.05em;color:var(--mint);line-height:1.25;overflow-wrap:anywhere}
+#status{margin-bottom:14px}.meta{display:grid;gap:32px;grid-template-columns:1fr 1fr;margin:25px 0 36px}.meta p,aside p{font-size:15px}
+#bar{display:flex;gap:3px;margin:15px 0}.tile{height:20px;flex:1;border-radius:1px}footer{border-top:1px solid var(--rule);padding-top:14px}
+@media(max-width:960px){.scene{grid-template-columns:1fr}aside{border:0;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:16px 0}section+section{margin:0;padding:0;border:0}figure{padding:5px 0 13px}}
+@media(max-width:620px){main{padding-top:14px}header{margin-bottom:14px}#dek{font-size:15px}nav{margin-top:15px}button{padding:8px 10px;font-size:13px}aside,.meta{grid-template-columns:1fr;gap:18px}.strip{gap:5px}.meta{margin:18px 0}#status{margin:6px 0}small,.tag{font-size:11px}.switch button{min-height:38px}.strip button{padding:6px 9px}}
+#minikey,#minihead{display:none}@media(max-width:720px){#minikey,#minihead{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:13px;margin:9px 0}#minikey b{font-weight:500}#plot>text,#plot>circle[cy="685"]{display:none}#plot text[fill="#09131d"]{display:none}#plot g text[fill="#09131d"]{display:block;font-size:30px}}
+</style></head><body>
+<main>
+<header><span class="tag">Obelisk &nbsp; / &nbsp; Distinguishability</span><small>33 tests &nbsp;·&nbsp; 12 Dec 2026</small></header>
+<h1>Time without a clock</h1>
+<p id="dek">Take away the timestamps, the order and the names of every reading. Keep only the ability to tell two starts apart. Which tests become neighbors?</p>
+<nav id="nav" aria-label="Experiment"></nav>
+<div class="scene">
+<figure>
+<div id="minihead"></div><svg id="plot" viewBox="0 0 960 720" tabindex="0" aria-label="Interactive three-dimensional projection" role="img"></svg><div id="minikey"></div>
+<div class="strip"><small>Drag or use arrow keys to rotate</small><div class="switch"><button id="home">Recenter</button><button id="vector">Save SVG</button><button id="png">Save 16K</button></div></div>
+</figure>
+<aside><section><h2 id="name"></h2><div id="controls"></div></section>
+<section><div aria-live="polite"><div class="metric" id="metric"></div><p id="status"></p></div><div id="bar" aria-hidden="true"></div><p id="explain"></p></section></aside>
+</div>
+<div class="meta"><div><h2>What the drawing encodes</h2><p id="guide"></p></div><div><h2>What the evidence allows</h2><p id="limit"></p><p><a id="proof" href="Recovery.md">Read the proof</a></p></div></div>
+<footer><a href="README.md">Study and replay</a><small>Projection only · No physical coordinates assumed</small></footer>
+</main>
+<script>
+"use strict";
+const data=__DATA__;
+const $=id=>document.getElementById(id), range=n=>Array.from({length:n},(_,i)=>i), I=range(33), mod=(x,n=33)=>(x%n+n)%n;
+const bg='#09131d', ink='#f5f2eb', dim='#a8bdce', mint='#6de6c0', lavender='#afa3ff', amber='#ffb264', coral='#ff807b', grey='#496277',blue='#70c4ff';
+const modes=['erasures','speed','support','direction','controls','branch'], titles=['Three deletions','Sampling speed','Shared answers','Direction','Earlier starts','Branching'];
+let mode=Math.max(0,modes.indexOf(location.hash.slice(1))),yaw=-Math.PI/2,pitch=0.43;
+const plot=$('plot');
+const pairs=I.flatMap(i=>I.filter(j=>j>i).map(j=>[i,j]));
+function parts(a,b){
+ const parent=a.map((_,i)=>i),root=i=>{while(parent[i]!==i)i=parent[i];return i};
+ for(const col of [a,b]){const old=new Map;col.forEach((v,i)=>{if(old.has(v))parent[root(i)]=root(old.get(v));old.set(v,i)})}
+ return new Set(parent.map((_,i)=>root(i))).size
+}
+const components=Object.fromEntries(['grid','path','cycle'].map(k=>[k,pairs.map(([i,j])=>[i,j,parts(data[k][i],data[k][j])])]));
+function trace(edges){
+ const adj=I.map(()=>[]);
+ for(const [a,b] of edges){adj[a].push(b);adj[b].push(a)}
+ const ends=I.filter(i=>adj[i].length===1), seq=[ends.length?ends[0]:0];
+ while(seq.length<33){const x=adj[seq.at(-1)].sort((a,b)=>a-b).find(p=>!seq.includes(p));if(x===undefined)throw Error('Incomplete path');seq.push(x)}
+ return seq
+}
+const rows=I.map(i=>data.orbit.map(col=>col[i]));
+const separations=pairs.map(([a,b])=>I.filter(i=>rows[a][i]!==rows[b][i]));
+const failures=separations.filter(x=>x.length===3);
+const fine=trace(pairs.filter(([a,b])=>failures.filter(x=>x.includes(a)&&x.includes(b)).length===2));
+const hidden=I.map(i=>{
+ const a=fine[i],b=fine[(i+1)%33];
+ const lone=(x,t)=>data.orbit[t].filter(v=>v===x).length===1;
+ return I.find(r=>lone(rows[r][a],a)&&lone(rows[r][b],b))
+});
+const profiles=Object.fromEntries(Object.entries(components).map(([k,v])=>[k,trace(v.filter(x=>x[2]===Math.max(...v.map(p=>p[2]))))]));
+const canonical=a=>a.map(v=>a.indexOf(v)).join(',');
+const pick=(id,name,opts,init)=>'<label for="'+id+'">'+name+'</label><select id="'+id+'">'+opts.map(([k,s])=>'<option value="'+k+'" '+(k==init?'selected':'')+'>'+s+'</option>').join('')+'</select>';
+const slider=(id,name,lo,hi,x)=>'<label for="'+id+'">'+name+'<output id="'+id+'Val"></output></label><input type="range" id="'+id+'" min="'+lo+'" max="'+hi+'" value="'+x+'">';
+const start=()=>slider('anchor','First deletion on the recovered cycle',1,33,1);
+const flips=()=>pick('reverse','Traversal',[[1,'Forward on drawing'],[-1,'Reverse on drawing']],1);
+function switchMode(m){
+ mode=m; yaw=-Math.PI/2;pitch=m===3?.225:.43;
+ document.querySelectorAll('#nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===m));
+ $('controls').innerHTML=[
+ pick('pattern','Erased tests',[[0,'Three neighbors'],[1,'Move the last deletion one step'],[2,'Three evenly spaced deletions']],0)+start()+pick('layout','Arrange tests by',[[0,'Reconstructed cycle'],[1,'Scrambled input order']],0),
+ pick('stride','Stride in the recovered cycle',[1,2,4,5,7,8,10,13,14,16].map(k=>[k,k===1?'1 · tripling':k===2?'2 · gain nine':String(k)]),2)+slider('len','Reports kept',1,33,16)+flips(),
+ pick('bank','Probe design',[['grid','53 · original grid'],['path','54 · open window'],['cycle','54 · periodic control']],'grid')+pick('ordering','Test order',[[0,'Reconstructed'],[1,'As received']],0)+slider('focus','Selected position',1,33,1),
+ pick('rule','Seven bins per wire',[[0,'Four rounds with partial write'],[1,'Two passive rounds']],0)+pick('side','Middle pairs selected by',[[0,'Most predecessors in common'],[1,'Most successors in common']],0)+slider('symbol','First middle outcome',0,13,0),
+ pick('family','Preparations',[[72,'72 originals and variants'],[75,'75 with three probes'],[8,'8 originals']],72)+pick('trial','Candidate cyclic order',[[0,'Original order'],[1,'Swap tests 0 and 14'],[2,'Double the stride']],0)+pick('high','Highlighted test',[[14,'14'],[31,'31'],[30,'30']],14),
+ pick('dimensions','Patterns allowed',[[0,'Four · two shared questions'],[1,'Five · three shared questions']],1)+pick('selected','Highlight a balanced split',[[0,'A'],[1,'B'],[2,'C']],2)
+ ][mode];
+ $('controls').oninput=render;
+ if(mode===4)$('family').addEventListener('input',()=>{const q=$('high');q.options[2].disabled=$('family').value==='8';if(q.value==='30'&&q.options[2].disabled)q.value=14});
+ render();
+}
+let marks=[],key=[],caption='',subtitle='';
+const proj=([x,y,z])=>[480+x,369+.88*(z*Math.sin(pitch)-y*Math.cos(pitch)),y*Math.sin(pitch)+z*Math.cos(pitch)];
+function point(i,y=0,r=367,n=33){const a=2*Math.PI*i/n+yaw;return [r*Math.cos(a),y,r*Math.sin(a)]}
+function line(p,q,col=grey,w=2,alpha=1,dash=''){
+ const [x,y,z]=proj(p),[u,v,h]=proj(q);marks.push([(z+h)/2-1,'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+col+'" stroke-width="'+w+'" opacity="'+alpha+'" stroke-linecap="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>'])
+}
+function textAt(x,y,s,c,sz,anchor='start',mono=false){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" fill="'+c+'" text-anchor="'+anchor+'" font-family="'+(mono?'Menlo, monospace':'Arial, sans-serif')+'">'+s+'</text>'}
+function dot(p,col,r=9,label='',type=0){
+ const [x,y,z]=proj(p),size=r*(1+z/2600);
+ const mark=type?'<rect x="'+(x-size)+'" y="'+(y-size)+'" width="'+size*2+'" height="'+size*2+'" rx="3"':'<circle cx="'+x+'" cy="'+y+'" r="'+size+'"';
+ marks.push([z+(label!==''?2200:1100),mark+' stroke="'+bg+'" stroke-width="2.5" fill="'+col+'"/>'+(label!==''?textAt(x,y+5,label,bg,15,'middle',true):'')])
+}
+function info(name,metric,status,detail,guide,limit,proof){
+ $('name').textContent=name;$('metric').textContent=metric;$('status').textContent=status;$('explain').textContent=detail;$('guide').textContent=guide;$('limit').textContent=limit;$('proof').href=proof
+}
+function tiles(cs){$('bar').innerHTML=cs.map(c=>'<i class="tile" style="background:'+c+'"></i>').join('')}
+function coverage(){
+ const speed=mode===1, pos=speed?0:+$('anchor').value-1, bad=speed?[]:[[0,1,2],[0,1,3],[0,11,22]][+$('pattern').value].map(i=>mod(i+pos));
+ const stride=speed?+$('stride').value*+$('reverse').value:0;
+ const kept=speed?range(+$('len').value).map(i=>mod(i*stride)):I.filter(i=>!bad.includes(i));
+ const hit=I.map(i=>Number(kept.includes(i))+Number(kept.includes(mod(i+1))));
+ const missing=I.filter(i=>!hit[i]), count=new Set(rows.map(r=>kept.map(i=>r[fine[i]]).join(','))).size;
+ const layout=i=>!speed&&+$('layout').value?fine[mod(i)]:mod(i);
+ const top=i=>point(layout(i)-pos-1,120), bottom=i=>point(i-pos-.5,-120);
+ for(const i of I){
+  line(top(i),top(i+1),speed?grey:(!kept.includes(i)&&!kept.includes(mod(i+1))?coral:grey),3,.9);
+  for(const j of [i,mod(i+1)])line(top(j),bottom(i),kept.includes(j)?mint:(speed?grey:coral),kept.includes(j)?2.7:1.6,kept.includes(j)?.74:.5,kept.includes(j)?'':'5 6');
+  dot(bottom(i),hit[i]===0?amber:hit[i]===2?lavender:blue,hit[i]?10:13,'',1);
+  const k=kept.indexOf(i);
+  dot(top(i),k>=0?mint:speed?grey:coral,(speed&&k>=0)||(!speed&&k<0)?16:10,speed&&k>=0?k+1:!speed&&k<0?fine[i]:'')
+ }
+ tiles(hit.map(v=>[amber,blue,lavender][v]));
+ if(speed){
+  const needed=I.find(l=>new Set(rows.map(r=>range(l+1).map(i=>r[fine[mod(i*stride)]]).join(','))).size===33)+1;
+  caption='The Fastest Clock Theorem';subtitle='Stride '+(stride>0?'+':'')+stride+'   /   '+kept.length+' readings   /   '+(33-missing.length)+' of 33 edges covered';
+  info('Compare sampling strides',needed+' reports','Minimum for this stride. At the current length, '+count+' of 33 distinct row profiles remain.','The last unseen edge can be inferred by elimination. Two unseen edges already create an ambiguous pair. The strip shows coverage in cycle order.','The green circles show the ordered sample. Each reaches the two edge-rows it singles out below. The angular spacing encodes adjacency. The vertical gap separates tests from rows.','This is the smallest report count for the indicated fixed stride. The apparatus that generated the records could have used any unit stride.','Recovery.md#the-fastest-clock-theorem')
+ }else{
+  caption='The Three Erasures Theorem';subtitle='Test IDs '+bad.map(i=>fine[i]).join('   ·   ')+' removed    /    '+(33-missing.length)+' of 33 edges covered';
+  info('Remove three tests',count+' / 33 profiles',missing.length>1?'Rows '+missing.map(i=>hidden[i]).join(' and ')+' agree on every surviving test.':'Every row remains distinguishable.', 'Of the 5,456 possible triples, exactly 33 cause a collision. Two tests appear together in two failing triples precisely when they are neighbors.','Top circles are scrambled tests. The labeled ones are deleted. Each lower square is a row. A link means that a test singles that row out. The strip shows row coverage around the reconstructed cycle. Moving the circular arrangement changes only the display.','The input has only within-test equality. This graph recovers a cyclic neighborhood. Changing the drawing’s origin or reflecting the loop preserves every recovery answer.','Recovery.md#the-three-erasures-theorem')
+ }
+ key=[[mint,'Kept test'],[speed?grey:coral,speed?'Unused':'Erased'],[blue,'One hit'],[lavender,'Two hits'],[amber,'No hit']]
+}
+function support(){
+ const k=$('bank').value,seq=profiles[k],p=+$('focus').value-1,f=seq[p],path=k==='path',grid=k==='grid';
+ const i=x=>+$('ordering').value?x:seq.indexOf(x);
+ const place=(x,lower=false)=>point(i(x)-(path?16:0),grid?(lower?-113:113):0,374,path?39:33);
+ const v=components[k],pal=c=>c===6?mint:c===2?grid?lavender:mint:grey;
+ const counts=seq.map(x=>x===f?0:v.find(([a,b])=>a===Math.min(x,f)&&b===Math.max(x,f))[2]);
+ for(const [a,b,c] of v)if(c>1)line(place(a,c===2),place(b,c===2),pal(c),4,.95);
+ for(const x of I){
+  const focus=x===f,c=counts[seq.indexOf(x)],end=path&&[seq[0],seq[32]].includes(x);
+  if(grid){line(place(x),place(x,true),grey,1.7,.65);dot(place(x,true),focus?amber:c===2?lavender:grey,focus?13:10,'',1)}
+  dot(place(x),focus?amber:(end?blue:c===6||!grid&&c===2?mint:dim),focus||end?16:10,focus||end?x:'')
+ }
+ tiles(counts.map(v=>v===0?amber:pal(v)));
+ caption=grid?'The Finer Cycle Theorem':'The Balanced Probes Theorem';
+ subtitle=data[k][0].length+' starts    /    '+v.filter(a=>a[2]>1).length+' pairs share a nonconstant answer';
+ key=[[amber,'Selected'],[mint,grid?'Six components':'Two components'],[grid?lavender:path?blue:grey,grid?'Two components':path?'Endpoint':'Other tests']];
+ const msg=[...new Set(counts)].sort((a,b)=>b-a).filter(x=>x>1).map(c=>c+' components with '+seq.filter((x,j)=>counts[j]===c).join(' and ')).join('. ');
+ info('Which tests are linked?',grid?'Two cycles':path?'Open path':'One cycle','Test '+f+' has '+msg+'.','Every pair was checked using only the scrambled partitions. The strip shows component counts against the selected test in reconstructed order.','Connect outcomes across two tests whenever a row shows both. A disconnected graph gives a shared answer. Here we draw only test pairs that have one. In the two-layer view, vertical lines connect copies of the same test.',grid?'All 18 outcomes are occupied at each test. The 53 designed rows certify both cycles by connectivity. They were selected to expose the structure.':'These 54 starts are deliberately balanced. Both designs see all 18 outcomes at every test. The cyclic design enforces exact closure. The open design has two ends.',grid?'Grid.md#the-finer-cycle-theorem':'Support.md#the-balanced-probes-theorem')
+}
+function direction(){
+ const passive=+$('rule').value,side=+$('side').value,x=+$('symbol').value;
+ const A=passive?9:81,B=passive?0:36,H=range(14),out=H.map(i=>range(9).map(d=>(A*i+B+d)%14)),inc=H.map(i=>H.filter(j=>out[j].includes(i)));
+ const overlap=(q,i,j)=>q[i].filter(k=>q[j].includes(k)).length;
+ const y=H.find(j=>overlap(side?out:inc,x,j)===8);
+ const r=overlap(inc,x,y),s=overlap(out,x,y);
+ const order=(i,row)=>point(i,row*188,row===0?276:342,14);
+ for(const i of H){
+  const a=inc[x].includes(i),b=inc[y].includes(i),c=out[x].includes(i),d=out[y].includes(i);
+  for(const k of [x,y]){
+   if(inc[k].includes(i))line(order(i,1),order(k,0),a&&b?mint:grey,a&&b?3.1:1.5,.68);
+   if(out[k].includes(i))line(order(k,0),order(i,-1),c&&d?lavender:grey,c&&d?3.1:1.5,.68)
+  }
+  dot(order(i,1),a&&b?mint:a||b?dim:grey,13,'',1);dot(order(i,-1),c&&d?lavender:c||d?dim:grey,13,'',1);
+  dot(order(i,0),i===x||i===y?amber:grey,i===x||i===y?18:8,i===x||i===y?i:'')
+ }
+ const score=passive?'−2':'+2';
+ caption='The Seven-Bin Direction Theorem';subtitle='Middle pair '+x+' and '+y+'    /    '+r+' common predecessors    /    '+s+' common successors';
+ key=[[mint,'Predecessors'],[amber,'Middle pair'],[lavender,'Successors'],[dim,'One link']];
+ info('Which way is forward?',r+' in · '+s+' out','The directed overlap score is '+score+' for this protocol.','With the maximum of eight common predecessors, count the common successors. Then exchange the roles and subtract the second count from the first.','Three layers show earlier, middle and later outcomes. Square colors record agreement on the selected pair. The drawn order of labels within a layer is for reference only.','Seven bins replace the previous nine. For a known protocol the two directions differ. Switching protocols and relabeling outcomes can explain the very same records backwards.','Direction.md#the-seven-bin-direction-theorem')
+}
+function controls(){
+ const k=$('family').value,f=data.controls[k],sel=+$('high').value,t=+$('trial').value;
+ const perm=t===1?I.map(i=>i===0?14:i===14?0:i):t===2?I.map(i=>2*i%33):I;
+ const eligible=f.neighbors[sel]||[], faults=Object.keys(f.neighbors).map(Number).filter(i=>{
+ const p=perm.indexOf(i);return ![perm[mod(p-1)],perm[mod(p+1)]].some(v=>f.neighbors[i].includes(v))});
+ const p=i=>point(perm.indexOf(i)-perm.indexOf(sel),-75,368);
+ for(const i of I)line(p(perm[i]),p(perm[mod(i+1)]),grey,3);
+ const mid=point(0,165,0);
+ for(const i of eligible)line(mid,p(i),mint,2,.55);
+ line(p(sel),mid,amber,3);
+ dot(mid,amber,18,sel);
+ for(const i of I){
+  const chosen=i===sel,hit=eligible.includes(i),bad=faults.includes(i),duplicate=new Set(f.partitions[i]).size===1;
+  dot(p(i),bad?coral:chosen?amber:hit?mint:duplicate?lavender:dim,bad||chosen||hit?15:9,(chosen||bad||hit)&&eligible.length<10?i:'',duplicate?1:0)
+ }
+ const distinct=new Set(f.partitions.map(canonical)).size;
+ caption='The Three Probes Theorem';subtitle=k+' rows    /    '+distinct+' distinct partitions    /    '+(faults.length?'blocked at '+faults.join(', '):'admissible order');
+ key=[[amber,'Selected'],[mint,'Eligible'],[lavender,'Constant'],[coral,'Blocked']];
+ tiles(perm.map(i=>faults.includes(i)?coral:i===sel?amber:eligible.includes(i)?mint:grey));
+ info('Distinguish the tests',distinct+' / 33 tests',faults.length?'This order is impossible at '+faults.join(', ')+'.':'This candidate is feasible.','Each test with more than five outcomes needs a neighbor that shares a nonconstant answer. The exact fraction of surviving orders is '+f.fraction+'.','The ring is one proposed order. Lines from the raised copy of the selected test show all its eligible neighbors. Red means neither actual neighbor qualifies. The strip follows the proposed order.','Here competing explanations may use any open start of least period 33 under gain nine. The three extra probes separate the tests but eliminate no candidate orders from the 72-row experiment.','Controls/README.md#the-surviving-cycles-theorem')
+}
+function branch(){
+ const third=+$('dimensions').value, selected=+$('selected').value;
+ const sig=third?[[0,0,0,1],[0,0,1,4],[0,1,0,4],[1,0,0,4],[1,1,1,5]]:[[0,0,0,5],[0,1,0,4],[1,0,0,4],[1,1,0,5]];
+ const coords=(a,b,c)=>{
+  const x=(a-.5)*390,y=(b-.5)*340,z=(c-.5)*(third?340:0),q=yaw+2.21;
+  return [x*Math.cos(q)-z*Math.sin(q),y,x*Math.sin(q)+z*Math.cos(q)]
+ };
+ const cube=range(4*(third+1)).map(i=>[i%2,(i>>1)%2,(i>>2)%2]);
+ for(let [a,b,c] of cube){
+   const p=coords(a,b,c);
+   if(!a)line(p,coords(1,b,c),mint,2.5,.63);
+   if(!b)line(p,coords(a,1,c),lavender,2.5,.63);
+   if(third&&!c)line(p,coords(a,b,1),amber,2.5,.65);
+   const block=sig.find(v=>v[0]===a&&v[1]===b&&v[2]===c);
+   if(block)dot(p,block[selected]?mint:dim,18+4*block[3],block[3]);
+   else dot(p,grey,7,'',1)
+ }
+ const x=810,y=373;
+ const leaves=[[877,246],[876,500],[691,373]].slice(0,2+third);
+ const center=[x-480,(369-y)/(.88*Math.cos(pitch)),0];
+ leaves.forEach(([u,v],i)=>{const loc=[u-480,(369-v)/(.88*Math.cos(pitch)),0];line(center,loc,[mint,lavender,amber][i],3);dot(loc,i===selected?mint:dim,19,'ABC'[i])});
+ dot(center,ink,22,18);
+ // Keep the two diagrams disjoint under rotation.
+ for(const mark of marks.slice(0,marks.length-2*leaves.length-1))mark[1]='<g transform="translate(-135 0)">'+mark[1]+'</g>';
+ caption=third?'The Fifth Signature Theorem':'The Four Signatures Theorem';
+ subtitle=(third?'Three':'Two')+' balanced questions    /    18 outcomes    /    '+sig.length+' distinct answer patterns';
+ key=[[mint,'Yes'],[dim,'No'],[grey,'Empty corner']];
+ tiles(sig.flatMap(v=>Array(v[3]).fill(v[selected]?mint:dim)));
+ info('When can time branch?',third?'Five patterns':'Four patterns',third?'A third neighbor is now possible. Each leaf shares a different bit with the center.':'Two neighbors ask distinct balanced questions. No third balanced question can be formed from these four groups.','The numbers on the left sum to 18. In this construction a group of five splits into four and one to allow a new question. Select a question to see the two sets of nine.','Each axis on the left is one binary answer. The nodes show how many outcomes have each combination of answers. The graph on the right shows the associated tests. Its links are shared questions.','The proof assumes a connected graph of contacts, two complete 9-by-9 components per contact, and no nonconstant bit common to three tests. Dropping these conditions can give other graphs.','Support.md#the-four-signatures-theorem')
+}
+
+function render(){
+ if(mode===5){
+  const q=$('selected');q.options[2].disabled=$('dimensions').value==='0';if(q.value==='2'&&q.options[2].disabled)q.value=0
+ }
+ for(const input of document.querySelectorAll('#controls input'))$(input.id+'Val').textContent=input.value;
+ marks=[];key=[];tiles([]);
+ [coverage,coverage,support,direction,controls,branch][mode]();
+ let drawing='<rect width="960" height="720" fill="'+bg+'"/>'+textAt(30,39,caption,ink,25)+textAt(30,70,subtitle,dim,17);
+ drawing+=marks.sort((a,b)=>a[0]-b[0]).map(m=>m[1]).join('');
+ key.forEach(([col,name],i)=>{const x=32+i*910/key.length; drawing+='<circle cx="'+x+'" cy="685" r="7" fill="'+col+'"/>'+textAt(x+16,691,name,dim,17)});
+ $('minihead').textContent=subtitle;
+ $('minikey').innerHTML=key.map(([c,n])=>'<span><b style="color:'+c+'">●</b> '+n+'</span>').join('');
+ plot.innerHTML=drawing;
+ plot.setAttribute('aria-label',caption+'. '+subtitle+'. '+$('status').textContent)
+}
+function save(blob,ext){
+ const link=document.createElement('a'),url=URL.createObjectURL(blob);link.href=url;link.download='obelisk-'+modes[mode]+'.'+ext;link.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+function asSVG(){const copy=plot.cloneNode(true);copy.setAttribute('width','960');copy.setAttribute('height','720');return new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml;charset=utf-8'})}
+$('vector').onclick=()=>save(asSVG(),'svg');
+$('png').onclick=async()=>{
+ const b=$('png'),url=URL.createObjectURL(asSVG());b.disabled=true;b.textContent='Rendering…';
+ try{const img=new Image();img.src=url;await img.decode();const cv=document.createElement('canvas');cv.width=15360;cv.height=11520;
+ cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);const blob=await new Promise(r=>cv.toBlob(r,'image/png'));cv.width=cv.height=1;if(!blob)throw Error('PNG memory');save(blob,'png')}
+ catch(e){alert('This browser could not allocate the 16K canvas. Save the scalable vector instead.')}
+ finally{b.disabled=false;b.textContent='Save 16K';URL.revokeObjectURL(url)}
+};
+let drag=null;
+plot.onpointerdown=e=>{drag=[e.clientX,e.clientY];plot.setPointerCapture(e.pointerId)};
+plot.onpointermove=e=>{if(!drag)return;rotate((e.clientX-drag[0])*.009,(e.clientY-drag[1])*.004);drag=[e.clientX,e.clientY]};
+plot.onlostpointercapture=()=>drag=null;
+function rotate(x,y){yaw+=x;pitch=Math.min(mode===3?.325:.51,Math.max(.12,pitch+y));render()}
+plot.onkeydown=e=>{const v={ArrowLeft:[-.16,0],ArrowRight:[.16,0],ArrowUp:[0,.05],ArrowDown:[0,-.05]}[e.key];if(v){e.preventDefault();rotate(...v)}};
+$('home').onclick=()=>{yaw=-Math.PI/2;pitch=mode===3?.225:.43;render()};
+$('nav').innerHTML=titles.map((title,i)=>'<button data-tab="'+i+'">'+title+'</button>').join('');
+$('nav').onclick=e=>{if(e.target.dataset.tab!==undefined){const i=+e.target.dataset.tab;location.hash=modes[i];switchMode(i)}};
+window.onhashchange=()=>{const n=modes.indexOf(location.hash.slice(1));if(n>=0&&mode!==n)switchMode(n)};
+switchMode(mode);
+</script></body></html>

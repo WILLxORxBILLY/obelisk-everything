@@ -1,0 +1,66 @@
+
+namespace GravityIdentity.Five
+noncomputable section
+set_option maxHeartbeats 1300000
+
+/-- The entries of each Form now use the four timelike observers as basis.
+Their Minkowski Gram matrix has diagonal -1, off diagonal -5. -/
+inductive Circle where
+  | ABC | ABD | BAC | CAD | DAB
+
+def pair (h : Form) : Circle → ℝ × ℝ
+  | .ABC => (h.tx - 5*h.tt, h.ty - 5*h.tt)
+  | .ABD => (h.tx - 5*h.tt, h.tz - 5*h.tt)
+  | .BAC => (h.tx - 5*h.xx, h.xy - 5*h.xx)
+  | .CAD => (h.ty - 5*h.yy, h.yz - 5*h.yy)
+  | .DAB => (h.tz - 5*h.zz, h.zx - 5*h.zz)
+
+def fstGap (h : Form) (i : Circle) := (pair h i).1
+def sndGap (h : Form) (i : Circle) :=
+  (6*(pair h i).2 - 5*(pair h i).1) / Real.sqrt 11
+
+/-- Add c times the negative of the metric in this basis. -/
+def drift (h : Form) (c : ℝ) : Form :=
+  ⟨h.tt+c,h.tx+5*c,h.ty+5*c,h.tz+5*c,h.xx+c,h.yy+c,h.zz+c,h.xy+5*c,h.yz+5*c,h.zx+5*c⟩
+
+theorem unpack (u v : Form) (i : Circle) (k : ℝ) :
+    fstGap u i = k*fstGap v i ∧ sndGap u i = k*sndGap v i ↔
+    (pair u i).1 = k*(pair v i).1 ∧ (pair u i).2 = k*(pair v i).2 := by
+  unfold fstGap sndGap
+  rw [← mul_div_assoc, div_left_inj' (by positivity : Real.sqrt 11 ≠ 0)]
+  constructor <;> rintro ⟨a,b⟩ <;> exact ⟨a,by linarith⟩
+
+theorem tetrahedron (u v : Form) (k : ℝ) :
+    (∀ i, fstGap u i = k*fstGap v i ∧ sndGap u i = k*sndGap v i) ↔
+    ∃ c, u = drift (scale k v) c := by
+  simp only [unpack]
+  constructor
+  · intro h
+    obtain ⟨a,b⟩ := h .ABC
+    obtain ⟨_,d⟩ := h .ABD
+    obtain ⟨e,f⟩ := h .BAC
+    obtain ⟨g,j⟩ := h .CAD
+    obtain ⟨l,m⟩ := h .DAB
+    refine ⟨u.tt - k*v.tt,?_⟩
+    cases u
+    simp only [pair,drift,scale,Form.mk.injEq] at *
+    repeat' first | constructor | linarith
+  · rintro ⟨c,rfl⟩ i
+    cases i <;> simp only [pair,drift,scale] <;> constructor <;> ring
+
+theorem fiveCircles {E : Type} (T H : E → Form) :
+    batches (fun j : E × Circle => fstGap (T j.1) j.2)
+      (fun j => sndGap (T j.1) j.2) (fun j => fstGap (H j.1) j.2)
+      (fun j => sndGap (H j.1) j.2) ↔
+    ∃ k : ℝ, ∀ e : E, ∃ c, H e = drift (scale k (T e)) c := by
+  rw [batchLaw]
+  constructor
+  · rintro ⟨k,h⟩
+    exact ⟨k,fun e => (tetrahedron _ _ _).mp (fun i => h (e,i))⟩
+  · rintro ⟨k,h⟩
+    exact ⟨k, fun j => (tetrahedron _ _ _).mpr (h j.1) j.2⟩
+
+#print axioms tetrahedron
+#print axioms fiveCircles
+end
+end GravityIdentity.Five

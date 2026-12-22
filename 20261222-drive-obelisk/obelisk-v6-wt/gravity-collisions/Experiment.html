@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What does one packet weigh? · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.52 system-ui,sans-serif;background:#f7f6f0;color:#142e37;--teal:#006b61;--red:#933a23;--border:#bbc9c6}
+main{max-width:1050px;margin:auto;padding:28px 4% 60px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{font:600 13px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;border-bottom:1px solid var(--border);padding-bottom:16px}a{color:var(--teal);text-underline-offset:3px}
+h1,h2,h3{font:normal clamp(34px,5vw,56px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:24px 0 12px}h2{font-size:31px;margin:0 0 10px}h3{font-size:24px}p{margin:8px 0 14px;max-width:780px}label{font-weight:600;font-size:14px}
+select{display:block;font:16px system-ui,sans-serif;border:1px solid #819690;color:#142e37;background:white;padding:10px;width:100%;border-radius:5px;margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}section{border-top:1px solid var(--border);margin-top:24px;padding-top:24px}
+#controls{margin:24px 0 15px}table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:right;border-bottom:1px solid #dae0dc;padding:9px 4px}td:first-child,th:first-child{text-align:left}td{font-variant-numeric:tabular-nums}th{font-size:13px}strong{color:var(--teal)}
+.status{background:#e2efea;padding:14px 18px;border-radius:4px;margin:14px 0}.status.fail{background:#f5e6dd}.fail strong{color:var(--red)}
+.num{font:500 19px ui-monospace,monospace}small{display:block;color:#40565b;line-height:1.45}input{accent-color:var(--teal);vertical-align:middle;min-width:18px;min-height:18px}
+#plot{width:100%;height:auto;display:block}figure{background:white;padding:14px;border:1px solid #c8d6d1;margin:0;border-radius:5px}figcaption{font-size:13px}
+.card{border:1px solid #b2c9c4;background:white;border-radius:5px;padding:18px 20px} .card p{font-size:15px}
+meter{width:100%;height:22px;accent-color:var(--teal)}.muted{color:#51666c} .measure{margin:15px 0}.measure output{font:19px ui-monospace,monospace}
+footer{margin-top:26px;font-size:14px}#residual{font-size:17px}summary{cursor:pointer}button{cursor:pointer;padding:7px 10px;background:white;color:var(--teal);border:1px solid var(--border);border-radius:4px}
+@media(max-width:715px){.two{grid-template-columns:1fr;gap:14px}main{padding:18px 4% 40px}header{font-size:11px}h2{font-size:27px}th,td{padding:7px 3px}td{font-size:14px}}
+</style></head><body><main>
+<header><span>Obelisk &nbsp; / &nbsp; Gravity &nbsp; 02</span><a href="Report.html">Proof and limits ↗</a></header>
+<h1>What does one packet weigh?</h1>
+<p>Two incoming light packets with energies 40 and 10 scatter. The outgoing pair has exactly the same total energy and momentum. Can the proposed gravitational record preserve both?</p>
+<div class="two" id="controls">
+<label>How the record is written<select id="policy">
+<option value="packet">One write per packet</option>
+<option value="units">One fresh sign per energy unit</option>
+<option value="common">One sign reused for all units</option>
+<option value="erased">Erase the memory</option>
+<option value="doubled">Double the response</option>
+</select></label>
+<label>Outgoing particles<select id="pair">
+<option value="B">B · Two light packets, 25 and 25</option>
+<option value="C">C · Two massive packets, 25 and 25</option>
+<option value="D">D · Two light packets, 34 and 16</option></select></label>
+</div>
+<div class="two">
+<figure><svg id="plot" viewBox="0 0 400 252" role="img" aria-label="Two projected momentum arrows with a common start for each pair"></svg>
+<figcaption id="caption"></figcaption></figure>
+<div>
+<table><thead><tr><th>Leg</th><th>Energy</th><th>Gain</th><th>Gain / energy</th></tr></thead><tbody id="legs"></tbody></table>
+<p><label><input type="checkbox" id="rest"> View in the pair’s rest frame</label></p>
+<small>These gains come from the saved cell runs. Each rule is applied to the packet energies in the selected frame. Each packet has energy 20 in the rest frame, where the model uses the exact count law.</small>
+</div></div>
+<div class="status" id="status" aria-live="polite"><div class="row"><strong id="verdict"></strong><span id="residual" class="num"></span></div><div id="meaning"></div></div>
+<small>The four entries are outgoing minus incoming record weights for energy, x, y and z momentum. Zero is necessary. A silent or doubled response can pass conservation alone.</small>
+<section class="two">
+<div><h2>Can the cell read energy?</h2>
+<p>Now remove packet energies from the input. On two coupled four-state systems, compare the phase evolution of five exchanges with the change in a probe. Each exchange acts on a shared probe through its odd component.</p>
+<p>Eight balanced sign patterns produce exactly the same operator as all 32 patterns. For this experiment any distribution on seven patterns fails for some input.</p>
+<small>The clock takes the shortest nonnegative phase path to each exchange. Giving the first exchange an extra full turn leaves its endpoint unchanged. Switch clocks to test the consequence.</small></div>
+<div class="card">
+<label>State of the two copies<select id="source"><option value="paired">Correlated pure state</option><option value="mixed">Maximally mixed state</option><option value="uniform">Uniform coherent state</option></select></label>
+<p><label><input type="checkbox" id="alt"> Extra clock winding on the first exchange</label></p>
+<div id="meters"></div>
+<small id="clockText"></small>
+</div>
+</section>
+<section><h2>A signal one observer misses</h2>
+<p>Use the reserved collision D, with the energy-proportional response and the original laboratory frame. The classical weak-field calculation predicts different permanent changes in the detector strain for two directions.</p>
+<div class="row"><button id="viewZ">Look along +z</button><button id="viewY">Look along +y</button><span class="num" id="wave"></span></div>
+<p id="waveText"></p><small>Components are plus and cross in units of 4G times the energy quantum divided by distance. The transverse axes are (x,y) for +z and (x,−z) for +y. This comparison uses the conditional weak-field calculation independently of the settings above.</small></section>
+<footer><a href="Report.html">Read the derivation</a> · <a href="checks.txt">Replay log</a> · <a href="measurements.json">Raw symbols</a></footer>
+</main>
+<script>
+const $=x=>document.getElementById(x);
+const data={A:[[40,40,0,0],[10,-10,0,0]],B:[[25,15,20,0],[25,15,-20,0]],C:[[25,15,0,12],[25,15,0,-12]],D:[[34,30,0,16],[16,0,0,-16]]};
+const gains={"common": {"1": 1, "10": 100, "16": 256, "25": 625, "34": 1156, "40": 1600}, "doubled": {"1": 2, "10": 20, "16": 32, "25": 50, "34": 68, "40": 80}, "erased": {"1": 0, "10": 0, "16": 0, "25": 0, "34": 0, "40": 0}, "packet": {"1": 1, "10": 1, "16": 1, "25": 1, "34": 1, "40": 1}, "units": {"1": 1, "10": 10, "16": 16, "25": 25, "34": 34, "40": 40}};
+function fmt(x){if(Math.abs(x)<1e-7)return "0"; if(Math.abs(Math.round(x)-x)<1e-7)return String(Math.round(x));for(let i=2;i<500;i++)if(Math.abs(Math.round(x*i)-x*i)<1e-7)return Math.round(x*i)+"/"+i;return x.toFixed(4)}
+function update(){
+const policy=$("policy").value,key=$("pair").value,rest=$("rest").checked;
+const legs=data.A.concat(data[key]).map(([t,x,y,z])=>rest?[(5*t-3*x)/4,(5*x-3*t)/4,y,z]:[t,x,y,z]);
+let R=[0,0,0,0],rows='',equal=true;
+const label=key=="B"?"y":"z",c=key=="B"?2:3;
+let svg='<defs>'+["#006b61","#a04428"].map((color,i)=>'<marker id="m'+i+'" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path fill="'+color+'" d="M0 0L8 4L0 8Z"/></marker>').join("")+'</defs>';
+legs.forEach((p,i)=>{
+let g=rest?({packet:1,units:20,common:400,erased:0,doubled:40})[policy]:gains[policy][p[0]];
+let scale=g/p[0];equal=equal&&scale===1;R=R.map((v,j)=>v+(i<2?-1:1)*p[j]*scale);
+rows+='<tr><td>'+(i<2?"In ":"Out ")+(i%2+1)+'</td><td>'+p[0]+'</td><td>'+g+'</td><td>'+fmt(scale)+'</td></tr>';
+const y=i<2?68:188;
+if(i%2===0)svg+='<text x="6" y="'+(y-43)+'" font-size="12" fill="#435961">'+(i===0?"INCOMING":"OUTGOING")+'</text><path stroke="#d4dddb" d="M20 '+y+'H378 M146 '+(y-55)+'v110"/><text x="382" y="'+(y+4)+'" fill="#51666c">x</text><text x="152" y="'+(y-47)+'" fill="#51666c">'+label+'</text>';
+const x2=146+5.25*p[1],y2=y-2.57*p[c];
+svg+='<line x1="146" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(i%2?"#a04428":"#006b61")+'" stroke-width="4" marker-end="url(#m'+i%2+')"/>';
+});
+$("plot").innerHTML=svg;$("legs").innerHTML=rows;
+$("caption").textContent="Physical momentum in the x–"+label+" plane. Both pairs sum to "+(rest?"(0, 0)":"(30, 0)")+". The vertical scale is compressed.";
+const ok=R.every(x=>Math.abs(x)<1e-7);
+$("status").className="status"+(ok&&equal?"":" fail");
+$("residual").textContent="("+R.map(fmt).join(", ")+")";
+$("verdict").textContent=!ok?"Conservation failed":equal?"Matches the reference":"Conserved, wrong scale";
+$("meaning").textContent=ok?(equal?"The record follows all four components with the chosen unit gain.":policy=="erased"?"There is no response at all.":rest?"All energies are equal here. Return to the laboratory frame to distinguish the rules.":"The two readers disagree even though both conserve the weighted momentum."):(policy=="packet"?"Both sides count two packets. The spatial momentum check exposes the error.":"Reusing the sign adds cross terms. The response grows with the square of the energy.");
+}
+function clock(){
+const [a,b,c]=({paired:[2,6.5,3],mixed:[2,43/8,3],uniform:[0,0,0]})[$("source").value],e=$("alt").checked?c:a;
+$("meters").innerHTML=[["Phase energy",e],["Eight sign patterns",a],["One common sign",b]].map(([t,x])=>'<div class="measure"><div class="row"><span>'+t+'</span><output>'+fmt(x)+'</output></div><meter min="0" max="7" value="'+x+'"></meter></div>').join("");
+$("clockText").textContent=a===0?"This state is unchanged by all five exchanges. It cannot distinguish the clocks.":a===e?"The phase energy and balanced probe agree. A common sign gives a different reading.":"The phase energy changes while both coefficient readings stay fixed.";
+}
+function wave(z){$("wave").textContent=z?"(0, 0)":"(−400/17, −240/17)";$("waveText").textContent=z?"The directional memory vanishes here. The particles still changed direction.":"Both polarizations are visible after moving the observer. The collision is unchanged."}
+$("policy").onchange=$("pair").onchange=$("rest").onchange=update;
+$("source").onchange=$("alt").onchange=clock;$("viewZ").onclick=()=>wave(true);$("viewY").onclick=()=>wave(false);
+update();clock();wave(true)
+</script></body></html>

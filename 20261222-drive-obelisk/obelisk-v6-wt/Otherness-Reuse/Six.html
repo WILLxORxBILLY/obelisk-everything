@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Six histories</title>
+<style>body{max-width:850px;background:#0b1725;color:#eff6ff;margin:auto;padding:22px;font:16px/1.5 system-ui}h1{font:36px Georgia;margin:12px 0}p{color:#bfd2e7}button{background:#173047;color:inherit;padding:10px;border:1px solid #678799;border-radius:6px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#7fe3ce;color:#031727}svg{display:block;width:100%;max-height:66vh;touch-action:none;cursor:grab}output{display:block;margin-top:16px}nav{display:flex;flex-wrap:wrap;gap:8px}</style>
+<h1>Three reports, six histories</h1>
+<p>Each point gives the previous charge, current charge and their XOR. Color identifies the report. Drag to rotate.</p>
+<nav><button>Freeze</button><button>Reuse</button><button>Drop report</button></nav>
+<output></output><svg viewBox="-275 -241 550 482" role="img" aria-label="Six positive pairs projected from three charge coordinates"></svg>
+<p>Dashed lines connect histories with the same visible label. Arrows follow one update. Positions are label coordinates and carry no physical distance.</p>
+<script>
+const el=document.querySelector('svg'),btn=[...document.querySelectorAll('button')],C=['','#78efcf','#ffc26d','#b7a8ff'],pts=[]
+for(let x=1;x<=3;x++)for(let y=1;y<=3;y++)if(x!==y)pts.push([x,y,x^y])
+let ang=.65,tilt=.58,m=1,drag
+function draw(){
+btn.forEach((b,i)=>b.setAttribute('aria-pressed',i===m))
+document.querySelector('output').textContent=['A frozen report has three values. An archive of both input charges keeps all six histories without another comparison.','The next report equals the previous charge. Reading two consecutive reports resolves all six histories.','A blank stop leaves just the current charge. Three pairs of histories become indistinguishable.'][m]
+const P=pts.map(([a,b,c])=>{let x=a-2,y=b-2,z=c-2;return [112*(x*Math.cos(ang)-y*Math.sin(ang)),112*((x*Math.sin(ang)+y*Math.cos(ang))*Math.sin(tilt)-z*Math.cos(tilt))]})
+let h='<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path fill="#fff" d="M0 0L8 4L0 8Z"/></marker></defs>'
+pts.forEach(([x,y,r],i)=>{pts.forEach(([a,b,c],j)=>{
+let arrow=m===1&&a===y&&b===r, dashed=m!==1&&j>i&&(m===2?b===y:c===r)
+if(!arrow&&!dashed)return
+let [X,Y]=P[i],[U,V]=P[j],t=Math.atan2(V-Y,U-X),d=Math.hypot(V-Y,U-X)
+if(d>68)h+='<line x1="33" x2="'+(d-34)+'" transform="translate('+X+' '+Y+') rotate('+(t*180/Math.PI)+')" stroke="#f0f6ff" stroke-width="2" '+(arrow?'marker-end="url(#a)"':'stroke-dasharray="5 6"')+'/>'
+})})
+pts.forEach(([x,y,r],i)=>{let [u,v]=P[i];h+='<circle cx="'+u+'" cy="'+v+'" r="29" fill="'+(m===2?'#ccddea':C[r])+'"/><text x="'+u+'" y="'+(v+5)+'" fill="#071620" font-size="16" text-anchor="middle">'+x+','+y+','+(m===2?'–':r)+'</text>'})
+el.innerHTML=h}
+btn.forEach((b,i)=>b.onclick=()=>{m=i;draw()})
+el.onpointerdown=e=>{drag=[ang,tilt,e.clientX,e.clientY];el.setPointerCapture(e.pointerId)}
+el.onpointermove=e=>{if(drag){ang=drag[0]+(e.clientX-drag[2])/200;tilt=drag[1]+(e.clientY-drag[3])/200;draw()}}
+el.onlostpointercapture=()=>drag=null;draw()
+</script></html>

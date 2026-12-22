@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The cost of going back · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#173934;font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{width:min(1020px,92vw);margin:auto;padding:26px 0 64px}nav,.line,.tabs{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}nav{font:12px ui-monospace,monospace;letter-spacing:.11em;border-bottom:1px solid #95a8a2;padding:0 0 17px}a{color:#0a6059;text-underline-offset:4px}h1,h2,.number{font:normal clamp(40px,6vw,70px)/1.02 Georgia,serif;letter-spacing:-.038em;margin:30px 0 15px}h2{font-size:clamp(28px,4vw,44px);margin-top:0}p{max-width:76ch;margin:12px 0}.intro{font:normal clamp(19px,2.2vw,24px)/1.42 Georgia,serif;max-width:69ch}.box{background:#fffef9;border:1px solid #c1cdc6;border-radius:6px;padding:clamp(15px,3.5vw,35px);margin:25px 0 36px}.result{background:#103d39;color:#f3f5e6;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:26px;border-radius:4px}.eyebrow{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase}.result .eyebrow{color:#b9dcd3}.number{font-size:clamp(29px,4.6vw,53px);margin:8px 0 12px;display:block}.fine,small{font-size:14px;line-height:1.45;color:#435d56}.result small{color:#e4ecdf}label{font-weight:550}input[type=range]{width:100%;margin:14px 0;accent-color:#087e70;cursor:pointer}.controls{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:14px}button{background:transparent;color:#14544b;cursor:pointer;font-size:14px;padding:7px 12px;border:1px solid #8daaa1;border-radius:3px}button:hover,button[aria-pressed=true]{background:#103d39;color:#fff}button:focus-visible,a:focus-visible{outline:3px solid #c45329}output{font:600 19px ui-monospace,monospace}.keys{margin:15px 0;display:flex;gap:8px;flex-wrap:wrap}#chart{display:block;width:100%;margin:14px 0 6px}.axis{color:#47665f;font-size:13px}.tag{color:#9e421f}.deck{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.slot{background:#ebece2;text-align:center;padding:10px 1px;border-radius:3px;font:17px/1.4 ui-monospace,monospace}.slot span{font-size:12px;color:#475d56}.slot b{display:block;margin-top:4px}.slot.hit{background:#cce9d8}.slot.miss{background:#f7dfd3;color:#8e3717}.tick{display:flex;gap:7px;flex-wrap:wrap}#readout{padding:10px 0;min-height:70px}#readout b{color:#103d39}footer{display:flex;flex-wrap:wrap;gap:18px;margin-top:25px;font-size:14px}.legend{display:inline-block;width:12px;height:12px;margin-right:5px;border-radius:2px}.accent{color:#b4481a}details{border-top:1px solid #c1cdc6;margin-top:22px;padding-top:14px}summary{cursor:pointer;font-weight:600}sup{font-size:.72em}@media(max-width:660px){.controls,.result{grid-template-columns:1fr;gap:9px}.deck{grid-template-columns:repeat(5,1fr)}.result{padding:16px;gap:17px}.keys button{padding:7px 10px}nav{letter-spacing:.05em}.number{margin:4px 0}body{font-size:15px}}@media print{.keys,.tick,input{display:none}.box,.result{break-inside:avoid}.result,.result small,.result .eyebrow{color:#173934}}
+</style></head>
+<body><main><nav><strong>OBELISK / 12 DEC 2026</strong><a href="README.md">Mathematical notes ↗</a></nav>
+<h1>The cost of going back</h1>
+<p class="intro">A record can identify exactly where you started. How much backup do you still need if the decoder has only a few exchanges to work with?</p>
+<section class="box"><div class="controls">
+<div><div class="line"><label for="p">Number of rational starts</label><output id="N"></output></div><input aria-label="Exponent of two for number of starts" type="range" id="p" min="4" max="80" value="64"></div>
+<div><div class="line"><label for="L">Exchanges per decoder</label><output id="budget"></output></div><input id="L" type="range" min="4" max="64" value="10"></div></div>
+<div id="numbers" aria-live="polite" class="result">
+<div><div class="eyebrow">Full circuit · worst case</div><strong id="worst" class="number"></strong><small id="explain"></small></div>
+<div><div class="eyebrow">One live wire · every set</div><strong id="chain" class="number"></strong><small id="unary"></small></div></div>
+<div class="keys" id="presets"><button data-budget="4">4</button><button data-budget="8">8</button><button data-budget="10">10</button><button data-budget="16">16</button><button data-budget="32">32</button><button data-budget="64">64</button></div>
+<svg id="chart" viewBox="0 0 820 206" role="img" aria-label="Worst-case fixed bits versus exchange budget. The lower and upper steps meet at powers of two."></svg>
+<div class="line axis"><span><i class="legend" style="background:#087d6c"></i>Sufficient &nbsp; <i class="legend" style="background:#c45329"></i>Necessary in the worst case</span><span>Exchange budget →</span></div>
+<p id="statement"></p>
+<p class="fine">Positive rounds on rational partner states. One label picks a fixed program with prepared constants. We count fixed backup bits and exchange evaluations. Program storage, precision and the cost of choosing the label are outside this model. An unrestricted lookup needs zero backup.</p>
+<details><summary>How the two bounds work</summary>
+<p>A program can match any L distinct rational records to their L distinct starts. For generic input sets, a full circuit can cover at most 2L − 1 starts per label. A chain, which keeps one changing value and uses fixed constants, covers at most L + 4 on every rational set.</p>
+<p>Divide the number of starts by each capacity, round the label count up, and find the fewest fixed bits that can select that many labels. At L = 4 the general chain bounds may be loose.</p>
+<a href="Generic.md">Worst-case proof</a> · <a href="Chain.md">One-wire proof</a>
+</details></section>
+<section class="box"><h2>Watch the cost return to zero</h2>
+<p>Ten equally spaced real projective directions. A round sends index <i>j</i> to −3<i>j</i> modulo 10. Every round is a permutation. Every start remains uniquely identifiable.</p>
+<div class="line"><label for="r">Rounds</label><output id="round"></output></div>
+<input type="range" id="r" min="0" max="12" value="1">
+<div class="line"><div class="tick"><button id="prev">−1 round</button><button id="next">+1 round</button></div><div class="tick"><button id="no">0 gates</button><button id="yes">1 gate</button></div></div>
+<p class="fine">Each cell shows the original index above its final first wire. Green marks the starts recovered by the selected common program. Orange marks the ones requiring additional labels.</p>
+<div class="deck" id="deck"></div><div id="readout" aria-live="polite"></div><p class="fine" id="formula"></p>
+<p class="fine">The backup cost can fall while the underlying information stays constant. This is a result about decoding. A thermodynamic arrow of time would require additional physical hypotheses.</p>
+<a href="Formal/README.md">Read the Lean proof scope</a></section>
+<section class="box"><div class="eyebrow accent">A larger return · real projective model</div>
+<h2 style="margin-top:14px">At least 69 bits, then zero</h2>
+<p>Keep the same ten-exchange limit. Allow 3<sup>50</sup> − 1 equally spaced directions. After one round, a fixed program can recover at most 1,977 starts. Even 68 bits cannot select enough programs.</p>
+<p>At round 50 the first wire has returned to the original direction because (−3)<sup>50</sup> is congruent to 1 modulo the grid size. The optimal backup for that horizon is empty. All intermediate steps are permutations.</p>
+<p class="fine">The best label is chosen separately for each recovery horizon. This example concerns exact directions and fixed operations. A device with finite precision would require a different analysis.</p></section>
+<footer><a href="README.md">Results and assumptions</a><a href="Formal/Backup.lean">Lean source</a><a href="evidence/run/stdout.txt">Exact tests</a><a href="evidence/run/results.json">Decoder witnesses</a><a href="Audit.md">Audit</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), label=(lo,hi)=> (lo===hi?hi:lo+'–'+hi)+(lo===hi&&lo===1?' bit':' bits');
+function update(){
+const p=+$('p').value,L=+$('L').value,B=c=>Math.max(0,p-Math.floor(Math.log2(c))),hi=B(L),lo=B(2*L-1),cl=B(L+4);
+$('N').innerHTML='2<sup>'+p+'</sup>';$('budget').textContent=L;
+$('worst').textContent=label(lo,hi);$('chain').textContent=label(cl,hi);
+$('explain').textContent=lo===hi?'The worst-case bounds coincide.':'The remaining uncertainty is one bit.';
+$('unary').textContent=cl===hi?'Exact on every set of this size.':'The two guarantees leave a one-bit gap.';
+document.querySelectorAll('[data-budget]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.budget===L));
+$('statement').textContent='At '+L+' exchanges, one fixed program can cover any '+L+' distinct matches. Some sets allow no more than '+(2*L-1)+' matches per full circuit. A one-wire chain never covers more than '+(L+4)+'.';
+const mx=B(4)+1,mn=Math.max(-1,B(127)-1),x=i=>44+(i-4)*12.5,y=j=>12+158*(mx-j)/(mx-mn);
+let s='';
+for(let j=mn;j<=mx;j++) if(j>=0) s+='<path d="M44 '+y(j)+' H800" stroke="#d2dcd5"/><text x="34" y="'+(y(j)+5)+'" text-anchor="end" font-size="14" fill="#415e57">'+j+'</text>';
+for(const i of [4,8,16,24,32,40,48,56,64]) s+='<text x="'+x(i)+'" y="196" text-anchor="middle" font-size="14" fill="#415e57">'+i+'</text>';
+for(const [f,c] of [[i=>B(i),'#087d6c'],[i=>B(2*i-1),'#c45329']]){
+let d='M44 '+y(f(4));for(let i=5;i<=64;i++)d+=' H'+x(i)+' V'+y(f(i));
+s+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="3"/>';}
+s+='<path d="M'+x(L)+' 6 V172" stroke="#123d36" stroke-dasharray="4 4"/>';
+for(const j of new Set([lo,hi]))s+='<circle cx="'+x(L)+'" cy="'+y(j)+'" r="6" fill="#123d36" stroke="#fff" stroke-width="2"/>';
+$('chart').innerHTML=s;
+}
+let allow=0;
+function example(){
+let n=+$('r').value, odd=n%2, hard=odd&&!allow, power=[1,7,9,3][n%4],undo=[1,3,-1,-3][n%4];
+$('round').textContent=n;$('no').setAttribute('aria-pressed',!allow);$('yes').setAttribute('aria-pressed',!!allow);
+$('prev').disabled=n===0;$('next').disabled=n===12;
+$('deck').innerHTML=Array.from({length:10},(_,j)=>{let u=power*j%10;return '<div class="slot '+(!hard||u===j?'hit':'miss')+'"><span>'+j+'</span><b>'+u+'</b></div>'}).join('');
+$('readout').innerHTML=hard?'<b>4 bits · 9 labels.</b> Reading the first wire recovers 0 and 5. No other projection adds a correct start. Eight separate constants handle the other eight starts.':'<b>0 bits · 1 label.</b> A single program recovers all ten starts. '+(odd?'One partner exchange gives ':'Read the wire giving ')+(undo===1?'':undo===-1?'−':undo)+'u modulo 10.';
+$('formula').textContent='At round '+n+' the first wire is u = '+power+'j modulo 10. The four available wires are u, u + 5, −u and −u + 5. A partner exchange with target −u gives 3u. Swapping the pairs gives −3u.';
+}
+for(const id of ['p','L'])$(id).oninput=update;
+document.querySelectorAll('[data-budget]').forEach(b=>b.onclick=()=>{$('L').value=b.dataset.budget;update()});
+$('r').oninput=example;$('no').onclick=()=>{allow=0;example()};$('yes').onclick=()=>{allow=1;example()};
+$('prev').onclick=()=>{$('r').stepDown();example()};$('next').onclick=()=>{$('r').stepUp();example()};update();example();
+</script></body></html>

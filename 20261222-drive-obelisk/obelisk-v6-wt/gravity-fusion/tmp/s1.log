@@ -1,0 +1,14 @@
+b52ee00427ee9f7ac1e694f1b616ac3aac4450c8
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+/Users/will/Developer/obelisk-v6-wt/gravity-fusion/Sparse.lean:53:10: error: Application type mismatch: The argument
+  Or.resolve_right (mul_eq_zero.mp z) (LT.lt.ne' hp)
+has type
+  p k * q 0 - q k * p 0 = 0
+but is expected to have type
+  p k * q 0 = q k * p 0
+in the application
+  w (Or.resolve_right (mul_eq_zero.mp z) (LT.lt.ne' hp))
+/Users/will/Developer/obelisk-v6-wt/gravity-fusion/Sparse.lean:71:4: error: Invalid alternative name `h`: Expected `ih`
+/Users/will/Developer/obelisk-v6-wt/gravity-fusion/Sparse.lean:70:4: error: Alternative `ih` has not been provided
+'GravityFusion.removeCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityFusion.sparseFusion' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

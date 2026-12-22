@@ -1,0 +1,22 @@
+/Users/will/Developer/obelisk-v6-wt/gravity-five-circles/Dither.lean:46:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑n * p j * x + ↑n * q j * y) / ↑n
+in the target expression
+  (fun t => 1 + ↑n ≤ 2 * ↑n * f (t / ↑n)) (↑n * p j * x + ↑n * q j * y) ↔ 1 ≤ ↑n * a j * x + ↑n * b j * y
+
+case neg
+J : Type
+p q a b : J → ℝ
+f : ℝ → ℝ
+h : ∀ (j : J) (x y : ℝ), x ^ 2 + y ^ 2 = 1 → f (p j * x + q j * y) = rate (a j * x + b j * y)
+n : ℕ
+nz : ¬n = 0
+j : J
+x y : ℝ
+u : x ^ 2 + y ^ 2 = 1
+ne : ↑n ≠ 0
+ep : (↑n * p j * x + ↑n * q j * y) / ↑n = p j * x + q j * y
+⊢ (fun t => 1 + ↑n ≤ 2 * ↑n * f (t / ↑n)) (↑n * p j * x + ↑n * q j * y) ↔ 1 ≤ ↑n * a j * x + ↑n * b j * y
+'GravityIdentity.Five.unitRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityIdentity.Five.rateCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravityIdentity.Five.dither' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'GravityIdentity.Five.boundedDetector' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

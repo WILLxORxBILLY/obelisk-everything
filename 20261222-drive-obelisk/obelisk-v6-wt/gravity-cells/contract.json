@@ -1,0 +1,77 @@
+{
+  "claim_id": "obelisk-cell-characteristic-grid-20261211",
+  "mathematics": {
+    "assertion_tested": "Re-emit exact ordered table and port data. Test independent curvature readout and controls in protocol.md. Check delayed mixing, symbolic geometry and dimension samples separately.",
+    "coefficient_domain": "Integer counts and exact rational arithmetic. Symbolic derivatives in SymPy. Rounding for display only.",
+    "conventions": "Signature -+++, stationary readings from polarized negative determinants. Basis order time radial polar azimuthal. Tangent of unit local frequency. Centered differences of metric entries.",
+    "inputs": [
+      "backend.py",
+      "emit.py",
+      "score.py",
+      "wires.py",
+      "continuum.py",
+      "dimensions.py",
+      "replay.py",
+      "protocol.md",
+      "protocol.sha256",
+      "readings.json"
+    ],
+    "bounds": {
+      "resolutions": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "nominal_radii": [
+        4,
+        8
+      ],
+      "trials": 20,
+      "stencil_width": 3,
+      "maximum_nonapex_labels": 129,
+      "tree_sizes": "all 1 through 16",
+      "angular_dimensions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "non_claims": [
+      "No validation on gravitational observations",
+      "No derivation of physical clocks, source energy, row wiring or spacetime from bare predicates",
+      "No prediction of Newton's constant in SI units",
+      "No arbitrary-source gravitational evolution"
+    ]
+  },
+  "execution_artifacts": [
+    "backend.py",
+    "emit.py",
+    "score.py",
+    "wires.py",
+    "continuum.py",
+    "dimensions.py",
+    "replay.py",
+    "protocol.md",
+    "protocol.sha256",
+    "readings.json"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.9.6"
+    },
+    {
+      "name": "SymPy",
+      "version": "1.14.0"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

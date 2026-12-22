@@ -1,0 +1,1539 @@
+[
+  {
+    "id": "Obelisk.Games.interior_iff_linked",
+    "wall": "WALL.md#L17073",
+    "source": "core/Obelisk/Readings/Games/Cubic.lean#L111",
+    "removed": [
+      {
+        "index": 3,
+        "kind": "premise",
+        "name": "_hq",
+        "occursUnderLambda": false,
+        "type": "q ≠ 0"
+      }
+    ],
+    "strengthened": "∀ (p q : ℚ),\n  p ≠ 0 →\n    p ≠ q →\n      (0 < q / (q - p) ∧ q / (q - p) < 1 ↔\n        Obelisk.SharedPorts.Linked Obelisk.Games.portsAgent (Obelisk.Games.restPoleAgent p q))",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "Obelisk.PermanentCone.centered_sigma2",
+    "wall": "WALL.md#L5244",
+    "source": "core/Obelisk/Readings/PermanentLevel.lean#L110",
+    "removed": [
+      {
+        "index": 16,
+        "kind": "premise",
+        "name": "_c3",
+        "occursUnderLambda": false,
+        "type": "c + f + k = 0"
+      }
+    ],
+    "strengthened": "∀ {α : Type} [inst : Lean.Grind.CommRing α] (a b c d e f g h k : α),\n  a + b + c = 0 →\n    d + e + f = 0 →\n      g + h + k = 0 →\n        a + d + g = 0 →\n          b + e + h = 0 →\n            2 * Obelisk.PermanentCone.sigma2_3 a b c d e f g h k =\n              a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2 + h ^ 2 + k ^ 2",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "Obelisk.Projective.crossRatio_moebius",
+    "wall": "WALL.md#L80993",
+    "source": "ObeliskV6/Analysis/Projective/CrossRatio.lean#L31",
+    "removed": [
+      {
+        "index": 10,
+        "kind": "premise",
+        "name": "hcr",
+        "occursUnderLambda": false,
+        "type": "(a - d) * (b - c) ≠ 0"
+      }
+    ],
+    "strengthened": "∀ (α β γ δ a b c d : ℝ),\n  α * δ - β * γ ≠ 0 →\n    (∀ x ∈ {a, b, c, d}, γ * x + δ ≠ 0) →\n      Obelisk.Projective.crossRatio (Obelisk.Projective.moebius α β γ δ a) (Obelisk.Projective.moebius α β γ δ b)\n          (Obelisk.Projective.moebius α β γ δ c) (Obelisk.Projective.moebius α β γ δ d) =\n        Obelisk.Projective.crossRatio a b c d",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "Obelisk.Projective.crossRatio_swap_left",
+    "wall": "WALL.md#L81002",
+    "source": "ObeliskV6/Analysis/Projective/CrossRatio.lean#L52",
+    "removed": [
+      {
+        "index": 4,
+        "kind": "premise",
+        "name": "h1",
+        "occursUnderLambda": false,
+        "type": "(a - d) * (b - c) ≠ 0"
+      },
+      {
+        "index": 5,
+        "kind": "premise",
+        "name": "h2",
+        "occursUnderLambda": false,
+        "type": "(b - d) * (a - c) ≠ 0"
+      }
+    ],
+    "strengthened": "∀ (a b c d : ℝ), Obelisk.Projective.crossRatio b a c d = (Obelisk.Projective.crossRatio a b c d)⁻¹",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "Obelisk.Readings.ConeReductions.krylovToRD_rdToKrylov_w0",
+    "wall": "WALL.md#L8263",
+    "source": "core/Obelisk/Readings/ConeReductions.lean#L3449",
+    "removed": [
+      {
+        "index": 8,
+        "kind": "premise",
+        "name": "a._@._internal._hyg.0",
+        "occursUnderLambda": false,
+        "type": "r < n"
+      }
+    ],
+    "strengthened": "∀ {α : Type} [inst : Lean.Grind.CommRing α] (k n : ℕ) (Kmat : ℕ → ℕ → α) (w0 : ℕ → α) (u : ℕ → ℕ → α) (r : ℕ),\n  Obelisk.Readings.ConeReductions.w0OfKrylov k n Kmat (Obelisk.Readings.ConeReductions.wOfRD k n Kmat w0 u) r = w0 r",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "Obelisk.Readings.ConeReductions.rdToKrylov_krylovToRD",
+    "wall": "WALL.md#L8271",
+    "source": "core/Obelisk/Readings/ConeReductions.lean#L3487",
+    "removed": [
+      {
+        "index": 9,
+        "kind": "premise",
+        "name": "a._@._internal._hyg.0",
+        "occursUnderLambda": false,
+        "type": "r < n"
+      }
+    ],
+    "strengthened": "∀ {α : Type} [inst : Lean.Grind.CommRing α] (k n : ℕ) (Kmat w : ℕ → ℕ → α),\n  ∀ t ≤ k,\n    ∀ (r : ℕ),\n      Obelisk.Readings.ConeReductions.wOfRD k n Kmat (Obelisk.Readings.ConeReductions.w0OfKrylov k n Kmat w)\n          (Obelisk.Readings.ConeReductions.uOfKrylov k n Kmat w) t r =\n        w t r",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "Obelisk.Readings.ConeSpectralPBH.sheetLIT_suffix_zero_pred",
+    "wall": "WALL.md#L8962",
+    "source": "core/Obelisk/Readings/ConeSpectralPBH.lean#L3242",
+    "removed": [
+      {
+        "index": 9,
+        "kind": "premise",
+        "name": "hj",
+        "occursUnderLambda": false,
+        "type": "j + 1 < n"
+      }
+    ],
+    "strengthened": "∀ {α : Type} [inst : Lean.Grind.CommRing α] (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : ℕ),\n  1 ≤ n →\n    ∀ (lam : α) (v : ℕ → ℕ → α),\n      (∀ (p q : ℕ),\n          Obelisk.Readings.ConeReductions.inTri n p q →\n            Obelisk.Readings.ConeReductions.triOp n\n                (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLITKernel n))\n                v p q =\n              lam * v p q) →\n        ∀ (j : ℕ),\n          Obelisk.Readings.ConeSpectralPBH.SuffixZero n\n              (fun a b => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volIT n a b)) (j + 2) →\n            v (j + 1) (j + 1) * φ.toFun (1 / Obelisk.Readings.ConeReductions.volIT n (j + 1) (j + 1)) = 0 →\n              Obelisk.Readings.ConeSpectralPBH.SuffixZero n\n                (fun a b => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volIT n a b)) (j + 1)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "Obelisk.Readings.NullPermanent.nullPlane_supp",
+    "wall": "WALL.md#L5736",
+    "source": "core/Obelisk/Readings/NullPermanent.lean#L206",
+    "removed": [
+      {
+        "index": 6,
+        "kind": "premise",
+        "name": "_ha",
+        "occursUnderLambda": false,
+        "type": "a < k + 2"
+      }
+    ],
+    "strengthened": "∀ (k : ℕ) (s u : ℚ) (a b : ℕ), 0 < a → b < k + 1 → Obelisk.Readings.NullPermanent.nullPlane k s u a b = 0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "Obelisk.Readings.Observability.cone_first_rung_odd_surjective",
+    "wall": "WALL.md#L6894",
+    "source": "core/Obelisk/Readings/Observability.lean#L1181",
+    "removed": [
+      {
+        "index": 1,
+        "kind": "premise",
+        "name": "hn",
+        "occursUnderLambda": false,
+        "type": "2 ≤ n"
+      }
+    ],
+    "strengthened": "∀ (n : ℕ) (β : ℕ → ℚ),\n  have v := Obelisk.Readings.Observability.oddDiagWitness n β;\n  Obelisk.Readings.ProductChannel.partnerVec v = Obelisk.Readings.ProductChannel.scaleVec (-1) v ∧\n    (∀ k < n, Obelisk.Readings.ProductChannel.finePooled n v k = 0) ∧\n      ∀ (j : ℕ), j + 1 < n → Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.Observability.coneD n v) j = β j",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "Obelisk.Readings.Observability.cylMargI_unit",
+    "wall": "WALL.md#L6704",
+    "source": "core/Obelisk/Readings/Observability.lean#L353",
+    "removed": [
+      {
+        "index": 3,
+        "kind": "premise",
+        "name": "hi₀",
+        "occursUnderLambda": false,
+        "type": "i₀ < n"
+      }
+    ],
+    "strengthened": "∀ (n i₀ j₀ : ℕ),\n  j₀ < n →\n    ∀ r < n,\n      Obelisk.Readings.Observability.cylMargI n (Obelisk.Readings.Observability.cylUnit i₀ j₀) r =\n        if i₀ = r then 1 else 0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "Obelisk.Readings.Observability.cylMargJ_unit",
+    "wall": "WALL.md#L6710",
+    "source": "core/Obelisk/Readings/Observability.lean#L366",
+    "removed": [
+      {
+        "index": 4,
+        "kind": "premise",
+        "name": "hj₀",
+        "occursUnderLambda": false,
+        "type": "j₀ < n"
+      }
+    ],
+    "strengthened": "∀ (n i₀ j₀ : ℕ),\n  i₀ < n →\n    ∀ c < n,\n      Obelisk.Readings.Observability.cylMargJ n (Obelisk.Readings.Observability.cylUnit i₀ j₀) c =\n        if j₀ = c then 1 else 0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "Obelisk.SealedApex.lattice_harmonic",
+    "wall": "WALL.md#L4597",
+    "source": "core/Obelisk/Readings/SealedApex.lean#L99",
+    "removed": [
+      {
+        "index": 3,
+        "kind": "premise",
+        "name": "x._@.Obelisk.Readings.SealedApex.3565463631._hygCtx._hyg.5",
+        "occursUnderLambda": false,
+        "type": "i ≤ j"
+      }
+    ],
+    "strengthened": "∀ (n i j : ℕ), j + 1 < n → (Obelisk.SealedApex.interiorRow n i j Bool.false fun a b => a * b) = 0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "Obelisk.Substrate.CliffordSign.entropy_ge_of_mass_le",
+    "wall": "WALL.md#L91318",
+    "source": "ObeliskV6/Analysis/Substrate/CliffordForgettingDefect.lean#L805",
+    "removed": [
+      {
+        "index": 3,
+        "kind": "premise",
+        "name": "hM",
+        "occursUnderLambda": false,
+        "type": "0 < M"
+      }
+    ],
+    "strengthened": "∀ (d : ℕ) {μ : Obelisk.Substrate.CliffordSign.Law d} {M : ℝ},\n  (∀ (s : Obelisk.Substrate.CliffordSign.Mask d), μ.mass s ≤ M) → -Real.log M ≤ Obelisk.Substrate.CliffordSign.entropy μ",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "Obelisk.Substrate.Operational.SpectralBody.thick_midpoint",
+    "wall": "WALL.md#L81322",
+    "source": "ObeliskV6/Analysis/Substrate/OperationalReconstruction.lean#L139",
+    "removed": [
+      {
+        "index": 12,
+        "kind": "premise",
+        "name": "_ha",
+        "occursUnderLambda": false,
+        "type": "0 ≤ a"
+      },
+      {
+        "index": 13,
+        "kind": "premise",
+        "name": "_ha1",
+        "occursUnderLambda": false,
+        "type": "a ≤ 1"
+      }
+    ],
+    "strengthened": "∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : _root_.Module ℝ E] {B : LinearMap.BilinForm ℝ E}\n  (D : Obelisk.Substrate.Operational.SpectralBody B) {x p q : E},\n  Obelisk.Substrate.Operational.ThickAt D.state D.mass x →\n    p ∈ D.pure →\n      q ∈ D.pure →\n        ∀ {a : ℝ},\n          x = a • p + (1 - a) • q → Obelisk.Substrate.Operational.ThickAt D.state D.mass ((1 / 2) • p + (1 / 2) • q)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "Obelisk.Substrate.setpoint_arm_orthogonal",
+    "wall": "WALL.md#L66785",
+    "source": "ObeliskV6/Analysis/Substrate/Setpoints.lean#L88",
+    "removed": [
+      {
+        "index": 6,
+        "kind": "premise",
+        "name": "hn",
+        "occursUnderLambda": false,
+        "type": "Obelisk.Substrate.form J u u = 1"
+      }
+    ],
+    "strengthened": "∀ {E : Type u_1} [inst : AddCommGroup E] [inst_1 : _root_.Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E) (u : E),\n  J.trace u = 0 →\n    ∀ (lp lm : ℝ),\n      Obelisk.Substrate.leftTraceForm J (Obelisk.Substrate.traceArm J u lp lm) (Obelisk.Substrate.splitArm J u lm) = 0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "Obelisk.sum_ball_support",
+    "wall": "WALL.md#L1455",
+    "source": "core/Obelisk/DualNorms.lean#L23",
+    "removed": [
+      {
+        "index": 12,
+        "kind": "premise",
+        "name": "_hb",
+        "occursUnderLambda": false,
+        "type": "0 ≤ b"
+      }
+    ],
+    "strengthened": "∀ {α : Type} [inst : Lean.Grind.CommRing α] [inst_1 : LE α] [inst_2 : LT α] [inst_3 : Std.IsLinearOrder α]\n  [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] [inst_6 : Max α] [Std.LawfulOrderMax α] (a b : α),\n  0 ≤ a → ∀ (k : α), (∀ (r h : α), 0 ≤ r → 0 ≤ h → r + h ≤ 1 → a * r + b * h ≤ k) ↔ a ⊔ b ≤ k",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskPairing.NoGate.NoGate.no_gate_instance",
+    "wall": "WALL.md#L12263",
+    "source": "core/Obelisk/Readings/Pairing/NoGate.lean#L143",
+    "removed": [
+      {
+        "index": 7,
+        "kind": "premise",
+        "name": "_hil",
+        "occursUnderLambda": false,
+        "type": "ObeliskPairing.NoGate.NoGate.legalL i j τ = false"
+      }
+    ],
+    "strengthened": "∀ (i j : Fin 4) (σ τ : List (Fin 4)),\n  σ ∈ ObeliskPairing.NoGate.NoGate.P10 →\n    τ ∈ ObeliskPairing.NoGate.NoGate.P10 →\n      ObeliskPairing.NoGate.NoGate.legalL i j σ = Bool.true →\n        ∀ (T : ObeliskPairing.NoGate.NoGate.Vec → ObeliskPairing.NoGate.NoGate.Vec),\n          ObeliskPairing.NoGate.NoGate.Herm T →\n            ¬(T (ObeliskPairing.NoGate.NoGate.vec σ) =\n                  ObeliskPairing.NoGate.NoGate.vec (ObeliskPairing.NoGate.NoGate.swapL i j σ) ∧\n                T (ObeliskPairing.NoGate.NoGate.vec τ) = ObeliskPairing.NoGate.NoGate.zeroV)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskPairing.PairingSpectator.Spectator.read_relabel",
+    "wall": "WALL.md#L12692",
+    "source": "core/Obelisk/Readings/Pairing/PairingSpectator.lean#L104",
+    "removed": [
+      {
+        "index": 1,
+        "kind": "premise",
+        "name": "hinv",
+        "occursUnderLambda": false,
+        "type": "∀ (a : ObeliskPairing.PairingSpectator.Spectator.L), p (p a) = a"
+      },
+      {
+        "index": 2,
+        "kind": "premise",
+        "name": "hxor",
+        "occursUnderLambda": false,
+        "type": "∀ (a b : ObeliskPairing.PairingSpectator.Spectator.L), p (a ^^^ b) = p a ^^^ p b"
+      }
+    ],
+    "strengthened": "∀ (p : ObeliskPairing.PairingSpectator.Spectator.L → ObeliskPairing.PairingSpectator.Spectator.L),\n  (∀ (a b : ObeliskPairing.PairingSpectator.Spectator.L),\n      ObeliskPairing.PairingSpectator.Spectator.dot (p a) (p b) = ObeliskPairing.PairingSpectator.Spectator.dot a b) →\n    ∀ (O : List ObeliskPairing.PairingSpectator.Spectator.Term),\n      (List.map (ObeliskPairing.PairingSpectator.Spectator.tmap p) O).Perm O →\n        ∀ (ρ : ObeliskPairing.PairingSpectator.Spectator.State),\n          ObeliskPairing.PairingSpectator.Spectator.read O (ObeliskPairing.PairingSpectator.Spectator.relabel p ρ) =\n            ObeliskPairing.PairingSpectator.Spectator.read O ρ",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskPairing.ValueWindow.ValueWindow.relay_needs_touch",
+    "wall": "WALL.md#L15331",
+    "source": "core/Obelisk/Readings/Pairing/ValueWindow.lean#L137",
+    "removed": [
+      {
+        "index": 6,
+        "kind": "premise",
+        "name": "_he",
+        "occursUnderLambda": false,
+        "type": "ObeliskPairing.ValueWindow.ValueWindow.Adm r e y"
+      }
+    ],
+    "strengthened": "∀ (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio) (d e f y : ℕ),\n  ObeliskPairing.ValueWindow.ValueWindow.Adm r d y →\n    ObeliskPairing.ValueWindow.ValueWindow.Adm r f y → ObeliskPairing.ValueWindow.ValueWindow.touches r d f",
+    "axioms": []
+  },
+  {
+    "id": "ObeliskV6.Analysis.Bethe.ratio_le_two",
+    "wall": "WALL.md#L65244",
+    "source": "ObeliskV6/Analysis/Bethe.lean#L121",
+    "removed": [
+      {
+        "index": 3,
+        "kind": "premise",
+        "name": "_hV",
+        "occursUnderLambda": false,
+        "type": "0 < V"
+      }
+    ],
+    "strengthened": "∀ (U V : ℝ), 0 < U → (U + V) / Max.max U V ≤ 2",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Analysis.Games.MixedFluxMultiplicity.conditional_stability_fifteen_primitives",
+    "wall": "WALL.md#L98353",
+    "source": "ObeliskV6/Analysis/Games/MixedFluxMultiplicity.lean#L2482",
+    "removed": [
+      {
+        "index": 1,
+        "kind": "premise",
+        "name": "hε",
+        "occursUnderLambda": false,
+        "type": "0 ≤ ε"
+      }
+    ],
+    "strengthened": "∀ ε < 1 / 135, 8 / 9 < 1 - 15 * ε",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Analysis.Games.MixedFluxMultiplicity.fin_char_sum_dichotomy",
+    "wall": "WALL.md#L97849",
+    "source": "ObeliskV6/Analysis/Games/MixedFluxMultiplicity.lean#L727",
+    "removed": [
+      {
+        "index": 5,
+        "kind": "premise",
+        "name": "h0",
+        "occursUnderLambda": false,
+        "type": "ξ 0 = 1"
+      }
+    ],
+    "strengthened": "∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : Fintype G] [DecidableEq G] (ξ : G → ℂ),\n  (∀ (x y : G), ξ (x + y) = ξ x * ξ y) → ∑ x, ξ x = if ∀ (x : G), ξ x = 1 then ↑(Fintype.card G) else 0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Analysis.Information.EntropicOrder.plancherel_ent_eq_mean",
+    "wall": "WALL.md#L70186",
+    "source": "ObeliskV6/Analysis/Information/EntropicOrder.lean#L85",
+    "removed": [
+      {
+        "index": 4,
+        "kind": "premise",
+        "name": "_hd",
+        "occursUnderLambda": false,
+        "type": "∀ (x : ι), 0 < d2 x"
+      },
+      {
+        "index": 5,
+        "kind": "premise",
+        "name": "_hD",
+        "occursUnderLambda": false,
+        "type": "0 < D"
+      }
+    ],
+    "strengthened": "∀ {ι : Type u_1} [inst : Fintype ι] (d2 : ι → ℝ) (D : ℝ),\n  ObeliskV6.Analysis.Information.Shannon.ent (ObeliskV6.Analysis.Information.EntropicOrder.plancherel d2 D) =\n    ∑ x, ObeliskV6.Analysis.Information.EntropicOrder.plancherel d2 D x * Real.log (D / d2 x)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Analysis.Information.FirstLaw.flat_stationary",
+    "wall": "WALL.md#L72241",
+    "source": "ObeliskV6/Analysis/Information/FirstLaw.lean#L88",
+    "removed": [
+      {
+        "index": 3,
+        "kind": "premise",
+        "name": "_hN",
+        "occursUnderLambda": false,
+        "type": "0 < N"
+      }
+    ],
+    "strengthened": "∀ {ι : Type u_1} [inst : Fintype ι] {N : ℝ} {q : ι → ℝ},\n  ∑ i, q i = 0 → ∑ i, q i * ObeliskV6.Analysis.Information.FirstLaw.modH (fun x => 1 / N) i = 0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Analysis.Information.FoldChannel.fold_mul_left",
+    "wall": "WALL.md#L70783",
+    "source": "ObeliskV6/Analysis/Information/FoldChannel.lean#L55",
+    "removed": [
+      {
+        "index": 4,
+        "kind": "premise",
+        "name": "_h",
+        "occursUnderLambda": false,
+        "type": "η * η = 1"
+      }
+    ],
+    "strengthened": "∀ {A : Type u_1} [inst : Ring A] [inst_1 : Algebra ℝ A] (η a x : A),\n  η * a = a * η →\n    ObeliskV6.Analysis.Information.FoldChannel.fold η (a * x) = a * ObeliskV6.Analysis.Information.FoldChannel.fold η x",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Analysis.Information.FoldChannel.fold_mul_right",
+    "wall": "WALL.md#L70790",
+    "source": "ObeliskV6/Analysis/Information/FoldChannel.lean#L66",
+    "removed": [
+      {
+        "index": 4,
+        "kind": "premise",
+        "name": "_h",
+        "occursUnderLambda": false,
+        "type": "η * η = 1"
+      }
+    ],
+    "strengthened": "∀ {A : Type u_1} [inst : Ring A] [inst_1 : Algebra ℝ A] (η a x : A),\n  η * a = a * η →\n    ObeliskV6.Analysis.Information.FoldChannel.fold η (x * a) = ObeliskV6.Analysis.Information.FoldChannel.fold η x * a",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Analysis.Information.HiddenVariation.condEnt_centred",
+    "wall": "WALL.md#L72928",
+    "source": "ObeliskV6/Analysis/Information/HiddenVariation.lean#L172",
+    "removed": [
+      {
+        "index": 2,
+        "kind": "premise",
+        "name": "h1",
+        "occursUnderLambda": false,
+        "type": "δ < 1"
+      }
+    ],
+    "strengthened": "∀ {δ : ℝ},\n  0 ≤ δ →\n    ObeliskV6.Analysis.Information.HiddenVariation.condEnt (1 / 2 + δ / 2) (1 / 2 - δ / 2) =\n      Real.binEntropy ((1 + |1 / 2 + δ / 2 - (1 / 2 - δ / 2)|) / 2)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Analysis.Information.HilbertDisk.state_lam",
+    "wall": "WALL.md#L71351",
+    "source": "ObeliskV6/Analysis/Information/HilbertDisk.lean#L311",
+    "removed": [
+      {
+        "index": 5,
+        "kind": "premise",
+        "name": "h1",
+        "occursUnderLambda": false,
+        "type": "r < 1"
+      }
+    ],
+    "strengthened": "∀ {x z r : ℝ},\n  r ^ 2 = x ^ 2 + z ^ 2 →\n    0 ≤ r →\n      ObeliskV6.Analysis.Information.HilbertDisk.lamHi (ObeliskV6.Analysis.Information.HilbertDisk.state x z)\n            ObeliskV6.Analysis.Information.HilbertDisk.omega =\n          1 + r ∧\n        ObeliskV6.Analysis.Information.HilbertDisk.lamLo (ObeliskV6.Analysis.Information.HilbertDisk.state x z)\n            ObeliskV6.Analysis.Information.HilbertDisk.omega =\n          1 - r",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Analysis.Information.LeakRecovery.centred_angle",
+    "wall": "WALL.md#L76931",
+    "source": "ObeliskV6/Analysis/Information/LeakRecovery.lean#L26",
+    "removed": [
+      {
+        "index": 1,
+        "kind": "premise",
+        "name": "h0",
+        "occursUnderLambda": false,
+        "type": "0 ≤ Δ"
+      },
+      {
+        "index": 2,
+        "kind": "premise",
+        "name": "h1",
+        "occursUnderLambda": false,
+        "type": "Δ ≤ 1"
+      }
+    ],
+    "strengthened": "∀ {Δ : ℝ},\n  ObeliskV6.Analysis.Information.LeakRecovery.angle (-Δ) Δ = Real.arcsin Δ ∧\n    Real.cos (ObeliskV6.Analysis.Information.LeakRecovery.angle (-Δ) Δ) = √(1 - Δ ^ 2)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Analysis.Information.OneBitApprox.collision_sub_return",
+    "wall": "WALL.md#L72082",
+    "source": "ObeliskV6/Analysis/Information/OneBitApprox.lean#L49",
+    "removed": [
+      {
+        "index": 3,
+        "kind": "premise",
+        "name": "hA0",
+        "occursUnderLambda": false,
+        "type": "0 ∉ A"
+      }
+    ],
+    "strengthened": "∀ {A : Finset ℚ} {w : ℚ → ℚ},\n  (∀ u ∉ A, w u = 0) →\n    ∑ u ∈ A, w u ^ 2 - ∑ u ∈ A, w u * w u⁻¹ ≤\n      ((∑ u ∈ ObeliskV6.Analysis.Information.OneBitApprox.S A, |w u - w u⁻¹|) / 2) ^ 2",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Analysis.Information.OneBitBarrier.barrier",
+    "wall": "WALL.md#L71876",
+    "source": "ObeliskV6/Analysis/Information/OneBitBarrier.lean#L43",
+    "removed": [
+      {
+        "index": 1,
+        "kind": "premise",
+        "name": "h0",
+        "occursUnderLambda": false,
+        "type": "0 ∉ A"
+      },
+      {
+        "index": 3,
+        "kind": "premise",
+        "name": "hm1",
+        "occursUnderLambda": false,
+        "type": "-1 ∈ A"
+      }
+    ],
+    "strengthened": "∀ (A : Finset ℝ),\n  1 ∈ A →\n    ∀ (w : ℝ → ℝ → ℝ),\n      (∀ (t a : ℝ), 0 ≤ w t a) →\n        (∀ (t : ℝ), ∑ a ∈ A, w t a = 1) →\n          (∀ (a : ℝ), Continuous fun t => w t a) →\n            (∀ a ∈ A, w 0 a = if a = 1 then 1 else 0) →\n              (∀ a ∈ A, w 1 a = if a = -1 then 1 else 0) → ∃ t ∈ Set.Icc 0 1, ∑ a ∈ A, w t a ^ 2 ≤ 1 / 2",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Analysis.Information.OneBitClifford.compress_zero_of_anticomm",
+    "wall": "WALL.md#L74763",
+    "source": "ObeliskV6/Analysis/Information/OneBitClifford.lean#L190",
+    "removed": [
+      {
+        "index": 5,
+        "kind": "premise",
+        "name": "hsum",
+        "occursUnderLambda": false,
+        "type": "Pp + Pm = 1"
+      }
+    ],
+    "strengthened": "∀ {R : Type u_2} [inst : Ring R] {Pp Pm V : R},\n  Pp * Pp = Pp →\n    Pp * Pm = 0 → Pm * Pp = 0 → (Pp - Pm) * V + V * (Pp - Pm) = 0 → (∀ (x : R), x + x = 0 → x = 0) → Pp * V * Pp = 0",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Analysis.Information.ScaleAndArea.hilbert_scale",
+    "wall": "WALL.md#L72154",
+    "source": "ObeliskV6/Analysis/Information/ScaleAndArea.lean#L66",
+    "removed": [
+      {
+        "index": 4,
+        "kind": "premise",
+        "name": "hA",
+        "occursUnderLambda": false,
+        "type": "A.Interior"
+      },
+      {
+        "index": 5,
+        "kind": "premise",
+        "name": "hB",
+        "occursUnderLambda": false,
+        "type": "B.Interior"
+      }
+    ],
+    "strengthened": "∀ {c : ℝ},\n  0 < c →\n    ∀ {A B : ObeliskV6.Analysis.Information.HilbertDisk.F},\n      ObeliskV6.Analysis.Information.HilbertDisk.hilbert (ObeliskV6.Analysis.Information.ScaleAndArea.scale c A) B =\n        ObeliskV6.Analysis.Information.HilbertDisk.hilbert A B",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Analysis.Memory.CentredPair.radial_factor",
+    "wall": "WALL.md#L82538",
+    "source": "ObeliskV6/Analysis/Memory/CentredPair.lean#L30",
+    "removed": [
+      {
+        "index": 7,
+        "kind": "premise",
+        "name": "_hδ0",
+        "occursUnderLambda": false,
+        "type": "0 ≤ δ"
+      }
+    ],
+    "strengthened": "∀ (α φ δ : ℝ),\n  0 ≤ φ →\n    φ ≤ α →\n      α ≤ Real.pi / 2 →\n        φ ≤ Real.pi / 3 →\n          δ ≤ 1 / 2 → δ ≤ Real.cos α → α - φ < Real.pi / 2 → δ / Real.cos (α - φ) ≤ 1 / (2 * Real.cos (Real.pi / 3 - φ))",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Analysis.Memory.CentredPair.threshold_edge",
+    "wall": "WALL.md#L82559",
+    "source": "ObeliskV6/Analysis/Memory/CentredPair.lean#L107",
+    "removed": [
+      {
+        "index": 2,
+        "kind": "premise",
+        "name": "_hθ2",
+        "occursUnderLambda": false,
+        "type": "θ ≤ 2 * Real.pi / 3"
+      }
+    ],
+    "strengthened": "∀ (θ : ℝ), Real.pi / 3 ≤ θ → ObeliskV6.Analysis.Memory.CentredPair.threshold θ = 1 / (2 * Real.cos (θ / 2))",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Analysis.Memory.CentredPair.threshold_vertex",
+    "wall": "WALL.md#L82565",
+    "source": "ObeliskV6/Analysis/Memory/CentredPair.lean#L113",
+    "removed": [
+      {
+        "index": 1,
+        "kind": "premise",
+        "name": "_hθ0",
+        "occursUnderLambda": false,
+        "type": "0 ≤ θ"
+      }
+    ],
+    "strengthened": "∀ θ ≤ Real.pi / 3, ObeliskV6.Analysis.Memory.CentredPair.threshold θ = 1 / (2 * Real.cos (Real.pi / 3 - θ / 2))",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Analysis.Memory.CentredPair.vertex_bound",
+    "wall": "WALL.md#L82545",
+    "source": "ObeliskV6/Analysis/Memory/CentredPair.lean#L77",
+    "removed": [
+      {
+        "index": 10,
+        "kind": "premise",
+        "name": "_hθ2",
+        "occursUnderLambda": false,
+        "type": "θ / 2 ≤ Real.pi / 3"
+      }
+    ],
+    "strengthened": "∀ (r θ φ ψ : ℝ),\n  0 ≤ r →\n    0 ≤ φ →\n      0 ≤ ψ →\n        φ ≤ Real.pi / 3 →\n          ψ ≤ Real.pi / 3 →\n            φ + ψ = θ →\n              r * Real.cos (Real.pi / 3 - φ) ≤ 1 / 2 →\n                r * Real.cos (Real.pi / 3 - ψ) ≤ 1 / 2 → r * Real.cos (Real.pi / 3 - θ / 2) ≤ 1 / 2",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Analysis.Memory.ContractedKGon.convex_kgon_contains_mgon_bound",
+    "wall": "WALL.md#L92539",
+    "source": "ObeliskV6/Analysis/Memory/ContractedKGon.lean#L218",
+    "removed": [
+      {
+        "index": 6,
+        "kind": "premise",
+        "name": "_hmono",
+        "occursUnderLambda": false,
+        "type": "∀ i < k, θ i ≤ θ (i + 1)"
+      }
+    ],
+    "strengthened": "∀ (k m : ℕ),\n  3 ≤ k →\n    3 ≤ m →\n      ∀ (θ : ℕ → ℝ),\n        θ k = θ 0 + 2 * Real.pi →\n          (∀ i < k, θ (i + 1) - θ i ≤ Real.pi) →\n            ∀ (a φ₀ : ℝ),\n              0 ≤ a →\n                (∀ i < k,\n                    ∀ j < m,\n                      have mid := (θ i + θ (i + 1)) / 2;\n                      have qj := (a * Real.cos (φ₀ + 2 * Real.pi * ↑j / ↑m), a * Real.sin (φ₀ + 2 * Real.pi * ↑j / ↑m));\n                      ObeliskV6.Analysis.Memory.ContractedPolygon.dot qj (Real.cos mid, Real.sin mid) ≤\n                        Real.cos ((θ (i + 1) - θ i) / 2)) →\n                  a * Real.cos (Real.pi / ↑m) ≤ Real.cos (Real.pi / ↑k) ∧\n                    (k ≤ m →\n                      a * Real.cos (Max.max (Real.pi / ↑m) (Real.pi / ↑k - Real.pi / ↑m)) ≤ Real.cos (Real.pi / ↑k))",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Analysis.Memory.ContractedKGon.kgon_angular_bound",
+    "wall": "WALL.md#L92512",
+    "source": "ObeliskV6/Analysis/Memory/ContractedKGon.lean#L85",
+    "removed": [
+      {
+        "index": 11,
+        "kind": "premise",
+        "name": "_hα",
+        "occursUnderLambda": false,
+        "type": "0 ≤ α"
+      },
+      {
+        "index": 13,
+        "kind": "premise",
+        "name": "_hβ",
+        "occursUnderLambda": false,
+        "type": "0 ≤ β"
+      }
+    ],
+    "strengthened": "∀ (k : ℕ),\n  3 ≤ k →\n    ∀ (a b u v α β φ : ℝ),\n      0 < a →\n        0 < b →\n          α ≤ Real.pi / ↑k →\n            β ≤ Real.pi / ↑k →\n              0 ≤ φ →\n                φ ≤ 2 * Real.pi / ↑k →\n                  a * Real.cos α = Real.cos (Real.pi / ↑k) →\n                    b * Real.cos β = Real.cos (Real.pi / ↑k) →\n                      a * Real.sin α = u →\n                        b * Real.sin β = v →\n                          a * b * Real.cos φ ≤ Real.cos (Real.pi / ↑k) ^ 2 - u * v ∨\n                              ObeliskV6.Analysis.Memory.ContractedKGon.kgonCornerUpper (Real.cos (Real.pi / ↑k))\n                                  (Real.sin (Real.pi / ↑k)) u v ≤\n                                a * b * Real.cos φ →\n                            α + β ≤ Max.max φ (2 * Real.pi / ↑k - φ)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Analysis.Memory.ContractedPolygon.angular_bound",
+    "wall": "WALL.md#L83796",
+    "source": "ObeliskV6/Analysis/Memory/ContractedPolygon.lean#L608",
+    "removed": [
+      {
+        "index": 9,
+        "kind": "premise",
+        "name": "hα",
+        "occursUnderLambda": false,
+        "type": "0 ≤ α"
+      },
+      {
+        "index": 11,
+        "kind": "premise",
+        "name": "hβ",
+        "occursUnderLambda": false,
+        "type": "0 ≤ β"
+      }
+    ],
+    "strengthened": "∀ (a b u v α β φ : ℝ),\n  0 < a →\n    0 < b →\n      α ≤ Real.pi / 3 →\n        β ≤ Real.pi / 3 →\n          0 ≤ φ →\n            φ ≤ 2 * Real.pi / 3 →\n              a * Real.cos α = 1 / 2 →\n                b * Real.cos β = 1 / 2 →\n                  a * Real.sin α = u →\n                    b * Real.sin β = v →\n                      a * b * Real.cos φ ≤ 1 / 4 - u * v ∨\n                          ObeliskV6.Analysis.Memory.ContractedPolygon.cornerUpper u v ≤ a * b * Real.cos φ →\n                        α + β ≤ Max.max φ (2 * Real.pi / 3 - φ)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Analysis.Memory.ContractedPolygon.corner_bounds",
+    "wall": "WALL.md#L83692",
+    "source": "ObeliskV6/Analysis/Memory/ContractedPolygon.lean#L137",
+    "removed": [
+      {
+        "index": 15,
+        "kind": "premise",
+        "name": "hus",
+        "occursUnderLambda": false,
+        "type": "u ≤ s"
+      }
+    ],
+    "strengthened": "∀ (c s a u r α β x y mx my : ℝ),\n  0 < c →\n    0 ≤ s →\n      0 < a →\n        0 ≤ u →\n          c ^ 2 + s ^ 2 = 1 →\n            c ^ 2 + u ^ 2 = a ^ 2 →\n              0 ≤ r →\n                r ≤ 1 →\n                  0 < α →\n                    0 ≤ β →\n                      α + β ≤ 1 →\n                        x ^ 2 + y ^ 2 = a ^ 2 →\n                          mx ^ 2 + my ^ 2 ≤ c ^ 2 →\n                            x = α * r + β * mx → y = β * my → c ^ 2 + s * u ≤ x ∧ |y| ≤ c * (s - u)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Analysis.Memory.ContractedPolygon.segment_bound",
+    "wall": "WALL.md#L83680",
+    "source": "ObeliskV6/Analysis/Memory/ContractedPolygon.lean#L77",
+    "removed": [
+      {
+        "index": 8,
+        "kind": "premise",
+        "name": "hu",
+        "occursUnderLambda": false,
+        "type": "0 ≤ u"
+      },
+      {
+        "index": 9,
+        "kind": "premise",
+        "name": "hv",
+        "occursUnderLambda": false,
+        "type": "0 ≤ v"
+      }
+    ],
+    "strengthened": "∀ (c a b u v t : ℝ) (p q : ObeliskV6.Analysis.Memory.ContractedPolygon.V),\n  c ^ 2 + u ^ 2 = a ^ 2 →\n    c ^ 2 + v ^ 2 = b ^ 2 →\n      ObeliskV6.Analysis.Memory.ContractedPolygon.normSq p = a ^ 2 →\n        ObeliskV6.Analysis.Memory.ContractedPolygon.normSq q = b ^ 2 →\n          0 < t →\n            t < 1 →\n              ObeliskV6.Analysis.Memory.ContractedPolygon.normSq\n                    (ObeliskV6.Analysis.Memory.ContractedPolygon.mix t p q) ≤\n                  c ^ 2 →\n                ObeliskV6.Analysis.Memory.ContractedPolygon.dot p q ≤ c ^ 2 - u * v",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.split_additivity",
+    "wall": "WALL.md#L98717",
+    "source": "ObeliskV6/Analysis/Memory/IntrinsicBoundaryMemory.lean#L702",
+    "removed": [
+      {
+        "index": 2,
+        "kind": "premise",
+        "name": "hm1",
+        "occursUnderLambda": false,
+        "type": "1 ≤ m"
+      }
+    ],
+    "strengthened": "∀ {n m : ℕ} (hm2 : m < n) (E : Finset (Fin (n + 1))) (F : Finset (Fin n)),\n  ⟨m,\n        Decidable.byContradiction fun a =>\n          ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.split_additivity._proof_1 hm2 a⟩ ∉\n      E →\n    have hm :=\n      Decidable.byContradiction fun a =>\n        ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.split_additivity._proof_2 hm2 a;\n    ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.checkRank n E =\n        ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.checkRank m\n            (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictLeftE hm E) +\n          ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.checkRank (n - m)\n            (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictRightE hm E) ∧\n      ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.incRank n E F =\n          ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.incRank m\n              (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictLeftE hm E)\n              (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictLeftF hm F) +\n            ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.incRank (n - m)\n              (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictRightE hm E)\n              (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictRightF hm F) ∧\n        ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minQubits n E F =\n            ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minQubits m\n                (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictLeftE hm E)\n                (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictLeftF hm F) +\n              ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minQubits (n - m)\n                (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictRightE hm E)\n                (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictRightF hm F) ∧\n          ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minClassicalBits n E F =\n              ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minClassicalBits m\n                  (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictLeftE hm E)\n                  (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictLeftF hm F) +\n                ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minClassicalBits (n - m)\n                  (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictRightE hm E)\n                  (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictRightF hm F) ∧\n            ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minCarrierDim n E F =\n              ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minCarrierDim m\n                  (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictLeftE hm E)\n                  (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictLeftF hm F) *\n                ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minCarrierDim (n - m)\n                  (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictRightE hm E)\n                  (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictRightF hm F)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Bridges.CausalCommutator.lightlike_empty",
+    "wall": "WALL.md#L41069",
+    "source": "core/ObeliskV6/Bridges/CausalCommutator.lean#L237",
+    "removed": [
+      {
+        "index": 2,
+        "kind": "premise",
+        "name": "_hd",
+        "occursUnderLambda": false,
+        "type": "0 < d"
+      }
+    ],
+    "strengthened": "∀ (t d : ℚ), t * t - 4 * d < 0 ∨ 0 ≤ t * t - 4 * d",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Bridges.Games.MagicSquare.corner_not_local",
+    "wall": "WALL.md#L37455",
+    "source": "core/ObeliskV6/Bridges/Games/MagicSquare.lean#L139",
+    "removed": [
+      {
+        "index": 3,
+        "kind": "premise",
+        "name": "_hB",
+        "occursUnderLambda": false,
+        "type": "B false true = B true false"
+      }
+    ],
+    "strengthened": "∀ (A B : ObeliskV6.Bridges.Games.TwoCells.M2 ℚ),\n  A Bool.false Bool.true = A Bool.true Bool.false →\n    ∀ (c : ℚ),\n      ¬∀ (p q : Bool × Bool), ObeliskV6.Bridges.Games.TwoCells.Q p q = c * ObeliskV6.Bridges.Games.TwoCells.kron A B p q",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Bridges.Games.TwoCells.local_blind",
+    "wall": "WALL.md#L36853",
+    "source": "core/ObeliskV6/Bridges/Games/TwoCells.lean#L79",
+    "removed": [
+      {
+        "index": 7,
+        "kind": "premise",
+        "name": "_hB",
+        "occursUnderLambda": false,
+        "type": "B false true = B true false"
+      }
+    ],
+    "strengthened": "∀ {α : Type} [inst : Lean.Grind.CommRing α] (ρ : ObeliskV6.Bridges.Games.TwoCells.M4 α) (ε : α)\n  (A B : ObeliskV6.Bridges.Games.TwoCells.M2 α),\n  A Bool.false Bool.true = A Bool.true Bool.false →\n    ObeliskV6.Bridges.Games.TwoCells.tr4\n        (ObeliskV6.Bridges.Games.TwoCells.mul4 (fun p q => ρ p q + ε * ObeliskV6.Bridges.Games.TwoCells.Q p q)\n          (ObeliskV6.Bridges.Games.TwoCells.kron A B)) =\n      ObeliskV6.Bridges.Games.TwoCells.tr4\n        (ObeliskV6.Bridges.Games.TwoCells.mul4 ρ (ObeliskV6.Bridges.Games.TwoCells.kron A B))",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Bridges.Games.TwoPortGluing.dual_orthogonality",
+    "wall": "WALL.md#L41531",
+    "source": "core/ObeliskV6/Bridges/Games/TwoPortGluing.lean#L228",
+    "removed": [
+      {
+        "index": 2,
+        "kind": "premise",
+        "name": "h",
+        "occursUnderLambda": false,
+        "type": "0 < 1 + cx * cy"
+      }
+    ],
+    "strengthened": "∀ (cx cy : ℚ),\n  ObeliskV6.Bridges.Games.TwoPortGluing.dualTriv cx cy =\n    (ObeliskV6.Bridges.Games.TwoPortGluing.holo0 cx cy + ObeliskV6.Bridges.Games.TwoPortGluing.holoL cx cy) /\n      (2 * ObeliskV6.Bridges.Games.TwoPortGluing.holo0 cx cy)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Bridges.Information.OneBit.contraction_stays",
+    "wall": "WALL.md#L36035",
+    "source": "core/ObeliskV6/Bridges/Information/OneBit.lean#L234",
+    "removed": [
+      {
+        "index": 5,
+        "kind": "premise",
+        "name": "hC0",
+        "occursUnderLambda": false,
+        "type": "0 ≤ C"
+      }
+    ],
+    "strengthened": "∀ (C m t : ℚ), C ≤ m → m ≤ 1 → 0 ≤ t → t ≤ 1 → C ≤ (1 - t) * (1 - t) * C + 2 * t * (1 - t) * m + t * t",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Bridges.Information.SeedClifford.spread",
+    "wall": "WALL.md#L42134",
+    "source": "core/ObeliskV6/Bridges/Information/SeedClifford.lean#L85",
+    "removed": [
+      {
+        "index": 10,
+        "kind": "premise",
+        "name": "hQP",
+        "occursUnderLambda": false,
+        "type": "Q * P = 0"
+      }
+    ],
+    "strengthened": "∀ {R : Type} [inst : Lean.Grind.Ring R] (P Q V W : R),\n  P + Q = 1 →\n    P * P = P →\n      Q * Q = Q →\n        P * Q = 0 →\n          V * V = 1 →\n            V * P * V = Q →\n              (∀ (x y : R), Q * x * Q = x → Q * y * Q = y → y * x = Q → x * y = Q) →\n                W * W = 1 → P * W * P = 0 → Q * W * Q = 0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Bridges.KramersWannierSeams.interval_field_flat",
+    "wall": "WALL.md#L31819",
+    "source": "core/ObeliskV6/Bridges/KramersWannierSeams.lean#L59",
+    "removed": [
+      {
+        "index": 5,
+        "kind": "premise",
+        "name": "a._@._internal._hyg.0",
+        "occursUnderLambda": false,
+        "type": "i < n"
+      },
+      {
+        "index": 6,
+        "kind": "premise",
+        "name": "a._@._internal._hyg.0",
+        "occursUnderLambda": false,
+        "type": "j < n"
+      },
+      {
+        "index": 7,
+        "kind": "premise",
+        "name": "a._@._internal._hyg.0",
+        "occursUnderLambda": false,
+        "type": "k < n"
+      }
+    ],
+    "strengthened": "∀ (X : ℕ → Bool) (n i j k : ℕ),\n  (ObeliskV6.Bridges.KramersWannierSeams.U X i j ^^ ObeliskV6.Bridges.KramersWannierSeams.U X j k ^^\n      ObeliskV6.Bridges.KramersWannierSeams.U X k i) =\n    Bool.false",
+    "axioms": []
+  },
+  {
+    "id": "ObeliskV6.Bridges.Majority.harmonic_unique",
+    "wall": "WALL.md#L36259",
+    "source": "core/ObeliskV6/Bridges/Majority.lean#L99",
+    "removed": [
+      {
+        "index": 6,
+        "kind": "premise",
+        "name": "hs",
+        "occursUnderLambda": false,
+        "type": "ObeliskV6.Forms.HarmonicResponse.NZ s"
+      },
+      {
+        "index": 7,
+        "kind": "premise",
+        "name": "hs'",
+        "occursUnderLambda": false,
+        "type": "ObeliskV6.Forms.HarmonicResponse.NZ s'"
+      }
+    ],
+    "strengthened": "∀ (p q r s s' : ℚ × ℚ),\n  ObeliskV6.Bridges.Majority.Distinct p q r →\n    ObeliskV6.Forms.VonStaudt.H p q r s →\n      ObeliskV6.Forms.VonStaudt.H p q r s' → ObeliskV6.Forms.BinaryForm.Same s.1 s.2 s'.1 s'.2",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Bridges.NullEnergy.boosted_energy",
+    "wall": "WALL.md#L38500",
+    "source": "core/ObeliskV6/Bridges/NullEnergy.lean#L79",
+    "removed": [
+      {
+        "index": 4,
+        "kind": "premise",
+        "name": "h",
+        "occursUnderLambda": false,
+        "type": "a * a' = 1"
+      }
+    ],
+    "strengthened": "∀ (α l a a' : ℚ) (F : ObeliskV6.Bridges.EnergyOrientation.F6),\n  2 *\n      ObeliskV6.Bridges.EnergyOrientation.energy (ObeliskV6.Bridges.EnergyOrientation.resp α l)\n        (ObeliskV6.Bridges.NullEnergy.boostF a a' F) =\n    l *\n      (a * a * ObeliskV6.Bridges.NullEnergy.Pplus F + a' * a' * ObeliskV6.Bridges.NullEnergy.Pminus F +\n        2 * ObeliskV6.Bridges.NullEnergy.P0 F)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Bridges.NullEnergy.minus_boost",
+    "wall": "WALL.md#L38519",
+    "source": "core/ObeliskV6/Bridges/NullEnergy.lean#L89",
+    "removed": [
+      {
+        "index": 2,
+        "kind": "premise",
+        "name": "h",
+        "occursUnderLambda": false,
+        "type": "a * a' = 1"
+      }
+    ],
+    "strengthened": "∀ (a a' : ℚ) (F : ObeliskV6.Bridges.EnergyOrientation.F6),\n  ObeliskV6.Bridges.NullEnergy.Pminus (ObeliskV6.Bridges.NullEnergy.boostF a a' F) =\n    a' * a' * ObeliskV6.Bridges.NullEnergy.Pminus F",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Bridges.NullEnergy.plus_boost",
+    "wall": "WALL.md#L38512",
+    "source": "core/ObeliskV6/Bridges/NullEnergy.lean#L85",
+    "removed": [
+      {
+        "index": 2,
+        "kind": "premise",
+        "name": "h",
+        "occursUnderLambda": false,
+        "type": "a * a' = 1"
+      }
+    ],
+    "strengthened": "∀ (a a' : ℚ) (F : ObeliskV6.Bridges.EnergyOrientation.F6),\n  ObeliskV6.Bridges.NullEnergy.Pplus (ObeliskV6.Bridges.NullEnergy.boostF a a' F) =\n    a * a * ObeliskV6.Bridges.NullEnergy.Pplus F",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Bridges.PairingCapSurgery.splice_ne",
+    "wall": "WALL.md#L52833",
+    "source": "core/ObeliskV6/Bridges/PairingCapSurgery.lean#L349",
+    "removed": [
+      {
+        "index": 6,
+        "kind": "premise",
+        "name": "_hil",
+        "occursUnderLambda": false,
+        "type": "i ≠ r"
+      },
+      {
+        "index": 7,
+        "kind": "premise",
+        "name": "_hir",
+        "occursUnderLambda": false,
+        "type": "i ≠ r + 1"
+      }
+    ],
+    "strengthened": "∀ (p : ObeliskV6.Bridges.PairingGram.Pairing),\n  ObeliskV6.Bridges.PairingGram.isPairing p = Bool.true →\n    ∀ {r i : ℕ}, r + 1 < List.length p → i < List.length p → ObeliskV6.Bridges.PairingCapSurgery.splice p r i ≠ i",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Bridges.PairingGramStep.pairingGram_cap",
+    "wall": "WALL.md#L53183",
+    "source": "core/ObeliskV6/Bridges/PairingGramStep.lean#L243",
+    "removed": [
+      {
+        "index": 5,
+        "kind": "premise",
+        "name": "_hpNC",
+        "occursUnderLambda": false,
+        "type": "ObeliskV6.Bridges.PairingGram.nonCrossing p = true"
+      }
+    ],
+    "strengthened": "∀ (n : ℕ) (p q : ObeliskV6.Bridges.PairingGram.Pairing),\n  ObeliskV6.Bridges.PairingGram.isPairing p = Bool.true →\n    ObeliskV6.Bridges.PairingGram.isPairing q = Bool.true →\n      ObeliskV6.Bridges.PairingGram.nonCrossing q = Bool.true →\n        List.length p = 2 * (n + 2) →\n          List.length q = 2 * (n + 2) →\n            ∀ (r : ℕ),\n              r + 1 < List.length p →\n                ObeliskV6.Bridges.PairingGram.partner p r = r + 1 →\n                  ObeliskV6.Bridges.PairingOperationalJoin.pairingGram (n + 2) p q =\n                    (if ObeliskV6.Bridges.PairingGram.partner q r = r + 1 then\n                        Obelisk.Readings.Pairing.PairingIsing.Scalar.delta\n                      else 1) *\n                      ObeliskV6.Bridges.PairingOperationalJoin.pairingGram (n + 1)\n                        (ObeliskV6.Bridges.PairingCapSurgery.cap p r) (ObeliskV6.Bridges.PairingCapSurgery.cap q r)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Bridges.PairingHorizontalGluing.concatPairing_nonCrossing",
+    "wall": "WALL.md#L64656",
+    "source": "core/ObeliskV6/Bridges/PairingHorizontalGluing.lean#L691",
+    "removed": [
+      {
+        "index": 3,
+        "kind": "premise",
+        "name": "_hq",
+        "occursUnderLambda": false,
+        "type": "ObeliskV6.Bridges.PairingGram.isPairing q = true"
+      }
+    ],
+    "strengthened": "∀ (p q : ObeliskV6.Bridges.PairingGram.Pairing),\n  ObeliskV6.Bridges.PairingGram.isPairing p = Bool.true →\n    ObeliskV6.Bridges.PairingGram.nonCrossing p = Bool.true →\n      ObeliskV6.Bridges.PairingGram.nonCrossing q = Bool.true →\n        ObeliskV6.Bridges.PairingGram.nonCrossing (ObeliskV6.Bridges.PairingHorizontalGluing.concatPairing p q) =\n          Bool.true",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Bridges.SharedPortShadow.bndT_divides_iff",
+    "wall": "WALL.md#L35340",
+    "source": "core/ObeliskV6/Bridges/SharedPortShadow.lean#L75",
+    "removed": [
+      {
+        "index": 2,
+        "kind": "premise",
+        "name": "h₁",
+        "occursUnderLambda": false,
+        "type": "0 ≤ x₁"
+      }
+    ],
+    "strengthened": "∀ (x₁ x₂ : ℚ),\n  x₁ < 1 →\n    x₂ ≤ 1 →\n      (Obelisk.Readings.Dynamics.DividesFrom 2 (ObeliskV6.Bridges.FlowShadow.bndT x₁)\n          (ObeliskV6.Bridges.FlowShadow.bndT x₂) ↔\n        x₁ ≤ x₂)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Bridges.SwapPartition.k_vanish_even",
+    "wall": "WALL.md#L57033",
+    "source": "core/ObeliskV6/Bridges/SwapPartition.lean#L188",
+    "removed": [
+      {
+        "index": 5,
+        "kind": "premise",
+        "name": "a._@._internal._hyg.0",
+        "occursUnderLambda": false,
+        "type": "ObeliskV6.Bridges.SwapPartition.sig q = 0"
+      },
+      {
+        "index": 6,
+        "kind": "premise",
+        "name": "a._@._internal._hyg.0",
+        "occursUnderLambda": false,
+        "type": "ObeliskV6.Bridges.SwapPartition.sig r = 0"
+      },
+      {
+        "index": 7,
+        "kind": "premise",
+        "name": "a._@._internal._hyg.0",
+        "occursUnderLambda": false,
+        "type": "ObeliskV6.Bridges.SwapPartition.sig z = 0"
+      }
+    ],
+    "strengthened": "∀ (p q r z : ObeliskV6.Bridges.SwapExtension.Gt),\n  ObeliskV6.Bridges.SwapPartition.sig p = 0 →\n    ObeliskV6.Bridges.SwapPartition.k1 p q r z = 0 ∧\n      ObeliskV6.Bridges.SwapPartition.k2 p q r z = 0 ∧ ObeliskV6.Bridges.SwapPartition.k3 p q r z = 0",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Bridges.SwapShadow.pooling_lt",
+    "wall": "WALL.md#L33008",
+    "source": "core/ObeliskV6/Bridges/SwapShadow.lean#L153",
+    "removed": [
+      {
+        "index": 1,
+        "kind": "premise",
+        "name": "a._@._internal._hyg.0",
+        "occursUnderLambda": false,
+        "type": "j < 8"
+      }
+    ],
+    "strengthened": "∀ (j : ℕ), ObeliskV6.Bridges.SwapShadow.pooling j < 6",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Bridges.UnitaryShadow.cross_ratio",
+    "wall": "WALL.md#L34918",
+    "source": "core/ObeliskV6/Bridges/UnitaryShadow.lean#L106",
+    "removed": [
+      {
+        "index": 2,
+        "kind": "premise",
+        "name": "hz0",
+        "occursUnderLambda": false,
+        "type": "z ≠ 0"
+      }
+    ],
+    "strengthened": "∀ (w : ℚ) (z : ObeliskV6.Forms.Gauss.GQ),\n  1 + w ≠ 0 →\n    ObeliskV6.Bridges.UnitaryShadow.brk (1, 0) (z, ObeliskV6.Forms.Gauss.GQ.ofRat (1 - w)) *\n        ObeliskV6.Bridges.UnitaryShadow.brk (0, 1) (z, ObeliskV6.Forms.Gauss.GQ.ofRat (-1 - w)) =\n      ObeliskV6.Forms.Gauss.GQ.ofRat (-(1 - w) / (1 + w)) *\n        (ObeliskV6.Bridges.UnitaryShadow.brk (1, 0) (z, ObeliskV6.Forms.Gauss.GQ.ofRat (-1 - w)) *\n          ObeliskV6.Bridges.UnitaryShadow.brk (0, 1) (z, ObeliskV6.Forms.Gauss.GQ.ofRat (1 - w)))",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Forms.BoundaryResponse.boundary_response",
+    "wall": "WALL.md#L26525",
+    "source": "core/ObeliskV6/Forms/BoundaryResponse.lean#L69",
+    "removed": [
+      {
+        "index": 1,
+        "kind": "premise",
+        "name": "hy",
+        "occursUnderLambda": false,
+        "type": "ObeliskV6.Forms.HarmonicResponse.NZ y"
+      }
+    ],
+    "strengthened": "∀ (y : ℚ × ℚ),\n  ObeliskV6.Forms.BinaryForm.Same (ObeliskV6.Forms.HarmonicResponse.act (ObeliskV6.Forms.BoundaryResponse.dil 2) y).1\n      (ObeliskV6.Forms.HarmonicResponse.act (ObeliskV6.Forms.BoundaryResponse.dil 2) y).2 y.1 y.2 →\n    ObeliskV6.Forms.BinaryForm.Same y.1 y.2 0 1 ∨ ObeliskV6.Forms.BinaryForm.Same y.1 y.2 1 0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Forms.BoundaryResponse.dilation_stabilises",
+    "wall": "WALL.md#L26499",
+    "source": "core/ObeliskV6/Forms/BoundaryResponse.lean#L54",
+    "removed": [
+      {
+        "index": 1,
+        "kind": "premise",
+        "name": "hl",
+        "occursUnderLambda": false,
+        "type": "l ≠ 0"
+      }
+    ],
+    "strengthened": "∀ (l : ℚ),\n  ((ObeliskV6.Forms.BoundaryResponse.dil l).mul ObeliskV6.Forms.BoundaryResponse.Nb).mul\n        { a := 1, b := 0, c := 0, d := 1 / l } =\n      { a := 0, b := 1 / l, c := 0, d := 0 } ∧\n    ObeliskV6.Forms.BinaryForm.Same\n        (ObeliskV6.Forms.HarmonicResponse.act (ObeliskV6.Forms.BoundaryResponse.dil l)\n            ObeliskV6.Forms.HarmonicResponse.zeroP).1\n        (ObeliskV6.Forms.HarmonicResponse.act (ObeliskV6.Forms.BoundaryResponse.dil l)\n            ObeliskV6.Forms.HarmonicResponse.zeroP).2\n        0 1 ∧\n      ObeliskV6.Forms.HarmonicResponse.act ObeliskV6.Forms.BoundaryResponse.Nb ObeliskV6.Forms.HarmonicResponse.zeroP =\n        ObeliskV6.Forms.HarmonicResponse.infP",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Forms.CommonFace.Face.common_face",
+    "wall": "WALL.md#L29421",
+    "source": "core/ObeliskV6/Forms/CommonFace.lean#L158",
+    "removed": [
+      {
+        "index": 15,
+        "kind": "premise",
+        "name": "hr",
+        "occursUnderLambda": false,
+        "type": "0 ≤ r"
+      }
+    ],
+    "strengthened": "∀ {K : Type} [inst : Lean.Grind.Field K] [inst_1 : LE K] [inst_2 : LT K] [Std.LawfulOrderLT K]\n  [inst_4 : Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] (ρ g r x1 x2 y1 y2 : K),\n  ρ * ρ = 3 →\n    r * r = 4 * g - 1 →\n      (1 - r) * (1 - r) / 2 < g →\n        (∀ i < 3,\n            0 ≤\n              1 +\n                2 *\n                  ((if i = 0 then -1 / 2 else if i = 1 then -1 / 2 else 1) * x1 +\n                    (if i = 0 then ρ / 2 else if i = 1 then -(ρ / 2) else 0) * x2)) →\n          (∀ i < 3,\n              0 ≤\n                1 +\n                  2 *\n                    ((if i = 0 then -1 / 2 else if i = 1 then -1 / 2 else 1) * y1 +\n                      (if i = 0 then ρ / 2 else if i = 1 then -(ρ / 2) else 0) * y2)) →\n            0 ≤ x1 * x1 + x2 * x2 - g →\n              0 ≤ y1 * y1 + y2 * y2 - g →\n                0 ≤ (x1 * x1 + x2 * x2 - g) * (y1 * y1 + y2 * y2 - g) - (x1 * y1 + x2 * y2) * (x1 * y1 + x2 * y2) →\n                  ∃ i < 3,\n                    (if i = 0 then -1 / 2 else if i = 1 then -1 / 2 else 1) * (x1 + y1) +\n                        (if i = 0 then ρ / 2 else if i = 1 then -(ρ / 2) else 0) * (x2 + y2) ≤\n                      -(1 + r) / 2",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Forms.CommonFace.Tangent.le_of_sq",
+    "wall": "WALL.md#L29457",
+    "source": "core/ObeliskV6/Forms/CommonFace.lean#L279",
+    "removed": [
+      {
+        "index": 9,
+        "kind": "premise",
+        "name": "hσ",
+        "occursUnderLambda": false,
+        "type": "0 ≤ σ"
+      }
+    ],
+    "strengthened": "∀ {K : Type} [inst : Lean.Grind.Field K] [inst_1 : LE K] [inst_2 : LT K] [Std.LawfulOrderLT K]\n  [inst_4 : Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] (σ t : K), 0 ≤ t → σ * σ ≤ t * t → σ ≤ t",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Forms.ComplexChange.two_ports",
+    "wall": "WALL.md#L25707",
+    "source": "core/ObeliskV6/Forms/ComplexChange.lean#L153",
+    "removed": [
+      {
+        "index": 1,
+        "kind": "premise",
+        "name": "hs",
+        "occursUnderLambda": false,
+        "type": "A.sq ≠ 0"
+      }
+    ],
+    "strengthened": "∀ (A : ObeliskV6.Forms.ComplexChange.CT) (σ : ObeliskV6.Forms.Gauss.GQ),\n  σ * σ = A.sq →\n    ∀ (u w : ObeliskV6.Forms.Gauss.GQ),\n      ObeliskV6.Forms.ComplexChange.Port A u w → ∃ l, (l = σ ∨ l = -σ) ∧ A.app u w = (l * u, l * w)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Forms.LagrangianPorts.bil_self",
+    "wall": "WALL.md#L28926",
+    "source": "core/ObeliskV6/Forms/LagrangianPorts.lean#L49",
+    "removed": [
+      {
+        "index": 7,
+        "kind": "premise",
+        "name": "_h2",
+        "occursUnderLambda": false,
+        "type": "2 ≠ 0"
+      }
+    ],
+    "strengthened": "∀ {F : Type} [inst : Lean.Grind.Field F] (A B C u v : F),\n  ObeliskV6.Forms.LagrangianPorts.bil A B C u v u v = 0 ↔ ObeliskV6.Forms.LagrangianPorts.q A B C u v = 0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Forms.SignedCycle.square_saturated",
+    "wall": "WALL.md#L27006",
+    "source": "core/ObeliskV6/Forms/SignedCycle.lean#L94",
+    "removed": [
+      {
+        "index": 9,
+        "kind": "premise",
+        "name": "h4",
+        "occursUnderLambda": false,
+        "type": "U 4 * U 4 = 1"
+      }
+    ],
+    "strengthened": "∀ {R : Type} [inst : Lean.Grind.Ring R] (U : ℕ → R) (s : R),\n  (∀ (x : R), s * x = x * s) →\n    s * s = 2 →\n      U 1 * U 1 = 1 →\n        U 2 * U 2 = 1 →\n          U 3 * U 3 = 1 →\n            (∀ (x y : R), x + x = y + y → x = y) →\n              s * U 2 = U 1 + U 3 →\n                s * U 4 = U 3 - U 1 → ObeliskV6.Forms.SignedCycle.A U 1 3 = 0 ∧ ObeliskV6.Forms.SignedCycle.A U 2 4 = 0",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Forms.TriangleCapacityRealisation.native_realisation_of_capacity_le_one",
+    "wall": "WALL.md#L29734",
+    "source": "core/ObeliskV6/Forms/TriangleCapacityRealisation.lean#L214",
+    "removed": [
+      {
+        "index": 37,
+        "kind": "premise",
+        "name": "_hBnn",
+        "occursUnderLambda": false,
+        "type": "0 ≤ Bstar"
+      }
+    ],
+    "strengthened": "∀ {K : Type} [inst : Lean.Grind.Field K] [inst_1 : LE K] [inst_2 : LT K] [Std.LawfulOrderLT K]\n  [inst_4 : Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] [Lean.Grind.IsCharP K 0]\n  (L0 D : ObeliskV6.Forms.TriangleCapacity.TL K) (sA sB σ ρ w1 w2 v1 v2 : K) (n1 n2 n3 p0 p1 : K × K) (Astar Bstar : K),\n  0 < ρ →\n    ρ * ρ = 3 →\n      ObeliskV6.Forms.TriangleCapacity.act w1 w2 L0 = (-(w1 / 2), -(w2 / 2)) →\n        ObeliskV6.Forms.TriangleCapacity.act v1 v2 L0 = (v1 / 2, v2 / 2) →\n          ObeliskV6.Forms.TriangleCapacity.act w1 w2 D = (σ * v1, σ * v2) →\n            ObeliskV6.Forms.TriangleCapacity.act v1 v2 D = (σ * w1, σ * w2) →\n              1 / 4 + sA * σ * (sA * σ) ≤ 1 →\n                1 / 4 + sB * σ * (sB * σ) ≤ 1 →\n                  (∀ (i j : ℕ),\n                      i < 3 →\n                        j < 3 →\n                          have V := ObeliskV6.Forms.TriangleCapacity.vtx ρ w1 w2 v1 v2;\n                          have Q := [V 1, V 2, V 3];\n                          have N := [n1, n2, n3];\n                          (Q.getD j (0, 0)).1 * (N.getD i (0, 0)).1 + (Q.getD j (0, 0)).2 * (N.getD i (0, 0)).2 =\n                            if i = j then -2 else 1) →\n                    (∃ α0 β0,\n                        p0 =\n                          (α0 * (ObeliskV6.Forms.TriangleCapacity.vtx ρ w1 w2 v1 v2 1).1 +\n                              β0 * (ObeliskV6.Forms.TriangleCapacity.vtx ρ w1 w2 v1 v2 2).1,\n                            α0 * (ObeliskV6.Forms.TriangleCapacity.vtx ρ w1 w2 v1 v2 1).2 +\n                              β0 * (ObeliskV6.Forms.TriangleCapacity.vtx ρ w1 w2 v1 v2 2).2)) →\n                      (∃ α1 β1,\n                          p1 =\n                            (α1 * (ObeliskV6.Forms.TriangleCapacity.vtx ρ w1 w2 v1 v2 1).1 +\n                                β1 * (ObeliskV6.Forms.TriangleCapacity.vtx ρ w1 w2 v1 v2 2).1,\n                              α1 * (ObeliskV6.Forms.TriangleCapacity.vtx ρ w1 w2 v1 v2 1).2 +\n                                β1 * (ObeliskV6.Forms.TriangleCapacity.vtx ρ w1 w2 v1 v2 2).2)) →\n                        0 < Astar →\n                          (∀ i ∈ [1, 2, 3],\n                              -Astar ≤ (ObeliskV6.Forms.TriangleCapacity.vtx ρ w1 w2 v1 v2 i).1 ∧\n                                (ObeliskV6.Forms.TriangleCapacity.vtx ρ w1 w2 v1 v2 i).1 ≤ Astar ∧\n                                  -Astar ≤ (ObeliskV6.Forms.TriangleCapacity.vtx ρ w1 w2 v1 v2 i).2 ∧\n                                    (ObeliskV6.Forms.TriangleCapacity.vtx ρ w1 w2 v1 v2 i).2 ≤ Astar) →\n                            (∀ p ∈ [p0, p1],\n                                ∀ n ∈ [n1, n2, n3], -Bstar ≤ p.1 * n.1 + p.2 * n.2 ∧ p.1 * n.1 + p.2 * n.2 ≤ Bstar) →\n                              ObeliskV6.Forms.TriangleCapacityRealisation.capacity Astar Bstar ≤ 1 →\n                                Nonempty\n                                  (ObeliskV6.Forms.TriangleCapacityRealisation.NativeRealisation\n                                    (ObeliskV6.Forms.TriangleCapacity.addS L0 D sA)\n                                    (ObeliskV6.Forms.TriangleCapacity.addS L0 D sB) p0 p1)",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Forms.VonStaudt.frame_one",
+    "wall": "WALL.md#L26413",
+    "source": "core/ObeliskV6/Forms/VonStaudt.lean#L220",
+    "removed": [
+      {
+        "index": 3,
+        "kind": "premise",
+        "name": "hpq",
+        "occursUnderLambda": false,
+        "type": "ObeliskV6.Forms.HarmonicQuadruple.bracket p q ≠ 0"
+      }
+    ],
+    "strengthened": "∀ (p q r : ℚ × ℚ),\n  ObeliskV6.Forms.BinaryForm.Same\n    (ObeliskV6.Forms.HarmonicResponse.act (ObeliskV6.Forms.VonStaudt.frameMap p q r)\n        ObeliskV6.Forms.HarmonicResponse.oneP).1\n    (ObeliskV6.Forms.HarmonicResponse.act (ObeliskV6.Forms.VonStaudt.frameMap p q r)\n        ObeliskV6.Forms.HarmonicResponse.oneP).2\n    r.1 r.2",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Fusion.Convolution.factors_nonzero",
+    "wall": "WALL.md#L29936",
+    "source": "core/ObeliskV6/Fusion/Convolution.lean#L124",
+    "removed": [
+      {
+        "index": 1,
+        "kind": "premise",
+        "name": "_hn",
+        "occursUnderLambda": false,
+        "type": "1 < n"
+      }
+    ],
+    "strengthened": "∀ (n : ℕ),\n  ObeliskV6.Fusion.Convolution.C 1 ≠ 0 ∧\n    ObeliskV6.Fusion.Convolution.C 1 - ↑n * ObeliskV6.Fusion.Convolution.delta 0 1 ≠ 0",
+    "axioms": [
+      "propext"
+    ]
+  },
+  {
+    "id": "ObeliskV6.Fusion.TermCount.homCount_eq_gcd",
+    "wall": "WALL.md#L30108",
+    "source": "core/ObeliskV6/Fusion/TermCount.lean#L112",
+    "removed": [
+      {
+        "index": 2,
+        "kind": "premise",
+        "name": "_hm",
+        "occursUnderLambda": false,
+        "type": "0 < m"
+      }
+    ],
+    "strengthened": "∀ (m N : ℕ), 0 < N → ObeliskV6.Fusion.TermCount.homCount m N = m.gcd N",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+]

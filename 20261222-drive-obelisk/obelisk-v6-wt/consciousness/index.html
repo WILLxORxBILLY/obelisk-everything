@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A point of view · Obelisk</title>
+<style>
+:root{--paper:#f7f5ee;--ink:#152c32;--muted:#546367;--line:#cdd2c9;--rust:#aa3c24;--lake:#007368;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.54 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{width:min(1110px,92%);margin:0 auto 48px}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--rust)}
+header,footer,.row,nav,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{border-bottom:1px solid var(--ink);padding:22px 0}
+#memory th,#memory td{padding:8px 3px;text-align:center} @media(max-width:510px){#memory table{font-size:11px}} footer{border-bottom:0;border-top:1px solid var(--ink);margin-top:44px}
+nav{gap:20px}header a,footer a{font-size:13px}
+.tag{font:600 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(46px,5.9vw,86px);letter-spacing:-.054em}h2{font-size:clamp(33px,3.4vw,50px);letter-spacing:-.04em;margin:10px 0 18px}h3{font-size:27px;letter-spacing:-.02em;margin-bottom:10px}
+.title{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:4%;margin:36px 0 30px}
+.title p{max-width:600px;font-size:18px;line-height:1.48}
+.controls{border-top:1px solid var(--line);padding:14px 0}.group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,select{color:inherit;background:transparent;border:1px solid #a1aca8;border-radius:5px;padding:7px 12px;font-weight:500;line-height:1.4;cursor:pointer;min-height:35px;font-family:inherit;font-size:14px}
+button:hover,select:hover{border-color:var(--ink);background:#e5e8e1}
+button[aria-pressed=true],#play{color:var(--paper);border-color:var(--ink);background:var(--ink)}
+button:focus-visible,select:focus-visible{outline:3px solid #db992c;outline-offset:3px}
+.plot{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.panel{display:grid;grid-template-columns:minmax(158px,19%) 1fr minmax(158px,19%);align-items:center;gap:18px;padding:20px 0}
+.panel+.panel{border-top:1px solid var(--line)}.panel .tag{color:var(--tone)}.panel .name{font:25px Georgia,serif;margin:4px 0 0}.panel p{font-size:13px;color:var(--muted)}
+#left{--tone:var(--rust)}#right{--tone:var(--lake)}
+.trace{display:grid;align-items:stretch;gap:2px;max-width:100%}
+.trace button{min-width:0;border:1px solid transparent;border-radius:5px;padding:3px 0 5px;display:flex;align-items:center;flex-direction:column;gap:3px;font:11px var(--mono);color:var(--muted)}
+.trace button.now{border-color:var(--tone);color:var(--tone);background:#fffefa}
+.trace button.future{opacity:.38}
+.trace i{width:clamp(11px,1.1vw,14px);aspect-ratio:1;display:block;border:1px solid #afbab4;border-radius:50%;background:transparent}
+.trace i.on{background:var(--tone);border-color:var(--tone)}
+.trace .axis{display:block;font-size:10px;height:16px;line-height:16px;letter-spacing:-.035em}
+.read{font:500 clamp(19px,2.55vw,32px)/1.4 var(--mono);letter-spacing:-.05em;color:var(--tone)}
+.verdict{font-weight:600;font-size:14px}
+#legend{font-size:13px;margin:10px 0;color:var(--muted)}
+#scrub{flex:1;min-width:85px;accent-color:var(--ink);margin:0 9px}
+#turn{min-width:8em;font:13px var(--mono);text-align:right}
+#lesson{padding:18px 22px;background:#eaece4;font:21px/1.4 Georgia,serif;border-left:3px solid var(--lake);margin-top:15px}
+section{margin:54px 0 0;padding:24px 0 0;border-top:1px solid var(--ink)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:5%}.cols p+p{margin-top:12px}.note{font-size:14px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}td,th{border-bottom:1px solid var(--line);padding:8px 6px}
+th{font-weight:600}th:last-child,td:last-child{text-align:right}
+code,.math{font:15px/1.5 var(--mono)}
+#matrix{margin:18px 0 8px;display:grid;grid-template-columns:minmax(46px,1fr) repeat(8,1fr);gap:3px;align-items:center;text-align:center}
+#matrix>*{font:13px/1.4 var(--mono);padding:6px 0}
+#matrix button{border:1px solid transparent;color:var(--ink);border-radius:3px;background:#dbece5}
+#matrix button.out{background:#f6dcd2}
+#matrix button.selected{outline:2px solid var(--ink);outline-offset:-2px}
+#matrix button:hover{border-color:var(--ink)}
+.matrixkey{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}
+.matrixkey span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--lake);margin-right:6px}
+.matrixkey span+span:before{background:var(--rust)}
+#case{padding:12px 0;font-size:15px}.muted{color:var(--muted)}
+.end{font:23px/1.45 Georgia,serif;max-width:870px}
+@media(max-width:820px){.panel{grid-template-columns:1fr auto;gap:9px}.trace{grid-column:1/3;grid-row:2}.title,.cols{grid-template-columns:1fr;gap:18px}.title{margin:22px 0}.title p{font-size:16px}.read{font-size:22px}.pout{text-align:right}.panel .name{font-size:22px}.trace button{gap:4px}.trace i{width:14px}section{margin-top:36px}.panel{padding:15px 0}.trace .axis{font-size:9px}.trace{gap:1px}.controls{gap:10px}.group{gap:5px}button,select{padding:6px 9px}.tag{font-size:11px}}
+@media(max-width:510px){.trace .axis{font-size:8px}.trace i{width:12px}#turn{min-width:0;font-size:11px}header{padding:14px 0}header nav{gap:12px}.verdict{font-size:12px}#matrix>*{font-size:11px}#matrix{gap:2px}.panel p{font-size:12px}#lesson{font-size:18px;padding:14px}#scrub{margin:0}.controls .tag{font-size:10px}.read{font-size:20px}#legend{font-size:12px}.title p{font-size:15px}nav a{font-size:12px}#matrix{grid-template-columns:38px repeat(8,1fr)}.panel .name{font-size:20px}}
+</style>
+<main>
+<header><div class="tag">Obelisk &nbsp; / &nbsp; Consciousness</div><nav><a href="#inside">The distinction</a><a href="#cases">56 cases</a><a href="README.md">Proofs ↗</a></nav></header>
+<div class="title"><h1>A point of view</h1><p>Give two systems the same charge, <b>A + D</b>. Both read <b>100</b>. Can each reproduce that reading from its own charges? Change just the third probe and the answer reverses.</p></div>
+<div class="controls">
+<div class="group"><label for="input" class="tag">Input</label><select id="input"></select><button id="reset">Reset</button></div>
+<div class="group" id="words"><span class="tag">Keep</span><button data-n="5">Full path</button><button data-n="8">Endpoints</button><button data-n="13">Change bit</button></div>
+</div>
+<div class="plot"><div id="left" class="panel"></div><div id="right" class="panel"></div></div>
+<div class="row" id="legend"><span>Each column is one reading. A filled dot is 1. Read from top to bottom.</span><span>Lowercase letters select local probes. Tap a column to inspect it.</span></div>
+<div class="row"><button id="play">Replay</button><input aria-label="Step through the charge exchanges" type="range" min="0" max="13" value="13" id="scrub"><div id="turn"></div></div>
+<div id="lesson" aria-live="polite"></div>
+<section id="inside">
+<div class="tag">01 &nbsp; / &nbsp; The distinction</div>
+<h2>What can count as other?</h2>
+<div class="cols">
+<div><p>Each of the four original names answers 0 to itself and 1 to every other name. Add names by comparing their answers. Two identical answers cancel.</p>
+<p>In the first system, the sum <b>A + B + C</b> gets the reading <b>000</b>. Yet that same sum acts as a question. It asks whether the three readings have odd parity. All eight internal combinations give even parity. Only a contribution from D can make it odd.</p></div>
+<div><p>In the second system, the third probe is <b>A + D</b>. The internal combinations now include the original test input. The reading 100 has an internal explanation. That tells us what is possible, without identifying a physical cause.</p>
+<p>There is no privileged observer in the four names. What makes an answer relative to one system is which comparisons it has available together.</p></div>
+</div>
+</section>
+<section id="cases">
+<div class="tag">02 &nbsp; / &nbsp; The recovery test</div>
+<h2>How much has to be remembered?</h2>
+<div class="cols">
+<div><p>Choose a cell to inspect all possible starting conditions. A row gives the three relations among probes in order <code>bc, ca, ab</code>. A column gives the initial reading. Each cell shows the <b>final</b> reading for the selected program.</p><p class="note">The same program must work for every row without being told which row it occupies. A record works if it never gives the same result to two cases of different colors.</p></div>
+<div><table><thead><tr><th>Record available to the decoder</th><th>Fewest turns</th></tr></thead><tbody>
+<tr><td>Every reading, including the first</td><td>5</td></tr><tr><td>First and last readings</td><td>8</td></tr><tr><td>Only whether the endpoints differ</td><td>13</td></tr><tr><td>Last reading alone</td><td>Impossible</td></tr></tbody></table></div>
+</div>
+<div id="matrix"></div>
+<div class="matrixkey"><span>Internally reproducible</span><span>Requires something beyond the span</span></div>
+<div id="case" aria-live="polite"></div>
+<div class="note" id="audit"></div>
+</section>
+<section id="memory"><div class="tag">03 &nbsp; / &nbsp; Memory and use</div>
+<h2>Does the system use its own answer?</h2>
+<div class="cols"><div><p>Add a blank memory register and a separate response register. A different program writes the distinction in ten turns. Ten more restore the original charge while the memory stays intact. Two final turns let that memory control the response.</p>
+<p>Flip just the stored bit. Then disconnect it and try again. The three original readings stay fixed in both experiments.</p>
+<p class="note">This test uses the input selected above. Its ten writing turns have their own program, independent of the record menu.</p></div>
+<div>
+<div class="group"><button id="flip" aria-pressed="false">Flip memory</button><button id="cut" aria-pressed="false">Disconnect memory</button><button id="original">Reset example</button></div>
+<table style="margin-top:14px"><thead><tr><th>System</th><th>Restored</th><th>Written</th><th>Held</th><th>Response</th></tr></thead><tbody id="meterRows"></tbody></table>
+<div id="outcome" aria-live="polite" style="margin-top:14px"></div>
+</div></div></section>
+<section><div class="tag">04 &nbsp; / &nbsp; The interpretation</div>
+<h2>What would make this experience?</h2>
+<p class="end">A possible bearer of experience is the system that can use its own distinctions together. The content is which alternatives remain possible for it. The experiment isolates one part of that idea. A system’s own organization can change what an identical signal means for it.</p>
+<p style="margin-top:14px;max-width:850px">A reversible circuit can pass the test. The last experiment puts a record and a response inside the model. What remains open is whether there is anything it feels like to be that system. The algebra also leaves open which collection of probes, if any, belongs to one subject.</p>
+</section>
+<footer><div class="tag">Obelisk &nbsp; / &nbsp; binary comparison model</div><nav><a href="README.md">Argument</a><a href="Perspective.lean">General proof</a><a href="Three.lean">Finite proof</a><a href="check.log">Verification log</a></nav></footer>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), el=(n,s)=>{let e=document.createElement(n);e.textContent=s;return e};
+const bits=(n,k=3)=>Array.from({length:k},(_,i)=>n>>i&1);
+const bin=n=>bits(n).join(''),name=(n,letters='ABCD',sep=' + ')=>Array.from(letters).filter((_,i)=>n>>i&1).join(sep)||'0';
+const list=n=>Array.from({length:n},(_,i)=>i);
+const parity=n=>bits(n,4).reduce((a,b)=>a^b,0);
+const pair=(x,y)=>(parity(x)&parity(y))^parity(x&y);
+const record=(q,x)=>q.reduce((m,a,i)=>m|(pair(a,x)<<i),0);
+const local=(q,m)=>q.reduce((v,a,i)=>v^((m>>i&1)?a:0),0);
+const paths={5:[1,2,4,2,3],8:[1,2,4,6,3,4,5,2],13:[1,2,1,3,4,2,6,3,1,3,7,2,5]};
+const frames=[[1,2,4],[1,2,9]];
+let input=9,n=13,step=13,selected=[7,1],timer=null;
+function playFrame(q,x){
+ let trace=[record(q,x)];
+ for(let m of paths[n]){
+  let a=local(q,m);if(pair(a,x))x^=a;
+  trace.push(record(q,x));
+ }
+ return trace;
+}
+function reduced(g,b){
+ let [u,v,w]=bits(g),trace=[b];
+ for(let q of paths[n]){
+  let [l,m,p]=bits(q);
+  if(parity(q&b))b^=(v*p^w*m)|((w*l^u*p)<<1)|((u*m^v*l)<<2);
+  trace.push(b);
+ }
+ return trace;
+}
+function row(node,q,index){
+ const z=playFrame(q,input),r=z[0],s=z[step];
+ let same=list(8).map(m=>local(q,m)).filter(x=>record(q,x)==r);
+ let pane=$(node);
+ pane.innerHTML='<div><div class="tag">System '+(index?'II':'I')+'</div><div class="name">'+q.map(x=>name(x)).join(', ')+'</div><p>Local probes a, b, c</p></div><div class="trace"></div><div class="pout"><div class="read">'+bin(r)+' → '+bin(s)+'</div><div class="verdict">'+(same.length?'Reproducible inside':'Requires an outside term')+'</div><p>'+(same.length?'Possible input &nbsp; '+name(same[0]):'No internal match')+'</p></div>';
+ const trace=pane.querySelector('.trace');trace.style.gridTemplateColumns='repeat('+(n+1)+', minmax(0,1fr))';
+ z.forEach((r,k)=>{
+  const b=el('button','');b.className=k===step?'now':k>step?'future':'';
+  const axis=k?name(paths[n][k-1],'abc',''):'in';
+  b.title='Step '+k+' · '+(k?name(paths[n][k-1],'abc'):'Input')+' · '+bin(r);
+  b.setAttribute('aria-label',b.title);
+  b.append(el('span',String(k)));
+  bits(r).forEach(bit=>{let d=el('i','');d.className=bit?'on':'';b.append(d)});
+  let a=el('span',axis);a.className='axis';b.append(a);
+  b.onclick=()=>{stop();step=k;draw();$(node).querySelector('.now').focus({preventScroll:true})};
+  trace.append(b);
+ });
+ return z;
+}
+function showCase(){
+ let [g,r]=selected,t=reduced(g,r);
+ document.querySelectorAll('#matrix button').forEach(b=>b.classList.toggle('selected',b.dataset.id===g+'-'+r));
+ $('#case').innerHTML='<b>Table '+bin(g)+' &nbsp;·&nbsp; Input record '+bin(r)+'</b> &nbsp; '+(parity(g&r)?'No internal explanation':'Internally reproducible')+'<br><code>'+t.map(bin).join(' → ')+'</code>';
+}
+function matrix(){
+ let m=$('#matrix');m.replaceChildren(el('div','g / r'));
+ list(8).forEach(r=>m.append(el('div',bin(r))));
+ let records=[new Map(),new Map(),new Map(),new Map()];
+ for(let g=1;g<8;g++){
+  m.append(el('div',bin(g)));
+  for(let r=0;r<8;r++){
+   let t=reduced(g,r),s=t[n],outside=parity(g&r);
+   let b=el('button',bin(s));b.dataset.id=g+'-'+r;b.className=outside?'out':'';
+   b.setAttribute('aria-label','Table '+bin(g)+', reading '+bin(r)+', final '+bin(s)+', '+(outside?'outside':'internal'));
+   b.onclick=()=>{selected=[g,r];showCase()};m.append(b);
+   [t.join(','),r+','+s,r!==s,s].forEach((key,i)=>records[i].set(key,(records[i].get(key)||0)|(1<<outside)));
+  }
+ }
+ const bad=records.map(d=>[...d.values()].filter(v=>v===3).length);
+ $('#audit').textContent='With this '+n+'-turn program, the numbers of ambiguous record classes are '+bad[0]+' for the full path, '+bad[1]+' for endpoints, '+bad[2]+' for the change bit and '+bad[3]+' for the final reading alone.';
+ showCase();
+}
+function meter(){
+ const flip=$('#flip').getAttribute('aria-pressed')==='true',cut=$('#cut').getAttribute('aria-pressed')==='true';
+ const lift=[[1,1],[2,0],[4,1],[1,0],[2,1],[4,0],[7,1],[5,1],[6,0],[1,1]];
+ const B=(x,y)=>pair(x&15,y&15)^(((x>>4)&1)&(y>>5))%2^(((x>>5)&1)&(y>>4))%2^(((x>>6)&1)&(y>>7))%2^(((x>>7)&1)&(y>>6))%2;
+ const run=(x,w)=>w.reduce((y,q)=>B(q,y)?y^q:y,x);
+ $('#meterRows').innerHTML=frames.map((q,i)=>{
+  const seq=lift.map(([m,l])=>local(q,m)+16*l);
+  const y=run(input,seq),z=run(y,seq.slice().reverse().map(a=>a&15)),f=z^(flip?16:0);
+  const o=run(f,cut?[32,32]:[32,96]);
+  if((o&15)!==input)throw Error('Restore failure');
+  return '<tr><th>'+(i?'II':'I')+'</th><td>'+bin(record(q,o&15))+'</td><td>'+B(32,z)+'</td><td>'+B(32,f)+'</td><td><b>'+B(128,o)+'</b></td></tr>';
+ }).join('');
+ $('#outcome').textContent='Input '+name(input)+'. '+(cut?'The response stays at zero even if the stored bit flips.':flip?'The response follows the flipped bit.':'The response follows the stored bit. A 1 rules out every internal match.');
+}
+for(const id of ['flip','cut'])$('#'+id).onclick=e=>{let b=e.currentTarget;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');meter()};
+$('#original').onclick=()=>$('#reset').click();
+function draw(){
+ meter();
+ let [s,t]=frames.map((q,i)=>row(i?'#right':'#left',q,i));
+ $('#scrub').max=n;$('#scrub').value=step;
+ $('#turn').textContent='Turn '+step+' of '+n;
+ const label=n===5?'The full sequence is enough to classify every case. The endpoints alone leave nine ambiguous classes.':n===8?'The two endpoints are enough to classify every case. Merely checking if they differ loses information.':'The final reading changes exactly when the initial reading cannot be produced internally.';
+ $('#lesson').textContent=step===n?((input===9&&n===13)?'The input and first readings agree. Only system I ends with a different reading. Its own pattern of comparisons makes the difference.':label):'At turn '+step+' the readings '+(s[step]===t[step]?'agree.':'differ.')+' The labels on the right describe the original input.';
+ $('#play').textContent=timer?'Pause':(step===n?'Replay':'Play');
+}
+function stop(){clearInterval(timer);timer=null}
+function setWord(k){
+ stop();n=k;step=n;
+ document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.n)===n));
+ draw();matrix();
+}
+list(16).forEach(x=>{let o=el('option',name(x));o.value=x;$('#input').append(o)});
+$('#input').value=input;
+$('#input').onchange=e=>{stop();input=Number(e.target.value);step=n;draw()};
+$('#reset').onclick=()=>{for(const id of ['flip','cut'])$('#'+id).setAttribute('aria-pressed','false');input=9;$('#input').value=input;selected=[7,1];setWord(13)};
+$('#scrub').oninput=e=>{stop();step=Number(e.target.value);draw()};
+$('#play').onclick=()=>{
+ if(timer){stop();draw();return}
+ if(step===n)step=0;
+ timer=setInterval(()=>{step++;if(step===n)stop();draw()},580);draw();
+};
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>setWord(Number(b.dataset.n)));
+setWord(n);
+</script>
+</html>

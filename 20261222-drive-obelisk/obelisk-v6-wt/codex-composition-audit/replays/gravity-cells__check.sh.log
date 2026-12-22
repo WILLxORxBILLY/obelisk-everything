@@ -1,0 +1,73 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Attenuation passed, 12 reports
+Selection passed, 6 reports
+Consensus passed, 11 reports
+Join passed, 5 reports
+Incidence passed, 17 reports
+Port passed, 23 reports
+Moments passed, 8 reports
+Frozen protocol matches its digest.
+Identical generated readings: 3e5c90b8423149be257f53ffbb265b9d41d692181a3a56a2bcb62a72a36c888c
+
+score.py
+Rational samples. Columns: h, r, tangential contrast, radial contrast, relative error
+1/1 4 -47/960 0 0.0444444444
+1/1 8 -191/32256 0 0.0105820106
+1/2 4 -191/4032 0 0.0105820106
+1/2 8 -767/130560 0 0.00261437908
+1/4 4 -767/16320 0 0.00261437908
+1/4 8 -3071/523776 0 0.000651678071
+1/8 4 -3071/65472 0 0.000651678071
+1/8 8 -12287/2096640 0 0.000162800163
+1/16 4 -12287/262080 0 0.000162800163
+1/16 8 -49151/8388096 0 4.06925878e-05
+Magnitude ratio at h=1/16: 536794456/67091115 8.000976820850273
+Two deterministic arms and their determinant-first mean: flat
+Relabeled and reindexed table: identical
+Response after four events on eight labels (square): 1/2
+Response after four events on eight labels (single): 1/16
+Response after four events on eight labels (triangle): 8/9
+Response after four events on eight labels (erase): 0
+Outgoing dr/dt for 7,8,9 events, eight labels: [1/15, 0, -1/17]
+PASS: all predeclared finite thresholds and controls
+
+wires.py
+Depth for all row lengths 1..16: [0, 2, 4, 4, 6, 6, 6, 6, 8, 8, 8, 8, 8, 8, 8, 8]
+Opposite ports on I: (2, 3, 0, 0) (3, 2, 0, 0)
+Opposite correlated signs in the same port cancel before pooling
+PASS: pipeline, unshared local control, and ordering
+
+continuum.py
+SymPy 1.14.0
+Massless -det(H') = P**2/r**2 + Q**2/(r**2*sin(theta)**2) - R**2*u(v, r) + R**2 + 2*R*V
+Massive block determinant = (g^ab k_a k_b + m^2)^2
+Inverse metric from half Hessian: Matrix([[0, 1, 0, 0], [1, 1 - u(v, r), 0, 0], [0, 0, r**(-2), 0], [0, 0, 0, 1/(r**2*sin(theta)**2)]])
+Metric: Matrix([[u(v, r) - 1, 1, 0, 0], [1, 0, 0, 0], [0, 0, r**2, 0], [0, 0, 0, r**2*sin(theta)**2]])
+Mixed Einstein tensor for arbitrary u(v,r): Matrix([[(-r*Derivative(u(v, r), r) - u(v, r))/r**2, 0, 0, 0], [Derivative(u(v, r), v)/r, (-r*Derivative(u(v, r), r) - u(v, r))/r**2, 0, 0], [0, 0, -Derivative(u(v, r), (r, 2))/2 - Derivative(u(v, r), r)/r, 0], [0, 0, 0, -Derivative(u(v, r), (r, 2))/2 - Derivative(u(v, r), r)/r]])
+Verified all 16 entries. G^v_v = G^r_r = -(r u)_r/r^2, G^theta_theta = G^phi_phi = -(r u)_rr/(2r), G^r_v = u_v/r.
+Pure ingoing dust forces u=2 G E(v)/r. All four source divergences vanish.
+Only mixed residual: (r,v) = 2 G (E'(v)-L(v))/r^2. Initial E is free.
+Controls: +c/r^2 gives traceless extra stress diag(1,1,-1,-1)*c/r^4 in G^a_b. +Lambda*r^2/3 contributes -Lambda times identity.
+Post-pulse K = 3 G E0 sin(alpha)^2/r^3 diag(-1,1). Radial K=0.
+Unit tangential K11-K22 = -6*E0*G/r**3
+All exact symbolic checks passed.
+
+dimensions.py
+SymPy 1.14.0
+m=1  D=3  9 Ricci components checked  square angular coefficient/u=-1/2  matched power=0  only vv can remain
+m=2  D=4  16 Ricci components checked  square angular coefficient/u=0  matched power=-1  only vv can remain
+m=3  D=5  25 Ricci components checked  square angular coefficient/u=1/2  matched power=-2  only vv can remain
+m=4  D=6  36 Ricci components checked  square angular coefficient/u=1  matched power=-3  only vv can remain
+m=5  D=7  49 Ricci components checked  square angular coefficient/u=3/2  matched power=-4  only vv can remain
+All exact checks passed at the stereographic origin, v and r arbitrary.
+SymPy 1.14.0
+246 ordered histories, 1<=n<=6, 0<=k<=n. All 16 polarized entries per history.
+Gain k/n - q^2/n^2. No order effect. The unaveraged sign is not determined by the metric.
+For r=h*n, M=h*k/2 and Q=h*q, gain = 2M/r - Q^2/r^2.
+dF=0. With div_a F^{ab}=4 pi J^b, J^r=-Q'/(4 pi r^2), all others zero. div J=0.
+Scalar curvature zero. All 16 Einstein residuals vanish for EM + rho dv^2.
+rho=(M'-Q Q'/r)/(4 pi r^2). Dust positivity iff r M' >= Q Q'.
+Mixed divergences: EM = F_bc J^c = -Q Q' dv/(4 pi r^4), dust = opposite. Total conserved.
+Control: aligned smooth history at n=4, k=q=3, h=k'=q'=1 gives gain 3/16 but M'-Q Q'/r = -1/4 <0.
+The finite slots supply no differentiable current or mechanism enforcing dust positivity.
+All exact checks passed.

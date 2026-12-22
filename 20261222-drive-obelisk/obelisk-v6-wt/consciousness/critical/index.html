@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The first compulsory bit · Obelisk</title>
+<style>
+:root{--p:#f7f5ed;--ink:#142d32;--g:#046f64;--r:#b14323;--line:#c3cdc4;--mute:#506165;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--p);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(1060px,92%);margin:auto;padding-bottom:40px}a{color:inherit;text-underline-offset:3px}a:hover{color:var(--r)}
+header,footer,.flex,.set{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}header,footer{padding:19px 0;border-bottom:1px solid var(--ink);font-size:14px}footer{border-top:1px solid var(--ink);border-bottom:0;margin-top:36px}
+.tag{font:600 12px var(--mono);letter-spacing:.09em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.04em}h1{font-size:clamp(39px,5.4vw,65px)}h2{font-size:clamp(31px,4vw,46px);margin:8px 0 18px}h3{font-size:28px;margin:8px 0}
+.intro{padding:29px 0 22px}.intro p{font-size:18px;max-width:810px;margin-top:12px}
+.set{justify-content:flex-start;gap:7px}.ctrl{padding:13px 0;border-block:1px solid var(--line)}button,select{font:500 14px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;color:inherit;background:none;border:1px solid #a5b0ac;border-radius:4px;min-height:34px;padding:6px 12px;cursor:pointer}
+button:hover,select:hover{border-color:var(--ink)}button[aria-pressed=true]{color:var(--p);background:var(--ink);border-color:var(--ink)}button:focus-visible,select:focus-visible{outline:3px solid #ca7a30;outline-offset:3px}.num{font:500 15px var(--mono)}
+.layout{display:grid;grid-template-columns:1fr 1fr 1.14fr;gap:4%;padding:25px 0 20px}
+figure{margin:0}figure:first-child{color:var(--g)}figure:nth-child(2){color:var(--r)}
+canvas{width:100%;max-width:288px;display:block;aspect-ratio:1;cursor:crosshair}
+figcaption{font:15px var(--mono);margin-top:10px}
+aside{border-left:1px solid var(--line);padding-left:24px;align-self:center}
+.metric{font:400 clamp(41px,5.8vw,71px) Georgia,serif;letter-spacing:-.055em;line-height:1.25}.fine{font-size:14px;color:var(--mute)}.sp{margin-top:13px}
+#result{border-left:3px solid var(--g);padding:14px 19px;background:#e9ebe3;font:21px/1.4 Georgia,serif}
+#details{min-height:2.4em;line-height:1.5;padding:2px 0 9px;font-size:14px;color:var(--mute)}
+section{border-top:1px solid var(--ink);padding:23px 0 0;margin-top:34px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5%}.two p+p{margin-top:13px}
+.track{display:flex;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line);font-size:14px}.track span{flex:0 0 95px}.track b{font:16px var(--mono);min-width:54px;text-align:right}.rail{flex:1;height:12px;background:#e3e5dd}.rail i{display:block;height:100%;background:var(--g)}.track:last-child i{background:var(--r)}.track:last-child{border-bottom:1px solid var(--line)}
+small{font-size:13px}#key{font-family:var(--mono);font-size:13px}code{font:14px var(--mono)}
+@media(max-width:800px){.layout{grid-template-columns:1fr 1fr;gap:19px}aside{grid-column:1/3;border:0;border-top:1px solid var(--line);padding:14px 0 0}.two{grid-template-columns:1fr;gap:18px}h3{font-size:22px}.intro p{font-size:16px}.ctrl{gap:10px}.set{gap:5px}.tag{font-size:11px}figure .tag{font-size:10px;letter-spacing:.04em}figcaption{font-size:13px}button,select{padding:6px 9px}#result{font-size:18px}.layout{padding-top:19px}.metric{font-size:42px}.track span{flex-basis:81px}}
+</style>
+<main>
+<header><div class="tag">Obelisk &nbsp; / &nbsp; Otherness</div><div class="set"><a href="../index.html">The original test</a> &nbsp; <a href="README.md">Proofs ↗</a></div></header>
+<div class="intro"><h1>When the last bit becomes necessary</h1><p>Start with silence and the individual charges. Allow any number of turns around a single name. Now let the invisible combination <b>A + B + C</b> act. How many different charges can occur, and how many differences can they produce?</p></div>
+<div class="ctrl flex">
+<div class="set"><label for="n" class="tag">Names</label><select id="n"><option>4</option><option>6</option><option selected>8</option><option>10</option><option>12</option></select></div>
+<div class="set"><span class="tag">Uses of A + B + C</span><div class="set" id="budgets"></div></div>
+<div class="set"><button id="first">First full width</button><button id="all">All charges</button></div>
+</div>
+<div class="layout">
+<figure><div class="tag">01 / Reachable charges</div><h3 id="xhead"></h3><canvas id="xs" aria-label="Reachable charges"></canvas><figcaption id="xcap"></figcaption></figure>
+<figure><div class="tag">02 / Pair differences</div><h3 id="whead"></h3><canvas id="ws" aria-label="Realized differences"></canvas><figcaption id="wcap"></figcaption></figure>
+<aside><div class="tag">Required fixed width</div><div class="metric" id="bits"></div><p id="desc"></p><p class="fine sp">The record must answer the same outside question after any choice of up to two named turns. The choice comes after storage.</p><p class="sp" id="key"></p></aside>
+</div>
+<div id="details">Each position is one binary word, ordered by the number of names in it. Select a dot to inspect a witness.</div>
+<div id="result" aria-live="polite"></div>
+<section><div class="tag">03 / The question stays the same</div><h2>What can one bit reveal?</h2>
+<div class="two"><div><p>Ask if the initial three probes can reproduce their own reading. An odd number of positive answers means they cannot. A turn around any of A, B or C preserves that verdict.</p><p>Allow the other named turns, and the answer can change. Two inputs must have different records whenever one permitted sequence gives them different verdicts.</p><p class="fine">The bars count the different response patterns on the reachable inputs for the settings above. The one-bit answer is compared over every allowed sequence.</p></div>
+<div><div id="bars"></div><p class="fine sp" id="example"></p></div></div></section>
+<section><div class="tag">04 / Why three?</div><h2>The first turn that changes the count</h2><div class="two">
+<div><p>Append the parity of a word as one extra bit. A turn around one name just swaps its bit with that extra bit. A two-name turn swaps the named bits. Both preserve the total number of ones.</p><p>A + B + C occupies four positions in this representation. If it overlaps the current word at exactly one position, acting with it replaces one mark by three. It opens the next layer of charges.</p></div>
+<div><p>The first grid fills through weight <b>2b + 2</b>, where b counts the allowed three-name turns. The second fills twice as far because one difference combines two reachable charges. The second grid counts the zero difference too.</p><p>Reaching every possible difference and reaching every possible charge have different thresholds. <a href="README.md">Read the derivation</a>.</p></div>
+</div></section>
+<footer><div class="tag">Binary comparison model</div><div class="set"><a href="Names.lean">Names</a> · <a href="Critical.lean">Rank</a> · <a href="Outside.lean">Two turns</a> · <a href="check.log">Checks</a></div></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), range=n=>Array.from({length:n},(_,i)=>i);
+const wt=x=>{let k=0;while(x){x&=x-1;k++}return k};
+const B=(x,y)=>((wt(x)*wt(y))^wt(x&y))&1;
+const turn=(x,q)=>B(x,q)?x^q:x;
+function close(start,axes){
+ const reached=new Set(start);
+ for(const x of reached) for(let q of axes)reached.add(turn(x,q));
+ return reached;
+}
+let n=8,b=1;
+const name=x=>range(n).filter(i=>x>>i&1).map(i=>'ABCDEFGHIJKL'[i]).join(' + ')||'0';
+function grid(id,items,k,color){
+ const canvas=$(id),d=2**(n/2),u=16;
+ canvas.width=canvas.height=u*d;
+ const ctx=canvas.getContext('2d');
+ items.forEach((v,i)=>{
+  ctx.fillStyle=i<k?color:'#d2d6cd';
+  ctx.beginPath();ctx.arc((i%d+.5)*u,(Math.floor(i/d)+.5)*u,n>=10?6.8:6,0,Math.PI*2);ctx.fill();
+ });
+ canvas.setAttribute('aria-label',k+' of '+items.length+(id==='xs'?' charges':' differences')+' realized');
+ function inspect(e){
+  const rect=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-rect.left)*d/rect.width),y=Math.floor((e.clientY-rect.top)*d/rect.height);
+  if(x<0||y<0||x>=d||y>=d)return;
+  const i=d*y+x,v=items[i];
+  let msg=name(v)+' · weight '+wt(v)+'. ';
+  if(id==='xs')msg+=i<k?'This charge is reachable.':'This charge needs more uses of A + B + C.';
+  else if(i>=k)msg+='No two reachable charges have this difference.';
+  else{
+   let l=0;for(let a of range(n))if((v>>a&1)&&wt(l)<b*2+2)l|=1<<a;
+   msg+='Compare ('+name(l)+') with ('+name(l^v)+').';
+  }
+  $('details').textContent=msg;
+ }
+ canvas.onclick=canvas.onpointermove=inspect;
+}
+function draw(){
+ const N=2**n,a=range(n).map(i=>1<<i),items=range(N).sort((x,y)=>wt(x)-wt(y)||x-y);
+ let X=close([0,...a],a);
+ for(let l=0;l<b;l++)X=close([...X,...Array.from(X,x=>turn(x,7))],a);
+ const m=X.size,w=items.filter(x=>wt(x)<=4*b+4).length,need=Math.ceil(Math.log2(m));
+ if(items.some((v,i)=>X.has(v)!==(i<m)))throw Error('Support formula failed');
+ const first=Math.ceil(n/4)-1,full=n/2-1;
+ $('budgets').replaceChildren(...range(n/2).map(i=>{
+  const v=document.createElement('button');v.textContent=i;v.setAttribute('aria-pressed',b===i);v.onclick=()=>{b=i;draw();$('budgets').children[i].focus({preventScroll:true})};return v;
+ }));
+ $('details').textContent='Dots are ordered by the number of names in each word. Gray marks are missing. Select a dot to inspect a witness.';
+ $('xhead').textContent=m+' of '+N;$('whead').textContent=w+' of '+N;
+ $('xcap').textContent=(N-m)+' missing';$('wcap').textContent=(w-1)+' nonzero';
+ grid('xs',items,m,'#046f64');grid('ws',items,w,'#b14323');
+ $('bits').textContent=need+' bits';
+ $('desc').textContent=(need===n?'The full width is forced. ':'A shorter code works. ')+(2**(need-1))+' labels would be too few for '+m+' different answers across the possible tests.';
+ $('key').textContent='First '+n+' bits at b = '+first+' · Full at b = '+full;
+ $('result').textContent=b===full?'Every charge can now occur. The final bit was already necessary at b = '+first+'.':b<first?'There are still pairs of labels that can be safely identified. At b = '+first+' the last such compression fails.':'All '+(N-1)+' nonzero differences occur, even though '+(N-m)+' charges are still missing. The record already needs '+n+' bits.';
+ const paths=[[]];let counts=[];
+ for(let h=0;h<=2;h++){
+  if(h)for(const seq of paths.filter(z=>z.length===h-1))for(const q of a)paths.push([...seq,q]);
+  const classes=new Set();
+  for(const x of X)classes.add(paths.map(path=>B(7,path.reduce(turn,x))).join(''));
+  counts.push(classes.size);
+ }
+ if(counts[2]!==m)throw Error('Two-turn separation failed');
+ $('bars').innerHTML=counts.map((c,i)=>'<div class="track"><span>'+['Now only','≤ 1 turn','≤ 2 turns'][i]+'</span><div class="rail"><i style="width:'+Math.max(.8,100*c/m)+'%"></i></div><b>'+c+'</b></div>').join('');
+ $('example').textContent=n===4?'In the four-name example, the question reads D. Acting with A then D makes it read the original A bit. The same works for B and C.':'The test is the parity of the terms outside A, B and C. A single turn can expose any one outside comparison. Two turns also expose the three internal comparisons.';
+}
+$('n').onchange=e=>{n=+e.target.value;b=Math.ceil(n/4)-1;draw()};
+$('first').onclick=()=>{b=Math.ceil(n/4)-1;draw()};
+$('all').onclick=()=>{b=n/2-1;draw()};
+draw();
+</script>
+</html>

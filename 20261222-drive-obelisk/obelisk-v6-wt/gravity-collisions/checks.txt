@@ -1,0 +1,58 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+protocol.md: OK
+upstream/backend.py: OK
+upstream/emit.py: OK
+clock-protocol.md: OK
+Port passed
+Micro passed
+Collision passed
+Readers passed
+Meter passed
+Measured symbols match the stored data.
+Checking verify.py
+All 4 pairs have total [50, 30, 0, 0] . Masses 0,0,16,0 respectively.
+First response derivative: 6 ranks of 8/9. All 15 pairs of projected squares independent.
+Network weights (1, 1) constraint rank 5 free slopes 1
+Network weights (2, 5) constraint rank 5 free slopes 1
+Network weights (1, 0) constraint rank 3 free slopes 3
+Network weights (0, 0) constraint rank 0 free slopes 6
+common B-A [-450, -750, 0, 0] C-A [-450, -750, 0, 0] D-A [-288, -480, 0, 288] | conserves False positive True calibrated False
+doubled B-A [0, 0, 0, 0] C-A [0, 0, 0, 0] D-A [0, 0, 0, 0] | conserves True positive True calibrated False
+erased B-A [0, 0, 0, 0] C-A [0, 0, 0, 0] D-A [0, 0, 0, 0] | conserves True positive False calibrated False
+packet B-A [0, 6/5, 0, 0] C-A [0, 6/5, 0, 0] D-A [0, 15/17, 0, -9/17] | conserves False positive True calibrated False
+units B-A [0, 0, 0, 0] C-A [0, 0, 0, 0] D-A [0, 0, 0, 0] | conserves True positive True calibrated True
+Equal packet response passes in the common rest frame only for these fixed-energy tests.
+Coplanar exception passes conservation with unequal positive slopes.
+A -> B normalized radiative (+,x) -32 0
+A -> C normalized radiative (+,x) -6400/481 0
+A -> D normalized radiative (+,x) 0 0
+n=8 one-unit reader speeds 7/9 3/5
+All exact assertions passed.
+Checking clock.py
+flag dimension 4 gates 2 sign branches 4 8
+  rank(B-H), rank(W-H), rank(common-H), rank(B-H_alt), rank(erased-H): 0 0 2 2 3
+  energy spectrum (pi*hbar/tau): {1: 1, 1 - sqrt(2)/2: 1, sqrt(2)/2 + 1: 1, 0: 1}
+  mixed energy, gain, common sign, alternate energy: 3/4 3/4 1 7/4
+  uniform energy, gain, common sign, alternate energy: 0 0 0 0
+coupled flags dimension 16 gates 5 sign branches 32 8
+  rank(B-H), rank(W-H), rank(common-H), rank(B-H_alt), rank(erased-H): 0 0 14 8 15
+  mixed energy, gain, common sign, alternate energy: 2 2 43/8 3
+  uniform energy, gain, common sign, alternate energy: 0 0 0 0
+  paired energy, gain, common sign, alternate energy: 2 2 13/2 3
+  five-channel Walsh rank including constant: 6
+All clock checks passed.
+Checking followup.py
+Independent operators: 5 rows (0, 1, 2, 4, 8) minor 1/32
+Independent operators: 10 rows (0, 1, 2, 3, 4, 5, 6, 8, 10, 12) minor -1/2048
+Each of four two-sign bins has mass 1/4. At least two atoms each.
+A to D at +z: Matrix([[0, 0], [0, 0]]) at +y: Matrix([[-400/17, -240/17], [-240/17, 400/17]])
+Checking exchange.py
+A observed gains [40, 10] energy by isolated odd modes 50 assigned momentum [30, 0, 0]
+B observed gains [25, 25] energy by isolated odd modes 50 assigned momentum [30, 0, 0]
+C observed gains [25, 25] energy by isolated odd modes 50 assigned momentum [30, 0, 0]
+D observed gains [34, 16] energy by isolated odd modes 50 assigned momentum [30, 0, 0]
+12 directed routes passed with exact inverses and path consistency.
+Outside the four-word subspace energy is conserved. Momentum counterexample: [1, 1, 0, 0] [1, 3/5, 4/5, 0]
+With an added occupancy test, the 2-state transpositions preserve both quantities.
+Six conditional collision drifts agree exactly for symbolic counts and volume.
+Replay passed.

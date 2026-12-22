@@ -1,0 +1,29 @@
+b52ee00427ee9f7ac1e694f1b616ac3aac4450c8
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+HasSum.unique.{u_1, u_2} {α : Type u_1} {β : Type u_2} [AddCommMonoid α] [TopologicalSpace α] {L : SummationFilter β}
+  {f : β → α} [T2Space α] [L.NeBot] {a₁ a₂ : α} : HasSum f a₁ L → HasSum f a₂ L → a₁ = a₂
+HasSum.mul_right.{u_1, u_3} {ι : Type u_1} {α : Type u_3} {L : SummationFilter ι} [NonUnitalNonAssocSemiring α]
+  [TopologicalSpace α] [IsTopologicalSemiring α] {f : ι → α} {a₁ : α} (a₂ : α) (hf : HasSum f a₁ L) :
+  HasSum (fun i => f i * a₂) (a₁ * a₂) L
+HasSum.mul_left.{u_1, u_3} {ι : Type u_1} {α : Type u_3} {L : SummationFilter ι} [NonUnitalNonAssocSemiring α]
+  [TopologicalSpace α] [IsTopologicalSemiring α] {f : ι → α} {a₁ : α} (a₂ : α) (h : HasSum f a₁ L) :
+  HasSum (fun i => a₂ * f i) (a₂ * a₁) L
+Summable.tsum_lt_tsum.{u_1, u_3} {ι : Type u_1} {α : Type u_3} {L : SummationFilter ι} [AddCommGroup α] [PartialOrder α]
+  [IsOrderedAddMonoid α] [TopologicalSpace α] [IsTopologicalAddGroup α] [OrderClosedTopology α] {f g : ι → α} {i : ι}
+  [L.NeBot] [L.LeAtTop] (h : f ≤ g) (hi : f i < g i) (hf : Summable f L) (hg : Summable g L) :
+  ∑'[L] (n : ι), f n < ∑'[L] (n : ι), g n
+Summable.sum_le_tsum.{u_1, u_3} {ι : Type u_1} {α : Type u_3} {L : SummationFilter ι} [AddCommMonoid α] [Preorder α]
+  [IsOrderedAddMonoid α] [TopologicalSpace α] [OrderClosedTopology α] [L.NeBot] [L.LeAtTop] {f : ι → α} (s : Finset ι)
+  (hs : ∀ i ∉ s, 0 ≤ f i) (hf : Summable f L) : ∑ i ∈ s, f i ≤ ∑'[L] (i : ι), f i
+Finset.sum_insert.{u_1, u_4} {ι : Type u_1} {M : Type u_4} {s : Finset ι} {a : ι} [AddCommMonoid M] {f : ι → M}
+  [DecidableEq ι] : a ∉ s → ∑ x ∈ insert a s, f x = f a + ∑ x ∈ s, f x
+Finset.exists_max_image.{u_1, u_2} {α : Type u_1} {β : Type u_2} [LinearOrder α] (s : Finset β) (f : β → α)
+  (h : s.Nonempty) : ∃ x ∈ s, ∀ x' ∈ s, f x' ≤ f x
+Finite.of_injective.{u_3, u_4} {α : Sort u_3} {β : Sort u_4} [Finite β] (f : α → β) (H : Function.Injective f) :
+  Finite α
+Set.finite_coe_iff.{u} {α : Type u} {s : Set α} : Finite ↑s ↔ s.Finite
+Otherness.Return.involutive {V : Type} [AddCommGroup V] [Module Otherness.Return.F V]
+  {B : LinearMap.BilinForm Otherness.Return.F V} (a : B.IsAlt) (q : V) : Function.Involutive (Otherness.Return.turn B q)
+Otherness.Return.zero {V : Type} [AddCommGroup V] [Module Otherness.Return.F V]
+  (B : LinearMap.BilinForm Otherness.Return.F V) (q : V) : Otherness.Return.turn B q 0 = 0
+Both modules passed.

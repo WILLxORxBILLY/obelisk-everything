@@ -1,0 +1,83 @@
+3.9.6 (default, May 22 2026, 11:13:45) 
+New direct axis   number of maps   shortest j-turn   shortest clean blank write
+     A              144              None                      None
+     B              144              None                      None
+    AB              144              None                      None
+     C              144              None                      None
+    AC              144              None                      None
+    BC              144              None                      None
+     d              144              None                      None
+    Ad            23040                24                         8
+    Bd            23040                24                         8
+   ABd            23040                24                         8
+    Cd            23040                24                         8
+   ACd            23040                24                         8
+   BCd            23040                24                         8
+  ABCd              576              None                      None
+     e              144              None                      None
+    Ae            23040                24                        10
+    Be            23040                24                        10
+   ABe            23040                24                        10
+    Ce            23040                24                        10
+   ACe            23040                24                        10
+   BCe            23040                24                        10
+  ABCe              576              None                      None
+    de              144              None                      None
+   Ade            23040                20                         9
+   Bde            23040                20                         9
+  ABde            23040                20                         9
+   Cde            23040                20                         9
+  ACde            23040                20                         9
+  BCde            23040                20                         9
+ ABCde              576              None                      None
+Summary Counter({(144, None, None): 9, (23040, 24, 8): 6, (23040, 24, 10): 6, (23040, 20, 9): 6, (576, None, None): 3})
+
+Menu: A B C D
+Maps 120      j in primitive axis orbit? False
+Tj impossible
+Wd impossible
+Tj Wd impossible
+
+Menu: A B C d e
+Maps 144      j in primitive axis orbit? False
+Tj impossible
+Wd impossible
+Tj Wd impossible
+Blank flag hidden change 0 count 0 shortest impossible
+Blank flag hidden change 1 count 0 shortest impossible
+
+Menu: A B AB C AC BC d ABCd e ABCe de ABCde
+Maps 576      j in primitive axis orbit? False
+Tj impossible
+Wd impossible
+Tj Wd 2   d ABCd
+Blank flag hidden change 0 count 0 shortest impossible
+Blank flag hidden change 1 count 6 shortest 1   ABCd
+
+Menu: A B C d e Ad
+Maps 23040      j in primitive axis orbit? False
+Tj 24   A B A C d e Ad C A B e d Ad B e d Ad C A B Ad C e Ad
+Wd 8   A B Ad C A B Ad C
+Tj Wd 16   d e d Ad B A C e Ad C A B e d Ad e
+Blank flag hidden change 0 count 6 shortest 8   A B Ad C A B Ad C
+Blank flag hidden change 1 count 6 shortest 13   Ad B A C e Ad C A B e d Ad e
+Full flag and preserved internal readings Counter({True: 6, False: 6})
+Repeated block, D trace D AD AD AD Dd CDd CDde ACDe ABCDe BCDe BCDe BCDde BCDde BCDde BCDd ABCD ACD ACD ACD ACD ACD ACD ACD ACD ABCD
+Lengths [(0, 1), (1, 6), (2, 22), (3, 64), (4, 151), (5, 302), (6, 531), (7, 835), (8, 1199), (9, 1600), (10, 1997), (11, 2319), (12, 2509), (13, 2545), (14, 2419), (15, 2126), (16, 1684), (17, 1207), (18, 772), (19, 426), (20, 206), (21, 83), (22, 28), (23, 7), (24, 1)]
+
+Menu: A B AB C AC BC d Ad Bd Cd e Ae Be Ce de
+Maps 23040      j in primitive axis orbit? False
+Tj 12   A B C d Ad Ce B Ad e Cd B Ae
+Wd 6   A B C Cd B Ad
+Tj Wd 8   AB e Ad Be C Bd e Ae
+Blank flag hidden change 0 count 6 shortest 6   A B C Cd B Ad
+Blank flag hidden change 1 count 6 shortest 6   Ad B Ce B Ad e
+
+Menu: A B AB C AC BC d Ad Bd ABd Cd ACd BCd ABCd e Ae Be ABe Ce ACe BCe ABCe de Ade Bde ABde Cde ACde BCde ABCde
+Maps 23040      j in primitive axis orbit? False
+Tj 6   A BC d Ad BCd ABCd
+Wd 4   A BC Ad BCd
+Tj Wd 2   d ABCd
+Blank flag hidden change 0 count 6 shortest 4   A BC Ad BCd
+Blank flag hidden change 1 count 6 shortest 1   ABCd
+Quadratic obstruction, closure, six-turn product and all 64 inputs passed.

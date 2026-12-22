@@ -1,0 +1,25 @@
+b52ee00427ee9f7ac1e694f1b616ac3aac4450c8
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+/Users/will/Developer/obelisk-v6-wt/charge-identity/Identity.lean:27:17: error: unsolved goals
+case cons
+V : Type
+inst✝¹ : AddCommGroup V
+inst✝ : Module F V
+B : LinearMap.BilinForm F V
+alt : B.IsAlt
+q : V
+qs : List V
+ih : ∀ (x : V), run B qs.reverse (run B qs x) = x
+x : V
+⊢ turn B q (turn B q x) = x
+/Users/will/Developer/obelisk-v6-wt/charge-identity/Identity.lean:28:53: error: This simp argument is unused:
+  involutive alt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [run, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'IdentityLaw.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IdentityLaw.recovery' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'IdentityLaw.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IdentityLaw.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]

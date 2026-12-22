@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Otherness · What survives a choice</title>
+<style>
+:root{--ink:#112e38;--sea:#05645f;--sun:#a63d23;--dim:#52666e;--rule:#bbc9c5;--p:#fffef9;--back:#e9eee9;--night:#0e2b38}
+*{box-sizing:border-box}html{scroll-padding-top:4rem}body{margin:0;color:var(--ink);background:var(--back);font:17px/1.55 system-ui,-apple-system,sans-serif}main,nav{max-width:990px;margin:auto}main{padding-bottom:52px}nav,footer,.mast,.bar,.buttons,.split{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav{padding:14px 25px;font-size:14px}nav a{font-weight:550}nav .group,footer a{margin-right:12px}nav .group{display:flex;flex-wrap:wrap;gap:14px}a{color:var(--sea);text-decoration-thickness:.07em;text-underline-offset:.22em;overflow-wrap:anywhere}.page{background:var(--p);margin:0 auto 1.5em;padding:5.3% 7%;position:relative;box-shadow:0 4px 10px #0b263307}.mast,footer{color:var(--dim);font-size:.76em}.mast{letter-spacing:.14em;font-weight:680;text-transform:uppercase;padding-bottom:.8em;border-bottom:1px solid var(--rule)}.mast span,.red{color:var(--sun)}footer{margin-top:2.2em;padding-top:12px;border-top:1px solid var(--rule)}h1,h2,h3,.lead,.eq{font-family:'Iowan Old Style','Palatino',Georgia,serif;font-weight:normal;text-wrap:pretty}h1,h2{line-height:1.04;letter-spacing:-.036em;margin:.53em 0 .34em}h1{font-size:clamp(2.9em,7vw,4.1em)}h2{font-size:clamp(2.1em,5vw,3.05em)}h3{font-size:1.5em;margin:1em 0 .32em;line-height:1.15}p{margin:.58em 0}.lead{font-size:1.43em;line-height:1.36;margin:.7em 0 .9em;color:var(--sea)}.eq{font-size:1.45em;color:var(--sea);padding:.5em 0 .5em .8em;border-left:3px solid var(--sun);line-height:1.35;margin:.88em 0;overflow-wrap:anywhere}.note{color:var(--dim);font-size:.88em}.split{align-items:flex-start;gap:4%}.split>div{flex:1;min-width:0}b,strong{font-weight:650}em{color:var(--sea)}sup,sub{line-height:0;font-size:.68em}code{font: .9em ui-monospace,Menlo,monospace}table{border-collapse:collapse;width:100%;margin:1em 0;line-height:1.4;font-size:.94em;font-variant-numeric:tabular-nums}td,th{padding:.56em .6em;border-bottom:1px solid #cbd7d2;text-align:left;vertical-align:top}th{background:#e8f1eb;font-weight:620;color:#175952}td:first-child{font-weight:570}td:last-child,th:last-child{text-align:right}tr{break-inside:avoid}.vis{margin:1.3em 0 .75em;background:var(--night);color:white;overflow:hidden;border-radius:6px}.plot{display:block;width:100%;height:auto;touch-action:none;cursor:grab;outline-offset:-3px}.bar{background:#163a46;padding:12px 15px}.buttons{justify-content:flex-start;gap:6px}button,select{appearance:auto;font:inherit;font-size:.81rem;border:1px solid #71939a;background:#153541;color:white;border-radius:5px;min-height:34px;padding:7px 11px;cursor:pointer}button[aria-pressed=true],button:hover,select{background:#d2f3e4;color:var(--ink);border-color:transparent}input[type=range]{accent-color:#46dcc9;min-width:80px;width:148px}.status{display:flex;flex-wrap:wrap;padding:.75em 1em;gap:.5em 1.5em;background:#143542;font-size:.9em;color:#d2ece9;line-height:1.4}.status b{color:#ffb472}.bar label{font-size:.8em;display:flex;align-items:center;gap:10px}.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.onlypaper{display:none}.nums{font-variant-numeric:tabular-nums}.caption{color:#4b636c;font-size:.86em}.gold{color:#883711}.vis svg text{font-family:system-ui,sans-serif}.contents{font-size:.89em}
+@media(max-width:620px){.page{padding:6% 5%}body{font-size:15px}.split{display:block}.mast{letter-spacing:.09em}.bar{padding:10px}.actions{gap:6px}.buttons button,.bar button,.bar select{min-height:40px;padding:7px 10px}.eq{font-size:1.26em}.plot{min-height:210px}th,td{padding:.43em .32em;font-size:.89em}.capgroup{overflow-x:auto}input[type=range]{width:106px}nav{gap:6px;padding:12px 16px}.lead{font-size:1.3em}h1{font-size:2.8em}}
+@page{size:8.5in 11in;margin:0}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font-size:15.2px;line-height:1.46}.bar,nav,.screen{display:none!important}.onlypaper{display:block}main{max-width:none;width:100%;padding:0}.page{margin:0;padding:52px 65px 74px;box-shadow:none;break-after:page;width:8.5in;height:11in}.page:last-child{break-after:auto}h1{font-size:54px}h2{font-size:40px}h3{font-size:22px;margin:.8em 0 .25em}.lead{font-size:21px}.eq{font-size:21px}.vis{margin:14px 0 9px}.plot{height:auto;max-height:315px}.tall .plot{max-height:338px}footer{position:absolute;bottom:40px;left:65px;right:65px;margin-top:0}.status{font-size:13.5px;padding:.7em 1em}a{text-decoration:none}table{font-size:.92em}td,th{padding:.5em .45em}.note{font-size:.91em}.contents{font-size:.9em}}
+@media(max-width:510px){td,th{overflow-wrap:anywhere}table{table-layout:fixed}.bar label{max-width:100%;flex-wrap:wrap}.bar select{max-width:100%}.buttons,.actions{max-width:100%}.mast,footer{overflow-wrap:anywhere}}@media print{#exact .eq{padding:.32em .7em;margin:.6em 0}#inexact td,#inexact th{padding:.41em .45em}}
+</style></head><body>
+
+<nav><strong>OBELISK &nbsp; / &nbsp; VI</strong><div class="group"><a href="#base">Foundations</a><a href="#time">Memory</a><a href="#exact">Storage</a><a href="#inexact">Precision</a><a href="#cosine">Waves</a><a href="#bio">Biology</a><a href="Index.html">Find a source</a><a href="Audit.md">Audit</a><a href="output/pdf/Foundations.pdf">PDF</a></div></nav>
+<main>
+<section class="page" id="opening"><div class="mast">The Obeliskal Theory of Otherness <span>IV &nbsp; / &nbsp; 01</span></div>
+<h1>What survives a choice?</h1>
+<p class="lead">Hand someone a quantum state. Tell them to keep a record. Only after the state is gone will you choose the question. How much could they have saved?</p>
+<figure id="graph" title="Reachable endpoint pairs under the two control menus"><label>Endpoints<select id="sites"><option>6</option><option>8</option></select></label><label>Budget<input type="range" id="steps" min="0" max="8" value="8"></label></figure>
+<p class="caption">Each line is a possible question. Solid lines share endpoint 1. Dashed lines need the first control. The drawing places endpoints on alternating planes for legibility. Only incidence enters the calculation.</p>
+<p>At left, five questions suffice to force preservation of a whole two-qubit state. At right, ten more become possible. Exact storage still costs four coherent levels. Yet the best record consisting entirely of classical information becomes measurably worse.</p>
+<div class="eq">Best retained fraction of the mean<br>1/√5 &nbsp;→&nbsp; (3 + 2√3)/15 &nbsp;≈&nbsp; 0.430940</div>
+<p>The first loss comes at six steps, before all fifteen questions are available. Move to eight endpoints and the conclusion changes. A particular arrangement of signs lets a classical record keep the same fraction for all 28 questions as for the seven sharing one endpoint.</p>
+<p class="note onlypaper">The companion reader lets you rotate each view and vary the experiment.</p><p class="note screen">Drag each figure or use the arrow keys. Home restores the camera. Every view exports as a scalable vector. The <a href="plates/">plate set</a> also includes 8,192-pixel renders.</p>
+<footer><span>12 December 2026 · Chicago · 21:48:29 snapshot</span><span>Special Otherness · Fourth collection</span></footer></section>
+
+<section class="page" id="base"><div class="mast">I &nbsp; / &nbsp; Foundations <span>02</span></div>
+<h2>Charge and otherness</h2>
+<p class="lead">“it is just charge and otherness” &nbsp; · &nbsp; “the dualities emerge”</p>
+<p>Those are the user’s words in the <a href="history/Lineage.md">original exchange</a>. The question whether positivity alone implies them remains open. A later formulation reads “the axiom is the algebra. y = binary x sign”. The following construction asks what each choice of operation actually forces.</p>
+<h3>The test for any claimed distinction</h3>
+<p>Let <em>r</em> be what is recorded and <em>g</em> what someone hopes to learn. A decoder exists on the readings that can occur precisely when</p>
+<div class="eq">r(x) = r(y) &nbsp;⇒&nbsp; g(x) = g(y).</div>
+<p>This is the v6 recovery theorem. To disprove a recovery claim, produce two cases giving the same reading and different answers. To prove it, show that every group with the same reading has a common answer. Three choices of reading now fit together.</p>
+<table><thead><tr><th>What the reader has</th><th>What it still identifies</th><th>What disappears</th></tr></thead><tbody>
+<tr><td>Persistent binary tests</td><td>Classes modulo observation and update relations</td><td>Order of the same updates</td></tr>
+<tr><td>All comparison bits after allowed pulses</td><td>The pairing against a reachable span</td><td>Which generating menu supplied that span</td></tr>
+<tr><td>Four corners of every anchored rectangle</td><td>A table modulo separate row and column offsets</td><td>Those offsets, even if large</td></tr>
+</tbody></table>
+<h3>Where a dual description emerges</h3>
+<p>For binary differences, a test of one change against another is the XOR of four readings. Symmetry and zero diagonal make the induced bilinear form on formal changes alternating. Divide by changes that pair to zero with everything. In finite dimension each linear question on the resulting space now corresponds to exactly one change. This duality follows from the construction and nondegeneracy.</p>
+<p>There is a precise exception. Restrict both sides to a subspace H. A nonzero member of H ∩ H<sup>⊥</sup> is invisible to all internal tests, although an outside question can distinguish it. Calling that access subjective experience adds a philosophical claim.</p>
+<footer><a href="Foundations.md">Mathematical synthesis and assumptions</a><a href="history/Lineage.md">Historical evidence</a></footer></section>
+
+<section class="page" id="affine"><div class="mast">I &nbsp; / &nbsp; The comparison geometry <span>03</span></div>
+<h2>The same geometry, different answers</h2>
+<p>Draw a line when two binary labels give answer 1. Now add X to every label before asking the same questions. Four of the six answers change. Every rectangle of comparisons still gives the same result.</p>
+<figure id="gauge" title="The positive edges of a binary pairing before and after translation"><label>Add to every label<select id="move"><option value="0">0</option><option value="1" selected>X</option><option value="2">Z</option><option value="3">Y</option></select></label></figure>
+<p class="caption">The vertices keep their original names. The right panel evaluates them after translation. Amber marks labels with correction bit one. Exactly the pairs crossing between colors flip. The tetrahedron is a drawing of four labels.</p>
+<p>Write F for the comparison table and o for an anchor. Add the four corners in the binary field, allowing labels to repeat. The resulting table K has entries</p>
+<div class="eq">K(x,y) = F(x,y) ⊕ F(x,o) ⊕ F(o,y) ⊕ F(o,o).</div>
+<p>For symmetric F with zero diagonal an update preserves K precisely when the change in F(x,y) is h(x) ⊕ h(y). Requiring h(o) = 0 determines the correction uniquely. A single corrected row now suffices to reconstruct every changed answer.</p>
+<h3>What this buys</h3>
+<p>For a finite set of labels, the smallest vector space carrying this pairing has dimension rank K. Every update preserving the rectangles acts there as a translation followed by an invertible pairing-preserving map. It can still erase distinctions between names that occupied the same vector.</p>
+<p class="note">The same subtraction over the real numbers removes independent row and column effects. The binary symmetry and alternating geometry need additional assumptions.</p>
+<footer><a href="Foundations.md">Proof of the affine action</a><a href="records/gauge.log">All 16,384 four-label cases</a></footer></section>
+
+<section class="page" id="time"><div class="mast">II &nbsp; / &nbsp; Logic and persistence <span>04</span></div>
+<h2>When a difference can be erased</h2>
+<p>Ask X, Z or Y. Record only whether the answer changes between consecutive questions. Each repeated pair gives 0. Each ordering of the three names followed by its first gives 110. Two deterministic machines reproduce all nine records.</p>
+<figure id="reset" title="Images of all starts under prefixes of the word XXZX"><label>Questions asked<input id="depth" type="range" min="0" max="4" value="4"></label></figure>
+<p class="caption">Rings mark reachable destinations from all possible starts. Larger rings collect more starts. Amber tracks a start at 0. The right machine has an extra absorbing state E. Spatial position only identifies a state.</p>
+<p>Both machines move from 0 to the name asked. From a different name they move to the third. From a matching name one returns to 0 and the other goes to E. Their answers through three questions agree from 0. Ask <strong>XXZX</strong> and the changes split into 001 and 000. The second machine ends at E from every start.</p>
+<h3>What the nine observations force</h3>
+<p>The three single-question states and the origin must be distinct. At the minimum size of four, every word acts as a permutation. Any model merging two distinguishable futures needs at least five reachable states. The example at right attains the lower bound.</p>
+<p>A past record can remain on paper after the instrument loses all trace of its starting state. The two kinds of memory have different tests. Minimality explains why preservation appeared compulsory in the four-state reconstruction.</p>
+<footer><a href="input/Persistence/Fifth.lean">Fifth.lean · lower bound and reset</a><a href="sessions/synopsis.md">01a267af · L7546, L8312</a></footer></section>
+
+<section class="page" id="binary"><div class="mast">III &nbsp; / &nbsp; The persistent quotient <span>05</span></div>
+<h2>What a permanent bit misses</h2>
+<p>Require a readable bit D to obey D(x,z) = D(x,y) ⊕ D(y,z). Once it is 1, applying the same operation at both ends must keep it 1. These requirements force preservation of zeros as well. Pick an anchor and write D as the XOR of two bit labels.</p>
+<figure id="phase" title="Two four-position phases and their surviving binary comparison classes"><label>Stored record<select id="readout"><option value="0">Two phases</option><option value="1">Parities and total</option><option value="2">Total phase</option></select></label></figure>
+<p class="caption">The digits give two phase positions from 0 to 3. Height codes their sum modulo four. Color gives the persistent class at fixed addresses. Dashed segments join pairs separated by two turns of the first phase.</p>
+<p>One turn translates the bit record. Two turns add the same bit twice. A sign change therefore survives in a four-position dial and escapes every comparison of the stipulated kind. Order also disappears because translations commute.</p>
+<h3>A divisibility law</h3>
+<p>Let d be the number of independent persistent bit coordinates on reachable states. Choose a word with the smallest finite image I. Every one of the 2<sup>d</sup> possible records occurs equally often there.</p>
+<div class="eq">|I| = 2<sup>d</sup> × the size of one class in I.</div>
+<p>To see why, surround any word by the minimizing word. On I this is a permutation by minimality. The two outer translations cancel. Reachability lets the middle word carry one class onto any other. Thus an odd minimum image rules out every nonconstant bit of this kind.</p>
+<footer><a href="input/Quotient/Quotient.md">Full quotient construction</a><a href="input/Quotient/RegisterCuts.lean">Three phase records in Lean</a></footer></section>
+<section class="page" id="exact"><div class="mast">IV &nbsp; / &nbsp; Quantum memory <span>06</span></div>
+<h2>The exact price of a future question</h2>
+<p class="lead">A control moves the probe only when their labels disagree. This gives the experiments a geometry.</p>
+<p>Label a Pauli observable by a binary vector x. Write B(x,q) = 1 if the two observables anticommute. A quarter turn about q changes x to x + B(x,q)q up to a known sign. Let R<sub>k</sub> contain the probes obtained by at most k turns from s.</p>
+<p>Start at s. Join labels when B is one and enter only permitted control axes. Write U<sub>k</sub> for the span of s and the axes reached within k edges.</p>
+<div class="eq">span R<sub>k</sub> = U<sub>k</sub></div>
+<p>Subtract the old probe from the new one to recover the axis of a successful turn. Conversely any axis pairing with the old span pairs with an actual old probe. Both inclusions follow by induction.</p>
+<h3>From a span to a storage device</h3>
+<p>Suppose the input can be any state. Later, one requested binary measurement must have exactly its original probabilities. The restricted pairing on U<sub>k</sub> has rank 2r and nullity z. Its r pairs of complementary questions require 2<sup>r</sup> coherent levels. Its z independent central signs distinguish 2<sup>z</sup> sectors. With m classical labels and d coherent levels per label, the exact condition is</p>
+<div class="eq">m ⌊d / 2<sup>r</sup>⌋ ≥ 2<sup>z</sup>.</div>
+<table><thead><tr><th>Steps</th><th>First off</th><th>First on</th><th>r , z</th><th>Flags × levels¹</th></tr></thead><tbody>
+<tr><td>0</td><td>1</td><td>1</td><td>0 , 1</td><td>2 × 1</td></tr>
+<tr><td>1</td><td>2</td><td>2</td><td>1 , 0</td><td>1 × 2</td></tr>
+<tr><td>2</td><td>3</td><td>4</td><td>1 , 1</td><td>2 × 2</td></tr>
+<tr><td>3</td><td>4</td><td>6</td><td>2 , 0</td><td>1 × 4</td></tr>
+<tr><td>4 to 8</td><td>5</td><td>9 to 15</td><td>2 , 0</td><td>1 × 4</td></tr>
+</tbody></table>
+<p class="note">¹ At minimum d. Step three requires coherence across all four levels.</p>
+<footer><a href="input/Motion/Horizon.lean">Lean · span and deterministic recovery</a><a href="domains/Horizon.md">Written quantum proof</a></footer></section>
+
+<section class="page" id="inexact"><div class="mast">V &nbsp; / &nbsp; Measurement compatibility <span>07</span></div>
+<h2>Where the two menus separate</h2>
+<p>Now only a classical measurement outcome survives. A future sign must have expected value b times its original mean for every input. Optimize b over all measurements and readers. This number measures retained contrast. A correct-sign probability on an eigenstate is (1 + b)/2.</p>
+<figure id="seeds" title="Magnitudes and signs of the two optimal skew covariances"><label>Steps<select id="epoch"><option>6</option><option>7</option></select></label><label>Seed 1<input id="ratio" type="range" min="0" max="1000" step="any" value="379.667"></label><button id="best">Optimal mix</button></figure>
+<p class="caption">Each seed supplies a possible measurement. Line width shows absolute covariance. Mint is positive and dashed apricot is negative in one sign convention. Relabelings are averaged within equivalent groups of edges, called orbits. The readout lists their retained fractions.</p>
+<table><thead><tr><th>Steps</th><th>Questions</th><th>First disabled</th><th>First enabled</th></tr></thead><tbody>
+<tr><td>0 to 3</td><td>1, 2, 4, 6</td><td>1/√(k+1)</td><td>1/√(k+1)</td></tr>
+<tr><td>4, 5</td><td>9, 11</td><td>1/√5</td><td>1/√5</td></tr>
+<tr><td>6</td><td>13</td><td>1/√5</td><td>0.435381862744…</td></tr>
+<tr><td>7</td><td>14</td><td>1/√5</td><td>0.433611432708…</td></tr>
+<tr><td>8 onward</td><td>15</td><td>1/√5</td><td>(3 + 2√3)/15</td></tr></tbody></table>
+<p>At six and seven steps, the seeds favor different questions. The optimum equalizes their orbit averages. Two polynomial equations give the common spectral maximum. Their derivatives determine the mixture. Rational bounds isolate each optimum to 45 decimal places.</p>
+<p class="note">Questions counted with the first control enabled. Rational checks cover steps six and seven. Lean covers the scalar bound at eight.</p>
+<footer><a href="intermediate/Intermediate.md">Exact certificates</a><a href="witness/polar.log">24,576 sign assignments</a></footer></section>
+
+<section class="page" id="signs"><div class="mast">VI &nbsp; / &nbsp; Fixed parity <span>08</span></div>
+<h2>Why eight differs from six</h2>
+<p>Represent a probe by a pair of endpoints. Its operator is iγ<sub>i</sub>γ<sub>j</sub> on a fixed parity sector. Starting at {1,2}, each allowed exchange swaps adjacent endpoints. Reaching {i,j}, i &lt; j, costs i + j − 3 moves. Disabling the first swap keeps i = 1.</p>
+<figure id="conference" title="Signed entries of orthogonal skew matrices on six and eight indices"><label>Matrix order<select id="size"><option>6</option><option selected>8</option></select></label></figure>
+<p class="caption">Rows and columns index endpoints. Signed height gives the entry. Mint and apricot denote +1 and −1. White dots denote zero. At six, violet marks the nonunit entries in a seed used up to budget five.</p>
+<p>All probes touching one endpoint anticommute. To attain their common upper bound 1/√(N−1), every optimal seed must have equal absolute covariance across that entire row. Saturated rows must also be orthogonal. Three such rows already lead to an impossibility at six endpoints.</p>
+<p>Normalize the first row to plus signs away from the diagonal. Orthogonality of the next two rows requires exactly (N−4)/4 simultaneous plus signs among their last N−3 entries. For N = 6 this count is ½. Those three full rows first appear at step six.</p>
+<p>At N = 8 a skew sign matrix with orthogonal rows exists. A parity-matched seed realizes the bound for every pair at once. One <a href="intermediate/Eight.md">seven-matrix construction</a> attains the optimum at every budget with 64 classical outcomes. Switching all signs incident to one endpoint exchanges which parity sector attains the maximum.</p>
+<p class="note">The general compatibility and conference-matrix criteria come from the literature. The calculation here applies them to the pulse budgets. The <a href="endpoint/Endpoint.md">parity proof and references</a> specify the sign convention.</p>
+<footer><a href="endpoint/endpoint.log">Sector calculations</a><a href="input/Six/Bound.lean">Six-endpoint scalar bound</a></footer></section>
+
+<section class="page" id="cosine"><div class="mast">VII &nbsp; / &nbsp; Physics and inference <span>09</span></div>
+<h2>One spacing can fix a recurrence</h2>
+<p>Suppose c is even, c(0) = 1, and the matrix of comparisons c(p<sub>i</sub> − p<sub>j</sub>) on 0, y, −y, x is positive semidefinite. In a return experiment one might set c = 2P(return) − 1. Positivity is an additional test.</p>
+<figure id="wave" title="Four actual unit vectors whose dot products give the comparison function"><label>Constant weight<input type="range" id="weight" min="5" max="95" value="35"></label><label>Site x<select id="lag"><option>1</option><option selected>2</option></select></label></figure>
+<p class="caption">These are literal unit vectors with dot products c(t) = h + (1−h)cos(πt/2) at separation t. The spacing y is one. Gold marks the reference. Amber marks the selected site.</p>
+<p>Write D = c(x+y) + c(x−y) − 2c(x)c(y) for the recurrence error. Set R = 2 + 2c(2y) − 4c(y)² and A = 1 − c(x)². Subtract the component along the reference from each of the two vectors v(y)+v(−y) and v(x). Their squared lengths are R and A. Their inner product is D.</p>
+<div class="eq">D² ≤ A R ≤ R</div>
+<p>The factor A tightens the earlier bound. No division is needed, even at zero. If positivity holds at every x for the chosen y, the recurrence holds everywhere at that spacing exactly when c(2y) = 2c(y)² − 1. The example above reaches equality at x = 2.</p>
+<p class="note">This gives a falsifiable restriction on a kernel. A physical time parameter, continuity, units and a dynamical interpretation still need independent justification.</p>
+<footer><a href="input/Gram/Gram.md">Four-point proof and equality family</a><a href="input/Gram/Gram.lean">Lean · nine theorems</a></footer></section>
+
+<section class="page" id="bio"><div class="mast">VIII &nbsp; / &nbsp; Biology and identification <span>10</span></div>
+<h2>The ninth reading</h2>
+<p>Measure a response under three settings of each of two variables. Subtract the anchor row and column, then restore their shared corner. Independent effects cancel. The remaining two-by-two table K records their interaction.</p>
+<figure id="raw" title="Nine synthetic response heights on a three by three grid"><label>Corrections<select id="anchors"><option value="0">All cells</option><option value="1">Fix anchors</option></select></label><label>Progress<input id="shift" type="range" value="100" min="0" max="100"></label></figure>
+<p class="caption">Synthetic values. Height gives the response. Mint rises, apricot falls and gray stays fixed. At full correction the interaction loses a dimension. Move back to zero to see the original table.</p>
+<p>If K has rows (p,q) and (r,s), a single component requires ps = qr. The missing corner has a unique value precisely when p ≠ 0. An error δ in q changes the prediction by δr/p. Uniqueness gives no guarantee of stability.</p>
+<p>Here K begins as the identity. Let M be the largest absolute four-corner contrast. If all nine readings may move, the smallest maximum change that makes K singular is |det K|/(4M) = ⅛. Fixing the anchors raises it to ½.</p>
+<h3>What the biological comparison reported</h3>
+<p>In the recovered fork, nine of ten tables gave a unique primary prediction. <strong>None was exact.</strong> Five beat an additive model. Rotating the omitted entry gave 46 wins in 81 predictions, yet only four of nine systems favored the interaction on average. The simple additive model was often better.</p>
+<p class="note">These counts come from the session. The independent replay here covers 625 synthetic tables. A common subtraction rule supplies no biological mechanism.</p>
+<footer><a href="sessions/Contrast.md">Unequal uncertainties and proof</a><a href="input/Contrast/Corners.lean">Lean · recovery and prediction</a></footer></section>
+
+<section class="page" id="ledger"><div class="mast">IX &nbsp; / &nbsp; Evidence <span>11</span></div>
+<h2>What the new evidence changes</h2>
+<p class="lead">The price of a distinction depends on which other answers must remain available at the same time.</p>
+<h3>Two experiments with different guarantees</h3>
+<p><strong>Fixed detectors at two stations.</strong> A menu of 26 triples on three cells requires five qubits per station in the signed Pauli construction. General devices need just four. Two eight-dimensional blocks let the source occupy different supports for different offsets. With the specified cross-copy tests the costs are 5t versus 3t + 1 qubits. The dimension ratio is unbounded.</p>
+<p><strong>Seven priority questions.</strong> With four qubits per station and source Schmidt number at most eight, impose a strength floor b on every nonzero mask. For 0 ≤ b ≤ ⅓, the best worst-case priority success is 1 − b/7. Thus a universal success floor of ⅔ leaves exactly <strong>20/21</strong> for the priorities. This task uses separated writers encoding their own inputs. Page 6 requires an encoder that handles arbitrary unknown states.</p>
+<h3>How to inspect the record</h3>
+<table><tbody>
+<tr><td><a href="Index.html">Find a source</a></td><td>Search indexed threads, message locators, formulas and Lean declarations.</td></tr>
+<tr><td><a href="history/Lineage.md">Original steering</a></td><td>Follow five connections across v2, v3, v5 and v6.</td></tr>
+<tr><td><a href="sessions/synopsis.md">Latest findings</a></td><td>Read all 27 interactive and fork answers in compact form.</td></tr>
+<tr><td><a href="Foundations.md">Theory and limits</a></td><td>Trace premises, proof boundaries and unresolved questions.</td></tr>
+<tr><td><a href="Audit.md">Verification</a></td><td>Inspect the 20 builds, input hashes, exclusions and replays.</td></tr>
+</tbody></table>
+<p>The scan matched 610 local thread identifiers. The v6 record spans 279 files under 274 identifiers. The latest interval contributed 51 threads. Earlier editions remain intact. The claim ledger distinguishes historical answers, written deductions, finite calculations, and the statements actually checked in Lean.</p>
+<p class="note">For the external measurement results see McNulty, Calegari &amp; Oszmaniec, Quantum 9, 1914, McNulty, arXiv 2511.15954, and McNulty, Facchi &amp; Pascazio, arXiv 2611.06592.</p>
+<footer><a href="inputs/split/README.md">Split-offset counterexample</a><a href="inputs/frontier/README.md">Seven-question frontier</a></footer></section>
+</main>
+<script>const polar=REPLACE_DATA;</script>
+<script>REPLACE_JS</script>
+</body></html>

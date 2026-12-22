@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who can tell? · Obelisk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ed;color:#132f35;font:16px/1.5 system-ui}main{max-width:970px;margin:auto;padding:30px 26px}
+header,footer,nav,.bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}header,footer{font-size:12px;letter-spacing:.06em;font-weight:600;padding:12px 0;border-bottom:1px solid #b4c3c2}a{color:#056c65}footer{border-bottom:none;border-top:1px solid #b4c3c2;margin-top:26px}
+h1,h2{font:normal 48px/1.12 Georgia;letter-spacing:-.035em;margin:24px 0 12px}h2{font-size:25px;letter-spacing:-.01em;margin:0 0 8px}p{max-width:765px;margin:0 0 17px}nav{justify-content:start;gap:6px}button{border:1px solid #98ada8;border-radius:6px;background:#fffefa;color:inherit;font:inherit;font-size:14px;padding:8px 12px;cursor:pointer}button:hover{outline:2px solid #bf7f4d}button[aria-pressed=true],#next{background:#13343b;color:white}#note{min-height:50px;font-size:14px;margin-top:12px;color:#36545c}.bar{gap:7px;font-size:14px}input{flex:1;min-width:48px;accent-color:#0b6e63}
+table{width:100%;border-collapse:separate;border-spacing:0 5px;text-align:center;margin:12px 0}td{background:#e3ebe6;padding:12px 0;font:16px ui-monospace,monospace}th{font-size:13px;font-weight:500}td:first-child,td:last-child{border-radius:6px 0 0 6px;font-weight:bold}td:last-child{border-radius:0 6px 6px 0}td:nth-child(3){background:#fbdfbf}td:nth-child(5){background:#bee0d8}td:nth-child(2),td:nth-child(4){width:18%}
+article{background:#15383f;color:#f5f7ef;border-radius:11px;padding:20px;margin:12px 0 17px}article p{font-size:15px;margin:0}#timeline{display:grid;gap:3px;grid-template-columns:38px repeat(10,1fr);text-align:center;font:14px ui-monospace,monospace}#timeline span{padding:5px 0}#timeline button{padding:3px 0;font-size:12px}#timeline .on{background:#0b6e63;border-radius:4px;color:white}.tag{font-size:11px;letter-spacing:.08em;font-weight:600;margin-bottom:8px}.fine{font-size:13px;color:#36545c;margin-top:12px}
+@media(max-width:580px){main{padding:12px}h1{font-size:37px}button{font-size:12px;padding:7px 8px}td{font-size:13px}th{font-size:11px}#timeline{font-size:12px;grid-template-columns:30px repeat(10,1fr)}article{padding:15px}nav{gap:4px}.bar{gap:4px}#note{min-height:0}}
+</style>
+<main><header><span>OBELISK &nbsp; / &nbsp; OTHERNESS</span><a href="README.md">Proof and assumptions ↗</a></header>
+<h1>Who can tell if the memories agree?</h1>
+<p>Follow four possible pasts through the same two cells. Each row starts with a different pair of stored bits. Only the last column is available to the public observer.</p>
+<nav><button data-mode="normal">Original loop</button><button data-mode="order">Change one round</button><button data-mode="extra">Add a private input</button></nav>
+<p id="note"></p>
+<div class="bar"><b id="time"></b><input type="range" min="0" max="29" id="slider" aria-label="Round"><button id="prev">−1</button><button id="next">+1</button><button id="jump">Key round</button></div>
+<table><thead><tr><th>Old<br>bits</th><th>Left<br>charge</th><th>Left<br>turn</th><th>Right<br>charge</th><th>Right<br>turn</th><th>Public<br>bits</th></tr></thead><tbody></tbody></table>
+<article aria-live="polite"><h2 id="headline"></h2><p id="why"></p></article>
+<div class="tag">PUBLIC ANSWERS BY ROUND &nbsp; · &nbsp; SELECT A ROUND</div><div id="timeline"></div>
+<p class="fine">Each public pair is shown before the update, left then right. Charge names written together are added modulo two. K is the recorded D exchange. Lowercase d and e are the register axes.</p>
+<footer><a href="Access.lean">Local access proof</a><a href="Private.lean">Private input proof</a><a href="check.log">Verification log</a></footer></main>
+<script src="runs.js"></script><script>
+const $=id=>document.getElementById(id),keys=['00','01','10','11'];
+let mode='order',n=18;
+const notes={normal:'Both cells read the same pre-update snapshot every round. Each sees its own charge and the other’s public bit.',order:'Only in round 7, the right cell moves first. The left uses its fresh answer. In round 18, check the right turn against the old bits.',extra:'Different circuit. The left cell gets a private copy of the right memory. When that bit is 1, it exchanges the roles of B and C.'};
+function draw(){
+ $('note').textContent=notes[mode];$('time').textContent='Round '+n;$('slider').value=n;
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',mode===b.dataset.mode));
+ let t=document.querySelector('tbody');t.replaceChildren();
+ const rows=keys.map(k=>runs[mode][k][n]);
+ rows.forEach(([x,y,l,r,g,h,a,b],i)=>{let tr=t.insertRow();[keys[i],x,l,y,r,''+a+b].forEach(s=>tr.insertCell().textContent=s)});
+ let msg;
+ if(mode==='order'&&n===7)msg=['The right answer drops from 1 to 0.','The right cell takes K in all four cases. The left now sees 0 in time for its own turn. With old bit 0 it chooses K instead of e. With old bit 1 it keeps B.'];
+ else if(mode==='order'&&n===8)msg=['The left public bit now carries its past.','Compare the first and last columns. The right cell receives the left old bit and selects A only for 10.'];
+ else if(mode==='order'&&n>=18&&n%10===8)msg=['The right cell takes C exactly for a match.','The public records for 10 and 11 agree forever. Here the right cell takes A for 10 and C for 11. Its next A coordinate is 1 for a mismatch and 0 for a match.'];
+ else if(mode==='order'&&n>=19&&n%10===9)msg=['Read the A in the right charge.','Only the two mismatches contain A. The previous turn has written the result into a component of the charge.'];
+ else if(mode==='normal')msg=['Each cell acts on its own history.','Compare 00 with 01. Changing the right memory leaves the entire left trajectory fixed. The same holds with left and right reversed. Neither cell can decide agreement.'];
+ else if(mode==='extra'&&n%10===0)msg=['The left cell takes B exactly for a match.','The private input makes agreement affect an action immediately. Every public answer is identical to the original loop, including at all later rounds.'];
+ else if(mode==='extra')msg=['The public record stays unchanged.','Only internal charge labels and actions can differ from the original. Go to round 0 to see the left cell compare the memories.'];
+ else msg=['The public bits for 10 and 11 agree.','Round 7 changes the timing. By round 14 the four histories are back on their original cycles at different positions. Look at round 18 for a comparison.'];
+ $('headline').textContent=msg[0];$('why').textContent=msg[1];
+ let line=$('timeline');line.replaceChildren();let off=Math.floor(n/10)*10;
+ function add(s,k=-1,tag='span'){let b=document.createElement(tag);b.textContent=s;if(k===n)b.className='on';line.append(b);return b}
+ add('Old');for(let i=off;i<off+10;i++)add(i,i,'button').onclick=()=>{n=i;draw()};
+ for(let k of keys){add(k);for(let i=off;i<off+10;i++)add(runs[mode][k][i].slice(6).join(''),i)}
+}
+function jump(){n=mode==='order'?18:0;draw()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;jump()});
+$('jump').onclick=jump;$('prev').onclick=()=>{n=Math.max(0,n-1);draw()};$('next').onclick=()=>{n=Math.min(29,n+1);draw()};$('slider').oninput=()=>{n=+$('slider').value;draw()};draw()
+</script></html>

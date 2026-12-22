@@ -1,0 +1,70 @@
+<section class="lab" id="lab" aria-label="Compare the two pairings of the same endpoints">
+<div class="eyebrow">EXACT PROBABILITIES &nbsp; / &nbsp; ONE RECORD</div>
+<div class="labtitle">When does the difference disappear?</div>
+<p>Both rows have the same endpoint totals. Each line joins an upper depth x to a lower depth y. Change whether the sampling operation keeps the two ends together.</p>
+<div class="choices">
+<button id="linked" aria-pressed="true">Sample together</button>
+<button id="split" aria-pressed="false">Sample independently</button>
+<button id="reset">Reset</button>
+</div>
+<div class="pair" aria-live="polite">
+<div><h3>Three cells</h3><svg viewBox="0 0 300 178" id="leftPanel" role="img"></svg>
+<div class="minor">Probability of saving one</div><div class="rate" id="leftRate"></div></div>
+<div><h3>One interior</h3><svg viewBox="0 0 300 178" id="rightPanel" role="img"></svg>
+<div class="minor">Probability of saving one</div><div class="rate" id="rightRate"></div></div>
+</div>
+<div id="answer" aria-live="polite"></div><div id="explain"></div>
+<div class="line"></div>
+<label for="depth">First depth ½ &nbsp; · &nbsp; Second depth <output id="depthValue"></output></label>
+<input id="depth" type="range" min="9" max="16" value="12" step="1">
+<div class="minor" id="plan"></div>
+</section>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),write=(id,s)=>$(id).textContent=s
+let paired=true
+function gcd(x,y){return y===0?Math.abs(x):gcd(y,x%y)}
+function frac(n,d){const g=gcd(n,d);return n===0?'0':d===g?String(n/g):n/g+' / '+d/g}
+function diagram(id,inverted,b){
+  const below=inverted?[2,1,0]:[0,1,2],x=[58,151,244],top=[8,8,b],bot=[8,b,b]
+  let lines='',tags='',nodes=''
+  const label=(i,j)=>top[i]===8?(bot[j]===8?'A':'C'):(bot[j]===8?'I':'B')
+  for(const i of [0,1,2]){
+    const cols=paired?[below[i]]:[0,1,2]
+    for(const j of cols){
+      const type=label(i,j),c=type==='I'?'#b2471c':'#27796f',t=paired?0.28:0.5
+      const d='M '+x[i]+' 38 C '+x[i]+' 82 '+x[j]+' 96 '+x[j]+' 140'
+      lines+='<path d="'+d+'" stroke="#fafbf7" stroke-width="8" fill="none"/><path d="'+d+'" stroke="'+c+'" stroke-width="'+(paired?3:1.5)+'" opacity="'+(paired?1:0.63)+'" fill="none"/>'
+      if(paired){
+        const xx=x[i]+(x[j]-x[i])*(3*t*t-2*t*t*t)
+        tags+='<g transform="translate('+xx+' 70)"><circle r="12" fill="'+c+'"/><text y="4.4" fill="white" font-weight="700">'+type+'</text></g>'
+      }
+    }
+    for(const [y,v] of [[32,top[i]],[146,bot[i]]]){
+      nodes+='<rect x="'+(x[i]-30)+'" y="'+(y-16)+'" width="60" height="32" rx="7" stroke="#c0d4ca" fill="'+(v===8?'#e5efe6':'#e4eaf6')+'"/><text x="'+x[i]+'" y="'+(y+5)+'" fill="#203737">'+frac(v,16)+'</text>'
+    }
+  }
+  $(id).setAttribute('aria-label',paired?(inverted?'Two cells C and the interior I':'Three cells A, C and B'):'All nine equally probable pairings')
+  $(id).innerHTML='<g font-size="14" text-anchor="middle" fill="#354d46"><text x="10" y="37">x</text><text x="10" y="151">y</text>'+lines+tags+nodes+'</g>'
+}
+function draw(){
+  const b=Number($('depth').value)
+  $('linked').setAttribute('aria-pressed',paired)
+  $('split').setAttribute('aria-pressed',!paired)
+  diagram('leftPanel',false,b);diagram('rightPanel',true,b)
+  const d=12*16*16*9,extra=(b-8)**2
+  write('leftRate',frac(d/2+(paired?0:extra),d))
+  write('rightRate',frac(d/2+(paired?3*extra:extra),d))
+  const gap=paired?frac(3*extra,d):'0'
+  write('answer',paired?'The rates differ by '+gap+'.':'The rates coincide.')
+  write('explain',paired?'Only the right-hand row can draw the interior. It does so once in three draws on average.':'Each side now samples all nine pairs. Both draw the interior with probability 1/9, regardless of the original pairing.')
+  write('depthValue',frac(b,16))
+  write('plan','Cross ½   ·   Swap twice '+frac(b,2*(8+b))+'   ·   Site twice '+frac(8,2*(8+b))+'   ·   Uniform charges throughout')
+}
+$('depth').oninput=draw
+$('linked').onclick=()=>{paired=true;draw()}
+$('split').onclick=()=>{paired=false;draw()}
+$('reset').onclick=()=>{paired=true;$('depth').value=12;draw()}
+draw()
+})()
+</script>

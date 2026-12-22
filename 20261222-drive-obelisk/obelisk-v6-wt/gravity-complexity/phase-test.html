@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can the two paths cancel? · Obelisk</title>
+<style>
+:root{--ink:#1e302f;--teal:#08655b;--rust:#99401f;--muted:#516563;--rule:#cbd4cd;--paper:#faf8f2;--sea:#dbede5;--cloud:#e5e9f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:clamp(18px,4vw,45px)}
+header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+h1,h2,p{margin:0}
+a{color:var(--teal);text-underline-offset:.2em;font-size:.95em;font-weight:600}
+.tag{font:700 12px/1.4 system-ui;text-transform:uppercase;letter-spacing:.12em;color:var(--rust)}
+h1,h2{font-family:Georgia,serif;line-height:1.15;font-weight:normal;letter-spacing:-.035em}
+h1{font-size:clamp(34px,5.6vw,54px);margin:24px 0 13px}
+h2{font-size:28px;margin-bottom:8px}
+.lead{font-size:18px;max-width:78ch}
+.grid,.controls,.band{display:grid;gap:24px}
+.grid{grid-template-columns:1fr 1fr;align-items:start;margin:24px 0}
+.controls{grid-template-columns:1.2fr 1fr;align-items:end;border-block:1px solid var(--rule);padding:20px 0;margin:22px 0 15px}
+.choices{display:flex;gap:5px}
+button{border-radius:5px;border:1px solid #879f96;background:none;min-height:43px;cursor:pointer;font:600 14px system-ui;color:var(--ink);flex:1;padding:6px 3px}
+button:focus-visible{outline:3px solid #d68749;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:white}
+button:disabled{opacity:.35;cursor:default}
+.label{font-weight:600;font-size:14px;display:block;margin-bottom:8px}
+#status{color:var(--teal);font-weight:600}
+figure{margin:0;min-width:0}
+svg{display:block;width:100%;max-width:430px;margin:auto}
+svg text{font:italic 23px Georgia,serif;text-anchor:middle;fill:var(--ink)}
+svg .small{font:14px system-ui,sans-serif;fill:var(--muted)}
+figcaption,.note{font-size:14px;color:var(--muted)}
+figcaption{max-width:430px;margin:5px auto 0}
+.band{grid-template-columns:repeat(3,1fr);background:var(--ink);color:white;border-radius:8px;padding:17px 24px;gap:12px}
+.band span{font-size:14px;color:#d7e6dd}
+.band b{display:block;font-size:26px;font-weight:500;font-variant-numeric:tabular-nums}
+hr{border:0;border-top:1px solid var(--rule);margin:22px 0}
+.note{margin-top:20px}.formula{font:italic 1.12em Georgia,serif}
+@media(max-width:700px){.controls,.grid,.band{grid-template-columns:1fr}.controls{gap:15px}.band div{display:flex;align-items:center;justify-content:space-between;gap:12px}.band b{font-size:21px}.band{gap:6px;padding:15px}.grid{gap:18px}.lead{font-size:16px}button{font-size:13px}}
+</style>
+<main>
+<header><a href="Inevitable.html#phases">← Back to the phase theorem</a><span class="tag">Obelisk · Two inputs</span></header>
+<h1>Can the two paths cancel?</h1>
+<p class="lead">Each edge requires two different phases. The third phase completes a triple on a fresh label. Compare the labels <i>r</i> and <i>d</i>. Can a working code make them agree?</p>
+<div class="controls">
+<div><span id="edges" class="label">1 · Add a connection</span>
+<div role="group" aria-labelledby="edges" class="choices" id="policy">
+<button data-add="none">None</button><button data-add="rd">Join r and d</button><button data-add="rs">Join r and s</button>
+</div></div>
+<div><span id="codes" class="label">2 · Select a possible code</span>
+<div role="group" aria-labelledby="codes" class="choices"><button id="unequal">Different phases</button><button id="equal">Same phase</button></div></div>
+</div>
+<p id="status" role="status"></p>
+<div class="grid">
+<figure>
+<svg viewBox="0 0 380 250" role="img" aria-label="Two triangles sharing the spare phase b, with optional added edge"><g id="lines"></g><g id="points"></g></svg>
+<figcaption id="candidates"></figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 380 250" role="img" aria-label="Phase points on the complex unit circle with the difference vector highlighted">
+<circle cx="190" cy="125" r="92" fill="none" stroke="#a2b2ad" stroke-width="1.5"/>
+<path d="M 67 125 H313 M190 16 V234" fill="none" stroke="#bac6bf" stroke-dasharray="3 4"/>
+<path d="M282 125 L144 45.326 L144 204.674 Z" fill="none" stroke="#b8c1b9"/>
+<circle cx="144" cy="204.674" r="7" fill="#506a98"/>
+<path id="chord" d="M282 125 L144 45.326" stroke="#99401f" stroke-width="4"/>
+<circle cx="282" cy="125" r="9" fill="#08655b"/>
+<circle id="other" cx="144" cy="45.326" r="9" fill="#99401f"/>
+<text id="firstName" x="318" y="132">r</text><text id="secondName" x="119" y="40">d</text>
+<text x="121" y="230" class="small">ω²</text>
+</svg>
+<figcaption id="difference"></figcaption>
+</figure>
+</div>
+<section class="band" aria-live="polite">
+<div><span>Squared difference g</span><b id="gain"></b></div>
+<div><span>Click probability P₋</span><b id="click"></b></div>
+<div><span>Mean matrix · u = P₋ / 6</span><b id="mean"></b></div>
+</section>
+<div class="grid">
+<section><h2>What the detector sees</h2><p id="paths"></p></section>
+<section><h2>What the model predicts</h2><p id="motion"></p></section>
+</div>
+<hr>
+<p class="note">This experiment counts colorings of a small graph by exhaustive search. Each assignment of phases is represented by a coloring up to a common phase. The calibration uses two independently prepared codewords, the antisymmetric detector on the ordered pair of paths, and a unit glide of fair sign on a click. The common propagation rule and the spherical geometry are hypotheses. A positive click probability does not guarantee a click on one trial.</p>
+<p class="note"><a href="TwoInputs.lean">Lean identities</a> · <a href="compare.log">Larger tests</a> · <a href="experiment.html">Twelve counters</a></p>
+</main>
+<script>
+const get=s=>document.getElementById(s);
+let mode='none',equal=false;
+const names=['r','t','b','s','d'], xy=[[60,51],[60,198],[190,125],[320,198],[320,51]];
+const inks=['#08655b','#99401f','#506a98'],fills=['#dbede5','#fbe5d8','#e5e9f1'];
+function frac(p,q){let a=p,b=q;while(b){[a,b]=[b,a%b]}return q===a?String(p/a):p/a+'/'+q/a}
+function paint(){
+ const edges=[[0,1],[0,2],[1,2],[2,3],[2,4],[3,4]];
+ if(mode!=='none')edges.push([0,mode==='rd'?4:3]);
+ const sets=[[],[]];
+ for(let k=0;k<3**5;k++){
+  let c=names.map((_,i)=>Math.floor(k/(3**i))%3);
+  if(edges.every(([u,v])=>c[u]!==c[v]))sets[Number(c[0]===c[4])].push(c);
+ }
+ if(!sets[Number(equal)].length)equal=!equal;
+ const colors=sets[Number(equal)].find(c=>c[0]===0&&c[1]===1&&c[2]===2);
+ document.querySelectorAll('[data-add]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.add===mode)));
+ ['unequal','equal'].forEach((id,i)=>{get(id).disabled=!sets[i].length;get(id).setAttribute('aria-pressed',String(i===Number(equal)))});
+ get('status').textContent=sets[0].length&&sets[1].length?'Both outcomes are possible. The code determines which occurs.':sets[0].length?'Every successful code gives a positive mean response.':'Every successful code gives zero response.';
+ get('lines').innerHTML=edges.map(([a,b],i)=>{
+  const d='M'+xy[a].join(' ')+(i===6&&mode==='rs'?' C 138 -24 273 8 ':' L ')+xy[b].join(' ');
+  return '<path d="'+d+'" stroke="'+(i===6?'#99401f':'#879f96')+'" stroke-width="'+(i===6?3.8:2)+'" fill="none"/>'
+ }).join('');
+ get('points').innerHTML=names.map((v,i)=>'<circle cx="'+xy[i][0]+'" cy="'+xy[i][1]+'" r="22" stroke="'+inks[colors[i]]+'" fill="'+fills[colors[i]]+'" stroke-width="2"/><text x="'+xy[i][0]+'" y="'+(xy[i][1]+7)+'">'+v+'</text>').join('');
+ get('candidates').textContent='Of 243 assignments, '+sets[0].length+' work with different phases and '+sets[1].length+' with equal phases. Here d is the negated switch. The palette fixes the drawing colors.';
+ get('chord').style.display=get('other').style.display=equal?'none':'';
+ get('firstName').textContent=equal?'r, d':'r';
+ get('secondName').textContent=equal?'ω':'d';
+ get('difference').textContent=equal?'The two phase points coincide. Subtracting the paths gives zero.':'The chosen phases differ by 120°. Their chord has length √3. The third point completes the unit triangle.';
+ const weight=i=>edges.filter(e=>e.includes(i)).length;
+ const rr=weight(0),dd=weight(4),den=3*edges.length;
+ const g=equal?0:3,p=rr*dd*g,q=2*den*den;
+ get('gain').textContent=g;
+ get('click').textContent=frac(p,q);
+ get('mean').textContent=frac(p,6*q);
+ get('paths').textContent='The two input probabilities are '+frac(rr,den)+' and '+frac(dd,den)+', from their degrees divided by '+den+'. The probability of an antisymmetric click is their product times g/2. Changing a connection changes the input weights.';
+ get('motion').textContent='Using the mean matrix, the predicted scaled curvature 12u² is '+frac(12*p*p,36*q*q)+'. Driving the complex glide directly with the phase difference would give '+frac(12*g*g,36)+' instead. Only the zero test is shared.';
+}
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{mode=b.dataset.add;paint()});
+get('unequal').onclick=()=>{equal=false;paint()};get('equal').onclick=()=>{equal=true;paint()};paint();
+</script>
+</html>

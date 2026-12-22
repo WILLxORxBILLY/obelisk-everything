@@ -1,0 +1,28 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Six controllers, four target labels</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081620;color:#eef6fa;font:16px system-ui}main{max-width:940px;margin:auto;padding:4%}h1{font-size:clamp(22px,4vw,34px);font-weight:500;margin:.2em 0}small,p{color:#afc6d4}section{display:flex;align-items:center;gap:16px}svg{flex:1;min-width:0;width:100%;touch-action:pan-y;cursor:grab}article{flex:0 0 32%}button{padding:12px;border:none;background:#203746;color:white;font:inherit;border-radius:7px;cursor:pointer}button[aria-pressed=true]{color:#10202b;background:#ffbe72}#buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:13px 0}#apply{width:100%;background:#7aebd7;color:#092628}output{display:block;font-size:22px;margin:12px 0}input{width:100%;accent-color:#ffbe72}p{line-height:1.5}footer{border-top:1px solid #36505e;padding-top:12px}@media(max-width:650px){section{display:block}article{padding:0 8px}}
+</style><main><small>OBELISK &nbsp; / &nbsp; FINITE ORBITS</small><h1>Four target labels, six controllers</h1><section><svg viewBox="0 0 490 425" role="img" aria-label="Tetrahedron with an active target vertex and highlighted controller edge"></svg>
+<article><small>Choose a controller</small><div id=buttons></div><output aria-live=polite></output><button id=apply>Apply turn</button><p id=info></p><label>Rotate view<input id=angle type=range min=-70 max=70 value=16></label></article></section>
+<footer>Each vertex is a possible target. Each edge exchanges its two endpoints and fixes the other two. <p>The tetrahedron shows which turns are possible. Its distances have no physical significance.</p></footer></main>
+<script>
+const $=k=>document.querySelector(k), names="ABCD",pairs=["AB","AC","AD","BC","BD","CD"];
+let active="A",edge="AB";
+const verts=[[0,-1,0],[-.816,.333,.471],[.816,.333,.471],[0,.333,-.943]];
+function draw(){
+ let a=+$('#angle').value*Math.PI/180,b=.41;
+ let P=verts.map(([x,y,z])=>{let u=x*Math.cos(a)-z*Math.sin(a),v=z*Math.cos(a)+x*Math.sin(a);return [u,y*Math.cos(b)+v*Math.sin(b),v*Math.cos(b)-y*Math.sin(b)]});
+ for(let d=0;d<2;d++){let m=P.map(v=>v[d]),o=(Math.min(...m)+Math.max(...m))/2;for(let v of P)v[d]=[245,212][d]+197*(v[d]-o)}
+ let t=edge.includes(active)?edge.replace(active,""):active;
+ let content="";
+ for(let s of [...pairs.filter(p=>p!==edge),edge]){
+ let [x,y,z]=P[names.indexOf(s[0])],[u,v,w]=P[names.indexOf(s[1])];
+ content+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+(s===edge?'#ffbe72':'#8aaac3')+'" opacity="'+(s===edge?1:.67+.15*(z+w))+'" stroke-width="'+(s===edge?7:3)+'"/>'}
+ P.forEach(([x,y,z],i)=>{let name=names[i];content+='<circle cx="'+x+'" cy="'+y+'" r="'+(23+z*3)+'" fill="'+(name===active?'#7aebd7':'#203746')+'" stroke="'+(name===t?'#ffbe72':'#a5b9c9')+'" stroke-width="2"/><text x="'+x+'" y="'+(y+7)+'" font-size="21" text-anchor="middle" fill="'+(name===active?'#082729':'white')+'">'+name+'</text>'});
+ $('svg').innerHTML=content;$('output').textContent='Target   '+active+' → '+t;
+ $('#info').textContent=t===active?'The selected edge misses the target. The label stays fixed.':'The selected edge touches the target. Repeating the turn restores it.';
+ document.querySelectorAll('#buttons button').forEach(x=>x.setAttribute('aria-pressed',x.textContent===edge));
+ $('#apply').onclick=()=>{active=t;draw()}
+}
+pairs.forEach(s=>{let el=document.createElement('button');el.textContent=s;el.onclick=()=>{edge=s;draw()};$('#buttons').append(el)});
+$('#angle').oninput=draw;draw()
+</script></html>

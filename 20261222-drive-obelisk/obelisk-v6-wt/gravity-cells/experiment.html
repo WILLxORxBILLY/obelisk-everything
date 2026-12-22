@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tide at two radii · Obelisk</title>
+<style>
+:root{color-scheme:light;--ink:#172b31;--paper:#f8f7f1;--soft:#e5ede8;--muted:#475d62;--line:#c5d1cb;--near:#056b63;--far:#a24423}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1020px;margin:auto;padding:clamp(18px,4vw,46px)}
+p,h1,h2,h3,figure{margin:0}h1,h2,.big{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;line-height:1.12}
+h1{font-size:clamp(39px,6vw,62px);margin:10px 0 14px}
+h2{font-size:clamp(25px,3.4vw,32px);margin-bottom:10px}
+h3,label,summary{font-size:15px;font-weight:650}
+.eyebrow{font-size:12px;color:var(--near);font-weight:700;text-transform:uppercase;letter-spacing:.15em}
+.lead{font-size:clamp(17px,2.1vw,20px);max-width:72ch}
+.small,figcaption,footer{color:var(--muted);font-size:14px}
+.controls,.row,.buttons,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.controls{border-block:1px solid var(--line);padding:15px 0;margin:24px 0;gap:12px 18px}
+.buttons{gap:6px;flex-wrap:nowrap}
+button{background:transparent;color:var(--ink);border:1px solid #9dacaa;border-radius:5px;font:600 15px system-ui,sans-serif;cursor:pointer;min-height:40px;min-width:43px;padding:5px 12px}
+button:hover{background:var(--soft)}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+:focus-visible{outline:3px solid #3278c6;outline-offset:3px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,54px)}.duo>*{min-width:0}
+.near{color:var(--near)}.far{color:var(--far)}
+.big{font-size:clamp(28px,4vw,40px)}
+.metric{margin:17px 0 0}.metric .row{align-items:baseline}
+.metric strong{font-size:clamp(21px,2.9vw,28px);line-height:1.3;letter-spacing:-.03em}
+.track{position:relative;height:16px;margin:8px 1px;background:#e2e5de;border-right:2px solid var(--ink)}
+.bar{position:absolute;right:0;top:0;bottom:0;background:currentColor}
+.marker{position:absolute;top:-4px;width:2px;height:24px;background:var(--ink);box-shadow:0 0 0 1px var(--paper)}
+.legend{margin-top:12px;justify-content:flex-start;gap:10px 22px;font-size:14px}
+svg{display:block;width:100%;height:auto}
+#errors{margin:5px auto 0;max-width:500px}
+.result{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;align-items:center;margin:22px 0 16px;padding:15px 20px;border-left:3px solid var(--near);background:var(--soft)}
+.result b{font-weight:650}.result .big{white-space:nowrap}
+details{border-bottom:1px solid var(--line);padding:10px 0 16px}
+summary{cursor:pointer}details p{margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+th,td{text-align:right;padding:8px 3px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}th{font-weight:600}
+tr.selected{background:var(--soft)}.samples{overflow-x:auto}
+.pairs{margin:34px 0 24px;align-items:center}
+.pairs h2{margin-top:7px}.pairs p+p{margin-top:8px}
+#square{max-width:270px;width:100%;margin:auto}
+#k{width:100%;margin:0;accent-color:var(--near);cursor:pointer;height:36px}
+.output{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 0 8px}
+.output strong{display:block;font-size:26px;line-height:1.3}
+footer{padding:16px 0 0}footer strong{color:var(--ink)}code{font-size:12px;overflow-wrap:anywhere}
+@media(max-width:730px){
+.duo,.result{grid-template-columns:1fr}.duo{gap:23px}.result{padding:14px}
+.controls{margin:18px 0}.buttons{width:100%}.buttons button{flex:1}
+.pairs{grid-template-columns:minmax(80px,1fr) 2.5fr;align-items:start;gap:14px}
+.pairs h2{font-size:24px}.pairs .small{font-size:13px}.pairs .buttons{flex-wrap:wrap}
+.pairs button{padding:4px 7px;min-width:36px}.pairs figure{position:sticky;top:15px}
+.small,figcaption,footer,table{font-size:13px}.metric{margin-top:14px}
+}
+@media(max-width:440px){.pairs{grid-template-columns:1fr}.pairs figure{position:static}.pairs #square{max-width:160px}.pairs figcaption{text-align:center}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">Obelisk &nbsp;·&nbsp; Finite simulation &nbsp;/&nbsp; 11 Dec 2026</p>
+<h1>The tide at two radii</h1>
+<p class="lead">Doubling the radius from 4 to 8 reduced the tangential tidal contrast by a factor of 8.00098 on the finest grid. The radial contrast stayed zero. Explore how the saved measurements approach the expected factor of eight.</p>
+</header>
+<div class="controls">
+<div><h3>Refinement b</h3><p class="small">Coarse to fine</p></div>
+<div role="group" aria-label="Grid divisions" class="buttons" id="refine">
+<button data-b="1">1</button><button data-b="2">2</button><button data-b="4">4</button><button data-b="8">8</button><button data-b="16" aria-pressed="true">16</button>
+</div>
+<div><h3 id="step">Spacing h = 1/16</h3><p class="small" id="events">16 events · 2 quiet ticks</p></div>
+</div>
+<div class="duo">
+<section>
+<h2>Signed contrast</h2>
+<p class="small">For a tangential ray, subtract the normal screen reading from the in-plane reading. Both bars extend left from zero. Vertical marks show the continuum targets.</p>
+<div id="metrics"></div>
+</section>
+<figure>
+<h2>Relative error</h2>
+<div class="legend"><b class="near">● &nbsp;r = 4</b><b class="far">◆ &nbsp;r = 8</b><span class="small">Log scale</span></div>
+<svg id="errors" viewBox="0 0 400 198" role="img" aria-label="Relative error falls at every refinement for both radii. Each horizontal grid line represents a factor of ten."></svg>
+<figcaption id="selectedErrors"></figcaption>
+</figure>
+</div>
+<section class="result" aria-live="polite">
+<div><p class="small">Magnitude ratio &nbsp;|Δ₄ / Δ₈|</p><span class="big" id="ratio">8.000977</span></div>
+<div><p id="verdict"></p><p class="small">All ten pre-pulse contrasts and all twenty radial contrasts were exactly zero.</p></div>
+</section>
+<details>
+<summary>Inspect the exact simulation readings</summary>
+<div class="samples">
+<table aria-label="Tangential measurements and radial controls">
+<thead><tr><th>b</th><th>r = 4</th><th>r = 8</th><th>Radial</th><th>Ratio</th></tr></thead>
+<tbody id="samples"></tbody>
+</table></div>
+<p class="small">The signed fractions are post-pulse outputs of the rational calculation. Ratios and percentages on this page are rounded. For each radius, the scorer compared three neighboring layers at spacing h = 1/b. The two quiet ticks followed b events of energy h, keeping total energy fixed at one.</p>
+</details>
+<section class="duo pairs">
+<figure>
+<svg id="square" viewBox="0 0 128 128" role="img" aria-label="An eight by eight table of ordered pairs. Exactly eight diagonal pairs are fixed under reversal."></svg>
+<figcaption style="text-align:center;margin-top:8px">8 fixed pairs among 64</figcaption>
+</figure>
+<div>
+<p class="eyebrow">Separate example &nbsp;·&nbsp; n = 8</p>
+<h2>Where the outgoing speed changes sign</h2>
+<p class="small">Each event writes to the diagonal, then every row shares its mean. A fixed row has one write across eight entries. With the chosen update, the stored response grows by 1/8 per event.</p>
+<div class="row" style="margin-top:13px"><label for="k">Pulse events k</label><b id="eventCount">8</b></div>
+<input type="range" id="k" min="0" max="16" step="1" value="8">
+<div class="buttons" role="group" aria-label="Saved speed samples">
+<button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+<span class="small">Saved samples</span></div>
+<div class="output" aria-live="polite">
+<div><span class="small">Response k/8</span><strong id="response"></strong></div>
+<div><span class="small">Outgoing dr/dt</span><strong id="speed"></strong></div>
+</div>
+<p id="kind" class="small"></p>
+</div>
+</section>
+<details>
+<summary>What changes when the update changes?</summary>
+<p>After four events and two quiet ticks at eight labels, the full square retained a response of <b>1/2</b>. Marking a single address gave <b>1/16</b>. Pooling only the exterior triangle, including its diagonal, gave <b>8/9</b>. Erasing the state on quiet ticks gave <b>0</b>.</p>
+<p>Relabeling and reindexing left the square result unchanged. The two individual signed transports each preserved the flat form. Averaging their determinants also gave a flat form. The main run averages their matrix outputs before taking the determinant.</p>
+</details>
+<details>
+<summary>How the comparison was made</summary>
+<p>The simulation classified ordered pairs, updated the marked entries and shared each row’s mean. It saved four basis responses per layer. A separate scorer reconstructed a quadratic form from the negative determinant, inverted it and computed curvature using centered radial differences. Each ray has unit local frequency.</p>
+<p>The geometric reading assigns area 4πh² per address, fixes the angular ruler and takes the effective coupling to be 1/2 in these units. This gives a benchmark Δ = −3/r³, known before the experiment. The finest grid had to bring both relative errors below 0.1% and the ratio within 0.01 of eight. Both errors also had to fall at every refinement.</p>
+<p class="small">The page embeds the exact scores produced by <code>score.py</code> from <code>readings.json</code> under <code>protocol.md</code>. Input SHA-256 &nbsp;<code>3e5c90b8423149be257f53ffbb265b9d41d692181a3a56a2bcb62a72a36c888c</code></p>
+</details>
+<footer><strong>Scope.</strong> This tests whether a proposed update and a chosen spherical interpretation reproduce a known continuum result. The samples are computer simulations. These checks do not establish a physical law of gravity.</footer>
+<noscript>Enable JavaScript for the charts. On the finest grid, the signed readings were −12287/262080 and −49151/8388096.</noscript>
+</main>
+<script>
+'use strict';
+// Embedded exact tangential readings from score.py, in ascending b order.
+// The continuum reference is used only to compare these measurements.
+const runs=[
+[1,-47,960,-191,32256],
+[2,-191,4032,-767,130560],
+[4,-767,16320,-3071,523776],
+[8,-3071,65472,-12287,2096640],
+[16,-12287,262080,-49151,8388096]
+].map(([b,a,d,c,e])=>{
+ const val=[a/d,c/e], errors=val.map((z,i)=>Math.abs(z/(-3/[64,512][i])-1));
+ return {b,val,errors,frac:[fraction(a,d),fraction(c,e)],ratio:Math.abs(val[0]/val[1])};
+});
+const el=id=>document.getElementById(id);
+function fraction(a,b){
+ let m=Math.abs(a),n=b;
+ while(n){const r=m%n;m=n;n=r}
+ return (a<0?'−':'')+(Math.abs(a)/m)+(m===b?'':'/'+(b/m));
+}
+function draw(current){
+ const x=i=>68+75*i,y=r=>17+39*(-Math.log10(r)-1);
+ let svg='<g font-family="system-ui,sans-serif" font-size="12.8" fill="#475d62">';
+ svg+='<rect x="'+(x(runs.indexOf(current))-14)+'" y="8" width="28" height="172" rx="5" fill="#e5ede8"/>';
+ ['10%','1%','0.1%','0.01%','0.001%'].forEach((t,i)=>{
+ const yy=17+39*i;
+ svg+='<path d="M56 '+yy+'H390" stroke="'+(i===2?'#677d7e':'#c5d1cb')+'" '+(i===2?'stroke-dasharray="4 4"':'')+'/><text text-anchor="end" x="50" y="'+(yy+4)+'">'+t+'</text>';
+ });
+ runs.forEach((r,i)=>{svg+='<text x="'+x(i)+'" y="194" text-anchor="middle" font-weight="'+(r===current?750:400)+'">'+r.b+'</text>'});
+ ['#056b63','#a24423'].forEach((color,j)=>{
+ const points=runs.map((r,i)=>[x(i),y(r.errors[j])]);
+ svg+='<polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="2.4" '+(j?'stroke-dasharray="6 4"':'')+'/>';
+ points.forEach(([u,v],i)=>{
+ if(runs[i]===current)svg+='<circle cx="'+u+'" cy="'+v+'" r="8" fill="#f8f7f1" stroke="'+color+'"/>';
+ svg+='<g transform="translate('+u+' '+v+')" fill="'+color+'">'+(j?'<path d="M0 -5L5 0L0 5L-5 0Z"/>':'<circle r="4"/>')+'</g>';
+ });
+ });
+ el('errors').innerHTML=svg+'</g>';
+}
+function choose(b){
+ const r=runs.find(d=>d.b===b);
+ document.querySelectorAll('[data-b]').forEach(q=>q.setAttribute('aria-pressed',String(+q.dataset.b===b)));
+ el('step').textContent='Spacing h = '+fraction(1,b);
+ el('events').textContent=b+(b===1?' event':' events')+' · 2 quiet ticks';
+ el('metrics').innerHTML=r.val.map((z,j)=>{
+ const radius=[4,8][j],size=radius*b;
+ return '<div class="metric '+(j?'far':'near')+'"><div class="row"><b>r = '+radius+'</b><strong>−'+Math.abs(z).toFixed(8)+'</strong></div><div class="track"><div class="bar" style="width:'+Math.abs(z)*2000+'%"></div><div class="marker" style="right:'+6000/(radius**3)+'%"></div></div><div class="row small"><span>Target −3/'+radius**3+'</span><span>'+size+' × '+size+' pairs</span></div></div>';
+ }).join('');
+ el('selectedErrors').textContent='At b = '+b+', error is '+(100*r.errors[0]).toFixed(5)+'% at r = 4 and '+(100*r.errors[1]).toFixed(5)+'% at r = 8.';
+ el('ratio').textContent=r.ratio.toFixed(6);
+ el('verdict').textContent=(b===16?'The finest grid passes both thresholds. ':r.errors.every(x=>x<.001)&&Math.abs(r.ratio-8)<.01?'This grid also meets both final tolerances. ':'Further refinement brings both radii closer to their targets. ')+'The ratio is '+(r.ratio-8).toFixed(6)+' above eight.';
+ el('samples').innerHTML=runs.map(t=>'<tr class="'+(t===r?'selected':'')+'"><th>'+t.b+'</th><td>'+t.frac[0]+'</td><td>'+t.frac[1]+'</td><td>0</td><td>'+t.ratio.toFixed(6)+'</td></tr>').join('');
+ draw(r);
+}
+const saved={7:'1/15',8:'0',9:'−1/17'};
+function pulse(k){
+ el('k').value=k;
+ el('eventCount').textContent=k;
+ el('response').textContent=fraction(k,8);
+ el('speed').textContent=saved[k]??fraction(8-k,8+k);
+ el('speed').className=k<8?'near':k>8?'far':'';
+ el('kind').textContent=(k in saved?'Saved simulation sample. ':'Formula only for this event count. ')+'The model gives dr/dt = (8 − k)/(8 + k).';
+ document.querySelectorAll('[data-k]').forEach(q=>q.setAttribute('aria-pressed',String(+q.dataset.k===k)));
+}
+el('square').innerHTML=Array.from({length:64},(_,p)=>{
+ const i=p>>3,j=p%8;
+ return '<rect x="'+(j*16+1)+'" y="'+(i*16+1)+'" width="14" height="14" rx="1.6" fill="'+(i===j?'#056b63':i>j?'#dce5de':'#c7d6d2')+'"/>';
+}).join('');
+document.querySelectorAll('[data-b]').forEach(q=>q.addEventListener('click',()=>choose(+q.dataset.b)));
+document.querySelectorAll('[data-k]').forEach(q=>q.addEventListener('click',()=>pulse(+q.dataset.k)));
+el('k').addEventListener('input',e=>pulse(+e.target.value));
+choose(16);pulse(8);
+</script>
+</body>
+</html>
