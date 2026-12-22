@@ -1,0 +1,40 @@
+# tracker #68 review-fix mutation check: hand ; each test below must FAIL
+test_marker_free_text_keeping_hand_retired_words_is_refused (test_claims_register.StatementCheckFixtureTests) ... test_hand_retired_rule_ignores_stored_line_numbers (test_claims_register.StatementCheckFixtureTests) ... FAIL
+
+======================================================================
+ERROR: test_marker_free_text_keeping_hand_retired_words_is_refused (test_claims_register.StatementCheckFixtureTests) (case='addition')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 744, in test_marker_free_text_keeping_hand_retired_words_is_refused
+    self.assertEqual(result["refused_rows"][f"{cr.CP_PATH}:25"]["reasons"],
+KeyError: 'theory/CURRENT-POSITION.md:25'
+
+======================================================================
+ERROR: test_marker_free_text_keeping_hand_retired_words_is_refused (test_claims_register.StatementCheckFixtureTests) (case='restored')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 744, in test_marker_free_text_keeping_hand_retired_words_is_refused
+    self.assertEqual(result["refused_rows"][f"{cr.CP_PATH}:25"]["reasons"],
+KeyError: 'theory/CURRENT-POSITION.md:25'
+
+======================================================================
+FAIL: test_hand_retired_rule_ignores_stored_line_numbers (test_claims_register.StatementCheckFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 759, in test_hand_retired_rule_ignores_stored_line_numbers
+    self.assertEqual([(e["label"], e["reasons"]) for e in refused],
+AssertionError: Lists differ: [] != [('theory/CURRENT-POSITION.md:31', ['conta[62 chars]d'])]
+
+Second list contains 1 additional elements.
+First extra element 0:
+('theory/CURRENT-POSITION.md:31', ['contains the statement of CL-900, which the register retired by hand'])
+
+- []
++ [('theory/CURRENT-POSITION.md:31',
++   ['contains the statement of CL-900, which the register retired by hand'])]
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.144s
+
+FAILED (failures=1, errors=2)
+tests: 2 failures+errors (subtests counted): 3

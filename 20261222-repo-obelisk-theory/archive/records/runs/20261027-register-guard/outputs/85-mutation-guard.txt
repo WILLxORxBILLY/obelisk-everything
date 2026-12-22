@@ -1,0 +1,86 @@
+# tracker #68 review-fix mutation check: guard ; each test below must FAIL
+test_scratch_rebuild_refuses_the_noted_lines (test_claims_register.StatementCheckRepositoryTests) ... FAIL
+test_build_refuses_and_writes_nothing (test_claims_register.StatementCheckRepositoryTests) ... FAIL
+test_reviewers_planted_notes_are_refused (test_claims_register.StatementCheckFixtureTests) ... FAIL
+test_marker_free_text_keeping_hand_retired_words_is_refused (test_claims_register.StatementCheckFixtureTests) ... 
+======================================================================
+ERROR: test_marker_free_text_keeping_hand_retired_words_is_refused (test_claims_register.StatementCheckFixtureTests) (case='addition')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 744, in test_marker_free_text_keeping_hand_retired_words_is_refused
+    self.assertEqual(result["refused_rows"][f"{cr.CP_PATH}:25"]["reasons"],
+KeyError: 'theory/CURRENT-POSITION.md:25'
+
+======================================================================
+ERROR: test_marker_free_text_keeping_hand_retired_words_is_refused (test_claims_register.StatementCheckFixtureTests) (case='restored')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 744, in test_marker_free_text_keeping_hand_retired_words_is_refused
+    self.assertEqual(result["refused_rows"][f"{cr.CP_PATH}:25"]["reasons"],
+KeyError: 'theory/CURRENT-POSITION.md:25'
+
+======================================================================
+FAIL: test_scratch_rebuild_refuses_the_noted_lines (test_claims_register.StatementCheckRepositoryTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 530, in test_scratch_rebuild_refuses_the_noted_lines
+    self.assertEqual(carrier, REFUSED_LINES)
+AssertionError: Items in the second set but not the first:
+('theory/formalization/RULES.md', 162)
+('theory/CURRENT-POSITION.md', 91)
+('theory/CURRENT-POSITION.md', 271)
+('theory/formalization/RULES.md', 52)
+('theory/CURRENT-POSITION.md', 77)
+('theory/CURRENT-POSITION.md', 100)
+('theory/formalization/RULES.md', 139)
+('theory/formalization/RULES.md', 26)
+('theory/formalization/RULES.md', 159)
+('theory/formalization/RULES.md', 29)
+('theory/CURRENT-POSITION.md', 25)
+('theory/CURRENT-POSITION.md', 31)
+('theory/CURRENT-POSITION.md', 37)
+('theory/CURRENT-POSITION.md', 275)
+('theory/CURRENT-POSITION.md', 69)
+('theory/formalization/RULES.md', 143)
+('theory/CURRENT-POSITION.md', 49)
+('theory/CURRENT-POSITION.md', 110)
+('theory/CURRENT-POSITION.md', 122)
+('theory/formalization/RULES.md', 158)
+('theory/CURRENT-POSITION.md', 35)
+('theory/CURRENT-POSITION.md', 102)
+('theory/formalization/RULES.md', 51)
+('theory/formalization/RULES.md', 144)
+('theory/CURRENT-POSITION.md', 120)
+('theory/CURRENT-POSITION.md', 59)
+('theory/CURRENT-POSITION.md', 27)
+
+======================================================================
+FAIL: test_build_refuses_and_writes_nothing (test_claims_register.StatementCheckRepositoryTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 574, in test_build_refuses_and_writes_nothing
+    self.assertEqual(code, 1, err)
+AssertionError: 0 != 1 : 
+
+======================================================================
+FAIL: test_reviewers_planted_notes_are_refused (test_claims_register.StatementCheckFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 782, in test_reviewers_planted_notes_are_refused
+    self.assertEqual(sorted(e["reasons"] for e in new_refused.values()), sorted(r for _, r in plants.values()))
+AssertionError: Lists differ: [] != [['dated-note word: Revised'], ['dated-not[65 chars]01']]
+
+Second list contains 3 additional elements.
+First extra element 0:
+['dated-note word: Revised']
+
+- []
++ [['dated-note word: Revised'],
++  ['dated-note word: Supersedes'],
++  ['dated-note word: withdrew', 'W- tag: W-1001']]
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.269s
+
+FAILED (failures=3, errors=2)
+tests: 4 failures+errors (subtests counted): 5

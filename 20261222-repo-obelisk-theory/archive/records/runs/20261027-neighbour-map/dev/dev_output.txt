@@ -1,0 +1,23 @@
+# tracker #56 development output, 2026-10-27, before predictions; /usr/bin/python3 3.9.6; HEAD 9b75045 at the time; machine shared with two other simulations (timings inflated)
+# timing.py (one point: h 0.6, departure 0.4 both cells, 45 deg; FULL at max_step 0.01 and 0.005, package default quadrature):
+tent 0.01 grad pair 0.574s lone 0.0001s run pair 35.15s (9 steps) lone 0.000s disp 0.02219 proxy 0.02724
+tent 0.005 grad pair 0.540s lone 0.0000s run pair 71.61s (18 steps) lone 0.001s disp 0.02219 proxy 0.02724
+sector 0.01 grad pair 0.022s lone 0.0000s run pair 0.84s (5 steps) lone 0.000s disp 0.00936 proxy 0.01101
+sector 0.005 grad pair 0.022s lone 0.0000s run pair 1.03s (10 steps) lone 0.001s disp 0.00926 proxy 0.01101
+sweep 0.01 grad pair 0.533s lone 0.0000s run pair 56.81s (18 steps) lone 0.001s disp 0.02301 proxy 0.04999
+sweep 0.005 grad pair 0.508s lone 0.0000s run pair 110.56s (35 steps) lone 0.002s disp 0.02302 proxy 0.04999
+# dev_quadrature.py (probe C's own points; ref = probe C's published FULL at default quadrature, max_step 0.01;
+#   def/low = package default / z_sub 2 z_order 6 probes 12; P0 = start-gradient screen; P2 = P0 averaged with the
+#   same at the lone-moved configuration (not used); run025def = FULL at max_step 0.025 default; run01low = FULL at 0.01 low):
+sector h0.60 r1.20 45 ref 0.0273 | def P0 0.0355 P2 0.0294 (0.1s) | low P0 0.0355 P2 0.0294 (0.1s) | run025def 0.0264 (0.8s, 6 steps) | run01low 0.0273 (2.1s, 13 steps)
+sector h0.60 r1.20 75 ref 0.0102 | def P0 0.0144 P2 0.0114 (0.0s) | low P0 0.0144 P2 0.0114 (0.0s) | run025def 0.0103 (0.7s, 6 steps) | run01low 0.0102 (1.5s, 14 steps)
+sector h0.75 r0.45 45 ref 0.0027 | def P0 0.0030 P2 0.0028 (0.0s) | low P0 0.0030 P2 0.0028 (0.1s) | run025def 0.0027 (0.1s, 1 steps) | run01low 0.0027 (0.2s, 2 steps)
+sector h0.45 r1.50 75 ref 0.0115 | def P0 0.0152 P2 0.0121 (0.8s) | low P0 0.0152 P2 0.0121 (0.8s) | run025def 0.0115 (1.1s, 7 steps) | run01low 0.0115 (3.2s, 17 steps)
+sweep h0.60 r1.20 45 ref 0.0378 | def P0 0.0644 P2 0.0450 (1.5s) | low P0 0.0644 P2 0.0450 (0.2s) | run025def 0.0378 (32.8s, 10 steps) | run01low 0.0378 (11.9s, 24 steps)
+sweep h0.60 r1.20 75 ref 0.0108 | def P0 0.0220 P2 0.0141 (1.3s) | low P0 0.0220 P2 0.0141 (0.2s) | run025def 0.0108 (32.0s, 11 steps) | run01low 0.0108 (10.1s, 26 steps)
+sweep h0.75 r0.45 45 ref 0.0099 | def P0 0.0625 P2 0.0312 (0.5s) | low P0 0.0625 P2 0.0312 (0.1s) | run025def 0.0099 (39.9s, 25 steps) | run01low 0.0099 (7.4s, 27 steps)
+sweep h0.45 r1.50 75 ref 0.0088 | def P0 0.0152 P2 0.0107 (1.6s) | low P0 0.0152 P2 0.0107 (0.2s) | run025def 0.0088 (30.6s, 10 steps) | run01low 0.0088 (8.4s, 24 steps)
+tent h0.60 r1.20 45 ref 0.0314 | def P0 0.0343 P2 0.0311 (1.4s) | low P0 0.0343 P2 0.0311 (0.2s) | run025def 0.0314 (16.9s, 5 steps) | run01low 0.0314 (4.5s, 11 steps)
+tent h0.60 r1.20 75 ref 0.0130 | def P0 0.0154 P2 0.0132 (1.1s) | low P0 0.0154 P2 0.0132 (0.1s) | run025def 0.0130 (12.4s, 5 steps) | run01low 0.0130 (4.7s, 12 steps)
+tent h0.75 r0.45 45 ref 0.0172 | def P0 0.0274 P2 0.0177 (1.5s) | low P0 0.0274 P2 0.0177 (0.2s) | run025def 0.0172 (18.5s, 6 steps) | run01low 0.0172 (3.3s, 8 steps)
+tent h0.45 r1.50 75 ref 0.0105 | def P0 0.0122 P2 0.0106 (1.2s) | low P0 0.0122 P2 0.0106 (0.2s) | run025def 0.0105 (14.4s, 5 steps) | run01low 0.0105 (4.7s, 12 steps)

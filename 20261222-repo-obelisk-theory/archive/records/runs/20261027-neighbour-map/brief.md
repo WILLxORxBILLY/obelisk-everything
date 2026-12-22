@@ -1,0 +1,7 @@
+# Brief: neighbour effect on a "lone" cell (tracker #56)
+
+From the head to ratchet (second instance), 2026-10-27, after 9b75045.
+
+From #52 item 2: the real-motion scope's "not lone" rule (about 30 degrees, SCOPE §4) was taken from #30's meeting threshold, not from an interaction bound; the audit's probe found a neighbour at 45 degrees shifts a cell's one-window end by up to 0.038. On real text every writer on one subject is a cell in the same space, so W-035 ("lone cells only") needs a rule that can be checked.
+
+Task: with the package's own multi-cell flow, map the displacement of a cell's one-window end caused by one neighbour against angle (15–180 degrees), the neighbour's height and departure and the cell's own, on the reader's grid, under tent, sector and sweep; the smallest angle beyond which the displacement is below 0.01 and below 0.003 per drawing; where the drawings differ; reconcile the 49–170 degree interaction range; a one-page proposed loneness rule as a displacement bound (not an angle) with the data a reader must supply. Predictions committed before the run (92e818c); budget 25 minutes on 3 workers; two named departure conversions (0.10 and 0.25 cone units per level), neither selected; a screen of every grid point plus targeted full runs accepted since a full map would take about 100 CPU-hours. Stage 2 (settling the sweep) was asked for after stage 1 and not pre-declared. Synthetic only; W-030's recorded scope quoted; nothing adopted; no package change. Cite tracker #56.

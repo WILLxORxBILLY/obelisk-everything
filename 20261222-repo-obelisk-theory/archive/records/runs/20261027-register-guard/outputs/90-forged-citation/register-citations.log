@@ -1,0 +1,12 @@
+cwd: /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones90/forged-citation
+command: ["/Library/Developer/CommandLineTools/usr/bin/python3", "-I", "-B", "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones90/forged-citation/.github/scripts/claims_register.py", "check", "--citations"]
+Claims register citation check (tracker #68). The register is not written.
+register theory/CLAIMS.jsonl: 285 rows, sha256 d6e517c3efcc1cc77480787dc929e72ffd9c1d7f9b17f86734564cc84721d298
+checked: 285 rows, 2902 fields; 166 TC- citations, 133 W- citations, 482 approval keys, 4 successor ids
+fields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, approvals, tc, successor_id) resolved whatever their form; existence only
+  DANGLING CL-007 tc_applied.text: TC-099 (no theory/changes/TC-099-*.md)
+  DANGLING CL-007 tc_applied.text: W-099 (not a key in theory/APPROVALS.jsonl)
+register sha256 after: d6e517c3efcc1cc77480787dc929e72ffd9c1d7f9b17f86734564cc84721d298 (unchanged)
+FAIL: 2 citations do not resolve
+
+status: fail; exit_code: 1; reason: see log

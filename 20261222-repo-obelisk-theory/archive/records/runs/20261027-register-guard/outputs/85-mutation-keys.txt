@@ -1,0 +1,35 @@
+# tracker #68 review-fix mutation check: keys ; each test below must FAIL
+test_reviewers_forged_builder_field_keys_fail (test_claims_register.StatementCheckFixtureTests) ... 
+======================================================================
+FAIL: test_reviewers_forged_builder_field_keys_fail (test_claims_register.StatementCheckFixtureTests) (row='CL-002')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 841, in test_reviewers_forged_builder_field_keys_fail
+    self.assertEqual(code, cr.EXIT_DIFFER, out)
+AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.
+register theory/CLAIMS.jsonl: 285 rows, sha256 140967a94980c656bacef48befd5608b8c908ae428b1a5565360ebcd1e02c896
+checked: 142 rows, 174 fields; 157 TC- citations, 115 W- citations, 120 approval keys, 0 successor ids
+fields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, approvals, tc, successor_id) resolved whatever their form; existence only
+register sha256 after: 140967a94980c656bacef48befd5608b8c908ae428b1a5565360ebcd1e02c896 (unchanged)
+PASS: every cited TC- record, W- approval, approval key and successor id exists (existence only).
+
+
+======================================================================
+FAIL: test_reviewers_forged_builder_field_keys_fail (test_claims_register.StatementCheckFixtureTests) (row='CL-006')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 841, in test_reviewers_forged_builder_field_keys_fail
+    self.assertEqual(code, cr.EXIT_DIFFER, out)
+AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.
+register theory/CLAIMS.jsonl: 285 rows, sha256 84dcdba61e692e22d8d2f610d7c847c5c97d77b51f2e30f646d390375f0a8c15
+checked: 142 rows, 174 fields; 157 TC- citations, 115 W- citations, 120 approval keys, 0 successor ids
+fields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, approvals, tc, successor_id) resolved whatever their form; existence only
+register sha256 after: 84dcdba61e692e22d8d2f610d7c847c5c97d77b51f2e30f646d390375f0a8c15 (unchanged)
+PASS: every cited TC- record, W- approval, approval key and successor id exists (existence only).
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.098s
+
+FAILED (failures=2)
+tests: 1 failures+errors (subtests counted): 2

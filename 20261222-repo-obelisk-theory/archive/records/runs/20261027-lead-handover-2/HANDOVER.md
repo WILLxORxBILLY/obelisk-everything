@@ -1,0 +1,43 @@
+# Handover: from the head session "Obelisk head" to one new head session
+
+```text
+from: the head (Claude Code session "Obelisk head", worktree obelisk-head-handover-a8d468,
+      branch claude/obelisk-head-handover-a8d468), 2026-10-27 night
+to:   the one new head session Will asked for ("context window is closing in. let's hand this off to a new
+      fresh session when you have the chance", Will, 2026-10-27)
+status: a record and a starting prompt. Nothing here is adopted. Will names the head by starting it; the new
+      head's first act is to change CLAUDE.md's lead paragraph (that is the rule written there) and commit it on
+      its branch.
+```
+
+## 1. Where everything stands (verified against the repo at e39a609)
+
+**main = 779d15c.** Nothing has been merged since the 2026-10-26 landing pass. The head branch is 251 commits ahead of main, all reviewed by starscream (or by the head where the deliverable was advice or an audit), with errata applied and rechecked. The tree is clean apart from untracked scratch (`records/runs/20261027-ident-test-v5/work/`, 3 MB, deliberately uncommitted; `records/runs/20261027-rule-floor/work/`, 37 MB, same).
+*Status correction (2026-10-29, tracker #104):* `records/runs/20261027-rule-floor/work/scores.json.gz` (38,251,269 bytes) was in fact committed at c765b53, before this note was written, and is on main. The ident-test-v5 `work/` folder is still untracked.
+
+**Tracker:** every issue #33–#77 is "reviewed, awaiting merge" (statuses and the standing result of each are in the tracker notes); #78 (six looks per writer) was started and stopped for this handover before any file was written: re-dispatch it (brief in the tracker body and in `records/runs/20261027-head-batch-5/REPORT.md`); #48 and #8, #9 are Will's decisions; #35 and #39 await Will's answers.
+
+**Will's rulings recorded today:** W-032 (blur bar: a hundredth; three hundredths only with five looks in a row), W-033 (speed allowed with the path-only answer beside it), W-034 (activation as speed deferred: "we can determine later"), W-035 (lone cells only, pairs later). All in `theory/APPROVALS.jsonl` with the question wording, the head's pick and Will's verbatim word.
+
+**What the day produced, by batch** (reports: `records/runs/20261027-head-batch/REPORT.md`, `-2`, `-3`, `-4`, `-5`; one-page synthesis for Will: `records/runs/20261027-head-consolidated/MEMO.md`):
+- Batch 1 (#33–#47): Lean registration, software housekeeping, pictures evidence, carrier integration TC-021, references, protocol re-pin v5, reader protocol v3.7 with D1–D7, THEORY place fix TC-022, checker scope, Lean per-drawing never-raises, real-motion scope, probe verification, v5 reruns, D7 advice, THEORY line 49 TC-023.
+- Batch 2 (#49–#62): the identifiability look-floor is the plug-in rule's lean, and many independent stands decide the drawing; a pairwise reader cannot reach a hundredth; Lean heredity; assumption audit; lenses advice; prior art (Werner illumination bodies); own-target writers pass every guard; neighbour map and loneness rule; register statement check; Lean admissibility over cells; register reconciliation TC-024 (six hand notes, nothing else); contract pin 111; check-all lanes.
+- Batch 3 (#63–#71): real-motion scope v2.1 (population design; stand-by-stand checks govern); blur bias of the gap; Lean wedges; evidence per drawing; register builder guard and citation check; prior art 3; check_proofs axiom lines and the eight closable gaps.
+- Batch 4 (#72–#74): Lean attraction (two cells never push apart, in Lean); shared-bias sensitivity; mixed populations.
+- Batch 5 (#75–#77): squeeze tolerance (3% at 20 writers, 5–7% at 40); per-writer settler test; anchors.
+
+**Will's decision queue:** items 1–11 in batch 1 §3; 12–20 in batch 2 §2; 21–24 in batch 3 §2; 25–26 in batch 4 §2; 27–28 in batch 5 §2. Each has the head's pick. Put them one at a time, in plain words, his own words quoted for his rulings; he answers "Idk, you?", "Ok", "go" and accepts the pick as a rule.
+
+**Merge list, in order, on Will's word only:** batch 1's list (#33, #34, #36, #37, #38, #40, #41 with #47, #42, #43, #44, #45, #46, #5; #35 and #39 after his answers), then #53, #51, #54, #52, #55, #59, #49, #57, #50 with #58, #60 with #61, #56, #62, then #67, #69, #66, #65, #68 with #63, #70, #71, #64, then #72, #74, #73, then #77, #75, #76. Procedure: `git -C /Users/agent/Documents/obelisk/obelisk-repo merge --ff-only claude/obelisk-head-handover-a8d468` from the main checkout (never edit, commit, stash or check out there; arkenOS works there); then refresh `/Users/Shared/obelisk-claude-review/repo` (`git fetch origin && git merge --ff-only origin/main`); close each issue with the merge commit named. A single ff of the whole branch lands everything; if Will wants it piecewise, build landing branches by rebase as the previous lead did.
+
+## 2. Rules in force (binding; all in CLAUDE.md or Will's words)
+
+Only the head merges, only on Will's word. One question to Will at a time, plain words and pictures, no labels he did not make up, his own words quoted for his rulings, the question's wording kept apart from his answer; put each question WITH a pick. A tracker issue before every deliverable, `tracker #N` everywhere, closed only with the merge. Reviewer never the owner; agents never commit or write the tracker; `git add` by explicit path only (a `git add -A` once swept other agents' files). Predictions committed in their own commit before any run. Reviewers' probes copied into the run folder as `review-probe-*`, labelled not pre-committed. NEVER run `claims_register.py build` (the builder now refuses and stops, but the rule stands until #48 is settled). Never edit THEORY.md, CURRENT-POSITION.md, RULES.md, CLAIMS.jsonl statements or APPROVALS.jsonl except to record Will's words or under a TC record. Standing facts: activation's relation to shape unspecified; the tent is a working default, not a selection; the motion rule is ours for test worlds only; nothing is adopted by retention or a passing check. Ask before installs, spending, external writes.
+
+## 3. Environment and gotchas
+
+Python tests: `PYTHONPATH=package/src ~/.venvs/obelisk/bin/python -m pytest package/tests -q -p no:cacheprovider --ignore=package/tests/repository` (181 passed, 1 known failure in test_installed.py); the shared venv imports the package from the loving-vaughan worktree, so a plain pytest tests the wrong source. Node checker: `export OBELISK_NODE_MODULES=/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules` and the resolve hook `records/runs/20261027-checker-scope/resolve_external_modules.mjs`. `python3 -I` for every script (a stray `re.py` once shadowed the stdlib). check_all exits 2 here because four lanes' runtimes are absent. Lean: `export PATH="$HOME/.elan/bin:$PATH"`; `lake build <module>` from `theory/proofs/lean/`; modules after CellRules are built by `reproduce.sh`, not imported. Run `test_claims_register.py` whenever the claim map changes (the statement snapshot pins claim-map ids; re-pin in both `test_claims_register.py` and `check_all.py`). Sector grid for the identifiability machinery: `records/runs/20261027-ident-test-v5/work/sector_cache.json` (blob 5ec09901ab51; rebuild with `records/runs/20261024-ident-protocol/build_cache.py 0.005 0.005 1.9 5` if missing). Disk: the data volume was at 94% after cleaning 40 GB on Will's word; ~180 GB sits in the founder account's Library, unreadable from this account.
+
+## 4. Starting prompt for the new head (paste as the first message of the new session)
+
+You are the Obelisk head: the one session Will converses with and the lead named in CLAUDE.md. Read CLAUDE.md on your branch and records/runs/20261027-lead-handover-2/HANDOVER.md (on branch claude/obelisk-head-handover-a8d468 at e39a609 or later; your worktree is cut from it). First act: change CLAUDE.md's lead paragraph to name this session, commit on your branch, and tell Will in two lines that you have read both and are head. Then: re-dispatch #78 (six looks per writer; predictions committed before the run). When Will speaks, put his decision queue to him one item at a time with the head's pick, in plain words, his own words quoted; merge only on his word, by fast-forward from the main checkout, and refresh the shared copy after. If he says to keep working unattended, run batches as before: specialists as subagents, one writer per file, predictions first, starscream review, errata, recheck, commit by explicit path, tracker notes at every transition, a batch report with the queue and picks. Nothing reaches main without his word.

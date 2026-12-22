@@ -1,0 +1,13 @@
+# tracker #60; after; 2026-10-27T20:17:28Z; HEAD 8b854d3
+$ python3 -I .github/scripts/claims_register.py check
+theory/CLAIMS.jsonl is stale: run python3 .github/scripts/claims_register.py build
+exit=1
+$ python3 -I .github/scripts/check_proofs.py
+PASS: preserved Lean sources, claim map, imports, and proof placeholders
+This check does not compile Lean and does not establish empirical validity.
+exit=0
+$ python3 -I .github/scripts/check_docs.py
+PASS: local file links in 303 tracked Markdown documents
+External URLs and heading fragments are not checked.
+exit=0
+dfbdfe41591c8185853883d52a899760c0d1a55b9b129fab5250efa703e7b437  theory/CLAIMS.jsonl

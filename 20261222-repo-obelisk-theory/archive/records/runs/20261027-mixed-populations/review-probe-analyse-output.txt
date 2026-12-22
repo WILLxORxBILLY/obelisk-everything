@@ -1,0 +1,36 @@
+gate 20 tent (99, [98, 0, 1], [97, 0, 2], 663, 50, 1) (99, [98, 0, 1], [97, 0, 2], 663, 50, 1) True
+gate 20 sector (100, [0, 100, 0], [0, 100, 0], 836, 13, 0) (100, [0, 100, 0], [0, 100, 0], 836, 13, 0) True
+gate 20 sweep (100, [0, 0, 100], [0, 0, 100], 1935, 106, 0) (100, [0, 0, 100], [0, 0, 100], 1935, 106, 0) True
+gate 40 tent (50, [50, 0, 0], [50, 0, 0], 665, 50, 0) (50, [50, 0, 0], [50, 0, 0], 665, 50, 0) True
+gate 40 sector (50, [0, 50, 0], [0, 50, 0], 836, 13, 0) (50, [0, 50, 0], [0, 50, 0], 836, 13, 0) True
+gate 40 sweep (50, [0, 0, 50], [0, 0, 50], 1935, 106, 0) (50, [0, 0, 50], [0, 0, 50], 1935, 106, 0) True
+GATE True
+main cells compared 150, differing 0
+stand tables differing: 0
+route_random: never held within the looks 1480/4000; among PS-passing 571/2297; by drawing (pass, unheld) {'sector': [660, 313], 'tent': [507, 38], 'sweep': [1130, 220]}
+
+Adversarial: timed error % among named (named) and R_p / R_s flagged among wrong, settlers on another drawing's path
+N20 truth tent   chord toward sector: 58%(200) Rp 19/117 Rs 0 conf [83, 117, 0] | 94%(200) Rp 6/188 Rs 0 conf [12, 188, 0] | 100%(200) Rp 2/200 Rs 0 conf [0, 200, 0] | 100%(200) Rp 0/200 Rs 0 conf [0, 200, 0]
+N20 truth tent   route toward sector: 49%(200) Rp 13/98 Rs 0 conf [102, 98, 0] | 90%(200) Rp 11/179 Rs 0 conf [21, 179, 0] | 98%(200) Rp 2/196 Rs 0 conf [4, 196, 0] | 100%(200) Rp 0/200 Rs 0 conf [0, 200, 0]
+N20 truth tent   chord toward sweep : 68%(200) Rp 72/135 Rs 4 conf [65, 0, 135] | 96%(200) Rp 63/191 Rs 23 conf [9, 0, 191] | 100%(200) Rp 29/199 Rs 40 conf [1, 0, 199] | 100%(200) Rp 6/200 Rs 75 conf [0, 0, 200]
+N20 truth tent   route toward sweep : 96%(200) Rp 40/192 Rs 0 conf [8, 0, 192] | 100%(200) Rp 6/199 Rs 0 conf [1, 0, 199] | 100%(200) Rp 0/200 Rs 7 conf [0, 0, 200] | 100%(200) Rp 0/200 Rs 10 conf [0, 0, 200]
+N20 truth sector chord toward tent  : 0%(200) Rp 0/1 Rs 1 conf [1, 199, 0] | 8%(200) Rp 2/17 Rs 16 conf [15, 183, 2] | 50%(200) Rp 48/100 Rs 98 conf [52, 100, 48] | 100%(200) Rp 193/200 Rs 200 conf [7, 0, 193]
+N20 truth sector route toward tent  : 0%(200) Rp 0/0 Rs 0 conf [0, 200, 0] | 5%(200) Rp 2/10 Rs 1 conf [8, 190, 2] | 38%(200) Rp 25/76 Rs 32 conf [51, 124, 25] | 98%(200) Rp 148/197 Rs 122 conf [48, 3, 149]
+N20 truth sector chord toward sweep : 12%(200) Rp 11/24 Rs 0 conf [13, 176, 11] | 54%(200) Rp 71/108 Rs 13 conf [33, 92, 75] | 95%(200) Rp 143/190 Rs 37 conf [2, 10, 188] | 100%(200) Rp 6/200 Rs 75 conf [0, 0, 200]
+N20 truth sector route toward sweep : 35%(200) Rp 57/70 Rs 0 conf [6, 130, 64] | 91%(200) Rp 137/182 Rs 0 conf [4, 18, 178] | 100%(200) Rp 42/200 Rs 7 conf [0, 0, 200] | 100%(200) Rp 0/200 Rs 10 conf [0, 0, 200]
+N20 truth sweep  chord toward tent  : 0%(200) Rp 0/0 Rs 0 conf [0, 0, 200] | 0%(200) Rp 0/0 Rs 0 conf [0, 0, 200] | 0%(200) Rp 0/1 Rs 0 conf [1, 0, 199] | 4%(200) Rp 0/7 Rs 7 conf [7, 0, 193]
+N20 truth sweep  route toward tent  : 0%(200) Rp 0/0 Rs 0 conf [0, 0, 200] | 0%(200) Rp 0/1 Rs 1 conf [1, 0, 199] | 2%(200) Rp 1/3 Rs 1 conf [3, 0, 197] | 26%(200) Rp 3/51 Rs 23 conf [48, 3, 149]
+N20 truth sweep  chord toward sector: 3%(200) Rp 0/6 Rs 0 conf [6, 0, 194] | 35%(200) Rp 10/70 Rs 0 conf [60, 10, 130] | 94%(200) Rp 70/187 Rs 0 conf [52, 135, 13] | 100%(200) Rp 0/200 Rs 0 conf [0, 200, 0]
+N20 truth sweep  route toward sector: 3%(200) Rp 0/6 Rs 0 conf [6, 0, 194] | 29%(200) Rp 8/58 Rs 0 conf [49, 9, 142] | 87%(200) Rp 58/174 Rs 0 conf [58, 116, 26] | 100%(200) Rp 0/200 Rs 0 conf [0, 200, 0]
+N40 truth tent   chord toward sector: 46%(100) Rp 6/46 Rs 0 conf [54, 46, 0] | 98%(100) Rp 0/98 Rs 0 conf [2, 98, 0] | 100%(100) Rp 0/100 Rs 0 conf [0, 100, 0] | 100%(100) Rp 0/100 Rs 0 conf [0, 100, 0]
+N40 truth tent   route toward sector: 37%(100) Rp 7/37 Rs 0 conf [63, 37, 0] | 95%(100) Rp 1/95 Rs 0 conf [5, 95, 0] | 100%(100) Rp 0/100 Rs 0 conf [0, 100, 0] | 100%(100) Rp 0/100 Rs 1 conf [0, 100, 0]
+N40 truth tent   chord toward sweep : 68%(100) Rp 38/68 Rs 5 conf [32, 0, 68] | 99%(100) Rp 26/99 Rs 26 conf [1, 0, 99] | 100%(100) Rp 6/100 Rs 55 conf [0, 0, 100] | 100%(100) Rp 0/100 Rs 71 conf [0, 0, 100]
+N40 truth tent   route toward sweep : 100%(100) Rp 19/100 Rs 2 conf [0, 0, 100] | 100%(100) Rp 0/100 Rs 7 conf [0, 0, 100] | 100%(100) Rp 0/100 Rs 4 conf [0, 0, 100] | 100%(100) Rp 0/100 Rs 9 conf [0, 0, 100]
+N40 truth sector chord toward tent  : 0%(100) Rp 0/0 Rs 0 conf [0, 100, 0] | 3%(100) Rp 0/3 Rs 3 conf [3, 97, 0] | 47%(100) Rp 16/47 Rs 47 conf [31, 53, 16] | 100%(100) Rp 99/100 Rs 100 conf [1, 0, 99]
+N40 truth sector route toward tent  : 0%(100) Rp 0/0 Rs 0 conf [0, 100, 0] | 2%(100) Rp 1/2 Rs 1 conf [1, 98, 1] | 27%(100) Rp 6/27 Rs 17 conf [21, 73, 6] | 100%(100) Rp 80/100 Rs 93 conf [20, 0, 80]
+N40 truth sector chord toward sweep : 3%(100) Rp 0/3 Rs 0 conf [3, 97, 0] | 53%(100) Rp 31/53 Rs 6 conf [22, 47, 31] | 100%(100) Rp 83/100 Rs 50 conf [4, 0, 96] | 100%(100) Rp 0/100 Rs 71 conf [0, 0, 100]
+N40 truth sector route toward sweep : 18%(100) Rp 16/18 Rs 0 conf [2, 82, 16] | 95%(100) Rp 85/95 Rs 2 conf [0, 5, 95] | 100%(100) Rp 18/100 Rs 4 conf [0, 0, 100] | 100%(100) Rp 0/100 Rs 9 conf [0, 0, 100]
+N40 truth sweep  chord toward tent  : 0%(100) Rp 0/0 Rs 0 conf [0, 0, 100] | 0%(100) Rp 0/0 Rs 0 conf [0, 0, 100] | 0%(100) Rp 0/0 Rs 0 conf [0, 0, 100] | 1%(100) Rp 0/1 Rs 1 conf [1, 0, 99]
+N40 truth sweep  route toward tent  : 0%(100) Rp 0/0 Rs 0 conf [0, 0, 100] | 0%(100) Rp 0/0 Rs 0 conf [0, 0, 100] | 0%(100) Rp 0/0 Rs 0 conf [0, 0, 100] | 20%(100) Rp 0/20 Rs 16 conf [20, 0, 80]
+N40 truth sweep  chord toward sector: 0%(100) Rp 0/0 Rs 0 conf [0, 0, 100] | 21%(100) Rp 0/21 Rs 0 conf [21, 0, 79] | 97%(100) Rp 36/97 Rs 0 conf [35, 62, 3] | 100%(100) Rp 0/100 Rs 0 conf [0, 100, 0]
+N40 truth sweep  route toward sector: 0%(100) Rp 0/0 Rs 0 conf [0, 0, 100] | 15%(100) Rp 0/15 Rs 0 conf [15, 0, 85] | 92%(100) Rp 35/92 Rs 0 conf [40, 52, 8] | 100%(100) Rp 0/100 Rs 1 conf [0, 100, 0]

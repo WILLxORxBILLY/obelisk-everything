@@ -1,0 +1,10 @@
+timescale_check (tracker #43): seeds 0-59, sigmas (0.01, 0.03), 8 draws, k grid 45 values 1/64..32; wall 23.5 s; held-at-end reads 0
+sigma 0.01 n 1: trials 1440; clock 2.2% (31); free_cell 20.5% (295); free_global 9.2% (133)
+sigma 0.01 n 2: trials 1440; clock 0.3% (4); free_cell 10.0% (144); free_global 3.6% (52)
+sigma 0.01 n 5: trials 1440; clock 0.2% (3); free_cell 8.3% (120); free_global 3.7% (53)
+  sigma 0.01, n 5: fitted global rates (tent, sector, sweep) seen: (0.841, 1, 0.297), (1, 0.707, 0.42), (2, 1.41, 1)
+sigma 0.03 n 1: trials 1440; clock 17.8% (256); free_cell 42.4% (611); free_global 34.2% (492)
+sigma 0.03 n 2: trials 1440; clock 8.8% (126); free_cell 33.8% (487); free_global 21.9% (315)
+sigma 0.03 n 5: trials 1440; clock 4.7% (67); free_cell 24.5% (353); free_global 15.1% (218)
+  sigma 0.03, n 5: fitted global rates (tent, sector, sweep) seen: (0.841, 1, 0.354), (1, 0.841, 0.42), (2, 1.41, 1), (2, 1.68, 1)
+/usr/bin/python3 -u records/runs/20261027-real-motion-scope/timescale_check.p  108.72s user 0.82s system 444% cpu 24.637 total

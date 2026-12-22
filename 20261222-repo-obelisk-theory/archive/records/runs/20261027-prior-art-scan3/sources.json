@@ -1,0 +1,511 @@
+{
+ "tracker": "tracker #69",
+ "run": "records/runs/20261027-prior-art-scan3",
+ "fetched_by": "skyfire",
+ "date": "2026-10-27",
+ "note": "Every URL fetched for tracker #69 (curl or WebFetch) and every WebSearch query. 'metadata only' = a record or abstract was read and the work itself was not opened. Search results are discovery, not evidence. Downloads were kept in skyfire's session scratchpad and are not committed. Three fetches marked 'added' were made for the revision after review cfa62a2.",
+ "fetches": [
+  {
+   "url": "https://www.ifs.org.uk/wps/cwp0209.pdf",
+   "date": "2026-10-27",
+   "tool": "curl",
+   "target": "a",
+   "status": "failed",
+   "note": "HTTP 404. Bond (2002) CeMMAP version not at this address; found at the cemmap.ac.uk URL below."
+  },
+  {
+   "url": "https://cemmap.ac.uk/wp-content/uploads/2020/08/CWP0902.pdf",
+   "date": "2026-10-27",
+   "tool": "curl (binary saved to scratchpad, text extracted locally with pdftotext); the PDF's text layer is shifted by 3 code points and was decoded locally",
+   "target": "a",
+   "status": "ok",
+   "note": "Bond (2002), CeMMAP CWP09/02 (survey). Read pp.1-23 (printed numbering): §1; §2 AR(1) with individual effects, independence across individuals p.4, time effects fn.3 p.4, OLS up / Within Groups down with Nickell (1981) fn.5 p.5, initial conditions p.6, Anderson-Hsiao 2SLS needs T>=3 p.7, Arellano-Bond instruments (2.3)-(2.4) p.8, Sargan and AR(2) tests p.10; §3.2 persistent series and weak instruments pp.19-20; §3.3 transient measurement error makes the error MA(1) pp.22-23. §4 not read."
+  },
+  {
+   "url": "https://www.dallasfed.org/~/media/documents/institute/wpapers/2021/0409.pdf",
+   "date": "2026-10-27",
+   "tool": "curl (binary saved to scratchpad, text extracted locally with pdftotext)",
+   "target": "a",
+   "status": "ok",
+   "note": "Chudik, Pesaran, Smith (2021) Dallas Fed GWP 409, doi 10.24149/gwp409. Abstract and §1 only. Context for PMG/PB asymptotics (n,T large jointly; excludes T short relative to n). Not load-bearing."
+  },
+  {
+   "url": "https://personal.utdallas.edu/~dxs093000/papers/JoE07.pdf",
+   "date": "2026-10-27",
+   "tool": "curl (binary saved to scratchpad, text extracted locally with pdftotext)",
+   "target": "a",
+   "status": "ok",
+   "note": "Phillips and Sul (2007) J. Econometrics 137:162-188, doi 10.1016/j.jeconom.2006.03.009. Read abstract, §1 (pp.162-164), §3 opening and §3.1 Nickell-bias formula eq.(1) p.165, §4 common-factor model eqs (19)-(22) pp.169-170, Remarks 1-2 p.173."
+  },
+  {
+   "url": "https://www.le.ac.uk/ec/sh222/icms3.pdf",
+   "date": "2026-10-27",
+   "tool": "curl",
+   "target": "a",
+   "status": "failed",
+   "note": "HTTP 403. Leicester lecture notes; not opened."
+  },
+  {
+   "url": "https://ideas.repec.org/a/eee/econom/v68y1995i1p79-113.html",
+   "date": "2026-10-27",
+   "tool": "curl",
+   "target": "a",
+   "status": "metadata only",
+   "note": "Pesaran and Smith (1995) J. Econometrics 68(1):79-113: RePEc record; 'No abstract is available'. Paper NOT opened; its results are cited only as restated by the same authors in Shin, Pesaran, Smith (1998) below."
+  },
+  {
+   "url": "https://doi.org/10.1016/0304-4076(94)01644-F",
+   "date": "2026-10-27",
+   "tool": "curl",
+   "target": "a",
+   "status": "failed",
+   "note": "A DOI I constructed for Pesaran and Smith (1995); returned only a 'Redirecting' page. DOI not verified; not cited."
+  },
+  {
+   "url": "https://econpapers.repec.org/RePEc:edn:esedps:16",
+   "date": "2026-10-27",
+   "tool": "curl",
+   "target": "a",
+   "status": "ok",
+   "note": "EconPapers record for Shin, Pesaran, Smith, Edinburgh ESE DP 16; used only to find the PDF link."
+  },
+  {
+   "url": "http://www.econ.ed.ac.uk/papers/id16_esedps.pdf",
+   "date": "2026-10-27",
+   "tool": "curl (binary saved to scratchpad, text extracted locally with pdftotext); body text uses a font substitution, decoded locally with a letter map built from the first sentence (no conflicts)",
+   "target": "a",
+   "status": "ok",
+   "note": "Shin, Pesaran, Smith (Nov 1998) 'Pooled Mean Group Estimation of Dynamic Heterogeneous Panels', Edinburgh ESE DP 16 (published as Pesaran, Shin, Smith 1999, JASA; journal version not opened). Read abstract, §1 (PDF p.3) and §2 (PDF p.5): MG definition; pooled estimators inconsistent under slope heterogeneity in dynamic panels (their restatement of Pesaran-Smith 1995); time-average cross-section regression needs parameters independent of regressors; cross-sectional demeaning removes common time effects fully only if slopes are identical; errors assumed independent between groups."
+  },
+  {
+   "url": "https://cesifo.org/DocDL/cesifo1_wp1438.pdf",
+   "date": "2026-10-27",
+   "tool": "curl; then WebFetch",
+   "target": "a",
+   "status": "failed",
+   "note": "curl: 3 KB HTML bot page. WebFetch: 301 redirect to ifo.de (fetched next)."
+  },
+  {
+   "url": "https://www.ifo.de/DocDL/cesifo1_wp1438.pdf",
+   "date": "2026-10-27",
+   "tool": "curl (binary saved to scratchpad, text extracted locally with pdftotext)",
+   "target": "a",
+   "status": "ok",
+   "note": "Pesaran and Yamagata (2005) CESifo WP 1438 'Testing slope homogeneity in large panels' (published J. Econometrics 2008; not opened). Read abstract, §1 p.[1], §2 model and Assumptions 1-3 pp.[1]-[2]. Rest not read."
+  },
+  {
+   "url": "https://www.econometricsociety.org/publications/econometrica/1981/11/01/biases-dynamic-models-fixed-effects",
+   "date": "2026-10-27",
+   "tool": "WebFetch",
+   "target": "a",
+   "status": "metadata only",
+   "note": "Nickell (1981) Econometrica 49(6):1417-1426, JSTOR 1911408. Abstract only (full text behind login). Not opened."
+  },
+  {
+   "url": "https://ideas.repec.org/a/oup/restud/v58y1991i2p277-297..html",
+   "date": "2026-10-27",
+   "tool": "WebFetch",
+   "target": "a",
+   "status": "metadata only",
+   "note": "Arellano and Bond (1991) Rev. Econ. Stud. 58(2):277-297, doi 10.2307/2297968. Abstract only. Not opened."
+  },
+  {
+   "url": "https://ideas.repec.org/a/eee/econom/v95y2000i2p391-413.html",
+   "date": "2026-10-27",
+   "tool": "curl",
+   "target": "a",
+   "status": "metadata only",
+   "note": "Lancaster (2000) 'The incidental parameter problem since 1948', J. Econometrics 95(2):391-413. Record only, no abstract. Not opened."
+  },
+  {
+   "url": "https://www.nber.org/system/files/working_papers/t0037/t0037.pdf",
+   "date": "2026-10-27",
+   "tool": "curl + pdftotext",
+   "target": "b",
+   "status": "failed",
+   "note": "Griliches and Hausman, NBER TWP t0037: 34-page scan with no text layer; not read (the journal version below was read instead)."
+  },
+  {
+   "url": "https://economics.mit.edu/research/publications/errors-variables-panel-data",
+   "date": "2026-10-27",
+   "tool": "curl (binary saved to scratchpad, text extracted locally with pdftotext) (redirected to https://economics.mit.edu/sites/default/files/2022-09/Errors%20in%20Variables%20in%20Panel%20Data.pdf)",
+   "target": "b",
+   "status": "ok",
+   "note": "Griliches and Hausman (1986) J. Econometrics 31:93-118. Read abstract and pp.93-95 (§1; §2 model (1)-(3), plims (4)-(6)). Rest not read."
+  },
+  {
+   "url": "https://gking.harvard.edu/publication/enhancing-the-validity-and-cross-cultural-comparability-of-measurement-in-survey-research/",
+   "date": "2026-10-27",
+   "tool": "curl",
+   "target": "b",
+   "status": "ok",
+   "note": "Author page; used to locate the PDF."
+  },
+  {
+   "url": "https://gking.harvard.edu/files/vign.pdf",
+   "date": "2026-10-27",
+   "tool": "curl (binary saved to scratchpad, text extracted locally with pdftotext)",
+   "target": "b",
+   "status": "ok",
+   "note": "King, Murray, Salomon, Tandon (2004) APSR 98(1):191-207 (corrected version). Read abstract p.191, 'Measurement assumptions' (response consistency, vignette equivalence) p.194, 'Model interpretation' incl. the linear illustration mu_i=(y_i-z_i1)/(z_i2-z_i1) and tests for vignette equivalence p.199. Rest not read."
+  },
+  {
+   "url": "https://dash.harvard.edu/entities/publication/73120378-8d12-6bd4-e053-0100007fdf3b",
+   "date": "2026-10-27",
+   "tool": "curl",
+   "target": "b",
+   "status": "failed",
+   "note": "HTTP 429. Not needed (author PDF read)."
+  },
+  {
+   "url": "https://education.uiowa.edu/sites/education.uiowa.edu/files/2021-11/casma-research-report-1.pdf",
+   "date": "2026-10-27",
+   "tool": "curl",
+   "target": "b",
+   "status": "failed",
+   "note": "HTTP 404 (hoped-for G-theory report). Not opened."
+  },
+  {
+   "url": "https://apps.dtic.mil/sti/pdfs/ADA110535.pdf",
+   "date": "2026-10-27",
+   "tool": "curl",
+   "target": "b",
+   "status": "failed",
+   "note": "1.4 KB HTML bot page. Not opened."
+  },
+  {
+   "url": "https://www.rand.org/pubs/papers/P6580.html",
+   "date": "2026-10-27",
+   "tool": "curl",
+   "target": "b",
+   "status": "ok",
+   "note": "RAND record for Shavelson and Webb, 'Generalizability theory: 1973-1980'; used to find the PDF."
+  },
+  {
+   "url": "https://www.rand.org/content/dam/rand/pubs/papers/2008/P6580.pdf",
+   "date": "2026-10-27",
+   "tool": "curl; scanned PDF with no text layer, so pages were rendered with pdftoppm and read as images",
+   "target": "b",
+   "status": "ok",
+   "note": "Shavelson and Webb (1981) 'Generalizability theory: 1973-1980', Brit. J. Math. Stat. Psychol. 34:133-166 (RAND P-6580 version, 73 pp.). Viewed only rendered PDF pp.3 (title), 5 (preface), 11 (report p.3, Table 1, p x i variance components) and 13 (report p.5, eqs [4]-[6]: relative vs absolute error). Everything else not read."
+  },
+  {
+   "url": "https://statistics.berkeley.edu/sites/default/files/tech-reports/800.pdf",
+   "date": "2026-10-27",
+   "tool": "curl (binary saved to scratchpad, text extracted locally with pdftotext)",
+   "target": "b",
+   "status": "ok",
+   "note": "Gagnon-Bartsch and Speed (2011) UC Berkeley Stat TR 800, preprint of Biostatistics 13(3):539-552 (2012), doi 10.1093/biostatistics/kxr034 (journal version not opened). Read abstract and §1 pp.1-2, negative-control requirements p.5, §4 model (1)-(9) pp.16-17."
+  },
+  {
+   "url": "https://www.bayes.citystgeorges.ac.uk/__data/assets/pdf_file/0005/36590/WP-CEA-04-2005.pdf",
+   "date": "2026-10-27",
+   "tool": "curl",
+   "target": "b",
+   "status": "failed",
+   "note": "HTTP 403. Pesaran CCE working paper; not opened."
+  },
+  {
+   "url": "https://www.econometricsociety.org/publications/econometrica/2006/07/01/estimation-and-inference-large-heterogeneous-panels-multifactor",
+   "date": "2026-10-27",
+   "tool": "WebFetch",
+   "target": "b",
+   "status": "metadata only",
+   "note": "Pesaran (2006) Econometrica 74(4):967-1012, doi 10.1111/j.1468-0262.2006.00692.x. Abstract via WebFetch's extraction only (N,T symbols did not render). Not opened."
+  },
+  {
+   "url": "https://www.ifo.de/DocDL/cesifo1_wp1229.pdf",
+   "date": "2026-10-27",
+   "tool": "curl",
+   "target": "b",
+   "status": "failed",
+   "note": "3 KB HTML bot page. Pesaran (2004) CD test WP; not opened."
+  },
+  {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=14516251&retmode=xml",
+   "date": "2026-10-27",
+   "tool": "curl (PubMed E-utilities)",
+   "target": "b",
+   "status": "metadata only",
+   "note": "Podsakoff, MacKenzie, Lee, Podsakoff (2003) J. Appl. Psychol. 88(5):879-903, doi 10.1037/0021-9010.88.5.879. Abstract only. Not opened (an unverified third-party copy surfaced in search and was not used)."
+  },
+  {
+   "url": "https://www.agnld.uni-potsdam.de/papers/2014_MeJeoCherBa_PCCP16.pdf",
+   "date": "2026-10-27",
+   "tool": "curl (binary saved to scratchpad, text extracted locally with pdftotext)",
+   "target": "c",
+   "status": "ok",
+   "note": "Metzler, Jeon, Cherstvy, Barkai (2014) PCCP 16:24128-24164, doi 10.1039/C4CP03465A (CC BY; author-hosted copy). Read §1 pp.24128-24132 (eq.(6) time-averaged MSD, eq.(7) ergodicity, Fig.4 mRNA scatter, Einstein's conditions), §3 eq.(25) EB for subdiffusive CTRW p.24138, §9 'Scatter of time averages' (EB ~ Delta/t for Brownian motion) p.24155. Rest not read."
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3055791/",
+   "date": "2026-10-27",
+   "tool": "curl (HTML, tags stripped locally)",
+   "target": "c",
+   "status": "ok",
+   "note": "Michalet (2010) Phys. Rev. E 82:041914 (NIH author manuscript). Read abstract, §1 summary (reduced localization error x = sigma^2/(D dt)), §2 eqs (11)-(14) (offset epsilon = 4 sigma^2 in the MSD). Rest not read."
+  },
+  {
+   "url": "https://arxiv.org/pdf/2105.06766",
+   "date": "2026-10-27",
+   "tool": "curl (binary saved to scratchpad, text extracted locally with pdftotext)",
+   "target": "c",
+   "status": "ok",
+   "note": "Munoz-Gil et al. (2021) Nat. Commun. 12:6253, doi 10.1038/s41467-021-26320-w (arXiv v2, author version). Read introduction, T1 results on length and noise (Fig.2e-g text), discussion, Methods 'Structure of the datasets' (L in [10,1000]; SNR 1, 2, 10) and the EA-/TA-/TEA-MSD and EB definitions (eqs 1-4). Supplementary material not read."
+  },
+  {
+   "url": "https://movementecologyjournal.biomedcentral.com/counter/pdf/10.1186/2051-3933-2-4.pdf",
+   "date": "2026-10-27",
+   "tool": "curl",
+   "target": "c",
+   "status": "failed",
+   "note": "Bot challenge page. Read the PMC copy instead."
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4267544/",
+   "date": "2026-10-27",
+   "tool": "curl (HTML, tags stripped locally)",
+   "target": "c",
+   "status": "ok",
+   "note": "Thurfjell, Ciuti, Boyce (2014) Movement Ecology 2:4, doi 10.1186/2051-3933-2-4 (review). Read abstract and, by keyword, sections 'Fix rate', 'Calculating available steps', 'Statistical tools for SSFs' (mixed conditional logistic regression; two-stage individual modelling; autocorrelation underestimates variance). Not read in full."
+  },
+  {
+   "url": "https://www.biorxiv.org/content/10.1101/411801v1.full.pdf",
+   "date": "2026-10-27",
+   "tool": "curl (binary saved to scratchpad, text extracted locally with pdftotext)",
+   "target": "c",
+   "status": "ok",
+   "note": "Muff, Signer, Fieberg (2018 preprint, bioRxiv doi 10.1101/411801; journal version in J. Anim. Ecol. not opened). Read abstract, §1, p.11 (pseudoreplication), pp.19-20 (mountain-goat RSF example, 10 goats: random-intercept-only models underestimate SEs), pp.24-25 (SSF simulation, 20 animals x 200 steps: ignoring random slopes biases fixed effects). Rest not read."
+  },
+  {
+   "url": "https://dalspace.library.dal.ca/items/8d4ef9ab-d6c3-4976-a287-45f064265ab4/full",
+   "date": "2026-10-27",
+   "tool": "curl",
+   "target": "c",
+   "status": "ok",
+   "note": "DalSpace record for Jonsen et al. (2003); used to find the PDF."
+  },
+  {
+   "url": "https://dalspace.library.dal.ca/server/api/core/bitstreams/9ad143d8-83f4-4978-a9aa-e8a9c5e0864e/content",
+   "date": "2026-10-27",
+   "tool": "curl",
+   "target": "c",
+   "status": "failed",
+   "note": "Returned the record's thumbnail JPEG, not the paper."
+  },
+  {
+   "url": "https://dal.scholaris.ca/bitstreams/67940f93-652e-4214-b05a-f4630e885948/download",
+   "date": "2026-10-27",
+   "tool": "curl (binary saved to scratchpad, text extracted locally with pdftotext)",
+   "target": "c",
+   "status": "ok",
+   "note": "Jonsen, Myers, Mills Flemming (2003) Ecology 84(11):3055-3063, doi 10.1890/02-0670. Read abstract, introduction p.3055, meta-analysis section with Tables 1-2 and the Fig.2 description p.3059. Rest not read."
+  },
+  {
+   "url": "https://www.nber.org/system/files/working_papers/w11280/w11280.pdf",
+   "date": "2026-10-27",
+   "tool": "curl (binary saved to scratchpad, text extracted locally with pdftotext)",
+   "target": "c",
+   "status": "ok",
+   "note": "Petersen (2005, rev. 2006) NBER WP 11280 (published Rev. Financ. Stud. 2009; journal version not opened). Read abstract, §I pp.1-3, §III (time effect) pp.20-23 incl. Fig.5 text, §IV opening p.23, §VII conclusions pp.38-39."
+  },
+  {
+   "url": "https://webuser.bus.umich.edu/ppasquar/famamacbeth.pdf",
+   "date": "2026-10-27",
+   "tool": "curl (binary saved to scratchpad, text extracted locally with pdftotext)",
+   "target": "c",
+   "status": "ok",
+   "note": "Pasquariello (Aug 1999) 'The Fama-MacBeth approach revisited', NYU Stern working paper (unpublished; author-hosted). Read summary p.1, §2 pp.4-6 (FM's beta-sorted portfolios, Table 2 SE ratio), §3 pp.9-10 (EIV, cross-sectional independence, Shanken 1992). Used as a secondary account of Fama and MacBeth (1973), which was not opened."
+  },
+  {
+   "url": "https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf",
+   "date": "2026-10-27",
+   "tool": "curl (binary saved to scratchpad, text extracted locally with pdftotext)",
+   "target": "b",
+   "status": "ok",
+   "added": "revision after review cfa62a2",
+   "note": "JCGM 100:2008 (GUM). Read §3.2 only (3.2.1-3.2.4, p.5): random error reduced by more observations; a systematic error from a recognised effect can be quantified and corrected; results assumed corrected for recognised systematic effects. Review M2."
+  },
+  {
+   "url": "https://ideas.repec.org/a/eee/econom/v28y1985i3p273-289.html",
+   "date": "2026-10-27",
+   "tool": "curl",
+   "target": "b",
+   "status": "metadata only",
+   "added": "revision after review cfa62a2",
+   "note": "Amemiya, Y. (1985) 'Instrumental variable estimator for the nonlinear errors-in-variables model', J. Econometrics 28(3):273-289. RePEc record: title and citation only, no abstract. Not opened. Review M4."
+  },
+  {
+   "url": "https://ideas.repec.org/a/ecm/emetrp/v75y2007i1p201-239.html",
+   "date": "2026-10-27",
+   "tool": "curl",
+   "target": "b",
+   "status": "metadata only",
+   "added": "revision after review cfa62a2",
+   "note": "Schennach, S.M. (2007) 'Instrumental Variable Estimation of Nonlinear Errors-in-Variables Models', Econometrica 75(1):201-239. RePEc abstract read (instruments identify nonparametric regression under measurement error via Fourier transforms of conditional expectations; GMM with plugged-in kernel density). Not opened. Review M4."
+  }
+ ],
+ "searches": [
+  {
+   "query": "Bun Sarafidis \"Dynamic Panel Data Models\" survey pdf discussion paper",
+   "tool": "WebSearch (standard)",
+   "date": "2026-10-27",
+   "target": "a",
+   "outcome": "No open copy found; led to Bond (2002)."
+  },
+  {
+   "query": "Pesaran Smith 1995 \"Estimating long-run relationships from dynamic heterogeneous panels\" Journal of Econometrics pdf",
+   "tool": "WebSearch (standard)",
+   "date": "2026-10-27",
+   "target": "a",
+   "outcome": "No open copy; IDEAS record; Chudik-Pesaran-Smith 2021 found."
+  },
+  {
+   "query": "Nickell 1981 \"Biases in dynamic models with fixed effects\" Econometrica pdf",
+   "tool": "WebSearch (standard)",
+   "date": "2026-10-27",
+   "target": "a",
+   "outcome": "Econometric Society page (abstract); Phillips-Sul 2007 found."
+  },
+  {
+   "query": "Bond 2002 \"Dynamic panel data models: a guide to micro data methods and practice\" cemmap working paper CWP09/02 pdf",
+   "tool": "WebSearch (standard)",
+   "date": "2026-10-27",
+   "target": "a",
+   "outcome": "Found cemmap PDF URL."
+  },
+  {
+   "query": "\"mean group\" estimator Pesaran Smith heterogeneous slopes pooled estimator inconsistent dynamic panel lagged dependent variable pdf",
+   "tool": "WebSearch (standard)",
+   "date": "2026-10-27",
+   "target": "a",
+   "outcome": "Discovery only; Pesaran-Yamagata WP found."
+  },
+  {
+   "query": "Pesaran Shin Smith \"Pooled mean group estimation of dynamic heterogeneous panels\" pdf working paper",
+   "tool": "WebSearch (standard)",
+   "date": "2026-10-27",
+   "target": "a",
+   "outcome": "Edinburgh DP 16 record found."
+  },
+  {
+   "query": "Pesaran Yamagata \"Testing slope homogeneity in large panels\" pdf IZA OR cesifo OR \"Journal of Econometrics\" 2008",
+   "tool": "WebSearch (standard)",
+   "date": "2026-10-27",
+   "target": "a",
+   "outcome": "CESifo WP 1438 found."
+  },
+  {
+   "query": "Lancaster 2000 \"The incidental parameter problem since 1948\" Journal of Econometrics pdf",
+   "tool": "WebSearch (standard)",
+   "date": "2026-10-27",
+   "target": "a",
+   "outcome": "No open copy; record only."
+  },
+  {
+   "query": "Podsakoff MacKenzie Lee Podsakoff 2003 \"Common method biases in behavioral research\" pdf",
+   "tool": "WebSearch (standard)",
+   "date": "2026-10-27",
+   "target": "b",
+   "outcome": "No authorised open copy found; PubMed abstract used."
+  },
+  {
+   "query": "King Murray Salomon Tandon 2004 anchoring vignettes \"Enhancing the Validity and Cross-cultural Comparability of Measurement in Survey Research\" pdf",
+   "tool": "WebSearch (standard)",
+   "date": "2026-10-27",
+   "target": "b",
+   "outcome": "Author page and PDF found."
+  },
+  {
+   "query": "Griliches Hausman 1986 \"Errors in variables in panel data\" NBER technical working paper pdf",
+   "tool": "WebSearch (standard)",
+   "date": "2026-10-27",
+   "target": "b",
+   "outcome": "NBER and MIT copies found."
+  },
+  {
+   "query": "Webb Shavelson Haertel 2006 \"Reliability coefficients and generalizability theory\" Handbook of Statistics pdf",
+   "tool": "WebSearch (standard)",
+   "date": "2026-10-27",
+   "target": "b",
+   "outcome": "Chapter not found openly."
+  },
+  {
+   "query": "Gagnon-Bartsch Speed 2012 \"Using control genes to correct for unwanted variation in microarray data\" Biostatistics full text",
+   "tool": "WebSearch (standard)",
+   "date": "2026-10-27",
+   "target": "b",
+   "outcome": "PMC and Berkeley TR 800 found."
+  },
+  {
+   "query": "Pesaran 2006 \"Estimation and inference in large heterogeneous panels with a multifactor error structure\" pdf working paper",
+   "tool": "WebSearch (standard)",
+   "date": "2026-10-27",
+   "target": "b",
+   "outcome": "Working-paper copy 403; abstract page only."
+  },
+  {
+   "query": "Shavelson Webb generalizability theory overview pdf stanford rater facet variance component \"D study\" person by rater interaction",
+   "tool": "WebSearch (standard)",
+   "date": "2026-10-27",
+   "target": "b",
+   "outcome": "RAND P-6580 found (scanned)."
+  },
+  {
+   "query": "\"marker variable\" common method variance Lindell Whitney 2001 correction partial correlation smallest correlation pdf",
+   "tool": "WebSearch (standard)",
+   "date": "2026-10-27",
+   "target": "b",
+   "outcome": "Secondary descriptions only; Lindell and Whitney (2001) not opened."
+  },
+  {
+   "query": "Metzler Jeon Cherstvy Barkai 2014 \"Anomalous diffusion models and their properties: non-stationarity, non-ergodicity, and ageing\" pdf",
+   "tool": "WebSearch (standard)",
+   "date": "2026-10-27",
+   "target": "c",
+   "outcome": "Author-hosted PDF found."
+  },
+  {
+   "query": "Michalet 2010 \"Mean square displacement analysis of single-particle trajectories with localization error\" PMC",
+   "tool": "WebSearch (standard)",
+   "date": "2026-10-27",
+   "target": "c",
+   "outcome": "PMC3055791 found."
+  },
+  {
+   "query": "Munoz-Gil 2021 \"Objective comparison of methods to decode anomalous diffusion\" Nature Communications",
+   "tool": "WebSearch (standard)",
+   "date": "2026-10-27",
+   "target": "c",
+   "outcome": "arXiv 2105.06766 found."
+  },
+  {
+   "query": "Thurfjell Ciuti Boyce 2014 \"Applications of step-selection functions in ecology and conservation\" Movement Ecology PMC",
+   "tool": "WebSearch (standard)",
+   "date": "2026-10-27",
+   "target": "c",
+   "outcome": "PMC4267544 found."
+  },
+  {
+   "query": "Muff Signer Fieberg 2020 \"Accounting for individual-specific variation in habitat-selection studies\" random slopes step selection Poisson pdf",
+   "tool": "WebSearch (standard)",
+   "date": "2026-10-27",
+   "target": "c",
+   "outcome": "bioRxiv preprint found."
+  },
+  {
+   "query": "Jonsen Myers Flemming 2003 \"Meta-analysis of animal movement using state-space models\" Ecology pdf",
+   "tool": "WebSearch (standard)",
+   "date": "2026-10-27",
+   "target": "c",
+   "outcome": "DalSpace PDF found."
+  },
+  {
+   "query": "Fama MacBeth 1973 \"Risk, Return, and Equilibrium: Empirical Tests\" pdf portfolios errors-in-variables beta",
+   "tool": "WebSearch (standard)",
+   "date": "2026-10-27",
+   "target": "c",
+   "outcome": "No open copy of the original; Pasquariello revisit found."
+  }
+ ]
+}

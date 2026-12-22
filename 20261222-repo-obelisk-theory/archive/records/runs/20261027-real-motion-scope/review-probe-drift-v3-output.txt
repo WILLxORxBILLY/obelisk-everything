@@ -1,0 +1,94 @@
+# starscream final recheck probe (tracker #43), reviewed commit 8289f61; grid blob 5ec09901ab51; run from an empty working directory
+# decel_dd: steps (axis distance, height) (0.042,0.042), (0.025,0.025), (0.015,0.015), (0.009,0.009), (0.005,0.005)
+[decel_dd] sigma 0.01 n 2 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 2/480, 2/480, 2/480; G2 396/480, 396/480, 396/480; all 2/480, 2/480, 2/480
+[decel_dd] sigma 0.01 n 2 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 0/480, 0/480, 0/480; G2 397/480, 397/480, 397/480; all 0/480, 0/480, 0/480
+[decel_dd] sigma 0.01 n 5 check-sigma x1.0: batches with a result 24/24, decided cells 729
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 243/480, 243/480, 243/480; G2 477/480, 477/480, 477/480; all 243/480, 243/480, 243/480
+    clock err 66.7% (dec 330/390/9); route err 66.7% (dec 393/267/69); free_cell err 66.7% (dec 18/471/240); free_global err 66.7% (dec 405/180/144)
+[decel_dd] sigma 0.01 n 5 check-sigma x1.25: batches with a result 18/24, decided cells 96
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 37/480, 37/480, 37/480; G2 478/480, 478/480, 478/480; all 37/480, 37/480, 37/480
+    clock err 66.7% (dec 45/51/0); route err 66.7% (dec 60/21/15); free_cell err 66.7% (dec 0/60/36); free_global err 66.7% (dec 33/42/21)
+[decel_dd] sigma 0.03 n 2 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 114/475, 114/475, 114/475; G1 4/475, 4/475, 4/475; G2 364/475, 364/475, 364/475; all 1/475, 1/475, 1/475
+[decel_dd] sigma 0.03 n 2 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 26/472, 26/472, 26/472; G1 0/472, 0/472, 0/472; G2 363/472, 363/472, 363/472; all 0/472, 0/472, 0/472
+[decel_dd] sigma 0.03 n 5 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 274/475, 274/475, 274/475; G1 12/475, 12/475, 12/475; G2 373/475, 373/475, 373/475; all 6/475, 6/475, 6/475
+[decel_dd] sigma 0.03 n 5 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 118/472, 118/472, 118/472; G1 1/472, 1/472, 1/472; G2 367/472, 367/472, 367/472; all 0/472, 0/472, 0/472
+# decel_in: steps (axis distance, height) (0.057,0.019), (0.034,0.011), (0.020,0.007), (0.012,0.004), (0.007,0.002)
+[decel_in] sigma 0.01 n 2 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 4/480, 4/480, 4/480; G2 257/480, 257/480, 257/480; all 4/480, 4/480, 4/480
+[decel_in] sigma 0.01 n 2 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 479/480, 479/480, 479/480; G1 1/480, 1/480, 1/480; G2 257/480, 257/480, 257/480; all 1/480, 1/480, 1/480
+[decel_in] sigma 0.01 n 5 check-sigma x1.0: batches with a result 24/24, decided cells 747
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 250/480, 250/480, 250/480; G2 472/480, 472/480, 472/480; all 249/480, 249/480, 249/480
+    clock err 66.7% (dec 282/459/6); route err 66.7% (dec 6/741/0); free_cell err 66.7% (dec 0/747/0); free_global err 66.7% (dec 288/459/0)
+[decel_in] sigma 0.01 n 5 check-sigma x1.25: batches with a result 18/24, decided cells 99
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 36/480, 36/480, 36/480; G2 472/480, 472/480, 472/480; all 36/480, 36/480, 36/480
+    clock err 66.7% (dec 42/54/3); route err 66.7% (dec 6/93/0); free_cell err 66.7% (dec 0/99/0); free_global err 66.7% (dec 27/72/0)
+[decel_in] sigma 0.03 n 2 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 116/475, 116/475, 116/475; G1 6/475, 6/475, 6/475; G2 319/475, 319/475, 319/475; all 2/475, 2/475, 2/475
+[decel_in] sigma 0.03 n 2 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 23/472, 23/472, 23/472; G1 0/472, 0/472, 0/472; G2 319/472, 319/472, 319/472; all 0/472, 0/472, 0/472
+[decel_in] sigma 0.03 n 5 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 262/475, 262/475, 262/475; G1 12/475, 12/475, 12/475; G2 357/475, 357/475, 357/475; all 7/475, 7/475, 7/475
+[decel_in] sigma 0.03 n 5 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 121/472, 121/472, 121/472; G1 1/472, 1/472, 1/472; G2 355/472, 355/472, 355/472; all 0/472, 0/472, 0/472
+# decel_down: steps (axis distance, height) (0.019,0.057), (0.011,0.034), (0.007,0.020), (0.004,0.012), (0.002,0.007)
+[decel_down] sigma 0.01 n 2 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 5/480, 5/480, 5/480; G2 307/480, 307/480, 307/480; all 5/480, 5/480, 5/480
+[decel_down] sigma 0.01 n 2 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 0/480, 0/480, 0/480; G2 307/480, 307/480, 307/480; all 0/480, 0/480, 0/480
+[decel_down] sigma 0.01 n 5 check-sigma x1.0: batches with a result 24/24, decided cells 705
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 237/480, 237/480, 237/480; G2 472/480, 472/480, 472/480; all 235/480, 235/480, 235/480
+    clock err 66.7% (dec 381/315/9); route err 66.7% (dec 39/0/666); free_cell err 66.7% (dec 0/0/705); free_global err 66.7% (dec 186/0/519)
+[decel_down] sigma 0.01 n 5 check-sigma x1.25: batches with a result 21/24, decided cells 105
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 37/480, 37/480, 37/480; G2 472/480, 472/480, 472/480; all 37/480, 37/480, 37/480
+    clock err 66.7% (dec 60/45/0); route err 66.7% (dec 6/0/99); free_cell err 66.7% (dec 0/0/105); free_global err 66.7% (dec 9/0/96)
+[decel_down] sigma 0.03 n 2 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 109/475, 109/475, 109/475; G1 5/475, 5/475, 5/475; G2 325/475, 325/475, 325/475; all 2/475, 2/475, 2/475
+[decel_down] sigma 0.03 n 2 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 28/472, 28/472, 28/472; G1 0/472, 0/472, 0/472; G2 324/472, 324/472, 324/472; all 0/472, 0/472, 0/472
+[decel_down] sigma 0.03 n 5 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 275/475, 275/475, 275/475; G1 10/475, 10/475, 10/475; G2 342/475, 342/475, 342/475; all 3/475, 3/475, 3/475
+[decel_down] sigma 0.03 n 5 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 116/472, 116/472, 116/472; G1 1/472, 1/472, 1/472; G2 339/472, 339/472, 339/472; all 0/472, 0/472, 0/472
+# twoseg: steps (axis distance, height) (0.028,0.009), (0.028,0.009), (0.028,0.009), (0.009,0.028), (0.009,0.028)
+[twoseg] sigma 0.01 n 2 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 427/480, 427/480, 427/480; G1 1/480, 1/480, 1/480; G2 259/480, 259/480, 259/480; all 1/480, 1/480, 1/480
+[twoseg] sigma 0.01 n 2 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 300/480, 300/480, 300/480; G1 0/480, 0/480, 0/480; G2 260/480, 260/480, 260/480; all 0/480, 0/480, 0/480
+[twoseg] sigma 0.01 n 5 check-sigma x1.0: batches with a result 24/24, decided cells 261
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 90/480, 90/480, 90/480; G2 441/480, 441/480, 441/480; all 87/480, 87/480, 87/480
+    clock err 66.7% (dec 108/153/0); route err 66.7% (dec 60/159/42); free_cell err 66.7% (dec 48/210/3); free_global err 66.7% (dec 186/75/0)
+[twoseg] sigma 0.01 n 5 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 3/480, 3/480, 3/480; G2 442/480, 442/480, 442/480; all 3/480, 3/480, 3/480
+[twoseg] sigma 0.03 n 2 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 33/475, 33/475, 33/475; G1 7/475, 7/475, 7/475; G2 316/475, 316/475, 316/475; all 0/475, 0/475, 0/475
+[twoseg] sigma 0.03 n 2 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 5/472, 5/472, 5/472; G1 0/472, 0/472, 0/472; G2 316/472, 316/472, 316/472; all 0/472, 0/472, 0/472
+[twoseg] sigma 0.03 n 5 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 259/475, 259/475, 259/475; G1 6/475, 6/475, 6/475; G2 331/475, 331/475, 331/475; all 3/475, 3/475, 3/475
+[twoseg] sigma 0.03 n 5 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 106/472, 106/472, 106/472; G1 0/472, 0/472, 0/472; G2 328/472, 328/472, 328/472; all 0/472, 0/472, 0/472
+# bend: steps (axis distance, height) (0.033,0.011), (0.030,0.018), (0.025,0.025), (0.018,0.030), (0.011,0.033)
+[bend] sigma 0.01 n 2 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 466/480, 466/480, 466/480; G1 1/480, 1/480, 1/480; G2 291/480, 291/480, 291/480; all 1/480, 1/480, 1/480
+[bend] sigma 0.01 n 2 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 403/480, 403/480, 403/480; G1 0/480, 0/480, 0/480; G2 291/480, 291/480, 291/480; all 0/480, 0/480, 0/480
+[bend] sigma 0.01 n 5 check-sigma x1.0: batches with a result 24/24, decided cells 162
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 56/480, 56/480, 56/480; G2 411/480, 411/480, 411/480; all 54/480, 54/480, 54/480
+    clock err 66.7% (dec 54/108/0); route err 66.7% (dec 51/93/18); free_cell err 66.7% (dec 72/90/0); free_global err 66.7% (dec 138/24/0)
+[bend] sigma 0.01 n 5 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 0/480, 0/480, 0/480; G2 411/480, 411/480, 411/480; all 0/480, 0/480, 0/480
+[bend] sigma 0.03 n 2 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 45/475, 45/475, 45/475; G1 6/475, 6/475, 6/475; G2 325/475, 325/475, 325/475; all 0/475, 0/475, 0/475
+[bend] sigma 0.03 n 2 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 7/472, 7/472, 7/472; G1 0/472, 0/472, 0/472; G2 325/472, 325/472, 325/472; all 0/472, 0/472, 0/472
+[bend] sigma 0.03 n 5 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 382/475, 382/475, 382/475; G1 6/475, 6/475, 6/475; G2 333/475, 333/475, 333/475; all 4/475, 4/475, 4/475
+[bend] sigma 0.03 n 5 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 222/472, 222/472, 222/472; G1 0/472, 0/472, 0/472; G2 328/472, 328/472, 328/472; all 0/472, 0/472, 0/472

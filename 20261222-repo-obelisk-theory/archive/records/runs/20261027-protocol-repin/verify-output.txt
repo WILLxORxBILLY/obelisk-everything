@@ -1,0 +1,133 @@
+1. pinned blobs (first 12 hex digits)
+   file                                                 v4 pin        v5 pin        c0f5c20       HEAD          worktree      main
+   package/src/obelisk/regions.py                       6fff659ebe70  6fff659ebe70  6fff659ebe70  6fff659ebe70  6fff659ebe70  6fff659ebe70
+   package/src/obelisk/flow.py                          694ee7f4f492  e95d53385ea6  e95d53385ea6  e95d53385ea6  e95d53385ea6  694ee7f4f492
+   package/src/obelisk/polar.py                         18dc8c661cb8  d218bc27c520  d218bc27c520  d218bc27c520  d218bc27c520  2cfb7bebe382
+   package/src/obelisk/window.py                        7b034de22895  7b034de22895  7b034de22895  7b034de22895  7b034de22895  7b034de22895
+   package/src/obelisk/normalize.py                     df955819509d  df955819509d  df955819509d  df955819509d  df955819509d  df955819509d
+   package/src/obelisk/cells.py                         d38ca69ad3b9  d38ca69ad3b9  d38ca69ad3b9  d38ca69ad3b9  d38ca69ad3b9  d38ca69ad3b9
+   package/src/obelisk/geometry.py                      bfa15e79a747  bfa15e79a747  bfa15e79a747  bfa15e79a747  bfa15e79a747  bfa15e79a747
+   package/src/obelisk/worlds/flow_world.py             cb0d33e1a421  f2e499c779e5  f2e499c779e5  f2e499c779e5  f2e499c779e5  cb0d33e1a421
+   package/src/obelisk/worlds/reading.py                47b0e0d817c6  47b0e0d817c6  47b0e0d817c6  47b0e0d817c6  47b0e0d817c6  47b0e0d817c6
+   records/runs/20261024-ident-protocol/lik.py          c94086e7cf8a  c94086e7cf8a  c94086e7cf8a  c94086e7cf8a  c94086e7cf8a  c94086e7cf8a
+   records/runs/20261024-ident-protocol/build_cache.py  9f6ead3aa121  9f6ead3aa121  9f6ead3aa121  9f6ead3aa121  9f6ead3aa121  9f6ead3aa121
+   records/runs/20261023-flow-tent-default/_load.py     c7c55fb3b956  c7c55fb3b956  c7c55fb3b956  c7c55fb3b956  c7c55fb3b956  c7c55fb3b956
+
+2. blobs recorded by the v4 runs (run.log CHECK lines)
+   20261025-flow-test-rerun: package blobs recorded = v4 pins: True
+   20261025-ident-test-v4: package blobs recorded = v4 pins: True
+
+3. whole-scope identity: files changed between each v4 run's base and c0f5c20
+   flow rerun (records/runs/20261025-flow-test-rerun, protocol v4 at main ee902c3): ['package/src/obelisk/flow.py', 'package/src/obelisk/polar.py', 'package/src/obelisk/worlds/flow_world.py', 'records/runs/20261024-ident-protocol/lik.py']
+   ident run (records/runs/20261025-ident-test-v4, protocol v4 at main 20830bb): ['package/src/obelisk/flow.py', 'package/src/obelisk/polar.py', 'package/src/obelisk/worlds/flow_world.py']
+
+4. old vs new source with docstrings removed (comments are not in the AST)
+   flow.py 694ee7f4f492 -> e95d53385ea6: 6 differing AST lines:
+      -   value=Constant(value='a declared synthetic law under test (not ruled by Will; not a truth about systems)')),
+      +   value=Constant(value='a declared synthetic law for test worlds only (Will, W-030, 2026-10-24); not a claim about real systems; the speed law an...
+      -     Constant(value='activation carried, not used by the law (default; how activation enters motion is unspecified)'),
+      -     Constant(value='activation as a speed factor: an assumption not accepted by Will (PLAN §4)')])),
+      +     Constant(value="activation carried, not used by the law (the default: off unless Will says otherwise, per W-030's scope as recorded, not Will...
+      +     Constant(value="activation as a speed factor: a declared choice Will has not made (W-030's scope as recorded, not Will's words: activation of...
+   worlds/flow_world.py cb0d33e1a421 -> f2e499c779e5: identical
+   polar.py 18dc8c661cb8 -> 2cfb7bebe382: identical
+   polar.py 2cfb7bebe382 -> d218bc27c520: 89 differing AST lines:
+      +  Assign(
+      +   targets=[
+      +    Name(id='_OMEGA_HORNER', ctx=Store())],
+      +   value=Call(
+      +    func=Name(id='tuple', ctx=Load()),
+      +    args=[
+      +     Call(
+      +      func=Name(id='reversed', ctx=Load()),
+      +      args=[
+      +       Name(id='_OMEGA_SERIES', ctx=Load())],
+      +      keywords=[])],
+      +    keywords=[])),
+      -       iter=Call(
+      -        func=Name(id='reversed', ctx=Load()),
+      -        args=[
+      -         Name(id='_OMEGA_SERIES', ctx=Load())],
+      -        keywords=[]),
+      +       iter=Name(id='_OMEGA_HORNER', ctx=Load()),
+      -       target=Name(id='k', ctx=Store()),
+      -       iter=Call(
+      -        func=Name(id='range', ctx=Load()),
+      -        args=[
+      -         Name(id='_E_TERMS', ctx=Load()),
+      -         Constant(value=0),
+      -         UnaryOp(
+      -          op=USub(),
+      -          operand=Constant(value=1))],
+      -        keywords=[]),
+      +       target=Name(id='c', ctx=Store()),
+      +       iter=Name(id='_E_HORNER', ctx=Load()),
+      -          right=BinOp(
+      -           left=IfExp(
+      -            test=BinOp(
+      -             left=Name(id='k', ctx=Load()),
+      -             op=Mod(),
+      -             right=Constant(value=2)),
+      -            body=Constant(value=1.0),
+      -            orelse=UnaryOp(
+      -             op=USub(),
+      -             operand=Constant(value=1.0))),
+      -           op=Div(),
+      -           right=BinOp(
+      -            left=BinOp(
+      -             left=Constant(value=2),
+      -             op=Mult(),
+      -             right=Name(id='k', ctx=Load())),
+      -            op=Add(),
+      -            right=Constant(value=1)))))],
+      +          right=Name(id='c', ctx=Load())))],
+      +  Assign(
+      +   targets=[
+      +    Name(id='_E_HORNER', ctx=Store())],
+      +   value=Call(
+      +    func=Name(id='tuple', ctx=Load()),
+      +    args=[
+      +     GeneratorExp(
+      +      elt=BinOp(
+      +       left=IfExp(
+      +        test=BinOp(
+      +         left=Name(id='k', ctx=Load()),
+      +         op=Mod(),
+      +         right=Constant(value=2)),
+      +        body=Constant(value=1.0),
+      +        orelse=UnaryOp(
+      +         op=USub(),
+      +         operand=Constant(value=1.0))),
+      +       op=Div(),
+      +       right=BinOp(
+      +        left=BinOp(
+      +         left=Constant(value=2),
+      +         op=Mult(),
+      +         right=Name(id='k', ctx=Load())),
+      +        op=Add(),
+      +        right=Constant(value=1))),
+      +      generators=[
+      +       comprehension(
+      +        target=Name(id='k', ctx=Store()),
+      +        iter=Call(
+      +         func=Name(id='range', ctx=Load()),
+      +         args=[
+      +          Name(id='_E_TERMS', ctx=Load()),
+      +          Constant(value=0),
+      +          UnaryOp(
+      +           op=USub(),
+      +           operand=Constant(value=1))],
+      +         keywords=[]),
+      +        ifs=[],
+      +        is_async=0)])],
+      +    keywords=[])),
+
+5. the old law_status string in the flow rerun record
+   criteria.json: 24 occurrences, at ['/recorded/worlds/sector/per_world[]/law_status', '/recorded/worlds/sweep/per_world[]/law_status', '/recorded/worlds/tent/per_world[]/law_status']; in the 'criteria' rows the gate reads: 0
+   out/: 48 of 151 files: ['read-101', 'read-102', 'read-103', 'read-104', 'read-105', 'read-106', 'read-107', 'read-109', 'world-101', 'world-102', 'world-103', 'world-104', 'world-105', 'world-106', 'world-107', 'world-109'] (x3 drawings each)
+
+6. the sector cache (ident §17.2, §17.3)
+   logged cache blobs: {'20261025-ident-test': '5ec09901ab51', '20261025-ident-test-v4': '5ec09901ab51'}
+   given cache /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/repin/cache-v5.bin: 5ec09901ab5199ccddd8946c2c515a40c839dfb9; equals 5ec09901ab5199ccddd8946c2c515a40c839dfb9: True
+
+RESULT: OK

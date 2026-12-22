@@ -1,0 +1,8 @@
+# tracker #57; 2026-10-27T20:05:54Z; HEAD afc0601 + uncommitted script edits
+$ shasum -a 256 theory/CLAIMS.jsonl
+a43a353b8094ddf0241a8ca8bd4337151263e1ca2bbc1f4ef7291756e843aa05  theory/CLAIMS.jsonl
+$ python3 -I .github/scripts/claims_register.py check
+theory/CLAIMS.jsonl is stale: run python3 .github/scripts/claims_register.py build
+exit=1
+$ shasum -a 256 theory/CLAIMS.jsonl
+a43a353b8094ddf0241a8ca8bd4337151263e1ca2bbc1f4ef7291756e843aa05  theory/CLAIMS.jsonl

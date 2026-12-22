@@ -1,0 +1,514 @@
+diff --git a/.github/scripts/LOCAL_CHECKS.md b/.github/scripts/LOCAL_CHECKS.md
+index a4bc443..7933260 100644
+--- a/.github/scripts/LOCAL_CHECKS.md
++++ b/.github/scripts/LOCAL_CHECKS.md
+@@ -22,14 +22,14 @@ Each lane has a bounded meaning; partial success is visible in the individual lo
+ | `worlds` | Same installed package plus declared NumPy/SciPy version ranges. Runs drawing and worlds tests without accepting optional-dependency skips. |
+ | `viewer` | Python export-auditor unit test; Node >=22 entry test; reading parity using the package interpreter; TypeScript check and Vite build if local dependencies exist. Build output goes into the run directory. No browser/server or export generation. |
+ | `proofs-structure` | Preserved-source/claim-map checker, proof-checker unit tests, workflow-path and orchestration guards. **Not a Lean compile or theorem reproduction.** |
+-| `register` | Three checks (tracker #63, #68). `statements`: `claims_register.py check --statements` passes on exit 0, or on exit 1 only when its differences, committed-map and rebuild-map sha256 and its difference count equal `REGISTER_SNAPSHOT` in `check_all.py` (the same snapshot `test_claims_register.py` pins; `test_check_all.py` asserts they agree) and the register is unchanged. `citations`: `check --citations` must exit 0: every TC- and W- id cited in a hand-written register field resolves to `theory/changes/TC-<n>-*.md` or `theory/APPROVALS.jsonl`. `check`: plain `check` unchanged; its single line "theory/CLAIMS.jsonl is stale" is the **known state** (hand notes the builder never writes; carrier lines with dated notes, which the builder refuses; build forbidden until tracker #48), accepted only as that exact output and only while `statements` and `citations` pass. The old missing sibling-index closure is still **unavailable/external**; any other output fails. The raw checker exits are preserved. **Never run `build` to make this lane green.** |
+-| `register-tests` | Runs every test in `test_claims_register.py`, including the statement snapshot pinned under tracker #57/#61, with the checker's own interpreter (tracker #62). It passes only if every non-passing test is one of the pre-existing outcomes listed in `check_all.py` (`REGISTER_TESTS`), each matched by its exact exception text: two known failures (stale register; the `cells` claim-map id) and seventeen fixture errors accepted only while `../experiments/register` is absent. Any other failure, error, skip or failing subtest fails the lane, and the three tests that assert the pinned values, plus the four tracker #68 tests of the builder guard and the citation check, must run and pass by name, so renaming or deleting one fails the lane. A known failure that starts passing is noted in the log. Never runs `build`. |
++| `register` | Three checks (tracker #63, #68). `statements`: `claims_register.py check --statements` passes on exit 0, or on exit 1 only when its differences, committed-map and rebuild-map sha256 and its difference count equal `REGISTER_SNAPSHOT` in `check_all.py` (the same snapshot `test_claims_register.py` pins; `test_check_all.py` asserts they agree) and the register is unchanged. `citations`: `check --citations` must exit 0: every W- and TC- id in any field of any row is in canonical form (W-NNN, TC-NNN) and exists in `theory/APPROVALS.jsonl` or as `theory/changes/TC-NNN-*.md`, and the key fields (`approval.key`, `supersedes[].key`, `successor_approval`, `approvals`, `tc`, `successor_id`) resolve against APPROVALS or the register's own ids. Existence only: a real but unrelated citation passes. `check`: plain `check` unchanged; its single line "theory/CLAIMS.jsonl is stale" is the **known state**, accepted only as that exact output, only while the register file's sha256 equals `REGISTER_SNAPSHOT["register_sha256"]` (also pinned as `KNOWN_REGISTER_SHA256` in `test_claims_register.py`; any byte change to the register ends the known state until it is re-pinned with a reason) and only while `statements` and `citations` pass. At that pin the staleness is hand notes the builder never writes and carrier lines with dated notes, which the builder refuses; build is forbidden until tracker #48. The old missing sibling-index closure is still **unavailable/external**; any other output fails. The raw checker exits are preserved. **Never run `build` to make this lane green.** |
++| `register-tests` | Runs every test in `test_claims_register.py`, including the statement snapshot pinned under tracker #57/#61, with the checker's own interpreter (tracker #62). It passes only if every non-passing test is one of the pre-existing outcomes listed in `check_all.py` (`REGISTER_TESTS`), each matched by its exact exception text: two known failures (stale register; the `cells` claim-map id) and seventeen fixture errors accepted only while `../experiments/register` is absent. Any other failure, error, skip or failing subtest fails the lane, and the three tests that assert the pinned values, plus the seven tracker #68 tests of the builder guard, the citation check and the register pin, must run and pass by name, so renaming or deleting one fails the lane. A known failure that starts passing is noted in the log. Never runs `build`. |
+ | `docs` | Documentation-checker unit tests, then the existing file-link and research-rendering checks when their full scope is available. The inherited scope requires sibling documents inside a shared parent Git worktree; a standalone checkout reports unavailable/external rather than crashing on an out-of-worktree Git pathspec. Rendering (`render-guards`: all `test_*.mjs`, including the research documents pin; `render`: `check_research.mjs`) also requires Node and the Markdown/KaTeX dependencies, either local or through `OBELISK_NODE_MODULES` (below); without them both are skipped. No checker or scope definition is weakened. |
+ | `context-offline` | Existing isolated SDK interpreter and `tools/context/tests/test_context_tools.py`. Uses the real SDK with the suite's mocked HTTP transports and fake keys. An audit hook rejects live socket/DNS attempts and opening the real Context `.env*` files. |
+ 
+ The source-only historical `package/tests/repository/` integration fixtures, clean distribution builds/installs, full browser/export acceptance, and Lean compilation are outside this command's scope. They require separately provisioned runtimes or external inputs. Hosted package/proof workflows remain optional, more expensive wrappers; running this command is not a claim that those builds passed.
+ 
+-**Re-pinning the register snapshot.** When the register, a carrier or a binding changes on purpose, `register/statements` and the `register-tests` snapshot tests fail until both pins are regenerated from `python3 .github/scripts/claims_register.py check --statements` (its `Fingerprint` lines and the three hashes) and the change is explained in a run record. The builder (`build`) lists the carrier lines it refuses (a dated note marking the text superseded, reopened, withdrawn or reversed, a TC- reference or a W- tag, or a line whose register row was retired by hand) and, while any is listed, writes nothing (tracker #68).
++**Re-pinning the register snapshot.** When the register, a carrier or a binding changes on purpose, `register/statements`, `register/check` (the register's sha256) and the `register-tests` snapshot tests fail until both pins are regenerated from `python3 .github/scripts/claims_register.py check --statements` (its `Fingerprint` lines and the three hashes) and the change is explained in a run record. The builder (`build`) lists the carrier lines it refuses (a dated note: a word on the stems supersed-, withdr-, reopen-, revers-, revis- or "formerly", any case; a TC- reference or a W- tag of any digit count; or text that keeps the words of a register row retired by hand) and, while any is listed, writes nothing (tracker #68).
+ 
+ ## Existing-runtime overrides
+ 
+diff --git a/.github/scripts/check_all.py b/.github/scripts/check_all.py
+index a676cdb..9c909e8 100644
+--- a/.github/scripts/check_all.py
++++ b/.github/scripts/check_all.py
+@@ -59,25 +59,33 @@ REGISTER_TESTS = dict(
+                     "test_claims_register.StatementCheckRepositoryTests.test_scratch_rebuild_refuses_the_noted_lines",
+                     "test_claims_register.StatementCheckRepositoryTests.test_build_refuses_and_writes_nothing",
+                     "test_claims_register.StatementCheckRepositoryTests.test_repository_citations_resolve",
+-                    "test_claims_register.StatementCheckFixtureTests.test_forged_citations_fail"],
++                    "test_claims_register.StatementCheckFixtureTests.test_forged_citations_fail",
++                    # tracker #68 review M1, L1: the register pin and the reviewer's planted cases.
++                    "test_claims_register.StatementCheckRepositoryTests.test_committed_register_matches_the_pinned_hash",
++                    "test_claims_register.StatementCheckFixtureTests.test_reviewers_forged_builder_field_keys_fail",
++                    "test_claims_register.StatementCheckFixtureTests.test_reviewers_planted_notes_are_refused"],
+ )
+ # tracker #63: the register lane passes on `claims_register.py check --statements` (exit 0, or exit 1 with exactly
+ # this pinned snapshot) plus `check --citations` (exit 0). The three hashes are the ones the statement check prints;
+ # they must equal the snapshot pinned in test_claims_register.py (KNOWN_ENTRIES and both map hashes; tracker
+ # #57/#61/#68; pinned against ec4d19c), which test_check_all.py asserts. Re-pin both together, with the change explained.
+ REGISTER_SNAPSHOT = dict(
++    # tracker #68 review M1: the committed register file itself (KNOWN_REGISTER_SHA256 in test_claims_register.py).
++    register_sha256="d587347a19cafd618fce4e03fad90cfe4219b2b61a66a83bf6afa80dd296b04d",
+     differences=57,
+     differences_sha256="2304624398cd2e97bee467e75c21e7c99e5e5d873181e5c1baf1a20ab3f55498",
+     committed_map_sha256="9697453c4f3509be15750d005cd9761e4ee34bc84aa2f4bfc7fb95089cc7b546",
+     rebuild_map_sha256="9da114f55951f7a6145170f35bc5ed55e1271c88102e840a77e31cd4571b9a2c",
+ )
+ # Plain `check` compares the whole rendered register byte for byte, so it says "stale" on every run. That is a
+-# known state, labelled as such and never a pass of plain check; accepted only as this exact output, and only while
++# known state, labelled as such and never a pass of plain check; accepted only as this exact output, only while the
++# register file has the pinned sha256 (review M1: any byte of the register, in any field, changes it), and only while
+ # the statement snapshot and the citation check above pass in the same run.
+ REGISTER_STALE_LINE = "theory/CLAIMS.jsonl is stale: run python3 .github/scripts/claims_register.py build"
+-REGISTER_STALE_REASON = ("register stale by design: hand notes (tc_applied, tc_note) the builder never writes; "
+-                         "carrier lines with dated notes, which the builder refuses (tracker #68); "
+-                         "build forbidden until tracker #48")
++REGISTER_STALE_REASON = ("register stale, accepted because the register file is byte-identical to the pinned sha256 "
++                         "{sha}, the statement snapshot matches and every citation resolves; at that pin the staleness "
++                         "is hand notes (tc_applied, tc_note) the builder never writes and carrier lines with dated "
++                         "notes, which the builder refuses (tracker #68); build forbidden until tracker #48")
+ # tracker #62: the research render tests may use an already-installed node_modules outside this checkout,
+ # through #41's resolve hook (records/runs/20261027-checker-scope/RESULTS.md). Nothing is copied or installed.
+ NODE_MODULES_VARIABLE = "OBELISK_NODE_MODULES"
+@@ -276,14 +284,18 @@ def register_statements(code, text, snapshot=None):
+     return "fail", "statement check differs from the pinned snapshot (see log)"
+ 
+ 
+-def register_plain(code, text, prerequisites):
+-    """tracker #63: (status, reason) for plain `check`. Only the exact stale line, with the statement snapshot and
+-    citations passing, is the known state; anything else is a failure (missing-index closure is handled first)."""
++def register_plain(code, text, prerequisites, register_sha256, snapshot=None):
++    """tracker #63: (status, reason) for plain `check`. Only the exact stale line, with the register at its pinned
++    sha256 and the statement snapshot and citations passing, is the known state; anything else is a failure
++    (missing-index closure is handled first)."""
++    pinned = (snapshot or REGISTER_SNAPSHOT)["register_sha256"]
+     if code == 0:
+         return "pass", "completed"
+     if code == 1 and text.strip().splitlines() == [REGISTER_STALE_LINE]:
++        if register_sha256 != pinned:
++            return "fail", f"stale, and the register sha256 {register_sha256} is not the pinned {pinned}"
+         if all(row["status"] == "pass" for row in prerequisites):
+-            return "known", "KNOWN STATE, not a pass of plain check: " + REGISTER_STALE_REASON
++            return "known", "KNOWN STATE, not a pass of plain check: " + REGISTER_STALE_REASON.format(sha=pinned)
+         return "fail", "stale, and the statement snapshot or the citation check did not pass"
+     return "fail", "see log"
+ 
+@@ -437,8 +449,10 @@ def main(argv=None):
+         register_cli = py + [HERE / "claims_register.py", "check"]
+         statements = r.run("register", "statements", register_cli + ["--statements"], classify=register_statements)
+         citations = r.run("register", "citations", register_cli + ["--citations"])
++        register_sha = hashlib.sha256((ROOT / "theory/CLAIMS.jsonl").read_bytes()).hexdigest()
++        print(f"register: theory/CLAIMS.jsonl sha256 {register_sha} (pinned {REGISTER_SNAPSHOT['register_sha256']})", flush=True)
+         r.run("register", "check", register_cli, register=True,
+-              classify=lambda code, text: register_plain(code, text, [statements, citations]))
++              classify=lambda code, text: register_plain(code, text, [statements, citations], register_sha))
+         # tracker #62: the register's own tests, including the #57 statement snapshot. Never runs build.
+         r.run("register-tests", "unittest", py + ["-c", REGISTER_SUITE, HERE, "test_claims_register.py",
+               json.dumps(REGISTER_TESTS)])
+diff --git a/.github/scripts/claims_register.py b/.github/scripts/claims_register.py
+index 2ab8967..6838a9f 100644
+--- a/.github/scripts/claims_register.py
++++ b/.github/scripts/claims_register.py
+@@ -987,14 +987,14 @@ def build(root: Path = OBELISK, previous: list[dict] | None = None, refused: lis
+ 
+     rows = assign_ids(rows, previous or [])
+     refused_at = {ref: entry for entry in refusals for ref in entry["refs"]}
+-    held_successions = set()
++    held_successions: dict[str, dict] = {}
+     for succession in bindings.get("claim_successions", []):
+         target = (succession["to_carrier"], succession["to_line"])
+         if target in refused_at:
+             # tracker #68: the successor line is refused, so no successor row exists to point at. The
+             # retired row keeps the successor fields the register already holds; not a binding error.
+             refused_at[target].setdefault("held_successions", []).append(succession["from"])
+-            held_successions.add(succession["from"])
++            held_successions[succession["from"]] = refused_at[target]
+             continue
+         old = next((r for r in rows if r["id"] == succession["from"]), None)
+         targets = [r for r in rows if r.get("status") != "retired"
+@@ -1031,9 +1031,12 @@ def build(root: Path = OBELISK, previous: list[dict] | None = None, refused: lis
+ # reconciliation/RECONCILIATION.md, item 1 for the head). The markers below are the ones those change
+ # records wrote into the carriers. The guard decides nothing about what the line means: it only
+ # refuses to mint, and lists the line for a person to settle.
+-NOTE_WORDS = re.compile(r"\b(superseded|reopened|withdrawn|reversed|formerly)\b", re.I)
+-NOTE_CHANGE_RECORD = re.compile(r"\bTC-\d{3,}\b")  # e.g. "(TC-020, W-018)", "Inapplicable to cells (TC-020)"
+-NOTE_APPROVAL_TAG = re.compile(r"\bW-\d{3}\b")      # e.g. "[W-020; W-026]", "(... W-026)"
++# Review L1: stems, any case ("Supersedes", "withdrew", "reopens", "reverses", "Revised"), and ids of any digit count.
++# "revis" is added to the five stems the head listed because the reviewer's planted "Revised 2026-10-27 (Will): ..."
++# note carries no other marker.
++NOTE_WORDS = re.compile(r"\b(supersed\w*|withdr\w*|reopen\w*|revers\w*|revis\w*|formerly)", re.I)
++NOTE_CHANGE_RECORD = re.compile(r"\bTC-\d+\b")  # e.g. "(TC-020, W-018)", "Inapplicable to cells (TC-020)"
++NOTE_APPROVAL_TAG = re.compile(r"\bW-\d+\b")     # e.g. "[W-020; W-026]", "(... W-026)", "W-1001"
+ 
+ 
+ def note_markers(row: dict) -> list[str]:
+@@ -1058,24 +1061,25 @@ def refuse_noted(rows: list[dict], previous: list[dict]) -> list[dict]:
+ 
+     A row whose match key is already a live register row is not minted, so it is never refused here
+     (its text and approval are the register's own). Every other carrier row is refused when its text
+-    carries a dated-note marker, or when the register holds a row at one of its carrier lines that is
+-    retired and carries a hand note (tc_applied or tc_note): a retirement done by hand.
++    carries a dated-note marker, or when it contains the statement of a register row that is retired
++    and carries a hand note (tc_applied or tc_note): a retirement done by hand, whose words the carrier
++    keeps in place. The second rule is keyed by the retired row's id and statement text, not by its
++    stored line numbers, which go stale when a carrier line moves (review L3).
+     """
+     live = {r.get("key") for r in previous if r.get("status") in LIVE}
+-    hand_retired: dict[tuple[str, int], list[str]] = {}
+-    for r in previous:
+-        if r.get("status") == "retired" and any(name in r for name in HAND_ADDED_FIELDS):
+-            for ref in carrier_refs(r):
+-                hand_retired.setdefault(ref, []).append(r["id"])
++    hand_retired = [(r["id"], collapse(r["statement"])) for r in previous
++                    if r.get("status") == "retired" and any(name in r for name in HAND_ADDED_FIELDS)
++                    and collapse(r.get("statement") or "")]
+     out = []
+     for row in rows:
+         if row["kind"] != "carrier" or row["key"] in live:
+             continue
+         reasons = note_markers(row)
+         refs = carrier_refs(row)
+-        for ref in refs:
+-            for rid in hand_retired.get(ref, []):
+-                reasons.append(f"the register's row {rid} at {ref[0]}:{ref[1]} was retired by hand")
++        text = collapse(row.get("statement") or "")
++        for rid, retired in hand_retired:
++            if retired in text:
++                reasons.append(f"contains the statement of {rid}, which the register retired by hand")
+         if reasons:
+             path, line = refs[0]
+             out.append({"kind": "carrier", "label": f"{path}:{line}", "label_sort": (path, line), "refs": refs,
+@@ -1098,7 +1102,7 @@ def refused_claim_map(cid: str, claim: dict, binding: dict, held: list[str], ref
+             "row": row}
+ 
+ 
+-def apply_rulings(rows: list[dict], approvals: Approvals, errors: list[str], held: set | None = None) -> None:
++def apply_rulings(rows: list[dict], approvals: Approvals, errors: list[str], held: dict | None = None) -> None:
+     """Apply Will's per-claim session rulings (APPROVALS.jsonl rows with ``rules_on``).
+ 
+     A ruling names one register id and one of approve, reject or revise. Revise
+@@ -1111,8 +1115,10 @@ def apply_rulings(rows: list[dict], approvals: Approvals, errors: list[str], hel
+         a = approvals.rows[key]
+         target = a["rules_on"]
+         row = by_id.get(target.get("id"))
+-        if row is not None and row.get("status") == "retired" and row["id"] in (held or ()):
+-            continue  # tracker #68: its successor line is refused; the historical ruling stays as recorded.
++        if row is not None and row.get("status") == "retired" and row["id"] in (held or {}):
++            # tracker #68: its successor line is refused; the historical ruling stays as recorded. Say so (review L4).
++            held[row["id"]].setdefault("skipped_rulings", []).append(f"{key} on {row['id']}")
++            continue
+         if row is not None and row.get("status") == "retired":
+             successor = by_id.get(row.get("successor_id"))
+             successor_key = row.get("successor_approval")
+@@ -1587,6 +1593,9 @@ def print_refused(refused: list[dict], stream=None) -> None:
+         print(f"  {e['label']} ({e['kind']}, would be {e['status']}{governing}): {'; '.join(e['reasons'])}", file=stream)
+         if e.get("held_successions"):
+             print(f"    succession not applied (target line refused): {', '.join(e['held_successions'])}", file=stream)
++        if e.get("skipped_rulings"):
++            print(f"    rulings not re-applied (their row's successor line is refused): "
++                  f"{', '.join(e['skipped_rulings'])}", file=stream)
+         if e.get("unbound_claim_map"):
+             print(f"    claim-map rows emitted without this binding: {', '.join(e['unbound_claim_map'])}", file=stream)
+         print(f"    text: {short(e['row'].get('statement'))}", file=stream)
+@@ -1594,18 +1603,27 @@ def print_refused(refused: list[dict], stream=None) -> None:
+ 
+ # ---------------------------------------------------------------- citation check (tracker #68)
+ #
+-# Hand-written register fields cite change records (TC-) and Will's approvals (W-). Nothing else
+-# resolves those citations (#60 review, finding 7; #62 RESULTS), so a note citing W-099 or TC-099
+-# would pass every other check. This mode resolves them; it never writes the register.
+-CITED_CHANGE_RECORD = re.compile(r"\bTC-\d{3,}\b")
+-CITED_APPROVAL = re.compile(r"\bW-\d{3,}\b")
+-# Builder fields whose values TC-021 shows were also written by hand (records/runs/20261027-register-check/review.md).
+-HAND_WRITTEN_BUILDER_FIELDS = ("note", "revised_from", "carrier_note")
++# Register rows cite change records (TC-) and Will's approvals (W-), in hand notes and in builder fields
++# alike. Nothing else resolves those citations (#60 review, finding 7; #62 RESULTS), so a note citing
++# W-099 or TC-099 would pass every other check. This mode resolves them; it never writes the register.
++# Review M1 and L2: every field of every row is read (statement included); a W- or TC- token of any digit
++# count must be in canonical form (W-NNN as APPROVALS.jsonl keys it, TC-NNN as theory/changes/ names it)
++# and must exist. Fields that hold a key, not prose, are resolved whatever their form: approval.key,
++# supersedes[].key, successor_approval, every 'approvals' entry and tc_applied/tc_note 'tc' against
++# APPROVALS.jsonl or theory/changes/, and successor_id against the register's own ids. Existence only: a real
++# but unrelated record or ruling passes.
++CITED_CHANGE_RECORD = re.compile(r"\bTC-\d+\b")
++CITED_APPROVAL = re.compile(r"\bW-\d+\b")
++CANONICAL_CHANGE_RECORD = re.compile(r"TC-\d{3}")
++CANONICAL_APPROVAL = re.compile(r"W-\d{3}")
++# Leaf paths (with list indexes removed) whose value is an approval key, a change record or a register id.
++APPROVAL_KEY_PATHS = re.compile(r"^(approval\.key|supersedes\.key|successor_approval|.*\bapprovals)$")
++CHANGE_RECORD_PATHS = re.compile(r"^(tc_applied|tc_note)(\.authority)?\.tc$")
++REGISTER_ID_PATHS = re.compile(r"^successor_id$")
+ 
+ 
+ def citation_fields(row: dict) -> list[str]:
+-    return [name for name in row if name in HAND_ADDED_FIELDS or name in HAND_WRITTEN_BUILDER_FIELDS
+-            or name not in BUILDER_FIELDS]
++    return list(row)
+ 
+ 
+ def walk_strings(value, path: str):
+@@ -1627,7 +1645,8 @@ def dangling_citations(root: Path, rows: list[dict]) -> tuple[list[tuple[str, st
+     changes = root / "theory/changes"
+     def change_exists(tc: str) -> bool:
+         return any(changes.glob(f"{tc}-*.md"))
+-    found, counts = [], {"rows": 0, "fields": 0, "TC": 0, "W": 0, "approvals": 0}
++    ids = {r.get("id") for r in rows}
++    found, counts = [], {"rows": 0, "fields": 0, "TC": 0, "W": 0, "approvals": 0, "ids": 0}
+     for row in rows:
+         fields = citation_fields(row)
+         if fields:
+@@ -1635,23 +1654,34 @@ def dangling_citations(root: Path, rows: list[dict]) -> tuple[list[tuple[str, st
+         for name in fields:
+             counts["fields"] += 1
+             for path, key, value in walk_strings(row[name], name):
+-                if key == "approvals" or "approvals[" in path.rsplit(".", 1)[-1]:
++                shape = re.sub(r"\[\d+\]", "", path)
++                rid = row.get("id")
++                if APPROVAL_KEY_PATHS.match(shape):
+                     counts["approvals"] += 1
+                     if value not in approvals:
+-                        found.append((row.get("id"), path, str(value), f"not a key in {APPROVALS_PATH}"))
++                        found.append((rid, path, str(value), f"not a key in {APPROVALS_PATH}"))
++                    continue
++                if REGISTER_ID_PATHS.match(shape):
++                    counts["ids"] += 1
++                    if value not in ids:
++                        found.append((rid, path, str(value), f"not an id in {REGISTER_PATH}"))
+                     continue
+                 if not isinstance(value, str):
+                     continue
+-                if key == "tc" and not CITED_CHANGE_RECORD.fullmatch(value):
+-                    found.append((row.get("id"), path, value, "not a TC-<n> id"))
++                if CHANGE_RECORD_PATHS.match(shape) and not CITED_CHANGE_RECORD.fullmatch(value):
++                    found.append((rid, path, value, "not a TC-<n> id"))
+                 for tc in unique(CITED_CHANGE_RECORD.findall(value)):
+                     counts["TC"] += 1
+-                    if not change_exists(tc):
+-                        found.append((row.get("id"), path, tc, f"no theory/changes/{tc}-*.md"))
++                    if not CANONICAL_CHANGE_RECORD.fullmatch(tc):
++                        found.append((rid, path, tc, "not a canonical TC-NNN id (three digits, as theory/changes/ names them)"))
++                    elif not change_exists(tc):
++                        found.append((rid, path, tc, f"no theory/changes/{tc}-*.md"))
+                 for w in unique(CITED_APPROVAL.findall(value)):
+                     counts["W"] += 1
+-                    if w not in approvals:
+-                        found.append((row.get("id"), path, w, f"not a key in {APPROVALS_PATH}"))
++                    if not CANONICAL_APPROVAL.fullmatch(w):
++                        found.append((rid, path, w, f"not a canonical W-NNN id (three digits, as {APPROVALS_PATH} keys them)"))
++                    elif w not in approvals:
++                        found.append((rid, path, w, f"not a key in {APPROVALS_PATH}"))
+     return found, counts
+ 
+ 
+@@ -1665,9 +1695,10 @@ def citation_check(root: Path) -> int:
+         rows = load_register(root)
+         print(f"register {REGISTER_PATH}: {len(rows)} rows, sha256 {before}")
+         found, counts = dangling_citations(root, rows)
+-        print(f"checked: {counts['rows']} rows with hand-written fields, {counts['fields']} fields; "
+-              f"{counts['TC']} TC- citations, {counts['W']} W- citations, {counts['approvals']} 'approvals' entries")
+-        print(f"fields checked: {', '.join(HAND_ADDED_FIELDS + HAND_WRITTEN_BUILDER_FIELDS)}, and any field the builder never emits")
++        print(f"checked: {counts['rows']} rows, {counts['fields']} fields; {counts['TC']} TC- citations, "
++              f"{counts['W']} W- citations, {counts['approvals']} approval keys, {counts['ids']} successor ids")
++        print("fields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, "
++              "approvals, tc, successor_id) resolved whatever their form; existence only")
+         for rid, path, cited, problem in found:
+             print(f"  DANGLING {rid} {path}: {cited} ({problem})")
+     except Exception:
+@@ -1684,7 +1715,7 @@ def citation_check(root: Path) -> int:
+     if found:
+         print(f"FAIL: {len(found)} citations do not resolve")
+         return EXIT_DIFFER
+-    print("PASS: every cited TC- record and W- approval exists.")
++    print("PASS: every cited TC- record, W- approval, approval key and successor id exists (existence only).")
+     return EXIT_PASS
+ 
+ 
+diff --git a/.github/scripts/test_check_all.py b/.github/scripts/test_check_all.py
+index 46804bd..de8c461 100644
+--- a/.github/scripts/test_check_all.py
++++ b/.github/scripts/test_check_all.py
+@@ -213,6 +213,7 @@ class LocalCheckTests(unittest.TestCase):
+         self.assertEqual(snapshot["differences_sha256"], hashlib.sha256(json.dumps(entries).encode()).hexdigest())
+         self.assertEqual(snapshot["committed_map_sha256"], pins.KNOWN_COMMITTED_MAP)
+         self.assertEqual(snapshot["rebuild_map_sha256"], pins.KNOWN_REBUILD_MAP)
++        self.assertEqual(snapshot["register_sha256"], pins.KNOWN_REGISTER_SHA256)
+ 
+     def test_register_statements_pass_only_on_zero_or_the_pinned_snapshot(self):
+         pin = dict(differences=2, differences_sha256="d" * 64, committed_map_sha256="c" * 64, rebuild_map_sha256="r" * 64)
+@@ -233,14 +234,20 @@ class LocalCheckTests(unittest.TestCase):
+     def test_register_plain_stale_is_a_known_state_only_with_its_prerequisites(self):
+         good, bad = [{"status": "pass"}, {"status": "pass"}], [{"status": "pass"}, {"status": "fail"}]
+         stale = checks.REGISTER_STALE_LINE + "\n"
+-        status, reason = checks.register_plain(1, stale, good)
++        pinned = checks.REGISTER_SNAPSHOT["register_sha256"]
++        status, reason = checks.register_plain(1, stale, good, pinned)
+         self.assertEqual(status, "known")
+-        for part in ("not a pass of plain check", "hand notes", "tracker #68", "tracker #48"):
++        for part in ("not a pass of plain check", "byte-identical to the pinned sha256 " + pinned, "hand notes",
++                     "tracker #68", "tracker #48"):
+             self.assertIn(part, reason)
+-        self.assertEqual(checks.register_plain(1, stale, bad)[0], "fail")
+-        self.assertEqual(checks.register_plain(1, stale + "a new validation defect\n", good)[0], "fail")
+-        self.assertEqual(checks.register_plain(2, stale, good)[0], "fail")
+-        self.assertEqual(checks.register_plain(0, "PASS: claims register current", good)[0], "pass")
++        self.assertEqual(checks.register_plain(1, stale, bad, pinned)[0], "fail")
++        self.assertEqual(checks.register_plain(1, stale + "a new validation defect\n", good, pinned)[0], "fail")
++        self.assertEqual(checks.register_plain(2, stale, good, pinned)[0], "fail")
++        self.assertEqual(checks.register_plain(0, "PASS: claims register current", good, pinned)[0], "pass")
++        # Review M1: any change to the register file ends the known state, whatever the other checks say.
++        status, reason = checks.register_plain(1, stale, good, "0" * 64)
++        self.assertEqual(status, "fail")
++        self.assertIn("is not the pinned", reason)
+ 
+     def test_known_state_counts_toward_pass_and_is_listed(self):
+         row = self.runner.run("fixture", "plain", [sys.executable, "-I", "-B", "-c", "raise SystemExit(1)"],
+diff --git a/.github/scripts/test_claims_register.py b/.github/scripts/test_claims_register.py
+index e57008f..024a7bf 100644
+--- a/.github/scripts/test_claims_register.py
++++ b/.github/scripts/test_claims_register.py
+@@ -384,6 +384,9 @@ class ParserTests(unittest.TestCase):
+ # the refused RULES.md line 139, moved from 'statement' to 'gone' plus 'refused'. The committed map and the
+ # other entries are unchanged. ec4d19c (#66) added the unapproved claim-map id 'wedges': one more 'added'
+ # entry and a new rebuild map (records/runs/20261027-register-guard/RESULTS.md).
++# tracker #68 review M1: the committed register file itself, pinned. check_all.py accepts plain check's "stale" as a
++# known state only while the register has this sha256; test_check_all.py asserts the two pins agree.
++KNOWN_REGISTER_SHA256 = "d587347a19cafd618fce4e03fad90cfe4219b2b61a66a83bf6afa80dd296b04d"
+ KNOWN_COMMITTED_MAP = "9697453c4f3509be15750d005cd9761e4ee34bc84aa2f4bfc7fb95089cc7b546"
+ KNOWN_REBUILD_MAP = "9da114f55951f7a6145170f35bc5ed55e1271c88102e840a77e31cd4571b9a2c"
+ KNOWN_ENTRIES = [
+@@ -489,6 +492,10 @@ class StatementCheckRepositoryTests(unittest.TestCase):
+         self.assertEqual(set(result["hand_added"]), set(cr.HAND_ADDED_FIELDS))
+         self.assertEqual(result["undeclared"], {})
+ 
++    def test_committed_register_matches_the_pinned_hash(self):
++        self.assertEqual(sha256(cr.OBELISK / cr.REGISTER_PATH), KNOWN_REGISTER_SHA256,
++                         "the register changed: re-pin KNOWN_REGISTER_SHA256 here and in check_all.py, with the reason")
++
+     def test_statement_check_never_changes_the_committed_register(self):
+         path = cr.OBELISK / cr.REGISTER_PATH
+         before_bytes, before = path.read_bytes(), sha256(path)
+@@ -539,11 +546,14 @@ class StatementCheckRepositoryTests(unittest.TestCase):
+                          ["CL-206", "CL-207"])
+         for ref, rid in REFUSED_HAND_RETIRED.items():
+             reasons = refused[f"{ref[0]}:{ref[1]}"]["reasons"]
+-            self.assertIn(f"the register's row {rid} at {ref[0]}:{ref[1]} was retired by hand", reasons)
++            self.assertIn(f"contains the statement of {rid}, which the register retired by hand", reasons)
++        by_hand = {label for label, e in refused.items() if any("retired by hand" in r for r in e["reasons"])}
++        self.assertEqual(by_hand, {f"{p}:{l}" for p, l in REFUSED_HAND_RETIRED})
+         for ref in REFUSED_LINES - set(REFUSED_HAND_RETIRED):
+             self.assertTrue(any(r.split(":")[0] in {"dated-note word", "change-record reference", "W- tag"}
+                                 for r in refused[f"{ref[0]}:{ref[1]}"]["reasons"]), ref)
+         self.assertEqual(refused[f"{CP}:35"]["held_successions"], ["CL-011", "CL-184"])
++        self.assertEqual(sorted(refused[f"{CP}:35"]["skipped_rulings"]), ["W-007 on CL-184", "W-008 on CL-011"])
+         # Without the guard the same rebuild mints a new row at every one of the 27 lines.
+         _, _, _, unguarded, errors = statement_result(cr.OBELISK, guard=False)
+         self.assertEqual(errors, [])
+@@ -572,7 +582,7 @@ class StatementCheckRepositoryTests(unittest.TestCase):
+         before = path.read_bytes()
+         code, out, err = run(cr.OBELISK, "check", "--citations")
+         self.assertEqual(code, cr.EXIT_PASS, out + err)
+-        self.assertIn("PASS: every cited TC- record and W- approval exists.", out)
++        self.assertIn("PASS: every cited TC- record, W- approval, approval key and successor id exists", out)
+         self.assertEqual(path.read_bytes(), before)
+ 
+ 
+@@ -718,15 +728,60 @@ class StatementCheckFixtureTests(unittest.TestCase):
+         self.assertEqual(code, cr.EXIT_DIFFER)
+         self.assertIn(f"  {label} (carrier, would be approved", out)
+ 
+-    def test_marker_free_text_at_a_hand_retired_line_is_refused(self):
++    def test_marker_free_text_keeping_hand_retired_words_is_refused(self):
++        # Review L3: keyed by the retired row's id and statement text. CL-006's words with a marker-free addition,
++        # or restored exactly, are refused for that reason alone.
++        retired = self.row(self.rows(), "CL-006")["statement"]
+         path = self.root / cr.CP_PATH
+-        lines = path.read_text(encoding="utf-8").split("\n")
+-        self.assertIn("Content occupies the space through its expressions.", lines[24])
+-        lines[24] = "A plain replacement sentence."
+-        path.write_text("\n".join(lines), encoding="utf-8")
+-        result = statement_result(self.root)[0]
+-        self.assertEqual(result["refused_rows"][f"{cr.CP_PATH}:25"]["reasons"],
+-                         [f"the register's row CL-006 at {cr.CP_PATH}:25 was retired by hand"])
++        original = path.read_text(encoding="utf-8")
++        for name, line in (("addition", retired + " [S47] A plain addition."), ("restored", retired + " [S47]")):
++            with self.subTest(case=name):
++                lines = original.split("\n")
++                self.assertTrue(lines[24].startswith(retired))
++                lines[24] = line
++                path.write_text("\n".join(lines), encoding="utf-8")
++                result = statement_result(self.root)[0]
++                self.assertEqual(result["refused_rows"][f"{cr.CP_PATH}:25"]["reasons"],
++                                 ["contains the statement of CL-006, which the register retired by hand"])
++                self.assertEqual(result["returned"], [])
++        path.write_text(original, encoding="utf-8")
++
++    def test_hand_retired_rule_ignores_stored_line_numbers(self):
++        # Review L3: an unrelated new line at a hand-retired row's old line is not refused for it; the retired words
++        # at a different line are.
++        previous = [{"id": "CL-900", "key": "k-old", "status": "retired", "statement": "Old approved words.",
++                     "carriers": [{"path": cr.CP_PATH, "lines": [25, 25]}], "tc_note": {"tc": "TC-020"}}]
++        def row(key, text, line):
++            return {"key": key, "kind": "carrier", "statement": text, "status": "approved",
++                    "carriers": [{"path": cr.CP_PATH, "lines": [line, line]}]}
++        refused = cr.refuse_noted([row("k1", "Unrelated new words.", 25), row("k2", "Old approved words. Moved.", 31)],
++                                  previous)
++        self.assertEqual([(e["label"], e["reasons"]) for e in refused],
++                         [(f"{cr.CP_PATH}:31", ["contains the statement of CL-900, which the register retired by hand"])])
++
++    def test_reviewers_planted_notes_are_refused(self):
++        # Review L1: inflected words, "Revised", and a four-digit W id.
++        path = self.root / cr.CP_PATH
++        text = path.read_text(encoding="utf-8")
++        plants = {
++            "Height is the continuum between materiality and constitutiveness. [S15; S39]":
++                ("Height is the continuum between materiality and constitutiveness. Will withdrew this on 2026-10-27; "
++                 "see W-1001. [S15; S39]", ["dated-note word: withdrew", "W- tag: W-1001"]),
++            "The apex is A. [M31": ("The apex is A. Revised 2026-10-27 (Will): the apex stays A. [M31",
++                                    ["dated-note word: Revised"]),
++            "A is the constitutive end. [S40]": ("A is the constitutive end. Supersedes the base reading; 2026-10-27. [S40]",
++                                                 ["dated-note word: Supersedes"]),
++        }
++        for old, (new, _) in plants.items():
++            self.assertEqual(text.count(old), 1, old)
++            text = text.replace(old, new)
++        path.write_text(text, encoding="utf-8")
++        result, _, committed, rebuilt, errors = statement_result(self.root)
++        self.assertEqual(errors, [])
++        new_refused = {k: e for k, e in result["refused_rows"].items() if k not in self.baseline[0]["refused_rows"]}
++        self.assertEqual(sorted(e["reasons"] for e in new_refused.values()), sorted(r for _, r in plants.values()))
++        old = {r["id"] for r in committed}
++        self.assertEqual([r["id"] for r in rebuilt if r["id"] not in old and r["id"].startswith("CL-")], [])
+ 
+     # tracker #68 (b): forged citations in hand-written fields fail the citation check.
+ 
+@@ -751,6 +806,16 @@ class StatementCheckFixtureTests(unittest.TestCase):
+             "unknown S key": (lambda r: r["tc_applied"]["authority"].update(approvals=["S99"]), "S99"),
+             "undeclared field": (lambda r: r.update(hand_comment="per TC-099"), "TC-099"),
+             "note field": (lambda r: r.update(note="withdrawn by TC-099"), "TC-099"),
++            # Review M1: builder fields that hold keys.
++            "supersedes key": (lambda r: r["supersedes"].append({"key": "W-099", "date": "2026-10-27"}), "W-099"),
++            "approval key": (lambda r: r["approval"].update(key="W-099"), "W-099"),
++            "successor_approval": (lambda r: r.update(successor_approval="W-099"), "W-099"),
++            "successor_id": (lambda r: r.update(successor_id="CL-999"), "CL-999"),
++            "statement": (lambda r: r.update(statement=r["statement"] + " (W-099)"), "W-099"),
++            # Review L2: non-canonical forms are rejected, not skipped.
++            "two-digit TC": (lambda r: r["tc_applied"].update(text=r["tc_applied"]["text"] + " See TC-99."), "TC-99"),
++            "two-digit W": (lambda r: r["tc_applied"].update(text=r["tc_applied"]["text"] + " Under W-99."), "W-99"),
++            "four-digit W": (lambda r: r["tc_applied"].update(text=r["tc_applied"]["text"] + " Under W-0018."), "W-0018"),
+         }
+         for name, (change, cited) in cases.items():
+             with self.subTest(case=name):
+@@ -764,6 +829,20 @@ class StatementCheckFixtureTests(unittest.TestCase):
+         self.write_rows(self.baseline[2])
+         self.assertEqual(self.citations()[0], cr.EXIT_PASS)
+ 
++    def test_reviewers_forged_builder_field_keys_fail(self):
++        # Review M1: the reviewer's two clones, W-099 in CL-002's supersedes and in CL-006's successor_approval.
++        for rid, change in (("CL-002", lambda r: r["supersedes"][0].update(key="W-099")),
++                            ("CL-006", lambda r: r.update(successor_approval="W-099"))):
++            with self.subTest(row=rid):
++                self.write_rows(self.baseline[2])
++                self.assertIn("supersedes" if rid == "CL-002" else "successor_approval", self.row(self.rows(), rid))
++                self.edit_rows(lambda rows: change(self.row(rows, rid)))
++                code, out, _ = self.citations()
++                self.assertEqual(code, cr.EXIT_DIFFER, out)
++                self.assertIn(f"DANGLING {rid} ", out)
++                self.assertIn(": W-099 (not a key in theory/APPROVALS.jsonl)", out)
++        self.write_rows(self.baseline[2])
++
+     def test_statements_and_citations_are_separate(self):
+         with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as stop:
+             cr.main(["check", "--statements", "--citations"], root=self.root)

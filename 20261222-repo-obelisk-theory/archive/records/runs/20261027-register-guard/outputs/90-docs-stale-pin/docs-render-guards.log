@@ -1,0 +1,60 @@
+cwd: /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones90/docs-stale-pin
+command: ["/opt/homebrew/bin/node", "--test", "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones90/docs-stale-pin/.github/scripts/test_proof_status_correction.mjs", "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones90/docs-stale-pin/.github/scripts/test_research.mjs", "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones90/docs-stale-pin/.github/scripts/test_state_clarifications.mjs"]
+environment additions: {"NODE_OPTIONS": "--import file:///private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones90/docs-stale-pin/records/runs/20261027-checker-scope/resolve_external_modules.mjs", "OBELISK_NODE_MODULES": "/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules"}
+✔ proof-status successor is accepted without permitting adoption or reversion (48.946667ms)
+✔ proof-status successor is accepted without permitting adoption or reversion (60.00475ms)
+✖ CLI checks the real reading set and reports its counts (631.210125ms)
+✔ the checked set is exactly its definition; link targets do not expand it (tracker #41) (672.513209ms)
+✔ THEORY.md is pinned whole: a preamble edit fails (tracker #41, review finding 2) (5.877292ms)
+✔ only the listed refresh blocks may carry theory values (tracker #41, recheck R1) (5.801708ms)
+✔ scope paths stay inside this repository (tracker #41) (0.158834ms)
+✔ links check rendered targets, headings, escapes, and duplicates (3.715167ms)
+✔ listed repository targets are not additional checked documents (0.3695ms)
+✔ a link that leaves this repository is rejected, including the old ../obelisk/ alias (tracker #41) (0.265917ms)
+✔ external directories require listed children and validate README fragments (0.795ms)
+✔ no relocation table in this repository: sealed links must resolve directly (tracker #41) (0.987125ms)
+✔ coverage rejects omissions, source changes, and core-theory changes (67.637167ms)
+✔ public-reading privacy rejects identifiers and process suffixes (0.19125ms)
+✔ unpaired dollar prices render as text without accepting broken math (0.487625ms)
+✔ math delimiters fail closed, but code and escaped dollars are not math (0.22375ms)
+✔ render inline and display math; reject an invalid command (0.274792ms)
+✔ approved state clarification is accepted but its removal is rejected (74.270875ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 17
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1576.721584
+
+✖ failing tests:
+
+test at .github/scripts/test_research.mjs:19:1
+✖ CLI checks the real reading set and reports its counts (631.210125ms)
+  AssertionError [ERR_ASSERTION]: the pinned document set changed; re-pin checkedDocuments if the change is intended
+  + actual - expected
+  
+    {
+  +   count: 111,
+  +   sha256: '7bb73aee12abc42b97e5a2a5c210bcc92e3bf3a48af8fbae8c833c8fd0781aa7'
+  -   count: 110,
+  -   sha256: 'c3245c4bc153abdef182164bcf75ece48a22464596ab994d1f3d22c1433694ce'
+    }
+  
+      at TestContext.<anonymous> (file:///private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones90/docs-stale-pin/.github/scripts/test_research.mjs:26:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { count: 111, sha256: '7bb73aee12abc42b97e5a2a5c210bcc92e3bf3a48af8fbae8c833c8fd0781aa7' },
+    expected: { count: 110, sha256: 'c3245c4bc153abdef182164bcf75ece48a22464596ab994d1f3d22c1433694ce' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+status: fail; exit_code: 1; reason: see log

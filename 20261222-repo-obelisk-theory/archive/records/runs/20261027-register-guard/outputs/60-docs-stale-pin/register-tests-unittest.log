@@ -1,0 +1,255 @@
+cwd: /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin
+command: ["/Library/Developer/CommandLineTools/usr/bin/python3", "-I", "-B", "-c", "\nimport json, pathlib, sys, unittest\nfolder, pattern, config = sys.argv[1], sys.argv[2], json.loads(sys.argv[3])\nsuite = unittest.defaultTestLoader.discover(folder, pattern=pattern)\noutcomes = {}\nclass Result(unittest.TextTestResult):\n    def addSuccess(self, test):\n        super().addSuccess(test); outcomes[test.id()] = ('pass', None)\n    def addFailure(self, test, err):\n        super().addFailure(test, err); outcomes[test.id()] = ('failure', f'{err[0].__name__}: {err[1]}')\n    def addError(self, test, err):\n        super().addError(test, err); outcomes[test.id()] = ('error', f'{err[0].__name__}: {err[1]}')\n    def addSkip(self, test, reason):\n        super().addSkip(test, reason); outcomes[test.id()] = ('skip', reason)\n    def addExpectedFailure(self, test, err):\n        super().addExpectedFailure(test, err); outcomes[test.id()] = ('expected-failure', None)\n    def addUnexpectedSuccess(self, test):\n        super().addUnexpectedSuccess(test); outcomes[test.id()] = ('unexpected-success', None)\n    def addSubTest(self, test, subtest, err):\n        # A failing subtest suppresses its parent's addSuccess; record it under its own id (never a known name).\n        super().addSubTest(test, subtest, err)\n        if err is not None:\n            kind = 'failure' if issubclass(err[0], test.failureException) else 'error'\n            outcomes[subtest.id()] = (kind, f'{err[0].__name__}: {err[1]}')\nresult = unittest.TextTestRunner(verbosity=2, resultclass=Result).run(suite)\ncounted = sum(1 for kind, _ in outcomes.values() if kind in ('failure', 'error'))\nif counted != len(result.failures) + len(result.errors):\n    print('UNEXPECTED: failures and errors not all attributed:', counted, len(result.failures), len(result.errors))\n    sys.exit(1)\ntree = (pathlib.Path(folder).resolve().parents[1] / config['external_tree'])\ntree_absent = not tree.exists()\nexternal_text = 'FileNotFoundError: ' + str(FileNotFoundError(2, 'No such file or directory', str(tree)))\nknown, external, unexpected, recovered = [], [], [], []\nfor name, (kind, text) in sorted(outcomes.items()):\n    if kind == 'pass':\n        if name in config['known_failures'] or name in config['known_external_errors']:\n            recovered.append(name)\n    elif kind == 'failure' and config['known_failures'].get(name) == text:\n        known.append(name)\n    elif kind == 'error' and tree_absent and name in config['known_external_errors'] and text == external_text:\n        external.append(name)\n    else:\n        unexpected.append((name, kind, text))\nfor cls in config['required_classes']:\n    ran = [n for n in outcomes if n.rsplit('.', 1)[0] == cls]\n    if not ran:\n        unexpected.append((cls, 'missing', 'required class ran no tests'))\nfor name in config.get('required_tests', []):  # a non-pass outcome is already unexpected above\n    if name not in outcomes:\n        unexpected.append((name, 'missing', 'required pin test did not run'))\nmissing = sorted(set(config['known_failures']) - set(outcomes)) + sorted(set(config['known_external_errors']) - set(outcomes))\npassed = sum(1 for kind, _ in outcomes.values() if kind == 'pass')\nprint(f'register tests: {len(outcomes)} run, {passed} passed, {len(known)} known failures, '\n      f'{len(external)} known external errors ({config[\"external_tree\"]} absent: {tree_absent}), '\n      f'{len(unexpected)} unexpected')\nfor name in recovered: print('NOTE: known failure now passes:', name)\nfor name in missing: print('NOTE: known failure no longer exists:', name)\nfor name, kind, text in unexpected: print('UNEXPECTED:', kind, name, '--', repr(text))\nsys.exit(0 if passed and not unexpected else 1)\n", "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/.github/scripts", "test_claims_register.py", "{\"known_failures\": {\"test_claims_register.RepositoryRegisterTests.test_committed_register_is_current\": \"AssertionError: 1 != 0 : theory/CLAIMS.jsonl is stale: run python3 .github/scripts/claims_register.py build\\n\", \"test_claims_register.RepositoryRegisterTests.test_every_claim_map_id_has_a_row_or_a_reason\": \"AssertionError: False is not true : cells\"}, \"external_tree\": \"../experiments/register\", \"known_external_errors\": [\"test_claims_register.FixtureTests.test_build_is_deterministic\", \"test_claims_register.FixtureTests.test_changed_carrier_makes_register_stale\", \"test_claims_register.FixtureTests.test_changed_claim_gets_new_id_and_old_id_retires\", \"test_claims_register.FixtureTests.test_claim_map_id_without_binding_fails\", \"test_claims_register.FixtureTests.test_cp_proof_status_span_uses_w015_only_for_both_sentences\", \"test_claims_register.FixtureTests.test_cp_span_carrier_drift_and_duplicate_match_fail_closed\", \"test_claims_register.FixtureTests.test_fixture_copy_passes\", \"test_claims_register.FixtureTests.test_invalid_cp_span_bindings_fail_closed\", \"test_claims_register.FixtureTests.test_line_only_ref_to_split_cp_block_is_rejected\", \"test_claims_register.FixtureTests.test_missing_header_field_fails\", \"test_claims_register.FixtureTests.test_quote_must_be_verbatim\", \"test_claims_register.FixtureTests.test_record_header_index_links_and_reuse\", \"test_claims_register.FixtureTests.test_section_without_approval_binding_fails\", \"test_claims_register.FixtureTests.test_session_ruling_on_unknown_id_fails\", \"test_claims_register.FixtureTests.test_session_rulings_approve_reject_revise\", \"test_claims_register.FixtureTests.test_unknown_explicit_rules_approval_is_rejected\", \"test_claims_register.FixtureTests.test_unmatched_cp_span_fails_without_rewriting_register\"], \"required_classes\": [\"test_claims_register.StatementCheckRepositoryTests\", \"test_claims_register.StatementCheckFixtureTests\"], \"required_tests\": [\"test_claims_register.StatementCheckRepositoryTests.test_current_repository_matches_the_pinned_snapshot\", \"test_claims_register.StatementCheckRepositoryTests.test_statement_check_never_changes_the_committed_register\", \"test_claims_register.StatementCheckFixtureTests.test_fixture_copy_matches_the_snapshot\", \"test_claims_register.StatementCheckRepositoryTests.test_scratch_rebuild_refuses_the_noted_lines\", \"test_claims_register.StatementCheckRepositoryTests.test_build_refuses_and_writes_nothing\", \"test_claims_register.StatementCheckRepositoryTests.test_repository_citations_resolve\", \"test_claims_register.StatementCheckFixtureTests.test_forged_citations_fail\"]}"]
+test_build_is_deterministic (test_claims_register.FixtureTests) ... ERROR
+test_changed_carrier_makes_register_stale (test_claims_register.FixtureTests) ... ERROR
+test_changed_claim_gets_new_id_and_old_id_retires (test_claims_register.FixtureTests) ... ERROR
+test_claim_map_id_without_binding_fails (test_claims_register.FixtureTests) ... ERROR
+test_cp_proof_status_span_uses_w015_only_for_both_sentences (test_claims_register.FixtureTests) ... ERROR
+test_cp_span_carrier_drift_and_duplicate_match_fail_closed (test_claims_register.FixtureTests) ... ERROR
+test_fixture_copy_passes (test_claims_register.FixtureTests) ... ERROR
+test_invalid_cp_span_bindings_fail_closed (test_claims_register.FixtureTests) ... ERROR
+test_line_only_ref_to_split_cp_block_is_rejected (test_claims_register.FixtureTests) ... ERROR
+test_missing_header_field_fails (test_claims_register.FixtureTests) ... ERROR
+test_quote_must_be_verbatim (test_claims_register.FixtureTests) ... ERROR
+test_record_header_index_links_and_reuse (test_claims_register.FixtureTests) ... ERROR
+test_section_without_approval_binding_fails (test_claims_register.FixtureTests) ... ERROR
+test_session_ruling_on_unknown_id_fails (test_claims_register.FixtureTests) ... ERROR
+test_session_rulings_approve_reject_revise (test_claims_register.FixtureTests) ... ERROR
+test_unknown_explicit_rules_approval_is_rejected (test_claims_register.FixtureTests) ... ERROR
+test_unmatched_cp_span_fails_without_rewriting_register (test_claims_register.FixtureTests) ... ERROR
+test_colon_block_merges_with_next (test_claims_register.ParserTests) ... ok
+test_key_line_applies_to_preceding_unkeyed_blocks_only (test_claims_register.ParserTests) ... ok
+test_multiline_rules_claim_spans_its_whole_text (test_claims_register.ParserTests) ... ok
+test_ranges_expand (test_claims_register.ParserTests) ... ok
+test_committed_register_is_current (test_claims_register.RepositoryRegisterTests) ... FAIL
+test_every_approved_row_quotes_its_approval_verbatim (test_claims_register.RepositoryRegisterTests) ... ok
+test_every_claim_map_id_has_a_row_or_a_reason (test_claims_register.RepositoryRegisterTests) ... FAIL
+test_record_row_carries_its_claim_map_ids (test_claims_register.RepositoryRegisterTests) ... ok
+test_crash_has_its_own_exit_code (test_claims_register.StatementCheckFixtureTests) ... ok
+test_duplicate_id_is_counted_whichever_copy_comes_first (test_claims_register.StatementCheckFixtureTests) ... ok
+test_fixture_citations_pass (test_claims_register.StatementCheckFixtureTests) ... ok
+test_fixture_copy_matches_the_snapshot (test_claims_register.StatementCheckFixtureTests) ... ok
+test_forged_approval_quote_is_counted (test_claims_register.StatementCheckFixtureTests) ... ok
+test_forged_carrier_line_already_refused_changes_the_fingerprint (test_claims_register.StatementCheckFixtureTests) ... ok
+test_forged_citations_fail (test_claims_register.StatementCheckFixtureTests) ... ok
+test_forged_pointer_style_row_is_compared (test_claims_register.StatementCheckFixtureTests) ... ok
+test_forged_statement_already_differing_changes_the_fingerprint (test_claims_register.StatementCheckFixtureTests) ... ok
+test_forged_statement_on_a_gone_row_changes_the_fingerprint (test_claims_register.StatementCheckFixtureTests) ... ok
+test_hand_added_fields_and_other_fields_are_ignored (test_claims_register.StatementCheckFixtureTests) ... ok
+test_id_rename_is_invisible_to_the_rebuild_but_changes_the_committed_map (test_claims_register.StatementCheckFixtureTests) ... ok
+test_id_swap_is_invisible_to_the_rebuild_but_changes_the_committed_map (test_claims_register.StatementCheckFixtureTests) ... ok
+test_listed_pointer_row_removed_or_reshaped_is_counted (test_claims_register.StatementCheckFixtureTests) ... ok
+test_marker_free_text_at_a_hand_retired_line_is_refused (test_claims_register.StatementCheckFixtureTests) ... ok
+test_moved_carrier_line_is_loud_layout_changed (test_claims_register.StatementCheckFixtureTests) ... ok
+test_planted_carrier_edit_is_caught (test_claims_register.StatementCheckFixtureTests) ... ok
+test_planted_dated_note_on_a_clean_line_is_refused (test_claims_register.StatementCheckFixtureTests) ... ok
+test_planted_removed_row_is_caught (test_claims_register.StatementCheckFixtureTests) ... ok
+test_planted_statement_edit_in_register_is_caught (test_claims_register.StatementCheckFixtureTests) ... ok
+test_pointer_rows_are_reported_not_compared (test_claims_register.StatementCheckFixtureTests) ... ok
+test_rebuild_out_refuses_the_repository_and_existing_files (test_claims_register.StatementCheckFixtureTests) ... ok
+test_register_matching_the_rebuild_passes_with_hand_fields (test_claims_register.StatementCheckFixtureTests) ... ok
+test_removed_row_bound_to_a_refused_line_stays_refused (test_claims_register.StatementCheckFixtureTests) ... ok
+test_row_relabelled_as_a_pointer_is_still_compared (test_claims_register.StatementCheckFixtureTests) ... ok
+test_statements_and_citations_are_separate (test_claims_register.StatementCheckFixtureTests) ... ok
+test_status_flipped_to_approved_is_counted (test_claims_register.StatementCheckFixtureTests) ... ok
+test_build_refuses_and_writes_nothing (test_claims_register.StatementCheckRepositoryTests) ... ok
+test_current_repository_matches_the_pinned_snapshot (test_claims_register.StatementCheckRepositoryTests) ... ok
+test_plain_check_behaviour_unchanged (test_claims_register.StatementCheckRepositoryTests) ... ok
+test_repository_citations_resolve (test_claims_register.StatementCheckRepositoryTests) ... ok
+test_scratch_rebuild_refuses_the_noted_lines (test_claims_register.StatementCheckRepositoryTests) ... ok
+test_statement_check_never_changes_the_committed_register (test_claims_register.StatementCheckRepositoryTests) ... ok
+
+======================================================================
+ERROR: test_build_is_deterministic (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/../experiments/register'
+
+======================================================================
+ERROR: test_changed_carrier_makes_register_stale (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/../experiments/register'
+
+======================================================================
+ERROR: test_changed_claim_gets_new_id_and_old_id_retires (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/../experiments/register'
+
+======================================================================
+ERROR: test_claim_map_id_without_binding_fails (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/../experiments/register'
+
+======================================================================
+ERROR: test_cp_proof_status_span_uses_w015_only_for_both_sentences (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/../experiments/register'
+
+======================================================================
+ERROR: test_cp_span_carrier_drift_and_duplicate_match_fail_closed (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/../experiments/register'
+
+======================================================================
+ERROR: test_fixture_copy_passes (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/../experiments/register'
+
+======================================================================
+ERROR: test_invalid_cp_span_bindings_fail_closed (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/../experiments/register'
+
+======================================================================
+ERROR: test_line_only_ref_to_split_cp_block_is_rejected (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/../experiments/register'
+
+======================================================================
+ERROR: test_missing_header_field_fails (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/../experiments/register'
+
+======================================================================
+ERROR: test_quote_must_be_verbatim (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/../experiments/register'
+
+======================================================================
+ERROR: test_record_header_index_links_and_reuse (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/../experiments/register'
+
+======================================================================
+ERROR: test_section_without_approval_binding_fails (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/../experiments/register'
+
+======================================================================
+ERROR: test_session_ruling_on_unknown_id_fails (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/../experiments/register'
+
+======================================================================
+ERROR: test_session_rulings_approve_reject_revise (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/../experiments/register'
+
+======================================================================
+ERROR: test_unknown_explicit_rules_approval_is_rejected (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/../experiments/register'
+
+======================================================================
+ERROR: test_unmatched_cp_span_fails_without_rewriting_register (test_claims_register.FixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/.github/scripts/test_claims_register.py", line 104, in setUp
+    shutil.copytree(cr.OBELISK / rel, self.root / rel, dirs_exist_ok=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 555, in copytree
+    with os.scandir(src) as itr:
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/../experiments/register'
+
+======================================================================
+FAIL: test_committed_register_is_current (test_claims_register.RepositoryRegisterTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/.github/scripts/test_claims_register.py", line 62, in test_committed_register_is_current
+    self.assertEqual(code, 0, err)
+AssertionError: 1 != 0 : theory/CLAIMS.jsonl is stale: run python3 .github/scripts/claims_register.py build
+
+
+======================================================================
+FAIL: test_every_claim_map_id_has_a_row_or_a_reason (test_claims_register.RepositoryRegisterTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones60/docs-stale-pin/.github/scripts/test_claims_register.py", line 82, in test_every_claim_map_id_has_a_row_or_a_reason
+    self.assertTrue(claim["id"] in ids or "reason" in bindings["claim_map"][claim["id"]], claim["id"])
+AssertionError: False is not true : cells
+
+----------------------------------------------------------------------
+Ran 58 tests in 3.085s
+
+FAILED (failures=2, errors=17)
+register tests: 58 run, 39 passed, 2 known failures, 17 known external errors (../experiments/register absent: True), 0 unexpected
+
+status: pass; exit_code: 0; reason: completed

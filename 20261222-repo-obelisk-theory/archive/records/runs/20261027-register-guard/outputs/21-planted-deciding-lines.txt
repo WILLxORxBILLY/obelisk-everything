@@ -1,0 +1,90 @@
+== register-statement-edit
+differences sha256: db936af730523db948dfa82157ea88d9d4f626d4636c9aa0c267f96fbd5106fe
+FAIL: 57 differences (1 statement, 0 status, 1 approval, 21 gone, 0 returned, 6 added, 0 duplicate, 0 pointer_missing, 28 refused)
+register tests: 58 run, 32 passed, 2 known failures, 17 known external errors (../experiments/register absent: True), 7 unexpected
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_fixture_copy_matches_the_snapshot -- "AssertionError: Lists differ: [('ad[7394 chars]a2e'), ('statement', 'CL-001', '3ad7cc93e27a90[116 chars]c5')]
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_id_rename_is_invisible_to_the_rebuild_but_changes_the_committed_map -- "AssertionError: Tuples differ: ({('statement', 'CL-999', '3ad7cc93e27a90c[2
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_id_swap_is_invisible_to_the_rebuild_but_changes_the_committed_map -- "AssertionError: Tuples differ: ({('statement', 'CL-002', '3ad7cc93e27a90c[279
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_planted_removed_row_is_caught -- "AssertionError: 0 != 1 : the removed row's statement must reappear as a row not in the register"
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_planted_statement_edit_in_register_is_caught -- 'AssertionError: \'FAIL: 58 differences\' not found in \'Claims register statement check (tracker #
+UNEXPECTED: failure test_claims_register.StatementCheckRepositoryTests.test_current_repository_matches_the_pinned_snapshot -- "AssertionError: Lists differ: [('statement', 'CL-001', '3ad7cc93e27a90c8[114 chars]c5')] != [
+UNEXPECTED: failure test_claims_register.StatementCheckRepositoryTests.test_statement_check_never_changes_the_committed_register -- 'AssertionError: \'FAIL: 56 differences\' not found in \'Claims register statement check
+command: ["/Library/Developer/CommandLineTools/usr/bin/python3", "-I", "-B", "-c", "\nimport pathlib, sys, unittest\nfolder, *patterns = sys.argv[1:]\nsuite = unittest.TestSuite()\nfor pattern in patt
+core-python: UNAVAILABLE exit=2 worlds: UNAVAILABLE exit=2 viewer: UNAVAILABLE exit=2 context-offline: UNAVAILABLE exit=2 
+== carrier-statement-edit
+differences sha256: 961f26e0a9c10f0d4c5ea3e3208947a5b587f24f900d9a0fa9bb925623e2735a
+FAIL: 58 differences (0 statement, 0 status, 1 approval, 22 gone, 0 returned, 7 added, 0 duplicate, 0 pointer_missing, 28 refused)
+register tests: 58 run, 33 passed, 2 known failures, 17 known external errors (../experiments/register absent: True), 6 unexpected
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_fixture_copy_matches_the_snapshot -- "AssertionError: Lists differ: [('ad[505 chars]d', 'theory/CURRENT-POSITION.md:55', '-', '258[7117 chars]2e')]
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_planted_carrier_edit_is_caught -- 'AssertionError: 0 != 1'
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_planted_dated_note_on_a_clean_line_is_refused -- 'AssertionError: 0 != 1'
+UNEXPECTED: failure test_claims_register.StatementCheckRepositoryTests.test_current_repository_matches_the_pinned_snapshot -- "AssertionError: Lists differ: [('added', 'theory/CURRENT-POSITION.md:55'[226 chars]9e')] != [
+UNEXPECTED: failure test_claims_register.StatementCheckRepositoryTests.test_scratch_rebuild_refuses_the_noted_lines -- "AssertionError: Lists differ: ['CL-210', 'cell-admissibility', 'cell-rule[59 chars]cts'] != ['cell-a
+UNEXPECTED: failure test_claims_register.StatementCheckRepositoryTests.test_statement_check_never_changes_the_committed_register -- 'AssertionError: \'FAIL: 56 differences\' not found in \'Claims register statement check
+command: ["/Library/Developer/CommandLineTools/usr/bin/python3", "-I", "-B", "-c", "\nimport pathlib, sys, unittest\nfolder, *patterns = sys.argv[1:]\nsuite = unittest.TestSuite()\nfor pattern in patt
+core-python: UNAVAILABLE exit=2 worlds: UNAVAILABLE exit=2 viewer: UNAVAILABLE exit=2 context-offline: UNAVAILABLE exit=2 
+== forged-citation
+differences sha256: 9e583fc3c0e9075b9246ed4472afffb96e8ee61211aa844684c526e4ec1a8488
+FAIL: 56 differences (0 statement, 0 status, 1 approval, 21 gone, 0 returned, 6 added, 0 duplicate, 0 pointer_missing, 28 refused)
+  DANGLING CL-007 tc_applied.text: TC-099 (no theory/changes/TC-099-*.md)
+  DANGLING CL-007 tc_applied.text: W-099 (not a key in theory/APPROVALS.jsonl)
+FAIL: 2 citations do not resolve
+  DANGLING CL-007 tc_applied.text: TC-099 (no theory/changes/TC-099-*.md)
+  DANGLING CL-007 tc_applied.text: W-099 (not a key in theory/APPROVALS.jsonl)
+FAIL: 2 citations do not resolve
+  DANGLING CL-007 tc_applied.text: TC-099 (no theory/changes/TC-099-*.md)
+  DANGLING CL-007 tc_applied.text: W-099 (not a key in theory/APPROVALS.jsonl)
+FAIL: 2 citations do not resolve
+register tests: 58 run, 36 passed, 2 known failures, 17 known external errors (../experiments/register absent: True), 3 unexpected
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_fixture_citations_pass -- "AssertionError: 1 != 0 : Claims register citation check (tracker #68). The register is not written.\nregister theory/CLA
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_forged_citations_fail -- 'AssertionError: 1 != 0'
+UNEXPECTED: failure test_claims_register.StatementCheckRepositoryTests.test_repository_citations_resolve -- "AssertionError: 1 != 0 : Claims register citation check (tracker #68). The register is not written.\nregister t
+command: ["/Library/Developer/CommandLineTools/usr/bin/python3", "-I", "-B", "-c", "\nimport pathlib, sys, unittest\nfolder, *patterns = sys.argv[1:]\nsuite = unittest.TestSuite()\nfor pattern in patt
+core-python: UNAVAILABLE exit=2 worlds: UNAVAILABLE exit=2 viewer: UNAVAILABLE exit=2 context-offline: UNAVAILABLE exit=2 
+== register-pin-stale
+differences sha256: 9e583fc3c0e9075b9246ed4472afffb96e8ee61211aa844684c526e4ec1a8488
+FAIL: 56 differences (0 statement, 0 status, 1 approval, 21 gone, 0 returned, 6 added, 0 duplicate, 0 pointer_missing, 28 refused)
+differences sha256: 158880b8b53893c654847b6925518f3b7330d825a5b35c355fad07d63a2d291a
+FAIL: 28 differences (0 statement, 0 status, 0 approval, 0 gone, 0 returned, 0 added, 0 duplicate, 0 pointer_missing, 28 refused)
+register tests: 49 run, 18 passed, 2 known failures, 17 known external errors (../experiments/register absent: True), 16 unexpected
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_fixture_copy_matches_the_snapshot -- "AssertionError: Lists differ: [('ad[505 chars]d', 'week-facts', '-', '1a984bbde380922a2bf11d[3484 chars]81')]
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_forged_approval_quote_is_counted -- 'AssertionError: \'FAIL: 29 differences\' not found in \'Claims register statement check (tracker #57). The reg
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_forged_carrier_line_already_added_changes_the_fingerprint -- "AssertionError: Items in the second set but not the first:\n('added', 'theory/CURRENT
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_forged_pointer_style_row_is_compared -- 'AssertionError: \'FAIL: 29 differences\' not found in \'Claims register statement check (tracker #57). The
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_forged_statement_already_differing_changes_the_fingerprint -- "AssertionError: Items in the first set but not the second:\n('gone', 'exterior-links
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_listed_pointer_row_removed_or_reshaped_is_counted -- 'AssertionError: \'FAIL: 29 differences\' not found in \'Claims register statement check (trac
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_planted_removed_row_is_caught -- "AssertionError: 'exterior-links' not found in {'cell-rules', 'cells', 'week-facts', 'never-raises-instances', 'ce
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_planted_statement_edit_in_register_is_caught -- 'AssertionError: \'FAIL: 29 differences\' not found in \'Claims register statement check (tracker #
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_register_matching_the_rebuild_passes_with_hand_fields -- 'AssertionError: 1 != 0 : Claims register statement check (tracker #57). The register is n
+UNEXPECTED: failure test_claims_register.StatementCheckFixtureTests.test_status_flipped_to_approved_is_counted -- 'AssertionError: \'FAIL: 29 differences\' not found in \'Claims register statement check (tracker #57). Th
+UNEXPECTED: failure test_claims_register.StatementCheckRepositoryTests.test_current_repository_matches_the_pinned_snapshot -- "AssertionError: Lists differ: [('gone', 'exterior-links', 'ab746c3ccce87[117 chars]81')] != [
+UNEXPECTED: failure test_claims_register.StatementCheckRepositoryTests.test_statement_check_never_changes_the_committed_register -- 'AssertionError: \'FAIL: 55 differences\' not found in \'Claims register statement check
+UNEXPECTED: missing test_claims_register.StatementCheckRepositoryTests.test_scratch_rebuild_refuses_the_noted_lines -- 'required pin test did not run'
+UNEXPECTED: missing test_claims_register.StatementCheckRepositoryTests.test_build_refuses_and_writes_nothing -- 'required pin test did not run'
+UNEXPECTED: missing test_claims_register.StatementCheckRepositoryTests.test_repository_citations_resolve -- 'required pin test did not run'
+UNEXPECTED: missing test_claims_register.StatementCheckFixtureTests.test_forged_citations_fail -- 'required pin test did not run'
+command: ["/Library/Developer/CommandLineTools/usr/bin/python3", "-I", "-B", "-c", "\nimport pathlib, sys, unittest\nfolder, *patterns = sys.argv[1:]\nsuite = unittest.TestSuite()\nfor pattern in patt
+FAIL: test_register_snapshot_pin_matches_the_register_tests (test_check_all.LocalCheckTests)
+AssertionError: 56 != 55
+core-python: UNAVAILABLE exit=2 worlds: UNAVAILABLE exit=2 viewer: UNAVAILABLE exit=2 context-offline: UNAVAILABLE exit=2 
+== docs-stale-pin
+differences sha256: 9e583fc3c0e9075b9246ed4472afffb96e8ee61211aa844684c526e4ec1a8488
+FAIL: 56 differences (0 statement, 0 status, 1 approval, 21 gone, 0 returned, 6 added, 0 duplicate, 0 pointer_missing, 28 refused)
+register tests: 58 run, 39 passed, 2 known failures, 17 known external errors (../experiments/register absent: True), 0 unexpected
+command: ["/Library/Developer/CommandLineTools/usr/bin/python3", "-I", "-B", "-c", "\nimport pathlib, sys, unittest\nfolder, *patterns = sys.argv[1:]\nsuite = unittest.TestSuite()\nfor pattern in patt
+core-python: UNAVAILABLE exit=2 worlds: UNAVAILABLE exit=2 viewer: UNAVAILABLE exit=2 context-offline: UNAVAILABLE exit=2 
+== control
+register tests: 58 run, 39 passed, 2 known failures, 17 known external errors (../experiments/register absent: True), 0 unexpected
+differences sha256: 9e583fc3c0e9075b9246ed4472afffb96e8ee61211aa844684c526e4ec1a8488
+FAIL: 56 differences (0 statement, 0 status, 1 approval, 21 gone, 0 returned, 6 added, 0 duplicate, 0 pointer_missing, 28 refused)
+command: ["/Library/Developer/CommandLineTools/usr/bin/python3", "-I", "-B", "-c", "\nimport pathlib, sys, unittest\nfolder, *patterns = sys.argv[1:]\nsuite = unittest.TestSuite()\nfor pattern in patt
+core-python: UNAVAILABLE exit=2 worlds: UNAVAILABLE exit=2 viewer: UNAVAILABLE exit=2 context-offline: UNAVAILABLE exit=2 
+== docs-stale-pin render-guards
+ℹ tests 18
+ℹ pass 17
+ℹ fail 1
+  AssertionError [ERR_ASSERTION]: the pinned document set changed; re-pin checkedDocuments if the change is intended
+== control render-guards
+ℹ tests 18
+ℹ pass 18
+ℹ fail 0

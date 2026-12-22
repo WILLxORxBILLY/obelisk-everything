@@ -1,0 +1,39 @@
+tracker #49 -- pre-run development scripts (added after review finding F7; copied unchanged from ratchet's
+scratchpad, where they were run before predictions.md was committed at 0ee0beb). Neither script is part of the run.
+
+1. dev_timing.py  (run about 14:33, before rule_floor.py existed; /usr/bin/python3 3.9.6)
+   Computes only noise-free quantities; no blur, no keys of any kind:
+   - per-world cost of generate_flow_world(n_records=2) for seeds 900000-900039 under each drawing (scale default and 1.0);
+   - central-difference Jacobian of the composed map (lik.onto_domain then lik.flow over 0.25) at the noise-free
+     G starts 0, 5, 9, 12, 24, steps 1e-2 .. 3e-5 (the source of DELTA = 1e-3);
+   - cost of 3 plug-in predictions from noise-free starts near G start 9 (r shifted by 0.001 i, i < 200).
+   Output (as printed then; not saved to a file at the time, transcribed from the session):
+     tent per world default 0.6 ms, scale=1 0.5 ms
+     sector per world default 95.0 ms, scale=1 95.2 ms
+     sweep per world default 1.2 ms, scale=1 1.1 ms
+     Jacobian entries (dr'/dr, dr'/dh, dh'/dr, dh'/dh) stable to about 1e-4 between steps 3e-3 and 3e-5 at all five
+       starts (e.g. G 9 tent 0.9974, -0.0091, -0.0091, 0.9679 at every step)
+     plug 3 predictions G9 1.32 ms
+
+2. Wiring test: RF49_SMOKE=1 rule_floor.py run (14:44, script blob 88d9c1a9..., the committed one)
+   Keys prefix "smoke49" (not the run's "rf49"), G starts 0 and 9, blur 0.03 and 0.1, 8 draws, MC M = 20 at start 9,
+   B pool 24 stands (seeds 4,900,000-4,900,023, noise-free generation; blur keys "smoke49-stand|...").
+   Output: smoke-results.json (copied here). Its error tables were not printed or read by the owner before the run
+   (SMOKE mode suppresses the printout); they are on smoke keys and tiny counts.
+
+3. timing_rf.py  (14:45, after predictions.md was written, before the head's commit)
+   Imports the committed rule_floor.py with PREFIX set to "timing49" (not the run's "rf49") and times one task of
+   each kind; only CPU seconds were printed, return values were discarded, no score or decision was inspected:
+   - task_A: G 9 blur 0.03 draws 0-99, G 0 blur 0.1 draws 0-99 (keys "timing49-look|...");
+   - task_Apool: G 9 blur 0.03 (timing49 keys); task_MC: G 9 blur 0.03 draws 0-9 ("timing49-mc|..." samples);
+   - task_MCJ: G 12 blur 0.1 k = 4 ("timing49-mcj|...");
+   - task_Bgen: stands 0-149, i.e. seeds 4,900,000-4,900,149 -- the run's own stand seeds, noise-free generation
+     only (the package's worlds, no blur); task_Bscore: stands 50-149 at blur 0.05 with "timing49-stand|..." blur keys.
+   Output (transcribed from the session):
+     task_A 100 draws g9 s0.03: 0.8 s CPU; task_A 100 draws g0 s0.1: 0.2 s; task_Apool g9 s0.03: 3.2 s;
+     task_MC 10 draws g9 s0.03: 3.1 s; task_MCJ k=4 g12 s0.1 (100 groups): 10.5 s; task_Bgen 50 stands: 5.2 s;
+     task_Bscore 100 stands s0.05: 0.4 s; estimated total task CPU 5398 s (~19 min wall at 5 workers).
+
+Also before the run: `rule_floor.py plan` (four runs, noise-free planning model; plan.json, plan-output.txt, committed
+at 0ee0beb). No blurred record on the run's "rf49" keys was scored before the run started at 14:46:49.
+The scratchpad copies of these scripts are not otherwise preserved.

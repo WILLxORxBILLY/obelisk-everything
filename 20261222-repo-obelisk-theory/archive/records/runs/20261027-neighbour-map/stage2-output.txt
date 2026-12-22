@@ -1,0 +1,38 @@
+tracker #56 stage 2 (not pre-declared; completes unrun points only)
+HEAD: 8524a515c09c057a77fd7fb1f89939a2087fe0cc
+nbmap.py blob 5bde0b1cff2342a9f90187123de05466643d1f7e; at HEAD: 100644 blob 5bde0b1cff2342a9f90187123de05466643d1f7e	records/runs/20261027-neighbour-map/nbmap.py
+stage2.py blob 73f13ed3289a6bdc24bfa3a323b9dd78bf6416f4; at HEAD: (not at HEAD)
+predictions.md blob 660ba0556f47aae9cc0b02a92ffc5044cecf3720; at HEAD: 100644 blob 660ba0556f47aae9cc0b02a92ffc5044cecf3720	records/runs/20261027-neighbour-map/predictions.md
+package blobs: {"regions.py": "6fff659ebe704bba39d8c3894413a87f3fdc4867", "flow.py": "e95d53385ea6eb571e0125c9be2942e166bf2432", "polar.py": "d218bc27c52077b4583e5d2f60982eb0e2dce29e", "cells.py": "d38ca69ad3b97061ff13a48ad431b359b4fdc794", "geometry.py": "bfa15e79a74705b54721d3e7c8393cfcbe3d05da"}
+started: 2026-10-27 15:54:58 CDT ; cap 20.0 min; workers 3
+selected: Q 3, A 214 (A by conversion: {0.1: 28, 0.25: 186}), B 155
+STAGE Q default quadrature (3 points): DONE; 3 of 3 jobs; wall 99.4 s; job time 179.9 s
+STAGE A sweep 120 deg, P0 >= 0.003: DONE; 214 of 214 jobs; wall 504.5 s; job time 1508.2 s
+STAGE B sweep >= 90 deg conv 0.10, P0 >= 0.01: DONE; 155 of 155 jobs; wall 194.8 s; job time 581.6 s
+STAGE 2 END: wall 798.6 s; cut by cap: False
+
+==== STAGE 2 REPORT (tracker #56; declared synthetic law only, W-030) ====
+  Q default quadrature (3 points)            DONE                                             3 of    3  wall   99.4 s
+  A sweep 120 deg, P0 >= 0.003               DONE                                           214 of  214  wall  504.5 s
+  B sweep >= 90 deg conv 0.10, P0 >= 0.01    DONE                                           155 of  155  wall  194.8 s
+
+-- Quadrature check: default against z_sub 2, z_order 6, probes 12 (stage 1 S2e and stage 2) --
+  tent   c0.25|A0.9,1|B0.9,4|75         default 0.03269  low 0.03275  difference 6.4e-05  (S2e)
+  tent   c0.10|A0.9,1|B0.9,4|75         default 0.01093  low 0.01095  difference 1.9e-05  (S2e-stage2)
+  sweep  c0.10|A0.9,2|B0.9,4|75         default 0.01161  low 0.01160  difference 4.9e-06  (S2e-stage2)
+  sweep  c0.25|A0.9,1|B0.9,4|75         default 0.02100  low 0.02100  difference 6.1e-06  (S2e-stage2)
+
+-- Sweep, stage 2 runs: FULL against P0 --
+  S3a n 214: FULL max 0.0027; FULL/P0 min 0.01 median 0.12 max 0.24; FULL >= 0.003: 0; FULL >= 0.01: 0; FULL > P0: 0
+  S3b n 155: FULL max 0.0056; FULL/P0 min 0.02 median 0.08 max 0.16; FULL >= 0.003: 17; FULL >= 0.01: 0; FULL > P0: 0
+  top 5 stage-2 FULL: c0.10|A0.9,4|B0.9,3|90 0.0056 (P0 0.0447); c0.10|A0.9,4|B0.8,4|90 0.0055 (P0 0.0383); c0.10|A0.9,3|B0.9,3|90 0.0050 (P0 0.0502); c0.10|A0.8,4|B0.9,4|90 0.0050 (P0 0.0332); c0.10|A0.9,3|B0.8,4|90 0.0047 (P0 0.0429)
+
+-- Sweep threshold angles, stage 1 + stage 2 FULL runs (same definitions as the first report) --
+  sweep conv 0.10 < 0.010 : FULL 90 deg (unrun above it with P0 >= 0.010: 0); largest FULL at 90: 0.0075, at 120: 0.0010
+  sweep conv 0.10 < 0.003 : FULL 120 deg (unrun above it with P0 >= 0.003: 0); largest FULL at 90: 0.0075, at 120: 0.0010
+  sweep conv 0.25 < 0.010 : FULL 120 deg (unrun above it with P0 >= 0.010: 0); largest FULL at 90: 0.0125, at 120: 0.0027
+  sweep conv 0.25 < 0.003 : FULL 120 deg (unrun above it with P0 >= 0.003: 0); largest FULL at 90: 0.0125, at 120: 0.0027
+  sweep conv both < 0.010 : FULL 120 deg (unrun above it with P0 >= 0.010: 0); largest FULL at 90: 0.0125, at 120: 0.0027
+  sweep conv both < 0.003 : FULL 120 deg (unrun above it with P0 >= 0.003: 0); largest FULL at 90: 0.0125, at 120: 0.0027
+
+  all sweep FULL runs of grid points, stage 1 + 2: n 447; FULL/P0 min 0.01 median 0.11 max 0.62; FULL > P0: 0

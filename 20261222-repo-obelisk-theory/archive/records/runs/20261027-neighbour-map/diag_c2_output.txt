@@ -1,0 +1,28 @@
+# tracker #56 diag_c2.py output (after the run)
+tent B departure -5.55e-17 covered flags [False, True] B gradient at start ['0', '0', '0']
+   lone steps 11 first times [0.0, 0.022077, 0.04438, 0.06692]
+   pair steps 11 first times ['0', '0.0221', '0.0444', '0.0669']; B landed at 0.02207659896380552
+   end difference 4.59e-05
+sector B departure -5.55e-17 covered flags [False, True] B gradient at start ['0', '0', '0']
+   lone steps 9 first times [0.0, 0.026807, 0.054382, 0.082753]
+   pair steps 9 first times ['0', '0.0268', '0.0544', '0.0828']; B landed at 0.02680708084793647
+   end difference 0.000114
+sweep B departure -5.55e-17 covered flags [False, True] B gradient at start ['0', '0', '0']
+   lone steps 19 first times [0.0, 0.01021, 0.020686, 0.031439]
+   pair steps 19 first times ['0', '0.0102', '0.0207', '0.0314']; B landed at 0.010209502059044858
+   end difference 7.52e-05
+
+Second check: the cell's gradient with and without the landed neighbour, along the pair run's path (sector)
+  t 0.0000  |g_pair - g_lone| 0  group {0, 1}  essential 1
+  t 0.0268  |g_pair - g_lone| 0  group {0, 1}  essential 1
+  t 0.0544  |g_pair - g_lone| 0  group {0, 1}  essential 1
+  t 0.0828  |g_pair - g_lone| 0  group {0, 1}  essential 1
+  t 0.1120  |g_pair - g_lone| 0  group {0, 1}  essential 1
+  t 0.1421  |g_pair - g_lone| 0  group {0, 1}  essential 1
+  B's recorded rows: [(0.0, -0.0)]
+
+Third check: where the two runs part (package flow.run: 'if any(m.departure <= 0.0 and not c.landed ...): v1 = v0',
+so while the not-yet-flagged neighbour sits on the surface the whole step, the cell's included, is an Euler step)
+  tent   A's place difference after steps 0..4: 0 5.2e-05 5.2e-05 5.2e-05 5.2e-05; at the end 4.59e-05
+  sector A's place difference after steps 0..4: 0 0.00014 0.00014 0.00014 0.00014; at the end 0.000114
+  sweep  A's place difference after steps 0..4: 0 0.00013 0.00013 0.00013 0.00013; at the end 7.52e-05

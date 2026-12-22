@@ -1,0 +1,49 @@
+# starscream recheck probe (tracker #43), reviewed commit 45138ca; grid blob 5ec09901ab51; timescale_check_v2.py reran identical except wall
+drift probe: a 0.02 (axis distance per look), b 0.02 (height per look)
+[drift] sigma 0.01 n 1 checks on batch 60: cells 1440, decided 183, batches with a result 24/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 61/480, 61/480, 61/480
+    clock 66.7% (dec 108/75/0, ties 0); route 66.7% (dec 42/90/51, ties 0); free_cell 66.7% (dec 39/90/54, ties 0); free_global 66.7% (dec 108/45/30, ties 0)
+    best per-cell-rate misfit / (6 sigma^2 windows), cells passing M (tent-truth rows): true motion median 0.36 95th 1.37 (N 474); drift median 0.43 95th 2.64; drift share above true 95th 13/61
+[drift] sigma 0.01 n 5 checks on batch 60: cells 1440, decided 1440, batches with a result 24/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 480/480, 480/480, 480/480
+    clock 66.7% (dec 732/708/0, ties 0); route 66.7% (dec 774/504/162, ties 0); free_cell 66.7% (dec 888/462/90, ties 0); free_global 66.7% (dec 1251/138/51, ties 0)
+    best per-cell-rate misfit / (6 sigma^2 windows), cells passing M (tent-truth rows): true motion median 0.80 95th 1.57 (N 477); drift median 0.88 95th 1.67; drift share above true 95th 30/480
+[drift] sigma 0.03 n 1 checks on batch 60: cells 1440, decided 0, batches with a result 0/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 7/475, 7/475, 7/475
+    best per-cell-rate misfit / (6 sigma^2 windows), cells passing M (tent-truth rows): true motion median 0.31 95th 1.48 (N 207); drift median 1.73 95th 5.32; drift share above true 95th 5/7
+[drift] sigma 0.03 n 5 checks on batch 60: cells 1440, decided 873, batches with a result 24/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 291/475, 291/475, 291/475
+    clock 66.7% (dec 453/420/0, ties 0); route 66.7% (dec 213/396/264, ties 0); free_cell 66.7% (dec 183/408/282, ties 0); free_global 66.7% (dec 495/207/171, ties 0)
+    best per-cell-rate misfit / (6 sigma^2 windows), cells passing M (tent-truth rows): true motion median 0.79 95th 1.60 (N 466); drift median 0.87 95th 1.56; drift share above true 95th 13/291
+drift probe: a 0.03 (axis distance per look), b 0.01 (height per look)
+[drift] sigma 0.01 n 1 checks on batch 60: cells 1440, decided 291, batches with a result 24/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 97/480, 97/480, 97/480
+    clock 66.7% (dec 123/168/0, ties 0); route 66.7% (dec 12/267/12, ties 0); free_cell 66.7% (dec 12/267/12, ties 0); free_global 66.7% (dec 120/171/0, ties 0)
+    best per-cell-rate misfit / (6 sigma^2 windows), cells passing M (tent-truth rows): true motion median 0.36 95th 1.37 (N 474); drift median 0.90 95th 4.14; drift share above true 95th 33/97
+[drift] sigma 0.01 n 5 checks on batch 60: cells 1440, decided 1440, batches with a result 24/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 480/480, 480/480, 480/480
+    clock 66.7% (dec 636/804/0, ties 0); route 66.7% (dec 6/1431/3, ties 0); free_cell 66.7% (dec 0/1440/0, ties 0); free_global 66.7% (dec 636/804/0, ties 0)
+    best per-cell-rate misfit / (6 sigma^2 windows), cells passing M (tent-truth rows): true motion median 0.80 95th 1.57 (N 477); drift median 0.98 95th 1.82; drift share above true 95th 51/480
+[drift] sigma 0.03 n 1 checks on batch 60: cells 1440, decided 0, batches with a result 0/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 9/475, 9/475, 9/475
+    best per-cell-rate misfit / (6 sigma^2 windows), cells passing M (tent-truth rows): true motion median 0.31 95th 1.48 (N 207); drift median 2.30 95th 6.06; drift share above true 95th 7/9
+[drift] sigma 0.03 n 5 checks on batch 60: cells 1440, decided 1065, batches with a result 24/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 355/475, 355/475, 355/475
+    clock 66.7% (dec 453/612/0, ties 0); route 66.7% (dec 129/816/120, ties 0); free_cell 66.7% (dec 45/987/33, ties 0); free_global 66.7% (dec 459/594/12, ties 0)
+    best per-cell-rate misfit / (6 sigma^2 windows), cells passing M (tent-truth rows): true motion median 0.79 95th 1.60 (N 466); drift median 0.88 95th 1.68; drift share above true 95th 19/355
+drift probe: a 0.01 (axis distance per look), b 0.03 (height per look)
+[drift] sigma 0.01 n 1 checks on batch 60: cells 1440, decided 273, batches with a result 24/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 91/480, 91/480, 91/480
+    clock 66.7% (dec 174/99/0, ties 0); route 66.7% (dec 45/21/207, ties 0); free_cell 66.7% (dec 45/21/207, ties 0); free_global 66.7% (dec 120/12/141, ties 0)
+    best per-cell-rate misfit / (6 sigma^2 windows), cells passing M (tent-truth rows): true motion median 0.36 95th 1.37 (N 474); drift median 0.71 95th 3.12; drift share above true 95th 23/91
+[drift] sigma 0.01 n 5 checks on batch 60: cells 1440, decided 1440, batches with a result 24/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 480/480, 480/480, 480/480
+    clock 66.7% (dec 810/630/0, ties 0); route 66.7% (dec 51/3/1386, ties 0); free_cell 66.7% (dec 36/0/1404, ties 0); free_global 66.7% (dec 657/0/783, ties 0)
+    best per-cell-rate misfit / (6 sigma^2 windows), cells passing M (tent-truth rows): true motion median 0.80 95th 1.57 (N 477); drift median 0.99 95th 1.78; drift share above true 95th 46/480
+[drift] sigma 0.03 n 1 checks on batch 60: cells 1440, decided 0, batches with a result 0/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 9/475, 9/475, 9/475
+    best per-cell-rate misfit / (6 sigma^2 windows), cells passing M (tent-truth rows): true motion median 0.31 95th 1.48 (N 207); drift median 1.99 95th 4.66; drift share above true 95th 6/9
+[drift] sigma 0.03 n 5 checks on batch 60: cells 1440, decided 1062, batches with a result 24/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 354/475, 354/475, 354/475
+    clock 66.7% (dec 603/459/0, ties 0); route 66.7% (dec 186/186/690, ties 0); free_cell 66.7% (dec 108/72/882, ties 0); free_global 66.7% (dec 423/27/612, ties 0)
+    best per-cell-rate misfit / (6 sigma^2 windows), cells passing M (tent-truth rows): true motion median 0.79 95th 1.60 (N 466); drift median 0.89 95th 1.58; drift share above true 95th 16/354

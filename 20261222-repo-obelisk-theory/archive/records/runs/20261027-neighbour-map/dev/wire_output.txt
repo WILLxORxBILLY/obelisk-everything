@@ -1,0 +1,199 @@
+# tracker #56: wiring test of a shrunken copy of nbmap.py (heights 0.5 and 0.8, level 2, conversion 0.10 only; out/ redirected
+# to the scratchpad), run AFTER predictions.md was written (its sha256 is printed below, 12fc197d...) and before the run.
+# It shows FULL results at 4 grid points; predictions.md was not changed after it. Two fixes followed (S2d samples
+# only points not yet run; no-overlap count prints 0, not '?').
+tracker: "tracker #56"
+HEAD: "8b854d33f051b048b987f13d2bbd167695f2ef86"
+predictions_blob: "660ba0556f47aae9cc0b02a92ffc5044cecf3720"
+predictions_sha256: "12fc197d77daf83620ed638ee7d52ad26b9d6a8db4990fb1dcfd79bd767c6ffc"
+predictions_at_HEAD: ""
+script_blob: "c1b712952472c6570357c2f67fea790bf43b9cc4"
+script_at_HEAD: ""
+package_blobs: {"regions.py": "6fff659ebe704bba39d8c3894413a87f3fdc4867", "flow.py": "e95d53385ea6eb571e0125c9be2942e166bf2432", "polar.py": "d218bc27c52077b4583e5d2f60982eb0e2dce29e", "cells.py": "d38ca69ad3b97061ff13a48ad431b359b4fdc794", "geometry.py": "bfa15e79a74705b54721d3e7c8393cfcbe3d05da"}
+loader_blob: "c7c55fb3b956792e51e3cbd7e2a3cfd1c32e5fab"
+flow_resolves_to: "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/package/src/obelisk/flow.py"
+interpreter: "/Library/Developer/CommandLineTools/usr/bin/python3"
+python: "3.9.6"
+law_status: "a declared synthetic law for test worlds only (Will, W-030, 2026-10-24); not a claim about real systems; the speed law and whether activation enters are unmade choices; activation off by default"
+settings: {"T": 0.25, "max_step": 0.01, "speed_law": "gradient", "activation": "ignored", "tent_sweep_section_settings": {"z_sub": 2, "z_order": 6, "probes": 12}, "sector_settings": "package defaults", "conversions_cone_units_per_level": [0.1], "heights": [0.5, 0.8], "levels": [2], "angles": [15, 30, 45, 60, 75, 90, 120, 180]}
+started: "2026-10-27 15:18:38 CDT"
+STAGE S0 controls: DONE; 9 of 9 jobs; wall 2.6 s; job time 5.6 s
+STAGE S0 controls P0: DONE; 6 of 6 jobs; wall 0.1 s; job time 0.2 s
+S1a screen 120..45: 20 grid points, 16 with overlapping wedges (x3 drawings)
+STAGE S1a screen 120..45: DONE; 48 of 48 jobs; wall 1.1 s; job time 3.0 s
+STAGE S2a full, top 5 by P0, 120..45: DONE; 48 of 48 jobs; wall 40.4 s; job time 118.4 s
+STAGE S2c drawing contrast: DONE; 0 of 0 jobs; wall 0.0 s; job time 0 s
+S1b screen 30, 15: 8 grid points, 8 with overlapping wedges (x3 drawings)
+STAGE S1b screen 30, 15: DONE; 24 of 24 jobs; wall 0.4 s; job time 1.1 s
+STAGE S2b full, top 3 by P0, 30 and 15: DONE; 18 of 18 jobs; wall 19.0 s; job time 55.5 s
+STAGE S2d full, random sample: DONE; 0 of 0 jobs; wall 0.0 s; job time 0 s
+STAGE S2e full at default quadrature: DONE; 2 of 2 jobs; wall 27.4 s; job time 54.6 s
+RUN END: wall 91.0 s; cut by wall cap: False
+
+==== REPORT (tracker #56); declared synthetic law only (W-030); displacement in cone-height units ====
+  stage S0 controls                            DONE                                              9 of     9  wall     2.6 s
+  stage S0 controls P0                         DONE                                              6 of     6  wall     0.1 s
+  stage S1a screen 120..45                     DONE                                             48 of    48  wall     1.1 s
+  stage S2a full, top 5 by P0, 120..45         DONE                                             48 of    48  wall    40.4 s
+  stage S2c drawing contrast                   DONE                                              0 of     0  wall     0.0 s
+  stage S1b screen 30, 15                      DONE                                             24 of    24  wall     0.4 s
+  stage S2b full, top 3 by P0, 30 and 15       DONE                                             18 of    18  wall    19.0 s
+  stage S2d full, random sample                DONE                                              0 of     0  wall     0.0 s
+  stage S2e full at default quadrature         DONE                                              2 of     2  wall    27.4 s
+
+-- Controls (FULL; C1 must be exactly 0) --
+  C1 sector c0.10|A0.5,1|B0.5,1|180              FULL 0  lone travel 0.0195  A covered False B covered False
+  C1 sweep  c0.10|A0.5,1|B0.5,1|180              FULL 0  lone travel 0.0689  A covered False B covered False
+  C1 tent   c0.10|A0.5,1|B0.5,1|180              FULL 0  lone travel 0.0520  A covered False B covered False
+  C2 sector c0.25|A0.5,2|B0.5,0|15               FULL 0.000114  lone travel 0.0824  A covered False B covered True
+  C2 sweep  c0.25|A0.5,2|B0.5,0|15               FULL 7.52e-05  lone travel 0.1847  A covered False B covered True
+  C2 tent   c0.25|A0.5,2|B0.5,0|15               FULL 4.59e-05  lone travel 0.1064  A covered False B covered True
+  C3 sector c0.25|A0.6,3.2|B0.6,3.2|135          FULL 1.41e-05  lone travel 0.1397  A covered False B covered False
+  C3 sweep  c0.25|A0.6,3.2|B0.6,3.2|135          FULL 5.77e-06  lone travel 0.2587  A covered False B covered False
+  C3 tent   c0.25|A0.6,3.2|B0.6,3.2|135          FULL 2.05e-05  lone travel 0.1242  A covered False B covered False
+  P0 control C2 tent   c0.25|A0.5,2|B0.5,0|15               P0 0
+  P0 control C2 sector c0.25|A0.5,2|B0.5,0|15               P0 0
+  P0 control C2 sweep  c0.25|A0.5,2|B0.5,0|15               P0 0
+  P0 control C3 tent   c0.25|A0.6,3.2|B0.6,3.2|135          P0 0.000141
+  P0 control C3 sector c0.25|A0.6,3.2|B0.6,3.2|135          P0 0.000104
+  P0 control C3 sweep  c0.25|A0.6,3.2|B0.6,3.2|135          P0 0.000146
+
+-- Per angle, conversion 0.10 cone units per departure level (one of two named alternatives) --
+  angle | drawing | grid pts  no-overlap | max P0   n P0>=.01 n P0>=.003 | FULL run: n  max      max FULL/P0
+     15 | tent    |     4       ?      |  0.0527      4        4     |    3   0.0400   0.7776
+     15 | sector  |     4       ?      |  0.0130      1        4     |    3   0.0115   0.9361
+     15 | sweep   |     4       ?      |  0.1372      4        4     |    3   0.0403   0.5209
+     30 | tent    |     4       ?      |  0.0420      4        4     |    3   0.0298   0.7093
+     30 | sector  |     4       ?      |  0.0079      0        3     |    3   0.0067   0.9241
+     30 | sweep   |     4       ?      |  0.1076      4        4     |    3   0.0229   0.2967
+     45 | tent    |     4       ?      |  0.0319      4        4     |    4   0.0203   0.6366
+     45 | sector  |     4       ?      |  0.0042      0        1     |    4   0.0033   0.9121
+     45 | sweep   |     4       ?      |  0.0789      4        4     |    4   0.0120   0.2340
+     60 | tent    |     4       ?      |  0.0226      3        4     |    4   0.0119   0.5271
+     60 | sector  |     4       ?      |  0.0018      0        0     |    4   0.0015   0.8964
+     60 | sweep   |     4       ?      |  0.0522      3        4     |    4   0.0057   0.1330
+     75 | tent    |     4       ?      |  0.0144      1        3     |    4   0.0053   0.3701
+     75 | sector  |     4       ?      |  0.0009      0        0     |    4   0.0008   0.8731
+     75 | sweep   |     4       ?      |  0.0290      2        3     |    4   0.0021   0.0740
+     90 | tent    |     4       1      |  0.0074      0        1     |    3   0.0016   0.2177
+     90 | sector  |     4       1      |  0.0004      0        0     |    3   0.0003   0.8277
+     90 | sweep   |     4       1      |  0.0122      1        1     |    3   0.0006   0.0468
+    120 | tent    |     4       3      |  0.0000      0        0     |    1   0.0000   0.0020
+    120 | sector  |     4       3      |  0.0000      0        0     |    1   0.0000   0.0203
+    120 | sweep   |     4       3      |  0.0000      0        0     |    1   0.0000   0.0000
+    180 | tent    |     4       4      |    -         0        0     |    0     -        -   
+    180 | sector  |     4       4      |    -         0        0     |    0     -        -   
+    180 | sweep   |     4       4      |    -         0        0     |    0     -        -   
+
+-- Threshold angles: smallest ladder angle from which every grid point is below the threshold --
+   screen = by P0 on every overlapping grid point; FULL = by the FULL runs made; 'unrun' = points at
+   angles >= the FULL threshold whose P0 is >= the threshold but which were not run in FULL
+  tent   conv 0.10  < 0.010 : screen 90 deg; FULL 75 deg (unrun above it with P0 >= 0.010: 0)
+  tent   conv 0.10  < 0.003 : screen 120 deg; FULL 90 deg (unrun above it with P0 >= 0.003: 0)
+  tent   conv both  < 0.010 : screen 90 deg; FULL 75 deg (unrun above it with P0 >= 0.010: 0)
+  tent   conv both  < 0.003 : screen 120 deg; FULL 90 deg (unrun above it with P0 >= 0.003: 0)
+  sector conv 0.10  < 0.010 : screen 30 deg; FULL 30 deg (unrun above it with P0 >= 0.010: 0)
+  sector conv 0.10  < 0.003 : screen 60 deg; FULL 60 deg (unrun above it with P0 >= 0.003: 0)
+  sector conv both  < 0.010 : screen 30 deg; FULL 30 deg (unrun above it with P0 >= 0.010: 0)
+  sector conv both  < 0.003 : screen 60 deg; FULL 60 deg (unrun above it with P0 >= 0.003: 0)
+  sweep  conv 0.10  < 0.010 : screen 120 deg; FULL 60 deg (unrun above it with P0 >= 0.010: 0)
+  sweep  conv 0.10  < 0.003 : screen 120 deg; FULL 75 deg (unrun above it with P0 >= 0.003: 0)
+  sweep  conv both  < 0.010 : screen 120 deg; FULL 60 deg (unrun above it with P0 >= 0.010: 0)
+  sweep  conv both  < 0.003 : screen 120 deg; FULL 75 deg (unrun above it with P0 >= 0.003: 0)
+
+-- P0 against FULL on every FULL run (is the one-gradient screen conservative?) --
+  tent   n  22  FULL/P0 min 0.00 median 0.53 max 0.78; runs with FULL > P0: 0 
+  sector n  22  FULL/P0 min 0.02 median 0.83 max 0.94; runs with FULL > P0: 0 
+  sweep  n  22  FULL/P0 min 0.00 median 0.13 max 0.52; runs with FULL > P0: 0 
+
+-- Worst cases (FULL), top 8 per drawing --
+  tent   c0.10|A0.8,2|B0.8,2|15               FULL 0.0400  lone travel 0.0945  A covered False  A landed (pair) False  P0  0.0527
+  tent   c0.10|A0.8,2|B0.8,2|30               FULL 0.0298  lone travel 0.0945  A covered False  A landed (pair) False  P0  0.0420
+  tent   c0.10|A0.5,2|B0.5,2|15               FULL 0.0268  lone travel 0.0752  A covered False  A landed (pair) False  P0  0.0345
+  tent   c0.10|A0.8,2|B0.5,2|30               FULL 0.0266  lone travel 0.0945  A covered False  A landed (pair) False  P0  0.0383
+  tent   c0.10|A0.5,2|B0.8,2|15               FULL 0.0218  lone travel 0.0752  A covered False  A landed (pair) False  P0  0.0370
+  tent   c0.10|A0.8,2|B0.8,2|45               FULL 0.0203  lone travel 0.0945  A covered False  A landed (pair) False  P0  0.0319
+  tent   c0.10|A0.5,2|B0.8,2|30               FULL 0.0158  lone travel 0.0752  A covered False  A landed (pair) False  P0  0.0232
+  tent   c0.10|A0.8,2|B0.5,2|45               FULL 0.0157  lone travel 0.0945  A covered False  A landed (pair) False  P0  0.0262
+  sector c0.10|A0.5,2|B0.5,2|15               FULL 0.0115  lone travel 0.0327  A covered False  A landed (pair) False  P0  0.0130
+  sector c0.10|A0.5,2|B0.5,2|30               FULL 0.0067  lone travel 0.0327  A covered False  A landed (pair) False  P0  0.0079
+  sector c0.10|A0.8,2|B0.8,2|15               FULL 0.0059  lone travel 0.0142  A covered False  A landed (pair) False  P0  0.0063
+  sector c0.10|A0.5,2|B0.8,2|15               FULL 0.0042  lone travel 0.0327  A covered False  A landed (pair) False  P0  0.0047
+  sector c0.10|A0.8,2|B0.8,2|30               FULL 0.0039  lone travel 0.0142  A covered False  A landed (pair) False  P0  0.0043
+  sector c0.10|A0.5,2|B0.5,2|45               FULL 0.0033  lone travel 0.0327  A covered False  A landed (pair) False  P0  0.0042
+  sector c0.10|A0.8,2|B0.5,2|30               FULL 0.0027  lone travel 0.0142  A covered False  A landed (pair) False  P0  0.0031
+  sector c0.10|A0.8,2|B0.8,2|45               FULL 0.0025  lone travel 0.0142  A covered False  A landed (pair) False  P0  0.0028
+  sweep  c0.10|A0.8,2|B0.8,2|15               FULL 0.0403  lone travel 0.1419  A covered False  A landed (pair) False  P0  0.1372
+  sweep  c0.10|A0.5,2|B0.5,2|15               FULL 0.0329  lone travel 0.1133  A covered False  A landed (pair) False  P0  0.0632
+  sweep  c0.10|A0.5,2|B0.8,2|15               FULL 0.0297  lone travel 0.1133  A covered False  A landed (pair) False  P0  0.1064
+  sweep  c0.10|A0.8,2|B0.8,2|30               FULL 0.0229  lone travel 0.1419  A covered False  A landed (pair) False  P0  0.1076
+  sweep  c0.10|A0.8,2|B0.5,2|30               FULL 0.0194  lone travel 0.1419  A covered False  A landed (pair) False  P0  0.0852
+  sweep  c0.10|A0.5,2|B0.8,2|30               FULL 0.0168  lone travel 0.1133  A covered False  A landed (pair) False  P0  0.0567
+  sweep  c0.10|A0.8,2|B0.8,2|45               FULL 0.0120  lone travel 0.1419  A covered False  A landed (pair) False  P0  0.0789
+  sweep  c0.10|A0.8,2|B0.5,2|45               FULL 0.0083  lone travel 0.1419  A covered False  A landed (pair) False  P0  0.0532
+
+-- Drawing contrast (FULL under all three drawings at the same point) --
+  c0.10|A0.8,2|B0.8,2|15               FULL tent 0.0400 sector 0.0059 sweep 0.0403 | largest vector difference between drawings 0.0350
+  c0.10|A0.5,2|B0.8,2|15               FULL tent 0.0218 sector 0.0042 sweep 0.0297 | largest vector difference between drawings 0.0265
+  c0.10|A0.8,2|B0.8,2|30               FULL tent 0.0298 sector 0.0039 sweep 0.0229 | largest vector difference between drawings 0.0260
+  c0.10|A0.8,2|B0.5,2|30               FULL tent 0.0266 sector 0.0027 sweep 0.0194 | largest vector difference between drawings 0.0242
+  c0.10|A0.5,2|B0.5,2|15               FULL tent 0.0268 sector 0.0115 sweep 0.0329 | largest vector difference between drawings 0.0216
+  c0.10|A0.8,2|B0.8,2|45               FULL tent 0.0203 sector 0.0025 sweep 0.0120 | largest vector difference between drawings 0.0178
+  c0.10|A0.8,2|B0.5,2|45               FULL tent 0.0157 sector 0.0015 sweep 0.0083 | largest vector difference between drawings 0.0143
+  c0.10|A0.8,2|B0.8,2|60               FULL tent 0.0119 sector 0.0015 sweep 0.0057 | largest vector difference between drawings 0.0105
+  c0.10|A0.5,2|B0.8,2|45               FULL tent 0.0103 sector 0.0010 sweep 0.0071 | largest vector difference between drawings 0.0094
+  c0.10|A0.8,2|B0.5,2|60               FULL tent 0.0073 sector 0.0007 sweep 0.0030 | largest vector difference between drawings 0.0066
+  c0.10|A0.8,2|B0.8,2|75               FULL tent 0.0053 sector 0.0008 sweep 0.0021 | largest vector difference between drawings 0.0046
+  c0.10|A0.5,2|B0.8,2|60               FULL tent 0.0050 sector 0.0005 sweep 0.0025 | largest vector difference between drawings 0.0045
+  c0.10|A0.5,2|B0.5,2|45               FULL tent 0.0077 sector 0.0033 sweep 0.0046 | largest vector difference between drawings 0.0044
+  c0.10|A0.8,2|B0.5,2|75               FULL tent 0.0021 sector 0.0003 sweep 0.0008 | largest vector difference between drawings 0.0018
+  c0.10|A0.5,2|B0.8,2|75               FULL tent 0.0015 sector 0.0002 sweep 0.0006 | largest vector difference between drawings 0.0013
+  c0.10|A0.8,2|B0.8,2|90               FULL tent 0.0016 sector 0.0003 sweep 0.0006 | largest vector difference between drawings 0.0013
+  c0.10|A0.5,2|B0.5,2|60               FULL tent 0.0023 sector 0.0012 sweep 0.0011 | largest vector difference between drawings 0.0013
+  c0.10|A0.8,2|B0.5,2|90               FULL tent 0.0003 sector 0.0000 sweep 0.0001 | largest vector difference between drawings 0.0002
+  c0.10|A0.5,2|B0.8,2|90               FULL tent 0.0002 sector 0.0000 sweep 0.0001 | largest vector difference between drawings 0.0002
+  c0.10|A0.5,2|B0.5,2|75               FULL tent 0.0002 sector 0.0002 sweep 0.0001 | largest vector difference between drawings 0.0001
+  c0.10|A0.8,2|B0.8,2|120              FULL tent 0.0000 sector 0.0000 sweep 0.0000 | largest vector difference between drawings 0.0000
+
+-- Drawing contrast on the screen (P0), per conversion and angle: largest |v_d1 - v_d2| --
+  conv 0.10  15 deg: max 0.1313 at c0.10|A0.8,2|B0.8,2|15 (sector vs sweep; P0 tent 0.0527 sector 0.0063 sweep 0.1372); points >= 0.003: 4 of 4
+  conv 0.10  30 deg: max 0.1036 at c0.10|A0.8,2|B0.8,2|30 (sector vs sweep; P0 tent 0.0420 sector 0.0043 sweep 0.1076); points >= 0.003: 4 of 4
+  conv 0.10  45 deg: max 0.0763 at c0.10|A0.8,2|B0.8,2|45 (sector vs sweep; P0 tent 0.0319 sector 0.0028 sweep 0.0789); points >= 0.003: 4 of 4
+  conv 0.10  60 deg: max 0.0506 at c0.10|A0.8,2|B0.8,2|60 (sector vs sweep; P0 tent 0.0226 sector 0.0017 sweep 0.0522); points >= 0.003: 4 of 4
+  conv 0.10  75 deg: max 0.0282 at c0.10|A0.8,2|B0.8,2|75 (sector vs sweep; P0 tent 0.0144 sector 0.0009 sweep 0.0290); points >= 0.003: 3 of 4
+  conv 0.10  90 deg: max 0.0118 at c0.10|A0.8,2|B0.8,2|90 (sector vs sweep; P0 tent 0.0074 sector 0.0004 sweep 0.0122); points >= 0.003: 1 of 3
+  conv 0.10 120 deg: max 0.0000 at c0.10|A0.8,2|B0.8,2|120 (tent vs sweep; P0 tent 0.0000 sector 0.0000 sweep 0.0000); points >= 0.003: 0 of 1
+
+-- Which drawing has the largest P0, per conversion and angle (points with some P0 >= 0.003) --
+  conv 0.10  15 deg: n    4  largest under tent    0 sector    0 sweep    4
+  conv 0.10  30 deg: n    4  largest under tent    0 sector    0 sweep    4
+  conv 0.10  45 deg: n    4  largest under tent    0 sector    0 sweep    4
+  conv 0.10  60 deg: n    4  largest under tent    0 sector    0 sweep    4
+  conv 0.10  75 deg: n    3  largest under tent    0 sector    0 sweep    3
+  conv 0.10  90 deg: n    1  largest under tent    0 sector    0 sweep    1
+
+-- Dependence on heights at 75 and 90 deg: max P0 over departures, rows A's height, columns B's height --
+  conv 0.10 75 deg tent:   B h   0.5   0.8
+      A h 0.5              1.6   5.5   (x 1e-3)
+      A h 0.8              7.9  14.4   (x 1e-3)
+  conv 0.10 75 deg sector:   B h   0.5   0.8
+      A h 0.5              0.4   0.3   (x 1e-3)
+      A h 0.8              0.4   0.9   (x 1e-3)
+  conv 0.10 75 deg sweep:   B h   0.5   0.8
+      A h 0.5              1.8   8.3   (x 1e-3)
+      A h 0.8             11.7  29.0   (x 1e-3)
+  conv 0.10 90 deg tent:   B h   0.5   0.8
+      A h 0.5              0.0   1.6   (x 1e-3)
+      A h 0.8              2.2   7.4   (x 1e-3)
+  conv 0.10 90 deg sector:   B h   0.5   0.8
+      A h 0.5              0.0   0.1   (x 1e-3)
+      A h 0.8              0.1   0.4   (x 1e-3)
+  conv 0.10 90 deg sweep:   B h   0.5   0.8
+      A h 0.5              0.0   1.9   (x 1e-3)
+      A h 0.8              2.7  12.2   (x 1e-3)
+
+-- Quadrature check (default against z_sub 2, z_order 6, probes 12) --
+  tent   c0.10|A0.8,2|B0.8,2|75               default 0.00533  low 0.00533
+  sweep  c0.10|A0.8,2|B0.8,2|75               default 0.00215  low 0.00215
+
+FULL runs with exhausted step bounds: 0; statuses: ['landed', 'time']

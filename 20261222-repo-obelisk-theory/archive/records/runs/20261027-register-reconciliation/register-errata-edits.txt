@@ -1,0 +1,7 @@
+# tracker #60; review errata F3 (CL-203) and F4 (CL-044): two TC-024 notes reworded; 2026-10-27T20:29:19Z; HEAD 5e7e39f
+# the script replaces exact strings inside each row's tc_applied and asserts every other field and the key order are unchanged
+CL-044 line 44: sha256 before dfbdfe41591c8185853883d52a899760c0d1a55b9b129fab5250efa703e7b437 after 3226ca0c32c33443a45c38257fb6fbd38cbd4fbef829cdb7f762b3de2f8611ed
+CL-203 line 203: sha256 before 3226ca0c32c33443a45c38257fb6fbd38cbd4fbef829cdb7f762b3de2f8611ed after d587347a19cafd618fce4e03fad90cfe4219b2b61a66a83bf6afa80dd296b04d
+exit=0
+$ git diff --numstat theory/CLAIMS.jsonl   (against HEAD, which holds TC-024 as committed at ebfede1)
+2	2	theory/CLAIMS.jsonl

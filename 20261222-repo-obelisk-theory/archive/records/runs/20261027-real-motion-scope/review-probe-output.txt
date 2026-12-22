@@ -1,0 +1,55 @@
+# starscream review probes (tracker #43), reviewed commit 6de17b7; grid blob 5ec09901ab51
+  [base] sigma 0.01 n 1: trials 1440; decisions tent/sector/sweep clock [473, 488, 479] err 2.2% ties 0; free_cell [399, 484, 557] err 20.5% ties 0; free_global [427, 479, 534] err 9.2% ties 0
+     free_cell best misfit / expected(6 sigma^2 n): median 0.44, 95th 1.64
+     global k* per hypothesis seen: [(1.0, 0.595, 0.354), (1.0, 0.707, 0.354), (1.0, 1.0, 0.354), (1.189, 1.0, 0.354), (2.378, 1.682, 1.0)]
+  [base] sigma 0.01 n 5: trials 1440; decisions tent/sector/sweep clock [479, 481, 480] err 0.2% ties 0; free_cell [463, 491, 486] err 8.3% ties 0; free_global [496, 479, 465] err 3.7% ties 0
+     free_cell best misfit / expected(6 sigma^2 n): median 0.81, 95th 1.55
+     global k* per hypothesis seen: [(0.841, 1.0, 0.297), (1.0, 0.707, 0.42), (2.0, 1.414, 1.0)]
+  [base] sigma 0.03 n 1: trials 1440; decisions tent/sector/sweep clock [459, 495, 486] err 17.8% ties 0; free_cell [339, 545, 556] err 42.4% ties 0; free_global [423, 503, 514] err 34.2% ties 0
+     free_cell best misfit / expected(6 sigma^2 n): median 0.29, 95th 1.56
+     global k* per hypothesis seen: [(1.0, 0.595, 0.354), (1.0, 0.707, 0.354), (1.0, 1.0, 0.354), (1.189, 0.707, 0.42), (1.189, 1.0, 0.354), (1.189, 1.0, 0.42)]
+  [base] sigma 0.03 n 5: trials 1440; decisions tent/sector/sweep clock [466, 487, 487] err 4.7% ties 0; free_cell [425, 511, 504] err 24.5% ties 0; free_global [518, 460, 462] err 15.1% ties 0
+     free_cell best misfit / expected(6 sigma^2 n): median 0.80, 95th 1.54
+     global k* per hypothesis seen: [(0.841, 1.0, 0.354), (1.0, 0.841, 0.42), (2.0, 1.414, 1.0), (2.0, 1.682, 1.0)]
+  [stationary] sigma 0.01 n 1: trials 1440; decisions tent/sector/sweep clock [765, 675, 0] err 66.7% ties 0; free_cell [411, 714, 315] err 66.7% ties 0; free_global [366, 543, 531] err 66.7% ties 0
+     free_cell best misfit / expected(6 sigma^2 n): median 0.60, 95th 2.22
+     global k* per hypothesis seen: [(0.016, 0.016, 0.016)]
+  [stationary] sigma 0.01 n 5: trials 1440; decisions tent/sector/sweep clock [783, 657, 0] err 66.7% ties 0; free_cell [678, 678, 84] err 66.7% ties 0; free_global [666, 609, 165] err 66.7% ties 0
+     free_cell best misfit / expected(6 sigma^2 n): median 0.91, 95th 1.71
+     global k* per hypothesis seen: [(0.016, 0.016, 0.016)]
+  [stationary] sigma 0.03 n 1: trials 1440; decisions tent/sector/sweep clock [762, 675, 3] err 66.7% ties 0; free_cell [321, 726, 393] err 66.7% ties 0; free_global [300, 609, 531] err 66.7% ties 0
+     free_cell best misfit / expected(6 sigma^2 n): median 0.52, 95th 2.11
+     global k* per hypothesis seen: [(0.016, 0.016, 0.016), (0.026, 0.037, 0.016), (0.037, 0.026, 0.016), (0.062, 0.044, 0.022), (0.105, 0.088, 0.031)]
+  [stationary] sigma 0.03 n 5: trials 1440; decisions tent/sector/sweep clock [777, 663, 0] err 66.7% ties 0; free_cell [273, 801, 366] err 66.7% ties 0; free_global [252, 615, 573] err 66.7% ties 0
+     free_cell best misfit / expected(6 sigma^2 n): median 0.91, 95th 1.76
+     global k* per hypothesis seen: [(0.016, 0.016, 0.016), (0.016, 0.019, 0.016), (0.022, 0.016, 0.016)]
+  [hetero] sigma 0.01 n 1: trials 1440; decisions tent/sector/sweep clock [529, 460, 451] err 21.1% ties 0; free_cell [400, 480, 560] err 20.9% ties 0; free_global [582, 446, 412] err 29.8% ties 0
+     free_cell best misfit / expected(6 sigma^2 n): median 0.46, 95th 1.72
+     global k* per hypothesis seen: [(1.0, 0.707, 0.354), (1.0, 1.0, 0.354), (1.189, 1.0, 0.354), (2.378, 1.682, 1.0)]
+  [hetero] sigma 0.01 n 5: trials 1440; decisions tent/sector/sweep clock [510, 461, 469] err 19.5% ties 0; free_cell [468, 492, 480] err 8.5% ties 0; free_global [553, 465, 422] err 20.3% ties 0
+     free_cell best misfit / expected(6 sigma^2 n): median 0.84, 95th 1.58
+     global k* per hypothesis seen: [(0.841, 0.841, 0.297), (0.841, 1.0, 0.297), (1.0, 0.707, 0.42), (2.0, 1.414, 1.0)]
+  [hetero] sigma 0.03 n 1: trials 1440; decisions tent/sector/sweep clock [469, 476, 495] err 29.4% ties 0; free_cell [332, 553, 555] err 42.0% ties 0; free_global [546, 467, 427] err 41.5% ties 0
+     free_cell best misfit / expected(6 sigma^2 n): median 0.29, 95th 1.57
+     global k* per hypothesis seen: [(1.0, 0.707, 0.354), (1.0, 1.0, 0.354), (1.189, 0.707, 0.42), (1.189, 0.841, 0.42), (1.189, 1.0, 0.354), (1.189, 1.0, 0.42)]
+  [hetero] sigma 0.03 n 5: trials 1440; decisions tent/sector/sweep clock [504, 445, 491] err 22.9% ties 0; free_cell [424, 513, 503] err 25.0% ties 0; free_global [571, 415, 454] err 27.6% ties 0
+     free_cell best misfit / expected(6 sigma^2 n): median 0.79, 95th 1.54
+     global k* per hypothesis seen: [(0.841, 1.0, 0.297), (0.841, 1.0, 0.354), (1.0, 0.707, 0.42), (2.0, 1.414, 1.0)]
+[offset, 44 k values] sigma 0.01 n 1: free_cell 20.6%  free_global 11.0%
+[offset, 44 k values] sigma 0.01 n 2: free_cell 10.1%  free_global 5.5%
+[offset, 44 k values] sigma 0.01 n 5: free_cell 8.1%  free_global 4.2%
+[offset, 44 k values] sigma 0.03 n 1: free_cell 42.0%  free_global 34.2%
+[offset, 44 k values] sigma 0.03 n 2: free_cell 33.5%  free_global 23.8%
+[offset, 44 k values] sigma 0.03 n 5: free_cell 24.0%  free_global 16.1%
+[fine, 177 k values] sigma 0.01 n 1: free_cell 20.7%  free_global 9.3%
+[fine, 177 k values] sigma 0.01 n 2: free_cell 9.7%  free_global 3.4%
+[fine, 177 k values] sigma 0.01 n 5: free_cell 8.1%  free_global 3.8%
+[fine, 177 k values] sigma 0.03 n 1: free_cell 42.3%  free_global 33.8%
+[fine, 177 k values] sigma 0.03 n 2: free_cell 34.1%  free_global 22.5%
+[fine, 177 k values] sigma 0.03 n 5: free_cell 24.2%  free_global 15.6%
+[fine_offset, 176 k values] sigma 0.01 n 1: free_cell 20.7%  free_global 9.4%
+[fine_offset, 176 k values] sigma 0.01 n 2: free_cell 9.9%  free_global 3.9%
+[fine_offset, 176 k values] sigma 0.01 n 5: free_cell 8.1%  free_global 3.2%
+[fine_offset, 176 k values] sigma 0.03 n 1: free_cell 42.4%  free_global 34.5%
+[fine_offset, 176 k values] sigma 0.03 n 2: free_cell 34.0%  free_global 22.3%
+[fine_offset, 176 k values] sigma 0.03 n 5: free_cell 24.2%  free_global 15.1%

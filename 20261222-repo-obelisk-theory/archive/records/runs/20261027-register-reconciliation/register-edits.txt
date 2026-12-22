@@ -1,0 +1,11 @@
+# tracker #60; hand notes (disposition a) applied to theory/CLAIMS.jsonl one row at a time; 2026-10-27T20:16:23Z; HEAD 00f58d6
+# each edit inserts ', "tc_applied": {...}' before the row's final brace; the script asserts that removing the field gives back the parsed row unchanged
+CL-029 line 29: sha256 before a43a353b8094ddf0241a8ca8bd4337151263e1ca2bbc1f4ef7291756e843aa05 after be5a87fd6aad111678e6aa61443d2e9a993ff3fbafd73fe5231c543396313d9c
+CL-044 line 44: sha256 before be5a87fd6aad111678e6aa61443d2e9a993ff3fbafd73fe5231c543396313d9c after 4587c76b8e0a7bd4c3689007aa0a100b2fb5502138d2de6bdae6c7880a1441dd
+CL-045 line 45: sha256 before 4587c76b8e0a7bd4c3689007aa0a100b2fb5502138d2de6bdae6c7880a1441dd after 62770bf21862c56281ab4935b0d4eb3097627ca47c7a39fdb8173e3b041f3106
+CL-104 line 104: sha256 before 62770bf21862c56281ab4935b0d4eb3097627ca47c7a39fdb8173e3b041f3106 after 6e858eec83722076f3a5d9dbdb6b2df3f49d2e0db16c88625b64c70ecd8deec0
+CL-179 line 179: sha256 before 6e858eec83722076f3a5d9dbdb6b2df3f49d2e0db16c88625b64c70ecd8deec0 after af258f05e87da8208b9bc6c767a72584b50b4b62beb89b177a48ebbe12bff108
+CL-203 line 203: sha256 before af258f05e87da8208b9bc6c767a72584b50b4b62beb89b177a48ebbe12bff108 after dfbdfe41591c8185853883d52a899760c0d1a55b9b129fab5250efa703e7b437
+exit=0
+$ git diff --numstat theory/CLAIMS.jsonl
+6	6	theory/CLAIMS.jsonl

@@ -1,0 +1,325 @@
+mixed74 (tracker #74) mode run; HEAD ef5a00f6444a4fc04fa6c71fc8aa899f35a4d0f3; predictions.md sha256 3bc9757e3190cf1fac8a43f4725e96bc2ba40b799d57b04f8f7abae6ac82b536; predictions last committed: ef5a00f6444a4fc04fa6c71fc8aa899f35a4d0f3 2026-10-27T18:01:42-05:00; cwd /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/run74-empty
+interpreter /Library/Developer/CommandLineTools/usr/bin/python3 3.9.6; this file blob b297c4d9e4af06fa4ba872f4caddce60eb0f0f02
+  input records/runs/20261027-real-motion-scope-v2/pilot64.py blob e63ac53fca35d00d8c75af62c1854eb3eb9af78c
+  input records/runs/20261027-own-target-pilot/own_target_pilot.py blob ba380d1b36597c4e6c73a0b846aa758fb7513206
+  input records/runs/20261027-real-motion-scope-v2/results.json blob 2f6b2f629a0a0d5babb4ee0900243fdc6183c8a7
+  input records/runs/20261027-real-motion-scope/timescale_check.py blob c41f3545b27d62b52f97290bc51b33a611c6f227
+  input records/runs/20261027-real-motion-scope/timescale_check_v2.py blob 28691f0bb1d4f8a00da7df15c26862e8ad62b0e3
+  input records/runs/20261027-real-motion-scope/timescale_check_v4.py blob fd4496149fce70a0eb6b466e3c87baa76384e7bc
+  input records/runs/20261024-ident-protocol/lik.py blob c94086e7cf8a2196a26cf44cfcc3c88862ce0fd0
+  package/src/obelisk/flow.py blob e95d53385ea6eb571e0125c9be2942e166bf2432
+  package/src/obelisk/regions.py blob 6fff659ebe704bba39d8c3894413a87f3fdc4867
+  package/src/obelisk/polar.py blob d218bc27c52077b4583e5d2f60982eb0e2dce29e
+  package/src/obelisk/cells.py blob d38ca69ad3b97061ff13a48ad431b359b4fdc794
+  package/src/obelisk/geometry.py blob bfa15e79a74705b54721d3e7c8393cfcbe3d05da
+  package/src/obelisk/worlds/flow_world.py blob f2e499c779e52bb0fc5468ef9b4da5a608c118cf
+  obelisk.flow resolves to /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/package/src/obelisk/flow.py
+  sector cache /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-ident-test-v5/work/sector_cache.json git hash-object 5ec09901ab5199ccddd8946c2c515a40c839dfb9
+  uncommitted in the inputs and the run folder: ?? records/runs/20261027-mixed-populations/run-output.txt
+  separation self-test: flags every batch, pure movers too: no (required no)
+  separation self-test: flags nothing: no (required no)
+  separation self-test: flags the mixed batches under the tent only: no (required no)
+  separation self-test: flags 79% under one truth: no (required no)
+  separation self-test: pure movers flagged 6% under one truth: no (required no)
+  separation self-test: mixed named only 5 times under one truth: too few named (required too few named)
+  separation self-test: 90% flagged under each truth, pure 1%: yes (required yes)
+[stage] block A: stands 0..1999, 357.4 s wall (process +358 s)
+[stage] block B: stands 2000..3999, 302.4 s wall (process +660 s)
+stats done (+661 s); stands used 4000
+  gate N20 tent: mine (99, [98, 0, 1], [97, 0, 2], 663, 50, 1) #64 (99, [98, 0, 1], [97, 0, 2], 663, 50, 1) same
+  gate N20 sector: mine (100, [0, 100, 0], [0, 100, 0], 836, 13, 0) #64 (100, [0, 100, 0], [0, 100, 0], 836, 13, 0) same
+  gate N20 sweep: mine (100, [0, 0, 100], [0, 0, 100], 1935, 106, 0) #64 (100, [0, 0, 100], [0, 0, 100], 1935, 106, 0) same
+  gate N40 tent: mine (50, [50, 0, 0], [50, 0, 0], 665, 50, 0) #64 (50, [50, 0, 0], [50, 0, 0], 665, 50, 0) same
+  gate N40 sector: mine (50, [0, 50, 0], [0, 50, 0], 836, 13, 0) #64 (50, [0, 50, 0], [0, 50, 0], 836, 13, 0) same
+  gate N40 sweep: mine (50, [0, 0, 50], [0, 0, 50], 1935, 106, 0) #64 (50, [0, 0, 50], [0, 0, 50], 1935, 106, 0) same
+GATE PASS
+
+Stand descriptives: route settlers first held at look k (k = 0..3, 4 = not held within the looks), per drawing: {"tent": [167, 832, 652, 648, 1701], "sector": [167, 564, 491, 661, 2117], "sweep": [167, 1521, 1070, 570, 672]}; chord settlers already at their target (do not move): 448; chord_random with no inward-downward target: 8
+
+Per stand, on its own (PS pass; among passing stands, own timed answer t/s/w, own route answer t/s/w, symptom):
+  mover         tent: pass 1267/4000, timed 910/134/223, route 848/134/285, symptom 102 (8%) | sector: pass 1661/4000, timed 23/1637/1, route 45/1615/1, symptom 24 (1%) | sweep: pass 3869/4000, timed 347/122/3400, route 548/121/3200, symptom 242 (6%)
+  chord_truth   tent: pass 2584/4000, timed 326/520/1738, route 2149/178/257, symptom 1834 (71%) | sector: pass 2507/4000, timed 3/2480/24, route 91/2411/5, symptom 92 (4%) | sweep: pass 2612/4000, timed 5/74/2533, route 740/45/1827, symptom 746 (29%)
+  chord_random  tent: pass 2518/4000, timed 61/1205/1252, route 443/1108/967, symptom 389 (15%) | sector: pass 2518/4000, timed 61/1205/1252, route 443/1108/967, symptom 389 (15%) | sweep: pass 2518/4000, timed 61/1205/1252, route 443/1108/967, symptom 389 (15%)
+  route_truth   tent: pass 1581/4000, timed 287/335/959, route 1054/172/355, symptom 803 (51%) | sector: pass 1988/4000, timed 5/1943/40, route 85/1885/18, symptom 93 (5%) | sweep: pass 3305/4000, timed 6/108/3191, route 457/80/2768, symptom 477 (14%)
+  route_random  tent: pass 2297/4000, timed 108/780/1409, route 532/707/1058, symptom 451 (20%) | sector: pass 2297/4000, timed 108/780/1409, route 532/707/1058, symptom 451 (20%) | sweep: pass 2297/4000, timed 108/780/1409, route 532/707/1058, symptom 451 (20%)
+  decel         tent: pass 534/4000, timed 37/300/197, route 144/266/124, symptom 172 (32%) | sector: pass 534/4000, timed 37/300/197, route 144/266/124, symptom 172 (32%) | sweep: pass 534/4000, timed 37/300/197, route 144/266/124, symptom 172 (32%)
+
+Populations (per truth: named/batches; timed named t/s/w; timed error %; route error %; decided movers+kind per named batch; symptom movers/kind; flags R_s, R_p among named; flags among wrong):
+  N20|chord_truth|0.0|tent       198/200  t 196/0/2  et 1  er 2  dec 6.4+0.0  sym 102/1263 0/0  Rs 0 Rp 4  wrong-flagged Rs 0/2 Rp 1/2  reasons {"named": 198, "ps_few": 2}
+  N20|chord_truth|0.0|sector     200/200  t 0/200/0  et 0  er 0  dec 8.3+0.0  sym 24/1661 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|chord_truth|0.0|sweep      200/200  t 0/0/200  et 0  er 0  dec 19.3+0.0  sym 242/3869 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|chord_truth|0.25|tent      200/200  t 170/0/30  et 15  er 0  dec 4.7+3.4  sym 72/945 478/670  Rs 63 Rp 30  wrong-flagged Rs 12/30 Rp 30/30  reasons {"named": 200}
+  N20|chord_truth|0.25|sector    200/200  t 0/200/0  et 0  er 0  dec 6.0+3.2  sym 20/1199 20/645  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|chord_truth|0.25|sweep     200/200  t 0/0/200  et 0  er 0  dec 14.5+3.4  sym 198/2891 183/676  Rs 1 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|chord_truth|0.5|tent       200/200  t 118/0/82  et 41  er 0  dec 3.2+6.5  sym 44/636 930/1302  Rs 158 Rp 82  wrong-flagged Rs 75/82 Rp 82/82  reasons {"named": 200}
+  N20|chord_truth|0.5|sector     200/200  t 0/200/0  et 0  er 0  dec 4.0+6.3  sym 12/803 54/1260  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|chord_truth|0.5|sweep      200/200  t 0/0/200  et 0  er 0  dec 9.7+6.6  sym 128/1930 373/1317  Rs 15 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|chord_truth|0.75|tent      200/200  t 56/0/144  et 72  er 0  dec 1.6+9.9  sym 25/316 1404/1971  Rs 196 Rp 144  wrong-flagged Rs 141/144 Rp 144/144  reasons {"named": 200}
+  N20|chord_truth|0.75|sector    200/200  t 0/200/0  et 0  er 0  dec 1.9+9.6  sym 8/382 74/1915  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|chord_truth|0.75|sweep     200/200  t 0/0/200  et 0  er 0  dec 4.8+9.9  sym 74/967 547/1989  Rs 41 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|chord_truth|1.0|tent       200/200  t 7/0/193  et 96  er 0  dec 0.0+12.9  sym 0/0 1834/2584  Rs 200 Rp 193  wrong-flagged Rs 193/193 Rp 193/193  reasons {"named": 200}
+  N20|chord_truth|1.0|sector     200/200  t 0/200/0  et 0  er 0  dec 0.0+12.5  sym 0/0 92/2507  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|chord_truth|1.0|sweep      200/200  t 0/0/200  et 0  er 3  dec 0.0+13.1  sym 0/0 746/2612  Rs 75 Rp 6  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|chord_random|0.0|tent      198/200  t 196/0/2  et 1  er 2  dec 6.4+0.0  sym 102/1263 0/0  Rs 0 Rp 4  wrong-flagged Rs 0/2 Rp 1/2  reasons {"named": 198, "ps_few": 2}
+  N20|chord_random|0.0|sector    200/200  t 0/200/0  et 0  er 0  dec 8.3+0.0  sym 24/1661 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|chord_random|0.0|sweep     200/200  t 0/0/200  et 0  er 0  dec 19.3+0.0  sym 242/3869 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|chord_random|0.25|tent     200/200  t 146/26/28  et 27  er 22  dec 4.7+3.2  sym 72/945 100/650  Rs 3 Rp 19  wrong-flagged Rs 1/54 Rp 14/54  reasons {"named": 200}
+  N20|chord_random|0.25|sector   199/200  t 0/198/1  et 1  er 3  dec 6.0+3.3  sym 20/1197 100/650  Rs 0 Rp 5  wrong-flagged Rs 0/1 Rp 1/1  reasons {"named": 199, "ps_few": 1}
+  N20|chord_random|0.25|sweep    200/200  t 0/0/200  et 0  er 4  dec 14.5+3.2  sym 198/2891 100/650  Rs 0 Rp 8  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|chord_random|0.5|tent      200/200  t 85/61/54  et 58  er 32  dec 3.2+6.4  sym 44/636 190/1277  Rs 2 Rp 52  wrong-flagged Rs 1/115 Rp 51/115  reasons {"named": 200}
+  N20|chord_random|0.5|sector    200/200  t 3/192/5  et 4  er 13  dec 4.0+6.4  sym 12/803 190/1277  Rs 2 Rp 22  wrong-flagged Rs 1/8 Rp 4/8  reasons {"named": 200}
+  N20|chord_random|0.5|sweep     200/200  t 6/0/194  et 3  er 18  dec 9.7+6.4  sym 128/1930 190/1277  Rs 1 Rp 30  wrong-flagged Rs 0/6 Rp 0/6  reasons {"named": 200}
+  N20|chord_random|0.75|tent     200/200  t 31/104/65  et 84  er 42  dec 1.6+9.5  sym 25/316 298/1901  Rs 6 Rp 85  wrong-flagged Rs 5/169 Rp 85/169  reasons {"named": 200}
+  N20|chord_random|0.75|sector   200/200  t 8/166/26  et 17  er 33  dec 1.9+9.5  sym 8/382 298/1901  Rs 2 Rp 57  wrong-flagged Rs 1/34 Rp 25/34  reasons {"named": 200}
+  N20|chord_random|0.75|sweep    200/200  t 16/14/170  et 15  er 64  dec 4.8+9.5  sym 74/967 298/1901  Rs 6 Rp 107  wrong-flagged Rs 1/30 Rp 10/30  reasons {"named": 200}
+  N20|chord_random|1.0|tent      200/200  t 2/126/72  et 99  er 56  dec 0.0+12.6  sym 0/0 389/2518  Rs 16 Rp 86  wrong-flagged Rs 16/198 Rp 86/198  reasons {"named": 200}
+  N20|chord_random|1.0|sector    200/200  t 2/126/72  et 37  er 54  dec 0.0+12.6  sym 0/0 389/2518  Rs 16 Rp 86  wrong-flagged Rs 6/74 Rp 53/74  reasons {"named": 200}
+  N20|chord_random|1.0|sweep     200/200  t 2/126/72  et 64  er 90  dec 0.0+12.6  sym 0/0 389/2518  Rs 16 Rp 86  wrong-flagged Rs 10/128 Rp 33/128  reasons {"named": 200}
+  N20|route_truth|0.0|tent       198/200  t 196/0/2  et 1  er 2  dec 6.4+0.0  sym 102/1263 0/0  Rs 0 Rp 4  wrong-flagged Rs 0/2 Rp 1/2  reasons {"named": 198, "ps_few": 2}
+  N20|route_truth|0.0|sector     200/200  t 0/200/0  et 0  er 0  dec 8.3+0.0  sym 24/1661 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|route_truth|0.0|sweep      200/200  t 0/0/200  et 0  er 0  dec 19.3+0.0  sym 242/3869 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|route_truth|0.25|tent      199/200  t 165/1/33  et 17  er 1  dec 4.7+2.1  sym 72/944 208/417  Rs 7 Rp 32  wrong-flagged Rs 1/34 Rp 32/34  reasons {"named": 199, "ps_few": 1}
+  N20|route_truth|0.25|sector    200/200  t 0/200/0  et 0  er 0  dec 6.0+2.7  sym 20/1199 23/543  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|route_truth|0.25|sweep     200/200  t 0/0/200  et 0  er 0  dec 14.5+4.2  sym 198/2891 111/847  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|route_truth|0.5|tent       199/200  t 137/1/61  et 31  er 1  dec 3.2+3.9  sym 44/636 390/778  Rs 44 Rp 61  wrong-flagged Rs 21/62 Rp 61/62  reasons {"named": 199, "ps_few": 1}
+  N20|route_truth|0.5|sector     200/200  t 0/200/0  et 0  er 0  dec 4.0+5.1  sym 12/803 46/1016  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|route_truth|0.5|sweep      200/200  t 0/0/200  et 0  er 0  dec 9.7+8.3  sym 128/1930 230/1666  Rs 1 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|route_truth|0.75|tent      200/200  t 87/2/111  et 56  er 0  dec 1.6+6.0  sym 25/316 603/1193  Rs 87 Rp 112  wrong-flagged Rs 64/113 Rp 112/113  reasons {"named": 200}
+  N20|route_truth|0.75|sector    200/200  t 0/200/0  et 0  er 0  dec 1.9+7.6  sym 8/382 63/1518  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|route_truth|0.75|sweep     200/200  t 0/0/200  et 0  er 0  dec 4.8+12.5  sym 74/967 362/2504  Rs 4 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|route_truth|1.0|tent       200/200  t 48/3/149  et 76  er 0  dec 0.0+7.9  sym 0/0 803/1581  Rs 124 Rp 151  wrong-flagged Rs 103/152 Rp 151/152  reasons {"named": 200}
+  N20|route_truth|1.0|sector     200/200  t 0/200/0  et 0  er 0  dec 0.0+9.9  sym 0/0 93/1988  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|route_truth|1.0|sweep      200/200  t 0/0/200  et 0  er 0  dec 0.0+16.5  sym 0/0 477/3305  Rs 10 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|route_random|0.0|tent      198/200  t 196/0/2  et 1  er 2  dec 6.4+0.0  sym 102/1263 0/0  Rs 0 Rp 4  wrong-flagged Rs 0/2 Rp 1/2  reasons {"named": 198, "ps_few": 2}
+  N20|route_random|0.0|sector    200/200  t 0/200/0  et 0  er 0  dec 8.3+0.0  sym 24/1661 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|route_random|0.0|sweep     200/200  t 0/0/200  et 0  er 0  dec 19.3+0.0  sym 242/3869 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|route_random|0.25|tent     200/200  t 87/23/90  et 56  er 25  dec 4.7+3.0  sym 72/945 103/593  Rs 0 Rp 67  wrong-flagged Rs 0/113 Rp 65/113  reasons {"named": 200}
+  N20|route_random|0.25|sector   200/200  t 7/186/7  et 7  er 21  dec 6.0+3.0  sym 20/1199 103/593  Rs 0 Rp 35  wrong-flagged Rs 0/14 Rp 7/14  reasons {"named": 200}
+  N20|route_random|0.25|sweep    200/200  t 0/0/200  et 0  er 6  dec 14.5+3.0  sym 198/2891 103/593  Rs 0 Rp 11  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|route_random|0.5|tent      200/200  t 36/30/134  et 82  er 32  dec 3.2+5.8  sym 44/636 217/1161  Rs 6 Rp 100  wrong-flagged Rs 5/164 Rp 100/164  reasons {"named": 200}
+  N20|route_random|0.5|sector    200/200  t 11/144/45  et 28  er 56  dec 4.0+5.8  sym 12/803 217/1161  Rs 3 Rp 99  wrong-flagged Rs 0/56 Rp 43/56  reasons {"named": 200}
+  N20|route_random|0.5|sweep     200/200  t 4/1/195  et 2  er 20  dec 9.7+5.8  sym 128/1930 217/1161  Rs 5 Rp 35  wrong-flagged Rs 0/5 Rp 1/5  reasons {"named": 200}
+  N20|route_random|0.75|tent     200/200  t 14/37/149  et 93  er 30  dec 1.6+8.7  sym 25/316 330/1738  Rs 10 Rp 126  wrong-flagged Rs 10/186 Rp 126/186  reasons {"named": 200}
+  N20|route_random|0.75|sector   200/200  t 9/86/105  et 57  er 85  dec 1.9+8.7  sym 8/382 330/1738  Rs 10 Rp 149  wrong-flagged Rs 7/114 Rp 93/114  reasons {"named": 200}
+  N20|route_random|0.75|sweep    200/200  t 5/6/189  et 6  er 52  dec 4.8+8.7  sym 74/967 330/1738  Rs 9 Rp 97  wrong-flagged Rs 0/11 Rp 4/11  reasons {"named": 200}
+  N20|route_random|1.0|tent      200/200  t 7/35/158  et 96  er 27  dec 0.0+11.5  sym 0/0 451/2297  Rs 20 Rp 139  wrong-flagged Rs 20/193 Rp 139/193  reasons {"named": 200}
+  N20|route_random|1.0|sector    200/200  t 7/35/158  et 82  er 96  dec 0.0+11.5  sym 0/0 451/2297  Rs 20 Rp 139  wrong-flagged Rs 16/165 Rp 113/165  reasons {"named": 200}
+  N20|route_random|1.0|sweep     200/200  t 7/35/158  et 21  er 78  dec 0.0+11.5  sym 0/0 451/2297  Rs 20 Rp 139  wrong-flagged Rs 4/42 Rp 26/42  reasons {"named": 200}
+  N20|decel|0.0|tent             198/200  t 196/0/2  et 1  er 2  dec 6.4+0.0  sym 102/1263 0/0  Rs 0 Rp 4  wrong-flagged Rs 0/2 Rp 1/2  reasons {"named": 198, "ps_few": 2}
+  N20|decel|0.0|sector           200/200  t 0/200/0  et 0  er 0  dec 8.3+0.0  sym 24/1661 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|decel|0.0|sweep            200/200  t 0/0/200  et 0  er 0  dec 19.3+0.0  sym 242/3869 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|decel|0.25|tent            189/200  t 182/0/7  et 4  er 3  dec 4.9+0.7  sym 68/927 40/131  Rs 1 Rp 5  wrong-flagged Rs 0/7 Rp 3/7  reasons {"named": 189, "ps_few": 11}
+  N20|decel|0.25|sector          196/200  t 0/196/0  et 0  er 0  dec 6.1+0.7  sym 20/1192 41/135  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 196, "ps_few": 4}
+  N20|decel|0.25|sweep           200/200  t 0/0/200  et 0  er 0  dec 14.5+0.7  sym 198/2891 41/135  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|decel|0.5|tent             169/200  t 161/2/6  et 5  er 5  dec 3.5+1.4  sym 40/592 73/240  Rs 1 Rp 5  wrong-flagged Rs 0/8 Rp 2/8  reasons {"named": 169, "ps_few": 31}
+  N20|decel|0.5|sector           187/200  t 0/187/0  et 0  er 0  dec 4.2+1.3  sym 11/781 74/252  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 187, "ps_few": 13}
+  N20|decel|0.5|sweep            200/200  t 0/0/200  et 0  er 0  dec 9.7+1.3  sym 128/1930 75/255  Rs 2 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|decel|0.75|tent            146/200  t 113/15/18  et 23  er 17  dec 1.9+2.4  sym 20/272 116/353  Rs 6 Rp 20  wrong-flagged Rs 1/33 Rp 15/33  reasons {"named": 146, "ps_few": 54}
+  N20|decel|0.75|sector          156/200  t 1/153/2  et 2  er 2  dec 2.2+2.4  sym 8/337 118/370  Rs 7 Rp 3  wrong-flagged Rs 1/3 Rp 2/3  reasons {"named": 156, "ps_few": 44}
+  N20|decel|0.75|sweep           200/200  t 0/0/200  et 0  er 3  dec 4.8+2.0  sym 74/967 127/396  Rs 3 Rp 6  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 200}
+  N20|decel|1.0|tent             95/200  t 12/56/27  et 87  er 59  dec 0.0+4.0  sym 0/0 124/378  Rs 7 Rp 34  wrong-flagged Rs 5/83 Rp 32/83  reasons {"named": 95, "ps_few": 105}
+  N20|decel|1.0|sector           95/200  t 12/56/27  et 41  er 45  dec 0.0+4.0  sym 0/0 124/378  Rs 7 Rp 34  wrong-flagged Rs 3/39 Rp 25/39  reasons {"named": 95, "ps_few": 105}
+  N20|decel|1.0|sweep            95/200  t 12/56/27  et 72  er 96  dec 0.0+4.0  sym 0/0 124/378  Rs 7 Rp 34  wrong-flagged Rs 6/68 Rp 11/68  reasons {"named": 95, "ps_few": 105}
+  N40|chord_truth|0.0|tent       100/100  t 100/0/0  et 0  er 0  dec 12.7+0.0  sym 102/1267 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|chord_truth|0.0|sector     100/100  t 0/100/0  et 0  er 0  dec 16.6+0.0  sym 24/1661 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|chord_truth|0.0|sweep      100/100  t 0/0/100  et 0  er 0  dec 38.7+0.0  sym 242/3869 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|chord_truth|0.25|tent      100/100  t 93/0/7  et 7  er 0  dec 9.6+6.4  sym 83/959 462/641  Rs 58 Rp 7  wrong-flagged Rs 6/7 Rp 7/7  reasons {"named": 100}
+  N40|chord_truth|0.25|sector    100/100  t 0/100/0  et 0  er 0  dec 12.5+6.3  sym 18/1246 26/627  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|chord_truth|0.25|sweep     100/100  t 0/0/100  et 0  er 0  dec 29.0+6.5  sym 183/2903 177/645  Rs 1 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|chord_truth|0.5|tent       100/100  t 59/0/41  et 41  er 0  dec 6.3+13.0  sym 60/630 933/1297  Rs 98 Rp 41  wrong-flagged Rs 41/41 Rp 41/41  reasons {"named": 100}
+  N40|chord_truth|0.5|sector     100/100  t 0/100/0  et 0  er 0  dec 8.1+12.6  sym 11/813 46/1261  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|chord_truth|0.5|sweep      100/100  t 0/0/100  et 0  er 0  dec 19.2+13.1  sym 116/1918 351/1310  Rs 9 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|chord_truth|0.75|tent      100/100  t 24/0/76  et 76  er 0  dec 3.2+19.6  sym 29/318 1381/1959  Rs 100 Rp 76  wrong-flagged Rs 76/76 Rp 76/76  reasons {"named": 100}
+  N40|chord_truth|0.75|sector    100/100  t 0/100/0  et 0  er 0  dec 4.0+19.0  sym 5/398 73/1903  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|chord_truth|0.75|sweep     100/100  t 0/0/100  et 0  er 0  dec 9.6+19.8  sym 63/963 576/1980  Rs 49 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|chord_truth|1.0|tent       100/100  t 1/0/99  et 99  er 0  dec 0.0+25.8  sym 0/0 1834/2584  Rs 100 Rp 99  wrong-flagged Rs 99/99 Rp 99/99  reasons {"named": 100}
+  N40|chord_truth|1.0|sector     100/100  t 0/100/0  et 0  er 0  dec 0.0+25.1  sym 0/0 92/2507  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|chord_truth|1.0|sweep      100/100  t 0/0/100  et 0  er 0  dec 0.0+26.1  sym 0/0 746/2612  Rs 71 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|chord_random|0.0|tent      100/100  t 100/0/0  et 0  er 0  dec 12.7+0.0  sym 102/1267 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|chord_random|0.0|sector    100/100  t 0/100/0  et 0  er 0  dec 16.6+0.0  sym 24/1661 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|chord_random|0.0|sweep     100/100  t 0/0/100  et 0  er 0  dec 38.7+0.0  sym 242/3869 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|chord_random|0.25|tent     100/100  t 81/4/15  et 19  er 10  dec 9.6+6.4  sym 83/959 110/642  Rs 3 Rp 11  wrong-flagged Rs 2/19 Rp 10/19  reasons {"named": 100}
+  N40|chord_random|0.25|sector   100/100  t 0/100/0  et 0  er 0  dec 12.5+6.4  sym 18/1246 110/642  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|chord_random|0.25|sweep    100/100  t 0/0/100  et 0  er 0  dec 29.0+6.4  sym 183/2903 110/642  Rs 1 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|chord_random|0.5|tent      100/100  t 56/20/24  et 44  er 17  dec 6.3+12.7  sym 60/630 193/1269  Rs 5 Rp 27  wrong-flagged Rs 2/44 Rp 27/44  reasons {"named": 100}
+  N40|chord_random|0.5|sector    100/100  t 0/100/0  et 0  er 2  dec 8.1+12.7  sym 11/813 193/1269  Rs 1 Rp 2  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|chord_random|0.5|sweep     100/100  t 0/0/100  et 0  er 15  dec 19.2+12.7  sym 116/1918 193/1269  Rs 2 Rp 15  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|chord_random|0.75|tent     100/100  t 18/48/34  et 82  er 24  dec 3.2+19.1  sym 29/318 302/1913  Rs 8 Rp 58  wrong-flagged Rs 7/82 Rp 58/82  reasons {"named": 100}
+  N40|chord_random|0.75|sector   100/100  t 2/92/6  et 8  er 30  dec 4.0+19.1  sym 5/398 302/1913  Rs 5 Rp 28  wrong-flagged Rs 1/8 Rp 6/8  reasons {"named": 100}
+  N40|chord_random|0.75|sweep    100/100  t 5/2/93  et 7  er 58  dec 9.6+19.1  sym 63/963 302/1913  Rs 5 Rp 53  wrong-flagged Rs 0/7 Rp 2/7  reasons {"named": 100}
+  N40|chord_random|1.0|tent      100/100  t 1/66/33  et 99  er 39  dec 0.0+25.2  sym 0/0 389/2518  Rs 12 Rp 60  wrong-flagged Rs 12/99 Rp 60/99  reasons {"named": 100}
+  N40|chord_random|1.0|sector    100/100  t 1/66/33  et 34  er 65  dec 0.0+25.2  sym 0/0 389/2518  Rs 12 Rp 60  wrong-flagged Rs 6/34 Rp 29/34  reasons {"named": 100}
+  N40|chord_random|1.0|sweep     100/100  t 1/66/33  et 67  er 96  dec 0.0+25.2  sym 0/0 389/2518  Rs 12 Rp 60  wrong-flagged Rs 6/67 Rp 31/67  reasons {"named": 100}
+  N40|route_truth|0.0|tent       100/100  t 100/0/0  et 0  er 0  dec 12.7+0.0  sym 102/1267 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|route_truth|0.0|sector     100/100  t 0/100/0  et 0  er 0  dec 16.6+0.0  sym 24/1661 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|route_truth|0.0|sweep      100/100  t 0/0/100  et 0  er 0  dec 38.7+0.0  sym 242/3869 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|route_truth|0.25|tent      100/100  t 95/0/5  et 5  er 0  dec 9.6+4.1  sym 83/959 223/410  Rs 20 Rp 5  wrong-flagged Rs 1/5 Rp 5/5  reasons {"named": 100}
+  N40|route_truth|0.25|sector    100/100  t 0/100/0  et 0  er 0  dec 12.5+5.0  sym 18/1246 23/496  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|route_truth|0.25|sweep     100/100  t 0/0/100  et 0  er 0  dec 29.0+8.2  sym 183/2903 118/824  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|route_truth|0.5|tent       100/100  t 77/0/23  et 23  er 0  dec 6.3+8.2  sym 60/630 418/816  Rs 52 Rp 23  wrong-flagged Rs 20/23 Rp 23/23  reasons {"named": 100}
+  N40|route_truth|0.5|sector     100/100  t 0/100/0  et 0  er 0  dec 8.1+10.1  sym 11/813 40/1008  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|route_truth|0.5|sweep      100/100  t 0/0/100  et 0  er 0  dec 19.2+16.6  sym 116/1918 228/1658  Rs 1 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|route_truth|0.75|tent      100/100  t 40/0/60  et 60  er 0  dec 3.2+12.0  sym 29/318 607/1200  Rs 79 Rp 60  wrong-flagged Rs 49/60 Rp 60/60  reasons {"named": 100}
+  N40|route_truth|0.75|sector    100/100  t 0/100/0  et 0  er 0  dec 4.0+14.9  sym 5/398 67/1495  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|route_truth|0.75|sweep     100/100  t 0/0/100  et 0  er 0  dec 9.6+24.8  sym 63/963 358/2481  Rs 5 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|route_truth|1.0|tent       100/100  t 20/0/80  et 80  er 0  dec 0.0+15.8  sym 0/0 803/1581  Rs 93 Rp 80  wrong-flagged Rs 77/80 Rp 80/80  reasons {"named": 100}
+  N40|route_truth|1.0|sector     100/100  t 0/100/0  et 0  er 0  dec 0.0+19.9  sym 0/0 93/1988  Rs 1 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|route_truth|1.0|sweep      100/100  t 0/0/100  et 0  er 0  dec 0.0+33.0  sym 0/0 477/3305  Rs 9 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|route_random|0.0|tent      100/100  t 100/0/0  et 0  er 0  dec 12.7+0.0  sym 102/1267 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|route_random|0.0|sector    100/100  t 0/100/0  et 0  er 0  dec 16.6+0.0  sym 24/1661 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|route_random|0.0|sweep     100/100  t 0/0/100  et 0  er 0  dec 38.7+0.0  sym 242/3869 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|route_random|0.25|tent     100/100  t 46/5/49  et 54  er 14  dec 9.6+5.8  sym 83/959 95/578  Rs 2 Rp 40  wrong-flagged Rs 1/54 Rp 40/54  reasons {"named": 100}
+  N40|route_random|0.25|sector   100/100  t 0/99/1  et 1  er 9  dec 12.5+5.8  sym 18/1246 95/578  Rs 0 Rp 9  wrong-flagged Rs 0/1 Rp 1/1  reasons {"named": 100}
+  N40|route_random|0.25|sweep    100/100  t 0/0/100  et 0  er 0  dec 29.0+5.8  sym 183/2903 95/578  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|route_random|0.5|tent      100/100  t 16/10/74  et 84  er 14  dec 6.3+11.7  sym 60/630 204/1166  Rs 9 Rp 70  wrong-flagged Rs 8/84 Rp 70/84  reasons {"named": 100}
+  N40|route_random|0.5|sector    100/100  t 3/82/15  et 18  er 56  dec 8.1+11.7  sym 11/813 204/1166  Rs 3 Rp 53  wrong-flagged Rs 0/18 Rp 15/18  reasons {"named": 100}
+  N40|route_random|0.5|sweep     100/100  t 0/0/100  et 0  er 15  dec 19.2+11.7  sym 116/1918 204/1166  Rs 3 Rp 15  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|route_random|0.75|tent     100/100  t 5/10/85  et 95  er 12  dec 3.2+17.4  sym 29/318 321/1740  Rs 10 Rp 83  wrong-flagged Rs 8/95 Rp 83/95  reasons {"named": 100}
+  N40|route_random|0.75|sector   100/100  t 3/44/53  et 56  er 93  dec 4.0+17.4  sym 5/398 321/1740  Rs 7 Rp 90  wrong-flagged Rs 3/56 Rp 53/56  reasons {"named": 100}
+  N40|route_random|0.75|sweep    100/100  t 0/1/99  et 1  er 56  dec 9.6+17.4  sym 63/963 321/1740  Rs 7 Rp 56  wrong-flagged Rs 0/1 Rp 1/1  reasons {"named": 100}
+  N40|route_random|1.0|tent      100/100  t 0/11/89  et 100  er 12  dec 0.0+23.0  sym 0/0 451/2297  Rs 24 Rp 88  wrong-flagged Rs 24/100 Rp 88/100  reasons {"named": 100}
+  N40|route_random|1.0|sector    100/100  t 0/11/89  et 89  er 100  dec 0.0+23.0  sym 0/0 451/2297  Rs 24 Rp 88  wrong-flagged Rs 21/89 Rp 77/89  reasons {"named": 100}
+  N40|route_random|1.0|sweep     100/100  t 0/11/89  et 11  er 88  dec 0.0+23.0  sym 0/0 451/2297  Rs 24 Rp 88  wrong-flagged Rs 3/11 Rp 11/11  reasons {"named": 100}
+  N40|decel|0.0|tent             100/100  t 100/0/0  et 0  er 0  dec 12.7+0.0  sym 102/1267 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|decel|0.0|sector           100/100  t 0/100/0  et 0  er 0  dec 16.6+0.0  sym 24/1661 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|decel|0.0|sweep            100/100  t 0/0/100  et 0  er 0  dec 38.7+0.0  sym 242/3869 0/0  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|decel|0.25|tent            100/100  t 100/0/0  et 0  er 1  dec 9.6+1.3  sym 83/959 41/134  Rs 1 Rp 1  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|decel|0.25|sector          100/100  t 0/100/0  et 0  er 0  dec 12.5+1.3  sym 18/1246 41/134  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|decel|0.25|sweep           100/100  t 0/0/100  et 0  er 0  dec 29.0+1.3  sym 183/2903 41/134  Rs 0 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|decel|0.5|tent             98/100  t 96/0/2  et 2  er 1  dec 6.4+2.7  sym 60/626 82/266  Rs 3 Rp 1  wrong-flagged Rs 0/2 Rp 1/2  reasons {"named": 98, "ps_few": 2}
+  N40|decel|0.5|sector           100/100  t 0/100/0  et 0  er 0  dec 8.1+2.7  sym 11/813 82/266  Rs 1 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|decel|0.5|sweep            100/100  t 0/0/100  et 0  er 0  dec 19.2+2.7  sym 116/1918 82/266  Rs 1 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|decel|0.75|tent            98/100  t 90/4/4  et 8  er 5  dec 3.2+4.1  sym 29/315 122/399  Rs 7 Rp 5  wrong-flagged Rs 0/8 Rp 4/8  reasons {"named": 98, "ps_few": 2}
+  N40|decel|0.75|sector          100/100  t 0/100/0  et 0  er 1  dec 4.0+4.0  sym 5/398 122/399  Rs 3 Rp 1  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|decel|0.75|sweep           100/100  t 0/0/100  et 0  er 0  dec 9.6+4.0  sym 63/963 122/399  Rs 2 Rp 0  wrong-flagged Rs 0/0 Rp 0/0  reasons {"named": 100}
+  N40|decel|1.0|tent             92/100  t 8/62/22  et 91  er 59  dec 0.0+5.7  sym 0/0 167/522  Rs 17 Rp 32  wrong-flagged Rs 15/84 Rp 32/84  reasons {"named": 92, "ps_few": 8}
+  N40|decel|1.0|sector           92/100  t 8/62/22  et 33  er 43  dec 0.0+5.7  sym 0/0 167/522  Rs 17 Rp 32  wrong-flagged Rs 7/30 Rp 20/30  reasons {"named": 92, "ps_few": 8}
+  N40|decel|1.0|sweep            92/100  t 8/62/22  et 76  er 98  dec 0.0+5.7  sym 0/0 167/522  Rs 17 Rp 32  wrong-flagged Rs 12/70 Rp 12/70  reasons {"named": 92, "ps_few": 8}
+
+Separation (R_s / R_p) by N, kind, fraction:
+  N20|chord_truth|0.25         R_s no             R_p no
+  N20|chord_truth|0.5          R_s no             R_p no
+  N20|chord_truth|0.75         R_s no             R_p no
+  N20|chord_truth|1.0          R_s no             R_p no
+  N20|chord_random|0.25        R_s no             R_p no
+  N20|chord_random|0.5         R_s no             R_p no
+  N20|chord_random|0.75        R_s no             R_p no
+  N20|chord_random|1.0         R_s no             R_p no
+  N20|route_truth|0.25         R_s no             R_p no
+  N20|route_truth|0.5          R_s no             R_p no
+  N20|route_truth|0.75         R_s no             R_p no
+  N20|route_truth|1.0          R_s no             R_p no
+  N20|route_random|0.25        R_s no             R_p no
+  N20|route_random|0.5         R_s no             R_p no
+  N20|route_random|0.75        R_s no             R_p no
+  N20|route_random|1.0         R_s no             R_p no
+  N20|decel|0.25               R_s no             R_p no
+  N20|decel|0.5                R_s no             R_p no
+  N20|decel|0.75               R_s no             R_p no
+  N20|decel|1.0                R_s no             R_p no
+  N40|chord_truth|0.25         R_s no             R_p no
+  N40|chord_truth|0.5          R_s no             R_p no
+  N40|chord_truth|0.75         R_s no             R_p no
+  N40|chord_truth|1.0          R_s no             R_p no
+  N40|chord_random|0.25        R_s no             R_p no
+  N40|chord_random|0.5         R_s no             R_p no
+  N40|chord_random|0.75        R_s no             R_p no
+  N40|chord_random|1.0         R_s no             R_p no
+  N40|route_truth|0.25         R_s no             R_p no
+  N40|route_truth|0.5          R_s no             R_p no
+  N40|route_truth|0.75         R_s no             R_p no
+  N40|route_truth|1.0          R_s no             R_p no
+  N40|route_random|0.25        R_s no             R_p no
+  N40|route_random|0.5         R_s no             R_p no
+  N40|route_random|0.75        R_s no             R_p no
+  N40|route_random|1.0         R_s no             R_p yes
+  N40|decel|0.25               R_s no             R_p no
+  N40|decel|0.5                R_s no             R_p no
+  N40|decel|0.75               R_s no             R_p no
+  N40|decel|1.0                R_s no             R_p no
+
+Coverage of wrong answers (pooled over truths): wrong named batches, of them flagged by R_s and by R_p; all named batches flagged by R_s and by R_p:
+  N20|chord_truth|0.0          wrong 2/598  R_s 0 (0%)  R_p 1 (50%)  | flagged among named R_s 0 R_p 4
+  N20|chord_truth|0.25         wrong 30/600  R_s 12 (40%)  R_p 30 (100%)  | flagged among named R_s 64 R_p 30
+  N20|chord_truth|0.5          wrong 82/600  R_s 75 (91%)  R_p 82 (100%)  | flagged among named R_s 173 R_p 82
+  N20|chord_truth|0.75         wrong 144/600  R_s 141 (98%)  R_p 144 (100%)  | flagged among named R_s 237 R_p 144
+  N20|chord_truth|1.0          wrong 193/600  R_s 193 (100%)  R_p 193 (100%)  | flagged among named R_s 275 R_p 199
+  N20|chord_random|0.0         wrong 2/598  R_s 0 (0%)  R_p 1 (50%)  | flagged among named R_s 0 R_p 4
+  N20|chord_random|0.25        wrong 55/599  R_s 1 (2%)  R_p 15 (27%)  | flagged among named R_s 3 R_p 32
+  N20|chord_random|0.5         wrong 129/600  R_s 2 (2%)  R_p 55 (43%)  | flagged among named R_s 5 R_p 104
+  N20|chord_random|0.75        wrong 233/600  R_s 7 (3%)  R_p 120 (52%)  | flagged among named R_s 14 R_p 249
+  N20|chord_random|1.0         wrong 400/600  R_s 32 (8%)  R_p 172 (43%)  | flagged among named R_s 48 R_p 258
+  N20|route_truth|0.0          wrong 2/598  R_s 0 (0%)  R_p 1 (50%)  | flagged among named R_s 0 R_p 4
+  N20|route_truth|0.25         wrong 34/599  R_s 1 (3%)  R_p 32 (94%)  | flagged among named R_s 7 R_p 32
+  N20|route_truth|0.5          wrong 62/599  R_s 21 (34%)  R_p 61 (98%)  | flagged among named R_s 45 R_p 61
+  N20|route_truth|0.75         wrong 113/600  R_s 64 (57%)  R_p 112 (99%)  | flagged among named R_s 91 R_p 112
+  N20|route_truth|1.0          wrong 152/600  R_s 103 (68%)  R_p 151 (99%)  | flagged among named R_s 134 R_p 151
+  N20|route_random|0.0         wrong 2/598  R_s 0 (0%)  R_p 1 (50%)  | flagged among named R_s 0 R_p 4
+  N20|route_random|0.25        wrong 127/600  R_s 0 (0%)  R_p 72 (57%)  | flagged among named R_s 0 R_p 113
+  N20|route_random|0.5         wrong 225/600  R_s 5 (2%)  R_p 144 (64%)  | flagged among named R_s 14 R_p 234
+  N20|route_random|0.75        wrong 311/600  R_s 17 (5%)  R_p 223 (72%)  | flagged among named R_s 29 R_p 372
+  N20|route_random|1.0         wrong 400/600  R_s 40 (10%)  R_p 278 (70%)  | flagged among named R_s 60 R_p 417
+  N20|decel|0.0                wrong 2/598  R_s 0 (0%)  R_p 1 (50%)  | flagged among named R_s 0 R_p 4
+  N20|decel|0.25               wrong 7/585  R_s 0 (0%)  R_p 3 (43%)  | flagged among named R_s 1 R_p 5
+  N20|decel|0.5                wrong 8/556  R_s 0 (0%)  R_p 2 (25%)  | flagged among named R_s 3 R_p 5
+  N20|decel|0.75               wrong 36/502  R_s 2 (6%)  R_p 17 (47%)  | flagged among named R_s 16 R_p 29
+  N20|decel|1.0                wrong 190/285  R_s 14 (7%)  R_p 68 (36%)  | flagged among named R_s 21 R_p 102
+  N40|chord_truth|0.0          wrong 0/300  R_s 0 (-%)  R_p 0 (-%)  | flagged among named R_s 0 R_p 0
+  N40|chord_truth|0.25         wrong 7/300  R_s 6 (86%)  R_p 7 (100%)  | flagged among named R_s 59 R_p 7
+  N40|chord_truth|0.5          wrong 41/300  R_s 41 (100%)  R_p 41 (100%)  | flagged among named R_s 107 R_p 41
+  N40|chord_truth|0.75         wrong 76/300  R_s 76 (100%)  R_p 76 (100%)  | flagged among named R_s 149 R_p 76
+  N40|chord_truth|1.0          wrong 99/300  R_s 99 (100%)  R_p 99 (100%)  | flagged among named R_s 171 R_p 99
+  N40|chord_random|0.0         wrong 0/300  R_s 0 (-%)  R_p 0 (-%)  | flagged among named R_s 0 R_p 0
+  N40|chord_random|0.25        wrong 19/300  R_s 2 (11%)  R_p 10 (53%)  | flagged among named R_s 4 R_p 11
+  N40|chord_random|0.5         wrong 44/300  R_s 2 (5%)  R_p 27 (61%)  | flagged among named R_s 8 R_p 44
+  N40|chord_random|0.75        wrong 97/300  R_s 8 (8%)  R_p 66 (68%)  | flagged among named R_s 18 R_p 139
+  N40|chord_random|1.0         wrong 200/300  R_s 24 (12%)  R_p 120 (60%)  | flagged among named R_s 36 R_p 180
+  N40|route_truth|0.0          wrong 0/300  R_s 0 (-%)  R_p 0 (-%)  | flagged among named R_s 0 R_p 0
+  N40|route_truth|0.25         wrong 5/300  R_s 1 (20%)  R_p 5 (100%)  | flagged among named R_s 20 R_p 5
+  N40|route_truth|0.5          wrong 23/300  R_s 20 (87%)  R_p 23 (100%)  | flagged among named R_s 53 R_p 23
+  N40|route_truth|0.75         wrong 60/300  R_s 49 (82%)  R_p 60 (100%)  | flagged among named R_s 84 R_p 60
+  N40|route_truth|1.0          wrong 80/300  R_s 77 (96%)  R_p 80 (100%)  | flagged among named R_s 103 R_p 80
+  N40|route_random|0.0         wrong 0/300  R_s 0 (-%)  R_p 0 (-%)  | flagged among named R_s 0 R_p 0
+  N40|route_random|0.25        wrong 55/300  R_s 1 (2%)  R_p 41 (75%)  | flagged among named R_s 2 R_p 49
+  N40|route_random|0.5         wrong 102/300  R_s 8 (8%)  R_p 85 (83%)  | flagged among named R_s 15 R_p 138
+  N40|route_random|0.75        wrong 152/300  R_s 11 (7%)  R_p 137 (90%)  | flagged among named R_s 24 R_p 229
+  N40|route_random|1.0         wrong 200/300  R_s 48 (24%)  R_p 176 (88%)  | flagged among named R_s 72 R_p 264
+  N40|decel|0.0                wrong 0/300  R_s 0 (-%)  R_p 0 (-%)  | flagged among named R_s 0 R_p 0
+  N40|decel|0.25               wrong 0/300  R_s 0 (-%)  R_p 0 (-%)  | flagged among named R_s 1 R_p 1
+  N40|decel|0.5                wrong 2/298  R_s 0 (0%)  R_p 1 (50%)  | flagged among named R_s 5 R_p 1
+  N40|decel|0.75               wrong 8/298  R_s 0 (0%)  R_p 4 (50%)  | flagged among named R_s 12 R_p 6
+  N40|decel|1.0                wrong 184/276  R_s 34 (18%)  R_p 64 (35%)  | flagged among named R_s 51 R_p 96
+
+Fraction at which the timed error first exceeds 5% (bends) and 50% (decides), per truth:
+  N20|chord_truth|tent         bends 0.25  decides 0.75
+  N20|chord_truth|sector       bends None  decides None
+  N20|chord_truth|sweep        bends None  decides None
+  N20|chord_random|tent        bends 0.25  decides 0.5
+  N20|chord_random|sector      bends 0.75  decides None
+  N20|chord_random|sweep       bends 0.75  decides 1.0
+  N20|route_truth|tent         bends 0.25  decides 0.75
+  N20|route_truth|sector       bends None  decides None
+  N20|route_truth|sweep        bends None  decides None
+  N20|route_random|tent        bends 0.25  decides 0.25
+  N20|route_random|sector      bends 0.25  decides 0.75
+  N20|route_random|sweep       bends 0.75  decides None
+  N20|decel|tent               bends 0.75  decides 1.0
+  N20|decel|sector             bends 1.0  decides None
+  N20|decel|sweep              bends 1.0  decides 1.0
+  N40|chord_truth|tent         bends 0.25  decides 0.75
+  N40|chord_truth|sector       bends None  decides None
+  N40|chord_truth|sweep        bends None  decides None
+  N40|chord_random|tent        bends 0.25  decides 0.75
+  N40|chord_random|sector      bends 0.75  decides None
+  N40|chord_random|sweep       bends 0.75  decides 1.0
+  N40|route_truth|tent         bends 0.5  decides 0.75
+  N40|route_truth|sector       bends None  decides None
+  N40|route_truth|sweep        bends None  decides None
+  N40|route_random|tent        bends 0.25  decides 0.25
+  N40|route_random|sector      bends 0.5  decides 0.75
+  N40|route_random|sweep       bends 1.0  decides None
+  N40|decel|tent               bends 0.75  decides 1.0
+  N40|decel|sector             bends 1.0  decides None
+  N40|decel|sweep              bends 1.0  decides 1.0
+
+wall 665.3 s (process)

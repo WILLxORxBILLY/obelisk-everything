@@ -1,0 +1,43 @@
+# tracker #68/#63 case register-statement-edit 2026-10-27T21:49:07Z; clone of /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468 at c27c2f77c2f335d6c50c78788ad9551adbf57657; OBELISK_NODE_MODULES=/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules
+# git status --short in clone:
+ M .github/scripts/LOCAL_CHECKS.md
+ M .github/scripts/check_all.py
+ M .github/scripts/claims_register.py
+ M .github/scripts/test_check_all.py
+ M .github/scripts/test_claims_register.py
+ M theory/CLAIMS.jsonl
+# CLAIMS.jsonl in clone: c550c62ab84648c0351dbf40d533ee139b08520089fc58d71ec2c5e47fbaf72d
+core-python/runtime: UNAVAILABLE exit=2 — see log
+core-python/tests: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+worlds/dependencies: UNAVAILABLE exit=2 — see log
+worlds/tests: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+viewer/node: PASS exit=0 — completed
+viewer/auditor: PASS exit=0 — completed
+viewer/entry: PASS exit=0 — completed
+viewer/reading: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+viewer/build: UNAVAILABLE exit=None — missing local Node dependencies; no install attempted (not executed)
+proofs-structure/check: PASS exit=0 — completed
+proofs-structure/guards: PASS exit=0 — completed
+register/statements: FAIL exit=1 — statement check differs from the pinned snapshot (see log)
+register/citations: PASS exit=0 — completed
+register/check: FAIL exit=1 — stale, and the statement snapshot or the citation check did not pass
+register-tests/unittest: FAIL exit=1 — see log
+docs/guards: PASS exit=0 — completed
+docs/scope: PASS exit=0 — completed
+docs/links: PASS exit=0 — completed
+docs: node tests use OBELISK_NODE_MODULES=/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules
+docs/render-guards: PASS exit=0 — completed
+docs/render: PASS exit=0 — completed
+context-offline/sdk: UNAVAILABLE exit=None — [Errno 2] No such file or directory: '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones/register-statement-edit/tools/context/.venv/bin/python'
+context-offline/tests: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+core-python: UNAVAILABLE exit=2
+worlds: UNAVAILABLE exit=2
+viewer: UNAVAILABLE exit=2
+proofs-structure: PASS exit=0
+register: FAIL exit=1
+register-tests: FAIL exit=1
+docs: PASS exit=0
+context-offline: UNAVAILABLE exit=2
+Overall exit=1; evidence: /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-register-guard/outputs/20-register-statement-edit
+exit=1
+# CLAIMS.jsonl in clone after: c550c62ab84648c0351dbf40d533ee139b08520089fc58d71ec2c5e47fbaf72d

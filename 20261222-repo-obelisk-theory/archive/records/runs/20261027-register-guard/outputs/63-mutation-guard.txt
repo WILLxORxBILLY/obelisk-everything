@@ -1,0 +1,88 @@
+# tracker #68 mutation check: guard disabled in memory; each test below must FAIL
+test_scratch_rebuild_refuses_the_noted_lines (test_claims_register.StatementCheckRepositoryTests) ... FAIL
+test_build_refuses_and_writes_nothing (test_claims_register.StatementCheckRepositoryTests) ... FAIL
+test_planted_dated_note_on_a_clean_line_is_refused (test_claims_register.StatementCheckFixtureTests) ... FAIL
+test_marker_free_text_at_a_hand_retired_line_is_refused (test_claims_register.StatementCheckFixtureTests) ... ERROR
+test_current_repository_matches_the_pinned_snapshot (test_claims_register.StatementCheckRepositoryTests) ... FAIL
+
+======================================================================
+ERROR: test_marker_free_text_at_a_hand_retired_line_is_refused (test_claims_register.StatementCheckFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 728, in test_marker_free_text_at_a_hand_retired_line_is_refused
+    self.assertEqual(result["refused_rows"][f"{cr.CP_PATH}:25"]["reasons"],
+KeyError: 'theory/CURRENT-POSITION.md:25'
+
+======================================================================
+FAIL: test_scratch_rebuild_refuses_the_noted_lines (test_claims_register.StatementCheckRepositoryTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 523, in test_scratch_rebuild_refuses_the_noted_lines
+    self.assertEqual(carrier, REFUSED_LINES)
+AssertionError: Items in the second set but not the first:
+('theory/formalization/RULES.md', 26)
+('theory/CURRENT-POSITION.md', 77)
+('theory/CURRENT-POSITION.md', 25)
+('theory/CURRENT-POSITION.md', 31)
+('theory/formalization/RULES.md', 143)
+('theory/CURRENT-POSITION.md', 275)
+('theory/CURRENT-POSITION.md', 69)
+('theory/CURRENT-POSITION.md', 37)
+('theory/CURRENT-POSITION.md', 271)
+('theory/CURRENT-POSITION.md', 110)
+('theory/CURRENT-POSITION.md', 49)
+('theory/formalization/RULES.md', 158)
+('theory/CURRENT-POSITION.md', 35)
+('theory/formalization/RULES.md', 51)
+('theory/CURRENT-POSITION.md', 122)
+('theory/formalization/RULES.md', 144)
+('theory/CURRENT-POSITION.md', 102)
+('theory/formalization/RULES.md', 139)
+('theory/formalization/RULES.md', 162)
+('theory/CURRENT-POSITION.md', 59)
+('theory/formalization/RULES.md', 159)
+('theory/CURRENT-POSITION.md', 27)
+('theory/formalization/RULES.md', 52)
+('theory/CURRENT-POSITION.md', 91)
+('theory/CURRENT-POSITION.md', 120)
+('theory/formalization/RULES.md', 29)
+('theory/CURRENT-POSITION.md', 100)
+
+======================================================================
+FAIL: test_build_refuses_and_writes_nothing (test_claims_register.StatementCheckRepositoryTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 564, in test_build_refuses_and_writes_nothing
+    self.assertEqual(code, 1, err)
+AssertionError: 0 != 1 : 
+
+======================================================================
+FAIL: test_planted_dated_note_on_a_clean_line_is_refused (test_claims_register.StatementCheckFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 712, in test_planted_dated_note_on_a_clean_line_is_refused
+    self.assertEqual({e[0] for e in added}, {"refused", "gone"})
+AssertionError: Items in the first set but not the second:
+'added'
+Items in the second set but not the first:
+'refused'
+
+======================================================================
+FAIL: test_current_repository_matches_the_pinned_snapshot (test_claims_register.StatementCheckRepositoryTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 484, in test_current_repository_matches_the_pinned_snapshot
+    self.assertEqual(sorted(set(entries) - set(KNOWN_ENTRIES)), [], "new or changed differences")
+AssertionError: Lists differ: [('added', 'theory/CURRENT-POSITION.md:100[3324 chars]1e')] != []
+
+First list contains 28 additional elements.
+First extra element 0:
+('added', 'theory/CURRENT-POSITION.md:100', '-', '5ee0097f37eb2f98853c840b821aab198a42d5452c2ba964073b1dd50729c135')
+
+Diff is 3796 characters long. Set self.maxDiff to None to see it. : new or changed differences
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.296s
+
+FAILED (failures=4, errors=1)
+tests: 5 failures+errors (subtests counted): 5

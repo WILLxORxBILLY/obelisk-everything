@@ -1,0 +1,90 @@
+J(0)=0.6366 C=int J=1.8064 D=int_0^inf uJ=0.8020
+ J(0.25)=0.622
+ J(0.50)=0.581
+ J(1.00)=0.439
+ J(1.50)=0.269
+ J(2.00)=0.131
+ J(3.00)=0.015
+ J(4.00)=0.001
+
+RANDOM pairing (noise-limited local + global drift; bracket regime 0.58/(m+1))
+60 0.05
+    m=2 fisher 0.118 bracket 0.192 glob 0.042
+    m=4 fisher 0.083 bracket 0.115 glob 0.029
+    m=8 fisher 0.059 bracket 0.064 glob 0.021
+    m=16 fisher 0.042 bracket 0.034 glob 0.015
+    m=32 fisher 0.029 bracket 0.017 glob 0.010
+60 0.1
+    m=2 fisher 0.166 bracket 0.192 glob 0.042
+    m=4 fisher 0.118 bracket 0.115 glob 0.029
+    m=8 fisher 0.083 bracket 0.064 glob 0.021
+    m=16 fisher 0.059 bracket 0.034 glob 0.015
+    m=32 fisher 0.042 bracket 0.017 glob 0.010
+60 0.2
+    m=2 fisher 0.235 bracket 0.192 glob 0.042
+    m=4 fisher 0.166 bracket 0.115 glob 0.029
+    m=8 fisher 0.118 bracket 0.064 glob 0.021
+    m=16 fisher 0.083 bracket 0.034 glob 0.015
+    m=32 fisher 0.059 bracket 0.017 glob 0.010
+200 0.05
+    m=2 fisher 0.118 bracket 0.192 glob 0.023
+    m=4 fisher 0.083 bracket 0.115 glob 0.016
+    m=8 fisher 0.059 bracket 0.064 glob 0.011
+    m=16 fisher 0.042 bracket 0.034 glob 0.008
+    m=32 fisher 0.029 bracket 0.017 glob 0.006
+    m=64 fisher 0.021 bracket 0.009 glob 0.004
+    m=128 fisher 0.015 bracket 0.004 glob 0.003
+200 0.1
+    m=2 fisher 0.166 bracket 0.192 glob 0.023
+    m=4 fisher 0.118 bracket 0.115 glob 0.016
+    m=8 fisher 0.083 bracket 0.064 glob 0.011
+    m=16 fisher 0.059 bracket 0.034 glob 0.008
+    m=32 fisher 0.042 bracket 0.017 glob 0.006
+    m=64 fisher 0.029 bracket 0.009 glob 0.004
+    m=128 fisher 0.021 bracket 0.004 glob 0.003
+200 0.2
+    m=2 fisher 0.235 bracket 0.192 glob 0.023
+    m=4 fisher 0.166 bracket 0.115 glob 0.016
+    m=8 fisher 0.118 bracket 0.064 glob 0.011
+    m=16 fisher 0.083 bracket 0.034 glob 0.008
+    m=32 fisher 0.059 bracket 0.017 glob 0.006
+    m=64 fisher 0.042 bracket 0.009 glob 0.004
+    m=128 fisher 0.029 bracket 0.004 glob 0.003
+
+ADAPTIVE (ideal sorted band, m/2 unique neighbours per side)
+ N=60 s=0.05 m= 2 local 0.0452 glob(trans) 0.2005 total 0.2056  span sd 0.491
+ N=60 s=0.05 m= 4 local 0.0329 glob(trans) 0.1205 total 0.1249  span sd 0.295
+ N=60 s=0.05 m= 8 local 0.0255 glob(trans) 0.0756 total 0.0798  span sd 0.185
+ N=60 s=0.05 m=16 local 0.0230 glob(trans) 0.0595 total 0.0638  span sd 0.146
+ N=60 s=0.05 m=32 local 0.0229 glob(trans) 0.0586 total 0.0629  span sd 0.143
+ N=60 s=0.10 m= 2 local 0.0891 glob(trans) 0.3950 total 0.4049  span sd 0.968
+ N=60 s=0.10 m= 4 local 0.0635 glob(trans) 0.2304 total 0.2389  span sd 0.564
+ N=60 s=0.10 m= 8 local 0.0460 glob(trans) 0.1307 total 0.1385  span sd 0.320
+ N=60 s=0.10 m=16 local 0.0354 glob(trans) 0.0781 total 0.0857  span sd 0.191
+ N=60 s=0.10 m=32 local 0.0315 glob(trans) 0.0596 total 0.0674  span sd 0.146
+ N=60 s=0.20 m= 2 local 0.1775 glob(trans) 0.7870 total 0.8068  span sd 1.928
+ N=60 s=0.20 m= 4 local 0.1257 glob(trans) 0.4555 total 0.4726  span sd 1.116
+ N=60 s=0.20 m= 8 local 0.0895 glob(trans) 0.2517 total 0.2671  span sd 0.617
+ N=60 s=0.20 m=16 local 0.0647 glob(trans) 0.1371 total 0.1516  span sd 0.336
+ N=60 s=0.20 m=32 local 0.0495 glob(trans) 0.0796 total 0.0937  span sd 0.195
+ N=200 s=0.05 m= 2 local 0.0444 glob(trans) 0.3616 total 0.3643  span sd 0.886
+ N=200 s=0.05 m= 4 local 0.0315 glob(trans) 0.2095 total 0.2119  span sd 0.513
+ N=200 s=0.05 m= 8 local 0.0225 glob(trans) 0.1162 total 0.1184  span sd 0.285
+ N=200 s=0.05 m=16 local 0.0164 glob(trans) 0.0642 total 0.0662  span sd 0.157
+ N=200 s=0.05 m=32 local 0.0129 glob(trans) 0.0392 total 0.0412  span sd 0.096
+ N=200 s=0.05 m=64 local 0.0120 glob(trans) 0.0323 total 0.0345  span sd 0.079
+ N=200 s=0.05 m=128 local 0.0120 glob(trans) 0.0322 total 0.0343  span sd 0.079
+ N=200 s=0.10 m= 2 local 0.0887 glob(trans) 0.7221 total 0.7275  span sd 1.769
+ N=200 s=0.10 m= 4 local 0.0627 glob(trans) 0.4173 total 0.4220  span sd 1.022
+ N=200 s=0.10 m= 8 local 0.0445 glob(trans) 0.2293 total 0.2336  span sd 0.562
+ N=200 s=0.10 m=16 local 0.0317 glob(trans) 0.1223 total 0.1263  span sd 0.300
+ N=200 s=0.10 m=32 local 0.0231 glob(trans) 0.0658 total 0.0697  span sd 0.161
+ N=200 s=0.10 m=64 local 0.0182 glob(trans) 0.0395 total 0.0435  span sd 0.097
+ N=200 s=0.10 m=128 local 0.0168 glob(trans) 0.0323 total 0.0364  span sd 0.079
+ N=200 s=0.20 m= 2 local 0.1773 glob(trans) 1.4437 total 1.4546  span sd 3.536
+ N=200 s=0.20 m= 4 local 0.1254 glob(trans) 0.8337 total 0.8431  span sd 2.042
+ N=200 s=0.20 m= 8 local 0.0887 glob(trans) 0.4570 total 0.4655  span sd 1.119
+ N=200 s=0.20 m=16 local 0.0628 glob(trans) 0.2416 total 0.2496  span sd 0.592
+ N=200 s=0.20 m=32 local 0.0448 glob(trans) 0.1257 total 0.1334  span sd 0.308
+ N=200 s=0.20 m=64 local 0.0326 glob(trans) 0.0667 total 0.0742  span sd 0.163
+ N=200 s=0.20 m=128 local 0.0256 glob(trans) 0.0397 total 0.0472  span sd 0.097

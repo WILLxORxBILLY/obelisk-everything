@@ -1,0 +1,37 @@
+{
+ "stages": [
+  {
+   "stage": "Q default quadrature (3 points)",
+   "tasks": 3,
+   "done": 3,
+   "status": "DONE",
+   "wall_s": 99.4,
+   "cpu_s_in_jobs": 179.9
+  },
+  {
+   "stage": "A sweep 120 deg, P0 >= 0.003",
+   "tasks": 214,
+   "done": 214,
+   "status": "DONE",
+   "wall_s": 504.5,
+   "cpu_s_in_jobs": 1508.2
+  },
+  {
+   "stage": "B sweep >= 90 deg conv 0.10, P0 >= 0.01",
+   "tasks": 155,
+   "done": 155,
+   "status": "DONE",
+   "wall_s": 194.8,
+   "cpu_s_in_jobs": 581.6
+  }
+ ],
+ "cut": false,
+ "wall_s": 798.6,
+ "selected": {
+  "Q": 3,
+  "A": 214,
+  "B": 155
+ },
+ "HEAD": "8524a515c09c057a77fd7fb1f89939a2087fe0cc",
+ "finished": "2026-10-27 16:08:17 CDT"
+}

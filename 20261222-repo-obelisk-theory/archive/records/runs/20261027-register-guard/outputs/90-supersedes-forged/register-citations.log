@@ -1,0 +1,11 @@
+cwd: /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones90/supersedes-forged
+command: ["/Library/Developer/CommandLineTools/usr/bin/python3", "-I", "-B", "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones90/supersedes-forged/.github/scripts/claims_register.py", "check", "--citations"]
+Claims register citation check (tracker #68). The register is not written.
+register theory/CLAIMS.jsonl: 285 rows, sha256 140967a94980c656bacef48befd5608b8c908ae428b1a5565360ebcd1e02c896
+checked: 285 rows, 2902 fields; 165 TC- citations, 132 W- citations, 482 approval keys, 4 successor ids
+fields checked: every field of every row; key fields (approval.key, supersedes[].key, successor_approval, approvals, tc, successor_id) resolved whatever their form; existence only
+  DANGLING CL-002 supersedes[0].key: W-099 (not a key in theory/APPROVALS.jsonl)
+register sha256 after: 140967a94980c656bacef48befd5608b8c908ae428b1a5565360ebcd1e02c896 (unchanged)
+FAIL: 1 citations do not resolve
+
+status: fail; exit_code: 1; reason: see log

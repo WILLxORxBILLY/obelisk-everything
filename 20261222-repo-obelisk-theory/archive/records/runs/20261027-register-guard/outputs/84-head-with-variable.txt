@@ -1,0 +1,38 @@
+# 2026-10-27T22:12:48Z HEAD 86cc6767cd38920b534366513b6cec8a44c93fd0 worktree with review fixes; OBELISK_NODE_MODULES=/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules
+# CLAIMS before: d587347a19cafd618fce4e03fad90cfe4219b2b61a66a83bf6afa80dd296b04d
+core-python/runtime: UNAVAILABLE exit=2 — see log
+core-python/tests: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+worlds/dependencies: UNAVAILABLE exit=2 — see log
+worlds/tests: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+viewer/node: PASS exit=0 — completed
+viewer/auditor: PASS exit=0 — completed
+viewer/entry: PASS exit=0 — completed
+viewer/reading: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+viewer/build: UNAVAILABLE exit=None — missing local Node dependencies; no install attempted (not executed)
+proofs-structure/check: PASS exit=0 — completed
+proofs-structure/guards: PASS exit=0 — completed
+register/statements: PASS exit=1 — known differences: 57, matching the pinned snapshot (differences sha256 2304624398cd...)
+register/citations: PASS exit=0 — completed
+register: theory/CLAIMS.jsonl sha256 d587347a19cafd618fce4e03fad90cfe4219b2b61a66a83bf6afa80dd296b04d (pinned d587347a19cafd618fce4e03fad90cfe4219b2b61a66a83bf6afa80dd296b04d)
+register/check: KNOWN exit=1 — KNOWN STATE, not a pass of plain check: register stale, accepted because the register file is byte-identical to the pinned sha256 d587347a19cafd618fce4e03fad90cfe4219b2b61a66a83bf6afa80dd296b04d, the statement snapshot matches and every citation resolves; at that pin the staleness is hand notes (tc_applied, tc_note) the builder never writes and carrier lines with dated notes, which the builder refuses (tracker #68); build forbidden until tracker #48
+register-tests/unittest: PASS exit=0 — completed
+docs/guards: PASS exit=0 — completed
+docs/scope: PASS exit=0 — completed
+docs/links: PASS exit=0 — completed
+docs: node tests use OBELISK_NODE_MODULES=/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules
+docs/render-guards: PASS exit=0 — completed
+docs/render: PASS exit=0 — completed
+context-offline/sdk: UNAVAILABLE exit=None — [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/tools/context/.venv/bin/python'
+context-offline/tests: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+core-python: UNAVAILABLE exit=2
+worlds: UNAVAILABLE exit=2
+viewer: UNAVAILABLE exit=2
+proofs-structure: PASS exit=0
+register: PASS exit=0
+register-tests: PASS exit=0
+docs: PASS exit=0
+context-offline: UNAVAILABLE exit=2
+KNOWN STATE (accepted, not a pass of that check): register/check: KNOWN STATE, not a pass of plain check: register stale, accepted because the register file is byte-identical to the pinned sha256 d587347a19cafd618fce4e03fad90cfe4219b2b61a66a83bf6afa80dd296b04d, the statement snapshot matches and every citation resolves; at that pin the staleness is hand notes (tc_applied, tc_note) the builder never writes and carrier lines with dated notes, which the builder refuses (tracker #68); build forbidden until tracker #48
+Overall exit=2; evidence: /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-register-guard/outputs/84-head-with-variable
+exit=2
+# CLAIMS after: d587347a19cafd618fce4e03fad90cfe4219b2b61a66a83bf6afa80dd296b04d

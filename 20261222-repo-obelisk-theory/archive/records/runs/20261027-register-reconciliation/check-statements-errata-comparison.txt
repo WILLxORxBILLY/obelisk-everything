@@ -1,0 +1,27 @@
+# tracker #60; the register before (dfbdfe41, as committed at ebfede1) and after (d587347a) the review-errata note edits, each checked with both versions of claims_register.py; HEAD c765b53
+# The script at HEAD is #57's revised version (4815cbb), which also compares status, approval key and quote. It reports 55: the 54 statement and row-existence differences plus one approval-key difference (CL-206).
+# The 3213efc version compares statements only and reports 54. Each register was placed in a git-archive export of HEAD.
+## register pre-errata, script 3213efc
+dfbdfe41591c8185853883d52a899760c0d1a55b9b129fab5250efa703e7b437  theory/CLAIMS.jsonl
+exit=1
+register sha256 after: dfbdfe41591c8185853883d52a899760c0d1a55b9b129fab5250efa703e7b437 (unchanged)
+FAIL: 54 statement or row-existence differences (1 statement, 20 gone, 0 returned, 33 added)
+## register pre-errata, script HEAD
+dfbdfe41591c8185853883d52a899760c0d1a55b9b129fab5250efa703e7b437  theory/CLAIMS.jsonl
+exit=1
+register sha256 after: dfbdfe41591c8185853883d52a899760c0d1a55b9b129fab5250efa703e7b437 (unchanged)
+FAIL: 55 differences (1 statement, 0 status, 1 approval, 20 gone, 0 returned, 33 added, 0 duplicate, 0 pointer_missing)
+## register post-errata, script 3213efc
+d587347a19cafd618fce4e03fad90cfe4219b2b61a66a83bf6afa80dd296b04d  theory/CLAIMS.jsonl
+exit=1
+register sha256 after: d587347a19cafd618fce4e03fad90cfe4219b2b61a66a83bf6afa80dd296b04d (unchanged)
+FAIL: 54 statement or row-existence differences (1 statement, 20 gone, 0 returned, 33 added)
+## register post-errata, script HEAD
+d587347a19cafd618fce4e03fad90cfe4219b2b61a66a83bf6afa80dd296b04d  theory/CLAIMS.jsonl
+exit=1
+register sha256 after: d587347a19cafd618fce4e03fad90cfe4219b2b61a66a83bf6afa80dd296b04d (unchanged)
+FAIL: 55 differences (1 statement, 0 status, 1 approval, 20 gone, 0 returned, 33 added, 0 duplicate, 0 pointer_missing)
+## script 3213efc: difference sections, pre vs post errata
+IDENTICAL apart from hash lines
+## script HEAD: difference sections, pre vs post errata
+IDENTICAL apart from hash lines

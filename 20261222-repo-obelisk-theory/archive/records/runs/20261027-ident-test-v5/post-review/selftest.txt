@@ -1,0 +1,29 @@
+wrong package pin -> ['flow.py: e95d53385ea6 != 000000000000']
+wrong lik.py pin -> ['records/runs/20261024-ident-protocol/lik.py: c94086e7cf8a != 000000000000']
+gate with C3 sector FAIL -> ["gate row ('C3', 'sector'): FAIL"]
+real gate -> OK
+G5: gate run recorded polar.py 2cfb7bebe382 -> ["gate run's pinned polar.py is 2cfb7bebe382, not 18dc8c661cb8 or d218bc27c520 (G5)"]
+G5: gate run recorded flow.py 000000000000 -> ["gate run's pinned flow.py is 000000000000, not 694ee7f4f492 or e95d53385ea6 (G5)"]
+G5: gate run recorded flow.py 2cfb7bebe382 -> ["gate run's pinned flow.py is 2cfb7bebe382, not 694ee7f4f492 or e95d53385ea6 (G5)"]
+G5: gate run recorded worlds/flow_world.py 000000000000 -> ["gate run's pinned worlds/flow_world.py is 000000000000, not cb0d33e1a421 or f2e499c779e5 (G5)"]
+G5: gate run recorded regions.py 000000000000 -> ["gate run's pinned regions.py is 000000000000, not 6fff659ebe70 (G5)"]
+G5: gate run recorded flow.py e95d53385ea6 -> OK
+G5: gate run recorded polar.py d218bc27c520 -> OK
+G5: gate run recorded worlds/flow_world.py f2e499c779e5 -> OK
+G5 with the v5 pins -> {'flow.py': '694ee7f4f492', 'polar.py': '18dc8c661cb8', 'worlds/flow_world.py': 'cb0d33e1a421'}
+G5 with worlds/flow_world.py re-pinned to f2e499c779e6: G5 off -> gate ["gate run's pinned flow.py is 694ee7f4f492, not e95d53385ea6 (G5 off: the driver's pins are not the v5 set)", "gate run's pinned polar.py is 18dc8c661cb8, not d218bc27c520 (G5 off: the driver's pins are not the v5 set)", "gate run's pinned worlds/flow_world.py is cb0d33e1a421, not f2e499c779e6 (G5 off: the driver's pins are not the v5 set)"]
+G5 with flow.py re-pinned to 0123456789ab: G5 off -> gate ["gate run's pinned flow.py is 694ee7f4f492, not 0123456789ab (G5 off: the driver's pins are not the v5 set)", "gate run's pinned polar.py is 18dc8c661cb8, not d218bc27c520 (G5 off: the driver's pins are not the v5 set)", "gate run's pinned worlds/flow_world.py is cb0d33e1a421, not f2e499c779e5 (G5 off: the driver's pins are not the v5 set)"]
+G5 with regions.py re-pinned to 6fff659ebe71: G5 off -> gate ["gate run's pinned regions.py is 6fff659ebe70, not 6fff659ebe71 (G5 off: the driver's pins are not the v5 set)", "gate run's pinned flow.py is 694ee7f4f492, not e95d53385ea6 (G5 off: the driver's pins are not the v5 set)", "gate run's pinned polar.py is 18dc8c661cb8, not d218bc27c520 (G5 off: the driver's pins are not the v5 set)", "gate run's pinned worlds/flow_world.py is cb0d33e1a421, not f2e499c779e5 (G5 off: the driver's pins are not the v5 set)"]
+check with worlds/flow_world.py re-pinned -> 1 check: worlds/flow_world.py: f2e499c779e5 != f2e499c779e6 | gate: FAIL: gate run's pinned flow.py is 694ee7f4f492, not e95d53385ea6 (G5 off: the driver's pins are not the v5 set); gate run's pinned polar.py is 18dc8c661cb8, not d218bc27c520 (G5 off: the driver's pins are not the v5 set); gate run's 
+cache of another hash -> G5 lapsed: cache blob 72bec9c64a89fa7cad065c6c14e6da8842f8a94a != 5ec09901ab5199ccddd8946c2c515a40c839dfb9
+cache of the required hash -> OK
+grid 0 nodes, 0 need quadrature, wall 0.0 s
+run whose J0 cache has another hash -> STOPPED G5 lapsed: cache blob 72bec9c64a89fa7cad065c6c14e6da8842f8a94a != 5ec09901ab5199ccddd8946c2c515a40c839dfb9 ; out/ files: [] ; PHASE lines: 0
+S1 counts: sigma 0.003 first stop 26; sigma 0.01 stops <= 152 or >= 819
+CP99 at 0/14400: upper 0.000368 (protocol: 0.0368%)
+F3: extra job key caught: F3: job keys ['dt', 'job_id', 'sigma', 'trials', 'truth']
+F3: extra trial key caught: F3: trial keys ['drawing', 'landing', 'records', 'tie_seed', 'trial_id']
+F3: readable job id caught: F3: job id not opaque
+pool: wall cap {'s1': ('DONE', None), 's2': ('INCOMPLETE', 'timeout'), 's4': ('DONE', None), 's3': ('INCOMPLETE', 'wall cap')}
+SELFTEST PASS /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/ident-selftest-yxiwxu2c
+exit 0

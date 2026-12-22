@@ -1,0 +1,42 @@
+# tracker #68/#63 case register-pin-stale 2026-10-27T21:50:18Z; clone of /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468 at c27c2f77c2f335d6c50c78788ad9551adbf57657; OBELISK_NODE_MODULES=/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules
+# git status --short in clone:
+ M .github/scripts/LOCAL_CHECKS.md
+ M .github/scripts/check_all.py
+ M .github/scripts/claims_register.py
+ M .github/scripts/test_check_all.py
+# CLAIMS.jsonl in clone: d587347a19cafd618fce4e03fad90cfe4219b2b61a66a83bf6afa80dd296b04d
+core-python/runtime: UNAVAILABLE exit=2 — see log
+core-python/tests: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+worlds/dependencies: UNAVAILABLE exit=2 — see log
+worlds/tests: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+viewer/node: PASS exit=0 — completed
+viewer/auditor: PASS exit=0 — completed
+viewer/entry: PASS exit=0 — completed
+viewer/reading: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+viewer/build: UNAVAILABLE exit=None — missing local Node dependencies; no install attempted (not executed)
+proofs-structure/check: PASS exit=0 — completed
+proofs-structure/guards: FAIL exit=1 — see log
+register/statements: PASS exit=1 — known differences: 56, matching the pinned snapshot (differences sha256 9e583fc3c0e9...)
+register/citations: PASS exit=0 — completed
+register/check: KNOWN exit=1 — KNOWN STATE, not a pass of plain check: register stale by design: hand notes (tc_applied, tc_note) the builder never writes; carrier lines with dated notes, which the builder refuses (tracker #68); build forbidden until tracker #48
+register-tests/unittest: FAIL exit=1 — see log
+docs/guards: PASS exit=0 — completed
+docs/scope: PASS exit=0 — completed
+docs/links: PASS exit=0 — completed
+docs: node tests use OBELISK_NODE_MODULES=/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules
+docs/render-guards: PASS exit=0 — completed
+docs/render: PASS exit=0 — completed
+context-offline/sdk: UNAVAILABLE exit=None — [Errno 2] No such file or directory: '/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones/register-pin-stale/tools/context/.venv/bin/python'
+context-offline/tests: UNAVAILABLE exit=None — prerequisite not ready (see probe logs) (not executed)
+core-python: UNAVAILABLE exit=2
+worlds: UNAVAILABLE exit=2
+viewer: UNAVAILABLE exit=2
+proofs-structure: FAIL exit=1
+register: PASS exit=0
+register-tests: FAIL exit=1
+docs: PASS exit=0
+context-offline: UNAVAILABLE exit=2
+KNOWN STATE (accepted, not a pass of that check): register/check: KNOWN STATE, not a pass of plain check: register stale by design: hand notes (tc_applied, tc_note) the builder never writes; carrier lines with dated notes, which the builder refuses (tracker #68); build forbidden until tracker #48
+Overall exit=1; evidence: /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/records/runs/20261027-register-guard/outputs/20-register-pin-stale
+exit=1
+# CLAIMS.jsonl in clone after: d587347a19cafd618fce4e03fad90cfe4219b2b61a66a83bf6afa80dd296b04d

@@ -1,0 +1,549 @@
+1. Every setting, gauss, x1.25, all checks (named/batches, timed and route error %, timed confusion; per truth)
+D 0.01 n3 PB N5: 321/400 t0.6 r1.2 [319, 0, 2] | 355/400 t0.0 r0.0 [0, 355, 0] | 400/400 t0.2 r1.2 [1, 0, 399]  COUNTS  symptom 323/5380 = 6.0%; pooled 8/1076; reasons {"named": 1076, "pb_G1": 124}
+D 0.01 n3 PB N10: 191/200 t0.0 r0.0 [191, 0, 0] | 200/200 t0.0 r0.0 [0, 200, 0] | 200/200 t0.0 r0.0 [0, 0, 200]  COUNTS  symptom 371/5910 = 6.3%; pooled 0/591; reasons {"named": 591, "pb_G1": 9}
+D 0.01 n3 PB N20: 100/100 t0.0 r0.0 [100, 0, 0] | 100/100 t0.0 r0.0 [0, 100, 0] | 100/100 t0.0 r0.0 [0, 0, 100]  COUNTS  symptom 380/6000 = 6.3%; pooled 0/300; reasons {"named": 300}
+D 0.01 n3 PB N40: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 380/6000 = 6.3%; pooled 0/150; reasons {"named": 150}
+D 0.01 n3 PS N5: 213/400 t9.4 r15.0 [193, 6, 14] | 274/400 t0.0 r0.0 [0, 274, 0] | 400/400 t0.2 r1.2 [1, 0, 399]  -  symptom 161/3204 = 5.0%; pooled 20/887; reasons {"named": 887, "ps_few": 313}
+D 0.01 n3 PS N10: 178/200 t3.9 r7.9 [171, 0, 7] | 194/200 t0.0 r0.0 [0, 194, 0] | 200/200 t0.0 r0.0 [0, 0, 200]  COUNTS  symptom 169/3412 = 5.0%; pooled 13/572; reasons {"named": 572, "ps_few": 28}
+D 0.01 n3 PS N20: 99/100 t1.0 r2.0 [98, 0, 1] | 100/100 t0.0 r0.0 [0, 100, 0] | 100/100 t0.0 r0.0 [0, 0, 100]  COUNTS  symptom 169/3434 = 4.9%; pooled 1/299; reasons {"named": 299, "ps_few": 1}
+D 0.01 n3 PS N40: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 169/3436 = 4.9%; pooled 0/150; reasons {"named": 150}
+D 0.01 n1 PB N5: 0/400 | 0/400 | 0/400  -  symptom 0/0 = 0.0%; pooled 0/0; reasons {"d_no_count": 1200}
+D 0.01 n1 PB N10: 200/200 t3.0 r2.5 [194, 0, 6] | 199/200 t0.0 r0.0 [0, 199, 0] | 200/200 t0.0 r0.0 [0, 0, 200]  COUNTS  symptom 85/5990 = 1.4%; pooled 1/599; reasons {"d_no_count": 1, "named": 599}
+D 0.01 n1 PB N20: 100/100 t0.0 r0.0 [100, 0, 0] | 100/100 t0.0 r0.0 [0, 100, 0] | 100/100 t0.0 r0.0 [0, 0, 100]  COUNTS  symptom 85/6000 = 1.4%; pooled 0/300; reasons {"named": 300}
+D 0.01 n1 PB N40: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 86/6000 = 1.4%; pooled 0/150; reasons {"named": 150}
+D 0.01 n1 PS N5: 0/400 | 0/400 | 0/400  -  symptom 0/0 = 0.0%; pooled 0/0; reasons {"d_no_count": 1200}
+D 0.01 n1 PS N10: 200/200 t3.0 r2.5 [194, 0, 6] | 199/200 t0.0 r0.0 [0, 199, 0] | 200/200 t0.0 r0.0 [0, 0, 200]  COUNTS  symptom 82/5789 = 1.4%; pooled 1/599; reasons {"d_no_count": 1, "named": 599}
+D 0.01 n1 PS N20: 100/100 t0.0 r0.0 [100, 0, 0] | 100/100 t0.0 r0.0 [0, 100, 0] | 100/100 t0.0 r0.0 [0, 0, 100]  COUNTS  symptom 83/5796 = 1.4%; pooled 0/300; reasons {"named": 300}
+D 0.01 n1 PS N40: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 83/5796 = 1.4%; pooled 0/150; reasons {"named": 150}
+D 0.03 n3 PB N5: 25/400 t32.0 r36.0 [17, 4, 4] | 66/400 t0.0 r0.0 [0, 66, 0] | 379/400 t5.8 r18.7 [22, 0, 357]  -  symptom 288/2319 = 12.4%; pooled 52/470; reasons {"d_no_count": 169, "named": 470, "pb_G1": 561}
+D 0.03 n3 PB N10: 17/200 t11.8 r17.6 [15, 1, 1] | 53/200 t0.0 r0.0 [0, 53, 0] | 200/200 t1.5 r5.5 [3, 0, 197]  -  symptom 334/2657 = 12.6%; pooled 9/270; reasons {"named": 270, "pb_G1": 330}
+D 0.03 n3 PB N20: 13/100 t0.0 r0.0 [13, 0, 0] | 37/100 t0.0 r0.0 [0, 37, 0] | 100/100 t0.0 r2.0 [0, 0, 100]  -  symptom 376/2954 = 12.7%; pooled 2/150; reasons {"named": 150, "pb_G1": 150}
+D 0.03 n3 PB N40: 3/50 t0.0 r0.0 [3, 0, 0] | 31/50 t0.0 r0.0 [0, 31, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  -  symptom 415/3306 = 12.6%; pooled 0/84; reasons {"named": 84, "pb_G1": 66}
+D 0.03 n3 PS N5: 5/400 t40.0 r60.0 [3, 0, 2] | 26/400 t3.8 r7.7 [1, 25, 0] | 356/400 t9.8 r19.7 [31, 4, 321]  -  symptom 117/1189 = 9.8%; pooled 39/387; reasons {"d_no_count": 169, "named": 387, "ps_few": 644}
+D 0.03 n3 PS N10: 9/200 t55.6 r55.6 [4, 0, 5] | 42/200 t2.4 r2.4 [1, 41, 0] | 200/200 t4.0 r12.0 [8, 0, 192]  -  symptom 125/1300 = 9.6%; pooled 20/251; reasons {"named": 251, "ps_few": 349}
+D 0.03 n3 PS N20: 3/100 t33.3 r66.7 [2, 0, 1] | 26/100 t0.0 r3.8 [0, 26, 0] | 100/100 t0.0 r4.0 [0, 0, 100]  -  symptom 124/1283 = 9.7%; pooled 6/129; reasons {"named": 129, "ps_few": 171}
+D 0.03 n3 PS N40: 10/50 t50.0 r70.0 [5, 0, 5] | 35/50 t0.0 r2.9 [0, 35, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  -  symptom 130/1376 = 9.4%; pooled 3/95; reasons {"named": 95, "ps_few": 55}
+D 0.03 n1 PB N5: 0/400 | 0/400 | 0/400  -  symptom 0/0 = 0.0%; pooled 0/0; reasons {"d_no_count": 1200}
+D 0.03 n1 PB N10: 155/200 t37.4 r37.4 [97, 17, 41] | 85/200 t3.5 r3.5 [3, 82, 0] | 198/200 t8.1 r8.6 [16, 0, 182]  -  symptom 41/4322 = 0.9%; pooled 1/438; reasons {"d_no_count": 162, "named": 438}
+D 0.03 n1 PB N20: 100/100 t28.0 r28.0 [72, 5, 23] | 100/100 t2.0 r2.0 [2, 98, 0] | 100/100 t4.0 r4.0 [4, 0, 96]  -  symptom 66/5901 = 1.1%; pooled 0/300; reasons {"named": 300}
+D 0.03 n1 PB N40: 50/50 t18.0 r18.0 [41, 1, 8] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t2.0 r2.0 [1, 0, 49]  -  symptom 67/5901 = 1.1%; pooled 0/150; reasons {"named": 150}
+D 0.03 n1 PS N5: 0/400 | 0/400 | 0/400  -  symptom 0/0 = 0.0%; pooled 0/0; reasons {"d_no_count": 1200}
+D 0.03 n1 PS N10: 155/200 t41.3 r41.3 [91, 17, 47] | 85/200 t7.1 r7.1 [6, 79, 0] | 198/200 t8.6 r9.1 [17, 0, 181]  -  symptom 31/3499 = 0.9%; pooled 1/438; reasons {"d_no_count": 162, "named": 438}
+D 0.03 n1 PS N20: 100/100 t31.0 r31.0 [69, 6, 25] | 100/100 t3.0 r3.0 [3, 97, 0] | 100/100 t4.0 r4.0 [4, 0, 96]  -  symptom 35/4299 = 0.8%; pooled 0/300; reasons {"named": 300}
+D 0.03 n1 PS N40: 50/50 t18.0 r16.0 [41, 1, 8] | 50/50 t0.0 r2.0 [0, 50, 0] | 50/50 t0.0 r2.0 [0, 0, 50]  -  symptom 35/4299 = 0.8%; pooled 3/150; reasons {"named": 150}
+SURF 0.01 n3 PB N5: 238/400 t8.4 r11.8 [218, 9, 11] | 169/400 t0.6 r0.6 [1, 168, 0] | 260/400 t2.3 r4.6 [5, 1, 254]  -  symptom 146/2709 = 5.4%; pooled 18/667; reasons {"b_few": 5, "d_no_count": 411, "named": 667, "pb_G1": 117}
+SURF 0.01 n3 PB N10: 186/200 t2.2 r4.8 [182, 2, 2] | 154/200 t0.0 r0.0 [0, 154, 0] | 200/200 t4.5 r7.0 [9, 0, 191]  -  symptom 238/4145 = 5.7%; pooled 10/540; reasons {"d_no_count": 1, "named": 540, "pb_G1": 59}
+SURF 0.01 n3 PB N20: 100/100 t0.0 r0.0 [100, 0, 0] | 96/100 t0.0 r0.0 [0, 96, 0] | 100/100 t1.0 r2.0 [1, 0, 99]  COUNTS  symptom 272/4512 = 6.0%; pooled 1/296; reasons {"named": 296, "pb_G1": 4}
+SURF 0.01 n3 PB N40: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 281/4573 = 6.1%; pooled 0/150; reasons {"named": 150}
+SURF 0.01 n3 PS N5: 134/400 t31.3 r35.1 [92, 20, 22] | 68/400 t0.0 r0.0 [0, 68, 0] | 250/400 t1.6 r4.8 [2, 2, 246]  -  symptom 54/1353 = 4.0%; pooled 13/452; reasons {"b_few": 5, "d_no_count": 411, "named": 452, "ps_few": 332}
+SURF 0.01 n3 PS N10: 166/200 t22.9 r25.9 [128, 18, 20] | 109/200 t0.0 r0.9 [0, 109, 0] | 198/200 t3.5 r6.6 [6, 1, 191]  -  symptom 84/2074 = 4.1%; pooled 12/473; reasons {"d_no_count": 1, "named": 473, "ps_few": 126}
+SURF 0.01 n3 PS N20: 94/100 t11.7 r11.7 [83, 4, 7] | 70/100 t0.0 r0.0 [0, 70, 0] | 100/100 t1.0 r2.0 [1, 0, 99]  -  symptom 84/2102 = 4.0%; pooled 3/264; reasons {"named": 264, "ps_few": 36}
+SURF 0.01 n3 PS N40: 50/50 t0.0 r2.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 86/2164 = 4.0%; pooled 1/150; reasons {"named": 150}
+SURF 0.01 n1 PB N5: 0/400 | 0/400 | 0/400  -  symptom 0/0 = 0.0%; pooled 0/0; reasons {"d_no_count": 1200}
+SURF 0.01 n1 PB N10: 188/200 t18.1 r17.6 [154, 8, 26] | 34/200 t2.9 r2.9 [1, 33, 0] | 195/200 t8.7 r9.2 [16, 1, 178]  -  symptom 61/3181 = 1.9%; pooled 2/417; reasons {"d_no_count": 183, "named": 417}
+SURF 0.01 n1 PB N20: 100/100 t8.0 r7.0 [92, 1, 7] | 97/100 t0.0 r0.0 [0, 97, 0] | 100/100 t4.0 r4.0 [4, 0, 96]  -  symptom 117/4511 = 2.6%; pooled 1/297; reasons {"d_no_count": 3, "named": 297}
+SURF 0.01 n1 PB N40: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 123/4551 = 2.7%; pooled 0/150; reasons {"named": 150}
+SURF 0.01 n1 PS N5: 0/400 | 0/400 | 0/400  -  symptom 0/0 = 0.0%; pooled 0/0; reasons {"d_no_count": 1200}
+SURF 0.01 n1 PS N10: 187/200 t17.6 r16.6 [154, 7, 26] | 34/200 t2.9 r2.9 [1, 33, 0] | 194/200 t8.2 r8.8 [15, 1, 178]  -  symptom 50/2910 = 1.7%; pooled 3/415; reasons {"d_no_count": 183, "named": 415, "ps_few": 2}
+SURF 0.01 n1 PS N20: 100/100 t8.0 r7.0 [92, 1, 7] | 97/100 t0.0 r0.0 [0, 97, 0] | 100/100 t4.0 r4.0 [4, 0, 96]  -  symptom 55/3628 = 1.5%; pooled 1/297; reasons {"d_no_count": 3, "named": 297}
+SURF 0.01 n1 PS N40: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 55/3640 = 1.5%; pooled 0/150; reasons {"named": 150}
+SURF 0.03 n3 PB N5: 4/400 t50.0 r50.0 [2, 0, 2] | 8/400 t0.0 r0.0 [0, 8, 0] | 92/400 t9.8 r20.7 [9, 0, 83]  -  symptom 42/386 = 10.9%; pooled 12/104; reasons {"d_no_count": 991, "named": 104, "pb_G1": 105}
+SURF 0.03 n3 PB N10: 14/200 t35.7 r42.9 [9, 1, 4] | 18/200 t0.0 r0.0 [0, 18, 0] | 167/200 t9.0 r21.0 [15, 0, 152]  -  symptom 106/1115 = 9.5%; pooled 25/199; reasons {"d_no_count": 150, "d_undecided": 2, "named": 199, "pb_G1": 249}
+SURF 0.03 n3 PB N20: 8/100 t12.5 r12.5 [7, 0, 1] | 15/100 t0.0 r0.0 [0, 15, 0] | 100/100 t2.0 r15.0 [2, 0, 98]  -  symptom 125/1299 = 9.6%; pooled 13/123; reasons {"d_no_count": 4, "named": 123, "pb_G1": 173}
+SURF 0.03 n3 PB N40: 7/50 t0.0 r14.3 [7, 0, 0] | 13/50 t0.0 r0.0 [0, 13, 0] | 50/50 t0.0 r6.0 [0, 0, 50]  -  symptom 151/1503 = 10.0%; pooled 4/70; reasons {"named": 70, "pb_G1": 80}
+SURF 0.03 n3 PS N5: 2/400 t50.0 r50.0 [1, 0, 1] | 5/400 t0.0 r0.0 [0, 5, 0] | 57/400 t7.0 r26.3 [4, 0, 53]  -  symptom 17/151 = 11.3%; pooled 11/64; reasons {"d_no_count": 991, "named": 64, "ps_few": 145}
+SURF 0.03 n3 PS N10: 4/200 t50.0 r50.0 [2, 0, 2] | 7/200 t0.0 r0.0 [0, 7, 0] | 134/200 t11.2 r21.6 [14, 1, 119]  -  symptom 45/431 = 10.4%; pooled 14/145; reasons {"d_no_count": 150, "d_undecided": 2, "named": 145, "ps_few": 303}
+SURF 0.03 n3 PS N20: 0/100 | 1/100 t0.0 r0.0 [0, 1, 0] | 89/100 t4.5 r22.5 [4, 0, 85]  -  symptom 52/462 = 11.3%; pooled 16/90; reasons {"d_no_count": 4, "named": 90, "ps_few": 206}
+SURF 0.03 n3 PS N40: 3/50 t66.7 r66.7 [1, 0, 2] | 10/50 t0.0 r0.0 [0, 10, 0] | 50/50 t2.0 r16.0 [1, 0, 49]  -  symptom 55/518 = 10.6%; pooled 7/63; reasons {"named": 63, "ps_few": 87}
+SURF 0.03 n1 PB N5: 0/400 | 0/400 | 0/400  -  symptom 0/0 = 0.0%; pooled 0/0; reasons {"d_no_count": 1200}
+SURF 0.03 n1 PB N10: 5/200 t60.0 r60.0 [2, 2, 1] | 1/200 t0.0 r0.0 [0, 1, 0] | 34/200 t17.6 r17.6 [6, 0, 28]  -  symptom 3/269 = 1.1%; pooled 0/40; reasons {"d_no_count": 560, "named": 40}
+SURF 0.03 n1 PB N20: 84/100 t50.0 r50.0 [42, 16, 26] | 32/100 t12.5 r12.5 [4, 28, 0] | 99/100 t20.2 r19.2 [20, 0, 79]  -  symptom 19/2325 = 0.8%; pooled 1/215; reasons {"d_no_count": 85, "named": 215}
+SURF 0.03 n1 PB N40: 50/50 t28.0 r28.0 [36, 5, 9] | 48/50 t4.2 r2.1 [2, 46, 0] | 50/50 t8.0 r8.0 [4, 0, 46]  -  symptom 35/3095 = 1.1%; pooled 1/148; reasons {"d_no_count": 2, "named": 148}
+SURF 0.03 n1 PS N5: 0/400 | 0/400 | 0/400  -  symptom 0/0 = 0.0%; pooled 0/0; reasons {"d_no_count": 1200}
+SURF 0.03 n1 PS N10: 5/200 t60.0 r60.0 [2, 2, 1] | 1/200 t0.0 r0.0 [0, 1, 0] | 34/200 t17.6 r17.6 [6, 0, 28]  -  symptom 3/223 = 1.3%; pooled 0/40; reasons {"d_no_count": 560, "named": 40}
+SURF 0.03 n1 PS N20: 82/100 t52.4 r52.4 [39, 16, 27] | 32/100 t15.6 r15.6 [5, 27, 0] | 99/100 t19.2 r19.2 [19, 0, 80]  -  symptom 11/1567 = 0.7%; pooled 2/213; reasons {"d_no_count": 85, "named": 213, "ps_few": 2}
+SURF 0.03 n1 PS N40: 50/50 t30.0 r28.0 [35, 5, 10] | 48/50 t6.2 r6.2 [3, 45, 0] | 50/50 t8.0 r8.0 [4, 0, 46]  -  symptom 13/1880 = 0.7%; pooled 1/148; reasons {"d_no_count": 2, "named": 148}
+FLOOR 0.01 n3 PB N5: 158/400 t6.3 r7.0 [148, 3, 7] | 185/400 t0.0 r0.0 [0, 185, 0] | 265/400 t3.0 r6.0 [6, 2, 257]  -  symptom 89/1671 = 5.3%; pooled 11/608; reasons {"b_few": 405, "d_no_count": 1, "named": 608, "pb_G1": 186}
+FLOOR 0.01 n3 PB N10: 137/200 t2.2 r3.6 [134, 1, 2] | 154/200 t0.0 r0.0 [0, 154, 0] | 192/200 t0.5 r3.1 [1, 0, 191]  -  symptom 119/2114 = 5.6%; pooled 7/483; reasons {"b_few": 24, "named": 483, "pb_G1": 93}
+FLOOR 0.01 n3 PB N20: 88/100 t0.0 r1.1 [88, 0, 0] | 96/100 t0.0 r0.0 [0, 96, 0] | 99/100 t1.0 r1.0 [1, 0, 98]  COUNTS  symptom 143/2349 = 6.1%; pooled 1/283; reasons {"b_few": 3, "named": 283, "pb_G1": 14}
+FLOOR 0.01 n3 PB N40: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 153/2451 = 6.2%; pooled 0/150; reasons {"named": 150}
+FLOOR 0.01 n3 PS N5: 54/400 t1.9 r7.4 [53, 0, 1] | 75/400 t0.0 r0.0 [0, 75, 0] | 262/400 t3.1 r6.1 [6, 2, 254]  -  symptom 55/974 = 5.6%; pooled 13/391; reasons {"b_few": 405, "d_no_count": 1, "named": 391, "ps_few": 403}
+FLOOR 0.01 n3 PS N10: 80/200 t6.2 r10.0 [75, 2, 3] | 104/200 t0.0 r0.0 [0, 104, 0] | 191/200 t0.5 r3.1 [1, 0, 190]  -  symptom 71/1260 = 5.6%; pooled 8/375; reasons {"b_few": 24, "named": 375, "ps_few": 201}
+FLOOR 0.01 n3 PS N20: 54/100 t3.7 r3.7 [52, 0, 2] | 70/100 t0.0 r0.0 [0, 70, 0] | 99/100 t1.0 r1.0 [1, 0, 98]  -  symptom 73/1289 = 5.7%; pooled 0/223; reasons {"b_few": 3, "named": 223, "ps_few": 74}
+FLOOR 0.01 n3 PS N40: 48/50 t0.0 r0.0 [48, 0, 0] | 49/50 t0.0 r0.0 [0, 49, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 76/1393 = 5.5%; pooled 0/147; reasons {"named": 147, "ps_few": 3}
+FLOOR 0.01 n1 PB N5: 0/400 | 0/400 | 0/400  -  symptom 0/0 = 0.0%; pooled 0/0; reasons {"d_no_count": 1200}
+FLOOR 0.01 n1 PB N10: 192/200 t20.8 r20.8 [152, 9, 31] | 192/200 t4.2 r4.2 [7, 184, 1] | 192/200 t4.2 r4.2 [8, 0, 184]  -  symptom 30/2436 = 1.2%; pooled 0/576; reasons {"b_few": 24, "named": 576}
+FLOOR 0.01 n1 PB N20: 99/100 t8.1 r8.1 [91, 0, 8] | 99/100 t1.0 r1.0 [1, 98, 0] | 99/100 t2.0 r2.0 [2, 0, 97]  -  symptom 30/2445 = 1.2%; pooled 2/297; reasons {"b_few": 3, "named": 297}
+FLOOR 0.01 n1 PB N40: 50/50 t2.0 r2.0 [49, 0, 1] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 30/2451 = 1.2%; pooled 0/150; reasons {"named": 150}
+FLOOR 0.01 n1 PS N5: 0/400 | 0/400 | 0/400  -  symptom 0/0 = 0.0%; pooled 0/0; reasons {"d_no_count": 1200}
+FLOOR 0.01 n1 PS N10: 192/200 t20.8 r20.8 [152, 9, 31] | 187/200 t3.7 r3.7 [7, 180, 0] | 192/200 t4.2 r4.2 [8, 0, 184]  -  symptom 29/2355 = 1.2%; pooled 0/571; reasons {"b_few": 24, "named": 571, "ps_few": 5}
+FLOOR 0.01 n1 PS N20: 99/100 t8.1 r8.1 [91, 0, 8] | 99/100 t1.0 r1.0 [1, 98, 0] | 99/100 t2.0 r2.0 [2, 0, 97]  -  symptom 29/2368 = 1.2%; pooled 2/297; reasons {"b_few": 3, "named": 297}
+FLOOR 0.01 n1 PS N40: 50/50 t2.0 r2.0 [49, 0, 1] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 29/2374 = 1.2%; pooled 0/150; reasons {"named": 150}
+FLOOR 0.03 n3 PB N5: 12/400 t50.0 r33.3 [6, 2, 4] | 22/400 t0.0 r4.5 [0, 22, 0] | 184/400 t13.6 r22.3 [22, 3, 159]  -  symptom 75/613 = 12.2%; pooled 23/218; reasons {"b_few": 118, "d_no_count": 560, "named": 218, "pb_G1": 304}
+FLOOR 0.03 n3 PB N10: 12/200 t41.7 r33.3 [7, 1, 4] | 28/200 t3.6 r3.6 [1, 27, 0] | 182/200 t8.8 r21.4 [14, 2, 166]  -  symptom 104/949 = 11.0%; pooled 25/222; reasons {"b_few": 22, "d_no_count": 5, "named": 222, "pb_G1": 351}
+FLOOR 0.03 n3 PB N20: 5/100 t20.0 r20.0 [4, 0, 1] | 20/100 t0.0 r0.0 [0, 20, 0] | 99/100 t2.0 r12.1 [2, 0, 97]  -  symptom 121/1020 = 11.9%; pooled 10/124; reasons {"b_few": 3, "named": 124, "pb_G1": 173}
+FLOOR 0.03 n3 PB N40: 5/50 t0.0 r0.0 [5, 0, 0] | 15/50 t0.0 r0.0 [0, 15, 0] | 50/50 t2.0 r4.0 [1, 0, 49]  -  symptom 138/1141 = 12.1%; pooled 1/70; reasons {"named": 70, "pb_G1": 80}
+FLOOR 0.03 n3 PS N5: 1/400 t100.0 r0.0 [0, 0, 1] | 3/400 t0.0 r0.0 [0, 3, 0] | 110/400 t15.5 r28.2 [13, 4, 93]  -  symptom 29/262 = 11.1%; pooled 16/114; reasons {"b_few": 118, "d_no_count": 560, "named": 114, "ps_few": 408}
+FLOOR 0.03 n3 PS N10: 2/200 t50.0 r0.0 [1, 0, 1] | 5/200 t0.0 r0.0 [0, 5, 0] | 144/200 t11.8 r21.5 [14, 3, 127]  -  symptom 44/439 = 10.0%; pooled 15/151; reasons {"b_few": 22, "d_no_count": 5, "named": 151, "ps_few": 422}
+FLOOR 0.03 n3 PS N20: 0/100 | 1/100 t0.0 r0.0 [0, 1, 0] | 88/100 t3.4 r12.5 [3, 0, 85]  -  symptom 46/448 = 10.3%; pooled 8/89; reasons {"b_few": 3, "named": 89, "ps_few": 208}
+FLOOR 0.03 n3 PS N40: 0/50 | 7/50 t0.0 r0.0 [0, 7, 0] | 50/50 t2.0 r6.0 [1, 0, 49]  -  symptom 52/485 = 10.7%; pooled 2/57; reasons {"named": 57, "ps_few": 93}
+FLOOR 0.03 n1 PB N5: 0/400 | 0/400 | 0/400  -  symptom 0/0 = 0.0%; pooled 0/0; reasons {"d_no_count": 1200}
+FLOOR 0.03 n1 PB N10: 77/200 t57.1 r57.1 [33, 18, 26] | 81/200 t21.0 r21.0 [14, 64, 3] | 146/200 t23.3 r24.7 [32, 2, 112]  -  symptom 16/1344 = 1.2%; pooled 2/304; reasons {"b_few": 7, "d_no_count": 288, "named": 304, "pb_M": 1}
+FLOOR 0.03 n1 PB N20: 99/100 t51.5 r51.5 [48, 17, 34] | 99/100 t13.1 r12.1 [12, 86, 1] | 99/100 t13.1 r13.1 [13, 0, 86]  -  symptom 35/2403 = 1.5%; pooled 3/297; reasons {"b_few": 3, "named": 297}
+FLOOR 0.03 n1 PB N40: 50/50 t34.0 r34.0 [33, 5, 12] | 50/50 t6.0 r6.0 [3, 47, 0] | 50/50 t8.0 r10.0 [4, 0, 46]  -  symptom 39/2409 = 1.6%; pooled 1/150; reasons {"named": 150}
+FLOOR 0.03 n1 PS N5: 0/400 | 0/400 | 0/400  -  symptom 0/0 = 0.0%; pooled 0/0; reasons {"d_no_count": 1200}
+FLOOR 0.03 n1 PS N10: 70/200 t52.9 r52.9 [33, 12, 25] | 65/200 t23.1 r23.1 [13, 50, 2] | 145/200 t22.8 r24.1 [32, 1, 112]  -  symptom 9/1067 = 0.8%; pooled 2/280; reasons {"b_few": 7, "d_no_count": 288, "named": 280, "ps_few": 25}
+FLOOR 0.03 n1 PS N20: 94/100 t55.3 r54.3 [42, 18, 34] | 86/100 t15.1 r15.1 [12, 73, 1] | 99/100 t13.1 r14.1 [13, 0, 86]  -  symptom 19/1692 = 1.1%; pooled 4/279; reasons {"b_few": 3, "named": 279, "ps_few": 18}
+FLOOR 0.03 n1 PS N40: 50/50 t36.0 r36.0 [32, 6, 12] | 50/50 t8.0 r8.0 [4, 46, 0] | 50/50 t8.0 r12.0 [4, 0, 46]  -  symptom 20/1725 = 1.2%; pooled 2/150; reasons {"named": 150}
+
+2. Ablations no_b and none against all (PB; none is PS-only), and rounding no_a / none
+D gauss 0.01 n3 N20 all: 100/100 t0.0 r0.0 [100, 0, 0] | 100/100 t0.0 r0.0 [0, 100, 0] | 100/100 t0.0 r0.0 [0, 0, 100]  COUNTS  symptom 380/6000 = 6.3%; pooled 0/300; reasons {"named": 300}
+D gauss 0.01 n3 N20 no_b: 100/100 t0.0 r0.0 [100, 0, 0] | 100/100 t0.0 r0.0 [0, 100, 0] | 100/100 t0.0 r0.0 [0, 0, 100]  COUNTS  symptom 380/6000 = 6.3%; pooled 0/300; reasons {"named": 300}
+D gauss 0.01 n3 N20 none: 100/100 t0.0 r0.0 [100, 0, 0] | 100/100 t0.0 r0.0 [0, 100, 0] | 100/100 t0.0 r0.0 [0, 0, 100]  COUNTS  symptom 386/6000 = 6.4%; pooled 0/300; reasons {"named": 300}
+D round 0.01 n3 N20 no_a: 3/100 t0.0 r33.3 [3, 0, 0] | 45/100 t0.0 r0.0 [0, 45, 0] | 100/100 t0.0 r4.0 [0, 0, 100]  -  symptom 302/2885 = 10.5%; pooled 5/148; reasons {"named": 148, "pb_G1": 152}
+D round 0.01 n3 N20 none: 100/100 t0.0 r5.0 [100, 0, 0] | 100/100 t0.0 r0.0 [0, 100, 0] | 100/100 t0.0 r3.0 [0, 0, 100]  COUNTS  symptom 798/6000 = 13.3%; pooled 8/300; reasons {"named": 300}
+D gauss 0.01 n3 N40 all: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 380/6000 = 6.3%; pooled 0/150; reasons {"named": 150}
+D gauss 0.01 n3 N40 no_b: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 380/6000 = 6.3%; pooled 0/150; reasons {"named": 150}
+D gauss 0.01 n3 N40 none: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 386/6000 = 6.4%; pooled 0/150; reasons {"named": 150}
+D round 0.01 n3 N40 no_a: 2/50 t0.0 r0.0 [2, 0, 0] | 33/50 t0.0 r0.0 [0, 33, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  -  symptom 346/3305 = 10.5%; pooled 0/85; reasons {"named": 85, "pb_G1": 65}
+D round 0.01 n3 N40 none: 50/50 t0.0 r2.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 796/6000 = 13.3%; pooled 1/150; reasons {"named": 150}
+D gauss 0.01 n1 N20 all: 100/100 t0.0 r0.0 [100, 0, 0] | 100/100 t0.0 r0.0 [0, 100, 0] | 100/100 t0.0 r0.0 [0, 0, 100]  COUNTS  symptom 85/6000 = 1.4%; pooled 0/300; reasons {"named": 300}
+D gauss 0.01 n1 N20 no_b: 100/100 t0.0 r0.0 [100, 0, 0] | 100/100 t0.0 r0.0 [0, 100, 0] | 100/100 t0.0 r0.0 [0, 0, 100]  COUNTS  symptom 85/6000 = 1.4%; pooled 0/300; reasons {"named": 300}
+D gauss 0.01 n1 N20 none: 100/100 t0.0 r0.0 [100, 0, 0] | 100/100 t0.0 r0.0 [0, 100, 0] | 100/100 t0.0 r0.0 [0, 0, 100]  COUNTS  symptom 84/6000 = 1.4%; pooled 0/300; reasons {"named": 300}
+D round 0.01 n1 N20 no_a: 98/100 t27.6 r27.6 [71, 14, 13] | 92/100 t2.2 r2.2 [2, 90, 0] | 100/100 t4.0 r5.0 [4, 0, 96]  -  symptom 101/5643 = 1.8%; pooled 1/290; reasons {"d_no_count": 10, "named": 290}
+D round 0.01 n1 N20 none: 100/100 t28.0 r28.0 [72, 14, 14] | 100/100 t2.0 r2.0 [2, 98, 0] | 100/100 t4.0 r5.0 [4, 0, 96]  -  symptom 153/6000 = 2.5%; pooled 1/300; reasons {"named": 300}
+D gauss 0.01 n1 N40 all: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 86/6000 = 1.4%; pooled 0/150; reasons {"named": 150}
+D gauss 0.01 n1 N40 no_b: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 85/6000 = 1.4%; pooled 0/150; reasons {"named": 150}
+D gauss 0.01 n1 N40 none: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 85/6000 = 1.4%; pooled 0/150; reasons {"named": 150}
+D round 0.01 n1 N40 no_a: 50/50 t12.0 r12.0 [44, 2, 4] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t2.0 r2.0 [1, 0, 49]  -  symptom 107/5835 = 1.8%; pooled 0/150; reasons {"named": 150}
+D round 0.01 n1 N40 none: 50/50 t12.0 r12.0 [44, 2, 4] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t2.0 r2.0 [1, 0, 49]  -  symptom 134/6000 = 2.2%; pooled 0/150; reasons {"named": 150}
+D gauss 0.03 n3 N20 all: 13/100 t0.0 r0.0 [13, 0, 0] | 37/100 t0.0 r0.0 [0, 37, 0] | 100/100 t0.0 r2.0 [0, 0, 100]  -  symptom 376/2954 = 12.7%; pooled 2/150; reasons {"named": 150, "pb_G1": 150}
+D gauss 0.03 n3 N20 no_b: 13/100 t0.0 r0.0 [13, 0, 0] | 37/100 t0.0 r0.0 [0, 37, 0] | 100/100 t0.0 r3.0 [0, 0, 100]  -  symptom 376/2955 = 12.7%; pooled 3/150; reasons {"named": 150, "pb_G1": 150}
+D gauss 0.03 n3 N20 none: 100/100 t1.0 r4.0 [99, 0, 1] | 100/100 t0.0 r0.0 [0, 100, 0] | 100/100 t0.0 r3.0 [0, 0, 100]  COUNTS  symptom 931/6000 = 15.5%; pooled 6/300; reasons {"named": 300}
+D round 0.03 n3 N20 no_a: 0/100 | 5/100 t0.0 r0.0 [0, 5, 0] | 100/100 t1.0 r10.0 [1, 0, 99]  -  symptom 222/2045 = 10.9%; pooled 9/105; reasons {"named": 105, "pb_G1": 195}
+D round 0.03 n3 N20 none: 100/100 t6.0 r22.0 [94, 0, 6] | 100/100 t0.0 r0.0 [0, 100, 0] | 100/100 t2.0 r10.0 [2, 0, 98]  -  symptom 1004/6000 = 16.7%; pooled 26/300; reasons {"named": 300}
+D gauss 0.03 n3 N40 all: 3/50 t0.0 r0.0 [3, 0, 0] | 31/50 t0.0 r0.0 [0, 31, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  -  symptom 415/3306 = 12.6%; pooled 0/84; reasons {"named": 84, "pb_G1": 66}
+D gauss 0.03 n3 N40 no_b: 3/50 t0.0 r0.0 [3, 0, 0] | 31/50 t0.0 r0.0 [0, 31, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  -  symptom 415/3307 = 12.5%; pooled 0/84; reasons {"named": 84, "pb_G1": 66}
+D gauss 0.03 n3 N40 none: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 929/6000 = 15.5%; pooled 0/150; reasons {"named": 150}
+D round 0.03 n3 N40 no_a: 0/50 | 2/50 t0.0 r0.0 [0, 2, 0] | 50/50 t0.0 r6.0 [0, 0, 50]  -  symptom 220/2026 = 10.9%; pooled 3/52; reasons {"named": 52, "pb_G1": 98}
+D round 0.03 n3 N40 none: 50/50 t2.0 r10.0 [49, 0, 1] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r4.0 [0, 0, 50]  COUNTS  symptom 1011/6000 = 16.9%; pooled 6/150; reasons {"named": 150}
+D gauss 0.03 n1 N20 all: 100/100 t28.0 r28.0 [72, 5, 23] | 100/100 t2.0 r2.0 [2, 98, 0] | 100/100 t4.0 r4.0 [4, 0, 96]  -  symptom 66/5901 = 1.1%; pooled 0/300; reasons {"named": 300}
+D gauss 0.03 n1 N20 no_b: 100/100 t28.0 r28.0 [72, 5, 23] | 100/100 t2.0 r2.0 [2, 98, 0] | 100/100 t4.0 r4.0 [4, 0, 96]  -  symptom 59/5904 = 1.0%; pooled 0/300; reasons {"named": 300}
+D gauss 0.03 n1 N20 none: 100/100 t28.0 r28.0 [72, 5, 23] | 100/100 t2.0 r2.0 [2, 98, 0] | 100/100 t4.0 r4.0 [4, 0, 96]  -  symptom 78/6000 = 1.3%; pooled 0/300; reasons {"named": 300}
+D round 0.03 n1 N20 no_a: 98/100 t45.9 r45.9 [53, 15, 30] | 96/100 t5.2 r5.2 [5, 91, 0] | 100/100 t11.0 r12.0 [11, 0, 89]  -  symptom 118/5719 = 2.1%; pooled 1/294; reasons {"d_no_count": 6, "named": 294}
+D round 0.03 n1 N20 none: 100/100 t48.0 r48.0 [52, 17, 31] | 100/100 t5.0 r5.0 [5, 95, 0] | 100/100 t11.0 r12.0 [11, 0, 89]  -  symptom 145/6000 = 2.4%; pooled 1/300; reasons {"named": 300}
+D gauss 0.03 n1 N40 all: 50/50 t18.0 r18.0 [41, 1, 8] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t2.0 r2.0 [1, 0, 49]  -  symptom 67/5901 = 1.1%; pooled 0/150; reasons {"named": 150}
+D gauss 0.03 n1 N40 no_b: 50/50 t18.0 r18.0 [41, 1, 8] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t2.0 r2.0 [1, 0, 49]  -  symptom 65/5904 = 1.1%; pooled 0/150; reasons {"named": 150}
+D gauss 0.03 n1 N40 none: 50/50 t18.0 r18.0 [41, 1, 8] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t2.0 r2.0 [1, 0, 49]  -  symptom 74/6000 = 1.2%; pooled 0/150; reasons {"named": 150}
+D round 0.03 n1 N40 no_a: 50/50 t26.0 r26.0 [37, 2, 11] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t2.0 r4.0 [1, 0, 49]  -  symptom 128/5838 = 2.2%; pooled 1/150; reasons {"named": 150}
+D round 0.03 n1 N40 none: 50/50 t28.0 r28.0 [36, 3, 11] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t2.0 r4.0 [1, 0, 49]  -  symptom 147/6000 = 2.5%; pooled 1/150; reasons {"named": 150}
+SURF gauss 0.01 n3 N20 all: 100/100 t0.0 r0.0 [100, 0, 0] | 96/100 t0.0 r0.0 [0, 96, 0] | 100/100 t1.0 r2.0 [1, 0, 99]  COUNTS  symptom 272/4512 = 6.0%; pooled 1/296; reasons {"named": 296, "pb_G1": 4}
+SURF gauss 0.01 n3 N20 no_b: 100/100 t0.0 r0.0 [100, 0, 0] | 96/100 t0.0 r0.0 [0, 96, 0] | 100/100 t1.0 r2.0 [1, 0, 99]  COUNTS  symptom 330/5491 = 6.0%; pooled 1/296; reasons {"named": 296, "pb_G1": 4}
+SURF gauss 0.01 n3 N20 none: 100/100 t0.0 r0.0 [100, 0, 0] | 100/100 t0.0 r0.0 [0, 100, 0] | 100/100 t1.0 r2.0 [1, 0, 99]  COUNTS  symptom 396/6000 = 6.6%; pooled 1/300; reasons {"named": 300}
+SURF round 0.01 n3 N20 no_a: 3/100 t0.0 r0.0 [3, 0, 0] | 15/100 t0.0 r0.0 [0, 15, 0] | 95/100 t7.4 r18.9 [7, 0, 88]  -  symptom 101/985 = 10.3%; pooled 15/113; reasons {"d_no_count": 63, "named": 113, "pb_G1": 124}
+SURF round 0.01 n3 N20 none: 100/100 t8.0 r21.0 [92, 3, 5] | 100/100 t1.0 r0.0 [1, 99, 0] | 100/100 t6.0 r20.0 [5, 1, 94]  -  symptom 1010/6000 = 16.8%; pooled 32/300; reasons {"named": 300}
+SURF gauss 0.01 n3 N40 all: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 281/4573 = 6.1%; pooled 0/150; reasons {"named": 150}
+SURF gauss 0.01 n3 N40 no_b: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 339/5565 = 6.1%; pooled 0/150; reasons {"named": 150}
+SURF gauss 0.01 n3 N40 none: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 397/6000 = 6.6%; pooled 0/150; reasons {"named": 150}
+SURF round 0.01 n3 N40 no_a: 3/50 t0.0 r0.0 [3, 0, 0] | 17/50 t0.0 r0.0 [0, 17, 0] | 50/50 t0.0 r10.0 [0, 0, 50]  -  symptom 127/1181 = 10.8%; pooled 5/70; reasons {"d_no_count": 1, "named": 70, "pb_G1": 79}
+SURF round 0.01 n3 N40 none: 50/50 t0.0 r8.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r12.0 [0, 0, 50]  COUNTS  symptom 971/6000 = 16.2%; pooled 10/150; reasons {"named": 150}
+SURF gauss 0.01 n1 N20 all: 100/100 t8.0 r7.0 [92, 1, 7] | 97/100 t0.0 r0.0 [0, 97, 0] | 100/100 t4.0 r4.0 [4, 0, 96]  -  symptom 117/4511 = 2.6%; pooled 1/297; reasons {"d_no_count": 3, "named": 297}
+SURF gauss 0.01 n1 N20 no_b: 100/100 t7.0 r6.0 [93, 1, 6] | 97/100 t0.0 r0.0 [0, 97, 0] | 100/100 t4.0 r4.0 [4, 0, 96]  -  symptom 138/5488 = 2.5%; pooled 1/297; reasons {"d_no_count": 3, "named": 297}
+SURF gauss 0.01 n1 N20 none: 100/100 t6.0 r6.0 [94, 1, 5] | 100/100 t0.0 r0.0 [0, 100, 0] | 100/100 t4.0 r4.0 [4, 0, 96]  -  symptom 189/6000 = 3.1%; pooled 0/300; reasons {"named": 300}
+SURF round 0.01 n1 N20 no_a: 12/100 t8.3 r8.3 [11, 0, 1] | 6/100 t0.0 r0.0 [0, 6, 0] | 58/100 t20.7 r20.7 [12, 0, 46]  -  symptom 8/769 = 1.0%; pooled 0/76; reasons {"d_no_count": 224, "named": 76}
+SURF round 0.01 n1 N20 none: 100/100 t42.0 r43.0 [58, 27, 15] | 100/100 t4.0 r4.0 [4, 96, 0] | 100/100 t23.0 r23.0 [22, 1, 77]  -  symptom 990/6000 = 16.5%; pooled 1/300; reasons {"named": 300}
+SURF gauss 0.01 n1 N40 all: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 123/4551 = 2.7%; pooled 0/150; reasons {"named": 150}
+SURF gauss 0.01 n1 N40 no_b: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 144/5541 = 2.6%; pooled 0/150; reasons {"named": 150}
+SURF gauss 0.01 n1 N40 none: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 184/6000 = 3.1%; pooled 0/150; reasons {"named": 150}
+SURF round 0.01 n1 N40 no_a: 37/50 t21.6 r21.6 [29, 7, 1] | 37/50 t0.0 r0.0 [0, 37, 0] | 50/50 t10.0 r12.0 [5, 0, 45]  -  symptom 32/2150 = 1.5%; pooled 1/124; reasons {"d_no_count": 26, "named": 124}
+SURF round 0.01 n1 N40 none: 50/50 t28.0 r30.0 [36, 10, 4] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t12.0 r12.0 [6, 0, 44]  -  symptom 972/6000 = 16.2%; pooled 1/150; reasons {"named": 150}
+SURF gauss 0.03 n3 N20 all: 8/100 t12.5 r12.5 [7, 0, 1] | 15/100 t0.0 r0.0 [0, 15, 0] | 100/100 t2.0 r15.0 [2, 0, 98]  -  symptom 125/1299 = 9.6%; pooled 13/123; reasons {"d_no_count": 4, "named": 123, "pb_G1": 173}
+SURF gauss 0.03 n3 N20 no_b: 7/100 t14.3 r14.3 [6, 0, 1] | 12/100 t0.0 r0.0 [0, 12, 0] | 99/100 t2.0 r16.2 [2, 0, 97]  -  symptom 124/1351 = 9.2%; pooled 14/118; reasons {"d_no_count": 4, "named": 118, "pb_G1": 178}
+SURF gauss 0.03 n3 N20 none: 100/100 t12.0 r22.0 [88, 5, 7] | 100/100 t1.0 r0.0 [1, 99, 0] | 100/100 t3.0 r16.0 [3, 0, 97]  -  symptom 629/6000 = 10.5%; pooled 24/300; reasons {"named": 300}
+SURF round 0.03 n3 N20 no_a: 1/100 t0.0 r100.0 [1, 0, 0] | 2/100 t0.0 r0.0 [0, 2, 0] | 91/100 t14.3 r27.5 [11, 2, 78]  -  symptom 97/851 = 11.4%; pooled 14/94; reasons {"d_no_count": 44, "named": 94, "pb_G1": 162}
+SURF round 0.03 n3 N20 none: 100/100 t22.0 r44.0 [78, 13, 9] | 100/100 t2.0 r0.0 [2, 98, 0] | 100/100 t9.0 r27.0 [7, 2, 91]  -  symptom 943/6000 = 15.7%; pooled 55/300; reasons {"named": 300}
+SURF gauss 0.03 n3 N40 all: 7/50 t0.0 r14.3 [7, 0, 0] | 13/50 t0.0 r0.0 [0, 13, 0] | 50/50 t0.0 r6.0 [0, 0, 50]  -  symptom 151/1503 = 10.0%; pooled 4/70; reasons {"named": 70, "pb_G1": 80}
+SURF gauss 0.03 n3 N40 no_b: 6/50 t0.0 r16.7 [6, 0, 0] | 12/50 t0.0 r0.0 [0, 12, 0] | 50/50 t0.0 r6.0 [0, 0, 50]  -  symptom 146/1598 = 9.1%; pooled 4/68; reasons {"named": 68, "pb_G1": 82}
+SURF gauss 0.03 n3 N40 none: 50/50 t2.0 r8.0 [49, 1, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r6.0 [0, 0, 50]  COUNTS  symptom 638/6000 = 10.6%; pooled 6/150; reasons {"named": 150}
+SURF round 0.03 n3 N40 no_a: 1/50 t0.0 r0.0 [1, 0, 0] | 2/50 t0.0 r0.0 [0, 2, 0] | 50/50 t2.0 r26.0 [1, 0, 49]  -  symptom 105/921 = 11.4%; pooled 12/53; reasons {"named": 53, "pb_G1": 97}
+SURF round 0.03 n3 N40 none: 50/50 t4.0 r36.0 [48, 2, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r26.0 [0, 0, 50]  COUNTS  symptom 979/6000 = 16.3%; pooled 29/150; reasons {"named": 150}
+SURF gauss 0.03 n1 N20 all: 84/100 t50.0 r50.0 [42, 16, 26] | 32/100 t12.5 r12.5 [4, 28, 0] | 99/100 t20.2 r19.2 [20, 0, 79]  -  symptom 19/2325 = 0.8%; pooled 1/215; reasons {"d_no_count": 85, "named": 215}
+SURF gauss 0.03 n1 N20 no_b: 84/100 t51.2 r51.2 [41, 17, 26] | 32/100 t12.5 r12.5 [4, 28, 0] | 99/100 t21.2 r21.2 [21, 0, 78]  -  symptom 19/2534 = 0.7%; pooled 0/215; reasons {"d_no_count": 85, "named": 215}
+SURF gauss 0.03 n1 N20 none: 100/100 t50.0 r51.0 [50, 23, 27] | 100/100 t7.0 r7.0 [7, 93, 0] | 100/100 t21.0 r21.0 [21, 0, 79]  -  symptom 400/6000 = 6.7%; pooled 2/300; reasons {"named": 300}
+SURF round 0.03 n1 N20 no_a: 21/100 t52.4 r52.4 [10, 2, 9] | 9/100 t0.0 r0.0 [0, 9, 0] | 69/100 t30.4 r30.4 [20, 1, 48]  -  symptom 9/995 = 0.9%; pooled 0/99; reasons {"d_no_count": 201, "named": 99}
+SURF round 0.03 n1 N20 none: 100/100 t67.0 r66.0 [33, 35, 32] | 100/100 t9.0 r9.0 [8, 91, 1] | 100/100 t32.0 r32.0 [30, 2, 68]  -  symptom 947/6000 = 15.8%; pooled 1/300; reasons {"named": 300}
+SURF gauss 0.03 n1 N40 all: 50/50 t28.0 r28.0 [36, 5, 9] | 48/50 t4.2 r2.1 [2, 46, 0] | 50/50 t8.0 r8.0 [4, 0, 46]  -  symptom 35/3095 = 1.1%; pooled 1/148; reasons {"d_no_count": 2, "named": 148}
+SURF gauss 0.03 n1 N40 no_b: 50/50 t26.0 r26.0 [37, 5, 8] | 48/50 t2.1 r2.1 [1, 47, 0] | 50/50 t8.0 r8.0 [4, 0, 46]  -  symptom 44/3388 = 1.3%; pooled 0/148; reasons {"d_no_count": 2, "named": 148}
+SURF gauss 0.03 n1 N40 none: 50/50 t26.0 r26.0 [37, 5, 8] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t8.0 r8.0 [4, 0, 46]  -  symptom 364/6000 = 6.1%; pooled 0/150; reasons {"named": 150}
+SURF round 0.03 n1 N40 no_a: 47/50 t48.9 r48.9 [24, 12, 11] | 36/50 t5.6 r5.6 [2, 34, 0] | 50/50 t26.0 r26.0 [13, 0, 37]  -  symptom 46/2367 = 1.9%; pooled 0/133; reasons {"d_no_count": 17, "named": 133}
+SURF round 0.03 n1 N40 none: 50/50 t56.0 r56.0 [22, 16, 12] | 50/50 t2.0 r2.0 [1, 49, 0] | 50/50 t26.0 r26.0 [13, 0, 37]  -  symptom 959/6000 = 16.0%; pooled 0/150; reasons {"named": 150}
+FLOOR gauss 0.01 n3 N20 all: 88/100 t0.0 r1.1 [88, 0, 0] | 96/100 t0.0 r0.0 [0, 96, 0] | 99/100 t1.0 r1.0 [1, 0, 98]  COUNTS  symptom 143/2349 = 6.1%; pooled 1/283; reasons {"b_few": 3, "named": 283, "pb_G1": 14}
+FLOOR gauss 0.01 n3 N20 no_b: 100/100 t1.0 r3.0 [99, 0, 1] | 100/100 t0.0 r0.0 [0, 100, 0] | 100/100 t0.0 r0.0 [0, 0, 100]  COUNTS  symptom 836/5511 = 15.2%; pooled 2/300; reasons {"named": 300}
+FLOOR gauss 0.01 n3 N20 none: 100/100 t0.0 r3.0 [100, 0, 0] | 100/100 t0.0 r0.0 [0, 100, 0] | 100/100 t0.0 r0.0 [0, 0, 100]  COUNTS  symptom 1357/6000 = 22.6%; pooled 3/300; reasons {"named": 300}
+FLOOR round 0.01 n3 N20 no_a: 5/100 t40.0 r60.0 [3, 0, 2] | 16/100 t0.0 r0.0 [0, 16, 0] | 98/100 t6.1 r14.3 [6, 0, 92]  -  symptom 99/977 = 10.1%; pooled 11/119; reasons {"b_few": 2, "d_no_count": 3, "named": 119, "pb_G1": 176}
+FLOOR round 0.01 n3 N20 none: 100/100 t14.0 r49.0 [86, 3, 11] | 100/100 t1.0 r1.0 [0, 99, 1] | 100/100 t4.0 r9.0 [4, 0, 96]  -  symptom 1864/6000 = 31.1%; pooled 44/300; reasons {"named": 300}
+FLOOR gauss 0.01 n3 N40 all: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 153/2451 = 6.2%; pooled 0/150; reasons {"named": 150}
+FLOOR gauss 0.01 n3 N40 no_b: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 840/5511 = 15.2%; pooled 0/150; reasons {"named": 150}
+FLOOR gauss 0.01 n3 N40 none: 50/50 t0.0 r0.0 [50, 0, 0] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 1338/6000 = 22.3%; pooled 0/150; reasons {"named": 150}
+FLOOR round 0.01 n3 N40 no_a: 4/50 t25.0 r25.0 [3, 0, 1] | 12/50 t0.0 r0.0 [0, 12, 0] | 50/50 t0.0 r6.0 [0, 0, 50]  -  symptom 119/1071 = 11.1%; pooled 3/66; reasons {"named": 66, "pb_G1": 84}
+FLOOR round 0.01 n3 N40 none: 50/50 t4.0 r38.0 [48, 0, 2] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 1885/6000 = 31.4%; pooled 17/150; reasons {"named": 150}
+FLOOR gauss 0.01 n1 N20 all: 99/100 t8.1 r8.1 [91, 0, 8] | 99/100 t1.0 r1.0 [1, 98, 0] | 99/100 t2.0 r2.0 [2, 0, 97]  -  symptom 30/2445 = 1.2%; pooled 2/297; reasons {"b_few": 3, "named": 297}
+FLOOR gauss 0.01 n1 N20 no_b: 100/100 t9.0 r8.0 [91, 0, 9] | 100/100 t1.0 r1.0 [1, 99, 0] | 100/100 t1.0 r1.0 [1, 0, 99]  -  symptom 637/5511 = 11.6%; pooled 1/300; reasons {"named": 300}
+FLOOR gauss 0.01 n1 N20 none: 100/100 t9.0 r8.0 [91, 0, 9] | 100/100 t1.0 r1.0 [1, 99, 0] | 100/100 t1.0 r1.0 [1, 0, 99]  -  symptom 757/6000 = 12.6%; pooled 1/300; reasons {"named": 300}
+FLOOR round 0.01 n1 N20 no_a: 63/100 t42.9 r42.9 [36, 16, 11] | 65/100 t10.8 r10.8 [5, 58, 2] | 97/100 t20.6 r20.6 [20, 0, 77]  -  symptom 48/1863 = 2.6%; pooled 0/225; reasons {"b_few": 1, "d_no_count": 74, "named": 225}
+FLOOR round 0.01 n1 N20 none: 100/100 t70.0 r70.0 [30, 31, 39] | 100/100 t6.0 r6.0 [2, 94, 4] | 100/100 t9.0 r9.0 [8, 1, 91]  -  symptom 1200/6000 = 20.0%; pooled 0/300; reasons {"named": 300}
+FLOOR gauss 0.01 n1 N40 all: 50/50 t2.0 r2.0 [49, 0, 1] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 30/2451 = 1.2%; pooled 0/150; reasons {"named": 150}
+FLOOR gauss 0.01 n1 N40 no_b: 50/50 t2.0 r2.0 [49, 0, 1] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 603/5511 = 10.9%; pooled 0/150; reasons {"named": 150}
+FLOOR gauss 0.01 n1 N40 none: 50/50 t2.0 r2.0 [49, 0, 1] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r0.0 [0, 0, 50]  COUNTS  symptom 783/6000 = 13.1%; pooled 0/150; reasons {"named": 150}
+FLOOR round 0.01 n1 N40 no_a: 50/50 t32.0 r30.0 [34, 8, 8] | 50/50 t2.0 r2.0 [1, 49, 0] | 50/50 t10.0 r12.0 [5, 0, 45]  -  symptom 70/2394 = 2.9%; pooled 2/150; reasons {"named": 150}
+FLOOR round 0.01 n1 N40 none: 50/50 t64.0 r64.0 [18, 13, 19] | 50/50 t2.0 r2.0 [0, 49, 1] | 50/50 t2.0 r4.0 [1, 0, 49]  -  symptom 1193/6000 = 19.9%; pooled 1/150; reasons {"named": 150}
+FLOOR gauss 0.03 n3 N20 all: 5/100 t20.0 r20.0 [4, 0, 1] | 20/100 t0.0 r0.0 [0, 20, 0] | 99/100 t2.0 r12.1 [2, 0, 97]  -  symptom 121/1020 = 11.9%; pooled 10/124; reasons {"b_few": 3, "named": 124, "pb_G1": 173}
+FLOOR gauss 0.03 n3 N20 no_b: 16/100 t18.8 r18.8 [13, 2, 1] | 47/100 t0.0 r0.0 [0, 47, 0] | 100/100 t1.0 r10.0 [1, 0, 99]  -  symptom 209/1924 = 10.9%; pooled 9/163; reasons {"named": 163, "pb_G1": 137}
+FLOOR gauss 0.03 n3 N20 none: 100/100 t12.0 r39.0 [88, 4, 8] | 100/100 t1.0 r0.0 [0, 99, 1] | 100/100 t2.0 r8.0 [2, 0, 98]  -  symptom 1753/6000 = 29.2%; pooled 34/300; reasons {"named": 300}
+FLOOR round 0.03 n3 N20 no_a: 0/100 | 3/100 t0.0 r0.0 [0, 3, 0] | 93/100 t10.8 r21.5 [9, 1, 83]  -  symptom 92/791 = 11.6%; pooled 10/96; reasons {"b_few": 3, "d_no_count": 3, "named": 96, "pb_G1": 198}
+FLOOR round 0.03 n3 N20 none: 100/100 t41.0 r71.0 [59, 14, 27] | 100/100 t4.0 r2.0 [0, 96, 4] | 100/100 t9.0 r17.0 [7, 2, 91]  -  symptom 1903/6000 = 31.7%; pooled 46/300; reasons {"named": 300}
+FLOOR gauss 0.03 n3 N40 all: 5/50 t0.0 r0.0 [5, 0, 0] | 15/50 t0.0 r0.0 [0, 15, 0] | 50/50 t2.0 r4.0 [1, 0, 49]  -  symptom 138/1141 = 12.1%; pooled 1/70; reasons {"named": 70, "pb_G1": 80}
+FLOOR gauss 0.03 n3 N40 no_b: 10/50 t0.0 r0.0 [10, 0, 0] | 34/50 t0.0 r0.0 [0, 34, 0] | 50/50 t0.0 r2.0 [0, 0, 50]  -  symptom 256/2205 = 11.6%; pooled 1/94; reasons {"named": 94, "pb_G1": 56}
+FLOOR gauss 0.03 n3 N40 none: 50/50 t6.0 r32.0 [47, 0, 3] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t0.0 r2.0 [0, 0, 50]  -  symptom 1794/6000 = 29.9%; pooled 14/150; reasons {"named": 150}
+FLOOR round 0.03 n3 N40 no_a: 0/50 | 2/50 t0.0 r0.0 [0, 2, 0] | 50/50 t6.0 r16.0 [3, 0, 47]  -  symptom 103/831 = 12.4%; pooled 5/52; reasons {"named": 52, "pb_G1": 98}
+FLOOR round 0.03 n3 N40 none: 50/50 t24.0 r66.0 [38, 2, 10] | 50/50 t0.0 r0.0 [0, 50, 0] | 50/50 t4.0 r10.0 [2, 0, 48]  -  symptom 1920/6000 = 32.0%; pooled 24/150; reasons {"named": 150}
+FLOOR gauss 0.03 n1 N20 all: 99/100 t51.5 r51.5 [48, 17, 34] | 99/100 t13.1 r12.1 [12, 86, 1] | 99/100 t13.1 r13.1 [13, 0, 86]  -  symptom 35/2403 = 1.5%; pooled 3/297; reasons {"b_few": 3, "named": 297}
+FLOOR gauss 0.03 n1 N20 no_b: 100/100 t63.0 r62.0 [37, 23, 40] | 100/100 t11.0 r11.0 [5, 89, 6] | 100/100 t12.0 r12.0 [12, 0, 88]  -  symptom 127/3519 = 3.6%; pooled 3/300; reasons {"named": 300}
+FLOOR gauss 0.03 n1 N20 none: 100/100 t70.0 r68.0 [30, 26, 44] | 100/100 t10.0 r10.0 [3, 90, 7] | 100/100 t11.0 r11.0 [11, 0, 89]  -  symptom 631/6000 = 10.5%; pooled 2/300; reasons {"named": 300}
+FLOOR round 0.03 n1 N20 no_a: 82/100 t67.1 r67.1 [27, 33, 22] | 82/100 t12.2 r12.2 [8, 72, 2] | 98/100 t27.6 r28.6 [25, 2, 71]  -  symptom 41/2139 = 1.9%; pooled 3/262; reasons {"b_few": 1, "d_no_count": 35, "named": 262, "pb_M": 2}
+FLOOR round 0.03 n1 N20 none: 100/100 t81.0 r82.0 [19, 41, 40] | 100/100 t12.0 r12.0 [4, 88, 8] | 100/100 t20.0 r20.0 [18, 2, 80]  -  symptom 1234/6000 = 20.6%; pooled 1/300; reasons {"named": 300}
+FLOOR gauss 0.03 n1 N40 all: 50/50 t34.0 r34.0 [33, 5, 12] | 50/50 t6.0 r6.0 [3, 47, 0] | 50/50 t8.0 r10.0 [4, 0, 46]  -  symptom 39/2409 = 1.6%; pooled 1/150; reasons {"named": 150}
+FLOOR gauss 0.03 n1 N40 no_b: 50/50 t48.0 r48.0 [26, 6, 18] | 50/50 t4.0 r4.0 [0, 48, 2] | 50/50 t4.0 r4.0 [2, 0, 48]  -  symptom 126/3519 = 3.6%; pooled 0/150; reasons {"named": 150}
+FLOOR gauss 0.03 n1 N40 none: 50/50 t62.0 r62.0 [19, 9, 22] | 50/50 t4.0 r4.0 [0, 48, 2] | 50/50 t4.0 r4.0 [2, 0, 48]  -  symptom 652/6000 = 10.9%; pooled 0/150; reasons {"named": 150}
+FLOOR round 0.03 n1 N40 no_a: 50/50 t62.0 r62.0 [19, 18, 13] | 50/50 t4.0 r4.0 [2, 48, 0] | 50/50 t24.0 r24.0 [12, 0, 38]  -  symptom 62/2388 = 2.6%; pooled 0/150; reasons {"named": 150}
+FLOOR round 0.03 n1 N40 none: 50/50 t84.0 r84.0 [8, 20, 22] | 50/50 t4.0 r4.0 [0, 48, 2] | 50/50 t16.0 r16.0 [8, 0, 42]  -  symptom 1210/6000 = 20.2%; pooled 0/150; reasons {"named": 150}
+
+3. Adversaries, x1.25 and x1.0 (named/batches, timed names tent/sector/sweep)
+ADV decel_dd|gauss|0.01|n1|x1.0|PB|all|N10: 200/200 [114, 79, 7]
+ADV decel_dd|gauss|0.01|n1|x1.0|PB|all|N20: 100/100 [62, 38, 0]
+ADV decel_dd|gauss|0.01|n1|x1.0|PB|all|N40: 50/50 [37, 13, 0]
+ADV decel_dd|gauss|0.01|n1|x1.0|PB|all|N5: 0/400 [0, 0, 0]
+ADV decel_dd|gauss|0.01|n1|x1.0|PS|all|N10: 200/200 [114, 79, 7]
+ADV decel_dd|gauss|0.01|n1|x1.0|PS|all|N20: 100/100 [62, 38, 0]
+ADV decel_dd|gauss|0.01|n1|x1.0|PS|all|N40: 50/50 [37, 13, 0]
+ADV decel_dd|gauss|0.01|n1|x1.0|PS|all|N5: 0/400 [0, 0, 0]
+ADV decel_dd|gauss|0.01|n1|x1.25|PB|all|N10: 200/200 [114, 79, 7]
+ADV decel_dd|gauss|0.01|n1|x1.25|PB|all|N20: 100/100 [62, 38, 0]
+ADV decel_dd|gauss|0.01|n1|x1.25|PB|all|N40: 50/50 [37, 13, 0]
+ADV decel_dd|gauss|0.01|n1|x1.25|PB|all|N5: 0/400 [0, 0, 0]
+ADV decel_dd|gauss|0.01|n1|x1.25|PS|all|N10: 200/200 [115, 79, 6]
+ADV decel_dd|gauss|0.01|n1|x1.25|PS|all|N20: 100/100 [62, 38, 0]
+ADV decel_dd|gauss|0.01|n1|x1.25|PS|all|N40: 50/50 [37, 13, 0]
+ADV decel_dd|gauss|0.01|n1|x1.25|PS|all|N5: 0/400 [0, 0, 0]
+ADV decel_dd|gauss|0.01|n3|x1.0|PB|all|N10: 200/200 [70, 121, 9]
+ADV decel_dd|gauss|0.01|n3|x1.0|PB|all|N20: 100/100 [36, 63, 1]
+ADV decel_dd|gauss|0.01|n3|x1.0|PB|all|N40: 50/50 [11, 39, 0]
+ADV decel_dd|gauss|0.01|n3|x1.0|PB|all|N5: 393/400 [127, 223, 43]
+ADV decel_dd|gauss|0.01|n3|x1.0|PS|all|N10: 196/200 [30, 123, 43]
+ADV decel_dd|gauss|0.01|n3|x1.0|PS|all|N20: 100/100 [15, 72, 13]
+ADV decel_dd|gauss|0.01|n3|x1.0|PS|all|N40: 50/50 [8, 39, 3]
+ADV decel_dd|gauss|0.01|n3|x1.0|PS|all|N5: 284/400 [35, 178, 71]
+ADV decel_dd|gauss|0.01|n3|x1.25|PB|all|N10: 193/200 [64, 120, 9]
+ADV decel_dd|gauss|0.01|n3|x1.25|PB|all|N20: 100/100 [36, 63, 1]
+ADV decel_dd|gauss|0.01|n3|x1.25|PB|all|N40: 50/50 [11, 39, 0]
+ADV decel_dd|gauss|0.01|n3|x1.25|PB|all|N5: 274/400 [78, 160, 36]
+ADV decel_dd|gauss|0.01|n3|x1.25|PS|all|N10: 76/200 [10, 45, 21]
+ADV decel_dd|gauss|0.01|n3|x1.25|PS|all|N20: 45/100 [5, 28, 12]
+ADV decel_dd|gauss|0.01|n3|x1.25|PS|all|N40: 46/50 [2, 30, 14]
+ADV decel_dd|gauss|0.01|n3|x1.25|PS|all|N5: 51/400 [6, 31, 14]
+ADV decel_dd|gauss|0.03|n1|x1.0|PB|all|N10: 44/200 [7, 22, 15]
+ADV decel_dd|gauss|0.03|n1|x1.0|PB|all|N20: 97/100 [19, 59, 19]
+ADV decel_dd|gauss|0.03|n1|x1.0|PB|all|N40: 50/50 [6, 37, 7]
+ADV decel_dd|gauss|0.03|n1|x1.0|PB|all|N5: 0/400 [0, 0, 0]
+ADV decel_dd|gauss|0.03|n1|x1.0|PS|all|N10: 43/200 [5, 21, 17]
+ADV decel_dd|gauss|0.03|n1|x1.0|PS|all|N20: 90/100 [19, 45, 26]
+ADV decel_dd|gauss|0.03|n1|x1.0|PS|all|N40: 50/50 [14, 23, 13]
+ADV decel_dd|gauss|0.03|n1|x1.0|PS|all|N5: 0/400 [0, 0, 0]
+ADV decel_dd|gauss|0.03|n1|x1.25|PB|all|N10: 3/200 [1, 2, 0]
+ADV decel_dd|gauss|0.03|n1|x1.25|PB|all|N20: 58/100 [10, 35, 13]
+ADV decel_dd|gauss|0.03|n1|x1.25|PB|all|N40: 50/50 [6, 37, 7]
+ADV decel_dd|gauss|0.03|n1|x1.25|PB|all|N5: 0/400 [0, 0, 0]
+ADV decel_dd|gauss|0.03|n1|x1.25|PS|all|N10: 1/200 [0, 1, 0]
+ADV decel_dd|gauss|0.03|n1|x1.25|PS|all|N20: 17/100 [2, 8, 7]
+ADV decel_dd|gauss|0.03|n1|x1.25|PS|all|N40: 33/50 [8, 15, 10]
+ADV decel_dd|gauss|0.03|n1|x1.25|PS|all|N5: 0/400 [0, 0, 0]
+ADV decel_dd|gauss|0.03|n3|x1.0|PB|all|N10: 22/200 [0, 13, 9]
+ADV decel_dd|gauss|0.03|n3|x1.0|PB|all|N20: 21/100 [0, 17, 4]
+ADV decel_dd|gauss|0.03|n3|x1.0|PB|all|N40: 22/50 [0, 16, 6]
+ADV decel_dd|gauss|0.03|n3|x1.0|PB|all|N5: 4/400 [0, 3, 1]
+ADV decel_dd|gauss|0.03|n3|x1.0|PS|all|N10: 5/200 [0, 4, 1]
+ADV decel_dd|gauss|0.03|n3|x1.0|PS|all|N20: 0/100 [0, 0, 0]
+ADV decel_dd|gauss|0.03|n3|x1.0|PS|all|N40: 3/50 [0, 3, 0]
+ADV decel_dd|gauss|0.03|n3|x1.0|PS|all|N5: 1/400 [0, 0, 1]
+ADV decel_dd|gauss|0.03|n3|x1.25|PB|all|N10: 0/200 [0, 0, 0]
+ADV decel_dd|gauss|0.03|n3|x1.25|PB|all|N20: 0/100 [0, 0, 0]
+ADV decel_dd|gauss|0.03|n3|x1.25|PB|all|N40: 0/50 [0, 0, 0]
+ADV decel_dd|gauss|0.03|n3|x1.25|PB|all|N5: 0/400 [0, 0, 0]
+ADV decel_dd|gauss|0.03|n3|x1.25|PS|all|N10: 0/200 [0, 0, 0]
+ADV decel_dd|gauss|0.03|n3|x1.25|PS|all|N20: 0/100 [0, 0, 0]
+ADV decel_dd|gauss|0.03|n3|x1.25|PS|all|N40: 0/50 [0, 0, 0]
+ADV decel_dd|gauss|0.03|n3|x1.25|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_dd|gauss|0.01|n1|x1.0|PB|all|N10: 175/200 [27, 111, 37]
+ADV drift_dd|gauss|0.01|n1|x1.0|PB|all|N20: 100/100 [19, 67, 14]
+ADV drift_dd|gauss|0.01|n1|x1.0|PB|all|N40: 50/50 [9, 38, 3]
+ADV drift_dd|gauss|0.01|n1|x1.0|PB|all|N5: 0/400 [0, 0, 0]
+ADV drift_dd|gauss|0.01|n1|x1.0|PS|all|N10: 175/200 [29, 101, 45]
+ADV drift_dd|gauss|0.01|n1|x1.0|PS|all|N20: 100/100 [27, 55, 18]
+ADV drift_dd|gauss|0.01|n1|x1.0|PS|all|N40: 50/50 [12, 33, 5]
+ADV drift_dd|gauss|0.01|n1|x1.0|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_dd|gauss|0.01|n1|x1.25|PB|all|N10: 67/200 [11, 43, 13]
+ADV drift_dd|gauss|0.01|n1|x1.25|PB|all|N20: 100/100 [19, 67, 14]
+ADV drift_dd|gauss|0.01|n1|x1.25|PB|all|N40: 50/50 [9, 38, 3]
+ADV drift_dd|gauss|0.01|n1|x1.25|PB|all|N5: 0/400 [0, 0, 0]
+ADV drift_dd|gauss|0.01|n1|x1.25|PS|all|N10: 64/200 [8, 36, 20]
+ADV drift_dd|gauss|0.01|n1|x1.25|PS|all|N20: 96/100 [22, 53, 21]
+ADV drift_dd|gauss|0.01|n1|x1.25|PS|all|N40: 50/50 [14, 29, 7]
+ADV drift_dd|gauss|0.01|n1|x1.25|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_dd|gauss|0.01|n3|x1.0|PB|all|N10: 0/200 [0, 0, 0]
+ADV drift_dd|gauss|0.01|n3|x1.0|PB|all|N20: 0/100 [0, 0, 0]
+ADV drift_dd|gauss|0.01|n3|x1.0|PB|all|N40: 0/50 [0, 0, 0]
+ADV drift_dd|gauss|0.01|n3|x1.0|PB|all|N5: 1/400 [1, 0, 0]
+ADV drift_dd|gauss|0.01|n3|x1.0|PS|all|N10: 0/200 [0, 0, 0]
+ADV drift_dd|gauss|0.01|n3|x1.0|PS|all|N20: 0/100 [0, 0, 0]
+ADV drift_dd|gauss|0.01|n3|x1.0|PS|all|N40: 0/50 [0, 0, 0]
+ADV drift_dd|gauss|0.01|n3|x1.0|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_dd|gauss|0.01|n3|x1.25|PB|all|N10: 0/200 [0, 0, 0]
+ADV drift_dd|gauss|0.01|n3|x1.25|PB|all|N20: 0/100 [0, 0, 0]
+ADV drift_dd|gauss|0.01|n3|x1.25|PB|all|N40: 0/50 [0, 0, 0]
+ADV drift_dd|gauss|0.01|n3|x1.25|PB|all|N5: 0/400 [0, 0, 0]
+ADV drift_dd|gauss|0.01|n3|x1.25|PS|all|N10: 0/200 [0, 0, 0]
+ADV drift_dd|gauss|0.01|n3|x1.25|PS|all|N20: 0/100 [0, 0, 0]
+ADV drift_dd|gauss|0.01|n3|x1.25|PS|all|N40: 0/50 [0, 0, 0]
+ADV drift_dd|gauss|0.01|n3|x1.25|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n1|x1.0|PB|all|N10: 0/200 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n1|x1.0|PB|all|N20: 4/100 [0, 4, 0]
+ADV drift_dd|gauss|0.03|n1|x1.0|PB|all|N40: 32/50 [1, 27, 4]
+ADV drift_dd|gauss|0.03|n1|x1.0|PB|all|N5: 0/400 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n1|x1.0|PS|all|N10: 0/200 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n1|x1.0|PS|all|N20: 2/100 [0, 2, 0]
+ADV drift_dd|gauss|0.03|n1|x1.0|PS|all|N40: 11/50 [0, 7, 4]
+ADV drift_dd|gauss|0.03|n1|x1.0|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n1|x1.25|PB|all|N10: 0/200 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n1|x1.25|PB|all|N20: 0/100 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n1|x1.25|PB|all|N40: 2/50 [0, 2, 0]
+ADV drift_dd|gauss|0.03|n1|x1.25|PB|all|N5: 0/400 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n1|x1.25|PS|all|N10: 0/200 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n1|x1.25|PS|all|N20: 0/100 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n1|x1.25|PS|all|N40: 0/50 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n1|x1.25|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n3|x1.0|PB|all|N10: 1/200 [0, 1, 0]
+ADV drift_dd|gauss|0.03|n3|x1.0|PB|all|N20: 0/100 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n3|x1.0|PB|all|N40: 0/50 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n3|x1.0|PB|all|N5: 0/400 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n3|x1.0|PS|all|N10: 0/200 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n3|x1.0|PS|all|N20: 0/100 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n3|x1.0|PS|all|N40: 0/50 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n3|x1.0|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n3|x1.25|PB|all|N10: 0/200 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n3|x1.25|PB|all|N20: 0/100 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n3|x1.25|PB|all|N40: 0/50 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n3|x1.25|PB|all|N5: 0/400 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n3|x1.25|PS|all|N10: 0/200 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n3|x1.25|PS|all|N20: 0/100 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n3|x1.25|PS|all|N40: 0/50 [0, 0, 0]
+ADV drift_dd|gauss|0.03|n3|x1.25|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_down|gauss|0.01|n1|x1.0|PB|all|N10: 196/200 [32, 5, 159]
+ADV drift_down|gauss|0.01|n1|x1.0|PB|all|N20: 100/100 [9, 0, 91]
+ADV drift_down|gauss|0.01|n1|x1.0|PB|all|N40: 50/50 [1, 0, 49]
+ADV drift_down|gauss|0.01|n1|x1.0|PB|all|N5: 0/400 [0, 0, 0]
+ADV drift_down|gauss|0.01|n1|x1.0|PS|all|N10: 196/200 [26, 11, 159]
+ADV drift_down|gauss|0.01|n1|x1.0|PS|all|N20: 100/100 [13, 0, 87]
+ADV drift_down|gauss|0.01|n1|x1.0|PS|all|N40: 50/50 [0, 0, 50]
+ADV drift_down|gauss|0.01|n1|x1.0|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_down|gauss|0.01|n1|x1.25|PB|all|N10: 119/200 [19, 3, 97]
+ADV drift_down|gauss|0.01|n1|x1.25|PB|all|N20: 100/100 [9, 0, 91]
+ADV drift_down|gauss|0.01|n1|x1.25|PB|all|N40: 50/50 [1, 0, 49]
+ADV drift_down|gauss|0.01|n1|x1.25|PB|all|N5: 0/400 [0, 0, 0]
+ADV drift_down|gauss|0.01|n1|x1.25|PS|all|N10: 118/200 [22, 7, 89]
+ADV drift_down|gauss|0.01|n1|x1.25|PS|all|N20: 99/100 [17, 2, 80]
+ADV drift_down|gauss|0.01|n1|x1.25|PS|all|N40: 50/50 [5, 0, 45]
+ADV drift_down|gauss|0.01|n1|x1.25|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_down|gauss|0.01|n3|x1.0|PB|all|N10: 0/200 [0, 0, 0]
+ADV drift_down|gauss|0.01|n3|x1.0|PB|all|N20: 0/100 [0, 0, 0]
+ADV drift_down|gauss|0.01|n3|x1.0|PB|all|N40: 0/50 [0, 0, 0]
+ADV drift_down|gauss|0.01|n3|x1.0|PB|all|N5: 0/400 [0, 0, 0]
+ADV drift_down|gauss|0.01|n3|x1.0|PS|all|N10: 0/200 [0, 0, 0]
+ADV drift_down|gauss|0.01|n3|x1.0|PS|all|N20: 0/100 [0, 0, 0]
+ADV drift_down|gauss|0.01|n3|x1.0|PS|all|N40: 0/50 [0, 0, 0]
+ADV drift_down|gauss|0.01|n3|x1.0|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_down|gauss|0.01|n3|x1.25|PB|all|N10: 0/200 [0, 0, 0]
+ADV drift_down|gauss|0.01|n3|x1.25|PB|all|N20: 0/100 [0, 0, 0]
+ADV drift_down|gauss|0.01|n3|x1.25|PB|all|N40: 0/50 [0, 0, 0]
+ADV drift_down|gauss|0.01|n3|x1.25|PB|all|N5: 0/400 [0, 0, 0]
+ADV drift_down|gauss|0.01|n3|x1.25|PS|all|N10: 0/200 [0, 0, 0]
+ADV drift_down|gauss|0.01|n3|x1.25|PS|all|N20: 0/100 [0, 0, 0]
+ADV drift_down|gauss|0.01|n3|x1.25|PS|all|N40: 0/50 [0, 0, 0]
+ADV drift_down|gauss|0.01|n3|x1.25|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_down|gauss|0.03|n1|x1.0|PB|all|N10: 0/200 [0, 0, 0]
+ADV drift_down|gauss|0.03|n1|x1.0|PB|all|N20: 10/100 [0, 5, 5]
+ADV drift_down|gauss|0.03|n1|x1.0|PB|all|N40: 39/50 [0, 19, 20]
+ADV drift_down|gauss|0.03|n1|x1.0|PB|all|N5: 0/400 [0, 0, 0]
+ADV drift_down|gauss|0.03|n1|x1.0|PS|all|N10: 0/200 [0, 0, 0]
+ADV drift_down|gauss|0.03|n1|x1.0|PS|all|N20: 2/100 [0, 1, 1]
+ADV drift_down|gauss|0.03|n1|x1.0|PS|all|N40: 16/50 [0, 7, 9]
+ADV drift_down|gauss|0.03|n1|x1.0|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_down|gauss|0.03|n1|x1.25|PB|all|N10: 0/200 [0, 0, 0]
+ADV drift_down|gauss|0.03|n1|x1.25|PB|all|N20: 0/100 [0, 0, 0]
+ADV drift_down|gauss|0.03|n1|x1.25|PB|all|N40: 2/50 [0, 1, 1]
+ADV drift_down|gauss|0.03|n1|x1.25|PB|all|N5: 0/400 [0, 0, 0]
+ADV drift_down|gauss|0.03|n1|x1.25|PS|all|N10: 0/200 [0, 0, 0]
+ADV drift_down|gauss|0.03|n1|x1.25|PS|all|N20: 0/100 [0, 0, 0]
+ADV drift_down|gauss|0.03|n1|x1.25|PS|all|N40: 0/50 [0, 0, 0]
+ADV drift_down|gauss|0.03|n1|x1.25|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_down|gauss|0.03|n3|x1.0|PB|all|N10: 1/200 [0, 0, 1]
+ADV drift_down|gauss|0.03|n3|x1.0|PB|all|N20: 0/100 [0, 0, 0]
+ADV drift_down|gauss|0.03|n3|x1.0|PB|all|N40: 0/50 [0, 0, 0]
+ADV drift_down|gauss|0.03|n3|x1.0|PB|all|N5: 0/400 [0, 0, 0]
+ADV drift_down|gauss|0.03|n3|x1.0|PS|all|N10: 0/200 [0, 0, 0]
+ADV drift_down|gauss|0.03|n3|x1.0|PS|all|N20: 0/100 [0, 0, 0]
+ADV drift_down|gauss|0.03|n3|x1.0|PS|all|N40: 0/50 [0, 0, 0]
+ADV drift_down|gauss|0.03|n3|x1.0|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_down|gauss|0.03|n3|x1.25|PB|all|N10: 0/200 [0, 0, 0]
+ADV drift_down|gauss|0.03|n3|x1.25|PB|all|N20: 0/100 [0, 0, 0]
+ADV drift_down|gauss|0.03|n3|x1.25|PB|all|N40: 0/50 [0, 0, 0]
+ADV drift_down|gauss|0.03|n3|x1.25|PB|all|N5: 0/400 [0, 0, 0]
+ADV drift_down|gauss|0.03|n3|x1.25|PS|all|N10: 0/200 [0, 0, 0]
+ADV drift_down|gauss|0.03|n3|x1.25|PS|all|N20: 0/100 [0, 0, 0]
+ADV drift_down|gauss|0.03|n3|x1.25|PS|all|N40: 0/50 [0, 0, 0]
+ADV drift_down|gauss|0.03|n3|x1.25|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_in|gauss|0.01|n1|x1.0|PB|all|N10: 157/200 [2, 154, 1]
+ADV drift_in|gauss|0.01|n1|x1.0|PB|all|N20: 100/100 [0, 100, 0]
+ADV drift_in|gauss|0.01|n1|x1.0|PB|all|N40: 50/50 [0, 50, 0]
+ADV drift_in|gauss|0.01|n1|x1.0|PB|all|N5: 0/400 [0, 0, 0]
+ADV drift_in|gauss|0.01|n1|x1.0|PS|all|N10: 156/200 [7, 146, 3]
+ADV drift_in|gauss|0.01|n1|x1.0|PS|all|N20: 100/100 [2, 98, 0]
+ADV drift_in|gauss|0.01|n1|x1.0|PS|all|N40: 50/50 [0, 50, 0]
+ADV drift_in|gauss|0.01|n1|x1.0|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_in|gauss|0.01|n1|x1.25|PB|all|N10: 51/200 [1, 50, 0]
+ADV drift_in|gauss|0.01|n1|x1.25|PB|all|N20: 99/100 [0, 99, 0]
+ADV drift_in|gauss|0.01|n1|x1.25|PB|all|N40: 50/50 [0, 50, 0]
+ADV drift_in|gauss|0.01|n1|x1.25|PB|all|N5: 0/400 [0, 0, 0]
+ADV drift_in|gauss|0.01|n1|x1.25|PS|all|N10: 43/200 [4, 37, 2]
+ADV drift_in|gauss|0.01|n1|x1.25|PS|all|N20: 89/100 [0, 87, 2]
+ADV drift_in|gauss|0.01|n1|x1.25|PS|all|N40: 50/50 [1, 49, 0]
+ADV drift_in|gauss|0.01|n1|x1.25|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_in|gauss|0.01|n3|x1.0|PB|all|N10: 0/200 [0, 0, 0]
+ADV drift_in|gauss|0.01|n3|x1.0|PB|all|N20: 0/100 [0, 0, 0]
+ADV drift_in|gauss|0.01|n3|x1.0|PB|all|N40: 0/50 [0, 0, 0]
+ADV drift_in|gauss|0.01|n3|x1.0|PB|all|N5: 1/400 [0, 1, 0]
+ADV drift_in|gauss|0.01|n3|x1.0|PS|all|N10: 0/200 [0, 0, 0]
+ADV drift_in|gauss|0.01|n3|x1.0|PS|all|N20: 0/100 [0, 0, 0]
+ADV drift_in|gauss|0.01|n3|x1.0|PS|all|N40: 0/50 [0, 0, 0]
+ADV drift_in|gauss|0.01|n3|x1.0|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_in|gauss|0.01|n3|x1.25|PB|all|N10: 0/200 [0, 0, 0]
+ADV drift_in|gauss|0.01|n3|x1.25|PB|all|N20: 0/100 [0, 0, 0]
+ADV drift_in|gauss|0.01|n3|x1.25|PB|all|N40: 0/50 [0, 0, 0]
+ADV drift_in|gauss|0.01|n3|x1.25|PB|all|N5: 0/400 [0, 0, 0]
+ADV drift_in|gauss|0.01|n3|x1.25|PS|all|N10: 0/200 [0, 0, 0]
+ADV drift_in|gauss|0.01|n3|x1.25|PS|all|N20: 0/100 [0, 0, 0]
+ADV drift_in|gauss|0.01|n3|x1.25|PS|all|N40: 0/50 [0, 0, 0]
+ADV drift_in|gauss|0.01|n3|x1.25|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_in|gauss|0.03|n1|x1.0|PB|all|N10: 0/200 [0, 0, 0]
+ADV drift_in|gauss|0.03|n1|x1.0|PB|all|N20: 1/100 [0, 1, 0]
+ADV drift_in|gauss|0.03|n1|x1.0|PB|all|N40: 22/50 [0, 22, 0]
+ADV drift_in|gauss|0.03|n1|x1.0|PB|all|N5: 0/400 [0, 0, 0]
+ADV drift_in|gauss|0.03|n1|x1.0|PS|all|N10: 0/200 [0, 0, 0]
+ADV drift_in|gauss|0.03|n1|x1.0|PS|all|N20: 0/100 [0, 0, 0]
+ADV drift_in|gauss|0.03|n1|x1.0|PS|all|N40: 9/50 [0, 8, 1]
+ADV drift_in|gauss|0.03|n1|x1.0|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_in|gauss|0.03|n1|x1.25|PB|all|N10: 0/200 [0, 0, 0]
+ADV drift_in|gauss|0.03|n1|x1.25|PB|all|N20: 0/100 [0, 0, 0]
+ADV drift_in|gauss|0.03|n1|x1.25|PB|all|N40: 0/50 [0, 0, 0]
+ADV drift_in|gauss|0.03|n1|x1.25|PB|all|N5: 0/400 [0, 0, 0]
+ADV drift_in|gauss|0.03|n1|x1.25|PS|all|N10: 0/200 [0, 0, 0]
+ADV drift_in|gauss|0.03|n1|x1.25|PS|all|N20: 0/100 [0, 0, 0]
+ADV drift_in|gauss|0.03|n1|x1.25|PS|all|N40: 0/50 [0, 0, 0]
+ADV drift_in|gauss|0.03|n1|x1.25|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_in|gauss|0.03|n3|x1.0|PB|all|N10: 1/200 [0, 1, 0]
+ADV drift_in|gauss|0.03|n3|x1.0|PB|all|N20: 0/100 [0, 0, 0]
+ADV drift_in|gauss|0.03|n3|x1.0|PB|all|N40: 0/50 [0, 0, 0]
+ADV drift_in|gauss|0.03|n3|x1.0|PB|all|N5: 0/400 [0, 0, 0]
+ADV drift_in|gauss|0.03|n3|x1.0|PS|all|N10: 0/200 [0, 0, 0]
+ADV drift_in|gauss|0.03|n3|x1.0|PS|all|N20: 0/100 [0, 0, 0]
+ADV drift_in|gauss|0.03|n3|x1.0|PS|all|N40: 0/50 [0, 0, 0]
+ADV drift_in|gauss|0.03|n3|x1.0|PS|all|N5: 0/400 [0, 0, 0]
+ADV drift_in|gauss|0.03|n3|x1.25|PB|all|N10: 0/200 [0, 0, 0]
+ADV drift_in|gauss|0.03|n3|x1.25|PB|all|N20: 0/100 [0, 0, 0]
+ADV drift_in|gauss|0.03|n3|x1.25|PB|all|N40: 0/50 [0, 0, 0]
+ADV drift_in|gauss|0.03|n3|x1.25|PB|all|N5: 0/400 [0, 0, 0]
+ADV drift_in|gauss|0.03|n3|x1.25|PS|all|N10: 0/200 [0, 0, 0]
+ADV drift_in|gauss|0.03|n3|x1.25|PS|all|N20: 0/100 [0, 0, 0]
+ADV drift_in|gauss|0.03|n3|x1.25|PS|all|N40: 0/50 [0, 0, 0]
+ADV drift_in|gauss|0.03|n3|x1.25|PS|all|N5: 0/400 [0, 0, 0]
+ADV stationary|gauss|0.01|n1|x1.0|PB|all|N10: 0/200 [0, 0, 0]
+ADV stationary|gauss|0.01|n1|x1.0|PB|all|N20: 0/100 [0, 0, 0]
+ADV stationary|gauss|0.01|n1|x1.0|PB|all|N40: 0/50 [0, 0, 0]
+ADV stationary|gauss|0.01|n1|x1.0|PB|all|N5: 0/400 [0, 0, 0]
+ADV stationary|gauss|0.01|n1|x1.0|PS|all|N10: 0/200 [0, 0, 0]
+ADV stationary|gauss|0.01|n1|x1.0|PS|all|N20: 0/100 [0, 0, 0]
+ADV stationary|gauss|0.01|n1|x1.0|PS|all|N40: 0/50 [0, 0, 0]
+ADV stationary|gauss|0.01|n1|x1.0|PS|all|N5: 0/400 [0, 0, 0]
+ADV stationary|gauss|0.01|n1|x1.25|PB|all|N10: 0/200 [0, 0, 0]
+ADV stationary|gauss|0.01|n1|x1.25|PB|all|N20: 0/100 [0, 0, 0]
+ADV stationary|gauss|0.01|n1|x1.25|PB|all|N40: 0/50 [0, 0, 0]
+ADV stationary|gauss|0.01|n1|x1.25|PB|all|N5: 0/400 [0, 0, 0]
+ADV stationary|gauss|0.01|n1|x1.25|PS|all|N10: 0/200 [0, 0, 0]
+ADV stationary|gauss|0.01|n1|x1.25|PS|all|N20: 0/100 [0, 0, 0]
+ADV stationary|gauss|0.01|n1|x1.25|PS|all|N40: 0/50 [0, 0, 0]
+ADV stationary|gauss|0.01|n1|x1.25|PS|all|N5: 0/400 [0, 0, 0]
+ADV stationary|gauss|0.01|n3|x1.0|PB|all|N10: 0/200 [0, 0, 0]
+ADV stationary|gauss|0.01|n3|x1.0|PB|all|N20: 0/100 [0, 0, 0]
+ADV stationary|gauss|0.01|n3|x1.0|PB|all|N40: 0/50 [0, 0, 0]
+ADV stationary|gauss|0.01|n3|x1.0|PB|all|N5: 0/400 [0, 0, 0]
+ADV stationary|gauss|0.01|n3|x1.0|PS|all|N10: 0/200 [0, 0, 0]
+ADV stationary|gauss|0.01|n3|x1.0|PS|all|N20: 0/100 [0, 0, 0]
+ADV stationary|gauss|0.01|n3|x1.0|PS|all|N40: 0/50 [0, 0, 0]
+ADV stationary|gauss|0.01|n3|x1.0|PS|all|N5: 0/400 [0, 0, 0]
+ADV stationary|gauss|0.01|n3|x1.25|PB|all|N10: 0/200 [0, 0, 0]
+ADV stationary|gauss|0.01|n3|x1.25|PB|all|N20: 0/100 [0, 0, 0]
+ADV stationary|gauss|0.01|n3|x1.25|PB|all|N40: 0/50 [0, 0, 0]
+ADV stationary|gauss|0.01|n3|x1.25|PB|all|N5: 0/400 [0, 0, 0]
+ADV stationary|gauss|0.01|n3|x1.25|PS|all|N10: 0/200 [0, 0, 0]
+ADV stationary|gauss|0.01|n3|x1.25|PS|all|N20: 0/100 [0, 0, 0]
+ADV stationary|gauss|0.01|n3|x1.25|PS|all|N40: 0/50 [0, 0, 0]
+ADV stationary|gauss|0.01|n3|x1.25|PS|all|N5: 0/400 [0, 0, 0]
+ADV stationary|gauss|0.03|n1|x1.0|PB|all|N10: 0/200 [0, 0, 0]
+ADV stationary|gauss|0.03|n1|x1.0|PB|all|N20: 0/100 [0, 0, 0]
+ADV stationary|gauss|0.03|n1|x1.0|PB|all|N40: 0/50 [0, 0, 0]
+ADV stationary|gauss|0.03|n1|x1.0|PB|all|N5: 0/400 [0, 0, 0]
+ADV stationary|gauss|0.03|n1|x1.0|PS|all|N10: 0/200 [0, 0, 0]
+ADV stationary|gauss|0.03|n1|x1.0|PS|all|N20: 0/100 [0, 0, 0]
+ADV stationary|gauss|0.03|n1|x1.0|PS|all|N40: 0/50 [0, 0, 0]
+ADV stationary|gauss|0.03|n1|x1.0|PS|all|N5: 0/400 [0, 0, 0]
+ADV stationary|gauss|0.03|n1|x1.25|PB|all|N10: 0/200 [0, 0, 0]
+ADV stationary|gauss|0.03|n1|x1.25|PB|all|N20: 0/100 [0, 0, 0]
+ADV stationary|gauss|0.03|n1|x1.25|PB|all|N40: 0/50 [0, 0, 0]
+ADV stationary|gauss|0.03|n1|x1.25|PB|all|N5: 0/400 [0, 0, 0]
+ADV stationary|gauss|0.03|n1|x1.25|PS|all|N10: 0/200 [0, 0, 0]
+ADV stationary|gauss|0.03|n1|x1.25|PS|all|N20: 0/100 [0, 0, 0]
+ADV stationary|gauss|0.03|n1|x1.25|PS|all|N40: 0/50 [0, 0, 0]
+ADV stationary|gauss|0.03|n1|x1.25|PS|all|N5: 0/400 [0, 0, 0]
+ADV stationary|gauss|0.03|n3|x1.0|PB|all|N10: 0/200 [0, 0, 0]
+ADV stationary|gauss|0.03|n3|x1.0|PB|all|N20: 0/100 [0, 0, 0]
+ADV stationary|gauss|0.03|n3|x1.0|PB|all|N40: 0/50 [0, 0, 0]
+ADV stationary|gauss|0.03|n3|x1.0|PB|all|N5: 0/400 [0, 0, 0]
+ADV stationary|gauss|0.03|n3|x1.0|PS|all|N10: 0/200 [0, 0, 0]
+ADV stationary|gauss|0.03|n3|x1.0|PS|all|N20: 0/100 [0, 0, 0]
+ADV stationary|gauss|0.03|n3|x1.0|PS|all|N40: 0/50 [0, 0, 0]
+ADV stationary|gauss|0.03|n3|x1.0|PS|all|N5: 0/400 [0, 0, 0]
+ADV stationary|gauss|0.03|n3|x1.25|PB|all|N10: 0/200 [0, 0, 0]
+ADV stationary|gauss|0.03|n3|x1.25|PB|all|N20: 0/100 [0, 0, 0]
+ADV stationary|gauss|0.03|n3|x1.25|PB|all|N40: 0/50 [0, 0, 0]
+ADV stationary|gauss|0.03|n3|x1.25|PB|all|N5: 0/400 [0, 0, 0]
+ADV stationary|gauss|0.03|n3|x1.25|PS|all|N10: 0/200 [0, 0, 0]
+ADV stationary|gauss|0.03|n3|x1.25|PS|all|N20: 0/100 [0, 0, 0]
+ADV stationary|gauss|0.03|n3|x1.25|PS|all|N40: 0/50 [0, 0, 0]
+ADV stationary|gauss|0.03|n3|x1.25|PS|all|N5: 0/400 [0, 0, 0]
+
+4. Share of stands excluded by (b) (placed first-look height < 0.35), recomputed from the frozen keys
+D 0.01: 0/2000 = 0.0%
+D 0.03: 1/2000 = 0.1%
+SURF 0.01: 369/2000 = 18.4%
+SURF 0.03: 371/2000 = 18.6%
+FLOOR 0.01: 1182/2000 = 59.1%
+FLOOR 0.03: 1184/2000 = 59.2%

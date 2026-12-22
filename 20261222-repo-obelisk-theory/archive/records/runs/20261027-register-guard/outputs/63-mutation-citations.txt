@@ -1,0 +1,119 @@
+# tracker #68 mutation check: citations disabled in memory; each test below must FAIL
+test_forged_citations_fail (test_claims_register.StatementCheckFixtureTests) ... 
+======================================================================
+FAIL: test_forged_citations_fail (test_claims_register.StatementCheckFixtureTests) (case='W-099 in text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 760, in test_forged_citations_fail
+    self.assertEqual(code, cr.EXIT_DIFFER, out)
+AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.
+register theory/CLAIMS.jsonl: 285 rows, sha256 2a47b18ca7983f2e955c09ff93db2c1b5900f1f446ee577c556a7eeab08574b3
+checked: 0 rows with hand-written fields, 0 fields; 0 TC- citations, 0 W- citations, 0 'approvals' entries
+fields checked: tc_applied, tc_note, note, revised_from, carrier_note, and any field the builder never emits
+register sha256 after: 2a47b18ca7983f2e955c09ff93db2c1b5900f1f446ee577c556a7eeab08574b3 (unchanged)
+PASS: every cited TC- record and W- approval exists.
+
+
+======================================================================
+FAIL: test_forged_citations_fail (test_claims_register.StatementCheckFixtureTests) (case='TC-099 in text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 760, in test_forged_citations_fail
+    self.assertEqual(code, cr.EXIT_DIFFER, out)
+AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.
+register theory/CLAIMS.jsonl: 285 rows, sha256 dd9834690469c300b5a309cdc976b9f75da16cb4d33b9ddac811b92d21c5397c
+checked: 0 rows with hand-written fields, 0 fields; 0 TC- citations, 0 W- citations, 0 'approvals' entries
+fields checked: tc_applied, tc_note, note, revised_from, carrier_note, and any field the builder never emits
+register sha256 after: dd9834690469c300b5a309cdc976b9f75da16cb4d33b9ddac811b92d21c5397c (unchanged)
+PASS: every cited TC- record and W- approval exists.
+
+
+======================================================================
+FAIL: test_forged_citations_fail (test_claims_register.StatementCheckFixtureTests) (case='W-099 / TC-099 (#60 finding 7)')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 760, in test_forged_citations_fail
+    self.assertEqual(code, cr.EXIT_DIFFER, out)
+AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.
+register theory/CLAIMS.jsonl: 285 rows, sha256 d6e517c3efcc1cc77480787dc929e72ffd9c1d7f9b17f86734564cc84721d298
+checked: 0 rows with hand-written fields, 0 fields; 0 TC- citations, 0 W- citations, 0 'approvals' entries
+fields checked: tc_applied, tc_note, note, revised_from, carrier_note, and any field the builder never emits
+register sha256 after: d6e517c3efcc1cc77480787dc929e72ffd9c1d7f9b17f86734564cc84721d298 (unchanged)
+PASS: every cited TC- record and W- approval exists.
+
+
+======================================================================
+FAIL: test_forged_citations_fail (test_claims_register.StatementCheckFixtureTests) (case='tc field')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 760, in test_forged_citations_fail
+    self.assertEqual(code, cr.EXIT_DIFFER, out)
+AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.
+register theory/CLAIMS.jsonl: 285 rows, sha256 25ab7017cfb930ba67345ec8048a2fa5892259c1822b628b0a1ea355633d61b4
+checked: 0 rows with hand-written fields, 0 fields; 0 TC- citations, 0 W- citations, 0 'approvals' entries
+fields checked: tc_applied, tc_note, note, revised_from, carrier_note, and any field the builder never emits
+register sha256 after: 25ab7017cfb930ba67345ec8048a2fa5892259c1822b628b0a1ea355633d61b4 (unchanged)
+PASS: every cited TC- record and W- approval exists.
+
+
+======================================================================
+FAIL: test_forged_citations_fail (test_claims_register.StatementCheckFixtureTests) (case='authority approvals')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 760, in test_forged_citations_fail
+    self.assertEqual(code, cr.EXIT_DIFFER, out)
+AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.
+register theory/CLAIMS.jsonl: 285 rows, sha256 6a3bf7c67c44d321303d3ee2d39aa3f5e80e536805984f7d52924dbf813c43a0
+checked: 0 rows with hand-written fields, 0 fields; 0 TC- citations, 0 W- citations, 0 'approvals' entries
+fields checked: tc_applied, tc_note, note, revised_from, carrier_note, and any field the builder never emits
+register sha256 after: 6a3bf7c67c44d321303d3ee2d39aa3f5e80e536805984f7d52924dbf813c43a0 (unchanged)
+PASS: every cited TC- record and W- approval exists.
+
+
+======================================================================
+FAIL: test_forged_citations_fail (test_claims_register.StatementCheckFixtureTests) (case='unknown S key')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 760, in test_forged_citations_fail
+    self.assertEqual(code, cr.EXIT_DIFFER, out)
+AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.
+register theory/CLAIMS.jsonl: 285 rows, sha256 1ccf6da5a18fc74aee591849b6ff4964afaf5309804a56e483a54262652a43ab
+checked: 0 rows with hand-written fields, 0 fields; 0 TC- citations, 0 W- citations, 0 'approvals' entries
+fields checked: tc_applied, tc_note, note, revised_from, carrier_note, and any field the builder never emits
+register sha256 after: 1ccf6da5a18fc74aee591849b6ff4964afaf5309804a56e483a54262652a43ab (unchanged)
+PASS: every cited TC- record and W- approval exists.
+
+
+======================================================================
+FAIL: test_forged_citations_fail (test_claims_register.StatementCheckFixtureTests) (case='undeclared field')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 760, in test_forged_citations_fail
+    self.assertEqual(code, cr.EXIT_DIFFER, out)
+AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.
+register theory/CLAIMS.jsonl: 285 rows, sha256 dfab2fa75decea9d8b06da424183e059dad0a3734f0b93f2118ca30ac7bd3176
+checked: 0 rows with hand-written fields, 0 fields; 0 TC- citations, 0 W- citations, 0 'approvals' entries
+fields checked: tc_applied, tc_note, note, revised_from, carrier_note, and any field the builder never emits
+register sha256 after: dfab2fa75decea9d8b06da424183e059dad0a3734f0b93f2118ca30ac7bd3176 (unchanged)
+PASS: every cited TC- record and W- approval exists.
+
+
+======================================================================
+FAIL: test_forged_citations_fail (test_claims_register.StatementCheckFixtureTests) (case='note field')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 760, in test_forged_citations_fail
+    self.assertEqual(code, cr.EXIT_DIFFER, out)
+AssertionError: 0 != 1 : Claims register citation check (tracker #68). The register is not written.
+register theory/CLAIMS.jsonl: 285 rows, sha256 b3e19c1c45e6052cdfd0f9d8c7f51dbbd5795dd5443c3fa0ee1ef63176a5660c
+checked: 0 rows with hand-written fields, 0 fields; 0 TC- citations, 0 W- citations, 0 'approvals' entries
+fields checked: tc_applied, tc_note, note, revised_from, carrier_note, and any field the builder never emits
+register sha256 after: b3e19c1c45e6052cdfd0f9d8c7f51dbbd5795dd5443c3fa0ee1ef63176a5660c (unchanged)
+PASS: every cited TC- record and W- approval exists.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.144s
+
+FAILED (failures=8)
+tests: 1 failures+errors (subtests counted): 8

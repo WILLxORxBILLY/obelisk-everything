@@ -1,0 +1,52 @@
+cwd: /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones40/forged-citation
+command: ["/Library/Developer/CommandLineTools/usr/bin/python3", "-I", "-B", "-c", "\nimport pathlib, sys, unittest\nfolder, *patterns = sys.argv[1:]\nsuite = unittest.TestSuite()\nfor pattern in patterns:\n    selected = unittest.defaultTestLoader.discover(folder, pattern=pattern)\n    if not selected.countTestCases():\n        raise RuntimeError('No tests matched: ' + pattern)\n    suite.addTests(selected)\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nsys.exit(0 if result.wasSuccessful() and result.testsRun and not result.skipped else 1)\n", "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones40/forged-citation/.github/scripts", "test_check_proofs.py", "test_package_workflow.py", "test_check_all.py"]
+test_added_file_cannot_hide_a_preserved_file (test_check_proofs.ProofStructureTests) ... ok
+test_added_file_without_ruling_fails (test_check_proofs.ProofStructureTests) ... ok
+test_added_module_must_be_built (test_check_proofs.ProofStructureTests) ... ok
+test_axiom_declaration_fails (test_check_proofs.ProofStructureTests) ... ok
+test_broken_import_fails (test_check_proofs.ProofStructureTests) ... ok
+test_circle_segment_cannot_omit_its_final_theorem (test_check_proofs.ProofStructureTests) ... ok
+test_circle_segment_is_proved_and_reproduced (test_check_proofs.ProofStructureTests) ... ok
+test_circle_segment_requires_its_axiom_report (test_check_proofs.ProofStructureTests) ... ok
+test_claim_on_added_file_needs_assumptions (test_check_proofs.ProofStructureTests) ... ok
+test_comment_placeholders_are_not_proofs (test_check_proofs.ProofStructureTests) ... ok
+test_h1_cannot_be_marked_proved (test_check_proofs.ProofStructureTests) ... ok
+test_lean_build_cache_is_ignored (test_check_proofs.ProofStructureTests) ... ok
+test_missing_preserved_file_fails (test_check_proofs.ProofStructureTests) ... ok
+test_repository_proofs_pass (test_check_proofs.ProofStructureTests) ... ok
+test_sorry_in_a_claimed_file_fails (test_check_proofs.ProofStructureTests) ... ok
+test_sorry_in_consequences_fails (test_check_proofs.ProofStructureTests) ... ok
+test_sorry_is_found_outside_comments (test_check_proofs.ProofStructureTests) ... ok
+test_unlisted_added_file_fails (test_check_proofs.ProofStructureTests) ... ok
+test_unlisted_lean_file_fails (test_check_proofs.ProofStructureTests) ... ok
+test_build_inputs_use_current_layout (test_package_workflow.PackageWorkflowTests) ... ok
+test_documentation_does_not_trigger_package_matrix (test_package_workflow.PackageWorkflowTests) ... ok
+test_documentation_workflow_stays_unfiltered (test_package_workflow.PackageWorkflowTests) ... ok
+test_package_inputs_trigger_each_event (test_package_workflow.PackageWorkflowTests) ... ok
+test_proof_reproduction_uses_current_layout (test_package_workflow.PackageWorkflowTests) ... ok
+test_commands_logs_and_summary_preserve_raw_exits (test_check_all.LocalCheckTests) ... ok
+test_context_guard_blocks_network_and_real_key_path_before_io (test_check_all.LocalCheckTests) ... ok
+test_docs_probe_distinguishes_external_input_from_available_scope (test_check_all.LocalCheckTests) ... ok
+test_existing_evidence_is_not_overwritten (test_check_all.LocalCheckTests) ... ok
+test_gated_check_does_not_run_after_missing_prerequisite (test_check_all.LocalCheckTests) ... ok
+test_known_state_counts_toward_pass_and_is_listed (test_check_all.LocalCheckTests) ... ok
+test_missing_runtime_is_unavailable_not_a_pass (test_check_all.LocalCheckTests) ... ok
+test_node_environment_local_external_and_skip (test_check_all.LocalCheckTests) ... ok
+test_register_only_known_external_closure_is_unavailable (test_check_all.LocalCheckTests) ... ok
+test_register_plain_stale_is_a_known_state_only_with_its_prerequisites (test_check_all.LocalCheckTests) ... ok
+test_register_snapshot_pin_matches_the_register_tests (test_check_all.LocalCheckTests) ... ok
+test_register_statements_pass_only_on_zero_or_the_pinned_snapshot (test_check_all.LocalCheckTests) ... ok
+test_register_suite_accepts_only_pinned_outcomes (test_check_all.LocalCheckTests) ... ok
+test_run_with_environment_records_additions (test_check_all.LocalCheckTests) ... ok
+test_skip_is_unavailable_and_listed_in_summary (test_check_all.LocalCheckTests) ... ok
+test_status_precedence (test_check_all.LocalCheckTests) ... ok
+test_suite_passes_real_tests_but_rejects_empty_and_skipped (test_check_all.LocalCheckTests) ... ok
+test_timeout_is_failure_not_unavailable (test_check_all.LocalCheckTests) ... ok
+test_timeout_must_be_finite_and_positive (test_check_all.LocalCheckTests) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 7.330s
+
+OK
+
+status: pass; exit_code: 0; reason: completed

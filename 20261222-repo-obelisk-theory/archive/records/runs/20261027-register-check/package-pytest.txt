@@ -1,0 +1,58 @@
+# tracker #57; 2026-10-27T20:06:21Z; HEAD afc0601 + uncommitted edits to .github/scripts only (package/ untouched)
+# system python3 has no pytest; interpreter borrowed read-only: /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/status-check-406531/.venv/bin/python (pytest 9.1.1, Python 3.14.7)
+# its installed obelisk points at status-check-406531; PYTHONPATH=package/src makes this checkout win:
+#  obelisk from /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/package/src/obelisk/__init__.py
+$ PYTHONPATH=package/src /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/status-check-406531/.venv/bin/python -m pytest package/tests -q -p no:cacheprovider
+
+==================================== ERRORS ====================================
+_____ ERROR collecting tests/repository/test_retained_obelisk_integrity.py _____
+ImportError while importing test module '/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/package/tests/repository/test_retained_obelisk_integrity.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Users/agent/.local/share/uv/python/cpython-3.14.7-macos-aarch64-none/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+package/tests/repository/test_retained_obelisk_integrity.py:13: in <module>
+    from obelisk_record_view import PROGRAM_PARTS, record_view, strip_program_pointer
+package/tests/repository/obelisk_record_view.py:30: in <module>
+    from oversight.tools.relocation import RECORD, current_path
+E   ModuleNotFoundError: No module named 'oversight'
+=========================== short test summary info ============================
+ERROR package/tests/repository/test_retained_obelisk_integrity.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.84s
+exit= elapsed=1s
+
+# second run 2026-10-27T20:06:29Z: the first stopped at collection (above, kept); same command with the retained-integrity module ignored, as earlier runs did
+$ PYTHONPATH=package/src /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/status-check-406531/.venv/bin/python -m pytest package/tests -q -p no:cacheprovider --ignore=package/tests/repository/test_retained_obelisk_integrity.py
+_____ InstalledWindowTests.test_console_example_writes_a_synthetic_reading _____
+
+self = <test_installed.InstalledWindowTests testMethod=test_console_example_writes_a_synthetic_reading>
+
+    def test_console_example_writes_a_synthetic_reading(self):
+        executable = Path(sys.executable).parent / ("obelisk.exe" if os.name == "nt" else "obelisk")
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "result.json"
+            result = subprocess.run(
+                [str(executable), "window", "--example", "--output", str(destination)],
+                cwd=directory, capture_output=True, text=True, check=False,
+            )
+>           self.assertEqual(result.returncode, 0, result.stderr)
+E           AssertionError: 1 != 0 : {
+E             "status": "invalid",
+E             "errors": [
+E               "Cannot read or write the window file: No such file or directory"
+E             ]
+E           }
+
+package/tests/test_installed.py:112: AssertionError
+=========================== short test summary info ============================
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_frozen_package_identity_and_candidate_blinding
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_exact_bytes_spans_and_object_referential_integrity
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_actual_adapter_and_scorer_path_catches_defects
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_independent_oracles_and_minimum_family_coverage
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_named_abstention_states_and_unknown_geometry_remain_non_numeric
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_recorded_evaluation_is_exactly_reproducible
+FAILED package/tests/test_installed.py::InstalledWindowTests::test_console_example_writes_a_synthetic_reading
+7 failed, 181 passed, 2 skipped, 38 subtests passed in 51.02s
+exit=1 elapsed=51s

@@ -1,0 +1,6 @@
+# tracker #59 registration: python3 -I .github/scripts/claims_register.py check, 2026-10-27T20:11:19Z, HEAD 3213efc plus uncommitted #59 edits
+theory/CLAIMS.jsonl is stale: run python3 .github/scripts/claims_register.py build
+exit: 1
+# tracker #59: baseline, claims_register.py check on a clean export of HEAD 3213efc (without the #59 edits)
+theory/CLAIMS.jsonl is stale: run python3 .github/scripts/claims_register.py build
+exit 1

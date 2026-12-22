@@ -1,0 +1,80 @@
+Q1 strongly connected share at m = 8 (G1)
+  HELD   N=31 s=0.05: 0/100
+  HELD   N=31 s=0.1: 0/100
+  HELD   N=31 s=0.2: 0/100
+  HELD   N=61 s=0.05: 0/100
+  HELD   N=61 s=0.1: 0/100
+  HELD   N=61 s=0.2: 0/100
+Q2 E_T* (v2, N=61) / v1 E_T (N=60), random, in 0.7-1.4
+  MISSED s=0.05 m=4 ratio 1.54
+  MISSED s=0.05 m=8 ratio 2.13
+  MISSED s=0.05 m=16 ratio 2.90
+  MISSED s=0.1 m=4 ratio 1.66
+  MISSED s=0.1 m=8 ratio 1.89
+  MISSED s=0.1 m=16 ratio 1.60
+  HELD   s=0.2 m=4 ratio 1.33
+  HELD   s=0.2 m=8 ratio 1.15
+  HELD   s=0.2 m=16 ratio 0.97
+Q3 apparent unit b/s (PIN-R), G1 N=61
+  MISSED s=0.05 m=8 in 1.1-1.6 (6.04)
+  MISSED s=0.2 m=16 in 0.9-1.15 (1.35)
+  HELD   s=0.05 b/s falls toward 1 with m: 14.34, 6.04, 3.07
+  HELD   s=0.1 b/s falls toward 1 with m: 7.63, 3.28, 1.80
+  HELD   s=0.2 b/s falls toward 1 with m: 4.92, 2.11, 1.35
+Q4 E_R, G1 N=61, m=8
+  HELD   s=0.05 0.1049 in 0.08-0.13
+  HELD   s=0.1 0.1123 in 0.09-0.14
+  HELD   s=0.2 0.1400 in 0.11-0.16
+Q5 E_RS/E_R at m=8 in 0.75-1.05
+  HELD   N=31 s=0.05 0.92
+  HELD   N=31 s=0.1 0.98
+  HELD   N=31 s=0.2 1.00
+  HELD   N=61 s=0.05 0.96
+  HELD   N=61 s=0.1 0.99
+  HELD   N=61 s=0.2 1.01
+Q6 inflation E_RS/E_S* at m=8 (s=0.05: 1.1-1.6; s=0.2: 0.95-1.2)
+  MISSED N=31 s=0.05 5.95
+  MISSED N=31 s=0.2 2.10
+  (s=0.1, not predicted) N=31 3.20
+  MISSED N=61 s=0.05 5.99
+  MISSED N=61 s=0.2 2.05
+  (s=0.1, not predicted) N=61 3.21
+Q7 E_2/E_R at m=8 in 1.3-2.5
+  HELD   N=31 s=0.05 1.55
+  HELD   N=31 s=0.1 1.74
+  HELD   N=31 s=0.2 1.46
+  HELD   N=61 s=0.05 1.49
+  HELD   N=61 s=0.1 1.52
+  HELD   N=61 s=0.2 1.51
+Q8 NO PIN rates
+  MISSED no NO PIN at m>=8 (good and length comparators): [('G2', 60, 0.05, 'adaptive', 8, 20, 0), ('G2', 60, 0.1, 'adaptive', 8, 17, 0), ('G2', 60, 0.2, 'adaptive', 8, 14, 0), ('G2', 60, 0.2, 'adaptive', 16, 21, 1), ('G2', 200, 0.2, 'adaptive', 8, 2, 0), ('G2', 200, 0.2, 'adaptive', 16, 7, 0)]
+  HELD   N=31 s=0.05 m=4 PIN-R NO PIN 0/100 (<=5%)
+  HELD   N=61 s=0.05 m=4 PIN-R NO PIN 0/100 (<=5%)
+  (always-first, not predicted) NO PIN R 50, 2 35 of 50
+Q9 G2 N=60 random m=32 E_A / v1 E_A in 0.75-1.05
+  HELD   s=0.05 ratio 1.04 (v2 0.0476, v1 0.0456)
+  HELD   s=0.1 ratio 0.99 (v2 0.0511, v1 0.0515)
+  HELD   s=0.2 ratio 0.93 (v2 0.0635, v1 0.0679)
+Q10 G2 N=200 adaptive
+  HELD   E_A m=128 s=0.05 in 0.010-0.016 (0.0147); <= 0.0111? False (odds 1/3)
+  HELD   E_A m=128 s=0.1 in 0.014-0.022 (0.0193)
+  HELD   E_L m=128 s=0.05 in 0.009-0.014 (0.0117)
+  HELD   no G2 cell m<=32 with E_A <= 0.0111 (none)
+Q11 pinned G2
+  HELD   E_R m=32 N=200 adaptive s=0.05 in 0.015-0.03 (0.0213)
+  HELD   no pinned cell m<=32 reaches 0.0111 (none)
+  HELD   none at m=128 either (odds 2/3) (none)
+Q12 length stop (G3)
+  HELD   gamma=0.1 fires 199/200 = 0.99 in 0.90-1.00
+  HELD   gamma=0.03 fires 39/200 = 0.20 in 0.15-0.60
+  HELD   gamma=0 fires 2/200 = 0.01 in 0.00-0.03
+Q13 order stop
+  HELD   always-first fires 50/50
+  MISSED good-comparator mean reversal rates in 0.1-0.3 (range 0.049-0.192)
+  MISSED order stop fires 0 times (1)
+  HELD   |beta| < 1 in all (max 0.546)
+  (G2, not predicted) order stops 0; max reversal 0.667
+Q14 fit health
+  MISSED EB converged in every fit (not converged: [('G1', 31, 0.2, 'random', 'good', 4, 6), ('G2', 60, 0.05, 'adaptive', 'good', 8, 50), ('G2', 60, 0.1, 'adaptive', 'good', 8, 50), ('G2', 60, 0.2, 'adaptive', 'good', 8, 50), ('G2', 60, 0.2, 'adaptive', 'good', 16, 33), ('G2', 200, 0.05, 'adaptive', 'good', 8, 20), ('G2', 200, 0.1, 'adaptive', 'good', 8, 20), ('G2', 200, 0.2, 'adaptive', 'good', 8, 20), ('G2', 200, 0.2, 'adaptive', 'good', 16, 20), ('G3', 61, 0.1, 'random', 'first', 8, 50)])
+  HELD   repeats 0 (0); CG caps 0
+  HELD   odd pools random arm exactly one sit-out per round (range 1.000-1.000)

@@ -1,0 +1,17 @@
+# Brief: re-pin both protocols to the #34 blobs (tracker #39)
+
+```text
+owner: quintus-prime          lead: the Obelisk head session          tracker: #39
+worktree: .claude/worktrees/obelisk-head-handover-a8d468 (branch claude/obelisk-head-handover-a8d468, HEAD 82eb724)
+no commits by the owner; the head commits
+```
+
+The lead's brief, verbatim:
+
+> tracker #39. Lead: the Obelisk head session. Work only inside /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468 (never the main checkout). Do NOT run git commit, checkout, stash, rebase or clean; the head commits. Touch only: records/runs/20261024-flow-protocol/PROTOCOL.md and records/runs/20261024-ident-protocol/PROTOCOL.md (append a v5 amendment section to each, in the style of their existing version sections, e.g. the flow protocol's §12 v3 re-pin at line ~281 and the ident protocol's §15/§16), and the new folder records/runs/20261027-protocol-repin/ (brief.md with this brief; RESULTS.md).
+>
+> Read first: CLAUDE.md; both PROTOCOL.md files in full (their §2.5 pins, version histories, and the identifiability protocol's §10 gate, which requires the flow test's recorded blobs to equal its own §2.5 pins); records/runs/20261026-software-housekeeping/RESULTS.md, review.md and errata-applied.md (tracker #34, commit c0f5c20: flow.py 694ee7f4f492 → e95d53385ea6, polar.py 18dc8c661cb8 → 2cfb7bebe382 at 851ee06 (docstring only, already on main) → d218bc27c520, worlds/flow_world.py cb0d33e1a421 → f2e499c779e5; every returned value bit-identical, 2,633,302 compared across the dense R grid, the frozen check points, the flow C7 grid and the identifiability D and G strata including lik.py predictions; LAW_STATUS and ACTIVATION_STATUS strings changed to cite W-030; the flow rerun's criteria.json and 48 of 151 output JSONs carry the old law_status string); records/runs/20261025-flow-test-rerun/RESULTS.md header and run.log (the recorded blobs the gate compares); theory/APPROVALS.jsonl W-030.
+>
+> Task: write the v5 amendments so that both protocols pin the #34 blobs together: (1) the new blob ids with the old ones and the reason (housekeeping, tracker #34; no criterion, start, grid, stop rule, decision rule or budget changes); (2) the bit-identity evidence cited by path, and the statement that no outcome on any frozen start or grid changes; (3) how the identifiability gate reads the existing v4 rerun evidence under v5: the rerun's recorded blobs are the v4 blobs, its numbers stand unchanged by construction, and the gate accepts v4-blob evidence for v5 pins exactly because of the cited bit-identity record (say this explicitly as a rule, or require a rerun; pick the one that keeps the protocol honest and say why); (4) note the law_status text difference in criteria.json and the outputs as text only; (5) verify the new blob ids yourself with `git hash-object` on the committed files at c0f5c20 and that nothing else pinned moved (list every pinned blob with its current id). Freeze what downstream reliance needs and nothing more. The amendment is prepared on the branch and is put to Will before it is used; write that in the amendment's status line, quoting the last re-pin's authority ("Yes, put the fix and the identifiability protocol on main, re-pin the protocol, and start the motion test", Will, 2026-10-24).
+>
+> Report: first line "tracker #39", what was written in a few lines, then "STATUS: done | done, not run: <what> | blocked: <on what>", then files changed (no commits).

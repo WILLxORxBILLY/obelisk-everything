@@ -1,0 +1,95 @@
+P1 bar: no cell with m<=32 has E_T <= 0.0111
+  HELD   smallest E_T 0.0351 at N=200 s=0.05 adaptive m=32
+  HELD   smallest E_T in 0.025-0.04 (measured 0.0351)
+  MISSED random N=60 s=0.05 m=32 E_T in 0.025-0.04 (0.0513)
+  MISSED random N=200 s=0.05 m=32 E_T in 0.025-0.04 (0.0523)
+  HELD   E_L <= 0.0111 in at most one cell (cells: [])
+  HELD   adaptive N=200 s=0.05 m=32 E_L in 0.010-0.018 (0.0160); bar hit? False
+  HELD   adaptive N=60 s=0.05 m=32 E_L floor in 0.020-0.03 (0.0242)
+P1 relaxed bar (0.0333 scale)
+  MISSED random s=0.05 m=32 E_T meets 0.0333 (0.0513)
+  HELD   E_T never meets it at s>=0.1, m<=32
+  HELD   adaptive s=0.05 E_L meets it from m=16, N=60 (0.0301)
+  MISSED adaptive s=0.05 E_L meets it from m=16, N=200 (0.0376)
+  HELD   adaptive s=0.1 N=200 m=32 E_L meets it (0.0316)
+P2 random arm E_T, N=60, bands
+  HELD   s=0.05 m=2 0.2260 in 0.140-0.240
+  MISSED s=0.05 m=4 0.1757 in 0.090-0.160
+  MISSED s=0.05 m=8 0.1145 in 0.050-0.090
+  MISSED s=0.05 m=16 0.0687 in 0.035-0.060
+  MISSED s=0.05 m=32 0.0513 in 0.025-0.042
+  HELD   s=0.1 m=2 0.2071 in 0.150-0.250
+  HELD   s=0.1 m=4 0.1521 in 0.100-0.170
+  HELD   s=0.1 m=8 0.1090 in 0.065-0.110
+  MISSED s=0.1 m=16 0.0858 in 0.047-0.080
+  MISSED s=0.1 m=32 0.0611 in 0.034-0.056
+  HELD   s=0.2 m=2 0.2127 in 0.160-0.260
+  HELD   s=0.2 m=4 0.1741 in 0.120-0.210
+  HELD   s=0.2 m=8 0.1423 in 0.090-0.150
+  HELD   s=0.2 m=16 0.1083 in 0.065-0.110
+  HELD   s=0.2 m=32 0.0752 in 0.047-0.078
+  P2 bands held: 9 of 15
+  HELD   N=200 within 10% of N=60 everywhere (ratio range 0.96-1.02)
+  HELD   log-log slope m=8..32, s=0.1 in -0.6..-0.4 (-0.42)
+  HELD   log-log slope m=8..32, s=0.2 in -0.6..-0.4 (-0.46)
+  MISSED s=0.05 slope m=2..8 in -1.0..-0.7 (-0.49)
+P3 random arm ratios (all cells, both N)
+  MISSED E_A/E_T in 0.9-1.0 (range 0.82-1.00; held in 17 of 30)
+  MISSED E_L/E_T in 0.85-1.05 (range 0.31-1.00; held in 16 of 30)
+  (approx.) edge/interior error ratio, m>=8: range 1.02-1.99; in 1.2-1.5 for 8 of 18 (approximation: edges taken as 20% of passages)
+P4 adaptive arm
+  HELD   m<=4 adaptive within 20% of random (ratios 0.82-1.04)
+  HELD   s=0.05 m=32 E_L N60 0.0242 in 0.018-0.032
+  HELD   s=0.05 m=32 E_L N200 0.0160 in 0.010-0.018
+  HELD   s=0.05 m=32 E_T N60 0.0417 in 0.022-0.065
+  HELD   s=0.05 m=32 E_T N200 0.0351 in 0.018-0.045
+  HELD   s=0.1 m=32 E_L N60 0.0346 in 0.025-0.045
+  HELD   s=0.1 m=32 E_L N200 0.0316 in 0.018-0.032
+  HELD   s=0.1 m=32 E_T N60 0.0462 in 0.030-0.070
+  HELD   s=0.1 m=32 E_T N200 0.0665 in 0.030-0.070
+  HELD   s=0.2 m=32 E_L N60 0.0562 in 0.038-0.065
+  MISSED s=0.2 m=32 E_L N200 0.0698 in 0.034-0.060
+  HELD   s=0.2 m=32 E_T N60 0.0638 in 0.045-0.095
+  MISSED s=0.2 m=32 E_T N200 0.1112 in 0.045-0.100
+  P4 m=32 bands held: 10 of 12
+  HELD   E_L adaptive < E_L random at m=32 everywhere
+  MISSED E_T adaptive within +-30% of random at m=32 (ratios 0.81, 0.76, 0.85, 0.67, 1.09, 1.53)
+P5 drift
+  HELD   adaptive N=200 s=0.05 m=32 E_T/E_L >= 1.5 (2.20)
+  MISSED same cell E_A/E_T in 0.5-0.9 (0.47)
+  MISSED random E_T/E_L <= 1.2 everywhere (max 3.28; held in 17 of 30)
+P6 E_S within +-15% of E_T everywhere (no bias)
+  MISSED held in 25 of 60 cells; E_S/E_T range 0.30-1.01
+  (post-hoc, not predicted) E_S/E_A range 0.34-1.41; within +-15% in 26 of 60
+P7 bias adversary (N=60)
+  s=0.05 random m=8: E_T 0.1165 (pred 0.1150) | E_S 0.0704 vs E_T0 0.1145: MISSED | E_2/E_T 0.61: MISSED | E_2-E_S 0.0002
+  s=0.05 random m=32: E_T 0.0526 (pred 0.0523) | E_S 0.0449 vs E_T0 0.0513: HELD   | E_2/E_T 0.87: HELD   | E_2-E_S 0.0009
+  s=0.05 adaptive m=8: E_T 0.0743 (pred 0.0740) | E_S 0.0559 vs E_T0 0.0733: MISSED | E_2/E_T 0.78: MISSED | E_2-E_S 0.0021
+  s=0.05 adaptive m=32: E_T 0.0435 (pred 0.0428) | E_S 0.0362 vs E_T0 0.0417: HELD   | E_2/E_T 0.84: MISSED | E_2-E_S 0.0003
+  s=0.1 random m=8: E_T 0.1071 (pred 0.1094) | E_S 0.1015 vs E_T0 0.1090: HELD   | E_2/E_T 0.96: HELD   | E_2-E_S 0.0014
+  s=0.1 random m=32: E_T 0.0644 (pred 0.0619) | E_S 0.0584 vs E_T0 0.0611: HELD   | E_2/E_T 0.94: HELD   | E_2-E_S 0.0020
+  s=0.1 adaptive m=8: E_T 0.1209 (pred 0.1230) | E_S 0.0958 vs E_T0 0.1226: MISSED | E_2/E_T 0.79: MISSED | E_2-E_S -0.0004
+  s=0.1 adaptive m=32: E_T 0.0500 (pred 0.0473) | E_S 0.0426 vs E_T0 0.0462: HELD   | E_2/E_T 0.88: HELD   | E_2-E_S 0.0013
+  HELD   adaptive s=0.05 m=32 E_T/E_S in 1.05-1.25 (1.20; no-bias main grid gives 1.22)
+P7b extension N=200
+  MISSED s=0.05 random E_T 64 0.0382 in 0.018-0.030
+  HELD   s=0.05 random E_T 128 0.0212 in 0.013-0.022
+  HELD   s=0.05 adaptive E_L 64 0.0125 in 0.009-0.016
+  HELD   s=0.05 adaptive E_L 128 0.0115 in 0.009-0.016
+  HELD   s=0.1 random E_T 64 0.0381 in 0.025-0.040
+  HELD   s=0.1 random E_T 128 0.0252 in 0.018-0.030
+  HELD   s=0.1 adaptive E_L 64 0.0201 in 0.014-0.025
+  HELD   s=0.1 adaptive E_L 128 0.0175 in 0.013-0.023
+  HELD   s=0.2 random E_T 64 0.0490 in 0.035-0.056
+  HELD   s=0.2 random E_T 128 0.0342 in 0.025-0.040
+  HELD   s=0.2 adaptive E_L 64 0.0385 in 0.025-0.043
+  HELD   s=0.2 adaptive E_L 128 0.0282 in 0.020-0.035
+  P7b bands held: 11 of 12
+  HELD   random misses 0.0111 at m=128 for every s (best 0.0212)
+  MISSED adaptive s=0.05 E_L(128)/E_L(32) >= 0.8 (0.72)
+  MISSED adaptive E_T at m=128 > 0.02 at every s (0.0166, 0.0204, 0.0296)
+  HELD   no extension cell reaches 0.0111 in E_T
+  HELD   adaptive E_L at s=0.05 does not reach 0.0111 (predicted miss, odds 1 in 3 for a hit; best 0.0115)
+P9 fit health
+  HELD   no non-convergence, no CG cap (0, 0)
+  MISSED adaptive repeat pairs zero at N=200 and a handful at N=60 m=32 (N=200 m=32 mean 55.8; N=60 m=32 mean 69.0)

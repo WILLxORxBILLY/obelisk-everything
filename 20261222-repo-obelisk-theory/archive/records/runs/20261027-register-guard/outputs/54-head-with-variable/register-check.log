@@ -1,0 +1,5 @@
+cwd: /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468
+command: ["/Library/Developer/CommandLineTools/usr/bin/python3", "-I", "-B", "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/claims_register.py", "check"]
+theory/CLAIMS.jsonl is stale: run python3 .github/scripts/claims_register.py build
+
+status: known; exit_code: 1; reason: KNOWN STATE, not a pass of plain check: register stale by design: hand notes (tc_applied, tc_note) the builder never writes; carrier lines with dated notes, which the builder refuses (tracker #68); build forbidden until tracker #48

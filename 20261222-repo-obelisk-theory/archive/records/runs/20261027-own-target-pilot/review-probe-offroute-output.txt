@@ -1,0 +1,158 @@
+# starscream reviewer probe, tracker #55: off-route targets (review.md). NOT committed in advance of its runs.
+# Produced by review-probe-offroute.py run from an empty directory: /usr/bin/python3 -u review-probe-offroute.py CACHE.json 3 <mode>
+# (cache blob 5ec09901ab51; pilot at f8cb96c). Sections in run order. off_in, off_out and off_quad come from the script as copied
+# (off_in and off_out ran before the angle diagnostic line was added; their targets are unchanged by it).
+# off_any ran on an earlier draft of the script (target departure > 0.1 instead of > 0.03); it is not cited in review.md.
+
+===== mode off_any =====
+[off_any] targets: phi deg quartiles [4, 79, 155, 272] target departure min/median/max 0.103 0.765 2.115
+[off_any] cand b sigma 0.01 n 2 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/1, decided cells 4
+    pass (tent/sector/sweep truth): M 480/480, 479/480, 480/480; G1 93/480, 118/480, 98/480; G2 51/480, 45/480, 63/480; G3 2/480, 3/480, 5/480; all 8/480, 3/480, 15/480
+    route err 50.0% (dec 0/2/2); free_cell err 50.0% (dec 0/2/2); free_global err 50.0% (dec 0/2/2)
+      route: cells named tent/sector/sweep by nominal drawing tent: 0/0/0; sector: 0/0/0; sweep: 0/2/2 | pooled batch names tent: 0/0/0; sector: 0/0/0; sweep: 1/0/0
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 0/0/0; sector: 0/0/0; sweep: 0/2/2 | pooled batch names tent: 0/0/0; sector: 0/0/0; sweep: 0/1/0
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 0/0/0; sector: 0/0/0; sweep: 0/2/2 | pooled batch names tent: 0/0/0; sector: 0/0/0; sweep: 1/0/0
+[off_any] cand b sigma 0.01 n 2 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 469/480, 467/480, 479/480; G1 34/480, 53/480, 27/480; G2 51/480, 45/480, 63/480; G3 0/480, 0/480, 0/480; all 5/480, 0/480, 3/480
+[off_any] cand b sigma 0.01 n 5 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 8/8/8, decided cells 387
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 404/480, 393/480, 402/480; G2 165/480, 135/480, 180/480; G3 1/480, 1/480, 5/480; all 131/480, 103/480, 153/480
+    route err 63.0% (dec 18/194/175); free_cell err 63.8% (dec 8/195/184); free_global err 62.0% (dec 80/147/160)
+      route: cells named tent/sector/sweep by nominal drawing tent: 5/70/56; sector: 4/59/40; sweep: 9/65/79 | pooled batch names tent: 0/5/3; sector: 0/8/0; sweep: 0/0/8
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 1/72/58; sector: 4/56/43; sweep: 3/67/83 | pooled batch names tent: 0/7/1; sector: 0/8/0; sweep: 0/0/8
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 30/57/44; sector: 30/37/36; sweep: 20/53/80 | pooled batch names tent: 1/5/2; sector: 8/0/0; sweep: 1/0/7
+[off_any] cand b sigma 0.01 n 5 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 8/8/8, decided cells 299
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 479/480; G1 336/480, 337/480, 328/480; G2 165/480, 135/480, 180/480; G3 0/480, 0/480, 0/480; all 94/480, 77/480, 128/480
+    route err 58.9% (dec 8/166/125); free_cell err 58.9% (dec 2/168/129); free_global err 59.9% (dec 57/133/109)
+      route: cells named tent/sector/sweep by nominal drawing tent: 3/56/35; sector: 1/53/23; sweep: 4/57/67 | pooled batch names tent: 0/6/2; sector: 0/8/0; sweep: 0/0/8
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 1/58/35; sector: 1/52/24; sweep: 0/58/70 | pooled batch names tent: 0/8/0; sector: 0/8/0; sweep: 0/0/8
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 16/49/29; sector: 23/39/15; sweep: 18/45/65 | pooled batch names tent: 2/3/3; sector: 5/3/0; sweep: 1/0/7
+[off_any] cand b sigma 0.03 n 2 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 337/480, 327/480, 350/480; G1 11/480, 12/480, 10/480; G2 92/480, 85/480, 104/480; G3 5/480, 2/480, 4/480; all 2/480, 2/480, 4/480
+[off_any] cand b sigma 0.03 n 2 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 266/480, 281/480, 284/477; G1 0/480, 2/480, 0/477; G2 92/480, 85/480, 104/477; G3 0/480, 0/480, 0/477; all 0/480, 0/480, 0/477
+[off_any] cand b sigma 0.03 n 5 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 7/6/8, decided cells 145
+    pass (tent/sector/sweep truth): M 413/480, 400/480, 415/480; G1 109/480, 130/480, 103/480; G2 201/480, 176/480, 226/480; G3 5/480, 4/480, 4/480; all 53/480, 37/480, 63/480
+    route err 66.9% (dec 9/62/74); free_cell err 65.5% (dec 18/65/62); free_global err 70.3% (dec 31/63/51)
+      route: cells named tent/sector/sweep by nominal drawing tent: 1/24/25; sector: 4/13/15; sweep: 4/25/34 | pooled batch names tent: 0/3/4; sector: 1/3/2; sweep: 0/0/8
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 6/24/20; sector: 6/14/12; sweep: 6/27/30 | pooled batch names tent: 0/3/4; sector: 0/3/3; sweep: 0/0/8
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 8/26/16; sector: 8/12/12; sweep: 15/25/23 | pooled batch names tent: 1/4/2; sector: 4/1/1; sweep: 2/2/4
+[off_any] cand b sigma 0.03 n 5 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/3, decided cells 13
+    pass (tent/sector/sweep truth): M 372/480, 346/480, 365/480; G1 19/480, 32/480, 20/480; G2 202/480, 178/480, 226/480; G3 0/480, 0/480, 0/480; all 14/480, 8/480, 18/480
+    route err 23.1% (dec 0/3/10); free_cell err 46.2% (dec 3/3/7); free_global err 38.5% (dec 2/3/8)
+      route: cells named tent/sector/sweep by nominal drawing tent: 0/0/0; sector: 0/0/0; sweep: 0/3/10 | pooled batch names tent: 0/0/0; sector: 0/0/0; sweep: 0/0/3
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 0/0/0; sector: 0/0/0; sweep: 3/3/7 | pooled batch names tent: 0/0/0; sector: 0/0/0; sweep: 0/0/3
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 0/0/0; sector: 0/0/0; sweep: 2/3/8 | pooled batch names tent: 0/0/0; sector: 0/0/0; sweep: 1/0/2
+wall 45.2
+
+===== mode off_in =====
+[off_in] targets: phi deg quartiles [135, 179, 226, 278] target departure min/median/max 0.031 0.45 1.32
+[off_in] cand b sigma 0.01 n 2 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 6/5/8, decided cells 105
+    pass (tent/sector/sweep truth): M 476/480, 480/480, 480/480; G1 126/480, 106/480, 154/480; G2 186/480, 146/480, 126/480; G3 4/480, 2/480, 5/480; all 35/480, 33/480, 50/480
+    route err 63.8% (dec 17/41/47); free_cell err 64.8% (dec 10/43/52); free_global err 64.8% (dec 23/36/46)
+      route: cells named tent/sector/sweep by nominal drawing tent: 6/8/15; sector: 0/13/13; sweep: 11/20/19 | pooled batch names tent: 1/0/5; sector: 2/2/1; sweep: 7/1/0
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 3/8/18; sector: 0/13/13; sweep: 7/22/21 | pooled batch names tent: 0/0/6; sector: 1/2/2; sweep: 3/2/3
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 6/5/18; sector: 5/12/9; sweep: 12/19/19 | pooled batch names tent: 1/0/5; sector: 2/2/1; sweep: 3/3/2
+[off_in] cand b sigma 0.01 n 2 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 473/480, 478/480, 478/480; G1 56/480, 35/480, 63/480; G2 186/480, 146/480, 126/480; G3 0/480, 0/480, 0/480; all 13/480, 4/480, 16/480
+[off_in] cand b sigma 0.01 n 5 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 8/8/8, decided cells 894
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 430/480, 439/480, 453/480; G2 350/480, 329/480, 301/480; G3 3/480, 1/480, 1/480; all 304/480, 300/480, 290/480
+    route err 68.1% (dec 84/420/390); free_cell err 69.1% (dec 0/460/434); free_global err 70.1% (dec 184/370/340)
+      route: cells named tent/sector/sweep by nominal drawing tent: 31/138/135; sector: 23/138/139; sweep: 30/144/116 | pooled batch names tent: 0/0/8; sector: 0/8/0; sweep: 1/7/0
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 0/156/148; sector: 0/145/155; sweep: 0/159/131 | pooled batch names tent: 0/0/8; sector: 0/8/0; sweep: 0/8/0
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 48/111/145; sector: 96/114/90; sweep: 40/145/105 | pooled batch names tent: 3/0/5; sector: 6/2/0; sweep: 0/8/0
+[off_in] cand b sigma 0.01 n 5 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 8/8/8, decided cells 751
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 349/480, 374/480, 399/480; G2 350/480, 329/480, 301/480; G3 0/480, 0/480, 0/480; all 232/480, 250/480, 269/480
+    route err 66.4% (dec 69/358/324); free_cell err 67.1% (dec 0/392/359); free_global err 69.0% (dec 155/325/271)
+      route: cells named tent/sector/sweep by nominal drawing tent: 24/101/107; sector: 15/123/112; sweep: 30/134/105 | pooled batch names tent: 0/0/8; sector: 0/8/0; sweep: 1/7/0
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 0/116/116; sector: 0/127/123; sweep: 0/149/120 | pooled batch names tent: 0/0/8; sector: 0/8/0; sweep: 0/8/0
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 36/88/108; sector: 76/104/70; sweep: 43/133/93 | pooled batch names tent: 4/0/4; sector: 5/3/0; sweep: 0/8/0
+[off_in] cand b sigma 0.03 n 2 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 348/475, 387/475, 400/475; G1 11/475, 12/475, 12/475; G2 201/475, 160/475, 151/475; G3 3/475, 2/475, 2/475; all 4/475, 4/475, 6/475
+[off_in] cand b sigma 0.03 n 2 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 281/473, 323/473, 339/473; G1 1/473, 1/473, 2/473; G2 201/473, 161/473, 151/473; G3 0/473, 0/473, 0/473; all 0/473, 0/473, 1/473
+[off_in] cand b sigma 0.03 n 5 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 8/8/8, decided cells 324
+    pass (tent/sector/sweep truth): M 416/475, 439/478, 450/476; G1 136/475, 132/478, 170/476; G2 319/475, 322/478, 320/476; G3 4/475, 4/478, 1/476; all 95/475, 99/478, 130/476
+    route err 65.1% (dec 30/149/145); free_cell err 64.2% (dec 1/158/165); free_global err 69.1% (dec 34/154/136)
+      route: cells named tent/sector/sweep by nominal drawing tent: 9/34/52; sector: 6/52/41; sweep: 15/63/52 | pooled batch names tent: 1/0/7; sector: 0/6/2; sweep: 3/5/0
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 0/33/62; sector: 0/56/43; sweep: 1/69/60 | pooled batch names tent: 0/0/8; sector: 0/5/3; sweep: 0/6/2
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 5/33/57; sector: 15/50/34; sweep: 14/71/45 | pooled batch names tent: 0/2/6; sector: 0/4/4; sweep: 0/8/0
+[off_in] cand b sigma 0.03 n 5 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 2/2/6, decided cells 51
+    pass (tent/sector/sweep truth): M 377/474, 400/475, 417/474; G1 22/474, 17/475, 46/474; G2 321/474, 321/475, 320/474; G3 0/474, 0/475, 0/474; all 18/474, 15/475, 39/474
+    route err 62.7% (dec 5/22/24); free_cell err 58.8% (dec 0/24/27); free_global err 60.8% (dec 3/25/23)
+      route: cells named tent/sector/sweep by nominal drawing tent: 1/1/7; sector: 1/4/3; sweep: 3/17/14 | pooled batch names tent: 0/0/2; sector: 0/1/1; sweep: 2/3/1
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 0/1/8; sector: 0/5/3; sweep: 0/18/16 | pooled batch names tent: 0/0/2; sector: 0/1/1; sweep: 0/5/1
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 1/2/6; sector: 0/5/3; sweep: 2/18/14 | pooled batch names tent: 0/1/1; sector: 0/1/1; sweep: 1/5/0
+wall 42.5
+
+===== mode off_out =====
+[off_out] targets: phi deg quartiles [1, 34, 77, 130] target departure min/median/max 0.183 1.092 2.085
+[off_out] cand b sigma 0.01 n 2 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 480/480, 479/480, 479/480; G1 158/480, 157/480, 143/480; G2 0/480, 0/480, 0/480; G3 3/480, 3/480, 2/480; all 0/480, 0/480, 0/480
+[off_out] cand b sigma 0.01 n 2 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 478/480, 470/480, 472/480; G1 69/480, 67/480, 54/480; G2 0/480, 0/480, 0/480; G3 0/480, 0/480, 0/480; all 0/480, 0/480, 0/480
+[off_out] cand b sigma 0.01 n 5 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 445/480, 431/480, 432/480; G2 5/480, 6/480, 9/480; G3 2/480, 1/480, 3/480; all 5/480, 6/480, 5/480
+[off_out] cand b sigma 0.01 n 5 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 479/480; G1 391/480, 406/480, 370/480; G2 5/480, 6/480, 9/480; G3 0/480, 0/480, 0/480; all 1/480, 3/480, 2/480
+[off_out] cand b sigma 0.03 n 2 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 403/480, 394/480, 371/480; G1 8/480, 14/480, 7/480; G2 15/480, 20/480, 15/480; G3 5/480, 3/480, 2/480; all 0/480, 0/480, 1/480
+[off_out] cand b sigma 0.03 n 2 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 341/480, 350/480, 320/480; G1 0/480, 0/480, 0/480; G2 15/480, 21/480, 15/480; G3 0/480, 0/480, 0/480; all 0/480, 0/480, 0/480
+[off_out] cand b sigma 0.03 n 5 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 5/2/2, decided cells 50
+    pass (tent/sector/sweep truth): M 447/480, 437/480, 424/480; G1 155/480, 170/480, 149/480; G2 89/480, 73/480, 87/480; G3 2/480, 2/480, 4/480; all 37/480, 21/480, 27/480
+    route err 72.0% (dec 5/19/26); free_cell err 54.0% (dec 23/23/4); free_global err 54.0% (dec 23/23/4)
+      route: cells named tent/sector/sweep by nominal drawing tent: 3/11/14; sector: 0/4/5; sweep: 2/4/7 | pooled batch names tent: 0/3/2; sector: 0/0/2; sweep: 0/0/2
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 16/12/0; sector: 2/5/2; sweep: 5/6/2 | pooled batch names tent: 4/1/0; sector: 1/0/1; sweep: 2/0/0
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 16/12/0; sector: 2/5/2; sweep: 5/6/2 | pooled batch names tent: 4/1/0; sector: 1/0/1; sweep: 2/0/0
+[off_out] cand b sigma 0.03 n 5 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 418/480, 417/480, 403/480; G1 37/480, 43/480, 28/480; G2 90/480, 74/480, 89/480; G3 0/480, 0/480, 0/480; all 13/480, 8/480, 8/480
+wall 50.4
+
+===== mode off_quad =====
+[off_quad] targets: phi deg quartiles [182, 204, 227, 249] target departure min/median/max 0.03 0.325 1.203
+[off_quad] angle from target direction to the nearest drawing's 5-look route direction (deg): min 0.1, q1 3.9, median 10.3, q3 21.3, max 36.5; route directions (deg) seed 0: [-130, -150, -124]
+[off_quad] cand b sigma 0.01 n 2 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 8/8/8, decided cells 216
+    pass (tent/sector/sweep truth): M 472/480, 473/480, 470/480; G1 98/480, 76/480, 99/480; G2 292/480, 309/480, 312/480; G3 1/480, 1/480, 1/480; all 76/480, 58/480, 82/480
+    route err 61.6% (dec 50/104/62); free_cell err 63.0% (dec 27/111/78); free_global err 61.6% (dec 82/74/60)
+      route: cells named tent/sector/sweep by nominal drawing tent: 26/36/14; sector: 9/29/20; sweep: 15/39/28 | pooled batch names tent: 5/3/0; sector: 3/3/2; sweep: 6/2/0
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 17/38/21; sector: 4/30/24; sweep: 6/43/33 | pooled batch names tent: 1/7/0; sector: 0/4/4; sweep: 1/6/1
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 35/22/19; sector: 11/27/20; sweep: 36/25/21 | pooled batch names tent: 8/0/0; sector: 3/1/4; sweep: 7/1/0
+[off_quad] cand b sigma 0.01 n 2 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 5/2/6, decided cells 55
+    pass (tent/sector/sweep truth): M 470/480, 469/480, 466/480; G1 31/480, 24/480, 33/480; G2 292/480, 309/480, 312/480; G3 0/480, 0/480, 0/480; all 28/480, 20/480, 29/480
+    route err 70.9% (dec 15/26/14); free_cell err 69.1% (dec 9/28/18); free_global err 69.1% (dec 18/22/15)
+      route: cells named tent/sector/sweep by nominal drawing tent: 7/10/4; sector: 1/3/4; sweep: 7/13/6 | pooled batch names tent: 4/1/0; sector: 1/0/1; sweep: 2/4/0
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 6/10/5; sector: 0/3/5; sweep: 3/15/8 | pooled batch names tent: 3/2/0; sector: 0/1/1; sweep: 1/4/1
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 8/8/5; sector: 1/3/4; sweep: 9/11/6 | pooled batch names tent: 4/1/0; sector: 0/0/2; sweep: 3/3/0
+[off_quad] cand b sigma 0.01 n 5 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 8/8/8, decided cells 1240
+    pass (tent/sector/sweep truth): M 476/480, 474/480, 475/480; G1 415/480, 410/480, 415/480; G2 470/480, 474/480, 477/480; G3 4/480, 1/480, 4/480; all 415/480, 410/480, 415/480
+    route err 64.0% (dec 194/571/475); free_cell err 66.5% (dec 1/628/611); free_global err 68.2% (dec 451/390/399)
+      route: cells named tent/sector/sweep by nominal drawing tent: 88/179/148; sector: 58/192/160; sweep: 48/200/167 | pooled batch names tent: 8/0/0; sector: 8/0/0; sweep: 8/0/0
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 1/204/210; sector: 0/212/198; sweep: 0/212/203 | pooled batch names tent: 0/8/0; sector: 0/8/0; sweep: 0/8/0
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 132/140/143; sector: 162/127/121; sweep: 157/123/135 | pooled batch names tent: 8/0/0; sector: 8/0/0; sweep: 8/0/0
+[off_quad] cand b sigma 0.01 n 5 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 8/8/8, decided cells 986
+    pass (tent/sector/sweep truth): M 474/480, 472/480, 472/480; G1 329/480, 322/480, 335/480; G2 470/480, 474/480, 477/480; G3 0/480, 0/480, 0/480; all 329/480, 322/480, 335/480
+    route err 64.7% (dec 155/461/370); free_cell err 67.2% (dec 1/503/482); free_global err 68.2% (dec 321/325/340)
+      route: cells named tent/sector/sweep by nominal drawing tent: 69/142/118; sector: 49/150/123; sweep: 37/169/129 | pooled batch names tent: 8/0/0; sector: 8/0/0; sweep: 8/0/0
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 1/158/170; sector: 0/166/156; sweep: 0/179/156 | pooled batch names tent: 0/8/0; sector: 0/8/0; sweep: 0/8/0
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 92/108/129; sector: 91/121/110; sweep: 138/96/101 | pooled batch names tent: 8/0/0; sector: 7/0/1; sweep: 8/0/0
+[off_quad] cand b sigma 0.03 n 2 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 1/0/0, decided cells 4
+    pass (tent/sector/sweep truth): M 339/475, 339/475, 340/475; G1 11/475, 11/475, 7/475; G2 310/475, 322/475, 318/475; G3 2/475, 3/475, 2/475; all 10/475, 9/475, 4/475
+    route err 75.0% (dec 1/1/2); free_cell err 75.0% (dec 1/2/1); free_global err 50.0% (dec 2/1/1)
+      route: cells named tent/sector/sweep by nominal drawing tent: 1/1/2; sector: 0/0/0; sweep: 0/0/0 | pooled batch names tent: 0/1/0; sector: 0/0/0; sweep: 0/0/0
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 1/2/1; sector: 0/0/0; sweep: 0/0/0 | pooled batch names tent: 0/1/0; sector: 0/0/0; sweep: 0/0/0
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 2/1/1; sector: 0/0/0; sweep: 0/0/0 | pooled batch names tent: 1/0/0; sector: 0/0/0; sweep: 0/0/0
+[off_quad] cand b sigma 0.03 n 2 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 279/473, 249/473, 263/473; G1 0/473, 0/473, 0/473; G2 308/473, 321/473, 318/473; G3 0/473, 0/473, 0/473; all 0/473, 0/473, 0/473
+[off_quad] cand b sigma 0.03 n 5 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 8/8/8, decided cells 322
+    pass (tent/sector/sweep truth): M 417/475, 414/475, 421/475; G1 122/475, 95/475, 109/475; G2 419/475, 432/475, 430/475; G3 3/475, 4/475, 4/475; all 121/475, 95/475, 106/475
+    route err 64.3% (dec 62/161/99); free_cell err 68.6% (dec 2/184/136); free_global err 67.7% (dec 74/142/106)
+      route: cells named tent/sector/sweep by nominal drawing tent: 32/60/29; sector: 12/48/35; sweep: 18/53/35 | pooled batch names tent: 2/6/0; sector: 3/4/1; sweep: 4/4/0
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 1/72/48; sector: 1/53/41; sweep: 0/59/47 | pooled batch names tent: 0/7/1; sector: 0/4/4; sweep: 0/5/3
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 29/56/36; sector: 12/44/39; sweep: 33/42/31 | pooled batch names tent: 0/7/1; sector: 0/1/7; sweep: 4/2/2
+[off_quad] cand b sigma 0.03 n 5 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 5/1/2, decided cells 35
+    pass (tent/sector/sweep truth): M 365/473, 356/473, 361/473; G1 25/473, 17/473, 22/473; G2 415/473, 427/473, 427/473; G3 0/473, 0/473, 0/473; all 25/473, 17/473, 22/473
+    route err 62.9% (dec 8/17/10); free_cell err 80.0% (dec 0/21/14); free_global err 82.9% (dec 3/21/11)
+      route: cells named tent/sector/sweep by nominal drawing tent: 7/11/4; sector: 1/2/2; sweep: 0/4/4 | pooled batch names tent: 1/4/0; sector: 0/0/1; sweep: 0/1/1
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 0/14/8; sector: 0/3/2; sweep: 0/4/4 | pooled batch names tent: 0/4/1; sector: 0/0/1; sweep: 0/1/1
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 1/15/6; sector: 1/2/2; sweep: 1/4/3 | pooled batch names tent: 0/3/2; sector: 0/0/1; sweep: 1/1/0
+wall 53.0

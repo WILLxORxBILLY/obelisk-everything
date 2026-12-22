@@ -1,0 +1,359 @@
+own_target_pilot (tracker #55): predictions.md sha256 eb53eba2107cd2538c528763241830e1b163ca8e6baa18699eed4f448d008a65; HEAD f8cb96c86ca69d089a8e63eb681bcc96c0d167f7; predictions last committed: f8cb96c86ca69d089a8e63eb681bcc96c0d167f7 2026-10-27T15:00:43-05:00; cwd /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/own55/run-empty; cache blob 5ec09901ab51; inputs uncommitted: ?? records/runs/20261027-own-target-pilot/own-target-output.txt
+targets built: d* range (0.1, 0.5), 5.6 s
+  tent: stands already at their target (do not move) 7/60; own_route stands first held at look k (k = 1..5) [7, 6, 10, 11, 6], held by look 5 in total 40/60; own_chord first step median 0.148 (min 0.004, max 0.350); largest world length used 26 records
+  sector: stands already at their target (do not move) 7/60; own_route stands first held at look k (k = 1..5) [3, 7, 6, 11, 9], held by look 5 in total 36/60; own_chord first step median 0.151 (min 0.004, max 0.356); largest world length used 26 records
+  sweep: stands already at their target (do not move) 7/60; own_route stands first held at look k (k = 1..5) [15, 16, 11, 7, 4], held by look 5 in total 53/60; own_chord first step median 0.151 (min 0.004, max 0.364); largest world length used 26 records
+wall 161.5 s for part 1's worlds and scores after the grid load
+wall 0.1 s for part 2
+[equal] cand b sigma 0.01 n 2 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 0/8/8, decided cells 475
+    pass (tent/sector/sweep truth): M 480/480, 471/480, 480/480; G1 2/480, 65/480, 410/480; G2 325/480, 380/480, 476/480; G3 2/480, 3/480, 11/480; all 2/480, 65/480, 410/480
+    route err 9.3% (dec 39/70/366); free_cell err 6.9% (dec 28/70/377); free_global err 4.2% (dec 20/65/390)
+[equal] cand b sigma 0.01 n 2 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 0/3/8, decided cells 350
+    pass (tent/sector/sweep truth): M 477/480, 456/480, 477/480; G1 0/480, 25/480, 337/480; G2 325/480, 380/480, 476/480; G3 0/480, 0/480, 0/480; all 0/480, 25/480, 337/480
+    route err 8.6% (dec 28/15/307); free_cell err 6.3% (dec 20/15/315); free_global err 3.7% (dec 13/13/324)
+[equal] cand b sigma 0.01 n 5 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 8/8/8, decided cells 1114
+    pass (tent/sector/sweep truth): M 477/480, 477/480, 477/480; G1 321/480, 320/480, 476/480; G2 472/480, 455/480, 480/480; G3 4/480, 5/480, 107/480; all 320/480, 320/480, 474/480
+    route err 10.3% (dec 305/342/467); free_cell err 8.8% (dec 302/342/470); free_global err 3.9% (dec 337/320/457)
+[equal] cand b sigma 0.01 n 5 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 8/8/8, decided cells 934
+    pass (tent/sector/sweep truth): M 476/480, 475/480, 476/480; G1 197/480, 265/480, 473/480; G2 472/480, 455/480, 480/480; G3 0/480, 0/480, 29/480; all 197/480, 265/480, 472/480
+    route err 11.2% (dec 191/284/459); free_cell err 9.9% (dec 184/285/465); free_global err 5.1% (dec 207/270/457)
+[equal] cand b sigma 0.03 n 2 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/8, decided cells 63
+    pass (tent/sector/sweep truth): M 451/475, 342/475, 464/475; G1 5/475, 8/475, 64/475; G2 351/475, 339/475, 418/475; G3 3/475, 2/475, 3/475; all 5/475, 5/475, 63/475
+    route err 20.6% (dec 9/4/50); free_cell err 11.1% (dec 3/4/56); free_global err 14.3% (dec 8/1/54)
+[equal] cand b sigma 0.03 n 2 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 394/472, 299/472, 457/472; G1 0/472, 0/472, 12/472; G2 349/472, 339/472, 418/472; G3 0/472, 0/472, 0/472; all 0/472, 0/472, 12/472
+[equal] cand b sigma 0.03 n 5 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 4/8/8, decided cells 528
+    pass (tent/sector/sweep truth): M 466/475, 437/475, 466/475; G1 34/475, 99/475, 409/475; G2 401/475, 412/475, 472/475; G3 3/475, 5/475, 8/475; all 33/475, 98/475, 407/475
+    route err 25.4% (dec 110/120/298); free_cell err 19.9% (dec 85/123/320); free_global err 16.9% (dec 94/102/332)
+[equal] cand b sigma 0.03 n 5 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 0/1/8, decided cells 286
+    pass (tent/sector/sweep truth): M 454/472, 408/472, 455/472; G1 2/472, 18/472, 282/472; G2 395/472, 408/472, 469/472; G3 0/472, 0/472, 0/472; all 2/472, 18/472, 282/472
+    route err 24.5% (dec 61/13/212); free_cell err 19.2% (dec 45/14/227); free_global err 17.8% (dec 50/5/231)
+[decel_in] cand b sigma 0.01 n 2 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 4/480, 4/480, 4/480; G2 257/480, 257/480, 257/480; G3 1/480, 1/480, 1/480; all 4/480, 4/480, 4/480
+[decel_in] cand b sigma 0.01 n 2 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 479/480, 479/480, 479/480; G1 1/480, 1/480, 1/480; G2 257/480, 257/480, 257/480; G3 0/480, 0/480, 0/480; all 1/480, 1/480, 1/480
+[decel_in] cand b sigma 0.01 n 5 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 8/8/8, decided cells 747
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 250/480, 250/480, 250/480; G2 472/480, 472/480, 472/480; G3 2/480, 2/480, 2/480; all 249/480, 249/480, 249/480
+    route err 66.7% (dec 6/741/0); free_cell err 66.7% (dec 0/747/0); free_global err 66.7% (dec 288/459/0)
+[decel_in] cand b sigma 0.01 n 5 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 6/6/6, decided cells 99
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 36/480, 36/480, 36/480; G2 472/480, 472/480, 472/480; G3 0/480, 0/480, 0/480; all 36/480, 36/480, 36/480
+    route err 66.7% (dec 6/93/0); free_cell err 66.7% (dec 0/99/0); free_global err 66.7% (dec 27/72/0)
+[decel_in] cand b sigma 0.03 n 2 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 116/475, 116/475, 116/475; G1 6/475, 6/475, 6/475; G2 319/475, 319/475, 319/475; G3 1/475, 1/475, 1/475; all 2/475, 2/475, 2/475
+[decel_in] cand b sigma 0.03 n 2 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 23/472, 23/472, 23/472; G1 0/472, 0/472, 0/472; G2 319/472, 319/472, 319/472; G3 0/472, 0/472, 0/472; all 0/472, 0/472, 0/472
+[decel_in] cand b sigma 0.03 n 5 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 262/475, 262/475, 262/475; G1 12/475, 12/475, 12/475; G2 357/475, 357/475, 357/475; G3 2/475, 2/475, 2/475; all 7/475, 7/475, 7/475
+[decel_in] cand b sigma 0.03 n 5 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 121/472, 121/472, 121/472; G1 1/472, 1/472, 1/472; G2 355/472, 355/472, 355/472; G3 0/472, 0/472, 0/472; all 0/472, 0/472, 0/472
+[own_chord] cand b sigma 0.01 n 2 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 8/8/8, decided cells 472
+    pass (tent/sector/sweep truth): M 385/480, 387/480, 387/480; G1 152/480, 159/480, 161/480; G2 421/480, 414/480, 421/480; G3 1/480, 1/480, 2/480; all 152/480, 159/480, 161/480
+    route err 5.3% (dec 175/159/138); free_cell err 8.1% (dec 118/163/191); free_global err 15.5% (dec 107/178/187)
+      route: cells named tent/sector/sweep by nominal drawing tent: 151/0/1; sector: 0/159/0; sweep: 24/0/137 | pooled batch names tent: 8/0/0; sector: 0/8/0; sweep: 0/0/8
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 116/4/32; sector: 0/159/0; sweep: 2/0/159 | pooled batch names tent: 8/0/0; sector: 0/8/0; sweep: 0/0/8
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 95/15/42; sector: 0/159/0; sweep: 12/4/145 | pooled batch names tent: 8/0/0; sector: 0/8/0; sweep: 0/0/8
+[own_chord] cand b sigma 0.01 n 2 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 8/8/8, decided cells 267
+    pass (tent/sector/sweep truth): M 374/480, 374/480, 373/480; G1 82/480, 95/480, 90/480; G2 421/480, 414/480, 421/480; G3 0/480, 0/480, 0/480; all 82/480, 95/480, 90/480
+    route err 3.4% (dec 89/95/83); free_cell err 4.9% (dec 69/97/101); free_global err 9.0% (dec 62/98/107)
+      route: cells named tent/sector/sweep by nominal drawing tent: 81/0/1; sector: 0/95/0; sweep: 8/0/82 | pooled batch names tent: 8/0/0; sector: 0/8/0; sweep: 0/0/8
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 69/2/11; sector: 0/95/0; sweep: 0/0/90 | pooled batch names tent: 8/0/0; sector: 0/8/0; sweep: 0/0/8
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 60/3/19; sector: 0/95/0; sweep: 2/0/88 | pooled batch names tent: 8/0/0; sector: 0/8/0; sweep: 0/0/8
+[own_chord] cand b sigma 0.01 n 5 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 8/8/8, decided cells 1057
+    pass (tent/sector/sweep truth): M 403/480, 402/480, 405/480; G1 351/480, 353/480, 353/480; G2 430/480, 431/480, 428/480; G3 5/480, 3/480, 5/480; all 351/480, 353/480, 353/480
+    route err 10.2% (dec 393/354/310); free_cell err 33.2% (dec 0/375/682); free_global err 41.1% (dec 39/499/519)
+      route: cells named tent/sector/sweep by nominal drawing tent: 318/6/27; sector: 5/348/0; sweep: 70/0/283 | pooled batch names tent: 8/0/0; sector: 0/8/0; sweep: 0/0/8
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 0/22/329; sector: 0/353/0; sweep: 0/0/353 | pooled batch names tent: 0/0/8; sector: 0/8/0; sweep: 0/0/8
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 24/128/199; sector: 2/315/36; sweep: 13/56/284 | pooled batch names tent: 0/3/5; sector: 0/8/0; sweep: 0/0/8
+[own_chord] cand b sigma 0.01 n 5 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 8/8/8, decided cells 982
+    pass (tent/sector/sweep truth): M 388/480, 389/480, 389/480; G1 325/480, 327/480, 330/480; G2 430/480, 431/480, 428/480; G3 0/480, 0/480, 0/480; all 325/480, 327/480, 330/480
+    route err 9.1% (dec 370/328/284); free_cell err 33.1% (dec 0/346/636); free_global err 39.3% (dec 41/452/489)
+      route: cells named tent/sector/sweep by nominal drawing tent: 303/4/18; sector: 3/324/0; sweep: 64/0/266 | pooled batch names tent: 8/0/0; sector: 0/8/0; sweep: 0/0/8
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 0/19/306; sector: 0/327/0; sweep: 0/0/330 | pooled batch names tent: 0/0/8; sector: 0/8/0; sweep: 0/0/8
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 24/107/194; sector: 4/300/23; sweep: 13/45/272 | pooled batch names tent: 0/0/8; sector: 0/8/0; sweep: 0/0/8
+[own_chord] cand b sigma 0.03 n 2 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 326/476, 320/476, 330/476; G1 18/476, 21/476, 19/476; G2 383/476, 364/476, 367/476; G3 2/476, 2/476, 2/476; all 13/476, 16/476, 14/476
+[own_chord] cand b sigma 0.03 n 2 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 280/473, 287/473, 287/473; G1 1/473, 1/473, 2/473; G2 382/473, 363/473, 366/473; G3 0/473, 0/473, 0/473; all 1/473, 1/473, 2/473
+[own_chord] cand b sigma 0.03 n 5 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 8/8/8, decided cells 516
+    pass (tent/sector/sweep truth): M 353/479, 354/479, 356/479; G1 171/479, 175/479, 176/479; G2 407/479, 409/479, 409/479; G3 3/479, 3/479, 2/479; all 169/479, 173/479, 174/479
+    route err 23.6% (dec 196/187/133); free_cell err 33.9% (dec 3/238/275); free_global err 36.6% (dec 10/250/256)
+      route: cells named tent/sector/sweep by nominal drawing tent: 125/20/24; sector: 11/161/1; sweep: 60/6/108 | pooled batch names tent: 8/0/0; sector: 0/8/0; sweep: 1/0/7
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 2/60/107; sector: 0/172/1; sweep: 1/6/167 | pooled batch names tent: 0/1/7; sector: 0/8/0; sweep: 0/0/8
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 6/65/98; sector: 0/168/5; sweep: 4/17/153 | pooled batch names tent: 0/1/7; sector: 0/8/0; sweep: 0/0/8
+[own_chord] cand b sigma 0.03 n 5 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 8/8/8, decided cells 274
+    pass (tent/sector/sweep truth): M 337/475, 338/475, 340/475; G1 89/475, 93/475, 92/475; G2 403/475, 405/475, 404/475; G3 0/475, 0/475, 0/475; all 89/475, 93/475, 92/475
+    route err 17.5% (dec 112/97/65); free_cell err 32.8% (dec 0/119/155); free_global err 33.6% (dec 1/124/149)
+      route: cells named tent/sector/sweep by nominal drawing tent: 77/5/7; sector: 2/91/0; sweep: 33/1/58 | pooled batch names tent: 8/0/0; sector: 0/8/0; sweep: 1/0/7
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 0/25/64; sector: 0/93/0; sweep: 0/1/91 | pooled batch names tent: 0/0/8; sector: 0/8/0; sweep: 0/0/8
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 1/27/61; sector: 0/93/0; sweep: 0/4/88 | pooled batch names tent: 0/2/6; sector: 0/8/0; sweep: 0/0/8
+[own_chord_08] cand b sigma 0.01 n 2 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 364/480, 364/480, 364/480; G1 2/480, 2/480, 2/480; G2 336/480, 313/480, 326/480; G3 1/480, 1/480, 2/480; all 2/480, 2/480, 2/480
+[own_chord_08] cand b sigma 0.01 n 2 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 347/480, 347/480, 346/480; G1 0/480, 0/480, 0/480; G2 336/480, 313/480, 326/480; G3 0/480, 0/480, 0/480; all 0/480, 0/480, 0/480
+[own_chord_08] cand b sigma 0.01 n 5 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 8/8/8, decided cells 507
+    pass (tent/sector/sweep truth): M 383/480, 386/480, 384/480; G1 162/480, 177/480, 168/480; G2 406/480, 407/480, 407/480; G3 3/480, 3/480, 3/480; all 162/480, 177/480, 168/480
+    route err 7.7% (dec 187/178/142); free_cell err 14.4% (dec 91/184/232); free_global err 19.1% (dec 85/210/212)
+      route: cells named tent/sector/sweep by nominal drawing tent: 155/3/4; sector: 2/175/0; sweep: 30/0/138 | pooled batch names tent: 8/0/0; sector: 0/8/0; sweep: 0/0/8
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 90/7/65; sector: 0/177/0; sweep: 1/0/167 | pooled batch names tent: 7/0/1; sector: 0/8/0; sweep: 0/0/8
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 82/21/59; sector: 0/176/1; sweep: 3/13/152 | pooled batch names tent: 4/0/4; sector: 0/8/0; sweep: 0/0/8
+[own_chord_08] cand b sigma 0.01 n 5 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 8/8/8, decided cells 272
+    pass (tent/sector/sweep truth): M 377/480, 376/480, 377/480; G1 88/480, 91/480, 93/480; G2 406/480, 407/480, 407/480; G3 0/480, 0/480, 0/480; all 88/480, 91/480, 93/480
+    route err 4.8% (dec 95/91/86); free_cell err 14.3% (dec 49/94/129); free_global err 14.3% (dec 49/96/127)
+      route: cells named tent/sector/sweep by nominal drawing tent: 85/1/2; sector: 1/90/0; sweep: 9/0/84 | pooled batch names tent: 8/0/0; sector: 0/8/0; sweep: 0/0/8
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 49/3/36; sector: 0/91/0; sweep: 0/0/93 | pooled batch names tent: 6/0/2; sector: 0/8/0; sweep: 0/0/8
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 49/5/34; sector: 0/91/0; sweep: 0/0/93 | pooled batch names tent: 5/0/3; sector: 0/8/0; sweep: 0/0/8
+[own_chord_08] cand b sigma 0.03 n 2 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 215/476, 219/476, 222/476; G1 6/476, 7/476, 6/476; G2 348/476, 332/476, 349/476; G3 1/476, 2/476, 2/476; all 1/476, 2/476, 1/476
+[own_chord_08] cand b sigma 0.03 n 2 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 160/473, 162/473, 162/473; G1 0/473, 0/473, 0/473; G2 347/473, 331/473, 348/473; G3 0/473, 0/473, 0/473; all 0/473, 0/473, 0/473
+[own_chord_08] cand b sigma 0.03 n 5 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 328/479, 333/479, 331/479; G1 11/479, 14/479, 10/479; G2 344/479, 346/479, 344/479; G3 2/479, 5/479, 2/479; all 8/479, 11/479, 7/479
+[own_chord_08] cand b sigma 0.03 n 5 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/0, decided cells 0
+    pass (tent/sector/sweep truth): M 290/475, 296/475, 297/475; G1 1/475, 1/475, 1/475; G2 340/475, 342/475, 340/475; G3 0/475, 0/475, 0/475; all 1/475, 1/475, 1/475
+[own_route] cand b sigma 0.01 n 2 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 6/8/8, decided cells 465
+    pass (tent/sector/sweep truth): M 402/480, 402/480, 402/480; G1 33/480, 70/480, 368/480; G2 330/480, 386/480, 444/480; G3 2/480, 3/480, 9/480; all 33/480, 70/480, 368/480
+    route err 8.8% (dec 41/75/349); free_cell err 6.7% (dec 1/82/382); free_global err 14.2% (dec 6/125/334)
+      route: cells named tent/sector/sweep by nominal drawing tent: 15/2/10; sector: 0/70/0; sweep: 26/3/339 | pooled batch names tent: 6/0/0; sector: 0/8/0; sweep: 0/0/8
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 1/7/19; sector: 0/70/0; sweep: 0/5/363 | pooled batch names tent: 0/0/6; sector: 0/8/0; sweep: 0/0/8
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 5/12/10; sector: 0/70/0; sweep: 1/43/324 | pooled batch names tent: 1/4/1; sector: 0/8/0; sweep: 0/0/8
+[own_route] cand b sigma 0.01 n 2 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 0/3/8, decided cells 341
+    pass (tent/sector/sweep truth): M 394/480, 397/480, 394/480; G1 13/480, 26/480, 329/480; G2 330/480, 386/480, 444/480; G3 0/480, 0/480, 0/480; all 12/480, 26/480, 328/480
+    route err 6.7% (dec 22/14/305); free_cell err 0.6% (dec 0/15/326); free_global err 9.1% (dec 0/44/297)
+      route: cells named tent/sector/sweep by nominal drawing tent: 0/0/0; sector: 0/13/0; sweep: 22/1/305 | pooled batch names tent: 0/0/0; sector: 0/3/0; sweep: 0/0/8
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 0/0/0; sector: 0/13/0; sweep: 0/2/326 | pooled batch names tent: 0/0/0; sector: 0/3/0; sweep: 0/0/8
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 0/0/0; sector: 0/13/0; sweep: 0/31/297 | pooled batch names tent: 0/0/0; sector: 0/3/0; sweep: 0/0/8
+[own_route] cand b sigma 0.01 n 5 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 8/8/8, decided cells 1059
+    pass (tent/sector/sweep truth): M 404/480, 403/480, 405/480; G1 315/480, 355/480, 392/480; G2 435/480, 442/480, 441/480; G3 4/480, 4/480, 33/480; all 314/480, 354/480, 391/480
+    route err 7.6% (dec 304/355/400); free_cell err 23.4% (dec 77/384/598); free_global err 29.0% (dec 83/481/495)
+      route: cells named tent/sector/sweep by nominal drawing tent: 271/6/37; sector: 6/346/2; sweep: 27/3/361 | pooled batch names tent: 8/0/0; sector: 0/8/0; sweep: 0/0/8
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 77/27/210; sector: 0/350/4; sweep: 0/7/384 | pooled batch names tent: 0/0/8; sector: 0/8/0; sweep: 0/0/8
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 82/65/167; sector: 0/348/6; sweep: 1/68/322 | pooled batch names tent: 0/0/8; sector: 0/8/0; sweep: 0/0/8
+[own_route] cand b sigma 0.01 n 5 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 8/8/8, decided cells 940
+    pass (tent/sector/sweep truth): M 394/480, 395/480, 398/480; G1 252/480, 312/480, 380/480; G2 435/480, 442/480, 441/480; G3 0/480, 0/480, 3/480; all 249/480, 312/480, 379/480
+    route err 6.4% (dec 245/317/378); free_cell err 24.0% (dec 28/338/574); free_global err 29.8% (dec 36/430/474)
+      route: cells named tent/sector/sweep by nominal drawing tent: 218/4/27; sector: 1/311/0; sweep: 26/2/351 | pooled batch names tent: 8/0/0; sector: 0/8/0; sweep: 0/0/8
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 28/21/200; sector: 0/312/0; sweep: 0/5/374 | pooled batch names tent: 0/0/8; sector: 0/8/0; sweep: 0/0/8
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 36/53/160; sector: 0/311/1; sweep: 0/66/313 | pooled batch names tent: 0/0/8; sector: 0/8/0; sweep: 0/0/8
+[own_route] cand b sigma 0.03 n 2 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/8, decided cells 96
+    pass (tent/sector/sweep truth): M 360/476, 327/476, 362/476; G1 10/476, 8/476, 103/476; G2 352/476, 340/476, 422/476; G3 3/476, 2/476, 2/476; all 4/476, 4/476, 96/476
+    route err 25.0% (dec 20/4/72); free_cell err 10.4% (dec 5/5/86); free_global err 9.4% (dec 2/7/87)
+      route: cells named tent/sector/sweep by nominal drawing tent: 0/0/0; sector: 0/0/0; sweep: 20/4/72 | pooled batch names tent: 0/0/0; sector: 0/0/0; sweep: 0/0/8
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 0/0/0; sector: 0/0/0; sweep: 5/5/86 | pooled batch names tent: 0/0/0; sector: 0/0/0; sweep: 0/0/8
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 0/0/0; sector: 0/0/0; sweep: 2/7/87 | pooled batch names tent: 0/0/0; sector: 0/0/0; sweep: 0/0/8
+[own_route] cand b sigma 0.03 n 2 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 0/0/3, decided cells 15
+    pass (tent/sector/sweep truth): M 324/473, 293/473, 343/473; G1 0/473, 0/473, 27/473; G2 351/473, 339/473, 421/473; G3 0/473, 0/473, 0/473; all 0/473, 0/473, 23/473
+    route err 26.7% (dec 3/1/11); free_cell err 13.3% (dec 1/1/13); free_global err 13.3% (dec 1/1/13)
+      route: cells named tent/sector/sweep by nominal drawing tent: 0/0/0; sector: 0/0/0; sweep: 3/1/11 | pooled batch names tent: 0/0/0; sector: 0/0/0; sweep: 1/0/2
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 0/0/0; sector: 0/0/0; sweep: 1/1/13 | pooled batch names tent: 0/0/0; sector: 0/0/0; sweep: 0/0/3
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 0/0/0; sector: 0/0/0; sweep: 1/1/13 | pooled batch names tent: 0/0/0; sector: 0/0/0; sweep: 0/0/3
+[own_route] cand b sigma 0.03 n 5 check-sigma x1.0: batches with a result (tent/sector/sweep truth, of 8 each) 8/8/8, decided cells 561
+    pass (tent/sector/sweep truth): M 360/479, 357/479, 360/479; G1 84/479, 153/479, 337/479; G2 400/479, 412/479, 431/479; G3 2/479, 5/479, 3/479; all 79/479, 150/479, 332/479
+    route err 24.1% (dec 119/159/283); free_cell err 15.7% (dec 12/183/366); free_global err 22.5% (dec 19/208/334)
+      route: cells named tent/sector/sweep by nominal drawing tent: 36/14/29; sector: 10/138/2; sweep: 73/7/252 | pooled batch names tent: 8/0/0; sector: 0/8/0; sweep: 0/0/8
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 5/26/48; sector: 0/150/0; sweep: 7/7/318 | pooled batch names tent: 0/0/8; sector: 0/8/0; sweep: 0/0/8
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 5/26/48; sector: 0/147/3; sweep: 14/35/283 | pooled batch names tent: 0/0/8; sector: 0/8/0; sweep: 0/0/8
+[own_route] cand b sigma 0.03 n 5 check-sigma x1.25: batches with a result (tent/sector/sweep truth, of 8 each) 0/6/8, decided cells 296
+    pass (tent/sector/sweep truth): M 344/475, 343/475, 344/475; G1 10/475, 36/475, 266/475; G2 398/475, 409/475, 429/475; G3 0/475, 0/475, 0/475; all 10/475, 36/475, 266/475
+    route err 20.3% (dec 59/30/207); free_cell err 4.4% (dec 10/33/253); free_global err 8.8% (dec 5/51/240)
+      route: cells named tent/sector/sweep by nominal drawing tent: 0/0/0; sector: 1/29/0; sweep: 58/1/207 | pooled batch names tent: 0/0/0; sector: 0/6/0; sweep: 0/0/8
+      free_cell: cells named tent/sector/sweep by nominal drawing tent: 0/0/0; sector: 0/30/0; sweep: 10/3/253 | pooled batch names tent: 0/0/0; sector: 0/6/0; sweep: 0/0/8
+      free_global: cells named tent/sector/sweep by nominal drawing tent: 0/0/0; sector: 0/30/0; sweep: 5/21/240 | pooled batch names tent: 0/0/0; sector: 0/6/0; sweep: 0/0/8
+PART 2: near-surface timing (package lone-cell routes; speed = distance per unit rule time; fall = rate of fall of departure; t = rule time at which departure reaches the level)
+  [gradient | sector | seed 4, start departure 0.442] run status landed, end time 2.158, landed at 2.1583
+      departure 0.5   : not reached
+      departure 0.3   : speed 0.25249, fall 0.35109, t 0.3486
+      departure 0.2   : speed 0.19421, fall 0.27232, t 0.6714; local exponent of speed 0.647, of fall 0.627
+      departure 0.1   : speed 0.13346, fall 0.18832, t 1.1073; local exponent of speed 0.541, of fall 0.532
+      departure 0.05  : speed 0.094778, fall 0.13396, t 1.4175; local exponent of speed 0.494, of fall 0.491
+      departure 0.02  : speed 0.059932, fall 0.084749, t 1.6913; local exponent of speed 0.500, of fall 0.500
+      departure 0.01  : speed 0.042886, fall 0.060649, t 1.8287; local exponent of speed 0.483, of fall 0.483
+      departure 0.005 : speed 0.030457, fall 0.043073, t 1.9257; local exponent of speed 0.494, of fall 0.494
+      departure 0.002 : speed 0.01924, fall 0.02721, t 2.0115; local exponent of speed 0.501, of fall 0.501
+      departure 0.001 : speed 0.013619, fall 0.01926, t 2.0548; local exponent of speed 0.499, of fall 0.498
+  [gradient | sector | seed 0, start departure 0.762] run status landed, end time 3.870, landed at 3.8696
+      departure 0.5   : speed 0.30169, fall 0.41074, t 0.4779
+      departure 0.3   : speed 0.17766, fall 0.24501, t 1.1112; local exponent of speed 1.037, of fall 1.011
+      departure 0.2   : speed 0.13063, fall 0.18217, t 1.5842; local exponent of speed 0.758, of fall 0.731
+      departure 0.1   : speed 0.087357, fall 0.12304, t 2.2471; local exponent of speed 0.581, of fall 0.566
+      departure 0.05  : speed 0.061461, fall 0.086829, t 2.7260; local exponent of speed 0.507, of fall 0.503
+      departure 0.02  : speed 0.039206, fall 0.055437, t 3.1489; local exponent of speed 0.491, of fall 0.490
+      departure 0.01  : speed 0.027767, fall 0.039267, t 3.3612; local exponent of speed 0.498, of fall 0.498
+      departure 0.005 : speed 0.019404, fall 0.027441, t 3.5107; local exponent of speed 0.517, of fall 0.517
+      departure 0.002 : speed 0.012439, fall 0.017592, t 3.6432; local exponent of speed 0.485, of fall 0.485
+      departure 0.001 : speed 0.0086981, fall 0.012301, t 3.7099; local exponent of speed 0.516, of fall 0.516
+  [gradient | sector | seed 1, start departure 1.145] run status landed, end time 3.449, landed at 3.4489
+      departure 0.5   : speed 0.34881, fall 0.47644, t 0.7714
+      departure 0.3   : speed 0.21787, fall 0.30199, t 1.3002; local exponent of speed 0.921, of fall 0.893
+      departure 0.2   : speed 0.16493, fall 0.23081, t 1.6783; local exponent of speed 0.687, of fall 0.663
+      departure 0.1   : speed 0.1124, fall 0.1585, t 2.1957; local exponent of speed 0.553, of fall 0.542
+      departure 0.05  : speed 0.079894, fall 0.1129, t 2.5657; local exponent of speed 0.492, of fall 0.489
+      departure 0.02  : speed 0.050553, fall 0.071484, t 2.8921; local exponent of speed 0.499, of fall 0.499
+      departure 0.01  : speed 0.036178, fall 0.051162, t 3.0561; local exponent of speed 0.483, of fall 0.483
+      departure 0.005 : speed 0.025222, fall 0.035669, t 3.1716; local exponent of speed 0.520, of fall 0.520
+      departure 0.002 : speed 0.016235, fall 0.02296, t 3.2740; local exponent of speed 0.481, of fall 0.481
+      departure 0.001 : speed 0.011279, fall 0.015951, t 3.3256; local exponent of speed 0.525, of fall 0.525
+  [gradient | sweep | seed 4, start departure 0.442] run status landed, end time 0.933, landed at 0.9325
+      departure 0.5   : not reached
+      departure 0.3   : speed 0.62069, fall 0.86686, t 0.1410
+      departure 0.2   : speed 0.46877, fall 0.65898, t 0.2728; local exponent of speed 0.692, of fall 0.676
+      departure 0.1   : speed 0.30922, fall 0.4366, t 0.4569; local exponent of speed 0.600, of fall 0.594
+      departure 0.05  : speed 0.21311, fall 0.30125, t 0.5932; local exponent of speed 0.537, of fall 0.535
+      departure 0.02  : speed 0.13169, fall 0.18623, t 0.7168; local exponent of speed 0.525, of fall 0.525
+      departure 0.01  : speed 0.093463, fall 0.13218, t 0.7799; local exponent of speed 0.495, of fall 0.495
+      departure 0.005 : speed 0.0654, fall 0.092488, t 0.8247; local exponent of speed 0.515, of fall 0.515
+      departure 0.002 : speed 0.041642, fall 0.05889, t 0.8644; local exponent of speed 0.493, of fall 0.493
+      departure 0.001 : speed 0.029148, fall 0.041222, t 0.8845; local exponent of speed 0.515, of fall 0.515
+  [gradient | sweep | seed 0, start departure 0.762] run status landed, end time 0.982, landed at 0.9822
+      departure 0.5   : speed 1.0963, fall 1.5025, t 0.1415
+      departure 0.3   : speed 0.71969, fall 1.0042, t 0.3037; local exponent of speed 0.824, of fall 0.789
+      departure 0.2   : speed 0.54526, fall 0.76613, t 0.4173; local exponent of speed 0.685, of fall 0.667
+      departure 0.1   : speed 0.36015, fall 0.50844, t 0.5753; local exponent of speed 0.598, of fall 0.592
+      departure 0.05  : speed 0.24636, fall 0.34826, t 0.6921; local exponent of speed 0.548, of fall 0.546
+      departure 0.02  : speed 0.15315, fall 0.21657, t 0.7980; local exponent of speed 0.519, of fall 0.518
+      departure 0.01  : speed 0.10796, fall 0.15268, t 0.8518; local exponent of speed 0.504, of fall 0.504
+      departure 0.005 : speed 0.076855, fall 0.10869, t 0.8900; local exponent of speed 0.490, of fall 0.490
+      departure 0.002 : speed 0.048119, fall 0.06805, t 0.9240; local exponent of speed 0.511, of fall 0.511
+      departure 0.001 : speed 0.034323, fall 0.04854, t 0.9411; local exponent of speed 0.487, of fall 0.487
+  [gradient | sweep | seed 1, start departure 1.145] run status landed, end time 1.600, landed at 1.6003
+      departure 0.5   : speed 0.76751, fall 1.0562, t 0.3793
+      departure 0.3   : speed 0.49768, fall 0.69601, t 0.6119; local exponent of speed 0.848, of fall 0.816
+      departure 0.2   : speed 0.3757, fall 0.52854, t 0.7762; local exponent of speed 0.693, of fall 0.679
+      departure 0.1   : speed 0.24754, fall 0.3496, t 1.0059; local exponent of speed 0.602, of fall 0.596
+      departure 0.05  : speed 0.16824, fall 0.23784, t 1.1764; local exponent of speed 0.557, of fall 0.556
+      departure 0.02  : speed 0.10601, fall 0.14992, t 1.3309; local exponent of speed 0.504, of fall 0.504
+      departure 0.01  : speed 0.073462, fall 0.10389, t 1.4096; local exponent of speed 0.529, of fall 0.529
+      departure 0.005 : speed 0.052298, fall 0.07396, t 1.4654; local exponent of speed 0.490, of fall 0.490
+      departure 0.002 : speed 0.032735, fall 0.046295, t 1.5152; local exponent of speed 0.511, of fall 0.511
+      departure 0.001 : speed 0.023353, fall 0.033027, t 1.5402; local exponent of speed 0.487, of fall 0.487
+  [gradient | tent | seed 4, start departure 0.442] run status landed, end time 1.324, landed at 1.3237
+      departure 0.5   : not reached
+      departure 0.3   : speed 0.36869, fall 0.52053, t 0.2527
+      departure 0.2   : speed 0.31148, fall 0.44014, t 0.4605; local exponent of speed 0.416, of fall 0.414
+      departure 0.1   : speed 0.22804, fall 0.32243, t 0.7215; local exponent of speed 0.450, of fall 0.449
+      departure 0.05  : speed 0.1642, fall 0.23221, t 0.9009; local exponent of speed 0.474, of fall 0.474
+      departure 0.02  : speed 0.1044, fall 0.14765, t 1.0577; local exponent of speed 0.494, of fall 0.494
+      departure 0.01  : speed 0.074829, fall 0.10582, t 1.1359; local exponent of speed 0.480, of fall 0.480
+      departure 0.005 : speed 0.053509, fall 0.075673, t 1.1912; local exponent of speed 0.484, of fall 0.484
+      departure 0.002 : speed 0.033601, fall 0.047519, t 1.2401; local exponent of speed 0.508, of fall 0.508
+      departure 0.001 : speed 0.023987, fall 0.033922, t 1.2647; local exponent of speed 0.486, of fall 0.486
+  [gradient | tent | seed 0, start departure 0.762] run status landed, end time 1.688, landed at 1.6884
+      departure 0.5   : speed 0.47382, fall 0.66634, t 0.3655
+      departure 0.3   : speed 0.39247, fall 0.55379, t 0.6919; local exponent of speed 0.369, of fall 0.362
+      departure 0.2   : speed 0.33283, fall 0.47018, t 0.8867; local exponent of speed 0.407, of fall 0.404
+      departure 0.1   : speed 0.24569, fall 0.34735, t 1.1304; local exponent of speed 0.438, of fall 0.437
+      departure 0.05  : speed 0.17898, fall 0.25309, t 1.2972; local exponent of speed 0.457, of fall 0.457
+      departure 0.02  : speed 0.11427, fall 0.1616, t 1.4423; local exponent of speed 0.490, of fall 0.490
+      departure 0.01  : speed 0.081821, fall 0.11571, t 1.5149; local exponent of speed 0.482, of fall 0.482
+      departure 0.005 : speed 0.056862, fall 0.080414, t 1.5659; local exponent of speed 0.525, of fall 0.525
+      departure 0.002 : speed 0.036682, fall 0.051876, t 1.6112; local exponent of speed 0.478, of fall 0.478
+      departure 0.001 : speed 0.025441, fall 0.035979, t 1.6339; local exponent of speed 0.528, of fall 0.528
+  [gradient | tent | seed 1, start departure 1.145] run status landed, end time 2.365, landed at 2.3655
+      departure 0.5   : speed 0.43622, fall 0.61462, t 0.9010
+      departure 0.3   : speed 0.35776, fall 0.50521, t 1.2568; local exponent of speed 0.388, of fall 0.384
+      departure 0.2   : speed 0.30156, fall 0.42617, t 1.4711; local exponent of speed 0.422, of fall 0.420
+      departure 0.1   : speed 0.22111, fall 0.31263, t 1.7410; local exponent of speed 0.448, of fall 0.447
+      departure 0.05  : speed 0.15817, fall 0.22368, t 1.9270; local exponent of speed 0.483, of fall 0.483
+      departure 0.02  : speed 0.10271, fall 0.14525, t 2.0894; local exponent of speed 0.471, of fall 0.471
+      departure 0.01  : speed 0.071825, fall 0.10158, t 2.1707; local exponent of speed 0.516, of fall 0.516
+      departure 0.005 : speed 0.050873, fall 0.071945, t 2.2279; local exponent of speed 0.498, of fall 0.498
+      departure 0.002 : speed 0.032172, fall 0.045498, t 2.2787; local exponent of speed 0.500, of fall 0.500
+      departure 0.001 : speed 0.022802, fall 0.032247, t 2.3043; local exponent of speed 0.497, of fall 0.497
+  [gradient_x_departure | sector | seed 4, start departure 0.442] run status time, end time 256.000, landed at None
+      departure 0.5   : not reached
+      departure 0.3   : speed 0.075596, fall 0.10512, t 0.9605
+      departure 0.2   : speed 0.038791, fall 0.054392, t 2.2813; local exponent of speed 1.646, of fall 1.625
+      departure 0.1   : speed 0.013366, fall 0.018859, t 5.3735; local exponent of speed 1.537, of fall 1.528
+      departure 0.05  : speed 0.0046578, fall 0.0065833, t 9.7735; local exponent of speed 1.521, of fall 1.518
+      departure 0.02  : speed 0.0012117, fall 0.0017135, t 18.5301; local exponent of speed 1.469, of fall 1.469
+      departure 0.01  : speed 0.00042569, fall 0.000602, t 28.3209; local exponent of speed 1.509, of fall 1.509
+      departure 0.005 : speed 0.00014944, fall 0.00021134, t 42.1240; local exponent of speed 1.510, of fall 1.510
+      departure 0.002 : speed 3.8533e-05, fall 5.4493e-05, t 69.6073; local exponent of speed 1.479, of fall 1.479
+      departure 0.001 : speed 1.3503e-05, fall 1.9096e-05, t 100.4506; local exponent of speed 1.513, of fall 1.513
+  [gradient_x_departure | sector | seed 0, start departure 0.762] run status time, end time 256.000, landed at None
+      departure 0.5   : speed 0.15056, fall 0.20498, t 0.7847
+      departure 0.3   : speed 0.053265, fall 0.073458, t 2.4384; local exponent of speed 2.034, of fall 2.009
+      departure 0.2   : speed 0.026073, fall 0.036359, t 4.3773; local exponent of speed 1.762, of fall 1.734
+      departure 0.1   : speed 0.0087277, fall 0.012293, t 9.0856; local exponent of speed 1.579, of fall 1.564
+      departure 0.05  : speed 0.0030246, fall 0.0042731, t 15.8823; local exponent of speed 1.529, of fall 1.525
+      departure 0.02  : speed 0.00078742, fall 0.0011134, t 29.4149; local exponent of speed 1.469, of fall 1.468
+      departure 0.01  : speed 0.00027674, fall 0.00039136, t 44.5416; local exponent of speed 1.509, of fall 1.508
+      departure 0.005 : speed 9.7175e-05, fall 0.00013742, t 65.8569; local exponent of speed 1.510, of fall 1.510
+      departure 0.002 : speed 2.5076e-05, fall 3.5462e-05, t 108.2583; local exponent of speed 1.478, of fall 1.478
+      departure 0.001 : speed 8.7861e-06, fall 1.2425e-05, t 155.8580; local exponent of speed 1.513, of fall 1.513
+  [gradient_x_departure | sector | seed 1, start departure 1.145] run status time, end time 256.000, landed at None
+      departure 0.5   : speed 0.17401, fall 0.23768, t 1.0728
+      departure 0.3   : speed 0.065174, fall 0.090342, t 2.4500; local exponent of speed 1.922, of fall 1.894
+      departure 0.2   : speed 0.032915, fall 0.046063, t 3.9980; local exponent of speed 1.685, of fall 1.661
+      departure 0.1   : speed 0.011118, fall 0.015678, t 7.6693; local exponent of speed 1.566, of fall 1.555
+      departure 0.05  : speed 0.0038593, fall 0.005454, t 12.9383; local exponent of speed 1.526, of fall 1.523
+      departure 0.02  : speed 0.00099296, fall 0.0014041, t 23.3364; local exponent of speed 1.482, of fall 1.481
+      departure 0.01  : speed 0.00034939, fall 0.0004941, t 35.0456; local exponent of speed 1.507, of fall 1.507
+      departure 0.005 : speed 0.00012284, fall 0.00017372, t 51.5665; local exponent of speed 1.508, of fall 1.508
+      departure 0.002 : speed 3.159e-05, fall 4.4674e-05, t 84.1713; local exponent of speed 1.482, of fall 1.482
+      departure 0.001 : speed 1.1086e-05, fall 1.5677e-05, t 121.0423; local exponent of speed 1.511, of fall 1.511
+  [gradient_x_departure | sweep | seed 4, start departure 0.442] run status time, end time 64.000, landed at None
+      departure 0.5   : not reached
+      departure 0.3   : speed 0.18596, fall 0.25971, t 0.3884
+      departure 0.2   : speed 0.093575, fall 0.13155, t 0.9283; local exponent of speed 1.694, of fall 1.678
+      departure 0.1   : speed 0.031061, fall 0.043856, t 2.2371; local exponent of speed 1.591, of fall 1.585
+      departure 0.05  : speed 0.010508, fall 0.014854, t 4.1787; local exponent of speed 1.564, of fall 1.562
+      departure 0.02  : speed 0.0026755, fall 0.0037835, t 8.1421; local exponent of speed 1.493, of fall 1.493
+      departure 0.01  : speed 0.00093151, fall 0.0013173, t 12.6388; local exponent of speed 1.522, of fall 1.522
+      departure 0.005 : speed 0.00032545, fall 0.00046025, t 19.0158; local exponent of speed 1.517, of fall 1.517
+      departure 0.002 : speed 8.3773e-05, fall 0.00011847, t 31.7406; local exponent of speed 1.481, of fall 1.481
+      departure 0.001 : speed 2.9317e-05, fall 4.146e-05, t 46.0557; local exponent of speed 1.515, of fall 1.515
+  [gradient_x_departure | sweep | seed 0, start departure 0.762] run status time, end time 64.000, landed at None
+      departure 0.5   : speed 0.54733, fall 0.75012, t 0.2309
+      departure 0.3   : speed 0.21554, fall 0.30075, t 0.6526; local exponent of speed 1.824, of fall 1.789
+      departure 0.2   : speed 0.1088, fall 0.15287, t 1.1174; local exponent of speed 1.686, of fall 1.669
+      departure 0.1   : speed 0.035788, fall 0.050523, t 2.2405; local exponent of speed 1.604, of fall 1.597
+      departure 0.05  : speed 0.012301, fall 0.017388, t 3.9092; local exponent of speed 1.541, of fall 1.539
+      departure 0.02  : speed 0.0029834, fall 0.0042189, t 7.2938; local exponent of speed 1.546, of fall 1.546
+      departure 0.01  : speed 0.0010598, fall 0.0014988, t 11.1453; local exponent of speed 1.493, of fall 1.493
+      departure 0.005 : speed 0.0003829, fall 0.00054149, t 16.6086; local exponent of speed 1.469, of fall 1.469
+      departure 0.002 : speed 9.3489e-05, fall 0.00013221, t 27.4627; local exponent of speed 1.539, of fall 1.539
+      departure 0.001 : speed 3.3371e-05, fall 4.7193e-05, t 39.7183; local exponent of speed 1.486, of fall 1.486
+  [gradient_x_departure | sweep | seed 1, start departure 1.145] run status time, end time 64.000, landed at None
+      departure 0.5   : speed 0.38296, fall 0.52702, t 0.5205
+      departure 0.3   : speed 0.14918, fall 0.20862, t 1.1253; local exponent of speed 1.846, of fall 1.814
+      departure 0.2   : speed 0.074967, fall 0.10546, t 1.7982; local exponent of speed 1.697, of fall 1.682
+      departure 0.1   : speed 0.024864, fall 0.035115, t 3.4322; local exponent of speed 1.592, of fall 1.587
+      departure 0.05  : speed 0.0084097, fall 0.011889, t 5.8578; local exponent of speed 1.564, of fall 1.562
+      departure 0.02  : speed 0.0021412, fall 0.003028, t 10.8098; local exponent of speed 1.493, of fall 1.493
+      departure 0.01  : speed 0.00074549, fall 0.0010543, t 16.4284; local exponent of speed 1.522, of fall 1.522
+      departure 0.005 : speed 0.00026046, fall 0.00036834, t 24.3963; local exponent of speed 1.517, of fall 1.517
+      departure 0.002 : speed 6.7043e-05, fall 9.4814e-05, t 40.2958; local exponent of speed 1.481, of fall 1.481
+      departure 0.001 : speed 2.3462e-05, fall 3.3181e-05, t 58.1824; local exponent of speed 1.515, of fall 1.515
+  [gradient_x_departure | tent | seed 4, start departure 0.442] run status time, end time 64.000, landed at None
+      departure 0.5   : not reached
+      departure 0.3   : speed 0.11045, fall 0.15593, t 0.6929
+      departure 0.2   : speed 0.062167, fall 0.087848, t 1.5401; local exponent of speed 1.417, of fall 1.415
+      departure 0.1   : speed 0.022686, fall 0.032076, t 3.3857; local exponent of speed 1.454, of fall 1.453
+      departure 0.05  : speed 0.0080449, fall 0.011377, t 5.9353; local exponent of speed 1.496, of fall 1.495
+      departure 0.02  : speed 0.0020943, fall 0.0029618, t 10.9251; local exponent of speed 1.469, of fall 1.469
+      departure 0.01  : speed 0.00073744, fall 0.0010429, t 16.5093; local exponent of speed 1.506, of fall 1.506
+      departure 0.005 : speed 0.00025924, fall 0.00036662, t 24.4044; local exponent of speed 1.508, of fall 1.508
+      departure 0.002 : speed 6.6757e-05, fall 9.4408e-05, t 40.0002; local exponent of speed 1.481, of fall 1.481
+      departure 0.001 : speed 2.3415e-05, fall 3.3113e-05, t 57.5624; local exponent of speed 1.512, of fall 1.512
+  [gradient_x_departure | tent | seed 0, start departure 0.762] run status time, end time 64.000, landed at None
+      departure 0.5   : speed 0.23657, fall 0.3327, t 0.5907
+      departure 0.3   : speed 0.1175, fall 0.16579, t 1.4311; local exponent of speed 1.370, of fall 1.364
+      departure 0.2   : speed 0.066465, fall 0.093896, t 2.2259; local exponent of speed 1.405, of fall 1.402
+      departure 0.1   : speed 0.024485, fall 0.034617, t 3.9476; local exponent of speed 1.441, of fall 1.440
+      departure 0.05  : speed 0.0087205, fall 0.012332, t 6.3106; local exponent of speed 1.489, of fall 1.489
+      departure 0.02  : speed 0.0022862, fall 0.0032332, t 10.9484; local exponent of speed 1.461, of fall 1.461
+      departure 0.01  : speed 0.0008051, fall 0.0011386, t 16.1141; local exponent of speed 1.506, of fall 1.506
+      departure 0.005 : speed 0.00028296, fall 0.00040016, t 23.3917; local exponent of speed 1.509, of fall 1.509
+      departure 0.002 : speed 7.2974e-05, fall 0.0001032, t 37.8618; local exponent of speed 1.479, of fall 1.479
+      departure 0.001 : speed 2.5581e-05, fall 3.6177e-05, t 54.0966; local exponent of speed 1.512, of fall 1.512
+  [gradient_x_departure | tent | seed 1, start departure 1.145] run status time, end time 64.000, landed at None
+      departure 0.5   : speed 0.2178, fall 0.30688, t 1.1784
+      departure 0.3   : speed 0.10711, fall 0.15126, t 2.0949; local exponent of speed 1.389, of fall 1.385
+      departure 0.2   : speed 0.060212, fall 0.085094, t 2.9692; local exponent of speed 1.421, of fall 1.419
+      departure 0.1   : speed 0.022023, fall 0.03114, t 4.8776; local exponent of speed 1.451, of fall 1.450
+      departure 0.05  : speed 0.0078096, fall 0.011044, t 7.5119; local exponent of speed 1.496, of fall 1.496
+      departure 0.02  : speed 0.0020424, fall 0.0028883, t 12.7042; local exponent of speed 1.464, of fall 1.464
+      departure 0.01  : speed 0.00071844, fall 0.001016, t 18.4963; local exponent of speed 1.507, of fall 1.507
+      departure 0.005 : speed 0.00025235, fall 0.00035688, t 26.6578; local exponent of speed 1.509, of fall 1.509
+      departure 0.002 : speed 6.5069e-05, fall 9.2021e-05, t 42.9028; local exponent of speed 1.479, of fall 1.479
+      departure 0.001 : speed 2.3253e-05, fall 3.2885e-05, t 61.1293; local exponent of speed 1.485, of fall 1.485

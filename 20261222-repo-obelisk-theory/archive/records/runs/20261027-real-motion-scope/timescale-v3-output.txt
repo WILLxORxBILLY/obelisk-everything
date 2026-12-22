@@ -1,0 +1,114 @@
+timescale_check_v3 (tracker #43): predictions-v3.md sha256 6cc5b60ba9c1c55d4c283f6953c81ac6b9824b5db659cf2e24ca7e7e208f3568; HEAD 2fedc47d098ee769c2abfa74996d9a22ee247b61; predictions last committed: 2fedc47d098ee769c2abfa74996d9a22ee247b61 2026-10-27T12:07:22-05:00
+wall 158.6 s after the grid load (grid build not included)
+[equal] sigma 0.01 n 2 check-sigma x1.0: batches with a result 16/24, decided cells 475
+    pass (tent/sector/sweep truth): M 480/480, 471/480, 480/480; G1 2/480, 65/480, 410/480; G2 325/480, 380/480, 476/480; all 2/480, 65/480, 410/480
+    clock err 0.0% (dec 0/65/410); route err 9.3% (dec 39/70/366); free_cell err 6.9% (dec 28/70/377); free_global err 4.2% (dec 20/65/390)
+[equal] sigma 0.01 n 2 check-sigma x1.25: batches with a result 11/24, decided cells 350
+    pass (tent/sector/sweep truth): M 477/480, 456/480, 477/480; G1 0/480, 25/480, 337/480; G2 325/480, 380/480, 476/480; all 0/480, 25/480, 337/480
+    clock err 0.0% (dec 0/13/337); route err 8.6% (dec 28/15/307); free_cell err 6.3% (dec 20/15/315); free_global err 3.7% (dec 13/13/324)
+[equal] sigma 0.01 n 5 check-sigma x1.0: batches with a result 24/24, decided cells 1114
+    pass (tent/sector/sweep truth): M 477/480, 477/480, 477/480; G1 321/480, 320/480, 476/480; G2 472/480, 455/480, 480/480; all 320/480, 320/480, 474/480
+    clock err 0.1% (dec 319/320/475); route err 10.3% (dec 305/342/467); free_cell err 8.8% (dec 302/342/470); free_global err 3.9% (dec 337/320/457)
+[equal] sigma 0.01 n 5 check-sigma x1.25: batches with a result 24/24, decided cells 934
+    pass (tent/sector/sweep truth): M 476/480, 475/480, 476/480; G1 197/480, 265/480, 473/480; G2 472/480, 455/480, 480/480; all 197/480, 265/480, 472/480
+    clock err 0.0% (dec 197/265/472); route err 11.2% (dec 191/284/459); free_cell err 9.9% (dec 184/285/465); free_global err 5.1% (dec 207/270/457)
+[equal] sigma 0.03 n 2 check-sigma x1.0: batches with a result 8/24, decided cells 63
+    pass (tent/sector/sweep truth): M 451/475, 342/475, 464/475; G1 5/475, 8/475, 64/475; G2 351/475, 339/475, 418/475; all 5/475, 5/475, 63/475
+    clock err 0.0% (dec 0/0/63); route err 20.6% (dec 9/4/50); free_cell err 11.1% (dec 3/4/56); free_global err 14.3% (dec 8/1/54)
+[equal] sigma 0.03 n 2 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 394/472, 299/472, 457/472; G1 0/472, 0/472, 12/472; G2 349/472, 339/472, 418/472; all 0/472, 0/472, 12/472
+[equal] sigma 0.03 n 5 check-sigma x1.0: batches with a result 20/24, decided cells 528
+    pass (tent/sector/sweep truth): M 466/475, 437/475, 466/475; G1 34/475, 99/475, 409/475; G2 401/475, 412/475, 472/475; all 33/475, 98/475, 407/475
+    clock err 1.3% (dec 20/99/409); route err 25.4% (dec 110/120/298); free_cell err 19.9% (dec 85/123/320); free_global err 16.9% (dec 94/102/332)
+[equal] sigma 0.03 n 5 check-sigma x1.25: batches with a result 9/24, decided cells 286
+    pass (tent/sector/sweep truth): M 454/472, 408/472, 455/472; G1 2/472, 18/472, 282/472; G2 395/472, 408/472, 469/472; all 2/472, 18/472, 282/472
+    clock err 0.0% (dec 0/4/282); route err 24.5% (dec 61/13/212); free_cell err 19.2% (dec 45/14/227); free_global err 17.8% (dec 50/5/231)
+[mixed] sigma 0.01 n 2 check-sigma x1.0: batches with a result 17/24, decided cells 455
+    pass (tent/sector/sweep truth): M 478/480, 460/480, 480/480; G1 23/480, 77/480, 373/480; G2 339/480, 374/480, 465/480; all 23/480, 77/480, 373/480
+    clock err 6.8% (dec 24/75/356); route err 8.6% (dec 39/81/335); free_cell err 6.8% (dec 28/82/345); free_global err 26.4% (dec 124/78/253)
+[mixed] sigma 0.01 n 2 check-sigma x1.25: batches with a result 16/24, decided cells 366
+    pass (tent/sector/sweep truth): M 475/480, 448/480, 477/480; G1 5/480, 49/480, 317/480; G2 340/480, 374/480, 465/480; all 5/480, 49/480, 317/480
+    clock err 2.2% (dec 6/47/313); route err 9.3% (dec 32/51/283); free_cell err 6.8% (dec 23/51/292); free_global err 22.1% (dec 80/50/236)
+[mixed] sigma 0.01 n 5 check-sigma x1.0: batches with a result 24/24, decided cells 1112
+    pass (tent/sector/sweep truth): M 477/480, 475/480, 477/480; G1 314/480, 326/480, 474/480; G2 439/480, 458/480, 480/480; all 313/480, 326/480, 473/480
+    clock err 22.2% (dec 368/277/467); route err 9.1% (dec 314/341/457); free_cell err 7.6% (dec 311/344/457); free_global err 22.9% (dec 403/317/392)
+[mixed] sigma 0.01 n 5 check-sigma x1.25: batches with a result 24/24, decided cells 987
+    pass (tent/sector/sweep truth): M 476/480, 470/480, 476/480; G1 256/480, 265/480, 466/480; G2 440/480, 458/480, 480/480; all 256/480, 265/480, 466/480
+    clock err 23.0% (dec 299/223/465); route err 8.9% (dec 265/278/444); free_cell err 7.2% (dec 263/280/444); free_global err 19.9% (dec 360/255/372)
+[mixed] sigma 0.03 n 2 check-sigma x1.0: batches with a result 9/24, decided cells 112
+    pass (tent/sector/sweep truth): M 417/475, 357/475, 457/475; G1 7/475, 19/475, 110/475; G2 352/475, 351/475, 420/475; all 4/475, 16/475, 108/475
+    clock err 1.8% (dec 2/4/106); route err 29.5% (dec 24/11/77); free_cell err 19.6% (dec 13/11/88); free_global err 25.0% (dec 27/5/80)
+[mixed] sigma 0.03 n 2 check-sigma x1.25: batches with a result 5/24, decided cells 32
+    pass (tent/sector/sweep truth): M 355/472, 297/473, 448/472; G1 0/472, 2/473, 40/472; G2 350/472, 349/473, 419/472; all 0/472, 2/473, 40/472
+    clock err 0.0% (dec 0/0/32); route err 28.1% (dec 7/2/23); free_cell err 18.8% (dec 4/2/26); free_global err 25.0% (dec 8/0/24)
+[mixed] sigma 0.03 n 5 check-sigma x1.0: batches with a result 24/24, decided cells 590
+    pass (tent/sector/sweep truth): M 465/475, 441/475, 466/475; G1 123/475, 102/475, 368/475; G2 408/475, 416/475, 466/475; all 122/475, 101/475, 367/475
+    clock err 17.6% (dec 76/100/414); route err 24.9% (dec 159/131/300); free_cell err 21.0% (dec 158/132/300); free_global err 24.7% (dec 199/102/289)
+[mixed] sigma 0.03 n 5 check-sigma x1.25: batches with a result 22/24, decided cells 335
+    pass (tent/sector/sweep truth): M 450/472, 416/473, 455/472; G1 35/472, 38/473, 268/472; G2 404/472, 411/473, 462/472; all 35/472, 38/473, 268/472
+    clock err 8.7% (dec 13/36/286); route err 24.2% (dec 80/49/206); free_cell err 20.3% (dec 75/48/212); free_global err 21.2% (dec 91/37/207)
+[stationary] sigma 0.01 n 2 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 2/480, 2/480, 2/480; G1 1/480, 1/480, 1/480; G2 270/480, 270/480, 270/480; all 0/480, 0/480, 0/480
+[stationary] sigma 0.01 n 2 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 0/480, 0/480, 0/480; G1 0/480, 0/480, 0/480; G2 270/480, 270/480, 270/480; all 0/480, 0/480, 0/480
+[stationary] sigma 0.01 n 5 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 1/480, 1/480, 1/480; G1 3/480, 3/480, 3/480; G2 225/480, 225/480, 225/480; all 0/480, 0/480, 0/480
+[stationary] sigma 0.01 n 5 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 0/480, 0/480, 0/480; G1 0/480, 0/480, 0/480; G2 225/480, 225/480, 225/480; all 0/480, 0/480, 0/480
+[stationary] sigma 0.03 n 2 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 5/476, 5/476, 5/476; G1 7/476, 7/476, 7/476; G2 292/476, 292/476, 292/476; all 0/476, 0/476, 0/476
+[stationary] sigma 0.03 n 2 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 0/473, 0/473, 0/473; G1 0/473, 0/473, 0/473; G2 291/473, 291/473, 291/473; all 0/473, 0/473, 0/473
+[stationary] sigma 0.03 n 5 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 5/479, 5/479, 5/479; G1 4/479, 4/479, 4/479; G2 247/479, 247/479, 247/479; all 0/479, 0/479, 0/479
+[stationary] sigma 0.03 n 5 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 0/475, 0/475, 0/475; G1 0/475, 0/475, 0/475; G2 243/475, 243/475, 243/475; all 0/475, 0/475, 0/475
+[drift_dd] sigma 0.01 n 2 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 403/480, 403/480, 403/480; G1 1/480, 1/480, 1/480; G2 353/480, 353/480, 353/480; all 1/480, 1/480, 1/480
+[drift_dd] sigma 0.01 n 2 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 257/480, 257/480, 257/480; G1 0/480, 0/480, 0/480; G2 354/480, 354/480, 354/480; all 0/480, 0/480, 0/480
+[drift_dd] sigma 0.01 n 5 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 3/480, 3/480, 3/480; G2 259/480, 259/480, 259/480; all 1/480, 1/480, 1/480
+[drift_dd] sigma 0.01 n 5 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 0/480, 0/480, 0/480; G2 258/480, 258/480, 258/480; all 0/480, 0/480, 0/480
+[drift_dd] sigma 0.03 n 2 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 31/475, 31/475, 31/475; G1 7/475, 7/475, 7/475; G2 347/475, 347/475, 347/475; all 0/475, 0/475, 0/475
+[drift_dd] sigma 0.03 n 2 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 4/472, 4/472, 4/472; G1 0/472, 0/472, 0/472; G2 347/472, 347/472, 347/472; all 0/472, 0/472, 0/472
+[drift_dd] sigma 0.03 n 5 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 291/475, 291/475, 291/475; G1 4/475, 4/475, 4/475; G2 292/475, 292/475, 292/475; all 1/475, 1/475, 1/475
+[drift_dd] sigma 0.03 n 5 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 126/472, 126/472, 126/472; G1 0/472, 0/472, 0/472; G2 289/472, 289/472, 289/472; all 0/472, 0/472, 0/472
+[drift_in] sigma 0.01 n 2 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 442/480, 442/480, 442/480; G1 1/480, 1/480, 1/480; G2 247/480, 247/480, 247/480; all 1/480, 1/480, 1/480
+[drift_in] sigma 0.01 n 2 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 338/480, 338/480, 338/480; G1 0/480, 0/480, 0/480; G2 248/480, 248/480, 248/480; all 0/480, 0/480, 0/480
+[drift_in] sigma 0.01 n 5 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 3/480, 3/480, 3/480; G2 159/480, 159/480, 159/480; all 1/480, 1/480, 1/480
+[drift_in] sigma 0.01 n 5 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 0/480, 0/480, 0/480; G2 160/480, 160/480, 160/480; all 0/480, 0/480, 0/480
+[drift_in] sigma 0.03 n 2 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 34/475, 34/475, 34/475; G1 7/475, 7/475, 7/475; G2 315/475, 315/475, 315/475; all 0/475, 0/475, 0/475
+[drift_in] sigma 0.03 n 2 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 6/472, 6/472, 6/472; G1 0/472, 0/472, 0/472; G2 315/472, 315/472, 315/472; all 0/472, 0/472, 0/472
+[drift_in] sigma 0.03 n 5 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 355/475, 355/475, 355/475; G1 4/475, 4/475, 4/475; G2 273/475, 273/475, 273/475; all 1/475, 1/475, 1/475
+[drift_in] sigma 0.03 n 5 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 190/472, 190/472, 190/472; G1 0/472, 0/472, 0/472; G2 270/472, 270/472, 270/472; all 0/472, 0/472, 0/472
+[drift_down] sigma 0.01 n 2 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 445/480, 445/480, 445/480; G1 1/480, 1/480, 1/480; G2 282/480, 282/480, 282/480; all 1/480, 1/480, 1/480
+[drift_down] sigma 0.01 n 2 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 332/480, 332/480, 332/480; G1 0/480, 0/480, 0/480; G2 283/480, 283/480, 283/480; all 0/480, 0/480, 0/480
+[drift_down] sigma 0.01 n 5 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 3/480, 3/480, 3/480; G2 186/480, 186/480, 186/480; all 1/480, 1/480, 1/480
+[drift_down] sigma 0.01 n 5 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 480/480, 480/480, 480/480; G1 0/480, 0/480, 0/480; G2 187/480, 187/480, 187/480; all 0/480, 0/480, 0/480
+[drift_down] sigma 0.03 n 2 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 35/475, 35/475, 35/475; G1 7/475, 7/475, 7/475; G2 323/475, 323/475, 323/475; all 1/475, 1/475, 1/475
+[drift_down] sigma 0.03 n 2 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 4/472, 4/472, 4/472; G1 0/472, 0/472, 0/472; G2 323/472, 323/472, 323/472; all 0/472, 0/472, 0/472
+[drift_down] sigma 0.03 n 5 check-sigma x1.0: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 354/475, 354/475, 354/475; G1 4/475, 4/475, 4/475; G2 261/475, 261/475, 261/475; all 1/475, 1/475, 1/475
+[drift_down] sigma 0.03 n 5 check-sigma x1.25: batches with a result 0/24, decided cells 0
+    pass (tent/sector/sweep truth): M 200/472, 200/472, 200/472; G1 0/472, 0/472, 0/472; G2 262/472, 262/472, 262/472; all 0/472, 0/472, 0/472
+/usr/bin/python3 -u  $S/sector-cache.json 6  734.05s user 6.51s system 453% cpu 2:43.14 total

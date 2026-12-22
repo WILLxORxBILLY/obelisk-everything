@@ -1,0 +1,31 @@
+cwd: /private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones90/reviewer-notes
+command: ["/opt/homebrew/bin/node", "--test", "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones90/reviewer-notes/.github/scripts/test_proof_status_correction.mjs", "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones90/reviewer-notes/.github/scripts/test_research.mjs", "/private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones90/reviewer-notes/.github/scripts/test_state_clarifications.mjs"]
+environment additions: {"NODE_OPTIONS": "--import file:///private/tmp/claude-503/-Users-agent-Documents-obelisk-obelisk-repo--claude-worktrees-obelisk-head-handover-a8d468/a0119b2f-1660-49cc-864b-7333a2e7cf45/scratchpad/clones90/reviewer-notes/records/runs/20261027-checker-scope/resolve_external_modules.mjs", "OBELISK_NODE_MODULES": "/Users/founder/Developer/canonicle/oversight/obelisk/.github/scripts/node_modules"}
+✔ proof-status successor is accepted without permitting adoption or reversion (51.248875ms)
+✔ proof-status successor is accepted without permitting adoption or reversion (57.6155ms)
+✔ CLI checks the real reading set and reports its counts (647.883417ms)
+✔ the checked set is exactly its definition; link targets do not expand it (tracker #41) (657.251833ms)
+✔ THEORY.md is pinned whole: a preamble edit fails (tracker #41, review finding 2) (5.313958ms)
+✔ only the listed refresh blocks may carry theory values (tracker #41, recheck R1) (9.775542ms)
+✔ scope paths stay inside this repository (tracker #41) (0.280625ms)
+✔ links check rendered targets, headings, escapes, and duplicates (2.800291ms)
+✔ listed repository targets are not additional checked documents (0.331792ms)
+✔ a link that leaves this repository is rejected, including the old ../obelisk/ alias (tracker #41) (0.54025ms)
+✔ external directories require listed children and validate README fragments (0.8635ms)
+✔ no relocation table in this repository: sealed links must resolve directly (tracker #41) (0.640208ms)
+✔ coverage rejects omissions, source changes, and core-theory changes (78.886084ms)
+✔ public-reading privacy rejects identifiers and process suffixes (0.196542ms)
+✔ unpaired dollar prices render as text without accepting broken math (0.510125ms)
+✔ math delimiters fail closed, but code and escaped dollars are not math (0.239ms)
+✔ render inline and display math; reject an invalid command (0.309875ms)
+✔ approved state clarification is accepted but its removal is rejected (82.137875ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1597.390917
+
+status: pass; exit_code: 0; reason: completed

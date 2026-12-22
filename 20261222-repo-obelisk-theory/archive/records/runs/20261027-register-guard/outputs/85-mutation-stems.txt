@@ -1,0 +1,25 @@
+# tracker #68 review-fix mutation check: stems ; each test below must FAIL
+test_reviewers_planted_notes_are_refused (test_claims_register.StatementCheckFixtureTests) ... FAIL
+
+======================================================================
+FAIL: test_reviewers_planted_notes_are_refused (test_claims_register.StatementCheckFixtureTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/obelisk-head-handover-a8d468/.github/scripts/test_claims_register.py", line 782, in test_reviewers_planted_notes_are_refused
+    self.assertEqual(sorted(e["reasons"] for e in new_refused.values()), sorted(r for _, r in plants.values()))
+AssertionError: Lists differ: [] != [['dated-note word: Revised'], ['dated-not[65 chars]01']]
+
+Second list contains 3 additional elements.
+First extra element 0:
+['dated-note word: Revised']
+
+- []
++ [['dated-note word: Revised'],
++  ['dated-note word: Supersedes'],
++  ['dated-note word: withdrew', 'W- tag: W-1001']]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.067s
+
+FAILED (failures=1)
+tests: 1 failures+errors (subtests counted): 1

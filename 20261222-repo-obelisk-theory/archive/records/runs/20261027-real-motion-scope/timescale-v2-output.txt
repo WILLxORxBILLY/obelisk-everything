@@ -1,0 +1,116 @@
+timescale_check_v2 (tracker #43): predictions-v2.md sha256 e99f291f688e54012b195050c4863df7976195b09b47f51fabde65aee1a25692
+k_min: batch 60 -> 4, batch 10 -> 2
+wall 76.3 s after the grid load (grid build not included); paces (mixed) min 0.502 max 1.844
+[equal] sigma 0.01 n 1 checks off batch 60: cells 1440, decided 1440, batches with a result 24/24
+    clock 2.2% (dec 473/488/479, ties 0); route 20.9% (dec 405/482/553, ties 3); free_cell 20.5% (dec 399/484/557, ties 0); free_global 9.2% (dec 427/479/534, ties 0)
+[equal] sigma 0.01 n 1 checks off batch 10: cells 1440, decided 1440, batches with a result 144/144
+    clock 2.2% (dec 473/488/479, ties 0); route 20.8% (dec 403/483/554, ties 3); free_cell 20.5% (dec 399/484/557, ties 0); free_global 9.8% (dec 441/476/523, ties 0)
+[equal] sigma 0.01 n 1 checks on batch 60: cells 1440, decided 1370, batches with a result 24/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 474/480, 417/480, 479/480
+    clock 2.0% (dec 468/423/479, ties 0); route 19.5% (dec 394/447/529, ties 0); free_cell 19.2% (dec 391/447/532, ties 0); free_global 8.9% (dec 423/421/526, ties 0)
+[equal] sigma 0.01 n 1 checks on batch 10: cells 1440, decided 1370, batches with a result 144/144
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 474/480, 417/480, 479/480
+    clock 2.0% (dec 468/423/479, ties 0); route 19.5% (dec 394/447/529, ties 0); free_cell 19.2% (dec 391/447/532, ties 0); free_global 9.3% (dec 436/421/513, ties 0)
+[equal] sigma 0.01 n 5 checks off batch 60: cells 1440, decided 1440, batches with a result 24/24
+    clock 0.2% (dec 479/481/480, ties 0); route 9.9% (dec 469/488/483, ties 0); free_cell 8.3% (dec 463/491/486, ties 0); free_global 3.7% (dec 496/479/465, ties 0)
+[equal] sigma 0.01 n 5 checks off batch 10: cells 1440, decided 1440, batches with a result 144/144
+    clock 0.2% (dec 479/481/480, ties 0); route 9.9% (dec 469/488/483, ties 0); free_cell 8.3% (dec 463/491/486, ties 0); free_global 3.7% (dec 491/479/470, ties 0)
+[equal] sigma 0.01 n 5 checks on batch 60: cells 1440, decided 1431, batches with a result 24/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 477/480, 477/480, 477/480
+    clock 0.1% (dec 477/477/477, ties 0); route 9.7% (dec 468/484/479, ties 0); free_cell 8.0% (dec 463/488/480, ties 0); free_global 3.6% (dec 493/474/464, ties 0)
+[equal] sigma 0.01 n 5 checks on batch 10: cells 1440, decided 1431, batches with a result 144/144
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 477/480, 477/480, 477/480
+    clock 0.1% (dec 477/477/477, ties 0); route 9.7% (dec 468/484/479, ties 0); free_cell 8.0% (dec 463/488/480, ties 0); free_global 3.5% (dec 488/475/468, ties 0)
+[equal] sigma 0.03 n 1 checks off batch 60: cells 1440, decided 1440, batches with a result 24/24
+    clock 17.8% (dec 459/495/486, ties 0); route 43.1% (dec 348/533/559, ties 17); free_cell 42.4% (dec 339/545/556, ties 0); free_global 34.2% (dec 423/503/514, ties 0)
+[equal] sigma 0.03 n 1 checks off batch 10: cells 1440, decided 1440, batches with a result 144/144
+    clock 17.8% (dec 459/495/486, ties 0); route 43.1% (dec 349/533/558, ties 17); free_cell 42.4% (dec 339/545/556, ties 0); free_global 35.9% (dec 406/509/525, ties 0)
+[equal] sigma 0.03 n 1 checks on batch 60: cells 1440, decided 885, batches with a result 24/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 207/475, 238/475, 440/475
+    clock 12.9% (dec 188/247/450, ties 0); route 35.5% (dec 227/279/379, ties 0); free_cell 35.4% (dec 226/279/380, ties 0); free_global 29.8% (dec 277/237/371, ties 0)
+[equal] sigma 0.03 n 1 checks on batch 10: cells 1440, decided 885, batches with a result 144/144
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 207/475, 238/475, 440/475
+    clock 12.9% (dec 188/247/450, ties 0); route 35.5% (dec 227/279/379, ties 0); free_cell 35.4% (dec 226/279/380, ties 0); free_global 30.3% (dec 277/239/369, ties 0)
+[equal] sigma 0.03 n 5 checks off batch 60: cells 1440, decided 1440, batches with a result 24/24
+    clock 4.7% (dec 466/487/487, ties 0); route 30.2% (dec 439/495/506, ties 0); free_cell 24.5% (dec 425/511/504, ties 0); free_global 15.1% (dec 518/460/462, ties 0)
+[equal] sigma 0.03 n 5 checks off batch 10: cells 1440, decided 1440, batches with a result 144/144
+    clock 4.7% (dec 466/487/487, ties 0); route 30.2% (dec 439/495/506, ties 0); free_cell 24.5% (dec 425/511/504, ties 0); free_global 16.2% (dec 505/458/477, ties 0)
+[equal] sigma 0.03 n 5 checks on batch 60: cells 1440, decided 1369, batches with a result 24/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 466/475, 437/475, 466/475
+    clock 4.3% (dec 455/445/469, ties 0); route 29.4% (dec 436/458/475, ties 0); free_cell 23.5% (dec 426/474/469, ties 0); free_global 14.8% (dec 502/422/445, ties 0)
+[equal] sigma 0.03 n 5 checks on batch 10: cells 1440, decided 1369, batches with a result 144/144
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 466/475, 437/475, 466/475
+    clock 4.3% (dec 455/445/469, ties 0); route 29.4% (dec 436/458/475, ties 0); free_cell 23.5% (dec 426/474/469, ties 0); free_global 15.9% (dec 487/422/460, ties 0)
+[mixed] sigma 0.01 n 1 checks off batch 60: cells 1440, decided 1440, batches with a result 24/24
+    clock 21.1% (dec 529/460/451, ties 0); route 20.7% (dec 411/477/552, ties 4); free_cell 20.9% (dec 400/480/560, ties 0); free_global 29.8% (dec 582/446/412, ties 0)
+[mixed] sigma 0.01 n 1 checks off batch 10: cells 1440, decided 1440, batches with a result 144/144
+    clock 21.1% (dec 529/460/451, ties 0); route 20.6% (dec 408/478/554, ties 4); free_cell 20.9% (dec 400/480/560, ties 0); free_global 30.3% (dec 532/468/440, ties 0)
+[mixed] sigma 0.01 n 1 checks on batch 60: cells 1440, decided 1369, batches with a result 24/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 463/480, 430/480, 476/480
+    clock 21.0% (dec 522/396/451, ties 0); route 18.8% (dec 398/449/522, ties 0); free_cell 19.3% (dec 390/449/530, ties 0); free_global 29.4% (dec 578/392/399, ties 0)
+[mixed] sigma 0.01 n 1 checks on batch 10: cells 1440, decided 1369, batches with a result 144/144
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 463/480, 430/480, 476/480
+    clock 21.0% (dec 522/396/451, ties 0); route 18.8% (dec 398/449/522, ties 0); free_cell 19.3% (dec 390/449/530, ties 0); free_global 29.7% (dec 529/418/422, ties 0)
+[mixed] sigma 0.01 n 5 checks off batch 60: cells 1440, decided 1440, batches with a result 24/24
+    clock 19.5% (dec 510/461/469, ties 0); route 10.1% (dec 471/488/481, ties 0); free_cell 8.5% (dec 468/492/480, ties 0); free_global 20.3% (dec 553/465/422, ties 0)
+[mixed] sigma 0.01 n 5 checks off batch 10: cells 1440, decided 1440, batches with a result 144/144
+    clock 19.5% (dec 510/461/469, ties 0); route 10.1% (dec 471/488/481, ties 0); free_cell 8.5% (dec 468/492/480, ties 0); free_global 21.6% (dec 539/459/442, ties 0)
+[mixed] sigma 0.01 n 5 checks on batch 60: cells 1440, decided 1429, batches with a result 24/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 477/480, 475/480, 477/480
+    clock 19.5% (dec 507/454/468, ties 0); route 9.7% (dec 470/482/477, ties 0); free_cell 8.2% (dec 467/487/475, ties 0); free_global 20.2% (dec 550/458/421, ties 0)
+[mixed] sigma 0.01 n 5 checks on batch 10: cells 1440, decided 1429, batches with a result 144/144
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 477/480, 475/480, 477/480
+    clock 19.5% (dec 507/454/468, ties 0); route 9.7% (dec 470/482/477, ties 0); free_cell 8.2% (dec 467/487/475, ties 0); free_global 21.5% (dec 539/452/438, ties 0)
+[mixed] sigma 0.03 n 1 checks off batch 60: cells 1440, decided 1440, batches with a result 24/24
+    clock 29.4% (dec 469/476/495, ties 0); route 42.6% (dec 348/534/558, ties 22); free_cell 42.0% (dec 332/553/555, ties 0); free_global 41.5% (dec 546/467/427, ties 0)
+[mixed] sigma 0.03 n 1 checks off batch 10: cells 1440, decided 1440, batches with a result 144/144
+    clock 29.4% (dec 469/476/495, ties 0); route 42.3% (dec 348/536/556, ties 22); free_cell 42.0% (dec 332/553/555, ties 0); free_global 41.9% (dec 505/478/457, ties 0)
+[mixed] sigma 0.03 n 1 checks on batch 60: cells 1440, decided 900, batches with a result 24/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 234/475, 241/475, 425/475
+    clock 26.2% (dec 185/244/471, ties 0); route 35.1% (dec 242/277/381, ties 0); free_cell 35.2% (dec 239/278/383, ties 0); free_global 39.4% (dec 405/198/297, ties 0)
+[mixed] sigma 0.03 n 1 checks on batch 10: cells 1440, decided 900, batches with a result 144/144
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 234/475, 241/475, 425/475
+    clock 26.2% (dec 185/244/471, ties 0); route 35.1% (dec 242/277/381, ties 0); free_cell 35.2% (dec 239/278/383, ties 0); free_global 36.3% (dec 374/212/314, ties 0)
+[mixed] sigma 0.03 n 5 checks off batch 60: cells 1440, decided 1440, batches with a result 24/24
+    clock 22.9% (dec 504/445/491, ties 0); route 30.1% (dec 429/507/504, ties 0); free_cell 25.0% (dec 424/513/503, ties 0); free_global 27.6% (dec 571/415/454, ties 0)
+[mixed] sigma 0.03 n 5 checks off batch 10: cells 1440, decided 1440, batches with a result 144/144
+    clock 22.9% (dec 504/445/491, ties 0); route 30.1% (dec 429/507/504, ties 0); free_cell 25.0% (dec 424/513/503, ties 0); free_global 28.3% (dec 550/440/450, ties 0)
+[mixed] sigma 0.03 n 5 checks on batch 60: cells 1440, decided 1372, batches with a result 24/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 465/475, 441/475, 466/475
+    clock 22.9% (dec 492/399/481, ties 0); route 29.3% (dec 427/472/473, ties 0); free_cell 23.6% (dec 421/479/472, ties 0); free_global 26.9% (dec 557/381/434, ties 0)
+[mixed] sigma 0.03 n 5 checks on batch 10: cells 1440, decided 1372, batches with a result 144/144
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 465/475, 441/475, 466/475
+    clock 22.9% (dec 492/399/481, ties 0); route 29.3% (dec 427/472/473, ties 0); free_cell 23.6% (dec 421/479/472, ties 0); free_global 27.5% (dec 537/405/430, ties 0)
+[stationary] sigma 0.01 n 1 checks off batch 60: cells 1440, decided 1440, batches with a result 24/24
+    clock 66.7% (dec 765/675/0, ties 0); route 67.0% (dec 269/621/550, ties 600); free_cell 66.7% (dec 411/714/315, ties 0); free_global 66.7% (dec 366/543/531, ties 0)
+[stationary] sigma 0.01 n 1 checks off batch 10: cells 1440, decided 1440, batches with a result 144/144
+    clock 66.7% (dec 765/675/0, ties 0); route 66.4% (dec 256/645/539, ties 600); free_cell 66.7% (dec 411/714/315, ties 0); free_global 66.7% (dec 381/579/480, ties 0)
+[stationary] sigma 0.01 n 1 checks on batch 60: cells 1440, decided 0, batches with a result 0/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 3/480, 3/480, 3/480
+[stationary] sigma 0.01 n 1 checks on batch 10: cells 1440, decided 0, batches with a result 0/144
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 3/480, 3/480, 3/480
+[stationary] sigma 0.01 n 5 checks off batch 60: cells 1440, decided 1440, batches with a result 24/24
+    clock 66.7% (dec 783/657/0, ties 0); route 66.7% (dec 135/666/639, ties 0); free_cell 66.7% (dec 678/678/84, ties 0); free_global 66.7% (dec 666/609/165, ties 0)
+[stationary] sigma 0.01 n 5 checks off batch 10: cells 1440, decided 1440, batches with a result 144/144
+    clock 66.7% (dec 783/657/0, ties 0); route 66.7% (dec 135/666/639, ties 0); free_cell 66.7% (dec 678/678/84, ties 0); free_global 66.7% (dec 663/612/165, ties 0)
+[stationary] sigma 0.01 n 5 checks on batch 60: cells 1440, decided 0, batches with a result 0/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 1/480, 1/480, 1/480
+[stationary] sigma 0.01 n 5 checks on batch 10: cells 1440, decided 0, batches with a result 0/144
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 1/480, 1/480, 1/480
+[stationary] sigma 0.03 n 1 checks off batch 60: cells 1440, decided 1440, batches with a result 24/24
+    clock 66.7% (dec 762/675/3, ties 0); route 66.5% (dec 265/597/578, ties 555); free_cell 66.7% (dec 321/726/393, ties 0); free_global 66.7% (dec 300/609/531, ties 0)
+[stationary] sigma 0.03 n 1 checks off batch 10: cells 1440, decided 1440, batches with a result 144/144
+    clock 66.7% (dec 762/675/3, ties 0); route 65.8% (dec 265/602/573, ties 555); free_cell 66.7% (dec 321/726/393, ties 0); free_global 66.7% (dec 354/588/498, ties 0)
+[stationary] sigma 0.03 n 1 checks on batch 60: cells 1440, decided 0, batches with a result 0/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 3/475, 3/475, 3/475
+[stationary] sigma 0.03 n 1 checks on batch 10: cells 1440, decided 0, batches with a result 0/144
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 3/475, 3/475, 3/475
+[stationary] sigma 0.03 n 5 checks off batch 60: cells 1440, decided 1440, batches with a result 24/24
+    clock 66.7% (dec 777/663/0, ties 0); route 66.7% (dec 168/654/618, ties 0); free_cell 66.7% (dec 273/801/366, ties 0); free_global 66.7% (dec 252/615/573, ties 0)
+[stationary] sigma 0.03 n 5 checks off batch 10: cells 1440, decided 1440, batches with a result 144/144
+    clock 66.7% (dec 777/663/0, ties 0); route 66.7% (dec 168/654/618, ties 0); free_cell 66.7% (dec 273/801/366, ties 0); free_global 66.7% (dec 273/642/525, ties 0)
+[stationary] sigma 0.03 n 5 checks on batch 60: cells 1440, decided 0, batches with a result 0/24
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 5/479, 5/479, 5/479
+[stationary] sigma 0.03 n 5 checks on batch 10: cells 1440, decided 0, batches with a result 0/144
+    motion-check pass among cells with a kept window (tent/sector/sweep truth): 5/479, 5/479, 5/479
+/usr/bin/python3 -u  $S/sector-cache.json 6  374.91s user 2.01s system 456% cpu 1:22.62 total
