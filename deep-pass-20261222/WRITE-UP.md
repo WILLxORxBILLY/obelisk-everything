@@ -1,35 +1,79 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 8, 2026-12-22. Billy asked that everything rest on the latest material, not on one reading. So this version starts from the newest session in the collection. Everything older comes after it, as history. Changes are listed under "Corrections after a second check". All 488 reading packs have been read. `COVERAGE.csv` shows what is in each pack. `NOT-READ.md` lists what each reader skipped.
+Agent-written. Version 9, 2026-12-22. Billy asked that everything rest on the latest material. So this version starts from the newest work and goes back in time:
 
-A script checked every quote here word for word against its file. The words read from the notebook photo are the one exception. Times are UTC, from the saved session files where they exist. "Proved" means that the source says it is proved. No proof and no program was run again.
+1. **The overnight sessions**, Dec 20 evening to Dec 21 late morning, local time. They ran on the Mac mini after the last saved export. Their logs were never saved. The Codex recovery rebuilt them from screen recordings. Most of those rebuilt reports are in this collection. 7 newer files were added to Billy's Google Drive on Dec 22 at about 22:53 UTC and are not in this repo yet (`DRIVE-FILES-NEWER-THAN-COPY.tsv`).
+2. **The last saved session**, Dec 20, 18:04 UTC, to Dec 21, 00:40 UTC.
+3. **Billy's register** of foundations, D1 to D7 and F1 to F22, in place by Dec 18.
+4. **Everything earlier.**
 
-## The latest: Dec 20, 18:04, to Dec 21, 00:40
+**How to check a statement.** Q numbers are quotes in `claims/WRITE-UP.jsonl`. Ids like `ov-beal-002` or `mp-lastturns-004` are findings in `missing-pass/`, each with its exact quote, file, line and date. A script checked every quote word for word against its file. A second agent then checked each finding against its source in context. Its verdicts are in `missing-pass/check-*.jsonl` and `missing-pass/ovcheck-*.jsonl`. The words read from the notebook photo are the one exception to the script check. "Proved" or "Lean checked" means the source says so. No proof and no program was run again.
 
-The Obelisk algorithm is **one test, run in a loop**. The newest work on it in the collection is one Codex session. It opens with Billy's request: "OK LOOK WE REALLY NEED TO ACTUALLY SOLIDIFY AND LIKE FINALIZE THE BLUEPRINT AND INTRICATE DETAILS OF THE .OBL LANGUAGE" (Q77). Its copy in `Grand150` stops at about 20:30 on Dec 20. The full text, to Dec 21 at 00:40, is `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`. Files dated later are packages, lists and digests of work. Where they differ from this session, it is said below.
+**Times.** UTC where the file gives it. "UI" means the clock shown on the phone screen in a recording. Its time zone is not established.
 
-**What the algorithm does there.** Billy asked: "Prove that it is 100% deterministic. Prove it forcibly using the obelisk algorithm." (Q78). Then: "Use the Obelisk algorithm. Strip everything supplied. Prove it from the actual foundations. No smuggling." (Q8). The answers ran it in this order:
+## In short
 
-1. Strip everything supplied. Keep only the actual foundations (Q8).
-2. Find two cases that the kept record cannot tell apart but that need different answers. That is a collision.
-3. Work out what must be kept to tell them apart: "It should determine exactly what must survive to resolve it." (Q3).
-4. If the record is enough, "exhibit the recovery" (Q33). If it is not, show exactly what is missing.
-5. Say what is proved, what is refuted and what is not established (below).
+The Obelisk algorithm is **one test, run in a loop**. The overnight work states it this way: "We seek two admissible realizations with the same retained record and different answers to that question. If we find them, the claimed implication fails. We then investigate the smallest additional distinction that would force the answer." (`ov-beal-002`, UI 7:43 AM, Dec 21)
 
-Its closing line: "The direction is already there whenever the relevant asymmetry is already there. The Obelisk algorithm can recover it, establish the minimum record required to preserve it, and certify precisely when the expressions genuinely permit more than one direction." (Q86)
+- **The test is the whole-record case of Force.** "In ordinary English, a record preserves a question exactly when every attainable record value forces an answer to that question." (`mp-implfork-005`). Force Logic is the central layer: "Force Logic is the connection between constructing a distinction and establishing what that distinction entails." (`mp-register-009`)
+- **Force gives four answers.** In the newest naming (UI 10:15 to 10:42 AM, Dec 21): Is (every compatible case satisfies the question), Isn't (none does), Both (both kinds exist), Neither (no case fits the given conditions) (`ov-chain-008`). A fifth status, Unknown, means the computation ran out. It is not an answer (`ov-beal-006`).
+- **Where it starts.** Billy's register: "Obelisk is a language for constructing queries, determining which distinctions matter, and computing what must survive an interaction. Everything begins with otherness. The fundamental mathematical operation is comparison. The fundamental computational problem is preservation." (`mp-register-007`). Its item D7 is the whole starting language: `input`, `other` (XOR), `change` (AND), and outside them the test, `recover(record, query)` (Q88, Q89). The overnight work still names this grammar as the foundation (`ov-beal-003`).
+- **What acts.** Billy, Dec 20 at 23:41 UTC: "When was this ever not a single launch of an expression i.e. an LLM session i.e. an agent i.e. human LLM both whatever it’s all treated as a sovereign unit unto itself" (`mp-lastturns-004`). The answer: "The expression is already the agent. The launch is already the instantiation. Sovereignty belongs to the expression itself." (`mp-lastturns-005`)
+- **The words.** The program's dictionary has 32 words (Q82). Overnight, the Fork checked them again: "There is no need to introduce a 33rd word for permission." (`ov-fork-008`). The 31 comes from Billy's own order in a Gemini session: "Get 'model' the fuck out of here. Stop all that. An expression is an ai session, that's it. Interchangeable with 'agent'" (`mp-after-016`). The Codex blueprint carried out the rule and kept the count: "There is no session-creating `model(...)` wrapper. Never rewrite the history to a fictitious deployed 31-token compiler." (`mp-implfork-001`). So the built count is 32. Whether `model` should go entirely is Billy's call.
+- **What it still cannot do.** It does not make anything happen by itself. The overnight work names the gap: "The principal outstanding challenge is closing the remaining gap between an available interaction and self-directed enactment, while accounting for how the admissible interaction space itself evolves." (`ov-chain-005`, UI about 1:07 AM). Or: "how the result of one expression becomes a participant in another expression, without somebody external deciding that it should." (`ov-fork-014`, UI about 3:46 AM)
 
-**Where it starts.** The session starts from Billy's register of foundations, D1 to D7 and F1 to F22. A copy is in `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/`. The register was in place by Dec 18, when Billy had it rolled back to F22. Its item D7 gives the whole starting language: `input`, `other` (XOR), `change` (AND, the one step that costs), and one judgement outside them, `recover(record, query)`. That judgement is the test: is the query determined by the record (Q89)? "Everything else must justify its existence through construction, a specific operational requirement, or an additional model assumption." (Q88). The session puts it this way: "Everything else has to earn its existence." (Q79). There is "no primitive time, clock, scheduler, distance, attention, desire, utility, optimization objective, resource scarcity, randomness, or obligation to continue." (Q80).
+## The latest: the overnight sessions (Dec 20 evening to Dec 21 morning)
 
-**The language: 32 words.** On Dec 21 at 00:11 the session "retrieved the dictionary directly from the reference executable" (Q82). Its 32 words are `model`, `port`, `line`, `case`, `word`, `bit`, `read`, `compare`, `other`, `change`, `branch`, `turn`, `braid`, `produce`, `witness`, `compose`, `compile`, `enact`, `covers`, `force`, `switch`, `perp`, `cancel`, `derive`, `reuse`, `reversible`, `build`, `encode`, `decide`, `perp_inf`, `prove` and `refute`. The D7 grammar sits under them (Q83). The session's blueprint says: "Preserve the 32-word dictionary as a versioned computational interface." (Q84). A Gemini session proposed 31 words (Q19). That was never built (Q20), and the latest session does not mention it.
+**What they are.** After the last saved export, work went on in four Codex views on the Mac mini: Blueprint (the same thread as the last saved session), Fork, Beal and Atlas, with Portfolio material folded in. The recovery's chain index "preserves the midnight foundations, the accumulation from about 6 AM, and the last visible answers near 10:47–10:49 AM." (`ov-chain-001`, `ov-fork-001`, `ov-beal-001`, `ov-atlas-001`). These texts are read off screen recordings. The reports mark what is exact visible text, what is reconstruction and where gaps remain. The newest recovery kit, on the Drive since Dec 22, says: "The 121 overnight dialogue gaps are separate; no unseen transcript content has been invented." (`ov-new-001`)
 
-**What is settled and what is open (Dec 21, 00:40).**
+**Midnight to about 1:40 AM (Fork and Blueprint).**
 
-- **Proved:** the small question language is deterministic (Q23). When one side's forced answers strictly contain the other's, the direction of new answers is fixed (Q87).
-- **Refuted:** a plain two-way comparison does not choose which side acts (Q85). In the running version, a complete saved state does not always force one direction before the next request (Q24).
-- **Not established:** that the starting axioms alone make things run by themselves (Q25).
-- **The question left open:** "When several distinctions can be supplied, does the expression's existing construction force which one is enacted next, or is the complete collection of available interactions itself the required result?" (Q22). This is D7's open item: "which permitted interaction is enacted" (Q90).
+- XOR is derived, not assumed: a distinction that must survive fusion and must not depend on the shared interior has to be XOR or its complement (`ov-fork-005`, UI 12:35 AM; a Lean version at 12:53 AM).
+- Memory: "An expression’s memory is the structure of distinctions that its possible interactions can still expose." (`ov-chain-009`, UI 1:00 AM). The smallest sufficient memory is the closure of the distinctions under the allowed contacts (`ov-chain-010`).
+- Under binary, mutual, name-free comparison only two interaction laws remain: silence, or the parity of shared incidence. One positive meeting rules out silence. What makes an enabled interaction happen stays open (`ov-chain-011`).
+- The words were cleaned up. "Permitted" was retired: no permission word is needed among the 32 (`ov-fork-003`, `ov-fork-008`). "Contact" was retired as an undefined starting term (`ov-fork-024`). `reuse` reduces to `covers` (`ov-fork-009`).
+- The midnight compiler accepts only a bounded part of the language: finite named cases, reading columns, `other`, `change`, `covers`, `force`, `prove` and `refute` (`ov-fork-011`). It must keep the whole promised observation boundary, because comparison alone loses identity (`ov-chain-012`).
+- Force Logic was extended to taking part itself: taking part forced, abstaining forced, either possible, or no local response (`ov-chain-004`).
 
-## Earlier: the same test, numbered (Dec 17 and 18)
+**About 5:45 to 10:50 AM (Fork, Beal, Blueprint, Atlas).**
+
+- The Fork's strongest lead is the compression defect: the part of a comparison that escapes the record. Its rank is the least extra dimension needed for reuse (`ov-chain-013`, UI 6:48 AM; written proofs, partly Lean checked).
+- Entropy is recast as recoverability. Force comes before probability: a free answer is not yet an entropy value (`ov-fork-018`). Forcing an answer, lowering entropy and predicting well are three different aims, so what must be kept depends on which one is asked (`ov-new-008`, `ov-beal-014`).
+- Beal: under stated premises the next step is a quarter turn, `T(a,b) = (b, 1 XOR a)`, reported Lean checked (`ov-beal-011`). The premises are supplied: "Whether that reachability follows from a more primitive Obelisk requirement remains open." (`ov-beal-012`). By 10:17 the reports add that the quarter turn is not picked in general (`ov-beal-013`).
+- Beal: the exact number of paid `change` steps for one circuit model is reported proved in Lean. It is not a P versus NP result (`ov-beal-015`). Putting the observer inside the system removes the outside controller's advantage (`ov-beal-016`).
+- Geometry: "The geometry is representing consequences of the distinctions and their composition. It supplies no independent dynamics." (`ov-fork-016`, UI 7:29 AM). A Dec 22 survey records Billy's note of Dec 21 that the cone is derived, not a starting object (`mp-after-010`; a digest, the note itself is not in the collection).
+- Blueprint, UI 10:15 to 10:42 AM: the four Force answers get their newest names (above). For one declared model the Force answer has a direct procedure with polynomial bounds, explicitly not a general theorem (`mp-after-004`, `ov-chain-019`). None of this went into the production compiler: "General theorem/compact algorithm were reference work, not incorporated into production compiler or independently certified in Lean." (`mp-after-006`, `ov-chain-020`)
+- P versus NP: the Fork gives a conditional characterisation and says the unrestricted question stays open (`ov-fork-021`, `ov-chain-017`).
+- Where it stops: Beal's last visible work turns a proved decoder into an algorithm that reads only observed moments, unfinished (`ov-beal-019`). At UI 9:57 AM Billy asked to join three long sessions toward P versus NP. No answer is visible (`ov-new-002`).
+- Atlas audited outside results overnight. Its totals, 2,660 across 161 groups, count graded assessments, not verified new theorems (`ov-atlas-016`).
+
+## The last saved session: Dec 20, 18:04 UTC, to Dec 21, 00:40 UTC
+
+Billy opened it: "OK LOOK WE REALLY NEED TO ACTUALLY SOLIDIFY AND LIKE FINALIZE THE BLUEPRINT AND INTRICATE DETAILS OF THE .OBL LANGUAGE" (Q77). Its full text is `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md`, with an implementation fork (22:11 to 23:17 UTC) and 14 stages of output listed in `EDITIONS.md` (`mp-implfork-016`).
+
+- **Interaction.** "Two expressions can directly interact precisely through a shared port on the fusion boundary." (`mp-lastturns-006`). Meeting, admissibility, enactment and influence are kept apart. A shared port does not mean anything ran (`mp-lastturns-007`).
+- **Two missing laws, from the register.** "Execution still requires an actual law specifying what can happen. Autonomous execution additionally requires a selection mechanism. Neither is a consequence of static comparison alone." (`mp-peer-015`). These are A1 and A2.
+- **A1 in part.** Under stated conditions (preserve every comparison, respect the actor's symmetries) the only way one expression changes another is the turn `x + B(a,x)a`, reported Lean checked. What admits or triggers it is not derived (`mp-editions-012`, `mp-implfork-007`, `mp-mainearly-005`).
+- **A2.** The obligation and permission layers the AI had added were withdrawn as its own additions (`mp-lastturns-005`, `mp-mainearly-011`). A supplied selection law does force each next step, but "The forward and reverse laws are individually deterministic. The existing primitives do not choose between them." (`mp-peer-018`)
+- **Determinism.** Proved for the small question language (Q23). Not broken for identical complete inputs (`mp-lastturns-003`). Not established for the axioms alone (Q25). The register's definition (F14): same program and same inputs give equal outputs and equal traces, across runs and machines (`mp-register-021`).
+- **Direction (00:40).** "I would withdraw the suggestion that the architecture generally requires an independently supplied direction bit." (`mp-lastturns-016`). The ordered transformation keeps the order. The smallest records to keep are exact: 4 bits to decide new answers and 7 bits to decide whether a transfer completes, in the four-question model (`mp-lastturns-017`).
+- **Memory.** Conservation, Lean checked: for reversible questioning, the original state equals the transcript plus the next state (`mp-mainearly-015`). If the record must survive every pair of turns, it must tell every input apart (`mp-mainearly-016`).
+- **Build plan.** `.obl` for meaning, Rust to run it, Lean 4 to check it, Python for experiments, the Swift Core frozen. Go for a bounded private core. Hold production and public release (`mp-implfork-014`). "The trusted pilot admits only the finite-1 subset in section 5 of the blueprint." (`mp-implfork-011`). Known defects: two engines give different collision witnesses for the same rows, and one certificate exports the wrong width and budget (`mp-implfork-012`, `mp-editions-018`, `mp-editions-019`).
+- **Where the 32 words came from.** "The author defined the small language in ArkenOS. Antigravity and Codex then developed the 32-word finite candidate." (`mp-editions-002`)
+
+## The foundations: Billy's register (in place by Dec 18)
+
+A copy is in `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/`. The register was rolled back to F22 at the author's request on Dec 18 (Q18 and Q88 to Q90 cite it).
+
+- **Starting objects.** Items, and otherness between two items: nothing is other to itself, otherness is mutual, and at least one difference exists. A query is otherness read from one anchor item. That anchor is what `input` means (`mp-register-006`, `mp-implfork-009`).
+- **Is, isn't, both, neither.** F5 builds the four query profiles from any positive pair (`mp-register-008`). They are profiles, not Force answers. The register's own proposed match between the two sets of names differs from the overnight naming (`mp-peer-005`, `ov-chain-008`).
+- **Every run has a formulation (F12).** Admitted cases, available queries, required outcomes, permitted constructions and cost are declared. A result holds only for its formulation (`mp-register-011`, `ov-new-005`).
+- **Determination is derivation (F17).** An answer is fixed by the readings exactly when it can be built from them. So recovery gives a formula, and failure gives a separating pair (`mp-register-013`).
+- **Turn, crossing, trace, state, memory (F18 to F22).** A trace is the ordered list of interactions. A state is the class of traces with the same observable futures (`mp-register-014`). F22's claim that every generated query enacts itself as a trace is still open (`mp-register-015`).
+- **Charge is derived (D6).** Charge, fusion, pairing, turn, crossing, state, memory and force are listed as not primitive (`mp-register-004`).
+- **Constants are an added assumption.** A constant 1 cannot always be built from comparisons (`mp-peer-016`, `mp-register-012`).
+
+## Earlier statements of the test (Dec 12 to 18)
 
 The clearest numbered version is older than the latest session. It is from Dec 18, 19:23. It says "The entire algorithm follows." and gives six steps (Q35).
 
@@ -48,11 +92,11 @@ If there is no such pair, the record forces the answer.
 
 **A "no" is a result.** When the test fails, it gives the pair that breaks the claim, and then the exact thing that must be added (Q36).
 
-**Where it starts, in earlier text.** One axiom: "The singular axiom from which it has all propagated." (Q53). Charge and otherness: one thing is other than another (Q10). The algebra is "binary x sign" (Q51). There is no global clock and no metric at the start (Q11), and no "words, metrics, ratios, angles, numbers, predicates, ordering, coordinates" either (Q75). Shape and motion must come out of it.
+**Where it starts, in earlier text.** One axiom: "The singular axiom from which it has all propagated." (Q53). Charge and otherness: one thing is other than another (Q10). The algebra is "binary x sign" (Q51). There is no global clock and no metric at the start (Q11), and no "words, metrics, ratios, angles, numbers, predicates, ordering, coordinates" either (Q75). Shape and motion must come out of it. These starting statements are not one settled start. The Dec 13 message did not say which axiom it meant, and the AI then asked which of three statements it was (`mp-peer-004`). A Dec 20 overview says: "These formulations are historically related. Their complete mathematical equivalence remains an open foundational question." (`mp-peer-023`)
 
 **What it cannot do.** It cannot choose the question (Q12, Q13). It cannot say whether nature supplies the missing thing (Q37).
 
-## How the parts fit
+### How the parts fit (Dec 13 to 20)
 
 On Dec 13 a session was asked to "compile the actual Obelisk algorithm from binary × sign in its entirety" (Q50). It built Core (Q49). Its answers describe one machine with two parts.
 
@@ -61,12 +105,15 @@ On Dec 13 a session was asked to "compile the actual Obelisk algorithm from bina
 
 The small `.obl` grammar writes the same two parts down. Its two operations, `other` (XOR, disagreement) and `change` (AND, the crossing), are the algebra. Its one judgement outside the language, `recover(record, query)`, is the test (Q18). That grammar has no parser. Its formal form is a 24-line Lean file that defines `input`, `other` and `change` and ties them to the recovery theorem (Q76). The built 32-word language keeps `other` and `change`, and does the test with the words `covers` and `force` (Q68).
 
-## The same algorithm in nine places
+A word of caution on "crossing". In Core's wording the crossing bit is AND. In Billy's register, `change` (F9) is AND, and the crossing (F19) is a different thing: an actor passing through another factor and turning it (`mp-register-003`).
+
+### The same test in ten places
 
 Newest first.
 
 | Date | Where | What it says |
 |---|---|---|
+| Dec 21, UI 7:43 AM | Beal, overnight, rebuilt from a screen recording (`ov-beal-002`) | "We seek two admissible realizations with the same retained record and different answers to that question." Then the smallest added distinction. |
 | Dec 21, 00:11 to 00:27 | The last turns of the latest session (Q3, Q8, Q33) | "Strip everything supplied." Then "exhibit the recovery", or show "exactly what is missing" |
 | Dec 20, 02:21 | An AI overview in session RECOVERY AND SYSTEMATIZE (Q66, Q67) | "Find the distinctions it preserves. Find the distinctions it collapses. Determine whether the collapse changes a required consequence. Establish what additional information would repair it." Billy answered: "Pretty solid. Good work." |
 | Dec 18, 19:23 | The closing synthesis of session COMPARISON (Q35) | The six steps above |
@@ -77,7 +124,7 @@ Newest first.
 | Dec 12 | `Obeliskal-Theory` glossary (Q1) | "tests whether a requested answer is constant on each class of cases with the same available record" |
 | No date | A Lean file (Q40) | Names the three parts in the program: `collision`, `protection` (smallest repair) and `closePartition` (smallest state to keep) |
 
-Other lists carry the same name and differ. Most are in dossiers packaged on Dec 21 and 22: four steps in two different orders (`F-outside-047-001`, `006`, `007`), a five-stage loop (`F-outside-048-002` to `006`), the steps Split, Map, Force, Check, Repair (`F-outside-049-001`), a different set of four "Canon questions" (`F-outside-049-003` to `007`), and conjecture, probe, collide, extract, certify (`F-outside-045-001`). One session proposed a five-stage verifier (`S-sessions-051-012`). They keep the middle, a collision and the smallest repair, and change the start and the end. The name is sometimes used for something narrower: the signed multiplication inside Core (`S-sessions-042-065`), or one rule for which pair acts next (`S-sessions-048-055`).
+Other lists carry the same name and differ. They are readings of the method in other sessions, not the main line. Most are in dossiers packaged on Dec 21 and 22: four steps in two different orders (`F-outside-047-001`, `006`, `007`), a five-stage loop (`F-outside-048-002` to `006`), the steps Split, Map, Force, Check, Repair (`F-outside-049-001`), a different set of four "Canon questions" (`F-outside-049-003` to `007`), and conjecture, probe, collide, extract, certify (`F-outside-045-001`). One session proposed a five-stage verifier (`S-sessions-051-012`). They keep the middle, a collision and the smallest repair, and change the start and the end. The name is sometimes used for something narrower: the signed multiplication inside Core (`S-sessions-042-065`), or one rule for which pair acts next (`S-sessions-048-055`).
 
 ## How the versions relate
 
@@ -85,13 +132,15 @@ Newest first.
 
 | Version | Date | What it did |
 |---|---|---|
-| The latest session | Dec 20, 18:04, to Dec 21, 00:40 | Works from Billy's register (D1 to D7, F1 to F22). Keeps the 32-word dictionary (Q84), with the D7 grammar under it (Q83). Proves the small language deterministic, and shows that comparison alone does not choose who acts (Q23, Q85). See "The latest". |
-| `.obl`, 31 words | Dec 18 to 21 | A Gemini session makes each expression one AI session with a private context, and cuts the 32 words to 31 (Q19). Its first turns are from Dec 18 (Q72). The same session (its address starts `58eb4b5a`) was pasted into a Codex session on Dec 19 at 23:03 (Q73), and packaged on Dec 21 (Q71). The turn with the 31 words has no date. It was never built (Q20). The latest session does not mention it. |
+| The overnight sessions | Dec 20 evening to Dec 21 late morning (UI) | Kept the 32 words and the D7 grammar. Derived XOR from fusion, memory as a closure, the two possible interaction laws and, under supplied premises, a quarter turn. Retired "permitted" and "contact". None of it went into the production compiler (see "The latest"). |
+| The last saved session | Dec 20, 18:04, to Dec 21, 00:40 UTC | Settled what acts (one launch, one sovereign expression). Put Force Logic at the centre. Defined interaction through shared ports. Derived the turn under stated conditions. Kept the 32 words as a versioned interface over the D7 grammar (Q84, Q83). |
+| 31 words (Gemini) | Dec 18 to 21 | Billy ordered `model` out: "An expression is an ai session" (`mp-after-016`). Gemini cut the 32 words to 31 (Q19). Codex carried out the rule without a session wrapper and kept 32 (`mp-implfork-001`). The 31-word version was never built (Q20). |
 | `.obl` | Dec 18 to 20 | Turns the test into a language. The small grammar builds a question from `input`, `other` (do the two differ?) and `change` (are both true?), with one judgement outside it: `recover(record, query)` (Q18). That grammar has no parser. A 24-line Lean file defines it and ties it to the recovery theorem (Q76). The built language is the 32-word Rust `obelisk-lang`, which runs for finite tables (`reports/A-obl-001.md`). It has no word `input`, and it retires `recover`: the test is done by `covers` and `force` (Q68). `force` gives one of four answers: infeasible, forced false, forced true, free (Q74). |
+| Register D1 to D7, F1 to F22 | by Dec 18 | Billy's foundations: otherness, comparison, the four profiles, Force, the turn, trace, state and memory, and the D7 grammar (see "The foundations"). |
 | v7 | Dec 17 or later | `CANON.md` turns the test into the four-question loop (Q4 to Q7). |
 | v5 and v6 | v5 by Dec 5, v6 Dec 15 | Hold the test as a proved statement (Q15). v6 took it over from v5 with "Proofs unchanged" (Q16). |
 | Core | Dec 13 | Runs the test on finite tables as one of its operations, `finite`: "Compile a finite decoder or return a collision. Optional probes give minimum repair." (Q69, Q17, Q38). The caller chooses the operations and their order. Core does not run the loop by itself. It was compiled from binary × sign when a session was asked for the algorithm "in its entirety" (Q49, Q50). The "Frozen" package is the first version, with 9 source files. The later one has 12. |
-| v4 | Dec 8 to 9 | Set the starting point: expressions exist, they may compete and compose, energy drives them, and time is not the main driver (Q14). The test is not in it by name. |
+| v4 | Dec 8 to 9 | Set the starting point: expressions exist, they may compete and compose, energy drives them, and time is not the main driver (Q14). The test is not in it by name. It is a separate lane, not the root: its README says v5 and v6 remain separate lanes (`mp-peer-006`). |
 
 ## Where the parts came from
 
@@ -125,14 +174,17 @@ Billy sent the page on Dec 20 at 02:30, right after the answer that stated the t
 
 ## What is not settled
 
-Newest first. Items 1, 2, 3 and 5 rest on the last answer of the latest session (Dec 21, 00:40).
+Newest first.
 
-1. **What makes the next thing happen.** The test shows which next steps are possible. It does not make one happen (Q22). The Dec 21 morning text adds that least cost and symmetry do not choose one either. It keeps every compatible next state, because picking one would add a rule (Q34). In D7 this is the open item: "which permitted interaction is enacted" (Q90).
-2. **"100% deterministic".** Proved for the small language (Q23). Refuted, in the running version, for the claim that the complete present state always forces one direction (Q24). Not established for the axioms alone (Q25).
-3. **How much comes from otherness alone.** Latest: a plain two-way comparison does not choose which side acts (Q85), and the axioms alone are not shown to make things run (Q25). Earlier sessions found the same, round after round. Most rounds needed something added, and the test says exactly what (for example reports `S-sessions-026`, `033`, `035`, `038`, `046`, and Q26 of Dec 18).
-4. **Which `.obl`.** The latest session keeps the 32 words, with the D7 grammar under them (Q82 to Q84). Two side designs exist: the 31-word session language (Dec 18 to 21, never built), and a language that finds the smallest state you must keep (Q27), described by Dec 10 (Q70). The latest session mentions neither.
-5. **Is, isn't, both, neither against forced true, forced false, free, impossible.** Some text treats these as the same four things (`B-recovery-exports-002-007`). The Dec 21 text says that a translation must be chosen first (Q28).
-6. **How old the idea is.** None of the 172 readers of the older folders found this algorithm, the test in a loop, written down before December. Before then there are other procedures, such as motion laws for the cone model and designs for how expressions meet. Most of them are AI drafts that were never adopted. The parts that last are in "Where the parts came from".
+1. **What makes the next thing happen.** Overnight: "closing the remaining gap between an available interaction and self-directed enactment" (`ov-chain-005`), and how one expression's result becomes a participant in another "without somebody external deciding that it should" (`ov-fork-014`). The reachability, minimum memory and persistence used overnight are supplied, not forced (`ov-beal-012`, `ov-chain-015`). Before that: the register asks for two laws, A1 (what can happen) and A2 (what is chosen) (`mp-peer-015`). A supplied law forces each step, but the primitives choose no law (`mp-peer-018`). The last saved answer leaves open whether one continuation or the whole set of possible interactions is the result (Q22, Q34). In D7 this is the open item: "which permitted interaction is enacted" (Q90).
+2. **"100% deterministic".** Proved for the small question language (Q23). Not broken for identical complete inputs (`mp-lastturns-003`). Refuted for the claim that the saved state alone always forces one direction before the next request (Q24). Not established for the axioms alone (Q25). Overnight, one model is deterministic over the whole set of compatible outcomes, under its own assumptions (`ov-chain-007`).
+3. **What the primitives force and what is added.** Most results, old and new, need something supplied, and the test says exactly what (`ov-beal-012`, `ov-atlas-018`; earlier reports `S-sessions-026`, `033`, `035`, `038`, `046`; Q26).
+4. **Physical meaning.** Light cone, decay, curvature and entropy as energy are open or need added premises (`ov-new-014`, `ov-beal-020`, `ov-fork-020`).
+5. **P versus NP.** A conditional characterisation, not a proof (`ov-fork-021`, `ov-chain-017`).
+6. **Production.** The newest results are reference work outside the production compiler (`mp-after-006`, `ov-chain-020`). The trusted first edition takes only a small part of the language (`mp-implfork-011`).
+7. **The word `model`.** The built dictionary has 32 words. Billy ordered `model` out (`mp-after-016`). The Codex blueprint dropped the session wrapper but kept the count (`mp-implfork-001`). This is open for Billy to decide.
+8. **Two sets of four names.** The four profiles (is, isn't, both, neither) and the four Force answers are different objects. The newest naming gives the Force answers the same four names (`ov-chain-008`). The register's own proposed match differs (`mp-peer-005`). A frame must be chosen to link them (Q28).
+9. **How old the idea is.** None of the 172 readers of the older folders found this algorithm, the test in a loop, written down before December. Before then there are other procedures, such as motion laws for the cone model and designs for how expressions meet. Most of them are AI drafts that were never adopted. The parts that last are in "Where the parts came from". Outside Obelisk, the starting point "has established antecedents in automata theory, observability and predictive-state representations." (`mp-parallel-004`)
 
 ## The leads from the first session
 
@@ -145,9 +197,20 @@ Newest first. Items 1, 2, 3 and 5 rest on the last answer of the latest session 
 
 ## The Codex recovery count
 
-The newest `README.md` in the 3.26 GB set (master v10) says that 177 of 891 gaps are open. The gap list beside it gives the same count: 177.
+In this repo, the newest `README.md` in the 3.26 GB set (master v10) says that 177 of 891 capture gaps are open, and the gap list beside it agrees. On the Drive since Dec 22 (not in this repo), the v11 kit says 121 overnight dialogue gaps remain: Beal 70, Fork 29, Atlas 13, Blueprint 9, Portfolio 0 (`ov-new-001`). The files do not say whether 121 replaces 177. They may count different things.
 
-## Corrections after a second check
+## Corrections
+
+**Version 9.**
+
+- Version 8 called the Dec 20 to 21 session the latest. The overnight sessions are later (`ov-chain-001`, `mp-after-001`, `mp-peer-002`).
+- Version 8 called the 31 words one Gemini session's proposal. The cut came from Billy's own order to drop `model` (`mp-after-016`).
+- Version 8 said the latest session does not mention the 31-word design. Its files take Billy's rule that an expression is a session, and keep 32 words (`mp-implfork-001`, `mp-editions-001`).
+- Quotes from saved session files cited the first copy of the file that existed. Some copies hold only metadata. 227 citations, Q47 to Q53 among them, now cite the copy that holds the text (`tools/fix_js_paths.py`). The quotes themselves did not change.
+- Version 8 showed three starting statements as one start. Their equivalence is open (`mp-peer-023`).
+- Version 8 showed v4 as the root. It is a separate lane (`mp-peer-006`).
+- Version 8 left out what acts, Force Logic, ports, A1 and A2, and most of the register. They are now in.
+- The gap count now gives v11 as well.
 
 **Version 8: latest first.** Billy asked that everything rest on the latest material, not on one reading. This version starts from the newest session (Dec 20, 18:04, to Dec 21, 00:40). Version 7 showed the 31-word design as if it were the newest step. It is one Gemini proposal that was never built, and the newest session uses 32 words (Q82, Q84). Version 7 also said that Billy's register (D1 to D7, F1 to F22) is not in this collection. A copy is, in `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/`.
 
@@ -155,7 +218,7 @@ Version 7 came from a check by another session:
 
 Another session that Billy opened checked version 4 of this write-up against the files. Its results are on its own branch, `claude/vibrant-mccarthy-nh87j8`, under `deep-pass-20261222/second-session/`. I checked each point below in the files before changing anything here.
 
-- **Other step lists.** Version 4 said that no other list of steps disagrees. That was wrong. Other lists carry the same name and differ (see "The same algorithm in nine places"). The second session lists 242 step lists in all. I have not rechecked that list.
+- **Other step lists.** Version 4 said that no other list of steps disagrees. That was wrong. Other lists carry the same name and differ (see "The same test in ten places"). The second session lists 242 step lists in all. I have not rechecked that list.
 - **31 words.** Version 4 dated this design Dec 21. That is only when it was packaged. Its session ran from Dec 18 (Q71 to Q73). It was never built, and the newest session uses 32 words.
 - **The other `.obl` design.** It was described by Dec 10, not first on Dec 21 (Q70).
 - **Hidden messages.** Version 4 said that 327 were still hidden. Counted again, one per message: 266 have no text in the saved session files, and all 266 have it in the longer session copies. That text is now in the packs.
@@ -215,13 +278,13 @@ The full quotes are in `claims/WRITE-UP.jsonl`.
 | Q44 | 2026-12-20 02:32 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a29078-4de7-7ac1-9ff7-fd22dec5a9f6.js` | 6.1.5690 |
 | Q45 | 2026-12-13 | `3-studies/apps-and-tools/earlier/obelisk-core/README.md` | 33 |
 | Q46 | 2026-12-13 | `3-studies/apps-and-tools/earlier/obelisk-core/PROVENANCE.md` | 3 |
-| Q47 | 2026-12-13 14:08 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.146 |
-| Q48 | 2026-12-13 18:05 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.6364 |
-| Q49 | 2026-12-13 18:22 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.6583 |
-| Q50 | 2026-12-13 18:07 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.6373 |
+| Q47 | 2026-12-13 14:08 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.146 |
+| Q48 | 2026-12-13 18:05 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.6364 |
+| Q49 | 2026-12-13 18:22 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.6583 |
+| Q50 | 2026-12-13 18:07 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.6373 |
 | Q51 | 2026-12-12 07:55 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/40` | 742 (40.2.1317) |
-| Q52 | 2026-12-13 18:40 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.6728 |
-| Q53 | 2026-12-13 17:25 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.5189 |
+| Q52 | 2026-12-13 18:40 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.6728 |
+| Q53 | 2026-12-13 17:25 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.5189 |
 | Q54 | 2026-09-22 | `6-older/20261222-repo-obelisk-theory/theory/sources/l3-closure/ORIGINAL-DIALOGUE.md` | 2011 |
 | Q55 | 2026-10-19 | `6-older/20261222-repo-obelisk-theory/research/handoffs/obelisk-lead-handoff-20261109/OBELISK-WHAT-IT-IS.md` | 128 |
 | Q56 | 2026-11-12 22:12 UTC | `6-older/20261222-repo-obelisk-theory/research/handoffs/gemini-polarity-20261112/TRANSCRIPT.md` | 21 |
@@ -260,13 +323,118 @@ The full quotes are in `claims/WRITE-UP.jsonl`.
 | Q89 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D7/text.md` | 22 |
 | Q90 | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D7/text.md` | 28 |
 
+### Findings used above
+
+Each finding is in `missing-pass/<id without its number>.jsonl`. Files that start with `drive:` are on Billy's Drive and not yet in this repo. Verdicts are from the second check: c = confirmed, p = partly confirmed (the note says what to keep in mind).
+
+| Id | Verdict | Date | File | Line |
+|---|---|---|---|---|
+| mp-after-001 | c | 2026-12-21 morning, displayed 10:15 to 10:42 AM (device cloc | `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!14-sprint30j/Blueprint-S07-native-rate-reconstruction.md` | 135 |
+| mp-after-004 | c | 2026-12-21 morning, displayed 10:15 to 10:42 AM (device cloc | `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!14-sprint30j/Blueprint-S07-native-rate-reconstruction.md` | 29 |
+| mp-after-006 | c | 2026-12-21 morning, displayed 10:15 to 10:42 AM (device cloc | `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!13-sprint30i/T02-language-memory-reconstruction.md` | 129 |
+| mp-after-010 | c | 2026-12-22 (survey v3, 12:40 UTC); note itself 2026-12-21, t | `7-background/obelisk-survey-v6-to-current-20261222-v3.zip!obelisk-survey-v6-to-current-20261222-v3/07_cone_as_given_files.md` | 3 |
+| mp-after-016 | c | date unknown (turn 32 of a session whose first turns are 202 | `1-obl-language/obelisk_expression_session_agent_full_dossier.zip!obelisk_expression_session_agent_full_dossier/chapters/01_ARC_OF_REASONING_AND_FORMULATION_CHRONICLE.md` | 73 |
+| mp-editions-001 | c | 2026-12-20 (package delivered about 20:43 UTC) | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-settlement-20261220/authority/Authority.md` | 55 |
+| mp-editions-002 | p | 2026-12-20 | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-blueprint-20261220/outside/FINDINGS.md` | 3 |
+| mp-editions-012 | c | 2026-12-20 21:57 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-final-20261220/Report.md` | 97 |
+| mp-editions-018 | c | 2026-12-20 18:44 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-blueprint-20261220/implementation/Source-Audit.md` | 63 |
+| mp-editions-019 | c | 2026-12-20 18:44 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-blueprint-20261220/implementation/Source-Audit.md` | 78 |
+| mp-implfork-001 | c | 2026-12-20 (Blueprint.md edition date; delivered 22:39 UTC) | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-implementation-edition/Blueprint.md` | 221 |
+| mp-implfork-005 | c | 2026-12-20 23:17:59 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/implementation.md` | 1686 (message 1331) |
+| mp-implfork-007 | c | 2026-12-20 (Blueprint.md edition date; delivered 22:39 UTC) | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-implementation-edition/Blueprint.md` | 36 |
+| mp-implfork-009 | c | 2026-12-20 22:57:04 UTC (same in complete edition 23:12) | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/implementation.md` | 241 (message 963) |
+| mp-implfork-011 | c | 2026-12-20 (Blueprint.md edition date; delivered 22:39 UTC) | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-implementation-edition/Implementation.md` | 9 |
+| mp-implfork-012 | c | 2026-12-20 (Blueprint.md edition date; delivered 22:39 UTC) | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-implementation-edition/Blueprint.md` | 741 |
+| mp-implfork-014 | c | 2026-12-20 (Blueprint.md edition date; delivered 22:39 UTC) | `1-obl-language/20261222-repo-obelisk-obl-foundations/obl-implementation-edition/Blueprint.md` | 193 |
+| mp-implfork-016 | c | 2026-12-20 23:38:03 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 1624 (message 7151) |
+| mp-lastturns-003 | p | 2026-12-21 00:40:38 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3912 |
+| mp-lastturns-004 | c | 2026-12-20 23:41:53 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 1798 |
+| mp-lastturns-005 | c | 2026-12-20 23:42:52 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 1886 |
+| mp-lastturns-006 | c | 2026-12-20 23:55:59 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 1910 |
+| mp-lastturns-007 | c | 2026-12-20 23:55:59 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 2060 |
+| mp-lastturns-016 | c | 2026-12-21 00:40:38 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3954 |
+| mp-lastturns-017 | c | 2026-12-21 00:40:38 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3776 |
+| mp-mainearly-005 | c | 2026-12-20 21:57:26 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 1137 |
+| mp-mainearly-011 | c | 2026-12-20 23:42:52 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 1878 |
+| mp-mainearly-015 | c | 2026-12-20 21:57:26 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 1173 |
+| mp-mainearly-016 | c | 2026-12-20 23:09:26 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main-progress.md` | 615 |
+| mp-parallel-004 | c | 2026-12-21 00:33:46 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/conversation/Reductions.md` | 997 |
+| mp-peer-002 | c | 2026-12-22 (describes Dec 21) | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Codex-midnight-to-morning-breakthrough-chain.md` | 3 |
+| mp-peer-004 | p | 2026-12-13 17:26 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.5254 |
+| mp-peer-005 | p | by 2026-12-19 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F16/text.md` | 29 |
+| mp-peer-006 | p | 2026-12-09 | `6-older/20261222-repo-obelisk-v4/README.md` | 9 |
+| mp-peer-015 | c | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D6/text.md` | 27 |
+| mp-peer-016 | p | by 2026-12-19 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F4/text.md` | 15 |
+| mp-peer-018 | c | 2026-12-21 00:11 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md` | 3159 |
+| mp-peer-023 | c | 2026-12-20 02:21 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a29078-4de7-7ac1-9ff7-fd22dec5a9f6.js` | 6.1.5632 |
+| mp-register-003 | p | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F19/text.md` | 2 |
+| mp-register-004 | p | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/D6/text.md` | 3 |
+| mp-register-006 | c | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F3/text.md` | 3 |
+| mp-register-007 | c | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/_layers/01-foundation.preamble.md` | 3 |
+| mp-register-008 | c | by 2026-12-18; reaffirmed 2026-12-20 23:15 UTC (main.md 6551 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F5/text.md` | 3 |
+| mp-register-009 | c | 2026-12-20 23:17:59 UTC | `1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/implementation.md` | 1543 |
+| mp-register-011 | c | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F12/text.md` | 14 |
+| mp-register-012 | p | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F17/text.md` | 12 |
+| mp-register-013 | c | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F17/text.md` | 15 |
+| mp-register-014 | c | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F22/text.md` | 2 |
+| mp-register-015 | p | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F22/text.md` | 8 |
+| mp-register-021 | c | by 2026-12-18 | `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/F14/text.md` | 33 |
+| ov-atlas-001 | c | Dec 21, UI 10:49 AM (phone display) | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!05-sprint30-completion/Atlas-morning-supplement.md` | 280 |
+| ov-atlas-016 | c | Dec 21, UI 10:49 AM | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Atlas-arc.md` | 49 |
+| ov-atlas-018 | c | Dec 21, UI 8:11 AM | `5-conversations/20261222-codex-recovery-additions/new-in-1.69GB-version.zip!12-sprint30h/Atlas-gradebook-chronology.md` | 130 |
+| ov-beal-001 | c | 2026-12-21 local (report gives no date), UI 10:47 AM | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Beal-arc.md` | 677 |
+| ov-beal-002 | p | 2026-12-21 local (report gives no date), inside the UI 7:43  | `5-conversations/20261222-codex-recovery-additions/new-in-1.69GB-version.zip!12-sprint30h/Beal-native-rate-fill-ins.md` | 7 |
+| ov-beal-003 | p | 2026-12-21 local (report gives no date), UI 7:43 AM | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!10-sprint30f/Beal-late-F18-chronology.md` | 118 |
+| ov-beal-006 | p | 2026-12-21 local (report gives no date), early morning, cloc | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Beal-arc.md` | 28 |
+| ov-beal-011 | c | 2026-12-21 local (report gives no date), after the UI 9:55 A | `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!13-sprint30i/Beal-middle-native-rate-reconstruction.md` | 61 |
+| ov-beal-012 | c | 2026-12-21 local (report gives no date), UI about 9:58 AM | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!05-sprint30-completion/Beal-morning-supplement.md` | 438 |
+| ov-beal-013 | c | 2026-12-21 local (report gives no date), UI 10:17 AM | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!05-sprint30-completion/Beal-morning-supplement.md` | 665 |
+| ov-beal-014 | p | 2026-12-21 local (report gives no date), UI 9:05 AM | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!08-sprint30d/Beal-0853-to-0935-visible-provenance.md` | 83 |
+| ov-beal-015 | c | 2026-12-21 local (report gives no date), UI 8:27 to 8:36 AM | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Beal-arc.md` | 467 |
+| ov-beal-016 | c | 2026-12-21 local (report gives no date), UI about 8:10 AM | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Beal-arc.md` | 409 |
+| ov-beal-019 | c | 2026-12-21 local (report gives no date), after UI 10:47 AM | `drive:Codex-Obelisk-all-recoverable-breakthrough-passages-20261222.zip!sources/SRC-69f094dba06472b7-BEAL-NATIVE-PRECISION-NOTE.md` | 20 |
+| ov-beal-020 | c | 2026-12-21 local (report gives no date), UI 7:43 AM | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!10-sprint30f/Beal-late-F18-chronology.md` | 242 |
+| ov-chain-001 | c | 2026-12-21, UI about 10:47-10:49 AM | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Codex-midnight-to-morning-breakthrough-chain.md` | 3 |
+| ov-chain-004 | c | 2026-12-21, UI after the 1:07 AM footer | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!07-sprint30c/Native-rate-S09-appendix.md` | 211 |
+| ov-chain-005 | c | 2026-12-21, UI about 1:07 AM | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!07-sprint30c/Native-rate-S09-appendix.md` | 205 |
+| ov-chain-007 | p | 2026-12-21, UI after 10:24 AM | `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!14-sprint30j/Blueprint-S07-native-rate-reconstruction.md` | 183 |
+| ov-chain-008 | c | 2026-12-21, UI between 10:15 and 10:42 AM | `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!13-sprint30i/T02-language-memory-reconstruction.md` | 26 |
+| ov-chain-009 | c | 2026-12-21, UI 1:00 AM answer | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!02-current/Midnight-foundation-excerpts-sprint30.md` | 355 |
+| ov-chain-010 | c | 2026-12-21, UI 12:53 AM | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!02-current/Midnight-foundation-excerpts-sprint30.md` | 217 |
+| ov-chain-011 | c | 2026-12-21, UI about 1:00 AM | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!02-current/Midnight-foundation-excerpts-sprint30.md` | 413 |
+| ov-chain-012 | c | 2026-12-21, UI about 1:00 AM | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!02-current/Midnight-foundation-excerpts-sprint30.md` | 457 |
+| ov-chain-013 | c | 2026-12-21, UI 6:48 AM | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/VERBATIM-LOAD-BEARING-EXCERPTS.md` | 536 |
+| ov-chain-015 | c | 2026-12-21, UI about 10:02 AM | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Codex-midnight-to-morning-breakthrough-chain.md` | 61 |
+| ov-chain-017 | c | 2026-12-21, UI 8:17 AM | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Codex-midnight-to-morning-breakthrough-chain.md` | 43 |
+| ov-chain-019 | c | 2026-12-21, UI about 10:42 AM | `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!14-sprint30j/Blueprint-S07-native-rate-reconstruction.md` | 29 |
+| ov-chain-020 | c | 2026-12-21, UI 10:42 AM | `5-conversations/20261222-codex-recovery-additions/new-in-3.26GB-version.zip!13-sprint30i/T02-language-memory-reconstruction.md` | 177 |
+| ov-fork-001 | c | Dec 21, 00:40:38 UTC for 8233; later work shown by UI times  | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!01-previous/Fork-Blueprint-arc.md` | 189 |
+| ov-fork-003 | p | Dec 21 overnight, UI 1:18 AM (phone display) | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!06-sprint30b/Fork-0118-to-0124-contact-permission.md` | 355 |
+| ov-fork-005 | c | Dec 21 overnight, UI 12:35 AM (phone display) | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!09-sprint30e/Fork-S13-midnight-native-rate-reconstruction.md` | 251 |
+| ov-fork-008 | c | Dec 21 overnight, UI 1:18 AM (phone display) | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!06-sprint30b/Fork-0118-to-0124-contact-permission.md` | 212 |
+| ov-fork-009 | c | Dec 21 overnight, UI 1:18 AM (phone display) | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!06-sprint30b/Fork-0118-to-0124-contact-permission.md` | 212 |
+| ov-fork-011 | c | Dec 21 overnight, UI 12:19 AM and 12:35 AM (phone display) | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!09-sprint30e/Fork-S13-midnight-native-rate-reconstruction.md` | 426 |
+| ov-fork-014 | c | Dec 21 overnight, UI 3:46 AM region (phone display) | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!06-sprint30b/Native-rate-Fork-geometry-and-pivot.md` | 291 |
+| ov-fork-016 | p | Dec 21 overnight, UI 7:29 AM footer (phone display) | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!02-current/Fork-load-bearing-excerpts-sprint30.md` | 340 |
+| ov-fork-018 | c | Dec 21 overnight, UI 6:48 AM (phone display) | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!02-current/Fork-load-bearing-excerpts-sprint30.md` | 143 |
+| ov-fork-020 | c | Dec 21 overnight, UI 5:47 AM footer (phone display) | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!06-sprint30b/Fork-0527-to-0547-reconstruction.md` | 901 |
+| ov-fork-021 | c | Dec 21 overnight, UI 8:17 AM footer (phone display) | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!02-current/Fork-load-bearing-excerpts-sprint30.md` | 364 |
+| ov-fork-024 | c | Dec 21 overnight, UI 1:25 AM (phone display) | `5-conversations/20261222-codex-recovery-master-drive-latest/Codex-Obelisk-recovery-MASTER-20261222.zip!06-sprint30b/Fork-0118-to-0124-contact-permission.md` | 894 |
+| ov-new-001 | c | 2026-12-22 (v11; added to Drive about 22:53 UTC) | `drive:Codex-Obelisk-v11-portable-master-verification-kit.zip!START-HERE-v11.md` | 4 |
+| ov-new-002 | c | Dec 21, UI 9:57 AM (screen transcription) | `drive:Codex-Obelisk-all-recoverable-breakthrough-passages-20261222.zip!sources/SRC-6c8bc385c49fe0c2-RECOVERED-PASSAGES.md` | 11 |
+| ov-new-005 | c | overnight Dec 20-21 (file gives no UTC) | `drive:Codex-Obelisk-all-recoverable-breakthrough-passages-20261222.zip!sources/SRC-6c8bc385c49fe0c2-RECOVERED-PASSAGES.md` | 260 |
+| ov-new-008 | c | Dec 21, UI 9:05 AM | `drive:Codex-Obelisk-all-recoverable-breakthrough-passages-20261222.zip!sources/SRC-6c8bc385c49fe0c2-RECOVERED-PASSAGES.md` | 84 |
+| ov-new-014 | c | overnight Dec 20-21 (file gives no UTC) | `drive:Codex-Obelisk-all-recoverable-breakthrough-passages-20261222.zip!sources/SRC-10063bd1741a8444-CROSSWITNESSES.md` | 45 |
+
 ## What has not been read, and what is missing
 
 - **Reading packs:** all 488 were read. By their readers' own account, 413 were read in full. `NOT-READ.md` gives what the other 75 skipped or only skimmed. `COVERAGE.csv` lists every pack. `PACK-CONTENTS.csv` says which file is in which pack. 
 - **Text found only in PDFs, web pages, tables and data files** is in packs `J-extra` (current) and `K-older-extra` (older).
+- **Missing pass, Dec 22:** 15 finder agents read the newest material again, and 5 checkers tried to refute each finding: 305 findings, 213 confirmed, 87 partly confirmed, 5 refuted. Every quote passed the script check. Their reports are in `missing-pass/`.
+- **Drive files newer than the copy:** read in a scratch folder outside the repo. The 55 new source files in the breakthrough-passages zip, the reading map and the v11 kit's notes were read in full. The 4.5 MB receipts table and most build scripts in the other two zips were not read.
 - **Hidden session messages:** 699 different requests and answers are marked `[withheld]` in the short session copies (`Grand150/src`). 433 have their text in the saved session files (packs `L-withheld`). This includes the Dec 13 session that built Core. The other 266 have their text in the longer copies (`GrandRead/history`). All of that text is now in the packs.
 - **Session text found later:** 105 requests and answers that are only in the longer session copies (`GrandRead/history`) were packed and read (pack `M-gap-000`). So were 14,363 progress notes that the AI wrote while it worked and that hold text found nowhere else (packs `N-notes`). Another session found the first of these two gaps.
 - **Left out of the packs:** exact repeats, progress notes with no new text, raw number files (`DATA-FILES-NOT-READ.csv`), generated or outside data (`EXTRA-TEXT-NOT-READ.csv`), `.obl` programs and tables, program code, logs, and images other than the notebook page.
-- **Quote check:** 25,429 quotes in the reader claims were checked against their files. All but one match. That one, `F-outside-012-028`, is not used. 12 quotes from one saved log match only after the line numbers that a file-reading tool printed between the words are taken out (`tools/README.md`).
+- **Quote check:** 25,455 quotes in the reader claims were checked against their files. All but one match. That one, `F-outside-012-028`, is not used. 12 quotes from one saved log match only after the line numbers that a file-reading tool printed between the words are taken out (`tools/README.md`).
 - **Cut off:** two outside papers, `2609.37699.pdf` and `2612.02613.pdf`, cannot be opened.
-- **Not in this repo:** `SIDE_STUDY_PROTOCOL.md`, v8, most of the v7 source, the October raw record of about 8 GB, and the ArkenOS folder itself. A copy of its register, D1 to D7 and F1 to F22, is in `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/`.
+- **Not in this repo:** the 7 Drive files listed in `DRIVE-FILES-NEWER-THAN-COPY.tsv` (read here from a scratch copy), `SIDE_STUDY_PROTOCOL.md`, v8, most of the v7 source, the October raw record of about 8 GB, and the ArkenOS folder itself. A copy of its register, D1 to D7 and F1 to F22, is in `1-obl-language/20261222-repo-obelisk-obl-foundations/sources/spec/`.
