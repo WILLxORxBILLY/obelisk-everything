@@ -1,0 +1,6407 @@
+OBELISK
+ 
+/
+ 
+02
+ 
+•
+ 
+20
+DEC
+2026
+Proof companion
+The arguments, counterexamples and
+boundaries behind the main ﬁndings.
+01 Full
+chapter
+list ›
+02 B03a
+·
+Construction
+and
+tradeoﬀ ›
+03 Distance
+four
+and
+the
+counterexample ›
+04 The
+price
+of
+a
+small
+answer ›
+05 Quantum
+memory
+and
+Majorana
+graphs ›
+06 First
+return
+and
+composition ›
+07 S1
+·
+Quantum
+resolvability ›
+08 Claim-by-claim
+veriﬁcation ›
+This volume presents the mathematics in reading form. Formal
+sources and machine logs remain in the original workspace.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 1   /   150PROOF
+COMPANION CONTENTS
+All chapters
+01 B03a
+·
+Construction
+and
+tradeoﬀ ›
+02 Weight-ﬁve
+construction ›
+03 Distance
+four
+and
+the
+counterexample ›
+04 Future
+records
+and
+exact
+acquisition ›
+05 The
+price
+of
+a
+small
+answer ›
+06 Restricted
+selector
+menus ›
+07 Scope
+of
+the
+graph
+formalization ›
+08 Quantum
+memory
+and
+Majorana
+graphs ›
+09 Quantum
+proof
+and
+growth
+classiﬁcation ›
+10 First
+return
+and
+composition ›
+11 Phases,
+forgetting
+and
+the
+Ising
+lift ›
+12 S1
+·
+Quantum
+resolvability ›
+13 01
+·
+Noisy
+parity ›
+14 S10
+and
+S2
+·
+Quantum
+review ›
+15 B03b
+and
+B03c
+·
+Coding
+review ›
+16 Archive
+and
+historical
+Lean
+ﬁndings ›
+17 Claim-by-claim
+veriﬁcation ›
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 2   /   150CHAPTER
+1
+ 
+/
+ 
+ALL
+CHAPTERS CONTENTS
+Permutation
+CNOTs and distance
+Reading
+order. This chapter presents the initial
+theorem. Chapter 2 removes one dependency from a
+written proof. Chapter 3 extends the ordinary weight-
+ﬁve converse from distance six to distance four.
+Decision. Lead with simultaneous near-linear distance
+and every in-block CNOT by permutation. Include the
+ordinary hypergraph product converse as a separation
+theorem. The leading threshold coeﬃcient and bare
+existence of an exponent arbitrarily close to one were
+already in the Obelisk library. The strongest general
+statement below has a written proof. The end-to-end
+Lean implication uses two explicit published
+hypotheses. The unconditional Lean family reaches
+square-root distance.
+1.
+Frontier
+Let ,  be a target for minimum distance, and
+. Let  denote
+minimum physical length in each class with full logical
+GL by permutation. HGP means ordinary binary CSS
+hypergraph product. Weight bounds a generating list
+and degree counts both types of checks.
+k ≥ 3 D
+F  =k (2 −∏i=1k i 1) = Θ(2 )k(k+1)/2 N
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 3   /   150CSS,
+check
+weight
+ﬁve
+and
+degree
+six
+Surviving
+result
+   for 
+Evidence
+ inner proof, transfer, symmetric reduction
+CSS,
+both
+budgets
+eight
+Surviving
+result
+  , ,  for
+each ﬁxed 
+Evidence
+ Lean with two inputs
+CSS,
+both
+budgets
+ﬁve
+Surviving
+result
+ Unconditional Lean family, 
+, 
+Evidence
+ interval, physical action
+One-qubit
+tensor
+with
+subcubic
+classical
+indexed
+symmetry
+Surviving
+result
+   with
+both budgets eight
+Evidence
+ graph and tensor argument
+Ordinary
+HGP,
+any
+ﬁxed
+intrinsic
+ ,
+Surviving
+result
+ 
+Evidence
+ proof, review
+N ≤CkF
+ 
+D log(2D)k D ≥ 2
+k = Θ
+ 
+(
+ 
+)ϵ logn d > 8 d ≥n1−ϵ
+0 <ϵ < 1
+2d ≤2
+n ≤ 6d2 logn = Θ(k )2
+c  kF  D ≤0 k N ≤CkF  D log(2D)k
+W ≥ 5 D ≥ 2
+log  N =2 log D +2
+max(log  D,k /2) +2 2 O  (k)W
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 4   /   150Ordinary
+HGP,
+intrinsic
+ﬁve,
+Surviving
+result
+ 
+Evidence
+ stronger proof, displayed-ﬁve case
+Ordinary
+HGP,
+ ,
+Surviving
+result
+ 
+Evidence
+ ﬁnite bounds, Lean limits
+For  and , write 
+ when it exists.
+Optimal
+ordinary
+HGP
+exponent
+ 
+Achieved
+CSS
+exponent
+ 
+Optimal
+ordinary
+HGP
+exponent
+ 
+Achieved
+CSS
+exponent
+ 
+Optimal
+ordinary
+HGP
+exponent
+ 
+Achieved
+CSS
+exponent
+ 
+Optimal
+ordinary
+HGP
+exponent
+ 
+Achieved
+CSS
+exponent
+ 
+D ≥ 6
+N = Θ(D max(D,kF  ))k
+k → ∞ kF  =k o(D)
+N = (4 +o(1))D2
+k/  →log  n2 c 0 <c <  2 β =
+lim logd/ logn
+1/2
+1/2
+7/8
+1/  2
+1/2
+3/4
+1
+1/2
+1/2
+ 3/2
+1/4
+1/4
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 5   /   150Arbitrary
+Optimal
+ordinary
+HGP
+exponent
+ 
+Achieved
+CSS
+exponent
+ 
+Take . The inner length
+is between  and  and the total length
+between  and  for . A Z
+logical lives on one inner block. After local reduction
+one can still lift it with constant weight overhead by
+using zero representatives on zero blocks and ﬁlling
+only adjacent check blocks. Hence the stated
+exponent. For the literal inequality  choose
+ to absorb constants. No ﬁxed positive  here
+yields exponent one. At  the interval
+construction still allows .
+Mao, Sun and Zhang, Problem 6.2 asks about all
+phantom stabilizer codes. Attainability is answered.
+For unrestricted codes their §5 obstruction gives
+ at . Singleton
+gives . These bounds combine by
+maximum. Multiplying them would be an error. At 
+ the surviving unrestricted interval is 
+. Beating  here would surpass the construction. An
+unrestricted multiplicative converse on the log scale
+would certify optimality. Neither follows from this audit.
+min(1/2, 1 −c /2)2
+1 −c /22
+log  D =2 (1/c −2 1/2)k +2 O(k)
+D O(D logD)
+QD O(QD logD) Q = Θ(kF  )k
+d ≥n1−ϵ
+c <2 2ϵ c
+c =
+ 
+2
+d = 2k
+log
+ 
+n ≥2 k(k − 1)/2 −O
+ 
+(k)W d >W
+n ≥k + 2d − 2
+c =
+1/2 7/8 ≤β  ≤opt 1
+7/8
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 6   /   1502.
+How
+the
+exponent
+is
+proved
+The Lean route is independent of the earlier many-
+factor Reed–Solomon argument.
+1. Initial
+code. For every suﬃciently large integer ,
+use a binary CSS input of length , dimension
+, both distances at least  and
+row and column bounds  per sector. This is the
+role of PK. Panteleev–Kalachev, Propositions 1–2
+and proof of Theorem 1 give these scales with lift
+size  for suﬃciently large ﬁxed .
+Matrix dimensions are  and distance .
+Existence only on a very sparse sequence would
+not suﬃce.
+2. Fixing. Choose  independent logical X
+classes and add one padded -cube per class.
+Stars adjoin the classes. Squares generate all
+cycles. Extend each old Z check along paths
+pairing its even intersections. Independence is
+modulo the old X stabilizers. Clearing each X cut by
+the smaller shore cannot increase weight. On Z
+operators, projection detects every surviving class.
+This works with overlapping supports and
+dependent old rows. Formal statement and bounds.
+The exact length is . Path length
+is at most  and at most  extended rows use
+each edge. Both distances survive with incidence
+and weight . See Williamson–Yoder and
+parallel code surgery for gauging antecedents.
+r
+m ≤ 2r
+1 ≤K ≤cr + 1 2 /(cr)r
+c
+ℓ = ⌊2 /(Cr)⌋r C
+O(log ℓ) Ω(ℓ)
+K − 1
+r
+m + (K − 1)r2 /2r
+2r 4c2
+O
+ 
+(r )c 2
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 7   /   1503. Reduction. Hsieh–Li–Lin v2, Theorem 5.1 and §4.1
+preserve dimension with length ,
+distance  and budgets ﬁve and six. Lean
+hypothesis HLL needs only length  and
+distance at least  on one-logical CSS inputs.
+Apply the published construction at total incidence
+ since our interface bounds each sector by .
+No symmetry is required of this inner code.
+4. Transfer. Split oﬀ X-only sites as ﬁxed plus states.
+Lean proves exact preservation. With inner matrices
+ and classical matrix , product X boundaries
+are  and cycle equations are , 
+ on separate factors. Projection using an
+inner logical Z identiﬁes homology with .
+Injective  matters. Distances are  and
+. Keeping E equations only at a determining set
+of classical sites of degree two preserves the full
+syndrome kernel, giving budgets eight. Proof map.
+5. Action
+and
+scaling. The formal classical matrix
+uses GL frames with sparse slots. Every logical
+linear transformation permutes sites and indexed
+rows, including marked sites. proves unitarity,
+positive normalized coset states, spanning,
+orthonormality and phase-free action on arbitrary
+complex superpositions. includes mixed Pauli
+support, commutation and the eight-incidence
+bound on actual rows. For ﬁxed  use 
+. The polynomial-loss proof gives  and
+ eventually. Choose 
+O(nw logw)2
+Ω(dw)
+H(n + 1)w3
+d/H
+2w w
+A,E B
+(At,Bt) Ex = 0 Bx +
+Ay = 0
+kerB
+A d(kerB)d  
+X
+in
+d  
+Z
+in
+a > 0 r = (a +
+1)k2 2 ≤ak2 d
+2 ≤ak2 n ≤ 2(a+9)k2 (a + 9)(1 −
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 8   /   150. The full theorem uses this coarse frame
+bound, independently of sharp ﬂag enumeration.
+Two
+hypotheses
+remain
+outside
+Lean. The theorem
+Phantom.Product.b03a has explicit arguments pk : PK
+and hll : HLL. The axiom printout lists only the
+standard three axioms because both are hypotheses.
+No claim of a closed Lean proof of their existence is
+warranted. I checked QECert §4.3 and Appendix
+A.1.2. Its almost-linear formalization itself takes matrix
+expansion as an input. The unconditional theorem and
+exact weight-ﬁve interval witnesses require neither
+literature input.
+3.
+What
+the
+stronger
+paper
+proofs
+add
+Weight
+ﬁve
+at
+high
+exponent. The complete ﬂags
+give . Their action has stabilizers.
+A generic weight reducer need not preserve that
+action. The local construction gives the chain maps
+and the cleanup proof. The ﬂag-speciﬁc extension
+handles exactly the two exceptional boundaries,
+the hub X check and the parity Z check. Each
+consists of three arms permuted together. Capped
+triangular prisms and two pentagons per side
+realize the required symmetry. The extra second
+homology contributes dependencies only. Cleaning
+costs at most  per aﬀected block at 
+. The checker veriﬁes all six permutations at every
+size from zero through ﬁve, zero ﬁrst homology and
+ϵ) ≤a
+Q = (4k − 5)F  /3k
+2w =2 128 w =
+8
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 9   /   150the complete incidence budgets. This step uses
+HLL Lemma 3.2 for ordinary boundaries. It is a
+written extension with ﬁnite checks.
+Logarithmic
+loss. The sharper  estimate
+uses the cyclic disjoint-block proof. The hypercube
+Lean route only needs a ﬁxed polynomial in .
+The exponent conclusion survives without the
+sharper disjoint-block proof.
+Intrinsic
+converse. Minimum X representatives
+identify a physical rectangle on which every
+permutation acts by layers and columns.
+Diﬀerences of projected Z rows have sparse
+witnesses even when the layer action is transitive. A
+sunﬂower in the lifted witnesses splits short
+relations while keeping a bounded budget. This
+constructs the required bounded-degree graph on
+the columns. Proof. The weight-ﬁve argument
+further recovers a connected layer graph and uses
+its tree centroids to exhibit literal light rows.
+Removing a high-degree column and its partner
+takes a correction by their binary sum. Each
+exceptional restriction has a unique literal lift since
+its high column has precisely four incident indices
+and four diﬀerent restrictions. This is what permits
+correcting pivots without changing any retained
+constraint. Independent review. The inactive-
+column control exercises 168 tied minimizers and
+recovers all 217 distinct rows. It tests the simpler
+reconstruction in Five.md. The full structural
+D logD
+logD
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 10   /   150converse is a paper proof. checks the numerical
+consequences given the structural bounds.
+4.
+Priority
+and
+verification
+record
+Prior
+internal
+work. Threshold already gives the sharp
+leading threshold and weight-ﬁve intervals. The
+December 19 study states the same arbitrary-
+exponent result with budgets nine via a distinct many-
+factor construction. The path study already proves the
+cubic graph bound and the quartic saving for a ﬁxed
+path with full support and displayed checks. The
+weight-four obstruction rules out ordinary HGP at
+intrinsic weight four for . No such general
+weight-four exclusion is proved here.
+External
+boundary. Koh et al. introduce the phantom
+setting. He et al., Appendix A (67) force the unique
+active factor dimensions. Those dimensions alone do
+not control the cost of a sparse presentation. Mao,
+Sun and Zhang supply the bounded-valence orbit
+obstruction. The ingredient added here is the action on
+recovered columns that forces the extra factor of .
+Targeted web and arXiv full-text queries on these
+identiﬁers, symmetry, distance, constant dimension
+and weight reduction, including a December 18–20
+check, found no matching external joint theorem.
+Search results included oﬀ-window records. This is a
+search ﬁnding, not a priority certiﬁcate.
+k ≥ 3,d ≥ 2
+D
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 11   /   150Publish
+together. The main story is a separation
+between ordinary HGP and general CSS at the same
+generator budget of ﬁve. Present the recovery
+argument, the symmetric three-arm ﬁlling and the
+independent sparse-ﬁxing route together. State the
+two published Lean assumptions in the abstract of any
+formal companion. Reserve any claim of the full
+optimal stabilizer tradeoﬀ for a proof covering codes
+without a product grid.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 12   /   150CHAPTER
+2
+ 
+/
+ 
+ALL
+CHAPTERS CONTENTS
+An elementary weight-five
+reduction for the flag product
+Verdict. The tripod proof survives the stabilizer, degree
+and homology checks below. The ordinary ﬁllings can
+also be made elementary. The following construction
+removes the use of the Hsieh–Li–Lin (HLL) cone
+lemma and the full HLL weight-reduction theorem. It
+gives a polynomial overhead for growing input weight.
+This is a written proof, independently tested on small
+graphs. The individual interfaces used in the Lean
+development are separate.
+Let the inner binary CSS code have length , one
+logical qubit, check weight and total qubit incidence at
+most . Choose an independent X sublist and discard
+zero checks. Let  and . With
+the complete-ﬂag factor  of size , kernel
+dimension  and distance , the resulting code has
+It has check weight at most ﬁve, total qubit degree at
+most six and full logical GL by physical permutation.
+Here  is absolute and  refer to the inner code.
+The logical dimension and sector-distance inputs for
+the tensor step are the ordinary tensor transfer. The
+reduction after tensoring is proved below. The same
+s
+w
+k ≥ 3 W = max(5,w + 3)
+B M ×Q
+k D  
+B
+k =′ k, sQ ≤n ≤′ CsQW , d  ≥4 X′ D  d  /⌊W /2⌋, d  ≥B X Z′ d  /⌊W /2⌋.Z
+C d  ,d  
+X Z
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 13   /   150local argument works on any bounded or growing
+weight CSS code without a symmetry requirement, or
+with a free action as in .
+1.
+What
+needs
+filling
+Index inner qubits by , X checks by , Z checks by 
+, with matrices  and . Product qubits
+are  and . An X check at  uses
+column  of  horizontally and column  of 
+vertically. A mixed Z check at  uses row  of 
+horizontally and row  of  vertically. Inner Z checks
+can be retained at all chamber sites of index one only.
+Their values on a cycle satisfying  form a
+word of  by , determined by those sites.
+Thus this deletion preserves the Z space. Check
+weight and total degree are at most  by the two
+separate incidence counts. Independence of the X list
+gives at most  X indices, so the product length  is
+between  and .
+Each pair of opposite checks partitions its shared
+qubits into pairs. Mixed overlaps are forced pairs
+. Overlaps with inner Z checks can be
+paired by the inner labels and repeated at each
+chamber. For each qubit , take two trees  on
+the Z and X neighbors respectively. Use a path on
+ vertices with one added tooth at each of the
+ﬁrst  vertices for a list of size . At a horizontal hub
+use a once-subdivided tripod for the three Z
+neighbors. At a vertical type-one parity row use that
+s  
+0 u v
+A
+ 
+,E
+ 
+s  u0 vs  0 EA = 0
+H(q,s  )0 V (j,u) (q,u)
+u A q B
+(j,s  )0 j B
+s  
+0 A
+Bx +Ay = 0
+kerB EA = 0
+W
+s n
+sQ s(Q +M) =O(sQ)
+H(q,s  ),V (j,u)0
+q
+ 
+0 A
+ 
+,B
+ 
+q  
+0 q  0
+max(2,t)
+t t
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 14   /   150tripod for the three X neighbors. These are the only
+lists on which a qubit stabilizer can move entries. All
+trees have maximum degree three, attachments only
+at leaves and at most  vertices.
+For an X check take the disjoint trees  of its
+incident qubits and identify the two Z-labelled leaves
+for each overlap pair. Do the dual construction with
+ for each Z check. Each boundary graph is simple,
+has degrees one to three and has at most  edges.
+Indeed only leaves of diﬀerent tree copies are
+identiﬁed, each once, and the backbone or subdivision
+neighbors of two such leaves are distinct. In particular
+there are no isolated vertices, including when an
+opposite list is empty.
+Every chamber has distinguishable incident equality
+indices and a distinct panel type. A hub equality has a
+distinguished chamber and hub endpoint.
+Consecutive-index equalities distinguish their
+endpoints by index. A stabilizer of a check of any of
+these ordinary types thus ﬁxes its entire boundary
+pointwise. A stabilizer can ﬂip the unused arms at an
+incident qubit, but those arms belong to the other tree.
+Only a hub X check and a parity Z check have a
+potentially moving boundary. Their boundary consists
+of three combs with common inner ordering and 
+subdivided tripods, one per inner neighbor. The forced
+overlap pairs identify the tooth at level  on each comb
+with that arm of tripod . The same arm permutation
+acts at all levels. No bound of ﬁve on  is used.
+2W
+A  
+q  
+0
+B  
+q  
+0
+2W 2
+t
+i
+i
+t
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 15   /   1502.
+Ordinary
+filling
+without
+an
+external
+theorem
+The earlier argument uses HLL v2, Lemma 3.2 for an
+ ﬁlling of an -edge subcubic graph. It
+needs the relative bounds at the paired leaves and on
+the boundary edges. The general bound of degree ﬁve
+alone would be insuﬃcient. Here is a direct 
+alternative with the same needed bounds. Use it only
+when the stabilizer acts trivially on the graph.
+Choose a spanning forest of the boundary . Its 
+ chords give a basis of simple fundamental cycles,
+each of length at least three. Build a cylinder from level
+zero  to a once-subdivided copy at level one, joining
+corresponding original vertices vertically. The strip on
+each old edge is a pentagon, with one edge at level
+zero and two at level one. Continue with  more strips
+of the subdivided graph, using ordinary squares.
+Number the intermediate subdivided levels .
+Put the disk for the -th fundamental cycle at level .
+For a cycle of length , its subdivided copy has
+alternating original vertices and midpoints. Introduce
+an inner -gon and join each midpoint to the
+corresponding inner vertex. Consecutive spokes, the
+two-edge arc of the outer boundary, and one inner
+edge form a pentagon. Triangulate the inner polygon
+by clipping the ﬁrst and last vertices alternately from a
+cyclically ordered list. Each vertex meets at most two
+diagonals. Indeed every newly created diagonal joins
+O(N logN) N
+O(N )2
+X b ≤
+N
+X
+b
+1, … ,b
+i i
+ℓ
+ℓ
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 16   /   150the two current endpoints, and one endpoint is
+deleted at each step, alternating sides. For three
+vertices no diagonal is needed.
+At the ﬁnal level join the forest components in a path
+by bridges, using one chosen edge midpoint per
+component. The bridge endpoints at an intermediate
+component may coincide. No faces use a bridge. The
+empty chord list needs only the ﬁrst strip and these
+bridges.
+The original boundary vertices gain exactly one
+edge and each old edge has one incident face.
+Elsewhere original graph vertices have degree at
+most . A midpoint has degree at most 
+, or  at the ﬁnal level. A cap vertex has
+two polygon edges, a spoke and at most two
+diagonals.
+A vertical edge meets at most three faces. A
+subdivided horizontal edge belongs to at most two
+strips and one cap, since only one simple cycle is
+ﬁlled at any level. The other edges have at most two
+faces. No face has more than ﬁve sides.
+The cylinder retracts to , and the disks kill
+precisely a basis of . Bridges connect
+components without creating new cycles. Thus the
+result is connected with zero ﬁrst homology.
+Equivalently, after contracting the forest, each
+attaching loop is homotopic to its one chord, so
+3 + 2 2 + 2 +
+1 2 + 1 + 2
+X
+H
+ 
+(X; F
+ 
+)1 2
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 17   /   150these disks even kill the free fundamental group.
+The stronger topological assertion is unnecessary.
+Each strip takes  cells, and the disks take
+ cells. There is no uniform
+logarithmic claim for this substitute.
+Choose this construction at an orbit representative
+and transport it. Trivial action on the boundary allows
+the check stabilizer to act trivially on the interior. The
+permissible choices include the forest, order of
+chords, orientation and all diagonals. This explains
+why the same procedure cannot just be imposed at a
+moving tripod boundary.
+3.
+Tripod
+attack
+The tripod construction works for arbitrary . Here are
+the local details relevant to the extension. At every
+level use paths , with  the paired
+leaf and  the comb vertex. Add  and a triangle
+on the three . A cap consists of three pentagons
+. Join consecutive levels along the A and
+C vertices, put squares between the C triangles, and
+ﬁll the three octagons between the arms. Each
+octagon is split by  into the pentagons 
+and , suppressing arm labels. This
+construction commutes with all six diagonal
+permutations. For , keep the extra unused
+O(N)
+O(  ℓ  ) =∑i i O(N )2
+t
+O −B  −a L  −a A  a L  a
+A
+ 
+a B C
+ 
+a a
+C  
+a
+C  B  OB  C  
+a a b b
+B
+ 
+L
+ 
+a a′ BLAAL′ ′
+BLBC C′ ′ ′
+t = 1
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 18   /   150backbone vertex on each arm as a pendant. For ,
+join one endpoint of each of the three two-vertex
+paths to a new center.
+The risky incidences are . The diagonal starts
+at B and ends at the next paired leaf L. B therefore has
+at most four graph edges and one attachment. L has
+at most three graph edges and two attachments. The
+BC edge meets two cap faces and at most two
+adjacent octagons, and no attachments. C has degree
+at most ﬁve, O and A at most three before their one
+attachment. The remaining boundary edges have at
+most two faces and one attachment. All other internal
+edges have at most three incident faces. These counts
+are independent of .
+Collapse each ﬁrst pentagon through its backbone
+edge , then the second through its freed diagonal.
+Retract the resulting pendant arms. The remaining
+capped stack has zero ﬁrst homology. It is a sequence
+of prism boundary spheres glued along disks. For this
+claim a cap is a disk because the three pentagons tile
+the triangle by the embedded three subdivided radial
+arms. The  second homology generators for 
+are genuine. Requiring the two-complex to be
+contractible or deleting one arbitrary face per prism
+could invalidate equivariance. Keep every face. The
+reduction below only needs connectedness and 
+. The size is .
+t = 0
+B,L,BC
+t
+AA′
+t − 1 t > 0
+H  =1
+0 O(t + 1)
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 19   /   1504.
+Chain
+maps,
+symmetry
+and
+a
+sharper
+cleaning
+bound
+The local architecture is due to HLL §§2.3–2.4 and 4.1.
+Here is a direct veriﬁcation with these ﬁllings. Take
+disjoint local bases indexed by original X checks,
+qubits and Z checks. Over the binary ﬁeld use the
+chain groups
+with total tensor grading. Add two degree-minus-one
+maps to the three internal diﬀerentials. For each
+incident , restrict cochains to the attached  and
+tensor with the vertex of  marked by . This gives
+. At , evaluate a zero-cochain on  at
+its -tooth, kill higher cochains, and include  in .
+This gives . Both commute with internal
+diﬀerentials. In  each paired overlap reads the same
+X vertex twice and writes to the same Z vertex twice,
+so . Thus the sum is a diﬀerential. Squares,
+trees and ﬁllings transport with the group, preserving
+these maps.
+Take degree one for the qubits, the columns from
+degree two for X checks and the rows into degree zero
+for Z checks. In a ﬁlled check block, vertex weight is
+graph degree plus vertex attachments and face weight
+is its perimeter. An edge qubit has degree two plus
+face count plus edge attachments. Boundary edges
+have one attachment, boundary vertices have one or
+two according as they are unpaired or paired. Sections
+X  =x C (Y  ), Q  =2−∗ x q  
+0 C (A  ) ⊗1−∗ q  0 C  (B  ), Z  =∗ q  0 z C  (Y  )∗ z
+x,q  
+0 A  q  
+0
+B
+ 
+q  
+0 x
+f :X →Q q  ,z0 A  q  
+0
+z B  
+q  
+0 Y  z
+g :Q →Z
+gf
+gf = 0
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 20   /   1502–3 give weight ﬁve and degree six. In a qubit block
+the two check types have weight two plus a tree
+vertex degree and possibly one additional attachment
+when that vertex is a tooth. Vertex-pair qubits receive
+the two tree degrees and at most one extra incidence
+per tooth, hence at most six. Edge-pair qubits have
+degree four. All these counts include the cross maps.
+For a cycle  in degree one, solve 
+blockwise by vanishing ﬁrst cohomology. Subtract its
+full boundary to obtain . Then  is a
+Q-cycle and . Each Q block has one-
+dimensional ﬁrst homology from constant zero-
+cochains times a vertex. Take this vector of classes.
+Its Z syndrome is zero by connectedness of the Z
+ﬁllings. Changing the primitive  changes the result by
+an old X check sum, since each X two-cycle is a
+constant zero-cochain. Adding a full boundary leaves
+the result unchanged modulo old checks by choosing
+the corresponding adjusted primitive. These
+statements also give naturality under every
+transported group element without choosing
+equivariant primitives.
+Every old cycle lifts because one can choose Q-cycle
+representatives and their Z image has zero class in
+degree zero. If the output class is trivial, subtract a
+corresponding X two-cycle boundary, an internal Q
+boundary and then an internal Z boundary, using
+. This proves the logical isomorphism.
+Reversing chain degree and dualizing exchanges the
+(u,v,t) ∂  a =X u
+(0,v +fa,t) v +fa
+g(v +fa) = ∂  tZ
+a
+H  (Z) =1 0
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 21   /   150roles of X and Z and interchanges the qubit trees. The
+transpose of restriction is inclusion and the transpose
+of evaluation is insertion at a tooth. Thus the same
+argument gives the dual isomorphism. Possible extra
+ or  does not enter either proof. The
+positive CSS coset basis is permuted without phases
+because the action permutes physical coordinates and
+preserves each stabilizer space.
+Improved
+distance
+estimate. Choose one reference
+vertex of every A tree. Deﬁne a functional  on its
+entire Q degree-one group by summing the vertex-pair
+coeﬃcients at that A vertex over B vertices and
+ignoring edge pairs. This vanishes on internal Q
+boundaries, since each B edge has two ends. It is one
+on a constant A cochain times a B vertex, so on local
+cycles it exactly reads the old bit. It is deﬁned and
+linear even on noncycles. In particular .
+For a nonzero , adding the constant cochain on 
+to its primitive toggles  on exactly the old
+support of . Choose the cheaper of these two
+possibilities separately in each block. For 
+choose zero. These toggles need no equivariance
+because the induced logical class does not depend on
+them. The old representative then has weight at most
+Transposition gives the identical Z estimate. This
+sharpens the earlier  loss without an expansion
+hypothesis on any ﬁller.
+H  (X)0 H  (Z)2
+π  
+q  
+0
+∣π(v)∣ ≤ ∣v∣
+u  
+x Y  x
+π(fa  )x
+x
+u  =x 0
+∣π(v +fa)∣ ≤ ∣v∣ + ⌊W /2⌋ ∣u∣.
+2W 2
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 22   /   150Size. A Q block costs  qubits and contributes
+at least one. For an old check  of weight  the
+boundary has  edges. Both types of ﬁlling
+use at most  cells. Since  and 
+, one gets . This proves the
+polynomial overhead. Substituting HLL Lemma 3.2 at
+ordinary checks alone would improve the size upper
+bound to , using .
+That reﬁnement is optional.
+5.
+Tensor
+check
+and
+applications
+For clarity the tensor distance input has a short direct
+proof. Choose  generating the inner X
+quotient modulo . A product X cycle has
+horizontal vectors , by the marked-site
+argument. Write . The mixed rows
+imply , and then independence of A columns
+ﬁxes the vertical vectors uniquely. The  part is exactly
+a product X stabilizer. Thus the logical space is ,
+naturally for the classical action. A nonzero  forces at
+least  inner representatives of weight at least . A
+product Z normalizer has horizontal covectors . For
+a nontrivial class choose  pairing nontrivially
+with the representative  and zero vertical part.
+Then  kills  by the X rows and , and
+pairs to one with . Its weight is at most the original
+weight, giving the Z bound.
+Torus
+route. The disjoint cyclic-block construction
+supplies a one-qubit inner at ﬁxed weight and total
+O(W )2
+a h
+ 
+a
+N  ≤a 2Wh  a
+O(N  )a2 h  ≤∑ a nW h  ≤a
+W N  ≤∑ a2 4nW 4
+O(nW log(2W ))2 N  ≤∑ a 2nW 2
+a ∈ kerE
+imA
+x  ∈q kerE
+x  =q b  a +q Aλ  q
+Bb = 0
+λ
+kerB
+b
+D  
+B d  X
+z  
+q
+b ∈ kerB
+x
+ 
+=q b
+ 
+aq
+b  z  ∑ q q imA Bb = 0
+a
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 23   /   150incidence with  and both
+distances bounded below by a constant times ,
+subject to its PK and expansion inputs. Apply the
+ﬂag tensor directly, then this one reduction. Neither
+an inner normalization nor HLL Lemma 3.2 is
+required. Increase the inner target by a ﬁxed factor
+to absorb the cleaning loss. This yields 
+ for both distances at least ,
+check weight ﬁve and degree six. This deduction
+depends on the stated torus supply and does not
+independently certify its external inputs.
+Hypercube
+route. Even without the torus input, the
+sparse ﬁxing theorem on the PK scales gives an
+inner with ,  and
+distance . Tensor ﬁrst. The elementary
+reduction gives  and both
+distances . Since  and
+, taking 
+, , gives 
+ and every ﬁxed exponent below
+. This is another weight-ﬁve, degree-six
+route without the full HLL theorem or the cone
+lemma.
+6.
+Adversarial
+checks
+and
+limits
+The independent cylinder checker ran on all labelled
+simple graphs with two through six vertices, minimum
+degree one and maximum degree three, including
+disconnected graphs. It also tested four larger cubic
+s =O(D  log(2D  ))0 0
+D
+ 
+0
+n =
+O(kF  D  log(2D  ))k 0 0 D  0
+s =O(m log m)2 W =O(log m)2
+Ω(m/ logm)
+n =′ O(Qm log m)10
+Ω(m/ log m)3 n ≥′ Qm
+log  Q =2 k /2 +2 O(k + logk) k =
+⌊  ⌋2α log  m2 α > 0 k/  →log  n2 ′
+ 2α/(1 +α)
+1/(1 +α)
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 24   /   150graphs. The output records 8,843 small cases. It
+checks the original boundary incidences, all internal
+degree bounds, the two binary boundary ranks and
+Euler characteristic. The large-case columns are
+vertex count, edge count, face count, largest vertex
+degree and largest edge face count. This tests the
+ordinary ﬁlling only.
+The special ﬁlling's second homology is harmless for
+logical dimension but invalidates an appeal to a
+theorem demanding acyclic untruncated local blocks.
+The direct proof above avoids that appeal. A check
+stabilizer moving a boundary would also invalidate
+arbitrary forest transport. This is why the explicit tripod
+remains essential for this particular ﬂag presentation.
+No freeness or equivariance theorem for general
+permutations of arbitrary CSS complexes follows.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 25   /   150CHAPTER
+3
+ 
+/
+ 
+ALL
+CHAPTERS CONTENTS
+Intrinsic weight five
+down to distance four
+Theorem. For every  and integer , the
+minimum length of a binary ordinary CSS HGP with full
+GL logical permutation action, intrinsic generator
+weight at most ﬁve and distance at least  satisﬁes
+The proof uses all nonleaf layers. A singleton that
+cannot be assigned a short literal representation at
+one layer cancels in a diﬀerence between two layers.
+The only other obstruction is a three-row
+representation of an inactive singleton. The
+exceptional pair then forces its third row to be short,
+and one degree-two layer reveals every short literal
+row.
+This written proof extends . Use the intrinsic active
+grid of , with no change to the input matrices. In its
+orientation , write ,  for the
+one-dimensional kernel of A, and  for the active
+coordinates of K. The logical actions identify layer and
+column permutations on . We have , and
+all nonzero words of K have equal weight at least D.
+For the proof assume . This is automatic for
+, since full GL forces equal multiplicities of the
+k ≥ 3 D ≥ 4
+D
+N  (k,D; 5) =HGP Θ(D max{D,kF  }), F  =k k  (2 −
+j=1
+∏
+k
+j 1).
+A,B K = kerB I = suppr
+J
+I ×J ∣I∣ ≥D
+d(K) > 4
+k ≥ 4
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 26   /   150nonzero coordinate functionals and hence 
+. The omitted case  is a single ﬁxed
+pair and the absolute constant in the lower bound can
+be reduced to include it by .
+Nonleaf
+layers
+replace
+centroids
+Write  for the horizontal and vertical blocks. All
+pure sector stabilizers of weight at most ﬁve span their
+sector. Use the connected intrinsic graph on I from the
+layer argument. Its edges are exactly the pairs whose
+two-entry incidence vector is a literal row of A. The
+graph argument needs only  and . In
+detail, restriction to J and the graphic obstruction give
+an active B column of weight at least three. A short X
+stabilizer hitting such a column on I either uses that
+column alone twice with three vertical entries, or uses
+two columns on the same layer pair with a single
+vertical entry. The latter columns diﬀer in just one B
+row. This follows from horizontal evenness and
+, since two distinct B columns are
+nonzero and independent. In both cases a literal A pair
+row is forced by the equation on all layers. The short X
+projections span the even space separately on every
+column, including inactive columns. Thus these pair
+rows connect I. Conversely each such layer pair can
+be realized at every active column by using a single
+column of weight at most three or the diﬀerence of a
+heavier column with its distance-one partner. This
+characterizes the graph intrinsically.
+d(K) ≥
+2k−1 k = 3,D = 4
+n ≥D2
+(L,R)
+d(K) > 2 ∣I∣ ≥ 2
+LB =T A RT
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 27   /   150Call a layer internal if it has at least two distinct
+neighbors in this graph. Fix one actual A row for every
+edge. A Z stabilizer has , so along
+edge 
+Here  is the row at the selected edge index. For a
+short Z stabilizer with , every neighbor
+contributes at least one to . At an internal
+layer this gives . Since , at least one
+neighbor contributes exactly one. The only possibility
+is , because  would force
+. Thus every
+nonsingleton
+internal
+projection
+is
+a
+literal
+B
+row.
+If , the two neighbors cost one each and exhaust
+the budget. All other horizontal entries vanish, and R
+has precisely those two entries. The identity 
+then forces column i of A to have weight exactly two,
+including parallel and nondisplayed graph incidences.
+Conversely at any such layer the choice of a single
+entry of  realizes every nonzero B row of weight at
+most three as the full horizontal projection of a short Z
+stabilizer. This consequence is important for singleton
+correction.
+The
+intrinsic
+restricted
+rows
+and
+pivots
+Take  to be all distinct nonempty restrictions to J of
+the internal projections above. A projected singleton is
+necessarily inactive. The restrictions have size two or
+L = ΓB,R =AΓ
+ij
+R  B =ij L  +i L  .j
+R  
+ij
+ℓ = ∣L
+ 
+∣ ≥i 2
+∣L  ∣ +j ∣R  ∣ij
+ℓ ≤ 3 5 − ℓ ≤ 3
+L  =j 0, ∣R  ∣ =ij 1 R  =ij 0
+L
+ 
+=j L
+ 
+i
+ℓ = 3
+AL =RB
+Γ
+R
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 28   /   150three, are invariant, and span  because at any
+ﬁxed internal layer the unrestricted row  is arbitrary.
+Each restricted row in  is represented by at least one
+light literal row.
+The high-pair argument of now applies verbatim with
+internal layers in place of centers. Here are the details
+needed for the extension.
+If four restricted rows contain , the B column there
+has weight at least four. It has a distance-one
+neighbor  by the short X classiﬁcation. The pair is
+isolated in the distance-one graph on all B
+columns. Otherwise a path of two ﬂips containing 
+leaves at least two of the four selected literal rows
+containing all three positions. Both rows have
+weight at most three and would coincide.
+If both endpoints had weight above three, every
+short X projection on I would agree on the two
+endpoints, contradicting unrestricted even-column
+spanning. Hence their weights are four and three
+respectively. The exceptional row  contains only 
+of this pair. The four indices at  give distinct
+restricted rows and exhaust all its incidences.
+Diﬀerent pairs have distinct exceptional indices
+since .
+If  is active it is visible on the active grid in any
+short X hit on . Otherwise two short X hits on
+distinct edges  intersect oﬀ the grid in
+precisely . Indeed their single vertical entries
+(K∣  )J ⊥
+Γ
+ 
+i
+R
+q
+p
+q
+t q
+q
+d(K) > 4
+p
+q
+ij,ih
+(i,p)
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 29   /   150use diﬀerent A rows. The recovered physical site
+detects whether an internal Z projection through 
+uses . Taking the union over internal layers
+identiﬁes the one exceptional restriction invariantly.
+Delete the exceptional restrictions and merge each
+active pair into its sum coordinate. For an inactive
+partner keep , interpreted as that same sum. All other
+rows contain both members of a full pair or neither.
+Consequently every resulting row and column has
+weight at most three after duplicates are discarded.
+The issue is whether this operation enlarges the
+kernel.
+Why
+the
+all-layer
+singleton
+does
+not
+enlarge
+the
+kernel
+Let  be the span of the full nonsingleton internal
+projections and all singleton internal projections
+except singletons on inactive partners of high pairs. If
+there is no inactive partner then 
+immediately. Suppose there is an inactive partner  at
+. Each of the three shared rows must have the form
+ with  active, since its restriction cannot
+be a singleton. At least one internal projection
+therefore has weight three. We proved above that all
+B
+rows
+of
+weight
+two
+or
+three
+belong
+to
+U, including
+rows with empty active restriction. Also any singleton
+literal B row belongs to U, since none can be an
+inactive partner by the support counts just proved.
+q
+p
+q
+U
+U = rowB
+p
+q
+e
+ 
++q e
+ 
++p e
+ 
+y y
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 30   /   150Short
+singleton
+lemma. If  is a combination of at
+most three literal B rows then . In a
+representation with distinct indices, pairing with 
+ forces use of row . The remaining rows must
+cancel the q entry, so exactly one of them is a shared
+row . Both t and u are in U. Any third
+row must equal
+Its weight is at most three since  contains q and has
+weight at most three. Thus it too belongs to U.
+There are two adjacent internal layers. Indeed the
+graph is connected, has at least four vertices and has
+a vertex of degree exactly two from the weight-three
+projection. A connected graph with just one internal
+vertex is a star, whose unique internal vertex has
+degree at least three. With two or more internal
+vertices, a shortest path between two of them uses
+only internal vertices.
+Fix adjacent internal layers . For every short Z
+stabilizer we claim .
+1. If some layer in I has zero horizontal row, sum the
+selected R rows along a simple path to it. Each
+singleton at an internal layer then has a
+representation costing at most . For  the
+lemma applies to any excluded singleton. For
+ with a singleton, the whole horizontal block
+consists of that singleton. Both edges to two
+e  
+p
+e
+ 
+∈p U
+e  +q
+e  
+p t
+u =e  +q e  +p e  y
+e  +p B  +t B  =u B  +t e  +q e  .y
+B  
+t
+i,h
+L  +i L  ∈h U
+∣R∣ ∣R∣ ≤ 3
+∣R∣ = 4
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 31   /   150distinct neighbors then give representations whose
+combined cost is at most four, so one costs at most
+two. All other nonzero projections are already in U.
+2. If no layer in I is zero, then . Thus
+ is zero or a literal row. If any
+horizontal row has weight at least two, the total
+budget forces . Otherwise both rows are
+singletons and their diﬀerence has weight at most
+two. In either case the diﬀerence belongs to U.
+The diﬀerences at this one
+ﬁxed
+edge span ,
+since the short stabilizers span and  is arbitrary
+on unrestricted Z stabilizers. Thus . There
+was no need to bound the representation cost of a
+singleton repeated unchanged across all layers.
+Finish
+Lift any compressed solution by choosing arbitrary
+splits of the active sums and setting inactive bits
+initially to zero. Every nonexceptional generator of U
+vanishes. This includes projections with empty
+restriction. Each exceptional equation is corrected
+independently by adding its pair diﬀerence since
+ and the pivot indices are distinct. The
+retained singleton generators of U are unchanged.
+Since U spans, the corrected lift lies in K, hence
+vanishes on all inactive bits. The prescribed sums
+∣R∣ ≤ 5 − ∣I∣ ≤ 1
+L  +i L  =h R  Bih
+R = 0
+rowB
+Γ  +i Γ  h
+U = rowB
+B(e
+ 
++q e
+ 
+) =p e
+ 
+t
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 32   /   150were unchanged. Conversely K maps into the
+compressed kernel, and the distinct pivots give
+injectivity.
+The map is equivariant by the intrinsic recovery above.
+All compressed coordinates are active. For an active
+pair, equal functionals would make every shared
+restricted row just that pair, contradicting the three
+distinct shared restrictions. One-weightness and
+activity imply connectivity by restricting to
+components. The subcubic graph estimate gives
+. Combining  and 
+with the replicated-ﬂag upper construction in proves
+the theorem.
+The
+same
+proof
+covers
+a
+triangle
+of
+three
+layers
+If  and all three layer edges occur, every vertex
+is internal. For the only changed case, suppose no
+layer is zero. If , either R vanishes so the
+diﬀerences vanish, or one edge avoids its unique
+entry, and in fact two distinct triangle edges do. These
+edges connect the three layers, so all three rows
+agree. If , every horizontal row is a singleton.
+Two paths between adjacent vertices are edge-
+disjoint, so their diﬀerence has a representation of
+cost at most one. A nonzero diﬀerence is then a literal
+row of weight two. This proves the same spanning
+claim. For  the cubic lower bound therefore
+∣J∣ ≥ (k − 1)F  /12k n ≥ ∣I∣∣J∣ n ≥D2
+∣I∣ = 3
+∣R∣ ≤ 1
+∣R∣ = 2
+d(K) > 4
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 33   /   150also holds for three layers with a triangle. In the three-
+layer path case it still holds if no high vertex has an
+inactive partner.
+A
+sharp
+obstruction
+to
+this
+compression
+at
+three
+layers
+The three-layer path has a single internal layer. The
+following example shows why replacing it by two
+layers in the proof is substantive. There are genuine
+full-GL HGP codes of intrinsic weight ﬁve where
+deleting
+the
+identiﬁed
+pivots
+adds
+kernel
+dimensions. This example refutes the proposed
+compression step at distance three. It does not refute
+a possible length theorem there.
+Start with the complete-ﬂag presentation and attach
+the same gadget at every type-one chamber site .
+Such a site has two old incidences. Add variables
+, and the following rows in
+binary notation.
+Add the link , the pivot , and the three
+rows .
+Add each singleton , and put  and 
+ in the list too.
+Thus all new variables except p and the z variables
+equal the old variable, while p and all z variables
+vanish. The GL action transports the entire gadget by
+its attachment point. The column q has weight four
+i
+x,q,p,y  ,y  ,y  ,z  , … ,z  
+1 2 3 1 4
+i +x t =q +x
+u  =a q +p +y  a
+z
+ 
+j v =
+ 
+z
+ 
+∑j j w =
+v +x +y  
+1
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 34   /   150and its inactive partner p has weight three. All other
+columns have weight at most three. In a path product
+with three layers, replace the X check at q on each
+interval edge by its sum with the p check. This
+preserves the span and reduces its weight to ﬁve.
+All ordinary Z checks except those indexed by v and w
+already have weight at most ﬁve. A coeﬃcient vector
+on B rows placed at an endpoint of the path has
+weight cost equal to the weight of its row combination
+plus the size of that coeﬃcient vector. The
+combination  uses ﬁve indices, giving
+only ﬁve vertical qubits at either endpoint. The
+combination
+uses four indices and costs ﬁve at either endpoint.
+Also place the latter combination simultaneously at all
+three layers. It then costs three because every vertical
+incidence cancels. These short checks span all Z
+checks. Indeed the endpoint relations recover v and
+then w individually at both endpoints. The constant
+three-layer combination supplies the middle-layer
+combination for . The constant three-layer relation
+for v is the zero physical vector, hence its two
+endpoint copies supply its middle copy as well. This
+recovers both missing middle checks.
+At the unique internal layer every nonsingleton
+projection is literal of weight at most three by the two-
+neighbor argument, and all those literal rows occur
+v +  z  =∑j j 0
+t +u
+ 
++1 v +w =e
+ 
+p
+e  
+p
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 35   /   150there. Neither v nor w is visible. The restricted gadget
+therefore contains  and  as its four distinct
+rows through q. Deleting  detaches the three y
+positions and q from the input, contributing one
+unwanted dimension per gadget. The heavy rows
+enforced a relation through an inactive singleton that
+cannot be recovered by the literal-row deletion rule.
+The local representation cost of  really is four. It
+requires t and one shared row. Using just one
+additional row would require , absent from the
+list.
+For controls at four and ﬁve layers replace the z
+variables, their singletons and the two heavy rows by
+the one literal row . The inactive bit now has
+cost three and the internal row family captures its
+extra equation. At four layers the graph is a path, and
+at ﬁve layers it has a unique centroid. The two
+adjacent internal layers suﬃce in either case.
+Matched
+tests
+and
+exact
+short-span
+deficits
+Keep the same heavy-row gadget at four and ﬁve
+layers as a negative control. Its combinatorial
+compression still fails. Now the necessary weight-ﬁve
+Z spanning condition fails too, and the deﬁcit is exact.
+Let T be the span of all B rows of weight at most three.
+The quotient of the B row space by T has dimension
+21 in the ﬁnite test, with basis the 21 inactive partner
+singletons. Indeed the equations in T leave one
+q +x q +y
+ 
+a
+q +x
+e  
+p
+x +y  
+a
+x +y  
+1
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 36   /   150additional free bit per gadget, and the other inactive
+singletons are all literal. Here T is exactly U from the
+proof before imposing short spanning. The argument
+at any two adjacent internal layers shows the
+corresponding diﬀerence of any short Z stabilizer lies
+in T. Thus all  internal projections agree modulo T
+on a path of L layers. In the unrestricted Z space those
+projections are arbitrary. This loses at least 
+dimensions.
+The explicit short list reaches this upper rank. Use the
+endpoint and constant-layer checks above. For the
+zero relation , also put the combination
+simultaneously at each preﬁx of the path. Each preﬁx
+costs just ﬁve vertical incidences on its one outgoing
+edge. No assumption that a short generating list exists
+was used in deriving the deﬁcit.
+L Q M n rankX rankZ dX dZ high compressed Zgap
+3 259 280 1337 518 816 88 3 21 24 0
+4 259 280 1876 777 1096 88 4 21 24 21
+5 259 280 2415 1036 1376 88 5 21 24 42
+4 175 175 1225 525 697 88 4 21 3 0
+5 175 175 1575 700 872 88 5 21 3 0
+All ﬁve codes encode three qubits. The ﬁrst has 21
+distinct high pairs and 21 spurious dimensions under
+deletion despite weight-ﬁve spanning. The next two
+cannot be generated at weight ﬁve. The ﬁnal two meet
+the budget with the same number of high pairs and no
+extra dimensions.
+L − 2
+21(L − 3)
+v +
+ 
+z
+ 
+∑j j
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 37   /   150CHAPTER
+4
+ 
+/
+ 
+ALL
+CHAPTERS CONTENTS
+What a future requires
+us to remember
+Suppose the current record is a bit a, and the next
+reply must preserve both a and a ∧  b. There are four
+preparations, but three
+necessary
+and
+suﬃcient
+records. When a = 0, both choices of b have the same
+future. When a = 1, the future needs b. A subsequent
+promise to report b unconditionally invalidates
+precisely the ﬁrst merge. Computing longer
+descriptions of the three records cannot repair it.
+00
+Required
+answers
+ 00
+Minimal
+guarded
+record
+ (0, absent)
+New
+answer
+if
+b
+is
+requested
+ 0
+01
+Required
+answers
+ 00
+Minimal
+guarded
+record
+ (0, absent)
+New
+answer
+if
+b
+is
+requested
+ 1
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 38   /   15010
+Required
+answers
+ 10
+Minimal
+guarded
+record
+ (1, 0)
+New
+answer
+if
+b
+is
+requested
+ 0
+11
+Required
+answers
+ 11
+Minimal
+guarded
+record
+ (1, 1)
+New
+answer
+if
+b
+is
+requested
+ 1
+proves this example in Conjunction.three_labels and
+delayed_column. The prior bit is explicitly owed here.
+If the sole obligation were AND, its two answers would
+suﬃce. Three labels still require two bits in a ﬁxed-
+width binary register. Whether a conditional omission
+saves a physical measurement depends on when that
+measurement is commissioned.
+One
+theorem
+behind
+the
+construction
+Let H be the possible histories, T the admitted future
+tests and Y the declared observable outcomes. A
+deterministic response table Q assigns row Q(h) to
+each h. Encode refusals and observable side eﬀects in
+Y whenever the contract distinguishes them. A ﬁnite
+table suﬃces for every counting result here. The
+factorization itself requires no ﬁnite bound on T.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 39   /   150An encoder e is exact if equality of its labels implies
+equality of whole response rows. The canonical state
+is the row itself, restricted to rows that occur. Then
+Exact Q e   ⇔   there is a unique d on the 
+attained labels of e
+                with d(e(h)) = Q(h) for every h.
+For each attained label take any history carrying it.
+Exactness makes its row independent of the
+representative. Every row occurs, so d is onto.
+Conversely such a d prevents an equal-label collision
+with unequal rows. This is universal and factor_onto.
+The direction matters. A redundant record decodes to
+the minimal state. Reconstructing the redundant
+record from that state needs a converse implication.
+On ﬁnite H this converse holds for exact e precisely
+when the two attained cardinalities agree
+(optimum_iﬀ). Thus m available labels suﬃce exactly
+when m bounds the number of distinct rows
+(capacity). A history-free domain uses zero attained
+labels.
+For compatible processes the same argument
+descends updates between diﬀerent obligations. A
+map u descends from Q to R precisely when R after u
+is constant on Q classes. Uniqueness forces the
+descended maps to compose (descends_iﬀ,
+descend_comp). Authored F22 is the case Q(ha)(t) =
+Q(h)(at). In preﬁx_step the preﬁx may carry a shorter
+test horizon into a longer one. This distinction prevents
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 40   /   150a common error. Agreement on tests of length at most
+n guarantees agreement after one action on suﬃxes of
+length at most n−1. A same-horizon update requires a
+closure argument. Reconciliation §06 ﬁxes the
+interface. Decision 02 separates predictive state,
+private storage and occurrence records.
+Adding a family of columns intersects the two equality
+relations (columns_iﬀ). Repeating this operation
+handles successive extensions. For ﬁnite H the label
+count strictly increases exactly when some old equal-
+row pair is separated by one new column
+(new_column_splits). On a shared history set the joint
+count is at most the product. On independent histories
+with all pairs allowed, the count is exactly the product
+(join_bound, product_count). Summing per-
+component memory budgets without checking
+admissible combinations can overstate the minimum.
+A group preserving row equality acts on the canonical
+states through quotientAction. Simultaneous relabeling
+of histories, tests and replies suﬃces
+(response_symmetry). The canonical decoder
+intertwines the induced actions on any other exact
+encoding that also respects the relabeling
+(equivariant_factor). A named choice has a stronger
+constraint. Every symmetry ﬁxing a view must also ﬁx
+its equivariantly chosen action (ﬁxed_required). A
+symmetry that exchanges two candidates at a ﬁxed
+view defeats a unique equivariant selection from those
+two.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 41   /   150How
+much
+must
+be
+acquired
+Let v be the chooser's prior record. With v available to
+the decoder, the smallest
+additional
+alphabet is the
+maximum number of diﬀerent required rows within any
+attained v class, with empty maximum zero. Necessity
+follows by restricting an exact encoder to that class.
+Suﬃciency uses a separate encoder on each class
+and reuses its labels elsewhere (conditional_capacity).
+This assumes freedom to design the encoding. A real
+menu of instruments need not realize that partition.
+For one paid observation, paid_iﬀ derives the missing
+test. Within each prior class there must be one
+common legal, aﬀordable action whose replies
+separate every pair requiring diﬀerent answers. The
+action may depend on the prior. Choosing it
+independently for each hidden history would violate
+the observation boundary. paid_bound gives the
+alphabet obstruction. no_free_repair proves that any
+purported extra reading already computable from the
+prior leaves exact recoverability unchanged.
+Take three hidden bits ((s,x,y)) with s already visible.
+The request asks for x when s is zero and y otherwise.
+The two sensors read x and y separately and each
+costs one. Selector.price proves exact recovery iﬀ the
+budget is at least one. no_ﬁxed rules out either
+globally ﬁxed sensor. forced proves that every
+successful selector chooses exactly the sensor named
+by s. Even so, optional_trace exhibits idle and invoked
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 42   /   150traces under the same explicitly optional occurrence
+law. It diagnoses the missing enactment premise. It
+supplies no mechanism compelling a request or a
+response.
+The converse operation is conditional erasure. Given a
+suﬃcient pair (v,r), dropping r wherever a guard
+computed from v is false is safe iﬀ the required answer
+is already constant throughout every dropped class
+(dead_slot). Computing the guard from v prevents the
+missing-slot marker from secretly communicating
+another fact.
+Boundaries
+of
+the
+synthesis
+The A1–A2 derivation proves a separate rigidity claim
+under whole-carrier comparison preservation and a
+restricted update family. The quotient argument
+supplies neither those assumptions nor the
+transformation. Its A2 result for an unresolved binary
+question and one binary reading is the two-label case
+of the separation test. Both labels are occupied,
+leaving only a polarity choice. The earlier Lean proof
+checks that specialization directly.
+Grand150 distinguishes the existence of a proﬁle,
+access to it and the occurrence that produces it. The
+same separation explains why exact memory, a
+suﬃcient experiment and a conducted experiment
+need independent evidence. A static answer table
+cannot determine who must act, what they are
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 43   /   150authorized to learn, how to break ties, which future
+family to adopt, or whether an obligation exists. The
+optional-trace example is a countermodel to deriving
+execution from these static premises. Authored F22
+explicitly leaves the stronger enactment claim open.
+No withdrawn F23 or F24 premise is used. State-
+changing experiments, stochastic output laws,
+physical storage costs and release privacy require
+their own contracts.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 44   /   150CHAPTER
+5
+ 
+/
+ 
+ALL
+CHAPTERS CONTENTS
+The price of a small answer
+A
+ﬁnite
+theorem
+about
+side
+information
+and
+reversible
+execution. This argument originated in the
+ﬁnal synthesis. It connects the release contract, ﬁnite
+future rows and exact reversible growth. The graph
+tradeoﬀ and the error bound below are written proofs.
+The Lean results concern the underlying deterministic
+quotient. No assertion of ﬁrst publication is needed for
+the deductions.
+1.
+A
+compiler
+for
+a
+declared
+contract
+Let X be a nonempty ﬁnite set. For each recipient and
+loss scenario i in group g, write  for the side
+information and  for the answer. A deterministic
+common release  must satisfy
+An arrow means equality of the left data forces
+equality of the right. Include all signals actually visible
+at this stop. The second requirement forbids
+distinguishing two rows with the same side information
+and entitlement. No probability distribution is needed.
+Generate an equivalence relation by all pairs with
+equal  for some i in g. Identify its classes and
+draw an edge for any two rows with equal  but
+diﬀerent  for the same i. A loop rules out the
+R  (x)i
+Q  (x)i
+H  
+g
+(R  ,H  ) →i g Q  , (R  ,Q  ) →i i i H  .g
+(R  ,Q  )i i
+R
+ 
+i
+Q  
+i
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 45   /   150contract. Otherwise the feasible releases are exactly
+proper colorings of this graph, with the stated palette
+limit. Indeed the second arrow forces all
+identiﬁcations, and the ﬁrst is exactly the edge
+constraint. This includes the case of several readers
+receiving the same string. The construction is for
+individual visibility. If coalitions see tuples, impose
+their two arrows on the tuples as well.
+The trusted device must be able to produce the whole
+tuple H of releases. Its minimum static alphabet is the
+minimum number of occupied
+tuples over joint
+feasible choices. For a ﬁxed H every stored state
+determines H, and storing H attains equality. Two
+releases on the same bit cost two trusted states
+together. Releases revealing independent bits cost
+four. Both examples have the same separate palette
+sizes. For independent local preparations under the
+local ceilings of Grand150, the attainable tuples form a
+Cartesian product.
+Now let total functions  be the allowed
+commands. All x are initial. A word of length at most T,
+including the empty word, is supplied to one machine.
+It prepares from x, applies one ﬁxed permutation per
+symbol or one ﬁxed unitary per symbol and measures
+once at the chosen stop. Its target is H of the current
+state. No free clock, external history, disposal or
+intermediate measurement. A recipient gets its own
+component and its current side information. The
+receiver does not supply side information to the
+f  :a X →X
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 46   /   150executing device at readout. The release map is ﬁxed
+on X across times and histories. The device can keep
+hidden information. This is a one-stop guarantee, with
+no claim of privacy under repeated observations.
+For each feasible H form , the partition by all H-
+answers at suﬃxes of length at most j. Start with one
+slot per  class. From  to , replace slot counts
+m by
+where  forgets the longest tests and each command
+acts between the indicated partitions. Sum at  and
+minimize that number over feasible H. This is the
+exact classical and quantum dimension. In particular,
+coloring by a smallest palette ﬁrst can be a strictly
+inferior optimization.
+For the lower bound take all reachable supports at
+lengths at most t and span them by remaining class
+. Distinct classes have an exact distinguishing
+suﬃx. Pulling its measurement back gives disjoint
+eigenvalue-one and eigenvalue-zero spaces of an
+eﬀect, hence orthogonality. For each ﬁxed command,
+injectivity adds the predecessor dimensions. Old
+supports remain available under forgetting. For the
+upper bound retain the old slots under the coarser
+labels. For each command the previous partial
+injection is still legal since the diagrams commute with
+forgetting. For each destination the assigned slots
+P  
+j
+P
+ 
+T P
+ 
+j P
+ 
+j−1
+m (y) =′   m(z),
+g∈{π,f
+ 
+:a∈A}a
+max
+z:g(z)=y
+∑
+π
+P  
+0
+P
+ 
+T −t
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 47   /   150consume exactly as many places as already assigned
+inputs targeting it. The displayed inequality thus allows
+extension on all other current slots independently per
+command. After the last step complete each injection
+to a permutation of the ﬁnal slot set. Basis states give
+the quantum realization. This reproves the ﬁnite
+recurrence from Growth for the interface optimization
+here.
+2.
+The
+exact
+graph
+law
+Let G be any ﬁnite nonempty simple graph without
+isolated vertices. The preparation is an incidence 
+with . The reader knows edge e and needs to
+know endpoint v. A release uses at most r symbols,
+, so on each edge its two endpoint labels must
+diﬀer. Every selector s choosing one incident edge s(v)
+at each vertex is available as a command 
+. This menu is independent of the chosen
+release.
+Write  for chromatic number and  for the fewest
+vertices whose deletion makes G r-colorable. For
+every integer  the optimal reversible dimension is
+At  the answer is always two. For r equal to two,
+ is the odd cycle transversal number. At  the
+cost is constant. At any smaller feasible palette the
+(v,e)
+v ∈e
+r ≥ 2
+(v,e) ↦
+(v,s(v))
+χ τ  
+r
+T ≥ 1
+ D  (G,r) = min(χ,r) + 2 τ  .T T +1 r
+T = 0
+τ  
+2 r ≥χ
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 48   /   150dimension grows exponentially, equivalently the
+number of bits or qubits grows linearly. Every odd
+cycle has the triangle's two-versus-three tradeoﬀ.
+Proof
+for
+a
+ﬁxed
+labeling. Put ,
+. Call v split when . Write u for the
+number of distinct labels on unsplit vertices. Then
+Here is a direct argument independent of the
+recurrence. For each label c choose a single
+global
+command  selecting an incidence labeled c at every
+vertex allowing c, arbitrarily elsewhere. For each split v
+and every string  in , prepare an incidence
+with label  and apply . For each unsplit
+label take one vertex and the constant string. Distinct
+strings give orthogonal ﬁnal supports. Undo their
+identical command suﬃx after the last diﬀering index,
+then read the unequal answers there. For identical
+strings attached to diﬀerent represented vertices,
+undo all T steps. One common selector can give the
+two vertices unequal answers since one is split. This
+test is legal from the initial states because .
+Orthogonality is preserved by the identical forward
+unitaries. This proves the sum, even with mixed
+preparations.
+For the matching construction give each unsplit label a
+single ﬁxed point. Give each split vertex a disjoint
+register of  digits modulo , initialized with its
+S  =v {H(v,e) :v ∈e}
+b  =v ∣S  ∣v b  ≥v 2
+D
+ 
+(H) =T u + b
+ 
+.
+v:b  >1v
+∑ vT +1
+s  
+c
+c  , … ,c  
+0 T S  v
+c
+ 
+0 s
+ 
+, … ,s
+ 
+c  
+1 c  T
+T ≥ 1
+T + 1 b  
+v
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 49   /   150current digit and T zeros. Rotate one position so the
+last digit becomes current, then add the prescribed
+new digit there. The incoming digit is zero on all
+required steps. This is a permutation even oﬀ the
+reachable set. Report the current digit using the
+vertex's label dictionary.
+Optimization. The unsplit vertices U induce a u-
+colorable subgraph. Conversely properly color any
+induced U with  colors, using zero for
+the empty graph's chromatic number. At each
+remaining endpoint choose one of two ﬁxed colors,
+avoiding the other endpoint's label, and use the two
+diﬀerent colors on edges outside U. A vertex that
+becomes constant by accident costs at most one
+additional slot. Thus the optimum is exactly the
+minimum of
+If U is proper and uses fewer than r colors, add a
+vertex using one more color. The objective strictly
+decreases. Therefore either U is all vertices or the
+optimal proper U uses r colors and has maximum
+possible size. This proves the formula.
+Smallest
+witness. For a triangle, a bit suﬃces to
+distinguish the endpoints on each edge. A common
+vertex color with only two choices is impossible.
+Exactly one vertex must carry both labels in an optimal
+design. Thus at depth 20 the bit costs 2,097,154
+states while three symbols cost three states. In ﬁxed
+h =χ(G[U]) ≤r
+χ(G[U]) + 2 ∣V ∖T +1 U∣, χ(G[U]) ≤r.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 50   /   150binary hardware these are 22 and two bits or qubits
+respectively. A triangle without the selector commands
+needs only two states. A device that receives the edge
+at ﬁnal decoding can store the vertex in three states
+even for a binary release. This is why the location of
+side information matters.
+3.
+Bounded
+per-word
+error
+still
+costs
+exponential
+dimension
+Keep a ﬁxed feasible labeling and allow the ﬁnal
+measurement to miss its prescribed symbol with
+probability at most  on every initial state and
+allowed word. For , with binary entropy in bits,
+For r equal to two replace the ceiling by . Choose
+two labels at each split vertex. A random binary cut of
+the palette separates at least half these pairs in
+expectation. Fix a cut doing that well. At least 
+vertices were split. Select  separated vertices where
+m is the ﬂoor in the bound. Choose a common
+selector for each bit realizing that side of the cut at
+every selected vertex. Encode the m-bit vertex index
+followed by  arbitrary bits by preparation at the
+ﬁrst bit's incidence followed by T such commands. To
+recover a requested data bit given all later bits, undo
+the known suﬃx and read the side of the cut. For a
+vertex bit undo all commands, then apply a selector
+whose chosen side at each vertex equals that bit of its
+δ < 1/2
+τ  >r 0
+log  D ≥2 (1 −h  (δ)) T + 1 + ⌊log  ⌈τ  /2⌉⌋ .2 [ 2 r ]
+τ  
+2
+τ
+ 
+r
+2m
+T + 1
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 51   /   150index. This is legal because . Apply Nayak 1999,
+Theorem 2.3 and proof for serial quantum encoding,
+using the entropy upper bound  for arbitrary
+dimension. This addresses per-word accuracy of a
+declared symbol. Optimal noisy constants and privacy
+of a noisy channel are separate questions.
+Two
+commands
+suﬃce
+for
+exponential
+growth.
+Number the two incidences at each triangle vertex
+locally by zero and one, independently of H. Use only
+simultaneous commands setting all local indices to
+zero or to one. Every binary release splits at least one
+vertex. There alone the two commands write either
+desired symbol. The serial bound gives 
+ bits. Three colors suﬃce for three states. The
+independent review also solves the exact ﬁxed-label
+problem for every
+nonempty
+restricted
+selector
+menu. It groups vertices by their response functions
+and charges each symbol the larger of retained and
+incoming demand. It characterizes optimal releases for
+the full menu.
+4.
+Arbitrary
+incidence
+systems
+For a ﬁnite hypergraph without isolates a reader
+knowing an edge may need its exact incident vertex.
+The ﬁxed-label formula is unchanged. Assign
+nonempty lists  with
+T ≥ 1
+log  D2
+(T + 1)(1 −
+h  (δ))2
+S  ⊆v [r]
+  S   ≥
+v∈A
+⋃ v ∣A∣ (A ⊆e, e any edge).
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 52   /   150Minimize the number of distinct singleton colors plus
+. Every release gives feasible lists.
+Conversely Hall's marriage theorem supplies distinct
+representatives independently on every edge.
+Shrinking lists to used labels cannot increase the
+objective. This proves equality, including infeasibility
+when an edge is too large. Bounded cost over
+unbounded T is therefore equivalent to strong vertex r-
+colorability.
+Checks. Python enumerates all labeled simple graphs
+on two to four vertices without isolates, palettes two
+and three, every valid labeling modulo palette
+permutations, and horizons 1, 2, 4. It computes future
+partitions and predecessor counts from actual
+selectors, checks the ﬁxed-label formula, then
+compares the optima to independent induced-
+colorability search. Output records 92 graph/palette
+pairs and 59,310 comparisons.
+Priority. Witsenhausen 1976, IEEE TIT 22, 592–593
+supplies the classical zero-error coloring context. Our
+encoder sees the incidence. A vertex-only encoder
+would already have the chromatic constraint at time
+zero. Ambainis et al. 1998 and Nayak 1999 preclude
+claiming invention of exponential quantum automaton
+lower bounds or serial encoding. Lavado et al. 2017
+study a bounded predecessor lookback. The
+candidate contribution is the exact optimum over
+releases in this selector model, including the deletion
+number and matching stationary realization. The
+ 
+∣S
+ 
+∣∑∣S  ∣>1v v T +1
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 53   /   150targeted search did not establish priority. Test
+equivalence to incompletely speciﬁed reversible
+automata before submission.
+Lean optimization proof · Exact formal scope · Axioms.
+For the separate restricted-menu extension, an
+independent test checks every nonempty subset of
+the eight triangle selectors, all admissible two- and
+three-color labelings modulo names and horizons one
+through four. All 36,720 comparisons agree.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 54   /   150CHAPTER
+6
+ 
+/
+ 
+ALL
+CHAPTERS CONTENTS
+Reversible release on a graph
+Verdict. The proposed two equalities hold under a
+common ﬁnal readout, including the empty word. They
+also hold for mixed quantum preparations and an
+arbitrary ﬁxed POVM. Section 4 gives an exact
+extension to restricted command menus. It does not
+require that every label be attainable by a command.
+1.
+Contract
+and
+the
+side-information
+trap
+Take a nonempty ﬁnite simple graph  with
+no isolated vertices. A legal  assigns a label from a
+palette of size  to each incidence , giving
+diﬀerent labels to the two ends of every edge. Unused
+labels are allowed. Each global selector  chooses an
+incident edge at every vertex, independently. Its
+update sends  to .
+A preparation depends on . Each command acts
+by its own ﬁxed permutation or unitary. A single
+readout must return the current label after each word
+of length , . Preﬁx tests are on separate
+runs. There is no intervening reset, discarded
+workspace, fresh auxiliary register or uncounted
+classical transcript. Dimension counts classical states
+or Hilbert dimension. It does not count binary storage
+bits.
+G = (V ,E)
+H
+r ≥ 2 (v,e)
+s
+(v,e) (v,s(v))
+(v,e)
+0, … ,T T ≥ 1
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 55   /   150The observer may combine the emitted label with the
+edge to identify the endpoint. The edge is not an extra
+input to the device's readout. That distinction matters.
+If the readout itself can use the current edge, a device
+storing the vertex and using identity commands can
+evaluate  on demand. On the triangle with 
+ this takes three states, versus six in the
+stated model. If the empty word is omitted, even the
+power in the theorem changes.
+For a quantum device the support of each nonzero
+prepared density operator is a nonzero subspace. If an
+eﬀect  gives label  with certainty, that support lies
+in its one-eigenspace, since  is positive with
+expectation zero. A diﬀerent certain label implies
+support in the kernel of . Thus distinct certain
+outputs are orthogonal, and a common unitary suﬃx
+preserves orthogonality in both directions. A
+deterministic classical device is the basis-state case.
+2.
+Fixed
+release
+Put , , and 
+. Let  count distinct labels at the remaining,
+constant vertices. The exact minimum is
+For each label , choose one selector  returning 
+simultaneously at every vertex with , using any
+incident edge elsewhere. For every split vertex and
+H(v,e) r =
+2,T = 1
+F
+ 
+c c
+I −F  
+c
+F  
+c
+A  =v {H(v,e) :e ∋v} b  =v ∣A  ∣v S = {v :
+b  ≥v 2} p
+D
+ 
+(H) =T p +
+ 
+b
+ 
+.
+v∈S
+∑ vT +1
+c s  
+c c
+c ∈A  
+v
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 56   /   150every string , start with a preparation of
+label  and use . Also choose one constant
+vertex per constant label and use the corresponding
+constant string.
+Two diﬀerent strings give orthogonal terminal
+supports. At their last disagreement their preﬁx
+readouts diﬀer. Later selectors are identical, so
+orthogonality survives. This works even across
+diﬀerent vertices. Identical strings naming distinct
+retained preparations necessarily involve diﬀerent
+vertices with at least one split. Choose a selector
+giving unequal replies there, possible by independent
+choices. The one-command test implies the initial
+supports were orthogonal. Their common string of
+commands preserves this. The count follows. A
+distinguishing test after time  was never used.
+For the upper bound give each constant label one
+ﬁxed state. At each split vertex use  slots
+indexed from 0 to , with its labels identiﬁed with 
+. Initialize . If the selector returns  at the
+vertex, act on this entire block by
+Each map is a permutation. Just before each of the
+ﬁrst  commands the ﬁnal slot is zero. Reading slot
+zero gives exactly the required label. The direct sum
+over blocks is a common permutation realization,
+hence also unitary.
+c  , … ,c  ∈0 T A  v
+c
+ 
+0 s
+ 
+, … ,s
+ 
+c1 c  T
+T
+T + 1
+T Z/b  
+v
+(c  , 0, … , 0)0 c
+(a  , … ,a  ) ⟼0 T (a  +T c,a  , … ,a  ).0 T −1
+T
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 57   /   1503.
+Optimizing
+over
+admissible
+releases
+Let , let  be the minimum number of
+vertices whose deletion makes  -colorable, and put
+. Then
+The constant vertices are properly colored. Write
+, . We claim . For
+, give every deleted vertex a fresh color. Then
+ and . For , if , restore
+any  deleted vertices, one fresh color each. This
+leaves  deletions, a contradiction. Consequently
+This exhibits both penalties separately. The inequality
+ alone would not suﬃce.
+If , use a minimum coloring. Otherwise take a
+minimum deletion set  and a proper -coloring of its
+complement. Every deleted vertex has a neighbor in
+each color class, or it could be restored. Give each
+deleted endpoint either 1 or 2, avoiding the opposite
+color on a crossing edge and assigning opposite
+labels on internal edges of . Every deleted vertex is
+forced to use both labels by its neighbors of colors 1
+and 2. This attains the bound.
+χ =χ(G) τ  
+r
+Gr
+L = 2T +1
+  
+D
+ 
+(H) = min(χ,r) +Lτ
+ 
+.
+H
+min T r
+∣S∣ =τ  +r a a ≥ 0 p ≥ min(χ,r) −a
+χ ≤r
+χ ≤p + ∣S∣ τ  =r 0 χ >r p +a <r
+a + 1
+τ  −r 1
+D  (H) ≥T min(χ,r) +Lτ  +r (L − 1)a +  (b  −
+v∈S
+∑ vT +1 L).
+∣S∣ ≥τ  
+r
+χ ≤r
+S r
+S
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 58   /   150In particular every optimum has a minimum deletion
+set, every split alphabet has size exactly two and the
+constant part uses exactly  colors.
+Conversely any legal release with these properties is
+optimal, simultaneously for every positive horizon. A
+ﬁnite device for all horizons exists with some legal
+static release exactly when . For horizon zero
+alone the optimum is two for a graph with an edge.
+The empty graph requires a convention on whether a
+carrier of dimension zero is permitted.
+4.
+Stronger
+theorem
+for
+an
+arbitrary
+nonempty
+menu
+Keep the same label readout, but allow any nonempty
+subset  of selectors. The following theorem also
+applies to any deterministic system in which an initial
+type stays ﬁxed and the current label after a nonempty
+word depends only on that type and the last
+command.
+Merge vertices whose entire response functions
+ on the menu agree. For each
+distinct function  let  be the union of possible
+initial labels at these vertices, . Deﬁne
+a set of words, with length counted in labels, by
+For each label , put
+min(χ,r)
+χ ≤r
+S
+f  (s) =v H(v,s(v))
+f A  
+f
+B
+ 
+=f imf ⊆A
+ 
+f
+P  =f (A  ×f B  )  ⊔ fT −1  ((A  ∖
+ℓ=1
+⨆
+T −1
+f B  ) ×f B  ).fℓ−1
+c
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 59   /   150Then the exact minimum for classical permutations
+and quantum unitaries alike is
+Lower
+bound. Realize every word of  using its ﬁrst
+label as a preparation and one ﬁxed command
+representative for each subsequent label in ,
+chosen separately for this . All these states occur by
+time . Diﬀerent functions are distinguished by a
+common next command even when the two states
+occur at diﬀerent times. For the same function
+compare the two words from the right, undoing the
+identical suﬃx. If their lengths diﬀer, the ﬁrst symbol of
+the shorter word is outside  and the aligned symbol
+of the longer word lies in , so a disagreement is
+guaranteed. For equal lengths distinct words also
+disagree. Hence every pair of retained supports is
+orthogonal. The certain-output subspace for 
+contains at least  dimensions. Applying any single
+ﬁxed command to the entire orthogonal family also
+gives at least  dimensions in that same
+subspace. The output subspaces for diﬀerent labels
+are orthogonal.
+Upper
+bound. Make buckets of sizes ,
+read by bucket label. Place one distinct named state
+ for every  in its last-label bucket. Choose
+p  =c  ∣{h ∈
+f
+∑ P  :f last(h) =c}∣, m  =c   ∣P  ∣.s∈Smax
+f:f(s)=c
+∑ f
+ D  (H; S) =  max(p  ,m  ).T
+c
+∑ c c
+P  
+f
+B  
+f
+f
+T − 1
+B  
+f
+B  
+f
+c
+pc
+ 
+∣P
+ 
+∣∑f:f(s)=c f
+max(p  ,m  )c c
+(f,h) h ∈P  
+f
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 60   /   150one padding symbol . A preterminal history of
+at most  labels starting in  is represented by
+padding on the left with  to length . A history
+starting outside  is represented at its actual length.
+These rules include the preparations.
+For a command , prescribe the following transitions
+on named states.
+For words shorter than , append .
+For length  words starting with , drop the ﬁrst
+symbol and append .
+These prescriptions are injective. The ﬁrst outputs
+start outside , the second lie entirely in , and
+within each rule the input can be recovered. They
+agree with every transition whose destination is
+preterminal. On all remaining named states prescribe
+any distinct still-free destinations in the  bucket,
+reserving the already prescribed destinations for this
+command. The deﬁnition of  guarantees capacity.
+These remaining transitions are needed only for the
+last step. Complete the resulting injection on named
+states to a permutation of all states by any bijection
+between the two complements. Do this separately for
+each command. This constructs stationary
+permutations, without a time-dependent driver. For
+ the second rule may constrain a terminal step
+and is still valid.
+o  ∈f B  f
+T B
+ 
+f
+o  
+f T
+B  
+f
+s
+T f(s)
+T o  
+f
+f(s)
+B
+ 
+f B
+ 
+f
+f(s)
+m  
+c
+T = 1
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 61   /   150When the menu is the full selector set, every split
+vertex has a distinct function, constant vertices with
+the same label merge, and . The aligned
+selectors attain , dominating .
+Summation gives Section 2.
+Why
+both
+terms
+are
+necessary. Orient a triangle
+cyclically and assign each edge a 1 at its tail and 0 at
+its head. Use only three selectors, each giving a 1 at
+just one designated vertex and 0 at both others. The
+three response functions diﬀer, and each has both
+labels. Here , , .
+The optimum is , above either separate sum 
+ and below the full-menu cost . Keeping
+just the two uniform selectors instead merges all three
+functions and costs .
+A  =f B  f
+m  =c  ∣P  ∣∑f:c∈B  
+f f p  c
+p  =0 p  =1 3 ⋅ 2T −1 m  =1 2T m  =0 2T +1
+7 ⋅ 2T −1 6 ⋅
+2T −1 12 ⋅ 2T −1
+2T +1
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 62   /   150CHAPTER
+7
+ 
+/
+ 
+ALL
+CHAPTERS CONTENTS
+Scope of the
+graph formalization
+deﬁnes the induced chromatic number by natural-
+number colors below a bound, with zero colors
+permitted for the empty subset. The deletion number
+is the least number of omitted vertices of a subset with
+induced chromatic number at most r.
+SelectorGraph.optimization gives the exact least
+weighted subset objective for every ﬁnite simple
+graph and every integer weight L at least one.
+penalty charges an extra L minus one per deletion
+beyond the minimum.
+release_lower permits arbitrary label names. It
+assumes diﬀerent answers at the ends of every
+edge, consistency with the declared vertex color on
+U, at most r diﬀerent colors there, and label counts
+of at least two elsewhere. Its lower bound uses the
+number of distinct constant colors and the sum of
+the supplied counts raised to T plus one.
+extend constructs legal incidence labels with two
+available colors oﬀ U for r at least two.
+plan_optimization proves the exact minimum of the
+declared palette reservation cost, with exponent T
+plus one. forced_split shows that for a minimum
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 63   /   150deletion set, no outside vertex can use a single
+declared color throughout its incidences.
+The dynamic dimension formula for a ﬁxed release,
+quantum orthogonality, and the horizon-zero exception
+are separate arguments in . The optimization operates
+on a prescribed cost, so its algebraic statements do
+not need assumptions about selectors or quantum
+measurements.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 64   /   150CHAPTER
+8
+ 
+/
+ 
+ALL
+CHAPTERS CONTENTS
+What a quantum
+boundary must retain
+Exact
+ﬁnite
+theorem. Let all input states be allowed.
+Fix a family of binary projection tests on a ﬁnite Hilbert
+space and total quantum channels as commands.
+Only one ﬁnal measurement is required, chosen after
+any word of length at most T including the empty
+word. Suppose every pulled-back test remains a
+projection through this horizon. The simulator uses a
+ﬁxed CPTP preparation, a unitary per command, and a
+ﬁxed eﬀect per test, with no free side register, disposal
+during updates or external clock.
+Generate  from identity and all tests pulled back
+through at most j commands. Write .
+Restriction along inclusion or one Heisenberg
+command  decomposes each simple
+representation i into  copies of simple
+representation . With one initial copy of every block of
+, the exact minimum persistent dimension is
+Full proof and growth classiﬁcation. The key point is
+that pulling sharp generators to sharp eﬀects makes
+the channel multiplicative on their algebra. If  is any
+Kraus operator of the preparation followed by an
+A  
+j
+A
+ 
+≃j
+ 
+M
+ 
+⨁i d  ji
+g :A  →j−1 A  j
+B  
+iℓ
+g
+ℓ
+A
+ 
+T
+m  =T ,i 1, m  =j−1,ℓ   m  B  , D =gmax i∑ j,i iℓg  d  m  .ℓ∑ 0ℓ 0,ℓ
+L
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 65   /   150allowed preﬁx and F a device suﬃx eﬀect, exactness
+gives  for a projection p. Positivity for F
+and its complement forces  separately. Thus
+on the span of reached supports every polynomial
+relation of the remaining tests holds. This yields a
+representation and the lower bound by comparing
+multiplicities. For attainment, initial compression drops
+oﬀ-block coherences and traces multiplicity spaces.
+At each step, intertwiners already prescribed on earlier
+layers consume identical subrepresentations on the
+two sides. Removing them leaves the same
+inequalities. Extend on the complements, then
+complete to one stationary unitary per command. This
+works even when device eﬀects are unsharp oﬀ the
+reached subspaces.
+Consequences
+Static
+price. At depth zero the cost is , with
+ costing d. Even the sector identity is
+charged. A set of sharp generators suﬃces even if
+products are never requested. Compare Bluhm,
+Rauber and Wolf, where the hybrid budget permits
+classical storage. The static reduction uses standard
+operator algebra.
+Classical
+and
+quantum
+answers
+together. Diagonal
+tests and deterministic maps recover the release
+theorem. For a spectator  observed by sharp
+generators in addition to all classical labels and left
+unchanged by the commands, the blocks become 
+ 
+L FL =∑L ∗ p
+FL =Lp
+ d  ∑i i
+M  ⊗d I  m
+M  
+b
+M
+ 
+b
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 66   /   150and the restriction matrices stay unchanged. Thus the
+exact optimum for the graph with a retained b-level
+quantum system is
+This allows arbitrary correlated inputs across the
+classical sectors and the quantum system. The
+retained subsystem cannot absorb the missing
+classical history for free.
+Independent
+composition. Give each factor a
+physical idle and allow all pairs of commands with
+separate tests. The algebras tensor by padding and
+the restriction matrices tensor. The maximum of a
+product of nonnegative demands over independent
+choices factors. Hence dimensions multiply. One
+visible bit with a single reset costs , two
+independently resettable bits cost ,
+simultaneous reset of both costs .
+Synchronized controls can break equality.
+Unlimited
+horizon. If sharpness holds for every word,
+the algebras stabilize at A. Bounded dimension for all
+horizons is equivalent to every command acting by
+automorphism on A. On stable layers inclusion retains
+every multiplicity. Bounded iteration from all ones must
+reach a stationary positive vector. Unitality preserves
+the weighted sum under each restriction, hence each
+one attains equality in every component at that vector.
+Its restricted representation is faithful, making the
+endomorphism injective and therefore surjective.
+b( min(χ,r) + 2 τ  ).T +1 r
+T + 2
+(T + 2)2
+4 + 3T
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 67   /   150Conversely automorphisms permute equal-size blocks
+and the minimal faithful representation implements
+them.
+Noncommuting
+example. On  use sharp
+tests resolving sectors and both X and Z within the
+qubit. Take the Heisenberg command 
+. The qubit representation restricts to
+two distinct scalar representations. After t steps the
+multiplicities are , hence 
+dimensions. Adding another command with its
+diagonal conjugated into the X basis costs exactly the
+same. The two commands still require distinct actions.
+Failure
+tests. A single binary eﬀect with three distinct
+eigenvalues strictly between zero and one generates a
+three-block commutative algebra, yet a qubit suﬃces
+by measuring it at preparation and storing the binary
+answer. Restricted inputs can also defeat the operator-
+identity step. Repeated measurements and general
+process tensors are outside the theorem. The
+candidate contribution is the dynamic recurrence with
+its stationary realization. Priority against the dilation
+literature remains unresolved. This is a written
+argument.
+M  ⊕2 C ⊕ C
+(B,c,d) ↦
+(diag(c,d),c,d)
+(1, 1 +t, 1 +t) 4 + 2T
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 68   /   150The
+Majorana
+graph
+target
+from
+the
+research
+memo
+Take an even number N at least two of Hermitian
+Cliﬀord generators in the complex irreducible Fock
+representation, restricted to one
+ﬁxed
+total
+parity for
+even observables. Include isolated vertices. Let o and
+e count connected components of odd and even
+orders respectively. Put  if  and zero
+otherwise. For edge involutions  the
+algebra on this parity sector is
+Charge all classical labels and require exact statistics
+on every state in that parity sector. A binary involution
+is equivalent to its positive spectral projection. The
+static theorem therefore applies even if only individual
+edge measurements are demanded.
+Proof. Along a path the product of successive
+bilinears gives the endpoint bilinear times a known
+phase. Thus each component of order s generates its
+whole even algebra. A direct check uses s−1
+generators  with one root per component. They
+are pairwise anticommuting involutions. Their ordered
+monomials span all even monomials on the
+component and are independent in the full Fock
+representation. Pairing the generators two at a time by
+Pauli X and Y and multiplying remaining generators by
+δ = 1 o = 0
+B  =ij iγ  γ  i j
+ M  (C), D  =
+1
+⨁
+2e−δ
+2(N−o)/2−e min 2 .(N−o)/2−δ
+iγ
+ 
+γ
+ 
+1 j
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 69   /   150their Z gives the usual two-generator recursion. Hence
+order  gives  and order  gives two copies
+of  distinguished by component parity. Diﬀerent
+components commute and their monomials are
+independent before global restriction, so the full
+algebra is their ordinary tensor product.
+If all orders are even, total parity ﬁxes the product of
+the e central signs up to the orientation convention.
+Exactly half the sectors remain and each remaining
+block acts faithfully. If there are odd components,
+conjugation by the product of all Majoranas of one
+odd component commutes with the componentwise
+even algebra and exchanges the global parities. Thus
+the two restrictions are equivalent, neither loses any
+block. Counting block sizes gives the formula,
+including isolated vertices. For example, with four
+Majoranas one connected component costs two
+dimensions, two disjoint edges cost two classical
+labels, and no edges cost one. The two answers of
+size two support diﬀerent algebras.
+Local
+forcing. A unital completely positive map ﬁxing
+ and  has both in its multiplicative domain since
+it sends each unitary to a unitary. As  it
+ﬁxes  as well. Iterating gives every reachable
+endpoint. This establishes retention. A physically
+permitted instrument implementing the product with a
+ﬁxed factor budget is a separate requirement.
+2a + 1 M
+ 
+2a 2a
+M  
+2a−1
+B  
+12 B  23
+B B  =12 23 iB  13
+B
+ 
+13
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 70   /   150Quantitative
+check. For a unital CP map  with
+ on every edge, errors in a length-l
+path product are at most  in operator
+norm. Indeed write . The defect
+ has norm at most
+ for unitary b. Apply this to the
+last edge and telescope. This is an upper bound,
+without a sharpness claim. If all minimal diagonal
+block projections are themselves answered to
+probability error at most ε by a single decoded
+channel, then  by preparing one state
+on each projection and summing the traces of the
+corresponding decoding eﬀects. This ﬁnal bound
+needs the joint measurement or a common decoder. It
+does not follow merely from independent approximate
+edge tests.
+Φ
+∥Φ(B
+ 
+) −e B
+ 
+∥ ≤e ϵ
+lϵ + (l − 1)  2ϵ
+Φ(a) =V π(a)V∗
+Φ(ab) − Φ(a)Φ(b)
+∥a∥  ∥I − Φ(b) Φ(b)∥∗
+D ≥ (1 −ϵ)D  
+min
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 71   /   150CHAPTER
+9 
+ 
+/
+ 
+ALL
+CHAPTERS CONTENTS
+Sharp future tests and
+reversible quantum memory
+Verdict. The multiplicity recurrence is exact. Its two
+delicate steps are enforcing the algebra relations on
+overlapping reached spaces and extending a single
+unitary at successive depths. Both follow under the
+hypotheses below. There is also an exact growth
+classiﬁcation once the observable algebra stabilizes.
+Model
+and
+theorem
+Use a nonzero ﬁnite-dimensional complex input space
+H, all density matrices as possible initial preparations,
+a ﬁnite alphabet of total channels, and a ﬁxed family of
+binary tests with yes projections P. All words of lengths
+0 through T are permitted. Write α for the Heisenberg
+maps, so αᵤᵥ = αᵤ αᵥ for chronological concatenation
+uv. Assume every αᵥ(P) through length T is a
+projection. The simulator applies one initial CPTP
+encoding to a D-dimensional space, one ﬁxed unitary
+per letter, and one ﬁxed eﬀect per test at a single
+chosen stop. It has no external clock or intermediate
+disposal. Exactness means equality of the yes
+probabilities for every input, word and requested test.
+No joint measurement is required.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 72   /   150Let A ⱼ  be the unital complex *-algebra generated by
+the αᵥ(P) with |v| ≤ j. Write it as a direct sum of matrix
+blocks indexed by i, of sizes d ⱼ ᵢ. Count each
+inequivalent block once, irrespective of the multiplicity
+in H. For each map β from A ⱼ ₋₁ to A ⱼ  given by
+inclusion or a letter αₐ, deﬁne
+Mβ[i,l] = copies of simple i of Aⱼ₋₁ in simple l 
+of Aⱼ restricted along β.
+m_T[l]  = 1
+m_{j−1}[i] = max over β of (Mβ m_j)[i],    j = 
+T,...,1.
+D_min   = Σ_i d₀ᵢ m₀[i].
+Each column obeys Σᵢ d ⱼ ₋₁,ᵢ Mβ[i,l] = d ⱼ ₗ . This is a
+useful orientation check. The maximum is taken per
+destination, after summing each letter's entire
+incoming demand.
+The ﬁnite algebra facts here can be seen by splitting
+the identity into minimal orthogonal projections in the
+algebra. Each minimal corner consists of scalars by
+spectral decomposition. A nonzero oﬀ-diagonal corner
+contains a partial isometry between the two
+projections by normalizing any nonzero element, and
+is one-dimensional by multiplying back by that
+isometry. Grouping equivalent projections and
+choosing isometries to one representative produces
+matrix units. In any unital representation, the diagonal
+units of a block have equal ranks and its oﬀ-diagonal
+units identify the corresponding spaces. These ranks
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 73   /   150are the multiplicities. An isometric intertwiner exists
+precisely under componentwise domination, by
+embedding the multiplicity spaces.
+Proof
+Sharpness
+forces
+intertwining. Suppose Ψ(X) = Σᵢ Kᵢ*
+X Kᵢ is unital, 0 ≤ E ≤ I and Ψ(E) = P is a projection. For
+x in ker P the sum of the nonnegative quadratic forms
+of E on Kᵢx vanishes. Hence E Kᵢx = 0 separately. For x
+in ran P apply the same argument to I−E. Thus
+E Kᵢ = Kᵢ P.
+Taking E to be each suﬃx generator for αₐ proves that
+αₐ restricts to a unital -homomorphism
+A ⱼ ₋₁
+ → 
+A ⱼ .
+Indeed
+the
+intertwining
+identities
+multiply
+along
+words
+in
+the
+generators
+and
+summing
+against
+Kᵢ recovers the
+map. The same reasoning gives αᵤ on A ⱼ  whenever
+|u|+j ≤ T. No multiplicativity on the entire ambient
+operator space is assumed.
+Lower
+bound. Let Kᵢ denote Kraus operators of the
+initial encoding, Uᵤ the chronological product of
+simulator unitaries, and Eᵥ = Uᵥ* E ₚ  Uᵥ for test P.
+Equality of probabilities on all states implies operator
+equality, so the preceding argument gives
+Eᵥ Uᵤ Kᵢ = Uᵤ Kᵢ αᵤ(αᵥ(P)).
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 74   /   150Let L ₜ  span all ranges Uᵤ Kᵢ for |u| ≤ t. At j = T−t each
+Eᵥ with |v| ≤ j leaves L ₜ  invariant and reduces it by self-
+adjointness. Assign αᵥ(P) ↦  Eᵥ restricted to L ₜ . Every -
+polynomial
+relation
+in
+A ⱼ 
+annihilates
+every
+generating
+range
+by
+the
+displayed
+identity
+and
+multiplicativity
+of
+αᵤ,
+hence
+annihilates
+the
+span.
+This
+addresses
+overlaps
+without
+assuming
+distinct
+histories
+are
+orthogonal.
+The
+assignment
+deﬁnes
+a
+representation
+π ₜ
+of
+A ⱼ 
+on
+L ₜ ,
+faithful
+because
+the
+empty
+preﬁx
+is
+present
+and
+Σ
+Kᵢ Kᵢ = I.
+Inclusion L ₜ  ⊆  L ₜ ₊₁ intertwines π ₜ  restricted along
+algebra inclusion with π ₜ ₊₁. The map Uₐ from L ₜ  into
+L ₜ ₊₁ intertwines π ₜ  restricted along αₐ with π ₜ ₊₁, since
+Eₐᵥ = Uₐ* Eᵥ Uₐ. These statements on generators
+extend to the algebra. Their multiplicities therefore
+obey all the inequalities in the recurrence. Faithfulness
+starts them at least at the all-ones vector.
+Monotonicity gives D ≥ D_min.
+Upper
+bound. At depth t choose π ₜ  of A ⱼ  with
+multiplicities m ⱼ  on L ₜ . The inclusion inequality lets us
+nest these spaces with exactly the preceding
+restriction on the old subspace. At t = 0 choose a
+letter isometry from L₀ into L₁ intertwining the
+restriction along that letter. Inductively, when mapping
+L ₜ  into L ₜ ₊₁, keep the previous letter isometry on L ₜ ₋₁. It
+is still an intertwiner for A ⱼ ₋₁, because applying αₐ to a
+shorter observable and then including gives the same
+element as including ﬁrst and applying αₐ. Its domain
+and image are reducing subspaces for those
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 75   /   150representations. Subtract their identical multiplicities
+from the two sides of the domination inequality. An
+intertwiner on the orthogonal complements now
+exists. Distinct letters may reuse target space. Extend
+each ﬁnished isometry L ₜ ₋₁ →  L ₜ  at t = T to a unitary on
+L_T by matching orthogonal complements. For T = 0
+no isometries are needed.
+On H write A_T in the form ⊕ ᵢ (M_{dᵢ} ⊗  I_{rᵢ}). Project
+onto sectors and trace out each multiplicity register.
+This CPTP encoder into L₀ preserves every A_T
+expectation in π₀. Embed into L_T, use the completed
+unitaries and measure π_T(P). Repeated intertwining
+gives exactly αᵤ(P) on the initial representation for
+every required word. This also shows that allowing
+arbitrary ﬁnal eﬀects gains nothing over projections
+here.
+Command
+coarsening
+For T ≥ 1 two commands may share one physical
+unitary iﬀ their maps agree pointwise on A_{T−1}.
+Necessity follows by starting at the empty preﬁx and
+comparing the two letters followed by each suﬃx of
+length ≤ T−1. Equality on those generators suﬃces by
+multiplicativity. Conversely the two extension problems
+are identical at every level, so use one common
+extension. Entire classes can be merged
+simultaneously. At T = 0 the choice of command
+implementation is unconstrained.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 76   /   150Equal multiplicity matrices alone permit deleting
+duplicate inequalities. They do not license shared
+operations. On a qubit take the yes projections onto
+|0 ⟩  and |+ ⟩ , and the identity and Pauli X conjugations.
+Both restrictions have matrix [1] on M₂. The |0 ⟩  test
+after one letter distinguishes them. Removing a letter
+from a contract can also shrink the generated
+algebras, so simply deleting its inequalities in the old
+recurrence need not compute the smaller contract. For
+example, at T = 1 on three levels take the single test
+|0 ⟩  and one command swapping levels zero and one.
+The old A₁ has three diagonal sectors, so deletion of
+only the inequality still costs three. Removing the letter
+before constructing A₁ leaves two sectors, at cost two.
+Equality of individual unitary implementations does not
+address extra relations imposed on products of
+diﬀerent commands.
+Coarsening by randomizing the input letter is a
+diﬀerent operation. A strictly positive convex
+combination of projections can be a projection only if
+all terms coincide. Indeed each summand must vanish
+on the kernel and act as identity on the range of the
+average. Hence replacing a class by a ﬁxed full-
+support mixture preserves every original sharp suﬃx
+response exactly under the same pointwise agreement
+condition. Testing only the shorter menu after
+randomization can conceal a distinguishing suﬃx,
+which would change the question.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 77   /   150Further
+deduction
+for
+unbounded
+sharp
+horizons
+Assume sharpness for all words. Once A_J = A_{J+1},
+every letter leaves A_J invariant and the tower has
+stabilized. Such a J exists by ﬁnite dimension. For T ≥
+J the ﬁrst T−J iterations use one ﬁxed collection M of
+restriction matrices, including identity. The last J steps
+preserve the growth order of weighted dimension.
+Each step is bounded below by the previous
+dimension and above by the number of maps times
+that dimension, by the column identity. In particular
+the following classiﬁcation is exact for asymptotic
+order.
+Draw an arrow l →  i whenever some matrix has M[i,l] >
+0. Collapse strongly connected components. In a row
+targeting i in component C, count inputs from C with
+multiplicity.
+If some single row has internal count at least two,
+growth is exponential. Along every arrow the next
+value dominates the source value, and every
+coordinate is nondecreasing. From i, paths inside C
+return its value to both inputs within a bounded
+number of steps. One more step doubles i. The
+column bound gives an exponential upper bound.
+Otherwise assign exponents to components in
+topological order. Start each p(C) at zero. For every
+row targeting C and every external source l in that
+row, maximize p(C) against p(component of l) plus
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 78   /   150one only
+if
+this
+same
+row
+also
+has
+an
+internal
+input. With no internal input use the predecessor
+exponent unchanged. Then D_min(T) is
+Θ((1+T)^max p(C)).
+For the polynomial case, let y(t) be the largest value in
+C at iteration t. Purely external rows contribute at most
+O((1+t)^p). Rows carrying an internal input contribute
+at most y(t) plus O((1+t)^(p−1)), with zero external
+increment for p = 0. Iterating the maximum gives
+O((1+t)^p), since external-only terms enter as a
+maximum and the increments sum. For the reverse
+inequality any external edge transmits its
+predecessor's lower order. Where the extra one is
+used, the target feeds back along a ﬁxed path to the
+internal input. At bounded-spaced times its old value
+plus the growing external term is available. Summing
+over such times attains the extra power. Paths inside
+C propagate that order to every coordinate. This
+proves the induction. Combining contributions from
+diﬀerent rows before testing for an internal summand
+would give false growth.
+In particular bounded memory is equivalent to every
+stabilized letter being an automorphism. An
+automorphism permutes the simple blocks and leaves
+the all-ones multiplicity vector invariant. A
+nonautomorphic endomorphism of this ﬁnite algebra
+has a kernel, so its restriction matrix has a zero row.
+On any strictly positive multiplicity vector its image
+loses that coordinate while preserving total weighted
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 79   /   150dimension. Joining with identity increases the
+dimension by at least one every step. When all letters
+are automorphisms a single simulator works
+indeﬁnitely, by permuting equal-size blocks and
+implementing matrix-unit changes of basis inside
+them.
+Noncommuting
+example. Take A₀ = M₂ ⊕  M₂
+generated by four tests, the rank-one projections onto
+|0 ⟩  and |+ ⟩  in each block with zero in the other block.
+The channels that reset the block tag to zero or one
+while preserving the qubit have Heisenberg restrictions
+(x,y) ↦  (x,x) and (x,y) ↦  (y,y). With one reset the
+multiplicities are (T+1,1), giving D = 2(T+2). With both
+they are (2^T,2^T), giving D = 4·2^T. Here the two
+matrix-valued sectors genuinely require their full qubit
+representations.
+Scope
+The proof is ﬁnite-dimensional and exact, with a freely
+chosen initial channel followed by ﬁxed unitary
+commands. It is a written derivation, with no claim of
+priority or formal veriﬁcation. A promise on a subset of
+preparations need not imply equality of eﬀects. For
+unsharp target eﬀects even equality on all states does
+not imply the Kraus intertwining identity. Joint tests,
+interventions between observations, external clocks,
+free fresh ancillas, enforced command relations or
+restricted input encoders change the optimization. In
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 80   /   150the commuting case all simple dimensions are one
+and this reduces to the predecessor-count argument
+in .
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 81   /   150CHAPTER
+10
+ 
+/
+ 
+ALL
+CHAPTERS CONTENTS
+When first return commutes
+with parallel composition
+This answers the compositional trace proposal in the
+supplied memo for explicit classical and quantum
+contracts. The return in this note is a ﬁrst positive
+return. It is distinct from multiplying signed Pauli
+operators to recover a missing operator. These are
+written deductions. For comparison with existing ﬁrst-
+return methods see Grünbaum and Velázquez, 2017,
+Grünbaum et al., 2012, and Grünbaum and Velázquez,
+2019. The priority question concerns tensor products
+with simultaneous monitoring.
+1.
+Two
+partners
+decide
+universal
+composition
+For a ﬁnite Markov kernel P and nonempty window A
+let  be the kernel on A of ﬁrst return at step n and
+. Assume return almost surely from
+every state of A. Evolve both partners independently
+at each tick. Observe the product for the ﬁrst time
+both are in their windows again. For every ﬁnite
+partner with almost sure individual returns,
+holds if
+and
+only
+if
+A
+is
+closed
+and
+ . Two
+tests suﬃce.
+F  
+n
+R
+ 
+=A
+ 
+F
+ 
+∑n≥1 n
+R  (P ⊗A×B Q) =R  (P ) ⊗A R  (Q)B
+P  =AA2 P  AA
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 82   /   150Use a fully observed two-state chain with
+nonconstant eigenvalue  (diagonal
+probabilities 3/4). Apply equality on its
+eigenfunction. It gives . Entrywise
+nonnegativity forces every  after step one to
+vanish. With almost sure return this proves closure.
+Use a deterministic two-cycle observed at just one
+state. The resulting condition is idempotence of the
+closed restriction.
+Conversely, at any partner return time n the ﬁrst
+factor has kernel . Sum over n. The
+partner's ﬁrst return is the joint one.
+This distinguishes universal composition from
+simultaneous recurrence. Two chains with the same
+deterministic period can have synchronized returns
+without either composing universally.
+2.
+A
+sharp
+criterion
+for
+a
+fixed
+pair
+Let P and Q be ﬁnite irreducible reversible stochastic
+matrices with nonnegative
+spectra, which includes
+the usual half-lazy case. Take any nonempty windows
+A,B. Write  for extension by zero, and use the
+stationary distribution conditioned on A for the inner
+product there. Deﬁne the condition
+t = 1/2
+t F  =∑ n n t F  ∑ n
+F  
+n
+P  =AAn P  AA
+E  
+A
+Z(P ,A) : PE  f =A 0 for every f of conditional mean zero on A.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 83   /   150It says the transition probabilities into A, conditional on
+entering A in one step, always have the same
+proportions, namely the stationary conditional law. In a
+one-point window it is automatic. The exact criterion is
+Proof. Put  and . These are
+unrestricted return probabilities at a time, allowing
+earlier visits. The elementary ﬁrst-return
+decomposition yields 
+ for . For centered f,
+For detail,  is irreducible by recording consecutive
+visits, reversible by reversing ﬁrst-return paths, and
+has conditional stationary law. All return moments are
+ﬁnite by a geometric tail in blocks. Split constants
+from their orthogonal complement in the inverse
+above. The constant diagonal is  times the
+positive mean return time plus  before
+inversion, the oﬀ-diagonal blocks are , and
+the centered block tends to invertible  there.
+The centered Schur correction vanishes. This proves
+the identity. The series converges since nontrivial
+eigenvalues lie in . The same reasoning works for
+the product, irreducible by aperiodicity.
+ (B full or Z(P ,A)) and (A full or Z(Q,B)).
+U  =n (P )  
+n AA V  =n (Q )  n BB
+ z U  =∑n≥0 n n (I −
+ z F  )∑n≥1 n n −1 0 <z < 1
+ 
+⟨f,U
+ 
+f⟩
+ 
+=
+n≥0
+∑ n A ⟨f, (I −R
+ 
+)
+ 
+f⟩
+ 
+.A 0−1 A
+R  
+A
+(1 −z)
+O((1 −z) )2
+O(1 −z)
+I −R
+ 
+A
+[0, 1)
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 84   /   150If the factorization holds, apply this identity to  on
+the product. The centered inverse on the right reduces
+to that of the individual trace because . Thus
+All summands are nonnegative. The ﬁrst factor is the
+quadratic form of  on the zero extension, divided by
+stationary mass of A. If B is proper the second factor
+at n=1 is strictly positive by irreducibility. Positive
+semideﬁniteness then forces . Exchange the
+two factors for the other implication. In fact the n=1
+term lower bounds the discrepancy of the two
+centered inverse forms whenever this condition fails.
+Conversely, Z implies every  for n positive is a scalar
+multiple of the conditional averaging projection.
+Indeed it kills the centered subspace and is self-
+adjoint. By the renewal recursion every positive ﬁrst-
+return kernel has that form too, and their sum is the
+averaging projection. If both windows are proper,
+ is also a multiple of the product averaging
+projection for each positive n. Recurrence yields the
+product answer. If one window is full and the other
+proper, the full chain is a one-step averaging
+projection under the stated condition, so Section 1
+applies. For two full windows equality is immediate.
+A
+sharp
+boundary. If the two matrices are positive
+deﬁnite, a proper window in one factor forces the
+other window to be a singleton. If both windows are
+f ⊗ 1
+R 1 =B 1
+ ⟨f,U  f⟩  1 − ⟨1,V  1⟩  =
+n≥0
+∑ n A ( n B) 0.
+Pn
+PE
+ 
+f =A 0
+U  
+n
+U  ⊗n V  n
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 85   /   150proper the only success then has both singletons.
+With zero eigenvalues present genuine larger windows
+are possible. The nonnegative spectrum is used in the
+no-cancellation step. No general necessity assertion
+for signed spectra is required.
+3.
+Quantum
+analogue
+and
+the
+phase
+test
+Let U be ﬁnite-dimensional unitary and  project onto
+a nonzero detection subspace. Put 
+. Monitor only the joint projection at each
+step, forgetting the return time after detection. For
+every ﬁnite unitary partner with its own projection the
+resulting return channel factors into the individual
+monitored return channels if
+and
+only
+if
+the
+window
+reduces
+U
+and
+U
+on
+it
+is
+scalar.
+First, eventual detection has probability one from the
+window. On the exterior,  is a
+contraction. Its unimodular eigenvectors reduce U and
+are dark to the window by unitarity. On their
+orthogonal complement its powers decay in ﬁnite
+dimension. The escaped vectors are in this
+complement, so the remaining survival probability
+vanishes. This argument also applies to the product.
+Take a fully observed partner with unitary .
+Testing an oﬀ-diagonal matrix unit by linearity gives
+equality of the series of maps  with
+ for all t. Fourier coeﬃcients vanish at n
+greater than one. Indeed a single angle with 
+Π
+K  =n ΠU((I −
+Π)U) Πn−1
+D = (I − Π)U(I − Π)
+diag(1,e )it
+ e K  (⋅)K  ∑n int n n∗
+e  K  (⋅)K  
+it ∑n n n∗
+t/(2π)
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 86   /   150irrational suﬃces by taking the real part after removing
+ and evaluating traces on a faithful input. All later
+terms have strictly smaller cosine. Thus  is
+isometric on the window, which reduces U. Write V for
+its restriction. The swap partner with a one-
+dimensional window now forces , hence V
+is scalar. Conversely every partner path at time n then
+acquires the same scalar phase to the nth power,
+which cancels in the monitored channel. This proves
+the assertion. At amplitude level even the scalar is
+visible to a coherent reference. Universal amplitude
+factorization at unit generating parameter requires V=I
+by the same two-cycle test once restricted to this
+monitored-universal class.
+When
+a
+phase
+survives. With return times resolved
+but incoherent, two single-Kraus instruments agree iﬀ
+ for each nonzero term, with zero terms
+matched. This follows from their rank-one Choi
+matrices. With coherent time bins retained the cross
+terms  are available. Equality now requires a
+single phase shared by all nonzero terms, by applying
+the same argument to the stacked isometry. A
+controlled bypass can expose even that common
+phase. If time is discarded from the start, arbitrary
+unitary mixing of Kraus labels can leave the channel
+unchanged. A scalar generating function at one
+frequency need not distinguish every phase. These
+eit
+K  
+1
+Ad  =V 2 Ad  V
+K
+ 
+=n′ e K  iθ  n n
+K  ρK  
+n m∗
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 87   /   150statements specify exactly which access can support
+a claim about an order sign or cocycle. They do not
+supply the missing categorical data.
+Reproducible computation · Results. On symmetric
+half-lazy irreducible matrices of orders two and three
+with entries in quarters and all nonempty windows,
+direct rational Schur complements give 348 factorizing
+pairs and 808 failures. The criterion agrees on all 1,156
+ordered pairs.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 88   /   150CHAPTER
+11
+ 
+/
+ 
+ALL
+CHAPTERS CONTENTS
+What phase-sensitive
+observations can determine
+These three restricted answers address the remaining
+proposals in the supplied research memo. They use
+established group cohomology and Cliﬀord algebra.
+They are diagnostics for the proposed architecture,
+with no claim of a new classiﬁcation of fusion
+categories.
+1.
+Finite
+separating
+tests
+for
+pointed
+associators
+Fix a known ﬁnite group G with named simple objects,
+invertible fusion and one-dimensional fusion spaces.
+Work in a skeletal pointed category over complex
+numbers with normalized unitary associator ω. A basis
+change of the fusion vertices is a normalized two-
+cochain. It multiplies ω by a coboundary or its inverse
+according to convention. Three-cocycle closure is the
+pentagon. Thus the relevant equivalence here is label-
+preserving
+unitary
+monoidal
+equivalence.
+Assume coherent comparison of the associator routes,
+their inverses and their ﬁnite products with shared
+vertex conventions. In particular the experiment can
+measure the phase of a product in which every vertex
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 89   /   150basis cancels, with a reference and both quadratures.
+Merely recording output objects or fusion counts fails
+this assumption.
+In the normalized integral bar complex choose a ﬁnite
+integral basis of the kernel of the boundary 
+ using integer row and column operations. Here
+On each such cycle z evaluate the product of the
+corresponding associator phases with their integer
+exponents. Two associators agree on this ﬁnite list iﬀ
+they are equivalent as above.
+Indeed a coboundary evaluates to one on every cycle.
+Conversely the ratio character on  trivial on cycles
+descends to . It extends to  by
+diagonalizing this subgroup in the free lattice and
+taking roots in the circle for the diagonal entries. Its
+pullback is the ratio, so the ratio is a coboundary. An
+integral kernel basis is essential. A mod-two check
+need not see odd torsion. With labels free, test each
+automorphism of the fusion group before declaring
+inequivalence.
+This is a ﬁnite list of ideal statistics. A ﬁnite-shot
+experiment needs either a promise gap or an error
+criterion. If the hardware supports only a sublattice L
+of cycles, exact classiﬁcation is possible precisely
+when the characters from allowed inequivalences
+separate on L. For all unitary associators this says the
+image of L generates third integral homology. A proper
+∂  :3 C  →3
+C  
+2
+∂[g∣h∣k] = [h∣k] − [gh∣k] + [g∣hk] − [g∣h].
+C  
+3
+im ∂  ⊂3 C  2 C  2
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 90   /   150quotient admits a nontrivial circle character by the
+same elementary diagonalization. This is the precise
+extra obligation for a proposed family of experiments.
+It does not establish access to these tests in a general
+boundary 2-category. Compare the four-site path-
+phase calculation.
+2.
+Forgetting
+and
+algebra
+multiplication
+can
+come
+apart
+Here is one explicit interpretation worth testing before
+positing a general duality. Let H be normal in G and let
+q be the quotient. On the object , an algebra
+with nonzero scalar multiplication on each product line
+exists iﬀ  is a coboundary. This follows by writing
+the associative law for each triple. In characteristic
+zero the resulting twisted group algebra object is
+separable by averaging the inverse multiplication
+maps over factorizations. For the standard subgroup
+and cochain setting compare group-theoretical
+categories, §2.3. No braiding or local commutative
+condensability is assumed here.
+A strong monoidal functor on pointed simples with
+label map q to a pointed quotient with associator η
+instead requires . Its tensorator scalars give
+exactly the two-cochain witnessing this equality, and
+conversely such scalars deﬁne the functor. Inﬂation
+implies trivial restriction. The converse fails.
+Take , ,  and
+ h⨁h∈H
+ω∣  
+H
+[ω] =q [η]∗
+G = F
+ 
+2
+2 H = ⟨(1, 0)⟩ q(x) =x  
+2
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 91   /   150Trilinearity proves the cocycle identity. The restriction
+to H is trivial, and so is restriction to the section
+generated by (0,1). Hence any quotient class pulling
+back to this one would be trivial by pulling back along
+that section. But on the diagonal generator a=(1,1) the
+triple (a,a,a) has phase −1. Every normalized two-
+coboundary is one there. The diagonal triple is itself a
+normalized bar cycle and is the single separating
+experiment from Section 1. Exhaustive check ·
+Results.
+Thus even a small pointed example needs the descent
+condition. A diﬀerent deﬁnition of strong-symmetry
+forgetting or braided condensation needs its own
+theorem. One monotone does survive for unital
+inclusions of observable algebras. The logarithm of the
+least faithful dimension cannot increase on restriction
+since any faithful representation restricts faithfully.
+Equality need not imply reversibility. The diagonal
+inclusion of two classical labels in a qubit algebra
+costs two dimensions in both directions while losing
+oﬀ-diagonal observables on restriction. A scalar
+memory price is an incomplete invariant.
+3.
+Native
+binary
+pairings
+and
+the
+Ising
+lift
+For a nondegenerate alternating binary vector space
+of rank 2m a symplectic basis yields a faithful
+projective
+label
+representation by tensor products of
+ω(g,h,k) = (−1) .g  h  k  1 2 2
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 92   /   150m Pauli X and Z pairs. The commutator is the pairing
+sign. Any irreducible lift with that central sign has
+dimension  by successively splitting oﬀ
+anticommuting pairs. This is a statement about
+marked operators. It does not select the phases of
+their products.
+With ordered Majoranas and a complex phase
+convention, put  and .
+Each A squares to −I. Neighbors anticommute and
+separated terms commute. For neighbors A,B,
+Thus the R obey braid relations, their squares are A,
+and their two eigenphases are  on the two
+channels when both occur. This is the usual Majorana
+braid mechanism, with scalar convention to be chosen
+for Ising data. See Ivanov, 2001. Conjugation gives the
+binary transvection on Pauli labels for an
+anticommuting bilinear and ﬁxes commuting labels.
+The inverse crossings satisfy the same binary update
+and braid relations. At the operator level they need not
+agree even projectively, since the two eigenvalue
+ratios diﬀer. Their square or interference with a
+reference can expose signs erased by the binary
+description. If the native crossing is literally involutive,
+its image cannot be this R on a two-channel space,
+since  is nonscalar there. A faithful functor
+2m
+A  =j γ  γ  j j+1 R  =j (I +A  )/  j 2
+(I +A)(I +B)(I +A) = 2(A +B) = (I +B)(I +A)(I +B).
+e±iπ/4
+R =2 A
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 93   /   150needs a speciﬁed lift, all gluing relations, and
+compatible associators and units. Pairing alone does
+not supply these. No full Ising functor is claimed.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 94   /   150CHAPTER
+12
+ 
+/
+ 
+ALL
+CHAPTERS CONTENTS
+S1 | Resolvability,
+discarded inputs and
+weak side measurements
+Verdict. Conjecture 33 is false. The side-channel note
+passes as a written argument, including the critical
+scale. Below I derive a further ﬁxed-error law at that
+scale for an identity main channel. The general
+conjecture about ﬁbre-minimized coherent information
+remains open in this analysis. This review covers U04
+Theorem 1 and the discard part of Theorem 19,
+without certifying the surrounding claims or Lean ﬁles.
+Source
+and
+conventions
+I checked pp. 4 and 14–16 of the local v3 PDF. Atif,
+Pradhan and Winter, Int. J. Quantum Inf. 22(5),
+2440013 (2024), §5, use rank equal to  in Deﬁnition
+27. Taking the inﬁmum makes the rank-budget
+paraphrase equivalent. The error is half trace norm on
+the output alone. Thus for the largest minimum
+simulating rank  over all attainable targets,
+Deﬁnitions 28–30 use worst pure input including
+reference, puriﬁed distance, and admissibility requiring
+error to tend to one whenever the liminf code rate
+2nR
+r  (n,e)N
+R(N) =
+  
+n log
+ 
+r
+ 
+(n,e).
+e↓0
+lim
+n
+lim sup −1 2 N
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 95   /   150exceeds the threshold. Conjecture 33 asserts .
+Corollary 32 asserts .
+Do not quote Theorem 31's printed one-shot upper
+bound. Uniformly mix the three qubit Pauli basis
+dephasings, giving . The output 
+needs rank two at , , yet  since
+measure-and-prepare outputs are separable across
+reference and receiver and have squared overlap at
+most  with the maximally entangled target of
+dimension . Page 16's argument retains overhead
+until taking a limit. The lower display also lacks rate
+normalization and uses a full trace norm ball. Neither
+bound is needed below.
+Exact
+finite-block
+counterexample
+and
+shift
+For , ,
+A rank-  input has marginal rank at most .
+Conversely purify each optimal marginal in  times a
+further system of dimension equal to the ceiling, then
+discard only the further system. The output set is
+unchanged. Consequently .
+Every transmission code in either direction converts
+exactly by adjoining a ﬁxed input or tracing it out
+within the encoder, preserving each capacity
+separately. The same conversion works for
+Q ≤R
+R ≤
+ 
+Q
+D(ρ) =ρ/3 +I/3 I/2
+n = 1 e < 1/6  =Q 0
+1/L
+L
+T =N ∘ Tr  
+K dimK =k
+r  (n,e) =T ⌈r  (n,e)/k ⌉.N n
+r rkn
+Kn
+R(T ) = [R(N) − log
+ 
+k]
+ 
+2 +
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 96   /   150identiﬁcation. U04 Theorem 19's  is ill-typed
+for  and replacement output . Insert
+the trace on  or write .
+For , truncating to the largest eigenvalues and
+renormalizing achieves the lower bound from testing
+the missing support against . Hence for 
+,
+Appending  makes the channel bistochastic with
+identical errors. Both transmit  levels exactly. Any
+decoder preserves the existence of an ensemble of
+Schmidt rank at most  across receiver and
+reference, by applying its Kraus operators termwise.
+Squared overlap with a maximally entangled vector of
+dimension  is at most  by Cauchy–Schwarz on
+the Schmidt coeﬃcients. Thus 
+proves . Already  has
+ and .
+Sector
+audit
+For  with a projective
+resolution, merge equal states ﬁrst. Minimize sector
+rank  over the vertices of their convex hull. A
+nonvertex on the boundary can also be dropped.
+Splitting its weight among vertices simply carries its
+conditional main input along. Regroup by vertex word,
+simulate the averaged conditional input for each word
+within , and purify in its sector times the same
+Φ ∘ U  
+depol
+Φ :B →C B ⊗K
+K Φ ⊗ D  
+k
+N = id  
+d
+I/dn 0 ≤e < 1
+r  (n,e) =T (1 −e)d /k .⌈ n n⌉
+I/k
+dn
+dn
+L d /Ln
+1 −e  ≤code2 d /Ln
+Q =  
+=Q log  d2 d =k = 2
+R = 0 Q = 1
+F (X) =  Tr(P  X)σ  ∑j j j
+m
+e
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 97   /   150auxiliary space of dimension .
+Superpose with square-root weights. Orthogonality
+normalizes the vector and  removes every cross
+term. This proves the upper bound even for correlated
+targets. For error zero a minimizing repeated vertex
+forces each input marginal onto its sector, hence the
+whole input onto the product sector, yielding equality.
+For the reverse estimate choose an exposing eﬀect
+with positive gap  to every other distinct letter. A
+repeated minimizing vertex as side target bounds the
+expected defect fraction by . Projection to at most
+ defects loses mass at most . The
+normalized projected input has rank no larger and
+distance at most  by projecting a puriﬁcation. In
+fact the main marginal changes by at most , since
+tracing the side kills the cross terms. For ,
+,  this gives
+The factor counts the retained basis strings by defect
+positions. Take limsup, then send  and ﬁnally  to
+zero. A single distinct state reduces to discard. This
+proves .
+For the supremum  of the positive part of the ﬁbre
+minimum of coherent information, the same
+subtraction holds at each block with . In a
+dilation put the sector input and a puriﬁcation partner
+for the prepared state into an environment summand
+labelled by the word. For the upper bound take a
+⌈r  (n,e)/m ⌉N n
+F ⊗n
+g
+e/g
+δn u =e/(gδ)
+ u
+u
+k = dimK
+0 <δ < 1/2 u < 1
+r  (n,e +N u) ≤r  (n,e)m 2 .N⊗F n n(h  (δ)+δ log  k)2 2
+e δ
+R(N ⊗F ) = [R(N) − log
+ 
+m]
+ 
+2 +
+c
+n log  m2
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 98   /   150mixture of wordwise minimizers times maximally
+mixed sector inputs. Its environmental entropy
+includes the entire word entropy, the receiver's at most
+that amount beyond the average. The preparation
+entropies cancel and the sector contributes at least
+ to the environment. Conversely a forced
+minimum sector contributes at most that much
+beyond the main environment and preparation
+entropies by subadditivity, even with correlations.
+Taking the supremum over block rates commutes with
+positive-part subtraction.
+For  the minimum is one for 
+and  at zero. This gives the asserted jump. With
+identity main channel the Schmidt bound still works by
+conditioning on the measured word. For varying ,
+uniform replacement incurs side distance at most
+ by relative entropy bounded by chi-
+square per letter and Pinsker, averaged conditionally
+on the input word. Charge this twice when comparing
+the two simulation problems. If  the discard
+rate follows. If , the note's statistic 
+has conditional mean the defect fraction and
+conditional variance at most . Coupling its
+two laws gives mean diﬀerence at most  for a
+uniform second moment bound . The projection
+proof applies with . This establishes the
+full rate without exchanging the two limits.
+n log  m2
+F
+ 
+=t tΔ
+ 
++k (1 −t)Dk t > 0
+k
+t  
+n
+t
+  
+n n(k − 1)/2
+ t  →n n 0
+lim inf  t  >n n 0 Z
+1/(4nt  )n2
+2
+ 
+Ce
+C
+u = 2  /δCe
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 99   /   150Further
+result
+|
+Exact
+fixed-error
+curve
+for
+an
+identity
+main
+channel
+Let , , and ﬁx .
+With  the standard Gaussian CDF write
+For the block channel  the worst minimum
+rank obeys
+This shows a genuine dependence on ﬁxed error in the
+critical regime. The limit as  recovers the full rate.
+Counting
+test. Write  for the classical output law
+on input word , and  for its average after
+replacing  by a uniform word at Hamming distance .
+Let  be their total variation distance. For 
+, the likelihood ratio  is nonincreasing in
+the number  of output matches to . Indeed, average
+over uniform subsets of  positions the product of
+likelihood ratios at changed sites. Writing 
+ and , each factor is  on a
+match and  otherwise.
+Therefore  is the maximum upper-tail probability
+diﬀerence for . For any ﬁxed word at distance ,  is
+the sum of independent binomials  and ,
+stochastically decreasing in . When , the two
+means diﬀer by  and both variances divided by 
+tend to . The bounded-summand central
+d,k ≥ 2  t  →n n c ∈ (0, ∞) 0 <e < 1
+Φ
+H  (q) =k h  (q) +2 q log  (k −2 1), q  =e min 1 − 1/k,   Φ ((1 +e)/2) .{ ck2  k − 1 −1 }
+id  ⊗dn F  
+t  
+n
+⊗n
+  n log  r(n,e) = [log  d −H  (q  )]  .
+n
+lim −1 2 2 k e +
+e ↓ 0
+W  
+x
+x W
+ 
+x
+(b)
+x b
+G  (b)n 0 <
+t  <n 1 W  /W  x(b) x
+S x
+b
+a = (1 −
+t  )/k +n t  n p = (1 −t  )/kn p/a
+(a + (k − 2)p)/((k − 1)p)
+G  (b)n
+S b S
+(n −b,a) (b,p)
+b b/n →q
+bt  
+n n
+(k − 1)/k2
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 100   /   150limit theorem gives uniform CDF convergence by
+continuity of the limit. Maximizing the diﬀerence of the
+shifted normal tails at the midpoint gives
+Converse. Target  with . For any
+rank-  simulator, each side diagonal block on the main
+input has rank at most . Span their supports over
+words at distance strictly below . The resulting
+projection  has rank at most . Test
+ and the maximizing upper tail jointly. Nearby
+words give zero and distant words give at most the tail
+probability at distance . Thus
+Take  up to  and send  down to
+. At the cap simply test the missing support across
+all  words, giving .
+Achievability. For an arbitrary target 
+replace each  by , costing at most .
+Regroup as  where , 
+. For each positive weight independently
+average  pure samples from a spectral ensemble of
+, forming . These rank-bounded blocks are
+realizable by one rank-  input by the common-auxiliary
+construction. At output  the expected squared
+Hilbert–Schmidt norm of the block diﬀerence is
+bounded by  by independence and
+G
+ 
+(b) →n G(q) = 2Φ
+ 
+−(2  k − 1ckq ) 1.
+I/D ⊗W  
+x D =dn
+r
+r
+b
+P r   (k −∑i<b (in) 1)i
+I −P
+b
+e ≥G
+ 
+(b) −n rD
+  
+(k −−1
+i<b
+∑ (in) 1) .i
+b/n →q >q  
+e 1 − 1/k q
+q  
+e
+kn rk ≥n (1 −e)D
+ p  ρ  ⊗∑x x x W  x
+W  
+x W  x(b) G  (b)n
+ w  τ  ⊗∑z z z W  z w  ≤z 1/M M =
+ (k −(bn) 1)b
+r
+τ  
+z
+ τ z
+r
+y
+ w  W  (y) /r∑z z2 z 2
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 101   /   150centering. Bounding trace norm by  times Hilbert–
+Schmidt norm, then using Cauchy–Schwarz over 
+outputs, bounds expected additional distance by
+since . The last
+factor inside the root stays bounded. For ,
+choose  and . A deterministic
+realization achieves error below  eventually. Stirling's
+formula and  ﬁnish the proof.
+Checks. Direct enumeration with rational arithmetic
+conﬁrmed the shell total variation equals the largest
+tail gap in 120 cases ( , , 
+). For , the
+midpoint tail gaps at  were
+0.158767, 0.158598, 0.158541, 0.158525. The limiting
+error is 0.158519 and the rate there is 0.278072 bits
+per use.
+Bibliography
+and
+scope
+For general ﬁnite-dimensional memoryless channels,
+Beigi–Tomamichel v2 state exponential decay of
+transmission ﬁdelity above capacity and Cheng–
+Tomamichel give the generation version. A
+transmission code applied to half a maximally
+entangled state is a generation scheme and this state
+is included in APW's worst-case test. Either decay
+statement suﬃces with the standard equivalence of
+ D
+kn
+  ,21  (1 + (k − 1)t  )rMD n2 n
+ 
+W
+ 
+(y) =∑y z 2 k (1 +−n (k − 1)t  )n2 n
+q <q  
+e
+b = ⌊nq⌋ r = ⌈nD/M⌉
+e
+q ↑q  
+e
+k = 2, 3, 4 1 ≤b ≤n ≤ 4 t =
+0, 1/5, 4/5, 1 k =d = 2,c = 1,q = 0.2
+n = 100, 400, 1600, 6400
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 102   /   150vanishing-error quantum capacities. I checked the
+statements, without independently verifying those
+proofs. No general strong converse enters the results
+proved here.
+Targeted web searches outside arXiv for quantum
+channel resolvability, rank, partial trace, Conjecture 33
+and counterexamples, plus arXiv full-text searches,
+found the published record and Emergent Mind
+question but no matching resolution or critical curve.
+This limited search does not establish priority.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 103   /   150CHAPTER
+13
+ 
+/
+ 
+ALL
+CHAPTERS CONTENTS
+Noisy parity — proof audit
+and sharp optimizer theorem
+Verdict. The formula survives the proof audit for every
+integer  and . The manuscript's upper
+bound on auxiliary size is sharp on the intermittent
+branch. The two errors I found concern attribution and
+the operational meaning of entropy in the introduction.
+Neither enters the proof. Prior work contains both the
+general symmetry reduction and the scalar phase
+transition. I did not locate a source combining them to
+evaluate this noisy parity family.
+Reviewed , SHA-256
+64e7ef1c843b8e81e1149bba4cfae3aﬀ3f206eb69e0da
+1ea23da81c9abaf546. Line references below use that
+version. All logarithms are natural unless a value is
+labeled in bits.
+Proof
+and
+pressure
+points
+Write , 
+, with . For  take the
+unique interior solution  to  and
+put , . Then
+n ≥ 2 ∣λ∣ ≤ 1
+t = ∣λ∣ f(a) = ((1 +a) log(1 +a) + (1 −
+a) log(1 −a))/2 0 log 0 = 0 n ≥ 3
+a  
+n a artanha =nf(a)
+z  =n a  
+n
+n κ  =n nf(a  )/z  n n
+C  (λ) +n f(t) =   {κ  tn
+nf(t )1/n
+n ≥ 3, 0 ≤t ≤z  ,n
+otherwise.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 104   /   1501. Entropy
+and
+feasibility,
+lines
+44–69 
+and
+154–245.
+Walsh inversion gives ,
+including the degenerate parity classes. The joint
+entropy is . For conditional means
+, independence gives 
+with  and .
+This also works for arbitrary auxiliaries using
+conditional expectations. The barycenter of the
+compact image of product laws under the free 
+ probabilities and entropy lies in its convex hull, so
+ atoms suﬃce to preserve this pair of
+constraints. Zero-probability values are immaterial.
+2. Equality
+in
+the
+scalar
+reduction. For nonzero
+product,  is strictly convex on ,
+since its second derivative is strictly positive on the
+interior and continuity at zero rules out an aﬃne
+interval ending there. Jensen forces equal
+magnitudes. At zero product, equality forces every
+bias to vanish by positivity of  away from zero. The
+lower cost is . Each prescribed
+ is realizable at that cost by uniform signs of
+the prescribed parity and magnitude . Flipping
+one sign inside any nonempty proper subset and
+one outside cancels its moment. Mixing such laws
+preserves aﬃnity in  and requires recording both
+the selected strength and pattern. Thus the lower
+convex envelope is exact.
+3. Global
+contact,
+lines
+284–365. For  let
+, 
+P
+ 
+(s) =λ 2 (1 +−n λ  s  )∏i i
+n log 2 −f(t)
+A  =i E[S  ∣i W ] Z =  A  ∏i i
+EZ =λ I(S;W ) +f(t) =E  f(A  )∑i i
+2 −n
+1
+2 +n 1
+v ↦f(e )v (−∞, 0]
+f
+g  (Z) =n nf(∣Z∣ )1/n
+Z =z
+∣z∣1/n
+z
+a > 0
+r(a) = artanh(a)/an−1 H =a artanh(a) −nf(a)
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 105   /   150and . Direct diﬀerentiation gives 
+and . For , 
+starts at zero, dips negative and then crosses zero
+once at , diverging to positive inﬁnity. So  has
+exactly one positive interior zero . The chord
+slope has derivative . For  in the
+interior,  decreases strictly
+on  and increases strictly on . Its only
+possible interior extremum on  is a strict
+maximum, because  decreases there. Hence 
+minimizes only at  when , and only at 
+when . For ,  gives unique
+contact at every interior . Every supporting slope
+used here is positive, so equality in 
+excludes opposite-sign cancellation. At  the
+mean forces the endpoint almost surely. At 
+the entropy identity forces all optimal biases to
+vanish.
+4. Comparisons
+and
+limit,
+lines
+417–501. Grouping
+into any  nonempty blocks gives  by
+projecting each block to its parity and restoring the
+independent uniform internal strings given the block
+parities. For  and ,  oﬀ zero.
+Applying this to an attaining scalar law proves strict
+ordering. The derivative check in the manuscript is
+correct. A uniform version of the large-system limit
+follows from the origin chord lower bound and the
+feasible mixture at . For all ,
+Q =H′ a r =n ′ Q
+Q =′ (na −2 n + 2)/(1 −a )2 2 n ≥ 3 Q
+c H
+a  >n c
+nH/an+1 b ≥a  
+n
+D
+ 
+(a) =b nf(a) −r(b)an
+(c,b) (b, 1)
+(0,c)
+r D  
+b
+b H(b) > 0 0,b
+H(b) = 0 n = 2 Q > 0
+b
+E∣Z∣ ≥ ∣EZ∣
+t = 1
+t = 0
+k ≥ 2 C  (λ)k
+n >k t > 0 g  (z) >n g  (z)k
+0, sgnλ n ≥ 3
+0 ≤t −  ≤n log 2C  (λ)n t 1 −  +( n log 2κ  n )  ≤n log 2f(t) 1 −  +log 2f(  )1 − 2/n  ⟶n1 0.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 106   /   150In particular the estimate remains valid along any
+sequence of correlations.
+Stronger
+conclusion
+—
+every
+optimizer
+and
+its
+minimum
+size
+The following is an additional written deduction. For
+ let  on  and
+ elsewhere. Every optimizer induces the
+same
+distribution
+of
+conditional
+mean
+vectors. Its mass at
+zero is . For each  of product ,
+its mass at  is .
+Indeed the contact analysis forces the scalar support
+and weights. Even at , the mean forbids residual
+mass at zero. Equal magnitudes force  on the
+active event. Every nonempty proper subset  then
+satisﬁes
+The empty and full moments are one and 
+respectively. Walsh inversion now forces the uniform
+parity class. For  only the zero vector occurs.
+Since each auxiliary label gives just one such vector,
+counting distinct vectors gives the exact minimum
+positive support among optimizers.
+t > 0 (α,a) = (t/z  ,a  )n n n ≥ 3,  0 <t <z  n
+(1,t )1/n
+1 −α r ∈ {−1, 1}n sgnλ
+ar α/2n−1
+t =z  
+n
+A =aR
+J
+0 =E  S  =
+j∈J
+∏ j αa E   R  ∣ active  .∣J∣
+j∈J
+∏ j
+sgnλ
+t = 0
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 107   /   150Parameters Minimum
+optimizing
+support
+Every remaining ,
+including 
+Splitting a label into several identical conditional laws
+preserves optimality, so the label space itself is
+nonunique. The count concerns optimizers only. For
+example, conditioning on the ﬁrst  outputs
+always yields a feasible representation using 
+labels, strictly cheaper in support on the intermittent
+branch.
+Operational
+corrections
+and
+a
+strict
+separation
+Lines
+70–72. The cited Witsenhausen paper
+explicitly studies Wyner's quantity. Move it to the
+Wyner sentence and retain Gács–Körner as a
+distinct notion. Witsenhausen, abstract.
+Lines
+72–74. Replace the single-letter claim with
+“For two terminals, minimizing  gives the
+common entropy. Its regularization over
+independent blocks gives the exact common
+information rate.” The authors distinguish these
+quantities and show the single-letter bound can be
+t = 0 1
+n ≥ 3,  0 <t <z
+ 
+n 1 + 2n−1
+t > 0
+n = 2
+2n−1
+n − 1
+2n−1
+H(W )
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 108   /   150strict. Kumar, Li and El Gamal, Eqs. 1–2 and Sec.
+III.
+Lines
+35–42
+and
+118–132. The law is sampled
+exactly, while the optimized objective measures
+. The applicable multivariate operational
+interpretation uses an asymptotic common index
+with vanishing normalized , where  is
+block length. Liu, Xu and Chen, Eqs. 15–17 and
+Theorem 1. Change “exact minimum is 1.045 bits”
+to “minimum Wyner common information is
+approximately 1.045 bits.”
+For every  the one-shot common entropy
+strictly exceeds . For ﬁnite auxiliaries, minimize
+entropy for any ﬁxed list of product laws over its
+feasible weight polytope. Concavity gives a minimum
+at an extreme point with at most  positive weights
+by linear dependence of the probability columns.
+Compactness over these bounded lists gives global
+attainment. Countable auxiliaries cannot lower the
+inﬁmum, since replacing a tail of mass  by a mixture
+of at most  point masses preserving its output law
+increases entropy by at most . Equality would
+force a Wyner optimizer with . Every
+active conditional law of an optimizer has full support
+because , and there are at least two active
+labels. This contradicts determinism of  given .
+The argument gives no strict separation for the
+regularized exact rate.
+I(S;W )
+D(P ∥Q
+ 
+)⊗m m m
+0 <t < 1
+C
+ 
+n
+2n
+ϵ
+2n
+ϵn log 2
+H(W ∣S) = 0
+a < 1
+W S
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 109   /   150Numerical
+check. Independent 48-digit decimal
+arithmetic with 138 bisections on 
+reproduced all rounded entries of Table I for 
+, including . At 
+ the root is , 
+, activation probability
+. Information is  bits
+versus  for ﬁxed product and
+ for grouping. The displayed source's
+label entropy is 
+bits. This last value is an upper bound on minimum
+one-shot entropy.
+Closest
+prior
+work
+and
+the
+surviving
+claim
+1. Exact
+methodological
+overlap. Vollbrecht and
+Werner give the invariant convex hull identity in full
+generality. Take the probability simplex as ,
+product laws as , cost  on , and
+even sign ﬂips as the group. Their projection maps
+each product law to . Their restricted
+minimization is precisely the ﬁxed-product problem
+and their convex hull is the manuscript's scalar
+envelope. This is a direct specialization of their
+theorem. Sec. IV A, Eqs. 38–39.
+2. Exact
+scalar
+overlap. The zero-ﬁeld -spin Curie–
+Weiss variational function is . Set ,
+restrict to  by symmetry or dominance, and
+set  for a supporting slope . Then
+(
+ 
+, 1)1 − 2/n
+n =
+2, … , 6 κ  =4 2.755205495795 … n =
+3,t = 0.4 0.9480592069075 z  =3
+0.8521310304236
+0.4694113765593 1.044826964672
+1.195886862777
+0.504770662577
+h(α)/ log 2 + 2α = 1.936121311259
+K
+M n log 2 −H(P ) M
+P  
+z
+p
+βx −p f(x) p =n
+x ≥ 0
+β =m/n m ≥ 0
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 110   /   150.
+Consequently their critical  equals  and
+the nonzero positive critical maximizer is . Their
+interaction order plays the role of terminal count.
+This identiﬁes an existing variational transition
+without identifying the two physical source models.
+Mukherjee, Son and Bhattacharya, Eqs. 2.4–2.5.
+3. Closest
+source-speciﬁc
+cases. Perfect three-
+terminal XOR is explicit in Sula and Gastpar, Sec.
+7.1, Lemma 4. The three-terminal noisy binary
+example of Liu, Xu and Chen, Eqs. 19–21 has
+nonzero pair correlation away from its independent
+case. The two-terminal DSBS is classical. Searches
+across web and arXiv full-text results for Wyner
+common information with parity, noisy XOR,
+modulo addition, multivariate binary sources,
+conditional independence and symmetry did not
+yield an earlier evaluation for . This
+targeted search leaves priority open.
+The strongest defensible contribution is the exact
+noisy parity evaluation with explicit attainable values,
+classiﬁcation of all optimizing conditional laws, and
+sharp support at the transition. A priority claim for the
+abstract symmetry method or scalar transition would
+be vulnerable.
+inf  (g  (z) −0≤z≤1 n mz) = −n sup  (βx −∣x∣≤1 n f(x))
+  β n κ  /nn
+a  
+n
+n ≥ 3, 0 <t < 1
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 111   /   150Formal
+scope
+Static inspection of the shipping source conﬁrms that
+the internal namespace is ParityWyner, including
+per_variable_limit at line 563 and ﬁnite_attainment at
+line 712. The seven comparator targets are wrappers
+in NoisyParity. They include the slope limit, with the
+per-variable limit present separately in the source. The
+paper at lines 512–544 already excludes the cardinality
+bound and equality classiﬁcation from its formal claim.
+This audit did not rerun a build or kernel replay. The
+sharp support theorem, strict common-entropy gap,
+and uniform bound above are written arguments.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 112   /   150CHAPTER
+14
+ 
+/
+ 
+ALL
+CHAPTERS CONTENTS
+Quantum audit | S10 and S2
+20 December 2026. Written mathematical audit, exact
+ﬁnite algebra and targeted primary literature checks.
+No Lean replay, external submission or priority
+certiﬁcation. Sources were read in place. Line
+references for S10 refer to the note and the local
+kernel. S2 references the December 19 manuscript.
+S10
+|
+Closed
+for
+the
+stated
+pure,
+fixed-parity
+domain
+The minimum purity is  and maximum magic
+entropy is . Modulo scalar phase there is
+one Spin(12) orbit in each parity, exchanged by a
+Majorana. A balanced vacuum/full cat represents the
+even orbit. This says nothing about coherently mixing
+parities or seven modes.
+Prior
+result
+to
+credit
+explicitly. The objective and
+ﬁnite-size question occur in Hoshino, Matsuda and
+Ashida, Eq. (5) and surrounding text. The decisive
+normal form already appears up to full particle–hole
+exchange in Gigena, Diaz, Petrovich, Rossignoli and
+Cerezo, Eqs. (64)–(65). They maximize overlap with the
+ﬁlled determinant, remove the four-body amplitudes
+by stationarity, and use the passive skew
+decomposition on the two-body term. Full exchange
+23/128
+ln(128/23)
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 113   /   150of six modes is an even product of Majoranas. Their
+proof therefore gives exactly the reduction needed
+here. The subsequent nonunitary classiﬁcation of
+convertibility in that paper would not by itself preserve
+purity. I found no matching proof of the optimum and
+its unitary equality orbit in the targeted literature
+search. The normal form should carry no novelty
+claim.
+Independent
+proof
+with
+a
+covariance
+remainder
+The following derivation and small exact veriﬁer
+replace the large Gram certiﬁcate for this purpose. For
+normalized inputs let . A quantitative
+consequence is
+Both sides vanish on the cat and both equal 105 on
+the vacuum.
+1. Domain
+reduction. The ordinary transpose in
+kernel lines 351–375 gives the second ket action.
+Each generator  squares to  and
+commutes with all others. Simultaneous Spin
+conjugation preserves their sum by orthogonality.
+Simultaneous reﬂection by a Majorana reverses the
+generator sum by ﬂipping parity, equivalent to
+conjugating the splitter by . For a ﬁxed-parity
+input this changes the output by local unitaries and
+phase. Covariance undergoes real orthogonal
+Γ  =ab  ⟨[γ  ,γ  ]⟩2i a b
+128ν  −2 23  ≥   ∥Γ∥  +23 F2  ∥Γ∥  .4829 F4
+γ
+ 
+P ⊗a γ
+ 
+a −I
+P ⊗I
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 114   /   150conjugation in either case. Thus consider even
+input. Even ﬂips cover the even coordinate basis,
+so a maximal vacuum overlap is positive. Pair
+creation minus its adjoint and  times their sum are
+both tangent directions. The two ﬁrst derivatives of
+overlap squared kill both parts of every two-body
+coeﬃcient. Hodge duality and unitary skew
+decomposition put the four-form on the
+complements of three pairs, including at deﬁcient
+rank. Pair phase sums act on these complements
+by the invertible oﬀ-diagonal-ones matrix. After
+ﬁxing phases the residual six-body phase is
+allowed to be arbitrary across the family, not
+independently adjustable for a given generic state.
+2. Logical
+coordinates. Encode each pair by .
+The logical input has coeﬃcients
+, real nonnegative amplitudes
+and . Put , , 
+ acting on slot ,  using the
+local two-dimensional matrix, and 
+. The unnormalized identity is
+Here purity uses the unnormalized kernel expression.
+To reproduce the ﬁnite identity directly, for each pair of
+encoded occupations  put  and sum
+over all submasks . The coeﬃcient going to
+ is
+i
+00, 11
+(a, 0, 0,b, 0,c,d,ez)
+∣z∣ = 1 n = ⟨q∣q⟩ R  =i Tr  ∣q⟩⟨q∣=i O  =i
+2R  −i nI i t  =i  Tr  (O  )21 i i2
+D =a e z +2 2 2
+4abcd
+128ν  (q) =2 26n +4 4n  t  +2
+i
+∑ i 6  t  +
+i
+∑ i2 8n∥(O  +1 O  +2 O  )q∥ −3 2 48∣D∣ .2
+x,y L =x xory
+T ⊆L
+(x xorT ,y xorT )
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 115   /   150Indeed the two rotations on a mode cancel on equal
+occupations. On unequal occupations they combine
+into identity plus a signed simultaneous ﬂip divided by
+ (kernel 505–512). Every preceding ﬂip changes
+ﬁrst-copy parity and leaves the diﬀerence mask ﬁxed.
+This gives the binomial sign. The veriﬁer builds all
+columns by this closed expression, sums squared
+column overlaps, and independently expands the
+displayed moments. The two polynomial dictionaries
+coincide exactly in all 78 Laurent coeﬃcients. No
+Gram matrices, numerical ﬁt, imported study code or
+phase minimization enter this calculation.
+3. Bound. Write  across any single-
+qubit cut, , . Directly
+ for each cut. The two-column
+exterior-product Cauchy inequality applied to
+ gives . At 
+this equals . Therefore 
+ by averaging over cuts. Also 
+so the squared norm term is at least .
+Subtracting 23 yields at least 
+. Cross-pair Majorana bilinears have zero
+expectation by pair parity. Among the six within-
+pair bilinears each logical Pauli occurs twice up to
+signs (the two mode parities give , the four
+intermode products give two each of ).
+Including both triangles of the antisymmetric matrix
+gives . Apply .
+2 (−1) .−∣L∣/2 ∣T ∣∣x∣+
+ 
++
+ 
+∣L∩[0,m)∣( 2∣T ∣) ∑m∈T
+ 2
+q = ∣0⟩u + ∣1⟩v
+W = [u,v] J =σ  ⊗y σ  y
+det(W JW ) =T −D
+,JWW ∣D∣ ≤ det(W W ) =∗ detR  
+i n = 1
+(1 −t
+ 
+)/4i 48(1/16 − ∣D∣ ) ≥2
+ (2t  −∑i i t  )i2 ⟨O  ⟩ =i t  i
+(  t  )∑i i 2
+6  t  +∑i i 5  t  +∑i i2
+8(  t  )∑i i 2
+Z
+X,Y
+∥Γ∥
+ 
+=F2 4  t  ∑i i 3 t  ≥∑ i2 ( t  )∑ i 2
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 116   /   1504. Equality. All three reductions must be maximally
+mixed. Their oﬀ-diagonals give . If
+, normalization and equal diagonals give 
+. Otherwise  by the
+three diagonal equations. Both have ,
+hence attain the bound. The ﬁrst phase can be
+removed by a number rotation. On each pair,
+quadratic rotations implement logical  since pair
+creation plus annihilation gives  and shifted
+number gives  up to sign. Three such gates send
+the cat to the second witness up to phase. This
+also proves that within this domain zero covariance
+is equivalent to attaining the optimum.
+Additional
+check. The independent Gram route in the
+note passed with SHA-256
+3d9849a6f6fd320c04d350d9d5648cd279564c718556
+20303d04d166da15a1f5, 60 strictly positive rational
+pivots, 78 terms and both equalities. I inspected the
+ﬁrst block and the sign and state deﬁnitions.
+Commands from the workspace root follow.
+S2
+|
+Main
+claims
+survive
+after
+local
+repairs
+The two-copy result is every
+unrestricted
+optimal
+joint
+reference
+is
+NPT on the bit–qutrit example for
+. This does not assert that the same
+observable detects every basis choice. The
+multipartite constant and rigidity concern separately
+optimized
+product
+references. For the ﬁrst problem,
+be =ce =de = 0
+e > 0 a =
+e = 1/  2 a =b =c =d = 1/2
+∣D∣ = 1/4
+iH
+X
+Z
+0 <α < 1/2
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 117   /   150imposing separability changes the optimum. For the
+second, allowing an arbitrary joint reference changes
+the question.
+Optimizers
+and
+entanglement
+For the orthogonally labelled source of lines 140–147
+one can close the weighted classiﬁcation omitted by
+the theorem statement. For , write ,
+ and . Every optimizer and only
+an optimizer has
+where each row  is an ordered orthonormal
+eigenbasis of the row density with eigenvalues .
+Phases and rotations within tied row eigenspaces are
+allowed.
+To prove necessity, compress  to the source
+support. Its objective depends only on that
+compression, and any external positive mass strictly
+reduces  after compression by eigenvalue
+interlacing and strict scalar increase. Rescaling would
+improve a positive objective. Set ,
+ decreasing and . Ky Fan gives
+. Strict concavity at exponent  and
+equality in both Hölder steps of lines 181–190 give
+r > 1 c  =yi t  p  y yi1/r
+h
+ 
+=i
+ 
+c
+ 
+∑y yi Z =
+ 
+h
+ 
+∑i ir
+S =  (h  /Z)∣ϕ  ⟩⟨ϕ  ∣, ϕ  =
+i
+∑ ir i i i   f  ,
+y:n
+ 
+≥iy
+∑ c  /h  
+yi i yi
+f
+ 
+yi
+p  
+yi
+X =Sr
+TrX1/r
+Y  =y X E  X1/2 y 1/2
+x
+ 
+=yi λ
+ 
+(Y
+ 
+)i y s
+ 
+=i
+ 
+x
+ 
+∑y yi
+λ(X) ≺s 1/r
+λ  (X) =i s  =i (h  /Z) , x  =ir r yi s  c  /h  .i yi i
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 118   /   150Each ordered spectral preﬁx of  must maximize the
+trace for every , since the deﬁcits are nonnegative
+and sum to zero. Thus the  are diagonal in that basis
+even with ties, and projecting those basis vectors onto
+row  gives mutually orthogonal vectors of squared
+norms . For alignment inside each row, the
+positive eigenvalues of  with 
+ are log-majorized by  with equal
+determinant on the row. Equality of the -sums forces
+equality of the spectra by strict convexity of .
+In particular the ordinary trace is maximal. Varying the
+row unitary shows commutation, and exchanging any
+inverted eigenvalues would improve the trace. Ties in
+ imply ties in  by its displayed formula. This
+proves the claimed alignment. Conversely the
+construction attains each bound. For uniform input the
+manuscript at line 194 needs  on active
+entries, and . Distinguish  above
+from . The common scaling cancels.
+The same majorization proof gives the pinching ratio
+of lines 107–115, with  as the positive
+ampliﬁcation at line 137. The multi-copy criterion
+follows by simultaneous sorting. Nonproportional rows
+produce a strict order reversal on  for their
+two opposite tensor orders. Equality of all preﬁx sums
+would force one permutation sorting every positive-
+weight row. Minkowski bounds the norm above by ,
+and the largest type contributes at least .
+Equality at ﬁnite  forces normalized tensor rows
+X
+Y
+ 
+y
+Yy
+y
+c  /h  
+yi i
+P  
+(E  XE  )P  
+y
+1/2
+y y y
+1/2 P  =y
+diag(p  )yi p  x  yi yi
+α
+exp(αt)
+x
+ 
+yi p
+ 
+yi
+c  =yi 1/(md )1/r
+h  =i M  /(md )i 1/r Z
+Z
+ 
+=M M
+ 
+∑ ir
+id  ⊗2 P
+(i,j), (j,i)
+Ln
+L /T  
+n n
+n
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 119   /   150proportional, hence identical normalized one-row
+spectra by cancellation of their positive power sums.
+For the rank  case the tilted binomial tail at line
+264 is a geometric convolution bounded above and
+below in  by constant multiples of the mass function.
+The  central window and peak  give
+the claimed  correction.
+For ranks  put . After
+multiplying the optimum by , the  cross
+block has singular values  in any allowed bases.
+Partial transpose reshapes this block into a column of
+length  adjacent to the scalar . The 
+corner has Hilbert–Schmidt norm .
+Positivity would imply
+Delete
+the
+extra
+2 multiplying  at line 255. The
+ﬁnal obstruction is correct since 
+. At  the vector 
+gives the stated strict bound  after dividing
+by . The exact values  give gain
+ for cubed aﬃnity. Compactness gives a strict
+PPT gap. Improve line 269 for free by using a product
+of one-copy optimizers, itself PPT. Thus
+The exact PPT-restricted optimum remains
+undetermined here.
+(2, 1)
+ℓ  
+r
+Θ(  )n O(1/  )n
+(r − 1) lnn/(2r)
+(4, 2, 2, 1) A = 4 ,B =r−1 3r−1
+Z  
+M UV ,VU
+A,B
+ 
+A +B2 2 A UU
+ A +B + 22 2
+(A +2 B ) ≤2 2 A (A +2 2 B +2 2) ⟹ A B +2 2 B ≤4 2A .2
+A B2 2
+B +2 B /A =4 2
+9 +r−1 (81/16) >r−1 2 r = 2 (1, −5/4)
+−16/1107
+27(41/16) 5/12, 3/16
+27/25
+25/144 ≤Q  <PPT,23 3/16, 0 < 3/16 −Q  ≤PPT,23 1/72.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 120   /   150Additional
+corrections
+and
+veriﬁcation
+Lines
+45,
+73. Pinching ensures existence of a
+diagonal optimizer when it preserves the source. At
+, take two singleton labels with 
+. Then  and every
+reference with those diagonal entries both 
+optimizes, including a pure coherent one. Also  is
+scalar convex for . Avoid implying operator
+convexity throughout that interval.
+Lines
+281–29 5. Rank counting forces injections on
+every slice, but by itself does not give surjectivity.
+Use  or, more directly,
+the common ﬁrst eigenvector of all  with
+eigenvalue . Any nonzero coordinate of that
+vector in the slice basis identiﬁes a slice seeing all
+ labels. Every slice has exactly  distinct labels,
+hence  and all slices are bijective. Take the
+union over valid  to describe all attaining products.
+The Hessian follows by the trace expansion since
+pinched ﬂips on distinct coordinates are Hilbert–
+Schmidt orthogonal. The stated strict inequalities
+do not settle the zero Hessian threshold.
+Table
+at
+lines
+403–410. Keep its heading . In
+the ﬁrst ﬁve rows the bases in parentheses are 
+at , so replace each outer  by . In the
+last row enter  without outer powers.
+Indeed the two-copy marginal reference on the full
+ system is uniform, and the source is uniform
+α = 1/2 p  =y t  =y
+1/2 Q = (  +S  
+00
+ )/2S  
+11
+1/2
+sr
+r > 1
+Tr (ΠE  Π) =ranΠ y  1/M  ∑i≤n  
+y i
+D  
+y
+1/m
+m 2s
+m = 2s
+J
+Q1/α
+Q3
+α = 2/3 3/2 1/2
+1/16, 3/16
+4 × 9
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 121   /   150on nine atoms, giving . The ratio
+verdicts survive.
+Lines
+435–440. All four Python modules passed via
+the no-engine harness. Some controls use ﬂoats or
+Decimal, including logarithmic residuals. These
+scripts do not verify the typeset table or the full
+analysis. Do not claim a whole-paper formal proof.
+Product
+marginal
+replacement
+and
+saturation
+Set  and . On the tube of lines 323–344
+the function
+is entire and bounded on the closed tube because the
+real powers range over a compact set on the
+respective positive spectra. The support projections of
+ ﬁx  on the left in this expression. At  the
+leading contractions bound its -norm by . At
+, after removing leading support phases,
+factor oﬀ  with -norm one. The remaining
+Hilbert–Schmidt norm squared is , since
+only one slot has been whitened. Singular-value
+product majorization gives the requisite Hölder
+inequality for every positive  here.
+The strongest convenient interpolation statement is
+pointwise. At any nonzero  use the exterior-
+power minorant of lines 346–353 with weights
+proportional to the positive singular values to power .
+Q  =m 4−2/3
+p = 2α X =
+ 
+ρ
+F (z) = τ ⊗  S  R  X( r/2
+i
+⨂ i(r−z  )/2i iz  /2i )
+R
+ 
+i X v
+ 
+=0 r1
+p Q  
+R
+1/p
+v  =j −e  j
+T  
+S
+r/2 2/r
+Tr(S  P  ) ≤j R  
+j 1
+p
+F (z  )∗
+p
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 122   /   150Scalar entropy duality gives tangency. Each nonzero-
+weight exterior log norm is subharmonic on a complex
+line, possibly taking value  at rank drops. Apply
+the bounded-above strip principle successively along
+line segments joining simplex faces, allowing arbitrary
+imaginary translation. This bounds  by
+ where 
+is the barycentric
+coordinate, clarifying the undeﬁned
+ at line 416. The case  gives zero visible
+mass, hence every aﬃnity is zero. Otherwise
+evaluation at zero gives . The ﬂagged two-
+atom family attains it. The anchor-free near-product
+family approaches it by a product reference on the
+heavier atom, since 
+.
+If equality holds with ﬁnite positive optimum
+divergence, the minorant touching at the origin minus
+this aﬃne majorant is nonpositive, and equals zero at
+an interior point. The strong maximum principle on
+each complex line through zero and a vertex gives
+equality up to each real vertex by continuity of the
+norm. At , equality in the contraction forces
+ where . Indeed
+dropping any nonzero squared Gram summand strictly
+lowers the trace power, and the other slots' positive
+weights are bounded above and below on their
+supports. At , equality forces  and
+−∞
+log ∥F (z)∥  
+p
+λ
+ 
+(Rez) logQ
+ 
+/p0 R λ
+ 
+(x) =0 (1 + x
+ 
+)/(1 +∑i i kr)
+z  
+0 Q  =R 0
+C  =k 1 +kr
+ln[(1 −ϵ) +C
+ 
+k ϵ ]/ ln(1 −C
+ 
+k ϵ) →C  
+k
+v  
+0
+R  E  ⊆jr/2 j suppS  j E  =j suppV  j
+v  
+j suppS  ⊆j suppR  j
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 123   /   150the normalized state ﬁltered by  equals
+. This uses only the strict scalar tangent of  on
+the reference support as at line 423.
+Consequently , giving
+. Now  preserves , so by
+self-adjointness and injective spectral calculus 
+reduces . Thus  and .
+Inverting the ﬁlter on that support gives 
+ in the corresponding slot order. For  this
+already gives . In all cases, normalizing and
+tracing gives . For  the true
+marginals then give zero divergence, contradicting the
+hypothesis. Direct substitution for  gives
+, . Faithfulness
+gives the unique optimizer at every order, including
+. This last argument avoids relying on a diﬀerent
+slot when none exists.
+The extra strict-gap remark at line 364 can be justiﬁed
+as follows. For  work on  by compression
+and operator concavity. In an eigenbasis of an optimal
+, set . Introducing an empty
+eigenvalue with mass  and scaling the rest by 
+gives an improvement of order at least 
+ since trace powers on  increase at least 
+times the trace increment. This rules out an empty
+eigenvalue. At an interior optimum diﬀerentiation in
+eigenvalue  gives 
+ on the ﬁxed support,
+by homogeneity. Since , the trace is at least
+L  =j S  R  
+j
+1/2
+j
+−1/2
+T  
+S xα
+N  R suppS  =j j−1/2 j 0
+N  R  E  =j j(r−1)/2 j 0 R  j(r+1)/2 E  j
+E  
+j
+R  
+j N  E  =j j 0 suppS  =j E  j
+Y =τ ⊗V ⊗j
+ S  ⨂l=j l k = 1
+Y =τ ⊗V  
+1
+Y /u =τ ⊗  (V  /u)⨂l l u = 1
+0 <u < 1
+Q  =S u  Q  (V  /u∥S  )α ∏l α l l Q  =R uα+k(1−α)
+k = 1
+r < 1 suppR
+S M =X(τ ⊗r S )Xr
+s 1 −s
+αs λ  (K  ) −r min B
+O(s) [0, 1] α
+s
+ 
+i (1 −α)Q = (1 −
+α)s  Tr(M X(τ ⊗ir−1 α−1 r ∣i⟩⟨i∣)X)
+M ≤I
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 124   /   150. Hence . At the
+whitened boundary the inverse ﬁlter maps  to 
+and has squared norm at most  even with the
+imaginary phases. Thus ﬁltered trace distance is at
+least . Monotonicity in order from  and the
+upper ﬁdelity bound give .
+The whitened vertex has weight , giving the
+stated gap.
+The proper-marginal example holds because deleting
+any bit makes the even-parity law uniform on the
+remaining bits. The grouped bound from equal parity
+ﬁbers is attained by a single equatorial factor and
+remaining mixed factors below , and all mixed
+factors reach the classical bound at and above .
+The exact-expectation separation at lines 388–429
+holds for the stated ﬁxed
+menu. A traceless Hermitian
+direction in the kernel of a shorter menu has
+normalized positive and negative parts forming the
+orthogonal pair, and their common midpoint gives
+indistinguishable nonsaturation. The joint eﬀect reads
+. This proves the separation for exact
+ensemble means on the binary-ﬂag family, without a
+claim about ﬁnite-shot sample complexity, adaptivity,
+or a single universal two-copy test for every .
+Primary
+sources
+and
+corrections
+for
+S2
+The single-slot theorem already covers both order
+ranges in Schmitt, Jiang, Li and Renes, Theorems
+4.1 and 4.2. The ﬁrst names in the bibliography
+λ  (K  )min B s  ≥i λ  (K  )min B 1/(1−r)
+T
+ 
+S τ ⊗R
+1/m  
+0
+m  T0 1/2
+Q  ≤filtered (1 −m  T )02 2 1−α
+1 −α
+1/2
+1/2
+1/2 + Tr(θξ)/4
+k
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 125   /   150should be Lukas, Gui-Long, Shi-Bing and Joseph
+M. Author record.
+The correct title is Jan Kochanowski, Multi-Indexed
+Schatten Quasi- and Anti-Norms and Additivity of
+Conditional Rényi Entropies. The compatible range
+in this application starts at . The paper explicitly
+identiﬁes earlier tensor-product state additivity work
+in its discussion of Lemma 3.3.
+Laura
+Burri already gives both relevant optimized
+and unoptimized bipartite pure-state values in
+Remark 9, Eqs. (3.44) and (3.46). The two-qubit
+illustration follows from these prior formulas.
+Correct the author and title per the article record.
+Pisier–Ricard Lemma 2.5 supports subunit
+interpolation. The publication is Journal of the
+Institute of Mathematics of Jussieu 16, 1103–1123
+(2017). Lapidoth–Pﬁster is Entropy 21(8), 778
+(2019).
+The targeted search covered these sources and
+searches for prior conditional nonadditivity,
+entangled optimizers, simultaneous replacement,
+and fermionic six-mode maximal magic. I did not
+locate the all-optimizer NPT example or the full -
+slot rigidity statement there. This is bounded
+screening evidence. Do not attribute either question
+as an explicit open problem posed by those authors
+without a direct passage.
+1/2
+k
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 126   /   150Recheck the no-engine controls from the workspace
+root.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 127   /   150CHAPTER
+15
+ 
+/
+ 
+ALL
+CHAPTERS CONTENTS
+Independent audit
+of B03b and B03c
+B03b
+—
+proved
+as
+written
+for
+the
+minimum
+length.
+The mixed-Pauli converse works under the arithmetic
+hypotheses below. CSS attains both minima. No ﬁnite
+classiﬁcation of the optimizers is needed for this
+conclusion.
+B03c
+—
+proved
+as
+written
+by
+a
+ﬁnite
+reduction
+and
+exhaustive
+computation. At length 15, encoding
+three logical qubits and distance at least four, exactly
+one binary CSS row-space pair up to coordinate
+permutations and simultaneous X/Z exchange realizes
+all ordered logical CNOTs by physical permutations.
+The minimum length was already known. The
+uniqueness step survived an independent
+enumeration.
+B03b.
+Minimum
+length
+for
+a
+specified
+weight
+budget
+Claim and assumptions · Point construction · Line
+construction and converse · Earlier formulation
+Let  be isotropic of dimension  with
+symplectic form . In one logical
+symplectic frame the image of site permutations
+S ⊆ F  
+2
+2n n −k
+x ⋅z +′ z ⋅x′
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 128   /   150preserving  contains  for all . The
+distance is the least site weight in , required to
+be at least . There must exist a spanning set of  of
+weight at most . Y occupies one site. The checks
+need not be invariant or independent. There is no
+incidence bound.
+Take integers . Set
+ and  over
+primes. Then, under , the minimum length for
+either CSS or general stabilizers is
+The proof actually gives , so equality
+ suﬃces for the length result alone. Strict
+inequality excludes the large-orbit alternative when
+studying the structure of minimizers.
+Proof
+dependencies
+and
+adversarial
+checks
+1. Restriction
+to
+cells
+passed (sharp lines 175–181).
+Cut by the ﬁxed sites of each permutation
+automorphism of prime-power order  with .
+If the ﬁxed part of a weight-  normalizer paired
+to one with a light generator, this pairing would
+persist for every translate of that generator. The
+moved part must then overlap every translate. Both
+words already use a ﬁxed site. Each of at most
+ ordered moved-site pairs hits at most
+S (g,g )−T g ∈GL(k, 2)
+S ∖⊥ S
+d S
+W
+k ≥ 7, d ≥ 2, W ≥ 2d,  2 ≥k−1 d
+N = 2 −k 1, D = 2 −k−1 1, L =ND/3, c =
+⌈d/2⌉, b = (W − 1)2 R =  p∏p>b v
+ 
+(∣GL(k,2)∣)p
+R >M
+M =   {cNDdN 2d ≤W < 3d,W ≥ 3d.
+n ≥ min(R,M)
+R =M
+pa p >b
+≤W
+(W − 1)2
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 129   /   150 shifts, strictly too few. Both restrictions are
+therefore normalizers. Iteration works even when
+the deﬁning permutations do not commute because
+support only decreases and the normalizer property
+persists. The cells of equal ﬁxed-site signatures are
+permuted by conjugation. By linearity, the
+projection  of the whole stabilizer onto each cell
+extends by zero into . Pair that extension with an
+original stabilizer to obtain local isotropy.
+2. Logical
+splitting
+and
+maximality
+passed (181–
+185). Use the preimage of the speciﬁed GL, with no
+assumption of a group section. The sum of the
+logical images of the  is invariant and isotropic,
+hence zero or one logical half by Mao–Sun–Zhang,
+Lemma 5.11. In the zero case the code splits. The
+logical kernel ﬁxes each nonzero summand as a
+subspace. GL acts on at most  summands, trivially
+by simplicity and order, so there is one active cell
+carrying all logical operators. This uses the same
+elementary group step as Lemma 5.14, without
+importing that lemma's distance assumption. In the
+other case call the half . Every label of  can be
+represented oﬀ any one cell, using the other
+projections of the same stabilizer. A local vector in
+ thus extends to a normalizer with label in 
+. Cancel this label oﬀ the cell to realize the vector
+as a projected stabilizer. Thus , and the
+shortening  is exactly the kernel of its label map.
+pa−1
+A
+ 
+C
+S⊥
+A  
+C
+k
+V V
+A  
+C
+⊥ V =⊥
+V
+A  =C A  
+C
+⊥
+B  
+C
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 130   /   1503. Prime
+multiplicities
+and
+orbit
+costs
+passed (187–
+189). At any site in the cell, every -element of its
+stabilizer for  ﬁxes the cell pointwise by
+deﬁnition. The image of a Sylow subgroup is Sylow
+in the stabilizer's logical image, so this tests full
+prime powers. With  independent labels
+carried there, their pointwise stabilizer has order
+, with no primes above three.
+The site orbit index is a multiple of the logical image
+index and hence of . The split case uses 
+from the active logical half, even though the
+projections of checks themselves have zero label.
+Otherwise the cell orbit covers the Grassmannian of
+-spaces in equal ﬁbres. Each nonzero cell costs at
+least  sites. This gives the point bound since every
+relevant Grassmannian has at least  elements.
+4. Why
+a
+line
+is
+forced
+passed (191–197). Below ,
+the nonzero projected labels of any light check form
+an equal pair or are absent. If each cell's set of
+distinct such labels were independent, choose
+single-cell representatives from this set for 
+, available by transitivity. Their sum lies in .
+Expanding in light checks and comparing the
+coeﬃcient of  cell by cell gives odd versus even
+total parity. Hence some cell has a dependence and
+. For , the ratio of its minimum
+orbit size to  is at least . Two or
+more cells per line already cost ,
+including . At that tie two independent full-
+p
+p >b
+s ≥k − 2
+2 ∣GL(k −s(k−s) s, 2)∣
+R s =k
+s
+d
+N
+3d
+a,b,a +
+b S
+a
+s ≥ 2 3 ≤s ≤k − 3
+L (2 −k−2 1)/7 > 2
+2dL ≥ 3cL
+d = 3
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 131   /   150weight three-site words with full-weight sum would
+anticommute. The remaining orbit has one cell per
+line. Its setwise stabilizer acts as all of  on
+the quotient because every line automorphism
+extends and the ﬁbre is unique.
+5. Mixed-Pauli
+pivot
+passed (199–211). Take the 3-
+primary part of a lift of the label cycle. Averaging
+over its cube subgroup is self-adjoint, preserves
+labels and maps the Lagrangian to a Lagrangian in
+the ﬁxed sector. Each cycle of size  gives a triple
+repeated  times, with  odd. Removing the
+invariant part of the residual order-three action
+leaves a moving Lagrangian of dimension  for 
+triples, still surjecting onto the labels. Each axis is a
+copy of the irreducible even-triple plane, with
+nondegenerate dot product. Project jointly and
+surjectively onto a maximal selection of at most one
+axis per triple. If the kernel had any nonzero
+projection at an unused triple, irreducibility would
+give a further surjective plane while the old data
+stayed zero. The kernel lives only on the
+complementary axes of selected triples, where
+isotropy against arbitrary selected data forces zero.
+Dimension gives one selected axis at every triple.
+Lift a basis with only one selected coordinate plane
+active at a time. Oﬀ this pivot every triple uses one
+axis and pairs to zero with its shift. At the pivot,
+weight three requires X, Y, Z in some order. Pairing
+with its shift gives one, unchanged by the odd
+GL(2, 2)
+3q
+q q
+2m m
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 132   /   150repetition count, contradicting isotropy. Some basis
+lift has nonzero label, so  and the cell has
+at least  sites. This also handles lifts of
+order nine or higher.
+6. CSS
+upper
+bounds
+passed (145–147, 161–173). In
+both constructions the surviving labels have the
+point presentation , with .
+The inverse to evaluation is additive, giving
+dimension exactly . Whole-block permutations
+and the natural within-block relabellings induce GL
+and its contragredient. For points, paths of X pairs
+leave one full Z word per block and the line
+relations cost . The distances are . For
+lines, the three pair groups of size  plus three
+private sites for odd  cost . The three ports have
+minimum weight  modulo their sum. The local
+orthogonal checks cost at most three and links
+equating occurrences cost . A nonzero dual
+functional hits exactly  lines, with one pair
+site suﬃcient per aﬀected line, giving distances
+. These cover  and both budget
+endpoints. Mixed logical weight cannot undercut
+the pure distances in a CSS code because the
+support contains each pure component's support.
+Arithmetic
+and
+remaining
+scope
+For ﬁxed , Mao–Sun–Zhang, Lemma 5.6 and proof
+give the required valuation bound. The odd product
+ has log base two . For
+d ≤ 2 q∑
+3 q ≥∑ 3c
+[a] + [b] = [a +b] [0] = 0
+k
+3d d, 2k−1
+⌊d/2⌋
+d 3c
+d
+2d
+2 Dk−2
+d, 2 Dk−2 d = 2
+W
+ (2 −∏i=1k i 1) k(k + 1)/2 +O(1)
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 133   /   150each removed odd prime , put  and 
+. Its exponent is .
+Thus , eventually larger
+than . This establishes eventual
+validity for ﬁxed budgets.
+A
+ﬁrst
+passing
+dimension
+is
+unsafe
+as
+a
+permanent
+cutoﬀ. For , the bound removes primes
+through 81. At , 
+. At , the new odd factor 
+ leaves  unchanged, while . This
+is a failure of the suﬃcient test alone. No gap found for
+the stated length result. The optimizer counts, general
+LC classiﬁcation, budgets below  and a uniform
+threshold with growing  are outside this review.
+B03c.
+Uniqueness
+at
+length
+15
+Claim, conventions and reduction · Witness masks
+and logical bases · Original census
+For an orthogonal binary pair  the X logical space
+is  and the Z space is its paired dual. Six
+ordered CNOTs in a common CSS basis generate
+. The equivalence here concerns row spaces
+under physical permutation and global X/Z
+interchange. Signs, arbitrary local Cliﬀord
+equivalences, non-CSS codes and hardware
+realizations lie outside the statement.
+p r = ord  (2)p h =
+⌊k/r⌋ hv
+ 
+(2 −p r 1) +v  (h!) =p O  (k)p
+log  R =2 k(k + 1)/2 −O  (k)W
+log  M ≤2 2k +O  (1)W
+d = 3,W = 10
+k = 11 R = 127 ⋅ 89 = 11303 >
+6141 =M k = 12 4095 = 3 ⋅2
+5 ⋅ 7 ⋅ 13 R M = 12285
+2d
+W
+X,Z
+Z /X⊥
+GL(3, 2)
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 134   /   150Reduction
+passed (root POST lines 13–30). A lifted
+order-seven logical element has a 7-primary power still
+acting nontrivially, necessarily of order seven on at
+most 15 sites. For a single cycle the complement of
+averaging projects onto its six-dimensional
+nondegenerate even space. If both projected check
+spaces are nonzero each has dimension at least three,
+so they are mutual annihilators in this space.
+Normalizer diﬀerences under the cycle are then
+checks. If one projection vanishes, all two-site pairs in
+the opposite sector commute, and distance forces
+these into the stabilizer. They span the even space.
+Either way, duality gives trivial action, including for
+degenerate codes.
+Two cycles leave a ﬁxed part of dimension . The
+two irreducible cubics of  give moving parts
+each isomorphic to a plane over . All invariant
+subspaces split because the three factors are
+coprime. Each plane has 11 subspaces. All moving
+simple constituents have binary dimension three. A
+nontrivial action on the three-dimensional logical
+quotient therefore uses the whole quotient, forcing
+moving check dimensions to sum to nine and ﬁxed
+dimensions to sum to .
+Finite
+check
+passed. I inspected the original
+program's masks, module generators, dual-space
+tests and group reduction (lines 185–374). I wrote an
+independent checker using polynomial annihilators,
+explicit subspace sets and the full cycle-normalizer
+n − 12
+t +7 1
+F
+ 
+8
+n − 12
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 135   /   150transformations on the printed witnesses. It imports no
+project code. In each moving plane, the nonzero orbits
+partition the 63 nonzero vectors into nine lines. The
+checker pairs the moving choices separately from the
+ﬁxed choices, tests orthogonality, and tests every
+support of sizes one through three in both sectors,
+allowing low-weight stabilizers.
+14
+Invariant
+subspaces
+ 605
+Fixed
+pairs
+×
+moving
+pairs
+ 5 × 396
+Active
+ordered
+pairs
+ 1,980
+Distances
+1
+/
+2
+/
+3
+/
+≥4
+ 260 / 880 / 840 / 0
+15
+Invariant
+subspaces
+ 1,936
+Fixed
+pairs
+×
+moving
+pairs
+ 16 × 396
+Active
+ordered
+pairs
+ 6,336
+Distances
+1
+/
+2
+/
+3
+/
+≥4
+ 664 / 2,592 / 2,856 / 224
+The two witness orbits under independent rotations,
+common nonzero multiplier modulo seven, cycle swap
+and global X/Z swap have sizes 56 and 168. Their
+disjoint union equals the survivor set as
+row
+spaces.
+For each witness the weight-eight Z words plus zero
+form a four-space with all 15 distinct nonzero
+columns. Together with all ones they generate Z.
+Images of an ordered basis therefore determine every
+possible site permutation preserving Z. The checker
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 136   /   150tests all 20,160 invertible basis changes, retains X-
+preservers and computes their action via the printed
+dual logical bases.
+56
+Physical
+group
+ 168
+Logical
+image
+ 168
+Sector
+distances
+ 4 / 4
+Disjoint
+weight-four
+pairs
+in
+sectors
+(1,2)
+/
+(1,4)
+ 12
+/ 12
+168
+Physical
+group
+ 7
+Logical
+image
+ 7
+Sector
+distances
+ 4 / 4
+Disjoint
+weight-four
+pairs
+in
+sectors
+(1,2)
+/
+(1,4)
+ 14
+/ 15
+The diﬀering logical orders prevent any merger by
+unrestricted permutations or duality. Only the ﬁrst
+realizes all  logical matrices. The checker
+also scanned all  masks per normalizer, veriﬁed the
+paired bases, and conﬁrmed equality of all 64 labelled
+ordinary Pauli spectra and both complete stabilizer
+spectra. The diﬀering mixed counts are an
+independent obstruction for the second witness.
+168 = 7 ⋅ 6 ⋅ 4
+215
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 137   /   150Remaining
+gap. None for the stated ﬁnite theorem
+under ordinary computer-assisted proof standards.
+The row-space census is outside the scope of the two
+Lean ﬁles as recorded in root POST line 69. I did not
+run Lean. The exact computation can be rerun in this
+study directory with python3.12 -B B03c_check.py.
+The contract, validated manifest and output record a
+completed deterministic run under CPython 3.12.16
+on macOS arm64, 2.29 s, no truncation or sampling.
+The original checker was read, the independent
+checker executed.
+Prior
+art
+and
+scope
+of
+the
+search
+Known
+verbatim
+for
+the
+minimum
+lengths. Jin
+Ming Koh et al., Entangling
+logical
+qubits
+without
+physical
+operations, arXiv:2601.20927v1, §§III.1–
+III.2 and Table 2, give 14 and 15 for three qubits and
+distances three and four. The catalogue ends at 14
+and the larger-code SAT search establishes
+parameter results. Its length-15 entry supplies no
+uniqueness count.
+Partial
+or
+adjacent
+result
+only
+for
+B03b. Rui Mao,
+Weixiao Sun and Shengyu Zhang, Phantom
+Codes:
+Hardness,
+Rate
+Optimal
+qLDPC
+Constructions,
+and
+Distance
+Limits, arXiv:2609.16542v1, Deﬁnitions
+2.1–2.2, use precisely these logical actions.
+Theorem 1.2 gives ﬁxed-distance qLDPC families
+with logarithmic logical dimension. Their Lemma
+5.15 assumes actual distance strictly above the
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 138   /   150weight budget. It cannot supply the two minima.
+B03b does not answer the high-distance
+attainability question in Problem 6.2.
+Partial
+or
+adjacent
+results
+only
+for
+both. Arthur S.
+Morris and Daniel Malz, Constraints
+on
+phantom
+codes
+from
+automorphism
+group
+bounds,
+arXiv:2604.15111v1, Theorems 2 and 4, bound
+length and classify CSS equality at , which
+for  is seven. Koh et al., Achieving
+the
+limits
+of
+automorphism
+gates, arXiv:2609.19250v1, Theorem
+13, give the stabilizer permutation bound . He
+et al., arXiv:2607.12948v1, Theorem 3, concern
+hypergraph products.
+I found no exact prior statement of the two-regime
+minimum or the length-15 uniqueness result in this
+bounded sweep. I searched English web and arXiv
+full-text results for combinations of “phantom codes”,
+“logical CNOT”, “15,3,4”, “CSS”, “uniqueness”,
+“permutation”, “classiﬁcation”, “minimum length”,
+“projective lines”, “check weight” and “qLDPC”,
+including a post-September pass. A second pass
+screened the titles of 36 OpenAlex citations of Koh
+and one of Mao. The latter explicitly uses multiple
+blocks. Selected other leads included small-code
+optimization, SAT design and automorphism
+algorithms. This was a title screen with targeted
+primary-source checks. Index lag, terminology and
+unread papers limit any priority inference.
+2 −k 1
+k = 3
+2 −k 1
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 139   /   150CHAPTER
+16
+ 
+/
+ 
+ALL
+CHAPTERS CONTENTS
+Archive and
+formal verification
+Historical
+source
+recovery
+Seven new binaries totaling 630,740,080 bytes are in
+packets. Each is named by its expected Git object
+identiﬁer. I recomputed the Git blob digest using its
+length header and exact bytes, decompressed each
+archive through the end, and recorded the paths, sizes
+and SHA-256 hashes. The seven archives contain
+11,122 ﬁle occurrences but only 1,740 distinct ﬁle
+digests. Their contents have substantial overlap. All
+seven were negative for the separate October target
+strings. With the seven ﬁrst recovered earlier this
+closes 14
+of
+14 known Git packet objects, totaling
+17,201 member occurrences. Combined receipt ·
+Extractor · Range recovery · Receipt log.
+I separately streamed the contents of two mounted
+archives, expanding inner gzip objects and testing
+their SHA-256 names when applicable. This reads
+inside the content-addressed ﬁles missed by a
+ﬁlename-only pass. The Obelisk_real stream yielded
+123,010 gzip payloads. An equal number of
+AppleDouble metadata sidecars had gzip-like suﬃxes.
+All gzip decoder exceptions came from these sidecars.
+The scan covered 26,584,622,089 bytes of payloads
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 140   /   150and other regular data. The consolidated export
+yielded 17,410,422,308 bytes across 473,444 regular
+entries including metadata. There were 239 and 113
+matches respectively for ﬁlenames, archive identiﬁers
+or textual references. These counts include repeated
+references. A text or digest search cannot exclude a
+target inside an unrelated nested compressed or
+encoded payload. First matches · Second matches ·
+Scanner · Additional 63,041-member Hermes listing
+count.
+October
+handoﬀs. The retained inventory in object
+7f3309dee5… identiﬁes a 12,479-byte earlier
+Markdown ﬁle with SHA-256
+4c85ae3995c104df3c0d9b796cfb1b5f4fc9b75926986
+de961b5ae6251bbcfcd. The inventory marks the item
+outside its retained set. This was the philosophy
+archive member. Its size does not even ﬁt the later
+reported 13,138-character reread if that count was
+exact. We cannot silently identify it with the ﬁnal
+handoﬀ. The known completed ZIP digest 548a4848…
+surfaced in nine reference-bearing objects. No
+matching original ZIP was recovered. Original
+inventory record · Hash scan · Prior primary-message
+and fragment evidence · Surviving section references.
+Unrecovered are the October 13 completed packet's
+OPEN-ITEMS.md and the handoﬀ packet's
+REMAINING-SCOPE.md and JSON. The 166-turn
+dialogue and the coverage record identify the project
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 141   /   150and remaining scope. They do not prove byte
+recovery. The seven results reviewed here have their
+own source texts independent of those ﬁles.
+Lean
+4.36.0
+Ran direct Lean processes with the existing imported
+libraries and a local output tree. No Lake build or
+change to frozen sources. The ledger gives process
+status and noninternal theorem-entry counts including
+automatically generated declarations. Counts cannot
+be read as counts of mathematical results.
+469 ,333-byte
+revision. The exact changes to the
+joined ﬁle are proof-script changes. The preﬁx and
+tail split the ﬁle at line 2,400. The preﬁx has 208
+checked entries, the tail 186. The repair resolves list
+folds, a rephrased hypothesis, cost unfolding and
+the incorrect List.nil_reverse name. The original ﬁle
+still has errors. Replay driver.
+633,9 21-byte
+revision. Splitting after line 909
+passed the ﬁrst part and exposed substantive
+errors in the next part. At original lines 1168 and
+1194 the masks in dot10_t10z3 and dot10_t10x2
+are 368 and 804. The checks actually applied are
+337 and 773. For mask 368 take bits 5 and 8, giving
+288. For 804 take bits 5 and 9, giving 544. Each
+gives false dot parity, satisﬁes the auxiliary equality
+and violates the conclusion. Two formally checked
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 142   /   150counterexamples · Their dependencies. Changing
+tactics alone cannot repair a false statement.
+Historical
+lookup
+theorem. I extracted the original
+20-bit table intact and compared it to the accepted
+16-bit table with sixteen packed sign cases per leaf.
+The semantic proof shows agreement on every
+token and derives the original table's optimum for
+every valid two-qubit Cliﬀord, with a word of depth
+at most 18 and a lower bound against every
+competing word. Axioms. A separate parser
+compared all 11,520 keys, costs and depths with
+zero discrepancies. This salvages the main theorem
+without validating the incorrect auxiliary lemmas or
+every historical declaration.
+Other
+diagnostic
+ﬁles. Keep the earlier 29 direct
+successes among 35 old nonpasses, two checked
+scratch repairs and two checked successors
+separate. The broad ﬁle hash scan did not ﬁnd the
+old AdjointSewing.lean or
+MomentumZeroFullTest.lean exact hashes. Their
+checked successors remain the evidence. Historical
+inputs and current revisions diﬀer in some cases.
+Historical register · Earlier proof receipts.
+Independent
+evidence
+and
+search
+cutoff
+Separate reviewers worked from the underlying
+sources for S1, noisy parity, S2/S10, B03a, B03b/c,
+external coding dependencies and the proposed
+stronger construction. Independence here concerns
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 143   /   150derivation and source selection. The reviewers can
+share model errors. The mathematical arguments are
+written proofs except where a particular kernel or
+computation is identiﬁed. Source status and priority
+are diﬀerent questions.
+I refreshed the ten-category arXiv submitted-date
+query for December 18 at 20:09 UTC to December 20
+at 20:09 UTC. It returned zero publicly indexed items,
+versus 352 for the immediately preceding interval.
+Query URLs · Window · Control. The publication
+window was incomplete. There is no basis for claiming
+that an unseen Sunday release has been cleared. The
+earlier Google Scholar veriﬁcation challenge and
+MathSciNet login are not evidence of novelty. The
+linked primary papers and accessible literature
+searches support scoped comparisons only. The
+seven dossiers concern ordinary mathematical and
+quantum information results.
+Direct repeat requests to Google Scholar and
+MathSciNet both returned HTTP 403. The zbMATH
+response code 404 for phantom codes means the
+query succeeded with no matching entry. Access
+receipts.
+The direct zbMATH web searches returned 403. The
+open API queries succeeded, including seven
+quantum soft-covering records, ﬁve on Wyner
+common information and one quantum weight
+reduction result. Returned titles and record numbers.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 144   /   150The absence of the known phantom code paper from
+this title search shows the limits of this source for
+2026 preprints. Separately, the historical digest search
+covered 150,453 Lean ﬁle occurrences and 27 size-
+matched candidate text records across the listed
+roots, with no exact match for the two missing Lean
+sources or the 12,479-byte record. Scan counts. The
+independent checks of the ﬁnite shell distributions and
+spin polynomial are included.
+The clean replay compiled all ﬁve modules from
+source in a fresh directory. It used the installed Lean
+4.36.0 toolchain and existing read-only Obelisk
+dependency libraries. The ﬁnal axiom report lists only
+propext, Classical.choice and Quot.sound for
+Legacy.historicalOptimal. Complete validation · File
+digests.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 145   /   150CHAPTER
+17
+ 
+/
+ 
+ALL
+CHAPTERS CONTENTS
+Verification by claim
+All paths below are local unless they point to a public
+paper. This is a private review. No external referee
+endorsement, upload, repository push or claim of
+exhaustive global priority is attached.
+Full
+permutation
+CNOTs
+and
+square-root-distance
+family
+Evidence
+class
+ Closed Lean proof with actual
+physical representation
+Reproduce
+or
+inspect
+ Formal realization · Statement
+· Replay
+Exponent
+arbitrarily
+close
+to
+one,
+budgets
+eight
+Evidence
+class
+ Lean implication with PK and HLL as
+explicit parameters. The written chain appeals to
+published inputs.
+Reproduce
+or
+inspect
+ Exact assumptions · Equation
+and proof · Reading of the two papers
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 146   /   150Weight
+ﬁve,
+degree
+six
+and
+removal
+of
+HLL
+from
+the
+written
+route
+Evidence
+class
+ Written reduction and ﬁnite incidence
+checks, still needs the appropriate inner family
+Reproduce
+or
+inspect
+ Proof · Cylinder checks ·
+Tripod checks
+Optimal
+ordinary
+HGP
+frontier
+Evidence
+class
+ Written, with formal scaling results.
+Intrinsic ﬁve extends to D≥4. The three-layer
+counterexample kills one compression technique.
+Reproduce
+or
+inspect
+ All ﬁxed weights · Extension ·
+Controls
+Universal
+optimal
+tradeoﬀ
+in
+Problem
+6.2
+Evidence
+class
+ Open in this audit
+Reproduce
+or
+inspect
+ Unrestricted versus subclass
+bounds
+Deterministic
+future
+rows
+Evidence
+class
+ 39 theorem axiom checks and
+successful compiled-module replay
+Reproduce
+or
+inspect
+ Lean · Axioms · Kernel
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 147   /   150Palette
+optimization
+Evidence
+class
+ Formalized combinatorial core. The
+conversion to physical dimension is a separate proof.
+Reproduce
+or
+inspect
+ Lean · Axioms · Kernel ·
+Scope
+Exact
+dimension
+under
+selectors
+Evidence
+class
+ Written proof, second derivation and
+exhaustive small comparisons
+Reproduce
+or
+inspect
+ Full menu · Restricted menu ·
+59,310 · 36,720
+Sharp
+quantum
+futures,
+composition,
+growth
+Evidence
+class
+ Written proof and separate
+derivation. Scope includes all initial states and sharp
+pulled eﬀects.
+Reproduce
+or
+inspect
+ Argument · Second review
+Classical
+and
+monitored
+quantum
+ﬁrst
+returns
+Evidence
+class
+ Written proof. A ﬁnite rational check
+covers the ﬁxed-pair classical criterion.
+Reproduce
+or
+inspect
+ Proofs · Check
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 148   /   150Pointed
+phases,
+condensation
+and
+lift
+Evidence
+class
+ Restricted written argument with
+explicit counterexample
+Reproduce
+or
+inspect
+ Proof · Pentagon test
+S1,
+01,
+S10,
+S2
+Evidence
+class
+ Written reviews, local symbolic and
+numerical controls
+Reproduce
+or
+inspect
+ Rank · Parity · Quantum
+B03b,
+B03c
+Evidence
+class
+ Arithmetic-dependent written
+theorem and ﬁnite classiﬁcation
+Reproduce
+or
+inspect
+ Coding review · Census
+Eight
+and
+nine
+modes,
+Fisher
+Evidence
+class
+ Earlier proof review, corrected row
+evidence and archived dependencies
+Reproduce
+or
+inspect
+ Certiﬁcate audit · Fresh
+checks
+Historical
+archive
+and
+formal
+diagnostics
+Evidence
+class
+ 14 Git object receipts. Missing
+October ﬁle bytes, older source hashes and false
+lemmas are itemized.
+Reproduce
+or
+inspect
+ Receipt · Ledger
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 149   /   150Source,
+toolchain
+and
+reader
+integrity
+Evidence
+class
+ Computational checks
+Reproduce
+or
+inspect
+ Reproduction · Checks ·
+Reader test · SHA-256
+The common historical source integrity ﬁgure is 166
+comparable matches plus one entry H12 without an
+original digest. The fresh comparison of 167 selected
+sources to the previous audit passed. The 33 TeX
+comparison uses a Git blob header, so a bare SHA-1
+digest is not the same check.
+OBELISK PROOF COMPANION
+20 DEC 2026   /   PRIVATE RESEARCH 150   /   150

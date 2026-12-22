@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Obelisk • Research register</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#142e37;font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#102e36;color:white;padding:36px 0}main,.frame{width:min(1090px,93%);margin:auto}header .frame{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}small,.meta{font-size:12px;font-weight:650;letter-spacing:.065em;text-transform:uppercase}small{color:#a4ddd0}h1,h2{font:normal 2.9rem/1.09 Georgia,serif;margin:12px 0 13px}h2{font-size:1.57rem;line-height:1.22}p{margin:10px 0}header p{color:#d8e9e7}a{color:#006565;text-decoration-thickness:1px;text-underline-offset:3px}header a{color:#ffdb9c}header .books{display:grid;grid-template-columns:1fr 1fr;gap:9px}.books a{display:block;padding:10px;border:1px solid #587176;border-radius:6px;font-size:14px;text-decoration:none}.books a:first-child{grid-column:span 2;background:#f6d99d;color:#17333a;font-weight:700}button,input,select{color:inherit;font:inherit;padding:.48rem .72rem;border:1px solid #c7d3ce;border-radius:6px;background:white;cursor:pointer;min-width:0}button:hover,button.active{background:#11645e;color:white;border-color:#11645e}button:disabled{opacity:.45}nav,.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}nav{margin:22px 0 14px}nav button{font-size:14px}.row input{flex:1 1 250px;cursor:text}.row select{max-width:26%}.line{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:13px 0;font-size:14px}.meta{color:#055f59}article{padding:24px clamp(15px,3vw,38px);border:1px solid #d8ded8;border-left:4px solid #146e64;border-radius:6px;background:white;margin:13px 0;overflow-wrap:anywhere}.warn{border-left-color:#b14b2d}.warn .meta{color:#993b22}.scope,footer{color:#455c65}.decision{background:#edf5ef;padding:11px 15px;border-radius:5px}.warn .decision{background:#fff3e9}footer,summary,details{font-size:14px}summary{cursor:pointer;color:#08625e;font-weight:600}footer{margin-top:15px}footer a{margin-right:16px}details{margin:8px 0}code,.long{white-space:pre-wrap;overflow-wrap:anywhere}code{font-size:.78rem}.intro{margin:17px 0;border-bottom:1px solid #bdcfc9;padding-bottom:10px}.guide{background:#e8eee8;padding:14px 18px;font-size:.95rem;border-radius:6px;margin-top:14px}.mini{padding:4px 8px;font-size:13px}.downloads a{margin-right:14px;display:inline-block}.downloads{padding-bottom:40px}.links{display:flex;gap:9px;flex-wrap:wrap}
+@media(max-width:760px){header{padding:21px 0}header .frame{display:block}header .books{margin-top:20px}h1{font-size:2.2rem}h2{font-size:1.36rem}.row select{max-width:46%;flex:1}nav{gap:5px}nav button{padding:6px 9px}.line{font-size:13px}.line button{font-size:13px}.books a{font-size:13px;padding:8px}article{padding:17px}main{width:94%}}@media print{header,nav,.row,.line,.guide,.links,.downloads{display:none}article{break-inside:avoid}body{background:white}}
+</style></head><body>
+<header><div class="frame"><div><small>20 December 2026 &nbsp; / &nbsp; Private research edition</small><h1>Obelisk research register</h1><p>211 selected entries. 50 publication assessments. 10,898 searchable records, including earlier versions and review evidence.</p></div>
+<div class="books"><a href="pdf/Obelisk.pdf">Read the integrated report and 211 selections ↗</a><a href="pdf/Assessment.pdf">Publication assessment</a><a href="pdf/Candidates.pdf">Historical candidates</a><a href="pdf/Library.pdf">Expanded library</a><a href="pdf/Register.pdf">All research records</a><a href="pdf/Sessions.pdf">Session excerpts</a><a href="pdf/Sources.pdf">Source manifest</a></div></div></header>
+<main><div class="guide">Start with <a href="#Programs:B03a">B03a</a> for the code separation, <a href="#Programs:S1">S1</a> for the two-qubit counterexample and <a href="#Selections:N12">N12</a> for the cost of a smaller answer. <a href="#Selections:X11">X11</a> updates the failed entropy certificate. <a href="Evidence.md">Verification notes</a></div>
+<nav id="nav"></nav>
+<div class="row"><input id="query" type="search" placeholder="Search by ID, phrase or file" aria-label="Search"><select id="groups" aria-label="Collection"></select><select id="waves" aria-label="Wave"><option value="">All actions</option><option value="1">Wave 1 · prepare</option><option value="2">Wave 2 · extend</option><option value="3">Wave 3 · integrate</option><option value="A">Archive</option></select><button id="reset">Reset</button></div>
+<div id="topic" class="intro"></div><div class="line"><b id="count" aria-live="polite"></b><div><button id="prev">Previous</button> <button id="next">Next</button></div></div><section id="cards"></section>
+<div class="line"><button id="up">Back to filters ↑</button><button id="more">Next page →</button></div>
+<div class="downloads">CSV files &nbsp; <a href="Selections.csv">Selections</a><a href="Assessment.csv">Assessment</a><a href="Library.csv">Library</a><a href="Candidates.csv">Historical flags</a><a href="records.csv">Records</a><a href="session-statements.csv">Sessions</a><a href="sources.csv">Manifest</a><a href="register.csv">Complete index</a></div></main>
+<script>
+const data=__DATA__, essays=__ESSAY__, files=__FILES__;
+const el=id=>document.getElementById(id),add=(parent,tag,text,cl='')=>{let n=document.createElement(tag);n.className=cl;n.textContent=text;parent.append(n);return n},q=el('query'),groups=el('groups'),waves=el('waves'),tabs=['Report','Selections','Latest 44','Programs','Manuscripts','Library','Candidate flags','Questions','Corrections','Study bank','Proof receipts','Thread','Sessions','Source records','Everything'];
+const titles={Report:'The argument in ten short chapters. Open a program for its assessment or a selection for its source.',Programs:'The final audit order. Ranks show the first audit, second audit and final synthesis. Scores measure novelty, difficulty, importance to the field and to Obelisk, risk of being scooped, risk of supersession and the value of waiting.',Selections:'The first 115 entries, 36 recovered studies, 16 additional review selections and 44 later findings. IDs stay in their original collections.',Library:'269 editions, research leads and related records. Multiple entries may describe one paper.',Sessions:'Historical excerpts can include superseded claims. Use the program decisions for the latest assessment.',Thread:'Ten completed responses across the parent and its follow-up, indexed by section. Historical recommendations can change.', 'Candidate flags':'The earlier novelty flags include a refutation and conditional results. No new priority award is implied.','Proof receipts':'Each entry reports one historical compilation attempt. An earlier failure can have a later repair.'};
+function link(n,t,u){let a=add(n,'a',t);a.href=u;return a}
+function norm(t){return t.normalize('NFKC').toLowerCase()}
+const keys=data.map(x=>norm(x.join(' '))),prog=new Set(data.filter(x=>x[9]==='Programs').map(x=>x[1])),batch=20;
+let mode='Selections',offset=0,exact='',ordered=[],touched=false;
+const include=(x,m)=>m==='Everything'||x[9]===m||(m==='Latest 44'&&x[0]==='Integrated updates')||(m==='Manuscripts'&&x[0]==='Manuscripts')||(m==='Questions'&&(x[9]==='Selections'&&/^H\d/.test(x[1])||['Research questions','Open problem drafts','Original conjectures'].includes(x[0])))||(m==='Corrections'&&x[9]==='Selections'&&/^X\d/.test(x[1]))||(m==='Thread'&&x[0]==='Thread reports');
+function groupOptions(){groups.replaceChildren(new Option('All collections',''));for(const v of [...new Set(data.filter(x=>include(x,mode)).map(x=>x[0]))].sort())groups.add(new Option(v,v))}
+function choose(m,id=''){mode=m;exact=id;q.value=id;waves.value='';offset=0;groupOptions();draw()}
+function draw(){
+ for(const b of el('nav').children)b.className=b.textContent===mode?'active':'';
+ el('topic').textContent=titles[mode]||'Use the source locator and collection to distinguish statements, copies and reviews.';
+ const out=el('cards');out.replaceChildren();const terms=norm(q.value.trim()).split(/\s+/).filter(Boolean);
+ if(mode==='Report'){
+  ordered=essays;essays.forEach(([h,ps],j)=>{let a=add(out,'article','');add(a,'div','Essay '+(j+1),'meta');add(a,'h2',h);ps.forEach(t=>add(a,'p',t))})
+ }else{
+ ordered=data.map((x,i)=>i).filter(i=>{let x=data[i];return include(x,mode)&&(!exact||x[1]===exact)&&(!groups.value||x[0]===groups.value)&&(!waves.value||x[12]===waves.value)&&terms.every(t=>keys[i].includes(t))});
+ if(terms.length===1)ordered.sort((a,b)=>Number(norm(data[b][1])===terms[0])-Number(norm(data[a][1])===terms[0]));
+ for(let i of ordered.slice(offset,offset+batch)){
+ const [col,id,title,body,ev,scope,src,ln,other,section,program,decision,wave,tags,review,extra]=data[i];
+ const warn=/collision|correction|counterexample|broken|earlier failure|refuted|open$/i.test(ev),a=add(out,'article','',warn?'warn':'');
+ add(a,'div',[id,col,ev,wave==='A'?'Archive':wave?'Wave '+wave:''].filter(Boolean).join('   /   '),'meta')
+ add(a,'h2',title);if(tags)add(a,'div',tags,'scope');add(a,'p',body,'long');if(scope)add(a,'p',scope,'scope');if(decision)add(a,'p',decision,'decision')
+ if(section==='Programs')add(a,'b',review);
+ if(extra){let d=add(a,'details','');add(d,'summary','Score reasons and comparisons');for(let z of extra.split('\n')){if(z.includes('](http')){for(let m of z.matchAll(/\[([^\]]+)\]\((https?:[^)]+)\)/g)){link(d,m[1],m[2]);d.append('  ')}}else add(d,'p',z)}}
+ let bar=add(a,'div','','links');
+ if(section!=='Programs')for(let k of program.split(' / '))if(prog.has(k))link(bar,'Program '+k,'#Programs:'+k)
+ if(section==='Programs')for(const k of tags.split(/\s+/))if(/^[NHX]\d\d$/.test(k)&&data.some(z=>z[1]===k&&z[9]==='Selections'))link(bar,k,'#Selections:'+k)
+ let f=add(a,'footer',''),path=p=>/^https?:/.test(p)?p:'file://'+p.split('/').map(encodeURIComponent).join('/'),unit=files[src]?.[0]||'line';
+ link(f,(unit==='remote URL'?'Remote source':unit+' '+ln)+' ↗',path(src)+(unit==='page'?'#page='+ln:unit==='line'?'#L'+ln:''));
+ if(other)link(f,'Companion ↗',path(other));
+ let d=add(f,'details','');add(d,'summary','Provenance and file locations');add(d,'code',[src,other,review,files[src]?.[1]].filter(Boolean).join('\n'));
+ }
+ }
+ el('count').textContent=ordered.length?(offset+1)+'–'+Math.min(offset+batch,ordered.length)+' of '+ordered.length:'No matches. Clear a filter or try Everything.';
+ el('prev').disabled=!offset;el('more').disabled=el('next').disabled=offset+batch>=ordered.length;
+}
+const topNav=()=>el('nav').scrollIntoView();
+function cleanHash(){if(location.hash)location.hash=''}
+for(let t of tabs)add(el('nav'),'button',t).onclick=()=>{cleanHash();choose(t)};
+function route(){let [m,id]=decodeURIComponent(location.hash.slice(1)).split(':');if(tabs.includes(m)){choose(m,id||'');topNav()}else{choose('Selections')}}
+window.onhashchange=()=>{if(location.hash)route()};
+q.oninput=()=>{cleanHash();exact='';if(mode==='Report'||(mode==='Selections'&&!groups.value&&!waves.value)){mode='Everything';groupOptions()}offset=0;draw()};
+groups.onchange=waves.onchange=()=>{offset=0;draw()};
+el('reset').onclick=()=>{cleanHash();choose('Selections')};el('up').onclick=topNav;
+function step(n){offset+=n*batch;draw();topNav()}
+el('prev').onclick=()=>step(-1);el('next').onclick=el('more').onclick=()=>step(1);route();
+</script></body></html>
