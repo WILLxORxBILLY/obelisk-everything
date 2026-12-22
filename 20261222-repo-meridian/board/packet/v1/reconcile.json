@@ -1,0 +1,39 @@
+{
+  "reconcile_passes": 1,
+  "delegate_verdict": "delegate-seal.json",
+  "objections": [
+    {
+      "objection": "STRONGEST OBJECTION: Two gaps block the record, not publication. One is lineage (tracing words back to Will). The other is how honestly the packet states its uncertainty.\n\n(1) The seal relies on founder wording that it never quotes or ties to an ID. seal.md line 131 says the \"later native seal instructions\" use \"permission-system language\". The only message quoted there, ID 1556886407342063747, does not contain that phrase. In seal-source.json the phrase appears only in Will's earlier seal request, ID 1556814879409709107, re-sent word for word as ID 1556820265709740157: \"Do not create an OS-first ruling or turn Meridian into a permission system.\" Its only antecedent is a Hermes summary, assistant row 31255: \"the board is a north star, not an approval system.\" That message also carries two founder directives the packet states only as its own summary, never in Will's words: \"Do not … populate the objects\" and \"Determine whether any change is warranted; do not infer implementation authority from this seal.\" Neither ID appears in seal.md, primer.md, draft.md or lineage.json. Yet the statements, claims, decisions, research and Hermes readers all cite 1556814879409709107, and the statements reader flagged exactly this provenance issue.\n\n(2) The packet leaves out a risk to reader blindness that shows in evidence/current_reader_audit.json.\n- The oversight and product readers ran rg --files over the shared temp folder (/private/var/folders/g2/r3zdqd2137q_m8ry9l594vcc0000gp/T), which may hold the other readers' workspaces.\n- The oversight reader also ran git -C against the live canonicle-oversight repo instead of its snapshot.\n- Only file names were listed. Blindness is therefore unverified, not shown to be broken.\n\nWhat the packet shows that holds:\n- All 27 quotes in lineage.json and all 16 quote blocks in seal.md exactly match rows whose speaker is \"founder\", and no ID is duplicated.\n- No assistant row contains a sentence of 1556886407342063747 or 1556503101450747986 word for word.\n- The pasted /goal (record 30009, from assistant 29959) is correctly marked as pasted.\n- Will's terms are preserved.\n- The three primer lists match the raw thread and the nine reports.\n- The draft's \"no downstream change\" and its landing place, ideate-1556502201751310377/v1, match the corner reports.\n- The audit confirms the reader defects the packet already discloses.\n- before-reconcile.json differs only where embedded evidence was moved into the evidence/*.json files.\n\nREPORTED, not verifiable from the packet: whether the seal instructions were drafted by an agent outside this thread.\n\nNot inspected or not available:\n- Base tree, and github/diff is empty.\n- A script check of every founder row against every assistant row (no shell was available).\n- Whether the bytes and sha256 recorded for the moved evidence match the files.\n- The raw reader-run .jsonl streams, beyond the audit extract.\nCLAUSE: Ideate seal contract:\n- Step 1: \"Readers are blind to the other readers' reports.\"\n- Step 2: \"quoted rulings carry a lineage mark: 'Will's words, ID …' or 'pasted from a Hermes suggestion'.\"\n- Step 5: \"objections that remain go into the uncertain list as objections. Do not turn an objection or missing evidence into certainty by wording.\"\n\nDL rulings in review-brief.md:\n- 1556452479171039343: \"there should always be a lineage back to the way i said something and what i meant\".\n- \"end to end, this process should not try to fake certainty, but just honestly account for uncertainty or objection.\"\n\nWill's seal instruction 1556886407342063747: \"Preserve pasted-assistant provenance.\"\nCONSEQUENCE: The review agent may use only Will's words quoted with their IDs. It will meet \"permission system\" in the seal and in the reports, with no quoted message to set beside it. It would then either attribute the phrase to Will as original framing, or ask him to rule on principle, which 1556450037914009641 and 1556455082055180339 forbid.\n\nThe packet also understates uncertainty about whether the readers were blind.\n\nNothing else is at risk. The founder text exists in seal-source.json. There is no data loss, credential exposure, authority violation or rollout.\nSMALLEST REVISION: One reconcile pass, with only these edits:\n1. In seal.md under \"Provenance and earlier writing\", add \"Will's words, ID 1556814879409709107\" quoting that message in full. Note that 1556820265709740157 repeats it.\n2. Name assistant row 31255 (\"not an approval system\") as the source of the framing that Will's message repeats.\n3. Add both founder IDs to lineage.json's rulings, with that note.\n4. Add one item to the Uncertain list in primer.md, and a matching Synthesis line under \"Current reports and limits\" in seal.md. It should say that the oversight and product readers listed files in the shared temp folder, which may hold other readers' workspaces, and that oversight read the live canonicle-oversight repo through git, so cross-reader blindness is not established.\n\nDo not change the draft or the \"no change\" finding.\nRECOMMENDATION: MERGE AFTER REVISION\n",
+      "remaining": false,
+      "evidence": "The record omissions are corrected in this one pass: seal.md quotes all of native 1556814879409709107 and names its identical repeat 1556820265709740157; lineage.json adds exact spans with both IDs. Assistant row 31255 is identified as earlier approval-system framing without claiming exact copying or outside authorship. seal.md Current reports and limits and primer.md Uncertain disclose shared-temp listings and live-repo reads. Underlying cross-reader blindness remains unverified, not remedied or claimed broken. draft.md remains byte-for-byte unchanged."
+    }
+  ],
+  "remaining_objections": [
+    {
+      "objection": "Cross-reader blindness is not established.",
+      "evidence": "evidence/current_reader_audit.json: oversight/product shared-temp listings and oversight git commands; retained in primer.md Uncertain."
+    },
+    {
+      "objection": "Clean reader acceptance, substantive product/OS corner examination, and before/after source integrity remain unestablished.",
+      "evidence": "Inherited AGENTS.md instructions, source-read histories and missing snapshot digest evidence remain in seal.md and primer.md; no substitute reviews were run."
+    },
+    {
+      "objection": "Outside authorship of the native sealing requests is not established.",
+      "evidence": "Native delivered text is quoted with both founder IDs; only antecedent framing is attributed to assistant 31255."
+    }
+  ],
+  "unchanged_disposition": "No downstream change; no Meridian contents, storage, loading, revision, implementation or propagation adopted.",
+  "evidence_hashes_reverified": {
+    "evidence/historical_evidence.json": {
+      "path": "evidence/historical_evidence.json",
+      "bytes": 380712,
+      "sha256": "0fed91fac71c681bf11d3ff5150e5ee657163df25a4695bfbac7fba4e9e522be"
+    },
+    "evidence/current_reader_audit.json": {
+      "path": "evidence/current_reader_audit.json",
+      "bytes": 48148,
+      "sha256": "4a6d4c1b3fe2e15bebb84cf5254792516165fccaf3bac189aa9dafc4911b9fd5"
+    }
+  },
+  "publication": "pending DL; this reconciliation is not a publication receipt"
+}

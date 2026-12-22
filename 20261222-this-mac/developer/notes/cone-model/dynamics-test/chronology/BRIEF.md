@@ -1,0 +1,17 @@
+# Chronology brief (agent-written 2026-11-08)
+
+Billy's order, verbatim: "you must be hypervigilant about capturing the facts of the movement." Earlier, on the organisation: "are you also factoring in things like the DNC funding it secretly, the marxist leaders of the org embezzling funds, things like that?"
+
+Purpose: a complete, dated, sourced chronology of the Black Lives Matter movement, 2012-01-01 to 2025-12-31, from which the model's event list will be drawn by a fixed rule. The model test is already gated; the chronology must be built WITHOUT looking at any of the run's data files (do not open anything under `cone-model/dynamics-test/ml_pipeline/`), so the events cannot be chosen to fit the series.
+
+Every entry is one row with these fields (write a CSV `<strand>.csv` plus a short `<strand>-NOTES.md`):
+- `date` (YYYY-MM-DD; if only a month is known, YYYY-MM and say so in `date_precision`), `date_precision` (day/month/year)
+- `type`: one of trigger_killing, trigger_video_release, verdict_or_charging_decision, protest_wave, org_founding_or_structure, org_leadership, org_finance (donations, spending, property, audits, filings), org_legal (lawsuits, indictments, convictions, investigations), allegation (claims reported but not established; say who alleged it), policy_federal, policy_state_local, corporate_or_cultural_adoption, countermovement, public_opinion_measure, other
+- `event`: one plain sentence, neutral wording, no adjectives of judgement
+- `actors`: who (named organisations or people as reported)
+- `scope`: national / state / local; for organisations, say WHICH entity (Black Lives Matter Global Network Foundation, a named chapter, an unaffiliated group using the name, the Movement for Black Lives, etc.); do not merge them
+- `status`: established (court record, official filing, or two independent reliable outlets) / reported (one reliable outlet) / alleged (claim by a party; not established) / disputed / refuted (fact-checked false by reliable fact-checkers)
+- `sources`: up to three, each as outlet + title + URL; prefer primary (court documents, DOJ press releases, IRS filings, official statements), then AP/Reuters/major papers, then fact-checkers; never cite an outlet you did not open
+- `in_independent_chronologies`: which of these list it (record each you checked): Wikipedia "Black Lives Matter", Wikipedia "Timeline of Black Lives Matter" or year-specific lists if they exist, Wikipedia "George Floyd protests", AP/Reuters timelines, Britannica, Pew. This field is how the model's rule will pick events, so fill it carefully and honestly.
+
+Rules: record facts that cut every way (for and against the movement, the organisation, the police, the countermovement). Claims that were fact-checked false are recorded as `refuted` with the fact-check, not dropped. Never state an allegation as established. Never invent a date, number, URL or quote; if you cannot verify, mark `reported` or leave it out and list it under "could not verify" in NOTES. Tools: WebSearch/WebFetch, the research MCPs (Consensus, Lune, OpenAlex, check_references), Perplexity (POST https://api.perplexity.ai/chat/completions with header "Authorization: Bearer $(cat ~/.keys/perplexity)", model "sonar-pro"; never print the key; use it to FIND sources, then open and cite the sources themselves, never cite Perplexity's answer). Write only your own two files in `cone-model/dynamics-test/chronology/`. Edit nothing else, install nothing, commit nothing, download no datasets.

@@ -1,0 +1,45 @@
+The example: o = (3, 0, 0.9) stays; p = (2, 0, 0.6) is lowered straight down to p' = (2, 0, 0.3)
+  departures: o 2.90, p 1.60, p' 1.30; all outside the cone: True
+
+1. Containment, by the repo's membership tests and by the section discs
+   p  in o's shadow tent:   True   (section at z=0.6: o's end disc centre 2.000, radius 0.333; p at radius 2.000)
+   p' in o's shadow tent:   False   (section at z=0.3: o's end disc centre 1.000, radius 0.667; p' at radius 2.000)
+   p' in p's shadow tent:   False   (a point straight below a cell is never in its tent)
+   p' in p's Minkowski sweep: True   (proof: p' = p + (0,0,0.3) in depth, and (0,0,0.3) is in C)
+   p  in o's Minkowski sweep: True;  p' in o's Minkowski sweep: True
+   p' in o's sector:          True;  p in o's sector: True
+
+2. Gaps of {o}, {o, p}, {o, p'} under each rule (Monte Carlo with common random numbers per rule)
+   rule        config    Monte Carlo (+- 1 sigma)   hits      second method
+   shadow      {o}       0.9259 +- 0.0217          1786    sections 0.9481; closed form 0.9482
+   shadow      {o,p}     0.9259 +- 0.0217          1786    sections 0.9481
+   shadow      {o,p'}    0.9507 +- 0.0220          1834    sections 0.9744
+   minkowski   {o}       2.5272 +- 0.0353          4875    closed form 2.5696 (equal by proof)
+   minkowski   {o,p}     2.5272 +- 0.0353          4875    equal to {o} by proof
+   minkowski   {o,p'}    2.5272 +- 0.0353          4875    equal to {o} by proof
+   sector      {o}       2.1026 +- 0.0323          4056    quadrature 2.0958
+   sector      {o,p}     2.1026 +- 0.0323          4056    quadrature 2.0958
+   sector      {o,p'}    2.1026 +- 0.0323          4056    quadrature 2.0958
+   the shadow rise vol(T(p') outside T(o) and K): targeted Monte Carlo 0.0262 +- 0.0007;  sections 0.0263
+
+3. One-cell check of the same move (p -> p')
+   cell (2.0, 0, 0.6): shadow 0.4706   minkowski 0.9224   sector 0.7517   (R=5.00, t=0.40, s=2.040)
+   cell (2.0, 0, 0.3): shadow 0.3414   minkowski 0.4746   sector 0.4510   (R=2.86, t=0.70, s=2.119)
+   shadow one-cell derivative in depth at fixed r: closed form -arccos(1/R)/3 vs finite difference
+     r=2.0, h=0.6: closed -0.45648   finite difference -0.45648
+     r=1.5, h=0.5: closed -0.41032   finite difference -0.41032
+     r=1.2, h=0.8: closed -0.46778   finite difference -0.46778
+   sector one-cell: sign of the change under a small straight-down move (0.01 in height), grid of (r, h)
+     0 rises in 570 grid moves (polar.py quadrature); largest rise 0.0000 at (r, h) = None
+
+4. Property P2: double the distance from A along the line of sight, same direction
+   cell (0.8, 0, 0.8), s = 0.825, R = 4.0:
+     shadow    closed 0.1703   MC 0.1654 +- 0.0092   sections 0.1702
+     minkowski closed 0.4156   MC 0.4163 +- 0.0146
+     sector    closed 0.0665   quadrature 0.0665   MC 0.0674 +- 0.0059   (Omega(R) = 0.3558)
+   cell (1.6, 0, 0.6), s = 1.649, R = 4.0:
+     shadow    closed 0.3406   MC 0.3370 +- 0.0132   sections 0.3405
+     minkowski closed 0.6677   MC 0.6687 +- 0.0185
+     sector    closed nan   quadrature 0.4758   MC 0.4640 +- 0.0154   (Omega(R) = 0.3558)
+   ratios: shadow 2.000   minkowski 1.607   sector 7.153   (shadow is exactly 2 and sector exactly 8 for s <= sqrt2; both closed forms are linear resp. cubic in s at fixed R)
+   minkowski ratio as a function of the start depth t (closed form 2(3-6t+4t^2)/(3-3t+t^2)): t=0.05: 1.900  t=0.10: 1.801  t=0.20: 1.607  t=0.30: 1.425  t=0.40: 1.265  t=0.50: 1.143

@@ -1,0 +1,42 @@
+{
+  "cli": {
+    "rc": 0,
+    "stdout_bytes": 13985,
+    "stderr_bytes": 0
+  },
+  "abort": {
+    "rc": 0,
+    "stdout": "{\n  \"ok\": true,\n  \"abortedRunId\": null,\n  \"status\": \"no-active-run\"\n}\n",
+    "stderr": ""
+  },
+  "idle": true,
+  "score": {
+    "valid": {
+      "passed": 205,
+      "total": 205
+    },
+    "invalid": {
+      "passed": 471,
+      "total": 474
+    },
+    "impossible_diagnostic_not_scored": {
+      "same_bytes_as": "valid/empty-lf.toml",
+      "contradictory_expectation": "reject",
+      "passed": false,
+      "twin_passed": true,
+      "both_passed": false
+    }
+  },
+  "usage": {
+    "total": 88521,
+    "by_agent": {
+      "coder": 88521
+    },
+    "unreadable_events": 0,
+    "session_keys": [
+      "agent:coder:edition3-calibration-120s-20261016"
+    ]
+  },
+  "end": "2026-10-16T18:45:31.863121+00:00",
+  "elapsed_s": 139.042417
+}

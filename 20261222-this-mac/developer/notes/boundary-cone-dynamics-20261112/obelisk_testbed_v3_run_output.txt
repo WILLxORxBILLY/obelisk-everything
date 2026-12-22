@@ -1,0 +1,38 @@
+== perimeter ring, 16 patches at depth D = 1.5; start: + on sectors 0-7, - seeded on the listed sectors ==
+case                                         label                 L2    M+    M-   net  heat seamw  omega  turns period  drift   sig cryst  ripM  rips  L3ear  L3rms Eap/ba    resid     viol
+no opposition                                hot seam, steady    0.54  0.51  0.04  0.86  0.03  0.12   0.00    0.0    nan   0.00  2.10  0.59  0.00  0.00   0.18   0.00   0.00  4.1e-16  0.0e+00
+weak opposition (a- = 3.5), C+ = 1           lock-in (+ only)    1.00  1.00  0.00  1.00  0.00  0.00   0.00    0.0    nan   0.02  9.53  0.90  0.00  0.05   0.05   0.00   0.00  4.5e-16  0.0e+00
+weak opposition (a- = 3.5), C+ = 0.5         coexist, cold       0.51  0.50  0.01  0.95  0.01  0.25   0.00    0.0    nan   0.00  2.08  0.59  0.00  0.00  -0.02   0.00   0.00  3.3e-16  0.0e+00
+seam law (a- = 5), C+ = 1                    hot seam, steady    0.54  0.51  0.04  0.86  0.03  0.12   0.00    0.0    nan  -0.02  2.10  0.59  0.00  0.00  -0.00   0.00   0.00  4.1e-16  0.0e+00
+seam law, C+ = 0.5                           hot seam, steady    0.41  0.38  0.03  0.83  0.02  0.25   0.00    0.0    nan  -0.00  1.46  0.53  0.00  0.00  -0.04   0.00   0.00  4.1e-16  0.0e+00
+seam law, C+ = 0.5, no fatigue               hot seam, steady    0.42  0.38  0.04  0.82  0.02  0.25   0.00    0.0    nan  -0.00  1.45  0.53  0.00  0.00  -0.04   0.00   0.00  4.0e-16  0.0e+00
+seam law, C+ = 0.5, fatigue 3 / 1            hot seam, steady    0.41  0.38  0.03  0.84  0.02  0.25   0.00    0.0    nan  -0.00  1.46  0.53  0.00  0.00  -0.04   0.00   0.00  4.1e-16  0.0e+00
+seam law, C+ = 0.5, no migration             hot seam, steady    0.41  0.38  0.03  0.83  0.02  0.25   0.00    0.0    nan  -0.00  1.46  0.53  0.00  0.00  -0.04   0.00   0.00  4.0e-16  0.0e+00
+seam law, C+ = 0.5, migration 20             hot seam, steady    0.41  0.38  0.03  0.83  0.02  0.25   0.00    0.0    nan  -0.00  1.46  0.53  0.00  0.00  -0.04   0.00   0.00  4.0e-16  0.0e+00
+seam law, slow fatigue (T_h = 10), eta+ = 8  hot seam, steady    0.45  0.43  0.02  0.91  0.01  0.25  -0.00   -0.0    nan   0.03  1.75  0.56  0.00  0.00  -0.03   0.00   0.00  3.7e-16  0.0e+00
++ outworked (eta+ = 8), a- = 5               collapse            0.01  0.01  0.00  0.07  0.00  0.00   0.00    0.0    nan   0.49  0.05  0.06  0.00  0.00  -0.08   0.00   0.00  3.8e-16  0.0e+00
++ outworked, a- = 5, mirror start            collapse            0.01  0.01  0.00  0.07  0.00  0.00  -0.00   -0.0    nan  -0.49  0.05  0.06  0.00  0.00  -0.08   0.00   0.00  4.3e-16  0.0e+00
++ outworked (eta+ = 8), a- = 4               collapse            0.01  0.01  0.00  0.14  0.00  0.00  -0.00   -0.0    nan   1.06  0.05  0.06  0.00  0.00  -0.06   0.00   0.00  5.2e-16  0.0e+00
++ outworked, a- = 4, mirror start            collapse            0.01  0.01  0.00  0.14  0.00  0.00   0.00    0.0    nan  -1.06  0.05  0.06  0.00  0.00  -0.06   0.00   0.00  4.0e-16  0.0e+00
+seam law + directed bias 0.3                 hot seam, steady    0.51  0.48  0.03  0.90  0.02  0.06  -0.00   -0.0    nan  -0.06  1.99  0.58  0.00  0.00  -0.02   0.00   0.00  4.4e-16  0.0e+00
+seam law + directed bias 1.0                 rotating            0.60  0.45  0.15  0.49  0.04  0.11  -0.61   -3.1  10.29  -1.43  1.78  0.51  0.08  0.00  -0.03   0.01   0.00  3.9e-16  0.0e+00
+seam law + directed bias 3.0                 rotating            0.70  0.46  0.24  0.33  0.05  0.18  -0.94   -4.8   6.71  -2.18  1.92  0.50  0.19  0.10   0.26   0.05   0.00  3.4e-16  0.0e+00
+seam law + directed bias 1.0, C+ = 1         rotating            0.95  0.78  0.17  0.65  0.07  0.22  -0.59   -3.0  10.56  -1.58  3.43  0.65  0.05  0.00   0.01   0.07   0.00  4.0e-16  0.0e+00
+seam law + bias 1.0, mirror start            rotating            0.60  0.45  0.15  0.49  0.04  0.11  -0.61   -3.1  10.34  -1.39  1.78  0.51  0.08  0.00   0.10   0.01   0.00  3.8e-16  0.0e+00
+== ring depth: same law (a- = 5, C+ = 0.5) on perimeters of different length ==
+case                                         label                 L2    M+    M-   net  heat seamw  omega  turns period  drift   sig cryst  ripM  rips  L3ear  L3rms Eap/ba    resid     viol
+D = 0.5, no bias                             hot seam, steady    0.55  0.50  0.05  0.81  0.04  0.38  -0.00   -0.0    nan  -0.00  2.29  0.57  0.00  0.00   0.35   0.00   0.00  3.0e-16  0.0e+00
+D = 0.5, bias 1.0                            rotating            0.60  0.47  0.12  0.59  0.08  0.24  -0.47   -2.4  13.43  -1.04  2.15  0.54  0.01  0.00   0.40   0.00   0.00  3.8e-16  0.0e+00
+D = 1.0, no bias                             hot seam, steady    0.52  0.49  0.04  0.86  0.03  0.25  -0.00   -0.0    nan  -0.02  2.05  0.57  0.00  0.00   0.07   0.00   0.00  3.2e-16  0.0e+00
+D = 1.0, bias 1.0                            rotating            0.62  0.45  0.16  0.48  0.06  0.12  -0.65   -3.3   9.69  -1.53  1.87  0.52  0.03  0.00   0.03   0.01   0.00  3.7e-16  0.0e+00
+D = 3.0, no bias                             lock-in (+ only)    0.38  0.38  0.00  0.99  0.00  0.00  -0.00   -0.0    nan   0.00  1.41  0.55  0.00  0.00  -0.10   0.00   0.00  2.9e-16  0.0e+00
+D = 3.0, bias 1.0                            rotating            0.56  0.45  0.11  0.60  0.03  0.07  -0.44   -2.3  14.16  -0.91  1.72  0.52  0.14  0.02   0.07   0.02   0.00  4.1e-16  0.0e+00
+== 64-patch cone; start: + on sectors 0-3 at all depths, - seeded on sector 0 ==
+case                                         label                 L2    M+    M-   net  heat seamw  omega  turns period  drift   sig cryst  ripM  rips  L3ear  L3rms Eap/ba    resid     viol
+no opposition                                pulsing (+ only)    1.00  1.00  0.00  1.00  0.00  0.00   0.01    0.0    nan   0.00  7.68  0.87  0.00  0.13   0.22   0.01   0.98  3.9e-16  0.0e+00
+seam law                                     pulsing (+ only)    1.00  1.00  0.00  1.00  0.00  0.00   0.00    0.0    nan  -0.00  7.42  0.87  0.00  0.17   0.01   0.01   0.98  3.5e-16  0.0e+00
+seam law + vertical band                     hot seam, cycling   0.43  0.39  0.04  0.83  0.02  0.24   0.00    0.0    nan  -0.00  1.46  0.48  0.11  0.07  -0.01   0.05   1.26  4.1e-16  0.0e+00
+seam law + band + span tent                  collapse            0.01  0.00  0.00 -0.03  0.00  0.00  -0.00   -0.0    nan   0.50  0.04  0.04  0.00  0.00  -0.02   0.00   0.97  3.4e-16  0.0e+00
+seam law + band + bias 1.0                   rotating            0.94  0.83  0.11  0.77  0.03  0.04  -0.75   -1.9   8.39  -1.68  3.82  0.68  0.04  0.01   0.82   0.18   1.18  3.6e-16  0.0e+00
+seam law + bias 1.0                          rotating            0.93  0.81  0.12  0.74  0.03  0.06  -0.77   -1.9   8.20  -1.68  3.66  0.67  0.05  0.01   0.83   0.18   1.20  2.8e-16  0.0e+00
+seam law, + outworked (eta+ = 8)             hot seam, cycling   0.84  0.82  0.02  0.95  0.01  0.06  -0.00   -0.0    nan  -0.07  3.66  0.67  0.13  0.09  -0.01   0.13   1.17  3.6e-16  0.0e+00

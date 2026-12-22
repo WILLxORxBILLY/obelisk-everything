@@ -1,0 +1,19 @@
+import {validateView} from './view-state';
+export function mountWorkbench(api,THREE,stage,root){
+ const layers={expressions:true,envelope:true,references:true,opposition:true,scaffold:true};
+ const host=document.createElement('section');host.id='workbench';
+ host.innerHTML='<strong>Illustrative configuration • A_[Will fixes]</strong><p>Positions are not the full state. Trace and other state components are not implemented. These synthetic readings do not establish an empirical invocation.</p><div id="layer-controls"></div><div id="view-controls"><button id="save-view">Save view</button><button id="load-view">Load view</button><input type="file" id="view-file" accept="application/json,.json" hidden></div><output id="view-message" role="status"></output><details><summary>Expression inspector</summary><pre id="inspector">Click an expression to inspect its placement.</pre></details>';
+ const tabs=document.getElementById('tabs');tabs.before(host);
+ for(const [key,on] of Object.entries(layers)){const label=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.checked=on;cb.dataset.layer=key;cb.onchange=()=>{layers[key]=cb.checked;applyLayers();};label.append(cb,key);host.querySelector('#layer-controls').append(label);}
+ function applyLayers(){root.traverse(o=>{if(!o.name)return;let k;if(/^expressions/.test(o.name))k='expressions';else if(o.name.startsWith('drawing_candidate'))k='envelope';else if(/reference_(state|pull)/.test(o.name))k='references';else if(/opposition/.test(o.name))k='opposition';else if(/^(ideal_cone|shared_floor|vertical_axis|axis_|pole_|direction_|apex_point)/.test(o.name))k='scaffold';if(k)o.visible=layers[k];});}
+ function save(){return {format:'obelisk-saved-view',version:1,generator:'claude-import-20261017-v1',key:api.key(),window:api.window(),layers:{...layers}};}
+ function load(value){const v=validateView(value,api.cases(),api.windows);api.select(v.key);api.seek(v.window);Object.assign(layers,v.layers);for(const cb of host.querySelectorAll('[data-layer]'))cb.checked=layers[cb.dataset.layer];applyLayers();return save();}
+ function inspect(index){const e=api.expressions()[index];if(!e)return;host.querySelector('details').open=true;host.querySelector('#inspector').textContent=JSON.stringify(e,null,2);}
+ const message=host.querySelector('#view-message');
+ host.querySelector('#save-view').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(save(),null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='obelisk-view.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message.textContent='Saved scenario/branch/window/layers. Not a full state checkpoint.';};
+ const input=host.querySelector('#view-file');host.querySelector('#load-view').onclick=()=>input.click();input.onchange=async()=>{try{const f=input.files[0];if(!f)return;if(f.size>65536)throw new Error('Saved view exceeds 64 KiB');load(JSON.parse(await f.text()));message.textContent='View restored; playback paused.';}catch(e){message.textContent='Not loaded: '+e.message;}finally{input.value='';}};
+ const canvas=stage.shadowRoot.querySelector('canvas'),ray=new THREE.Raycaster();let down;
+ canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
+ canvas.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const r=canvas.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),stage._camera);root.updateMatrixWorld(true);const hit=ray.intersectObjects(root.children,true).find(h=>/^expressions_\d+$/.test(h.object.name)&&h.object.visible&&layers.expressions);if(hit)inspect(Number(hit.object.name.split('_').at(-1))-1);});
+ return {save,load,inspect,applyLayers};
+}

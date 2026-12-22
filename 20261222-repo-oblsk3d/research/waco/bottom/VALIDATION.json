@@ -1,0 +1,40 @@
+{
+  "status": "pass",
+  "working_story_sha256": "0966c20ad4f211dee2d996de8fd9b96540452620b4fd429c02add8e00cdca85d",
+  "map_sha256": "0d9485873babf7aea800249d5231c9bba5ff8b7008d6f93a1a4b112596392102",
+  "moment_count": 11,
+  "cell_count": 22,
+  "cell_states": 242,
+  "positioned_coordinates_checked": 148,
+  "statuses": {
+    "ended": 6,
+    "not_present": 25,
+    "present": 145,
+    "present_conditional": 3,
+    "unknown": 63
+  },
+  "status_transitions": {
+    "unknown -> present": 1,
+    "present -> unknown": 16,
+    "not_present -> present": 2,
+    "present -> ended": 3,
+    "not_present -> unknown": 1,
+    "unknown -> present_conditional": 2,
+    "not_present -> present_conditional": 1
+  },
+  "checks_executed": {
+    "identity": 187,
+    "axis": 4,
+    "transitions": 812,
+    "reading": 14,
+    "domain": 538,
+    "geometry": 296,
+    "history_guards": 3
+  },
+  "errors": [],
+  "limitations": [
+    "These are domain, identity, reproducibility and bookkeeping checks, not historical or semantic validation.",
+    "No historical gap, L3, empirical L2, State Law value or empirical calibration was calculated.",
+    "Conditional post-fire placements do not establish that A remains operative."
+  ]
+}

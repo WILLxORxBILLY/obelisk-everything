@@ -1,0 +1,112 @@
+# Waco: how a religious order meets a siege
+
+## Scope and verdict
+
+This is a **reconciled top-down scenario**, not a historical measurement or evidence that Obelisk's geometry predicts Waco. The common story and 18 proposed cell identities follow the frozen working spine; the bottom worker's agreement has not been obtained. I agree with corrections documented in `STORY-AGREEMENT.md` and `.json`. The original top seed used M08 for the fire; **here M08 is the manuscript, M09 is the fire, and M10 is the open aftermath**. The historical events have one sequence; numerical trajectories are explicitly illustrative alternatives, not a second history.
+
+The candidate A is: **the community is ordered by faithful preparation for and discernment of divine revelation and judgment**. It is a proposal, neither Koresh nor an empirical consensus. The focal population is the Koresh-era Mount Carmel community, including participants temporarily away, not all Branch Davidians. ATF, FBI, media, nonmember family and courts are external actors; the community's own defense, contact, release, testimony and legal practices can be cells. Whether the pre-fire A remains operative for dispersed survivors is unknown. The M09–M10 scenario below explicitly says **if** it does; otherwise terminate the invocation and evaluate any successor under a separately specified A. A leadership death alone is not proof of inoperativity.
+
+## The connected story
+
+### A lived order, not only a standoff: M00–M02
+
+Members studied scripture and worshipped, but they also worked, kept houses, cared for children, obtained food and interacted with Waco. Andrew Pedrotti's thesis abstract argues from media and survivor accounts that the community was more integrated locally than the conventional isolation stereotype suggests.[4] This does not settle each member's experience. A proposed order of religious preparation had to be sustained by material provisioning, housing, labor and family relationships. Those lower practices were not merely an afterthought: if they failed or were redirected, the way the higher claim could be lived changed.
+
+Following earlier leadership conflict, Koresh became central to the community's interpretation and asserted divinely grounded authority, including claims regarding the reproductive order. The Waco History account reports allegations of sexual and physical abuse as well as his claimed leadership and teachings.[1] A high position here belongs to the **claim to define, interpret and enforce what ought to happen**, not the person Koresh and not a claim of goodness. Its concrete reach could be the permission or prohibition of relationships, allocation of parental roles and treatment of those who disagreed. Conversely, acceptance, dependence, resistance, exit and the resources available for enforcement affected how far authority could be exercised. The sources do not establish an internal counter-elite competition or elite overproduction; do not force either onto the story.
+
+In 1992 weapons accumulation and ATF investigation of suspected firearms violations developed alongside ordinary community life.[1] Federal authorities acted to investigate and enforce law as they understood it. Some in the community understood preparation in religious terms; possession, participation, intention and legality must be distinguished person by person. The direction of defensive practice is not determined by whether outsiders thought it lawful. Nor is an external agency automatically an occupant of this community's A-space.
+
+### Raid, releases and the failed broadcast bargain: M03–M05
+
+On February 28, 1993, ATF attempted to execute arrest and search warrants. Gunfire killed agents and Davidians, then ceasefire negotiations began; the first shots are disputed.[1][3] Injury and death interrupted care, residence and communication in ways no model should translate into moral progress. Koresh's and other residents' messages treated the encounter through religious meanings as well as practical immediate danger, but not every resident can be assigned a single intention from those messages.
+
+On March 1 the FBI assumed operational control, limited outgoing telephone channels and deployed armored vehicles while further children were released.[3] The negotiation record shows both practical demands and claims of religious authority. A parent, a child, a leader, a negotiator and a tactical commander did not control the same options. Constraining who could communicate with whom changed the input side of community decisions, while leadership's control of exit affected the practical possibilities available to families. Such links are case-specific proposals about interaction, not a universal dynamical law.
+
+A March 2 agreement linked the broadcast of a recorded religious message with a promised peaceful departure. After the broadcast, Schneider relayed Koresh's statement that God had told him to wait; the DOJ chronology also records a departing person's different allegation about the plan.[3] The event matters geometrically because an upper claim to interpret divine instruction became attached to an outward communicative product and to the material movement of people. It does not establish Koresh's sincerity, prove that all residents wanted to remain, or show that all departures were freely available. **M04 and M05 overlap in calendar time but represent different aspects of that sequence.**
+
+### Pressure, sorting and a proposed turn: M06–M08
+
+Negotiation continued while pressure altered the conditions of living. The DOJ chronology reports disputes about milk and an electricity cut on March 9; Waco History describes later loud sound used to pressure residents.[3][1] The electrical cut, message restrictions, sleep disturbance, medical concerns and legal consequences for those leaving are not themselves measures of d or L2. They change the practical options in which belief, parental care and negotiations can be expressed. Some FBI personnel and outside experts differed over tactics; federal action should not be flattened into a single mind.
+
+As the siege continued, people exited under different circumstances, some were directed to leave, and adults could be detained as material witnesses.[1][3] This is sorting and reorganization, but expulsion, voluntary exit, disagreement, capture and survival are different events. It is unsafe to infer the disappearance of a shared practice from an individual's departure. Children in particular could have restricted agency even where leaders described the situation otherwise. A working model must separately record which practices persist, become unobservable or cease, rather than make an absent person evidence of a desirable fit.
+
+On April 14 attorney Dick DeGuerin reported that Koresh promised to surrender after completing and sharing an interpretation of the Seven Seals; the letter offered no definite timetable.[5] Here a possible upper-to-lower pathway is concrete: produce the religious text, convey it to the outside, then permit a material exit. Conversely, paper, time, communication, practical security and official willingness to wait would condition whether such a plan could be carried out. The earlier reversal and the new promise both matter. The plan was reported; its sincerity, feasibility and counterfactual outcome are unresolved, not an alternate historical ending.
+
+### Destruction and survival: M09–M10
+
+On April 19 the FBI introduced tear gas and the building burned, killing most inhabitants; nine escaped the fire.[1] Special Counsel John Danforth's later investigation concluded that Davidians started the fires and agents did not.[6] His office also reported the use of pyrotechnic rounds and failures to disclose information about them.[7] Waco History records that some survivors disputed the government account of the fire.[1] These are attributed findings and accounts, not a claim that every account has identical evidentiary support, that all individuals intended the same result, or that this model resolves legal or moral responsibility.
+
+Koresh and many others died, and the material community organized at the building could no longer function as before. The loss of a community practice is not evidence that its surviving members are safer, more compatible, or morally improved. Survivors faced grief and legal proceedings; Clive Doyle maintained Koresh-aligned belief and memorial practice, while another Branch Davidian community at the site rejected his interpretations.[1] Memory and organization persisted in heterogeneous forms; the religious, legal and familial continuities are distinct. Whether these belong in the original A-space is unresolved, and rival belief is not automatically formal geometric opposition.
+
+## Axis contract and how the probe works
+
+One labeled **cell is a claim, norm, practice or institution**, not a person, a cluster of people or an agent. The working spine's 18 cell identities are in `MAP.json`; these include C00 scriptural discernment, C01 interpretive authority, C04 household rules, C05 care, C06 provisioning, C10 outward religious communication, C13 negotiation, C14 safe passage, C16 testimony and C17 legal defense. Some are only conditionally placeable. The simulated C03 is a hypothetical interpretive disagreement, **not evidence that an organized counter-elite existed**. Agents, in the theory, move cells toward target patterns; a leader or negotiating role is not automatically one agent or a cell cluster.
+
+- **h**, from 0 to below 1, means material/practical to constitutive/order-defining. A food practice can be vital at low h; a powerful person is not automatically high. The candidate A occupies the apex, not any historical individual.
+- **Azimuth**, relative to the declared community: global 0° = its overarching order; output 90° = what it produces or communicates; local 180° = its particular arrangements; input 270° = what it receives or interprets. These are not just geography, insider status, approval, politics or time. Mixed sectors matter: religious teaching can lean global/output, provisioning local/input. An action can migrate as its role changes, not because time itself turns the figure.
+- **d** is radial departure from compatibility with this specific proposed A, not generic hardship, wrongdoing, violence, legal status, disagreement or extremism. In this example it is a **stipulated judgment** about how a particular practice relates to this A and its operational interpretation; the sources do not measure it, and a more protective norm is not asserted to follow logically from A. Placeability in the invocation is a separate, prior question. Set `r=1−h+d`, `(x,h,z)=(r cos θ,h,r sin θ)`; every occupied point has `0≤h<1`, `d≥0`.
+
+### A concrete, explicitly noncanonical drawing
+
+The frozen theory leaves the actual drawing rule open. To meet the request for a usable conditional shape story, `build_map.py` implements a **test-only sector-shadow**, not a claim that the tent/shadow default or another candidate has been selected. For a point `(h,θ,d)`, at every height `y` between zero and `h`, include the annular sector from the cone radius `1−y` through `1−y+d`, within ±30° of θ. Union these patches by the maximum radial reach at each angle and height, then subtract the cone. This is finite, contains the specified point, and makes no convex-hull bridge between separate cells. A fixed angular width and its straight-down persistence are auxiliary assumptions, not theoretical rulings. The program exactly integrates each height/angle interval of this toy drawing; it does **not** infer historical volumes. Upper patches also cast lower shadows, so lower-band gap can change even if no lower cell moves.
+
+The table is a single hypothetical trajectory in this test drawing using the explicit coordinates in `MAP.json`. Units are normalized geometric volume, not persons, suffering or probability. Actual historical whole-gap direction is **unknown at every transition**; the up/down signs below are genuine, reproducible consequences of this declared scenario, not estimates. M09 and M10 additionally assume for illustration that the A still operates despite unestablished evidence.
+
+| Moment | Lower gap | Middle gap | Upper gap | Whole gap | Change vs prior |
+|---|---:|---:|---:|---:|---:|
+| M00 maintained | 0.310291 | 0.126636 | 0.016817 | 0.453743 | baseline |
+| M01 authority | 0.373244 | 0.177366 | 0.031267 | 0.581877 | up |
+| M02 scrutiny | 0.422367 | 0.183839 | 0.031267 | 0.637472 | up |
+| M03 raid | 0.639158 | 0.204128 | 0.031267 | 0.874552 | up |
+| M04 releases | 0.670939 | 0.211421 | 0.031267 | 0.913626 | up |
+| M05 broadcast | 0.754764 | 0.266554 | 0.039699 | 1.061018 | up |
+| M06 pressure | 0.876570 | 0.272744 | 0.039699 | 1.189013 | up |
+| M07 sorting | 0.958399 | 0.299682 | 0.039699 | 1.297779 | up |
+| M08 manuscript | 0.882389 | 0.306210 | 0.049853 | 1.238452 | down |
+| M09 fire | 0.137861 | 0.045686 | 0.005806 | 0.189354 | down—cell cessation, **not improvement** |
+| M10 aftermath | 0.199708 | 0.077544 | 0.005806 | 0.283058 | up—conditional survivor practices |
+
+The bands are [0,.33], [.33,.66] and [.66,1], up to measure-zero boundaries. Rounding can affect the last displayed digit. These are computed toy gap volumes, **not L3**: L3 needs a chosen normalization and actual readable endpoint gaps. A valid State Law reading additionally requires fixed operative A and known positive historical L2. W-082: L2 is the degree to which actors across the system recognize A as existential and consequential, a guiding reference for co-actors; its opposite is apathy, not opposition. We have no historical L2 instrument or value, and cannot substitute casualties, statements, attendance or allegiance. V is not calculated.
+
+## Moment-by-moment morphology and meaning
+
+Each paragraph gives a conditional prediction under the test model; its precise patches, coordinate values, relative-to-prior gap and rival are machine-readable in `MAP.json`.
+
+**M00 — maintained.** Upper global/input and global/output shoulders represent discernment and prophecy; middle local practices include household rules and study; lower local/input is care and supplies, with a separate output for work and teaching. Community labor and external exchange provision the possibility of religious life, while interpretation orders these routines. Rival: if a routine is not meaningfully related to A, leave it unplaced. Whole gap is the stated baseline, not a historical estimate.
+
+**M01 — consolidation.** Upper C01 rises and rotates toward global/input as a claim of interpretive authority; C04 in the middle rises toward local rule-setting. Their larger stipulated d creates a broader high shoulder and, by this drawing, casts a lower footprint despite no lower-cell movement. This is a claim-to-roles mechanism, not the assertion that powerful people are automatically near A. Rival: treat the exclusive interpretation as more compatible with this A, and the widening need not occur. **Conditional whole gap up.**
+
+**M02 — scrutiny.** Upper claims remain; the middle local/output defense wedge grows and input contact changes orientation. Low food input moves modestly in this hypothetical mapping. High beliefs can organize defense while material acquisition and external enforcement constrain its execution. We do not infer a change in d from ATF investigation alone. Rival: defense may already have been stable or fully compatible. **Conditional whole gap up.**
+
+**M03 — raid.** Upper interpretation is held; middle communication and possible safe passage appear in different sectors; lower local care, shelter and injury response produce a pronounced bulge. The direction-specific shear means the community's response has simultaneously practical and communicative dimensions. The trauma does not itself mathematically imply d increases: here those values specifically stipulate a divergence of these enacted practices from our chosen operational reading of A. A rival defensible mapping could hold or reduce those d values. **Conditional whole gap up.**
+
+**M04 — perimeter and releases.** The upper band remains as before; middle negotiation shifts toward the input/global side as access is mediated, while an output passage sector remains separate. Lower care shifts differently as children leave, yet does not disappear. Message restrictions can limit available information; family separation and reports about treatment feed back on negotiations and trust. Rival: a distributed family-care cell might persist with a different orientation. **Conditional whole gap up.**
+
+**M05 — broadcast and reversal.** High prophecy shifts slightly toward global/output and middle outward teaching rises: doctrine is made into an actual public product tied to expected surrender. Lower exit and care do not mirror that motion; this is shear, not a rigid spinning cone. The stated instruction to wait affected practical release, and the broadcast affected what could be publicly communicated. Rival: the intent and d of that claim remain indeterminate. **Conditional whole gap up.**
+
+**M06 — pressure.** The high shoulder is held fixed while the low input/local sectors expand in the toy configuration, giving a low bulge relative to an upper neck. Negotiated food, electricity, health and contact determine how claims can be enacted; leadership and negotiation decisions also determine who receives goods or leaves. Neither causation nor departure follows from deprivation alone. **Conditional whole gap up; rival: a faithful response under hardship need not move outward at all.**
+
+**M07 — differentiated standoff.** Upper hypothetical interpretive disagreement is slightly more departed but does not establish a counter-elite. The middle defense and passage sectors pull apart; lower care and food remain spread. Releases, orders to leave, detention and family loss change who can enact the order and what options remain, but do not by themselves prove A changed. Distinct patches may appear split, yet no A-centered opposition is asserted. **Conditional whole gap up.** Rival: disagreement could be unobserved or unplaceable; the split could disappear.
+
+**M08 — writing proposal.** The upper religious claim rises and turns toward output; middle teaching shifts toward written doctrinal production while negotiation and exit move inward in this *chosen* scenario. Lower food-input departure grows, but the lower band's total gap decreases because other contributions shrink and sector shadows overlap differently. This is a concrete **local-versus-whole counterexample**: low input strain can worsen while whole gap decreases. **Conditional whole gap down**, not a historical forecast of a peaceful resolution. Rival: if the proposal was only delay, or material obstacles dominate the assigned configuration, the sign can reverse.
+
+**M09 — gas and fire.** The illustrative configuration removes the former site-specific shelter, care, defense, teaching, negotiation and leadership-practice cells, and introduces survivor testimony/legal practice. Their removal shrinks upper, middle and lower patches and the **conditional whole gap falls sharply**. That is a bookkeeping consequence of the specified point set, not proof of reconciliation, successful fit, health or moral gain; death is cessation, not an achievement. Claims and people outside those narrowly named site practices are not declared dead. Rival: survivors might continue some labels elsewhere; if A is inoperative, the comparison is not a valid reading at all.
+
+**M10 — survivor aftermath.** Under the explicit conditional continuation, mutual worship is reintroduced locally, while memory and legal defense occupy an outward-oriented middle band. The toy gap rebounds. That is **not** a recovery score: the surviving community is heterogeneous, those killed do not return, and other religious groups might require a separate A. If no common original A remains operative, no same-invocation whole-gap reading exists. **Conditional whole gap up; historical direction unknown.**
+
+## Counterexamples, tests and limits
+
+1. Rotate every cell in a configuration by the same angular offset under this rotationally symmetric cone and sector-shadow rule. The volume stays equal, while global, output, local and input meanings change. Therefore an unchanged volume does not mean an unchanged social order. In an actual story, individual cells need not rotate together.
+2. M07→M08 is a modeled counterexample to reading any one sector as the whole: provisioning d rises, while whole gap falls. On the same move, the upper and middle band totals rise and the lower total falls. No universal L3 sign follows from a verbal account of a bulge.
+3. Opposite azimuths alone do not establish formal opposition. From A the vector is `(x,1−h,z)` in the adopted pairing; calculate the actual dot product if any pair is claimed opposed. This report asserts none. The body is a display of relations, not a literal building-shaped social space.
+4. Falsify the *story mapping* if evidence shows the hypothesized local practice was absent when assigned, the relevant religious or practical linkage did not operate, the assumed role of scriptural output is wrong, or a cell's placeability under A fails. Reject this probe's computed sign if a re-run with its same coordinates and explicit drawing fails to reproduce the table. A different defensible drawing or h/θ/d assignment is a rival test, not proof that the historical story was false.
+5. Do not animate one rigid shape, put the FBI inside as a Davidian cell, put Koresh at A, read h as moral worth or rank, compute L2 from casualty counts, demand an elite-overproduction explanation, equate the manuscript proposal with actual escape, or celebrate a lower gap after death. The M09→M10 values are not a State Law reading unless A, L1, L2 and valid endpoint requirements are independently met.
+
+## Sources
+
+[1] https://wacohistory.org/items/show/177
+[3] https://en.wikisource.org/wiki/Report_to_the_Deputy_Attorney_General_on_the_Events_at_Waco,_Texas/Chronology:_February_28_to_April_19,_1993
+[4] https://corescholar.libraries.wright.edu/etd_all/1733
+[5] https://www.upi.com/Archives/1993/04/14/Cult-leader-David-Koreshs-lawyer-said-Wednesday-his-client/2392734760000
+[6] https://en.wikisource.org/wiki/Press_release_announcing_delivery_of_the_Danforth_report_(November_8,_2000)
+[7] https://irp.fas.org/congress/2001_hr/062001_danforth.html

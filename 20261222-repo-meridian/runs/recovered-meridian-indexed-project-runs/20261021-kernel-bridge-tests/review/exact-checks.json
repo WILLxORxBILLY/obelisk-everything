@@ -1,0 +1,167 @@
+{
+  "checks": [
+    {
+      "check": "constant null, affine/quadratic exactness, inverse bounds (one-sided below), mu_dot=-Cov_e(x,g), E_dot=-P: all 3 centers x 5 radii x 8 patterns",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "outer/inner share E, mu, s2, third central moment; fourth differs",
+      "passed": true,
+      "detail": {
+        "E_mu_s2_k3": [
+          "2",
+          "1",
+          "1/16",
+          "0"
+        ],
+        "k4_outer": "1/64",
+        "k4_inner": "1/256"
+      }
+    },
+    {
+      "check": "inverse coupling distinguishes matched pair",
+      "passed": true,
+      "detail": {
+        "outer": "61/60",
+        "inner": "64/63"
+      }
+    },
+    {
+      "check": "contact-step centroid error for symmetric patterns does not shrink with R; but exactness/size of error depends on tie convention",
+      "passed": true,
+      "detail": {
+        "x>=1": {
+          "center_R=1/40": {
+            "P": "20",
+            "Pc": "20",
+            "err": "0"
+          },
+          "center_R=2/5": {
+            "P": "20",
+            "Pc": "20",
+            "err": "0"
+          },
+          "ends_R=1/40": {
+            "P": "11",
+            "Pc": "20",
+            "err": "-9"
+          },
+          "ends_R=2/5": {
+            "P": "11",
+            "Pc": "20",
+            "err": "-9"
+          },
+          "outer_R=1/40": {
+            "P": "71/4",
+            "Pc": "20",
+            "err": "-9/4"
+          },
+          "outer_R=2/5": {
+            "P": "71/4",
+            "Pc": "20",
+            "err": "-9/4"
+          },
+          "inner_R=1/40": {
+            "P": "11",
+            "Pc": "20",
+            "err": "-9"
+          },
+          "inner_R=2/5": {
+            "P": "11",
+            "Pc": "20",
+            "err": "-9"
+          }
+        },
+        "x>1": {
+          "center_R=1/40": {
+            "P": "2",
+            "Pc": "2",
+            "err": "0"
+          },
+          "center_R=2/5": {
+            "P": "2",
+            "Pc": "2",
+            "err": "0"
+          },
+          "ends_R=1/40": {
+            "P": "11",
+            "Pc": "2",
+            "err": "9"
+          },
+          "ends_R=2/5": {
+            "P": "11",
+            "Pc": "2",
+            "err": "9"
+          },
+          "outer_R=1/40": {
+            "P": "17/4",
+            "Pc": "2",
+            "err": "9/4"
+          },
+          "outer_R=2/5": {
+            "P": "17/4",
+            "Pc": "2",
+            "err": "9/4"
+          },
+          "inner_R=1/40": {
+            "P": "11",
+            "Pc": "2",
+            "err": "9"
+          },
+          "inner_R=2/5": {
+            "P": "11",
+            "Pc": "2",
+            "err": "9"
+          }
+        }
+      }
+    },
+    {
+      "check": "affine center vs ends: equal P(0)=4, ends retain more energy for all t>0 (AM-GM)",
+      "passed": true,
+      "detail": {
+        "0.5": [
+          0.7357588823428847,
+          0.7588713496012047
+        ],
+        "1": [
+          0.2706705664732254,
+          0.30521515877232863
+        ],
+        "2": [
+          0.03663127777746836,
+          0.05652501536694941
+        ],
+        "4": [
+          0.0006709252558050237,
+          0.002524152106428843
+        ]
+      }
+    },
+    {
+      "check": "affine outer vs inner: equal E, mu, s2, k3 still diverge in E(t) (fourth-order in t)",
+      "passed": true,
+      "detail": {
+        "0.5": [
+          0.7415369991574647,
+          0.7415144870368582
+        ],
+        "1": [
+          0.2793067145480012,
+          0.27917316801230946
+        ],
+        "2": [
+          0.04160471217483862,
+          0.04130637996056081
+        ],
+        "4": [
+          0.0011342319684609786,
+          0.0010352917696411959
+        ]
+      }
+    }
+  ],
+  "note": "Fixed mass and positions are assumptions of the model; asserting them tests the code, not the world. All passing identities are mathematics, not evidence for Obelisk.",
+  "status": "PASS"
+}

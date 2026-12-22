@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "scope": "Model-native representation counterexample, not a selected physical bridge",
+  "query": [
+    "-1/4",
+    "0",
+    "1/2"
+  ],
+  "expression_points": [
+    [
+      "1/2",
+      "0",
+      "1/2"
+    ],
+    [
+      "13/10",
+      "0",
+      "1/2"
+    ]
+  ],
+  "mean_point": [
+    "9/10",
+    "0",
+    "1/2"
+  ],
+  "pairings_exact": [
+    "1/8",
+    "-3/40",
+    "1/40"
+  ],
+  "existing_API_opposition": [
+    false,
+    true,
+    false
+  ],
+  "mean_pairing_preserved": true,
+  "all_members_nonopposing_preserved": false,
+  "source": "package/src/obelisk/geometry.py",
+  "source_sha256_unchanged": "d6bb955632a5f762dc88b32db84abee02320797ea9d7bd3aef14afe2e47b242c",
+  "conclusion": "A centroid can preserve a mean linear response while losing a constraint-sensitive distinction. Under the existing point-opposition operation, replacing the pair by its mean removes one opposition.",
+  "limits": "No claim that a physical kernel must be represented by all of its internal points, that its mean is forbidden, or that activation influences or is independent of shape. The result constrains a lossless-compression claim for this particular geometric predicate."
+}

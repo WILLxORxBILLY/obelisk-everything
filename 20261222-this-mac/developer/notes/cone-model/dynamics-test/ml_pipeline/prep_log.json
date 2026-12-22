@@ -1,0 +1,46 @@
+{
+  "rule C1 exact duplicate rows dropped, ccc/df_10808404.tab": [
+    72181,
+    72038
+  ],
+  "rule C1 exact duplicate rows dropped, ccc/df_10822959.tab": [
+    139823,
+    139808
+  ],
+  "rule C1 exact duplicate rows dropped, ccc/ccc-phase3-public.csv": [
+    63147,
+    63147
+  ],
+  "rule C2 valence outside {0,1,2} set to unknown (counted in neither channel)": 67,
+  "rule C3 movement events (claims rule, valence 0 or 1)": 37264,
+  "rule C4 countermovement events (claims rule, valence 2)": 978,
+  "rule C5 participant size missing among movement events (size not used as a weight)": 0.636,
+  "rule M1 entirely empty rows dropped (MPV)": [
+    16639,
+    15550
+  ],
+  "rule M2 rows with a name but no date (would be dropped)": 0,
+  "rule T4 outer_search: windows joined on 51 overlapping weeks, later window x 0.0435": 0.043478260869565216,
+  "rule T5 outer_search: weeks with no Trends row": 0,
+  "rule T4 counter_search: windows joined on 53 overlapping weeks, later window x 0.3846": 0.38461538461538464,
+  "rule T5 counter_search: weeks with no Trends row": 0,
+  "rule W1 last week dropped (its next week is outside the window)": [
+    470,
+    469
+  ],
+  "split train": [
+    157,
+    "2017-01-02",
+    "2019-12-30"
+  ],
+  "split val": [
+    104,
+    "2020-01-06",
+    "2021-12-27"
+  ],
+  "split holdout": [
+    208,
+    "2022-01-03",
+    "2025-12-22"
+  ]
+}

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The field on the ruled domain</title>
+<style>
+  :root{--ink:#16181d;--dim:#6b7280;--line:#e6e7eb;--soft:#f7f8fa;--blue:#1f5fa8;--red:#b3261e;--green:#166b3c}
+  *{box-sizing:border-box}
+  body{margin:0;padding:64px 28px 120px;background:#fff;color:var(--ink);
+       font:16px/1.65 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+       -webkit-font-smoothing:antialiased}
+  main{max-width:760px;margin:0 auto}
+  h1{font-size:30px;line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:0 0 10px}
+  .lede{font-size:17px;color:#3d4149;margin:0 0 8px;max-width:62ch}
+  .meta{font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dim);letter-spacing:.02em}
+  h2{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--dim);font-weight:600;
+     margin:64px 0 18px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+  p{margin:0 0 14px;color:#2a2e35;max-width:66ch}
+  code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+  .formula{font:14px/1.9 ui-monospace,Menlo,monospace;background:var(--soft);border:1px solid var(--line);
+           border-radius:4px;padding:14px 16px;margin:0 0 18px;color:#23262b;overflow-x:auto}
+  .formula em{color:var(--dim);font-style:normal}
+  table{width:100%;border-collapse:collapse;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;
+        font-variant-numeric:tabular-nums}
+  th{text-align:right;font-weight:500;font-size:10px;text-transform:uppercase;letter-spacing:.08em;
+     color:var(--dim);padding:0 0 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  td{text-align:right;padding:7px 0;border-bottom:1px solid #f1f2f4;white-space:nowrap}
+  tr.win td{background:#f3f7fc;font-weight:600}
+  tr.dim td{color:#9aa0a8}
+  .readout{display:flex;gap:40px;align-items:flex-end;margin:22px 0 6px;flex-wrap:wrap}
+  .k{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin-bottom:2px}
+  .v{font:34px/1.05 ui-monospace,Menlo,monospace;letter-spacing:-.02em}
+  .v small{font-size:14px;color:var(--dim);letter-spacing:0}
+  .v2{font:17px/1.3 ui-monospace,Menlo,monospace;color:#2a2e35}
+  input[type=range]{width:100%;margin:20px 0 4px;accent-color:var(--blue);height:22px}
+  .ticks{display:flex;justify-content:space-between;font:11px ui-monospace,Menlo,monospace;color:#a6abb3}
+  .tag{display:inline-block;font:11px ui-monospace,Menlo,monospace;padding:2px 7px;border-radius:3px;
+       letter-spacing:.02em}
+  .tag.red{background:#fdf1f0;color:var(--red);border:1px solid #f3d6d3}
+  .tag.green{background:#f0f8f3;color:var(--green);border:1px solid #d6ebdd}
+  .tag.grey{background:var(--soft);color:var(--dim);border:1px solid var(--line)}
+  .note{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:15px 17px;
+        font-size:14px;line-height:1.6;color:#3d4149;margin:18px 0}
+  .note b{color:var(--ink)}
+  .gap-item{padding:13px 0;border-bottom:1px solid #f1f2f4;font-size:14.5px;line-height:1.6}
+  .gap-item:last-child{border-bottom:none}
+  .gap-item .h{font-weight:600;color:var(--red);font-size:13px;letter-spacing:.01em;display:block;margin-bottom:3px}
+  footer{margin-top:72px;padding-top:18px;border-top:1px solid var(--line);
+         font:11.5px/1.75 ui-monospace,Menlo,monospace;color:#9aa0a8}
+  footer b{color:#6b7280;font-weight:500}
+  svg text{font-family:ui-monospace,Menlo,monospace}
+</style>
+</head>
+<body>
+<main>
+
+  <h1>The field on the ruled domain</h1>
+  <p class="lede">A scalar field lives in the space between a cone and the cylinder that encloses it. One number
+  sets how strongly the field wants to separate; everything else is geometry. Every quantity on this page is
+  computed from the assembled eigenvalue problem — nothing is drawn by hand.</p>
+  <div class="meta">region: r&nbsp;&le;&nbsp;1&minus;h, r&nbsp;&le;&nbsp;1, 0&nbsp;&le;&nbsp;h&nbsp;&le;&nbsp;1 &nbsp;·&nbsp;
+    10,951 nodes &nbsp;·&nbsp; no-flux on both walls</div>
+
+    <h2>1 &nbsp;The cone, and the ring the field lives in</h2>
+  <p>The domain is the gap between a cone and the cylinder that encloses it: radius 1, height 1, the cone's point at the top centre, its base the same radius as the cylinder. A horizontal slice at height h is a ring, not a disc — the space between the cone's flank at that height and the outer wall.</p>
+  <div style="margin:14px 0 6px"><svg viewBox="0 0 704 290" width="100%" role="img" aria-label="cone inside cylinder, with horizontal slices">
+<rect x="0" y="0" width="704" height="290" fill="#ffffff"/>
+<polygon points="330.0,250.0 330.0,60.0 70.0,60.0" fill="#eef1f6"/>
+<polygon points="330.0,250.0 330.0,60.0 70.0,60.0" fill="none" stroke="#16181d" stroke-width="1.4"/>
+<line x1="70" y1="60" x2="70" y2="250" stroke="#c4cbd4" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="265.0" y1="202.5" x2="330" y2="202.5" stroke="#1f5fa8" stroke-width="2"/><text x="324" y="197.5" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#1f5fa8">0.75</text><text x="64" y="206.5" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#6b7280">0.25</text><line x1="200.0" y1="155.0" x2="330" y2="155.0" stroke="#1f5fa8" stroke-width="2"/><text x="324" y="150.0" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#1f5fa8">0.50</text><text x="64" y="159.0" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#6b7280">0.50</text><line x1="135.0" y1="107.5" x2="330" y2="107.5" stroke="#1f5fa8" stroke-width="2"/><text x="324" y="102.5" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#1f5fa8">0.25</text><text x="64" y="111.5" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#6b7280">0.75</text>
+<text x="200" y="278" text-anchor="middle" font-size="11" fill="#6b7280">cylinder wall  r = 1</text>
+<text x="64" y="268" text-anchor="end" font-size="10" fill="#6b7280">0</text>
+<text x="64" y="54" text-anchor="end" font-size="10" fill="#6b7280">1</text>
+<text x="20" y="155" font-size="11" fill="#6b7280" transform="rotate(-90 20 155)">height h</text>
+<text x="346" y="250" font-size="11" fill="#16181d">cone flank</text>
+<text x="346" y="264" font-size="11" fill="#16181d">r = 1 − h</text>
+<circle cx="540" cy="155" r="88" fill="none" stroke="#16181d" stroke-width="1.2"/>
+<circle cx="540" cy="155" r="66.0" fill="#cfe0f5" stroke="#1f5fa8" stroke-width="1.6"/>
+<circle cx="540" cy="155" r="44.0" fill="none" stroke="#c4cbd4" stroke-width="1"/>
+<circle cx="540" cy="155" r="22.0" fill="none" stroke="#c4cbd4" stroke-width="1"/>
+<circle cx="540" cy="155" r="2" fill="#16181d"/>
+<text x="540" y="269" text-anchor="middle" font-size="11" fill="#6b7280">slice at h = 0.25: ring 0.75 to 1.00, width 0.75</text>
+<text x="540" y="55" text-anchor="middle" font-size="11" fill="#6b7280">seen from above</text>
+</svg></div>
+  <p class="note">The flank is r = 1 − h, so the ring at height h runs from r = 1 − h to r = 1: width 0.75 at h = 0.25, 0.50 at 0.50, 0.25 at 0.75. The field never leaves that ring and never crosses either wall. That is why its prices are quantised into a ladder instead of a continuum, and why the constant mode sits at exactly zero: a uniform field costs nothing on any of these walls.</p>
+
+  <h2>2 &nbsp;The potential, and why the docile background decays</h2>
+  <p>Everything the page computes downstream comes from one function of the density: V(ρ) = ¼(ρ − 0.25)²(ρ − 1)². It has two resting values (0.25 and 1.00) with a barrier between them, and what matters for the field is its curvature — positive curvature pushes a uniform field back to uniform, negative curvature pushes it apart into structures.</p>
+  <div style="margin:14px 0 6px"><svg viewBox="0 0 704 270" width="100%" role="img" aria-label="potential and its curvature">
+<rect x="0" y="0" width="704" height="270" fill="#ffffff"/>
+<line x1="50" y1="220" x2="368" y2="220" stroke="#16181d" stroke-width="1"/>
+<line x1="50" y1="52" x2="50" y2="220" stroke="#16181d" stroke-width="1"/>
+<polyline points="50.0,72.9 52.5,85.4 55.0,97.2 57.5,108.3 60.0,118.7 62.5,128.5 65.0,137.6 67.5,146.1 70.0,154.1 72.5,161.4 75.0,168.3 77.5,174.6 80.0,180.4 82.5,185.7 85.0,190.5 87.5,195.0 90.0,198.9 92.5,202.5 95.0,205.7 97.5,208.5 100.0,211.0 102.5,213.1 105.0,214.9 107.5,216.4 110.0,217.7 112.5,218.6 115.0,219.3 117.5,219.7 120.0,220.0 122.5,220.0 125.0,219.8 127.5,219.4 130.0,218.9 132.5,218.2 135.0,217.4 137.5,216.4 140.0,215.3 142.5,214.1 145.0,212.9 147.5,211.5 150.0,210.1 152.5,208.6 155.0,207.0 157.5,205.4 160.0,203.8 162.5,202.1 165.0,200.5 167.5,198.8 170.0,197.1 172.5,195.5 175.0,193.8 177.5,192.2 180.0,190.6 182.5,189.1 185.0,187.6 187.5,186.1 190.0,184.7 192.5,183.4 195.0,182.2 197.5,181.0 200.0,179.9 202.5,178.8 205.0,177.9 207.5,177.0 210.0,176.2 212.5,175.5 215.0,175.0 217.5,174.5 220.0,174.1 222.5,173.8 225.0,173.6 227.5,173.5 230.0,173.5 232.5,173.6 235.0,173.8 237.5,174.1 240.0,174.5 242.5,175.0 245.0,175.6 247.5,176.3 250.0,177.1 252.5,178.0 255.0,179.0 257.5,180.0 260.0,181.1 262.5,182.3 265.0,183.6 267.5,184.9 270.0,186.3 272.5,187.8 275.0,189.3 277.5,190.9 280.0,192.4 282.5,194.1 285.0,195.7 287.5,197.4 290.0,199.0 292.5,200.7 295.0,202.4 297.5,204.0 300.0,205.6 302.5,207.2 305.0,208.8 307.5,210.3 310.0,211.7 312.5,213.1 315.0,214.3 317.5,215.5 320.0,216.6 322.5,217.5 325.0,218.3 327.5,219.0 330.0,219.5 332.5,219.8 335.0,220.0 337.5,219.9 340.0,219.7 342.5,219.2 345.0,218.5 347.5,217.5 350.0,216.2" fill="none" stroke="#1f5fa8" stroke-width="2"/>
+<circle cx="121.4" cy="220.0" r="3.5" fill="#1f5fa8"/>
+<circle cx="335.7" cy="220.0" r="3.5" fill="#1f5fa8"/>
+<circle cx="228.6" cy="173.5" r="3.5" fill="#b3261e"/>
+<text x="228.6" y="163.5" text-anchor="middle" font-size="10" fill="#b3261e">barrier 0.00494</text>
+<text x="121.4" y="238" text-anchor="middle" font-size="10" fill="#6b7280">0.25</text>
+<text x="228.6" y="238" text-anchor="middle" font-size="10" fill="#6b7280">0.625</text>
+<text x="335.7" y="238" text-anchor="middle" font-size="10" fill="#6b7280">1.00</text>
+<text x="50" y="46" font-size="11" fill="#16181d">V(ρ) = ¼ (ρ − 0.25)² (ρ − 1)²</text>
+<text x="50" y="256" font-size="10" fill="#6b7280">two wells, a barrier between them</text>
+<line x1="390" y1="220" x2="708" y2="220" stroke="#16181d" stroke-width="1"/>
+<rect x="506.7" y="52" width="123.7" height="168" fill="#fbe9e7"/>
+<polyline points="50.0,66.1 52.5,70.2 55.0,74.2 57.5,78.1 60.0,82.0 62.5,85.9 65.0,89.7 67.5,93.4 70.0,97.1 72.5,100.7 75.0,104.2 77.5,107.7 80.0,111.2 82.5,114.6 85.0,117.9 87.5,121.2 90.0,124.4 92.5,127.5 95.0,130.6 97.5,133.7 100.0,136.6 102.5,139.6 105.0,142.4 107.5,145.2 110.0,148.0 112.5,150.7 115.0,153.3 117.5,155.9 120.0,158.4 122.5,160.9 125.0,163.3 127.5,165.7 130.0,167.9 132.5,170.2 135.0,172.4 137.5,174.5 140.0,176.5 142.5,178.5 145.0,180.5 147.5,182.4 150.0,184.2 152.5,186.0 155.0,187.7 157.5,189.4 160.0,191.0 162.5,192.5 165.0,194.0 167.5,195.4 170.0,196.8 172.5,198.1 175.0,199.4 177.5,200.6 180.0,201.7 182.5,202.8 185.0,203.9 187.5,204.8 190.0,205.7 192.5,206.6 195.0,207.4 197.5,208.1 200.0,208.8 202.5,209.5 205.0,210.0 207.5,210.5 210.0,211.0 212.5,211.4 215.0,211.7 217.5,212.0 220.0,212.2 222.5,212.4 225.0,212.5 227.5,212.6 230.0,212.6 232.5,212.5 235.0,212.4 237.5,212.2 240.0,212.0 242.5,211.7 245.0,211.3 247.5,210.9 250.0,210.5 252.5,209.9 255.0,209.4 257.5,208.7 260.0,208.0 262.5,207.3 265.0,206.5 267.5,205.6 270.0,204.7 272.5,203.7 275.0,202.7 277.5,201.6 280.0,200.4 282.5,199.2 285.0,198.0 287.5,196.6 290.0,195.2 292.5,193.8 295.0,192.3 297.5,190.8 300.0,189.1 302.5,187.5 305.0,185.7 307.5,184.0 310.0,182.1 312.5,180.2 315.0,178.3 317.5,176.2 320.0,174.2 322.5,172.0 325.0,169.9 327.5,167.6 330.0,165.3 332.5,163.0 335.0,160.5 337.5,158.1 340.0,155.5 342.5,153.0 345.0,150.3 347.5,147.6 350.0,144.8" fill="none" stroke="#16181d" stroke-width="2" transform="translate(340,0)"/>
+<line x1="390" y1="195.0" x2="708" y2="195.0" stroke="#6b7280" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="461.4" cy="159.8" r="3.5" fill="#1f5fa8"/>
+<circle cx="568.6" cy="212.6" r="3.5" fill="#b3261e"/>
+<text x="461.4" y="151.8" text-anchor="middle" font-size="10" fill="#1f5fa8">+0.28125</text>
+<text x="568.6" y="226.6" text-anchor="middle" font-size="10" fill="#b3261e">−0.140625</text>
+<text x="390" y="46" font-size="11" fill="#16181d">V″(ρ) = 3ρ² − 3.75ρ + 1.03125</text>
+<text x="390" y="256" font-size="10" fill="#6b7280">red band: V″ &lt; 0, 0.4085 to 0.8415 — structures grow</text>
+</svg></div>
+  <table>
+    <thead><tr><th>ρ</th><th>V(ρ)</th><th>V′(ρ)</th><th>V″(ρ)</th><th>what the field does</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">0.25</td><td class="mono">0</td><td class="mono">0</td><td class="mono">+0.28125</td><td>stable: every mode decays, measured −2.908</td></tr>
+      <tr><td class="mono">0.625</td><td class="mono">0.00494</td><td class="mono">0</td><td class="mono">−0.140625</td><td>edge: half the modes grow, the other half decay</td></tr>
+      <tr><td class="mono">1.00</td><td class="mono">0</td><td class="mono">0</td><td class="mono">+0.28125</td><td>stable again, at the other resting value</td></tr>
+    </tbody>
+  </table>
+  <p class="note">The curvature at the edge gives the drive directly: μc = a/κ = 0.140625 / 0.00234375 = <b>60.0</b>. That is the drive at which the middle of the five runs sits. The docile value 0.25 is not marginal — it is 0.408 away from the edge at ρ = 0.4085 — so a background at 0.25 is stable and does not cluster at all, which is exactly what the run measured: −2.908 where the brief's arithmetic predicted +2.146. The sign of that prediction, not its size, was the error.</p>
+  <h2>3 &nbsp;The eigenvalue problem</h2>
+  <p>Linearising the free energy about a uniform background gives one equation to solve,
+     <span class="mono">&minus;&nabla;&sup2;&phi; = &mu;&phi;</span>, with zero flux through the cone and the cylinder.
+     Each eigenvalue <span class="mono">&mu;</span> is the price of a shape: the higher it is, the more the wall
+     geometry resists it. The azimuthal family is the cheapest, and it is the only family that converged under
+     refinement, to within 1% across six grids.</p>
+  <div class="formula">
+    &mu;<sub>m</sub> &nbsp;·&nbsp; m = 0, 1, 2, … &nbsp;<em>// azimuthal wavenumber m, and its two radial harmonics</em><br>
+    &mu;(0,0) = 9.5e&minus;13 &nbsp;<em>// constant mode is neutral: the dynamics conserve mass</em><br>
+    &mu;(1) = 2.898 &nbsp; &mu;(2) = 8.940 &nbsp; &mu;(3) = 18.024 &nbsp; &mu;(4) = 28.654 &nbsp; &mu;(8) = 95.146
+  </div>
+  <div id="chart"></div>
+
+  <h2>4 &nbsp;Which mode wins</h2>
+  <p>A shape with price <span class="mono">&mu;</span> grows only if the drive exceeds its price, and then at a rate
+     proportional to the leftover. The product below is a downward parabola in <span class="mono">&mu;</span>, peaking
+     exactly at <span class="mono">&mu;&nbsp;=&nbsp;&mu;<sub>c</sub>/2</span>. So the outcome is a competition between
+     neighbouring ladder rungs — and the margin between them is the honest measure of how decided the answer is.</p>
+  <div class="formula">
+    &lambda;(&mu;) = &mu;(&mu;<sub>c</sub> &minus; &mu;) &nbsp;&nbsp;<em>// zero if &mu; &ge; &mu;<sub>c</sub></em><br>
+    m* = argmax<sub>m</sub> &lambda;(&mu;<sub>m</sub>) &nbsp;&nbsp;<em>// the rung closest to &mu;<sub>c</sub>/2 wins</em>
+  </div>
+
+  <div class="readout">
+    <div><div class="k">drive &mu;c</div><div class="v" id="r-muc">38.0</div></div>
+    <div><div class="k">winning m</div><div class="v" id="r-m">4</div></div>
+    <div><div class="k">growth rate &lambda;</div><div class="v2" id="r-lam">—</div></div>
+    <div><div class="k">margin over next</div><div class="v2" id="r-gap">—</div></div>
+  </div>
+  <input id="slider" type="range" min="3" max="220" step="0.5" value="38" aria-label="drive mu_c">
+  <div class="ticks"><span>3</span><span>50</span><span>100</span><span>150</span><span>220</span></div>
+  <div id="verdict" class="note"></div>
+  <div id="cand"></div>
+  <div id="candnote" class="note"></div>
+
+  <h2>5 &nbsp;The count as the drive rises</h2>
+  <p>Solved across the whole range: every time the drive crosses a rung, the winner changes and with it the number
+     of lobes. Windows are computed, not tabulated by hand. <span class="mono">node</span> marks a shape that has the
+     same azimuthal count but a radial node inside it — the same number of lobes, cut differently.</p>
+  <div id="windows"></div>
+
+  <h2>6 &nbsp;Does the nonlinear field do it?</h2>
+  <p>A Cahn–Hilliard evolution was run at five strengths on a 128&times;80&times;64 grid, from the same noise seed, with
+     mass conserved to 1e&minus;16 and a bit-identical rerun. The question is not whether one number matches another.
+     It is where the shape that actually formed sits among the candidates the rule ranks.</p>
+  <div id="test"></div>
+  <div class="note" id="testnote"></div>
+
+    <h2>7 &nbsp;The BLM cycle: twelve windows, one activation reading each</h2>
+  <p>The case the model is meant to describe, carried through twelve time windows from July 2013 to 2024–25. Activation rises into the Floyd protests and falls away afterwards. Every number below is a <b>declared</b> reading — supplied from outside the model, hand-set per window. Nothing on this page measures activation and no method for doing so is approved.</p>
+  <div style="margin:14px 0 6px"><svg viewBox="0 0 704 260" width="100%" role="img" aria-label="activation across twelve windows">
+<rect x="0" y="0" width="704" height="260" fill="#ffffff"/>
+<line x1="40" y1="210" x2="660" y2="210" stroke="#16181d" stroke-width="1"/>
+<line x1="40" y1="60" x2="40" y2="210" stroke="#16181d" stroke-width="1"/>
+<line x1="40" y1="135.0" x2="660" y2="135.0" stroke="#e6e7eb" stroke-width="1"/>
+<text x="34" y="214" text-anchor="end" font-size="9" fill="#6b7280">0</text>
+<text x="34" y="138.0" text-anchor="end" font-size="9" fill="#6b7280">0.5</text>
+<text x="34" y="64" text-anchor="end" font-size="9" fill="#6b7280">1</text>
+<polyline points="60.0,165.0 114.0,105.0 168.0,120.0 222.0,127.5 276.0,172.5 330.0,60.0 384.0,75.0 438.0,97.5 492.0,127.5 546.0,142.5 600.0,165.0 654.0,172.5" fill="none" stroke="#1f5fa8" stroke-width="1.8"/>
+<circle cx="60" cy="165.0" r="4" fill="#1f5fa8"/><circle cx="114" cy="105.0" r="2.5" fill="#1f5fa8"/><circle cx="168" cy="120.0" r="2.5" fill="#1f5fa8"/><circle cx="222" cy="127.5" r="2.5" fill="#1f5fa8"/><circle cx="276" cy="172.5" r="2.5" fill="#1f5fa8"/><circle cx="330" cy="60.0" r="4" fill="#b3261e"/><circle cx="384" cy="75.0" r="2.5" fill="#1f5fa8"/><circle cx="438" cy="97.5" r="2.5" fill="#1f5fa8"/><circle cx="492" cy="127.5" r="2.5" fill="#1f5fa8"/><circle cx="546" cy="142.5" r="2.5" fill="#1f5fa8"/><circle cx="600" cy="165.0" r="2.5" fill="#1f5fa8"/><circle cx="654" cy="172.5" r="4" fill="#1f5fa8"/><text x="65" y="159.0" font-size="9" fill="#16181d">0.30</text><text x="119" y="99.0" font-size="9" fill="#16181d">0.70</text><text x="173" y="114.0" font-size="9" fill="#16181d">0.60</text><text x="227" y="121.5" font-size="9" fill="#16181d">0.55</text><text x="281" y="166.5" font-size="9" fill="#16181d">0.25</text><text x="335" y="54.0" font-size="9" fill="#16181d">1.00</text><text x="389" y="69.0" font-size="9" fill="#16181d">0.90</text><text x="443" y="91.5" font-size="9" fill="#16181d">0.75</text><text x="497" y="121.5" font-size="9" fill="#16181d">0.55</text><text x="551" y="136.5" font-size="9" fill="#16181d">0.45</text><text x="605" y="159.0" font-size="9" fill="#16181d">0.30</text><text x="659" y="166.5" font-size="9" fill="#16181d">0.25</text><text x="60" y="232" text-anchor="middle" font-size="9" fill="#6b7280">0</text><text x="114" y="232" text-anchor="middle" font-size="9" fill="#6b7280">1</text><text x="168" y="232" text-anchor="middle" font-size="9" fill="#6b7280">2</text><text x="222" y="232" text-anchor="middle" font-size="9" fill="#6b7280">3</text><text x="276" y="232" text-anchor="middle" font-size="9" fill="#6b7280">4</text><text x="330" y="232" text-anchor="middle" font-size="9" fill="#6b7280">5</text><text x="384" y="232" text-anchor="middle" font-size="9" fill="#6b7280">6</text><text x="438" y="232" text-anchor="middle" font-size="9" fill="#6b7280">7</text><text x="492" y="232" text-anchor="middle" font-size="9" fill="#6b7280">8</text><text x="546" y="232" text-anchor="middle" font-size="9" fill="#6b7280">9</text><text x="600" y="232" text-anchor="middle" font-size="9" fill="#6b7280">10</text><text x="654" y="232" text-anchor="middle" font-size="9" fill="#6b7280">11</text>
+<text x="60" y="250" text-anchor="start" font-size="10" fill="#6b7280">before · Jul 2013</text>
+<text x="330.0" y="250" text-anchor="middle" font-size="10" fill="#b3261e">during · May–Jun 2020</text>
+<text x="660" y="250" text-anchor="end" font-size="10" fill="#6b7280">after · 2024–25</text>
+</svg></div>
+  <table>
+    <thead><tr><th>window</th><th>date</th><th>activation L2</th></tr></thead>
+    <tbody><tr><td class="mono">0</td><td>Jul 2013</td><td class="mono">0.30</td></tr><tr><td class="mono">1</td><td>Aug–Nov 2014</td><td class="mono">0.70</td></tr><tr><td class="mono">2</td><td>Apr–Aug 2015</td><td class="mono">0.60</td></tr><tr><td class="mono">3</td><td>Jul 2016</td><td class="mono">0.55</td></tr><tr><td class="mono">4</td><td>2017–19</td><td class="mono">0.25</td></tr><tr><td class="mono">5</td><td>May–Jun 2020</td><td class="mono">1.00</td></tr><tr><td class="mono">6</td><td>Jul–Aug 2020</td><td class="mono">0.90</td></tr><tr><td class="mono">7</td><td>Sep–Dec 2020</td><td class="mono">0.75</td></tr><tr><td class="mono">8</td><td>2021</td><td class="mono">0.55</td></tr><tr><td class="mono">9</td><td>2022</td><td class="mono">0.45</td></tr><tr><td class="mono">10</td><td>2023</td><td class="mono">0.30</td></tr><tr><td class="mono">11</td><td>2024–25</td><td class="mono">0.25</td></tr></tbody>
+  </table>
+  <p class="note">The shape worth noticing is not the peak. It is that the same reading, 0.25, appears twice — in the 2017–19 lull and again at 2024–25 — with 1.00 in between. The system returned to the value it started from, which is what makes this a cycle rather than a spike. The model on this page says nothing yet about that trajectory: it prices shapes on the cone, and the connection from those prices to a reading of 0.25 or 1.00 is not established.</p>
+
+  <h2>8 &nbsp;What this page does not compute</h2>
+  <div class="gap-item">
+    <span class="h">The background the field sits in</span>
+    As written, the uniform state is stable: curvature there is <span class="mono">+0.28125</span>, and the measured
+    decay at the strongest drive is <span class="mono">&minus;2.908</span> against a predicted
+    <span class="mono">+2.146</span>. Perturbations die; nothing patterns. Every clustering result above is obtained by
+    placing the background at the spinodal point <span class="mono">0.625</span>, where curvature is
+    <span class="mono">0.14062</span>. Whether docility is a resting state that must be pushed, or a state always
+    perched on that edge, is a question for the theory, not for this calculation.
+  </div>
+  <div class="gap-item">
+    <span class="h">Vertical layering — withdrawn</span>
+    The ladder has a second family: shapes that stack in bands by height. Its eigenvalues did not converge across six
+    grids (15.5 to 19.2 with no trend, from 4,801 to 38,401 nodes), so nothing here uses them. The prediction that the
+    field would stratify before its third lobe is retracted; the nonlinear runs never produced a second layer at any
+    strength.
+  </div>
+  <div class="gap-item">
+    <span class="h">&mu;c itself — never fitted to an observation</span>
+    Nothing inside the theory fixes the drive. Every count on this page is a conditional: <em>if</em> the drive is this,
+    <em>then</em> that many lobes. No real cluster count has ever been read off a text and inverted. Until one is, this
+    model makes no contact with the world and makes no claim about which row of the table the world sits on.
+  </div>
+
+  <footer>
+    <b>ladder</b> spectrum_cylinder_R1.json — <b>convergence</b> six grids, 4,801&ndash;38,401 nodes<br>
+    <b>nonlinear</b> CH-RESULTS.md, ch_results.json — settled counts read from the run, not recomputed here<br>
+    <b>record</b> RESULTS.md (correction appended 2026-10-31) — run folder 20261031-docility-field
+  </footer>
+
+</main>
+
+<script type="application/json" id="data">
+{"lat":{"0":[0.0,11.904053,37.725737],"1":[2.898391,17.171012,47.836904],"2":[8.939956,23.775234,58.736116],"3":[18.023543,31.802269,67.412751],"4":[28.654384,42.782712,78.189968],"5":[41.927994,55.783373,93.414386],"6":[57.438077,71.434428,108.037798],"7":[74.631627,90.298622,125.407082],"8":[95.146054,110.485661,146.044344],"9":[116.470215,133.300741,168.053852],"10":[140.320223,157.763073,192.454607],"11":[167.032042,184.383410,219.406467],"12":[193.444923,214.177416,246.608227],"13":[225.554421,245.122285,279.363574],"14":[257.625406,278.909326,311.880851],"15":[292.548510,315.031813,349.832528]},"ch":[{"muc":12,"rec":1,"meas":1},{"muc":30,"rec":3,"meas":3},{"muc":60,"rec":4,"meas":4},{"muc":120,"rec":6,"meas":6},{"muc":200,"rec":8,"meas":8}]}
+</script>
+<script>
+(function(){
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const GRID = 2.79;                       // max discretisation deviation of the ladder, percent
+  const C = [];
+  for (const m in D.lat) D.lat[m].forEach((mu,b)=>C.push({m:+m,b:Math.min(b,9),mu}));
+  C.sort((a,b)=>a.mu-b.mu);
+
+  const lam = (c,muc) => muc > c.mu ? c.mu*(muc-c.mu) : -Infinity;
+  function ranked(muc){
+    return C.filter(c=>muc>c.mu).map(c=>({...c,l:lam(c,muc)})).sort((a,b)=>b.l-a.l);
+  }
+  const f1 = x => x.toFixed(1), f2 = x => x.toFixed(2), f3 = x => x.toFixed(3);
+
+  /* ---------- 1. ladder chart ---------- */
+  function chart(sel){
+    const W=760,H=300,L=54,R=14,T=16,B=34;
+    const xs=m=>L+(m/15)*(W-L-R), ys=mu=>H-B-(Math.min(mu,320)/320)*(H-T-B);
+    let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="eigenvalue ladder">`;
+    for(const mu of [0,100,200,300]){
+      s+=`<line x1="${L}" y1="${ys(mu)}" x2="${W-R}" y2="${ys(mu)}" stroke="#eef0f3"/>`;
+      s+=`<text x="${L-8}" y="${ys(mu)+4}" fill="#a6abb3" font-size="10" text-anchor="end">${mu}</text>`;
+    }
+    for(const m of [0,3,6,9,12,15]){
+      s+=`<text x="${xs(m)}" y="${H-B+18}" fill="#a6abb3" font-size="10" text-anchor="middle">${m}</text>`;
+    }
+    s+=`<text x="${L}" y="${H-4}" fill="#8b919a" font-size="10">azimuthal wavenumber m</text>`;
+    s+=`<text x="${L}" y="${T-2}" fill="#8b919a" font-size="10">price &mu;</text>`;
+    const shapes=['#c9ced6','#b9c6d6','#a8bbd1'];
+    for(let b=0;b<3;b++){
+      const pts=C.filter(c=>c.b===b).sort((p,q)=>p.m-q.m);
+      s+=`<polyline fill="none" stroke="${b===0?'#1f5fa8':'#c4cbd4'}" stroke-width="${b===0?1.6:1}" points="${
+        pts.map(p=>`${xs(p.m)},${ys(p.mu)}`).join(' ')}"/>`;
+    }
+    for(const c of C){
+      if(c.b>2) continue;
+      s+=`<circle cx="${xs(c.m)}" cy="${ys(c.mu)}" r="${c.b===0?3:2}" fill="${c.b===0?'#1f5fa8':'#b3bcc8'}"/>`;
+    }
+    if(sel){
+      s+=`<line x1="${xs(sel.m)}" y1="${ys(sel.mu)}" x2="${xs(sel.m)}" y2="${H-B}" stroke="#b3261e" stroke-width="1" stroke-dasharray="3 3"/>`;
+      s+=`<circle cx="${xs(sel.m)}" cy="${ys(sel.mu)}" r="5.5" fill="none" stroke="#b3261e" stroke-width="1.6"/>`;
+      s+=`<text x="${xs(sel.m)+9}" y="${ys(sel.mu)-8}" fill="#b3261e" font-size="11">m=${sel.m}</text>`;
+    }
+    s+='</svg>';
+    document.getElementById('chart').innerHTML=s;
+  }
+
+  /* ---------- 2. live selection ---------- */
+  function update(muc){
+    const r=ranked(muc), w=r[0], n=r[1];
+    const gap=n?100*(w.l-n.l)/n.l:Infinity;
+    document.getElementById('r-muc').textContent=f1(muc);
+    document.getElementById('r-m').textContent=w.m;
+    document.getElementById('r-lam').textContent=f2(w.l);
+    document.getElementById('r-gap').textContent=isFinite(gap)?gap.toFixed(1)+'%':'—';
+    chart(w);
+
+    const tie = !isFinite(gap) || gap < GRID;
+    const vd = document.getElementById('verdict');
+    if (!isFinite(gap)) {
+      vd.innerHTML = `<b>Nothing competes yet.</b> Below the first rung (${f3(C.filter(c=>c.mu>0)[0].mu)}) only one shape can grow, so there is no choice to make.`;
+    } else if (tie) {
+      vd.innerHTML = `<b>Inside the ladder's own error.</b> The next rung down is ${gap.toFixed(1)}% behind, against a ${GRID}% discretisation error. The arithmetic cannot order the last two here.`;
+    } else {
+      vd.innerHTML = `<b>Separated.</b> The next rung down is ${gap.toFixed(1)}% behind, outside the ${GRID}% ladder error. &mu;c/2 = ${f2(muc/2)} sits nearest the ${f2(w.mu)} rung.`;
+    }
+
+    const ms = marginStats();
+    document.getElementById('candnote').innerHTML =
+      `Read across the whole range this list is crowded. The margin over the next rung has a median of <b>${ms.med.toFixed(2)}%</b>,
+       and sits inside the ladder's ${GRID}% error at <b>${ms.share}%</b> of drives. So the rule reliably eliminates most of the
+       forty-eight candidates and then cannot separate the last two. What survives is roughly how many lobes there are,
+       <span class="mono">m &asymp; &radic;(&mu;c/2.5)</span>, not which of two shapes carries them.`;
+
+    const rows=r.slice(0,6).map((c,i)=>{
+      const sub=muc-c.mu;
+      return `<tr class="${i===0?'win':''}">
+        <td>${c.m}${c.b?' <span style="color:#9aa0a8">node ${c.b}</span>':''}</td>
+        <td>${f3(c.mu)}</td><td>${f3(sub)}</td><td>${f2(c.l)}</td>
+        <td style="text-align:right;color:#7a8088">${f3(c.mu)} &times; ${f3(sub)}</td></tr>`;
+    }).join('');
+    document.getElementById('cand').innerHTML=
+      `<table><thead><tr><th>winning order</th><th>&mu;</th><th>&mu;c &minus; &mu;</th><th>&lambda;</th>
+       <th style="text-align:right">arithmetic</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+  function marginStats(){
+    const g=[];
+    for(let k=60;k<=4400;k++){
+      const r=ranked(k*0.05);
+      if(r.length<2||r[1].l<=0) continue;
+      g.push(100*(r[0].l-r[1].l)/r[1].l);
+    }
+    g.sort((a,b)=>a-b);
+    return {med:g[Math.floor(g.length/2)], share:(100*g.filter(x=>x<GRID).length/g.length).toFixed(0)};
+  }
+
+  const sl=document.getElementById('slider');
+  sl.addEventListener('input',()=>update(+sl.value));
+  update(+sl.value);
+
+  /* ---------- 3. windows ---------- */
+  const wins=[];
+  for(let muc=3;muc<=220;muc+=0.05){
+    const w=ranked(muc)[0]; if(!w) continue;
+    const k=w.m+':'+w.b;
+    if(!wins.length||wins[wins.length-1].k!==k) wins.push({k,m:w.m,b:w.b,lo:muc,hi:muc});
+    else wins[wins.length-1].hi=muc;
+  }
+  document.getElementById('windows').innerHTML=
+    `<table><thead><tr><th>drive &mu;c</th><th>count</th><th>shape</th><th>&mu; of that rung</th></tr></thead><tbody>${
+    wins.map(w=>`<tr><td>${f1(w.lo)} &ndash; ${f1(w.hi)}</td><td>${w.m}</td>
+      <td>${w.b?`node ${w.b}`:'<span style="color:#8b919a">plain</span>'}</td><td>${f3(C.find(c=>c.m===w.m&&Math.min(c.b,9)===w.b).mu)}</td></tr>`).join('')
+    }</tbody></table>`
+
+  /* ---------- 4. the test ---------- */
+  let rows='';
+  for(const c of D.ch){
+    const r=ranked(c.muc), top=r[0];
+    const idx=r.findIndex(x=>x.m===c.meas && x.b===0);
+    const pct=100*r[idx].l/top.l;
+    const mg=(r.length>1 && r[1].l>0) ? 100*(top.l-r[1].l)/r[1].l : Infinity;
+    const verdict = idx===0 ? '<span class="tag green">exact</span>'
+                  : (idx<=1 ? '<span class="tag grey">top two</span>'
+                            : '<span class="tag red">misses</span>');
+    rows+=`<tr><td>${c.muc}</td><td>${c.rec}</td>
+      <td>${top.m}${top.b?' <span style="color:#9aa0a8">n'+top.b+'</span>':''}</td>
+      <td>${isFinite(mg)?mg.toFixed(1)+'%':'&mdash;'}</td>
+      <td>${c.meas}</td><td>${idx+1} of ${r.length}</td>
+      <td>${pct.toFixed(1)}%</td><td>${verdict}</td></tr>`;
+  }
+  document.getElementById('test').innerHTML=
+    `<table><thead><tr><th>&mu;c</th><th>recorded m*</th><th>rule's first</th><th>margin</th>
+     <th>settled lobes</th><th>settled rank</th><th>rate vs top</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+  document.getElementById('testnote').innerHTML=
+    `Five runs, and five times the settled field landed on one of the rule's top two candidates — rank 2 of 4, 2 of 8,
+     1 of 16, 2 of 26, 1 of 36. Where the rule's first choice was a plain lobe (60, 200) the count matched exactly. Where
+     its first choice carried a radial node (30, 120) the field ignored the node and kept the lobe count of the runner-up,
+     and no run at any strength produced a node at all. <b>The count is what survives; the radial structure the rule
+     prefers is never made.</b> The recorded column reads 1 at &mu;c = 12 because it lists the runner-up, at that drive
+     the widest margin of the five (3.7%).`;
+})();
+</script>
+</body>
+</html>

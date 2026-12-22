@@ -1,0 +1,421 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Obelisk Tracker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: issue list on the left, the open issue on the right; one column on phones. */
+:root {
+  --bg: #f3f4f7; --surface: #ffffff; --sunk: #eceef3; --fg: #1a1e29; --muted: #5b6375; --line: #dcdfe7;
+  --accent: #2c43c0; --accent-fg: #ffffff; --danger: #b3261e;
+  --s-open: #1d7f47; --s-progress: #a35f00; --s-review: #7238b8; --s-done: #3d5a8c; --s-wont: #7d828d;
+  --f-ui: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --r: 8px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111319; --surface: #191c24; --sunk: #14161d; --fg: #e5e7ee; --muted: #98a0b1; --line: #2a2e3a;
+  --accent: #8a9bff; --accent-fg: #0f1222; --danger: #ff8a80;
+  --s-open: #5cc98a; --s-progress: #f0a845; --s-review: #b98cf0; --s-done: #8fa8d8; --s-wont: #8d929d;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111319; --surface: #191c24; --sunk: #14161d; --fg: #e5e7ee; --muted: #98a0b1; --line: #2a2e3a;
+  --accent: #8a9bff; --accent-fg: #0f1222; --danger: #ff8a80;
+  --s-open: #5cc98a; --s-progress: #f0a845; --s-review: #b98cf0; --s-done: #8fa8d8; --s-wont: #8d929d;
+  color-scheme: dark }
+
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-ui); font-size: 14px; line-height: 1.45; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--f-mono); font-size: 12.5px; }
+.muted { color: var(--muted); }
+
+.app { display: flex; flex-direction: column; height: 100%; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 1320px; margin: 0 auto; box-sizing: border-box; }
+header.top { display: flex; align-items: center; gap: 12px; padding-block: 16px 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: baseline; gap: 10px; margin-right: auto; }
+.brand h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+.brand .sub { color: var(--muted); font-size: 13px; }
+.mark { width: 10px; height: 22px; background: var(--fg); clip-path: polygon(50% 0, 100% 14%, 100% 100%, 0 100%, 0 14%); align-self: center; }
+
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r); padding: 6px 12px; cursor: pointer; font-weight: 500; }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+.btn.ghost:hover { color: var(--fg); background: var(--sunk); }
+.btn:disabled { opacity: .5; cursor: default; }
+
+.toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding-bottom: 12px; }
+.tabs { display: flex; gap: 2px; background: var(--sunk); border: 1px solid var(--line); border-radius: var(--r); padding: 2px; overflow-x: auto; max-width: 100%; }
+.tab { border: 0; background: transparent; padding: 5px 10px; border-radius: 6px; cursor: pointer; white-space: nowrap; color: var(--muted); font-weight: 500; }
+.tab[aria-pressed="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+.tab .n { font-variant-numeric: tabular-nums; margin-left: 4px; opacity: .7; }
+.field { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r); padding: 6px 10px; min-width: 0; }
+.search { flex: 1 1 200px; }
+
+.split { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; padding-bottom: 16px; }
+.pane { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; min-height: 0; overflow: auto; }
+@media (max-width: 860px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .split.has-sel .list-pane { display: none; }
+  .split:not(.has-sel) .detail-pane { display: none; }
+}
+@media (min-width: 861px) { .back { display: none; } }
+
+ul.issues { list-style: none; margin: 0; padding: 0; }
+.row { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 4px 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); cursor: pointer; align-items: start; }
+.row:hover { background: var(--sunk); }
+.row[aria-current="true"] { background: color-mix(in srgb, var(--accent) 9%, var(--surface)); }
+.row .dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--s); margin-top: 4px; box-sizing: border-box; }
+.row .dot.filled { background: var(--s); }
+.row .title { font-weight: 600; overflow-wrap: anywhere; }
+.row .num { color: var(--muted); font-weight: 400; margin-right: 6px; font-variant-numeric: tabular-nums; }
+.row .meta { grid-column: 2 / 4; display: flex; gap: 6px 10px; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: 12.5px; }
+.row .right { color: var(--muted); font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.chip { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; font-size: 12px; line-height: 20px; background: var(--sunk); color: var(--fg); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip.branch { font-family: var(--f-mono); font-size: 11.5px; border-radius: 4px; }
+.chip.ref { font-family: var(--f-mono); font-size: 11.5px; border-radius: 4px; background: transparent; }
+.pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 2px 10px; font-weight: 600; font-size: 12.5px; color: var(--s); background: color-mix(in srgb, var(--s) 14%, transparent); }
+.prio { font-family: var(--f-mono); font-size: 11.5px; font-weight: 500; color: var(--danger); }
+.owner { font-weight: 600; color: var(--fg); }
+.prio.p2 { color: var(--s-progress); } .prio.p3 { color: var(--muted); }
+
+.s-open { --s: var(--s-open); } .s-progress { --s: var(--s-progress); } .s-review { --s: var(--s-review); } .s-done { --s: var(--s-done); } .s-wont { --s: var(--s-wont); }
+
+.empty { padding: 40px 24px; text-align: center; color: var(--muted); display: grid; gap: 10px; justify-items: center; }
+.empty strong { color: var(--fg); font-size: 15px; }
+
+.detail { padding: 18px 20px 24px; display: grid; gap: 18px; }
+.dhead { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.dhead .grow { margin-right: auto; }
+.dtitle { font-size: 21px; font-weight: 700; margin: 0; text-wrap: balance; overflow-wrap: anywhere; letter-spacing: -0.01em; }
+.dtitle .num { color: var(--muted); font-weight: 400; }
+.props { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px 14px; padding: 14px; background: var(--sunk); border-radius: var(--r); border: 1px solid var(--line); }
+.prop { display: grid; gap: 4px; min-width: 0; }
+.prop label, .label { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+.prop .field { width: 100%; box-sizing: border-box; }
+.prop.wide { grid-column: 1 / -1; }
+.body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; max-width: 72ch; }
+.body.none { color: var(--muted); font-style: italic; }
+textarea.field { width: 100%; box-sizing: border-box; resize: vertical; min-height: 110px; line-height: 1.5; }
+input.field.title-input { width: 100%; box-sizing: border-box; font-size: 17px; font-weight: 600; }
+.section { display: grid; gap: 8px; }
+.section-head { display: flex; align-items: center; gap: 8px; }
+.section-head .label { margin-right: auto; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+
+.thread { display: grid; gap: 10px; }
+.comment { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.comment .ch { background: var(--sunk); padding: 6px 12px; font-size: 12.5px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
+.comment .ch b { color: var(--fg); font-weight: 600; }
+.comment .cb { padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.comment.event { border: 0; color: var(--muted); font-size: 12.5px; padding-left: 12px; }
+.foot { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 12px; }
+.notice { padding: 10px 14px; border-radius: var(--r); background: var(--sunk); border: 1px solid var(--line); color: var(--muted); }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--fg); color: var(--bg); padding: 8px 14px; border-radius: var(--r); font-weight: 500; z-index: 20; }
+@media (prefers-reduced-motion: no-preference) { .row, .btn, .tab { transition: background .12s, border-color .12s; } }
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><h1>Obelisk Tracker</h1><span class="sub">Work items for the Obelisk repo</span></div>
+    <button class="btn primary" id="newBtn" type="button">New issue</button>
+  </header>
+  <div class="toolbar">
+    <div class="tabs" id="tabs" role="group" aria-label="Filter by status"></div>
+    <input class="field search" id="q" type="search" placeholder="Search titles, labels, branches, claim IDs" aria-label="Search issues">
+    <select class="field" id="labelFilter" aria-label="Filter by label"><option value="">All labels</option></select>
+  </div>
+  <div class="split" id="split">
+    <section class="pane list-pane" aria-label="Issues"><ul class="issues" id="list"></ul><div id="listEmpty"></div></section>
+    <section class="pane detail-pane" id="detail" aria-label="Issue detail"></section>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const STATUSES = [
+  { k: "open", n: "Open" }, { k: "progress", n: "In progress" }, { k: "review", n: "In review" },
+  { k: "done", n: "Done" }, { k: "wont", n: "Won't do" },
+];
+const SNAME = Object.fromEntries(STATUSES.map(s => [s.k, s.n]));
+const TABS = [
+  { k: "active", n: "Active", match: s => s === "open" || s === "progress" || s === "review" },
+  { k: "open", n: "Open", match: s => s === "open" },
+  { k: "progress", n: "In progress", match: s => s === "progress" },
+  { k: "review", n: "In review", match: s => s === "review" },
+  { k: "closed", n: "Closed", match: s => s === "done" || s === "wont" },
+  { k: "all", n: "All", match: () => true },
+];
+const PRIOS = [["", "None"], ["p1", "P1 · urgent"], ["p2", "P2 · normal"], ["p3", "P3 · someday"]];
+const AGENTS = [["", "Unassigned"], ["will", "Will"], ["lead", "Lead session"], ["alpha-trion", "Alpha Trion · theory"], ["ratchet", "Ratchet · software"],
+  ["quintus-prime", "Quintus Prime · protocols"], ["skyfire", "Skyfire · sources"], ["starscream", "Starscream · review"], ["compass-47", "Compass-47 · adviser"]];
+const ANAME = Object.fromEntries(AGENTS.map(([k, n]) => [k, n.split(" · ")[0]]));
+
+const st = { db: null, user: null, me: null, issues: [], loaded: false, failed: "", tab: "active", q: "", label: "", sel: null, mode: "view", comments: [], unsubC: null, creating: false };
+try { st.tab = localStorage.getItem("ot.tab") || "active"; } catch (e) {}
+
+const $ = id => document.getElementById(id);
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "value") el.value = v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  return el;
+}
+const splitList = s => String(s || "").split(",").map(x => x.trim()).filter(Boolean);
+function ago(t) {
+  if (!t) return "";
+  const s = (Date.now() - t) / 1000;
+  if (s < 60) return "just now";
+  if (s < 3600) return Math.floor(s / 60) + "m ago";
+  if (s < 86400) return Math.floor(s / 3600) + "h ago";
+  if (s < 86400 * 30) return Math.floor(s / 86400) + "d ago";
+  return new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+}
+const fullDate = t => t ? new Date(t).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "";
+let toastT;
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2200); }
+
+function who(uid) { return h("span", { "data-uid": uid || "" }, uid === "claude" ? "Claude" : "Someone"); }
+async function fillNames() {
+  const els = [...document.querySelectorAll("[data-uid]")];
+  const ids = [...new Set(els.map(e => e.dataset.uid).filter(x => x && x !== "claude"))];
+  if (!ids.length || !st.user) return;
+  try {
+    const ps = await st.user.profiles(ids);
+    for (const e of els) { const p = ps[e.dataset.uid]; if (p) e.textContent = p.isMe ? (p.name || "You") + " (you)" : (p.name || "Someone"); }
+  } catch (e) {}
+}
+
+function visible() {
+  const tab = TABS.find(t => t.k === st.tab) || TABS[0];
+  const q = st.q.toLowerCase();
+  return st.issues.filter(i => tab.match(i.status))
+    .filter(i => !st.label || (i.labels || []).includes(st.label))
+    .filter(i => !q || [ "#" + i.num, i.title, i.body, i.branch, i.owner, i.reviewer, ...(i.labels || []), ...(i.refs || []) ].join(" ").toLowerCase().includes(q))
+    .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+}
+
+function renderTabs() {
+  $("tabs").replaceChildren(...TABS.map(t => h("button", {
+    class: "tab", type: "button", "aria-pressed": String(st.tab === t.k),
+    onclick: () => { st.tab = t.k; try { localStorage.setItem("ot.tab", t.k); } catch (e) {} renderList(); renderTabs(); },
+  }, t.n, h("span", { class: "n" }, st.issues.filter(i => t.match(i.status)).length))));
+  const labels = [...new Set(st.issues.flatMap(i => i.labels || []))].sort();
+  const sel = $("labelFilter");
+  sel.replaceChildren(h("option", { value: "" }, "All labels"), ...labels.map(l => h("option", { value: l }, l)));
+  sel.value = labels.includes(st.label) ? st.label : "";
+}
+
+function renderList() {
+  const list = $("list"), empty = $("listEmpty");
+  const rows = visible();
+  list.replaceChildren(...rows.map(i => {
+    const closed = i.status === "done" || i.status === "wont";
+    return h("li", { class: "row s-" + i.status, "aria-current": String(st.sel === i.id), tabindex: "0",
+      onclick: () => select(i.id), onkeydown: e => { if (e.key === "Enter") select(i.id); } },
+      h("span", { class: "dot" + (closed ? " filled" : ""), title: SNAME[i.status] }),
+      h("span", { class: "title" }, h("span", { class: "num" }, "#" + i.num), i.title),
+      h("span", { class: "right", title: fullDate(i.updatedAt) }, ago(i.updatedAt)),
+      h("span", { class: "meta" },
+        i.priority ? h("span", { class: "prio " + i.priority }, i.priority.toUpperCase()) : null,
+        i.owner ? h("span", { class: "owner" }, ANAME[i.owner] || i.owner) : null,
+        (i.labels || []).map(l => h("span", { class: "chip" }, l)),
+        i.branch ? h("span", { class: "chip branch", title: i.branch }, i.branch) : null,
+        i.comments ? h("span", null, i.comments + (i.comments === 1 ? " comment" : " comments")) : null));
+  }));
+  empty.replaceChildren();
+  if (st.failed) empty.append(h("div", { class: "empty" }, h("strong", null, "Issues can't load here"), h("span", null, st.failed)));
+  else if (!st.loaded) empty.append(h("div", { class: "empty" }, h("span", null, "Loading issues…")));
+  else if (!st.issues.length) empty.append(h("div", { class: "empty" }, h("strong", null, "No issues yet"), h("span", null, "Track a piece of work with New issue. Claude can add and update issues from any session too.")));
+  else if (!rows.length) empty.append(h("div", { class: "empty" }, h("span", null, "No issues match this filter.")));
+}
+
+function select(id) {
+  if (st.sel !== id) { st.mode = "view"; st.creating = false; }
+  st.sel = id; subComments(); renderList(); renderDetail();
+  const i = st.issues.find(x => x.id === id);
+  try { if (i) history.replaceState(null, "", "#i" + i.num); } catch (e) {}
+}
+function closeDetail() { st.sel = null; st.creating = false; if (st.unsubC) { st.unsubC(); st.unsubC = null; } renderList(); renderDetail(); }
+
+function subComments() {
+  if (st.unsubC) { st.unsubC(); st.unsubC = null; }
+  st.comments = [];
+  if (!st.db || !st.sel) return;
+  st.unsubC = st.db.collection("issues/" + st.sel + "/comments").onSnapshot(snap => {
+    st.comments = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.at || 0) - (b.at || 0));
+    if (st.mode === "view") renderDetail(true);
+  }, () => {});
+}
+
+async function patch(id, data, event) {
+  try {
+    await st.db.doc("issues/" + id).update({ ...data, updatedAt: Date.now() });
+    if (event) await addComment(id, event, "event");
+    return true;
+  } catch (e) { toast(e && e.code === "not_granted" ? "You can view this tracker but not edit it." : "That change didn't save. Try again."); return false; }
+}
+async function addComment(id, text, kind) {
+  const i = st.issues.find(x => x.id === id);
+  await st.db.collection("issues/" + id + "/comments").add({ text, kind: kind || "comment", author: st.me, at: Date.now() });
+  if (kind !== "event") await st.db.doc("issues/" + id).update({ comments: (i && i.comments || 0) + 1, updatedAt: Date.now() });
+}
+
+function propSelect(id, label, opts, val, onchange) {
+  return h("div", { class: "prop" }, h("label", { for: id }, label),
+    h("select", { class: "field", id, onchange: e => onchange(e.target.value) }, opts.map(([v, n]) => { const o = h("option", { value: v }, n); if (v === val) o.selected = true; return o; })));
+}
+function propInput(id, label, val, placeholder, onsave, wide) {
+  let orig = val;
+  return h("div", { class: "prop" + (wide ? " wide" : "") }, h("label", { for: id }, label),
+    h("input", { class: "field" + (id.includes("branch") || id.includes("refs") ? " mono" : ""), id, value: val, placeholder,
+      onkeydown: e => { if (e.key === "Enter") e.target.blur(); },
+      onblur: e => { if (e.target.value !== orig) { orig = e.target.value; onsave(e.target.value); } } }));
+}
+
+function renderDetail(keepScroll) {
+  const pane = $("detail");
+  $("split").classList.toggle("has-sel", !!(st.sel || st.creating));
+  const top = pane.scrollTop;
+  if (st.creating) { pane.replaceChildren(newForm()); $("n-title").focus(); return; }
+  const i = st.issues.find(x => x.id === st.sel);
+  if (!i) {
+    pane.replaceChildren(h("div", { class: "empty" }, h("strong", null, "Pick an issue"),
+      h("span", null, "Its description, linked branch and claim IDs, and discussion show here.")));
+    return;
+  }
+  const closed = i.status === "done" || i.status === "wont";
+  const d = h("div", { class: "detail" });
+  d.append(h("div", { class: "dhead" },
+    h("button", { class: "btn ghost back", type: "button", onclick: closeDetail }, "← Issues"),
+    h("span", { class: "pill s-" + i.status }, SNAME[i.status]),
+    h("span", { class: "grow muted" }, "Opened by ", who(i.author), " · ", h("span", { title: fullDate(i.createdAt) }, ago(i.createdAt))),
+    closed
+      ? h("button", { class: "btn", type: "button", onclick: () => patch(i.id, { status: "open" }, "Reopened") }, "Reopen")
+      : h("button", { class: "btn", type: "button", onclick: () => patch(i.id, { status: "done" }, "Marked done") }, "Mark done")));
+
+  if (st.mode === "edit") {
+    const t = h("input", { class: "field title-input", id: "e-title", value: i.title, "aria-label": "Title" });
+    const b = h("textarea", { class: "field", id: "e-body", rows: "10", "aria-label": "Description" }); b.value = i.body || "";
+    d.append(t, b, h("div", { class: "actions" },
+      h("button", { class: "btn ghost", type: "button", onclick: () => { st.mode = "view"; renderDetail(); } }, "Cancel"),
+      h("button", { class: "btn primary", type: "button", onclick: async () => {
+        const title = t.value.trim(); if (!title) { t.focus(); return; }
+        if (await patch(i.id, { title, body: b.value.trim() })) { st.mode = "view"; toast("Saved"); renderDetail(); }
+      } }, "Save")));
+  } else {
+    d.append(h("div", { class: "section" },
+      h("div", { class: "section-head" }, h("h2", { class: "dtitle" }, h("span", { class: "num" }, "#" + i.num + " "), i.title)),
+      h("div", { class: "section-head" }, h("span", { class: "label" }, "Description"),
+        h("button", { class: "btn ghost", type: "button", onclick: () => { st.mode = "edit"; renderDetail(); } }, "Edit")),
+      h("div", { class: "body" + (i.body ? "" : " none") }, i.body || "No description.")));
+  }
+
+  d.append(h("div", { class: "props" },
+    propSelect("p-status", "Status", STATUSES.map(s => [s.k, s.n]), i.status, v => patch(i.id, { status: v }, "Status → " + SNAME[v])),
+    propSelect("p-prio", "Priority", PRIOS, i.priority || "", v => patch(i.id, { priority: v })),
+    propSelect("p-owner", "Owner", AGENTS, i.owner || "", v => patch(i.id, { owner: v }, "Owner → " + (ANAME[v] || "unassigned"))),
+    propSelect("p-reviewer", "Reviewer", AGENTS, i.reviewer || "", v => patch(i.id, { reviewer: v }, "Reviewer → " + (ANAME[v] || "none"))),
+    propInput("p-labels", "Labels", (i.labels || []).join(", "), "theory, lean, package", v => patch(i.id, { labels: splitList(v) })),
+    propInput("p-branch", "Branch", i.branch || "", "claude/…", v => patch(i.id, { branch: v.trim() }), false),
+    propInput("p-refs", "Claims, commits, files", (i.refs || []).join(", "), "CL-121, TC-012, 45d41b0, RULES.md E6", v => patch(i.id, { refs: splitList(v) }), true)));
+
+  if ((i.refs || []).length) d.append(h("div", { class: "section" }, h("span", { class: "label" }, "Linked"),
+    h("div", { style: "display:flex;gap:6px;flex-wrap:wrap" }, i.refs.map(r => h("span", { class: "chip ref" }, r)))));
+
+  const thread = h("div", { class: "thread" }, st.comments.map(c => c.kind === "event"
+    ? h("div", { class: "comment event" }, who(c.author), " · ", c.text, " · ", h("span", { title: fullDate(c.at) }, ago(c.at)))
+    : h("div", { class: "comment" }, h("div", { class: "ch" }, h("b", null, who(c.author)), h("span", { title: fullDate(c.at) }, ago(c.at))), h("div", { class: "cb" }, c.text))));
+  const box = h("textarea", { class: "field", id: "c-new", rows: "3", placeholder: "Add a comment", "aria-label": "New comment" });
+  const send = async (andClose) => {
+    const text = box.value.trim(); if (!text && !andClose) { box.focus(); return; }
+    try {
+      if (text) await addComment(i.id, text);
+      if (andClose) await patch(i.id, { status: "done" }, "Marked done");
+      box.value = ""; toast(andClose ? "Commented and marked done" : "Comment added");
+    } catch (e) { toast("The comment didn't save. Try again."); }
+  };
+  d.append(h("div", { class: "section" }, h("span", { class: "label" }, "Discussion"),
+    st.comments.length ? thread : h("span", { class: "muted" }, "No comments yet."),
+    box, h("div", { class: "actions" },
+      closed ? null : h("button", { class: "btn", type: "button", onclick: () => send(true) }, "Comment and mark done"),
+      h("button", { class: "btn primary", type: "button", onclick: () => send(false) }, "Comment"))));
+  d.append(h("div", { class: "foot" }, "Created ", fullDate(i.createdAt), " · Updated ", fullDate(i.updatedAt)));
+  pane.replaceChildren(d);
+  if (keepScroll) pane.scrollTop = top;
+  fillNames();
+}
+
+function newForm() {
+  const f = h("form", { class: "detail", onsubmit: async e => {
+    e.preventDefault();
+    const title = $("n-title").value.trim(); if (!title) { $("n-title").focus(); return; }
+    const btn = f.querySelector("button[type=submit]"); btn.disabled = true;
+    try {
+      let num = st.issues.reduce((m, i) => Math.max(m, i.num || 0), 0) + 1, ref;
+      for (;;) { ref = st.db.doc("issues/i" + num); if (!(await ref.get()).exists) break; num++; }
+      const now = Date.now();
+      await ref.set({ num, title, body: $("n-body").value.trim(), status: "open", priority: $("n-prio").value,
+        labels: splitList($("n-labels").value), owner: $("n-owner").value, reviewer: $("n-reviewer").value, branch: $("n-branch").value.trim(), refs: splitList($("n-refs").value),
+        author: st.me, createdAt: now, updatedAt: now, comments: 0 });
+      st.creating = false; toast("Opened #" + num); select("i" + num);
+    } catch (err) { btn.disabled = false; toast(err && err.code === "not_granted" ? "You can view this tracker but not edit it." : "The issue didn't save. Try again."); }
+  } },
+    h("div", { class: "dhead" }, h("button", { class: "btn ghost back", type: "button", onclick: closeDetail }, "← Issues"), h("h2", { class: "dtitle grow" }, "New issue")),
+    h("input", { class: "field title-input", id: "n-title", placeholder: "Title", "aria-label": "Title", required: true }),
+    h("textarea", { class: "field", id: "n-body", rows: "8", placeholder: "What needs doing, and how you'll know it's done", "aria-label": "Description" }),
+    h("div", { class: "props" },
+      h("div", { class: "prop" }, h("label", { for: "n-prio" }, "Priority"), h("select", { class: "field", id: "n-prio" }, PRIOS.map(([v, n]) => h("option", { value: v }, n)))),
+      h("div", { class: "prop" }, h("label", { for: "n-owner" }, "Owner"), h("select", { class: "field", id: "n-owner" }, AGENTS.map(([v, n]) => h("option", { value: v }, n)))),
+      h("div", { class: "prop" }, h("label", { for: "n-reviewer" }, "Reviewer"), h("select", { class: "field", id: "n-reviewer" }, AGENTS.map(([v, n]) => h("option", { value: v }, n)))),
+      h("div", { class: "prop" }, h("label", { for: "n-labels" }, "Labels"), h("input", { class: "field", id: "n-labels", placeholder: "theory, lean, package" })),
+      h("div", { class: "prop" }, h("label", { for: "n-branch" }, "Branch"), h("input", { class: "field mono", id: "n-branch", placeholder: "claude/…" })),
+      h("div", { class: "prop wide" }, h("label", { for: "n-refs" }, "Claims, commits, files"), h("input", { class: "field mono", id: "n-refs", placeholder: "CL-121, TC-012, 45d41b0" }))),
+    h("div", { class: "actions" },
+      h("button", { class: "btn ghost", type: "button", onclick: closeDetail }, "Cancel"),
+      h("button", { class: "btn primary", type: "submit" }, "Open issue")));
+  return f;
+}
+
+$("newBtn").addEventListener("click", () => {
+  if (!st.db) { toast("Sign in to claude.ai to add issues."); return; }
+  st.creating = true; st.sel = null; renderList(); renderDetail();
+});
+$("q").addEventListener("input", e => { st.q = e.target.value; renderList(); });
+$("labelFilter").addEventListener("change", e => { st.label = e.target.value; renderList(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && (st.sel || st.creating) && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) closeDetail();
+  if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $("q").focus(); }
+});
+
+renderTabs(); renderList(); renderDetail();
+
+(async () => {
+  const [db, user] = await Promise.all([window.claude?.use?.("db"), window.claude?.use?.("user")]);
+  st.user = user || null;
+  if (!db) { st.failed = "Open this page signed in to claude.ai to see and edit issues."; renderList(); return; }
+  st.db = db;
+  try { st.me = (await user?.id()) || null; } catch (e) {}
+  db.collection("issues").onSnapshot(snap => {
+    st.issues = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    st.loaded = true;
+    if (!st.sel && !st.creating) {
+      const m = /^#i(\d+)$/.exec(location.hash || "");
+      if (m && st.issues.some(i => i.id === "i" + m[1])) { st.sel = "i" + m[1]; subComments(); }
+    }
+    renderTabs(); renderList();
+    if (st.mode === "view") renderDetail(true);
+  }, e => { st.failed = "The issue list stopped updating. Reload the page."; renderList(); });
+})();
+</script>
+
+</body></html>

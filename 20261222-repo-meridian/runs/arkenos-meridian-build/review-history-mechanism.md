@@ -1,0 +1,27 @@
+# MERIDIAN encrypted-history safety judgment
+
+2026-11-01. Independent design follow-up to `review-design.md`. Reviewed the mechanism stated in the request, not its implementation or test results. No external actions; only this report written.
+
+## Verdict: accept the design, conditional on the checks below
+
+**Yes: standard `cryptography` AESGCM with a fresh random 256-bit key can provide confidential, recoverable storage of the unmodified bundle in the authorized private repository.** This addresses the earlier local-path-only weakness: the repository carries recoverable ciphertext rather than merely pointing to a mutable original. It does not make history readable without the separately retained key. `HISTORY.md` must say exactly that. Private hosting alone is not the protection; encryption and key separation are.
+
+No alternative cipher or new cryptographic construction is needed. Chunked AEAD is reasonable here. This is a design acceptance, **not a finding that encryption, privacy screening or restoration has passed**. The stated bundle size and running scan were not independently checked in this follow-up.
+
+## Mandatory checks
+
+1. **Nonce/key discipline and format.** Use the library's standard AESGCM API, full authentication tags and unique 96-bit nonces under each key. Generate a fresh key for this immutable archive; include every nonce in the recovery format. Check nonce uniqueness, including any encrypted manifest. Never reuse a nonce/key pair on retries or changed plaintext. Specify a versioned, unambiguous encoding for AAD containing archive identifier, chunk index and total; reject missing, duplicated, reordered, extra or incorrectly sized chunks. Keep the *ciphertext file*, including tag/header if present, within 25 MiB—not just its plaintext input.
+
+2. **Trusted archive identity and metadata.** Store the expected archive identifier and a trusted manifest digest with the separate recovery material, or authenticate the manifest using a standard primitive. A hash supplied beside the file is not independently trusted. AEAD validates chunk contents and their bound positions, but the recovery process must also know which complete archive it was meant to restore. Public ciphertext hashes are useful for transport checks. Plaintext chunk hashes and the full plaintext hash reveal fingerprints/known-content matches; they do not reveal arbitrary plaintext, but they are avoidable metadata leakage. Keep plaintext hashes and sensitive ref/scan manifests in the encrypted manifest or private recovery material unless their disclosure has been explicitly accepted. Never publish raw scan findings containing secrets.
+
+3. **Key separation from creation onward.** Create `output/private` with mode 0700 and the key with mode 0600 from the first write. Do not print it, pass it in command-line arguments, embed it in scripts, or record it in logs/transcripts. Stage an explicit publication allowlist; verify that no private key, plaintext bundle, restored repository or private manifest is in any publication commit/history. An ignore rule alone is insufficient. These permissions do not protect against other processes running as the same user, platform logging or backups. Preserve a separate owner-controlled recovery copy outside the repository and its local working directory; prove that copy works. If it remains only in `output/private`, describe it as a single local key dependency, not durable recovery.
+
+4. **Independent recovery from the actual release set.** Decrypt the exact ciphertext files selected for publication using only documented recovery inputs—not the original bundle or an in-memory key left by encryption. Reconstruct and compare the full bundle hash, verify the bundle, restore into an isolated output-side bare repository, compare every promised ref name/object ID against the frozen source manifest, and run integrity checking. Preserve exit statuses and report warnings, missing objects and scope exclusions. Use a clean Git configuration/environment and no remote fetching so the check cannot silently borrow missing source objects or external payloads. This proves ref-reachable bundle preservation, not reflogs, dirty worktree bytes or LFS payloads unless separately included.
+
+5. **Fail closed tests.** Wrong key, a flipped ciphertext/tag bit, changed AAD, and missing/reordered chunks must fail without accepting a restored archive. Verified individual plaintext chunks may be written privately during recovery, but no reconstructed archive may be declared valid until the complete-set and whole-file checks pass. Check disk capacity and leave failure outputs private.
+
+## Other adopted boundaries
+
+The proposed worktree accounting is acceptable: distinguish unique bytes from verified duplicates, label mutable-only references as not preserved, and record the external worktree as a coverage exception without silently expanding access. Encrypted history does not fix omitted working files. Reporting platform-created `.optimus/executions` writes explicitly is also correct: distinguish no intentional source edits by the migration from a bit-identical whole checkout. Do not claim the latter.
+
+**Bottom line:** accept encrypted history as the recovery mechanism, provided key separation, trusted recovery metadata, exact-release restoration and negative tests pass. Continue the historical privacy scan, but a clean scan is neither a substitute for encryption nor evidence that these recovery checks passed.

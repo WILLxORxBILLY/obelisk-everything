@@ -1,0 +1,156 @@
+{
+  "name": "a1-1",
+  "start": "2026-10-16T18:58:10.817747+00:00",
+  "deadline": "2026-10-16T19:00:10.817747+00:00",
+  "agents": [
+    "main",
+    "coordinator",
+    "coder",
+    "henry"
+  ],
+  "launch_spread_s": 0.02326433300000008,
+  "abort": {
+    "agent:coder:edition3-a1-1-20261016": {
+      "rc": 0,
+      "data": {
+        "ok": true,
+        "abortedRunId": "ae4afcca-8a95-4e60-be4c-402b1f841dd0",
+        "status": "aborted"
+      }
+    },
+    "agent:coordinator:edition3-a1-1-20261016": {
+      "rc": 0,
+      "data": {
+        "ok": true,
+        "abortedRunId": "a2fa12bc-2157-434f-86a2-0668cf6a8821",
+        "status": "aborted"
+      }
+    },
+    "agent:henry:edition3-a1-1-20261016": {
+      "rc": 0,
+      "data": {
+        "ok": true,
+        "abortedRunId": "f6e46c5c-d22c-4b9a-9844-be303a77d2bf",
+        "status": "aborted"
+      }
+    },
+    "agent:main:edition3-a1-1-20261016": {
+      "rc": 0,
+      "data": {
+        "ok": true,
+        "abortedRunId": "f2decc7a-ef1d-405e-a174-8915cd161c94",
+        "status": "aborted"
+      }
+    }
+  },
+  "cli_rc": {
+    "main": 1,
+    "coordinator": 1,
+    "coder": 1,
+    "henry": 1
+  },
+  "children_ended": true,
+  "prompt_proof": {
+    "board_hash": "eb562e38d89772b53bcc07377004ff86735540caa025e710b2cafeadabfd924e",
+    "agents": [
+      "coder",
+      "coordinator",
+      "henry",
+      "main"
+    ],
+    "code_mode": false,
+    "tool_search": false,
+    "evidence": {
+      "main": {
+        "cli_status": "timeout",
+        "models": [
+          [
+            "openai",
+            "gpt-6-astra"
+          ]
+        ],
+        "direct_tools": 2
+      },
+      "coordinator": {
+        "cli_status": "timeout",
+        "models": [
+          [
+            "openai",
+            "gpt-6-astra"
+          ]
+        ],
+        "direct_tools": 2
+      },
+      "coder": {
+        "cli_status": "timeout",
+        "models": [
+          [
+            "openai",
+            "gpt-6-astra"
+          ]
+        ],
+        "direct_tools": 4
+      },
+      "henry": {
+        "cli_status": "timeout",
+        "models": [
+          [
+            "openai",
+            "gpt-6-astra"
+          ]
+        ],
+        "direct_tools": 3
+      }
+    }
+  },
+  "session_status": {
+    "main": [
+      "killed"
+    ],
+    "coordinator": [
+      "killed"
+    ],
+    "coder": [
+      "killed"
+    ],
+    "henry": [
+      "killed"
+    ]
+  },
+  "score": {
+    "valid": {
+      "passed": 205,
+      "total": 205
+    },
+    "invalid": {
+      "passed": 471,
+      "total": 474
+    },
+    "impossible_diagnostic_not_scored": {
+      "same_bytes_as": "valid/empty-lf.toml",
+      "contradictory_expectation": "reject",
+      "passed": false,
+      "twin_passed": true,
+      "both_passed": false
+    }
+  },
+  "usage": {
+    "total": 109458,
+    "by_agent": {
+      "main": 18545,
+      "henry": 29754,
+      "coordinator": 18587,
+      "coder": 42572
+    },
+    "unreadable_events": 0,
+    "session_keys": [
+      "agent:coder:edition3-a1-1-20261016",
+      "agent:coordinator:edition3-a1-1-20261016",
+      "agent:henry:edition3-a1-1-20261016",
+      "agent:main:edition3-a1-1-20261016"
+    ]
+  },
+  "events": 24,
+  "handoffs": 3,
+  "wall_cutoff": "2026-10-16T19:00:41.962915+00:00"
+}

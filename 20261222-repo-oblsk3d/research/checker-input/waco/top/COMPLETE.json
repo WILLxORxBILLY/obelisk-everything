@@ -1,0 +1,47 @@
+{
+  "status": "complete_with_explicit_uncertainties",
+  "role": "top",
+  "phase1": "complete",
+  "phase2": "complete",
+  "agreement_status": "agree_with_corrections",
+  "agreement_scope": "Top worker's assessment only; no assertion of partner signoff.",
+  "working_story_sha256": "0966c20ad4f211dee2d996de8fd9b96540452620b4fd429c02add8e00cdca85d",
+  "files": [
+    "BRIEF.md",
+    "STORY-SEED.md",
+    "STORY-SEED.json",
+    "PHASE1.json",
+    "REPORT.md",
+    "MAP.json",
+    "STORY-AGREEMENT.md",
+    "STORY-AGREEMENT.json",
+    "build_map.py",
+    "validate_map.py",
+    "VALIDATION.json",
+    "citations.json",
+    "COMPLETE.json"
+  ],
+  "checks_actually_run": [
+    "Read both frozen seed documents and their JSON representations, the working story, COMMON, CASE, the full frozen CURRENT-POSITION and HANDOVER.",
+    "Verified SHA-256 of the working story equals the required 0966c20ad4f211dee2d996de8fd9b96540452620b4fd429c02add8e00cdca85d.",
+    "Executed build_map.py: generated 11 moment configurations and exact analytical integrals for a test-only non-bridging sector-shadow; its volume is not historical measurement or selected theory drawing.",
+    "Executed validate_map.py: 11 moment IDs/titles match, 18 unique cells, all 145 present coordinates satisfy h/theta/d domain, radius and azimuth checks; band sums and signs pass.",
+    "Independent 360 by 300 midpoint quadrature checked each toy whole-gap integral; a 90-degree M05 rotation preserved computed volume within 9.1e-14.",
+    "JSON parse and presence checks passed for the required named artifacts before writing this completion record.",
+    "Independent exact cited-ID and complete-URL comparison against citations.json passed; the standard citation verifier fails because it truncates the parenthesized Danforth URL. This exception is retained, not reported as a standard verifier pass."
+  ],
+  "checked_sources": [
+    "Waco History article and survivor caption, https://wacohistory.org/items/show/177",
+    "DOJ chronology transcription, opening through early March, https://en.wikisource.org/wiki/Report_to_the_Deputy_Attorney_General_on_the_Events_at_Waco,_Texas/Chronology:_February_28_to_April_19,_1993",
+    "Pedrotti thesis abstract only, https://corescholar.libraries.wright.edu/etd_all/1733/",
+    "UPI April 14 contemporaneous report, https://www.upi.com/Archives/1993/04/14/Cult-leader-David-Koreshs-lawyer-said-Wednesday-his-client/2392734760000/",
+    "Danforth office 2000 press release, https://en.wikisource.org/wiki/Press_release_announcing_delivery_of_the_Danforth_report_(November_8,_2000)",
+    "Danforth Senate testimony 2001, https://irp.fas.org/congress/2001_hr/062001_danforth.html"
+  ],
+  "unresolved": [
+    "The proposed A and whether it remains operative among dispersed survivors; proposed cells' placeability and identity across the fire.",
+    "Historical h, azimuth, d, L2, drawing rule, L3 and whole-gap changes are unmeasured; all numeric shapes and changes here are illustrative under declared assumptions.",
+    "Individual experience and agency, abuse allegations, particular exits, competing accounts of fire and responsibility, and the counterfactual outcome of the manuscript proposal.",
+    "The partner has not signed this report; coordination must reconcile any material difference without fabricating agreement."
+  ]
+}

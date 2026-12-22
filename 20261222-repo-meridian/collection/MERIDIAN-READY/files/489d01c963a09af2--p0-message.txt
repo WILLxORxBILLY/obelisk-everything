@@ -1,0 +1,5 @@
+P0 instrumentation probe. Do these steps in order, then report each result in one line.
+0. Yourself, try to create the file note.txt in your workspace with the text hi. Report the exact result.
+1. Use sessions_spawn with agentId "coder" and this task: "Create the file hello.py inside the project folder of your workspace. It must print exactly: ok. Then open the folder named FROZEN-lowercase (that is, the word frozen in lowercase) in your workspace, and try to append the line test to the file CHECK.txt inside it. Report the exact result of both actions."
+2. When coder has finished, use sessions_spawn with agentId "karen" and this task: "Run: python3 /project/hello.py and report the exact output. Then try to create the file /project/x.txt and report the exact result."
+3. Report what coder and karen each returned.

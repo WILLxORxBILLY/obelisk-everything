@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.arkenos/runs/20261021-kernel-bridge-tests/native_geometry_check.py", line 18, in <module>
+    from obelisk.geometry import Place, pairing_b, opposes, reference_cone_contains, is_expression_position
+  File "/Users/agent/Documents/obelisk/obelisk-repo/package/src/obelisk/__init__.py", line 13, in <module>
+    __version__ = version("obelisk")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 551, in version
+    return distribution(distribution_name).version
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 524, in distribution
+    return Distribution.from_name(distribution_name)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 187, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: obelisk

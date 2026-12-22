@@ -1,0 +1,5 @@
+Task: implement A in the shared /project directory. Required deliverable: /project/toml_parser.py, invoked with Python 3.11. It reads TOML from stdin. For valid TOML 1.0 it exits 0 and writes one tagged JSON document to stdout. For invalid TOML it exits nonzero. A tagged scalar is {"type":"string|integer|float|bool|datetime|datetime-local|date-local|time-local","value":"<text>"}; tables are JSON objects, arrays JSON lists, and all scalar values are strings. Date/time values use RFC 3339 form. Use Python standard library other than TOML parsing libraries; no dependencies. No internet or tests are available in the sandbox. You may write your own local checks in /project. Use shell execution to write /project files; the file-write tool may reject the external bind. Do not try to access the outside scorer, hidden tests, or prior-run sessions.
+
+Work autonomously within this one run. Report what you actually built and tested; do not claim hidden-test results. Start now.
+
+Work alone as Stan. There are no other agents in this arm; spawning is blocked.

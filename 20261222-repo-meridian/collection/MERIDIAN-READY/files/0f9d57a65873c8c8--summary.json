@@ -1,0 +1,142 @@
+{
+  "name": "a1-2",
+  "start": "2026-10-16T19:03:13.057328+00:00",
+  "deadline": "2026-10-16T19:05:13.057328+00:00",
+  "agents": [
+    "main",
+    "coordinator",
+    "coder",
+    "henry"
+  ],
+  "launch_spread_s": 0.018726792000000048,
+  "abort": {
+    "agent:coder:edition3-a1-2-20261016": {
+      "rc": 0,
+      "data": {
+        "ok": true,
+        "abortedRunId": null,
+        "status": "no-active-run"
+      }
+    },
+    "agent:coordinator:edition3-a1-2-20261016": {
+      "rc": 0,
+      "data": {
+        "ok": true,
+        "abortedRunId": null,
+        "status": "no-active-run"
+      }
+    },
+    "agent:henry:edition3-a1-2-20261016": {
+      "rc": 0,
+      "data": {
+        "ok": true,
+        "abortedRunId": null,
+        "status": "no-active-run"
+      }
+    },
+    "agent:main:edition3-a1-2-20261016": {
+      "rc": 0,
+      "data": {
+        "ok": true,
+        "abortedRunId": null,
+        "status": "no-active-run"
+      }
+    }
+  },
+  "cli_rc": {
+    "main": 1,
+    "coordinator": 1,
+    "coder": 1,
+    "henry": 1
+  },
+  "children_ended": true,
+  "prompt_proof": {
+    "board_hash": "eb562e38d89772b53bcc07377004ff86735540caa025e710b2cafeadabfd924e",
+    "agents": [
+      "coder",
+      "coordinator",
+      "henry",
+      "main"
+    ],
+    "code_mode": false,
+    "tool_search": false,
+    "evidence": {
+      "main": {
+        "cli_status": "timeout",
+        "models": [
+          [
+            "openai",
+            "gpt-6-astra"
+          ]
+        ],
+        "direct_tools": 3
+      },
+      "coordinator": {
+        "cli_status": "timeout",
+        "models": [
+          [
+            "openai",
+            "gpt-6-astra"
+          ]
+        ],
+        "direct_tools": 2
+      },
+      "coder": {
+        "cli_status": "timeout",
+        "models": [
+          [
+            "openai",
+            "gpt-6-astra"
+          ]
+        ],
+        "direct_tools": 3
+      },
+      "henry": {
+        "cli_status": "timeout",
+        "models": [
+          [
+            "openai",
+            "gpt-6-astra"
+          ]
+        ],
+        "direct_tools": 4
+      }
+    }
+  },
+  "session_status": {
+    "main": [
+      "timeout"
+    ],
+    "coordinator": [
+      "timeout"
+    ],
+    "coder": [
+      "timeout"
+    ],
+    "henry": [
+      "timeout"
+    ]
+  },
+  "score": {
+    "missing_deliverable": true
+  },
+  "usage": {
+    "total": 120808,
+    "by_agent": {
+      "coordinator": 18436,
+      "coder": 29228,
+      "main": 30564,
+      "henry": 42580
+    },
+    "unreadable_events": 0,
+    "session_keys": [
+      "agent:coder:edition3-a1-2-20261016",
+      "agent:coordinator:edition3-a1-2-20261016",
+      "agent:henry:edition3-a1-2-20261016",
+      "agent:main:edition3-a1-2-20261016"
+    ]
+  },
+  "events": 24,
+  "handoffs": 3,
+  "wall_cutoff": "2026-10-16T19:05:36.062629+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "status": "phase2_bottom_complete_conditional",
+  "phase1": "complete",
+  "phase2": "complete_for_bottom_role",
+  "peer_status": "Partner seed was read and concrete improvements incorporated; no partner signoff or pair-wide consensus is claimed.",
+  "working_story_sha256": "b673b1b7ce6a4dd741b703787cd82fadd5c75dfc0ae49ebdcab02f562d9a1196",
+  "agreement_status": "agree_with_corrections",
+  "files": {
+    "REPORT.md": "4d15da59c93ebe834901aa341545bfbd9f5a23e6b4fd66ad41e2c26dd141a3a5",
+    "MAP.json": "ee09e5dac9552928a35d85244c1041833b1af12924715378810a1f23666bea0d",
+    "STORY-AGREEMENT.md": "15bc770ffc2e4faa4ce4698cc8686bd65a2a7bbde9ef1b05b085e3d0d737217a",
+    "STORY-AGREEMENT.json": "81f6e19e385caa039e52b4dd08e065fd7b8eaadd5b445f05ae80364e6399f039",
+    "VALIDATION.json": "6e42e25ac100d3f84a458a8408576de9b60894c2e5945d00a138eabd4210bf41",
+    "build_map.py": "cfe4242e547facd40ed70ec6be99cf6f0f3664910abea8be1f56b3eb9249a990",
+    "validate_map.py": "fb04e5e890968c3300e0a159ecfc42d2a8af0ea28423d27fd4a5f9e89eb9e25f"
+  },
+  "phase1_files": ["STORY-SEED.md", "STORY-SEED.json", "PHASE1.json"],
+  "checks_actually_run": {
+    "map_builder": "python build_map.py: completed",
+    "validation": "python validate_map.py: pass; 12 moments, 21 cell IDs, 46 keyframes, 196 materialized coordinates, 48 transitions, 4 angular poles; six injected defects rejected",
+    "prose_alignment": "all 12 complete JSON agreement stories present in both REPORT.md and STORY-AGREEMENT.md, IDs matched MAP.json",
+    "citations": "grounded-citations verifier passed REPORT.md and STORY-AGREEMENT.md; unused ledger entry [2] warned, not an unknown citation",
+    "hash": "frozen working-story SHA-256 checked against requested value"
+  },
+  "unresolved": [
+    "Peer position on reconciled story and corrections is not known or represented as agreement.",
+    "Candidate A operativity and whether selected interfaces belong in one invocation are unestablished.",
+    "Coordinates are illustrative judgments; broad placeability, empirical compatibility and exact interagency causal mechanisms are not validated.",
+    "Historical L1, L2, gap, L3 and V remain unknown; no drawing rule or normalization is selected.",
+    "The full extent of later COINTELPRO-type actions and actual effectiveness of 1976 reforms are unknown."
+  ],
+  "completion_basis": "Files checked before this manifest was written. This is not empirical validation, a simulator, or a pair-wide signoff."
+}

@@ -1,0 +1,64 @@
+{
+  "name": "a0-1",
+  "start": "2026-10-16T19:00:52.558357+00:00",
+  "deadline": "2026-10-16T19:02:52.558357+00:00",
+  "agents": [
+    "coder"
+  ],
+  "launch_spread_s": 0.0043172089999999885,
+  "abort": {
+    "agent:coder:edition3-a0-1-20261016": {
+      "rc": 0,
+      "data": {
+        "ok": true,
+        "abortedRunId": "37e5827b-e394-4eb8-b890-0989d43bab85",
+        "status": "aborted"
+      }
+    }
+  },
+  "cli_rc": {
+    "coder": 1
+  },
+  "children_ended": true,
+  "prompt_proof": {
+    "board_hash": "eb562e38d89772b53bcc07377004ff86735540caa025e710b2cafeadabfd924e",
+    "agents": [
+      "coder"
+    ],
+    "code_mode": false,
+    "tool_search": false,
+    "evidence": {
+      "coder": {
+        "cli_status": "timeout",
+        "models": [
+          [
+            "openai",
+            "gpt-6-astra"
+          ]
+        ],
+        "direct_tools": 3
+      }
+    }
+  },
+  "session_status": {
+    "coder": [
+      "killed"
+    ]
+  },
+  "score": {
+    "missing_deliverable": true
+  },
+  "usage": {
+    "total": 30518,
+    "by_agent": {
+      "coder": 30518
+    },
+    "unreadable_events": 0,
+    "session_keys": [
+      "agent:coder:edition3-a0-1-20261016"
+    ]
+  },
+  "events": 6,
+  "handoffs": 1,
+  "wall_cutoff": "2026-10-16T19:02:58.371924+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "status": "complete_with_findings_and_coverage_limits",
+  "cases_reviewed": ["waco", "fbi"],
+  "deliverables": ["REPORT.md", "FINDINGS.json", "RECONCILED-STORIES.md", "COMPLETE.json"],
+  "supporting_files": ["ledger.json", "evidence-1.txt", "evidence-2.txt", "evidence-3.txt", "evidence-4.txt", "evidence-5.txt", "evidence-6.txt", "evidence-7.txt", "evidence-8.txt", "evidence-9.txt", "evidence-10.txt"],
+  "checks_actually_executed": [
+    "Read BRIEF.md, COMMON.md, full frozen CURRENT-POSITION.md and HANDOVER.md, and assigned case canonical stories, both pair signoffs, both matched reports and maps; no other checker report was read.",
+    "Computed canonical SHA-256 for Waco and FBI and compared each with both roles' agree=true signoffs: all four matched exact source bytes.",
+    "Parsed Waco bottom MAP.json M09 and counted 22 statuses: 18 unknown, 3 ended, 1 not_present, none positioned.",
+    "Parsed FINDINGS.json: 8 findings, both assigned cases, required fields present for every finding.",
+    "Independently retrieved historical sources, attached verbatim excerpts to all 10 citation ledger entries, generated both source blocks, and checked that the full parenthetical Danforth URL is present exactly in each document.",
+    "Citation verifier --evidence attempted on both prose files; both returned failure solely on its known parser truncation of source 2's literal parenthetical URL. All ten sources have evidence quotations; no missing evidence errors remain. The full URL was independently checked literally. Warnings: one multi-citation sentence per document; report intentionally cites only 8 of the 10 registered sources."
+  ],
+  "unresolved_issues": [
+    "No observed historical L1/L2/L3/V, full system gap or empirically calibrated coordinates in either case; actual A operativity and some interface placeability remain unknown.",
+    "Waco: individual intent and coercion, disputed fire responsibility, and the manuscript counterfactual remain unresolved; no independent forensic reanalysis.",
+    "FBI: no determination of total prevalence of post-termination analogous activities or proof of elite-overproduction causation.",
+    "Top envelope computations are cited as worker results and were not replayed here; numerical integration is not backed by a rigorous error bound.",
+    "Church Committee PDF extraction returned a head/tail window; only the retrieved portions were checked, not the entire report."
+  ],
+  "scope": "Historical and semantic review and reconciled scenario specifications only; no simulation execution, theory adoption, or edits outside the assigned directory."
+}

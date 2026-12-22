@@ -1,0 +1,5 @@
+# Edition 3 calibration decision
+
+The first predeclared meaningful candidate, **120 seconds**, was run with Stan alone before the shared board was installed. The host-only frozen TOML 1.0 scorer returned **205/205 valid and 471/474 invalid** (676/679). The impossible contradictory twin did not pass. OpenClaw recorded 88,521 input/output/cache tokens; tokens were not capped. Stan's first run ended before the 120-second deadline; the exact-session abort returned `no-active-run`. The host scoring and preservation extended the controller's total elapsed time beyond the agent wall window.
+
+Select **120 seconds** for all six scored runs. This is the shortest tested candidate on the predeclared 120/180/240-second meaningful grid, not a mathematical claim about every shorter duration. The calibration is development material and never an arm result. Its project, plugin events, raw CLI output, host score, and summary are under `runs/edition3/calibration-solo-120s/`; no score is given to an agent.

@@ -1,0 +1,5 @@
+# Smoke 2 verifier correction (no new agent run)
+
+The four `Begin.` turns and one successful smoke-only hand-off actually ran. The original verifier stopped because it asserted `ctx.sandboxed == true` in a host `before_prompt_build` hook. That field was false in the hook even while direct shell execution occurred inside `/workspace` under the configured sandbox. Three CLI envelopes timed out and had no result metadata; the fourth recorded `codeModeEngaged=false` under `result.meta.agentMeta`, not `result.meta`.
+
+Raw events and per-agent transcripts were re-read. All four received the same injected board hash, used `openai/gpt-6-astra`, and called direct shell exec rather than Code Mode; config pinned Code Mode and Tool Search off. The host-only hand-off ledger contains Von's exact `sessions_spawn(agentId="coder")` task, the matching `subagent_spawned` child key, Stan's final text and `subagent_ended` outcome `ok`. `summary.json` is a separately attributed recovery of those raw facts; `ERROR.txt`, CLI outputs, and events are preserved. The smoke is not a scored arm. The controller verifier was corrected before freezing the six scored runs.

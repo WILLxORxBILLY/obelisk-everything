@@ -1,0 +1,3199 @@
+{
+  "system": "Synthetic/composite local public school district, bounded episode Year 1 autumn to Year 4 spring",
+  "boundary": "District school provision and governance, including district-mediated family, educator and board practices; state standards, outside advocacy and legal advice are inputs at the boundary, not the whole external organizations.",
+  "candidate_A": "The district exists to provide accessible public education through accountable collective governance. Proposed fixed reference, not founder-approved; it does not settle the curriculum dispute.",
+  "invocations": [
+    {
+      "id": "I00",
+      "A": "The district exists to provide accessible public education through accountable collective governance. Proposed fixed reference, not founder-approved; it does not settle the curriculum dispute.",
+      "moments": [
+        "M00",
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11"
+      ],
+      "L1": "1 throughout, stipulated for the fictional invocation",
+      "L2": {
+        "value": 0.65,
+        "window": "(M00,M11]",
+        "status": "stipulated, not measured",
+        "meaning": "Across this fictional system, stipulate that recognition of A is fully observed and that actors treat accessible publicly accountable education as existential and consequential for co-actors, including dissenters. The external scalar is stipulated rather than computed from observations, attendance, or cell coordinates; the geometry nevertheless plots only representative cells."
+      },
+      "L3": "unknown: drawing, endpoint gap and normalization not selected",
+      "V": "undefined: L3 unreadable"
+    }
+  ],
+  "convention": {
+    "axes": "(x,h,z); h in [0,1), d >= 0, theta degrees in [0,360)",
+    "poles": {
+      "global": 0,
+      "output": 90,
+      "local": 180,
+      "input": 270
+    },
+    "formula": "r=1-h+d; x=r*cos(theta); z=r*sin(theta)",
+    "interpolation": "Discrete step-hold: coordinates at each named moment equal the latest applicable keyframe; no continuous-time path or motion law is assumed. Each cell is absent before birth and after last_present.",
+    "uncertainty": "All assignments are authored illustrative values; not observations, estimates, calibrated measurements, or a complete population."
+  },
+  "cells": [
+    {
+      "id": "C00",
+      "meaning": "District access and instruction provision",
+      "birth": "M00",
+      "last_present": "M11",
+      "initial_h_theta_d": [
+        0.18,
+        100,
+        0.2
+      ],
+      "base_axis_rationale": {
+        "h": "Actual delivery is practical.",
+        "theta": "Output with a modest district-wide orientation.",
+        "d": "Provision falls somewhat short of access under A."
+      },
+      "keyframes": [
+        {
+          "moment": "M01",
+          "h": 0.18,
+          "theta_deg": 105,
+          "d": 0.27,
+          "rationale": {
+            "h": "h unchanged",
+            "theta": "output turns slightly toward specific access",
+            "d": "documented access gaps raise proposed departure"
+          }
+        },
+        {
+          "moment": "M10",
+          "h": 0.19,
+          "theta_deg": 100,
+          "d": 0.23,
+          "rationale": {
+            "h": "delivery becomes slightly more procedurally structured",
+            "theta": "revised provision returns toward district-wide output",
+            "d": "implementation partly addresses the access deficit"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C01",
+      "meaning": "Classroom history instruction practice",
+      "birth": "M00",
+      "last_present": "M11",
+      "initial_h_theta_d": [
+        0.16,
+        115,
+        0.16
+      ],
+      "base_axis_rationale": {
+        "h": "Teaching is practical delivery.",
+        "theta": "Output blended toward particular classrooms.",
+        "d": "Existing instruction is broadly compatible but imperfectly accessible."
+      },
+      "keyframes": [
+        {
+          "moment": "M10",
+          "h": 0.21,
+          "theta_deg": 105,
+          "d": 0.17,
+          "rationale": {
+            "h": "revised planned teaching has explicit procedures",
+            "theta": "classroom practice links to shared output",
+            "d": "the revised unit addresses some unmet aims"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "meaning": "Teaching materials and staffing allocation",
+      "birth": "M00",
+      "last_present": "M11",
+      "initial_h_theta_d": [
+        0.2,
+        205,
+        0.22
+      ],
+      "base_axis_rationale": {
+        "h": "Allocation supplies practical resources.",
+        "theta": "District-specific provisioning drawing on inputs.",
+        "d": "Finite access to materials limits provision."
+      },
+      "keyframes": [
+        {
+          "moment": "M01",
+          "h": 0.2,
+          "theta_deg": 215,
+          "d": 0.3,
+          "rationale": {
+            "h": "still material allocation",
+            "theta": "scarcity emphasizes local incoming needs",
+            "d": "shortages reduce access"
+          }
+        },
+        {
+          "moment": "M04",
+          "h": 0.23,
+          "theta_deg": 205,
+          "d": 0.36,
+          "rationale": {
+            "h": "allocations are tied to governance decisions",
+            "theta": "board-level allocation moderates the local-input emphasis",
+            "d": "competition for training and translation worsens the deficit"
+          }
+        },
+        {
+          "moment": "M09",
+          "h": 0.24,
+          "theta_deg": 195,
+          "d": 0.29,
+          "rationale": {
+            "h": "the budget rule shapes allocation",
+            "theta": "district implementation becomes more explicit",
+            "d": "a transparent modest allocation addresses some deficit"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "meaning": "Family translation and consultation access",
+      "birth": "M00",
+      "last_present": "M11",
+      "initial_h_theta_d": [
+        0.27,
+        230,
+        0.25
+      ],
+      "base_axis_rationale": {
+        "h": "Language access is an implemented enabling practice.",
+        "theta": "Incoming family participation and local conditions mix.",
+        "d": "Unequal access impedes accountable participation."
+      },
+      "keyframes": [
+        {
+          "moment": "M01",
+          "h": 0.28,
+          "theta_deg": 235,
+          "d": 0.36,
+          "rationale": {
+            "h": "access becomes a more explicit procedural concern",
+            "theta": "family input receives more emphasis",
+            "d": "documented unequal translation limits participation"
+          }
+        },
+        {
+          "moment": "M04",
+          "h": 0.27,
+          "theta_deg": 245,
+          "d": 0.46,
+          "rationale": {
+            "h": "overstretched service remains practical",
+            "theta": "congested incoming testimony is emphasized",
+            "d": "exclusion is a stronger failure of accessible governance"
+          }
+        },
+        {
+          "moment": "M09",
+          "h": 0.34,
+          "theta_deg": 225,
+          "d": 0.25,
+          "rationale": {
+            "h": "translated notice is established as a procedure",
+            "theta": "access links input to local implementation",
+            "d": "funded translation and notice remedy part of the barrier"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "meaning": "Curriculum adoption authority",
+      "birth": "M00",
+      "last_present": "M11",
+      "initial_h_theta_d": [
+        0.78,
+        20,
+        0.12
+      ],
+      "base_axis_rationale": {
+        "h": "Authority constitutes decisions on district instruction.",
+        "theta": "A system-wide governance rule with an output bearing.",
+        "d": "Authority is accountable but not perfectly inclusive."
+      },
+      "keyframes": [
+        {
+          "moment": "M03",
+          "h": 0.83,
+          "theta_deg": 5,
+          "d": 0.15,
+          "rationale": {
+            "h": "a contested adoption duty becomes more constitutive",
+            "theta": "the board asserts district-wide authority",
+            "d": "consultation remains incomplete"
+          }
+        },
+        {
+          "moment": "M08",
+          "h": 0.81,
+          "theta_deg": 345,
+          "d": 0.19,
+          "rationale": {
+            "h": "the same rule continues amid replacement of officeholders",
+            "theta": "new membership emphasizes incoming family claims",
+            "d": "the contested process remains unresolved"
+          }
+        },
+        {
+          "moment": "M09",
+          "h": 0.84,
+          "theta_deg": 20,
+          "d": 0.13,
+          "rationale": {
+            "h": "negotiated adoption procedure becomes more explicitly governing",
+            "theta": "authority moves back toward public decision output",
+            "d": "disclosure and review make exercise more accountable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "meaning": "Historical inquiry and source comparison norm",
+      "birth": "M00",
+      "last_present": "M11",
+      "initial_h_theta_d": [
+        0.66,
+        60,
+        0.13
+      ],
+      "base_axis_rationale": {
+        "h": "A general pedagogical obligation guides instruction.",
+        "theta": "District-wide standard linked to teaching output.",
+        "d": "Inquiry is broadly compatible with the accessible education purpose."
+      },
+      "keyframes": [
+        {
+          "moment": "M02",
+          "h": 0.76,
+          "theta_deg": 55,
+          "d": 0.16,
+          "rationale": {
+            "h": "primary-source inquiry becomes an explicit curriculum principle",
+            "theta": "a district-wide teaching obligation is emphasized",
+            "d": "implementation safeguards remain unresolved"
+          }
+        },
+        {
+          "moment": "M09",
+          "h": 0.73,
+          "theta_deg": 70,
+          "d": 0.2,
+          "rationale": {
+            "h": "the principle is expressed through a bounded revised unit",
+            "theta": "instructional output is emphasized",
+            "d": "advocates judge the alternative assignment a continuing tradeoff"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "meaning": "Student protection and age-appropriateness norm",
+      "birth": "M00",
+      "last_present": "M11",
+      "initial_h_theta_d": [
+        0.68,
+        165,
+        0.11
+      ],
+      "base_axis_rationale": {
+        "h": "A governing obligation protects pupils.",
+        "theta": "The rule concerns local pupil circumstances with output implications.",
+        "d": "Safeguards are compatible with A without determining their exact implementation."
+      },
+      "keyframes": [
+        {
+          "moment": "M02",
+          "h": 0.76,
+          "theta_deg": 150,
+          "d": 0.15,
+          "rationale": {
+            "h": "student protection becomes an explicit governing condition",
+            "theta": "the condition attaches to teaching and local students",
+            "d": "the proposed safeguards leave unresolved risk"
+          }
+        },
+        {
+          "moment": "M09",
+          "h": 0.75,
+          "theta_deg": 145,
+          "d": 0.12,
+          "rationale": {
+            "h": "safeguarding remains an operative curricular condition",
+            "theta": "the revised unit ties protection to classroom output",
+            "d": "safeguards and alternative assignment address part of the concern"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "meaning": "Parental review and opt-out norm",
+      "birth": "M00",
+      "last_present": "M11",
+      "initial_h_theta_d": [
+        0.68,
+        250,
+        0.14
+      ],
+      "base_axis_rationale": {
+        "h": "Voice and review are procedural obligations.",
+        "theta": "A local family input to district governance.",
+        "d": "Parental voice supports accountability, with unsettled tradeoffs."
+      },
+      "keyframes": [
+        {
+          "moment": "M03",
+          "h": 0.78,
+          "theta_deg": 255,
+          "d": 0.2,
+          "rationale": {
+            "h": "organized families frame review as a constitutive right",
+            "theta": "incoming family voice gains emphasis",
+            "d": "the draft process does not meet all claims"
+          }
+        },
+        {
+          "moment": "M09",
+          "h": 0.81,
+          "theta_deg": 300,
+          "d": 0.16,
+          "rationale": {
+            "h": "the settlement codifies review and opt-out",
+            "theta": "the practice connects family input to a district-wide rule",
+            "d": "the new procedure meets some but not all expectations"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "meaning": "Public cost disclosure duty as institutionally enforced",
+      "birth": "M00",
+      "last_present": "M11",
+      "initial_h_theta_d": [
+        0.77,
+        35,
+        0.12
+      ],
+      "base_axis_rationale": {
+        "h": "An enforced duty constitutes district-wide accountability.",
+        "theta": "A governance-wide rule oriented toward public outputs.",
+        "d": "The institutionalized duty supports A but enforcement is imperfect."
+      },
+      "keyframes": [
+        {
+          "moment": "M06",
+          "h": 0.83,
+          "theta_deg": 10,
+          "d": 0.38,
+          "rationale": {
+            "h": "disclosure becomes a governing accountability question",
+            "theta": "the norm is framed as a district-wide obligation",
+            "d": "the witnessed lapse exposes a substantial implementation conflict"
+          }
+        },
+        {
+          "moment": "M09",
+          "h": 0.86,
+          "theta_deg": 30,
+          "d": 0.12,
+          "rationale": {
+            "h": "public cost disclosure is formalized",
+            "theta": "the rule is linked to published decision outputs",
+            "d": "new disclosure procedure addresses the specific lapse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "meaning": "Board hearing and agenda procedure",
+      "birth": "M00",
+      "last_present": "M11",
+      "initial_h_theta_d": [
+        0.57,
+        310,
+        0.18
+      ],
+      "base_axis_rationale": {
+        "h": "An institutional procedure mediates authority and participation.",
+        "theta": "It receives public input and structures district-wide decisions.",
+        "d": "Practical barriers limit accountable participation."
+      },
+      "keyframes": [
+        {
+          "moment": "M03",
+          "h": 0.63,
+          "theta_deg": 300,
+          "d": 0.22,
+          "rationale": {
+            "h": "the hearing process is formalized",
+            "theta": "input is related more directly to district-wide process",
+            "d": "access and timetable remain contested"
+          }
+        },
+        {
+          "moment": "M04",
+          "h": 0.62,
+          "theta_deg": 285,
+          "d": 0.4,
+          "rationale": {
+            "h": "procedure remains an intermediate institutional mechanism",
+            "theta": "incoming testimony dominates the congested hearing",
+            "d": "time and translation limits exclude some families"
+          }
+        },
+        {
+          "moment": "M09",
+          "h": 0.7,
+          "theta_deg": 325,
+          "d": 0.2,
+          "rationale": {
+            "h": "review and translated notice strengthen the procedural rule",
+            "theta": "public input is linked to system-wide review",
+            "d": "reform mitigates but does not erase barriers"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "meaning": "External curriculum standards as received guidance",
+      "birth": "M00",
+      "last_present": "M11",
+      "initial_h_theta_d": [
+        0.6,
+        330,
+        0.13
+      ],
+      "base_axis_rationale": {
+        "h": "Received requirements frame curricular decisions.",
+        "theta": "Incoming guidance carries cross-district principles.",
+        "d": "Guidance is broadly compatible with A but not identical to it."
+      },
+      "keyframes": [
+        {
+          "moment": "M02",
+          "h": 0.65,
+          "theta_deg": 335,
+          "d": 0.14,
+          "rationale": {
+            "h": "standards become explicit constraints on the proposal",
+            "theta": "received guidance is related more closely to a general curriculum rule",
+            "d": "uncertainty remains over implementation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "meaning": "Outside advocacy and legal advice as district-received input",
+      "birth": "M05",
+      "last_present": "M11",
+      "initial_h_theta_d": [
+        0.43,
+        278,
+        0.25
+      ],
+      "base_axis_rationale": {
+        "h": "Reception of messages and advice is a mid-level decision practice.",
+        "theta": "Its represented function is input, not outside geography.",
+        "d": "Selective excerpts and unsettled legal claims limit demonstrated compatibility."
+      },
+      "keyframes": [
+        {
+          "moment": "M07",
+          "h": 0.47,
+          "theta_deg": 290,
+          "d": 0.2,
+          "rationale": {
+            "h": "legal review enters formal investigation",
+            "theta": "advice feeds governance rather than publicity alone",
+            "d": "independent advice clarifies some contested claims"
+          }
+        },
+        {
+          "moment": "M09",
+          "h": 0.39,
+          "theta_deg": 270,
+          "d": 0.18,
+          "rationale": {
+            "h": "outside advice recedes to received background",
+            "theta": "input is less directly tied to a system-wide rule",
+            "d": "the settlement incorporates some clarified advice"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "meaning": "Independent audit and corrective oversight procedure",
+      "birth": "M07",
+      "last_present": "M11",
+      "initial_h_theta_d": [
+        0.65,
+        335,
+        0.16
+      ],
+      "base_axis_rationale": {
+        "h": "Institutional review enforces a governance duty.",
+        "theta": "Inquiry brings evidence in toward system-wide decisions.",
+        "d": "Independent review supports accountability but its scope is limited."
+      },
+      "keyframes": [
+        {
+          "moment": "M09",
+          "h": 0.72,
+          "theta_deg": 345,
+          "d": 0.12,
+          "rationale": {
+            "h": "audit findings become a standing corrective procedure",
+            "theta": "findings inform a system-wide disclosure rule",
+            "d": "the investigation closes the documented withholding question"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "meaning": "Cost estimate withheld from board and public packet: continuing nondisclosure state",
+      "birth": "M06",
+      "last_present": "M06",
+      "initial_h_theta_d": [
+        0.48,
+        285,
+        0.65
+      ],
+      "base_axis_rationale": {
+        "h": "Nondisclosure is an administrative decision affecting oversight.",
+        "theta": "The withheld cost is a missing input to collective decisions.",
+        "d": "This stipulated withholding substantially frustrates accountable governance."
+      },
+      "keyframes": []
+    },
+    {
+      "id": "C14",
+      "meaning": "Alternative assignment implementation",
+      "birth": "M10",
+      "last_present": "M11",
+      "initial_h_theta_d": [
+        0.2,
+        125,
+        0.19
+      ],
+      "base_axis_rationale": {
+        "h": "An actual alternative assignment is classroom practice.",
+        "theta": "Educational output varies with local pupil needs.",
+        "d": "It supports access while potentially limiting shared inquiry."
+      },
+      "keyframes": []
+    },
+    {
+      "id": "C15",
+      "meaning": "Annual curriculum review practice",
+      "birth": "M11",
+      "last_present": "M11",
+      "initial_h_theta_d": [
+        0.59,
+        330,
+        0.13
+      ],
+      "base_axis_rationale": {
+        "h": "A recurring oversight mechanism puts accountability into procedure.",
+        "theta": "It takes local experience into district-wide assessment.",
+        "d": "Review supports accountable education but does not prove all barriers gone."
+      },
+      "keyframes": []
+    },
+    {
+      "id": "C16",
+      "meaning": "Coalition watchdog monitoring practice",
+      "birth": "M03",
+      "last_present": "M11",
+      "initial_h_theta_d": [
+        0.44,
+        250,
+        0.18
+      ],
+      "base_axis_rationale": {
+        "h": "Organized monitoring is a procedural civic practice.",
+        "theta": "Local families bring observations into decisions.",
+        "d": "The monitoring supports accountability while not deciding the unit."
+      },
+      "keyframes": [
+        {
+          "moment": "M04",
+          "h": 0.48,
+          "theta_deg": 255,
+          "d": 0.23,
+          "rationale": {
+            "h": "organized monitoring becomes a more formal practice",
+            "theta": "hearing testimony remains an incoming local signal",
+            "d": "restricted access limits monitoring"
+          }
+        },
+        {
+          "moment": "M09",
+          "h": 0.56,
+          "theta_deg": 300,
+          "d": 0.14,
+          "rationale": {
+            "h": "watchdogs participate in an institutionalized review",
+            "theta": "local observations enter shared review procedures",
+            "d": "access to documents improves accountable scrutiny"
+          }
+        },
+        {
+          "moment": "M11",
+          "h": 0.54,
+          "theta_deg": 285,
+          "d": 0.18,
+          "rationale": {
+            "h": "one continuing watchdog is less fully institutionalized after splintering",
+            "theta": "its continuing local input is more pronounced",
+            "d": "remaining distrust and coalition fragmentation limit oversight"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C17",
+      "meaning": "Family exit from district schools",
+      "birth": "M11",
+      "last_present": "M11",
+      "initial_h_theta_d": [
+        0.12,
+        190,
+        0.34
+      ],
+      "base_axis_rationale": {
+        "h": "Exit is a practical change in families receiving district provision.",
+        "theta": "Specific local families withdraw from the district.",
+        "d": "In this constructed application, exit signifies an unresolved access deficit, not a moral judgment on families."
+      },
+      "keyframes": []
+    }
+  ],
+  "moments": [
+    {
+      "id": "M00",
+      "title": "Ordinary provision",
+      "date_or_stage": "Year 1, autumn",
+      "status": "fictional stipulated moment",
+      "story": "Teachers maintain the existing history and civics curriculum while the board approves budgets, staff repair materials and families use ordinary complaint channels. Translation and tutoring are uneven, but quiet maintenance is still a functioning purpose, not an empty baseline.",
+      "coordinates": [
+        {
+          "cell": "C00",
+          "h": 0.18,
+          "theta_deg": 100,
+          "d": 0.2,
+          "r": 1.02,
+          "x": -0.1771211412,
+          "z": 1.0045039081,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "Actual delivery is practical.",
+            "theta": "Output with a modest district-wide orientation.",
+            "d": "Provision falls somewhat short of access under A."
+          }
+        },
+        {
+          "cell": "C01",
+          "h": 0.16,
+          "theta_deg": 115,
+          "d": 0.16,
+          "r": 1.0,
+          "x": -0.4226182617,
+          "z": 0.906307787,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "Teaching is practical delivery.",
+            "theta": "Output blended toward particular classrooms.",
+            "d": "Existing instruction is broadly compatible but imperfectly accessible."
+          }
+        },
+        {
+          "cell": "C02",
+          "h": 0.2,
+          "theta_deg": 205,
+          "d": 0.22,
+          "r": 1.02,
+          "x": -0.9244339428,
+          "z": -0.431070627,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "Allocation supplies practical resources.",
+            "theta": "District-specific provisioning drawing on inputs.",
+            "d": "Finite access to materials limits provision."
+          }
+        },
+        {
+          "cell": "C03",
+          "h": 0.27,
+          "theta_deg": 230,
+          "d": 0.25,
+          "r": 0.98,
+          "x": -0.6299318575,
+          "z": -0.7507235543,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "Language access is an implemented enabling practice.",
+            "theta": "Incoming family participation and local conditions mix.",
+            "d": "Unequal access impedes accountable participation."
+          }
+        },
+        {
+          "cell": "C04",
+          "h": 0.78,
+          "theta_deg": 20,
+          "d": 0.12,
+          "r": 0.34,
+          "x": 0.3194954911,
+          "z": 0.1162868487,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "Authority constitutes decisions on district instruction.",
+            "theta": "A system-wide governance rule with an output bearing.",
+            "d": "Authority is accountable but not perfectly inclusive."
+          }
+        },
+        {
+          "cell": "C05",
+          "h": 0.66,
+          "theta_deg": 60,
+          "d": 0.13,
+          "r": 0.47,
+          "x": 0.235,
+          "z": 0.4070319398,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "A general pedagogical obligation guides instruction.",
+            "theta": "District-wide standard linked to teaching output.",
+            "d": "Inquiry is broadly compatible with the accessible education purpose."
+          }
+        },
+        {
+          "cell": "C06",
+          "h": 0.68,
+          "theta_deg": 165,
+          "d": 0.11,
+          "r": 0.43,
+          "x": -0.4153481053,
+          "z": 0.1112921894,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "A governing obligation protects pupils.",
+            "theta": "The rule concerns local pupil circumstances with output implications.",
+            "d": "Safeguards are compatible with A without determining their exact implementation."
+          }
+        },
+        {
+          "cell": "C07",
+          "h": 0.68,
+          "theta_deg": 250,
+          "d": 0.14,
+          "r": 0.46,
+          "x": -0.1573292659,
+          "z": -0.4322586056,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "Voice and review are procedural obligations.",
+            "theta": "A local family input to district governance.",
+            "d": "Parental voice supports accountability, with unsettled tradeoffs."
+          }
+        },
+        {
+          "cell": "C08",
+          "h": 0.77,
+          "theta_deg": 35,
+          "d": 0.12,
+          "r": 0.35,
+          "x": 0.2867032155,
+          "z": 0.2007517527,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "An enforced duty constitutes district-wide accountability.",
+            "theta": "A governance-wide rule oriented toward public outputs.",
+            "d": "The institutionalized duty supports A but enforcement is imperfect."
+          }
+        },
+        {
+          "cell": "C09",
+          "h": 0.57,
+          "theta_deg": 310,
+          "d": 0.18,
+          "r": 0.61,
+          "x": 0.3921004419,
+          "z": -0.4672871103,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "An institutional procedure mediates authority and participation.",
+            "theta": "It receives public input and structures district-wide decisions.",
+            "d": "Practical barriers limit accountable participation."
+          }
+        },
+        {
+          "cell": "C10",
+          "h": 0.6,
+          "theta_deg": 330,
+          "d": 0.13,
+          "r": 0.53,
+          "x": 0.458993464,
+          "z": -0.265,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "Received requirements frame curricular decisions.",
+            "theta": "Incoming guidance carries cross-district principles.",
+            "d": "Guidance is broadly compatible with A but not identical to it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "M01",
+      "title": "Unequal access becomes visible",
+      "date_or_stage": "Year 1, winter",
+      "status": "fictional stipulated moment",
+      "story": "Teachers document aging materials and uneven access to primary sources; a finance officer warns of limited preparation time. Some families report stereotyping or exclusion in hard topics, while others say difficult history is avoided. The disagreements cut across parents and educators, and access to translated consultation is already uneven.",
+      "coordinates": [
+        {
+          "cell": "C00",
+          "h": 0.18,
+          "theta_deg": 105,
+          "d": 0.27,
+          "r": 1.09,
+          "x": -0.2821127592,
+          "z": 1.0528591507,
+          "coordinate_keyframe": "M01",
+          "axis_rationale": {
+            "h": "h unchanged",
+            "theta": "output turns slightly toward specific access",
+            "d": "documented access gaps raise proposed departure"
+          }
+        },
+        {
+          "cell": "C01",
+          "h": 0.16,
+          "theta_deg": 115,
+          "d": 0.16,
+          "r": 1.0,
+          "x": -0.4226182617,
+          "z": 0.906307787,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "Teaching is practical delivery.",
+            "theta": "Output blended toward particular classrooms.",
+            "d": "Existing instruction is broadly compatible but imperfectly accessible."
+          }
+        },
+        {
+          "cell": "C02",
+          "h": 0.2,
+          "theta_deg": 215,
+          "d": 0.3,
+          "r": 1.1,
+          "x": -0.9010672487,
+          "z": -0.63093408,
+          "coordinate_keyframe": "M01",
+          "axis_rationale": {
+            "h": "still material allocation",
+            "theta": "scarcity emphasizes local incoming needs",
+            "d": "shortages reduce access"
+          }
+        },
+        {
+          "cell": "C03",
+          "h": 0.28,
+          "theta_deg": 235,
+          "d": 0.36,
+          "r": 1.08,
+          "x": -0.6194625513,
+          "z": -0.8846842078,
+          "coordinate_keyframe": "M01",
+          "axis_rationale": {
+            "h": "access becomes a more explicit procedural concern",
+            "theta": "family input receives more emphasis",
+            "d": "documented unequal translation limits participation"
+          }
+        },
+        {
+          "cell": "C04",
+          "h": 0.78,
+          "theta_deg": 20,
+          "d": 0.12,
+          "r": 0.34,
+          "x": 0.3194954911,
+          "z": 0.1162868487,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "Authority constitutes decisions on district instruction.",
+            "theta": "A system-wide governance rule with an output bearing.",
+            "d": "Authority is accountable but not perfectly inclusive."
+          }
+        },
+        {
+          "cell": "C05",
+          "h": 0.66,
+          "theta_deg": 60,
+          "d": 0.13,
+          "r": 0.47,
+          "x": 0.235,
+          "z": 0.4070319398,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "A general pedagogical obligation guides instruction.",
+            "theta": "District-wide standard linked to teaching output.",
+            "d": "Inquiry is broadly compatible with the accessible education purpose."
+          }
+        },
+        {
+          "cell": "C06",
+          "h": 0.68,
+          "theta_deg": 165,
+          "d": 0.11,
+          "r": 0.43,
+          "x": -0.4153481053,
+          "z": 0.1112921894,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "A governing obligation protects pupils.",
+            "theta": "The rule concerns local pupil circumstances with output implications.",
+            "d": "Safeguards are compatible with A without determining their exact implementation."
+          }
+        },
+        {
+          "cell": "C07",
+          "h": 0.68,
+          "theta_deg": 250,
+          "d": 0.14,
+          "r": 0.46,
+          "x": -0.1573292659,
+          "z": -0.4322586056,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "Voice and review are procedural obligations.",
+            "theta": "A local family input to district governance.",
+            "d": "Parental voice supports accountability, with unsettled tradeoffs."
+          }
+        },
+        {
+          "cell": "C08",
+          "h": 0.77,
+          "theta_deg": 35,
+          "d": 0.12,
+          "r": 0.35,
+          "x": 0.2867032155,
+          "z": 0.2007517527,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "An enforced duty constitutes district-wide accountability.",
+            "theta": "A governance-wide rule oriented toward public outputs.",
+            "d": "The institutionalized duty supports A but enforcement is imperfect."
+          }
+        },
+        {
+          "cell": "C09",
+          "h": 0.57,
+          "theta_deg": 310,
+          "d": 0.18,
+          "r": 0.61,
+          "x": 0.3921004419,
+          "z": -0.4672871103,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "An institutional procedure mediates authority and participation.",
+            "theta": "It receives public input and structures district-wide decisions.",
+            "d": "Practical barriers limit accountable participation."
+          }
+        },
+        {
+          "cell": "C10",
+          "h": 0.6,
+          "theta_deg": 330,
+          "d": 0.13,
+          "r": 0.53,
+          "x": 0.458993464,
+          "z": -0.265,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "Received requirements frame curricular decisions.",
+            "theta": "Incoming guidance carries cross-district principles.",
+            "d": "Guidance is broadly compatible with A but not identical to it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "title": "Curriculum proposal",
+      "date_or_stage": "Year 1, spring",
+      "status": "fictional stipulated moment",
+      "story": "A staff committee proposes a history unit with primary sources, structured discussion, safeguards and an estimated training cost. Supporters expect informed inquiry; other families want stronger age safeguards and parental review. A draft is not classroom implementation and neither view by itself rejects public education.",
+      "coordinates": [
+        {
+          "cell": "C00",
+          "h": 0.18,
+          "theta_deg": 105,
+          "d": 0.27,
+          "r": 1.09,
+          "x": -0.2821127592,
+          "z": 1.0528591507,
+          "coordinate_keyframe": "M01",
+          "axis_rationale": {
+            "h": "h unchanged",
+            "theta": "output turns slightly toward specific access",
+            "d": "documented access gaps raise proposed departure"
+          }
+        },
+        {
+          "cell": "C01",
+          "h": 0.16,
+          "theta_deg": 115,
+          "d": 0.16,
+          "r": 1.0,
+          "x": -0.4226182617,
+          "z": 0.906307787,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "Teaching is practical delivery.",
+            "theta": "Output blended toward particular classrooms.",
+            "d": "Existing instruction is broadly compatible but imperfectly accessible."
+          }
+        },
+        {
+          "cell": "C02",
+          "h": 0.2,
+          "theta_deg": 215,
+          "d": 0.3,
+          "r": 1.1,
+          "x": -0.9010672487,
+          "z": -0.63093408,
+          "coordinate_keyframe": "M01",
+          "axis_rationale": {
+            "h": "still material allocation",
+            "theta": "scarcity emphasizes local incoming needs",
+            "d": "shortages reduce access"
+          }
+        },
+        {
+          "cell": "C03",
+          "h": 0.28,
+          "theta_deg": 235,
+          "d": 0.36,
+          "r": 1.08,
+          "x": -0.6194625513,
+          "z": -0.8846842078,
+          "coordinate_keyframe": "M01",
+          "axis_rationale": {
+            "h": "access becomes a more explicit procedural concern",
+            "theta": "family input receives more emphasis",
+            "d": "documented unequal translation limits participation"
+          }
+        },
+        {
+          "cell": "C04",
+          "h": 0.78,
+          "theta_deg": 20,
+          "d": 0.12,
+          "r": 0.34,
+          "x": 0.3194954911,
+          "z": 0.1162868487,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "Authority constitutes decisions on district instruction.",
+            "theta": "A system-wide governance rule with an output bearing.",
+            "d": "Authority is accountable but not perfectly inclusive."
+          }
+        },
+        {
+          "cell": "C05",
+          "h": 0.76,
+          "theta_deg": 55,
+          "d": 0.16,
+          "r": 0.4,
+          "x": 0.2294305745,
+          "z": 0.3276608177,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "primary-source inquiry becomes an explicit curriculum principle",
+            "theta": "a district-wide teaching obligation is emphasized",
+            "d": "implementation safeguards remain unresolved"
+          }
+        },
+        {
+          "cell": "C06",
+          "h": 0.76,
+          "theta_deg": 150,
+          "d": 0.15,
+          "r": 0.39,
+          "x": -0.3377499075,
+          "z": 0.195,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "student protection becomes an explicit governing condition",
+            "theta": "the condition attaches to teaching and local students",
+            "d": "the proposed safeguards leave unresolved risk"
+          }
+        },
+        {
+          "cell": "C07",
+          "h": 0.68,
+          "theta_deg": 250,
+          "d": 0.14,
+          "r": 0.46,
+          "x": -0.1573292659,
+          "z": -0.4322586056,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "Voice and review are procedural obligations.",
+            "theta": "A local family input to district governance.",
+            "d": "Parental voice supports accountability, with unsettled tradeoffs."
+          }
+        },
+        {
+          "cell": "C08",
+          "h": 0.77,
+          "theta_deg": 35,
+          "d": 0.12,
+          "r": 0.35,
+          "x": 0.2867032155,
+          "z": 0.2007517527,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "An enforced duty constitutes district-wide accountability.",
+            "theta": "A governance-wide rule oriented toward public outputs.",
+            "d": "The institutionalized duty supports A but enforcement is imperfect."
+          }
+        },
+        {
+          "cell": "C09",
+          "h": 0.57,
+          "theta_deg": 310,
+          "d": 0.18,
+          "r": 0.61,
+          "x": 0.3921004419,
+          "z": -0.4672871103,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "An institutional procedure mediates authority and participation.",
+            "theta": "It receives public input and structures district-wide decisions.",
+            "d": "Practical barriers limit accountable participation."
+          }
+        },
+        {
+          "cell": "C10",
+          "h": 0.65,
+          "theta_deg": 335,
+          "d": 0.14,
+          "r": 0.49,
+          "x": 0.4440908156,
+          "z": -0.2070829483,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "standards become explicit constraints on the proposal",
+            "theta": "received guidance is related more closely to a general curriculum rule",
+            "d": "uncertainty remains over implementation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "title": "Consultation and organizing",
+      "date_or_stage": "Year 1, late spring",
+      "status": "fictional stipulated moment",
+      "story": "The board publishes the draft and starts consultation. Overlapping parent–teacher coalitions form: one presses for historical inquiry with safeguards, another for more review and opt-outs. They compete for agenda, committee and training slots, not as uniform factions, and each claims to defend children and accountable schooling.",
+      "coordinates": [
+        {
+          "cell": "C00",
+          "h": 0.18,
+          "theta_deg": 105,
+          "d": 0.27,
+          "r": 1.09,
+          "x": -0.2821127592,
+          "z": 1.0528591507,
+          "coordinate_keyframe": "M01",
+          "axis_rationale": {
+            "h": "h unchanged",
+            "theta": "output turns slightly toward specific access",
+            "d": "documented access gaps raise proposed departure"
+          }
+        },
+        {
+          "cell": "C01",
+          "h": 0.16,
+          "theta_deg": 115,
+          "d": 0.16,
+          "r": 1.0,
+          "x": -0.4226182617,
+          "z": 0.906307787,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "Teaching is practical delivery.",
+            "theta": "Output blended toward particular classrooms.",
+            "d": "Existing instruction is broadly compatible but imperfectly accessible."
+          }
+        },
+        {
+          "cell": "C02",
+          "h": 0.2,
+          "theta_deg": 215,
+          "d": 0.3,
+          "r": 1.1,
+          "x": -0.9010672487,
+          "z": -0.63093408,
+          "coordinate_keyframe": "M01",
+          "axis_rationale": {
+            "h": "still material allocation",
+            "theta": "scarcity emphasizes local incoming needs",
+            "d": "shortages reduce access"
+          }
+        },
+        {
+          "cell": "C03",
+          "h": 0.28,
+          "theta_deg": 235,
+          "d": 0.36,
+          "r": 1.08,
+          "x": -0.6194625513,
+          "z": -0.8846842078,
+          "coordinate_keyframe": "M01",
+          "axis_rationale": {
+            "h": "access becomes a more explicit procedural concern",
+            "theta": "family input receives more emphasis",
+            "d": "documented unequal translation limits participation"
+          }
+        },
+        {
+          "cell": "C04",
+          "h": 0.83,
+          "theta_deg": 5,
+          "d": 0.15,
+          "r": 0.32,
+          "x": 0.3187823034,
+          "z": 0.0278898377,
+          "coordinate_keyframe": "M03",
+          "axis_rationale": {
+            "h": "a contested adoption duty becomes more constitutive",
+            "theta": "the board asserts district-wide authority",
+            "d": "consultation remains incomplete"
+          }
+        },
+        {
+          "cell": "C05",
+          "h": 0.76,
+          "theta_deg": 55,
+          "d": 0.16,
+          "r": 0.4,
+          "x": 0.2294305745,
+          "z": 0.3276608177,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "primary-source inquiry becomes an explicit curriculum principle",
+            "theta": "a district-wide teaching obligation is emphasized",
+            "d": "implementation safeguards remain unresolved"
+          }
+        },
+        {
+          "cell": "C06",
+          "h": 0.76,
+          "theta_deg": 150,
+          "d": 0.15,
+          "r": 0.39,
+          "x": -0.3377499075,
+          "z": 0.195,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "student protection becomes an explicit governing condition",
+            "theta": "the condition attaches to teaching and local students",
+            "d": "the proposed safeguards leave unresolved risk"
+          }
+        },
+        {
+          "cell": "C07",
+          "h": 0.78,
+          "theta_deg": 255,
+          "d": 0.2,
+          "r": 0.42,
+          "x": -0.1087039989,
+          "z": -0.405688847,
+          "coordinate_keyframe": "M03",
+          "axis_rationale": {
+            "h": "organized families frame review as a constitutive right",
+            "theta": "incoming family voice gains emphasis",
+            "d": "the draft process does not meet all claims"
+          }
+        },
+        {
+          "cell": "C08",
+          "h": 0.77,
+          "theta_deg": 35,
+          "d": 0.12,
+          "r": 0.35,
+          "x": 0.2867032155,
+          "z": 0.2007517527,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "An enforced duty constitutes district-wide accountability.",
+            "theta": "A governance-wide rule oriented toward public outputs.",
+            "d": "The institutionalized duty supports A but enforcement is imperfect."
+          }
+        },
+        {
+          "cell": "C09",
+          "h": 0.63,
+          "theta_deg": 300,
+          "d": 0.22,
+          "r": 0.59,
+          "x": 0.295,
+          "z": -0.5109549882,
+          "coordinate_keyframe": "M03",
+          "axis_rationale": {
+            "h": "the hearing process is formalized",
+            "theta": "input is related more directly to district-wide process",
+            "d": "access and timetable remain contested"
+          }
+        },
+        {
+          "cell": "C10",
+          "h": 0.65,
+          "theta_deg": 335,
+          "d": 0.14,
+          "r": 0.49,
+          "x": 0.4440908156,
+          "z": -0.2070829483,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "standards become explicit constraints on the proposal",
+            "theta": "received guidance is related more closely to a general curriculum rule",
+            "d": "uncertainty remains over implementation"
+          }
+        },
+        {
+          "cell": "C16",
+          "h": 0.44,
+          "theta_deg": 250,
+          "d": 0.18,
+          "r": 0.74,
+          "x": -0.2530949061,
+          "z": -0.6953725394,
+          "coordinate_keyframe": "M03",
+          "axis_rationale": {
+            "h": "Organized monitoring is a procedural civic practice.",
+            "theta": "Local families bring observations into decisions.",
+            "d": "The monitoring supports accountability while not deciding the unit."
+          }
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "title": "Hearing congestion",
+      "date_or_stage": "Year 2, summer",
+      "status": "fictional stipulated moment",
+      "story": "At the hearing the number of speakers exceeds the available time; interpreters and staff are stretched and some families cannot participate effectively. The board must weigh a budget deadline and scarce training places against fuller consultation. At this point an administrator has withheld a relevant cost estimate from the board and public packet; that omission is not yet publicly known.",
+      "coordinates": [
+        {
+          "cell": "C00",
+          "h": 0.18,
+          "theta_deg": 105,
+          "d": 0.27,
+          "r": 1.09,
+          "x": -0.2821127592,
+          "z": 1.0528591507,
+          "coordinate_keyframe": "M01",
+          "axis_rationale": {
+            "h": "h unchanged",
+            "theta": "output turns slightly toward specific access",
+            "d": "documented access gaps raise proposed departure"
+          }
+        },
+        {
+          "cell": "C01",
+          "h": 0.16,
+          "theta_deg": 115,
+          "d": 0.16,
+          "r": 1.0,
+          "x": -0.4226182617,
+          "z": 0.906307787,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "Teaching is practical delivery.",
+            "theta": "Output blended toward particular classrooms.",
+            "d": "Existing instruction is broadly compatible but imperfectly accessible."
+          }
+        },
+        {
+          "cell": "C02",
+          "h": 0.23,
+          "theta_deg": 205,
+          "d": 0.36,
+          "r": 1.13,
+          "x": -1.0241277994,
+          "z": -0.4775586358,
+          "coordinate_keyframe": "M04",
+          "axis_rationale": {
+            "h": "allocations are tied to governance decisions",
+            "theta": "board-level allocation moderates the local-input emphasis",
+            "d": "competition for training and translation worsens the deficit"
+          }
+        },
+        {
+          "cell": "C03",
+          "h": 0.27,
+          "theta_deg": 245,
+          "d": 0.46,
+          "r": 1.19,
+          "x": -0.5029157315,
+          "z": -1.0785062666,
+          "coordinate_keyframe": "M04",
+          "axis_rationale": {
+            "h": "overstretched service remains practical",
+            "theta": "congested incoming testimony is emphasized",
+            "d": "exclusion is a stronger failure of accessible governance"
+          }
+        },
+        {
+          "cell": "C04",
+          "h": 0.83,
+          "theta_deg": 5,
+          "d": 0.15,
+          "r": 0.32,
+          "x": 0.3187823034,
+          "z": 0.0278898377,
+          "coordinate_keyframe": "M03",
+          "axis_rationale": {
+            "h": "a contested adoption duty becomes more constitutive",
+            "theta": "the board asserts district-wide authority",
+            "d": "consultation remains incomplete"
+          }
+        },
+        {
+          "cell": "C05",
+          "h": 0.76,
+          "theta_deg": 55,
+          "d": 0.16,
+          "r": 0.4,
+          "x": 0.2294305745,
+          "z": 0.3276608177,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "primary-source inquiry becomes an explicit curriculum principle",
+            "theta": "a district-wide teaching obligation is emphasized",
+            "d": "implementation safeguards remain unresolved"
+          }
+        },
+        {
+          "cell": "C06",
+          "h": 0.76,
+          "theta_deg": 150,
+          "d": 0.15,
+          "r": 0.39,
+          "x": -0.3377499075,
+          "z": 0.195,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "student protection becomes an explicit governing condition",
+            "theta": "the condition attaches to teaching and local students",
+            "d": "the proposed safeguards leave unresolved risk"
+          }
+        },
+        {
+          "cell": "C07",
+          "h": 0.78,
+          "theta_deg": 255,
+          "d": 0.2,
+          "r": 0.42,
+          "x": -0.1087039989,
+          "z": -0.405688847,
+          "coordinate_keyframe": "M03",
+          "axis_rationale": {
+            "h": "organized families frame review as a constitutive right",
+            "theta": "incoming family voice gains emphasis",
+            "d": "the draft process does not meet all claims"
+          }
+        },
+        {
+          "cell": "C08",
+          "h": 0.77,
+          "theta_deg": 35,
+          "d": 0.12,
+          "r": 0.35,
+          "x": 0.2867032155,
+          "z": 0.2007517527,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "An enforced duty constitutes district-wide accountability.",
+            "theta": "A governance-wide rule oriented toward public outputs.",
+            "d": "The institutionalized duty supports A but enforcement is imperfect."
+          }
+        },
+        {
+          "cell": "C09",
+          "h": 0.62,
+          "theta_deg": 285,
+          "d": 0.4,
+          "r": 0.78,
+          "x": 0.2018788552,
+          "z": -0.7534221445,
+          "coordinate_keyframe": "M04",
+          "axis_rationale": {
+            "h": "procedure remains an intermediate institutional mechanism",
+            "theta": "incoming testimony dominates the congested hearing",
+            "d": "time and translation limits exclude some families"
+          }
+        },
+        {
+          "cell": "C10",
+          "h": 0.65,
+          "theta_deg": 335,
+          "d": 0.14,
+          "r": 0.49,
+          "x": 0.4440908156,
+          "z": -0.2070829483,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "standards become explicit constraints on the proposal",
+            "theta": "received guidance is related more closely to a general curriculum rule",
+            "d": "uncertainty remains over implementation"
+          }
+        },
+        {
+          "cell": "C16",
+          "h": 0.48,
+          "theta_deg": 255,
+          "d": 0.23,
+          "r": 0.75,
+          "x": -0.1941142838,
+          "z": -0.7244443697,
+          "coordinate_keyframe": "M04",
+          "axis_rationale": {
+            "h": "organized monitoring becomes a more formal practice",
+            "theta": "hearing testimony remains an incoming local signal",
+            "d": "restricted access limits monitoring"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "title": "Outside intervention",
+      "date_or_stage": "Year 2, early autumn",
+      "status": "fictional stipulated moment",
+      "story": "Outside advocates circulate some decontextualized excerpts, outside lawyers offer help, and the district obtains independent legal advice. Staff spend limited planning time and the old curriculum continues. There is no authorized pilot or new-unit classroom implementation before the scandal.",
+      "coordinates": [
+        {
+          "cell": "C00",
+          "h": 0.18,
+          "theta_deg": 105,
+          "d": 0.27,
+          "r": 1.09,
+          "x": -0.2821127592,
+          "z": 1.0528591507,
+          "coordinate_keyframe": "M01",
+          "axis_rationale": {
+            "h": "h unchanged",
+            "theta": "output turns slightly toward specific access",
+            "d": "documented access gaps raise proposed departure"
+          }
+        },
+        {
+          "cell": "C01",
+          "h": 0.16,
+          "theta_deg": 115,
+          "d": 0.16,
+          "r": 1.0,
+          "x": -0.4226182617,
+          "z": 0.906307787,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "Teaching is practical delivery.",
+            "theta": "Output blended toward particular classrooms.",
+            "d": "Existing instruction is broadly compatible but imperfectly accessible."
+          }
+        },
+        {
+          "cell": "C02",
+          "h": 0.23,
+          "theta_deg": 205,
+          "d": 0.36,
+          "r": 1.13,
+          "x": -1.0241277994,
+          "z": -0.4775586358,
+          "coordinate_keyframe": "M04",
+          "axis_rationale": {
+            "h": "allocations are tied to governance decisions",
+            "theta": "board-level allocation moderates the local-input emphasis",
+            "d": "competition for training and translation worsens the deficit"
+          }
+        },
+        {
+          "cell": "C03",
+          "h": 0.27,
+          "theta_deg": 245,
+          "d": 0.46,
+          "r": 1.19,
+          "x": -0.5029157315,
+          "z": -1.0785062666,
+          "coordinate_keyframe": "M04",
+          "axis_rationale": {
+            "h": "overstretched service remains practical",
+            "theta": "congested incoming testimony is emphasized",
+            "d": "exclusion is a stronger failure of accessible governance"
+          }
+        },
+        {
+          "cell": "C04",
+          "h": 0.83,
+          "theta_deg": 5,
+          "d": 0.15,
+          "r": 0.32,
+          "x": 0.3187823034,
+          "z": 0.0278898377,
+          "coordinate_keyframe": "M03",
+          "axis_rationale": {
+            "h": "a contested adoption duty becomes more constitutive",
+            "theta": "the board asserts district-wide authority",
+            "d": "consultation remains incomplete"
+          }
+        },
+        {
+          "cell": "C05",
+          "h": 0.76,
+          "theta_deg": 55,
+          "d": 0.16,
+          "r": 0.4,
+          "x": 0.2294305745,
+          "z": 0.3276608177,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "primary-source inquiry becomes an explicit curriculum principle",
+            "theta": "a district-wide teaching obligation is emphasized",
+            "d": "implementation safeguards remain unresolved"
+          }
+        },
+        {
+          "cell": "C06",
+          "h": 0.76,
+          "theta_deg": 150,
+          "d": 0.15,
+          "r": 0.39,
+          "x": -0.3377499075,
+          "z": 0.195,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "student protection becomes an explicit governing condition",
+            "theta": "the condition attaches to teaching and local students",
+            "d": "the proposed safeguards leave unresolved risk"
+          }
+        },
+        {
+          "cell": "C07",
+          "h": 0.78,
+          "theta_deg": 255,
+          "d": 0.2,
+          "r": 0.42,
+          "x": -0.1087039989,
+          "z": -0.405688847,
+          "coordinate_keyframe": "M03",
+          "axis_rationale": {
+            "h": "organized families frame review as a constitutive right",
+            "theta": "incoming family voice gains emphasis",
+            "d": "the draft process does not meet all claims"
+          }
+        },
+        {
+          "cell": "C08",
+          "h": 0.77,
+          "theta_deg": 35,
+          "d": 0.12,
+          "r": 0.35,
+          "x": 0.2867032155,
+          "z": 0.2007517527,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "An enforced duty constitutes district-wide accountability.",
+            "theta": "A governance-wide rule oriented toward public outputs.",
+            "d": "The institutionalized duty supports A but enforcement is imperfect."
+          }
+        },
+        {
+          "cell": "C09",
+          "h": 0.62,
+          "theta_deg": 285,
+          "d": 0.4,
+          "r": 0.78,
+          "x": 0.2018788552,
+          "z": -0.7534221445,
+          "coordinate_keyframe": "M04",
+          "axis_rationale": {
+            "h": "procedure remains an intermediate institutional mechanism",
+            "theta": "incoming testimony dominates the congested hearing",
+            "d": "time and translation limits exclude some families"
+          }
+        },
+        {
+          "cell": "C10",
+          "h": 0.65,
+          "theta_deg": 335,
+          "d": 0.14,
+          "r": 0.49,
+          "x": 0.4440908156,
+          "z": -0.2070829483,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "standards become explicit constraints on the proposal",
+            "theta": "received guidance is related more closely to a general curriculum rule",
+            "d": "uncertainty remains over implementation"
+          }
+        },
+        {
+          "cell": "C11",
+          "h": 0.43,
+          "theta_deg": 278,
+          "d": 0.25,
+          "r": 0.82,
+          "x": 0.1141219428,
+          "z": -0.8120198164,
+          "coordinate_keyframe": "M05",
+          "axis_rationale": {
+            "h": "Reception of messages and advice is a mid-level decision practice.",
+            "theta": "Its represented function is input, not outside geography.",
+            "d": "Selective excerpts and unsettled legal claims limit demonstrated compatibility."
+          }
+        },
+        {
+          "cell": "C16",
+          "h": 0.48,
+          "theta_deg": 255,
+          "d": 0.23,
+          "r": 0.75,
+          "x": -0.1941142838,
+          "z": -0.7244443697,
+          "coordinate_keyframe": "M04",
+          "axis_rationale": {
+            "h": "organized monitoring becomes a more formal practice",
+            "theta": "hearing testimony remains an incoming local signal",
+            "d": "restricted access limits monitoring"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "title": "Scandal: document withheld",
+      "date_or_stage": "Year 2, October",
+      "status": "fictional stipulated moment",
+      "story": "The omitted estimate comes to light. It appears to have been withheld from board members and the public packet; its authenticity and the person responsible are investigated, not assumed settled at discovery. Even some unit supporters demand scrutiny, while others insist on due process. The issue is a governance lapse, not proof that either coalition falsified curriculum.",
+      "coordinates": [
+        {
+          "cell": "C00",
+          "h": 0.18,
+          "theta_deg": 105,
+          "d": 0.27,
+          "r": 1.09,
+          "x": -0.2821127592,
+          "z": 1.0528591507,
+          "coordinate_keyframe": "M01",
+          "axis_rationale": {
+            "h": "h unchanged",
+            "theta": "output turns slightly toward specific access",
+            "d": "documented access gaps raise proposed departure"
+          }
+        },
+        {
+          "cell": "C01",
+          "h": 0.16,
+          "theta_deg": 115,
+          "d": 0.16,
+          "r": 1.0,
+          "x": -0.4226182617,
+          "z": 0.906307787,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "Teaching is practical delivery.",
+            "theta": "Output blended toward particular classrooms.",
+            "d": "Existing instruction is broadly compatible but imperfectly accessible."
+          }
+        },
+        {
+          "cell": "C02",
+          "h": 0.23,
+          "theta_deg": 205,
+          "d": 0.36,
+          "r": 1.13,
+          "x": -1.0241277994,
+          "z": -0.4775586358,
+          "coordinate_keyframe": "M04",
+          "axis_rationale": {
+            "h": "allocations are tied to governance decisions",
+            "theta": "board-level allocation moderates the local-input emphasis",
+            "d": "competition for training and translation worsens the deficit"
+          }
+        },
+        {
+          "cell": "C03",
+          "h": 0.27,
+          "theta_deg": 245,
+          "d": 0.46,
+          "r": 1.19,
+          "x": -0.5029157315,
+          "z": -1.0785062666,
+          "coordinate_keyframe": "M04",
+          "axis_rationale": {
+            "h": "overstretched service remains practical",
+            "theta": "congested incoming testimony is emphasized",
+            "d": "exclusion is a stronger failure of accessible governance"
+          }
+        },
+        {
+          "cell": "C04",
+          "h": 0.83,
+          "theta_deg": 5,
+          "d": 0.15,
+          "r": 0.32,
+          "x": 0.3187823034,
+          "z": 0.0278898377,
+          "coordinate_keyframe": "M03",
+          "axis_rationale": {
+            "h": "a contested adoption duty becomes more constitutive",
+            "theta": "the board asserts district-wide authority",
+            "d": "consultation remains incomplete"
+          }
+        },
+        {
+          "cell": "C05",
+          "h": 0.76,
+          "theta_deg": 55,
+          "d": 0.16,
+          "r": 0.4,
+          "x": 0.2294305745,
+          "z": 0.3276608177,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "primary-source inquiry becomes an explicit curriculum principle",
+            "theta": "a district-wide teaching obligation is emphasized",
+            "d": "implementation safeguards remain unresolved"
+          }
+        },
+        {
+          "cell": "C06",
+          "h": 0.76,
+          "theta_deg": 150,
+          "d": 0.15,
+          "r": 0.39,
+          "x": -0.3377499075,
+          "z": 0.195,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "student protection becomes an explicit governing condition",
+            "theta": "the condition attaches to teaching and local students",
+            "d": "the proposed safeguards leave unresolved risk"
+          }
+        },
+        {
+          "cell": "C07",
+          "h": 0.78,
+          "theta_deg": 255,
+          "d": 0.2,
+          "r": 0.42,
+          "x": -0.1087039989,
+          "z": -0.405688847,
+          "coordinate_keyframe": "M03",
+          "axis_rationale": {
+            "h": "organized families frame review as a constitutive right",
+            "theta": "incoming family voice gains emphasis",
+            "d": "the draft process does not meet all claims"
+          }
+        },
+        {
+          "cell": "C08",
+          "h": 0.83,
+          "theta_deg": 10,
+          "d": 0.38,
+          "r": 0.55,
+          "x": 0.5416442642,
+          "z": 0.0955064977,
+          "coordinate_keyframe": "M06",
+          "axis_rationale": {
+            "h": "disclosure becomes a governing accountability question",
+            "theta": "the norm is framed as a district-wide obligation",
+            "d": "the witnessed lapse exposes a substantial implementation conflict"
+          }
+        },
+        {
+          "cell": "C09",
+          "h": 0.62,
+          "theta_deg": 285,
+          "d": 0.4,
+          "r": 0.78,
+          "x": 0.2018788552,
+          "z": -0.7534221445,
+          "coordinate_keyframe": "M04",
+          "axis_rationale": {
+            "h": "procedure remains an intermediate institutional mechanism",
+            "theta": "incoming testimony dominates the congested hearing",
+            "d": "time and translation limits exclude some families"
+          }
+        },
+        {
+          "cell": "C10",
+          "h": 0.65,
+          "theta_deg": 335,
+          "d": 0.14,
+          "r": 0.49,
+          "x": 0.4440908156,
+          "z": -0.2070829483,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "standards become explicit constraints on the proposal",
+            "theta": "received guidance is related more closely to a general curriculum rule",
+            "d": "uncertainty remains over implementation"
+          }
+        },
+        {
+          "cell": "C11",
+          "h": 0.43,
+          "theta_deg": 278,
+          "d": 0.25,
+          "r": 0.82,
+          "x": 0.1141219428,
+          "z": -0.8120198164,
+          "coordinate_keyframe": "M05",
+          "axis_rationale": {
+            "h": "Reception of messages and advice is a mid-level decision practice.",
+            "theta": "Its represented function is input, not outside geography.",
+            "d": "Selective excerpts and unsettled legal claims limit demonstrated compatibility."
+          }
+        },
+        {
+          "cell": "C13",
+          "h": 0.48,
+          "theta_deg": 285,
+          "d": 0.65,
+          "r": 1.17,
+          "x": 0.3028182828,
+          "z": -1.1301332168,
+          "coordinate_keyframe": "M06",
+          "axis_rationale": {
+            "h": "Nondisclosure is an administrative decision affecting oversight.",
+            "theta": "The withheld cost is a missing input to collective decisions.",
+            "d": "This stipulated withholding substantially frustrates accountable governance."
+          }
+        },
+        {
+          "cell": "C16",
+          "h": 0.48,
+          "theta_deg": 255,
+          "d": 0.23,
+          "r": 0.75,
+          "x": -0.1941142838,
+          "z": -0.7244443697,
+          "coordinate_keyframe": "M04",
+          "axis_rationale": {
+            "h": "organized monitoring becomes a more formal practice",
+            "theta": "hearing testimony remains an incoming local signal",
+            "d": "restricted access limits monitoring"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "title": "Investigation and temporary pause",
+      "date_or_stage": "Year 2, November",
+      "status": "fictional stipulated moment",
+      "story": "The board pauses the proposed unit before approval or classroom implementation, retains the existing curriculum, commissions an independent audit, releases the estimate and funds interim materials. Reporting work delays other purchases. Some families call for a resignation; others wait for the findings. Teaching continues and A is not thereby erased.",
+      "coordinates": [
+        {
+          "cell": "C00",
+          "h": 0.18,
+          "theta_deg": 105,
+          "d": 0.27,
+          "r": 1.09,
+          "x": -0.2821127592,
+          "z": 1.0528591507,
+          "coordinate_keyframe": "M01",
+          "axis_rationale": {
+            "h": "h unchanged",
+            "theta": "output turns slightly toward specific access",
+            "d": "documented access gaps raise proposed departure"
+          }
+        },
+        {
+          "cell": "C01",
+          "h": 0.16,
+          "theta_deg": 115,
+          "d": 0.16,
+          "r": 1.0,
+          "x": -0.4226182617,
+          "z": 0.906307787,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "Teaching is practical delivery.",
+            "theta": "Output blended toward particular classrooms.",
+            "d": "Existing instruction is broadly compatible but imperfectly accessible."
+          }
+        },
+        {
+          "cell": "C02",
+          "h": 0.23,
+          "theta_deg": 205,
+          "d": 0.36,
+          "r": 1.13,
+          "x": -1.0241277994,
+          "z": -0.4775586358,
+          "coordinate_keyframe": "M04",
+          "axis_rationale": {
+            "h": "allocations are tied to governance decisions",
+            "theta": "board-level allocation moderates the local-input emphasis",
+            "d": "competition for training and translation worsens the deficit"
+          }
+        },
+        {
+          "cell": "C03",
+          "h": 0.27,
+          "theta_deg": 245,
+          "d": 0.46,
+          "r": 1.19,
+          "x": -0.5029157315,
+          "z": -1.0785062666,
+          "coordinate_keyframe": "M04",
+          "axis_rationale": {
+            "h": "overstretched service remains practical",
+            "theta": "congested incoming testimony is emphasized",
+            "d": "exclusion is a stronger failure of accessible governance"
+          }
+        },
+        {
+          "cell": "C04",
+          "h": 0.83,
+          "theta_deg": 5,
+          "d": 0.15,
+          "r": 0.32,
+          "x": 0.3187823034,
+          "z": 0.0278898377,
+          "coordinate_keyframe": "M03",
+          "axis_rationale": {
+            "h": "a contested adoption duty becomes more constitutive",
+            "theta": "the board asserts district-wide authority",
+            "d": "consultation remains incomplete"
+          }
+        },
+        {
+          "cell": "C05",
+          "h": 0.76,
+          "theta_deg": 55,
+          "d": 0.16,
+          "r": 0.4,
+          "x": 0.2294305745,
+          "z": 0.3276608177,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "primary-source inquiry becomes an explicit curriculum principle",
+            "theta": "a district-wide teaching obligation is emphasized",
+            "d": "implementation safeguards remain unresolved"
+          }
+        },
+        {
+          "cell": "C06",
+          "h": 0.76,
+          "theta_deg": 150,
+          "d": 0.15,
+          "r": 0.39,
+          "x": -0.3377499075,
+          "z": 0.195,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "student protection becomes an explicit governing condition",
+            "theta": "the condition attaches to teaching and local students",
+            "d": "the proposed safeguards leave unresolved risk"
+          }
+        },
+        {
+          "cell": "C07",
+          "h": 0.78,
+          "theta_deg": 255,
+          "d": 0.2,
+          "r": 0.42,
+          "x": -0.1087039989,
+          "z": -0.405688847,
+          "coordinate_keyframe": "M03",
+          "axis_rationale": {
+            "h": "organized families frame review as a constitutive right",
+            "theta": "incoming family voice gains emphasis",
+            "d": "the draft process does not meet all claims"
+          }
+        },
+        {
+          "cell": "C08",
+          "h": 0.83,
+          "theta_deg": 10,
+          "d": 0.38,
+          "r": 0.55,
+          "x": 0.5416442642,
+          "z": 0.0955064977,
+          "coordinate_keyframe": "M06",
+          "axis_rationale": {
+            "h": "disclosure becomes a governing accountability question",
+            "theta": "the norm is framed as a district-wide obligation",
+            "d": "the witnessed lapse exposes a substantial implementation conflict"
+          }
+        },
+        {
+          "cell": "C09",
+          "h": 0.62,
+          "theta_deg": 285,
+          "d": 0.4,
+          "r": 0.78,
+          "x": 0.2018788552,
+          "z": -0.7534221445,
+          "coordinate_keyframe": "M04",
+          "axis_rationale": {
+            "h": "procedure remains an intermediate institutional mechanism",
+            "theta": "incoming testimony dominates the congested hearing",
+            "d": "time and translation limits exclude some families"
+          }
+        },
+        {
+          "cell": "C10",
+          "h": 0.65,
+          "theta_deg": 335,
+          "d": 0.14,
+          "r": 0.49,
+          "x": 0.4440908156,
+          "z": -0.2070829483,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "standards become explicit constraints on the proposal",
+            "theta": "received guidance is related more closely to a general curriculum rule",
+            "d": "uncertainty remains over implementation"
+          }
+        },
+        {
+          "cell": "C11",
+          "h": 0.47,
+          "theta_deg": 290,
+          "d": 0.2,
+          "r": 0.73,
+          "x": 0.2496747046,
+          "z": -0.6859756132,
+          "coordinate_keyframe": "M07",
+          "axis_rationale": {
+            "h": "legal review enters formal investigation",
+            "theta": "advice feeds governance rather than publicity alone",
+            "d": "independent advice clarifies some contested claims"
+          }
+        },
+        {
+          "cell": "C12",
+          "h": 0.65,
+          "theta_deg": 335,
+          "d": 0.16,
+          "r": 0.51,
+          "x": 0.4622169714,
+          "z": -0.2155353135,
+          "coordinate_keyframe": "M07",
+          "axis_rationale": {
+            "h": "Institutional review enforces a governance duty.",
+            "theta": "Inquiry brings evidence in toward system-wide decisions.",
+            "d": "Independent review supports accountability but its scope is limited."
+          }
+        },
+        {
+          "cell": "C16",
+          "h": 0.48,
+          "theta_deg": 255,
+          "d": 0.23,
+          "r": 0.75,
+          "x": -0.1941142838,
+          "z": -0.7244443697,
+          "coordinate_keyframe": "M04",
+          "axis_rationale": {
+            "h": "organized monitoring becomes a more formal practice",
+            "theta": "hearing testimony remains an incoming local signal",
+            "d": "restricted access limits monitoring"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "title": "Election and sorting",
+      "date_or_stage": "Year 3, January",
+      "status": "fictional stipulated moment",
+      "story": "At a scheduled election two members are replaced: one new member favors revised consultation and another favors a narrower unit; a continuing incumbent also favors consultation. The superintendent places the administrator on leave pending the audit. Some allies break with the administrator on process while retaining their curriculum views, and some opponents accept elements of the unit. Role turnover does not imply an apex change.",
+      "coordinates": [
+        {
+          "cell": "C00",
+          "h": 0.18,
+          "theta_deg": 105,
+          "d": 0.27,
+          "r": 1.09,
+          "x": -0.2821127592,
+          "z": 1.0528591507,
+          "coordinate_keyframe": "M01",
+          "axis_rationale": {
+            "h": "h unchanged",
+            "theta": "output turns slightly toward specific access",
+            "d": "documented access gaps raise proposed departure"
+          }
+        },
+        {
+          "cell": "C01",
+          "h": 0.16,
+          "theta_deg": 115,
+          "d": 0.16,
+          "r": 1.0,
+          "x": -0.4226182617,
+          "z": 0.906307787,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "Teaching is practical delivery.",
+            "theta": "Output blended toward particular classrooms.",
+            "d": "Existing instruction is broadly compatible but imperfectly accessible."
+          }
+        },
+        {
+          "cell": "C02",
+          "h": 0.23,
+          "theta_deg": 205,
+          "d": 0.36,
+          "r": 1.13,
+          "x": -1.0241277994,
+          "z": -0.4775586358,
+          "coordinate_keyframe": "M04",
+          "axis_rationale": {
+            "h": "allocations are tied to governance decisions",
+            "theta": "board-level allocation moderates the local-input emphasis",
+            "d": "competition for training and translation worsens the deficit"
+          }
+        },
+        {
+          "cell": "C03",
+          "h": 0.27,
+          "theta_deg": 245,
+          "d": 0.46,
+          "r": 1.19,
+          "x": -0.5029157315,
+          "z": -1.0785062666,
+          "coordinate_keyframe": "M04",
+          "axis_rationale": {
+            "h": "overstretched service remains practical",
+            "theta": "congested incoming testimony is emphasized",
+            "d": "exclusion is a stronger failure of accessible governance"
+          }
+        },
+        {
+          "cell": "C04",
+          "h": 0.81,
+          "theta_deg": 345,
+          "d": 0.19,
+          "r": 0.38,
+          "x": 0.367051814,
+          "z": -0.0983512371,
+          "coordinate_keyframe": "M08",
+          "axis_rationale": {
+            "h": "the same rule continues amid replacement of officeholders",
+            "theta": "new membership emphasizes incoming family claims",
+            "d": "the contested process remains unresolved"
+          }
+        },
+        {
+          "cell": "C05",
+          "h": 0.76,
+          "theta_deg": 55,
+          "d": 0.16,
+          "r": 0.4,
+          "x": 0.2294305745,
+          "z": 0.3276608177,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "primary-source inquiry becomes an explicit curriculum principle",
+            "theta": "a district-wide teaching obligation is emphasized",
+            "d": "implementation safeguards remain unresolved"
+          }
+        },
+        {
+          "cell": "C06",
+          "h": 0.76,
+          "theta_deg": 150,
+          "d": 0.15,
+          "r": 0.39,
+          "x": -0.3377499075,
+          "z": 0.195,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "student protection becomes an explicit governing condition",
+            "theta": "the condition attaches to teaching and local students",
+            "d": "the proposed safeguards leave unresolved risk"
+          }
+        },
+        {
+          "cell": "C07",
+          "h": 0.78,
+          "theta_deg": 255,
+          "d": 0.2,
+          "r": 0.42,
+          "x": -0.1087039989,
+          "z": -0.405688847,
+          "coordinate_keyframe": "M03",
+          "axis_rationale": {
+            "h": "organized families frame review as a constitutive right",
+            "theta": "incoming family voice gains emphasis",
+            "d": "the draft process does not meet all claims"
+          }
+        },
+        {
+          "cell": "C08",
+          "h": 0.83,
+          "theta_deg": 10,
+          "d": 0.38,
+          "r": 0.55,
+          "x": 0.5416442642,
+          "z": 0.0955064977,
+          "coordinate_keyframe": "M06",
+          "axis_rationale": {
+            "h": "disclosure becomes a governing accountability question",
+            "theta": "the norm is framed as a district-wide obligation",
+            "d": "the witnessed lapse exposes a substantial implementation conflict"
+          }
+        },
+        {
+          "cell": "C09",
+          "h": 0.62,
+          "theta_deg": 285,
+          "d": 0.4,
+          "r": 0.78,
+          "x": 0.2018788552,
+          "z": -0.7534221445,
+          "coordinate_keyframe": "M04",
+          "axis_rationale": {
+            "h": "procedure remains an intermediate institutional mechanism",
+            "theta": "incoming testimony dominates the congested hearing",
+            "d": "time and translation limits exclude some families"
+          }
+        },
+        {
+          "cell": "C10",
+          "h": 0.65,
+          "theta_deg": 335,
+          "d": 0.14,
+          "r": 0.49,
+          "x": 0.4440908156,
+          "z": -0.2070829483,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "standards become explicit constraints on the proposal",
+            "theta": "received guidance is related more closely to a general curriculum rule",
+            "d": "uncertainty remains over implementation"
+          }
+        },
+        {
+          "cell": "C11",
+          "h": 0.47,
+          "theta_deg": 290,
+          "d": 0.2,
+          "r": 0.73,
+          "x": 0.2496747046,
+          "z": -0.6859756132,
+          "coordinate_keyframe": "M07",
+          "axis_rationale": {
+            "h": "legal review enters formal investigation",
+            "theta": "advice feeds governance rather than publicity alone",
+            "d": "independent advice clarifies some contested claims"
+          }
+        },
+        {
+          "cell": "C12",
+          "h": 0.65,
+          "theta_deg": 335,
+          "d": 0.16,
+          "r": 0.51,
+          "x": 0.4622169714,
+          "z": -0.2155353135,
+          "coordinate_keyframe": "M07",
+          "axis_rationale": {
+            "h": "Institutional review enforces a governance duty.",
+            "theta": "Inquiry brings evidence in toward system-wide decisions.",
+            "d": "Independent review supports accountability but its scope is limited."
+          }
+        },
+        {
+          "cell": "C16",
+          "h": 0.48,
+          "theta_deg": 255,
+          "d": 0.23,
+          "r": 0.75,
+          "x": -0.1941142838,
+          "z": -0.7244443697,
+          "coordinate_keyframe": "M04",
+          "axis_rationale": {
+            "h": "organized monitoring becomes a more formal practice",
+            "theta": "hearing testimony remains an incoming local signal",
+            "d": "restricted access limits monitoring"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M09",
+      "title": "Findings and negotiated rule",
+      "date_or_stage": "Year 3, March",
+      "status": "fictional stipulated moment",
+      "story": "The audit confirms that the administrator withheld the estimate but cannot establish motive; the administrator resigns without an intent finding. The board adopts public cost disclosure, translated notice, source review, an alternative assignment, and a mixed review committee. It approves a smaller openly priced unit and modest teacher preparation. Some inquiry supporters object to the alternative; some parental-review advocates still object to the content or leave the committee.",
+      "coordinates": [
+        {
+          "cell": "C00",
+          "h": 0.18,
+          "theta_deg": 105,
+          "d": 0.27,
+          "r": 1.09,
+          "x": -0.2821127592,
+          "z": 1.0528591507,
+          "coordinate_keyframe": "M01",
+          "axis_rationale": {
+            "h": "h unchanged",
+            "theta": "output turns slightly toward specific access",
+            "d": "documented access gaps raise proposed departure"
+          }
+        },
+        {
+          "cell": "C01",
+          "h": 0.16,
+          "theta_deg": 115,
+          "d": 0.16,
+          "r": 1.0,
+          "x": -0.4226182617,
+          "z": 0.906307787,
+          "coordinate_keyframe": "M00",
+          "axis_rationale": {
+            "h": "Teaching is practical delivery.",
+            "theta": "Output blended toward particular classrooms.",
+            "d": "Existing instruction is broadly compatible but imperfectly accessible."
+          }
+        },
+        {
+          "cell": "C02",
+          "h": 0.24,
+          "theta_deg": 195,
+          "d": 0.29,
+          "r": 1.05,
+          "x": -1.0142221176,
+          "z": -0.2717599974,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "the budget rule shapes allocation",
+            "theta": "district implementation becomes more explicit",
+            "d": "a transparent modest allocation addresses some deficit"
+          }
+        },
+        {
+          "cell": "C03",
+          "h": 0.34,
+          "theta_deg": 225,
+          "d": 0.25,
+          "r": 0.91,
+          "x": -0.6434671709,
+          "z": -0.6434671709,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "translated notice is established as a procedure",
+            "theta": "access links input to local implementation",
+            "d": "funded translation and notice remedy part of the barrier"
+          }
+        },
+        {
+          "cell": "C04",
+          "h": 0.84,
+          "theta_deg": 20,
+          "d": 0.13,
+          "r": 0.29,
+          "x": 0.27251086,
+          "z": 0.0991858416,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "negotiated adoption procedure becomes more explicitly governing",
+            "theta": "authority moves back toward public decision output",
+            "d": "disclosure and review make exercise more accountable"
+          }
+        },
+        {
+          "cell": "C05",
+          "h": 0.73,
+          "theta_deg": 70,
+          "d": 0.2,
+          "r": 0.47,
+          "x": 0.1607494674,
+          "z": 0.4416555318,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "the principle is expressed through a bounded revised unit",
+            "theta": "instructional output is emphasized",
+            "d": "advocates judge the alternative assignment a continuing tradeoff"
+          }
+        },
+        {
+          "cell": "C06",
+          "h": 0.75,
+          "theta_deg": 145,
+          "d": 0.12,
+          "r": 0.37,
+          "x": -0.3030862564,
+          "z": 0.2122232814,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "safeguarding remains an operative curricular condition",
+            "theta": "the revised unit ties protection to classroom output",
+            "d": "safeguards and alternative assignment address part of the concern"
+          }
+        },
+        {
+          "cell": "C07",
+          "h": 0.81,
+          "theta_deg": 300,
+          "d": 0.16,
+          "r": 0.35,
+          "x": 0.175,
+          "z": -0.3031088913,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "the settlement codifies review and opt-out",
+            "theta": "the practice connects family input to a district-wide rule",
+            "d": "the new procedure meets some but not all expectations"
+          }
+        },
+        {
+          "cell": "C08",
+          "h": 0.86,
+          "theta_deg": 30,
+          "d": 0.12,
+          "r": 0.26,
+          "x": 0.225166605,
+          "z": 0.13,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "public cost disclosure is formalized",
+            "theta": "the rule is linked to published decision outputs",
+            "d": "new disclosure procedure addresses the specific lapse"
+          }
+        },
+        {
+          "cell": "C09",
+          "h": 0.7,
+          "theta_deg": 325,
+          "d": 0.2,
+          "r": 0.5,
+          "x": 0.4095760221,
+          "z": -0.2867882182,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "review and translated notice strengthen the procedural rule",
+            "theta": "public input is linked to system-wide review",
+            "d": "reform mitigates but does not erase barriers"
+          }
+        },
+        {
+          "cell": "C10",
+          "h": 0.65,
+          "theta_deg": 335,
+          "d": 0.14,
+          "r": 0.49,
+          "x": 0.4440908156,
+          "z": -0.2070829483,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "standards become explicit constraints on the proposal",
+            "theta": "received guidance is related more closely to a general curriculum rule",
+            "d": "uncertainty remains over implementation"
+          }
+        },
+        {
+          "cell": "C11",
+          "h": 0.39,
+          "theta_deg": 270,
+          "d": 0.18,
+          "r": 0.79,
+          "x": -0.0,
+          "z": -0.79,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "outside advice recedes to received background",
+            "theta": "input is less directly tied to a system-wide rule",
+            "d": "the settlement incorporates some clarified advice"
+          }
+        },
+        {
+          "cell": "C12",
+          "h": 0.72,
+          "theta_deg": 345,
+          "d": 0.12,
+          "r": 0.4,
+          "x": 0.3863703305,
+          "z": -0.103527618,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "audit findings become a standing corrective procedure",
+            "theta": "findings inform a system-wide disclosure rule",
+            "d": "the investigation closes the documented withholding question"
+          }
+        },
+        {
+          "cell": "C16",
+          "h": 0.56,
+          "theta_deg": 300,
+          "d": 0.14,
+          "r": 0.58,
+          "x": 0.29,
+          "z": -0.5022947342,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "watchdogs participate in an institutionalized review",
+            "theta": "local observations enter shared review procedures",
+            "d": "access to documents improves accountable scrutiny"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "title": "Implementation with dissent",
+      "date_or_stage": "Year 3, autumn",
+      "status": "fictional stipulated moment",
+      "story": "Teachers teach the revised unit, publish objectives and use alternative assignments where applicable. The existing staff and modest materials allocation put the procedural bargain into classrooms, but fewer resources than originally sought remain available. Dissent persists; a functioning unit is not evidence that every family is satisfied.",
+      "coordinates": [
+        {
+          "cell": "C00",
+          "h": 0.19,
+          "theta_deg": 100,
+          "d": 0.23,
+          "r": 1.04,
+          "x": -0.1805941048,
+          "z": 1.0242000631,
+          "coordinate_keyframe": "M10",
+          "axis_rationale": {
+            "h": "delivery becomes slightly more procedurally structured",
+            "theta": "revised provision returns toward district-wide output",
+            "d": "implementation partly addresses the access deficit"
+          }
+        },
+        {
+          "cell": "C01",
+          "h": 0.21,
+          "theta_deg": 105,
+          "d": 0.17,
+          "r": 0.96,
+          "x": -0.2484662833,
+          "z": 0.9272887932,
+          "coordinate_keyframe": "M10",
+          "axis_rationale": {
+            "h": "revised planned teaching has explicit procedures",
+            "theta": "classroom practice links to shared output",
+            "d": "the revised unit addresses some unmet aims"
+          }
+        },
+        {
+          "cell": "C02",
+          "h": 0.24,
+          "theta_deg": 195,
+          "d": 0.29,
+          "r": 1.05,
+          "x": -1.0142221176,
+          "z": -0.2717599974,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "the budget rule shapes allocation",
+            "theta": "district implementation becomes more explicit",
+            "d": "a transparent modest allocation addresses some deficit"
+          }
+        },
+        {
+          "cell": "C03",
+          "h": 0.34,
+          "theta_deg": 225,
+          "d": 0.25,
+          "r": 0.91,
+          "x": -0.6434671709,
+          "z": -0.6434671709,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "translated notice is established as a procedure",
+            "theta": "access links input to local implementation",
+            "d": "funded translation and notice remedy part of the barrier"
+          }
+        },
+        {
+          "cell": "C04",
+          "h": 0.84,
+          "theta_deg": 20,
+          "d": 0.13,
+          "r": 0.29,
+          "x": 0.27251086,
+          "z": 0.0991858416,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "negotiated adoption procedure becomes more explicitly governing",
+            "theta": "authority moves back toward public decision output",
+            "d": "disclosure and review make exercise more accountable"
+          }
+        },
+        {
+          "cell": "C05",
+          "h": 0.73,
+          "theta_deg": 70,
+          "d": 0.2,
+          "r": 0.47,
+          "x": 0.1607494674,
+          "z": 0.4416555318,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "the principle is expressed through a bounded revised unit",
+            "theta": "instructional output is emphasized",
+            "d": "advocates judge the alternative assignment a continuing tradeoff"
+          }
+        },
+        {
+          "cell": "C06",
+          "h": 0.75,
+          "theta_deg": 145,
+          "d": 0.12,
+          "r": 0.37,
+          "x": -0.3030862564,
+          "z": 0.2122232814,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "safeguarding remains an operative curricular condition",
+            "theta": "the revised unit ties protection to classroom output",
+            "d": "safeguards and alternative assignment address part of the concern"
+          }
+        },
+        {
+          "cell": "C07",
+          "h": 0.81,
+          "theta_deg": 300,
+          "d": 0.16,
+          "r": 0.35,
+          "x": 0.175,
+          "z": -0.3031088913,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "the settlement codifies review and opt-out",
+            "theta": "the practice connects family input to a district-wide rule",
+            "d": "the new procedure meets some but not all expectations"
+          }
+        },
+        {
+          "cell": "C08",
+          "h": 0.86,
+          "theta_deg": 30,
+          "d": 0.12,
+          "r": 0.26,
+          "x": 0.225166605,
+          "z": 0.13,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "public cost disclosure is formalized",
+            "theta": "the rule is linked to published decision outputs",
+            "d": "new disclosure procedure addresses the specific lapse"
+          }
+        },
+        {
+          "cell": "C09",
+          "h": 0.7,
+          "theta_deg": 325,
+          "d": 0.2,
+          "r": 0.5,
+          "x": 0.4095760221,
+          "z": -0.2867882182,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "review and translated notice strengthen the procedural rule",
+            "theta": "public input is linked to system-wide review",
+            "d": "reform mitigates but does not erase barriers"
+          }
+        },
+        {
+          "cell": "C10",
+          "h": 0.65,
+          "theta_deg": 335,
+          "d": 0.14,
+          "r": 0.49,
+          "x": 0.4440908156,
+          "z": -0.2070829483,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "standards become explicit constraints on the proposal",
+            "theta": "received guidance is related more closely to a general curriculum rule",
+            "d": "uncertainty remains over implementation"
+          }
+        },
+        {
+          "cell": "C11",
+          "h": 0.39,
+          "theta_deg": 270,
+          "d": 0.18,
+          "r": 0.79,
+          "x": -0.0,
+          "z": -0.79,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "outside advice recedes to received background",
+            "theta": "input is less directly tied to a system-wide rule",
+            "d": "the settlement incorporates some clarified advice"
+          }
+        },
+        {
+          "cell": "C12",
+          "h": 0.72,
+          "theta_deg": 345,
+          "d": 0.12,
+          "r": 0.4,
+          "x": 0.3863703305,
+          "z": -0.103527618,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "audit findings become a standing corrective procedure",
+            "theta": "findings inform a system-wide disclosure rule",
+            "d": "the investigation closes the documented withholding question"
+          }
+        },
+        {
+          "cell": "C14",
+          "h": 0.2,
+          "theta_deg": 125,
+          "d": 0.19,
+          "r": 0.99,
+          "x": -0.567840672,
+          "z": 0.8109605238,
+          "coordinate_keyframe": "M10",
+          "axis_rationale": {
+            "h": "An actual alternative assignment is classroom practice.",
+            "theta": "Educational output varies with local pupil needs.",
+            "d": "It supports access while potentially limiting shared inquiry."
+          }
+        },
+        {
+          "cell": "C16",
+          "h": 0.56,
+          "theta_deg": 300,
+          "d": 0.14,
+          "r": 0.58,
+          "x": 0.29,
+          "z": -0.5022947342,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "watchdogs participate in an institutionalized review",
+            "theta": "local observations enter shared review procedures",
+            "d": "access to documents improves accountable scrutiny"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "title": "Aftermath and residue",
+      "date_or_stage": "Year 4, spring",
+      "status": "fictional stipulated moment",
+      "story": "The first annual review finds the new procedures in use. One coalition continues monitoring and another splinters; some families leave district schools. Trust is uneven and the next budget must sustain any training. The bounded episode closes with institutional residue rather than unanimous reconciliation or a return to the earlier configuration.",
+      "coordinates": [
+        {
+          "cell": "C00",
+          "h": 0.19,
+          "theta_deg": 100,
+          "d": 0.23,
+          "r": 1.04,
+          "x": -0.1805941048,
+          "z": 1.0242000631,
+          "coordinate_keyframe": "M10",
+          "axis_rationale": {
+            "h": "delivery becomes slightly more procedurally structured",
+            "theta": "revised provision returns toward district-wide output",
+            "d": "implementation partly addresses the access deficit"
+          }
+        },
+        {
+          "cell": "C01",
+          "h": 0.21,
+          "theta_deg": 105,
+          "d": 0.17,
+          "r": 0.96,
+          "x": -0.2484662833,
+          "z": 0.9272887932,
+          "coordinate_keyframe": "M10",
+          "axis_rationale": {
+            "h": "revised planned teaching has explicit procedures",
+            "theta": "classroom practice links to shared output",
+            "d": "the revised unit addresses some unmet aims"
+          }
+        },
+        {
+          "cell": "C02",
+          "h": 0.24,
+          "theta_deg": 195,
+          "d": 0.29,
+          "r": 1.05,
+          "x": -1.0142221176,
+          "z": -0.2717599974,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "the budget rule shapes allocation",
+            "theta": "district implementation becomes more explicit",
+            "d": "a transparent modest allocation addresses some deficit"
+          }
+        },
+        {
+          "cell": "C03",
+          "h": 0.34,
+          "theta_deg": 225,
+          "d": 0.25,
+          "r": 0.91,
+          "x": -0.6434671709,
+          "z": -0.6434671709,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "translated notice is established as a procedure",
+            "theta": "access links input to local implementation",
+            "d": "funded translation and notice remedy part of the barrier"
+          }
+        },
+        {
+          "cell": "C04",
+          "h": 0.84,
+          "theta_deg": 20,
+          "d": 0.13,
+          "r": 0.29,
+          "x": 0.27251086,
+          "z": 0.0991858416,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "negotiated adoption procedure becomes more explicitly governing",
+            "theta": "authority moves back toward public decision output",
+            "d": "disclosure and review make exercise more accountable"
+          }
+        },
+        {
+          "cell": "C05",
+          "h": 0.73,
+          "theta_deg": 70,
+          "d": 0.2,
+          "r": 0.47,
+          "x": 0.1607494674,
+          "z": 0.4416555318,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "the principle is expressed through a bounded revised unit",
+            "theta": "instructional output is emphasized",
+            "d": "advocates judge the alternative assignment a continuing tradeoff"
+          }
+        },
+        {
+          "cell": "C06",
+          "h": 0.75,
+          "theta_deg": 145,
+          "d": 0.12,
+          "r": 0.37,
+          "x": -0.3030862564,
+          "z": 0.2122232814,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "safeguarding remains an operative curricular condition",
+            "theta": "the revised unit ties protection to classroom output",
+            "d": "safeguards and alternative assignment address part of the concern"
+          }
+        },
+        {
+          "cell": "C07",
+          "h": 0.81,
+          "theta_deg": 300,
+          "d": 0.16,
+          "r": 0.35,
+          "x": 0.175,
+          "z": -0.3031088913,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "the settlement codifies review and opt-out",
+            "theta": "the practice connects family input to a district-wide rule",
+            "d": "the new procedure meets some but not all expectations"
+          }
+        },
+        {
+          "cell": "C08",
+          "h": 0.86,
+          "theta_deg": 30,
+          "d": 0.12,
+          "r": 0.26,
+          "x": 0.225166605,
+          "z": 0.13,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "public cost disclosure is formalized",
+            "theta": "the rule is linked to published decision outputs",
+            "d": "new disclosure procedure addresses the specific lapse"
+          }
+        },
+        {
+          "cell": "C09",
+          "h": 0.7,
+          "theta_deg": 325,
+          "d": 0.2,
+          "r": 0.5,
+          "x": 0.4095760221,
+          "z": -0.2867882182,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "review and translated notice strengthen the procedural rule",
+            "theta": "public input is linked to system-wide review",
+            "d": "reform mitigates but does not erase barriers"
+          }
+        },
+        {
+          "cell": "C10",
+          "h": 0.65,
+          "theta_deg": 335,
+          "d": 0.14,
+          "r": 0.49,
+          "x": 0.4440908156,
+          "z": -0.2070829483,
+          "coordinate_keyframe": "M02",
+          "axis_rationale": {
+            "h": "standards become explicit constraints on the proposal",
+            "theta": "received guidance is related more closely to a general curriculum rule",
+            "d": "uncertainty remains over implementation"
+          }
+        },
+        {
+          "cell": "C11",
+          "h": 0.39,
+          "theta_deg": 270,
+          "d": 0.18,
+          "r": 0.79,
+          "x": -0.0,
+          "z": -0.79,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "outside advice recedes to received background",
+            "theta": "input is less directly tied to a system-wide rule",
+            "d": "the settlement incorporates some clarified advice"
+          }
+        },
+        {
+          "cell": "C12",
+          "h": 0.72,
+          "theta_deg": 345,
+          "d": 0.12,
+          "r": 0.4,
+          "x": 0.3863703305,
+          "z": -0.103527618,
+          "coordinate_keyframe": "M09",
+          "axis_rationale": {
+            "h": "audit findings become a standing corrective procedure",
+            "theta": "findings inform a system-wide disclosure rule",
+            "d": "the investigation closes the documented withholding question"
+          }
+        },
+        {
+          "cell": "C14",
+          "h": 0.2,
+          "theta_deg": 125,
+          "d": 0.19,
+          "r": 0.99,
+          "x": -0.567840672,
+          "z": 0.8109605238,
+          "coordinate_keyframe": "M10",
+          "axis_rationale": {
+            "h": "An actual alternative assignment is classroom practice.",
+            "theta": "Educational output varies with local pupil needs.",
+            "d": "It supports access while potentially limiting shared inquiry."
+          }
+        },
+        {
+          "cell": "C15",
+          "h": 0.59,
+          "theta_deg": 330,
+          "d": 0.13,
+          "r": 0.54,
+          "x": 0.467653718,
+          "z": -0.27,
+          "coordinate_keyframe": "M11",
+          "axis_rationale": {
+            "h": "A recurring oversight mechanism puts accountability into procedure.",
+            "theta": "It takes local experience into district-wide assessment.",
+            "d": "Review supports accountable education but does not prove all barriers gone."
+          }
+        },
+        {
+          "cell": "C16",
+          "h": 0.54,
+          "theta_deg": 285,
+          "d": 0.18,
+          "r": 0.64,
+          "x": 0.1656441889,
+          "z": -0.6181925288,
+          "coordinate_keyframe": "M11",
+          "axis_rationale": {
+            "h": "one continuing watchdog is less fully institutionalized after splintering",
+            "theta": "its continuing local input is more pronounced",
+            "d": "remaining distrust and coalition fragmentation limit oversight"
+          }
+        },
+        {
+          "cell": "C17",
+          "h": 0.12,
+          "theta_deg": 190,
+          "d": 0.34,
+          "r": 1.22,
+          "x": -1.2014654587,
+          "z": -0.2118507768,
+          "coordinate_keyframe": "M11",
+          "axis_rationale": {
+            "h": "Exit is a practical change in families receiving district provision.",
+            "theta": "Specific local families withdraw from the district.",
+            "d": "In this constructed application, exit signifies an unresolved access deficit, not a moral judgment on families."
+          }
+        }
+      ]
+    }
+  ],
+  "interpretive_notes": [
+    "C13 becomes visible at M06 as a nondisclosure state, not a newly performed action; its earlier existence is specified in story but outside the illustrative represented configuration until recognition. It ceases upon release at M07.",
+    "Trace includes trust damage and past omission, but no trace-sensitive drawing is assumed.",
+    "Stable cell identity by label does not mean an unchanging coordinate, that individual people are cells, or that each coalition shares one target.",
+    "No gap volume or shape is computed."
+  ],
+  "unresolved": [
+    "Top worker has not yet confirmed this corrected story; these are bottom worker’s proposals, not a claim of joint agreement.",
+    "Candidate A is a broad illustrative purpose, not founder-approved; alternative specific purposes could change compatibility assignments.",
+    "Coordinates, departure assignments and L2 are constructed stipulations, not empirical measurements. The 18 labels are a partial representative vocabulary.",
+    "The drawing rule and normalization are unselected; no actual volume, L3 or V is established. Local morphology and whole-gap direction remain uncalculated.",
+    "Target persistence and precise coalition membership, trust dynamics, and the reasons individual families exit are unspecified; no causal finding or claim of elite overproduction follows."
+  ],
+  "working_story_sha256": "be5f0926ab05a027a81bf46993387489211b36a16006393ca7f01416ff98768a",
+  "canonical_story_sha256": "bd9c97f31625f6218be93d3215dd949fbabdd7eec00490f148b424689d9d5c6c",
+  "edition": "matched_to_parent_selected_no_pilot_main_arc",
+  "matched_corrections": [
+    "No pilot is authorized at M05, and M07 pauses the unapproved proposed unit, not a preparatory pilot.",
+    "C01: remove M02 and M07 keyframes that treated the proposal/pause as a change and return of actual teaching. Hold existing classroom practice from M00 through M09; retain the M10 implementation keyframe. No other coordinates changed.",
+    "Existing material/staff allocation C02 includes ordinary resource constraints; no pilot-specific expenditure is encoded. Outside input C11 is not a pilot."
+  ]
+}

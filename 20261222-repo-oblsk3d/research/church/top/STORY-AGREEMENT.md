@@ -1,0 +1,26 @@
+# Story reconciliation — top role
+
+**Status: agree with corrections.** I accept the frozen working story's 12 moment IDs, ordering, continuing-church boundary and candidate A as a conditional fictional invocation. I do not assert the other worker has read or agreed to my corrections. The SHA-256 of the file I read is `3655ef9d02c27029dabbc4df0b08c328fa6f05dd003ac373ac1676f232fb1014`.
+
+## Connected common story
+
+At M00, worship, pantry, youth ministry and building care are sustained by elders, members and a pastor through an ordinary budget. M01 exposes a pending retirement, repair needs and weak volunteer recruitment, while families differ about the priority of outreach. At M02 the congregation calls a new pastor, giving discretion to propose programs but reserving major decisions for members. At M03 the pastor emphasizes evangelism and unified leadership while elders emphasize patient care and shared discernment; both claim to act faithfully.
+
+At M04 the pastor proposes shifting pantry resources toward outreach, but the shift is still a proposal. At M05 leaders contest the scope of the mandate and both sides mobilize over the common budget and limited ministry roles. At M06 the board permits a pilot, resources begin to move and the pastor removes a coordinator from a role, not membership; some members reduce giving or work as tensions rise. At M07 a facilitated meeting passes a compromise protecting minimum pantry funding, allowing a limited pilot and requiring approval for major transfers; the pastor accepts the protection but objects to the approval requirement. At M08 the pastor refuses to implement the restriction, claiming a higher gospel mandate. The exact meaning of that claim for placeability under the candidate A remains a substantive mapping question, not an established pair verdict.
+
+At M09, under the stipulated rules, the congregation votes to remove the pastor; the pastor and a minority depart to form a fellowship. Outreach supporters can remain, and the original church retains the building and pantry. At M10 interim leaders clarify the pastoral mandate, recruit replacement volunteers and approve modest outreach; after a brief turnover interruption the pantry restarts at smaller capacity. At M11 worship and care continue with thinner resources, cross-split ties and memories of the dispute. The new fellowship is external to this invocation. This is the partner's precise pastor-removal trajectory rather than my original proposal that the pastor stay; both maintain a real accommodation attempt, durable material constraint and aftermath.
+
+## Explicit corrections / clarifications to working story
+
+1. **M04 versus M06:** a proposal is not the transfer. C07 is the organized outreach *practice*, born with the pilot at M06; the M04 proposal is an intention/target, not a secretly implemented practice. This is a clarification to prevent mismapped coordinates, not a changed event.
+2. **M06 and M10:** role removal does not terminate membership. Some members reduce giving or work during the dispute—an added fictional detail, not in the frozen spine, used by the illustrative resource trajectory. Pantry operations persist through the pilot and compromise, then have a brief turnover interruption at M09–M10 before the smaller restart. The working spine says 'restart' but does not specify an earlier closing; this adds a bounded interruption rather than inventing a prolonged shutdown.
+3. **M08:** the primary illustrative map stipulates that the pastor challenges a specific restriction while still claiming some accountable discernment; on that reading the contested practice is assumed placeable under candidate A. If the intended claim instead rejects congregational accountability as such, placeability is unresolved and the contested claim cannot be forced into A-space by selecting a larger d. A broader candidate A that omits congregational accountability would be a different invocation, requiring new placement judgments and not a continuous drift of the apex.
+4. **C02, C14, C17 and boundary:** the pastoral mandate persists across its officeholder's removal; an active sanction cell is not a person or necessarily a permanent present practice; mandate revision is an event/practice, while its lasting result is the mandate. Exiting organized practices leave; shared retained practices do not vanish simply because their participants change.
+5. The independent church may receive voluntary external scripture/training; no denomination is assumed. No joint committee or specific final joint meal is required, although facilitated discussion and cross-split relationships are consistent with the sequence.
+
+## Remaining unresolved
+
+- Bottom worker's acceptance and exact coordinate/birth/exit details have not been observed; agreement here is my own assessment only.
+- M08 placeability under A depends on the interpretation above; neither a different reading nor the vote alone proves A inoperative.
+- The computed gap signs in `MAP.json` depend on invented coordinates and a coarse application-only sector-column diagnostic, not a selected theory drawing or a validated instrument.
+- Positive L2 is separately stipulated for the fiction, not derived from attendance, votes, or agreement. The stipulation needs revisiting if the imagined facts do not support recognition across the system.

@@ -1,0 +1,28 @@
+{
+  "status": "predeclared synthetic bridge-sufficiency probes, not an adopted Obelisk bridge",
+  "source_protocol": "protocol.md",
+  "reference": {"A": "fixed", "H_geometric": 1, "physical_calibration": "explicit toy mapping only; channel length L=1+x in normalized length units"},
+  "mechanism": {"state": "five fixed-position, fixed-mass compartments with equal constant heat capacities and nonnegative excess energies", "law": "de_j/dt=-g(x_j)*e_j", "observable": "outward power sum(g_j*e_j) and retained excess energy", "bath": "fixed temperature; no stored heat in quasisteady conduction channels", "mass_motion": false, "quantum_mechanics": false},
+  "centers": [0.5, 1.0, 2.0],
+  "radii": [0.025, 0.05, 0.1, 0.2, 0.4],
+  "support_offsets": [-1.0, -0.5, 0.0, 0.5, 1.0],
+  "total_excess_energy": 2.0,
+  "patterns": {
+    "center": [0, 0, 1, 0, 0],
+    "ends": [0.5, 0, 0, 0, 0.5],
+    "uniform": [0.2, 0.2, 0.2, 0.2, 0.2],
+    "near_side": [1, 0, 0, 0, 0],
+    "far_side": [0, 0, 0, 0, 1],
+    "skew": [0.4, 0.3, 0.2, 0.1, 0],
+    "matched_spread_outer": [0.125, 0, 0.75, 0, 0.125],
+    "matched_spread_inner": [0, 0.5, 0, 0.5, 0]
+  },
+  "couplings": ["constant", "affine", "quadratic", "inverse_conduction", "contact_step"],
+  "coupling_definitions": {"constant": "1", "affine": "3-x", "quadratic": "1+x*x", "inverse_conduction": "1/(1+x)", "contact_step": "1 for x<1, else 10"},
+  "time_points": [0.0, 0.5, 1.0, 2.0, 4.0],
+  "exact_pair": {"center": "1", "radius": "1/2", "energy": "2"},
+  "approximation_models": ["energy_at_geometric_center", "energy_at_excitation_centroid", "centroid_plus_variance"],
+  "seed": null,
+  "expected_outcomes": ["constant-coupling null", "affine centroid exact only for instantaneous output", "quadratic variance correction exact for instantaneous output", "nonlinear matched-moment counterexamples", "smooth inverse-coupling error bounds", "contact-step scale counterexample", "excitation-centroid drift without mass motion"],
+  "claims_excluded": ["L2 identified with power", "activation determines or is independent of Obelisk shape", "A itself supplies energy or force", "physical validity of this A-to-channel mapping", "empirical validation", "universal sufficiency of a centroid or a finite moment list"]
+}

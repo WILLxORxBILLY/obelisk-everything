@@ -1,0 +1,199 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Obelisk Formal Layout</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column with theorem blocks; burden flags are inline chips so they can be found by eye. */
+:root{
+  --bg:#efe9df; --fg:#1c1a17; --mute:#6b655b; --panel:#e4ddd0; --line:#c9c0b1;
+  --surface:#2a7f74; --residual:#b8641a; --burden:#9b2f2f; --burden-bg:#f3dcd8; --will:#3b3a38;
+  --display:"Fraunces",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141413; --fg:#e9e3d7; --mute:#9a9284; --panel:#1f1e1c; --line:#3a3834;
+  --surface:#4fc3b4; --residual:#e8913d; --burden:#f08a8a; --burden-bg:#3a2222; --will:#cfc8bb; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#141413; --fg:#e9e3d7; --mute:#9a9284; --panel:#1f1e1c; --line:#3a3834;
+  --surface:#4fc3b4; --residual:#e8913d; --burden:#f08a8a; --burden-bg:#3a2222; --will:#cfc8bb; color-scheme:dark }
+body{background:var(--bg);color:var(--fg);font-family:var(--body);margin:0;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 60px;padding-inline:16px}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(30px,4.5vw,42px);margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:22px;margin:40px 0 10px;text-wrap:balance}
+h3{font-size:15px;font-weight:600;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border:1px solid var(--line);border-radius:3px;margin-right:6px;vertical-align:middle}
+.tag.will{border-color:var(--will);color:var(--will)}
+.tag.rec{border-color:var(--surface);color:var(--surface)}
+.tag.new{border-color:var(--residual);color:var(--residual)}
+.b{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:500;color:var(--burden);background:var(--burden-bg);padding:1px 7px;border-radius:3px;white-space:nowrap}
+.thm{border:1px solid var(--line);background:var(--panel);padding:14px 16px;margin:14px 0 16px}
+.thm .h{font-weight:600;margin-bottom:6px}
+.pf{font-size:14px;color:var(--mute)}
+.pf b{color:var(--fg);font-weight:500}
+.m{font-family:var(--mono);font-size:13.5px}
+.disp{font-family:var(--mono);font-size:14px;padding:10px 14px;margin:10px 0 14px;overflow-x:auto;border-left:2px solid var(--line);white-space:pre}
+blockquote{margin:10px 0 14px;padding-left:12px;border-left:2px solid var(--will);color:var(--mute);font-size:14px}
+blockquote cite{display:block;font-style:normal;font-family:var(--mono);font-size:11px;margin-top:4px}
+ul,ol{padding-left:22px;margin:0 0 12px;max-width:68ch}
+li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:10px 0 18px}
+th,td{text-align:left;vertical-align:top;padding:8px 8px;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.tw{overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--mute);margin:14px 0 6px}
+</style>
+<div class="wrap">
+<h1>Obelisk Formal Layout</h1>
+<p class="lede">The mathematics and formal logic of the Obelisk model as the record states it, the results that follow from it, and every place a significant burden of proof sits. Written 2026-10-08 against the full packet. Nothing here is a ruling.</p>
+<div class="legend">
+  <span><span class="tag will">Will</span> founder-authored, quoted</span>
+  <span><span class="tag rec">record</span> already in MODEL / PROOF / seals</span>
+  <span><span class="tag new">new</span> derived in this document, agent-authored</span>
+  <span><span class="b">B#</span> burden of proof, indexed in §11</span>
+</div>
+
+<h2>1. Primitives, as the record fixes them</h2>
+<p><span class="tag will">Will</span><span class="tag rec">record</span> One fixed operative axiom <span class="m">A</span>. Three layers on the system, not on the geometry: <span class="m">L1 ∈ {0,1}</span> operativity; <span class="m">L2 = a ∈ (0,1]</span> activation of commitment; <span class="m">L3 = n ∈ [−1,1]</span> signed dynamics, sustained zero allowed; <span class="m">V = a·n</span>.</p>
+<p>Reference cone, a primitive and "not right or wrong":</p>
+<div class="disp">C_A = { (x,y,z) : 0 ≤ z ≤ 1,  x² + y² ≤ (1 − z)² }        right, 45°, unit height</div>
+<p>Height <span class="m">h</span> is inverse falsifiability, read from the statement alone, invariant to rewording, sensitive to quantifiers, scope and stated time horizon. H1 gives one calibration from a falsifier-set order: <span class="m">h(e) = 1 − (r(e)+1)/(m+1)</span>. The apex is Inapplicable: falsifiability does not exist there. The floor <span class="m">h = 0</span> is atomic "is" claims.</p>
+<p>At fixed height the section is a disk with two axes. Current primitive axes (2026-10-01): vertical <span class="m">material ↔ constitutive</span>; base scope <span class="m">local ↔ global</span>; base role <span class="m">input ↔ output</span>. Placement is two numbers against the circle of radius <span class="m">1 − h</span>.</p>
+<blockquote>the cone surface is the most efficient language that can be used to convey some given meaning. move outward, and the language per meaning loses efficiency in one way or another; move inward and then we're in the territory of non-language information being used to convey the meaning.<cite>Will, 2026-09-30, message 1555084982781870162</cite></blockquote>
+<blockquote>a corpus point cannot land within the cone, only outside it.<cite>Will, 2026-09-30, message 1555083914001907795</cite></blockquote>
+<p>Primitive labels, ruled: <b>expression</b> (the placed corpus point), <b>content</b> (what it carries), <b>instance</b> (one expression among several carrying the same content). Fixed-height comparison is two points on one ray from the axis: direction for content, radial separation for departure. The horizontal retraction <span class="m">(ρ,θ,z) ↦ (1−z,θ,z)</span> sends an expression to its surface point.</p>
+<p>Dynamics: raw <span class="m">L3 = E(t₀) − E(t₁)</span>, option-three estimator: movement on shared contents, new coverage counted separately.</p>
+
+<h2>2. The formal objects, stated once</h2>
+<p><span class="tag new">new</span> This is the record's content written as one structure so the theorems below have something to quantify over. No new primitive is added; the only choices are flagged.</p>
+<div class="disp">𝒞            set of contents under A
+h : 𝒞 → [0,1)      height (inverse falsifiability)          B2, B5
+θ : 𝒞 → S¹         direction on the fixed-height disk        B7
+ℰ            set of expressions (language)
+π : ℰ → 𝒞          content carried
+δ : ℰ → ℝ≥0        departure from the surface along the ray  B1
+P(e) = ( 1 − h(πe) + δ(e),  θ(πe),  h(πe) )     placement in (ρ, θ, z)
+E_t ⊂ ℰ finite      corpus at time t
+S = π(E_t₀) ∩ π(E_t₁)                        shared contents</div>
+<p>The zero section <span class="m">δ = 0</span> is the surface: the most efficient wording of each content. Will's rule that a corpus point cannot land inside is the statement <span class="m">δ(e) ≥ 0</span> for every language expression, with equality never observed. The interior is the same content in non-language carriers and is not in <span class="m">ℰ</span>. Multiple instances of one content are multiple points; how a content's instances are aggregated for <span class="m">E(t)</span> is a declared rule, not a primitive. <span class="b">B10</span></p>
+
+<h2>3. Theorem 1. Where the corpus can be</h2>
+<div class="thm">
+<div class="h"><span class="tag new">new</span> Theorem 1 (corpus region).</div>
+<p>Premises. (W1) <span class="tag will">Will</span> "if something is being codified that means that something was never actually THE local axiom"; any codified text has adjudicable breach conditions. (W2) Breach conditions are falsifiers, so a text with breach conditions has a nonempty falsifier set. (W3) <span class="tag rec">record</span> Height 1 is the apex, where falsifiability is inapplicable; every expression with a nonempty falsifier set has <span class="m">h &lt; 1</span>. (W4) <span class="tag will">Will</span> a corpus point cannot land within the cone.</p>
+<p>Conclusion. Every corpus expression satisfies</p>
+<div class="disp">0 ≤ h(πe) &lt; 1     and     ρ(e) ≥ 1 − h(πe)  &gt;  0</div>
+<p>In particular the written statement of A, if it appears in the corpus, is an expression with <span class="m">h &lt; 1</span> and positive radius. The stated axiom and the operative axiom are never the same point.</p>
+<p class="pf"><b>Proof.</b> Any expression in the corpus is language, hence codified in W1's sense, hence has breach conditions (W1), hence a nonempty falsifier set (W2), hence <span class="m">h &lt; 1</span> (W3). Then <span class="m">1 − h &gt; 0</span>, and W4 gives <span class="m">ρ ≥ 1 − h</span>. ∎</p>
+</div>
+<p>What this buys. The stated-versus-operative gap seen in the nation-state tests is not a feature of constitutions. It is forced by the frame for every corpus, including a corpus that writes its own axiom down. The testing thread's empirical finding that the "codifies" cell is always empty is this theorem observed. <span class="b">B3</span> W1 as a universal premise is the burden: it has to hold for every language expression, including a bare restatement of an ought.</p>
+
+<h2>4. Theorem 2. Pairing on content cancels the height reader</h2>
+<div class="thm">
+<div class="h"><span class="tag new">new</span> Theorem 2 (L3 needs one instrument, not three).</div>
+<p>Let <span class="m">e_c(t)</span> be the aggregated expression of content <span class="m">c ∈ S</span> at time <span class="m">t</span>. Define <span class="m">E(t) = mean_{c∈S} δ(e_c(t))</span>. Then</p>
+<div class="disp">E(t₀) − E(t₁)  =  mean_{c∈S} [ ρ(e_c(t₀)) − ρ(e_c(t₁)) ]</div>
+<p>and the right side contains no height and no surface radius.</p>
+<p class="pf"><b>Proof.</b> For fixed content, <span class="m">h(c)</span> and <span class="m">θ(c)</span> are fixed, because height is read from the claim and invariant to rewording and direction is the content. So <span class="m">1 − h(c)</span> is the same at both times, and <span class="m">δ(t₀) − δ(t₁) = ρ(t₀) − ρ(t₁)</span>. Average over <span class="m">S</span>. ∎</p>
+</div>
+<p>What this buys. The first dynamic quantity in the model is measurable with the radial reader alone. The height reader and the generator are not needed for raw L3, only for placing new coverage and for the envelopes. Under any monotone recalibration of height, paired L3 is unchanged. The sign test on <span class="m">{ρ(t₀) − ρ(t₁)}</span> over <span class="m">S</span> is the first preregisterable Obelisk test. <span class="b">B1</span> the radial reader must exist and read the same ray twice. <span class="b">B5</span> height invariance under rewording must hold for the reader, not only in principle.</p>
+
+<h2>5. Theorem 3. The two envelopes are two norms of the departure</h2>
+<div class="thm">
+<div class="h"><span class="tag new">new</span> Theorem 3 (envelopes as sup-norms).</div>
+<p>For a finite corpus with departures <span class="m">δ_i</span> at heights <span class="m">h_i</span>:</p>
+<div class="disp">anchored envelope (same apex, minimal right cone, unbreached):
+    slope  s  =  max_i ρ_i/(1−h_i)  =  1 + max_i δ_i/(1−h_i)
+    exterior gap of the envelope  =  π(s² − 1)/3
+
+free-apex envelope at the same 45° slope:          (slope choice is this document's, B8)
+    apex height  a  =  max_i (h_i + ρ_i)  =  1 + max_i δ_i
+    exterior gap of the envelope  =  π(a³ − 1)/3</div>
+<p class="pf"><b>Proof.</b> A right cone with apex at height 1 and slope <span class="m">s</span> has radius <span class="m">s(1−h)</span> at height <span class="m">h</span>; unbreached means <span class="m">s(1−h_i) ≥ ρ_i</span> for all <span class="m">i</span>, minimal means equality at the worst point. Substituting <span class="m">ρ_i = 1 − h_i + δ_i</span> gives the first line. A 45° cone with apex at height <span class="m">a</span> has radius <span class="m">a − h</span>; unbreached and minimal gives <span class="m">a = max(h_i + ρ_i) = 1 + max δ_i</span>. Volumes are <span class="m">πr²H/3</span> with the unit cone subtracted. ∎</p>
+</div>
+<p>What this buys. Will said the second envelope's "delta carries different information." It does, exactly: <span class="m">a − 1 = ‖δ‖_∞</span> is the largest absolute departure anywhere; <span class="m">s − 1 = ‖δ/(1−h)‖_∞</span> is the largest departure weighted by remaining height. The ratio <span class="m">(s−1)/(a−1)</span> says how high up the worst departure sits. A fixed departure near the apex sends the anchored slope to infinity: <span class="m">s ≥ 1 + δ/(1−h)</span>. By Theorem 1 the corpus's own statement of A is such a point, so the anchored envelope of any self-describing corpus is driven by how it words its axiom. This is a measurement fact about the envelope, not a cost law; the last-mile campaign found no cone-specific cost in radial closeness, and nothing here contradicts that. <span class="b">B4</span> <span class="b">B11</span></p>
+
+<h2>6. Theorem 4. The last mile is a capability ceiling</h2>
+<div class="thm">
+<div class="h"><span class="tag rec">record</span> HC-1, restated. <span class="tag new">new</span> the join to Theorem 1.</div>
+<p>Let <span class="m">F(e)</span> be the falsifier set of <span class="m">e</span> and order expressions by <span class="m">e ≤ e′ ⇔ F(e′) ⊆ F(e)</span> (higher means fewer falsifiers). Fix a finite available test set <span class="m">T</span>. Say <span class="m">e</span> is detectable under <span class="m">T</span> if <span class="m">F(e) ∩ T ≠ ∅</span>. Then detectability is downward closed along every chain, so each chain has a ceiling height</p>
+<div class="disp">h*(chain, T) = sup { h(e) : F(e) ∩ T ≠ ∅ }</div>
+<p>above which no item can be falsified with <span class="m">T</span>. Under uninformed search the expected cost to falsify <span class="m">e</span> is <span class="m">|T| / |F(e) ∩ T|</span>, nondecreasing in height and infinite at the ceiling; an informed searcher pays one per item up to the ceiling and then stops. By Theorem 1 the ceiling is strictly below the apex and above it lies the uncodified ought itself.</p>
+<p class="pf"><b>Proof.</b> If <span class="m">e ≤ e′</span> and <span class="m">F(e′) ∩ T ≠ ∅</span> then <span class="m">F(e) ⊇ F(e′)</span> meets <span class="m">T</span>. The sup exists on a finite chain. The cost formula is the mean of a geometric trial with success probability <span class="m">|F∩T|/|T|</span>. ∎</p>
+</div>
+<p>What this buys. Will's own mechanism, "you're requiring the holdouts to update their beliefs," reads as: items above the ceiling need a new falsifier the holdouts accept, that is a change of <span class="m">T</span>, not more effort under the same <span class="m">T</span>. Any empirical last-mile claim must also beat the order-statistic null from the record: ordering completions by realized cost makes the k-th completion's cost the k-th order statistic, rising by construction, with expected last cost growing like log n. <span class="b">B4</span> the bridge from "work on the scaffold" to "falsification attempts" is assumed, not in the record.</p>
+
+<h2>7. Theorem 5. One lineage, one uncodified axiom</h2>
+<div class="thm">
+<div class="h"><span class="tag new">new</span> Theorem 5 (lineage uniqueness under the codification premise).</div>
+<p>Premises: W1–W3 of Theorem 1, and (W5) <span class="tag will">Will</span> "there is always a higher axiom and the error was that the committed-to axiom wasn't defined properly in the first place. else the divergence shows up in the scaffolding."</p>
+<p>Conclusion. In a lineage of codified texts <span class="m">C₁, C₂, …</span>, no <span class="m">C_k</span> is an axiom. All are scaffold under one operative <span class="m">A</span>, which is identified only by observation of that scaffold. An apparent change of axiom between <span class="m">C_j</span> and <span class="m">C_k</span> is either misidentification of <span class="m">A</span> (a higher axiom covers both) or scaffold divergence. A genuine re-founding is a change of <span class="m">A</span>, which W5 excludes as an explanation.</p>
+<p class="pf"><b>Proof.</b> Each <span class="m">C_k</span> is codified, so by Theorem 1 it has <span class="m">h &lt; 1</span> and is not the apex. W5 closes the remaining case. ∎</p>
+</div>
+<p>What this buys. The Soviet three-axiom result is not a counterexample to the model. It is a reader that stopped at three scaffold points. The decisive test is the one the testing thread named: recode 1936 and 1977 against the 1918 Declaration as sole formation text and check whether heights and the subordination bit hold. <span class="b">B9</span> the premise that a formation text is an expression under A rather than A itself is exactly what the test has to survive.</p>
+
+<h2>8. Proposition 6. What survives recalibration of height</h2>
+<div class="thm">
+<div class="h"><span class="tag rec">record</span> reader D's invariance finding. <span class="tag new">new</span> applied to the cone's quantities.</div>
+<p>Let <span class="m">φ : [0,1) → [0,1)</span> be any strictly increasing recalibration and replace <span class="m">h</span> by <span class="m">φ∘h</span>. If the primitive radial observation is the departure <span class="m">δ</span> read against the surface wording (not an absolute radius), then:</p>
+<div class="tw"><table>
+<tr><th>Invariant</th><th>Not invariant</th></tr>
+<tr><td>order of heights; ceilings <span class="m">h*</span> as sets of items; direction <span class="m">θ</span>; departures <span class="m">δ</span>; paired L3 and its sign; free-apex apex offset <span class="m">a − 1 = max δ</span></td>
+<td>exterior gap <span class="m">G</span>; anchored slope <span class="m">s</span>; every cone volume; curvature of any cost-versus-height curve; the value of the containment threshold <span class="m">(4−π)/3</span> as applied</td></tr>
+</table></div>
+<p class="pf"><b>Proof.</b> Order and set-valued ceilings are preserved by any monotone map. <span class="m">δ</span> is read without <span class="m">h</span>. Theorem 2 shows paired L3 is <span class="m">h</span>-free. <span class="m">G</span> and <span class="m">s</span> contain <span class="m">1 − h</span> explicitly. ∎</p>
+</div>
+<p>What this buys. The honest content of the vertical axis is ordinal plus ceilings. Everything volumetric in the record (S9's gap, the reference pyramid, the cylinder bound) is conditional on H1's equal-spacing calibration or on another declared one. <span class="b">B2</span> no calibration is a ruling.</p>
+
+<h2>9. The formal logic of the radius</h2>
+<p><span class="tag new">new</span> This section formalizes Will's surface sentence using only M8's objects. It is an agent formalization and needs his assent before it is anything more.</p>
+<p>Let <span class="m">Sit(A)</span> be the situations compatible with <span class="m">A</span>. M8: content <span class="m">c</span> is <b>nonrejected</b> if some <span class="m">σ ∈ Sit(A)</span> has <span class="m">σ ⊨ c</span>; <b>entailed</b> if all do. For a finite context <span class="m">K</span> (premises jointly compatible with <span class="m">A</span>), write <span class="m">A ∧ K ⊨ c</span>. Let</p>
+<div class="disp">𝒦(c) = { K : A ∧ K ⊨ c,  K jointly nonrejected with A }
+𝒦_min(c) = minimal elements of 𝒦(c) under a declared preorder ≼ on contexts     B6</div>
+<p>The ladder along one ray:</p>
+<ul>
+<li><b>Axis.</b> <span class="m">∅ ∈ 𝒦(c)</span>: <span class="m">A</span> alone entails <span class="m">c</span>. All context is supplied by <span class="m">A</span>, none by language. This is the content in a non-language carrier, formal notation in the interim.</li>
+<li><b>Interior.</b> Wordings that carry strictly less than a minimal <span class="m">K</span> in language, the rest being supplied by <span class="m">A</span>. "The same content carried less and less in language."</li>
+<li><b>Surface.</b> A wording that carries exactly some <span class="m">K ∈ 𝒦_min(c)</span>. "The edge where what A merely permits becomes what A plus the least context entails."</li>
+<li><b>Outside.</b> A wording whose carried context <span class="m">K′</span> is not minimal: either <span class="m">K′ ≻ K</span> for a minimal <span class="m">K</span> (surplus, the verbose mode), or <span class="m">A ∧ K′ ⊭ c</span> so the reader must supply the rest (deficit, the terse mode), or any other declared departure under <span class="m">≼</span>. Will: "any mode."</li>
+</ul>
+<p>Two consequences follow without further assumptions. First, a corpus point is a wording, and a wording that is on the ladder below the surface would have to carry less than a minimal context while still being language that confers the content; under the preorder that is exactly the deficit case, which is outside. So non-interior is a theorem of the ladder, not a stipulation. Second, the two named modes are the two sides of minimality, which is why they are not exhaustive: <span class="m">≼</span> can order contexts on more than size. <span class="b">B6</span> minimal contexts are not unique and the preorder is undeclared; M8 already warns that coarsening can fake compatibility. <span class="b">B1</span> this ladder gives an ordinal radius; it does not give a number, and Will set aside efficiency ratios.</p>
+
+<h2>10. Where the theory is falsifiable, and where the frame makes it not</h2>
+<p>Will asked on 2026-09-21: "is the whole theory itself unfalsifiable?" Separating by claim type:</p>
+<ul>
+<li><b>Definitions, not falsifiable by design.</b> The 45° cone (a primitive); apex inapplicability; non-interior placement (an inside reading is an instrument inconsistency by declaration). These specify the object.</li>
+<li><b>Theorems, refutable only by counterexample to their premises.</b> Theorems 1–5 above, LM-T, HC-1, G1, P13, S9.</li>
+<li><b>Empirical claims, with named adverse observations.</b> (F1) Reader reproducibility: cross-prompt κ on height and direction; the record's 0.38–0.67 is the current adverse-leaning value. (F2) HC-1's ordinal prediction on real work: never-closed items sit at the tops of chains; Lean blueprint histories can refute it. (F3) Lineage: the 1918 recode fails to hold heights and the subordination bit. (F4) Paired L3 on a preregistered order has the wrong sign or does not beat the order-statistic null. (F5) The exact <span class="m">L2 = 0.5</span> optimum, untestable until an outcome bridge exists. (F6) The higher-axiom contention: a case where neither misidentification nor scaffold divergence is available.</li>
+<li><b>Representational claims.</b> That the two base axes preserve the distinctions that matter. Adverse observation: two expressions the model must separate that receive the same <span class="m">(θ, h, δ)</span>. The exhaustiveness of the three axes is a conjecture in the record. <span class="b">B7</span></li>
+</ul>
+
+<h2>11. Burden register</h2>
+<div class="tw"><table>
+<tr><th>Id</th><th>Burden</th><th>Where it bites</th><th>What discharges it</th></tr>
+<tr><td><span class="b">B1</span></td><td>A radial reader exists that reads departure on a fixed ray, with the surface as its zero, without an efficiency ratio</td><td>Theorem 2, §9, every residual number</td><td>A replicable reader with the circle as infimum of language placements; the open (0,0) problem solved without a balance reading</td></tr>
+<tr><td><span class="b">B2</span></td><td>Height is ordinal; every volumetric quantity is calibration-dependent</td><td>G, envelopes, S9, thresholds</td><td>A ruled calibration, or restriction of claims to the invariant list in Prop. 6</td></tr>
+<tr><td><span class="b">B3</span></td><td>Every language expression has a nonempty falsifier set (W1 universal)</td><td>Theorem 1, Theorem 5</td><td>A counterexample: a corpus expression with no breach condition that is not the apex; or Will's assent to W1 as universal</td></tr>
+<tr><td><span class="b">B4</span></td><td>Work on the scaffold is falsification attempts (effort ↔ detection bridge)</td><td>Theorem 4, any last-mile reading of Theorem 3</td><td>A declared work ledger whose items are falsifiers; the last-mile DATA-SPEC's five ledgers plus "who chose the order"</td></tr>
+<tr><td><span class="b">B5</span></td><td>Height is invariant to rewording for the reader, not only in principle</td><td>Theorem 2</td><td>Reader test: paraphrase pairs with identical quantifiers, scope and horizon receive identical height</td></tr>
+<tr><td><span class="b">B6</span></td><td>Minimal context is not unique; the preorder on contexts is undeclared</td><td>§9 ladder, surface generator</td><td>A declared preorder plus a deterministic, replicable method; Will: consistency over accuracy</td></tr>
+<tr><td><span class="b">B7</span></td><td>The two base axes are independent and sufficient; direction is a well-defined point of S¹; the input pole does not lean toward height</td><td>§2, §10, every placement</td><td>Resolution of the M24 lean; a separation test on same-content pairs</td></tr>
+<tr><td><span class="b">B8</span></td><td>The free-apex envelope's slope</td><td>Theorem 3 second half</td><td>Will's choice; the record leaves it open</td></tr>
+<tr><td><span class="b">B9</span></td><td>A formation text is an expression under A, not A</td><td>Theorem 5</td><td>The 1918 recode; if heights collapse, (a) or (c) is live</td></tr>
+<tr><td><span class="b">B10</span></td><td>Aggregation of instances to one point per content; L2 is on the system and nothing ties it to geometry</td><td>§2, V = L2 × L3</td><td>A declared aggregation rule; an outcome bridge for L2 (none exists)</td></tr>
+<tr><td><span class="b">B11</span></td><td>The scaffold is a radial graph R(θ,h)</td><td>S9's gap integral, Theorem 3 volumes</td><td>Separate contact and volume argument for non-graph scaffolds, as M19 already requires</td></tr>
+</table></div>
+
+<h2>12. What is new here, in one list</h2>
+<ol>
+<li>The stated-versus-operative gap is a theorem of the frame (Theorem 1), not a property of nation states.</li>
+<li>Raw L3 is height-free and needs only the radial reader (Theorem 2). It is the first preregisterable test.</li>
+<li>The anchored and free-apex envelopes are the sup-norms <span class="m">‖δ/(1−h)‖_∞</span> and <span class="m">‖δ‖_∞</span>, and their ratio locates the worst departure in height (Theorem 3).</li>
+<li>The last mile sits at a capability ceiling strictly below the apex, with the uncodified ought above it (Theorem 4 joined to Theorem 1).</li>
+<li>One lineage has one uncodified axiom, so the Soviet result is a stopping-rule problem with a named test (Theorem 5).</li>
+<li>The invariant content of the vertical is ordinal plus ceilings; everything volumetric is calibration-conditional (Prop. 6).</li>
+<li>Non-interior follows from an entailment ladder on M8's objects, which also explains why terse and verbose are two modes and not all of them (§9).</li>
+</ol>
+<p class="lede">Every item depends on the burdens flagged beside it. None of them is in MODEL.md, and none should be until Will has read the premises and either assented or corrected them.</p>
+</div>
+
+</body></html>

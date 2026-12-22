@@ -1,0 +1,2035 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Single-file copy of notes/cone-model/model/ (index.html with model.js, state.js, scene.js, ui.js inlined), made 2026-11-08 for Billy to open directly. Agent-written. The folder version is the source; this file is regenerated from it. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cone model</title>
+<!-- Agent-written 2026-11-07 to model/SPEC.md; version 3 (SPEC "Version 3", items 1 to 11) and version 4 (SPEC "Version 4", items 1 to 10) and version 5 (SPEC "Version 5", items 1 to 6) and version 6 (SPEC "Version 6") and version 7 (SPEC "Version 7", revised) and version 8 (SPEC "Version 8") and version 9 (SPEC "Version 9") and version 10 (SPEC "Version 10") agent-written 2026-11-08. Markup and styles only; behaviour is in model.js, state.js, scene.js, ui.js. -->
+<style>
+  :root { --paper: #ffffff; --ink: #111111; --faint: #b4b4b4; --mute: #5a5a5a; --rule: #e2e2e2; --grey: #8c8c8c; --grey-word: #767676; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); }
+  body { font: 13px/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); padding: 10px 16px 8px; }
+  header h1 { font-size: 15px; font-weight: 600; margin: 0 0 4px; }
+  header p { margin: 0; max-width: 1100px; }
+  #status { margin-top: 6px; font-size: 12px; color: var(--mute); font-variant-numeric: tabular-nums; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 420px; align-items: start; }
+  #view { position: sticky; top: var(--head, 120px); height: calc(100vh - var(--head, 120px)); min-height: 420px; overflow: hidden; touch-action: none; }
+  #view canvas { display: block; cursor: grab; }
+  #labels { position: absolute; inset: 0; pointer-events: none; }
+  .lbl { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 12px; transform-origin: 0 0; margin: -8px 0 0 -4px; }
+  .lbl.axis { font-style: italic; color: var(--grey-word); }
+  .lbl.pole { font-style: italic; font-size: 11px; }
+  .lbl.tick { font-size: 12px; font-weight: 700; }
+  #orderBanner { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 2; background: var(--paper); border: 2px solid var(--ink); padding: 4px 10px; font-weight: 600; font-size: 13px; pointer-events: none; max-width: calc(100% - 32px); text-align: center; }
+  .accordbar { height: 10px; margin: 4px 0 0; background: linear-gradient(to right, rgb(68,1,84), rgb(72,40,120), rgb(62,73,137), rgb(49,104,142), rgb(38,130,142), rgb(31,158,137), rgb(53,183,121), rgb(110,206,88), rgb(253,231,37)); }
+  .accordlab { display: flex; justify-content: space-between; font-size: 11px; color: var(--mute); }
+  .lbl.apex { font-weight: 700; font-size: 13px; }
+  .lbl.fact { font-size: 11px; }
+  .lbl.bang { font-size: 12px; font-weight: 700; }
+  #panel { border-left: 1px solid var(--rule); padding: 4px 16px 40px; }
+  details { border-bottom: 1px solid var(--rule); padding: 6px 0 10px; }
+  summary { font-weight: 600; font-size: 14px; cursor: pointer; padding: 4px 0; }
+  .legend { margin: 2px 0 4px; }
+  .proved { font-size: 11px; color: var(--mute); margin: 0 0 8px; }
+  .marks { list-style: none; padding: 0; margin: 6px 0; }
+  .marks li { display: flex; gap: 8px; align-items: center; margin: 2px 0; }
+  .marks svg { flex: 0 0 34px; }
+  label.row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 52px; gap: 8px; align-items: center; margin: 4px 0; }
+  label.row output, .num { font-variant-numeric: tabular-nums; text-align: right; }
+  label.check { display: block; margin: 4px 0; }
+  input[type=range] { width: 100%; }
+  .readout { font-variant-numeric: tabular-nums; background: #f7f7f7; padding: 6px 8px; margin: 6px 0; }
+  .readout div { display: flex; justify-content: space-between; }
+  .note { font-size: 12px; color: var(--mute); margin: 6px 0; }
+  .banner { border: 1px solid var(--ink); padding: 6px 8px; margin: 6px 0 8px; font-size: 12px; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 2px 4px; border-bottom: 1px solid var(--rule); font-size: 12px; vertical-align: top; }
+  td.n, th.n { text-align: right; }
+  th .poles { font-weight: 400; font-size: 10px; color: var(--mute); white-space: nowrap; }
+  td.sub { padding-left: 18px; }
+  .sw { display: inline-block; width: 10px; height: 10px; vertical-align: -1px; margin-right: 4px; }
+  button { font: inherit; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 2px 8px; cursor: pointer; }
+  button:disabled { color: var(--faint); border-color: var(--faint); cursor: default; }
+  select, input[type=number], input[type=text] { font: inherit; max-width: 100%; }
+  .addfact { display: grid; grid-template-columns: minmax(0, 1fr) 50px 50px 50px 50px 30px auto; gap: 4px; margin: 6px 0; }
+  .addfact input { width: 100%; }
+  .bars { display: flex; gap: 14px; flex-wrap: wrap; margin: 6px 0; }
+  .barset { flex: 1 1 170px; }
+  .barset .cap { font-size: 11px; color: var(--mute); margin-bottom: 2px; }
+  .barbox { display: flex; align-items: flex-end; gap: 3px; height: 80px; border-bottom: 1px solid var(--ink); }
+  .bar { flex: 1; background: var(--ink); min-height: 0; }
+  .barlab { display: flex; gap: 3px; font-size: 9px; color: var(--mute); }
+  .barlab span { flex: 1; text-align: center; font-family: ui-monospace, Menlo, monospace; }
+  .params { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin: 6px 0; }
+  .params label { font-size: 11px; display: flex; flex-direction: column; }
+  .params input { width: 100%; }
+  textarea { width: 100%; height: 90px; font: 11px ui-monospace, Menlo, monospace; }
+  .io { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+  #ioMsg { font-size: 12px; margin: 6px 0; }
+  canvas.plot { width: 100%; display: block; }
+  @media (max-width: 900px) {
+    main { grid-template-columns: minmax(0, 1fr); }
+    #view { position: relative; top: 0; height: 62vh; min-height: 360px; }
+    #panel { border-left: 0; border-top: 1px solid var(--rule); }
+  }
+  @media (max-width: 480px) { label.row { grid-template-columns: 110px minmax(0, 1fr) 46px; } }
+</style>
+</head>
+<body>
+<header id="head">
+  <h1>Cone model</h1>
+  <p id="lede">A localized social system in the three-axis space of facts. Each point is a fact. Left to right: how firmly it holds, from contingent to necessary. Bottom to top: what makes it correct, from material (it answers to the world) to constitutive (the world answers to it). Front to back: who bears it, from one person to an irreducible many. The system's axiom A sits at the constitutive ceiling. The cone below A is the ideal reach of its representations: at each depth, the region the axiom's consequences would fill if carried down perfectly. Inside the cone each slice is flat; outside it each slice is a hyperbolic plane, so the walls are infinitely far away. Its sides make 45° with the axis. Facts sit on or inside the cone. Each fact is projected outward along its own direction to its expression, by how far it accords with A; expressions lie on or outside the cone, where they are read against the axiom.</p>
+  <div id="status">loading…</div>
+</header>
+
+<main>
+  <div id="view"><div id="orderBanner" hidden>Order-only view: sizes are gone, only what can reach what is kept. Every level ends on the cone's circle at infinity (FORMAL-MODEL Theorem 12.3).</div><div id="labels"></div></div>
+
+  <div id="panel">
+    <!-- Space -->
+    <details open id="secSpace">
+      <summary>Space</summary>
+      <p class="legend">Inside the cone the picture is to scale: ordinary space, drawn as it is. Outside, the picture squeezes: each step outward holds more room than the last, so the drawing has to shrink it to fit, and the walls are never reached.</p>
+      <p class="note">Every slice is drawn centred on the apex, so the apex sits at the centre of each slice and the picture moves when the apex moves. Moving the apex recentres the picture; it is not a map of distances.</p>
+      <p class="proved">Where this is proved: FORMAL-MODEL Definition 11.1, Theorem 11.2; the picture's chart is SPEC Version 6; §4A (Theorem 4A.1, Corollary 4A.2); the direction labels, §10.7 and §10.8 (C1).</p>
+      <label class="row">apex, left to right <input id="apexX" type="range" min="-0.95" max="0.95" step="0.01"><output id="apexXv"></output></label>
+      <label class="row">apex, front to back <input id="apexZ" type="range" min="-0.95" max="0.95" step="0.01"><output id="apexZv"></output></label>
+      <label class="check"><input id="layArcs" type="checkbox"> show where the cube's original centre lines are</label>
+      <label class="check"><input id="trueProp" type="checkbox"> true proportions (45°)</label>
+      <p class="note">The default view stretches the height for legibility; with true proportions the vertical is drawn at 0.45 of it, so the cone stands at its true 45° and a sphere about A draws round.</p>
+      <div class="io"><button id="viewAbove">view from above</button><button id="viewDefault">default view</button><span class="note" style="margin:0">From above, a slice is seen face on, looking down the axis.</span></div>
+      <label class="check">Direction labels <select id="labelSel">
+        <option value="cube">contingent/necessary, one/many</option>
+        <option value="obelisk">Obelisk: global, output, local, input</option>
+      </select></label>
+      <p class="note">A labelling of the same directions, not a change of coordinates. Which pair is primitive is open (reconciliation C1).</p>
+      <ul class="marks">
+        <li><svg width="34" height="14"><rect x="3" y="2" width="28" height="10" fill="none" stroke="#8c8c8c"/></svg>cube frame: the drawing's box, x, y, z from −1 to 1.</li>
+        <li><svg width="34" height="14"><text x="2" y="11" font-size="10" font-style="italic" fill="#767676">word</text></svg>axis ends (grey: words of the frame): contingent and necessary (left, right), material and constitutive (bottom, top), one and many (front, back); under the Obelisk labelling the four horizontal ends read local and global, input and output.</li>
+        <li><svg width="34" height="14"><circle cx="17" cy="7" r="6" fill="none" stroke="#b4b4b4"/></svg>ideal boundary: the unit circle at ceiling and floor and six verticals. Points on or past it (x² + z² ≥ 1) are not positions of the space; the walls are at infinite distance; the cone approaches them and never arrives.</li>
+        <li><svg width="34" height="14"><path d="M3 12 Q17 0 31 12" fill="none" stroke="#b4b4b4" stroke-dasharray="3 3"/></svg>original-origin arcs: where the cube's own lines x = 0 and z = 0 fall in the inspected slice once the apex is moved.</li>
+      </ul>
+    </details>
+
+    <!-- Cone -->
+    <details open id="secCone">
+      <summary>Cone</summary>
+      <p class="legend">The 45° is ruled; H is not. H says how many curvature lengths lie between the apex and the floor.</p>
+      <p class="proved">Where this is proved: FORMAL-MODEL S8, Definition 11.1, Theorems 11.2 and 11.3; Theorem 4.5, Corollary 4.6, Lemma 1, Corollary 2.1.</p>
+      <label class="row">depth of the floor, H <input id="floorH" type="range" min="0.1" max="40" step="0.01"><output id="floorHV"></output></label>
+      <label class="row">inspected depth <input id="depth" type="range" min="0" max="2" step="0.01"><output id="depthV"></output></label>
+      <label class="check"><input id="layCone" type="checkbox"> draw the cone</label>
+      <div class="readout" id="coneReadout"></div>
+      <p class="note">The cone is drawn narrower than 45° so the room outside it fits in the picture.</p>
+      <p class="note">The cone surface is an ideal locus, not a set of facts: every point on it is shared by facts that follow from A and facts that do not (Lemma 1, Corollary 2.1).</p>
+      <canvas class="plot" id="countPlot" height="150"></canvas>
+      <p class="note">The axiom's own reach grows only as the square of depth; the room for expressions grows exponentially in departure.</p>
+      <ul class="marks">
+        <li><svg width="34" height="14"><circle cx="17" cy="7" r="4" fill="#111"/></svg>apex A: the system's axiom at the constitutive ceiling.</li>
+        <li><svg width="34" height="14"><line x1="17" y1="1" x2="17" y2="13" stroke="#111" stroke-dasharray="3 2"/></svg>axis: dashed vertical from the apex to the floor.</li>
+        <li><svg width="34" height="14"><ellipse cx="17" cy="7" rx="13" ry="4" fill="none" stroke="#111"/></svg>cone rings and meridians: the surface at nine depths from 0.25 to 2, drawn at radius 0.45 × depth, and twelve straight lines down it.</li>
+        <li><svg width="34" height="14"><ellipse cx="17" cy="7" rx="13" ry="4" fill="none" stroke="#111" stroke-width="2.6"/></svg>inspected ring: the cone at the inspected depth.</li>
+      </ul>
+    </details>
+
+    <!-- Level (SPEC Versions 9 and 10) -->
+    <details open id="secLevel">
+      <summary>Level</summary>
+      <label class="check"><strong>Depth reads as</strong> <select id="depthReading">
+        <option value="distance">like plain distance</option>
+        <option value="time">like time (light cone)</option>
+      </select></label>
+      <p class="legend">Two ways to read depth inside the cone. Both keep the inside ordinary (flat). They differ in whether going down behaves like time passing or like distance. Your hypothesis (reality shares an asymptotic surface with the ordinal space) is a theorem under the first and false under the second (FORMAL-MODEL §12).</p>
+      <p class="note">Both levels are measured from the axiom. The flat one counts only how far down from A a place is; the curved one counts how far from A it is altogether.</p>
+      <p class="proved">Where this is set out: FORMAL-MODEL §12 (Premise L, Theorems 12.2 and 12.3); SPEC Versions 9 and 10; S1 (y is its own axis), S2 (A at the centre of x and z), Definition 11.1 (the inside is ordinary space).</p>
+      <label class="check">level shape <select id="levelKind"></select></label>
+      <p class="note">The level's depth on the axis is the inspected depth D₀ (Cone section).</p>
+      <p class="note" id="levelNote"></p>
+      <label class="check"><input id="levelFamily" type="checkbox"> show a family of levels (six, at the inspected depth × 1/6 … 6/6)</label>
+      <label class="row">walk outward along this level <input id="walkS" type="range" min="0" max="1" step="0.005"><output id="walkSV"></output></label>
+      <p class="note">The marker starts at the level's lowest point on the axis and walks out toward "necessary" (θ = 0). Under time the slider runs over rapidity 0 to 8.</p>
+      <div class="readout" id="walkReadout"></div>
+      <label class="check"><input id="orderOnly" type="checkbox"> order only (Penrose's picture)</label>
+      <p class="note" id="orderNote"></p>
+      <p class="note">The Facts table's column "on this level" is the fact's value of the level's quantity minus the level's: y − y₀ for the flat level; |fact − A| − D₀ for the cap and √(D² − ρ²) − D₀ for the bowl, both in curvature units and only for facts on or inside the cone, where the inside's ordinary metric applies.</p>
+      <ul class="marks">
+        <li><svg width="34" height="14"><ellipse cx="17" cy="7" rx="13" ry="4" fill="#cfcfcf" fill-opacity="0.45" stroke="#111"/></svg>the level: its part inside the cone in light grey, with an ink rim where it meets the cone (the cap) or is cut at the floor (the bowl). The bowl is equal light-time from A (the time reading); the cap is equal distance from A (the plain reading).</li>
+        <li><svg width="34" height="14"><ellipse cx="17" cy="9" rx="13" ry="3" fill="#cfcfcf" fill-opacity="0.42"/><ellipse cx="17" cy="6" rx="9" ry="2" fill="#cfcfcf" fill-opacity="0.25" stroke="#111"/></svg>family of levels: the same quantity at six values, fainter as they go deeper.</li>
+        <li><svg width="34" height="14"><circle cx="17" cy="7" r="3" fill="#111"/></svg>marker: a place on the level, walked outward.</li>
+        <li><svg width="34" height="14"><ellipse cx="17" cy="7" rx="13" ry="4" fill="none" stroke="#111" stroke-width="2.4"/></svg>circle at infinity (order-only view only): where the cone ends and where every bowl ends.</li>
+        <li><svg width="34" height="14"><text x="11" y="12" font-size="12" font-weight="700" fill="#111">✓</text></svg>tick: a placed fact on this level, within 0.02 of it.</li>
+      </ul>
+    </details>
+
+    <!-- Wave on this level (SPEC Version 7, revised) -->
+    <details open id="secWaveLevel">
+      <summary>Wave on this level</summary>
+      <p class="legend">This wave is one fact's expression. It starts where the fact projects to: on the fact's own direction (its firmness and its bearer), out from the cone by how little it accords with A. No law of motion has been ruled (dynamics are a separate object, Billy, S27), so nothing pushes or pulls it. It only spreads through the room the outside geometry gives. Sideways spread means its firmness-and-bearer mix becomes uncertain. Outward spread means its accord with A becomes uncertain, and since the room grows outward, its accord falls on average. The cone's surface turns it back: expressions do not enter the space of facts.</p>
+      <div class="accordbar" role="img" aria-label="colour bar: accord with A from 1 at the cone to 0 far out"></div>
+      <div class="accordlab"><span>accord with A: 1 (on the cone)</span><span>…</span><span>0 (far out)</span></div>
+      <p class="proved">Where this is set out: FORMAL-MODEL Definition 11.1 (the outside's geometry), Definition 11.4 (expressions); Definition 10.4 (direction), Theorem 11.3(b) (the room grows outward); the wave and its numerics are SPEC Version 7 (revised), its colours and readout Version 8.</p>
+      <p class="note" id="waveFlatNote" style="display:none">The wave is solved on the flat level only.</p>
+      <label class="check">wave of <select id="waveOf"></select></label>
+      <label class="row">moment s <input id="waveLevelS" type="range" min="0" max="30" step="0.05"><output id="waveLevelSV"></output></label>
+      <div class="io"><button id="wavePlay">Play</button></div>
+      <div class="readout" id="waveLevelReadout"></div>
+      <p class="note">Numerics: Crank–Nicolson in steps of 0.01 in s, 1,000 radial cells from the cone's surface out, a sum of angular modes. The outer edge is a numerical wall placed 10 units past the cone; it reflects, so the readout flags the run once more than 0.001 of the probability lies within 1 unit of it, and what is drawn after that is no longer the free wave.</p>
+      <ul class="marks">
+        <li><svg width="34" height="14"><defs><linearGradient id="accg"><stop offset="0" stop-color="rgb(68,1,84)"/><stop offset="0.5" stop-color="rgb(38,130,142)"/><stop offset="1" stop-color="rgb(253,231,37)"/></linearGradient></defs><path d="M3 11 A14 8 0 0 1 31 11 L25 11 A8 4 0 0 0 9 11 Z" fill="url(#accg)" opacity="0.85"/></svg>the wave: a band from the cone's rim outward at the inspected depth. Its colour is accord with A at that place, c = e^{−departure} (bar below); its opacity is how likely the expression is to stand there, |ψ|² relative to its maximum. Its phase is not drawn: the ontology gives phase no meaning yet.</li>
+        <li><svg width="34" height="14"><text x="1" y="11" font-size="10" font-style="italic" fill="#767676">pole</text></svg>pole words: the four directions around the axis on the inspected level, in grey, just outside the wave's band.</li>
+      </ul>
+    </details>
+
+    <!-- Facts -->
+    <details open id="secFacts">
+      <summary>Facts</summary>
+      <p class="legend">A fact's expression sits on its own direction at its own depth, pushed out by how little it accords with A: on the surface at full accord, further out as accord falls. Accord is supplied, not computed: position alone cannot say whether a fact follows from A (Lemma 2).</p>
+      <p class="proved">Where this is proved: FORMAL-MODEL Definition 11.4, Theorems 11.5 and 11.7; Definition 10.4, Theorem 10.5; Lemma 1, Lemma 2.</p>
+      <label class="check"><input id="layFacts" type="checkbox"> draw the facts</label>
+      <table id="factTable"></table>
+      <p class="note">D is the fact's depth in curvature units (H·d/2), which is the cone's radius there; θ is its direction seen from the apex; ρ is its radius about the apex's axis, read from its drawn position through the picture's chart (so a fact is inside exactly when it is drawn within the cone, whatever H is); δ = ρ − D is its signed distance from the surface (negative inside); c is its compatibility with A, if given, and its expression lies at departure −ln c outside the cone. Facts must sit on or inside the cone. Moving the apex changes θ, ρ and δ, so the verdicts change with it; only moving a fact together with the apex leaves its row unchanged.</p>
+      <div class="addfact">
+        <input id="fName" type="text" placeholder="name" aria-label="fact name">
+        <input id="fX" type="number" step="0.01" min="-1" max="1" value="0" aria-label="x">
+        <input id="fY" type="number" step="0.01" min="-1" max="1" value="0" aria-label="y">
+        <input id="fZ" type="number" step="0.01" min="-1" max="1" value="0" aria-label="z">
+        <input id="fCompat" type="number" step="0.01" min="0.01" max="1" placeholder="c" aria-label="compatibility c, optional, in (0, 1]">
+        <input id="fC" type="color" value="#2b4c7e" aria-label="colour">
+        <button id="fAdd">Add</button>
+      </div>
+      <p class="note">x left to right, y bottom to top, z front to back, each from −1 to 1; c, optional, the fact's compatibility with A in (0, 1].</p>
+      <ul class="marks">
+        <li><svg width="34" height="14"><path d="M11 7h12M17 1v12" stroke="#2b4c7e"/><circle cx="17" cy="7" r="3" fill="#2b4c7e"/></svg>filled crosshair: a fact inside the cone or on it at its depth, where facts sit.</li>
+        <li><svg width="34" height="14"><path d="M11 7h12M17 1v12" stroke="#2b4c7e"/><circle cx="17" cy="7" r="3.5" fill="none" stroke="#2b4c7e"/><text x="2" y="11" font-size="11" font-weight="700" fill="#2b4c7e">!</text></svg>hollow crosshair with "!": an excluded fact, outside the cone, at the ceiling off the axis or above the ceiling. A recorded component mean that is excluded carries the same "!".</li>
+        <li><svg width="34" height="14"><path d="M6 10 Q17 2 28 10" fill="none" stroke="#2b4c7e" stroke-width="2.4"/></svg>boundary bar with "!": a fact past the ideal boundary (excluded), shown on the boundary circle at its angle.</li>
+        <li><svg width="34" height="14"><line x1="4" y1="11" x2="22" y2="5" stroke="#2b4c7e" opacity="0.7"/><path d="M27 2 L31 6 L27 10 L23 6 Z" fill="none" stroke="#2b4c7e"/></svg>expression: a diamond at the fact's depth and direction, at departure −ln c outside the cone, joined to its fact by a thin straight line (the projection). Drawn only for an allowed fact with a compatibility c.</li>
+        <li><svg width="34" height="14"><line x1="17" y1="1" x2="17" y2="13" stroke="#2b4c7e" stroke-dasharray="2 2"/></svg>drop line: from the fact to the floor, in the fact's colour.</li>
+      </ul>
+    </details>
+
+    <!-- Record -->
+    <details open id="secRecord">
+      <summary>Record</summary>
+      <p class="legend">A record shows each fact as weighted clouds at recorded moments, one moment at a time, with nothing drawn in between.</p>
+      <p class="proved">Where this is proved: FORMAL-MODEL Remark 4C.3, Definition 6.1, Definition 11.4, Proposition 11.6; apex drift is Claim 6.2, an empirical claim, not proved; the ray rule is §10.7, a hypothesis.</p>
+      <div id="recordNone" class="note">No record loaded. Import a density series under Save and load.</div>
+      <div id="recordBody">
+        <label class="row">moment <input id="moment" type="range" min="0" max="0" step="1"><output id="momentV"></output></label>
+        <div class="io"><button id="play">Play</button><span class="note" style="margin:0">1.2 s per recorded slice; nothing is interpolated between slices.</span></div>
+        <label class="check">selected fact <select id="selFact"></select></label>
+        <label class="check"><input id="drift" type="checkbox"> apex follows this fact's mean x and z: <select id="driftFact"></select></label>
+        <p class="note">Apex drift is an empirical claim (Claim 6.2), off by default. When on, the apex is set at each moment to the weighted mean of that fact's components, and every layer moves with it.</p>
+        <p class="note" id="compatNote"></p>
+        <div class="readout" id="rayReadout"></div>
+        <p class="note">Obelisk's ray rule says height and direction stay fixed and only departure moves. Hypothesis, not ruled. Read over the moments where the selected fact's weighted mean is inside the disc: the range of its height y, and the smallest arc containing its directions θ. The projection keeps each expression on its fact's ray at each moment; across moments the rule holds only if the fact's height and direction do (Proposition 11.6).</p>
+        <label class="check"><input id="layRecord" type="checkbox"> draw the record</label>
+        <table id="recordTable"></table>
+      </div>
+      <ul class="marks">
+        <li><svg width="34" height="14"><path d="M11 7h12M17 1v12" stroke="#8c2f39" opacity="0.6"/></svg>component mean: a crosshair whose opacity is the component's weight.</li>
+        <li><svg width="34" height="14"><ellipse cx="17" cy="7" rx="13" ry="5" fill="none" stroke="#8c2f39" opacity="0.6" stroke-dasharray="20 4"/></svg>1σ shell: three principal ellipses, cut where they leave the disc or the cube, the gaps left visible.</li>
+      </ul>
+    </details>
+
+    <!-- Cells -->
+    <details open id="secCells">
+      <summary>Cells</summary>
+      <p class="legend">Eight cells: the four quarters of each slice cut by the two straight lines through the apex, each above or below a declared split depth.</p>
+      <p class="proved">Where this is proved: FORMAL-MODEL Remark 4C.4; the test is ml_pipeline/RESULTS-20261107.md; the State Law is Definition 10.14 and §11.4.</p>
+      <div class="banner">Tested 2026-11-07 under the ml-pipeline process: no six-parameter rule (wave facet or classical chain) and no pooled operator predicted the next moment's cell masses better than 'it stays put', on validation or on the single holdout touch. Results: ml_pipeline/RESULTS-20261107.md.</div>
+      <p class="note">Obelisk's State Law (V = activation × normalised change in the gap around the cone) is part of the model. The gap is measured with the hyperbolic outside volume, and no drawing rule for it is defined yet, so no reading is computed.</p>
+      <label class="row">split depth <input id="dSplit" type="range" min="0.05" max="1.95" step="0.01"><output id="dSplitV"></output></label>
+      <p class="note">The split depth is a declared parameter; nothing in the model singles it out. Masses are products of three one-axis normal tail probabilities taken in the apex's chart; the x and z spreads are rescaled by the chart's stretch at the mean, an approximation, since a normal cloud does not stay normal under the chart change.</p>
+      <label class="check"><input id="layCells" type="checkbox"> draw the cell boundaries</label>
+      <div class="bars" id="cellBars"></div>
+      <p class="note">Bar labels read x side, depth band, z side: + is necessary, above the split, many; − is contingent, below the split, one.</p>
+      <ul class="marks">
+        <li><svg width="34" height="14"><path d="M3 7h28M17 1v12" stroke="#8c8c8c"/></svg>cell diameters (grey: geometry, not content): the two straight lines (geodesics) through the apex in the inspected slice.</li>
+        <li><svg width="34" height="14"><ellipse cx="17" cy="7" rx="13" ry="4" fill="none" stroke="#b4b4b4" stroke-dasharray="4 3"/></svg>split ring: the boundary circle at the split depth.</li>
+      </ul>
+    </details>
+
+    <!-- Wave facet -->
+    <details open id="secWave">
+      <summary>Wave facet</summary>
+      <p class="legend">Wave facet: what the cells would do under a unitary walk. Demonstrator; the record does not support it (see the banner under Cells).</p>
+      <p class="proved">Where this is proved: FORMAL-MODEL §6C (Stipulation 6C.2, Definition 6C.3, Theorems 6C.4 to 6C.6).</p>
+      <div class="params">
+        <label><span>J<sub>x</sub></span><input id="p0" type="number" step="0.05"></label>
+        <label><span>h<sub>x</sub></span><input id="p1" type="number" step="0.05"></label>
+        <label><span>J<sub>y</sub></span><input id="p2" type="number" step="0.05"></label>
+        <label><span>h<sub>y</sub></span><input id="p3" type="number" step="0.05"></label>
+        <label><span>J<sub>z</sub></span><input id="p4" type="number" step="0.05"></label>
+        <label><span>h<sub>z</sub></span><input id="p5" type="number" step="0.05"></label>
+      </div>
+      <label class="row">moment s <input id="waveS" type="range" min="0" max="3.14159" step="0.01"><output id="waveSV"></output></label>
+      <label class="check" id="cellPick">start cell (no record loaded) <select id="waveCell"></select></label>
+      <div class="note" id="waveSource"></div>
+      <div class="bars" id="waveBars"></div>
+      <div class="readout" id="waveReadout"></div>
+      <p class="note">J moves amplitude across an axis; h shifts phase between its two sides. Nothing from this section is drawn in the 3D view.</p>
+    </details>
+
+    <!-- Save and load -->
+    <details open id="secSave">
+      <summary>Save and load</summary>
+      <p class="legend">Settings are kept in this browser; export them, or import this page's file, a playground layout or a density series.</p>
+      <p class="proved">Where this is proved: nothing to prove; files must carry "range": [-1, 1] (centred coordinates).</p>
+      <div class="io">
+        <button id="exportBtn">Export</button>
+        <button id="downloadBtn">Download file</button>
+        <label><input id="fileIn" type="file" accept=".json,application/json"></label>
+      </div>
+      <textarea id="ioText" placeholder="Exported JSON appears here. Paste a file's JSON here and press Import pasted."></textarea>
+      <div class="io">
+        <button id="importBtn">Import pasted</button>
+        <button id="resetBtn">Reset to defaults</button>
+      </div>
+      <div id="ioMsg"></div>
+    </details>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js"></script>
+<script>
+/* inlined from model.js */
+/* model.js: the mathematics of the cone model, ported from py/cone_model.py and py/wave_facet.py.
+   Pure: no DOM, no three.js. Every other file calls this one. Agent-written 2026-11-07; version 3 (S8, S9,
+   FORMAL-MODEL section 10) and version 4 (FORMAL-MODEL section 11: facts inside a flat cone, expressions in the
+   hyperbolic outside), version 6 (the chart that draws the inside to scale) and version 7 (expression waves outside
+   the cone; version 5's room layer removed) and version 8 (the wave coloured by accord with A, its readout in
+   accord bands and direction quadrants) and version 9 (level shapes measured from A; true proportions) and
+   version 10 (depth like time or like distance; the walk; the order-only picture) agent-written 2026-11-08.
+   Coordinates: page (x, y, z) in [-1, 1]; page depth d = 1 - y in [0, 2]. H is the depth of the floor in curvature
+   units; depth in curvature units is D = H d / 2, which by S8 (45 degrees) is also the cone's radius there.
+   Version 6: a page position w is read through r = |g(w)|, with g(w) = (w - c)/(1 - conj(c) w) the apex recentring
+   (c = (x_A, z_A)), now a recentring of the picture and not an isometry, and through chartRadius / modelRadius
+   below, the one place where a model radius becomes a drawn radius and back. */
+(function (root) {
+  'use strict';
+
+  // ------------------------------------------------------------ complex numbers as [re, im]
+  function cadd(a, b) { return [a[0] + b[0], a[1] + b[1]]; }
+  function csub(a, b) { return [a[0] - b[0], a[1] - b[1]]; }
+  function cmul(a, b) { return [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]]; }
+  function conj(a) { return [a[0], -a[1]]; }
+  function cdiv(a, b) { var n = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / n, (a[1] * b[0] - a[0] * b[1]) / n]; }
+  function cabs(a) { return Math.hypot(a[0], a[1]); }
+
+  // ------------------------------------------------------------ the apex recentring
+
+  /** The recentring g sending the apex c to the origin of the picture (Theorem 3A.1; since version 6 not an isometry). */
+  function toChart(p, c) { return cdiv(csub(p, c), csub([1, 0], cmul(conj(c), p))); }
+  /** Its inverse f(w) = (w + c)/(1 + conj(c) w). */
+  function fromChart(w, c) { return cdiv(cadd(w, c), cadd([1, 0], cmul(conj(c), w))); }
+  /** |g'(p)| = (1 - |c|^2)/|1 - conj(c) p|^2, equal to (1 - |g(p)|^2)/(1 - |p|^2) inside the disc: how much g stretches lengths at p. */
+  function chartStretch(p, c) { var q = csub([1, 0], cmul(conj(c), p)); return (1 - (c[0] * c[0] + c[1] * c[1])) / (q[0] * q[0] + q[1] * q[1]); }
+
+  // ------------------------------------------------------------ the cone (section 4; S8)
+  /** D = H d / 2: page depth d in curvature units, and by S8 the cone's radius there (Definition 10.1). */
+  function coneDepth(H, d) { return H * d / 2; }
+
+  // ------------------------------------------------------------ version 6: the chart (SPEC "Version 6"), as cone_model
+  var CONE_DRAWN_SLOPE = 0.45;
+  /** Page depth used by the chart, clamped to the cube's [0, 2], so that R_c stays in [0, 0.9]. */
+  function chartDepth(d) { return Math.min(Math.max(d, 0), 2); }
+  /** R_c(d) = 0.45 d: the cone's drawn radius at page depth d (a straight cone in the cube, floor radius 0.9). */
+  function coneDrawnRadius(d) { return CONE_DRAWN_SLOPE * chartDepth(d); }
+  /** Drawn radius of model radius rho at page depth d: s rho inside (to scale, s = 0.9 / H), and
+      R_c + (1 - R_c) tanh(s (rho - D)/(1 - R_c)) outside (matched slope at the surface, never reaching the wall). */
+  function chartRadius(rho, d, H) {
+    var dc = chartDepth(d), Rc = CONE_DRAWN_SLOPE * dc, s = 0.9 / H, D = H * dc / 2;
+    if (rho === Infinity) return 1;
+    if (rho <= D) return s * rho;
+    return Rc + (1 - Rc) * Math.tanh(s * (rho - D) / (1 - Rc));
+  }
+  /** Its inverse: r / s inside, D + ((1 - R_c)/s) artanh((r - R_c)/(1 - R_c)) outside, Infinity at or past the wall. */
+  function modelRadius(r, d, H) {
+    var dc = chartDepth(d), Rc = CONE_DRAWN_SLOPE * dc, s = 0.9 / H, D = H * dc / 2;
+    if (r >= 1) return Infinity;
+    if (r <= Rc) return r / s;
+    return D + ((1 - Rc) / s) * Math.atanh((r - Rc) / (1 - Rc));
+  }
+
+  // ------------------------------------------------------------ direction and departure (Definition 10.4, Theorem 10.5, S9)
+  var ON_TOL = 1e-9;
+  function angleDeg(u) { var t = Math.atan2(u[1], u[0]) * 180 / Math.PI; return t <= -180 ? 180 : t; }
+  /** Definition 10.4 on page coordinates, as cone_model.polar: d, D, theta (degrees in (-180, 180], from the x
+      direction toward the z direction in the apex chart), rho (distance from the apex's axis), delta = rho - D and
+      the verdict code: on (|delta| < 1e-9), outside (delta > 0), inside (delta < 0, excluded by S9), beyond
+      (x^2 + z^2 >= 1: theta of its radial projection on the boundary, rho and delta infinite), above (y > 1). */
+  function polar(f, apex, H) {
+    var x = f[0], y = f[1], z = f[2], d = 1 - y, D = coneDepth(H, d), r = Math.hypot(x, z);
+    if (r >= 1) return { d: d, D: D, theta: angleDeg(toChart([x / r, z / r], apex)), rho: Infinity, delta: Infinity, status: 'beyond' };
+    var u = toChart([x, z], apex), rho = modelRadius(cabs(u), d, H), delta = rho - D;
+    var st = d < 0 ? 'above' : (Math.abs(delta) < ON_TOL ? 'on' : (delta > 0 ? 'outside' : 'inside'));
+    return { d: d, D: D, theta: angleDeg(u), rho: rho, delta: delta, status: st };
+  }
+  /** Version 3 words for polar's codes (kept for the record; the page shows STATUS4_WORDS). */
+  var STATUS_WORDS = { on: 'on the cone', outside: 'outside', inside: 'inside: excluded by S9', beyond: 'beyond the boundary', above: 'above the ceiling' };
+  /** Theorem 10.5(c): the slice position (x, z) at height y, direction theta (degrees) and departure delta. */
+  function fromPolar(y, thetaDeg, delta, apex, H) {
+    var t = chartRadius(coneDepth(H, 1 - y) + delta, 1 - y, H), a = thetaDeg * Math.PI / 180;
+    return fromChart([t * Math.cos(a), t * Math.sin(a)], apex);
+  }
+  // ------------------------------------------------------------ version 4: the flat inside and the hyperbolic outside (section 11)
+  /** f_D of Definition 11.1: rho inside (rho <= D), D cosh(rho - D) + sinh(rho - D) outside. */
+  function sliceProfile(D, rho) { if (rho <= D) return rho; var t = rho - D; return D * Math.cosh(t) + Math.sinh(t); }
+  /** Theorem 11.3(a): the cone's cross-section, pi D^2. */
+  function coneArea(D) { return Math.PI * D * D; }
+  /** Theorem 11.2(b): the flat inside's volume, pi H^3 / 3. */
+  function coneVolumeFlat(H) { return Math.PI * H * H * H / 3; }
+  /** Theorem 11.2(c): the outside within departure delta at depth D, 2 pi (D sinh delta + cosh delta - 1). */
+  function outsideBand(D, delta) { return 2 * Math.PI * (D * Math.sinh(delta) + Math.cosh(delta) - 1); }
+  /** Theorem 11.5(d): room for expressions with compatibility at least c, pi [(D + 1)/c + (1 - D) c - 2]. */
+  function roomAtCompatibility(D, c) { return Math.PI * ((D + 1) / c + (1 - D) * c - 2); }
+  /** Definition 11.4, the declared default Delta(c) = -ln c; null unless 0 < c <= 1. */
+  function departureOf(c) { return (typeof c === 'number' && c > 0 && c <= 1) ? -Math.log(c) : null; }
+  /** Version 4 verdicts (Definition 11.4, Theorem 11.7), as cone_model.verdict_v4: beyond, above, ceiling (d = 0 off
+      the axis), on (|rho - D| < 1e-9), inside, outside. Allowed: inside and on. Also d, D, theta, rho, delta. */
+  function verdict4(f, apex, H) {
+    var P = polar(f, apex, H), st = P.status;
+    if (st !== 'beyond' && st !== 'above') {
+      if (Math.abs(P.d) < 1e-12 && P.rho >= ON_TOL) st = 'ceiling';
+      else if (st !== 'on') st = P.delta < 0 ? 'inside' : 'outside';
+    }
+    return { d: P.d, D: P.D, theta: P.theta, rho: P.rho, delta: P.delta, status: st, allowed: st === 'inside' || st === 'on' };
+  }
+  var STATUS4_WORDS = { inside: 'inside', on: 'on the cone', outside: 'outside: excluded, facts sit inside',
+    ceiling: 'at the ceiling off the axis: excluded', beyond: 'beyond the boundary: excluded', above: 'above the ceiling: excluded' };
+  /** Definition 11.4: the expression of an allowed fact with compatibility c, as cone_model.expression: same depth and
+      direction, radius rhoE = D - ln c; chart = drawn apex-chart position, model = the model point the pipeline sends
+      there. null for an excluded fact or a c outside (0, 1]. */
+  function expression(f, c, apex, H) {
+    var V = verdict4(f, apex, H), de = departureOf(c);
+    if (!V.allowed || de === null) return null;
+    var rhoE = V.D + de, t = chartRadius(rhoE, V.d, H), a = V.theta * Math.PI / 180, chart = [t * Math.cos(a), t * Math.sin(a)];
+    var w = fromChart(chart, apex);
+    return { D: V.D, theta: V.theta, deltaE: de, rhoE: rhoE, chart: chart, model: [w[0], f[1], w[1]] };
+  }
+  /** Theorem 11.7: never on or inside for any H (beyond, above the ceiling, at the ceiling off the axis). */
+  function neverInside(f, apex) { var s = verdict4(f, apex, 1).status; return s === 'beyond' || s === 'above' || s === 'ceiling'; }
+  /** Theorem 11.7 on page coordinates, as cone_model.h_min: h = the largest rho / (d / 2) over points with d > 0 that
+      can be inside (null if none), index = that point, never = how many can never be inside. */
+  function hMin(pts, apex, H) {
+    var best = null, bi = -1, never = 0;
+    pts.forEach(function (f, i) {
+      if (neverInside(f, apex)) { never++; return; }
+      var d = 1 - f[1]; if (d <= 0) return;
+      var v = polar(f, apex, H).rho / (d / 2);
+      if (best === null || v > best) { best = v; bi = i; }
+    });
+    return { h: best, index: bi, never: never };
+  }
+  /** Version 6, as cone_model.cone_fill: the largest |g(w)| / R_c over points with d > 0 that can be inside (null if
+      none). It does not depend on H; every such point is on or inside iff it is <= 1, iff H >= H_min. */
+  function coneFill(pts, apex) {
+    var best = null;
+    pts.forEach(function (f) {
+      if (neverInside(f, apex)) return;
+      var d = 1 - f[1]; if (d <= 0) return;
+      var v = cabs(toChart([f[0], f[2]], apex)) / coneDrawnRadius(d);
+      if (best === null || v > best) best = v;
+    });
+    return best;
+  }
+  /** How many points verdict4 gives the code status at floor depth H. */
+  function countStatus4(pts, apex, H, status) { return pts.filter(function (f) { return verdict4(f, apex, H).status === status; }).length; }
+  /** The smallest arc (degrees) of the circle containing every direction given in degrees; 0 for one, null for none. */
+  function smallestArc(thetas) {
+    if (!thetas.length) return null;
+    var t = thetas.map(function (a) { return ((a % 360) + 360) % 360; }).sort(function (a, b) { return a - b; });
+    if (t.length === 1) return 0;
+    var gap = t[0] + 360 - t[t.length - 1];
+    for (var i = 0; i + 1 < t.length; i++) gap = Math.max(gap, t[i + 1] - t[i]);
+    return 360 - gap;
+  }
+
+  // ------------------------------------------------------------ version 7: expression waves (SPEC "Version 7", revised)
+  // As py/slice_wave.py: a wave lives only outside the cone, on rho in [D, D + 10] with f_D, reflecting at the cone's
+  // surface and at the numerical wall; it is a fact's expression, a packet at (theta_f, D + Delta(c)), solved as
+  // angular modes m = -M..M by Crank-Nicolson (modes m and -m share one radial solution).
+  var WAVE = { SIGMA: 0.6, DT: 0.01, N: 1000, GAP: 10, M_MIN: 24, M_CAP: 255, CAPTURE_MIN: 0.999, SAMPLE_DEPARTURE: 0.6, FFT: 512 };
+  function outsideProfile(D) { return function (rho) { var t = rho - D; return D * Math.cosh(t) + Math.sinh(t); }; }
+  /** As slice_wave.RadialCN: u0re, u0im are arrays of length n; step() advances by dt. */
+  function RadialCN(f, r0, r1, m, u0re, u0im, n, dt) {
+    var h = (r1 - r0) / n, q = dt / 4, j;
+    var fj = new Float64Array(n), a = new Float64Array(n), b = new Float64Array(n), c = new Float64Array(n);
+    var faces = new Float64Array(n + 1);
+    for (j = 0; j < n; j++) fj[j] = f(r0 + (j + 0.5) * h);
+    for (j = 0; j <= n; j++) faces[j] = f(r0 + j * h);
+    faces[0] = 0; faces[n] = 0;
+    for (j = 0; j < n; j++) {
+      a[j] = faces[j] / (h * h * fj[j]); c[j] = faces[j + 1] / (h * h * fj[j]); b[j] = -(a[j] + c[j]) - m * m / (fj[j] * fj[j]);
+    }
+    // (I - kL) with k = i q: sub = -i q a, dia = 1 - i q b, sup = -i q c; Thomas factorisation in complex arithmetic
+    var cpR = new Float64Array(n), cpI = new Float64Array(n), dnR = new Float64Array(n), dnI = new Float64Array(n);
+    function cdivInto(ar, ai, br, bi, out, k) { var d = br * br + bi * bi; out[0][k] = (ar * br + ai * bi) / d; out[1][k] = (ai * br - ar * bi) / d; }
+    dnR[0] = 1; dnI[0] = -q * b[0];
+    cdivInto(0, -q * c[0], dnR[0], dnI[0], [cpR, cpI], 0);
+    for (j = 1; j < n; j++) {
+      // den_j = dia_j - sub_j * cp_{j-1}; sub_j = -i q a_j
+      var sr = 0, si = -q * a[j], pr = sr * cpR[j - 1] - si * cpI[j - 1], pi = sr * cpI[j - 1] + si * cpR[j - 1];
+      dnR[j] = 1 - pr; dnI[j] = -q * b[j] - pi;
+      cdivInto(0, -q * c[j], dnR[j], dnI[j], [cpR, cpI], j);
+    }
+    var self = { n: n, h: h, dt: dt, m: m, f: fj, re: Float64Array.from(u0re), im: Float64Array.from(u0im), steps: 0, a: a };
+    var rR = new Float64Array(n), rI = new Float64Array(n);
+    self.step = function () {
+      var ur = self.re, ui = self.im, k2;
+      for (k2 = 0; k2 < n; k2++) {
+        var lr = b[k2] * ur[k2], li = b[k2] * ui[k2];
+        if (k2 > 0) { lr += a[k2] * ur[k2 - 1]; li += a[k2] * ui[k2 - 1]; }
+        if (k2 < n - 1) { lr += c[k2] * ur[k2 + 1]; li += c[k2] * ui[k2 + 1]; }
+        rR[k2] = ur[k2] - q * li; rI[k2] = ui[k2] + q * lr;          // u + i q L u
+      }
+      var yr = ur, yi = ui, d0 = dnR[0] * dnR[0] + dnI[0] * dnI[0];
+      yr[0] = (rR[0] * dnR[0] + rI[0] * dnI[0]) / d0; yi[0] = (rI[0] * dnR[0] - rR[0] * dnI[0]) / d0;
+      for (k2 = 1; k2 < n; k2++) {
+        var si2 = -q * a[k2];                                        // sub_j = i si2
+        var tr = rR[k2] + si2 * yi[k2 - 1], ti = rI[k2] - si2 * yr[k2 - 1];   // r_j - sub_j y_{j-1}
+        var dd = dnR[k2] * dnR[k2] + dnI[k2] * dnI[k2];
+        yr[k2] = (tr * dnR[k2] + ti * dnI[k2]) / dd; yi[k2] = (ti * dnR[k2] - tr * dnI[k2]) / dd;
+      }
+      for (k2 = n - 2; k2 >= 0; k2--) {
+        var xr = yr[k2 + 1], xi = yi[k2 + 1];
+        yr[k2] -= cpR[k2] * xr - cpI[k2] * xi; yi[k2] -= cpR[k2] * xi + cpI[k2] * xr;
+      }
+      self.steps++;
+    };
+    self.weightedNorm = function () { var t = 0; for (var k3 = 0; k3 < n; k3++) t += (self.re[k3] * self.re[k3] + self.im[k3] * self.im[k3]) * fj[k3]; return t * h; };
+    return self;
+  }
+  function wrapAngle(t) { t = (t + Math.PI) % (2 * Math.PI); if (t <= 0) t += 2 * Math.PI; return t - Math.PI; }
+  /** As slice_wave.angular_coefficients: b_m for m = 0..M and the integral of Theta^2 (last), midpoint rule, 8192 points. */
+  function angularCoefficients(f0, M, sigma) {
+    var Q = 8192, dphi = 2 * Math.PI / Q, phis = new Float64Array(Q), vals = new Float64Array(Q), out = [], i, m;
+    for (i = 0; i < Q; i++) { phis[i] = -Math.PI + (i + 0.5) * dphi; var w = wrapAngle(phis[i]); vals[i] = Math.exp(-(f0 * w) * (f0 * w) / (2 * sigma * sigma)); }
+    for (m = 0; m <= M; m++) { var t = 0; for (i = 0; i < Q; i++) t += vals[i] * Math.cos(m * phis[i]); out.push(t * dphi / (2 * Math.PI)); }
+    var t2 = 0; for (i = 0; i < Q; i++) t2 += vals[i] * vals[i]; out.push(t2 * dphi);
+    return out;
+  }
+  function modesNeeded(f0, sigma) { return Math.min(WAVE.M_CAP, Math.max(WAVE.M_MIN, Math.ceil(5 * f0 / sigma))); }
+  /** As slice_wave.ExpressionWave: D in curvature units, delta0 >= 0, thetaF in radians. opts: { M, n, dt, gap }.
+      seek(s) moves to the step nearest s, forward incrementally, backward from the nearest checkpoint (every 5 in s). */
+  function expressionWave(D, delta0, thetaF, opts) {
+    opts = opts || {};
+    var sigma = WAVE.SIGMA, n = opts.n || WAVE.N, dt = opts.dt || WAVE.DT, gap = opts.gap || WAVE.GAP;
+    var f = outsideProfile(D), rho0 = D + delta0, f0 = f(rho0), M = opts.M != null ? opts.M : modesNeeded(f0, sigma);
+    var coeff = angularCoefficients(f0, M, sigma), bm = coeff.slice(0, M + 1), theta2 = coeff[M + 1];
+    var h = gap / n, rho = new Float64Array(n), R = new Float64Array(n), radial = 0, j;
+    for (j = 0; j < n; j++) { rho[j] = D + (j + 0.5) * h; R[j] = Math.exp(-(rho[j] - rho0) * (rho[j] - rho0) / (2 * sigma * sigma)); radial += R[j] * R[j] * f(rho[j]); }
+    radial *= h;
+    var sumb = bm[0] * bm[0]; for (var mm = 1; mm <= M; mm++) sumb += 2 * bm[mm] * bm[mm];
+    var captured = 2 * Math.PI * radial * sumb, scale = 1 / Math.sqrt(captured), zero = new Float64Array(n);
+    for (j = 0; j < n; j++) R[j] *= scale;
+    var solvers = [];
+    for (mm = 0; mm <= M; mm++) solvers.push(RadialCN(f, D, D + gap, mm, R, zero, n, dt));
+    var CHECK = Math.round(5 / dt), checkpoints = [{ steps: 0, re: solvers.map(function (S) { return Float64Array.from(S.re); }), im: solvers.map(function (S) { return Float64Array.from(S.im); }) }];
+    var W = { D: D, delta0: delta0, thetaF: thetaF, rho0: rho0, f0: f0, M: M, b: bm, capture: captured / (radial * theta2),
+              n: n, h: h, rho: rho, f: solvers[0].f, solvers: solvers, r0: D, r1: D + gap, dt: dt };
+    W.steps = function () { return solvers[0].steps; };
+    W.s = function () { return solvers[0].steps * dt; };
+    W.step = function () {
+      solvers.forEach(function (S) { S.step(); });
+      var st = solvers[0].steps;
+      if (st % CHECK === 0 && checkpoints[checkpoints.length - 1].steps < st)
+        checkpoints.push({ steps: st, re: solvers.map(function (S) { return Float64Array.from(S.re); }), im: solvers.map(function (S) { return Float64Array.from(S.im); }) });
+    };
+    W.seek = function (s) {
+      var target = Math.round(s / dt);
+      if (target < solvers[0].steps) {
+        var cp = checkpoints[0];
+        checkpoints.forEach(function (c) { if (c.steps <= target) cp = c; });
+        solvers.forEach(function (S, k) { S.re.set(cp.re[k]); S.im.set(cp.im[k]); S.steps = cp.steps; });
+      }
+      while (solvers[0].steps < target) W.step();
+    };
+    /** psi at grid point j and direction theta (radians). */
+    W.psi = function (j, theta) {
+      var re = bm[0] * solvers[0].re[j], im = bm[0] * solvers[0].im[j];
+      for (var m = 1; m <= M; m++) { var cs = 2 * Math.cos(m * (theta - thetaF)); re += bm[m] * solvers[m].re[j] * cs; im += bm[m] * solvers[m].im[j] * cs; }
+      return [re, im];
+    };
+    W.radialProbability = function () {
+      var P = new Float64Array(n);
+      for (var m = 0; m <= M; m++) {
+        var w = 2 * Math.PI * bm[m] * bm[m] * (m === 0 ? 1 : 2), S = solvers[m];
+        for (var k = 0; k < n; k++) P[k] += w * (S.re[k] * S.re[k] + S.im[k] * S.im[k]) * W.f[k] * h;
+      }
+      return P;
+    };
+    /** As ExpressionWave.quadrant_shares (SPEC Version 8 item 4): shares in [0, 90), [90, 180), [180, 270) and
+        [270, 360) degrees, from psi on 512 directions per radial cell (one inverse FFT each), border directions split. */
+    var qRe = new Float64Array(WAVE.FFT), qIm = new Float64Array(WAVE.FFT);
+    W.quadrantShares = function () {
+      var Pd = WAVE.FFT, Q = Pd / 4, dth = 2 * Math.PI / Pd, q = [0, 0, 0, 0];
+      for (var j = 0; j < n; j++) {
+        ringPsi(W, rho[j], qRe, qIm);
+        var w = W.f[j] * h * dth;
+        for (var l = 0; l < Pd; l++) {
+          var dd = (qRe[l] * qRe[l] + qIm[l] * qIm[l]) * w;
+          if (l % Q === 0) { var k = l / Q; q[k] += dd / 2; q[(k + 3) % 4] += dd / 2; } else q[Math.floor(l / Q)] += dd;
+        }
+      }
+      return q;
+    };
+    /** As ExpressionWave.readout (SPEC Version 8 item 4): s, norm, mean accord E[c] with c = e^{-(rho - D)}, the accord
+        bands close (c >= e^-1), middling, far (c < e^-3), the direction quadrants, the wall share and flag. */
+    W.readout = function () {
+      var P = W.radialProbability(), out = { s: W.s(), norm: 0, meanAccord: 0, close: 0, middling: 0, far: 0, nearWall: 0, capture: W.capture, M: M };
+      for (var k = 0; k < n; k++) {
+        var dep = rho[k] - D; out.norm += P[k]; out.meanAccord += P[k] * Math.exp(-dep);
+        if (dep <= 1) out.close += P[k]; else if (dep <= 3) out.middling += P[k]; else out.far += P[k];
+        if (rho[k] >= W.r1 - 1) out.nearWall += P[k];
+      }
+      out.wallFlag = out.nearWall > 1e-3;
+      out.quadrants = W.quadrantShares();
+      return out;
+    };
+    return W;
+  }
+  /** In-place radix-2 FFT of length P (a power of two), inverse sign (sum X_m e^{+2 pi i m l / P}), no scaling. */
+  function ifftInPlace(re, im) {
+    var P = re.length, i, j = 0, len, k;
+    for (i = 1; i < P; i++) { var bit = P >> 1; for (; j & bit; bit >>= 1) j ^= bit; j ^= bit; if (i < j) { var t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+    for (len = 2; len <= P; len <<= 1) {
+      var ang = 2 * Math.PI / len, wr = Math.cos(ang), wi = Math.sin(ang);
+      for (i = 0; i < P; i += len) {
+        var cr = 1, ci = 0;
+        for (k = 0; k < len / 2; k++) {
+          var ar = re[i + k], ai = im[i + k], br = re[i + k + len / 2] * cr - im[i + k + len / 2] * ci, bi = re[i + k + len / 2] * ci + im[i + k + len / 2] * cr;
+          re[i + k] = ar + br; im[i + k] = ai + bi; re[i + k + len / 2] = ar - br; im[i + k + len / 2] = ai - bi;
+          var ncr = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = ncr;
+        }
+      }
+    }
+  }
+  /** The annulus the wave is drawn on (Version 7 revised item 3): nr + 1 rings from the cone's rim R_c to the drawn
+      radius of rho = D + gap, through the version 6 chart, and ns + 1 vertices per ring (ns = 512, seam repeated).
+      Returns page positions (for the pipeline), triangle indices, and per ring its model radius and the grid
+      interpolation (index, weight) the colours use. */
+  function waveAnnulus(apex, d, H, gap, nr, ns) {
+    var D = coneDepth(H, d), r0 = coneDrawnRadius(d), r1 = chartRadius(D + gap, d, H), pos = [], idx = [], rings = [];
+    for (var k = 0; k <= nr; k++) {
+      var r = r0 + (r1 - r0) * k / nr, rho = Math.min(modelRadius(r, d, H), D + gap);
+      rings.push({ r: r, rho: rho });
+      for (var l = 0; l <= ns; l++) {
+        var t = 2 * Math.PI * l / ns, w = fromChart([r * Math.cos(t), r * Math.sin(t)], apex);
+        pos.push([w[0], 1 - d, w[1]]);
+      }
+    }
+    for (k = 0; k < nr; k++) for (var l2 = 0; l2 < ns; l2++) {
+      var a0 = k * (ns + 1) + l2, a1 = a0 + 1, b0 = a0 + ns + 1, b1 = b0 + 1;
+      idx.push(a0, b0, a1, a1, b0, b1);
+    }
+    return { pos: pos, index: idx, rings: rings, nr: nr, ns: ns, D: D };
+  }
+  /** Colours of the wave on the annulus (SPEC Version 8): colour = accord with A at that place, c = e^{-(rho - D)},
+      through accordRgb; opacity = sqrt(|psi|^2 / its current maximum), transparent below 1e-4 of the maximum. Phase
+      is not drawn. Returns RGBA in [0, 1], (nr + 1)(ns + 1) * 4 values. */
+  /** psi on one ring: at model radius rho (linear interpolation between grid cells) and the P = 512 directions
+      2 pi l / P, by one inverse FFT of the mode coefficients X_m = b_m U_|m| e^{-i m thetaF}. Fills re, im. */
+  function ringPsi(W, rho, re, im) {
+    var P = re.length, M = W.M, x = (rho - W.r0) / W.h - 0.5, j0 = Math.max(0, Math.min(W.n - 2, Math.floor(x))), wt = Math.max(0, Math.min(1, x - j0));
+    re.fill(0); im.fill(0);
+    for (var m = 0; m <= M; m++) {
+      var S = W.solvers[m], ur = (1 - wt) * S.re[j0] + wt * S.re[j0 + 1], ui = (1 - wt) * S.im[j0] + wt * S.im[j0 + 1];
+      ur *= W.b[m]; ui *= W.b[m];
+      var c = Math.cos(m * W.thetaF), sn = Math.sin(m * W.thetaF);
+      re[m % P] += ur * c + ui * sn; im[m % P] += ui * c - ur * sn;
+      if (m > 0) { re[(P - m) % P] += ur * c - ui * sn; im[(P - m) % P] += ui * c + ur * sn; }
+    }
+    ifftInPlace(re, im);
+  }
+  function waveColours(W, ann) {
+    var P = WAVE.FFT, ns = ann.ns, nr = ann.nr, re = new Float64Array(P), im = new Float64Array(P);
+    var psiR = new Float64Array((nr + 1) * ns), psiI = new Float64Array((nr + 1) * ns), maxd = 0, k, l;
+    for (k = 0; k <= nr; k++) {
+      ringPsi(W, ann.rings[k].rho, re, im);
+      for (l = 0; l < ns; l++) {
+        var src = Math.round(l * P / ns) % P;
+        psiR[k * ns + l] = re[src]; psiI[k * ns + l] = im[src];
+        var dd = re[src] * re[src] + im[src] * im[src]; if (dd > maxd) maxd = dd;
+      }
+    }
+    var out = new Float32Array((nr + 1) * (ns + 1) * 4);
+    for (k = 0; k <= nr; k++) for (l = 0; l <= ns; l++) {
+      var q = k * ns + (l % ns), dens = (psiR[q] * psiR[q] + psiI[q] * psiI[q]) / (maxd || 1), o = (k * (ns + 1) + l) * 4;
+      var rgb = accordRgb(Math.exp(-(ann.rings[k].rho - W.D)));
+      out[o] = rgb[0]; out[o + 1] = rgb[1]; out[o + 2] = rgb[2]; out[o + 3] = dens < 1e-4 ? 0 : Math.sqrt(dens);
+    }
+    return out;
+  }
+  /** The accord ramp (SPEC Version 8 item 1): viridis reversed, accord c = 1 (on the cone's surface, the ideal) at its
+      dark blue-violet end, through teal and green, to yellow as c -> 0. Nine viridis stops, linear between them. */
+  var ACCORD_STOPS = [[68, 1, 84], [72, 40, 120], [62, 73, 137], [49, 104, 142], [38, 130, 142], [31, 158, 137], [53, 183, 121], [110, 206, 88], [253, 231, 37]];
+  function accordRgb(c) {
+    var t = Math.min(1, Math.max(0, 1 - c)) * (ACCORD_STOPS.length - 1), i = Math.min(ACCORD_STOPS.length - 2, Math.floor(t)), fr = t - i;
+    var A = ACCORD_STOPS[i], B = ACCORD_STOPS[i + 1];
+    return [(A[0] + fr * (B[0] - A[0])) / 255, (A[1] + fr * (B[1] - A[1])) / 255, (A[2] + fr * (B[2] - A[2])) / 255];
+  }
+
+  // ------------------------------------------------------------ the one coordinate pipeline
+  /** model (x, y, z) -> chart (g applied to x + i z, y unchanged) -> scene (three.js position).
+      opts.stage === 'chart' enters at the chart stage, for marks defined in the drawing itself (the cube frame and
+      the axis words), which have no model position. Scene axes: X = chart x, Y = y, Z = -chart z, so that z = -1
+      (one) is nearest the default viewer and x runs left to right. */
+  function pipeline(p, apex, opts) {
+    var chart;
+    if (opts && opts.stage === 'chart') chart = [p[0], p[1], p[2]];
+    else { var w = toChart([p[0], p[2]], apex); chart = [w[0], p[1], w[1]]; }
+    // opts.yScale (version 9, "true proportions"): the scene's vertical scale, 1 by default, 0.45 to draw the cone at 45°
+    var ys = opts && opts.yScale != null ? opts.yScale : 1;
+    return { chart: chart, scene: [chart[0], chart[1] * ys, -chart[2]] };
+  }
+
+  // ------------------------------------------------------------ version 9: level shapes (SPEC "Version 9"), as cone_model
+  var LEVEL_KINDS = ['flat', 'sphere', 'light'], LEVEL_TICK = 0.02, TRUE_PROPORTIONS = 0.45;
+  /** The fact's value of the level's quantity: y (flat); sqrt(D^2 + rho^2) (sphere, distance from A) or
+      sqrt(D^2 - rho^2) (light, light-time from A) for a fact on or inside the cone; null otherwise. */
+  function levelValue(f, kind, apex, H) {
+    if (kind === 'flat') return f[1];
+    var V = verdict4(f, apex, H); if (!V.allowed) return null;
+    return kind === 'sphere' ? Math.sqrt(V.D * V.D + V.rho * V.rho) : Math.sqrt(Math.max((V.D - V.rho) * (V.D + V.rho), 0));
+  }
+  /** The "on this level" column: value minus the level's (y0 = 1 - d0 for flat, D0 = H d0 / 2 otherwise), or null. */
+  function levelOffset(f, kind, apex, H, d0) {
+    var v = levelValue(f, kind, apex, H); if (v === null) return null;
+    return kind === 'flat' ? v - (1 - d0) : v - coneDepth(H, d0);
+  }
+  // ------------------------------------------------------------ version 10: depth like time or like distance, as cone_model
+  var READINGS = { time: 'light', distance: 'sphere' }, WALK_ETA_MAX = 8;
+  /** The order-only (Penrose) picture: U = arctan(D - rho), V = arctan(D + rho), d' = (2/pi)(U + V), r' = (V - U)/pi. */
+  function compactify(D, rho) { var U = Math.atan(D - rho), V = Math.atan(D + rho); return [2 / Math.PI * (U + V), (V - U) / Math.PI]; }
+  function compactifyNull(u, v) { var U = Math.atan(u), V = Math.atan(v); return [2 / Math.PI * (U + V), (V - U) / Math.PI]; }
+  /** As cone_model.walk: the marker at s in [0, 1] along the level through depth D0, direction theta = 0. */
+  function walk(kind, D0, s) {
+    if (kind === 'light') {
+      var eta = WALK_ETA_MAX * s;
+      return { D: D0 * Math.cosh(eta), rho: D0 * Math.sinh(eta), gap: D0 * Math.exp(-eta), measure: D0, walked: D0 * eta, eta: eta, u: D0 * Math.exp(-eta), v: D0 * Math.exp(eta) };
+    }
+    if (kind === 'sphere') {
+      var phi = Math.PI / 4 * s, D = D0 * Math.cos(phi), rho = D0 * Math.sin(phi);
+      return { D: D, rho: rho, gap: Math.SQRT2 * D0 * Math.sin(Math.PI / 4 - phi), measure: D0, walked: D0 * phi, phi: phi, u: D - rho, v: D + rho };
+    }
+    var r = D0 * s;
+    return { D: D0, rho: r, gap: D0 * (1 - s), measure: D0, walked: r, u: D0 - r, v: D0 + r };
+  }
+  /** As cone_model.level_family: axis depths D0 k / n, k = 1..n. */
+  function levelFamily(kind, D0, n) { n = n || 6; var out = []; for (var k = 1; k <= n; k++) out.push(D0 * k / n); return out; }
+
+  /** Where the sphere of radius D0 about A meets the cone: [depth, radius] = [D0/sqrt 2, D0/sqrt 2]. */
+  function capRim(D0) { var r = D0 / Math.SQRT2; return [r, r]; }
+  /** The level's part inside the cone as a mesh of page points, for the level whose axis point is at page depth d0:
+      flat, the disc of radius D0 at depth D0; sphere, the cap D^2 + rho^2 = D0^2 from the axis to its rim on the cone;
+      light, the bowl D^2 - rho^2 = D0^2 from the axis to the floor. A profile of (D, rho) pairs is swept around the
+      axis; each (D, rho, theta) is drawn at page depth 2D/H and drawn radius chartRadius(rho) about the apex.
+      Returns { pos, index, rim (page points of the outer edge), profile }. */
+  function levelSurface(kind, apex, d0, H, nr, na, opts) {
+    var D0 = coneDepth(H, d0), prof = [], draw = [], k, l, order = !!(opts && opts.order);
+    for (k = 0; k <= nr; k++) {
+      var t = k / nr;
+      if (kind === 'sphere') { var ph = Math.PI / 4 * t; prof.push([D0 * Math.cos(ph), D0 * Math.sin(ph)]); }
+      else if (kind === 'light' && order) {
+        // the whole bowl, to rapidity 12, from exact null coordinates (it runs into the cone's end circle)
+        var eta = 12 * t; prof.push([D0 * Math.cosh(eta), D0 * Math.sinh(eta)]);
+        draw.push(compactifyNull(D0 * Math.exp(-eta), D0 * Math.exp(eta)));
+        continue;
+      }
+      else if (kind === 'light') { var rmax = Math.sqrt(Math.max(H * H - D0 * D0, 0)), rr = rmax * t; prof.push([Math.sqrt(D0 * D0 + rr * rr), rr]); }
+      else prof.push([D0, D0 * t]);
+      if (order) draw.push(compactify(prof[k][0], prof[k][1]));
+    }
+    var pos = [], idx = [], rim = [];
+    for (k = 0; k <= nr; k++) {
+      var D = prof[k][0], d = order ? draw[k][0] : 2 * D / H, r = order ? draw[k][1] : chartRadius(prof[k][1], d, H);
+      for (l = 0; l <= na; l++) {
+        var a = 2 * Math.PI * l / na, w = fromChart([r * Math.cos(a), r * Math.sin(a)], apex), p = [w[0], 1 - d, w[1]];
+        pos.push(p); if (k === nr) rim.push(p);
+      }
+    }
+    for (k = 0; k < nr; k++) for (l = 0; l < na; l++) {
+      var a0 = k * (na + 1) + l, a1 = a0 + 1, b0 = a0 + na + 1, b1 = b0 + 1; idx.push(a0, b0, a1, a1, b0, b1);
+    }
+    return { pos: pos, index: idx, rim: rim, profile: prof };
+  }
+
+  // ------------------------------------------------------------ curves in model coordinates (the scene sends them through the pipeline)
+  /** The circle of drawn radius r about the apex at height y (a cone ring at r = R_c), as page points. */
+  function chartRing(apex, r, y, n) {
+    var out = [];
+    for (var i = 0; i <= n; i++) { var t = 2 * Math.PI * i / n, w = fromChart([r * Math.cos(t), r * Math.sin(t)], apex); out.push([w[0], y, w[1]]); }
+    return out;
+  }
+  /** A cone meridian at angle theta: drawn radius R_c(d) = 0.45 d for d in [0, 2], a straight line from the apex. */
+  function meridianModel(apex, theta, n) {
+    var out = [];
+    for (var i = 0; i <= n; i++) {
+      var d = 2 * i / n, r = coneDrawnRadius(d);
+      var w = fromChart([r * Math.cos(theta), r * Math.sin(theta)], apex);
+      out.push([w[0], 1 - d, w[1]]);
+    }
+    return out;
+  }
+  /** The geodesic through the apex in chart direction theta (a drawn diameter of the canonical chart), in model coordinates. */
+  function geodesicThroughApex(apex, theta, y, n) {
+    var out = [];
+    for (var i = 0; i <= n; i++) {
+      var t = -0.999 + 1.998 * i / n, w = fromChart([t * Math.cos(theta), t * Math.sin(theta)], apex);
+      out.push([w[0], y, w[1]]);
+    }
+    return out;
+  }
+  /** The cube's original lines x = 0 and z = 0 at height y, in model coordinates. */
+  function originalLine(axis, y, n) {
+    var out = [];
+    for (var i = 0; i <= n; i++) { var t = -0.999 + 1.998 * i / n; out.push(axis === 'x0' ? [0, y, t] : [t, y, 0]); }
+    return out;
+  }
+  /** The unit circle (ideal boundary) at height y; g maps it to itself. */
+  function boundaryModel(y, n) {
+    var out = [];
+    for (var i = 0; i <= n; i++) { var t = 2 * Math.PI * i / n; out.push([Math.cos(t), y, Math.sin(t)]); }
+    return out;
+  }
+  /** The three principal 1-sigma ellipses of an axis-independent normal, sampled in model coordinates and split into
+      runs where every point lies inside the disc (x^2 + z^2 < 1) and the cube (|y| <= 1). Gaps are the clipping. */
+  function shellRuns(m, s, n) {
+    var ell = [
+      function (t) { return [m[0] + s[0] * Math.cos(t), m[1] + s[1] * Math.sin(t), m[2]]; },
+      function (t) { return [m[0] + s[0] * Math.cos(t), m[1], m[2] + s[2] * Math.sin(t)]; },
+      function (t) { return [m[0], m[1] + s[1] * Math.cos(t), m[2] + s[2] * Math.sin(t)]; }
+    ];
+    var runs = [];
+    ell.forEach(function (e) {
+      var cur = [];
+      for (var i = 0; i <= n; i++) {
+        var p = e(2 * Math.PI * i / n);
+        var ok = p[0] * p[0] + p[2] * p[2] < 1 && Math.abs(p[1]) <= 1;
+        if (ok) cur.push(p); else { if (cur.length > 1) runs.push(cur); cur = []; }
+      }
+      if (cur.length > 1) runs.push(cur);
+    });
+    return runs;
+  }
+
+  // ------------------------------------------------------------ cells (Remark 4C.4; spec section 6)
+  function erf(x) {
+    var ax = Math.abs(x), r;
+    if (ax < 4) {
+      var term = ax, sum = ax, n = 0;
+      while (term > 1e-17 * sum) { n++; term *= 2 * ax * ax / (2 * n + 1); sum += term; }
+      r = 2 / Math.sqrt(Math.PI) * Math.exp(-ax * ax) * sum;
+    } else {
+      var tiny = 1e-300, f = ax, C = ax, D = 0;
+      for (var k = 1; k < 200; k++) {
+        var a = k / 2; D = ax + a * D; if (D === 0) D = tiny; C = ax + a / C; if (C === 0) C = tiny;
+        D = 1 / D; var del = C * D; f *= del; if (Math.abs(del - 1) < 1e-16) break;
+      }
+      r = 1 - Math.exp(-ax * ax) / (Math.sqrt(Math.PI) * f);
+    }
+    return x < 0 ? -r : r;
+  }
+  function normCdf(z) { return 0.5 * (1 + erf(z / Math.SQRT2)); }
+
+  /** Eight cell masses of one component. The mean goes through g; the x and z spreads are multiplied by |g'| at the
+      mean (an approximation: the image of a normal under g is not normal); thresholds are the chart's diameters
+      (0) and y = 1 - dSplit. Bits: 4 = x side, 2 = above the split, 1 = z side. No spread: a single cell. */
+  function componentCellMasses(m, s, apex, dSplit) {
+    var u = toChart([m[0], m[2]], apex), y0 = 1 - dSplit, q = new Array(8);
+    if (!s) {
+      var idx = (u[0] > 0 ? 4 : 0) + (m[1] > y0 ? 2 : 0) + (u[1] > 0 ? 1 : 0);
+      for (var j = 0; j < 8; j++) q[j] = j === idx ? 1 : 0;
+      return q;
+    }
+    var k = chartStretch([m[0], m[2]], apex);
+    var px = 1 - normCdf((0 - u[0]) / Math.max(s[0] * k, 1e-9));
+    var py = 1 - normCdf((y0 - m[1]) / Math.max(s[1], 1e-9));
+    var pz = 1 - normCdf((0 - u[1]) / Math.max(s[2] * k, 1e-9));
+    for (var i = 0; i < 8; i++) q[i] = (i & 4 ? px : 1 - px) * (i & 2 ? py : 1 - py) * (i & 1 ? pz : 1 - pz);
+    return q;
+  }
+  function weightAt(C, tk) { var w = C.w; if (w == null) return 1; if (typeof w === 'object') return w[tk] || 0; return w; }
+  /** Weighted mixture of a record fact's component masses at time key tk; null if nothing is recorded then. */
+  function factCellMasses(F, tk, apex, dSplit) {
+    var q = [0, 0, 0, 0, 0, 0, 0, 0], sw = 0;
+    (F.components || []).forEach(function (C) {
+      var m = C.m && C.m[tk]; if (!m) return;
+      var w = weightAt(C, tk), s = C.s ? C.s[tk] : null;
+      var qc = componentCellMasses(m, s, apex, dSplit);
+      sw += w; for (var i = 0; i < 8; i++) q[i] += w * qc[i];
+    });
+    if (sw <= 0) return null;
+    return q.map(function (v) { return v / sw; });
+  }
+  /** Weighted mean (x, y, z) of a record fact's component means at tk, or null (cone_model.fact_weighted_mean). */
+  function weightedMean(F, tk) {
+    var a = [0, 0, 0], sw = 0;
+    (F.components || []).forEach(function (C) {
+      var m = C.m && C.m[tk]; if (!m) return; var w = weightAt(C, tk);
+      sw += w; for (var i = 0; i < 3; i++) a[i] += w * m[i];
+    });
+    return sw > 0 ? a.map(function (v) { return v / sw; }) : null;
+  }
+  /** Apex drift (Claim 6.2): the weighted mean of a fact's component means' (x, z) at tk, or null. */
+  function driftApex(F, tk) { var m = weightedMean(F, tk); return m ? [m[0], m[2]] : null; }
+  /** Recorded component means at tk with positive weight: [{ m, w, c, fact, comp }]; c is the component's compatibility
+      at tk from its optional map C.c (version 4), or null. */
+  function componentMeansAt(series, tk) {
+    var out = [];
+    series.facts.forEach(function (F, fi) {
+      (F.components || []).forEach(function (C, ci) {
+        var m = C.m && C.m[tk]; if (!m) return; var w = weightAt(C, tk); if (w <= 0) return;
+        var c = C.c && typeof C.c === 'object' && typeof C.c[tk] === 'number' ? C.c[tk] : null;
+        out.push({ m: m, w: w, c: c, fact: fi, comp: ci });
+      });
+    });
+    return out;
+  }
+  /** True if any component of the series carries a compatibility map c (version 4, SPEC item 5). */
+  function seriesHasCompatibility(series) {
+    return series.facts.some(function (F) { return (F.components || []).some(function (C) { return C.c && typeof C.c === 'object'; }); });
+  }
+  /** Obelisk's ray rule, as a hypothesis (FORMAL-MODEL 10.7), as cone_model.ray_rule: over the moments times[i]
+      where the fact's weighted mean is inside the disc, the range of its height y and the smallest arc containing
+      its directions theta, read in the chart of that moment's apex apexes[i]. */
+  function rayRule(F, times, apexes) {
+    var ys = [], th = [];
+    times.forEach(function (tk, i) {
+      var m = weightedMean(F, tk); if (!m || Math.hypot(m[0], m[2]) >= 1) return;
+      ys.push(m[1]); th.push(angleDeg(toChart([m[0], m[2]], apexes[i])));
+    });
+    return { n: ys.length, yMin: ys.length ? Math.min.apply(null, ys) : null, yMax: ys.length ? Math.max.apply(null, ys) : null,
+             heightRange: ys.length ? Math.max.apply(null, ys) - Math.min.apply(null, ys) : null, arc: smallestArc(th) };
+  }
+
+  // ------------------------------------------------------------ the wave facet (section 6C)
+  /** exp(-i s (J sigma_x + h sigma_z)) in closed form. */
+  function axisUnitary(J, h, s) {
+    var w = Math.hypot(J, h);
+    if (w === 0) return [[[1, 0], [0, 0]], [[0, 0], [1, 0]]];
+    var c = Math.cos(w * s), sn = Math.sin(w * s) / w;
+    return [[[c, -sn * h], [0, -sn * J]], [[0, -sn * J], [c, sn * h]]];
+  }
+  function kron(A, B) {
+    var rb = B.length, cb = B[0].length, out = [];
+    for (var i = 0; i < A.length * rb; i++) {
+      var row = [];
+      for (var j = 0; j < A[0].length * cb; j++) row.push(cmul(A[Math.floor(i / rb)][Math.floor(j / cb)], B[i % rb][j % cb]));
+      out.push(row);
+    }
+    return out;
+  }
+  /** params = (Jx, hx, Jy, hy, Jz, hz). Bit 4 is x (most significant), bit 2 is y, bit 1 is z. */
+  function walkUnitary(params, s) {
+    return kron(kron(axisUnitary(params[0], params[1], s), axisUnitary(params[2], params[3], s)), axisUnitary(params[4], params[5], s));
+  }
+  function matvec(U, v) {
+    return U.map(function (row) { var acc = [0, 0]; for (var j = 0; j < v.length; j++) acc = cadd(acc, cmul(row[j], v[j])); return acc; });
+  }
+  /** Stipulation 6C.2: psi_i = sqrt(q_i), phases zero. */
+  function amplitudesFromMasses(q) { return q.map(function (v) { return [Math.sqrt(Math.max(v, 0)), 0]; }); }
+  function born(psi) { return psi.map(function (a) { return a[0] * a[0] + a[1] * a[1]; }); }
+  /** U(s) psi and its Born masses. */
+  function wavePredict(q, params, s) {
+    var psi = matvec(walkUnitary(params, s), amplitudesFromMasses(q));
+    return { psi: psi, born: born(psi), phase: psi.map(function (a) { return Math.atan2(a[1], a[0]); }) };
+  }
+  function binom(n, k) { var r = 1; for (var i = 1; i <= k; i++) r = r * (n - k + i) / i; return r; }
+  /** Theorem 6C.5: C(3,k) cos^{2(3-k)}(J s) sin^{2k}(J s). */
+  function hammingLaw(J, s) {
+    var c2 = Math.pow(Math.cos(J * s), 2), s2 = Math.pow(Math.sin(J * s), 2), out = [];
+    for (var k = 0; k <= 3; k++) out.push(binom(3, k) * Math.pow(c2, 3 - k) * Math.pow(s2, k));
+    return out;
+  }
+  /** Born masses gathered by Hamming distance from a start cell. */
+  function byHamming(masses, cell) {
+    var out = [0, 0, 0, 0];
+    for (var j = 0; j < 8; j++) { var x = j ^ cell, k = (x & 1) + ((x >> 1) & 1) + ((x >> 2) & 1); out[k] += masses[j]; }
+    return out;
+  }
+
+  root.ConeModel = {
+    cadd: cadd, csub: csub, cmul: cmul, cdiv: cdiv, conj: conj, cabs: cabs,
+    toChart: toChart, fromChart: fromChart, chartStretch: chartStretch, coneDepth: coneDepth,
+    CONE_DRAWN_SLOPE: CONE_DRAWN_SLOPE, coneDrawnRadius: coneDrawnRadius, chartRadius: chartRadius, modelRadius: modelRadius,
+    coneFill: coneFill,
+    polar: polar, fromPolar: fromPolar, smallestArc: smallestArc, STATUS_WORDS: STATUS_WORDS,
+    sliceProfile: sliceProfile, coneArea: coneArea, coneVolumeFlat: coneVolumeFlat, outsideBand: outsideBand,
+    roomAtCompatibility: roomAtCompatibility, departureOf: departureOf, verdict4: verdict4, STATUS4_WORDS: STATUS4_WORDS,
+    expression: expression, neverInside: neverInside, hMin: hMin, countStatus4: countStatus4,
+    seriesHasCompatibility: seriesHasCompatibility,
+    LEVEL_KINDS: LEVEL_KINDS, LEVEL_TICK: LEVEL_TICK, TRUE_PROPORTIONS: TRUE_PROPORTIONS, levelValue: levelValue,
+    levelOffset: levelOffset, capRim: capRim, levelSurface: levelSurface,
+    READINGS: READINGS, WALK_ETA_MAX: WALK_ETA_MAX, compactify: compactify, compactifyNull: compactifyNull, walk: walk,
+    levelFamily: levelFamily,
+    WAVE: WAVE, outsideProfile: outsideProfile, RadialCN: RadialCN, angularCoefficients: angularCoefficients,
+    modesNeeded: modesNeeded, expressionWave: expressionWave, ifftInPlace: ifftInPlace, waveAnnulus: waveAnnulus,
+    waveColours: waveColours, ringPsi: ringPsi, accordRgb: accordRgb, ACCORD_STOPS: ACCORD_STOPS,
+    pipeline: pipeline, chartRing: chartRing, meridianModel: meridianModel, geodesicThroughApex: geodesicThroughApex,
+    originalLine: originalLine, boundaryModel: boundaryModel, shellRuns: shellRuns,
+    erf: erf, normCdf: normCdf, componentCellMasses: componentCellMasses, weightAt: weightAt,
+    factCellMasses: factCellMasses, weightedMean: weightedMean, driftApex: driftApex,
+    componentMeansAt: componentMeansAt, rayRule: rayRule,
+    axisUnitary: axisUnitary, walkUnitary: walkUnitary, wavePredict: wavePredict, hammingLaw: hammingLaw, byHamming: byHamming
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* inlined from state.js */
+/* state.js: the one state object, its defaults and its persistence. Agent-written 2026-11-07; schema version 2
+   (H in place of kappa, the direction labelling) agent-written 2026-11-08 to SPEC "Version 3" item 9; schema version 3
+   (facts may carry a compatibility c) agent-written 2026-11-08 to SPEC "Version 4" item 8. (Version 5's
+   layers.room was removed in version 7; a stored state that has it is merged without it.) Version 9 adds level and
+   trueProportions, version 10 depthReading, levelFamily and orderOnly; an older stored state gets their defaults
+   through the merge. */
+(function (root) {
+  'use strict';
+  var KEY = 'coneModel.state.v3', KEY_V2 = 'coneModel.state.v2', KEY_V1 = 'coneModel.state.v1', H_MIN = 0.1, H_MAX = 40;
+
+  function defaults() {
+    return {
+      v: 3,
+      H: 8,                   // depth of the floor in curvature units (S8); H = 8 is version 1's kappa = 4
+      labels: 'cube',         // direction labels: 'cube' (contingent/necessary, one/many) or 'obelisk'
+      level: 'flat',          // version 9: the level's shape, 'flat' (equal y), 'sphere' (equal distance from A), 'light'
+      trueProportions: false, // version 9: draw the scene's vertical at 0.45 so the cone is at its true 45 degrees
+      depthReading: 'distance', // version 10: depth reads 'distance' (curved level the cap) or 'time' (the bowl)
+      levelFamily: true,      // version 10: draw six levels of the chosen kind
+      orderOnly: false,       // version 10: the order-only (Penrose) picture, under the time reading only
+      apex: [0, 0],
+      depth: 0.6,
+      dSplit: 1.0,
+      layers: { cone: true, arcs: true, facts: true, record: true, cells: true },
+      facts: [],              // { name, color, x, y, z, c? } with c, if given, the compatibility in (0, 1]
+      record: null,           // { name, series: { times: [], facts: [] } }
+      t: 0,                   // moment index into record.series.times
+      sel: 0,                 // the record fact the Record, Cells and Wave facet sections read
+      drift: { on: false, fact: 0 },
+      wave: { params: [1, 0, 1, 0, 1, 0], s: 0, cell: 0 }
+    };
+  }
+
+  /** Converts an older state once. Version 1: H = 2 kappa (limited to the slider's 0.1 to 40), labelling default,
+      then as version 2. Version 2: only the version number changes. Returns { state, from, note }: from is the
+      version converted (0 if none), note says whether H had to be limited. Anything else is returned as is. */
+  function upgrade(s) {
+    if (!s || !((s.v === 1 && s.kappa !== undefined) || (s.v === 2 && s.H !== undefined))) return { state: s, from: 0, note: '' };
+    var o = JSON.parse(JSON.stringify(s)), from = o.v, note = '';
+    if (o.v === 1) {
+      var H = 2 * Number(o.kappa);
+      if (!(H >= H_MIN)) { H = H_MIN; note = ' (H limited to ' + H_MIN + ')'; }
+      if (H > H_MAX) { H = H_MAX; note = ' (H limited to ' + H_MAX + ')'; }
+      delete o.kappa;
+      o.H = H; o.labels = 'cube'; o.v = 2;
+    }
+    o.v = 3;
+    return { state: o, from: from, note: note };
+  }
+
+  /** Returns { state, message }. A stored version 3 state is used as is; a stored version 2 or 1 state (under its
+      own key) is converted once and saved as version 3; anything else is discarded. */
+  function load() {
+    var raw = null;
+    try { raw = root.localStorage.getItem(KEY) || root.localStorage.getItem(KEY_V2) || root.localStorage.getItem(KEY_V1); }
+    catch (e) { return { state: defaults(), message: 'browser storage unavailable; defaults loaded' }; }
+    if (!raw) return { state: defaults(), message: 'defaults loaded' };
+    try {
+      var u = upgrade(JSON.parse(raw)), s = u.state;
+      if (!s || s.v !== 3) {
+        clear();
+        return { state: defaults(), message: 'a saved state with a different schema version was discarded; defaults loaded' };
+      }
+      var st = merge(defaults(), s);
+      if (u.from) { save(st); try { root.localStorage.removeItem(KEY_V2); root.localStorage.removeItem(KEY_V1); } catch (e) { /* ignore */ } }
+      return { state: st, message: u.from ? 'converted from version ' + u.from + u.note : 'saved state restored' };
+    } catch (e) {
+      clear();
+      return { state: defaults(), message: 'the saved state could not be read and was discarded; defaults loaded' };
+    }
+  }
+  function merge(base, s) {
+    Object.keys(base).forEach(function (k) {
+      if (s[k] === undefined) return;
+      if (base[k] && typeof base[k] === 'object' && !Array.isArray(base[k]) && s[k] && typeof s[k] === 'object') base[k] = merge(base[k], s[k]);
+      else base[k] = s[k];
+    });
+    return base;
+  }
+  function save(state) {
+    try { root.localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch (e) { return false; }
+  }
+  function clear() {
+    try { root.localStorage.removeItem(KEY); root.localStorage.removeItem(KEY_V2); root.localStorage.removeItem(KEY_V1); } catch (e) { /* ignore */ }
+  }
+
+  root.ConeState = { KEY: KEY, KEY_V2: KEY_V2, KEY_V1: KEY_V1, H_MIN: H_MIN, H_MAX: H_MAX, defaults: defaults, upgrade: upgrade,
+                     load: load, save: save, clear: clear, merge: merge };
+})(window);
+
+</script>
+<script>
+/* inlined from scene.js */
+/* scene.js: the three.js layers. Reads the state, calls model.js, places everything through ConeModel.pipeline.
+   No lighting, no shading; opacity is used only to encode a component's weight. Agent-written 2026-11-07;
+   version 3 (floor depth H, verdicts by departure, direction labels) and version 4 (facts on or inside the cone,
+   expressions as diamonds joined to their facts) and version 5 (the room layer, view from above) and version 6 (every
+   radius through ConeModel.chartRadius: a straight drawn cone) and version 7 (the expression wave's annulus;
+   version 5's room dots removed) and version 8 (every colour one row of the SPEC table; pole words on the
+   inspected level) and version 9 (the level's shape, true proportions, ticks for facts on the level) and version 10
+   (the family of levels, the walk's marker, the order-only view) agent-written 2026-11-08. */
+(function (root) {
+  'use strict';
+  var CM = root.ConeModel, T = root.THREE;
+  // Colours, each one row of SPEC Version 8's table: INK = the axiom and its ideal (A, the cone's surface, rings,
+  // meridians, its axis); GREY and FAINT = the frame and the walls, geometry not content (GREY for the cube frame and
+  // the cell diameters, FAINT for the ideal boundary, the original-origin arcs and the split ring; WORD_GREY for the
+  // axis-end and pole words); a fact's own colour = which fact it is; the wave = accord with A (ConeModel.accordRgb).
+  // Version 9 rows: LEVEL_FILL = the level's part inside the cone (light grey); its rim in INK; a tick (INK) = a fact
+  // on this level.
+  var INK = 0x111111, GREY = 0x8c8c8c, FAINT = 0xb4b4b4, PAPER = 0xffffff, WORD_GREY = '#767676', LEVEL_FILL = 0xcfcfcf;
+  var DEFAULT_VIEW = { theta: 0.55, phi: 0.32, r: 7.4 }, ABOVE_PHI = 1.5;
+  /** The four horizontal axis-end words under each direction labelling (SPEC Version 3 item 6). */
+  var WORDS = {
+    cube: { negX: 'contingent', posX: 'necessary', negZ: 'one', posZ: 'many' },
+    obelisk: { negX: 'local', posX: 'global', negZ: 'input', posZ: 'output' }
+  };
+
+  var renderer, scene, camera, container, labelLayer, dyn;
+  var billboards = [], labels = [];
+  var view = { theta: 0.55, phi: 0.32, r: 7.4 };
+  var apexNow = [0, 0];
+
+  function init(el, labelEl) {
+    container = el; labelLayer = labelEl;
+    renderer = new T.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(root.devicePixelRatio || 1, 2));
+    renderer.setClearColor(PAPER, 1);
+    container.insertBefore(renderer.domElement, labelLayer);
+    scene = new T.Scene();
+    camera = new T.PerspectiveCamera(32, 1, 0.1, 100);
+    dyn = new T.Group(); scene.add(dyn);
+    bindControls();
+    new ResizeObserver(resize).observe(container);
+    resize();
+    loop();
+  }
+
+  function resize() {
+    var w = container.clientWidth, h = container.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    renderer.domElement.style.width = w + 'px'; renderer.domElement.style.height = h + 'px';
+    camera.aspect = w / h;
+    // Keep the whole cube in view on narrow screens.
+    view.widen = w / h < 1 ? 1 / Math.max(w / h, 0.6) : 1;
+    camera.updateProjectionMatrix();
+  }
+
+  function bindControls() {
+    var el = renderer.domElement, drag = null;
+    el.style.touchAction = 'none';
+    el.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, t: view.theta, p: view.phi }; el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      view.theta = drag.t - (e.clientX - drag.x) * 0.008;
+      view.phi = Math.max(-ABOVE_PHI, Math.min(ABOVE_PHI, drag.p + (e.clientY - drag.y) * 0.008));
+    });
+    el.addEventListener('pointerup', function () { drag = null; });
+    el.addEventListener('pointercancel', function () { drag = null; });
+    el.addEventListener('wheel', function (e) { e.preventDefault(); view.r = Math.max(2.5, Math.min(14, view.r * Math.exp(e.deltaY * 0.001))); }, { passive: false });
+  }
+
+  function loop() {
+    root.requestAnimationFrame(loop);
+    var r = view.r * (view.widen || 1);
+    camera.position.set(r * Math.cos(view.phi) * Math.sin(view.theta), r * Math.sin(view.phi), r * Math.cos(view.phi) * Math.cos(view.theta));
+    camera.lookAt(0, 0, 0);
+    camera.updateMatrixWorld();
+    billboards.forEach(function (b) { b.quaternion.copy(camera.quaternion); });
+    placeLabels();
+    renderer.render(scene, camera);
+  }
+
+  // ---------------------------------------------------------------- labels (HTML overlay, positioned by projection)
+  function addLabel(text, scenePos, cls, color, anchorEnd) {
+    var el = document.createElement('span');
+    el.className = 'lbl ' + (cls || '');
+    el.textContent = text;
+    if (color) el.style.color = color;
+    labelLayer.appendChild(el);
+    labels.push({ el: el, end: !!anchorEnd, v: new T.Vector3(scenePos[0], scenePos[1], scenePos[2]) });
+  }
+  function placeLabels() {
+    var w = container.clientWidth, h = container.clientHeight, p = new T.Vector3();
+    labels.forEach(function (L) {
+      p.copy(L.v).project(camera);
+      if (p.z > 1) { L.el.style.display = 'none'; return; }
+      L.el.style.display = '';
+      L.el.style.transform = 'translate(' + ((p.x + 1) / 2 * w).toFixed(1) + 'px,' + ((1 - p.y) / 2 * h).toFixed(1) + 'px)' + (L.end ? ' translateX(-100%)' : '');
+    });
+  }
+
+  // ---------------------------------------------------------------- drawing helpers; every point goes through the pipeline
+  var yScaleNow = 1;   // version 9, "true proportions": the pipeline's vertical scale for this drawing
+  function toScene(p, opts) {
+    var o = { yScale: yScaleNow }; if (opts && opts.stage) o.stage = opts.stage;
+    var s = CM.pipeline(p, apexNow, o).scene; return new T.Vector3(s[0], s[1], s[2]);
+  }
+  function mat(color, opts) {
+    opts = opts || {};
+    var m = opts.dashed ? new T.LineDashedMaterial({ color: color, dashSize: opts.dash || 0.035, gapSize: opts.gap || 0.03 })
+                        : new T.LineBasicMaterial({ color: color });
+    if (opts.opacity != null && opts.opacity < 1) { m.transparent = true; m.opacity = opts.opacity; m.depthWrite = false; }
+    return m;
+  }
+  function polyline(pts, color, opts) {
+    opts = opts || {};
+    var g = new T.BufferGeometry().setFromPoints(pts.map(function (p) { return toScene(p, opts); }));
+    var l = new T.Line(g, mat(color, opts));
+    if (opts.dashed) l.computeLineDistances();
+    dyn.add(l); return l;
+  }
+  function segments(pairs, color, opts) {
+    var pts = []; pairs.forEach(function (pr) { pts.push(toScene(pr[0], opts), toScene(pr[1], opts)); });
+    dyn.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(pts), mat(color, opts)));
+  }
+  /** Crosshair at a model point: three short scene-axis bars about its pipeline position. */
+  function crosshair(p, color, opacity, h) {
+    var c = toScene(p); h = h || 0.035;
+    var pts = [[c.x - h, c.y, c.z], [c.x + h, c.y, c.z], [c.x, c.y - h, c.z], [c.x, c.y + h, c.z], [c.x, c.y, c.z - h], [c.x, c.y, c.z + h]]
+      .map(function (a) { return new T.Vector3(a[0], a[1], a[2]); });
+    dyn.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(pts), mat(color, { opacity: opacity })));
+    return c;
+  }
+  function dot(at, color, radius) {
+    var m = new T.Mesh(new T.CircleGeometry(radius, 20), new T.MeshBasicMaterial({ color: color, side: T.DoubleSide }));
+    m.position.copy(at); dyn.add(m); billboards.push(m);
+    return m;
+  }
+  function ringMark(at, color, radius) {
+    var pts = []; for (var i = 0; i <= 24; i++) { var t = 2 * Math.PI * i / 24; pts.push(new T.Vector3(radius * Math.cos(t), radius * Math.sin(t), 0)); }
+    var l = new T.Line(new T.BufferGeometry().setFromPoints(pts), mat(color)); l.position.copy(at); dyn.add(l); billboards.push(l);
+  }
+  /** A small diamond outline facing the viewer (an expression, SPEC Version 4 item 4). */
+  function diamondMark(at, color, size, opacity) {
+    var pts = [[0, size], [size, 0], [0, -size], [-size, 0], [0, size]].map(function (a) { return new T.Vector3(a[0], a[1], 0); });
+    var l = new T.Line(new T.BufferGeometry().setFromPoints(pts), mat(color, { opacity: opacity })); l.position.copy(at); dyn.add(l); billboards.push(l);
+  }
+  /** An expression of a fact (model point f) with compatibility c: a diamond at its pipeline position, joined to the
+      fact by a straight line in the drawing (the projection). Nothing is drawn for an excluded fact. */
+  function expressionMark(f, c, color, opacity, state) {
+    var E = CM.expression(f, c, state.apex, state.H);
+    if (!E) return;
+    polyline([f, E.model], color, { opacity: opacity * 0.7 });
+    diamondMark(toScene(E.model), color, 0.022, opacity);
+  }
+  /** A filled band between two model-coordinate loops of equal length (used for the heavier inspected ring). */
+  function band(inner, outer, color) {
+    var a = inner.map(function (p) { return toScene(p); }), b = outer.map(function (p) { return toScene(p); }), pos = [];
+    for (var i = 0; i < a.length - 1; i++) {
+      [a[i], b[i], b[i + 1], a[i], b[i + 1], a[i + 1]].forEach(function (v) { pos.push(v.x, v.y, v.z); });
+    }
+    var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+    dyn.add(new T.Mesh(g, new T.MeshBasicMaterial({ color: color, side: T.DoubleSide })));
+  }
+
+  /** Short bar on the ideal boundary circle at a model angle and height (for marks past the boundary). Returns its model point. */
+  function boundaryBar(ang, y, col, opacity) {
+    var arc = [], arc2 = [];
+    for (var a = -6; a <= 6; a++) {
+      var t = ang + a * 0.012;
+      arc.push([Math.cos(t), y, Math.sin(t)]);
+      arc2.push([0.985 * Math.cos(t), y, 0.985 * Math.sin(t)]);
+    }
+    // the bar lies on the boundary circle; arc2 sits just inside so the bar reads heavier
+    polyline(arc, col, { opacity: opacity }); polyline(arc2, col, { opacity: opacity });
+    return [Math.cos(ang), y, Math.sin(ang)];
+  }
+
+  function clear() {
+    while (dyn.children.length) { var o = dyn.children.pop(); if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }
+    billboards = [];
+    labels.forEach(function (L) { L.el.remove(); }); labels = [];
+  }
+
+  // ---------------------------------------------------------------- the layers
+  /** The expression wave's annulus (SPEC Version 7 revised item 3): a mesh whose page vertices go through the
+      pipeline, with an RGBA vertex colour per vertex (hue = phase, opacity = density). Kept so that Play only
+      replaces the colours (setWaveColours), not the scene. Drawn behind the lines (polygon offset, no depth write). */
+  var waveMesh = null;
+  function waveSurface(ann) {
+    var pos = new Float32Array(ann.pos.length * 3);
+    ann.pos.forEach(function (p, i) { var v = toScene(p); pos[3 * i] = v.x; pos[3 * i + 1] = v.y; pos[3 * i + 2] = v.z; });
+    var g = new T.BufferGeometry();
+    g.setAttribute('position', new T.BufferAttribute(pos, 3));
+    g.setAttribute('color', new T.BufferAttribute(new Float32Array(ann.pos.length * 4), 4));
+    g.setIndex(ann.index);
+    var m = new T.MeshBasicMaterial({ vertexColors: true, transparent: true, side: T.DoubleSide, depthWrite: false,
+      polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+    waveMesh = new T.Mesh(g, m); waveMesh.renderOrder = -1; dyn.add(waveMesh);
+  }
+  function setWaveColours(rgba) {
+    if (!waveMesh) return;
+    var a = waveMesh.geometry.getAttribute('color');
+    if (a.array.length === rgba.length) { a.array.set(rgba); a.needsUpdate = true; }
+  }
+  /** Camera presets (SPEC Version 5 item 4): straight down the axis, and the default view. */
+  function viewFromAbove() { view.phi = ABOVE_PHI; view.theta = 0; }
+  function viewDefault() { view.theta = DEFAULT_VIEW.theta; view.phi = DEFAULT_VIEW.phi; view.r = DEFAULT_VIEW.r; }
+
+  var markerObj = null, markerState = null;
+  /** Move the walk's marker to s in [0, 1]; hidden where the level has left the drawn floor (time reading). Returns
+      true if it is drawn. */
+  function setMarker(sw) {
+    if (!markerObj || !markerState) return false;
+    var st = markerState.state, Wk = CM.walk(st.level, CM.coneDepth(st.H, st.depth), sw), mp = null;
+    if (markerState.ov) { var cw = CM.compactifyNull(Wk.u, Wk.v); mp = pagePoint(cw[0], cw[1], 0); }
+    else { var dm = 2 * Wk.D / st.H; if (dm <= 2 + 1e-12) mp = pagePoint(dm, CM.chartRadius(Wk.rho, dm, st.H), 0); }
+    markerObj.visible = !!mp;
+    if (mp) markerObj.position.copy(toScene(mp));
+    return !!mp;
+  }
+  /** A page point at page depth d and drawn radius r about the apex, direction theta (radians). */
+  function pagePoint(d, r, theta) { var w = CM.fromChart([r * Math.cos(theta), r * Math.sin(theta)], apexNow); return [w[0], 1 - d, w[1]]; }
+  /** One level surface in light grey with an ink rim (rim false for the flat level, whose rim is the inspected ring). */
+  function levelMesh(LS, opacity, rim) {
+    var lp = new Float32Array(LS.pos.length * 3);
+    LS.pos.forEach(function (q, i) { var v = toScene(q); lp[3 * i] = v.x; lp[3 * i + 1] = v.y; lp[3 * i + 2] = v.z; });
+    var lg = new T.BufferGeometry(); lg.setAttribute('position', new T.BufferAttribute(lp, 3)); lg.setIndex(LS.index);
+    var lm = new T.Mesh(lg, new T.MeshBasicMaterial({ color: LEVEL_FILL, transparent: true, opacity: opacity, side: T.DoubleSide, depthWrite: false,
+      polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 }));
+    lm.renderOrder = -2; dyn.add(lm);
+    if (rim) polyline(LS.rim, INK);
+  }
+
+  /** opts.annulus: the wave's annulus from ConeModel.waveAnnulus (version 7), or none; opts.colours: its RGBA.
+      opts.orderOnly (version 10): draw the inside in the order-only (Penrose) picture; opts.walk: the walk's s in [0, 1]. */
+  function draw(state, opts) {
+    opts = opts || {};
+    waveMesh = null; markerObj = null; markerState = null;
+    clear();
+    apexNow = state.apex;
+    yScaleNow = state.trueProportions ? CM.TRUE_PROPORTIONS : 1;
+    var CH = { stage: 'chart' }, ov = !!opts.orderOnly;
+
+    if (!ov) {
+    // Space: cube frame and the six axis words (marks of the drawing itself, entered at the chart stage).
+    var e = [-1, 1], fr = [];
+    e.forEach(function (a) { e.forEach(function (b) {
+      fr.push([[-1, a, b], [1, a, b]], [[a, -1, b], [a, 1, b]], [[a, b, -1], [a, b, 1]]);
+    }); });
+    segments(fr, GREY, CH);
+    var Wd = WORDS[state.labels] || WORDS.cube;
+    addLabel(Wd.negX, toScene([-0.8, -1.13, -1], CH).toArray(), 'axis', null, true);
+    addLabel(Wd.posX, toScene([0.5, -1.13, -1], CH).toArray(), 'axis');
+    addLabel('material', toScene([-1.06, -0.85, -1], CH).toArray(), 'axis', null, true);
+    addLabel('constitutive', toScene([-1.06, 0.85, -1], CH).toArray(), 'axis', null, true);
+    addLabel(Wd.negZ, toScene([1.1, -1.06, -0.45], CH).toArray(), 'axis');
+    addLabel(Wd.posZ, toScene([1.1, -1.06, 0.8], CH).toArray(), 'axis');
+
+    // Ideal boundary: unit circle at ceiling and floor, six verticals. Model points; g maps the circle to itself.
+    polyline(CM.boundaryModel(1, 128), FAINT);
+    polyline(CM.boundaryModel(-1, 128), FAINT);
+    var verts = [];
+    for (var k = 0; k < 6; k++) { var th = k * Math.PI / 3; verts.push([[Math.cos(th), 1, Math.sin(th)], [Math.cos(th), -1, Math.sin(th)]]); }
+    segments(verts, FAINT);
+    }
+
+    var yIns = 1 - state.depth;
+
+    // Version 10, order-only view: the inside in Penrose's compactified picture. The cone is the straight line from A
+    // to its end, the circle at infinity (d' = 1, r' = 1/2), drawn in ink; rings at the cone's nine depths and twelve
+    // meridians, all compactified; the axis to d' = 2. The frame, walls, wave, facts, record and cells are hidden.
+    if (ov && state.layers.cone) {
+      for (var oi = 0; oi < 9; oi++) {
+        var od = 0.25 + oi * 1.75 / 8, oc = CM.compactify(CM.coneDepth(state.H, od), CM.coneDepth(state.H, od)), ring = [];
+        for (var oa = 0; oa <= 128; oa++) ring.push(pagePoint(oc[0], oc[1], 2 * Math.PI * oa / 128));
+        polyline(ring, INK);
+      }
+      for (var oj = 0; oj < 12; oj++) polyline([pagePoint(0, 0, oj * Math.PI / 6), pagePoint(1, 0.5, oj * Math.PI / 6)], INK);
+      var endc = []; for (var oe = 0; oe <= 160; oe++) endc.push(pagePoint(1, 0.5, 2 * Math.PI * oe / 160));
+      band(endc.map(function (q, i) { return pagePoint(1, 0.495, 2 * Math.PI * i / 160); }), endc.map(function (q, i) { return pagePoint(1, 0.505, 2 * Math.PI * i / 160); }), INK);
+      addLabel('circle at infinity', toScene(pagePoint(1, 0.55, 0)).toArray(), 'pole', WORD_GREY);
+      polyline([pagePoint(0, 0, 0), pagePoint(2, 0, 0)], INK, { dashed: true });
+    }
+
+    // Cone: rings, meridians, axis, apex, inspected ring.
+    if (!ov && state.layers.cone) {
+      for (var i = 0; i < 9; i++) {
+        var d = 0.25 + i * 1.75 / 8;
+        polyline(CM.chartRing(state.apex, CM.coneDrawnRadius(d), 1 - d, 128), INK);
+      }
+      for (var j = 0; j < 12; j++) polyline(CM.meridianModel(state.apex, j * Math.PI / 6, 2), INK);
+      var axisPts = [[state.apex[0], 1, state.apex[1]], [state.apex[0], -1, state.apex[1]]];
+      polyline(axisPts, INK, { dashed: true });
+      if (state.depth > 0) {
+        var r = CM.coneDrawnRadius(state.depth), w = 0.0045;
+        var rIn = Math.max(r - w, 1e-4), rOut = Math.min(r + w, 0.99999);
+        band(CM.chartRing(state.apex, rIn, yIns, 160), CM.chartRing(state.apex, rOut, yIns, 160), INK);
+      }
+    }
+    var apexAt = toScene([state.apex[0], 1, state.apex[1]]);
+    dot(apexAt, INK, 0.026);
+    addLabel('A', [apexAt.x + 0.05, apexAt.y + 0.09, apexAt.z], 'apex');
+
+    // The level (Version 9): its part inside the cone in light grey, with an ink rim for the curved levels (the cap's
+    // circle on the cone; the bowl's clip at the floor). The flat level's rim is the inspected ring, drawn above.
+    // Version 10: with the family on, six levels of the same kind at the inspected depth x k/6, opacity falling from
+    // the shallowest (0.42) to the inspected one (0.17); in the order-only view the bowls run into the end circle, which
+    // is their rim there, so no other rim is drawn.
+    if (state.depth > 0) {
+      var ks = state.levelFamily ? [1, 2, 3, 4, 5, 6] : [6];
+      ks.forEach(function (k) {
+        var LS = CM.levelSurface(state.level, state.apex, state.depth * k / 6, state.H, 40, 96, { order: ov });
+        levelMesh(LS, state.levelFamily ? 0.42 - 0.05 * (k - 1) : 0.45, state.level !== 'flat' && !(ov && state.level === 'light'));
+      });
+      // Version 10: the walk's marker, a small ink dot on the inspected level, walked out along theta = 0. Kept so
+      // that the walk slider only moves it (setMarker), not the scene.
+      markerObj = dot(new T.Vector3(0, 0, 0), INK, 0.018);
+      markerState = { state: state, ov: ov };
+      setMarker(opts.walk == null ? 0 : opts.walk);
+    }
+
+    // The expression wave on the inspected slice, outside the cone only (Version 7, revised).
+    if (opts.annulus && !ov) {
+      waveSurface(opts.annulus); if (opts.colours) setWaveColours(opts.colours);
+      // Pole words on the inspected level (SPEC Version 8 item 3): grey, just outside the annulus's drawn edge, at the
+      // chart directions 0, 90, 180 and -90 degrees. Words of the drawing, entered at the chart stage.
+      var rw = Math.min(opts.annulus.rings[opts.annulus.nr].r + 0.05, 1.08), PW = WORDS[state.labels] || WORDS.cube;
+      [[PW.posX, 0, false], [PW.posZ, Math.PI / 2, false], [PW.negX, Math.PI, true], [PW.negZ, -Math.PI / 2, false]].forEach(function (q) {
+        var at = toScene([rw * Math.cos(q[1]), yIns, rw * Math.sin(q[1])], CH);
+        addLabel(q[0], [at.x, at.y, at.z], 'pole', WORD_GREY, q[2]);
+      });
+    }
+
+    // Original-origin arcs: the images of the cube's x = 0 and z = 0 lines, inspected slice only.
+    if (state.layers.arcs && !ov) {
+      polyline(CM.originalLine('x0', yIns, 120), FAINT, { dashed: true, dash: 0.02, gap: 0.02 });
+      polyline(CM.originalLine('z0', yIns, 120), FAINT, { dashed: true, dash: 0.02, gap: 0.02 });
+    }
+
+    // Cells: the two geodesics through the apex in the inspected slice, and the split depth as a faint ring.
+    if (state.layers.cells && !ov) {
+      polyline(CM.geodesicThroughApex(state.apex, 0, yIns, 80), GREY);
+      polyline(CM.geodesicThroughApex(state.apex, Math.PI / 2, yIns, 80), GREY);
+      polyline(CM.boundaryModel(1 - state.dSplit, 128), FAINT, { dashed: true, dash: 0.05, gap: 0.04 });
+    }
+
+    // Facts (version 4): filled crosshair if allowed (inside or on the cone), hollow with a "!" if excluded,
+    // boundary bar (with "!") if beyond, dashed drop line; the expression diamond if the fact carries c.
+    if (state.layers.facts && !ov) {
+      state.facts.forEach(function (f) {
+        var col = new T.Color(f.color || '#000').getHex(), p = [f.x, f.y, f.z], V = CM.verdict4(p, state.apex, state.H), top;
+        if (V.status === 'beyond') {
+          top = boundaryBar(Math.atan2(f.z, f.x), f.y, col, 1);
+          var bt = toScene(top); addLabel('!', [bt.x - 0.06, bt.y + 0.05, bt.z], 'bang', f.color, true);
+        } else {
+          var c = crosshair(p, col, 1);
+          if (V.allowed) dot(c, col, 0.016);
+          else { ringMark(c, col, 0.02); addLabel('!', [c.x - 0.06, c.y + 0.05, c.z], 'bang', f.color, true); }
+          top = p;
+          if (f.c != null) expressionMark(p, f.c, col, 1, state);
+        }
+        polyline([top, [top[0], -1, top[2]]], col, { dashed: true, dash: 0.025, gap: 0.025 });
+        var L = toScene(top);
+        addLabel(f.name, [L.x + 0.04, L.y + 0.05, L.z], 'fact', f.color);
+        // Version 9: a small ink tick beside a fact on this level (within 0.02 of it in the level's quantity)
+        var off = CM.levelOffset(p, state.level, state.apex, state.H, state.depth);
+        if (off !== null && Math.abs(off) < CM.LEVEL_TICK && V.status !== 'beyond') addLabel('✓', [L.x - 0.05, L.y - 0.02, L.z], 'tick', '#111111', true);
+      });
+    }
+
+    // Record: component means (crosshair, opacity = weight) and 1-sigma shells, clipped at the disc and the cube.
+    if (state.layers.record && state.record && !ov) {
+      var S = state.record.series, tk = S.times[state.t];
+      S.facts.forEach(function (F, fi) {
+        var colStr = F.colour || F.color || '#000', col = new T.Color(colStr).getHex(), best = null;
+        (F.components || []).forEach(function (C) {
+          var m = C.m && C.m[tk]; if (!m) return;
+          var w = CM.weightAt(C, tk);
+          if (w <= 0) return;
+          var at = m[0] * m[0] + m[2] * m[2] >= 1 ? boundaryBar(Math.atan2(m[2], m[0]), m[1], col, w) : (crosshair(m, col, w, 0.03), m);
+          // a recorded mean that version 4 excludes carries the "!" of an excluded fact (SPEC Version 4 deviations);
+          // an allowed one with a compatibility at this moment gets its expression
+          var V4 = CM.verdict4(m, state.apex, state.H);
+          if (!V4.allowed) { var cm3 = toScene(at); addLabel('!', [cm3.x - 0.05, cm3.y + 0.05, cm3.z], 'bang', colStr, true); }
+          else if (C.c && typeof C.c[tk] === 'number') expressionMark(m, C.c[tk], col, w, state);
+          var s = C.s && C.s[tk];
+          if (s) CM.shellRuns(m, s, 72).forEach(function (run) { polyline(run, col, { opacity: w }); });
+          if (!best || w > best.w) best = { w: w, m: at };
+        });
+        if (best && fi === state.sel) {
+          var at = toScene(best.m);
+          addLabel(F.label || F.name || ('fact ' + (fi + 1)), [at.x + 0.04, at.y + 0.05, at.z], 'fact', colStr);
+        }
+      });
+    }
+  }
+
+  root.ConeScene = { init: init, draw: draw, view: view, viewFromAbove: viewFromAbove, viewDefault: viewDefault,
+    setWaveColours: setWaveColours, setMarker: setMarker };
+})(window);
+
+</script>
+<script>
+/* inlined from ui.js */
+/* ui.js: controls, panel readouts, status line, import and export. Agent-written 2026-11-07; version 3 (floor depth H,
+   direction and departure, the S9 bound, direction labels, ray rule, schema version 2) and version 4 (verdicts for facts
+   inside, compatibility and expressions, H_min, the outside room, schema version 3) and version 5 (the room layer,
+   camera presets) and version 6 (radii through the chart; the cone fill on the status line)
+   agent-written 2026-11-08; version 7 (the expression wave on the inspected level; the room layer and the
+   comparison option removed) and version 8 (the wave readout in accord bands and direction quadrants)
+   agent-written 2026-11-08; version 9 (level shapes, true proportions, the "on this level" column; the Wave facet's
+   phase plot removed) and version 10 (the depth reading, the family of levels, the walk, the order-only view)
+   agent-written 2026-11-08. */
+(function (root) {
+  'use strict';
+  var CM = root.ConeModel, ST = root.ConeState, SC = root.ConeScene;
+  var $ = function (id) { return document.getElementById(id); };
+  var loaded = ST.load(), S = loaded.state, lastMsg = loaded.message, playTimer = null, pending = null;
+  // SPEC Version 7 (revised): the expression wave on the inspected level. Not part of the state, never saved.
+  // of: 'sample' or the index of a placed fact; s: the moment; W: the solver (ConeModel.expressionWave); key: what W
+  // was built for; ann: the annulus the scene draws it on.
+  var LW = { of: 'sample', s: 0, W: null, key: '', ann: null, raf: 0 };
+  var CELL_NAMES = [];
+  for (var i = 0; i < 8; i++) CELL_NAMES.push((i & 4 ? '+' : '−') + (i & 2 ? '+' : '−') + (i & 1 ? '+' : '−'));
+  var PALETTE = ['#2b4c7e', '#8c2f39', '#2f6f6b', '#6b3f7a', '#a65a2e', '#556070', '#4f6b2a'];
+
+  function fmt(v, n) { if (v === Infinity) return '∞'; if (v == null || isNaN(v)) return '–'; return Number(v).toFixed(n == null ? 3 : n); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function series() { return S.record ? S.record.series : null; }
+  function tk() { var s = series(); return s ? s.times[S.t] : null; }
+  function factLabel(F, i) { return F.label || F.name || ('fact ' + (i + 1)); }
+  function clampApex(a) { var r = Math.hypot(a[0], a[1]); return r > 0.98 ? [a[0] * 0.98 / r, a[1] * 0.98 / r] : a; }
+  function fmtDeg(v) { return v == null || isNaN(v) ? '–' : Number(v).toFixed(1) + '°'; }
+  /** The θ column header; under the Obelisk labelling it gains the pole names (SPEC Version 3 item 6). */
+  function thetaHead() {
+    return S.labels === 'obelisk' ? 'θ<br><span class="poles">0° global, 90° output,<br>180° local, −90° input</span>' : 'θ';
+  }
+  /** Table cells for a version 4 verdict V and an optional compatibility c (SPEC Version 4 item 4): the expression
+      departure −ln c is shown only for an allowed fact with c, since only those have an expression. */
+  function polarCells(V, c) {
+    var hasC = typeof c === 'number', de = hasC && V.allowed ? CM.departureOf(c) : null;
+    return '<td class="n">' + fmt(V.d, 2) + '</td><td class="n">' + fmt(V.D, 3) + '</td><td class="n">' + fmtDeg(V.theta) +
+      '</td><td class="n">' + fmt(V.rho, 3) + '</td><td class="n">' + fmt(V.delta, 3) + '</td><td class="n">' + (hasC ? fmt(c, 2) : '') +
+      '</td><td class="n">' + (de === null ? '' : fmt(de, 3)) + '</td><td>' + CM.STATUS4_WORDS[V.status] + '</td>';
+  }
+  function polarHead(first, withLevel) {
+    return '<tr><th>' + first + '</th><th class="n">d</th><th class="n">D</th><th class="n">' + thetaHead() +
+      '</th><th class="n">ρ</th><th class="n">δ</th><th class="n">c</th><th class="n">expression departure</th><th>verdict</th>' +
+      (withLevel ? '<th class="n">on this level</th>' : '');
+  }
+  /** Every placed fact and every recorded component mean (positive weight) at the current moment, as [x, y, z]. */
+  function s9Points() {
+    var pts = S.facts.map(function (f) { return [f.x, f.y, f.z]; }), s = series();
+    if (s) CM.componentMeansAt(s, tk()).forEach(function (c) { pts.push(c.m); });
+    return pts;
+  }
+
+  // ---------------------------------------------------------------- the single update path
+  function commit(msg) {
+    if (msg) lastMsg = msg;
+    var s = series();
+    if (s) {
+      S.t = Math.max(0, Math.min(S.t, s.times.length - 1));
+      S.sel = Math.max(0, Math.min(S.sel, s.facts.length - 1));
+      S.drift.fact = Math.max(0, Math.min(S.drift.fact, s.facts.length - 1));
+      if (S.drift.on) { var a = CM.driftApex(s.facts[S.drift.fact], tk()); if (a) S.apex = a; }
+    } else { S.drift.on = false; }
+    S.apex = clampApex(S.apex);
+    ST.save(S);
+    normaliseLevel();
+    var W = ensureWave();
+    LW.ann = CM.waveAnnulus(S.apex, S.depth, S.H, CM.WAVE.GAP, 120, CM.WAVE.FFT);
+    SC.draw(S, { annulus: LW.ann, colours: CM.waveColours(W, LW.ann), orderOnly: orderView(), walk: LV.walk });
+    refresh();
+  }
+
+  // ---------------------------------------------------------------- panel refresh
+  function refresh() {
+    var s = series();
+    $('apexX').value = S.apex[0]; $('apexXv').textContent = fmt(S.apex[0], 2);
+    $('apexZ').value = S.apex[1]; $('apexZv').textContent = fmt(S.apex[1], 2);
+    $('apexX').disabled = $('apexZ').disabled = !!(S.drift.on && s);
+    $('floorH').value = S.H; $('floorHV').textContent = fmt(S.H, 2);
+    $('labelSel').value = S.labels;
+    $('depth').value = S.depth; $('depthV').textContent = fmt(S.depth, 2);
+    $('dSplit').value = S.dSplit; $('dSplitV').textContent = fmt(S.dSplit, 2);
+    refreshWaveLevel();
+    refreshLevel();
+    $('layArcs').checked = S.layers.arcs; $('layCone').checked = S.layers.cone; $('layFacts').checked = S.layers.facts;
+    $('layRecord').checked = S.layers.record; $('layCells').checked = S.layers.cells;
+
+    // Cone readout (SPEC Version 4 item 3)
+    var d = S.depth, D = CM.coneDepth(S.H, d);
+    $('coneReadout').innerHTML =
+      '<div><span>depth d</span><span>' + fmt(d, 2) + '</span></div>' +
+      '<div><span>height y = 1 − d</span><span>' + fmt(1 - d, 2) + '</span></div>' +
+      '<div><span>depth in curvature units D = H·d/2</span><span>' + fmt(D, 3) + '</span></div>' +
+      '<div><span>cone radius = D (45°)</span><span>' + fmt(D, 3) + '</span></div>' +
+      '<div><span>drawn cone radius R_c = 0.45·d</span><span>' + fmt(CM.coneDrawnRadius(d), 4) + '</span></div>' +
+      '<div><span>drawn length of one curvature unit, 0.9/H</span><span>' + fmt(0.9 / S.H, 4) + '</span></div>' +
+      '<div><span>cone cross-section πD² (flat)</span><span>' + Number(CM.coneArea(D)).toPrecision(5) + '</span></div>' +
+      '<div><span>room outside within departure 1, 2π(D sinh 1 + cosh 1 − 1)</span><span>' + Number(CM.outsideBand(D, 1)).toPrecision(5) + '</span></div>' +
+      '<div><span>whole cone volume πH³/3</span><span>' + Number(CM.coneVolumeFlat(S.H)).toPrecision(5) + '</span></div>';
+    drawCountPlot();
+
+    // Facts table (SPEC Version 4 item 4)
+    var rows = polarHead('name', true) + '<th></th></tr>';
+    S.facts.forEach(function (f, i) {
+      var V = CM.verdict4([f.x, f.y, f.z], S.apex, S.H), off = CM.levelOffset([f.x, f.y, f.z], S.level, S.apex, S.H, S.depth);
+      var onLevel = off === null ? '–' : fmt(off, 3) + (Math.abs(off) < CM.LEVEL_TICK ? ' ✓' : '');
+      rows += '<tr><td><span class="sw" style="background:' + esc(f.color) + '"></span>' + esc(f.name) + '</td>' + polarCells(V, f.c) +
+        '<td class="n">' + onLevel + '</td><td><button data-del="' + i + '" aria-label="remove">×</button></td></tr>';
+    });
+    if (!S.facts.length) rows += '<tr><td colspan="11" class="note">No facts placed. Add one below or import a playground layout.</td></tr>';
+    $('factTable').innerHTML = rows;
+
+    // Record
+    $('recordNone').style.display = s ? 'none' : '';
+    $('recordBody').style.display = s ? '' : 'none';
+    if (s) {
+      $('moment').max = s.times.length - 1; $('moment').value = S.t; $('momentV').textContent = s.times[S.t];
+      var opts = s.facts.map(function (F, i) { return '<option value="' + i + '">' + esc(factLabel(F, i)) + '</option>'; }).join('');
+      if ($('selFact').innerHTML !== opts) { $('selFact').innerHTML = opts; $('driftFact').innerHTML = opts; }
+      $('selFact').value = S.sel; $('driftFact').value = S.drift.fact; $('drift').checked = S.drift.on;
+      // Record table: each fact, then each of its component means recorded at this moment with its verdict.
+      var rt = polarHead('fact, component at ' + esc(s.times[S.t])) + '</tr>', now = CM.componentMeansAt(s, tk());
+      s.facts.forEach(function (F, i) {
+        var mine = now.filter(function (c) { return c.fact === i; });
+        rt += '<tr><td colspan="9"><span class="sw" style="background:' + esc(F.colour || F.color || '#000') + '"></span>' + esc(factLabel(F, i)) +
+          ' <span class="note">(' + (F.components || []).length + ' components, ' + mine.length + ' recorded now)</span></td></tr>';
+        mine.forEach(function (c) {
+          var C = F.components[c.comp], V = CM.verdict4(c.m, S.apex, S.H);
+          rt += '<tr><td class="sub">' + esc(C.name || ('component ' + (c.comp + 1))) + ' <span class="note">w ' + fmt(c.w, 2) + '</span></td>' + polarCells(V, c.c === null ? undefined : c.c) + '</tr>';
+        });
+      });
+      $('recordTable').innerHTML = rt;
+      $('compatNote').textContent = CM.seriesHasCompatibility(s)
+        ? 'This record carries compatibility; expressions are drawn for allowed means that have a value at this moment.'
+        : 'No compatibility in this record, so no expressions are drawn.';
+      refreshRay();
+    }
+    $('play').textContent = playTimer ? 'Pause' : 'Play';
+
+    refreshCells();
+    refreshWave();
+    refreshSaveSection();
+    status();
+  }
+
+  /** Ray rule readout for the selected fact (SPEC Version 3 item 7). Each moment is read in the chart of the apex the
+      page uses at that moment: the drift apex when drift is on, otherwise the current apex. */
+  function refreshRay() {
+    var s = series(), F = s.facts[S.sel], df = s.facts[S.drift.fact];
+    var apexes = s.times.map(function (t) {
+      var a = S.drift.on ? CM.driftApex(df, t) : null;
+      return clampApex(a || S.apex);
+    });
+    var R = CM.rayRule(F, s.times, apexes);
+    $('rayReadout').innerHTML = R.n
+      ? '<div><span>moments with the mean inside the disc</span><span>' + R.n + ' of ' + s.times.length + '</span></div>' +
+        '<div><span>height range (y from ' + fmt(R.yMin, 2) + ' to ' + fmt(R.yMax, 2) + ')</span><span>' + fmt(R.heightRange, 2) + '</span></div>' +
+        '<div><span>smallest arc containing its directions θ</span><span>' + fmt(R.arc, 0) + '°</span></div>'
+      : '<div><span>ray rule</span><span>no moment with this fact\'s mean inside the disc</span></div>';
+  }
+
+  // ---------------------------------------------------------------- the expression wave (SPEC Version 7, revised)
+  /** Which expression the wave belongs to: a placed fact that is allowed and has a compatibility c (on the fact's own
+      depth, which selecting it makes the inspected depth), or the sample expression at departure 0.6, theta = 0. */
+  function waveSourceNow() {
+    if (LW.of !== 'sample') {
+      var f = S.facts[LW.of];
+      if (f && CM.departureOf(f.c) !== null) {
+        var V = CM.verdict4([f.x, f.y, f.z], S.apex, S.H);
+        if (V.allowed) return { label: f.name, d: Math.min(Math.max(1 - f.y, 0), 2), delta0: CM.departureOf(f.c), thetaF: V.theta * Math.PI / 180 };
+      }
+      LW.of = 'sample';
+    }
+    return { label: 'a sample expression', d: S.depth, delta0: CM.WAVE.SAMPLE_DEPARTURE, thetaF: 0 };
+  }
+  /** The solver for the current expression; a new expression starts again at s = 0 (a new release). */
+  function ensureWave() {
+    var src = waveSourceNow(), D = CM.coneDepth(S.H, src.d), key = [D, src.delta0, src.thetaF].join(',');
+    if (!LW.W || LW.key !== key) { LW.W = CM.expressionWave(D, src.delta0, src.thetaF); LW.key = key; LW.s = 0; }
+    LW.W.seek(LW.s);
+    return LW.W;
+  }
+  /** The four direction quadrants in the ontology's words (SPEC Version 8 item 4), under the current labelling. */
+  function quadrantNames() {
+    var w = S.labels === 'obelisk' ? ['global', 'output', 'local', 'input'] : ['necessary', 'many', 'contingent', 'one'];
+    return [0, 1, 2, 3].map(function (k) { return w[k] + '–' + w[(k + 1) % 4]; });
+  }
+  function refreshWaveLevel() {
+    var opts = '<option value="sample">a sample expression (departure 0.6, θ = 0°)</option>';
+    S.facts.forEach(function (f, i) {
+      if (CM.departureOf(f.c) !== null && CM.verdict4([f.x, f.y, f.z], S.apex, S.H).allowed)
+        opts += '<option value="' + i + '">' + esc(f.name) + ' (c = ' + fmt(f.c, 2) + ')</option>';
+    });
+    if ($('waveOf').innerHTML !== opts) $('waveOf').innerHTML = opts;
+    $('waveOf').value = String(LW.of);
+    $('waveLevelS').value = LW.s; $('waveLevelSV').textContent = fmt(LW.s, 2);
+    $('wavePlay').textContent = LW.raf ? 'Pause' : 'Play';
+    if (!LW.W) return;
+    var R = LW.W.readout(), W = LW.W;
+    $('waveLevelReadout').innerHTML =
+      '<div><span>expression</span><span>' + esc(waveSourceNow().label) + '</span></div>' +
+      '<div><span>moment s</span><span>' + fmt(R.s, 2) + '</span></div>' +
+      '<div><span>norm (must stay 1 to 1e−6)</span><span>' + R.norm.toFixed(9) + '</span></div>' +
+      '<div><span>angular modes m = −' + W.M + '…' + W.M + ', share of the packet they hold</span><span>' + R.capture.toFixed(6) + '</span></div>' +
+      '<div><span>mean accord with A, E[c]</span><span>' + fmt(R.meanAccord, 4) + '</span></div>' +
+      '<div><span>close to the ideal (c ≥ e^−1 ≈ 0.37)</span><span>' + fmt(R.close, 4) + '</span></div>' +
+      '<div><span>middling (e^−3 ≤ c &lt; e^−1)</span><span>' + fmt(R.middling, 4) + '</span></div>' +
+      '<div><span>far (c &lt; e^−3 ≈ 0.05)</span><span>' + fmt(R.far, 4) + '</span></div>' +
+      quadrantNames().map(function (nm, k) { return '<div><span>direction ' + nm + ' (' + ['0° to 90°', '90° to 180°', '180° to −90°', '−90° to 0°'][k] + ')</span><span>' + fmt(R.quadrants[k], 4) + '</span></div>'; }).join('') +
+      '<div><span>within 1 unit of the numerical wall</span><span>' + Number(R.nearWall).toExponential(2) + (R.wallFlag ? ' · FLAG: the wave has reached the wall' : '') + '</span></div>';
+  }
+  // ---------------------------------------------------------------- the level (SPEC Versions 9 and 10)
+  // The walk along the level (version 10 item 3): not saved; s in [0, 1].
+  var LV = { walk: 0 };
+  var LEVEL_NOTES = {
+    flat: 'The flat level: the plane of constant y at the inspected depth; inside the cone a disc of radius D₀. It meets the cone at its rim.',
+    sphere: 'The cap: the places at distance D₀ from A in the inside\'s ordinary metric, from the axis at depth D₀ up to its rim on the cone at depth D₀/√2. Drawn inside the cone only; outside, distance from A runs through the hyperbolic room, which this version does not draw.',
+    light: 'The bowl: the places at light-time D₀ from A. It curves up toward the cone and never meets it. Under this reading each level is itself a hyperbolic plane (the hyperboloid model), so the inside\'s levels would not be ordinary space. It is shown for comparison against Billy\'s ruling that the inside is ordinary.'
+  };
+  /** Keep the level kind and the reading consistent: the curved level is the bowl under time, the cap under distance. */
+  function normaliseLevel() {
+    if (S.level === 'light') S.depthReading = 'time';
+    else if (S.level === 'sphere') S.depthReading = 'distance';
+    if (S.depthReading !== 'time') S.orderOnly = false;
+  }
+  function orderView() { return S.depthReading === 'time' && !!S.orderOnly; }
+  function refreshLevel() {
+    var time = S.depthReading === 'time', curved = CM.READINGS[S.depthReading];
+    $('depthReading').value = S.depthReading;
+    var opts = '<option value="flat">Equal standing between material and constitutive (equal y)</option>' +
+      (time ? '<option value="light">Equal light-time from A (the bowl)</option>' : '<option value="sphere">Equal distance from the axiom A (the cap)</option>');
+    if ($('levelKind').innerHTML !== opts) $('levelKind').innerHTML = opts;
+    $('levelKind').value = S.level === 'flat' ? 'flat' : curved;
+    $('trueProp').checked = !!S.trueProportions;
+    $('levelFamily').checked = !!S.levelFamily;
+    $('orderOnly').checked = orderView(); $('orderOnly').disabled = !time;
+    $('orderNote').textContent = time ? 'Order only: redraws the inside keeping only what can reach what (Penrose\'s picture). Sizes are gone.'
+      : 'Plain distance has no order of what can reach what, so there is no order-only picture.';
+    $('orderBanner').hidden = !orderView();
+    $('levelNote').textContent = LEVEL_NOTES[S.level] || '';
+    $('waveFlatNote').style.display = S.level === 'flat' ? 'none' : '';
+    $('walkS').value = LV.walk; $('walkSV').textContent = fmt(LV.walk, 2);
+    refreshWalk();
+  }
+  /** The walk's readout in plain words (version 10 item 3). */
+  function refreshWalk() {
+    var D0 = CM.coneDepth(S.H, S.depth), W = CM.walk(S.level, D0, LV.walk), time = S.level === 'light';
+    var clipped = !orderView() && 2 * W.D / S.H > 2 + 1e-12, html = '';
+    var measure = { light: 'light-time from A', sphere: 'distance from A', flat: 'depth below A (how far down)' }[S.level];
+    html += '<div><span>how far the marker is from A, as this level measures it (' + measure + ')</span><span>' + fmt(W.measure, 3) + ', the same all along the level</span></div>';
+    html += '<div><span>how far it has walked along the level' + (time ? ' (rapidity η = ' + fmt(W.eta, 2) + ')' : '') + '</span><span>' + fmt(W.walked, 3) + '</span></div>';
+    html += '<div><span>its gap to the cone, D − ρ (inside units)</span><span>' + (W.gap === 0 ? '0' : Number(W.gap).toPrecision(4)) + '</span></div>';
+    html += '<div><span>the gap</span><span>' + (time ? 'shrinks toward zero and is never zero' : (W.gap === 0 ? 'is zero: the level has reached the cone at its rim' : 'reaches zero at the rim')) + '</span></div>';
+    if (clipped) html += '<div><span>marker</span><span>hidden: it has walked past the drawn floor (depth ' + fmt(W.D, 2) + ' > H = ' + fmt(S.H, 2) + '); the level goes on below, ever closer to the cone</span></div>';
+    $('walkReadout').innerHTML = html;
+  }
+
+  /** Move the wave to moment s and repaint only its colours and readout (no scene rebuild). */
+  function waveTo(s) {
+    LW.s = Math.max(0, Math.min(30, s));
+    var W = ensureWave();
+    if (LW.ann) SC.setWaveColours(CM.waveColours(W, LW.ann));
+    refreshWaveLevel();
+  }
+  function waveStop() { if (LW.raf) { root.cancelAnimationFrame(LW.raf); LW.raf = 0; } }
+  function wavePlay() {
+    if (LW.raf) { waveStop(); return refreshWaveLevel(); }
+    if (LW.s >= 30) LW.s = 0;
+    var tick = function () {
+      if (LW.s >= 30) { waveStop(); return refreshWaveLevel(); }
+      waveTo(LW.s + 0.05);
+      LW.raf = root.requestAnimationFrame(tick);
+    };
+    LW.raf = root.requestAnimationFrame(tick);
+    refreshWaveLevel();
+  }
+
+  function status() {
+    // SPEC Version 4 item 6: the bound H_min, the never-inside count, and the number outside when H < H_min.
+    // Version 6: H_min is read at the current H and no H changes a verdict, so the cone fill (largest drawn radius
+    // over drawn cone radius) is shown beside it: all are on or inside iff the fill is at most 1.
+    var s = series(), pts = s9Points(), B = CM.hMin(pts, S.apex, S.H), fill = CM.coneFill(pts, S.apex), s9;
+    // Coordinator, 2026-11-08: under the version 6 chart H_min only restates the cone fill and grows with H, so the
+    // status line shows the fill and the counts instead (SPEC Version 6, coordinator's note).
+    s9 = (fill === null ? 'no fact at this moment lies within the walls' :
+      'cone fill ' + fmt(fill, 2) + ' (all facts on or inside iff at most 1)') + ' · ' + B.never + ' can never be inside';
+    if (fill !== null && fill > 1) s9 += ' · ' + CM.countStatus4(pts, S.apex, S.H, 'outside') + ' outside';
+    $('status').textContent = 'record: ' + (S.record ? S.record.name : 'none') +
+      ' · facts: ' + (s ? s.facts.length + ' recorded' : '0 recorded') + ', ' + S.facts.length + ' placed' +
+      ' · slices: ' + (s ? s.times.length : 0) +
+      ' · moment: ' + (s ? s.times[S.t] + ' (' + (S.t + 1) + ' of ' + s.times.length + ')' : '–') +
+      ' · apex drift: ' + (S.drift.on && s ? 'on' : 'off') +
+      ' · apex (' + fmt(S.apex[0], 2) + ', ' + fmt(S.apex[1], 2) + ')' +
+      ' · H ' + fmt(S.H, 2) + ' · ' + s9 +
+      (lastMsg ? ' · ' + lastMsg : '');
+    setHead();
+  }
+
+  function barSet(title, q) {
+    var h = '<div class="barset"><div class="cap">' + title + '</div><div class="barbox">';
+    for (var i = 0; i < 8; i++) {
+      var v = q ? q[i] : 0;
+      h += '<div class="bar" title="' + CELL_NAMES[i] + ': ' + (q ? v.toFixed(4) : 'none') + '" style="height:' + (q ? (100 * v).toFixed(2) : 0) + '%"></div>';
+    }
+    h += '</div><div class="barlab">' + CELL_NAMES.map(function (n) { return '<span>' + n + '</span>'; }).join('') + '</div></div>';
+    return h;
+  }
+  function recordedNow() { var s = series(); return s ? CM.factCellMasses(s.facts[S.sel], tk(), S.apex, S.dSplit) : null; }
+  function refreshCells() {
+    var s = series();
+    if (!s) { $('cellBars').innerHTML = '<p class="note">Load a record to see a fact\'s cell masses.</p>'; return; }
+    var F = s.facts[S.sel], now = recordedNow(), next = null, nextName = 'none: last recorded slice';
+    if (S.t + 1 < s.times.length) { next = CM.factCellMasses(F, s.times[S.t + 1], S.apex, S.dSplit); nextName = s.times[S.t + 1]; }
+    $('cellBars').innerHTML = barSet('recorded, ' + s.times[S.t], now) + barSet('recorded, next: ' + nextName, next);
+  }
+
+  // ---------------------------------------------------------------- wave facet
+  function waveSource() {
+    var s = series(), q = s ? recordedNow() : null;
+    if (q) return { q: q, text: 'source: the recorded cells of ' + factLabel(s.facts[S.sel], S.sel) + ' at ' + tk() + ', read as amplitudes √q' };
+    var c = S.wave.cell, one = [0, 0, 0, 0, 0, 0, 0, 0]; one[c] = 1;
+    return { q: one, text: 'source: a single cell, ' + CELL_NAMES[c] + (s ? ' (this fact has nothing recorded at this moment)' : '') };
+  }
+  function refreshWave() {
+    var P = S.wave.params;
+    for (var i = 0; i < 6; i++) if (document.activeElement !== $('p' + i)) $('p' + i).value = P[i];
+    $('waveS').value = S.wave.s; $('waveSV').textContent = fmt(S.wave.s, 2);
+    if (!$('waveCell').options.length) $('waveCell').innerHTML = CELL_NAMES.map(function (n, i) { return '<option value="' + i + '">' + n + '</option>'; }).join('');
+    $('waveCell').value = S.wave.cell;
+    $('cellPick').style.display = series() ? 'none' : '';
+    var src = waveSource(), W = CM.wavePredict(src.q, P, S.wave.s);
+    $('waveSource').textContent = src.text;
+    $('waveBars').innerHTML = barSet('source cells (recorded or single)', src.q) + barSet('wave |Uψ|² at s = ' + fmt(S.wave.s, 2), W.born);
+    var total = W.born.reduce(function (a, b) { return a + b; }, 0);
+    var html = '<div><span>Σ|ψ|²</span><span>' + total.toFixed(12) + '</span></div>';
+    var isDefault = [1, 0, 1, 0, 1, 0].every(function (v, k) { return P[k] === v; });
+    var single = src.q.indexOf(1) >= 0 && src.q.filter(function (v) { return v > 0; }).length === 1;
+    if (isDefault && single) {
+      var c = src.q.indexOf(1), got = CM.byHamming(W.born, c), law = CM.hammingLaw(1, S.wave.s);
+      html += '<div><span>cells k flips from the start</span><span>computed · C(3,k) cos^{2(3−k)}(s) sin^{2k}(s)</span></div>';
+      for (var k = 0; k < 4; k++) html += '<div><span>k = ' + k + '</span><span>' + got[k].toFixed(6) + ' · ' + law[k].toFixed(6) + '</span></div>';
+    }
+    $('waveReadout').innerHTML = html;
+  }
+  function canvasCtx(id) {
+    var cv = $(id), w = cv.clientWidth || 300, dpr = root.devicePixelRatio || 1;
+    if (!cv.dataset.h) cv.dataset.h = cv.getAttribute('height');
+    var h = parseInt(cv.dataset.h, 10);
+    cv.width = w * dpr; cv.height = h * dpr; cv.style.height = h + 'px';
+    var ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    ctx.font = '11px -apple-system, Helvetica, Arial, sans-serif'; ctx.fillStyle = '#111'; ctx.strokeStyle = '#111';
+    return { ctx: ctx, w: w, h: h };
+  }
+  function drawCountPlot() {
+    // At the inspected depth: log of the room outside within departure δ, 2π(D sinh δ + cosh δ − 1), for δ from 0 to 6
+    // (SPEC Version 4 item 3). δ = 0 itself has no room (log −∞), so the curve starts at the first sample after it.
+    var C = canvasCtx('countPlot'), ctx = C.ctx, L = 40, Rm = 12, Tp = 10, B = 26, w = C.w - L - Rm, h = C.h - Tp - B, DM = 6;
+    var D = CM.coneDepth(S.H, S.depth), pts = [], lo = Infinity, hi = -Infinity;
+    for (var i = 1; i <= 120; i++) { var dl = DM * i / 120, v = Math.log(CM.outsideBand(D, dl)); pts.push([dl, v]); lo = Math.min(lo, v); hi = Math.max(hi, v); }
+    var X = function (dl) { return L + w * dl / DM; }, Y = function (v) { return Tp + h * (1 - (v - lo) / (hi - lo || 1)); };
+    ctx.beginPath(); ctx.moveTo(L, Tp); ctx.lineTo(L, Tp + h); ctx.lineTo(L + w, Tp + h); ctx.stroke();
+    ctx.fillText('departure δ', L + w * 0.42, Tp + h + 14); ctx.fillText('0', L - 3, Tp + h + 14);
+    ctx.textAlign = 'right'; ctx.fillText('6', L + w, Tp + h + 14); ctx.textAlign = 'left';
+    ctx.save(); ctx.translate(12, Tp + h / 2 + 34); ctx.rotate(-Math.PI / 2); ctx.fillText('log room outside', 0, 0); ctx.restore();
+    ctx.fillText(hi.toFixed(1), 14, Tp + 8); ctx.fillText(lo.toFixed(1), 10, Tp + h);
+    ctx.beginPath(); pts.forEach(function (p, k) { if (k) ctx.lineTo(X(p[0]), Y(p[1])); else ctx.moveTo(X(p[0]), Y(p[1])); }); ctx.stroke();
+    ctx.fillText('rate 1 in departure', L + w * 0.08, Tp + h * 0.25);
+    ctx.fillStyle = '#5a5a5a'; ctx.fillText('at D = ' + D.toFixed(2), L + w * 0.08, Tp + h * 0.25 + 14); ctx.fillStyle = '#111';
+  }
+
+  // ---------------------------------------------------------------- save and load
+  function refreshSaveSection() { /* nothing derived to show */ }
+  function exportText() { var o = JSON.parse(JSON.stringify(S)); o.range = [-1, 1]; return JSON.stringify(o, null, 1); }
+  function setIoMsg(html) { $('ioMsg').innerHTML = html; }
+
+  function conv(v, c) { return c ? 2 * v - 1 : v; }
+  function convertSeries(series0, c) {
+    var sr = JSON.parse(JSON.stringify(series0));
+    if (!c) return sr;
+    sr.facts.forEach(function (F) {
+      (F.components || []).forEach(function (C) {
+        Object.keys(C.m || {}).forEach(function (k) { C.m[k] = C.m[k].map(function (v) { return 2 * v - 1; }); });
+        Object.keys(C.s || {}).forEach(function (k) { C.s[k] = C.s[k].map(function (v) { return 2 * v; }); });
+      });
+    });
+    return sr;
+  }
+  function importObject(o, name, convert) {
+    var c = !!convert, upNote = null;
+    var upFrom = 0;
+    if (o && !o.series && !o.objects && ((o.v === 1 && o.kappa !== undefined) || (o.v === 2 && o.H !== undefined))) {
+      var u = ST.upgrade(o); o = u.state; upNote = u.note; upFrom = u.from;
+    }
+    if (o && o.v === 3 && o.H !== undefined && !o.series && !o.objects) {
+      var nS = ST.merge(ST.defaults(), o);
+      delete nS.range;
+      if (c) {
+        nS.facts.forEach(function (f) { f.x = conv(f.x, c); f.y = conv(f.y, c); f.z = conv(f.z, c); });
+        if (nS.record) nS.record.series = convertSeries(nS.record.series, c);
+      }
+      stop(); S = nS;
+      var conv = upFrom ? 'converted from version ' + upFrom + upNote : '';
+      setIoMsg('Loaded this page\'s state' + (conv ? ', ' + conv : '') + (c ? ', converted from [0, 1]' : '') + '.');
+      return commit(conv || 'state imported');
+    }
+    if (o && o.v !== undefined && (o.kappa !== undefined || o.H !== undefined) && !o.series && !o.objects) return setIoMsg('Refused: this page state has schema version ' + esc(o.v) + '; this page reads versions 1, 2 and 3.');
+    if (o && o.series && Array.isArray(o.series.times) && Array.isArray(o.series.facts)) {
+      stop();
+      var nm = name === 'pasted' && o.settings && o.settings.caption ? 'pasted: ' + o.settings.caption : name;
+      S.record = { name: nm, series: convertSeries(o.series, c) };
+      S.t = 0; S.sel = 0; S.drift.fact = 0;
+      setIoMsg('Loaded a density series: ' + o.series.facts.length + ' facts, ' + o.series.times.length + ' slices' + (c ? ', converted from [0, 1]' : '') + '.');
+      return commit('record imported');
+    }
+    if (o && Array.isArray(o.objects)) {
+      var added = 0, skipped = {};
+      o.objects.forEach(function (ob) {
+        var col = ob.color || ob.colour || PALETTE[S.facts.length % PALETTE.length];
+        if (ob.type === 'point' && ob.p) {
+          var nf = { name: ob.name || ob.id || 'point', color: col, x: conv(ob.p.x, c), y: conv(ob.p.y, c), z: conv(ob.p.z, c) };
+          if (CM.departureOf(ob.c) !== null) nf.c = ob.c;
+          S.facts.push(nf); added++;
+        } else if (ob.type === 'segment' && ob.a && ob.b) {
+          ['a', 'b'].forEach(function (k) { var q = ob[k]; S.facts.push({ name: (ob.name || ob.id || 'segment') + ' ' + k, color: col, x: conv(q.x, c), y: conv(q.y, c), z: conv(q.z, c) }); added++; });
+        } else { var t = ob.type || 'untyped'; skipped[t] = (skipped[t] || 0) + 1; }
+      });
+      var sk = Object.keys(skipped).map(function (k) { return skipped[k] + ' ' + k; });
+      setIoMsg('Loaded a playground layout: ' + added + ' facts from points and segments' + (c ? ', converted from [0, 1]' : '') + '. ' +
+        (sk.length ? 'Skipped, not part of this model: ' + esc(sk.join(', ')) + '.' : 'Nothing skipped.'));
+      return commit('layout imported');
+    }
+    setIoMsg('Refused: not recognised. Expected this page\'s state (with "H", or "kappa" for version 1), a playground layout (with "objects") or a density series (with "series").');
+  }
+  function importText(text, name) {
+    var o;
+    try { o = JSON.parse(text); } catch (e) { return setIoMsg('Refused: the text is not valid JSON (' + esc(e.message) + ').'); }
+    var ok = o && Array.isArray(o.range) && o.range.length === 2 && o.range[0] === -1 && o.range[1] === 1;
+    if (!ok) {
+      pending = { o: o, name: name };
+      var why = (o && o.range !== undefined) ? 'its "range" field is ' + esc(JSON.stringify(o.range)) + ', not [-1, 1]' : 'it has no "range" field';
+      setIoMsg('Refused: ' + why + '. This page needs "range": [-1, 1] (centred coordinates). <button id="convertBtn">convert from [0, 1]</button>');
+      $('convertBtn').onclick = function () { var p = pending; pending = null; if (p) importObject(p.o, p.name, true); };
+      return;
+    }
+    pending = null;
+    importObject(o, name, false);
+  }
+
+  // ---------------------------------------------------------------- play
+  function stop() { if (playTimer) { clearInterval(playTimer); playTimer = null; } }
+  function play() {
+    var s = series(); if (!s) return;
+    if (playTimer) { stop(); return refresh(); }
+    if (S.t >= s.times.length - 1) S.t = 0;
+    commit();
+    playTimer = setInterval(function () {
+      var sr = series();
+      if (!sr || S.t >= sr.times.length - 1) { stop(); return refresh(); }
+      S.t++; commit();
+    }, 1200);
+    refresh();
+  }
+
+  // ---------------------------------------------------------------- bindings
+  function num(id, f) { $(id).addEventListener('input', function () { var v = parseFloat($(id).value); if (!isNaN(v)) { f(v); commit(); } }); }
+  function check(id, f) { $(id).addEventListener('change', function () { f($(id).checked); commit(); }); }
+  function bind() {
+    num('apexX', function (v) { S.apex = [v, S.apex[1]]; });
+    num('apexZ', function (v) { S.apex = [S.apex[0], v]; });
+    num('floorH', function (v) { S.H = v; });
+    num('depth', function (v) { S.depth = v; waveStop(); LW.of = 'sample'; });
+    num('dSplit', function (v) { S.dSplit = v; });
+    num('moment', function (v) { stop(); S.t = v | 0; });
+    num('waveS', function (v) { S.wave.s = v; });
+    for (var i = 0; i < 6; i++) (function (k) { num('p' + k, function (v) { S.wave.params[k] = v; }); })(i);
+    check('layArcs', function (v) { S.layers.arcs = v; });
+    check('trueProp', function (v) { S.trueProportions = v; });
+    $('levelKind').addEventListener('change', function () { var v = $('levelKind').value; S.level = CM.LEVEL_KINDS.indexOf(v) >= 0 ? v : 'flat'; LV.walk = 0; commit(); });
+    $('depthReading').addEventListener('change', function () {
+      S.depthReading = $('depthReading').value === 'time' ? 'time' : 'distance';
+      if (S.level !== 'flat') S.level = CM.READINGS[S.depthReading];
+      if (S.depthReading !== 'time') S.orderOnly = false;
+      LV.walk = 0; commit();
+    });
+    check('levelFamily', function (v) { S.levelFamily = v; });
+    check('orderOnly', function (v) { S.orderOnly = v && S.depthReading === 'time'; });
+    $('walkS').addEventListener('input', function () {
+      var v = parseFloat($('walkS').value); if (isNaN(v)) return;
+      LV.walk = Math.max(0, Math.min(1, v)); SC.setMarker(LV.walk);
+      $('walkSV').textContent = fmt(LV.walk, 2); refreshWalk();
+    });
+    check('layCone', function (v) { S.layers.cone = v; });
+    $('waveOf').addEventListener('change', function () {
+      var v = $('waveOf').value; waveStop();
+      LW.of = v === 'sample' ? 'sample' : parseInt(v, 10);
+      if (LW.of !== 'sample') { var f = S.facts[LW.of]; if (f) S.depth = Math.min(Math.max(1 - f.y, 0), 2); }
+      commit();
+    });
+    $('waveLevelS').addEventListener('input', function () { waveStop(); waveTo(parseFloat($('waveLevelS').value)); });
+    $('wavePlay').addEventListener('click', wavePlay);
+    $('viewAbove').addEventListener('click', function () { SC.viewFromAbove(); });
+    $('viewDefault').addEventListener('click', function () { SC.viewDefault(); });
+    check('layFacts', function (v) { S.layers.facts = v; });
+    check('layRecord', function (v) { S.layers.record = v; });
+    check('layCells', function (v) { S.layers.cells = v; });
+    check('drift', function (v) { S.drift.on = v; });
+    $('labelSel').addEventListener('change', function () { S.labels = $('labelSel').value === 'obelisk' ? 'obelisk' : 'cube'; commit(); });
+    $('selFact').addEventListener('change', function () { S.sel = parseInt($('selFact').value, 10); commit(); });
+    $('driftFact').addEventListener('change', function () { S.drift.fact = parseInt($('driftFact').value, 10); commit(); });
+    $('waveCell').addEventListener('change', function () { S.wave.cell = parseInt($('waveCell').value, 10); commit(); });
+    $('play').addEventListener('click', play);
+    $('fAdd').addEventListener('click', function () {
+      var x = parseFloat($('fX').value), y = parseFloat($('fY').value), z = parseFloat($('fZ').value);
+      if ([x, y, z].some(isNaN)) { lastMsg = 'a fact needs numbers for x, y and z'; return status(); }
+      var cText = $('fCompat').value.trim(), cv = cText === '' ? null : parseFloat(cText);
+      if (cv !== null && CM.departureOf(cv) === null) { lastMsg = 'compatibility c must be a number in (0, 1], or left blank'; return status(); }
+      var nf = { name: $('fName').value.trim() || ('fact ' + (S.facts.length + 1)), color: $('fC').value, x: x, y: y, z: z };
+      if (cv !== null) nf.c = cv;
+      S.facts.push(nf);
+      $('fName').value = ''; $('fCompat').value = ''; $('fC').value = PALETTE[S.facts.length % PALETTE.length];
+      commit('fact added');
+    });
+    $('factTable').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-del]'); if (!b) return;
+      S.facts.splice(parseInt(b.getAttribute('data-del'), 10), 1); LW.of = 'sample'; commit('fact removed');
+    });
+    $('exportBtn').addEventListener('click', function () { $('ioText').value = exportText(); setIoMsg('State written to the box above as JSON with "range": [-1, 1].'); });
+    $('downloadBtn').addEventListener('click', function () {
+      var url = URL.createObjectURL(new Blob([exportText()], { type: 'application/json' })), a = document.createElement('a');
+      a.href = url; a.download = 'cone-model-state.json'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    });
+    $('importBtn').addEventListener('click', function () { importText($('ioText').value, 'pasted'); });
+    $('fileIn').addEventListener('change', function () {
+      var f = $('fileIn').files[0]; if (!f) return;
+      f.text().then(function (t) { importText(t, f.name); $('fileIn').value = ''; });
+    });
+    $('resetBtn').addEventListener('click', function () {
+      stop(); ST.clear(); S = ST.defaults(); setIoMsg('Storage cleared; defaults loaded.'); commit('reset to defaults');
+    });
+    root.addEventListener('resize', function () { setHead(); refresh(); });
+  }
+  function setHead() { document.documentElement.style.setProperty('--head', $('head').offsetHeight + 'px'); }
+
+  setHead();
+  SC.init($('view'), $('labels'));
+  bind();
+  commit();
+  root.ConeUI = { state: function () { return S; }, importText: importText, commit: commit };
+})(window);
+
+</script>
+</body>
+</html>

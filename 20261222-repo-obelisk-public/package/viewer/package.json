@@ -1,0 +1,25 @@
+{
+  "name": "@obelisk/viewer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node scripts/browser-check.mjs",
+    "test:toolbar": "node scripts/toolbar-check.mjs",
+    "test:production": "node scripts/production-check.mjs",
+    "test:auditor": "python3 -m unittest discover -s tests -p 'test_*.py'",
+    "test:exports": "node scripts/export-check.mjs"
+  },
+  "dependencies": {
+    "three": "0.184.0"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1",
+    "typescript": "5.9.3",
+    "vite": "6.4.4"
+  }
+}

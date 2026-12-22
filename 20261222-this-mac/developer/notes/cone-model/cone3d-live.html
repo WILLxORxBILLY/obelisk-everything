@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk 3D Cone Dynamics: Fluid Wave Fields & Living Manifold</title>
+<!-- Obelisk Living Wave Manifold & Field Dynamics
+     NO DOTS: continuous wave functions, de Sitter activation sheets, and traveling wave packets
+     Based on Billy's rulings: "wave functions like electrons if anything", "expressions outside on the de Sitter sheet", "dormant potential as catalytic charge"
+     Three.js r152 -->
+<style>
+  :root {
+    --bg: #080a0f;
+    --panel: #0f131c;
+    --panel-border: #1e2536;
+    --text: #f1f5f9;
+    --text-mute: #94a3b8;
+    --cyan: #38bdf8;
+    --orange: #fb923c;
+    --purple: #c084fc;
+    --gold: #facc15;
+    --green: #34d399;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: var(--bg); color: var(--text);
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+  }
+  #app {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    grid-template-rows: 52px 1fr 160px;
+    height: 100vh;
+  }
+  header {
+    grid-column: 1 / 3;
+    background: var(--panel);
+    border-bottom: 1px solid var(--panel-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+  }
+  header h1 {
+    font-size: 15px; margin: 0; font-weight: 600;
+    display: flex; align-items: center; gap: 10px;
+  }
+  header .badge {
+    background: rgba(56, 189, 248, 0.15); color: var(--cyan);
+    font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 500;
+  }
+  header .meta {
+    color: var(--text-mute); font-size: 12px; display: flex; gap: 16px;
+  }
+  #viewport {
+    position: relative;
+    background: radial-gradient(circle at 50% 45%, #131724 0%, #06070a 100%);
+    overflow: hidden; cursor: grab;
+  }
+  #viewport:active { cursor: grabbing; }
+  #labels-overlay {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  }
+  .tag3d {
+    position: absolute; transform: translate(-50%, -50%);
+    font-size: 11px; font-weight: 600; text-shadow: 0 2px 6px rgba(0,0,0,0.9);
+    pointer-events: none; white-space: nowrap;
+  }
+  .tag3d.pole { color: #cbd5e1; letter-spacing: 0.04em; }
+  .tag3d.A { color: #fff; font-size: 13px; font-weight: 700; }
+  #sidebar {
+    background: var(--panel);
+    border-left: 1px solid var(--panel-border);
+    padding: 14px;
+    overflow-y: auto;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .section-title {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--text-mute); margin-bottom: 6px;
+  }
+  .card {
+    background: rgba(255,255,255,0.02); border: 1px solid var(--panel-border);
+    border-radius: 6px; padding: 10px;
+  }
+  .btn-group {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
+  }
+  .btn-group.four {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  button {
+    background: #1e2433; color: var(--text); border: 1px solid #2d3748;
+    padding: 7px 10px; border-radius: 4px; font-size: 12px; font-weight: 500;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  button:hover { background: #283144; border-color: #4a5568; }
+  button.cyan { background: #0369a1; border-color: #0284c7; color: #fff; }
+  button.cyan:hover { background: #0284c7; }
+  button.orange { background: #9a3412; border-color: #c2410c; color: #fff; }
+  button.orange:hover { background: #c2410c; }
+  button.gold { background: #854d0e; border-color: #a16207; color: #fef08a; }
+  button.gold:hover { background: #a16207; }
+  .control-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin: 6px 0; font-size: 12px;
+  }
+  .control-row span.val {
+    font-variant-numeric: tabular-nums; color: var(--text-mute); min-width: 44px; text-align: right;
+  }
+  input[type=range] {
+    flex: 1; accent-color: var(--cyan); height: 4px; background: #262f40; border-radius: 2px;
+  }
+  #footer-timeline {
+    grid-column: 1 / 3;
+    background: var(--panel);
+    border-top: 1px solid var(--panel-border);
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    padding: 8px 18px;
+    gap: 16px;
+  }
+  .meter-box {
+    display: flex; flex-direction: column; justify-content: center; gap: 8px;
+  }
+  .meter-bar {
+    height: 10px; border-radius: 5px; background: #1a202c; overflow: hidden; position: relative;
+  }
+  .meter-fill {
+    height: 100%; transition: width 0.12s ease-out;
+  }
+  #chart-container {
+    position: relative; width: 100%; height: 100%;
+  }
+  canvas#chartCanvas {
+    width: 100%; height: 100%; display: block;
+  }
+  .legend {
+    display: flex; gap: 14px; font-size: 11px; color: var(--text-mute); margin-top: 2px;
+  }
+  .legend-dot {
+    width: 8px; height: 8px; border-radius: 50%; display: inline-block; vertical-align: middle; margin-right: 4px;
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>
+      Obelisk 3D Living Wave Manifold
+      <span class="badge">Continuous De Sitter Wave Sheet + Chiral Field</span>
+    </h1>
+    <div class="meta">
+      <span>Field Wave Velocity: <b id="waveVel" style="color:var(--cyan)">1.80 rad/s</b></span>
+      <span>Wave Crest: <b id="wavePeak" style="color:#fff">0.00</b></span>
+      <span>Quiet Windows: <b id="quietWindows" style="color:var(--gold)">0</b></span>
+    </div>
+  </header>
+
+  <div id="viewport">
+    <div id="labels-overlay"></div>
+  </div>
+
+  <div id="sidebar">
+    <div>
+      <div class="section-title">Inject Continuous Wave Packets</div>
+      <div class="card" style="display:flex; flex-direction:column; gap:8px;">
+        <div style="font-size:11px; color:var(--text-mute)">Excite Movement Wave &Psi;<sub>M</sub> (Cyan):</div>
+        <div class="btn-group four">
+          <button class="cyan" onclick="injectWavePulse('M', 0)">Global</button>
+          <button class="cyan" onclick="injectWavePulse('M', Math.PI/2)">Output</button>
+          <button class="cyan" onclick="injectWavePulse('M', Math.PI)">Local</button>
+          <button class="cyan" onclick="injectWavePulse('M', 3*Math.PI/2)">Input</button>
+        </div>
+        <div style="font-size:11px; color:var(--text-mute); margin-top:4px;">Excite Counter Wave &Psi;<sub>K</sub> (Orange):</div>
+        <div class="btn-group four">
+          <button class="orange" onclick="injectWavePulse('K', 0)">Global</button>
+          <button class="orange" onclick="injectWavePulse('K', Math.PI/2)">Output</button>
+          <button class="orange" onclick="injectWavePulse('K', Math.PI)">Local</button>
+          <button class="orange" onclick="injectWavePulse('K', 3*Math.PI/2)">Input</button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">Dormancy & Latent Reservoir (C-036, C-037)</div>
+      <div class="card" style="display:flex; flex-direction:column; gap:8px;">
+        <div style="font-size:11px; color:var(--text-mute)">
+          During quiet spans, programmatic loops persist beneath the surface, charging the golden latent aura.
+        </div>
+        <div class="btn-group">
+          <button class="gold" onclick="advanceQuietSpans(25)">+25 Quiet Spans</button>
+          <button class="gold" onclick="advanceQuietSpans(100)">+100 Quiet Spans</button>
+        </div>
+        <div class="control-row">
+          <span>Dormant Accumulation Rate</span>
+          <input type="range" id="param_dormant_rate" min="0.002" max="0.06" step="0.002" value="0.02">
+          <span class="val" id="val_dormant_rate">0.02</span>
+        </div>
+        <div class="control-row">
+          <span>Surge Catalytic Gain (&kappa;)</span>
+          <input type="range" id="param_dormant_gain" min="1.0" max="6.0" step="0.2" value="3.5">
+          <span class="val" id="val_dormant_gain">3.5</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">Wave Mechanics & Manifold Geometry</div>
+      <div class="card">
+        <div class="control-row">
+          <span>Chiral Drift (&chi;) [Circulation]</span>
+          <input type="range" id="param_chi" min="0" max="1.5" step="0.05" value="0.65">
+          <span class="val" id="val_chi">0.65</span>
+        </div>
+        <div class="control-row">
+          <span>Wave Dispersion / Width</span>
+          <input type="range" id="param_width" min="0.15" max="0.75" step="0.05" value="0.35">
+          <span class="val" id="val_width">0.35</span>
+        </div>
+        <div class="control-row">
+          <span>Damping / Fatigue Rate</span>
+          <input type="range" id="param_damping" min="0.02" max="0.3" step="0.01" value="0.08">
+          <span class="val" id="val_damping">0.08</span>
+        </div>
+        <div class="control-row">
+          <span>Level Inward Motion (&eta;<sub>g</sub>)</span>
+          <input type="range" id="param_eta_g" min="0" max="0.08" step="0.005" value="0.025">
+          <span class="val" id="val_eta_g">0.025</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">Camera Presets</div>
+      <div class="btn-group">
+        <button onclick="setCameraPreset('perspective')">Perspective</button>
+        <button onclick="setCameraPreset('top')">Compass (Top-down)</button>
+        <button onclick="setCameraPreset('side')">Levels (Side-on)</button>
+        <button onclick="resetWaveField()">Reset Waves</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer-timeline">
+    <div class="meter-box">
+      <div style="display:flex; justify-content:space-between; font-size:11px;">
+        <span>Latent Reservoir Aura (Q<sub>latent</sub>)</span>
+        <span id="meterLatentVal" style="color:var(--gold); font-weight:700">0%</span>
+      </div>
+      <div class="meter-bar">
+        <div id="meterLatentFill" class="meter-fill" style="width:0%; background:linear-gradient(90deg, #ca8a04, #facc15);"></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:11px;">
+        <span>Fatigue Veil (Damping)</span>
+        <span id="meterFatigueVal" style="color:var(--purple); font-weight:700">0.0</span>
+      </div>
+      <div class="meter-bar">
+        <div id="meterFatigueFill" class="meter-fill" style="width:0%; background:linear-gradient(90deg, #9333ea, #c084fc);"></div>
+      </div>
+    </div>
+
+    <div id="chart-container">
+      <canvas id="chartCanvas"></canvas>
+      <div class="legend" style="position:absolute; top:2px; right:8px;">
+        <span><span class="legend-dot" style="background:var(--cyan)"></span>Movement Wave Amplitude</span>
+        <span><span class="legend-dot" style="background:var(--orange)"></span>Counter Wave Amplitude</span>
+        <span><span class="legend-dot" style="background:var(--gold)"></span>Latent Reservoir</span>
+        <span><span class="legend-dot" style="background:var(--purple)"></span>Fatigue Veil</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js"></script>
+<script>
+(function() {
+  'use strict';
+  const T = THREE;
+
+  // ---------------- Simulation Physics Parameters ----------------
+  const NA = 144; // Angular grid resolution (144 points around compass)
+  const NH = 32;  // Height/depth resolution
+
+  const wave = {
+    // Continuous fields around compass circle [0, 2pi)
+    psi_M: new Float32Array(NA),
+    psi_K: new Float32Array(NA),
+    fatigue: new Float32Array(NA),
+    persuadability: new Float32Array(NA),
+
+    // Level motion: continuous radial distance profile g(theta)
+    g: new Float32Array(NA),
+    sigma: 0.85,
+
+    // Dynamics parameters
+    chi: 0.65,          // Chiral drift velocity
+    damping: 0.08,      // Wave dissipation
+    packetWidth: 0.35,  // Gaussian packet dispersion
+    eta_g: 0.025,       // Level motion inward creep
+    dormantRate: 0.02,
+    dormantGain: 3.5,
+    latentReservoir: 0.0,
+    quietWindows: 0
+  };
+
+  for (let a = 0; a < NA; a++) {
+    wave.persuadability[a] = 0.5;
+    wave.g[a] = 0.22; // Initial setpoint distance
+  }
+
+  // Real-time timeline history
+  const history = {
+    M_peak: [],
+    K_peak: [],
+    latentQ: [],
+    meanFatigue: []
+  };
+
+  // ---------------- Three.js 3D Scene ----------------
+  const viewport = document.getElementById('viewport');
+  const labelsOverlay = document.getElementById('labels-overlay');
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(42, viewport.clientWidth / viewport.clientHeight, 0.1, 100);
+  const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setSize(viewport.clientWidth, viewport.clientHeight);
+  renderer.setPixelRatio(window.devicePixelRatio);
+  viewport.appendChild(renderer.domElement);
+
+  // Lighting
+  scene.add(new T.AmbientLight(0xffffff, 0.85));
+  const light = new T.DirectionalLight(0xffffff, 0.5);
+  light.position.set(5, 12, 6);
+  scene.add(light);
+
+  const worldGroup = new T.Group();
+  scene.add(worldGroup);
+
+  // ---------------- 1. The Obelisk Right Cone ----------------
+  // Apex at (0, 1, 0), slope 45 deg: r = 1 - y
+  const coneHeight = 1.8;
+  const coneBottomR = 1.8;
+  const coneGeo = new T.ConeGeometry(coneBottomR, coneHeight, 64, 1, true);
+  coneGeo.translate(0, -coneHeight / 2 + 1.0, 0);
+  const coneMat = new T.MeshStandardMaterial({
+    color: 0x0f172a,
+    transparent: true,
+    opacity: 0.45,
+    roughness: 0.85,
+    side: T.DoubleSide
+  });
+  const coneMesh = new T.Mesh(coneGeo, coneMat);
+  worldGroup.add(coneMesh);
+
+  // Subtle cone level rings
+  [0.75, 0.5, 0.2, -0.1, -0.4].forEach(y => {
+    const r = 1.0 - y;
+    const pts = [];
+    for (let i = 0; i <= 64; i++) {
+      const a = (i / 64) * Math.PI * 2;
+      pts.push(new T.Vector3(r * Math.cos(a), y, r * Math.sin(a)));
+    }
+    const rGeo = new T.BufferGeometry().setFromPoints(pts);
+    worldGroup.add(new T.Line(rGeo, new T.LineBasicMaterial({ color: 0x1e293b, transparent: true, opacity: 0.6 })));
+  });
+
+  // Apex A
+  const aMesh = new T.Mesh(new T.SphereGeometry(0.045, 16, 16), new T.MeshBasicMaterial({ color: 0xffffff }));
+  aMesh.position.set(0, 1.0, 0);
+  worldGroup.add(aMesh);
+
+  // Golden Latent Aura (breathes and intensifies with latentReservoir)
+  const auraGeo = new T.SphereGeometry(0.09, 24, 24);
+  const auraMat = new T.MeshBasicMaterial({
+    color: 0xfacc15,
+    transparent: true,
+    opacity: 0.0,
+    blending: T.AdditiveBlending
+  });
+  const auraMesh = new T.Mesh(auraGeo, auraMat);
+  auraMesh.position.set(0, 1.0, 0);
+  worldGroup.add(auraMesh);
+
+  // ---------------- 2. The Living De Sitter Wave Sheet ----------------
+  // A continuous expanding manifold outside the cone: (rho/c)^2 - D^2 = sigma^2
+  // Curved sheet where vertices are colored by the continuous wave function psi(theta, D)
+  const cSpeed = 0.5;
+  const sheetVerts = [];
+  const sheetColors = [];
+  const sheetIndices = [];
+
+  for (let h = 0; h < NH; h++) {
+    const D = (1.6 * h) / (NH - 1);
+    const y = 1.0 - D;
+    const rho = cSpeed * Math.sqrt(wave.sigma * wave.sigma + D * D) + (1.0 - y);
+
+    for (let a = 0; a < NA; a++) {
+      const theta = (2 * Math.PI * a) / NA;
+      sheetVerts.push(rho * Math.cos(theta), y, rho * Math.sin(theta));
+      sheetColors.push(0.05, 0.08, 0.15); // Baseline dark tone
+    }
+  }
+
+  for (let h = 0; h < NH - 1; h++) {
+    for (let a = 0; a < NA; a++) {
+      const p = h * NA + a;
+      const q = h * NA + ((a + 1) % NA);
+      sheetIndices.push(p, p + NA, q,  q, p + NA, q + NA);
+    }
+  }
+
+  const sheetGeo = new T.BufferGeometry();
+  sheetGeo.setAttribute('position', new T.Float32BufferAttribute(sheetVerts, 3));
+  sheetGeo.setAttribute('color', new T.Float32BufferAttribute(sheetColors, 3));
+  sheetGeo.setIndex(sheetIndices);
+
+  const sheetMat = new T.MeshBasicMaterial({
+    vertexColors: true,
+    transparent: true,
+    blending: T.AdditiveBlending,
+    side: T.DoubleSide,
+    depthWrite: false
+  });
+  const sheetMesh = new T.Mesh(sheetGeo, sheetMat);
+  worldGroup.add(sheetMesh);
+
+  // ---------------- 3. The Continuous Compass Wave Ribbon ----------------
+  // A glowing, luminous wave ribbon circling the compass, undulating with wave crests
+  const ribbonSegments = NA;
+  const ribbonGeo = new T.BufferGeometry();
+  const ribbonPositions = new Float32Array((ribbonSegments + 1) * 2 * 3);
+  const ribbonColors = new Float32Array((ribbonSegments + 1) * 2 * 3);
+  ribbonGeo.setAttribute('position', new T.BufferAttribute(ribbonPositions, 3));
+  ribbonGeo.setAttribute('color', new T.BufferAttribute(ribbonColors, 3));
+
+  const ribbonMat = new T.MeshBasicMaterial({
+    vertexColors: true,
+    transparent: true,
+    blending: T.AdditiveBlending,
+    side: T.DoubleSide,
+    depthWrite: false
+  });
+  const ribbonMesh = new T.Mesh(ribbonGeo, ribbonMat);
+  worldGroup.add(ribbonMesh);
+
+  // ---------------- 4. Hyperbolic Probability Bowls Inside Cone ----------------
+  // Smooth glowing hyperboloid bowls of constant separation sigma
+  const bowlGeo = new T.BufferGeometry();
+  const bowlVerts = [];
+  const bowlCols = [];
+  const bowlIdx = [];
+  const NB_R = 14, NB_A = 64;
+
+  for (let r = 0; r < NB_R; r++) {
+    const radRatio = r / (NB_R - 1);
+    for (let a = 0; a < NB_A; a++) {
+      const theta = (2 * Math.PI * a) / NB_A;
+      const y = 0.45 - 0.35 * radRatio * radRatio; // Hyperboloid dip
+      const radius = radRatio * (1.0 - y) * 0.92;
+      bowlVerts.push(radius * Math.cos(theta), y, radius * Math.sin(theta));
+      bowlCols.push(0.04, 0.08, 0.12);
+    }
+  }
+  for (let r = 0; r < NB_R - 1; r++) {
+    for (let a = 0; a < NB_A; a++) {
+      const p = r * NB_A + a;
+      const q = r * NB_A + ((a + 1) % NB_A);
+      bowlIdx.push(p, p + NB_A, q,  q, p + NB_A, q + NB_A);
+    }
+  }
+  bowlGeo.setAttribute('position', new T.Float32BufferAttribute(bowlVerts, 3));
+  bowlGeo.setAttribute('color', new T.Float32BufferAttribute(bowlCols, 3));
+  bowlGeo.setIndex(bowlIdx);
+
+  const bowlMesh = new T.Mesh(bowlGeo, new T.MeshBasicMaterial({
+    vertexColors: true,
+    transparent: true,
+    blending: T.AdditiveBlending,
+    side: T.DoubleSide,
+    depthWrite: false
+  }));
+  worldGroup.add(bowlMesh);
+
+  // ---------------- 3D HTML Labels ----------------
+  const labels = [];
+  function addTag(text, className, worldPos) {
+    const el = document.createElement('div');
+    el.className = 'tag3d ' + className;
+    el.textContent = text;
+    labelsOverlay.appendChild(el);
+    labels.push({ el, pos: worldPos });
+  }
+  addTag('Apex A', 'A', new T.Vector3(0, 1.08, 0));
+  addTag('GLOBAL 0°', 'pole', new T.Vector3(2.1, 0, 0));
+  addTag('OUTPUT 90°', 'pole', new T.Vector3(0, 0, 2.1));
+  addTag('LOCAL 180°', 'pole', new T.Vector3(-2.1, 0, 0));
+  addTag('INPUT 270°', 'pole', new T.Vector3(0, 0, -2.1));
+
+  // ---------------- Camera & Controls ----------------
+  const camState = { radius: 4.8, theta: 0.8, phi: 0.65, target: new T.Vector3(0, 0.35, 0) };
+  function updateCamera() {
+    camera.position.x = camState.target.x + camState.radius * Math.sin(camState.phi) * Math.cos(camState.theta);
+    camera.position.y = camState.target.y + camState.radius * Math.cos(camState.phi);
+    camera.position.z = camState.target.z + camState.radius * Math.sin(camState.phi) * Math.sin(camState.theta);
+    camera.lookAt(camState.target);
+  }
+  updateCamera();
+
+  let isDragging = false, prevMouse = { x: 0, y: 0 };
+  viewport.addEventListener('pointerdown', e => {
+    isDragging = true;
+    prevMouse = { x: e.clientX, y: e.clientY };
+  });
+  window.addEventListener('pointermove', e => {
+    if (!isDragging) return;
+    camState.theta -= (e.clientX - prevMouse.x) * 0.007;
+    camState.phi = Math.max(0.08, Math.min(Math.PI / 2 + 0.25, camState.phi + (e.clientY - prevMouse.y) * 0.007));
+    prevMouse = { x: e.clientX, y: e.clientY };
+    updateCamera();
+  });
+  window.addEventListener('pointerup', () => { isDragging = false; });
+  viewport.addEventListener('wheel', e => {
+    e.preventDefault();
+    camState.radius = Math.max(2.2, Math.min(10.0, camState.radius + e.deltaY * 0.004));
+    updateCamera();
+  }, { passive: false });
+
+  window.setCameraPreset = function(preset) {
+    if (preset === 'perspective') { camState.radius = 4.8; camState.theta = 0.8; camState.phi = 0.65; camState.target.set(0, 0.35, 0); }
+    else if (preset === 'top') { camState.radius = 4.6; camState.theta = Math.PI / 2; camState.phi = 0.05; camState.target.set(0, 0, 0); }
+    else if (preset === 'side') { camState.radius = 4.8; camState.theta = 0; camState.phi = Math.PI / 2; camState.target.set(0, 0.3, 0); }
+    updateCamera();
+  };
+
+  // ---------------- Fluid Wave Dynamics Engine ----------------
+  // PDE: Continuous Chiral Wave Equation around circumference:
+  // dPsi/dt = -v * dPsi/dtheta + D * d2Psi/dtheta2 - damping * Psi + CrossReaction
+  function stepWavePhysics(dt) {
+    const next_M = new Float32Array(NA);
+    const next_K = new Float32Array(NA);
+
+    // Chiral velocity along circle: v = chi * c
+    const velocity = wave.chi * 3.2; // Radians per sec
+    document.getElementById('waveVel').textContent = velocity.toFixed(2) + ' rad/s';
+
+    // Shift in index per dt: advection along loop order (decreasing angle / clockwise)
+    const shift = (velocity * dt * NA) / (2 * Math.PI);
+    const shiftInt = Math.floor(shift);
+    const shiftFrac = shift - shiftInt;
+
+    let maxM = 0, maxK = 0, sumFatigue = 0;
+
+    for (let a = 0; a < NA; a++) {
+      // 1. Chiral Advection with smooth circular interpolation
+      const srcIdx1 = (a + shiftInt + NA) % NA;
+      const srcIdx2 = (srcIdx1 + 1) % NA;
+
+      let adv_M = (1 - shiftFrac) * wave.psi_M[srcIdx1] + shiftFrac * wave.psi_M[srcIdx2];
+      let adv_K = (1 - shiftFrac) * wave.psi_K[srcIdx1] + shiftFrac * wave.psi_K[srcIdx2];
+
+      // 2. Spatial Diffusion (smooth wave packet dispersion)
+      const prev = (a - 1 + NA) % NA;
+      const next = (a + 1) % NA;
+      const diff_M = 0.25 * (wave.psi_M[prev] - 2 * wave.psi_M[a] + wave.psi_M[next]);
+      const diff_K = 0.25 * (wave.psi_K[prev] - 2 * wave.psi_K[a] + wave.psi_K[next]);
+
+      // 3. Symmetric Opposing Poles Interaction:
+      // When Movement is high, it stirs Counter reaction after a slight lag
+      const crossK = 0.35 * adv_M * wave.persuadability[a];
+      const crossM = 0.35 * adv_K * wave.persuadability[a];
+
+      // 4. Fatigue Damping & Refractoriness
+      const dampFactor = Math.max(0.0, 1.0 - (wave.damping + wave.fatigue[a] * 0.4) * dt * 5.0);
+
+      next_M[a] = Math.max(0.0, (adv_M + diff_M + crossM) * dampFactor);
+      next_K[a] = Math.max(0.0, (adv_K + diff_K + crossK) * dampFactor);
+
+      // Accumulate fatigue from excitation
+      wave.fatigue[a] = Math.min(1.5, wave.fatigue[a] + (next_M[a] + next_K[a]) * 0.12 * dt - 0.08 * dt);
+      wave.fatigue[a] = Math.max(0.0, wave.fatigue[a]);
+
+      // Persuadability dynamics: closes on fatigue, recovers
+      const targetPi = Math.max(0.05, 0.65 - wave.fatigue[a] * 0.5);
+      wave.persuadability[a] += (targetPi - wave.persuadability[a]) * 0.15 * dt;
+
+      // Inward Level Motion from Wave Uptake: g(theta) closes
+      const uptake = (next_M[a] + next_K[a]);
+      if (uptake > 0.02) {
+        wave.g[a] = Math.max(0.04, wave.g[a] * Math.exp(-wave.eta_g * uptake * dt * 8.0));
+      }
+
+      if (next_M[a] > maxM) maxM = next_M[a];
+      if (next_K[a] > maxK) maxK = next_K[a];
+      sumFatigue += wave.fatigue[a];
+    }
+
+    wave.psi_M.set(next_M);
+    wave.psi_K.set(next_K);
+
+    document.getElementById('wavePeak').textContent = (maxM + maxK).toFixed(2);
+
+    // Latent Reservoir (Dormancy) Dynamics
+    if (maxM < 0.08 && maxK < 0.08) {
+      // Quiet span: latent reservoir charges up!
+      wave.latentReservoir = Math.min(1.0, wave.latentReservoir + wave.dormantRate * dt * 4.0);
+      wave.quietWindows++;
+      document.getElementById('quietWindows').textContent = wave.quietWindows;
+    } else {
+      // Active surge: latent reservoir discharges catalytic fuel
+      wave.latentReservoir = Math.max(0.0, wave.latentReservoir - 0.15 * dt);
+    }
+
+    // Update golden aura opacity
+    auraMat.opacity = Math.min(0.85, wave.latentReservoir * 0.85);
+    auraMesh.scale.setScalar(1.0 + wave.latentReservoir * 0.4);
+
+    // Update footer meters
+    const latentPct = Math.round(wave.latentReservoir * 100);
+    document.getElementById('meterLatentVal').textContent = latentPct + '%';
+    document.getElementById('meterLatentFill').style.width = latentPct + '%';
+
+    const meanF = (sumFatigue / NA).toFixed(2);
+    document.getElementById('meterFatigueVal').textContent = meanF;
+    document.getElementById('meterFatigueFill').style.width = Math.min(100, Math.round((meanF / 1.0) * 100)) + '%';
+
+    // Record history
+    history.M_peak.push(maxM);
+    history.K_peak.push(maxK);
+    history.latentQ.push(wave.latentReservoir);
+    history.meanFatigue.push(sumFatigue / NA);
+    if (history.M_peak.length > 160) {
+      history.M_peak.shift();
+      history.K_peak.shift();
+      history.latentQ.shift();
+      history.meanFatigue.shift();
+    }
+  }
+
+  // ---------------- Visual Mesh Rendering ----------------
+  function updateVisualMeshes() {
+    // 1. Update De Sitter Sheet Mesh Colors
+    const colAttr = sheetMesh.geometry.attributes.color;
+    for (let h = 0; h < NH; h++) {
+      const D = (1.6 * h) / (NH - 1);
+      const depthDecay = Math.exp(-D * 0.8); // Fades toward bottom
+
+      for (let a = 0; a < NA; a++) {
+        const idx = h * NA + a;
+        const mVal = wave.psi_M[a];
+        const kVal = wave.psi_K[a];
+        const fVal = wave.fatigue[a];
+
+        // Cyan (M) + Orange (K) + Violet veil (Fatigue)
+        const r = (0.05 + 0.95 * kVal * 1.8 + 0.45 * fVal) * depthDecay;
+        const g = (0.08 + 0.75 * mVal * 1.8 + 0.15 * fVal) * depthDecay;
+        const b = (0.15 + 0.95 * mVal * 2.0 + 0.85 * fVal) * depthDecay;
+
+        colAttr.setXYZ(idx, r, g, b);
+      }
+    }
+    colAttr.needsUpdate = true;
+
+    // 2. Update Continuous Wave Ribbon
+    const ribPos = ribbonMesh.geometry.attributes.position.array;
+    const ribCol = ribbonMesh.geometry.attributes.color.array;
+    let pIdx = 0, cIdx = 0;
+
+    for (let a = 0; a <= ribbonSegments; a++) {
+      const idx = a % NA;
+      const theta = (2 * Math.PI * idx) / NA;
+      const mVal = wave.psi_M[idx];
+      const kVal = wave.psi_K[idx];
+
+      // Undulate height and radius with wave crest
+      const waveElevation = (mVal + kVal) * 0.35;
+      const gDist = wave.g[idx];
+      const r_ribbon = 1.0 - 0.45 + gDist * Math.SQRT2;
+      const y_ribbon = 0.45 + waveElevation;
+
+      const cosT = Math.cos(theta);
+      const sinT = Math.sin(theta);
+
+      // Top edge of ribbon
+      ribPos[pIdx++] = (r_ribbon + 0.05) * cosT;
+      ribPos[pIdx++] = y_ribbon + 0.04;
+      ribPos[pIdx++] = (r_ribbon + 0.05) * sinT;
+
+      // Bottom edge of ribbon
+      ribPos[pIdx++] = (r_ribbon - 0.05) * cosT;
+      ribPos[pIdx++] = y_ribbon - 0.04;
+      ribPos[pIdx++] = (r_ribbon - 0.05) * sinT;
+
+      // Color top & bottom
+      const cr = 0.1 + 0.9 * kVal * 2.0;
+      const cg = 0.2 + 0.8 * mVal * 2.0;
+      const cb = 0.4 + 0.9 * mVal * 2.2;
+
+      ribCol[cIdx++] = cr; ribCol[cIdx++] = cg; ribCol[cIdx++] = cb;
+      ribCol[cIdx++] = cr * 0.5; ribCol[cIdx++] = cg * 0.5; ribCol[cIdx++] = cb * 0.5;
+    }
+    ribbonMesh.geometry.attributes.position.needsUpdate = true;
+    ribbonMesh.geometry.attributes.color.needsUpdate = true;
+
+    // 3. Update 2D Screen Labels
+    const w = viewport.clientWidth;
+    const h = viewport.clientHeight;
+    labels.forEach(l => {
+      const p = l.pos.clone().project(camera);
+      if (p.z < 1.0) {
+        l.el.style.display = 'block';
+        l.el.style.left = `${((p.x + 1) / 2) * w}px`;
+        l.el.style.top = `${((1 - p.y) / 2) * h}px`;
+      } else {
+        l.el.style.display = 'none';
+      }
+    });
+  }
+
+  // ---------------- Sparkline Timeline Chart ----------------
+  const chartCanvas = document.getElementById('chartCanvas');
+  const chartCtx = chartCanvas.getContext('2d');
+  function resizeChart() {
+    chartCanvas.width = chartCanvas.clientWidth * window.devicePixelRatio;
+    chartCanvas.height = chartCanvas.clientHeight * window.devicePixelRatio;
+  }
+  window.addEventListener('resize', () => {
+    renderer.setSize(viewport.clientWidth, viewport.clientHeight);
+    camera.aspect = viewport.clientWidth / viewport.clientHeight;
+    camera.updateProjectionMatrix();
+    resizeChart();
+  });
+  resizeChart();
+
+  function drawChart() {
+    const w = chartCanvas.width;
+    const h = chartCanvas.height;
+    chartCtx.clearRect(0, 0, w, h);
+
+    const len = history.M_peak.length;
+    if (len < 2) return;
+
+    function plotLine(data, color, maxScale, fillAlpha) {
+      chartCtx.beginPath();
+      chartCtx.strokeStyle = color;
+      chartCtx.lineWidth = 2 * window.devicePixelRatio;
+      for (let i = 0; i < len; i++) {
+        const x = (i / (len - 1)) * w;
+        const y = h - (data[i] / maxScale) * (h - 10) - 5;
+        if (i === 0) chartCtx.moveTo(x, y);
+        else chartCtx.lineTo(x, y);
+      }
+      chartCtx.stroke();
+
+      if (fillAlpha) {
+        chartCtx.lineTo(w, h);
+        chartCtx.lineTo(0, h);
+        chartCtx.closePath();
+        chartCtx.fillStyle = fillAlpha;
+        chartCtx.fill();
+      }
+    }
+
+    // Grid baseline
+    chartCtx.strokeStyle = '#1e2536';
+    chartCtx.lineWidth = 1;
+    chartCtx.beginPath();
+    chartCtx.moveTo(0, h / 2); chartCtx.lineTo(w, h / 2);
+    chartCtx.stroke();
+
+    plotLine(history.latentQ, '#facc15', 1.0, 'rgba(250, 204, 21, 0.08)');
+    plotLine(history.meanFatigue, '#c084fc', 1.0, null);
+    plotLine(history.M_peak, '#38bdf8', 1.5, 'rgba(56, 189, 248, 0.12)');
+    plotLine(history.K_peak, '#fb923c', 1.5, 'rgba(251, 146, 60, 0.12)');
+  }
+
+  // ---------------- User Wave Injection ----------------
+  window.injectWavePulse = function(pole, targetAngle) {
+    // Dormant boost: stored reservoir acts as catalytic gain
+    const catalyticBoost = 1.0 + wave.dormantGain * wave.latentReservoir;
+    const amplitude = 1.2 * catalyticBoost;
+    const sigma = wave.packetWidth;
+
+    for (let a = 0; a < NA; a++) {
+      const theta = (2 * Math.PI * a) / NA;
+      let dTheta = Math.abs(theta - targetAngle);
+      if (dTheta > Math.PI) dTheta = 2 * Math.PI - dTheta;
+
+      // Smooth Gaussian wave packet excitation
+      const packet = amplitude * Math.exp(-(dTheta * dTheta) / (2 * sigma * sigma));
+
+      if (pole === 'M') {
+        wave.psi_M[a] = Math.min(2.5, wave.psi_M[a] + packet);
+      } else {
+        wave.psi_K[a] = Math.min(2.5, wave.psi_K[a] + packet);
+      }
+    }
+  };
+
+  window.advanceQuietSpans = function(count) {
+    for (let i = 0; i < count; i++) {
+      // Quiet calendar window: fatigue decays, latent charge builds
+      for (let a = 0; a < NA; a++) {
+        wave.fatigue[a] *= 0.94;
+        wave.psi_M[a] *= 0.5;
+        wave.psi_K[a] *= 0.5;
+      }
+      wave.latentReservoir = Math.min(1.0, wave.latentReservoir + wave.dormantRate * 1.8);
+      wave.quietWindows++;
+    }
+    document.getElementById('quietWindows').textContent = wave.quietWindows;
+  };
+
+  window.resetWaveField = function() {
+    wave.psi_M.fill(0);
+    wave.psi_K.fill(0);
+    wave.fatigue.fill(0);
+    wave.latentReservoir = 0.0;
+    wave.quietWindows = 0;
+    for (let a = 0; a < NA; a++) wave.g[a] = 0.22;
+    history.M_peak = [];
+    history.K_peak = [];
+    history.latentQ = [];
+    history.meanFatigue = [];
+  };
+
+  // Slider bindings
+  function bindSlider(id, key, valId, formatFn) {
+    document.getElementById(id).addEventListener('input', e => {
+      const v = parseFloat(e.target.value);
+      wave[key] = v;
+      document.getElementById(valId).textContent = formatFn ? formatFn(v) : v;
+    });
+  }
+  bindSlider('param_chi', 'chi', 'val_chi', v => v.toFixed(2));
+  bindSlider('param_width', 'packetWidth', 'val_width', v => v.toFixed(2));
+  bindSlider('param_damping', 'damping', 'val_damping', v => v.toFixed(2));
+  bindSlider('param_eta_g', 'eta_g', 'val_eta_g', v => v.toFixed(3));
+  bindSlider('param_dormant_rate', 'dormantRate', 'val_dormant_rate', v => v.toFixed(3));
+  bindSlider('param_dormant_gain', 'dormantGain', 'val_dormant_gain', v => v.toFixed(1));
+
+  // ---------------- 60 FPS Render Loop ----------------
+  let lastTime = performance.now();
+  function animate(now) {
+    requestAnimationFrame(animate);
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+
+    stepWavePhysics(dt);
+    updateVisualMeshes();
+    drawChart();
+
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(animate);
+
+})();
+</script>
+</body>
+</html>

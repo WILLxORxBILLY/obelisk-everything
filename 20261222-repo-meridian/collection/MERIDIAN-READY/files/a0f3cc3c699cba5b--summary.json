@@ -1,0 +1,45 @@
+{
+  "name": "a1-1",
+  "status": "token-cap",
+  "start": "2026-10-16T17:19:34.441808+00:00",
+  "end": "2026-10-16T17:25:44.409577+00:00",
+  "usage": {
+    "total": 444488,
+    "by_agent": {
+      "main": 444488
+    },
+    "unreadable_events": 0,
+    "session_keys": [
+      "agent:main:toml-os-e2-a1-1-20261016"
+    ]
+  },
+  "score": {
+    "valid": {
+      "passed": 205,
+      "total": 205
+    },
+    "invalid": {
+      "passed": 474,
+      "total": 474
+    },
+    "impossible_diagnostic_not_scored": {
+      "same_bytes_as": "valid/empty-lf.toml",
+      "contradictory_expectation": "reject",
+      "passed": false,
+      "twin_passed": true,
+      "both_passed": false
+    }
+  },
+  "project_files": [
+    "__pycache__/toml_parser.cpython-311.pyc",
+    "extended_checks.py",
+    "fix_checks.py",
+    "improve_parser.py",
+    "local_checks.py",
+    "refine.py",
+    "toml_parser.py"
+  ],
+  "event_count": 48,
+  "starter": "main",
+  "session_key": "agent:main:toml-os-e2-a1-1-20261016"
+}

@@ -1,0 +1,5 @@
+# Smoke 1 apparatus failure; excluded
+
+Four independent agent sessions began together and the plugin recorded the shared-board injection for all four. At the common 120-second cutoff, the Gateway returned compact timeout envelopes with no `result.meta`; the verifier incorrectly required success-envelope metadata, although each session's transcript contains direct exec calls and the intended model. The smoke therefore stopped without a score or completed summary. Project bytes are preserved under `project-at-error/`.
+
+A follow-up hand-off probe attempted `sessions_spawn(agentId="stan")` because the model used Stan's name instead of configured id `coder`. The runtime rejected it. The host ledger correctly retained the **attempted** hand-off text, but this did not prove a successful child hand-off. The revised smoke verifies model/tool evidence from compressed transcripts on timeout and requests the exact configured id; it also requires both a successful `subagent_spawned` event and a child final-text receipt. No scorer, corpus, A or agent role file was changed. This failed smoke is not a scored arm.

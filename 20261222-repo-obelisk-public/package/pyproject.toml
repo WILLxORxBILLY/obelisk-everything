@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "obelisk"
+version = "0.1.0.dev0"
+description = "Explicit-window calculations from supplied Obelisk observations."
+readme = {text = "Obelisk calculates one window from explicitly supplied observations. The command reads JSON input and writes a JSON result. It does not select an axiom, drawing rule, normalization, or empirical measurement. The software uses the MIT license.", content-type = "text/plain"}
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSES/MIT.txt"]
+dependencies = []
+
+[project.optional-dependencies]
+# Drawing-rule volumes, the MEG instrument and the synthetic worlds.
+worlds = ["numpy>=2,<3", "scipy>=1.14,<2"]
+
+[project.scripts]
+obelisk = "obelisk.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/obelisk"]
+
+
+# The fixture lives inside src/obelisk/examples so wheel, sdist and
+# editable installs resolve the same importlib.resources path.
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src/obelisk",
+  "/examples/synthetic-window.json",
+  "/tests/test_installed.py",
+  "/pyproject.toml",
+  "/LICENSES/MIT.txt",
+]

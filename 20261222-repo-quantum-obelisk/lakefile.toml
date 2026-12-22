@@ -1,0 +1,16 @@
+name = "QuantumObelisk"
+version = "0.1.0"
+defaultTargets = ["quantumobelisk"]
+
+[[lean_lib]]
+name = "QuantumObelisk"
+
+[[lean_exe]]
+name = "quantumobelisk"
+root = "Main"
+
+# Local-path dependency on the vendored submodule (brings Mathlib v4.35.0-rc3);
+# reusing the submodule avoids a second clone under .lake/packages.
+[[require]]
+name = "DifferentialGeometry"
+path = "external/differential-geometry"

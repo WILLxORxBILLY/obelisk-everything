@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLM in Motion</title>
+<!-- Agent-written 2026-11-08 on Billy's orders: "visually model the expression space for black lives matter. the cycle of the movement. there should be markovian traces of activation of agientic cells, there should be no "dots" only the expressions of wave functions and probability" and "figure out what the rules of motion are and what the dynamics are". The law is PROOF-DYNAMICS.md; py/dynamics.py is the tested reference. -->
+<style>
+:root{--bg:#0b0d12;--panel:#12151d;--ink:#e6e8ee;--muted:#9aa1b2;--line:#2a2f3c;--accent:#f0c24b}
+:root[data-theme="light"]{--bg:#0b0d12;--panel:#12151d;--ink:#e6e8ee;--muted:#9aa1b2;--line:#2a2f3c}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#wrap{display:flex;height:100%}
+#view{flex:1;position:relative;min-width:0}
+#panel{width:420px;max-width:46vw;overflow:auto;background:var(--panel);border-left:1px solid var(--line);padding:14px 16px;box-sizing:border-box}
+h1{font-size:17px;margin:0 0 4px}
+h2{font-size:13px;margin:16px 0 6px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+p,li{color:var(--muted);margin:4px 0}
+b{color:var(--ink)}
+#date{font-size:22px;font-weight:600;color:var(--ink)}
+#controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+button,select{background:#1d2230;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font:inherit;cursor:pointer}
+input[type=range]{width:100%}
+table{border-collapse:collapse;width:100%;font-size:12px}
+td,th{border-bottom:1px solid var(--line);padding:3px 4px;text-align:left;color:var(--muted)}
+th{color:var(--ink);font-weight:600}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+#strip{width:100%;height:150px;background:#0e1118;border:1px solid var(--line);border-radius:6px}
+#hud{position:absolute;left:12px;top:10px;pointer-events:none;color:var(--muted);font-size:12px;max-width:60%}
+#progress{position:absolute;left:12px;bottom:10px;color:var(--muted);font-size:12px}
+label{color:var(--muted);font-size:13px;display:block;margin:3px 0}
+@media (max-width:820px){#wrap{flex-direction:column}#panel{width:100%;max-width:none;height:48%;border-left:none;border-top:1px solid var(--line)}#view{height:52%}}
+</style>
+</head>
+<body>
+<div id="wrap">
+<div id="view"><div id="hud"></div><div id="progress"></div></div>
+<div id="panel">
+<h1>Black Lives Matter in motion</h1>
+<p>The movement as one local system in the cone model, moved by the law of motion of <code>PROOF-DYNAMICS.md</code>. Nothing here is fitted. The events are dated and their sizes are declared. The facts' positions where they first appear, and their heights, come from the coded record: labelled estimates from research pass 5, D4.</p>
+<div id="date">2013</div>
+<div id="controls">
+<button id="play">Play</button>
+<select id="speed"><option value="1">1 week per frame</option><option value="2" selected>2 weeks per frame</option><option value="4">4 weeks per frame</option></select>
+<select id="which"><option value="all">All facts</option></select>
+</div>
+<input id="t" type="range" min="0" max="651" value="0">
+<label><input type="checkbox" id="traces" checked> Markov traces (finite-speed paths of each fact's probability)</label>
+<label><input type="checkbox" id="coded"> Coded estimates (thin rings; the record, not the model)</label>
+<label><input type="checkbox" id="assim"> Re-anchor each fact at every recorded moment (the law moves it between records)</label>
+
+<h2>The collective's activation</h2>
+<canvas id="strip" width="760" height="300"></canvas>
+<p>Each agentic cell's activation over the years, with the cursor at the current week. After each large event the peaks come in loop order, <b>outside → input → inside → output</b>, and then the <b>countermovement</b>. Each cell then tires and rests. Small events (the 2021 verdict) stay below threshold.</p>
+<div id="cells"></div>
+
+<h2>What you are looking at</h2>
+<ul>
+<li><b>Vertical:</b> how much else rests on a fact. A is at the top, the material floor at the bottom. A fact's height changes only when what rests on it changes. That is the ratchet: the claim of systemic injustice rises as more comes to rest on it.</li>
+<li><b>Around:</b> the compass of the movement's exchange loop. The polity and public are <b>outside (blue)</b>; triggers and recruits coming in are <b>input (green)</b>; the movement's identity is <b>inside (red)</b>; its protest, speech and demands are <b>output (gold)</b>. Hue always means the part of the loop, and nearer the axis, more balanced, is paler.</li>
+<li><b>Inside the cone:</b> each fact is a probability cloud, drawn as glowing levels where brightness is probability. Each moment it moves at most to a neighbouring cell, so it never leaves the cone. Its clock is activation: in quiet years it holds still, and in an uprising it travels.</li>
+<li><b>Outside the cone:</b> the cells' expressions, a wave of activation round the compass. Brightness is activation, and the violet veil is tiring (the recovery that brings the lull). The fading ring at the top is the activation's Markov trace: where on the loop the collective has been over the last half year.</li>
+<li><b>The traces inside</b> are sample paths of each cloud's own chain, with the same rates. They are lines, not points.</li>
+</ul>
+
+<h2>Facts now</h2>
+<table id="facts"><thead><tr><th>Fact</th><th>Height</th><th>Model lean</th><th>Coded lean</th></tr></thead><tbody></tbody></table>
+<p>Model lean is the cloud's mean: its distance from the axis and its compass direction (0° outside, 90° output, 180° inside, 270° input). The coded lean is the record's estimate at the latest recorded moment. It was coded with the cycle in mind, so agreement is illustration, not a test.</p>
+
+<h2>The law, in one screen</h2>
+<ul>
+<li><b>Activation network:</b> τ·a′ = −a + σ(W a + events − g·v − θ), with τ_v·v′ = a − v. W splits into a symmetric cohesion part, which gives the cells as attractors (it has an energy, so alone it can only settle), and a directed part, which carries each cell to the next along the loop. The countermovement is excited by output and inhibits output and the inside.</li>
+<li><b>Clouds:</b> nearest-neighbour moves on cells inside the cone. The rates are κ·min(1, e^(−ΔU)) (Metropolis, so never above κ) plus a push one sector along the loop. U pulls toward the fact's own anchor, toward its height, and toward its active cells' reference states. One moment lasts ds = (0.05 + 3·activation) weeks of operational time.</li>
+<li><b>Proved and checked</b> (<code>py/test_dynamics.py</code>):
+  <ul>
+  <li>the compass directions are the loop law's eigenvectors, and A is its resting balance;</li>
+  <li>probability on four parts cannot cycle coherently, so the cycle lives in activation;</li>
+  <li>clouds never leave the cone;</li>
+  <li>without the directed part there is no turn.</li>
+  </ul></li>
+</ul>
+<p id="params"></p>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.152.2/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+// ------------------------------------------------------------------ calendar
+const T0 = Date.UTC(2013,6,1), WEEK = 7*864e5, NW = 652;
+const wk = (y,m,d) => (Date.UTC(y,m-1,d)-T0)/WEEK;
+const dateOf = w => { const d = new Date(T0 + w*WEEK); return d.toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}); };
+
+// ------------------------------------------------------------------ the activation network (dynamics.run_activation)
+const CELLS = ['E','S','I','O','C'];
+const CELLNAME = {E:'Outside: polity and public',S:'Input: triggers and recruits',I:'Inside: the movement itself',O:'Output: protest, speech, demands',C:'Countermovement'};
+const ANGLE = {E:0,S:270,I:180,O:90,C:315};
+const TAU = {E:2,S:0.5,I:1,O:4,C:3};
+const P = {wf:9, ws:4, wc:12, wi:6, theta:5, g:8, tauv:5};
+const W = {};
+CELLS.forEach(j=>CELLS.forEach(k=>W[j+k]=0));
+CELLS.forEach(j=>W[j+j]=P.ws);
+[['E','S'],['S','I'],['I','O'],['O','E']].forEach(([a,b])=>W[b+a]+=P.wf);
+W['CO']=P.wc; W['OC']=-P.wi; W['IC']=-P.wi/2; W['SC']=P.wc/3;
+const EVENTS = [
+  ['Zimmerman acquittal','E',wk(2013,7,13),2,6.5],
+  ['Michael Brown killed, Ferguson','E',wk(2014,8,9),4,8],
+  ['Grand juries: Ferguson, Garner','E',wk(2014,11,24),2,7],
+  ['Freddie Gray, Baltimore','E',wk(2015,4,19),2,6.5],
+  ['Alton Sterling, Philando Castile','E',wk(2016,7,5),2,7.5],
+  ['Dallas police shooting','C',wk(2016,7,7),2,6],
+  ['George Floyd killed','E',wk(2020,5,25),6,9],
+  ['Chauvin verdict','E',wk(2021,4,20),1,5]
+];
+const sig = x => 1/(1+Math.exp(-x));
+const ACT = [], REC = [];          // per week: activation and recovery of each cell (week-averaged)
+(function runNetwork(){
+  const dt = 0.05, per = Math.round(1/dt);
+  let a = {}, v = {}; CELLS.forEach(j=>{a[j]=0;v[j]=0;});
+  for(let w=0; w<NW; w++){
+    const sa={}, sv={}; CELLS.forEach(j=>{sa[j]=0;sv[j]=0;});
+    for(let n=0;n<per;n++){
+      const t = w + n*dt, u = {}; CELLS.forEach(j=>u[j]=0);
+      EVENTS.forEach(e=>{ if(t>=e[2] && t<e[2]+e[3]) u[e[1]]+=e[4]; });
+      const na = {};
+      CELLS.forEach(j=>{ let h=u[j]-P.g*v[j]-P.theta; CELLS.forEach(k=>h+=W[j+k]*a[k]); na[j]=a[j]+dt*(-a[j]+sig(h))/TAU[j]; });
+      CELLS.forEach(j=>{ v[j]+=dt*(a[j]-v[j])/P.tauv; a[j]=na[j]; sa[j]+=a[j]/per; sv[j]+=v[j]/per; });
+    }
+    ACT.push(sa); REC.push(sv);
+  }
+})();
+
+// ------------------------------------------------------------------ the coded record (D4 section 3b; labelled estimates)
+// shares in order E, S, I, O ; height y ; moment keys
+const MOM = {'2013':wk(2013,7,15),'2014':wk(2014,12,1),'2016':wk(2016,7,15),'2018':wk(2018,7,1),'2020-06':wk(2020,6,15),'2020-09':wk(2020,9,15),'2021':wk(2021,6,15),'2023':wk(2023,6,15),'2025':wk(2025,6,15)};
+const FACTS = [
+ {name:'Systemic injustice (the claim)', short:'the claim', rec:[
+   ['2013',-0.71,[.30,.15,.40,.15]],['2014',-0.14,[.30,.20,.30,.20]],['2016',-0.14,[.30,.20,.30,.20]],['2018',-0.14,[.30,.20,.30,.20]],
+   ['2020-06',0.43,[.30,.20,.20,.30]],['2020-09',0.43,[.33,.22,.23,.22]],['2021',0.43,[.33,.22,.23,.22]],['2023',0.43,[.33,.22,.23,.22]],['2025',0.43,[.30,.25,.25,.20]]]},
+ {name:'BLM as a plural subject', short:'plural subject', rec:[
+   ['2013',-1,[.05,.10,.75,.10]],['2014',-0.43,[.05,.18,.57,.20]],['2016',-0.43,[.05,.18,.57,.20]],['2018',-0.43,[.05,.18,.57,.20]],
+   ['2020-06',-0.14,[.05,.35,.40,.20]],['2020-09',-0.14,[.10,.27,.48,.15]],['2021',-0.14,[.15,.18,.55,.12]],['2023',-0.14,[.15,.18,.55,.12]],['2025',-0.14,[.15,.18,.55,.12]]]},
+ {name:'"Black lives matter" speech norm', short:'speech norm', rec:[
+   ['2014',-0.71,[.12,.12,.31,.45]],['2016',-0.71,[.12,.12,.31,.45]],['2018',-0.71,[.12,.12,.31,.45]],['2020-06',-0.71,[.35,.10,.10,.45]],
+   ['2020-09',-0.71,[.30,.13,.17,.40]],['2021',-0.71,[.26,.15,.22,.37]],['2023',-0.71,[.23,.18,.26,.33]],['2025',-0.71,[.20,.20,.30,.30]]]},
+ {name:'Police to be defended (countermovement)', short:'countermovement', cm:true, rec:[
+   ['2014',-1,[.45,.45,.05,.05]],['2016',-1,[.45,.45,.05,.05]],['2018',-1,[.45,.45,.05,.05]],['2020-06',-1,[.45,.45,.05,.05]],
+   ['2020-09',-1,[.35,.55,.05,.05]],['2021',-1,[.45,.45,.05,.05]],['2023',-1,[.45,.45,.05,.05]],['2025',-1,[.45,.45,.05,.05]]]},
+ {name:'"Defund the police"', short:'defund', rec:[
+   ['2020-06',-0.71,[.10,.10,.25,.55]],['2020-09',-0.71,[.10,.25,.25,.40]],['2021',-0.71,[.10,.35,.20,.35]],['2023',-0.71,[.10,.45,.25,.20]],['2025',-0.71,[.10,.50,.25,.15]]]},
+ {name:'State use-of-force statutes', short:'statutes', rec:[
+   ['2020-06',-1,[.45,.05,.05,.45]],['2021',-1,[.65,.05,.05,.25]],['2023',-1,[.65,.15,.05,.15]],['2025',-1,[.65,.20,.05,.10]]]},
+ {name:'Juneteenth federal holiday', short:'Juneteenth', rec:[
+   ['2021',-1,[.70,.05,.05,.20]],['2023',-1,[.75,.08,.05,.12]],['2025',-1,[.80,.10,.05,.05]]]}
+];
+const leanOf = s => ({x: s[0]-s[2], z: s[3]-s[1]});     // x = p_E - p_I, z = p_O - p_S
+FACTS.forEach(f=>{ f.rec = f.rec.map(([m,y,s])=>({w:MOM[m], m, y, s, l:leanOf(s)})); f.born = f.rec[0].w;
+  f.memb = f.cm ? {C:1} : {E:f.rec[0].s[0],S:f.rec[0].s[1],I:f.rec[0].s[2],O:f.rec[0].s[3]}; });
+const recAt = (f,w) => { let r=null; for(const q of f.rec){ if(q.w<=w) r=q; } return r; };
+
+// ------------------------------------------------------------------ the grid inside the cone (dynamics.Grid, L=7, N=24, M=2)
+const L=7, N=24, M=2, c=0.5;
+const SJ=[], SR=[], SK=[], X=[], Y=[], Z=[], IDX=new Map();
+const key=(j,r,k)=>j*10000+r*100+k;
+function addState(j,r,k){ IDX.set(key(j,r,k), SJ.length); SJ.push(j); SR.push(r); SK.push(k);
+  const th=2*Math.PI*k/N, rho=r/(L*M); X.push(rho*Math.cos(th)); Y.push(1-2*j/L); Z.push(rho*Math.sin(th)); }
+addState(0,0,0);
+for(let j=1;j<=L;j++){ addState(j,0,0); for(let r=1;r<=j*M;r++) for(let k=0;k<N;k++) addState(j,r,k); }
+const NS = SJ.length;
+const MV_FROM=[], MV_TO=[], MV_TYPE=[];   // types: 0 ring, 1 loop-order sector, 2 back sector, 3 vertical; centre->ring1 flagged 4
+for(let i=0;i<NS;i++){
+  const j=SJ[i], r=SR[i], k=SK[i];
+  const add=(t,typ)=>{MV_FROM.push(i); MV_TO.push(IDX.get(t)); MV_TYPE.push(typ);};
+  if(j===0){ add(key(1,0,0),3); continue; }
+  if(r===0){ for(let kk=0;kk<N;kk++) add(key(j,1,kk),4); }
+  else { add(r>1?key(j,r-1,k):key(j,0,0),0); if(r<j*M) add(key(j,r+1,k),0); add(key(j,r,(k-1+N)%N),1); add(key(j,r,(k+1)%N),2); }
+  if(r<=(j-1)*M) add(j-1>0 ? (r>0?key(j-1,r,k):key(j-1,0,0)) : key(0,0,0),3);
+  if(j+1<=L) add(r>0?key(j+1,r,k):key(j+1,0,0),3);
+}
+const NM = MV_FROM.length;
+const CL = {alpha:30, uy:40, s:0.18, beta:12, gamma:0.5, kappa:1, kv:1, k0:0.05, k1:3, dsMax:2.5};
+document.getElementById('params').textContent = 'Declared parameters. Network: w_f '+P.wf+', w_s '+P.ws+', w_c '+P.wc+', w_i '+P.wi+', θ '+P.theta+', g '+P.g+', τ_v '+P.tauv+' weeks, τ = E 2, S 0.5, I 1, O 4, C 3 weeks. Clouds: α '+CL.alpha+', u_y '+CL.uy+', s '+CL.s+', β '+CL.beta+', γ '+CL.gamma+', clock ds = '+CL.k0+' + '+CL.k1+'·activation per week (at most '+CL.dsMax+'). Grid: 7 levels (heights in sevenths, as the record counts them), 24 sectors, 2 rings per level step: '+NS+' cells.';
+
+function potential(f, anchor, yT, act){
+  const U = new Float64Array(NS), D = 1-yT;
+  const pulls = [];
+  CELLS.forEach(J=>{ const m=f.memb[J]||0; if(m>0 && act[J]>0.02){ const th=ANGLE[J]*Math.PI/180, rr=0.8*c*D; pulls.push([rr*Math.cos(th), rr*Math.sin(th), CL.beta*m*act[J]]); } });
+  for(let i=0;i<NS;i++){
+    const dx=X[i]-anchor.x, dz=Z[i]-anchor.z, dy=Y[i]-yT;
+    let u = CL.alpha*(dx*dx+dz*dz) + CL.uy*dy*dy;
+    for(const p of pulls){ const ex=X[i]-p[0], ez=Z[i]-p[1]; u -= p[2]*Math.exp(-(ex*ex+ez*ez)/(2*CL.s*CL.s)); }
+    U[i]=u;
+  }
+  return U;
+}
+function rates(U, gamma){
+  const R = new Float64Array(NM), exit = new Float64Array(NS);
+  for(let m=0;m<NM;m++){
+    const i=MV_FROM[m], j=MV_TO[m], t=MV_TYPE[m];
+    let w = CL.kappa*Math.min(1, Math.exp(-(U[j]-U[i])));   // Metropolis: reversible w.r.t. e^-U, never above kappa
+    if(t===4) w/=N; if(t===3) w*=CL.kv; if(t===1) w+=gamma*SR[i]/M;
+    R[m]=w; exit[i]+=w;
+  }
+  let mx=0; for(let i=0;i<NS;i++) if(exit[i]>mx) mx=exit[i];
+  return {R, exit, hmax:0.9/mx};
+}
+function advance(p, rt, ds, walkers, rnd){
+  const m = Math.max(1, Math.ceil(ds/rt.hmax)), h = ds/m;
+  let q = new Float64Array(NS);
+  for(let s=0;s<m;s++){
+    q.set(p);
+    for(let k=0;k<NM;k++){ const f=h*rt.R[k]*p[MV_FROM[k]]; if(f>0){ q[MV_FROM[k]]-=f; q[MV_TO[k]]+=f; } }
+    const t=p; p=q; q=t;
+    if(walkers) for(const wk_ of walkers){            // the same chain, one sample path: move with probability h*rate
+      const i=wk_.at; let u=rnd(), acc=0;
+      for(let k=FIRST[i]; k<FIRST[i+1]; k++){ acc+=h*rt.R[k]; if(u<acc){ wk_.at=MV_TO[k]; wk_.trail.push(wk_.at); if(wk_.trail.length>70) wk_.trail.shift(); break; } }
+    }
+  }
+  return p;
+}
+const FIRST = new Int32Array(NS+1); { let m=0; for(let i=0;i<NS;i++){ FIRST[i]=m; while(m<NM && MV_FROM[m]===i) m++; } FIRST[NS]=m; }
+function nearest(l, y){ let best=0, bd=1e9; for(let i=0;i<NS;i++){ const d=(X[i]-l.x)**2+(Z[i]-l.z)**2+2*(Y[i]-y)**2; if(d<bd){bd=d;best=i;} } return best; }
+let seed=12345; const rnd=()=>{ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; };
+
+// ------------------------------------------------------------------ run the clouds forward, week by week, in the background
+const SNAP = [];          // SNAP[w][f] = Float32Array density, or null before the fact exists
+const TRAILS = [];        // TRAILS[w][f] = [[...trail],[...trail]]
+let assim=false;
+const state = FACTS.map(()=>({p:null, anchor:null, walkers:null}));
+let computed = 0;
+function computeWeek(w){
+  const snap=[], tr=[];
+  FACTS.forEach((f,fi)=>{
+    const st=state[fi];
+    if(w<f.born){ snap.push(null); tr.push(null); return; }
+    const r=recAt(f,w);
+    if(!st.p){                                  // birth: a point at the coded place, settled under its own anchor
+      st.anchor={x:r.l.x, z:r.l.z};
+      st.p=new Float64Array(NS); const i0=nearest(r.l, r.y); st.p[i0]=1;
+      st.p=advance(st.p, rates(potential(f, st.anchor, r.y, {}),0), 8, null);
+      st.walkers=[{at:i0,trail:[i0]},{at:i0,trail:[i0]}];
+    }
+    if(assim && r.w>w-1 && r.w<=w){ st.anchor={x:r.l.x, z:r.l.z}; }
+    const act=ACT[w]; let a=0; CELLS.forEach(J=>a+=(f.memb[J]||0)*act[J]);
+    const ds=Math.min(CL.dsMax, CL.k0 + CL.k1*a);
+    const rt=rates(potential(f, st.anchor, r.y, act), CL.gamma*a);
+    st.p=advance(st.p, rt, ds, st.walkers, rnd);
+    snap.push(Float32Array.from(st.p)); tr.push(st.walkers.map(x=>x.trail.slice()));
+  });
+  SNAP[w]=snap; TRAILS[w]=tr;
+}
+function resetClouds(){ SNAP.length=0; TRAILS.length=0; computed=0; seed=12345; state.forEach(s=>{s.p=null;s.anchor=null;s.walkers=null;}); }
+function pump(){
+  const t0=performance.now();
+  while(computed<NW && performance.now()-t0<30){ computeWeek(computed); computed++; }
+  document.getElementById('progress').textContent = computed<NW ? 'Running the law forward: '+dateOf(computed) : '';
+  if(computed<NW) setTimeout(pump,0);
+}
+
+// ------------------------------------------------------------------ colour: hue = part of the loop, paler toward balance
+const HUE = {E:[0.29,0.56,0.98], O:[0.97,0.76,0.25], I:[0.93,0.30,0.36], S:[0.30,0.82,0.48]};
+function loopColour(x,z){
+  const th=Math.atan2(z,x), rho=Math.min(1,Math.hypot(x,z)*2.2);
+  const cs=[[0,HUE.E],[Math.PI/2,HUE.O],[Math.PI,HUE.I],[-Math.PI/2,HUE.S],[-Math.PI,HUE.I]];
+  const w=cs.map(([a,col])=>{ let d=Math.abs(th-a); d=Math.min(d,2*Math.PI-d); return [Math.max(0,1-d/(Math.PI/2)),col]; });
+  let r=0,g=0,b=0,s=0; w.slice(0,4).forEach(([k,col])=>{r+=k*col[0];g+=k*col[1];b+=k*col[2];s+=k;});
+  r/=s; g/=s; b/=s;
+  const m=0.35+0.65*rho;           // pale near the axis (balanced), saturated at the edge
+  return [1-(1-r)*m, 1-(1-g)*m, 1-(1-b)*m];
+}
+
+// ------------------------------------------------------------------ scene
+const view=document.getElementById('view');
+const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(2,devicePixelRatio));
+renderer.setClearColor(0x0b0d12); if('outputColorSpace' in renderer) renderer.outputColorSpace=THREE.LinearSRGBColorSpace; view.appendChild(renderer.domElement);
+const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(40,1,0.05,50);
+let th=0.75, ph=0.42, dist=4.6;
+function placeCamera(){ camera.position.set(dist*Math.cos(ph)*Math.cos(th), dist*Math.sin(ph), dist*Math.cos(ph)*Math.sin(th)); camera.lookAt(0,0.05,0); }
+function resize(){ const w=view.clientWidth,h=view.clientHeight; renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+addEventListener('resize',resize);
+let drag=null; renderer.domElement.addEventListener('pointerdown',e=>drag=[e.clientX,e.clientY]);
+addEventListener('pointerup',()=>drag=null);
+addEventListener('pointermove',e=>{ if(!drag) return; th+= (e.clientX-drag[0])*0.008; ph=Math.max(-0.2,Math.min(1.35,ph+(e.clientY-drag[1])*0.006)); drag=[e.clientX,e.clientY]; placeCamera(); });
+renderer.domElement.addEventListener('wheel',e=>{ dist=Math.max(2.2,Math.min(9,dist*(1+e.deltaY*0.001))); placeCamera(); e.preventDefault(); },{passive:false});
+
+// cone outline and floor compass
+const lineMat=new THREE.LineBasicMaterial({color:0x3a4256});
+for(let k=0;k<8;k++){ const a=k*Math.PI/4; const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,1,0),new THREE.Vector3(Math.cos(a),-1,Math.sin(a))]); scene.add(new THREE.Line(g,lineMat)); }
+{ const pts=[]; for(let k=0;k<=96;k++){const a=2*Math.PI*k/96; pts.push(new THREE.Vector3(Math.cos(a),-1,Math.sin(a)));} scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),lineMat)); }
+function textSprite(txt, col, size){
+  const cv=document.createElement('canvas'); cv.width=512; cv.height=96; const g=cv.getContext('2d');
+  g.font='600 40px -apple-system,Segoe UI,sans-serif'; g.fillStyle=col; g.textAlign='center'; g.textBaseline='middle'; g.fillText(txt,256,48);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false}));
+  sp.scale.set(size*5.33,size,1); return sp;
+}
+[['outside (polity, public)',1.25,0,'#7aa7ff'],['output (protest, demands)',0,1.25,'#f7c64a'],['inside (the movement)',-1.25,0,'#ee5a66'],['input (triggers, recruits)',0,-1.25,'#55d27c']].forEach(([t,x,z,col])=>{ const s=textSprite(t,col,0.13); s.position.set(x,-1.05,z); scene.add(s); });
+{ const s=textSprite('A: the balance',"#e6e8ee",0.12); s.position.set(0,1.12,0); scene.add(s); }
+{ const s=textSprite('material floor',"#7d8496",0.1); s.position.set(0,-1.2,0); scene.add(s); }
+
+// probability: one glowing disc per level, vertices at the grid's cells
+const levelMeshes=[];
+for(let j=1;j<=L;j++){
+  const verts=[], cols=[], idx=[]; const base=IDX.get(key(j,0,0));
+  const ids=[base]; for(let r=1;r<=j*M;r++) for(let k=0;k<N;k++) ids.push(IDX.get(key(j,r,k)));
+  ids.forEach(i=>{ verts.push(X[i],Y[i],Z[i]); cols.push(0,0,0); });
+  const local=new Map(ids.map((i,n)=>[i,n]));
+  for(let k=0;k<N;k++){ idx.push(local.get(base), local.get(IDX.get(key(j,1,k))), local.get(IDX.get(key(j,1,(k+1)%N)))); }
+  for(let r=1;r<j*M;r++) for(let k=0;k<N;k++){
+    const a=local.get(IDX.get(key(j,r,k))), b=local.get(IDX.get(key(j,r,(k+1)%N))), cc=local.get(IDX.get(key(j,r+1,k))), d=local.get(IDX.get(key(j,r+1,(k+1)%N)));
+    idx.push(a,cc,b, b,cc,d);
+  }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(cols,3)); g.setIndex(idx);
+  const mesh=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+  scene.add(mesh); levelMeshes.push({mesh,ids});
+}
+const PALE = []; for(let i=0;i<NS;i++) PALE.push(loopColour(X[i],Z[i]));
+
+// expressions outside: the activation wave on a de Sitter sheet (rho/c)^2 - D^2 = sigma^2, clipped at rho <= 1
+const SIG=0.8, NA=120, NH=26, sheetIds=[];
+const sheet=(function(){
+  const verts=[], cols=[], idx=[];
+  for(let h=0;h<NH;h++){ const D=1.83*h/(NH-1), rho=c*Math.sqrt(SIG*SIG+D*D);
+    for(let a=0;a<NA;a++){ const t=2*Math.PI*a/NA; verts.push(rho*Math.cos(t),1-D,rho*Math.sin(t)); cols.push(0,0,0); sheetIds.push(t); } }
+  for(let h=0;h<NH-1;h++) for(let a=0;a<NA;a++){ const p=h*NA+a, q=h*NA+(a+1)%NA; idx.push(p,p+NA,q, q,p+NA,q+NA); }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(cols,3)); g.setIndex(idx);
+  const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+  scene.add(m); return m;
+})();
+// activation trace: where on the loop the collective's activation has been (last 26 weeks), a fading ring outside
+const ACT_TRACE_N=26*4;
+const actTrace=new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
+scene.add(actTrace);
+// Markov traces of the clouds
+const traceLines=FACTS.map(()=>[0,1].map(()=>{ const l=new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false})); scene.add(l); return l; }));
+// labels at each cloud's mean, and coded-estimate rings
+const labels=FACTS.map(f=>{ const s=textSprite(f.short,'#cfd3dd',0.09); scene.add(s); return s; });
+const codedRings=FACTS.map(()=>{ const pts=[]; for(let k=0;k<=48;k++){const a=2*Math.PI*k/48; pts.push(new THREE.Vector3(0.05*Math.cos(a),0,0.05*Math.sin(a)));} const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0.7})); scene.add(l); return l; });
+
+// ------------------------------------------------------------------ draw one week
+const ui={t:document.getElementById('t'), date:document.getElementById('date'), which:document.getElementById('which'), traces:document.getElementById('traces'), coded:document.getElementById('coded'), assim:document.getElementById('assim')};
+FACTS.forEach((f,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent=f.name; ui.which.appendChild(o); });
+function meanOf(p){ let x=0,y=0,z=0; for(let i=0;i<NS;i++){x+=p[i]*X[i];y+=p[i]*Y[i];z+=p[i]*Z[i];} return {x,y,z}; }
+function compassDeg(x,z){ return ((Math.atan2(z,x)*180/Math.PI)+360)%360; }
+function draw(w){
+  w=Math.min(w, Math.max(0,computed-1));
+  ui.date.textContent=dateOf(w); ui.t.value=w;
+  const snap=SNAP[w], tr=TRAILS[w]; if(!snap) return;
+  const sel=ui.which.value;
+  // probability on the levels
+  const dens=new Float64Array(NS);
+  snap.forEach((p,fi)=>{ if(!p || (sel!=='all' && +sel!==fi)) return; for(let i=0;i<NS;i++) dens[i]+=p[i]; });
+  levelMeshes.forEach(({mesh,ids})=>{ const col=mesh.geometry.attributes.color;
+    ids.forEach((i,n)=>{ const b=1-Math.exp(-dens[i]*28); const pc=PALE[i]; col.setXYZ(n,pc[0]*b,pc[1]*b,pc[2]*b); }); col.needsUpdate=true; });
+  // the wave outside: activation by direction, hue = part of the loop, violet veil = tiring
+  const act=ACT[w], rec=REC[w]; const col=sheet.geometry.attributes.color;
+  for(let n=0;n<NA*NH;n++){ const t=sheetIds[n]; let a=0, v=0;
+    CELLS.forEach(J=>{ const k=Math.exp(5*(Math.cos(t-ANGLE[J]*Math.PI/180)-1)); a+=act[J]*k; v+=rec[J]*k; });
+    a=Math.min(1,a); v=Math.min(1,v);
+    const pc=loopColour(Math.cos(t),Math.sin(t)); const veil=Math.min(0.85,v*1.6);
+    const r=(pc[0]*(1-veil)+0.45*veil)*a*0.9, g=(pc[1]*(1-veil)+0.25*veil)*a*0.9, b=(pc[2]*(1-veil)+0.85*veil)*a*0.9;
+    col.setXYZ(n, r+0.006, g+0.006, b+0.012); }
+  col.needsUpdate=true;
+  // activation trace ring (last 26 weeks): direction of the activation centroid, fading with age
+  { const pos=[], cs=[]; const y=0.72, R=c*Math.sqrt(SIG*SIG+(1-y)*(1-y))+0.03;
+    for(let s=Math.max(0,w-26); s<=w; s+=0.25){ const ww=Math.floor(s), A=ACT[ww]; let zx=0,zz=0,m=0;
+      CELLS.forEach(J=>{ const a=A[J]; zx+=a*Math.cos(ANGLE[J]*Math.PI/180); zz+=a*Math.sin(ANGLE[J]*Math.PI/180); m+=a; });
+      if(m<0.15) continue; const t=Math.atan2(zz,zx); pos.push(R*Math.cos(t),y,R*Math.sin(t));
+      const age=1-(w-s)/26, pc=loopColour(Math.cos(t),Math.sin(t)); cs.push(pc[0]*age,pc[1]*age,pc[2]*age); }
+    actTrace.geometry.dispose(); actTrace.geometry=new THREE.BufferGeometry(); actTrace.geometry.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); actTrace.geometry.setAttribute('color',new THREE.Float32BufferAttribute(cs,3)); }
+  // Markov traces and labels
+  const rows=[];
+  FACTS.forEach((f,fi)=>{
+    const p=snap[fi], on=p && (sel==='all'||+sel===fi);
+    labels[fi].visible=!!on; codedRings[fi].visible=!!on && ui.coded.checked;
+    traceLines[fi].forEach((ln,wi)=>{ ln.visible=!!on && ui.traces.checked; if(!ln.visible) return;
+      const trail=tr[fi][wi], pos=[], cs=[]; trail.forEach((i,n)=>{ pos.push(X[i],Y[i]+0.004,Z[i]); const age=(n+1)/trail.length, pc=PALE[i]; cs.push(pc[0]*age*0.9,pc[1]*age*0.9,pc[2]*age*0.9); });
+      ln.geometry.dispose(); ln.geometry=new THREE.BufferGeometry(); ln.geometry.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); ln.geometry.setAttribute('color',new THREE.Float32BufferAttribute(cs,3)); });
+    if(!p) return;
+    const m=meanOf(p); labels[fi].position.set(m.x, m.y+0.07, m.z);
+    const r=recAt(f,w); codedRings[fi].position.set(r.l.x, r.y, r.l.z);
+    rows.push('<tr><td>'+f.name+'</td><td>'+r.y.toFixed(2)+'</td><td>'+Math.hypot(m.x,m.z).toFixed(2)+' at '+compassDeg(m.x,m.z).toFixed(0)+'°</td><td>'+Math.hypot(r.l.x,r.l.z).toFixed(2)+' at '+compassDeg(r.l.x,r.l.z).toFixed(0)+'° ('+r.m+')</td></tr>');
+  });
+  document.querySelector('#facts tbody').innerHTML=rows.join('');
+  document.getElementById('cells').innerHTML='<table><tr><th>Cell</th><th>Activation</th><th>Tiring</th></tr>'+CELLS.map(J=>'<tr><td>'+CELLNAME[J]+'</td><td>'+act[J].toFixed(2)+'</td><td>'+rec[J].toFixed(2)+'</td></tr>').join('')+'</table>';
+  const ev=EVENTS.filter(e=>e[2]<=w+0.5 && e[2]>w-8).map(e=>e[0]);
+  document.getElementById('hud').innerHTML=(ev.length?'<b style="color:#f0c24b">Event: '+ev.join('; ')+'</b><br>':'')+'Drag to turn, scroll to zoom. Inside: probability of facts. Outside: the cells\' activation wave.';
+  drawStrip(w);
+}
+// strip chart
+const strip=document.getElementById('strip'), sg=strip.getContext('2d');
+const STRIPCOL={E:'#7aa7ff',S:'#55d27c',I:'#ee5a66',O:'#f7c64a',C:'#b48cff'};
+function drawStrip(w){
+  const W_=strip.width,H=strip.height; sg.clearRect(0,0,W_,H); sg.fillStyle='#0e1118'; sg.fillRect(0,0,W_,H);
+  sg.strokeStyle='#2a2f3c'; sg.fillStyle='#7d8496'; sg.font='20px sans-serif';
+  for(let y=2014;y<=2025;y++){ const x=wk(y,1,1)/NW*W_; sg.beginPath(); sg.moveTo(x,0); sg.lineTo(x,H); sg.stroke(); if(y%2===0) sg.fillText(String(y),x+3,H-6); }
+  CELLS.forEach(J=>{ sg.strokeStyle=STRIPCOL[J]; sg.lineWidth=2; sg.beginPath(); for(let i=0;i<NW;i++){ const x=i/NW*W_, y=H-24-ACT[i][J]*(H-40); i?sg.lineTo(x,y):sg.moveTo(x,y);} sg.stroke(); });
+  sg.strokeStyle='#ffffff'; sg.lineWidth=1.5; const xc=w/NW*W_; sg.beginPath(); sg.moveTo(xc,0); sg.lineTo(xc,H); sg.stroke();
+  let lx=8; CELLS.forEach(J=>{ sg.fillStyle=STRIPCOL[J]; sg.fillRect(lx,8,14,14); sg.fillStyle='#cfd3dd'; sg.fillText({E:'outside',S:'input',I:'inside',O:'output',C:'counter'}[J],lx+18,21); lx+=130; });
+}
+strip.addEventListener('click',e=>{ const r=strip.getBoundingClientRect(); cur=Math.round((e.clientX-r.left)/r.width*NW); draw(cur); });
+
+// ------------------------------------------------------------------ playback
+let cur=0, playing=false;
+document.getElementById('play').onclick=()=>{ playing=!playing; document.getElementById('play').textContent=playing?'Pause':'Play'; if(playing && cur>=NW-1) cur=0; };
+ui.t.oninput=()=>{ cur=+ui.t.value; draw(cur); };
+[ui.which,ui.traces,ui.coded].forEach(el=>el.onchange=()=>draw(cur));
+ui.assim.onchange=()=>{ assim=ui.assim.checked; resetClouds(); pump(); cur=Math.min(cur,0); draw(cur); };
+let last=0;
+function loop(ts){
+  requestAnimationFrame(loop);
+  if(playing && ts-last>70){ last=ts; const step=+document.getElementById('speed').value; if(cur+step<computed){ cur+=step; draw(cur); } if(cur>=NW-1){ playing=false; document.getElementById('play').textContent='Play'; } }
+  renderer.render(scene,camera);
+}
+resize(); placeCamera(); pump();
+const firstDraw=()=>{ if(computed>0) draw(cur); else setTimeout(firstDraw,50); }; firstDraw();
+requestAnimationFrame(loop);
+window.BLM={ACT,REC,SNAP,FACTS,X,Y,Z,NS,draw,get computed(){return computed;},meanOf,compassDeg};
+})();
+</script>
+</body>
+</html>

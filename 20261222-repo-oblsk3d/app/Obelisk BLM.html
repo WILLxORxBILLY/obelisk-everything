@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Obelisk — BLM simulation</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.184.0/build/three.module.js",
+    "three/addons/controls/OrbitControls.js": "https://unpkg.com/three@0.184.0/examples/jsm/controls/OrbitControls.js",
+    "three/addons/exporters/OBJExporter.js": "https://unpkg.com/three@0.184.0/examples/jsm/exporters/OBJExporter.js",
+    "three/addons/exporters/GLTFExporter.js": "https://unpkg.com/three@0.184.0/examples/jsm/exporters/GLTFExporter.js"
+  },
+  "integrity": {
+    "https://unpkg.com/three@0.184.0/build/three.module.js": "sha384-8FCZ1eVO6it4+pbec2aDtnTrwjWXZLJRC+MAGCIPDgsYnUrl/E0A2YlF8ioMKI/J",
+    "https://unpkg.com/three@0.184.0/build/three.core.js": "sha384-dw2ooPewaEIrAgl6oFDBmmBWCE9oW9LxRGcfwZ0hLvEprzo202wXl7vCYHRlSnOT",
+    "https://unpkg.com/three@0.184.0/examples/jsm/controls/OrbitControls.js": "sha384-4rziNxOBZKQ69i+w+f89KJ55TCYquwchVbByQwmaOeIOXdOU2PLDn3kOfXHwIJC9",
+    "https://unpkg.com/three@0.184.0/examples/jsm/exporters/OBJExporter.js": "sha384-nbwtoZENJD3Vq+ACK0CuGQdPMuDWHkamC2KJD70EV5nfg6jQjfppKOea07YJN+N3",
+    "https://unpkg.com/three@0.184.0/examples/jsm/exporters/GLTFExporter.js": "sha384-VofkvpG6HERhFCYbsUOHeNXBCqID2nfqkQqnVzE1jc/oPcz+qJ13ADdXH08hE+cQ"
+  }
+}
+</script>
+<style>
+  html, body { margin: 0; height: 100%; font: 12px/1.4 Helvetica, Arial, sans-serif; color: #1c1c1a; background: #f0eee6; }
+  a { color: #1c1c1a; } a:hover { color: #000; }
+  three-d-stage:not(:defined) { visibility: hidden; }
+  #wrap { position: relative; height: 100vh; overflow: hidden; }
+  #labels { position: absolute; inset: 0; pointer-events: none; }
+  #labels div { position: absolute; transform: translate(-50%, -140%); white-space: nowrap; font-size: 11px; padding: 1px 4px; background: rgba(240,238,230,.85); }
+  #panel { position: absolute; left: 12px; top: 12px; width: 280px; max-height: calc(100vh - 24px); overflow: auto; background: #fbfaf6; border: 1px solid #c9c6bb; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+  #panel h1 { font-size: 13px; margin: 0; }
+  #panel h2 { font-size: 11px; margin: 0 0 4px; text-transform: uppercase; letter-spacing: .06em; color: #5d5b54; }
+  .row { display: flex; justify-content: space-between; gap: 8px; }
+  .grid { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; font-variant-numeric: tabular-nums; }
+  .grid span:nth-child(odd) { color: #5d5b54; white-space: nowrap; }
+  label { display: flex; align-items: center; gap: 6px; }
+  input[type=range] { width: 100%; }
+  .slider { display: grid; grid-template-columns: 64px 1fr 40px; align-items: center; gap: 6px; }
+  .note { color: #5d5b54; font-size: 11px; }
+  select, button { font: inherit; }
+  .sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+  .neg { color: #a33a1e; } .pos { color: #2c6b3a; }
+  .sheet-toggle { display: none; }
+  /* Narrow viewports: the panel becomes a bottom sheet and the stage keeps its own band,
+     so the 3D view is never hidden behind a 280px column. Default state is collapsed
+     (stated in CSS, not applied after load) so the renderer sizes to the real box on the
+     first observation instead of being resized away from it. */
+  @media (max-width: 760px) {
+    #wrap { height: 100dvh; }
+    #wrap > three-d-stage { height: calc(100dvh - 40px); width: 100%; display: block; }
+    body.sheet-open #wrap > three-d-stage { height: 55dvh; }
+    #panel { left: 0; right: 0; bottom: 0; top: auto; width: auto; padding: 8px 12px 10px;
+             max-height: 40px; overflow: hidden; box-sizing: border-box;
+             border-left: 0; border-right: 0; border-bottom: 0;
+             border-radius: 12px 12px 0 0; box-shadow: 0 -2px 12px rgba(28,28,26,.10); gap: 10px; }
+    body.sheet-open #panel { max-height: 44dvh; overflow: auto; }
+    #panel > div:not(:first-child) { display: none; }
+    body.sheet-open #panel > div:not(:first-child) { display: block; }
+    #panel h1 { font-size: 12px; }
+    #panel > div:first-child { display: flex; align-items: baseline; gap: 8px; justify-content: space-between; }
+    #panel > div:first-child .note { display: none; }
+    .sheet-toggle { display: inline-block; flex: none; font-size: 11px; padding: 2px 8px;
+                    background: #fbfaf6; border: 1px solid #c9c6bb; border-radius: 6px; color: #1c1c1a; }
+    #labels div { font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="wrap">
+  <three-d-stage name="obelisk-blm"></three-d-stage>
+  <div id="labels"></div>
+  <div id="panel">
+    <div>
+      <h1>Obelisk · BLM (simulated)</h1>
+      <button id="sheet" class="sheet-toggle" aria-expanded="true" aria-controls="panel">Hide panel</button>
+      <div class="note">A = "all people are treated equal". Dated events are sourced; coordinates, L2 and L3 are simulated. Tent/shadow drawing.</div>
+    </div>
+    <div>
+      <h2>Window</h2><div><strong id="wname"></strong></div><div class="note" id="wevent" style="margin:2px 0 4px"></div>
+      <input id="win" type="range" min="1" max="12" step="1" value="1">
+    </div>
+    <div>
+      <h2>Reading</h2>
+      <div class="grid">
+        <span>L1</span><span id="r-l1"></span>
+        <span>L2</span><span id="r-l2"></span>
+        <span>Gap g</span><span id="r-gap"></span>
+        <span>Δg</span><span id="r-dg"></span>
+        <span>L3</span><span id="r-l3"></span>
+        <span>V = L2·L3</span><span id="r-v"></span>
+        <span>Status</span><span id="r-status"></span>
+        <span>Interior ι</span><span id="r-iota"></span>
+      </div>
+    </div>
+    <div>
+      <h2>Spectrum of M (faction coupling)</h2>
+      <canvas id="spec" style="display:block;width:100%;height:220px;background:#fbfaf6;border:1px solid #e4e1d8"></canvas>
+      <div class="grid" style="margin-top:4px"><span>ρ(M)</span><span id="s-rho"></span><span>Reading</span><span id="s-read"></span></div>
+      <div class="note" id="s-note" style="margin-top:4px"></div>
+    </div>
+    <div>
+      <h2>Cube</h2>
+      <div class="note" style="margin-bottom:4px">Click a cell, or click the lattice at the chosen height band.</div>
+      <div style="display:flex;gap:4px;margin-bottom:6px" id="bands"></div>
+      <div id="cube" style="display:flex;flex-direction:column;gap:4px"></div>
+    </div>
+    <div>
+      <h2>V by faction</h2>
+      <div id="attr" style="display:flex;flex-direction:column;gap:4px"></div>
+      <div class="note" id="attr-note" style="margin-top:4px"></div>
+    </div>
+    <div>
+      <h2>Layers</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px">
+        <label><input type="checkbox" data-layer="cone" checked=""> Cone C</label>
+        <label><input type="checkbox" data-layer="cells" checked=""> Cells</label>
+        <label><input type="checkbox" data-layer="exterior" checked=""> Exterior R</label>
+        <label><input type="checkbox" data-layer="interior" checked=""> Opposed interior</label>
+        <label><input type="checkbox" data-layer="poles" checked=""> Poles</label>
+        <label><input type="checkbox" data-layer="lattice" checked=""> Lattice</label>
+        <label><input type="checkbox" data-layer="labels" checked=""> Labels</label>
+      </div>
+    </div>
+    <div>
+      <h2>Edit faction at this window</h2>
+      <select id="cellSel" style="width:100%;margin-bottom:6px"></select>
+      <div class="slider"><span>Height</span><input id="e-h" type="range" min="0" max="0.95" step="0.01"><span id="v-h"></span></div>
+      <div class="slider"><span>Azimuth</span><input id="e-az" type="range" min="0" max="359" step="1"><span id="v-az"></span></div>
+      <div class="slider"><span>Departure</span><input id="e-d" type="range" min="0" max="1.6" step="0.01"><span id="v-d"></span></div>
+      <div class="slider"><span>Activation</span><input id="e-a" type="range" min="0" max="1" step="0.01"><span id="v-a"></span></div>
+      <div class="row" style="margin-top:6px"><span class="note" id="edited"></span><button id="reset">Reset to simulated</button></div>
+    </div>
+    <div class="note">Height: material 0 → constitutive 1 (A). Azimuth: global 0°, output 90°, local 180°, input 270°. Each faction is a cluster of labelled cells (its acts and expressions by type); each cell is a point. Editing a faction shifts all its cells: height, turn, departure scale. Per-faction activation is supplied and not drawn; L2 is supplied per window, not aggregated from it (open in THEORY §5). L3 = tanh(Δg / 0.15): a declared normalization; the theory selects none.</div>
+  </div>
+</div>
+<script src="./assets/d16c486c-005e-4a29-a175-2c84e1e05a41.js"></script>
+<script type="module">
+const stage = document.querySelector('three-d-stage');
+const { THREE } = await stage.ready;
+
+// ---- simulated run, anchored to dated events. Coordinates and readings are made up. null = faction not yet present ----
+const WINDOWS = ['Jul 2013', 'Aug–Nov 2014', 'Apr–Aug 2015', 'Jul 2016', '2017–19', 'May–Jun 2020', 'Jul–Aug 2020', 'Sep–Dec 2020', '2021', '2022', '2023', '2024–25'];
+const EVENTS = [
+  'Zimmerman acquitted (Jul 13); Garza post, Cullors hashtag, Tometi co-founds.',
+  'Garner (Jul 17), Michael Brown in Ferguson (Aug 9); BLM Freedom Ride; no indictment (Nov 24).',
+  'Freddie Gray, Baltimore (Apr); DNC resolution endorses "Black lives matter" (Aug 28); BLM rejects it as "business as usual" two days later.',
+  'Dallas ambush kills five officers at a BLM protest. Proud Boys active since 2016.',
+  'Lull: Pew support at 55% (Aug 2017). Fuentes\u2019 groypers emerge; "groyper war" (late 2019).',
+  'George Floyd killed (May 25). 10,600+ events May–Aug; Pew support peaks at 67%. ~$50B corporate pledges begin.',
+  'DNC platform rejects Cullors\u2019 BREATHE/defund amendments without a vote. Gallup: 81% of Black Americans want same or more police.',
+  'Pew support falls to 55%. Election: Clyburn and moderates blame "defund". 10 chapters demand GNF financial accountability (Nov). Proud Boys burn church BLM banner (Dec 12).',
+  'Jan 6. GNF discloses ~$90M raised. Cullors resigns (May). Aug: top-50 firms disbursed ~$1.7B of ~$50B pledged.',
+  '$6M LA compound reported; Cullors\u2019 brother paid $840k. Biden urges funding police. 26 Grassroots chapters sue Bowers over $10M (Sep 1).',
+  'Pew support 51% overall; 81% among Black adults. GNF burned through ~2/3 of the $90M.',
+  'Pew (2025): support 52%; 72% say the post-Floyd focus on race did not improve Black lives. Groyper reach grows online; movement largely institutional residue.',
+];
+const L2 = [.30, .70, .60, .55, .25, 1.0, .90, .75, .55, .45, .30, .25];
+const CELLS = [
+  { label: 'Ground Zero chapters', types: [['vigil',180,.15,.30,.6,4],['street protest',150,.20,.35,1,5],['mutual aid',205,.05,.15,.4,3],['demand to GNF',105,.45,.60,1.3,3]], color: '#c2410c', note: 'Ferguson/Minneapolis organizers; BLM Grassroots.',
+    h: [.20,.20,.21,.21,.20,.20,.21,.22,.22,.22,.22,.22], az: [180,180,182,182,185,180,184,188,190,192,192,192], d: [.05,.03,.05,.08,.10,.04,.08,.15,.20,.25,.30,.30], a: [.5,.95,.85,.7,.3,1,.8,.6,.5,.45,.3,.25] },
+  { label: 'Working Black residents', types: [['church / block talk',190,.30,.45,.8,4],['call for police service',240,.05,.15,1.2,4],['vote',60,.40,.55,.6,3],['protest turnout',160,.20,.30,1,3]], color: '#0f766e', note: 'Support the slogan (~80%) but want same or more police; disengage.',
+    h: [.10,.10,.10,.10,.10,.10,.10,.10,.10,.10,.10,.10], az: [225,225,225,225,226,222,226,228,230,230,230,230], d: [.05,.05,.06,.06,.06,.05,.07,.09,.10,.10,.10,.10], a: [.5,.6,.5,.4,.3,.8,.4,.25,.2,.15,.15,.1] },
+  { label: 'GNF leadership', types: [['fundraising',90,.30,.45,.8,4],['brand statement',60,.60,.75,.6,3],['real estate / spending',100,.05,.15,1.3,3],['insider payment',115,.10,.20,1.5,3]], color: '#1d4ed8', note: 'Global Network Foundation: Cullors, then Bowers.',
+    h: [.50,.50,.50,.52,.52,.55,.55,.55,.54,.52,.52,.52], az: [150,140,130,120,115,105,100,98,95,92,92,92], d: [.05,.08,.10,.15,.20,.35,.55,.75,1.0,1.2,1.1,1.05], a: [.4,.6,.7,.6,.4,1,.9,.8,.7,.5,.3,.2] },
+  { label: 'Defund left (M4BL, Squad)', types: [['BREATHE / platform text',20,.75,.90,1,4],['slogan',45,.60,.75,1.2,4],['council motion',150,.45,.60,.7,3]], color: '#be185d', note: 'BREATHE Act, abolition framing.',
+    h: [.80,.80,.80,.80,.80,.82,.82,.82,.80,.80,.80,.80], az: [20,20,18,18,15,15,15,15,15,15,15,15], d: [.30,.30,.30,.35,.40,.60,.90,1.0,.90,.80,.75,.70], a: [.1,.3,.4,.4,.3,.9,.9,.7,.5,.4,.3,.2] },
+  { label: 'DNC establishment', types: [['resolution / platform',0,.70,.85,.8,3],['campaign message',60,.55,.70,1,4],['police funding',220,.10,.25,1.2,3]], color: '#2563eb', note: 'Resolution 2015, platform 2020, Clyburn/Biden turn.',
+    h: [.70,.70,.70,.70,.70,.72,.72,.72,.70,.70,.70,.70], az: [50,50,48,48,48,45,45,45,45,45,45,45], d: [.50,.45,.35,.35,.40,.30,.45,.60,.65,.70,.70,.70], a: [.1,.2,.5,.4,.2,.8,.9,.8,.5,.4,.3,.4] },
+  { label: 'Corporate / insulated elites', types: [['pledge',60,.55,.70,1.2,4],['ad / logo change',90,.40,.55,1,4],['disbursed dollars',180,.05,.15,.25,3]], color: '#7c3aed', note: 'Pledges vs disbursement.',
+    h: [.60,.60,.60,.60,.60,.62,.62,.62,.60,.60,.60,.60], az: [75,75,75,75,75,70,70,70,70,70,70,70], d: [.40,.40,.40,.40,.40,.70,.90,.95,1.0,.95,.90,.85], a: [.05,.05,.1,.1,.05,1,.8,.5,.3,.2,.1,.1] },
+  { label: 'Proud Boys', types: [['rally / brawl',280,.20,.35,1,4],['banner burning',300,.10,.20,1.3,2],['recruitment post',250,.45,.60,.9,3]], color: '#4b5563', note: 'Street confrontation; banner burning; Jan 6.',
+    h: [null,null,null,.35,.36,.38,.40,.40,.38,.36,.35,.35], az: [null,null,null,290,290,285,282,282,285,290,290,290], d: [null,null,null,1.0,1.1,1.0,1.3,1.4,1.2,1.0,.9,.9], a: [null,null,null,.4,.5,.9,.8,.9,.6,.3,.2,.2] },
+  { label: 'Groyper right', types: [['stream / post',300,.75,.90,1,5],['event crashing',270,.55,.70,.9,3]], color: '#78350f', note: 'Fuentes; openly rejects equal treatment.',
+    h: [null,null,null,null,.85,.85,.85,.85,.85,.85,.85,.85], az: [null,null,null,null,305,305,305,305,305,305,305,305], d: [null,null,null,null,1.4,1.5,1.5,1.5,1.5,1.5,1.5,1.5], a: [null,null,null,null,.3,.3,.3,.6,.4,.5,.6,.6] },
+];
+const ORIGINAL = JSON.parse(JSON.stringify(CELLS));
+// fixed per-faction baselines, so editing one window never moves the others
+CELLS.forEach(c => { const w0 = c.h.findIndex(v => v != null); c.h0 = c.h[w0]; c.az0 = c.az[w0]; });
+const N = WINDOWS.length, TAU = Math.PI * 2, DEG = Math.PI / 180;
+
+// A faction is a cluster of many labelled cells (its acts / expressions), as in the viewer's group cases.
+// Per window the faction-level series act on all its cells: d = departure scale, az = turn, h = height shift.
+function hash(str) { let x = 2166136261; for (const ch of str) x = Math.imul(x ^ ch.charCodeAt(0), 16777619); return ((x >>> 0) % 100000) / 100000; }
+function cellOf(c, w) {
+  if (c.h[w] == null) return null;
+  const dh = c.h[w] - c.h0, daz = c.az[w] - c.az0, out = [];
+  for (const [type, az, lo, hi, k, n] of c.types) for (let i = 0; i < n; i++) {
+    const id = c.label + ':' + type + ':' + (i + 1), u = hash(id), v = hash(id + 'az'), q = hash(id + 'd');
+    out.push({ label: id, faction: c.label, type, color: c.color,
+      height: Math.min(.95, Math.max(0, lo + (hi - lo) * u + dh)),
+      azimuth: (az + daz + (v - .5) * 16) * DEG,
+      departure: Math.max(0, c.d[w] * k * (.8 + .4 * q) + .02 * Math.sin(w * 1.3 + 6 * q)),
+      activation: c.a[w] });
+  }
+  return out;
+}
+const cellsAt = w => CELLS.flatMap(c => cellOf(c, w) || []);
+// theory (x1, x2, h) → three.js (x, y=h, z); azimuth counter-clockwise seen from above
+const world = (r, az, h) => new THREE.Vector3(r * Math.cos(az), h, -r * Math.sin(az));
+
+// ---- tent / shadow radius (port of cells.js shadowGap inner loop) ----
+function shadowRho(pts, z, phi, nmu = 28) {
+  const r0 = 1 - z, ux = Math.cos(phi), uy = Math.sin(phi); let rho = r0;
+  for (const [px, py, ph] of pts) {
+    let lam = Math.min(1, (1 - z) / (1 - ph)); if (ph > 0) lam = Math.min(lam, z / ph); lam = Math.max(0, Math.min(1, lam));
+    const cdu = ux * px + uy * py, perp2 = px * px + py * py - cdu * cdu;
+    for (let k = 0; k < nmu; k++) { const mu = lam * k / (nmu - 1), rad = r0 - mu * (1 - ph); if (rad < 0) continue; const disc = rad * rad - mu * mu * perp2; if (disc < 0) continue; const e = mu * cdu + Math.sqrt(disc); if (e > rho) rho = e; }
+  }
+  return rho;
+}
+const tentPts = cells => cells.map(c => { const r = 1 - c.height + c.departure; return [r * Math.cos(c.azimuth), r * Math.sin(c.azimuth), c.height]; });
+function gapOf(cells, nz = 32, nphi = 64, nmu = 14) {
+  const pts = tentPts(cells); let g = 0; const dphi = TAU / nphi;
+  for (let i = 0; i < nz; i++) { const z = (i + .5) / nz, r0 = 1 - z; for (let j = 0; j < nphi; j++) { const rho = shadowRho(pts, z, (j + .5) * dphi, nmu); g += .5 * (rho * rho - r0 * r0) * dphi / nz; } }
+  return g;
+}
+// ---- opposed interior: direction-only threshold T(phi) (port of interiorShare) ----
+function oppT(cells, phi) {
+  let T = Infinity;
+  for (const c of cells) { const depth = 1 - c.height, R = (depth + c.departure) / depth, co = Math.cos(phi - c.azimuth); if (R > 1 && co < 0) T = Math.min(T, 1 / (R * -co)); }
+  return T;
+}
+function iotaOf(cells, n = 720) { let s = 0; for (let j = 0; j < n; j++) { const T = oppT(cells, (j + .5) / n * TAU); if (T < 1) s += 1 - T * T; } return s / n; }
+
+// ---- per-faction attribution: Shapley value of each cell's move on Δg (a declared viewer choice) ----
+function attribution(w) {
+  if (w === 0) return null;
+  const a = CELLS.map(c => cellOf(c, w - 1)), b = CELLS.map(c => cellOf(c, w)), n = a.length, v = new Map();
+  const fact = k => k <= 1 ? 1 : k * fact(k - 1);
+  const val = mask => { if (!v.has(mask)) v.set(mask, gapOf(a.flatMap((c, i) => (mask >> i & 1 ? b[i] : c) || []), 16, 48, 10)); return v.get(mask); };
+  const phi = new Array(n).fill(0);
+  for (let mask = 0; mask < 1 << n; mask++) {
+    let k = 0; for (let i = 0; i < n; i++) k += mask >> i & 1;
+    const wt = fact(k) * fact(n - k - 1) / fact(n);
+    for (let i = 0; i < n; i++) if (!(mask >> i & 1)) phi[i] += wt * (val(mask) - val(mask | 1 << i));
+  }
+  return phi;
+}
+
+// ---- readings for every window ----
+function readings() {
+  const gaps = [], out = [];
+  for (let w = 0; w < N; w++) gaps.push(gapOf(cellsAt(w)));
+  for (let w = 0; w < N; w++) {
+    const r = { l1: 1, l2: L2[w], gap: gaps[w], iota: iotaOf(cellsAt(w)) };
+    if (w === 0) { r.status = 'Unsigned — no start record'; }
+    else { r.dg = gaps[w - 1] - gaps[w]; r.l3 = Math.tanh(r.dg / .15); r.v = r.l2 * r.l3; r.status = 'Reading'; }
+    out.push(r);
+  }
+  return out;
+}
+
+// ---- materials ----
+const M = {
+  cone: new THREE.MeshStandardMaterial({ name: 'reference_cone', color: '#d8d4c7', roughness: .9, transparent: true, opacity: .35, side: THREE.DoubleSide, depthWrite: false }),
+  coneLine: new THREE.LineBasicMaterial({ name: 'cone_edge', color: '#8a8678' }),
+  exterior: new THREE.MeshStandardMaterial({ name: 'exterior_residual', color: '#e0893a', roughness: .8, transparent: true, opacity: .16, side: THREE.DoubleSide, depthWrite: false }),
+  interior: new THREE.MeshStandardMaterial({ name: 'opposed_interior', color: '#3b6fd1', roughness: .7, transparent: true, opacity: .55, side: THREE.DoubleSide }),
+  apex: new THREE.MeshStandardMaterial({ name: 'apex_A', color: '#1c1c1a', roughness: .5 }),
+  pole: new THREE.MeshStandardMaterial({ name: 'pole', color: '#5d5b54', roughness: .8 }),
+};
+const cellMats = CELLS.map(c => new THREE.PointsMaterial({ name: 'cell_' + c.label.replace(/\W+/g, '_'), color: c.color, size: 5, sizeAttenuation: false }));
+
+// ---- static scene ----
+const root = new THREE.Group(); root.name = 'obelisk';
+const L = {};
+for (const k of ['cone', 'cells', 'exterior', 'interior', 'poles', 'lattice', 'occupied']) { L[k] = new THREE.Group(); L[k].name = k; root.add(L[k]); }
+
+const cone = new THREE.Mesh(new THREE.ConeGeometry(1, 1, 96, 1, true), M.cone); cone.name = 'reference_cone_C'; cone.position.y = .5; L.cone.add(cone);
+const rim = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 96 }, (_, i) => world(1, i / 96 * TAU, 0.001))), M.coneLine); rim.name = 'cone_rim'; L.cone.add(rim);
+for (let k = 0; k < 12; k++) { const a = k / 12 * TAU, gl = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 1, 0), world(1, a, 0.001)]), M.coneLine); gl.name = 'cone_generator_' + k; L.cone.add(gl); }
+const apex = new THREE.Points(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 1, 0)]), new THREE.PointsMaterial({ name: 'apex_A', color: '#1c1c1a', size: 5, sizeAttenuation: false })); apex.name = 'apex_A'; L.cone.add(apex);
+
+const POLES = [['global', 0], ['output', 90], ['local', 180], ['input', 270]];
+const poleAnchors = [];
+for (const [name, deg] of POLES) {
+  const p = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, .45, 8), M.pole); p.name = 'axis_' + name;
+  p.rotation.z = Math.PI / 2; p.rotation.y = deg * DEG; p.position.copy(world(1.25, deg * DEG, 0.002));
+  L.poles.add(p); poleAnchors.push({ text: name + ' ' + deg + '°', pos: world(1.5, deg * DEG, 0.002), below: true });
+}
+const hAxis = new THREE.Mesh(new THREE.CylinderGeometry(.004, .004, 1, 8), M.pole); hAxis.name = 'axis_height'; hAxis.position.y = .5; L.poles.add(hAxis);
+poleAnchors.push({ text: 'A · constitutive', pos: new THREE.Vector3(0, 1.06, 0) });
+
+stage.setObject(root);
+// frame on the cone and shift the image right of the panel
+let refitStage = null;
+{
+  const cam = stage._camera, ctl = stage._controls, PANEL = 304;
+  ctl.target.set(0, .45, 0); cam.position.set(2.6, 1.9, 3.2); cam.near = .02; cam.far = 100; ctl.update();
+  const DIR = new THREE.Vector3(2.6, 1.45, 3.2).normalize(), BASE = new THREE.Vector3(2.6, 1.45, 3.2).length();
+  let userMoved = false;
+  ctl.addEventListener('start', () => { userMoved = true; });
+  // Keep the 1.5-radius axis ring (and the cone's apex) inside the frame at any aspect:
+  // a fixed vertical FOV leaves a narrow phone viewport far too tight horizontally.
+  const fit = () => {
+    const r = stage.getBoundingClientRect(); if (!r.width) return;
+    const off = r.width > 700 ? PANEL / 2 : 0;
+    cam.setViewOffset(r.width, r.height, -off, 0, r.width, r.height);
+    cam.updateProjectionMatrix();
+    if (userMoved) return;
+    const tanV = Math.tan(cam.fov * DEG / 2), tanH = tanV * (r.width / r.height);
+    const dist = Math.max(BASE, 1.55 / tanH, 1.15 / tanV);
+    if (Math.abs(dist - cam.position.distanceTo(ctl.target)) > 1e-3) {
+      cam.position.copy(ctl.target).add(DIR.clone().multiplyScalar(dist));
+      ctl.update();
+    }
+  };
+  new ResizeObserver(fit).observe(stage); fit();
+  // The element's own ResizeObserver can report a stale box on the frame a layout class
+  // changes (bottom-sheet open/close), leaving the canvas one size behind. Call the size
+  // and the framing explicitly once the new box has settled.
+  refitStage = () => {
+    const w = stage.clientWidth || 1, h = stage.clientHeight || 1;
+    stage._renderer.setSize(w, h);
+    stage._camera.aspect = w / h; fit();
+  };
+}
+
+// ---- dynamic geometry ----
+function tentMesh(cells, NZ = 40, NP = 120) {
+  const pts = tentPts(cells), pos = [], idx = [];
+  for (let i = 0; i <= NZ; i++) { const z = i / NZ; for (let j = 0; j <= NP; j++) { const phi = j / NP * TAU, r = shadowRho(pts, z, phi) + .002; pos.push(r * Math.cos(phi), z, -r * Math.sin(phi)); } }
+  for (let i = 0; i < NZ; i++) for (let j = 0; j < NP; j++) { const a = i * (NP + 1) + j, b = a + NP + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+  const c0 = pos.length / 3; pos.push(0, .001, 0);
+  for (let j = 0; j < NP; j++) idx.push(c0, j + 1, j);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+function interiorMesh(cells, NT = 16, NP = 360) {
+  // inner ruled surface (radius T·t at depth t) plus base annulus [T,1]; the lateral part lies on C
+  const pos = [], idx = [], T = [];
+  for (let j = 0; j <= NP; j++) T.push(Math.min(1, oppT(cells, j / NP * TAU)));
+  for (let i = 0; i <= NT; i++) { const t = i / NT; for (let j = 0; j <= NP; j++) { const phi = j / NP * TAU, r = T[j] * t * .995; pos.push(r * Math.cos(phi), 1 - t, -r * Math.sin(phi)); } }
+  for (let i = 0; i < NT; i++) for (let j = 0; j < NP; j++) { if (T[j] >= 1 && T[j + 1] >= 1) continue; const a = i * (NP + 1) + j, b = a + NP + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+  const base = pos.length / 3;
+  for (let j = 0; j <= NP; j++) { const phi = j / NP * TAU; pos.push(T[j] * Math.cos(phi), .003, -T[j] * Math.sin(phi), Math.cos(phi) * .998, .003, -Math.sin(phi) * .998); }
+  for (let j = 0; j < NP; j++) { if (T[j] >= 1 && T[j + 1] >= 1) continue; const a = base + 2 * j; idx.push(a, a + 1, a + 2, a + 2, a + 1, a + 3); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+// ---- cubic lattice over the space: cubes of side Q, x,z in [-X, X], height in [0, 1] ----
+const Q = .25, X = 2.5, NX = Math.round(2 * X / Q), NY = Math.round(1 / Q);
+{
+  const v = [];
+  for (let k = 0; k <= NY; k++) for (let j = 0; j <= NX; j++) { const y = k * Q, z = -X + j * Q; v.push(-X, y, z, X, y, z); }
+  for (let k = 0; k <= NY; k++) for (let i = 0; i <= NX; i++) { const y = k * Q, x = -X + i * Q; v.push(x, y, -X, x, y, X); }
+  for (let i = 0; i <= NX; i++) for (let j = 0; j <= NX; j++) { const x = -X + i * Q, z = -X + j * Q; v.push(x, 0, z, x, 1, z); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+  const lat = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ name: 'lattice', color: '#1c1c1a', transparent: true, opacity: .06, depthWrite: false })); lat.name = 'lattice'; L.lattice.add(lat);
+}
+const boxEdges = new THREE.EdgesGeometry(new THREE.BoxGeometry(Q, Q, Q));
+const cubeOf = p => [Math.floor((p.x + X) / Q), Math.min(NY - 1, Math.floor(p.y / Q)), Math.floor((p.z + X) / Q)];
+const cubeCenter = ([i, k, j]) => new THREE.Vector3(-X + (i + .5) * Q, (k + .5) * Q, -X + (j + .5) * Q);
+const BANDS = ['material (0–0.25)', 'lower-middle (0.25–0.5)', 'upper-middle (0.5–0.75)', 'constitutive (0.75–1, toward A)'];
+const POLE_NAMES = [[0, 'global'], [90, 'output'], [180, 'local'], [270, 'input'], [360, 'global']];
+function azWords(deg) {
+  deg = ((deg % 360) + 360) % 360; const k = Math.floor(deg / 90), a = POLE_NAMES[k], b = POLE_NAMES[k + 1], t = (deg - a[0]) / 90;
+  return t < .15 ? a[1] : t > .85 ? b[1] : `between ${a[1]} and ${b[1]}, nearer ${t < .5 ? a[1] : b[1]}`;
+}
+let selCube = null, band = 0, occByCube = new Map();
+function cubeTheory(c) {
+  // theory coordinates (x1, x2) = (x, -z); a cell point is (x, h, z) in the scene
+  const ctr = cubeCenter(c), corners = [];
+  for (const dx of [-.5, .5]) for (const dy of [-.5, .5]) for (const dz of [-.5, .5]) corners.push([ctr.x + dx * Q, ctr.y + dy * Q, ctr.z + dz * Q]);
+  const inC = ([x, y, z]) => Math.hypot(x, z) <= 1 - y;
+  const nIn = corners.filter(inC).length;
+  const r = Math.hypot(ctr.x, ctr.z), az = Math.atan2(-ctr.z, ctr.x) / DEG, dep = r - (1 - ctr.y);
+  return { ctr, r, az: (az + 360) % 360, dep, inside: nIn === 8, straddle: nIn > 0 && nIn < 8 };
+}
+function explainCube() {
+  const el = $('cube'); if (!selCube) { el.innerHTML = '<div class="note">No cube selected.</div>'; return; }
+  const t = cubeTheory(selCube), cells = cellsAt(W), here = occByCube.get(selCube.join(',')) || [];
+  const pts = tentPts(cells), phi = Math.atan2(-t.ctr.z, t.ctr.x), rho = shadowRho(pts, t.ctr.y, phi);
+  const inS = t.r <= rho, T = oppT(cells, phi), opposed = t.r <= 1 - t.ctr.y && t.r / (1 - t.ctr.y) >= Math.min(1, T);
+  const lines = [];
+  lines.push(`<div><strong>Cube [${selCube.join(', ')}]</strong> · height ${(selCube[1] * Q).toFixed(2)}–${((selCube[1] + 1) * Q).toFixed(2)}, ${BANDS[selCube[1]]}</div>`);
+  lines.push(`<div>Direction ${t.az.toFixed(0)}°: ${azWords(t.az)}. Axis distance ${t.r.toFixed(2)}; departure at its centre ${t.dep >= 0 ? t.dep.toFixed(2) : 'n/a (inside C)'}.</div>`);
+  const region = t.inside ? (opposed ? 'Wholly inside C, and in the opposed part of the interior (some cell faces away from it, seen from A).' : 'Wholly inside C, in the accounted interior (no present cell opposes it).')
+    : t.straddle ? 'Cut by the cone surface: part inside C, part outside.' + (inS ? ' Its centre lies in the drawn region S.' : '')
+    : inS ? 'Outside C and inside the drawn region S: this is exterior residual (counts toward the gap).' : 'Outside C and outside S: not part of the gap under the tent drawing.';
+  lines.push(`<div>${region}</div>`);
+  if (here.length) {
+    lines.push(`<div style="margin-top:2px"><strong>${here.length} cell${here.length > 1 ? 's' : ''} here</strong></div>`);
+    const byType = {}; here.forEach(c => { const k = c.faction + ' · ' + c.type; (byType[k] = byType[k] || []).push(c); });
+    for (const [k, cs] of Object.entries(byType)) {
+      const c = cs[0], F = CELLS.find(f => f.label === c.faction), ty = F.types.find(x => x[0] === c.type);
+      lines.push(`<div style="display:flex;gap:5px"><span class="sw" style="background:${c.color};flex:none;margin-top:3px"></span><span><strong>${k}</strong> ×${cs.length}. Its type is placed at height ${ty[2]}–${ty[3]} and ${ty[1]}° (${azWords(ty[1])}); this window the faction's departure scale is ${F.d[W].toFixed(2)}, giving departure ${cs.map(x => x.departure.toFixed(2)).join(', ')}. Activation supplied: ${c.activation.toFixed(2)}${c.activation <= .04 ? ' (would fall under a 0.04 presence gate)' : ''}.</span></div>`);
+    }
+  } else {
+    let why;
+    if (t.inside) why = 'Nothing is placed inside the reference cone: a cell sits on or outside its lateral surface (THEORY §2–3).';
+    else {
+      const k = selCube[1], lo = k * Q, hi = lo + Q, cand = [];
+      for (const F of CELLS) { if (F.h[W] == null) continue; const dh = F.h[W] - F.h0, daz = F.az[W] - F.az0;
+        for (const ty of F.types) { const tlo = ty[2] + dh, thi = ty[3] + dh, a = ty[1] + daz, dA = Math.abs(((t.az - a + 540) % 360) - 180);
+          if (thi >= lo && tlo <= hi && dA <= 8 + Q / Math.max(t.r, .1) / DEG) cand.push({ F, ty, dep: F.d[W] * ty[4] }); } }
+      if (!cand.length) why = 'No act type in this run is placed at this height band and direction, so no cell lands here.';
+      else why = 'Act types at this height and direction sit at a different distance: ' + cand.map(c => `${c.F.label} · ${c.ty[0]} at departure ≈${c.dep.toFixed(2)}`).join('; ') + `. This cube's centre is at departure ${t.dep.toFixed(2)}.`;
+      const absent = CELLS.filter(F => F.h[W] == null).map(F => F.label);
+      if (absent.length) why += ' Not yet present this window: ' + absent.join(', ') + '.';
+    }
+    lines.push(`<div><strong>No cell here.</strong> ${why}</div>`);
+  }
+  el.innerHTML = lines.join('');
+}
+function drawOccupancy(cells) {
+  clear(L.occupied); occByCube = new Map();
+  for (const c of cells) { const p = world(1 - c.height + c.departure, c.azimuth, c.height), key = cubeOf(p).join(','); if (!occByCube.has(key)) occByCube.set(key, []); occByCube.get(key).push(c); }
+  for (const [key, cs] of occByCube) {
+    const cnt = {}; cs.forEach(c => cnt[c.color] = (cnt[c.color] || 0) + 1); const col = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0][0];
+    const e = new THREE.LineSegments(boxEdges, new THREE.LineBasicMaterial({ name: 'occupied_cube', color: col, transparent: true, opacity: .35, depthWrite: false }));
+    e.name = 'occupied_cube_' + key.replace(/,/g, '_'); e.position.copy(cubeCenter(key.split(',').map(Number))); L.occupied.add(e);
+  }
+  if (selCube) { const e = new THREE.LineSegments(boxEdges, new THREE.LineBasicMaterial({ name: 'selected_cube', color: '#1c1c1a' })); e.name = 'selected_cube'; e.position.copy(cubeCenter(selCube)); e.scale.setScalar(1.01); L.occupied.add(e); }
+}
+// ---- coupling matrix M(w) over present factions: a DECLARED SYNTHETIC OPERATOR for this simulation only ----
+// Not part of the theory: THEORY §8 says no activation-driven motion law follows from the definitions.
+// It summarises the simulated one-step change of faction departures; it predicts nothing.
+const KAPPA = .35;
+function couplingMatrix(w) {
+  const F = CELLS.filter(f => f.h[w] != null);
+  // k_ij: activation-weighted pull of j on i. Each row is normalised by 1 + Σ|k_ij| and scaled by i's persistence p_i,
+  // so with no drift (all p = 1) ρ(M) ≤ 1; ρ > 1 only when departures are actually growing.
+  const K = F.map((fi, i) => F.map((fj, j) => i === j ? 1 : KAPPA * fj.a[w] * Math.cos((fi.az[w] - fj.az[w]) * DEG) * Math.exp(-2 * Math.abs(fi.h[w] - fj.h[w]))));
+  const M = F.map((fi, i) => {
+    const prev = w > 0 && fi.d[w - 1] != null ? fi.d[w - 1] : null, p = prev == null ? 1 : Math.min(2, fi.d[w] / Math.max(.02, prev));
+    const norm = K[i].reduce((s, v) => s + Math.abs(v), 0);
+    return K[i].map(v => p * v / norm);
+  });
+  return { F, M, signed: w > 0 };
+}
+// Eigenvalues: Faddeev–LeVerrier characteristic polynomial, then Durand–Kerner roots.
+function eigenvalues(M) {
+  const n = M.length; if (!n) return [];
+  const mul = (A, B) => A.map((r, i) => B[0].map((_, j) => r.reduce((s, _, k) => s + A[i][k] * B[k][j], 0)));
+  const c = [1]; let Mk = M.map(r => r.map(() => 0));
+  for (let k = 1; k <= n; k++) {
+    const P = mul(M, Mk.map((r, i) => r.map((v, j) => v + (i === j ? c[k - 1] : 0))));
+    const tr = P.reduce((s, r, i) => s + r[i], 0);
+    c.push(-tr / k); Mk = P.map(r => r.slice());
+  }
+  // c: monic coefficients, x^n + c1 x^{n-1} + ... + cn
+  const z = Array.from({ length: n }, (_, k) => [Math.cos(2 * Math.PI * k / n + .4) * (1 + .3), Math.sin(2 * Math.PI * k / n + .4) * 1.3]);
+  const cm = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+  const cd = (a, b) => { const d = b[0] * b[0] + b[1] * b[1] || 1e-18; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; };
+  const pv = x => c.reduce((acc, ci) => { const t = cm(acc, x); return [t[0] + ci, t[1]]; }, [0, 0]);
+  for (let it = 0; it < 500; it++) {
+    let moved = 0;
+    for (let i = 0; i < n; i++) {
+      let den = [1, 0]; for (let j = 0; j < n; j++) if (j !== i) den = cm(den, [z[i][0] - z[j][0], z[i][1] - z[j][1]]);
+      const dz = cd(pv(z[i]), den); z[i] = [z[i][0] - dz[0], z[i][1] - dz[1]]; moved = Math.max(moved, Math.hypot(dz[0], dz[1]));
+    }
+    if (moved < 1e-12) break;
+  }
+  return z.map(([re, im]) => [re, Math.abs(im) < 1e-9 ? 0 : im]);
+}
+function drawSpectrum() {
+  const cv = $('spec'), dpr = window.devicePixelRatio || 1, Wc = cv.clientWidth, Hc = cv.clientHeight;
+  if (cv.width !== Math.round(Wc * dpr) || cv.height !== Math.round(Hc * dpr)) { cv.width = Math.round(Wc * dpr); cv.height = Math.round(Hc * dpr); }
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, Wc, Hc);
+  const { F, M, signed } = couplingMatrix(W), ev = eigenvalues(M), rho = Math.max(0, ...ev.map(([a, b]) => Math.hypot(a, b)));
+  const R = Math.max(1.6, rho * 1.15), sc = Math.min(Wc, Hc) / 2 / R, cx = Wc / 2, cy = Hc / 2, P = (re, im) => [cx + re * sc, cy - im * sc];
+  g.lineWidth = 1; g.strokeStyle = '#e4e1d8'; g.beginPath();
+  for (let u = -Math.floor(R * 2) / 2; u <= R; u += .5) { const [x] = P(u, 0), [, y] = P(0, u); g.moveTo(Math.round(x) + .5, 0); g.lineTo(Math.round(x) + .5, Hc); g.moveTo(0, Math.round(y) + .5); g.lineTo(Wc, Math.round(y) + .5); }
+  g.stroke();
+  g.strokeStyle = '#8a8678'; g.beginPath(); g.moveTo(0, Math.round(cy) + .5); g.lineTo(Wc, Math.round(cy) + .5); g.moveTo(Math.round(cx) + .5, 0); g.lineTo(Math.round(cx) + .5, Hc); g.stroke();
+  g.strokeStyle = '#1c1c1a'; g.setLineDash([3, 3]); g.beginPath(); g.arc(cx, cy, sc, 0, 2 * Math.PI); g.stroke(); g.setLineDash([]);
+  g.font = '10px ui-monospace, Menlo, monospace'; g.fillStyle = '#5d5b54'; g.fillText('|λ| = 1', cx + sc * .72 + 4, cy - sc * .72 - 2); g.fillText('Re', Wc - 18, cy - 4); g.fillText('Im', cx + 4, 11);
+  // trail of ρ over windows on the real axis is noisy; show prior window's spectrum faintly instead
+  if (W > 0) { const pe = eigenvalues(couplingMatrix(W - 1).M); g.fillStyle = 'rgba(28,28,26,.18)'; for (const [a, b] of pe) { const [x, y] = P(a, b); g.beginPath(); g.arc(x, y, 3, 0, 2 * Math.PI); g.fill(); } }
+  window.__spec = { W, M, ev, trace: M.reduce((t, r, i) => t + r[i], 0), evSum: ev.reduce((t, e) => t + e[0], 0) };
+  for (const [a, b] of ev) { const [x, y] = P(a, b), out = signed && Math.hypot(a, b) > 1; g.fillStyle = out ? '#a33a1e' : '#1c1c1a'; g.beginPath(); g.arc(x, y, 4, 0, 2 * Math.PI); g.fill(); }
+  const cplx = ev.filter(([, b]) => b > 0).length;
+  $('s-rho').textContent = signed ? rho.toFixed(3) : '—';
+  $('s-read').textContent = !signed ? 'Unsigned — no start record' : rho > 1.005 ? 'departures amplify (gap self-sustaining)' : rho < .995 ? 'departures decay toward C' : 'neutral';
+  $('s-read').className = !signed ? '' : rho > 1.005 ? 'neg' : rho < .995 ? 'pos' : '';
+  $('s-note').textContent = `M is ${F.length}×${F.length} over factions present in W${W + 1}: row i = faction i's persistence (d now / d before) times a normalised mix of itself and the others' activation-weighted pull (direction alignment, height closeness). No drift gives ρ ≤ 1. Red = |λ| > 1. ${cplx ? cplx + ' complex pair' + (cplx > 1 ? 's' : '') + ': oscillation (ebb and flow).' : 'All real: no oscillation.'} Grey = previous window. A declared synthetic operator (κ = ${KAPPA}), not a theory law: THEORY §8 derives no activation-driven dynamics.`;
+}
+window.addEventListener('resize', () => drawSpectrum());
+function clear(group) { for (const o of [...group.children]) { group.remove(o); if (o.geometry !== boxEdges) o.geometry?.dispose(); } }
+
+let W = 0, R = readings(), sel = 0, cellAnchors = [];
+const $ = id => document.getElementById(id);
+const f3 = x => x == null ? '—' : x.toFixed(3);
+const signed = x => x == null ? '—' : `<span class="${x < 0 ? 'neg' : x > 0 ? 'pos' : ''}">${x > 0 ? '+' : ''}${x.toFixed(3)}</span>`;
+
+function draw() {
+  const cells = cellsAt(W);
+  clear(L.exterior); clear(L.interior); clear(L.cells);
+  const ext = new THREE.Mesh(tentMesh(cells), M.exterior); ext.name = 'drawn_region_S_tent'; L.exterior.add(ext);
+  const int = new THREE.Mesh(interiorMesh(cells), M.interior); int.name = 'opposed_interior'; L.interior.add(int);
+  drawOccupancy(cells);
+  cellAnchors = [];
+  CELLS.forEach((cc, i) => {
+    const cs = cellOf(cc, W); if (!cs) return;
+    const pts = cs.map(c => world(1 - c.height + c.departure, c.azimuth, c.height));
+    const m = new THREE.Points(new THREE.BufferGeometry().setFromPoints(pts), cellMats[i]); m.name = 'cells_' + cc.label.replace(/\W+/g, '_');
+    L.cells.add(m);
+    const cen = pts.reduce((a, p) => a.add(p), new THREE.Vector3()).multiplyScalar(1 / pts.length);
+    cellAnchors.push({ text: cc.label + ' (' + cs.length + ')', pos: cen, color: cc.color });
+  });
+  for (const o of [...L.exterior.children, ...L.interior.children]) o.receiveShadow = true;
+  const r = R[W];
+  $('wname').textContent = `W${W + 1} · ${WINDOWS[W]}`;
+  $('wevent').textContent = EVENTS[W];
+  $('r-l1').textContent = '1 (operative)';
+  $('r-l2').textContent = r.l2.toFixed(2);
+  $('r-gap').textContent = f3(r.gap);
+  $('r-dg').innerHTML = signed(r.dg);
+  $('r-l3').innerHTML = signed(r.l3);
+  $('r-v').innerHTML = signed(r.v);
+  $('r-status').textContent = r.status + (r.v != null ? (r.v < 0 ? ' — gap grew' : r.v > 0 ? ' — gap shrank' : '') : '');
+  $('r-iota').textContent = (r.iota * 100).toFixed(1) + '%';
+  drawAttribution();
+  explainCube();
+  drawSpectrum();
+  syncEditor();
+}
+
+function drawAttribution() {
+  const r = R[W], el = $('attr'), phi = attribution(W);
+  if (!phi) { el.innerHTML = '<div class="note">No reading at W1 — nothing to attribute.</div>'; $('attr-note').textContent = ''; return; }
+  const sum = phi.reduce((s, x) => s + x, 0);
+  const vi = phi.map(p => Math.abs(sum) > 1e-6 ? r.v * p / sum : 0);
+  const max = Math.max(.05, ...vi.map(Math.abs));
+  el.innerHTML = CELLS.map((c, i) => {
+    const x = vi[i], pct = Math.abs(x) / max * 50, absent = c.h[W] == null;
+    if (absent) return `<div style="display:grid;grid-template-columns:118px 1fr;gap:6px;color:#8a8678"><span style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${c.label}</span><span>not yet present</span></div>`;
+    return `<div style="display:grid;grid-template-columns:118px 1fr 48px;align-items:center;gap:6px">
+      <span style="display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis"><span class="sw" style="background:${c.color};flex:none"></span>${c.label}</span>
+      <span style="position:relative;height:10px;background:#ebe8de"><span style="position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#8a8678"></span><span style="position:absolute;top:0;bottom:0;${x < 0 ? `right:50%` : `left:50%`};width:${pct}%;background:${x < 0 ? '#a33a1e' : '#2c6b3a'}"></span></span>
+      <span style="text-align:right;font-variant-numeric:tabular-nums" class="${x < 0 ? 'neg' : x > 0 ? 'pos' : ''}">${x > 0 ? '+' : ''}${x.toFixed(3)}</span></div>`;
+  }).join('');
+  $('attr-note').textContent = `Shares sum to V = ${r.v.toFixed(3)}. Each faction's share of Δg is its Shapley value over which cells moved from W${W} to W${W + 1}; V is split in proportion. A viewer decomposition, not causation (THEORY §6). Red = grew the gap.`;
+}
+
+// ---- labels overlay ----
+const labelsEl = $('labels'); let showLabels = true;
+function tickLabels() {
+  const cam = stage._camera, rect = stage.getBoundingClientRect(), wrap = $('wrap').getBoundingClientRect();
+  const items = [...(L.poles.visible ? poleAnchors : []), ...(L.cells.visible ? cellAnchors : [])];
+  while (labelsEl.children.length < items.length) labelsEl.appendChild(document.createElement('div'));
+  const els = [...labelsEl.children], placed = [];
+  const pts = items.map((it, i) => { const v = it.pos.clone().project(cam); return { it, i, v, x: rect.left - wrap.left + (v.x + 1) / 2 * rect.width, y: rect.top - wrap.top + (1 - v.y) / 2 * rect.height + (it.below ? 22 : 0) }; }).sort((a, b) => a.y - b.y);
+  els.forEach(el => el.style.display = 'none');
+  const vw = wrap.width;
+  if (showLabels && cam) for (const p of pts) {
+    if (p.v.z > 1) continue; const el = els[p.i];
+    el.style.display = ''; el.textContent = p.it.text; el.style.color = p.it.color || '#5d5b54';
+    const w = el.offsetWidth, h = 16; let y = p.y;
+    for (let tries = 0; tries < 8; tries++) { const hit = placed.find(q => Math.abs(q.x - p.x) < (q.w + w) / 2 + 4 && Math.abs(q.y - y) < h); if (!hit) break; y = hit.y + h; }
+    // never let a label leave the viewport (axis labels sit at radius 1.5 and can project off-edge)
+    const x = Math.min(Math.max(p.x, w / 2 + 2), vw - w / 2 - 2);
+    placed.push({ x, y, w });
+    el.style.left = x + 'px'; el.style.top = y + 'px';
+  }
+  requestAnimationFrame(tickLabels);
+}
+requestAnimationFrame(tickLabels);
+
+// ---- controls ----
+$('win').addEventListener('input', e => { W = +e.target.value - 1; draw(); });
+document.querySelectorAll('[data-layer]').forEach(cb => cb.addEventListener('change', () => {
+  const k = cb.dataset.layer; if (k === 'labels') showLabels = cb.checked; else L[k].visible = cb.checked;
+}));
+const sel$ = $('cellSel');
+CELLS.forEach((c, i) => { const o = document.createElement('option'); o.value = i; o.textContent = c.label; sel$.appendChild(o); });
+sel$.addEventListener('change', () => { sel = +sel$.value; syncEditor(); });
+const fields = [['h', 'e-h', 'v-h', x => x.toFixed(2)], ['az', 'e-az', 'v-az', x => x + '°'], ['d', 'e-d', 'v-d', x => x.toFixed(2)], ['a', 'e-a', 'v-a', x => x.toFixed(2)]];
+function syncEditor() {
+  const c = CELLS[sel];
+  const absent = c.h[W] == null;
+  for (const [k, id, vid, fmt] of fields) { $(id).disabled = absent; if (!absent) { $(id).value = c[k][W]; $(vid).textContent = fmt(c[k][W]); } else $(vid).textContent = '—'; }
+  const edited = CELLS.some((c, i) => ['h', 'az', 'd', 'a'].some(k => c[k].some((v, w) => v !== ORIGINAL[i][k][w])));
+  $('edited').textContent = edited ? 'Edited — readings recomputed' : 'Simulated run';
+}
+let pending = 0;
+for (const [k, id] of fields) $(id).addEventListener('input', e => {
+  CELLS[sel][k][W] = +e.target.value;
+  cancelAnimationFrame(pending); pending = requestAnimationFrame(() => { R = readings(); draw(); });
+});
+$('reset').addEventListener('click', () => { CELLS.forEach((c, i) => Object.assign(c, JSON.parse(JSON.stringify(ORIGINAL[i])))); R = readings(); draw(); });
+
+// ---- mobile bottom sheet (narrow viewports only; the default state is set in CSS) ----
+{
+  const btn = $('sheet');
+  const isOpen = () => document.body.classList.contains('sheet-open');
+  const setOpen = open => {
+    document.body.classList.toggle('sheet-open', open);
+    btn.textContent = open ? 'Hide panel' : 'Show panel';
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    // the spectrum canvas has no box while the sheet is shut, so redraw once it does
+    if (open) setTimeout(drawSpectrum, 0);
+    // setTimeout, not requestAnimationFrame: rAF can be throttled when the page is not
+    // compositing, which would leave the canvas at the previous box.
+    setTimeout(() => refitStage(), 0);
+    setTimeout(() => { refitStage(); if (open) drawSpectrum(); }, 120);
+  };
+  btn.addEventListener('click', () => setOpen(!isOpen()));
+  setOpen(false);
+}
+
+BANDS.forEach((b, k) => { const btn = document.createElement('button'); btn.textContent = ['0–.25', '.25–.5', '.5–.75', '.75–1'][k]; btn.title = b; btn.style.flex = '1'; btn.onclick = () => { band = k; [...$('bands').children].forEach((x, i) => x.style.fontWeight = i === k ? '700' : '400'); }; $('bands').appendChild(btn); });
+$('bands').children[0].style.fontWeight = '700';
+{
+  const canvas = stage._renderer.domElement, ray = new THREE.Raycaster(); ray.params.Points.threshold = .04;
+  let down = null;
+  canvas.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
+  canvas.addEventListener('pointerup', e => {
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
+    const r = canvas.getBoundingClientRect(), ndc = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+    ray.setFromCamera(ndc, stage._camera);
+    const hit = L.cells.visible && ray.intersectObjects(L.cells.children, false)[0];
+    let p = hit ? hit.point.clone() : null;
+    if (hit) { const a = hit.object.geometry.attributes.position; p = new THREE.Vector3().fromBufferAttribute(a, hit.index); }
+    else { const pl = new THREE.Plane(new THREE.Vector3(0, 1, 0), -(band + .5) * Q), q = new THREE.Vector3(); if (ray.ray.intersectPlane(pl, q)) p = q; }
+    if (!p || Math.abs(p.x) >= X || Math.abs(p.z) >= X) return;
+    selCube = cubeOf(p); drawOccupancy(cellsAt(W)); explainCube();
+  });
+}
+draw();
+</script>
+
+
+</body></html>

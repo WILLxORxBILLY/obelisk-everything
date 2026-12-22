@@ -1,0 +1,1 @@
+Systems: the ideal system contains no commands, no rules, only: a description of the world (is) and a description of the world as it should be (ought-to-be)

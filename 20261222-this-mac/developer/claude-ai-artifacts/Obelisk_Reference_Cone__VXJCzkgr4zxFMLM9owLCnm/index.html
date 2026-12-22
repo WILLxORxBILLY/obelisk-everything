@@ -1,0 +1,291 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Obelisk Reference Cone</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one stage (the cone) with an instrument strip beneath it; readouts read like a bench meter. */
+:root{
+  --bg:#efe9df; --fg:#1c1a17; --mute:#6b655b; --panel:#e4ddd0; --line:#c9c0b1;
+  --stone:#3b3a38; --surface:#2a7f74; --ray:#8b7d6b; --residual:#b8641a; --new:#5a5fa8; --probe:#7a5c9e;
+  --display:"Fraunces",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141413; --fg:#e9e3d7; --mute:#9a9284; --panel:#1f1e1c; --line:#3a3834;
+  --stone:#cfc8bb; --surface:#4fc3b4; --ray:#7d7466; --residual:#e8913d; --new:#9ea0e6; --probe:#b79be0; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#141413; --fg:#e9e3d7; --mute:#9a9284; --panel:#1f1e1c; --line:#3a3834;
+  --stone:#cfc8bb; --surface:#4fc3b4; --ray:#7d7466; --residual:#e8913d; --new:#9ea0e6; --probe:#b79be0; color-scheme:dark }
+body{background:var(--bg);color:var(--fg);font-family:var(--body);margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding-block:20px 40px;padding-inline:16px;display:grid;gap:18px}
+header h1{font-family:var(--display);font-weight:500;font-size:clamp(28px,4vw,40px);margin:0;letter-spacing:-.01em;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--mute);max-width:65ch;line-height:1.5}
+.stage{position:relative;width:100%;aspect-ratio:16/10;max-width:100%;background:var(--panel);border:1px solid var(--line);overflow:hidden;touch-action:none}
+.stage canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;left:10px;bottom:8px;font-size:11px;color:var(--mute);font-family:var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.bench{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:720px){.bench{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);padding:14px 16px;display:grid;gap:10px;min-width:0;align-content:start}
+.card h2{font-family:var(--display);font-weight:600;font-size:17px;margin:0}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:13px}
+.ctl label{min-width:5ch}
+.ctl input[type=range]{width:100%;accent-color:var(--residual)}
+.ctl output{font-family:var(--mono);font-variant-numeric:tabular-nums;min-width:4ch;text-align:right}
+.toggles{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px}
+.toggles label{display:flex;gap:6px;align-items:center}
+.meter{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:13px;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.meter span:nth-child(odd){color:var(--mute)}
+.meter .big{font-size:20px;color:var(--residual)}
+.key{display:grid;gap:7px;font-size:13px;line-height:1.45}
+.key b{font-weight:500}
+.sw{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.note{font-size:12.5px;color:var(--mute);line-height:1.5;max-width:65ch;margin:0}
+.note em{font-style:normal;color:var(--fg)}
+.q{border-left:2px solid var(--line);padding-left:10px;font-size:12.5px;color:var(--mute);line-height:1.5;margin:0}
+input:focus-visible{outline:2px solid var(--surface);outline-offset:2px}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Obelisk Reference Cone</h1>
+    <p>The reference cone C<sub>A</sub> under one fixed operative axiom A, drawn the way the record describes it. The cone is "just a primitive of the model, not right or wrong." Its surface is the most efficient language for a content. Inside is the same content carried by less and less language. Corpus points are language, so they land only on or outside the surface. Drag to orbit. Scroll to zoom.</p>
+  </header>
+
+  <div class="stage" id="stage"><div class="hint">drag · scroll · pinch</div></div>
+
+  <div class="bench">
+    <div class="card">
+      <h2>Instruments</h2>
+      <div class="ctl"><label for="t">time</label><input id="t" type="range" min="0" max="1" step="0.01" value="0"><output id="tOut">t₀</output></div>
+      <div class="ctl"><label for="hp">height</label><input id="hp" type="range" min="0" max="0.95" step="0.01" value="0.4"><output id="hpOut">0.40</output></div>
+      <div class="toggles">
+        <label><input id="showRays" type="checkbox" checked> rays</label>
+        <label><input id="showProbe" type="checkbox" checked> fixed-height disk</label>
+        <label><input id="showEnv" type="checkbox"> anchored envelope</label>
+        <label><input id="showFree" type="checkbox"> free-apex envelope</label>
+        <label><input id="showGhost" type="checkbox" checked> interior</label>
+        <label><input id="spin" type="checkbox" checked> slow turn</label>
+      </div>
+      <div class="meter">
+        <span>shared contents</span><span id="nShared">0</span>
+        <span>new coverage at t₁</span><span id="nNew">0</span>
+        <span>mean residual E(t₀)</span><span id="e0">0</span>
+        <span>mean residual E(t₁)</span><span id="e1">0</span>
+        <span>raw L3 = E(t₀) − E(t₁)</span><span class="big" id="l3">0</span>
+        <span>anchored envelope slope s</span><span id="slope">0</span>
+        <span>free-apex envelope apex height</span><span id="apexH">0</span>
+        <span>surface radius at probe height</span><span id="probeR">0</span>
+      </div>
+      <p class="note">Example instances only. L3 is the option-three estimator from the record: movement on shared contents, with new coverage counted separately. Positive means the corpus moved toward the surface. The free-apex envelope here keeps the 45° slope; the record's second envelope leaves slope open, so that choice is this page's.</p>
+    </div>
+
+    <div class="card">
+      <h2>What is drawn</h2>
+      <div class="key">
+        <div><span class="sw" style="background:var(--stone)"></span><b>Reference cone.</b> 0 ≤ z ≤ 1, x² + y² ≤ (1 − z)². Right, 45°, "maximal determinism." Apex A is the ought; falsifiability is inapplicable there. The dotted line above it marks the regress to a more universal ought, up to "the ought ought to exist."</div>
+        <div><span class="sw" style="background:var(--surface)"></span><b>Surface.</b> The most efficient language for a content at its height. The floor is atomic "is" claims, maximally falsifiable, and leaves no room for scaffold at the rim. The base center is the hypothesis of perfect realization.</div>
+        <div><span class="sw" style="background:var(--probe)"></span><b>Fixed-height disk.</b> Hold height and placement is two numbers against a circle. Direction is the content. Radial distance is the departure. The two base axes give four quadrants; expressions that equally invoke two adjacent directions need the most context and are hardest to say efficiently.</div>
+        <div><span class="sw" style="background:var(--ray)"></span><b>Ray.</b> Axis, surface point and instance on one horizontal line. The axis itself is the content in a non-language carrier, formal notation in the interim.</div>
+        <div><span class="sw" style="background:var(--residual)"></span><b>Residual.</b> Surface to instance: loss of efficiency in any mode. Terse and verbose are two named modes, not the set. Far out, the claim is lost in translation. Not a failure: "a mapping of human idiosyncracies" and where "efficiencies can be unlocked."</div>
+        <div><span class="sw" style="background:var(--new)"></span><b>New coverage.</b> Contents present at t₁ only. They enter the envelope, not L3.</div>
+      </div>
+      <p class="q">"the edge is a formal object no model owns; an LLM renders a formal object into language, always at or outside the surface, and parses language back." Endorsed by Will on 2026-09-30. Every local apex has the same height; the cross-axiom frame is deferred.</p>
+      <p class="note">Axes follow the 2026-10-01 primitive reading: vertical is <em>material ↔ constitutive</em>, base scope is <em>local ↔ global</em>, base role is <em>input ↔ output</em>. The x,y instrument, the height reader and the generator are unbuilt, so the angles here are illustrative. Outside the cone's base is the material substrate the base covers.</p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const stage = document.getElementById('stage');
+  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  stage.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(38, 1.6, 0.05, 50);
+
+  const pivot = new THREE.Vector3(0, 0.45, 0);
+  let theta = 0.7, phi = 1.15, dist = 3.8;
+  function placeCamera(){
+    camera.position.set(pivot.x + dist*Math.sin(phi)*Math.sin(theta), pivot.y + dist*Math.cos(phi), pivot.z + dist*Math.sin(phi)*Math.cos(theta));
+    camera.lookAt(pivot);
+  }
+  let dragging=false, lx=0, ly=0, pinch=0;
+  const el = renderer.domElement;
+  const spinBox=document.getElementById('spin');
+  el.addEventListener('pointerdown', e=>{dragging=true; lx=e.clientX; ly=e.clientY; el.setPointerCapture(e.pointerId); spinBox.checked=false;});
+  el.addEventListener('pointermove', e=>{ if(!dragging) return; theta -= (e.clientX-lx)*0.008; phi = Math.min(2.6, Math.max(0.25, phi - (e.clientY-ly)*0.008)); lx=e.clientX; ly=e.clientY; });
+  el.addEventListener('pointerup', ()=>dragging=false); el.addEventListener('pointercancel', ()=>dragging=false);
+  el.addEventListener('wheel', e=>{ e.preventDefault(); dist = Math.min(8, Math.max(1.6, dist * (1 + Math.sign(e.deltaY)*0.08))); }, {passive:false});
+  el.addEventListener('touchstart', e=>{ if(e.touches.length===2) pinch = Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); }, {passive:true});
+  el.addEventListener('touchmove', e=>{ if(e.touches.length===2){ const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); dist = Math.min(8, Math.max(1.6, dist * pinch/d)); pinch=d; } }, {passive:true});
+
+  const C = {};
+  const TOKENS=['--stone','--surface','--ray','--residual','--new','--mute','--fg','--probe'];
+  function readColors(){ TOKENS.forEach(k=>C[k]=new THREE.Color(css(k))); }
+  readColors();
+
+  // ---- Reference cone ----
+  const stoneMat = new THREE.LineBasicMaterial({color:C['--stone'], transparent:true, opacity:0.55});
+  function coneLines(slope, apexY, mat){
+    // cone with apex at (0,apexY,0), radius slope*(apexY - y), cut at y=0
+    const pts=[]; const N=36;
+    for(let i=0;i<N;i++){ const a=i/N*Math.PI*2; const r=slope*apexY; pts.push(0,apexY,0, r*Math.cos(a),0,r*Math.sin(a)); }
+    [0,0.2,0.4,0.6,0.8].forEach(f=>{ const y=f*apexY, r=slope*(apexY-y); for(let i=0;i<72;i++){ const a=i/72*Math.PI*2,b=(i+1)/72*Math.PI*2; pts.push(r*Math.cos(a),y,r*Math.sin(a), r*Math.cos(b),y,r*Math.sin(b)); } });
+    const g=new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts,3));
+    return new THREE.LineSegments(g, mat);
+  }
+  scene.add(coneLines(1, 1, stoneMat));
+  const ghost = new THREE.Mesh(new THREE.ConeGeometry(1,1,64,1,true), new THREE.MeshBasicMaterial({color:C['--surface'], transparent:true, opacity:0.07, side:THREE.DoubleSide, depthWrite:false}));
+  ghost.position.y=0.5; scene.add(ghost);
+  const apex = new THREE.Mesh(new THREE.SphereGeometry(0.018,16,16), new THREE.MeshBasicMaterial({color:C['--stone']})); apex.position.y=1; scene.add(apex);
+  // Higher-ought regress above the apex: dotted.
+  const regress = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,1.02,0), new THREE.Vector3(0,1.42,0)]), new THREE.LineDashedMaterial({color:C['--mute'], dashSize:0.025, gapSize:0.025, transparent:true, opacity:0.8}));
+  regress.computeLineDistances(); scene.add(regress);
+  // Floor ring (surface at h=0) and base center.
+  const floorPts=[]; for(let i=0;i<=96;i++){const a=i/96*Math.PI*2; floorPts.push(new THREE.Vector3(Math.cos(a),0.001,Math.sin(a)));}
+  const floorRing = new THREE.Line(new THREE.BufferGeometry().setFromPoints(floorPts), new THREE.LineBasicMaterial({color:C['--surface'], transparent:true, opacity:0.9})); scene.add(floorRing);
+  const baseCenter = new THREE.Mesh(new THREE.SphereGeometry(0.014,12,12), new THREE.MeshBasicMaterial({color:C['--surface']})); scene.add(baseCenter);
+  // Material substrate: faint disc beyond the base.
+  const substrate = new THREE.Mesh(new THREE.RingGeometry(1.0,1.9,96), new THREE.MeshBasicMaterial({color:C['--mute'], transparent:true, opacity:0.06, side:THREE.DoubleSide, depthWrite:false}));
+  substrate.rotation.x=-Math.PI/2; substrate.position.y=-0.002; scene.add(substrate);
+
+  // ---- Base plane axes ----
+  const axisGroup = new THREE.Group(); scene.add(axisGroup);
+  function seg(a,b,color,op){ const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a),new THREE.Vector3(...b)]); return new THREE.Line(g,new THREE.LineBasicMaterial({color,transparent:true,opacity:op})); }
+  axisGroup.add(seg([-1.7,0,0],[1.7,0,0],C['--mute'],0.6));
+  axisGroup.add(seg([0,0,-1.7],[0,0,1.7],C['--mute'],0.6));
+  axisGroup.add(seg([0,0,0],[0,1,0],C['--mute'],0.6));
+
+  function label(text, pos, color, size){
+    const cv=document.createElement('canvas'); cv.width=640; cv.height=96; const cx=cv.getContext('2d');
+    cx.font='500 32px "IBM Plex Mono", monospace'; cx.fillStyle=color; cx.textAlign='center'; cx.textBaseline='middle'; cx.fillText(text,320,48);
+    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv), transparent:true, depthTest:false}));
+    sp.scale.set(size*6.67,size,1); sp.position.set(...pos); return sp;
+  }
+  const labels=[]; function addLabels(){
+    labels.forEach(l=>scene.remove(l)); labels.length=0;
+    const fg=css('--fg'), mute=css('--mute'), sf=css('--surface');
+    [ label('A · the ought · falsifiability inapplicable',[0,1.08,0],fg,0.12),
+      label('higher ought … "the ought ought to exist"',[0,1.5,0],mute,0.1),
+      label('axis: content in a non-language carrier',[0,0.52,0],mute,0.09),
+      label('floor: atomic "is" claims, maximally falsifiable',[0,-0.1,1.25],sf,0.1),
+      label('base center: perfect realization (hypothesis)',[0,-0.1,-0.55],sf,0.09),
+      label('local ↔ global',[1.9,0.06,0],mute,0.1),
+      label('input ↔ output',[0,0.06,1.9],mute,0.1),
+      label('material substrate',[-1.5,-0.05,-1.2],mute,0.09)
+    ].forEach(l=>{scene.add(l); labels.push(l);});
+  }
+  addLabels();
+
+  // ---- Fixed-height probe disk ----
+  const probe = new THREE.Group(); scene.add(probe);
+  const probeDisc = new THREE.Mesh(new THREE.CircleGeometry(1,96), new THREE.MeshBasicMaterial({color:C['--probe'], transparent:true, opacity:0.10, side:THREE.DoubleSide, depthWrite:false}));
+  probeDisc.rotation.x=-Math.PI/2; probe.add(probeDisc);
+  const circPts=[]; for(let i=0;i<=96;i++){const a=i/96*Math.PI*2; circPts.push(new THREE.Vector3(Math.cos(a),0,Math.sin(a)));}
+  const probeCircle = new THREE.Line(new THREE.BufferGeometry().setFromPoints(circPts), new THREE.LineBasicMaterial({color:C['--surface'], transparent:true, opacity:0.95})); probe.add(probeCircle);
+  const probeAxes = new THREE.Group(); probe.add(probeAxes);
+  probeAxes.add(seg([-1.25,0,0],[1.25,0,0],C['--probe'],0.9)); probeAxes.add(seg([0,0,-1.25],[0,0,1.25],C['--probe'],0.9));
+  // Corner ticks on the diagonals: where context cost is highest.
+  [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([sx,sz])=>{ probeAxes.add(seg([sx*0.68,0,sz*0.68],[sx*0.78,0,sz*0.78],C['--probe'],0.9)); });
+  let probeLabels=[]; function addProbeLabels(){ probeLabels.forEach(l=>probe.remove(l)); probeLabels=[]; const pc=css('--probe');
+    [label('hold height: direction = content, radius = departure',[0,0.09,1.35],pc,0.085)].forEach(l=>{probe.add(l); probeLabels.push(l);}); }
+  addProbeLabels();
+
+  // ---- Example corpus ----
+  const DATA = [
+    {id:'c01', th:0.20, h:0.15, r0:0.42, r1:0.30},
+    {id:'c02', th:0.95, h:0.22, r0:0.18, r1:0.12},
+    {id:'c03', th:1.60, h:0.35, r0:0.33, r1:0.36},
+    {id:'c04', th:2.30, h:0.48, r0:0.25, r1:0.14},
+    {id:'c05', th:2.90, h:0.12, r0:0.55, r1:0.52},
+    {id:'c06', th:3.50, h:0.60, r0:0.20, r1:0.09},
+    {id:'c07', th:4.10, h:0.28, r0:0.12, r1:0.22},
+    {id:'c08', th:4.70, h:0.72, r0:0.16, r1:0.11},
+    {id:'c09', th:5.30, h:0.40, r0:0.38, r1:0.24},
+    {id:'c10', th:5.90, h:0.08, r0:0.30, r1:0.29},
+    {id:'c11', th:0.60, h:0.82, r0:0.10, r1:0.08},
+    {id:'c12', th:3.10, h:0.55, r0:null, r1:0.21},
+    {id:'c13', th:1.20, h:0.66, r0:null, r1:0.15},
+    {id:'c14', th:5.00, h:0.90, r0:null, r1:0.06}
+  ];
+  const pointGroup = new THREE.Group(); scene.add(pointGroup);
+  const rayMat = new THREE.LineBasicMaterial({color:C['--ray'], transparent:true, opacity:0.5});
+  const items = DATA.map(d=>{
+    const isNew = d.r0===null;
+    const col = isNew ? C['--new'] : C['--residual'];
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(0.022,16,16), new THREE.MeshBasicMaterial({color:col, transparent:true}));
+    const foot = new THREE.Mesh(new THREE.SphereGeometry(0.011,10,10), new THREE.MeshBasicMaterial({color:C['--surface'], transparent:true}));
+    const ray = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]), rayMat.clone());
+    const res = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]), new THREE.LineBasicMaterial({color:col, transparent:true}));
+    pointGroup.add(dot, foot, ray, res);
+    return {d, isNew, dot, foot, ray, res};
+  });
+  let env=null, free=null;
+  const envMat = new THREE.LineBasicMaterial({color:C['--residual'], transparent:true, opacity:0.28});
+  const freeMat = new THREE.LineBasicMaterial({color:C['--new'], transparent:true, opacity:0.28});
+
+  const tIn=document.getElementById('t'), tOut=document.getElementById('tOut'), hpIn=document.getElementById('hp'), hpOut=document.getElementById('hpOut');
+  const showRays=document.getElementById('showRays'), showEnv=document.getElementById('showEnv'), showFree=document.getElementById('showFree'), showGhost=document.getElementById('showGhost'), showProbe=document.getElementById('showProbe');
+  const fmt = x => (x>=0?'+':'') + x.toFixed(3);
+
+  function update(){
+    const t=+tIn.value; tOut.textContent = t===0?'t₀':t===1?'t₁':t.toFixed(2);
+    const hp=+hpIn.value; hpOut.textContent=hp.toFixed(2);
+    let slope=0, apexH=0, sumShared0=0, sumShared1=0, nShared=0, nNew=0;
+    items.forEach(it=>{
+      const {d}=it; const surf=1-d.h;
+      let r, alpha=1;
+      if(it.isNew){ r=d.r1; alpha=Math.max(0,(t-0.3)/0.7); nNew++; }
+      else { r=d.r0+(d.r1-d.r0)*t; sumShared0+=d.r0; sumShared1+=d.r1; nShared++; }
+      const cx=Math.cos(d.th), cz=Math.sin(d.th);
+      const P=new THREE.Vector3((surf+r)*cx, d.h, (surf+r)*cz);
+      const S=new THREE.Vector3(surf*cx, d.h, surf*cz);
+      it.dot.position.copy(P); it.foot.position.copy(S);
+      it.ray.geometry.setFromPoints([new THREE.Vector3(0,d.h,0), S]);
+      it.res.geometry.setFromPoints([S, P]);
+      const near = showProbe.checked && Math.abs(d.h-hp)<0.08 ? 1 : (showProbe.checked ? 0.55 : 1);
+      it.dot.material.opacity=alpha*near; it.foot.material.opacity=alpha*near; it.ray.material.opacity=0.5*alpha*near; it.res.material.opacity=alpha*near;
+      it.ray.visible = showRays.checked; it.res.visible = showRays.checked; it.foot.visible = showRays.checked;
+      if(alpha>0.02){ slope=Math.max(slope,(surf+r)/(1-d.h)); apexH=Math.max(apexH, d.h+surf+r); }
+    });
+    if(env){ scene.remove(env); env=null; }
+    if(showEnv.checked){ env=coneLines(slope, 1, envMat); scene.add(env); }
+    if(free){ scene.remove(free); free=null; }
+    if(showFree.checked){ free=coneLines(1, apexH, freeMat); scene.add(free); }
+    ghost.visible = showGhost.checked;
+    probe.visible = showProbe.checked; probe.position.y = hp; const pr=1-hp; probeDisc.scale.set(pr,pr,1); probeCircle.scale.set(pr,1,pr);
+    document.getElementById('nShared').textContent=nShared;
+    document.getElementById('nNew').textContent=nNew;
+    const e0=sumShared0/nShared, e1=sumShared1/nShared;
+    document.getElementById('e0').textContent=e0.toFixed(3);
+    document.getElementById('e1').textContent=e1.toFixed(3);
+    document.getElementById('l3').textContent=fmt(e0-e1);
+    document.getElementById('slope').textContent=slope.toFixed(3);
+    document.getElementById('apexH').textContent=apexH.toFixed(3);
+    document.getElementById('probeR').textContent=pr.toFixed(2);
+  }
+  [tIn,hpIn,showRays,showEnv,showFree,showGhost,showProbe].forEach(x=>x.addEventListener('input',update));
+
+  function resize(){ const w=stage.clientWidth, h=stage.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+  new ResizeObserver(resize).observe(stage); resize();
+
+  function retheme(){
+    readColors();
+    stoneMat.color.copy(C['--stone']); apex.material.color.copy(C['--stone']); ghost.material.color.copy(C['--surface']); envMat.color.copy(C['--residual']); freeMat.color.copy(C['--new']);
+    regress.material.color.copy(C['--mute']); floorRing.material.color.copy(C['--surface']); baseCenter.material.color.copy(C['--surface']); substrate.material.color.copy(C['--mute']);
+    probeDisc.material.color.copy(C['--probe']); probeCircle.material.color.copy(C['--surface']); probeAxes.children.forEach(l=>l.material.color.copy(C['--probe']));
+    axisGroup.children.forEach(l=>l.material.color.copy(C['--mute']));
+    items.forEach(it=>{ const col=it.isNew?C['--new']:C['--residual']; it.dot.material.color.copy(col); it.res.material.color.copy(col); it.foot.material.color.copy(C['--surface']); it.ray.material.color.copy(C['--ray']); });
+    addLabels(); addProbeLabels();
+  }
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
+  new MutationObserver(retheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) spinBox.checked=false;
+  function loop(){ if(spinBox.checked && !dragging) theta += 0.0025; placeCamera(); renderer.render(scene,camera); requestAnimationFrame(loop); }
+  update(); loop();
+})();
+</script>
+
+</body></html>

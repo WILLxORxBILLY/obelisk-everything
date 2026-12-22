@@ -1,0 +1,7 @@
+# OpenClaw sandbox for the TOML experiment: stdlib TOML parser removed.
+FROM localhost/openclaw-sandbox:bookworm-slim
+USER root
+RUN rm -rf /usr/lib/python3.11/tomllib \
+ && ! python3 -c "import tomllib" 2>/dev/null \
+ && test -z "$(find / -xdev -iname '*toml*' -not -path '/proc/*' 2>/dev/null)"
+USER sandbox

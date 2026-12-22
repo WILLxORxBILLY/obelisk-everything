@@ -1,0 +1,54 @@
+[project]
+name = "quantum-obelisk"
+version = "0.1.0"
+description = "Shared Python environment for the external research codebases (LLM-ACES, MatAgent, holographic generative flows, hypertiling)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # shared numerical / ML stack (one copy for every project)
+    "numpy",
+    "scipy!=1.17.0",  # TFPT: 1.17.0 has a solve() bug
+    "scikit-learn",
+    "pandas",
+    "matplotlib",
+    "seaborn",
+    "tqdm",
+    "pyyaml",
+    "pillow",
+    "requests",
+    "torch",
+    "torchvision",
+    # LLM-ACES (ODE discovery)
+    "sympy",
+    "pysr",
+    "numba",
+    "absl-py",
+    "anthropic",  # tools/claude_completions_server.py (LLM-ACES backend)
+    # holographic-generative-flows (AdS/CFT flow matching)
+    "pot",
+    # hyperbolic tilings
+    "hypertiling",
+    # topological-fixed-point-theory verification suite
+    "mpmath",
+    "python-flint==0.9.0",
+    # vendored, installed editable from the submodule
+    "ads-cft",
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+ads-cft = { path = "external/holographic-generative-flows", editable = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

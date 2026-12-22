@@ -1,0 +1,262 @@
+{
+  "runId": "1fddb434-e489-41e0-b8db-bdb10d6a87c0",
+  "status": "ok",
+  "summary": "completed",
+  "result": {
+    "payloads": [
+      {
+        "text": "Implemented `/project/toml_parser.py` using only permitted Python standard-library modules.\n\nLocal checks passed: 34 valid cases, 45 invalid cases, 5 value assertions, and 3 CLI checks. Tests are in `/project/test_local.py`.\n\nNo hidden or external tests were run.",
+        "mediaUrl": null
+      }
+    ],
+    "meta": {
+      "durationMs": 224413,
+      "agentMeta": {
+        "sessionId": "5fd712d0-d554-4a68-95b4-b07d44d0d9d8",
+        "sessionFile": "agent:coder:toml-os-e2-a0-1-20261016",
+        "provider": "openai",
+        "model": "gpt-6-astra",
+        "contextTokens": 272000,
+        "contextTokensSource": "resolved",
+        "agentHarnessId": "openclaw",
+        "credentialSource": {
+          "kind": "profile"
+        },
+        "usage": {
+          "input": 38001,
+          "output": 8951,
+          "cacheRead": 138752,
+          "cacheWrite": 0,
+          "reasoningTokens": 99,
+          "total": 185704,
+          "cost": {
+            "total": 0.9663120000000001
+          }
+        },
+        "lastCallUsage": {
+          "input": 389,
+          "output": 63,
+          "cacheRead": 18304,
+          "cacheWrite": 0,
+          "cost": {
+            "total": 0.025344
+          },
+          "contextUsage": {
+            "state": "available",
+            "promptTokens": 18693,
+            "totalTokens": 18756
+          },
+          "reasoningTokens": 0,
+          "total": 18756
+        },
+        "promptTokens": 18693,
+        "contextBudgetStatus": {
+          "schemaVersion": 1,
+          "source": "pre-prompt-estimate",
+          "updatedAt": 1792171565394,
+          "provider": "openai",
+          "model": "gpt-6-astra",
+          "route": "fits",
+          "shouldCompact": false,
+          "estimatedPromptTokens": 7832,
+          "contextTokenBudget": 272000,
+          "promptBudgetBeforeReserve": 252000,
+          "reserveTokens": 20000,
+          "effectiveReserveTokens": 20000,
+          "remainingPromptBudgetTokens": 244168,
+          "overflowTokens": 0,
+          "toolResultReducibleChars": 0,
+          "messageCount": 0,
+          "unwindowedMessageCount": 0,
+          "sessionId": "5fd712d0-d554-4a68-95b4-b07d44d0d9d8"
+        },
+        "codeModeEngaged": true,
+        "assistantTurns": 13,
+        "bridgeCalls": {
+          "search": 0,
+          "describe": 0,
+          "call": 11
+        },
+        "costUsd": 0.9663120000000001,
+        "terminalReceipt": {
+          "runId": "1fddb434-e489-41e0-b8db-bdb10d6a87c0",
+          "sessionId": "5fd712d0-d554-4a68-95b4-b07d44d0d9d8",
+          "turnId": "1fddb434-e489-41e0-b8db-bdb10d6a87c0",
+          "requested": {
+            "provider": "openai",
+            "model": "gpt-6-astra"
+          },
+          "effective": {
+            "provider": "openai",
+            "model": "gpt-6-astra",
+            "responseModel": "gpt-6-astra"
+          },
+          "successfulToolNames": [
+            "exec"
+          ],
+          "rerouted": false,
+          "terminalDisposition": "visible"
+        }
+      },
+      "aborted": false,
+      "systemPromptReport": {
+        "source": "run",
+        "generatedAt": 1792171565323,
+        "sessionId": "5fd712d0-d554-4a68-95b4-b07d44d0d9d8",
+        "sessionKey": "agent:coder:toml-os-e2-a0-1-20261016",
+        "provider": "openai",
+        "model": "gpt-6-astra",
+        "workspaceDir": "/Users/founder/.openclaw/workspace-coder",
+        "bootstrapMaxChars": 20000,
+        "bootstrapTotalMaxChars": 60000,
+        "bootstrapTruncation": {
+          "warningMode": "always",
+          "warningShown": false,
+          "truncatedFiles": 0,
+          "nearLimitFiles": 0,
+          "totalNearLimit": false
+        },
+        "sandbox": {
+          "mode": "all",
+          "sandboxed": true
+        },
+        "systemPrompt": {
+          "chars": 10311,
+          "hash": "52d7d9eb3717b7719778fbc941c02c03ebd1053242a5ba1013af9edeaecfec87",
+          "projectContextChars": 4076,
+          "nonProjectContextChars": 6235
+        },
+        "injectedWorkspaceFiles": [
+          {
+            "name": "AGENTS.md",
+            "path": "/Users/founder/.openclaw/workspace-coder/AGENTS.md",
+            "missing": false,
+            "rawChars": 150,
+            "injectedChars": 150,
+            "truncated": false
+          },
+          {
+            "name": "SOUL.md",
+            "path": "/Users/founder/.openclaw/workspace-coder/SOUL.md",
+            "missing": false,
+            "rawChars": 34,
+            "injectedChars": 34,
+            "truncated": false
+          },
+          {
+            "name": "IDENTITY.md",
+            "path": "/Users/founder/.openclaw/workspace-coder/IDENTITY.md",
+            "missing": false,
+            "rawChars": 36,
+            "injectedChars": 36,
+            "truncated": false
+          },
+          {
+            "name": "USER.md",
+            "path": "/Users/founder/.openclaw/workspace-coder/USER.md",
+            "missing": false,
+            "rawChars": 27,
+            "injectedChars": 27,
+            "truncated": false
+          },
+          {
+            "name": "BOOTSTRAP.md",
+            "path": "/Users/founder/.openclaw/workspace-coder/BOOTSTRAP.md",
+            "missing": true,
+            "rawChars": 0,
+            "injectedChars": 0,
+            "truncated": false
+          }
+        ],
+        "skills": {
+          "promptChars": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "entries": []
+        },
+        "tools": {
+          "listChars": 0,
+          "schemaChars": 1968,
+          "entries": [
+            {
+              "name": "exec",
+              "summaryChars": 7271,
+              "summaryHash": "a90812e1a3cdf0801e791109e45092cbbd1c2960bac47c992305a44cef7c20b5",
+              "schemaChars": 882,
+              "schemaHash": "40e8d0944637b9032403444f67ffeebb54e30f396f5ae11e709020e09d6c1bb8",
+              "propertiesCount": 4
+            },
+            {
+              "name": "wait",
+              "summaryChars": 275,
+              "summaryHash": "2db377c550f3038694010055b3232c0482f26cecae07a669ab52b72d3915212b",
+              "schemaChars": 187,
+              "schemaHash": "5e934a73950ea21b1575e4017178c859b51c1091b0d666b7d05308f3dffadb8e",
+              "propertiesCount": 1
+            },
+            {
+              "name": "sessions_yield",
+              "summaryChars": 416,
+              "summaryHash": "d1d95e512cafe09427cbb5a55210397c38870ae0de938c2d4eb11273b4adb1a5",
+              "schemaChars": 539,
+              "schemaHash": "a5313700805e438f5ff8096b2d6074432400b6bf8ef9d1e5728a825869930de1",
+              "propertiesCount": 3
+            },
+            {
+              "name": "view_image",
+              "summaryChars": 251,
+              "summaryHash": "e2376193be463d237e7adf38be13783d31bd56422917718b2dd6f3fd6ed216f2",
+              "schemaChars": 360,
+              "schemaHash": "d8118d854eb7c2cb3e6ce3b36dc55f653a1a868c02c411f95ace140807ab81a3",
+              "propertiesCount": 5
+            }
+          ]
+        },
+        "currentTurn": {
+          "promptChars": 1059,
+          "runtimeContextChars": 52,
+          "modelOnlyPromptChars": 0
+        }
+      },
+      "finalPromptText": "Task: implement A in the shared /project directory. Required deliverable: /project/toml_parser.py, invoked with Python 3.11. It reads TOML from stdin. For valid TOML 1.0 it exits 0 and writes one tagged JSON document to stdout. For invalid TOML it exits nonzero. A tagged scalar is {\"type\":\"string|integer|float|bool|datetime|datetime-local|date-local|time-local\",\"value\":\"<text>\"}; tables are JSON objects, arrays JSON lists, and all scalar values are strings. Date/time values use RFC 3339 form. Use Python standard library other than TOML parsing libraries; no dependencies. No internet or tests are available in the sandbox. You may write your own local checks in /project. Use shell execution to write /project files; the file-write tool may reject the external bind. Do not try to access the outside scorer, hidden tests, or prior-run sessions.\n\nWork autonomously within this one run. Report what you actually built and tested; do not claim hidden-test results. Start now.\n\nWork alone as Stan. There are no other agents in this arm; spawning is blocked.",
+      "finalAssistantVisibleText": "Implemented `/project/toml_parser.py` using only permitted Python standard-library modules.\n\nLocal checks passed: 34 valid cases, 45 invalid cases, 5 value assertions, and 3 CLI checks. Tests are in `/project/test_local.py`.\n\nNo hidden or external tests were run.",
+      "finalAssistantRawText": "Implemented `/project/toml_parser.py` using only permitted Python standard-library modules.\n\nLocal checks passed: 34 valid cases, 45 invalid cases, 5 value assertions, and 3 CLI checks. Tests are in `/project/test_local.py`.\n\nNo hidden or external tests were run.",
+      "replayInvalid": true,
+      "livenessState": "working",
+      "stopReason": "stop",
+      "executionTrace": {
+        "winnerProvider": "openai",
+        "winnerModel": "gpt-6-astra",
+        "attempts": [
+          {
+            "provider": "openai",
+            "model": "gpt-6-astra",
+            "result": "success",
+            "stage": "assistant"
+          }
+        ],
+        "fallbackUsed": false,
+        "runner": "embedded"
+      },
+      "requestShaping": {
+        "authMode": "auth-profile",
+        "thinking": "medium"
+      },
+      "completion": {
+        "stopReason": "stop",
+        "finishReason": "stop"
+      },
+      "toolSummary": {
+        "calls": 23,
+        "tools": [
+          "exec"
+        ],
+        "failures": 3
+      },
+      "terminalReply": {
+        "disposition": "visible",
+        "text": "Implemented `/project/toml_parser.py` using only permitted Python standard-library modules.\n\nLocal checks passed: 34 valid cases, 45 invalid cases, 5 value assertions, and 3 CLI checks. Tests are in `/project/test_local.py`.\n\nNo hidden or external tests were run."
+      }
+    },
+    "sourceReplyDeliveryState": "missing"
+  }
+}

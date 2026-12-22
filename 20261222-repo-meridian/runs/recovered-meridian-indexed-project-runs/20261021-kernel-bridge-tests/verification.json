@@ -1,0 +1,98 @@
+{
+  "status": "verified",
+  "date": "2026-10-21",
+  "scope": "Completed conditional bridge-sufficiency exploration, not physical or empirical validation of Obelisk",
+  "requirements": [
+    {
+      "requirement": "Competing bridge hypotheses at fixed A specified before the batch",
+      "status": "satisfied",
+      "evidence": "protocol.md; configuration.json"
+    },
+    {
+      "requirement": "Matched-state, symmetry/null and kernel-size tests run",
+      "status": "satisfied",
+      "evidence": "600 cases in results.json; grid.json; exact static bounds and analytic trajectories"
+    },
+    {
+      "requirement": "Mathematics independently reviewed and implementation compared",
+      "status": "satisfied",
+      "evidence": "review/review.md; review/exact-checks.json; exact matched outputs in results.json"
+    },
+    {
+      "requirement": "Review limits adjudicated and follow-ups labelled",
+      "status": "satisfied",
+      "evidence": "review-followup.json; README.md, sections 4\u20135 and Evidence"
+    },
+    {
+      "requirement": "Current model-native geometry tested without adoption",
+      "status": "satisfied",
+      "evidence": "native-geometry-results.json; exact-versus-implementation predicate comparison"
+    },
+    {
+      "requirement": "Findings and prioritized next-test agenda delivered",
+      "status": "satisfied",
+      "evidence": "README.md, especially sections 1, 5 and 6"
+    },
+    {
+      "requirement": "No L2, shape relation, physical A mapping or empirical validity adopted",
+      "status": "satisfied",
+      "evidence": "Protocol exclusions and README scope; underlying geometry source unchanged"
+    }
+  ],
+  "main_grid_cases": 600,
+  "main_implementation_assertions": 3284,
+  "review_followup_checks": 40,
+  "independent_check_groups": 6,
+  "review_conditions": {
+    "threshold_sensitivity_labelled": true,
+    "step_second_order_missing": true,
+    "positive_support_and_energy": true,
+    "degenerate_patterns_labelled": true,
+    "mass_and_positions_are_assumptions": true,
+    "no_causal_position_discovery": true,
+    "depletion_not_motion": true,
+    "finite_state_review_overclaim_corrected": true,
+    "exact_recovery_not_noise_robustness": true,
+    "followup_not_executed": true
+  },
+  "successful_exit_codes": {
+    "main_batch": 0,
+    "review_followup": 0,
+    "native_geometry_successful_retry": 0
+  },
+  "resolved_harness_failure": {
+    "initial_exit_code": 1,
+    "reason": "The shell lacks installed obelisk distribution metadata; package __init__ import failed.",
+    "resolution": "Load unchanged dependency-free geometry source directly and compare its predicates with exact rational expectations.",
+    "limit": "Not a package-installation or whole-package integration test.",
+    "logs": [
+      "native-geometry.log",
+      "native-geometry-retry.log"
+    ]
+  },
+  "original_batch_unchanged": true,
+  "geometry_source_unchanged": true,
+  "artifact_sha256": {
+    "protocol.md": "791ddbeff9249b0589579860234e8c1f7f13581bdd85b2e526db07428577fded",
+    "configuration.json": "a54932fdd2bbaeaec6812f805bf1a5755fa7bd9b33f66420d25125281f7f5615",
+    "check_bridges.py": "bd2f69051925366f5534e44fe909e16df3ab895379ecf7e0db6d01ff5c612cd8",
+    "results.json": "d129aa63cc14be9893040b8c25d72584b48f5b5e1b8af2b03e61b356a9b3bcd7",
+    "grid.json": "32775eeac404a7a1002ba7c480eaee6644024afe1062f09407d8078dc571a59d",
+    "grid.csv": "7acbf9de79dfd85a13ff4a12b8af26d4d790656c4c3dc23d88ac9077745c7649",
+    "review/review.md": "705b0e0ba425c424ed39ddadf918086efd6c88555b3055654f586be2b4144041",
+    "review/exact_checks.py": "ad7676f090f5db4ec294fa17f641d9379a47fc6e27125e59923e2cb52210b2b5",
+    "review/exact-checks.json": "a321912d1e338b7b90e7cd10e23f2bbe2259a35d05a904e36a518e1a1eb9678c",
+    "review_followup.py": "ad283ae50213e6d9080efb0846456987427510232005e6e569b84de3bb8945b6",
+    "review-followup.json": "3521c6b20323cced10293033867f4cfdaf34b7a58bbc06c07557f1a579425053",
+    "native_geometry_check.py": "ccb182044b9e1248b957d6259b5bcff51299a04f9c701f3d7e8a58e0441377da",
+    "native-geometry-results.json": "de29cc9ae2c87bb1dedf0e6a3f1db652a69188d00bcb5f9809d1aa22a210cc83",
+    "README.md": "6b81734b4037930fcf710d5c39fa31f2103909d1686f35efb874d605a9d80b53"
+  },
+  "remaining_theoretical_choices": [
+    "Which response or geometric operation an expression must preserve",
+    "Physical realization and A-to-coupling correspondence",
+    "Exact versus approximate representation and tolerable error",
+    "Whether response modes correspond to Obelisk forms or readings"
+  ],
+  "no_required_work_remaining": true
+}

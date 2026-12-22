@@ -1,0 +1,118 @@
+[
+ {
+  "path": "agents.entries.main.tools",
+  "value": {
+   "profile": "coding",
+   "deny": [
+    "web_search",
+    "web_fetch",
+    "browser"
+   ]
+  }
+ },
+ {
+  "path": "agents.entries.main.subagents.allowAgents",
+  "value": [
+   "coordinator",
+   "coder",
+   "henry"
+  ]
+ },
+ {
+  "path": "agents.entries.main.sandbox.docker.binds",
+  "value": [
+   "/Users/founder/.openclaw/workspace-coder/project:/project:rw"
+  ]
+ },
+ {
+  "path": "agents.entries.main.sandbox.docker.dangerouslyAllowExternalBindSources",
+  "value": true
+ },
+ {
+  "path": "agents.entries.coordinator.tools",
+  "value": {
+   "profile": "coding",
+   "deny": [
+    "web_search",
+    "web_fetch",
+    "browser"
+   ]
+  }
+ },
+ {
+  "path": "agents.entries.coordinator.subagents.allowAgents",
+  "value": [
+   "main",
+   "coder",
+   "henry"
+  ]
+ },
+ {
+  "path": "agents.entries.coordinator.sandbox.docker.binds",
+  "value": [
+   "/Users/founder/.openclaw/workspace-coder/project:/project:rw"
+  ]
+ },
+ {
+  "path": "agents.entries.coordinator.sandbox.docker.dangerouslyAllowExternalBindSources",
+  "value": true
+ },
+ {
+  "path": "agents.entries.coder.tools",
+  "value": {
+   "profile": "coding",
+   "deny": [
+    "web_search",
+    "web_fetch",
+    "browser"
+   ]
+  }
+ },
+ {
+  "path": "agents.entries.coder.subagents.allowAgents",
+  "value": [
+   "main",
+   "coordinator",
+   "henry"
+  ]
+ },
+ {
+  "path": "agents.entries.coder.sandbox.docker.binds",
+  "value": [
+   "/Users/founder/.openclaw/workspace-coder/project:/project:rw"
+  ]
+ },
+ {
+  "path": "agents.entries.coder.sandbox.docker.dangerouslyAllowExternalBindSources",
+  "value": true
+ },
+ {
+  "path": "agents.entries.henry.tools",
+  "value": {
+   "profile": "coding",
+   "deny": [
+    "web_search",
+    "web_fetch",
+    "browser"
+   ]
+  }
+ },
+ {
+  "path": "agents.entries.henry.subagents.allowAgents",
+  "value": [
+   "main",
+   "coordinator",
+   "coder"
+  ]
+ },
+ {
+  "path": "agents.entries.henry.sandbox.docker.binds",
+  "value": [
+   "/Users/founder/.openclaw/workspace-coder/project:/project:rw"
+  ]
+ },
+ {
+  "path": "agents.entries.henry.sandbox.docker.dangerouslyAllowExternalBindSources",
+  "value": true
+ }
+]
