@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 6, 2026-12-22. All 488 reading packs have been read. `COVERAGE.csv` shows what is in each pack. `NOT-READ.md` lists what each reader skipped.
+Agent-written. Version 7, 2026-12-22. A second session checked version 4 against the files. What changed is listed under "Corrections after a second check". All 488 reading packs have been read. `COVERAGE.csv` shows what is in each pack. `NOT-READ.md` lists what each reader skipped.
 
 A script checked every quote here word for word against its file. The words read from the notebook photo are the one exception. Times are UTC, from the saved session files where they exist. "Proved" means that the source says it is proved. No proof and no program was run again.
 
@@ -23,7 +23,7 @@ If there is no such pair, the record forces the answer.
 
 **A "no" is a result.** When the test fails, it gives the pair that breaks the claim, and then the exact thing that must be added (Q36).
 
-**Where it starts.** One axiom: "The singular axiom from which it has all propagated." (Q53). Charge and otherness: one thing is other than another (Q10). The algebra is "binary x sign" (Q51). There is no clock, no distance and no number at the start (Q11). Shape and motion must come out of it.
+**Where it starts.** One axiom: "The singular axiom from which it has all propagated." (Q53). Charge and otherness: one thing is other than another (Q10). The algebra is "binary x sign" (Q51). There is no global clock and no metric at the start (Q11), and no "words, metrics, ratios, angles, numbers, predicates, ordering, coordinates" either (Q75). Shape and motion must come out of it.
 
 **What it cannot do.** It cannot choose the question (Q12, Q13). It cannot say whether nature supplies the missing thing (Q37).
 
@@ -34,9 +34,9 @@ On Dec 13 a session was asked to "compile the actual Obelisk algorithm from bina
 1. **The algebra.** "binary x sign" (Q51): an exchange, and a sign. "The crossing bit implements AND. Disagreement implements XOR. With constants, those operations can express any finite Boolean function." (Q52, Q45)
 2. **The test.** The same session's first answer: "it determines whether the record contains enough information to recover that answer. If it doesn't, it produces a counterexample exposing the missing distinction." (Q47, Q1, Q38)
 
-The `.obl` language writes the same two parts down. Its two operations, `other` (XOR, disagreement) and `change` (AND, the crossing), are the algebra. Its one judgement outside the language, `recover(record, query)`, is the test (Q18).
+The small `.obl` grammar writes the same two parts down. Its two operations, `other` (XOR, disagreement) and `change` (AND, the crossing), are the algebra. Its one judgement outside the language, `recover(record, query)`, is the test (Q18). That grammar has no parser. Its formal form is a 24-line Lean file that defines `input`, `other` and `change` and ties them to the recovery theorem (Q76). The built 32-word language keeps `other` and `change`, and does the test with the words `covers` and `force` (Q68).
 
-## The same algorithm in eight places
+## The same algorithm in nine places
 
 | Date | Where | What it says |
 |---|---|---|
@@ -46,10 +46,11 @@ The `.obl` language writes the same two parts down. Its two operations, `other` 
 | Dec 17 | v7 referee note (Q36, Q38) | The same test. Core "returns the collision, the minimum probe that repairs it, and the smallest observation-preserving quotient" |
 | Dec 17 or later | v7 `CANON.md` (Q4 to Q7), and a study README (Q39) | "What is forced?", "What is supplied?", "What is the minimum repair?", "What is the next irreducible reduction?" |
 | Dec 18, 19:23 | The closing synthesis of session COMPARISON (Q35) | The six steps above |
+| Dec 20, 02:21 | An AI overview in session RECOVERY AND SYSTEMATIZE (Q66, Q67) | "Find the distinctions it preserves. Find the distinctions it collapses. Determine whether the collapse changes a required consequence. Establish what additional information would repair it." Billy answered: "Pretty solid. Good work." |
 | Dec 21, 00:11 to 00:27 | The `.obl` conversation (Q3, Q8, Q33) | "Strip everything supplied." Then "exhibit the recovery", or show "exactly what is missing" |
 | No date | A Lean file (Q40) | Names the three parts in the program: `collision`, `protection` (smallest repair) and `closePartition` (smallest state to keep) |
 
-No other list of steps found so far disagrees. The name is sometimes used for something narrower: the signed multiplication inside Core (`S-sessions-042-065`), or one rule for which pair acts next (`S-sessions-048-055`).
+Other lists carry the same name and differ. Most are in dossiers packaged on Dec 21 and 22: four steps in two different orders (`F-outside-047-001`, `006`, `007`), a five-stage loop (`F-outside-048-002` to `006`), the steps Split, Map, Force, Check, Repair (`F-outside-049-001`), a different set of four "Canon questions" (`F-outside-049-003` to `007`), and conjecture, probe, collide, extract, certify (`F-outside-045-001`). One session proposed a five-stage verifier (`S-sessions-051-012`). They keep the middle, a collision and the smallest repair, and change the start and the end. The name is sometimes used for something narrower: the signed multiplication inside Core (`S-sessions-042-065`), or one rule for which pair acts next (`S-sessions-048-055`).
 
 ## How the versions relate
 
@@ -57,10 +58,10 @@ No other list of steps found so far disagrees. The name is sometimes used for so
 |---|---|---|
 | v4 | Dec 8 to 9 | Set the starting point: expressions exist, they may compete and compose, energy drives them, and time is not the main driver (Q14). The test is not in it by name. |
 | v5 and v6 | v5 by Dec 5, v6 Dec 15 | Hold the test as a proved statement (Q15). v6 took it over from v5 with "Proofs unchanged" (Q16). |
-| Core | Dec 13 | Runs the test on finite tables (Q17, Q38). It was compiled from binary × sign when a session was asked for the algorithm "in its entirety" (Q49, Q50). The "Frozen" package is the first version, with 9 source files. The later one has 12. |
+| Core | Dec 13 | Runs the test on finite tables as one of its operations, `finite`: "Compile a finite decoder or return a collision. Optional probes give minimum repair." (Q69, Q17, Q38). The caller chooses the operations and their order. Core does not run the loop by itself. It was compiled from binary × sign when a session was asked for the algorithm "in its entirety" (Q49, Q50). The "Frozen" package is the first version, with 9 source files. The later one has 12. |
 | v7 | Dec 17 or later | `CANON.md` turns the test into the four-question loop (Q4 to Q7). |
-| `.obl` | Dec 18 to 20 | Turns the test into a language. A question is built from `input`, `other` (do the two differ?) and `change` (are both true?). One judgement stands outside it: `recover(record, query)` (Q18). A larger 32-word version runs for finite tables (`reports/A-obl-001.md`). |
-| `.obl`, Dec 21 | Dec 21 | Makes each expression one AI session with a private context, and cuts the 32 words to 31 (Q19). It is not built yet (Q20). |
+| `.obl` | Dec 18 to 20 | Turns the test into a language. The small grammar builds a question from `input`, `other` (do the two differ?) and `change` (are both true?), with one judgement outside it: `recover(record, query)` (Q18). That grammar has no parser. A 24-line Lean file defines it and ties it to the recovery theorem (Q76). The built language is the 32-word Rust `obelisk-lang`, which runs for finite tables (`reports/A-obl-001.md`). It has no word `input`, and it retires `recover`: the test is done by `covers` and `force` (Q68). `force` gives one of four answers: infeasible, forced false, forced true, free (Q74). |
+| `.obl`, 31 words | Dec 18 to 21 | A Gemini session makes each expression one AI session with a private context, and cuts the 32 words to 31 (Q19). Its first turns are from Dec 18 (Q72). The same session (its address starts `58eb4b5a`) was pasted into a Codex session on Dec 19 at 23:03 (Q73), and packaged on Dec 21 (Q71). The turn with the 31 words has no date. It is not built yet (Q20). |
 
 ## Where the parts came from
 
@@ -90,14 +91,14 @@ Three readings made here, from the table:
 
 ## The notebook page
 
-Under "Model Calls" the page says: "X is. List Y and Z that aren't. X is not. List Y and Z that are." It puts a thing beside what it is not. The first answer about the page (Dec 20, 02:32) makes the same link: "You're trying to obtain the identity of something through its relationships to alternatives." (Q43, Q44). That answer was hidden in the session copy. Its text is in the saved session file. A second answer, 16 minutes later, said the first had overstated how far the drawings were ahead of the mathematics (`S-sessions-048-009`). The page itself has no date. The second answer says the drawing was shown to another tool on Dec 9 (Q21).
+Billy sent the page on Dec 20 at 02:30, right after the answer that stated the test as four moves (Q66). His words: "Pretty solid. Good work. How’s it tracking vs my shroom doodles?" (Q67). Under "Model Calls" the page says: "X is. List Y and Z that aren't. X is not. List Y and Z that are." It puts a thing beside what it is not. The first answer about the page (Dec 20, 02:32) makes the same link: "You're trying to obtain the identity of something through its relationships to alternatives." (Q43, Q44). That answer was hidden in the session copy. Its text is in the saved session file. A second answer, 16 minutes later, said the first had overstated how far the drawings were ahead of the mathematics (`S-sessions-048-009`). The page itself has no date. The second answer says the drawing was shown to another tool on Dec 9 (Q21).
 
 ## What is not settled
 
 1. **What makes the next thing happen.** The test shows which next steps are possible. It does not make one happen (Q22). The Dec 21 morning text adds that least cost and symmetry do not choose one either. It keeps every compatible next state, because picking one would add a rule (Q34).
 2. **"100% deterministic".** Proved for the small language (Q23). Refuted, in the running version, for the claim that the complete present state always forces one direction (Q24). Not established for the axioms alone (Q25).
 3. **How much comes from otherness alone.** Many sessions asked, round after round, whether charge or otherness alone forces something. Most rounds needed something added, and the test says exactly what (for example reports `S-sessions-026`, `033`, `035`, `038`, `046`). The final summary of one of them says time, gravity and full quantum mechanics are not established this way (Q26).
-4. **Two `.obl` designs, both dated Dec 21.** One is the 31-word session language. The other is a language that finds the smallest state you must keep (Q27). Nothing read so far says which one wins.
+4. **Two `.obl` designs.** One is the 31-word session language (Dec 18 to 21). The other is a language that finds the smallest state you must keep (Q27). The second is older: a synthesis compiled on Dec 10 already describes it, from `lang.pdf` (Q70). Nothing read says which one wins.
 5. **Is, isn't, both, neither against forced true, forced false, free, impossible.** Some text treats these as the same four things (`B-recovery-exports-002-007`). The Dec 21 text says that a translation must be chosen first (Q28).
 6. **How old the idea is.** None of the 172 readers of the older folders found this algorithm, the test in a loop, written down before December. Before then there are other procedures, such as motion laws for the cone model and designs for how expressions meet. Most of them are AI drafts that were never adopted. The parts that last are in "Where the parts came from".
 
@@ -107,12 +108,25 @@ Under "Model Calls" the page says: "X is. List Y and Z that aren't. X is not. Li
 - **"STRIP AWAY THE SUPPLIED ...":** found in session `01a29078`. That run ends on ".obl. Ground everything in .obl." (Q29). The line "The language is the logic is the math is the meaning is the memory" is in the other session, `01a29203` (Q30). It came after the AI had tied every record to an `.obl` file. The AI then noted: "I treated `.obl` as a label on the record." It read the line as saying that "the expression itself has to carry the operation, its meaning and what survives for the next operation" (Q64).
 - **The 32-word test:** most likely the demand to list the 32 words with their definitions (Q31). It is in 16 of the 150 saved session files. The full list is in `reports/A-obl-000.md`.
 - **The Dec 8 message:** found in the original print of that conversation (Q14).
-- **`CANON.md` and `obelisk-core`:** both are the algorithm. Core runs the test, and `CANON.md` is the loop around it. Core was built on Dec 13 (Q47 to Q49). Neither is the origin, because the test was already proved in v5.
+- **`CANON.md` and `obelisk-core`:** Core runs the test as one operation (Q69). It was built on Dec 13 (Q47 to Q49). `CANON.md` states the loop around the test in words. Neither is the origin, because the test was already proved in v5. The study protocol that study notes link to, `SIDE_STUDY_PROTOCOL.md`, is not in the collection.
 - **"v6 has no running version":** v6 holds the proof. A word search of its program files for "collision" found only two game scripts (`engine/games/check.py`, `response_game.py`), and neither is a general program for the test. The general program is `obelisk-core`, in another folder. The readers of the v6 documents found no other statement of the algorithm in them.
 
 ## The Codex recovery count
 
 The newest `README.md` in the 3.26 GB set (master v10) says that 177 of 891 gaps are open. The gap list beside it gives the same count: 177.
+
+## Corrections after a second check
+
+Another session that Billy opened checked version 4 of this write-up against the files. Its results are on its own branch, `claude/vibrant-mccarthy-nh87j8`, under `deep-pass-20261222/second-session/`. I checked each point below in the files before changing anything here.
+
+- **Other step lists.** Version 4 said that no other list of steps disagrees. That was wrong. Other lists carry the same name and differ (see "The same algorithm in nine places"). The second session lists 242 step lists in all. I have not rechecked that list.
+- **31 words.** Version 4 dated this design Dec 21. That is only when it was packaged. Its session ran from Dec 18 (Q71 to Q73).
+- **The other `.obl` design.** It was described by Dec 10, not first on Dec 21 (Q70).
+- **Hidden messages.** Version 4 said that 327 were still hidden. Counted again, one per message: 266 have no text in the saved session files, and all 266 have it in the longer session copies. That text is now in the packs.
+- **No number.** Version 4 cited Q11 for "no number at the start". Q11 does not say that. Another message of Dec 12 does, so the line now cites that one (Q75).
+- **`.obl` and Core.** The small grammar (`input`, `other`, `change`, `recover`) has no parser. The second session said it exists only as text. That is not quite right: a 24-line Lean file defines it (Q76). The built language and Core do the test as one part among others (Q68, Q69, Q74).
+- **Added.** The four moves of Dec 20 and Billy's reply (Q66, Q67).
+
 
 ## Sources
 
@@ -185,14 +199,25 @@ The full quotes are in `claims/WRITE-UP.jsonl`.
 | Q63 | 2026-09-18 | `6-older/20261222-repo-obelisk-theory/research/handoffs/obelisk-lead-handoff-20261109/S2-meaning.md` | 31 |
 | Q64 | 2026-12-20 13:33 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/5` | 6321 (5.1.17083) |
 | Q65 | 2026-10-27 | `6-older/20261222-repo-obelisk-theory/archive/records/runs/20261027-contract-refresh-2/outputs/13-check-statements.txt` | 46 |
+| Q66 | 2026-12-20 02:21 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/6` | 2185 (6.1.5632) |
+| Q67 | 2026-12-20 02:30 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/6` | 2437 (6.1.5648) |
+| Q68 | date unknown | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/ast.rs` | 214 |
+| Q69 | 2026-12-13 | `3-studies/apps-and-tools/earlier/obelisk-core/Sources/Compiler.swift` | 32 |
+| Q70 | 2026-12-10 | `4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/Downloads/Obelisk Master Synthesis, Memory Theorems, Checked-Forgetting Language & Lean 4 Formalization.md` | 99 |
+| Q71 | 2026-12-21 | `1-obl-language/obelisk_expression_session_agent_full_dossier.zip!obelisk_expression_session_agent_full_dossier/00_README_AND_MASTER_INDEX.md` | 3 |
+| Q72 | 2026-12-21 | `1-obl-language/obelisk_expression_session_agent_full_dossier.zip!obelisk_expression_session_agent_full_dossier/00_README_AND_MASTER_INDEX.md` | 55 |
+| Q73 | 2026-12-19 23:03 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/13` | 9539 (13.1.10570) |
+| Q74 | date unknown | `1-obl-language/20261222-repo-obelisk-obl-foundations/fundamental-9d56c052/rust/src/dictionary.rs` | 966 |
+| Q75 | 2026-12-12 01:50 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a267b6-5db1-7e20-b07c-ece0ee34678b.js` | 33.1.1497 |
+| Q76 | date unknown | `3-studies/exchange-and-witnesses/compose-audit-3e80/Strict.lean` | 4 |
 
 ## What has not been read, and what is missing
 
 - **Reading packs:** all 488 were read. By their readers' own account, 413 were read in full. `NOT-READ.md` gives what the other 75 skipped or only skimmed. `COVERAGE.csv` lists every pack. `PACK-CONTENTS.csv` says which file is in which pack. 
 - **Text found only in PDFs, web pages, tables and data files** is in packs `J-extra` (current) and `K-older-extra` (older).
-- **Hidden session messages:** 567 requests and answers that were marked `[withheld]` in the session copies were recovered from the saved session files (packs `L-withheld`). This includes the Dec 13 session that built Core. 327 are still hidden, because their sessions have no saved file here.
+- **Hidden session messages:** 699 different requests and answers are marked `[withheld]` in the short session copies (`Grand150/src`). 433 have their text in the saved session files (packs `L-withheld`). This includes the Dec 13 session that built Core. The other 266 have their text in the longer copies (`GrandRead/history`). All of that text is now in the packs.
 - **Session text found later:** 105 requests and answers that are only in the longer session copies (`GrandRead/history`) were packed and read (pack `M-gap-000`). So were 14,363 progress notes that the AI wrote while it worked and that hold text found nowhere else (packs `N-notes`). Another session found the first of these two gaps.
 - **Left out of the packs:** exact repeats, progress notes with no new text, raw number files (`DATA-FILES-NOT-READ.csv`), generated or outside data (`EXTRA-TEXT-NOT-READ.csv`), `.obl` programs and tables, program code, logs, and images other than the notebook page.
 - **Quote check:** 25,429 quotes in the reader claims were checked against their files. All but one match. That one, `F-outside-012-028`, is not used. 12 quotes from one saved log match only after the line numbers that a file-reading tool printed between the words are taken out (`tools/README.md`).
 - **Cut off:** two outside papers, `2609.37699.pdf` and `2612.02613.pdf`, cannot be opened.
-- **Not in this repo:** v8, most of the v7 source, the October raw record of about 8 GB, and the ArkenOS folder where the D1 to F22 list was written.
+- **Not in this repo:** `SIDE_STUDY_PROTOCOL.md`, v8, most of the v7 source, the October raw record of about 8 GB, and the ArkenOS folder where the D1 to F22 list was written.
