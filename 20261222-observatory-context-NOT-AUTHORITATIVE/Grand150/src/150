@@ -1,0 +1,30 @@
+1 150.1.16 U lets find the relationship between the cost to develop drugs versus the cost that the end consumer faces
+
+2 150.1.17 C I’ll use the Context.dev and Exa Search skills to look for studies that compare drug development costs with prices, and separate what patients pay from what insurers and health systems pay.
+3 150.1.36 A **For U.S. prescription drugs, the available evidence suggests that what it costs to develop a drug tells you little about what a patient will pay for it.** The most direct study found almost no correlation between a drug’s estimated R&D cost and its price. Separate research shows that whether a higher drug price reaches the patient depends on their insurance.
+
+| What researchers compared | What they found |
+|---|---|
+| **Development cost vs. launch list price** | Across 60 drugs approved by the FDA from 2009 to 2018, the correlation between estimated R&D spending and treatment cost at launch was **−0.02**, essentially zero. [JAMA Network Open study](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2796669) |
+| **Development cost vs. net price after discounts** | The correlation was **+0.08** one year after launch. Net prices were available for only **20 drugs**, so this estimate is less informative. [JAMA Network Open study](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2796669) |
+| **Drug price vs. what patients paid** | In a separate study of commercially insured patients, out-of-pocket spending tracked changes in list prices among patients subject to deductibles or coinsurance. It did not track changes in net prices after rebates for that group. [Patient out-of-pocket spending study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8097497/) |
+
+Development can still be expensive. A separate study estimated a **median of $985 million per approved drug**, including the cost of failed trials and the cost of capital. That estimate was based on 63 of 355 drugs approved during the study period, so it’s best read as an estimate for the drugs with available data. [JAMA development cost study](https://pubmed.ncbi.nlm.nih.gov/32125404/)
+
+The key gap is that the pricing study measured the price of a course of treatment, while the patient study measured what people actually paid. Together they suggest a weak link from **R&D spending to drug price**, followed by a link from **drug price to the patient’s bill** that depends on coverage. They don’t give us a direct estimate of how much an extra dollar of R&D changes a patient’s out-of-pocket cost.
+4 150.1.45 U make a couple charts
+
+5 150.1.46 C I’ll use the Visualize skill to chart the two links separately, using the published correlations and patient spending data.
+6 150.1.60 A visualize{"path":"/Users/will/.codex/visualizations/2026/11/04/01a1a538-4517-7e52-983d-ad85e8f50cdc/drug-costs.html"}
+
+The first chart compares R&D spending with drug prices. The second uses a separate U.S. study to show how the association between rebates and out-of-pocket costs varied by insurance coverage. [R&D and pricing study](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2796669) · [Rebates and patient spending study](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2780950)
+7 150.1.69 U now try again
+
+8 150.1.72 C I’ll put each chart in its own preview so they can render separately.
+9 150.1.79 A visualize{"path":"/Users/will/.codex/visualizations/2026/11/04/01a1a538-4517-7e52-983d-ad85e8f50cdc/development-vs-price.html"}
+
+Estimated development spending had almost zero correlation with either launch list prices or net prices one year after launch. [R&D and pricing study](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2796669)
+
+visualize{"path":"/Users/will/.codex/visualizations/2026/11/04/01a1a538-4517-7e52-983d-ad85e8f50cdc/patient-cost-by-coverage.html"}
+
+In a separate study, larger rebates were associated with the biggest increases in out-of-pocket spending for uninsured patients. [Rebates and patient spending study](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2780950)

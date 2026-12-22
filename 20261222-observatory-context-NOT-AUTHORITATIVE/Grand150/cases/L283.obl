@@ -1,0 +1,14 @@
+# Hypothetical two-sheet, two-bin Markov illustration of positions 14 and 21.
+# Cases are signed contrasts (a,b,c,d) on sheets (a,b) and (c,d).
+# zero=(0,0,0,0), outer=(1,-1,0,0), inner=(0,0,1,-1), swap=(1,0,-1,0).
+# The pooled first-bin read is a+c, and total mass is zero in every case.
+# Flat derivative: -a+b-c+d. Unequal-sheet derivative: -a+b-2c+d.
+# Both derivative reads add 3 to encode their values with nonnegative labels.
+model Witness { case [zero,outer,inner,swap] }
+read pooled = [0,1,1,0]
+read flat = [3,1,1,3]
+read unequal = [3,1,0,4]
+read contrast = [0,1,2,3]
+prove covers(pooled,flat)
+refute covers([pooled,flat],contrast)
+prove covers([pooled,unequal],contrast)

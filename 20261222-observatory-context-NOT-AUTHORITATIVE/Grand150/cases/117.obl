@@ -1,0 +1,10 @@
+# Hypothetical finite illustration of the pairwise blind spot reported at position 5.
+model Parity { case [aaa,aab,aba,abb,baa,bab,bba,bbb] }
+read first = [0,0,0,0,1,1,1,1]
+read second = [0,0,1,1,0,0,1,1]
+read third = [0,1,0,1,0,1,0,1]
+read odd = [0,1,1,0,1,0,0,1]
+refute covers([first,second],odd)
+refute covers([first,third],odd)
+refute covers([second,third],odd)
+prove covers([first,second,third],odd)

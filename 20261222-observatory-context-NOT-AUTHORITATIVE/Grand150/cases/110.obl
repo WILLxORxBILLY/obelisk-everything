@@ -1,0 +1,9 @@
+# Hypothetical trace relaxation illustrating 17–22: C = diag(1,2,3).
+# Correction diagonals (5,0,27) and (0,32,0) both give Tr W = 32
+# and Tr(C^-2 W) = 8. Their weights on the middle covariance mode differ.
+# No admissibility as a physical shared-drift pair is assumed.
+model Wall { case [outer,middle] }
+read trace = [32,32]
+read weighted = [8,8]
+read direction = [0,32]
+refute covers([trace,weighted],direction)

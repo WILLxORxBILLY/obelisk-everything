@@ -1,0 +1,9 @@
+# Hypothetical fixture from positions 11-16. A settings path persists across a session boundary but its required value changes.
+model VersionedSetting { case [before,stale,after] }
+read path = [0,0,0]
+read requiredVersion = [0,1,1]
+read suppliedVersion = [0,0,1]
+read accepted = [1,0,1]
+refute covers(path,accepted)
+refute covers([path,requiredVersion],accepted)
+prove covers([path,requiredVersion,suppliedVersion],accepted)

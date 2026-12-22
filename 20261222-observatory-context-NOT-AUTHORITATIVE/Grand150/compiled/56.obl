@@ -1,0 +1,119 @@
+model ContinueAfterLoss { case [r0,r1,r2,r3,r4,r5,r6,r7] }
+read unit = [1,1,1,1,1,1,1,1]
+read nilBit = other(unit,unit)
+read input0 = [0,1,0,1,0,1,0,1]
+read input1 = [1,1,1,1,1,1,1,1]
+read input2 = [0,0,0,0,0,0,0,0]
+read input3 = [0,0,1,1,0,0,1,1]
+read input4 = [0,0,0,0,0,0,0,0]
+read input5 = [0,0,1,1,0,0,1,1]
+read input6 = [0,0,0,0,0,0,0,0]
+read input7 = [0,0,0,0,1,1,1,1]
+read input8 = [0,0,0,0,1,1,1,1]
+read input9 = [0,0,0,0,0,0,0,0]
+read input10 = [1,1,1,1,0,0,0,0]
+read input11 = [1,1,1,1,0,0,0,0]
+read input12 = [1,1,1,1,0,0,0,0]
+read input13 = [0,0,0,0,0,0,0,0]
+read node17 = other(nilBit,change(input0,other(nilBit,unit)))
+read stateb0 = node17
+read node19 = other(nilBit,change(input3,other(nilBit,unit)))
+read node20 = other(nilBit,change(input3,other(nilBit,unit)))
+read node21 = other(node19,change(input0,other(node19,node20)))
+read stateb1 = node21
+read node23 = other(nilBit,change(input7,other(nilBit,unit)))
+read node24 = other(nilBit,change(input7,other(nilBit,unit)))
+read node25 = other(node23,change(input3,other(node23,node24)))
+read node26 = other(nilBit,change(input7,other(nilBit,unit)))
+read node27 = other(nilBit,change(input7,other(nilBit,unit)))
+read node28 = other(node26,change(input3,other(node26,node27)))
+read node29 = other(node25,change(input0,other(node25,node28)))
+read stateb2 = node29
+read node31 = other(nilBit,change(stateb2,other(nilBit,unit)))
+read node32 = other(nilBit,change(stateb2,other(nilBit,unit)))
+read node33 = other(node31,change(stateb1,other(node31,node32)))
+read node34 = other(nilBit,change(stateb2,other(nilBit,unit)))
+read node35 = other(nilBit,change(stateb2,other(nilBit,unit)))
+read node36 = other(node34,change(stateb1,other(node34,node35)))
+read node37 = other(node33,change(stateb0,other(node33,node36)))
+read reader0b0 = node37
+read node39 = other(nilBit,change(stateb0,other(nilBit,unit)))
+read reader1b0 = node39
+read node41 = other(nilBit,change(stateb1,other(nilBit,unit)))
+read node42 = other(nilBit,change(stateb1,other(nilBit,unit)))
+read node43 = other(node41,change(stateb0,other(node41,node42)))
+read reader1b1 = node43
+read node45 = other(nilBit,change(stateb2,other(nilBit,unit)))
+read node46 = other(nilBit,change(stateb2,other(nilBit,unit)))
+read node47 = other(node45,change(stateb1,other(node45,node46)))
+read node48 = other(nilBit,change(stateb2,other(nilBit,unit)))
+read node49 = other(nilBit,change(stateb2,other(nilBit,unit)))
+read node50 = other(node48,change(stateb1,other(node48,node49)))
+read node51 = other(node47,change(stateb0,other(node47,node50)))
+read reader1b2 = node51
+read node53 = other(nilBit,change(stateb0,other(nilBit,unit)))
+read reader2b0 = node53
+read node55 = other(nilBit,change(stateb1,other(nilBit,unit)))
+read node56 = other(nilBit,change(stateb1,other(nilBit,unit)))
+read node57 = other(node55,change(stateb0,other(node55,node56)))
+read reader2b1 = node57
+read node59 = other(nilBit,change(stateb2,other(nilBit,unit)))
+read node60 = other(nilBit,change(stateb2,other(nilBit,unit)))
+read node61 = other(node59,change(stateb1,other(node59,node60)))
+read node62 = other(nilBit,change(stateb2,other(nilBit,unit)))
+read node63 = other(nilBit,change(stateb2,other(nilBit,unit)))
+read node64 = other(node62,change(stateb1,other(node62,node63)))
+read node65 = other(node61,change(stateb0,other(node61,node64)))
+read reader2b2 = node65
+read node67 = other(nilBit,change(stateb0,other(nilBit,unit)))
+read reader3b0 = node67
+read node69 = other(nilBit,change(stateb1,other(nilBit,unit)))
+read node70 = other(nilBit,change(stateb1,other(nilBit,unit)))
+read node71 = other(node69,change(stateb0,other(node69,node70)))
+read reader3b1 = node71
+read node73 = other(nilBit,change(stateb2,other(nilBit,unit)))
+read node74 = other(nilBit,change(stateb2,other(nilBit,unit)))
+read node75 = other(node73,change(stateb1,other(node73,node74)))
+read node76 = other(nilBit,change(stateb2,other(nilBit,unit)))
+read node77 = other(nilBit,change(stateb2,other(nilBit,unit)))
+read node78 = other(node76,change(stateb1,other(node76,node77)))
+read node79 = other(node75,change(stateb0,other(node75,node78)))
+read reader3b2 = node79
+read mismatchstateb0 = other(stateb0,[0,1,0,1,0,1,0,1])
+prove force(unit,1,mismatchstateb0,0)
+read mismatchstateb1 = other(stateb1,[0,0,1,1,0,0,1,1])
+prove force(unit,1,mismatchstateb1,0)
+read mismatchstateb2 = other(stateb2,[0,0,0,0,1,1,1,1])
+prove force(unit,1,mismatchstateb2,0)
+read mismatchreader0b0 = other(reader0b0,[0,0,0,0,1,1,1,1])
+prove force(unit,1,mismatchreader0b0,0)
+read mismatchreader1b0 = other(reader1b0,[0,1,0,1,0,1,0,1])
+prove force(unit,1,mismatchreader1b0,0)
+read mismatchreader1b1 = other(reader1b1,[0,0,1,1,0,0,1,1])
+prove force(unit,1,mismatchreader1b1,0)
+read mismatchreader1b2 = other(reader1b2,[0,0,0,0,1,1,1,1])
+prove force(unit,1,mismatchreader1b2,0)
+read mismatchreader2b0 = other(reader2b0,[0,1,0,1,0,1,0,1])
+prove force(unit,1,mismatchreader2b0,0)
+read mismatchreader2b1 = other(reader2b1,[0,0,1,1,0,0,1,1])
+prove force(unit,1,mismatchreader2b1,0)
+read mismatchreader2b2 = other(reader2b2,[0,0,0,0,1,1,1,1])
+prove force(unit,1,mismatchreader2b2,0)
+read mismatchreader3b0 = other(reader3b0,[0,1,0,1,0,1,0,1])
+prove force(unit,1,mismatchreader3b0,0)
+read mismatchreader3b1 = other(reader3b1,[0,0,1,1,0,0,1,1])
+prove force(unit,1,mismatchreader3b1,0)
+read mismatchreader3b2 = other(reader3b2,[0,0,0,0,1,1,1,1])
+prove force(unit,1,mismatchreader3b2,0)
+read answer0 = [0,0,0,0,1,1,1,1]
+prove covers([reader0b0],answer0)
+prove covers(answer0,[reader0b0])
+read answer1 = [0,1,2,3,4,5,6,7]
+prove covers([reader1b0,reader1b1,reader1b2],answer1)
+prove covers(answer1,[reader1b0,reader1b1,reader1b2])
+read answer2 = [0,1,2,3,4,5,6,7]
+prove covers([reader2b0,reader2b1,reader2b2],answer2)
+prove covers(answer2,[reader2b0,reader2b1,reader2b2])
+read answer3 = [0,1,2,3,4,5,6,7]
+prove covers([reader3b0,reader3b1,reader3b2],answer3)
+prove covers(answer3,[reader3b0,reader3b1,reader3b2])

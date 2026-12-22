@@ -1,0 +1,221 @@
+1 94.1.14 U 
+# Files pasted by the user:
+
+## "# Quantum mechanics representation ## User so gpt actually had this to say: **I…": /Users/will/.codex/attachments/4c8b2802-5b51-4515-9f9b-fd809bb1990a/Pasted text.txt
+
+## My request:
+from cursor which i hit my limit on:
+
+read the whole session. find it in cursor files locally. then advise on how we conclude this session and close it out
+
+2 94.1.15 C I’ll locate the Cursor chat from your pasted excerpt, read it through, and check the repo state before advising on how to close it out.
+3 94.1.53 C I found the matching local transcript. It includes an earlier opening that the paste omits and the usage-limit error at the end. I’ll use the Obelisk theory skill to check which claims the current notes actually support.
+4 94.1.99 C The wall estimates and their tests are in the working tree, and all 29 overhead tests passed. The universal factor of 5 is still open in the middle range. The earlier two-round continuation is already in `main`, with the matched-extraction finding recorded in its theory note.
+5 94.1.110 A **Close the Cursor session after preserving the damping-wall work in a focused commit. Carry the universal factor-of-5 bound into a separate research session.** The completed results stand on their own, and the remaining inequality has a precise scope.
+
+I found and reviewed the full [local Cursor transcript](/Users/will/.cursor/projects/Users-will-Developer-obelisk-v3/agent-transcripts/98fa4f27-f0ba-4462-b6f7-8529a5aac9aa/98fa4f27-f0ba-4462-b6f7-8529a5aac9aa.jsonl). It has 583 records. The paste starts at record 93, after the initial work on the quantum comparator. The final `DO IT` turn ends with a proposed numerical probe and a usage-limit error. There’s no probe output or completed proof in that turn. [Opening of the paste](/Users/will/.cursor/projects/Users-will-Developer-obelisk-v3/agent-transcripts/98fa4f27-f0ba-4462-b6f7-8529a5aac9aa/98fa4f27-f0ba-4462-b6f7-8529a5aac9aa.jsonl:93) · [Interruption](/Users/will/.cursor/projects/Users-will-Developer-obelisk-v3/agent-transcripts/98fa4f27-f0ba-4462-b6f7-8529a5aac9aa/98fa4f27-f0ba-4462-b6f7-8529a5aac9aa.jsonl:579)
+
+### What the session delivered
+
+- **The quantum representation supports a second question.** The fixed-port comparator computes agreement under a declared rule. The moving two-mode instrument preserves the four-record mixture through passive homodyne taps, so the first observation can inform the second measurement. The tested adaptive policy gained **0.001973 nats** while extracting more signal. At matched extraction, **no adaptive gain was resolved**. The measurement correction and continuation commits are already in local `main` and the local `origin/main` ref. [Comparator](/Users/will/Developer/obelisk-v3/theory/dynamics/referential-computation-and-a-meaning.md:20) · [Adaptive continuation](/Users/will/Developer/obelisk-v3/theory/dynamics/referential-continuation.md:56)
+- **The calibrated acquisition threshold is settled.** At \(g=0\), the worst-case overhead for both the contrast and the full pair is exactly \(1+\eta^2\) through \(\eta=2\sqrt2\), in every finite dimension. A three-mode construction beats that value at every larger \(\eta\). [Sharp small-gap theorem](/Users/will/Developer/obelisk-v3/theory/acquisition/small-gap-ratio.md:11)
+- **The contrast-only overhead stays finite at the damping wall.** This is a local asymptotic reading-count ratio against the best single homodyne port. The one-dark-mode example can exceed \(4(1+\eta^2)\). The explicit four-mode example defeats the scalar reduction to one dark mode and still obeys \(5(1+\eta^2)\). In arbitrary finite dimension, Theorem 4f proves the factor of 5 for \(\eta\le 1/2\), \(\eta\ge 27\), or normalized wall slope \(q'\le 1/576\). Its general wall ceiling is \(\max\{3600,5(1+\eta^2)\}\). [Acquisition model](/Users/will/Developer/obelisk-v3/theory/acquisition/coactivity-overhead-bound.md:31) · [Theorems 4d–4f](/Users/will/Developer/obelisk-v3/theory/acquisition/coactivity-overhead-bound.md:571)
+
+### How I’d close it
+
+Review and stage the wall-specific hunks in the theory note, evaluator, and tests. All three files currently have uncommitted changes in a working tree with other research underway. Check those hunks against the intended base, then commit them with a message such as `Bound contrast-only overhead at the damping wall`. Record the remaining case explicitly: \(1/2<\eta<27\) and normalized \(q'>1/576\). [Theory note](/Users/will/Developer/obelisk-v3/theory/acquisition/coactivity-overhead-bound.md:699) · [Evaluator](/Users/will/Developer/obelisk-v3/engine/coherent_bridge/coactivity_overhead.py:65) · [Tests](/Users/will/Developer/obelisk-v3/engine/coherent_bridge/test_coactivity_overhead.py)
+
+For the follow-up, start from Theorem 4f’s full two-port response and tackle **both** noise endpoints. The last Cursor suggestion focused on the infinite-noise estimate, but the zero-noise endpoint also has to clear the bound. The unfinished probe evaluates the existing small-slope estimate, which already exceeds the target at \(k=\sqrt{q'}=0.05\). The next proof attempt needs a stronger joint constraint on the covariance and its slope. Give that session a concrete finish line: a dimension-free proof for the remaining region or a certified finite-dimensional violation. [Endpoint estimates](/Users/will/Developer/obelisk-v3/theory/acquisition/coactivity-overhead-bound.md:727) · [Remaining slopes](/Users/will/Developer/obelisk-v3/theory/acquisition/coactivity-overhead-bound.md:759)
+
+I reran **54 targeted tests** across the comparator, continuation, small-gap ratio, and wall overhead. All passed. I left the repo and Cursor session unchanged.
+6 94.1.124 U 
+# Files pasted by the user:
+
+## "# Formalization and adoption process ## User ALRIGHT WE'RE PUSHING EVERYTHING T…": /Users/will/.codex/attachments/0c6c4133-ef2a-435e-a8e4-3363fc944ffd/Pasted text.txt
+
+## My request:
+we will also be folding in this cursor session here and treating it similarly, closing both out properly
+
+7 94.1.125 C I’ll find the second Cursor transcript, check where the two sessions overlap, and verify what each still needs before closeout. I’ll use the Obelisk theory skill to check the repo claims.
+8 94.1.177 C “I verified both sessions’ earlier commits on GitHub `main`. The two remaining gaps are distinct: one concerns shot overhead near the damping wall, and the other concerns whether a particular witness attains a spectral floor already proved by other methods. I’ll record both handoffs and the exact Lean coverage in one repo note.”
+9 94.1.241 C “The acquisition Lean module builds, and the axiom audit passed for 698 stated theorems. The endpoint, wall, and calibrated-ratio tests also passed. The repo-wide check is still running.”
+10 94.1.383 A I read the second Cursor session and folded both into a [combined closeout note](/Users/will/Developer/obelisk-v3/reports/20261124-cursor-sessions-closeout.md). It records what reached GitHub, what Lean actually proves, and the two remaining research questions.
+
+**I’d close the sessions with two focused commits based on GitHub `main`.**
+
+- **Quantum mechanics representation.** The comparator, adaptive continuation, and calibrated threshold are already on GitHub. Preserve the local damping-wall bounds and tests. The remaining question is whether the contrast-only overhead obeys \(5(1+\eta^2)\) when \(1/2<\eta<27\) and the normalized wall slope \(q'>1/576\).
+- **Formalization and adoption.** The acquisition Lean lemmas are already on GitHub. Preserve the local endpoint witness identities and their test. The sign for the prescribed witness remains open, while the underlying spectral floor is already proved by other constructions. The closeout identifies which operator statements still need end-to-end Lean proofs.
+
+All six repo checks and 45 targeted tests passed. The acquisition Lean module built, and the axiom audit passed for 698 stated theorems. The closeout is saved locally. The two publication commits and push are still pending.
+11 94.1.392 U Finish the joint closeout for the two recovered Cursor workstreams. Complete the repository note you promised, recording the delivered results, exact Lean coverage, source/checker references, and the two open handoffs.
+
+Use the earlier commits you already verified on GitHub main as established checkpoints. Preserve the outstanding wall-specific changes with their base revision and a focused patch or existing source checkpoint, and report their actual commit status.
+
+Route the remaining universal factor-of-five wall to “Prove the finite-dimensional leak wall,” and the prescribed-vector question to “Prove the witness inequality.” Include the completed physical measurement/continuation results and the matched-extraction finding.
+
+Return the completed note path, preservation references, relevant validation receipts, and precise remaining questions. This turn completes the closeout.
+
+12 94.1.393 C I’ll finish the joint note, preserve a wall-only patch against the verified GitHub base, and check that the patch applies cleanly before reporting its commit status.
+13 94.1.465 C The wall patch applied cleanly to an isolated copy of the GitHub checkpoint, and all 28 overhead tests passed there. I found both named chats and will send each its handoff with the preserved source references.
+14 94.1.488 A Completed the [joint Cursor closeout note](/Users/will/Developer/obelisk-v3/reports/20261124-cursor-sessions-closeout.md). It records the verified GitHub checkpoints, exact Lean coverage, and source and checker references. It also records the completed fixed-port measurement and passive two-mode continuation. The adaptive policy gained **0.001973 nats** while extracting more signal. At matched extraction, no adaptive benefit was resolved.
+
+**Preservation.** The [focused damping-wall patch](/Users/will/Developer/obelisk-v3/reports/20261124-damping-wall.patch) targets GitHub `main` at `fc8f756d044c18ce02d5d13f8e0268b7fc2eceea`. It applies cleanly and passed all 28 overhead tests on an isolated copy of that base. The patch and wall changes are local and uncommitted. The prescribed-witness note matches the source in local checkpoint `6eafcf4fb627`, and its [endpoint checker](/Users/will/Developer/obelisk-v3/engine/coherent_bridge/test_endpoint_square.py) remains local and untracked.
+
+**Handoffs sent.**
+
+- **Prove the finite-dimensional leak wall** received the remaining universal factor-of-five question for \(1/2<\eta<27\) and normalized \(q'>1/576\), covering both detector-noise endpoints.
+- **Prove the witness inequality** received the prescribed-vector sign question, starting with the joint moment certificate at \(\eta=2\sqrt2\). A counterexample to the witness requires a finite realization with certified \(F>0\). The spectral floor itself is already proved independently.
+
+**Validation.** All 64 targeted tests passed on the final rerun. The note also records the earlier six-gate repo pass, successful acquisition Lean build, and axiom audit of 698 stated theorems.
+15 94.1.498 U Also include the attached **Turn-master-1 and obelisk v3 comparison** session in this closeout. It began as an archive inventory and later produced work that feeds the current acquisition, temporal-readout, witness, and damping-wall threads.
+
+Reconcile the substantive findings already listed in that inventory against the current repository and current workstream handoffs. Record each result family’s source, present home, evidence status, and current owner. Distinguish adopted work, duplicates, superseded statements, genuinely missing existing artifacts, and unresolved proposals. Recover or link the existing inventory and formula-ledger artifacts where available.
+
+Preserve the session’s explicit corrections and retractions. Its formula-presence heuristic is not an adoption or novelty certificate. Its final middle-factor conjecture was subsequently refuted; use the newer cap, leak-wall, and witness results.
+
+Add one concise provenance/status section to the reconciliation note, with only the genuinely missing artifacts left as follow-ups. Work from this session’s inventory; a fresh sweep of every historical conversation or a new proof search is outside this closeout.
+
+16 94.1.499 C I’ll recover the comparison session and its inventory, then check the listed findings against the repo and current handoffs. I’ll add one concise provenance section to the closeout and flag any missing artifacts.
+17 94.1.515 C I found the 650-record Cursor transcript. It contains an early archive inventory and later corrections to the research claims. I’ll use the Obelisk theory skill to check those claims against their current sources.
+18 94.1.603 C The original formula ledger, map, and equation graph are still on disk. I also found a newer wall result in Theorem 4g that narrows the open region from the earlier handoff. I’ll record that distinction alongside the archive findings.
+19 94.1.672 C The reconciliation is in the closeout note. The ledger and map match across all 1,278 formula rows, and 15 targeted wall, cap, and temporal tests passed. The repo check has cleared its first five gates and is still running the executable suites.
+20 94.1.734 A Added the [Turn-master comparison provenance and status section](/Users/will/Developer/obelisk-v3/reports/20261124-cursor-sessions-closeout.md:64). It reconciles the inventory against current proofs, checkers, and workstream owners, and preserves the session’s corrections and retractions.
+
+The section records the exact counterexample to the general middle-factor cap and Theorem 4g’s narrower open wall region. It also distinguishes the proved calibrated spectral floor from the still-open prescribed-vector inequality.
+
+**Recovered originals** · [Cursor inventory](/Users/will/.cursor/projects/Users-will-Developer-obelisk-v3/agent-transcripts/50c5fe92-394e-4745-b39f-357ec2b1073d/50c5fe92-394e-4745-b39f-357ec2b1073d.jsonl:85) · [Formula ledger](/Users/will/Developer/obelisk-v3/inbox/formula-ledger.txt) · [Formula map](/Users/will/Developer/obelisk-v3/inbox/formula-map.tsv) · [Equation graph](</Users/will/Library/Application Support/Cursor/AgentStores/cursor_agent_stores/50c5fe92-394e-4745-b39f-357ec2b1073d/files/visualizations/equation-ontology-5.html>). The ledger and map agree on all 1,278 formula rows. Their text-matching flags establish neither adoption nor novelty.
+
+The remaining follow-ups are artifact recovery only: the corrected mask submission packet, the four-cell equilibrium fixture, the per-diagonal observer fixture, and the primary records for prior-runs rows 43–52. All six repository checks and 15 targeted tests passed.
+21 94.1.743 U Also record **Stochastic field reduction research** as completed certificate provenance. Its accepted standalone scope is original Case 1, 120→14, and Case 3 Part A, 40→28, at their original assumptions and tolerances.
+
+The final archive is `integrated_finite_model_package.zip`, SHA-256 `2c7f6f0394fe0d37d5345ccedeb9a4e8792e1874374171c3dee60cfdc37dbb90`. Preserve its source/witness bindings and the distinction between the validated fixed-case checkers and the legacy general procedure.
+
+Its separate native-adoption task was subsequently completed in **Validated construction configuration** at 96→62. Link that configuration’s existing manifest and certificate record. Keep reduction, numerical, and underlying resolved-space errors separate.
+
+The remaining 62→60 work belongs to the existing \\(E\_\pi\\)-tube session, whose latest findings govern. This addition only completes the provenance record; the accepted standalone certificates and completed native adoption remain closed.
+
+22 94.1.744 C I’ll verify the final archive and its certificate bindings, then add a provenance section linking the standalone certificates to the completed native adoption. I’ll keep the 62→60 work with its existing session.
+23 94.1.794 A Added [Stochastic field reduction certificate provenance](/Users/will/Developer/obelisk-v3/reports/20261124-cursor-sessions-closeout.md:87). I verified the [final archive](/Users/will/researchpass/integrated_finite_model_package.zip), its manifest, and the source and witness bindings. The note records original Case 1 **120→14** and Case 3 Part A **40→28** as closed at their original assumptions and tolerances. It preserves the distinction between the validated fixed-case checkers and the legacy general procedure.
+
+The separate **96→62 native adoption** is recorded as complete and linked to its [manifest](/Users/will/Developer/obelisk-v3/lab/native_finite_model_certificate/manifest.json) and [certificate record](/Users/will/Developer/obelisk-v3/lab/native_finite_model_certificate/results.json). Reduction error, numerical error, and diagnostic resolved-space error are recorded separately.
+
+The **62→60** work remains with **Shrink the Eπ tube for 62→60**. Its [latest forecast](/Users/will/Developer/obelisk-v3/lab/native_finite_model_certificate/projected_port_mean_forecast_results.json) exceeded the mean tolerance after the second observation, so the full certification run was skipped. Rank 62 remains the certified operating chart.
+24 94.1.809 U ALRIGHT I NEED YOU TO LOOK AT ALL THE GEMINI AND CURSOR SESSIONS LATELY, LOOK AT THE WORK THEY'VE DONE, LAUNCH A COUPLE SUBAGENTS IF NEEDED, ETC, AND FIGURE OUT WHAT'S WHAT. I FEEL LIKE THEY MAY BE JUST RETARDED AND DOING BAD WORK
+
+25 94.1.810 C I’ll review the recent Gemini and Cursor work against the repo and its evidence, then flag which results hold up, which are overstated, and which still need verification. I’ll use the Computer History and Obelisk referee skills.
+26 94.1.894 C The damping-wall tests and the four-mode equality replay passed. I also found a concrete overclaim in the conditional-memory work: the claimed shot guarantee relies on sampled derivatives, which don’t establish the uniform bound it needs. I’ll check the latest witness certificates and what Lean actually proves.
+27 94.1.1048 C The audit now separates the two serious overclaims—the read-count guarantee and the zero-support port that dropped clipping and source assumptions—from smaller documentation errors. The Lean build and axiom audit passed. The strict suite and full anchored-witness replay are still running.
+28 94.1.1185 C The full anchored-witness replay passed all five exact leading-minor checks. That supports the endpoint-anchored triples and the stated inward collar. The arbitrary-spacing complement is still open. The strict suite is on its second run of the coherent-bridge tests.
+29 94.1.1257 C Parallel edits have now relabeled the 340,685-read figure as an extrapolation, and the updated regression passed. The Petz and synchronized-cut wording was corrected too. One source-port detail remains: the marked-Poisson condition applies per event, not per observation window.
+30 94.1.1341 A **Verdict: revise the claims, keep the strongest results.** I reviewed six recent Obelisk Cursor sessions and five substantive Gemini sessions with two independent reviewers. The recurring problem was treating a passing regression, a finite search, or a scoped Lean lemma as proof of a broader claim. [Full audit](/Users/will/Developer/obelisk-v3/reviews/20261124-recent-gemini-cursor-audit.md)
+
+- **Keep the major results.** The dimension-free factor-five damping wall and \(F_4(3)=F_3(3)\) held up on replay. The low-gauge, midpoint, and endpoint-anchored witness certificates are also substantive. The unrestricted prescribed-vector sign and the separate middle-factor quarter cap remain open. [Wall audit](/Users/will/Developer/obelisk-v3/reports/20261124-damping-wall-audit.md) · [Four-mode audit](/Users/will/Developer/obelisk-v3/reviews/20261124-eta3-four-mode-equality-audit.md) · [Witness scope](/Users/will/Developer/obelisk-v3/theory/acquisition/critical-inward-loss.md)
+- **The biggest overclaim was the 340,685-read guarantee.** Cursor sampled derivatives on a 27-point grid with the mean reset to zero. That cannot certify the coupled mean-and-memory dynamics between samples or across all future reads. Gemini repeated the guarantee after the tests passed. Parallel edits have since relabeled it as an extrapolation, and the updated regression passed. The uniform bound remains open. [Corrected scope](/Users/will/Developer/obelisk-v3/theory/dynamics/conditional-relationship-memory.md:148)
+- **Two scope problems still need cleanup.** Gemini restored clipping in the zero-support port, but the source requires exactly one opportunity per group **per main source event**. The draft still says per window. And the dynamism fixture labeled “Fixed A” uses the legacy cell span. It validates the prepared-footprint readout correction, while A-enabled validation remains outstanding. [Source port](/Users/will/Developer/obelisk-v3/theory/acquisition/boundary-response-and-missing-observation.md:63) · [Dynamism fixture](/Users/will/Developer/obelisk-v3/lab/operable_dynamism_probe/run.py:27)
+
+All six strict gates passed in the shared checkout while parallel edits were arriving. The targeted Lean build and axiom audit passed for 735 stated theorems. I saved the audit without changing the research code or routing new work.
+
+
+31 94.1.1351 U OKAY NOW DISPATCH A NESTED SESSION TO GO AND DO ALL OF THIS AND REPORT BACK TO YOU
+
+32 94.1.1354 C I’ll dispatch a nested agent to work through the audit’s remaining corrections. I’ll review its changes and verification before reporting back.
+33 94.1.1496 C The nested agent has restored the per-event source assumptions and added a replay command that leaves the R-048 archive intact. It’s now running a separate ApexReference probe while preserving the legacy results.
+34 94.1.1576 C I independently reproduced both saved dynamism runs. In the ApexReference probe, the prepared contiguous footprint scored \(D=0.669\) versus \(0.010\) for the fragmented footprint. A separate nonzero-time control showed the field leaving the cell span. The probe remains a finite-fixture diagnostic.
+35 94.1.1691 C The focused checks passed, including the restored cubic regression and all five R-048 replay scripts. The nested agent is waiting on the final executable gate of the repo-wide fast check.
+36 94.1.1722 A The nested agent finished and reported back. I reviewed its changes and independently reproduced both dynamism runs. [Follow-through report](/Users/will/Developer/obelisk-v3/reviews/20261124-recent-gemini-cursor-audit.md:50)
+
+- **Acquisition:** Restored the marked-Poisson assumptions per event, including multiple events per window, and kept clipping before normalization. [Corrected source note](/Users/will/Developer/obelisk-v3/theory/acquisition/boundary-response-and-missing-observation.md:63)
+- **R-048:** Added a working repository replay command. All 56 archive hashes and five closing scripts passed. The pinned certificate files were preserved. [Replay command](/Users/will/Developer/obelisk-v3/engine/coherent_bridge/certificates/eta3_four_mode_equality/replay_repo.sh)
+- **Apex dynamics:** The separate ApexReference probe scored the prepared contiguous and fragmented footprints at \(D=0.669168\) and \(D=0.010128\). A positive-time control moved `0.373552` of the intensity outside the cell span. This was a finite-fixture diagnostic without observation assimilation. [Probe results](/Users/will/Developer/obelisk-v3/lab/operable_dynamism_probe/README.md)
+- **Conditional memory:** The 340,685- and 344,748-read figures are now consistently labeled extrapolations. The uniform guarantee remains open, as do the unrestricted witness inequality, quarter cap, and 62→60 certificate. [Conditional-memory note](/Users/will/Developer/obelisk-v3/theory/dynamics/conditional-relationship-memory.md:142)
+
+All six fast gates and 31 independent targeted tests passed. The cubic-test and KL clarification landed in concurrent commit `0442e87`. The other follow-through changes remain local.
+37 94.1.1732 U ??? LET ME BE STRAIGHTFORWARD: BASED ON THE SESSIONS OVER THE PAST WEEK - AND I MEAN EVERY SINGLE GOD DAMN TURN - IS THE REPO IN EXACTLY THE PLACE IT SHOULD BE? THEORY? CANON? LEAN PROOFS? RESEARCH? THE MATH? THE MODEL? THE REASONING? DISPATCH A SEPARATE FUCKING AGENT TO GO AND CARRY FORWARD WHAT YOU WERE JUST DOING AND THINGS RELATED TO THAT. THEN YOU YOURSELF GET TO WORK ON MY QUESTION HERE
+
+38 94.1.1735 C I’ll send a separate agent to continue the concrete corrections from the last audit. I’ll take the bigger question myself: reconstruct the week’s Obelisk decisions and results turn by turn, then compare them with canon, theory, Lean, and the running model. I’ll use the Obelisk canon and referee skills and account for any session records I can’t recover.
+39 94.1.1839 C The first clear answer is no. GitHub main contains several verified proofs and canon decisions, while some corrections and evidence still live only in the working tree. I’m checking which differences affect the model or the claims, and indexing the underlying turns so the verdict can be traced back to their sources.
+40 94.1.1951 C A clean copy of GitHub main reproduced 18 broken provenance links that the working checkout masks. Several point to valid evidence in ignored files or another worktree. I’m checking which links can point to the sealed repository copies and which need to identify the original archive.
+41 94.1.2127 C I found a concrete problem in the adopted dynamism definition. Canon says disconnected pieces should give zero connectivity, but calls the quantity the “first nonzero eigenvalue.” Those differ when the zero eigenspace has more than one dimension. The code selects the second eigenvalue counting multiplicity, which agrees with the intended zero-mode convention. I also found angular trial functions whose continuum energy diverges for densities positive on the axis. The seven current L3 tests pass, so both findings sit outside their coverage.
+42 94.1.2232 C The turn index surfaced two canon questions that the earlier closeout missed. R-032 adopted classical-time indexing, while the two-cell indivisibility theorem stayed in theory. R-022 set the goal for reading returned and lost information, while the exact Shannon one-bit ledger stayed a candidate lens. I traced both decisions and corrected the bridge theorem’s headline to match its existing audit. All six strict gates passed in the working checkout.
+43 94.1.2260 A **No. GitHub main has real, verified advances, but it still publishes an unsupported guarantee, has a mathematical inconsistency in the adopted dynamism readout, and leaves two canon adoption decisions unresolved.** [Seven-day repository audit](/Users/will/Developer/obelisk-v3/reviews/20261124-seven-day-repo-audit.md)
+
+| Area | Finding |
+|---|---|
+| **Canon** | The classical-time ruling landed. The two-cell stochastic indivisibility theorem stayed in theory. The setpoint ruling adopted the goal of reading information returned and lost, while the exact Shannon one-bit ledger stayed a candidate lens. I traced both decisions to their source turns. [Adoption findings](/Users/will/Developer/obelisk-v3/reviews/20261124-seven-day-repo-audit.md:32) |
+| **Model** | Canon’s “first nonzero eigenvalue” can be positive on disconnected support, where the intended connectivity is zero. The code uses the second eigenvalue counting multiplicity, which follows the intended zero-mode convention. The angular trial space also includes modes with divergent continuum energy for densities positive near the axis. All seven existing L3 tests passed, so neither issue is caught by the current suite. [Model findings](/Users/will/Developer/obelisk-v3/reviews/20261124-seven-day-repo-audit.md:22) |
+| **Theory and math** | Keep the all-dimensional calibrated threshold, the factor-five leak wall at its stated asymptotic scope, and the exact four-versus-three-mode equality at diameter three. The prescribed-vector inequality and global middle-factor quarter cap remain open. The fresh inward and collision checks close specific witness regions. [Proof status](/Users/will/Developer/obelisk-v3/reviews/20261124-seven-day-repo-audit.md:39) |
+| **Lean** | The local build and axiom audit passed for **735 stated Mathlib theorems**. The coverage includes exact scalar and operator steps. The full acquisition proofs still use written arguments and exact checkers, and several newer Lean lemmas are local changes. [Exact Lean coverage](/Users/will/Developer/obelisk-v3/reports/20261124-cursor-sessions-closeout.md#lean-coverage) |
+| **Research and reasoning** | The clearest wrong claim on main is the **340,685-read conditional-memory guarantee**. A sampled grid on a slice of the state cannot certify the full coupled return map. The four-record continuation is valid, and its measured adaptive gain vanished at matched extraction. The separate WOS fixture had a positive matched-extraction result within its tested menu. The standalone reductions and native **96→62** certificate remain closed. **62→60** remains open. [Research findings](/Users/will/Developer/obelisk-v3/reviews/20261124-seven-day-repo-audit.md:49) |
+
+The separate agent completed the prior follow-through. It bound the apex replay to actual simulated states, verified the marked-Poisson correction, replayed all **56 R-048 hashes and five closing checks**, and narrowed the conditional-memory proof obligation to two invariant regions for the full retained mean and memory. I also corrected the polar-bridge theorem’s overbroad headline and repaired the closeout provenance links locally. No changes were committed or pushed. [Apex replay](/Users/will/Developer/obelisk-v3/lab/operable_dynamism_probe/replay.html) · [Conditional-memory obligation](/Users/will/Developer/obelisk-v3/theory/dynamics/conditional-relationship-memory.md:148) · [Wall preservation patch](/Users/will/Developer/obelisk-v3/reports/20261124-damping-wall.patch)
+
+**First priority:** publish the corrected memory claim and provenance repairs, then fix the connectivity definition and trial space together. Keep **Prove the witness inequality** on the uncovered prescribed-vector sign, and keep **62→60** with the existing Eπ-tube session. The leak wall is closed.
+
+**Verification and coverage.** The working checkout passed all six strict gates. A clean copy of GitHub main passed the fast executable suite but failed on **18 broken provenance links**. The provenance repair passed Gates 1–5 in a tracked-only copy. I indexed **11,083 local text records**, including **2,125 user turns**, and reconciled the consequential claims against primary sources. I did not manually adjudicate every indexed turn. The audit records the remaining coverage gaps, including 48 Gemini user steps without extractable text and unavailable cloud branches and attachment contents. [Turn index](/Users/will/.codex/visualizations/2026/11/24/01a20cad-26ee-7622-a17a-c31c898d4b97/seven-day-audit/user-turn-index.tsv) · [Strict receipt](/Users/will/.codex/visualizations/2026/11/24/01a20cad-26ee-7622-a17a-c31c898d4b97/seven-day-audit/working-strict-check.log) · [GitHub main receipt](/Users/will/.codex/visualizations/2026/11/24/01a20cad-26ee-7622-a17a-c31c898d4b97/seven-day-audit/github-main-fast-check.log)
+
+
+44 104.1.16 U I can read the private repo and recovered session records. The desktop available here has no open chat tabs or Mac app windows. Can you attach the two current Gemini transcripts and the two current Cursor transcripts, or their accessible links, plus the current Codex threads you mean? Several different Cursor pairs appear in the records. I’m continuing the repository reconciliation while those are outstanding.
+
+
+
+I put the reconciliation in the Obelisk repo, linked it from the README, and opened [draft PR #5](https://github.com/WILLxORxBILLY/obelisk-v3/pull/5). The [research status index](https://github.com/WILLxORxBILLY/obelisk-v3/blob/0a3c8948c347c5ea40eaa89a759f5c64c75c646e/reports/20261124-research-status.md) records what was adopted, the scope of each result, which older statements it supersedes, and where the evidence lives.
+
+
+
+**The cross-session audit is incomplete.** I recovered session closeouts, composer IDs, transcript fingerprints, Codex handoffs, and committed corrections. I could not verify the latest turns of the two current Gemini chats, the two current Cursor chats, or the full set of current Codex chats. The records identify several plausible Cursor pairs. Choosing one would risk repeating the original mistake.
+
+
+
+The repository reconciliation already changes what the next agent should do:
+
+| Area                        | Finding                                                                                                                                                                                                                                                                                                       |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Authority**               | GitHub `main` was at `0442e872`, GitLab `main` at `67b63446`, and the recovered checkout at `e48acb5`. GitHub’s ruling ledger reaches **R-048**. Referring to “main” without naming the remote and revision was enough to give different agents different answers.                                            |
+| **Model and meaning**       | R-046 adopted the operable L2, L3, and dynamism definitions. Older statements calling those forms provisional are stale. Computing the headline value still requires the declared system capacity and active L1.                                                                                              |
+| **Acquisition and Witness** | The calibrated threshold is settled through \\(2\sqrt2\\) in every finite dimension. R-048 adopts the four-mode equality at \\(\eta=3\\). The prescribed-vector sign remains open on part of the zero-spare domain. The low-gauge and near-saturation certificates narrow that obligation. Will owns Witness. |
+| **Quantum readout**         | A Cursor closeout left the cubic parity readout price open. Later code and theory give **75 independent triples** as sufficient for at most 5% sign error at noise variance 0.7. That is a usable bound for the declared instrument. Its optimality remains open.                                             |
+| **Finite-model reduction**  | **Rank 62 is the certified operating chart** for the declared native case. At rank 60, the second observation incurs a gain charge of `0.000444787` with `0.000364566` available. The later expected-KL theorem answers a different question and cannot close that specific error budget.                     |
+
+I also integrated one repair that had been tested in isolation and left outside the repo. The half-circle contrast evaluator could return a nonzero reading on an exactly blind antipodal density. The correction, theory note, and three regression tests are now together on the PR branch. **All eight orientation tests passed** against the patched files from the pinned GitHub revision. The full strict suite remains unverified, and the PR is unmerged.
+
+
+
+**The remaining input is the current session material.** Please attach or link the two Gemini chats, two Cursor chats, and the Codex threads you mean. The repository and recovered archives are already accounted for. The missing piece is what those sessions said or changed *after* their last recorded handoffs.
+
+
+
+
+
+\----
+
+see this from other session. please compile literally everything it needs into a clean zip. you have access to everything on disk. 
+
+45 104.1.17 C I’ll build a local ZIP with the relevant Gemini, Cursor, and Codex records, plus the repository audit and validation receipts. I’ll use the existing session index to trace the IDs and include a manifest that makes any ambiguity visible.
+46 104.1.43 U also this is the context: [https://chatgpt.com/share/6b06327a-b700-83ea-b8d5-d7e653a0cd07](https://chatgpt.com/share/6b06327a-b700-83ea-b8d5-d7e653a0cd07)
+
+47 104.1.107 C ::browser-complete{title="Recovered the shared audit archive"}
+48 104.1.125 C I recovered the original audit ZIP from the shared ChatGPT conversation. The local records identify the two Gemini chats and the two most recent Cursor chats. I’ll include the other Cursor candidates by name, along with the local R-049 revision and Witness files that the shared audit flagged as missing.
+49 104.1.222 A [withheld]
+50 104.1.232 U alright while that session runs, can you just really do a deep hard look across all of the past week and still flag even more things that we ought to correct?
+
+51 104.1.233 C I’ll use the Obelisk referee skill to go back through the week’s evidence and look for concrete errors the first audit missed. I’ll check candidates against the current source and the claims it actually supports, so the result is a list of new findings.
+52 104.1.293 C I reproduced two more issues. The rank-62 wrapper labels a 50-step run certified even though it skips both observation updates in the certified schedule. The motion readout can also change from 0.5 to zero when I add a constant to every energy level, even though the underlying dynamics are unchanged. I’m checking which other claims rely on verification that the current gates leave out.
+53 104.1.386 C The WOS results have two additional reporting problems. The covariance counter measures sharing within each new snapshot, while the README claims sharing across transitions. And the reported seam-accuracy gain compares 377 DPL papers with 380 Ridge papers selected by different rules. I also replayed the newer memory and rank-60 operating checks so the follow-up records that progress alongside the defects.
+54 104.1.482 A The second pass found **two engine corrections I’d put first**, plus several places where the reports claim more than the checks measure. [Seven-day audit follow-up](/Users/will/Developer/obelisk-v3/reviews/20261124-seven-day-follow-up.md)
+
+1. **Rank 62 can claim certification for the wrong schedule.** The built-in 50-step smoke run skips both certified observations and still returns `CERTIFIED_FINITE_MODEL`. At time 1 its port mean differs from the 200-step replay by **0.0713**, while both runs advertise a mean error budget of **1.48×10⁻⁶**. The certificate covers the fixed schedule. The wrapper needs to enforce it.
+2. **Dynamism can score the wrong Hamiltonian.** After a constitutive step with `H=0`, the readout reported **0.814** for Hamiltonian motion because it used the cached generator. Separately, adding a constant to every energy level changed the reported motion from **0.5 to zero** even though the energy gap and commutator were unchanged.
+3. **The WOS reporting needs correction.** The covariance counter measures sharing *within* each successor snapshot. I reproduced fresh allocations across transitions. The reported seam-accuracy gain compares different subsets, **377 DPL papers versus 380 Ridge papers**. The reported 72.1% corpus skip happens after lexical scoring against the full candidate set.
+4. **Green gates leave coverage gaps.** Strict mode can silently omit Mathlib on a fresh checkout and runs only **30 of the 42** viewer tests. The metadata gate also accepted an empty seal and an empty replay in synthetic checks. All six strict gates, the direct **735-theorem** Lean audit, and all **42** viewer tests passed locally.
+
+The newer work also moves two handoffs forward. I replayed the Arb bound of **337,496 sufficient reads** for the fixed phase-zero observe cycle. The local rank-60 operating replay also matched its saved witness fingerprint and returned all **201 samples**. That confirms the operating replay, while a fresh run of the full interval certificate remains separate.
+
+
+55 104.1.494 C I’ll use the Obelisk canon and theory guidance to fix the dynamism readout, then run focused regressions for constitutive propagation and uniform energy shifts.
+56 104.1.571 C The first patch passed the affected suites. A check through `readout()` caught one more detail: projecting a Hamiltonian with a huge offset can introduce roundoff before the eigensolver sees it. I’ll center the Hamiltonian before projection for the readout, while preserving the propagation Hamiltonian.
+57 104.1.673 C The dynamism regressions pass for frozen and unfrozen constitutive steps, omitted and explicit zero Hamiltonians, rejected evolution, and a silent-cell support case. The conditional-memory replay also returned the same 337,496-read bound.
+58 104.1.686 A Fixed the dynamism readout. It now uses the Hamiltonian from the latest successful propagation, including zero for a passive constitutive step. Rejected evolution preserves the previous readout basis. Centering before support projection and eigenspace grouping keeps the motion reading invariant under the tested uniform energy offsets up to **±2×10¹²**, while preserving the physical propagation.
+
+**All 115 affected tests passed.** The conditional-memory replay also reproduced the **337,496-read** bound. Gaps below the numerical grouping tolerance or lost to floating-point rounding remain unresolved.
+
+The WOS reporting and verification-gate findings remain in the [audit with next actions](/Users/will/Developer/obelisk-v3/reviews/20261124-seven-day-follow-up.md). The runtime patch is uncommitted.

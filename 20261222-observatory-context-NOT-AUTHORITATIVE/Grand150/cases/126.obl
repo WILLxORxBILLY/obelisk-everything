@@ -1,0 +1,8 @@
+# Hypothetical finite illustration of the common probe in positions 4–5.
+model TraceProbe { case [beforewrite,afterwrite] }
+read configuration = [0,0]
+read gap = [0,0]
+read trace = [0,1]
+read response = [0,1]
+refute covers([configuration,gap],response)
+prove covers([configuration,gap,trace],response)

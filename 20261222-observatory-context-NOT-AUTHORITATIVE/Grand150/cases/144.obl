@@ -1,0 +1,10 @@
+# Position 10. Two four-cell worlds share the same 25% passive reading at
+# every landing. The worlds have pairing odds 9 and 1/9, respectively.
+# The factor-two attenuation probe yields contrasts -1/12 and +1/12.
+# These columns encode the common profile, the contrast sign and odds class.
+model Witness { case [highodds,lowodds] }
+read passive = [0,0]
+read positivecontrast = [0,1]
+read oddsclass = [0,1]
+refute covers(passive,oddsclass)
+prove covers([passive,positivecontrast],oddsclass)

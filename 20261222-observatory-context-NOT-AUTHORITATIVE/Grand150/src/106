@@ -1,0 +1,126 @@
+1 106.1.14 U Prove the sharp middle-factor cap, then stop.\
+\
+Setup, units k₀ = c = 1. Orthonormal e, f. T = ef† + fe†. Π = T². K = I − gT, g ∈ [0, 1). A = K + iH, H Hermitian of any spectral diameter. C solves AC + CA† = 2I. Z = C⁻¹. The middle factor is\
+\
+M = Z(C + g ∂\_g C)Z = Z − g ∂\_g Z,    D = M − I.\
+\
+Proved already, do not re-prove:\
+\
+(Z − A†/2)M + M(Z − A/2) = ½{Z, Z + gT}.\
+\
+With R = Z − I + (g/2)T and X = R + I/2,\
+\
+(R + (I + iH)/2)D + D(R + (I − iH)/2) = R² − (g²/4)Π.\
+\
+For a unit eigenvector v of D with eigenvalue λ, z = ⟨v, Zv⟩, t = ⟨v, Tv⟩,\
+\
+λ = (1 − z − gt − Im⟨Zv, Hv⟩) / (2z − 1 + gt),\
+\
+and the denominator is positive whenever λ > 0. The Riccati ZA + A†Z = 2Z² was used. F3: 1 − g ≤ Z ≤ 1 + g.\
+\
+The soft ancilla attains the bound. Basis (u₊, u₋, w), T = |u₊⟩⟨u₊| − |u₋⟩⟨u₋|, H = h(|u₊⟩⟨w| + |w⟩⟨u₊|), e, f = (u₊ ± u₋)/√2. Spectrum of M:\
+\
+1 ± g²h / ((2 − g)² + 4h²),    and 1 on u₋.\
+\
+AM–GM: the deviation is at most g² / (4(2 − g)) < 1/4, hit at h = (2 − g)/2. Dimension-3 global search and random instances through dimension 6 meet this number and do not exceed it. That search is not a proof.\
+\
+TARGET. Prove, in every finite dimension, for every Hermitian H and every orthonormal pair,\
+\
+‖M − I‖\_op ≤ g² / (4(2 − g)).\
+\
+Equality is the ancilla at h = (2 − g)/2. If the inequality is false, deliver one exact symbol whose defect exceeds that number, with the fraction.\
+\
+The comparison is the whole job. The defect identity is already the Rayleigh form of the Sylvester equation plus the Riccati. Do not replace it by a norm of K⁻¹. The factor (1 − g)⁻⁵ in Theorem 4 of theory/acquisition/coactivity-overhead-bound.md is the norm of that inverse. It is not the size of M.\
+\
+Do not prove 4(1 + η²). It is false. At g = 9/10, h = 3/10 the infinite-noise ratio is (15655 + √241518121)² / 14543² > 109/25. Do not reopen the g = 0 floor, the ratios on [0, 2√2], or the ceiling R ≤ η² + 2. Do not halve T. The coupling operator is T = ef† + fe†, eigenvalues ±1. A factor 1/2 there produces fake positive Rayleigh quotients.\
+\
+After the cap is a theorem, one continuation is allowed and only one: L(∞) = (‖C′‖\_op / q′)² with q′ = ½ Tr(T C′) and C′ = (CMC − C)/g. Bound it by a function of (g, η) that stays finite as g → 1. Do not start that sentence until the cap is proved.\
+\
+Write the proof in theory/acquisition/coactivity-overhead-bound.md. Lock it in engine/coherent_bridge/test_coactivity_overhead.py. Use .venv/bin/python. Hand proof. Zero sorry. Do not edit canon. Do not commit.
+
+2 106.1.15 C I’ll use the Obelisk theory and proof-audit skills to check the comparison, then record the hand proof or exact counterexample in the requested note and test.
+3 106.1.66 C I found a three-mode symbol where the defect on the third basis vector exceeds the proposed cap. I’ll derive that single Rayleigh quotient exactly so the comparison can be checked by hand.
+4 106.1.133 C The hand calculation gives an exact excess of \(4847531/43597254420\). All 25 coactivity tests pass, including the new check against the engine’s covariance and derivative solves. The repository fast check is still running.
+5 106.1.218 A **The cap is false in dimension three.** Take an orthonormal basis \((e,f,w)\), with \(g=1/5\), \(T=ef^\dagger+fe^\dagger\), and \(H=i(we^\dagger-ew^\dagger)\). The defect on \(w\) alone exceeds the proposed cap:
+\[
+\|M-I\|_{\rm op}\ \ge\ \langle w,(M-I)w\rangle
+=\frac{1372525}{242206969}
+=\underbrace{\frac1{180}}_{g^2/[4(2-g)]}
++\frac{4847531}{43597254420}.
+\]
+
+The hand calculation keeps \(H\) fixed and writes \(s=g^2\). Solving the covariance equation and taking the \(ww\) cofactor gives
+\[
+z_w(s)=\langle w,C^{-1}w\rangle=1-\frac{7s}{s^2-5s+50}.
+\]
+The displayed defect follows by evaluating \(z_w-2s z_w'-1\) at \(s=1/25\). [Hand proof](/Users/will/Developer/obelisk-v3/theory/acquisition/coactivity-overhead-bound.md:679)
+
+The regression checks the exact excess and independently reproduces the Rayleigh quotient from the engine’s covariance and derivative solves. All 25 coactivity tests and the repository fast check passed. [Regression test](/Users/will/Developer/obelisk-v3/engine/coherent_bridge/test_coactivity_overhead.py:425)
+6 106.1.232 U Does the uniform 1/4 cap survive? Prove ‖M − I‖\_op ≤ 1/4 in every finite dimension for 0 ≤ g < 1, or give one exact symbol that exceeds it, with the fraction. Stop there.
+
+7 106.1.233 C I’ll check the uniform \(1/4\) bound directly. The earlier counterexample exceeds the \(g\)-dependent cap but stays below \(1/4\).
+8 106.1.436 C The soft-ancilla family approaches \(1/4\) as \(g\) approaches \(1\). I’ve also found why comparing the two sides of the defect equation directly is too strong for a proof. I’m checking how much of the coupling range the equation does certify.
+9 106.1.503 A I can prove \(\|M-I\|_{\mathrm{op}}\le \tfrac14\) in every finite dimension for \(0\le g\le\tfrac12\). I haven’t settled the full interval or found an exact counterexample. The soft ancilla approaches \(\tfrac14\) as \(g\uparrow1\), so any uniform cap must be at least that large.
+
+Here is the partial bound. For \(g>0\), put \(Y=(I-Z)/g\) and \(U=2Y-T\). In an eigenbasis of \(Z\), the diagonal Riccati equation gives \(Y_{ii}=T_{ii}\). Thus \(U\) preserves the diagonal of \(T\) and negates its off-diagonal entries. In particular, \(\operatorname{tr}U^2=2\). Since \(D=g^2U'/2\), differentiation gives \(\operatorname{tr}(UD)=0\).
+
+Taking the trace of the given defect equation against \(D\) yields
+\[
+\operatorname{tr}\bigl((I-gU)D^2\bigr)
+=\frac{g^2}{4}\operatorname{tr}\bigl(D(U^2-\Pi)\bigr).
+\]
+Write \(\|\cdot\|_F\) for the Frobenius norm. If \(b\) is the midpoint of the extreme eigenvalues of \(D\), then \(\|D-bI\|_{\rm op}\le\|D\|_F/\sqrt2\). Hence
+\[
+\operatorname{tr}(UD^2)
+=\operatorname{tr}\bigl(UD(D-bI)\bigr)\le\|D\|_F^2.
+\]
+
+For the right side, let \(a\) and \(r\) be the midpoint and half-width of the spectrum of \(U\). Its two extreme eigenvalues give \(a^2+r^2\le1\). Set \(V=U^2-aU\). Then \(\|V\|_F\le\sqrt2\,r\) and \(V\succeq-a^2I/4\). Since \(\Pi\) is a rank-two projector,
+\[
+\|V-\Pi\|_F^2\le 2r^2+2+a^2\le4.
+\]
+Orthogonality to \(U\) now gives \(\operatorname{tr}(D(U^2-\Pi))=\operatorname{tr}(D(V-\Pi))\le2\|D\|_F\). Combining the estimates,
+\[
+\boxed{\ \|D\|_{\rm op}\le\|D\|_F\le\frac{g^2}{2(1-g)}\ }.
+\]
+This proves the quarter cap through \(g=\tfrac12\), including \(g=0\) where \(D=0\). The interval \(\tfrac12<g<1\) remains unresolved here.
+10 106.1.512 U Settle the remaining interval 1/2 < g < 1. Prove ‖M − I‖\_op ≤ 1/4 in every finite dimension or give one exact symbol with a Rayleigh quotient whose absolute value exceeds 1/4, with the fraction. Stop there.
+
+11 106.1.513 C I’ll look for an exact comparison or a rational witness on \(1/2<g<1\), starting with the structure the previous Frobenius estimate loses near \(g=1\).
+12 106.1.523 C I’ll use the MathBox research-program skill to check the proof and counterexample routes against the same hypotheses.
+13 106.1.716 C I obtained a \(g/4\) bound on the Rayleigh quotient along \(Cw\) whenever \(w\) is a left eigenvector of \(A\). That covers the near-wall extremizer, but those directions need not include an extremal eigenvector of \(D\). I’m checking whether the cross terms can be controlled.
+14 106.1.797 A I couldn’t settle \(1/2<g<1\). I found neither a proof of the uniform cap nor an exact symbol exceeding it.
+
+I could prove the bound on every direction \(Cw\) for which \(w\) is a unit left eigenvector of \(A\). Shift \(H\) by a scalar so that \(A^\dagger w=aw\), where \(a=1-g\langle w,Tw\rangle>0\). The Lyapunov equation gives
+\[
+u=aCw-w=(aI-A)(aI+A)^{-1}w,\qquad u\perp w.
+\]
+The Cayley transform here is a contraction because \(A+A^\dagger=2K>0\).
+
+Testing the differentiated Lyapunov equation on \(w\) gives
+\[
+\frac{\langle Cw,D\,Cw\rangle}{\|Cw\|^2}
+=\frac{g\,\operatorname{Re}\langle Tw,u\rangle-\|u\|^2}{1+\|u\|^2}.
+\]
+For \(u\ne0\), put \(x=u/\|u\|\). Taking the real inner product with \(u\) in \((A+aI)u=2g(T-\langle w,Tw\rangle I)w\) reduces the quotient to
+\[
+-\frac g2\bigl(\langle w,Tw\rangle+\langle x,Tx\rangle\bigr)
+       \frac{\|u\|^2}{1+\|u\|^2}.
+\]
+The parenthesis is the trace of \(T\) on an orthonormal pair, so its absolute value is at most \(1\). Since \(\|u\|\le1\), the quotient has absolute value at most \(g/4\). It vanishes when \(u=0\).
+
+The remaining gap is control of the cross terms between these directions. Their individual Rayleigh bounds do not imply the operator-norm bound.
+15 106.1.813 C I’ll check the current middle-factor note and its tests first, then work on the \(g/4\) comparison from the strongest result already proved. I’ll use the Obelisk theory and MathBox research-program skills for this pass.
+16 106.1.1127 C The negative eigenvalues share a budget because \(\operatorname{Tr}(T^2)=2\). Combining that with \(\operatorname{Tr}(WD)=0\) gives an upper bound on the largest positive eigenvalue. I’m checking the resulting scalar inequalities with rational arithmetic through \(g=3/5\).
+17 106.1.1366 A I proved \(\|M-I\|_{\mathrm{op}}\le g/4\) in every finite dimension for \(0\le g\le 3/5\). The lower bound \(M-I\succeq-(g/4)I\) extends through \(g=6-3\sqrt3\). [Two-sided proof](/Users/will/Developer/obelisk-v3/theory/acquisition/middle-factor-defect-cap.md:200) · [Lower-bound proof](/Users/will/Developer/obelisk-v3/theory/acquisition/middle-factor-defect-cap.md:72)
+
+The two-sided proof uses \(\operatorname{Tr}(T^2)=2\) to bound the sum of the negative eigenvalue magnitudes, then uses \(\operatorname{Tr}(WD)=0\) to constrain the largest positive eigenvalue. An exact rational checker verifies the final scalar inequalities. All 15 focused tests passed. [Exact checker](/Users/will/Developer/obelisk-v3/engine/coherent_bridge/test_coactivity_overhead.py:1026)
+
+**The full interval remains unresolved.** For \(3/5<g<1\), I have neither a two-sided proof nor an admissible counterexample to either the \(g/4\) cap or the weaker \(1/4\) cap.
+18 106.1.1385 C I’ll examine the scalar certificate behind the \(3/5\) upper bound and look for an exact extension or a concrete obstruction within that proof route.
+19 106.1.1403 C The existing scalar argument extends past \(3/5\). An exact interval calculation closes the upper bound through \(g=601/1000\); I’m incorporating its rational constants into the proof and checker.
+20 106.1.1424 A The two-sided bound \(\|M-I\|_{\mathrm{op}}\le g/4\) now holds in every finite dimension for **\(0\le g\le 601/1000\)**. The extension uses the existing spin-Rayleigh argument with tighter rational constants and an exact interval certificate. [Proof](/Users/will/Developer/obelisk-v3/theory/acquisition/middle-factor-defect-cap.md:200) · [Checker](/Users/will/Developer/obelisk-v3/engine/coherent_bridge/test_coactivity_overhead.py:1026)
+
+The upper bound remains open on \((601/1000,1)\). The separate lower bound remains proved through \(g=6-3\sqrt3\), approximately \(0.80385\), and open above that value.
+
+All 15 focused tests passed.

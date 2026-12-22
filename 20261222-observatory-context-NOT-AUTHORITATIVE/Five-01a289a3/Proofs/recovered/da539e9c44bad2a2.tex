@@ -1,0 +1,39 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.99in,right=0.99in,top=0.99in,bottom=0.98in,headsep=17pt,headheight=18pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{152E42}
+\definecolor{sea}{HTML}{006956}
+\definecolor{copper}{HTML}{A54626}
+\definecolor{muted}{HTML}{41586A}
+\definecolor{pale}{HTML}{E9F4F1}
+\definecolor{cream}{HTML}{FBF3E9}
+\hypersetup{pdftitle={Otherness and reconstruction},pdfsubject={A formula atlas from comparisons to qubit dynamics},pdfpagemode=UseOutlines,colorlinks=true,urlcolor=sea,linkcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.23}\renewcommand{\baselinestretch}{1.055}
+\makeatletter
+\def\ps@folio{\def\@oddhead{\vbox{\hbox to\textwidth{\color{sea}\sffamily\bfseries\small OBELISK\qquad\color{muted}\mdseries \series\hfill COLLECTED EDITION}\vskip6pt\color{sea}\hrule height .7pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\vbox{\color{muted}\hrule height .35pt\vskip 6pt\hbox to\textwidth{\sffamily\small Obelisk\quad /\quad 16 December 2026\hfill\color{ink}\bfseries\series\quad /\quad\thepage}}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{folio}
+\newcommand{\head}[4]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#2. #3}{b#1}{\sffamily\small\bfseries\color{copper}#2\quad /\quad\MakeUppercase{#4}\par}\vspace{3pt}{\sffamily\bfseries\color{ink}\fontsize{22}{25}\selectfont\raggedright #3\par}\vspace{4pt}}
+\newcommand{\hsub}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\panel}[3]{\par\smallskip\begingroup\setlength\fboxsep{10pt}\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}{\color{#2}#3}\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\law}[1]{\panel{pale}{ink}{\centering$\displaystyle #1$\par}}
+\newcommand{\bound}[1]{\panel{cream}{ink}{\small{\color{copper}\sffamily\bfseries Scope.\enspace}#1}}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\trail}[1]{\par\vfill{\color{sea}\hrule height .5pt}\vspace{3pt}{\raggedright\small\color{muted}\textsf{\textbf{Proof trail.}}\enspace #1\par}}
+\newcommand{\file}[1]{{\ttfamily\small\detokenize{#1}}}
+\newcommand{\go}[2]{\hyperlink{#1}{#2}}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbf P^1}\newcommand{\tr}{\operatorname{tr}}\newcommand{\id}{\mathrm{id}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\svec}{\vec{\sigma}}\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\bra}[1]{\langle #1|}\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ii}{\mathrm i}\newcommand{\dd}{\mathrm d}
+\newcommand{\route}[4]{\noindent\hbox to\linewidth{\sffamily\small\makebox[26pt][l]{\go{#1}{\textbf{#2}}}\makebox[187pt][l]{\go{#1}{\textbf{#3}}}\color{ink}#4\hfill}\vskip 5.3pt}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+
+\newcommand{\titleline}[2]{\clearpage\pdfbookmark[0]{#1}{s\thepage}{\sffamily\bfseries\small\color{copper} #2\par}\vspace{5pt}{\sffamily\bfseries\color{ink}\fontsize{22}{26}\selectfont\raggedright #1\par}\vspace{6pt}}
+\newcommand{\status}[2]{\par{\sffamily\bfseries\color{sea}#1.\enspace}#2\par}

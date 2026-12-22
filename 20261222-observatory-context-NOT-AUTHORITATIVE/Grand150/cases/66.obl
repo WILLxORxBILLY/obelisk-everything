@@ -1,0 +1,9 @@
+# Position 157, Sham 6. Values encode equality classes, not measured magnitudes.
+# The fitted three-query schedule left the observed and competing maps tied.
+# One extra comparison of already recorded beats distinguishes them.
+model TemporalSchedule { case [observed,competing] }
+read schedule = [0,0]
+read map = [0,1]
+read comparison = [0,1]
+refute covers(schedule,map)
+prove covers([schedule,comparison],map)

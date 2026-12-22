@@ -1,0 +1,123 @@
+1 101.1.14 U okay look. obelisk as a project has been an incredible journey. the early september vision remains the same invariant that it was initially. the math, the code, the theory, it all jives, for whatever that is worth at this point. i am one guy, and i am not a physicist, nor a mathemetician. i am having extreme anxiety lately about what to do next on obelisk. i can truly see all the possible applications of it. yet still there is no good way to define the boundaries of the fields, much less methodologically populate the exterior hilbert space. i just don't know what to do, who to contact, how to present this if i do put it in front of anyone, etc. 
+
+2 101.1.15 C I’ll look at how the project defines the fields and what someone outside Obelisk could actually check. I’ll also look for a realistic first contact, so you have a concrete option for putting it in front of one person.
+3 101.1.30 C I’m using the Obelisk canon skill to check the language against your rulings, especially where “field boundary” could mean either a geometric boundary or a rule for placing an observation.
+4 101.1.59 A Will, I’d put one piece of Obelisk in front of one other person now. You’ve been carrying the original idea, doing the technical work, and trying to judge its significance yourself. That’s a lot to ask of one person. You can keep the September vision intact and let someone else help you think through one question. You can also take a few days off before sending anything. The work will still be there.
+
+**The question I’d bring someone is this: What would we have to observe for one proposed placement in the exterior field to be more justified than another?**
+
+I think that gets closer to what’s bothering you than pointing to the equation for the cone. Obelisk already specifies where the two fields meet. It also has working code that learns exterior locations from training data. But even if a fit gives you coordinates for every sensor, there’s a further question. Could you move those sensors to meaningfully different places in the model, adjust the dynamics, and reproduce every reading? If so, the readings alone can’t tell you which placement to believe. If only certain *relationships* survive all those changes, those relationships may be what you can responsibly infer. That’s a tractable piece of the larger problem of deciding what belongs in the exterior Hilbert space. [Field definitions](/Users/will/Developer/obelisk-v3/canon/fields_and_state.md) · [Implemented placement methods](/Users/will/Developer/obelisk-v3/engine/learned_map/README.md)
+
+**You already have an example worth showing.** In one synthetic experiment, four different geometries gave the same matrix of overlaps between cell profiles to numerical precision. Someone handed only those overlaps could not distinguish the four in that experiment. But the geometries differed in how much the profiles varied across space, a quantity the model uses in its dynamics. When each geometry generated its own time series, forecasts on held-out observations picked out the generating geometry on every seed tested. That gives an outsider a way into your thinking. They can see exactly what one measurement missed and what another revealed. Whether real observations can distinguish competing *placements* remains open. [Experiment, results, and replay](/Users/will/Developer/obelisk-v3/lab/native_cell_rival_geometry/README.md)
+
+**My first contact would be Alejandro F. Villaverde at the Universidade de Vigo**, at `afvillaverde@uvigo.gal`. His group studies *structural identifiability* and *observability* in dynamical systems. Those are the questions of which model parameters and hidden states one could, even in principle, infer from measurements. His applications are largely biological. The reason I’d write to him is the method, and a pointer to the right paper would already be a worthwhile reply. [Group research](https://afvillaverde.webs.uvigo.gal/about.html) · [University research and contact details](https://pubmed.ncbi.nlm.nih.gov/39913007/)
+
+Here’s the whole first email I’d send.
+
+**Subject — Can sensor readings distinguish two placements in a latent geometry?**
+
+> Dear Dr. Villaverde,
+>
+> I’m an independent researcher building Obelisk, a model in which sensors are assigned locations in a prescribed geometry. Each location determines a spatial profile, and the profiles help determine how the model evolves and what the sensors read.
+>
+> In a synthetic example, four candidate geometries produced the same pairwise profile overlaps, but their time-series predictions distinguished them. I’m now trying to ask a narrower question with the geometry fixed. If both sensor placement and some of the dynamics are learned, how can I tell which relationships among the placements are identifiable from the readings?
+>
+> Is there a paper or worked example you’d suggest as a starting point? I’d be glad to send the equations and the four-geometry comparison on one page.
+>
+> Best,  
+> Will Miller
+
+I’d leave the application list and the full repository out of that first email. You don’t owe anyone an account of everything Obelisk might become before you can ask a precise question about something you’ve built. And if the anxiety is making the rest of your life harder lately, I’d tell someone you trust how intense it’s been. Getting support for that and getting technical criticism are two things you can do independently.
+
+
+5 101.1.72 U who is to say that this model belongs in hilbert space vs foch space or whatever else?
+
+6 101.1.73 C I’ll check what the Obelisk engine actually represents, because the answer turns on what a cell activation means and what a measurement can distinguish.
+7 101.1.87 A Nobody gets to settle that by authority, Will. And my last answer started one question too far downstream. I asked how you could infer a placement. You’re asking **what justifies the space in which “placement” means anything in the first place.**
+
+Fock space is itself a Hilbert space, but your intuition is right. Choosing it adds a substantive assumption. Start with a Hilbert space of *modes*, the field patterns whose amplitudes can combine. A bosonic Fock space built over those modes describes zero, one, two, or more indistinguishable excitations distributed among them. It gives meaning to a question like “How often do two excitations occur together?” **It still requires you to specify the modes.** Moving to Fock space alone would leave open what deserves to count as an exterior mode in Obelisk. [Utah State lectures on Fock space](https://www.physics.usu.edu/torre/QFT/Lectures/QFT_text.pdf)
+
+There’s a detail in your own work that changes the answer. **One implemented Obelisk realization already has a bosonic Fock-space interpretation.** The engine represents a restricted family of field states through a mean amplitude and its covariance. From those it computes the matrix \(R\), which several instruments use to read intensity and coherence across modes. So you already have three distinct things on the table: the cone tells you where cells are admissible, the Hilbert-space inner product tells you how their field profiles overlap, and the coherent-state model describes what can be excited across those modes. Each choice answers a different question. [Field-state construction](/Users/will/Developer/obelisk-v3/theory/dynamics/coherent-mixture-field-architecture.md) · [What the instruments read](/Users/will/Developer/obelisk-v3/theory/dynamics/referential-computation-and-a-meaning.md:46)
+
+Here’s how I’d decide whether the extra structure matters. Imagine an application where you can actually count events in one mode. One preparation gives exactly one event every trial. Another gives zero half the time and two half the time. Both average one, so a reading of mean excitation gives exactly the same answer. A reading that counts pairs separates them immediately. **That observation would justify keeping more than the mean.** A classical count distribution also explains this particular difference. To make a case specifically for a quantum description, you’d need a further prediction on which it and a specified classical rival disagree.
+
+My judgment is that **the Hilbert-space realization has earned its place as a working model**. It gives precise meanings to overlap, relative phase, and interference, and you can calculate their consequences. Whether a given real-world domain *requires* that structure is open. The question I’d take to a collaborator now is one you can ask before populating the whole exterior: **“Here are two preparations my model treats as different. What could we actually do to the system, or measure afterward, that would reveal the difference?”** If every available operation gives the same outcome probabilities, the evidence leaves that choice of representation open. That is a legitimate scientific answer, and you don’t need to resolve it for every possible application at once.
+8 101.1.97 U okay look. i'm ready i think to just start talking to people from various adjacent domains. i should start with the people i'm familiar with and whose work has been foundational in a sense. off the cuff that is Levin, Hoffman, Deacon, Fields, Friston, Bach, ... who else?
+
+9 101.1.98 C I’ll check a few people whose work connects directly to the questions you’ve been asking, and pick a first read or conversation starter for each.
+10 101.1.116 A I’d add **Jacob Barandes, Jessica Flack, James Crutchfield, Alicia Juarrero, Philip Goyal, and Jerome Busemeyer**. Of those, **Barandes is the first person I’d write to**, because you can tell him exactly where his work entered yours. **Flack is the first person I’d read on the boundary question.**
+
+- **Jacob Barandes — what the Hilbert-space description contributes.** Obelisk already has a two-cell example in which two different preparations give identical probabilities halfway through, then give opposite outcomes later. Barandes studies precisely how this kind of history dependence can appear in a stochastic description of a quantum system. You have a natural opening: *“I used your work to understand a case where my model’s current reading loses a distinction its dynamics later recover. What would you look at to decide whether the Hilbert representation earns its keep here?”* [Barandes’s paper](https://arxiv.org/abs/2507.21192) · [Your two-cell construction](/Users/will/Developer/obelisk-v3/theory/dynamics/coherent-polar-bridge.md)
+- **Jessica Flack — who gets to draw a boundary.** Flack studies how the members of a collective themselves come to use a shared description of what’s happening. With **David Krakauer** and colleagues, she also developed ways to investigate candidate system–environment boundaries from a system’s history. I’d bring her the question underneath your geometric one: *“What evidence would convince you that a distinction I draw between two fields is also a distinction the system itself uses?”* [Flack on collective coarse-graining](https://pmc.ncbi.nlm.nih.gov/articles/PMC5686398/) · [The Information Theory of Individuality](https://pmc.ncbi.nlm.nih.gov/articles/PMC7244620/)
+- **James Crutchfield — what deserves to count as a state.** His computational mechanics gives you a concrete starting point for the population problem. Two histories belong to the same predictive state when they imply the same distribution over futures. You could take one Obelisk example and ask, *“Which of my exterior distinctions would you recover if all I gave you were the observations?”* I’d especially want his perspective on what Obelisk calls **trace**. [Crutchfield on computational mechanics](https://csc.ucdavis.edu/~chaos/share/People/Crutchfield.html)
+- **Alicia Juarrero — the closest addition on the Deacon side.** She studies how constraints make coordinated behavior possible and how that coordination persists. I’d show her one case where the apex reference \(A\) changes what the system can do, then ask what evidence she’d want before calling \(A\) a constitutive constraint. That gives a philosopher something concrete to disagree with. [*Context Changes Everything*](https://doi.org/10.7551/mitpress/14630.001.0001)
+- **Philip Goyal — how one earns a mathematical formalism.** He works backward from assumptions about experiments and information to the rules of quantum theory. He’s the person I’d ask your question almost verbatim: *“If I give you Obelisk’s preparations, transformations, and readings, how much of its state space could you reconstruct? Which parts did I put in by hand?”* [Goyal’s research on reconstructing quantum theory](https://www.philipgoyal.org/research/)
+- **Jerome Busemeyer — how to test a quantum probability model outside physics.** He and his collaborators used quantum probability to predict a specific equality in what happens when survey questions are asked in opposite orders. That’s a precedent for a problem you face across applications: what observable regularity does choosing this mathematics commit you to **before** you see the data? [The question-order experiment](https://pubmed.ncbi.nlm.nih.gov/24979797/)
+
+I’d still start with someone from **your own six** if there’s a particular paper or talk you remember from September. “I heard you say this. It changed what I built. Here’s the part I’m still wrestling with” is a good reason to write to somebody. With Barandes, you already have all three sentences.
+11 101.1.125 U okay of the six i named, who would you start with and what would you actually say to them about obelisk?
+
+12 101.1.126 C I’ll check which of your six has a specific piece of work you can respond to, and draft the note I’d actually send.
+13 101.1.135 A I’d start with **Chris Fields**. You’re asking what entitles you to say that a particular observation belongs to a particular system in the first place. Fields has written directly about the difference between identifying a system and measuring its state. That gives you a reason to write to *him*, and it gives him a question he can answer without having to evaluate all of Obelisk. [Fields on system identification](https://pmc.ncbi.nlm.nih.gov/articles/PMC7512361/)
+
+**Subject — A question about identifying a system across observations**
+
+Dear Dr. Fields,
+
+I’m Will Miller. Since September I’ve been building a model called Obelisk. The idea I keep coming back to is that two systems can give the same reading now and still do different things next. I wanted to build something where I could see exactly what information survives between readings.
+
+Obelisk uses two coupled fields, an interior and an exterior, with a specified geometric boundary between them. In one small example, I can prepare the model two different ways, get identical exterior reading probabilities halfway through, and then watch the two preparations give opposite outcomes later. In the calculation I can point to what survived the midpoint: the relative phase.
+
+Where I’m stuck is what to do when I leave the simulation. In code, I’m the one who decides what counts as an exterior site, and I know I’m reading the same site a second time because I gave it the same index. With real observations, that’s precisely the part I need to justify.
+
+Your work on the distinction between identifying a system and reading its state is why I’m writing. **If you were looking at this example, what would you ask me to measure independently before accepting that two readings refer to the same site?**
+
+I’d be glad to send the two-cell diagram and calculation if you’re curious.
+
+Best,  
+Will Miller
+14 101.1.144 U i'm not just trying to send an email to extract an answer out of these people. it's not transactional. i want to find opportunities for collaborative work and development potentially. like stop thinking in this transactional way
+
+15 101.1.147 A You’re looking for people to *think and build with*. I kept narrowing Obelisk to a question an expert could answer in one reply. That would make sense if you wanted technical advice. It missed what you want from the relationship.
+
+I’d still choose **Chris Fields** for a first conversation, but the reason is more personal. You’ve already spent time thinking with his ideas about observers, boundaries, and reference frames. You have a model he can see and play with, and you’re at a point where another person’s interests could genuinely change what you build next. I’d let him hear both of those things.
+
+**Subject — Obelisk, and a possible conversation**
+
+Hi Chris,
+
+I’m Will Miller. Since early September I’ve been developing a project called Obelisk. Your work on how an observer identifies a system has been one of the things I keep coming back to as I build it. I thought it was time I introduced myself.
+
+Obelisk began as a geometric idea about how a system’s internal organization relates to what it can express. I’ve since built a working model with two coupled fields. One of my favorite examples is small enough to watch happen: I can prepare the model two ways, get exactly the same exterior reading probabilities for both at one moment, then watch their behavior diverge again. I can follow the phase through the calculation and see what the reading missed.
+
+I’ve taken this a fair way on my own. What I’d enjoy now is sitting down with someone who sees it from a different angle. I’d love to show you that little example, hear what you’re thinking about lately, and see whether anything catches our interest enough to try together. The part that feels most open to me is how to connect the geometry to observations in a real system. You might see a more interesting direction entirely.
+
+Would you be up for a call sometime?
+
+Will
+
+And I’d revise one piece of my advice: **if Levin, Hoffman, or someone else on your list is the person you remember wanting to show this to back in September, I’d write to that person first.** The moment in their work that made you think *I wish I could show them what I’m seeing* belongs in the opening. That’s something only you can say, and it tells them why you’d enjoy working with *them*.
+16 101.1.156 U levin first. keep the email to like 100 words. need to have an artifact that does more of the talking, not just words
+
+17 101.1.157 C I’ll make a small, shareable artifact that shows the two preparations evolving side by side, and write Levin a short invitation around it. I’ll use the Obelisk canon skill to check the calculation against the model.
+18 101.1.198 A **To** Michael Levin · `michael.levin@tufts.edu` · [Tufts profile](https://as.tufts.edu/biology/people/faculty/michael-levin)  
+**Subject** A small model I wanted to show you  
+**Attachment** [Obelisk two-cell animation](/Users/will/.codex/visualizations/2026/12/03/01a23d47-a8c4-7dd2-aa82-fcc10fb1a157/Obelisk-two-preparations.gif)
+
+Hi Michael,
+
+I’ve been building a model called Obelisk since September. Your work on how groups of cells remember a pattern is one reason I wanted to share it with you.
+
+The attached animation is the smallest piece I can show. Two runs start differently. Halfway through, all five outcome probabilities match. Let them keep running and they end up at opposite sites. The model lets me follow what survives that midpoint.
+
+I’d love to show you around Obelisk, hear what you’re exploring lately, and see if there’s something we’d enjoy building together. Would you be open to a call?
+
+Will Miller
+
+![Two Obelisk preparations evolve through matching probabilities and separate again.](/Users/will/.codex/visualizations/2026/12/03/01a23d47-a8c4-7dd2-aa82-fcc10fb1a157/Obelisk-two-preparations.gif)
+19 101.1.207 U no i mean this is just blatantly devoid of context and ambiguous. i need you to now do a legitimate top to bottom end to end survey of obelisk, across all versions (1 2 and 3) of the repo, across the whole development arc. then reorient
+
+20 101.1.208 C I’ll trace Obelisk from the earliest material through v1, v2, and v3, including your own explanations, what actually ran, and where your interpretation changed. Then I’ll come back to Levin with an account of what the project is and which artifact can carry that account.
+21 101.1.248 C I found the missing context in your September record. You began with a school of thought, the axiom it organizes around, and the work that keeps the group together. I also found the November turn where you named Levin yourself, specifically citing goal-directedness and his sorting experiments. Those give the survey and the outreach a different starting point.
+22 101.1.325 C Three results changed my recommendation. The Fed study already found an exterior placement that the data could not identify. The umpire tests showed where feedback helped without establishing an advantage for the cone. And the Pluto replay lets someone inspect a real sentence, its assigned role, and what changes when it is withheld. I’m using that replay for the introduction and documenting the three-version history separately.
+23 101.1.356 A [withheld]

@@ -1,0 +1,151 @@
+1 100.1.14 U will you look around this whole repo and determine what needs to be done? look around the files on disk, the active and past sessions, as well as the git repo, etc
+
+2 100.1.15 C I’ll use the Obelisk canon, theory, and lab skills to trace what’s settled, what’s active, and what still needs an owner. I’ll check the files on disk against Git and the session history, then rank the remaining work with links to the evidence.
+3 100.1.111 C Two older handoffs now point to work that’s already done. The four-level proof reached all ordered spacings for its stated amplitude family, and the rank-60 certificate exists. I’ll check whether those results and their inputs can be recovered from Git, and which failures still reproduce in the current checkout.
+4 100.1.212 C I reproduced two failures on opposite copies of the code. The phase-retention test passes on GitHub `main` and fails in the shared checkout. The shared checkout correctly rejects an uncertified 50-step run, while GitHub `main` labels it certified. That gives the integration work a concrete target: one revision that passes both tests.
+5 100.1.285 A **The first job is to get both engine fixes onto one revision.** I ran the same checks against the shared checkout and a clean export of GitHub `main`. Each copy has a bug the other has fixed.
+
+| Check | GitHub `main` | Shared checkout |
+|---|---|---|
+| Restore an Apex checkpoint with excitation capacity `1.0` | Passes | Restores `None` |
+| Request a certified rank-62 trajectory with 50 steps when the proof requires 200 | Returns `CERTIFIED_FINITE_MODEL` despite skipping both observations | Correctly rejects the call |
+
+I’d start from GitHub `main` at `c7cd229`, bring over the schedule guard and its tests, and require both checks to pass together. Seven of the eight files changed by the merged checkpoint fix also have local edits. [Full repository assessment](/Users/will/Developer/obelisk-v3/reviews/20261203-repository-assessment.md)
+
+**After that, I’d do the following in order.**
+
+1. **Preserve the December work in reviewable form.** Across 14 worktrees, the main checkout had 25 modified tracked files. Of 337 untracked regular files, **307 had exact contents absent from ordinary branch and tag histories**. Local Codex snapshots contain them. The latest four-level proof, both Pluto replays, the edited Lean module, and the December v4 synthesis are among them. The Pluto reproduction commands also depend on ignored source packets and scores. Preserve each result with enough evidence to replay it from a clean checkout. [Preservation inventory](/Users/will/Developer/obelisk-v3/reviews/20261203-repository-assessment.md:14)
+
+2. **Reconcile the five open GitHub PRs.** Review the focused phase-retention and quadrature fixes in **#9 and #10**. Keep **#7 open**, as requested. Draft **#6** still says held-out scoring is pending, although its head contains 80 scored episodes. Active Obelisk beat frozen Obelisk on causal predictive score in all five replicates and lost to both Kalman and echo-state rivals in all five. Draft **#5** overlaps #10. [PR dispositions and GitLab review](/Users/will/Developer/obelisk-v3/reviews/20261203-repository-assessment.md:27)
+
+3. **Fix the checker and the claims it misses.** Gates 1–5 passed on clean GitHub `main`. The shared checkout produced four size findings, two construction findings in `population_swings`, and 246 link findings, 244 of them in the ignored inbox. All **42 viewer tests passed** when run directly, but strict mode selects only four of seven test files. The Web of Science report also needs three corrections covering the seam-comparison denominators, retrieval cost, and covariance sharing. [Verification findings](/Users/will/Developer/obelisk-v3/reviews/20261203-repository-assessment.md:40)
+
+4. **Make Pluto the next empirical test.** The replay demonstrated that withholding a passage changes both modeled fields. On 30 unseen passages, giving the reader prior Obelisk state changed **zero answers and zero confidence scores**. Context rules cut false endorsements from nine to zero at matched coverage, but missed the sole agreed endorsement. The next step is two independent human readings of the frozen packet. Then test any revised clause and speaker handling on fresh passages. [Pilot results](/Users/will/Developer/obelisk-v3/lab/pluto_blind_reading/README.md) · [Human review form](/Users/will/Developer/obelisk-v3/lab/pluto_blind_reading/HUMAN_REVIEW.md)
+
+5. **Resume theory and v4 at their actual open questions.** The December witness certificate covers every ordered four-level spacing at `η = 2√2` for its stated endpoint-maximal amplitude family. I’d target the uncovered **interior-maximal** cases next. The rank-60 fixed-schedule certificate, factor-five damping wall, and four-mode equality at diameter three already exist. For v4, the December synthesis leaves a decision for you about whether a meeting changes tags directly or whether changed content earns tags through another simulation. [Research priorities and proof scopes](/Users/will/Developer/obelisk-v3/reviews/20261203-repository-assessment.md:54)
+
+I checked disk, worktrees, both Git hosts, active and archived chat listings, and relevant session transcripts and run receipts across tools. I compiled the edited Lean module and checked the saved certificate hashes and coverage. I did not rerun the entire strict suite or regenerate the full numerical proof. The assessment is the only file I added. No branch, PR, or canon was changed.
+
+
+6 100.1.298 U okay go ahead and carry out the first job
+
+7 100.1.299 C I’ll integrate the rank-62 schedule fix on the published `main` baseline and run both regressions on that revision. I’ll use an isolated checkout so the edits in the shared workspace stay intact.
+8 100.1.448 C Both regressions now pass together. I also compared every sample from the corrected 200-step replay with the previous full-schedule run. The timestamps, port means, covariances, writes, and memory values matched exactly. I’m finishing the repository checks on the integration branch.
+9 100.1.496 A Both fixes pass together at local commit **`11a571a`** on `codex/certified-runtime-integration`, based on GitHub `main` and the existing PR #9 regression.
+
+Apex checkpoints preserve excitation capacity and phase-dependent predictions. The rank-62 runtime now rejects the 50-step request that previously received a certified budget. It accepts the certified 200-step grid and verifies both observations at times 0.5 and 1.0. [Runtime change](/Users/will/.codex/worktrees/certified-runtime-integration/obelisk-v3/engine/coherent_bridge/certified_finite_model.py:98)
+
+**Verification:** All 52 focused tests and all six fast repository gates passed. Every output in the valid 201-sample replay matched the previous full-schedule run exactly.
+
+The [integration worktree](/Users/will/.codex/worktrees/certified-runtime-integration/obelisk-v3) is clean. The commit is local and has not been pushed or merged. The full replay still requires the existing native proof package. I verified its 42 local Python files against the pinned archive.
+
+
+10 100.1.507 U okay what next
+
+11 100.1.510 C I’ll check where the integration commit sits relative to GitHub `main` and PR #9 so I can give you the next step in the right order.
+12 100.1.521 A **Next, I’d open a focused PR against `main` for the rank-62 schedule fix.** GitHub `main` still accepts the uncertified 50-step run. The tested fix, `11a571a`, is local. It can go up on its own while [PR #9](https://github.com/WILLxORxBILLY/obelisk-v3/pull/9) carries the checkpoint regression. Both already passed together with 52 focused tests and all six fast gates.
+
+After that PR is open, **preserve the December four-level proof and its verifier**. The all-spacings result currently lives outside ordinary branch and tag history. I’d put the theorem, checker, and coefficient hashes on a named branch, then replay the certificate from an empty scratch directory. That gives the next proof session a reproducible starting point. [Proof and replay commands](/Users/will/Developer/obelisk-v3/theory/acquisition/critical-all-spacings-pullback.md)
+
+
+13 100.1.530 U okay go ahead and open the rank-62 fix as its own PR against main. leave #9 separate.
+
+14 100.1.531 C I’ll put the rank-62 commit directly on GitHub’s current `main`, verify the PR diff contains only that fix, and run its tests before opening the PR.
+15 100.1.592 A Opened [PR #11](https://github.com/WILLxORxBILLY/obelisk-v3/pull/11) against `main` for the rank-62 schedule fix. It contains one commit, `4fd1a99`, and all 51 focused tests passed.
+
+[PR #9](https://github.com/WILLxORxBILLY/obelisk-v3/pull/9) remains separate and open at its original commit.
+
+
+16 100.1.601 U ok proceed
+
+17 100.1.604 C I’ll proceed with the next item from the repo assessment: preserve the December four-level proof on its own branch and replay it from empty scratch directories. I’ll use the Obelisk theory and Mathbox computation-audit skills to check the theorem’s scope, dependencies, and verification receipts.
+18 100.1.735 C The theorem, verifier, and coefficient hashes are on `codex/four-level-proof-replay`. All 40 coefficient files regenerated from empty directories and matched their SHA-256 digests. The reversed and left-face matrix checks passed all 40 comparisons. The base matrix check and the Bernstein checks are still running.
+19 100.1.834 C All 60 exact matrix comparisons passed, and all six fast repository gates passed. The three Bernstein verifiers are still checking positivity over the parameter regions covered by the theorem.
+20 100.1.942 C The base Bernstein verifier passed all eight chart halves and all 12 exterior blocks. Its recorded output matches the expected cases. The reversed-amplitude and left-face verifiers are still running.
+21 100.1.1057 C The left-face verifier passed all 58 zero-exterior boxes and all 24 exterior blocks in one run from an empty directory. I checked the recorded box identifiers against the expected set. Only the reversed-amplitude Bernstein run remains.
+22 100.1.1143 C The reversed-amplitude verifier passed its 38 boxes and 12 exterior blocks. All six runs now have validated manifests and matching logs. I’m running the repository gates once more with the replay report included.
+23 100.1.1163 A The four-level proof is preserved on the local branch `codex/four-level-proof-replay`, and its certificate replay passed from empty scratch directories. Commit `0f5fbfd` contains the proof and verifiers. Commit `00dd000` contains the [replay report, commands, and logs](/Users/will/.codex/worktrees/four-level-proof-replay/obelisk-v3/reviews/20261203-four-level-replay/README.md).
+
+All three Bernstein verifiers passed. All **40 regenerated coefficient files** matched their recorded hashes, all **60 exact matrix comparisons** agreed, and all six fast repository gates passed. The result covers every ordered four-level spacing at diameter \(2\sqrt{2}\) when the left endpoint carries a maximal negative-port amplitude. [Theorem and scope](/Users/will/.codex/worktrees/four-level-proof-replay/obelisk-v3/theory/acquisition/critical-all-spacings-pullback.md)
+
+The rank-62 fix is open against `main` as [PR #11](https://github.com/WILLxORxBILLY/obelisk-v3/pull/11). [PR #9](https://github.com/WILLxORxBILLY/obelisk-v3/pull/9) remains open separately.
+
+
+24 100.1.1174 U okay go ahead and open the four-level proof and replay as their own PR against main. leave #9 and #11 separate.
+
+25 100.1.1175 C I’ll check the proof branch against current `main`, open the PR, and verify that #9 and #11 still have their own branches.
+26 100.1.1222 A Opened [PR #12](https://github.com/WILLxORxBILLY/obelisk-v3/pull/12) against `main`, ready for review. It contains only the four-level proof and replay commits. All six replay manifests passed revalidation.
+
+Verified that [PR #9](https://github.com/WILLxORxBILLY/obelisk-v3/pull/9) and [PR #11](https://github.com/WILLxORxBILLY/obelisk-v3/pull/11) remain open separately at their original commits.
+
+
+27 100.1.1232 U okay what’s next on the repo assessment now that #12 is open?
+
+28 100.1.1233 C I’ll check the assessment’s priority list against the current branches and open PRs to see which item is next.
+29 100.1.1256 A **Next is preserving the Pluto reference replay and blind-reading pilot.** I checked the shared checkout: both lab directories are still untracked, and the blind pilot’s reproduction commands depend on files under an ignored run directory. A fresh clone can’t reproduce the published scores today. [Repo assessment](/Users/will/Developer/obelisk-v3/reviews/20261203-repository-assessment.md) · [Reproduction commands](/Users/will/Developer/obelisk-v3/lab/pluto_blind_reading/README.md:45)
+
+I’d put the Pluto work on its own branch. Commit the replay code, frozen passage packet, predictions, agent answer keys, and scores. Preserve the bulky source captures in an archive with a SHA-256 digest and retrieval instructions. The acceptance test is a clean checkout plus that archive, with the network off, reproducing both replay hashes and the frozen scores for all 30 passages.
+
+After Pluto, the next preservation item is the 265-line Lean change in `TheoremR1AndAdjoint.lean`. [Lean module](/Users/will/Developer/obelisk-v3/lean/Mathlib/ObeliskMathlib/TheoremR1AndAdjoint.lean)
+
+
+30 100.1.1265 U okay go ahead and preserve the Pluto reference replay and blind-reading pilot on their own branch. verify both replay hashes and the frozen scores from a clean checkout with the network off.
+
+31 100.1.1266 C I’ll use the Obelisk lab and computation-audit skills to trace both replays to their frozen inputs, preserve them on a dedicated branch, and verify the hashes and scores from a clean checkout with networking disabled.
+32 100.1.1347 C The blind pilot’s freeze pins two engine files whose bytes differ from current `main`. I found the exact versions and will restore them only inside the temporary replay directory. That lets the original freeze checks run while keeping the branch’s shared engine at `main`.
+33 100.1.1475 C Both HTML files and the full 30-passage score file regenerated byte for byte in the clean clone. The run used the capture archive with OS-level network denial, and the sandbox also blocked reads from the original lab and engine directories. I’ll commit the run receipt and check it against the preserved branch.
+34 100.1.1518 A Preserved the Pluto reference replay and blind-reading pilot on the local branch `codex/pluto-offline-replay` at `849afec`.
+
+Two clean clones, including one at the final commit, regenerated **both replay HTML files and the complete 30-passage score file byte for byte** with networking disabled. All six fast repository gates passed. [Full SHA-256 hashes and verification receipt](/Users/will/.codex/worktrees/pluto-offline-replay/obelisk-v3/reviews/pluto-offline/RESULTS.md)
+
+The frozen result held: adding prior native state changed **zero labels and zero confidence scores** across all 30 passages. The two agent readers agreed on 27.
+
+The branch contains the code, public packet, agent keys, predictions, and scores. Reproduction on another machine also requires the [28 MB capture archive](/Users/will/Developer/obelisk-replay-archives/sha256/92c8b2a811d962c6fb0f58ade824001280584f2fea88aa3555f522f72d98f2b9.tar.gz), preserved separately on this host. [Offline reproduction instructions](/Users/will/.codex/worktrees/pluto-offline-replay/obelisk-v3/reviews/pluto-offline/README.md)
+35 100.1.1529 U okay go ahead and open the Pluto reference replay and blind-reading pilot as their own PR against main. leave #9, #11, and #12 separate.
+
+36 100.1.1530 C I’ll check the Pluto branch against current `main`, open the PR with its offline verification results, and confirm that #9, #11, and #12 remain separate.
+37 100.1.1562 A Opened [PR #13](https://github.com/WILLxORxBILLY/obelisk-v3/pull/13) against `main`, ready for review. It contains only the two Pluto commits covering the reference replay, blind-reading pilot, and offline verification.
+
+Verified that [#9](https://github.com/WILLxORxBILLY/obelisk-v3/pull/9), [#11](https://github.com/WILLxORxBILLY/obelisk-v3/pull/11), and [#12](https://github.com/WILLxORxBILLY/obelisk-v3/pull/12) remain open separately at their original commits.
+38 100.1.1571 U okay what’s next on the repo assessment now that #13 is open? is it the Lean change in TheoremR1AndAdjoint.lean?
+
+39 100.1.1572 C I’ll check the assessment and compare the Lean file with current `main` and the open PRs to see what still needs preserving.
+40 100.1.1587 A Yes. **The Lean change in `TheoremR1AndAdjoint.lean` is the next preservation item.** I verified that the shared checkout has 265 added lines and zero deletions against current GitHub `main`. The edit is still uncommitted, and none of the open PRs includes it. [Assessment, item 2](/Users/will/Developer/obelisk-v3/reviews/20261203-repository-assessment.md:22)
+
+The next job is to put that exact one-file change on its own branch from `main` and compile it in a clean checkout with the pinned Lean and Mathlib environment. The additions cover acquisition-derivative positivity, anchored-gauge bounds, and middle-factor identities. The assessment records a successful local compile; the clean build would verify the version submitted for review. [Lean module](/Users/will/Developer/obelisk-v3/lean/Mathlib/ObeliskMathlib/TheoremR1AndAdjoint.lean)
+41 100.1.1596 U okay go ahead and preserve the exact one-file change in TheoremR1AndAdjoint.lean on its own branch from main. verify it compiles from a clean checkout with the pinned Lean and Mathlib environment.
+
+42 100.1.1597 C I’ll compare the working file with GitHub `main`, preserve its exact bytes on a dedicated branch, and compile it from a clean checkout using the repository’s Lean and Mathlib pins.
+43 100.1.1663 A Preserved the exact [TheoremR1AndAdjoint.lean](/Users/will/.codex/worktrees/lean-r1-adjoint/obelisk-v3/lean/Mathlib/ObeliskMathlib/TheoremR1AndAdjoint.lean) change on local branch `codex/lean-r1-adjoint`, commit `319035a`, directly from `main` at `c7cd229`. The commit adds 265 lines to that one file. Its bytes match the original working copy.
+
+**Compilation passed from a clean clone.** Lean 4.34.0 produced a fresh `.olean` with no warnings or errors. The build reused the installed dependency cache after verifying all nine package revisions against the lockfile, including Mathlib at `5ed2965`.
+44 100.1.1674 U okay go ahead and open the one-file change in TheoremR1AndAdjoint.lean as its own PR against main. leave #9, #11, #12, and #13 separate.
+
+45 100.1.1675 C I’ll check the one-file diff against current `main`, open the Lean PR, and verify that #9, #11, #12, and #13 still have their original heads.
+46 100.1.1696 A Opened [PR #14](https://github.com/WILLxORxBILLY/obelisk-v3/pull/14) against `main`, ready for review. Its single commit, `319035a`, adds 265 lines to `TheoremR1AndAdjoint.lean`. The module compiled cleanly with the pinned Lean and Mathlib versions.
+
+Verified that [#9](https://github.com/WILLxORxBILLY/obelisk-v3/pull/9), [#11](https://github.com/WILLxORxBILLY/obelisk-v3/pull/11), [#12](https://github.com/WILLxORxBILLY/obelisk-v3/pull/12), and [#13](https://github.com/WILLxORxBILLY/obelisk-v3/pull/13) remain open separately at their original commits.
+47 100.1.1706 U what needs to be done for 9 11 12 and 13?
+
+48 100.1.1707 C I’ll check each PR’s diff, verification evidence, review comments, and GitHub status to see what still needs work before merge.
+49 100.1.1732 A **I’d merge #9 first, then prioritize #11 because it fixes a certification error on `main`.** For #12, the remaining work is mathematical review. For #13, it’s deciding where reviewers can retrieve the capture archive.
+
+GitHub currently shows all four PRs open, conflict-free against `main`, with no submitted reviews, inline comments, or attached CI results. The test counts below come from the recorded local runs.
+
+| PR | What still needs doing |
+|---|---|
+| **[#9 — Apex checkpoint regression](https://github.com/WILLxORxBILLY/obelisk-v3/pull/9)** | **Ready for review and merge.** It adds one test covering phase retention through a JSON checkpoint. The regression fails before the fix in merged #8, and all 48 relevant tests passed with the fix. |
+| **[#11 — rank-62 schedule fix](https://github.com/WILLxORxBILLY/obelisk-v3/pull/11)** | **Review the schedule guard and merge.** `main` can attach the certified error budget to a 50-step run that skips both observations. The fix requires 200 steps and verifies observations at `0.5` and `1.0`; 51 tests passed. Track portability separately: the native verifier still loads its proof package from a hard-coded local path. |
+| **[#12 — four-level proof and replay](https://github.com/WILLxORxBILLY/obelisk-v3/pull/12)** | **Get a mathematical review of the coverage argument.** The reviewer should check how the parameter boxes, endpoint bands, and boundary cases cover the stated domain at diameter \(2\sqrt{2}\), with a maximal left-endpoint amplitude. The computational replay is complete: all 40 coefficient hashes and 60 exact matrix comparisons matched. |
+| **[#13 — Pluto replay and blind pilot](https://github.com/WILLxORxBILLY/obelisk-v3/pull/13)** | **Decide whether host-local archive storage is sufficient for handoff.** Two clean offline checkouts reproduced both HTML files and the full frozen scores. If another reviewer needs to reproduce them independently, put the 28 MB archive in a durable shared location and add its retrieval link. The PR can be reviewed as preservation of an agent-scored pilot; human scoring is a separate follow-up. |
+
+
+50 100.1.1741 U okay go ahead and review #9 and merge it into main if it checks out. leave #11, #12, and #13 separate for now.
+
+51 100.1.1742 C I’ll review #9 against current `main`, run the checkpoint tests, and merge it if the review and tests pass. I’ll also verify that #11, #12, and #13 stay open on their existing branches.
+52 100.1.1777 C All 48 related tests passed on #9. I also ran the new test against the code before #8 and confirmed it catches the original bug: restoring the checkpoint loses the declared excitation capacity. I found no merge blockers and will merge the reviewed commit.
+53 100.1.1790 A Reviewed and merged [PR #9](https://github.com/WILLxORxBILLY/obelisk-v3/pull/9) into `main` at [`3ae05a3`](https://github.com/WILLxORxBILLY/obelisk-v3/commit/3ae05a323cd5761d42fc3d2cf8ef6d27e2ee56fb). All 48 related tests passed. The new regression also caught the original bug on the pre-fix revision: checkpoint restore returned `None` for an excitation capacity of `1.0`.
+
+Verified that [#11](https://github.com/WILLxORxBILLY/obelisk-v3/pull/11), [#12](https://github.com/WILLxORxBILLY/obelisk-v3/pull/12), and [#13](https://github.com/WILLxORxBILLY/obelisk-v3/pull/13) remain open at their original commits.
+
+

@@ -1,0 +1,101 @@
+model PairedErasure {
+  case [e00,e01,e02,e03,e10,e11,e12,e13,e20,e21,e22,e23,e30,e31,e32,e33]
+}
+read leftLow = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read leftHigh = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read rightLow = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read rightHigh = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read bothLossesMatch = [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]
+read lowMismatch = other(leftLow,rightLow)
+read highMismatch = other(leftHigh,rightHigh)
+read disagreement = other(other(lowMismatch,highMismatch),change(lowMismatch,highMismatch))
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read live = other(disagreement,one)
+prove force(live,1,bothLossesMatch,1)
+prove force(live,0,bothLossesMatch,0)
+prove covers([lowMismatch,highMismatch],bothLossesMatch)
+refute covers(lowMismatch,bothLossesMatch)
+refute covers(highMismatch,bothLossesMatch)
+refute covers([leftLow,leftHigh],bothLossesMatch)
+refute covers([rightLow,rightHigh],bothLossesMatch)
+read sharedLabel = [0,1,1,1,1,0,1,1,1,1,0,1,1,1,1,0]
+prove covers([lowMismatch,sharedLabel],bothLossesMatch)
+prove covers([highMismatch,sharedLabel],bothLossesMatch)
+prove covers([leftLow,leftHigh,sharedLabel],bothLossesMatch)
+prove covers([rightLow,rightHigh,sharedLabel],bothLossesMatch)
+prove covers([highMismatch,leftHigh,leftLow,lowMismatch,rightHigh,rightLow],sharedLabel)
+read acquired = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove covers([highMismatch,leftHigh,leftLow,lowMismatch,rightHigh,rightLow,acquired],[bothLossesMatch])
+prove covers([highMismatch,leftHigh,leftLow,lowMismatch,rightHigh,rightLow,bothLossesMatch],acquired)
+prove covers([highMismatch,leftHigh,leftLow,lowMismatch,rightHigh,rightLow,acquired],sharedLabel)
+read fixed = [0,1,1,1,1,0,1,1,1,1,0,1,1,1,1,0]
+prove covers([highMismatch,leftHigh,leftLow,lowMismatch,rightHigh,rightLow],fixed)
+prove covers([highMismatch,leftHigh,leftLow,lowMismatch,rightHigh,rightLow,acquired],fixed)
+read fixedOutput0 = [0,1,1,1,1,0,1,1,1,1,0,1,1,1,1,0]
+prove covers(fixed,fixedOutput0)
+prove covers([lowMismatch,fixedOutput0],bothLossesMatch)
+prove covers([lowMismatch,bothLossesMatch],fixedOutput0)
+prove covers([highMismatch,fixedOutput0],bothLossesMatch)
+prove covers([highMismatch,bothLossesMatch],fixedOutput0)
+prove covers([leftLow,leftHigh,fixedOutput0],bothLossesMatch)
+prove covers([leftLow,leftHigh,bothLossesMatch],fixedOutput0)
+prove covers([rightLow,rightHigh,fixedOutput0],bothLossesMatch)
+prove covers([rightLow,rightHigh,bothLossesMatch],fixedOutput0)
+read split = [0,1,1,1,1,0,1,1,1,1,0,1,1,1,1,0]
+prove covers([highMismatch,leftHigh,leftLow,lowMismatch,rightHigh,rightLow],split)
+prove covers([highMismatch,leftHigh,leftLow,lowMismatch,rightHigh,rightLow,acquired],split)
+read splitOutput0 = [0,1,1,1,1,0,1,1,1,1,0,1,1,1,1,0]
+prove covers(split,splitOutput0)
+prove covers([lowMismatch,splitOutput0],bothLossesMatch)
+prove covers([lowMismatch,bothLossesMatch],splitOutput0)
+read splitOutput1 = [0,1,1,1,1,0,1,1,1,1,0,1,1,1,1,0]
+prove covers(split,splitOutput1)
+prove covers([highMismatch,splitOutput1],bothLossesMatch)
+prove covers([highMismatch,bothLossesMatch],splitOutput1)
+read splitOutput2 = [0,1,1,1,1,0,1,1,1,1,0,1,1,1,1,0]
+prove covers(split,splitOutput2)
+prove covers([leftLow,leftHigh,splitOutput2],bothLossesMatch)
+prove covers([leftLow,leftHigh,bothLossesMatch],splitOutput2)
+read splitOutput3 = [0,1,1,1,1,0,1,1,1,1,0,1,1,1,1,0]
+prove covers(split,splitOutput3)
+prove covers([rightLow,rightHigh,splitOutput3],bothLossesMatch)
+prove covers([rightLow,rightHigh,bothLossesMatch],splitOutput3)
+prove covers(fixedOutput0,bothLossesMatch)
+prove covers(bothLossesMatch,fixedOutput0)
+prove covers([fixedOutput0],bothLossesMatch)
+prove covers([bothLossesMatch],fixedOutput0)
+prove covers(fixedOutput0,bothLossesMatch)
+prove covers(bothLossesMatch,fixedOutput0)
+prove covers([fixedOutput0],bothLossesMatch)
+prove covers([bothLossesMatch],fixedOutput0)
+prove covers(fixedOutput0,bothLossesMatch)
+prove covers(bothLossesMatch,fixedOutput0)
+prove covers([leftHigh,fixedOutput0],bothLossesMatch)
+prove covers([leftHigh,bothLossesMatch],fixedOutput0)
+prove covers([leftLow,fixedOutput0],bothLossesMatch)
+prove covers([leftLow,bothLossesMatch],fixedOutput0)
+prove covers(fixedOutput0,bothLossesMatch)
+prove covers(bothLossesMatch,fixedOutput0)
+prove covers([rightHigh,fixedOutput0],bothLossesMatch)
+prove covers([rightHigh,bothLossesMatch],fixedOutput0)
+prove covers([rightLow,fixedOutput0],bothLossesMatch)
+prove covers([rightLow,bothLossesMatch],fixedOutput0)
+read afterLoss = [0,1,1,1,1,0,1,1,1,1,0,1,1,1,1,0]
+prove covers(afterLoss,[bothLossesMatch])
+prove covers([bothLossesMatch],afterLoss)
+read returnCode0 = [0,1,1,1,1,0,1,1,1,1,0,1,1,1,1,0]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,bothLossesMatch)
+prove covers(bothLossesMatch,returnCode0)
+read returnCode1 = [0,1,1,1,1,0,1,1,1,1,0,1,1,1,1,0]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,bothLossesMatch)
+prove covers(bothLossesMatch,returnCode1)
+read returnCode2 = [0,1,1,1,1,0,1,1,1,1,0,1,1,1,1,0]
+prove covers(afterLoss,returnCode2)
+prove covers(returnCode2,bothLossesMatch)
+prove covers(bothLossesMatch,returnCode2)
+read returnCode3 = [0,1,1,1,1,0,1,1,1,1,0,1,1,1,1,0]
+prove covers(afterLoss,returnCode3)
+prove covers(returnCode3,bothLossesMatch)
+prove covers(bothLossesMatch,returnCode3)

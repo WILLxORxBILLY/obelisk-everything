@@ -1,0 +1,202 @@
+1 78.1.15 C I’ll use the mathbox research-program skill and check the paired site equations at `81877cb`. I’ll record the assumptions and falsifier here before running any new calculations.
+2 78.1.40 C I conjecture that, at `81877cb`, constants are the entire leakage kernel of the sealed `Cone3D(n)` heat generator on real pair-address inputs for every integer \(n\ge2\). I’ll use the equal-half diagonal volumes, the pinned ring and face conductances, and the volume-weighted fold. A falsifier is any nonconstant pair-address input whose heat derivatives agree at the two sites of every pair. I’ll start from those site equations. The finite ranks through 32 are prior evidence.
+3 78.1.67 C The paired equations reduce to a signed nearest-neighbor operator on one triangle. The cone’s coefficients enter as reciprocal odd radial weights. I’m checking which of those weights the argument needs, since the two-rate flat rival already gives the same rank.
+4 78.1.122 C The two-rate flat rival has the same rank, but its hidden-to-visible norm ratio is constant across drives. I derived two endpoint drives that give different ratios on the cone for every \(n\ge2\). The kernel reduction also passed exact modular checks at 64, 128, and 256 bins. I’ll use the mathbox proof-audit skill to check the reduction and the endpoint bound before reporting them.
+5 78.1.138 A The all-\(n\) kernel conjecture remains open. At `81877cb`, I reduced it to a polynomial spanning condition and verified that condition exactly at \(n=33,64,128,256\). I also proved that two endpoint drives distinguish the equal-half cone from the two-rate flat rival for every \(n\ge2\).
+
+### Kernel and the role of the cone weights
+
+Write a pair address as \(i\ge j\), and let \(f_{ij}\) be its common input. Set \(q_k=1/(2k+1)\). The exterior heat derivative minus its mirrored interior derivative is
+\[
+q_i(f_{i+1,j}-f_{i-1,j})-q_j(f_{i,j+1}-f_{i,j-1})
+\]
+off the diagonal, with each missing neighbor replaced by the current value. On the diagonal the difference is
+\[
+2q_k(f_{k+1,k}+f_{k,k-1}-2f_{kk}),
+\]
+with the same boundary convention. Positive volumes make vanishing of these differences equivalent to \(Bf=0\). I checked the equations against every pair-address basis drive of the pinned host at \(n=2,\ldots,10\).
+
+Extend \(f\) to a symmetric square matrix and define \(Ag_k=q_k(g_{k+1}-g_{k-1})\) with the same endpoint convention. The off-diagonal equations become \(Af=fA^\top\). Let \(p_0=1,\ p_1=1+x\), and \(p_{k+1}=(2k+1)xp_k+p_{k-1}\). The first \(n\) polynomials generate the coordinate rows from the first row of \(A\), and the last boundary gives the relation \(h=p_n-p_{n-1}\). Thus the off-diagonal solutions have the form \(f_{ij}=\ell(p_ip_j)\) for a linear functional on \(\mathbb R[x]/(h)\). The diagonal equations say that \(\ell\) annihilates
+\[
+d_k=p_k(p_{k+1}+p_{k-1}-2p_k),\qquad p_{-1}=1.
+\]
+Constants are the entire kernel exactly when the \(d_k\) span the ideal \((x)\) in that quotient. At each new size, the first \(n-1\) residues \(d_k/x\bmod(h/x)\) were independent modulo \(65537\), which certifies independence over the rationals and reals.
+
+The radial sequence matters. With the same triangular stencil and midpoint face weights, replacing \(2k+1\) by the strictly increasing weights \((12,15,20)\) gives a nonconstant kernel vector at \(n=3\). Its values at \(00,10,11,20,21,22\) are \((0,0,1,5/4,2,2)\). All six paired equations vanish exactly. Strict increase alone is insufficient.
+
+### Strongest rival and next question
+
+For the two-rate flat rival, \(R(f)=\|Bf\|^2/\|PLf\|^2\) is the same on every nonconstant drive. For the equal-half cone, the indicator of \(00\) gives \(R=13/135\), while the indicator of \((n-1,n-1)\) gives \(R\le13/150\) for every \(n\ge2\). The calculation uses just the driven pair and its one neighboring pair. In units where the site weights are \(2k+1\), the two endpoint conductance pairs are \((2,1)\) and \((2n-1,2n-2)\). This separates the finite operators when both pair addresses are accessible.
+
+The next decisive question is whether **strict convexity of the reciprocal radial weights** forces the diagonal residues to span. The cone has that convexity. In the three-bin obstruction the reciprocal weights form an arithmetic progression, and the three-bin equations lose rank exactly when their second difference vanishes. An all-\(n\) proof of that implication would settle the cone conjecture and identify a sufficient weight condition.
+
+This was a scratch-only first pass with a self-review. The modular checks certify the listed sizes individually.
+6 78.1.151 C I’ll read the all-size proof and the existing aperture conventions, then use the mathbox computation-audit skill to set up the held-out test. I’ll record the protocol before scoring and freeze both rivals’ forecast ranges before computing the second cone return.
+7 78.1.179 C I’m freezing this protocol before computing any returns.
+
+- The unit-square coordinates are radius and depth. Aperture A is \([9/16,13/16)\times[3/16,7/16)\) plus its transpose. Aperture B is \([3/4,1)\times[0,1/4)\) plus its transpose. Both have two \(1/4\)-by-\(1/4\) windows. All edges align at \(n=16,32,64,128,256\).
+- On each host one pulse sets a uniform temperature perturbation on the union, scaled to unit volume-weighted squared norm. The same pair-address receiver sums the heat in the two windows and divides it by the known initial heat in that union. It returns one scalar per read and has pooled access only. Each aperture gets one pulse and two reads at \(t=1/32\) and \(t=2\), in diffusion units for a unit host. All hosts use the pinned sealed heat stencil scaled by \(n^2\), with physical cell volumes equal to the pinned weights divided by \(n^2\).
+- I’ll fit only A. The flat gets two constant half diffusivities in \([1/4,4]\), and the cylinder gets one constant diffusivity in the same range. There are no aperture-dependent rates or detector gains. A fit must agree at both A times with the \(n=256\) cone reading within \(0.001\) absolute receiver error plus the observed \(128\)-to-\(256\) A shift and a \(10^{-8}\) numerical allowance. I’ll bound the continuous set of fits with monotone parameter boxes of width \(0.0025\) and carry the entire forecast range to B.
+- After freezing the B forecasts across all five meshes, I’ll compute the B cone readings. A rival succeeds if one certified admissible fit matches both held-out times within the scoring budget. I’ll exclude it if no potentially admissible box can match both. The finest-mesh budget adds \(0.001\) measurement error, the numerical allowance, and the observed last-mesh shifts of the cone and rival. Those shifts are estimates of discretization uncertainty. I expect the late read to have the most leverage because the corner windows sample the cone’s two sealed halves in very unequal proportions.
+8 78.1.231 C The B forecasts are frozen under SHA-256 `07885a66c05e7ae7c62e8e3f2f4f1b644064a6c68a4ac5683146b45e4053357f`. Both rivals fit A. At \(n=256\), the flat forecasts \([0.320218,0.387859]\) at the early read and the cylinder forecasts \([0.379811,0.385798]\). Both forecast \(0.125000\) at the late read to six decimal places. The frozen file records the full ranges at all five meshes. The B cone return has yet to be evaluated.
+9 78.1.251 C Both rivals missed the late B return on every mesh. At \(n=256\), the cone returned \(0.149415\) and both rivals forecast \(0.125000\), a gap of 2.441 percentage points against a late-read budget of about 0.100 percentage points. The early forecast ranges include the cone reading. I’ll verify that the late gap is accounted for by how much heat each sealed compartment retains.
+10 78.1.286 A **The two-rate flat and the matched cylinder both failed the held-out forecast.** Both fit the first aperture, and both could match the early return at the second. At the late read, the cone returned **14.9415%** of the injected heat at the finest mesh. Every admissible fit of either rival forecast **12.5000%**. The **2.4415 percentage-point** miss exceeded the **0.1002 percentage-point** scoring budget and persisted on all five meshes.
+
+### Apertures and calibration
+
+On the unit radius–depth square, aperture A was \([9/16,13/16)\times[3/16,7/16)\) plus its transpose. Aperture B was \([3/4,1)\times[0,1/4)\) plus its transpose. On every host, one pulse set a uniform temperature perturbation on the two windows, scaled to unit volume-weighted squared norm. The receiver pooled the heat in those same windows and divided it by the known injected heat. Each aperture got two reads, at \(t=1/32\) and \(t=2\) in unit-domain diffusion time.
+
+I calibrated only on A at \(n=256\), where the cone reads were \(0.179883\) and \(0.125244\). The flat could choose two constant half diffusivities and the cylinder one constant diffusivity, each in \([0.25,4]\). Both had admissible fits. The cylinder’s diffusivity was enclosed by \([0.9825,1.0125]\). The flat’s rates were each enclosed by \([0.56,4]\), with the joint calibration constraint retained. I froze the full B forecast ranges before evaluating the cone on B. [Frozen forecasts](/Users/will/.codex/visualizations/2026/12/04/01a242c2-3b2c-7fd1-9d44-dda0e3a605f5/forecast.json)
+
+### Held-out returns
+
+Values are fractions of injected heat. The signed residual is forecast minus cone. Both rivals’ late forecasts round to \(0.125000\) on every mesh.
+
+| Bins per side | Cone early | Flat early forecast | Cylinder early forecast | Cone late | Late residual, either rival |
+|---:|---:|---:|---:|---:|---:|
+| 16 | 0.386220 | [0.323502, 0.392150] | [0.383691, 0.389784] | 0.149543 | −0.024543 |
+| 32 | 0.383253 | [0.321016, 0.388907] | [0.380759, 0.386771] | 0.149446 | −0.024446 |
+| 64 | 0.382522 | [0.320407, 0.388108] | [0.380036, 0.386029] | 0.149422 | −0.024422 |
+| 128 | 0.382340 | [0.320256, 0.387909] | [0.379856, 0.385844] | 0.149416 | −0.024416 |
+| 256 | 0.382295 | [0.320218, 0.387859] | [0.379811, 0.385798] | 0.149415 | −0.024415 |
+
+At \(n=256\), the early signed residual ranges were \([-0.062077,0.005564]\) for the flat and \([-0.002484,0.003503]\) for the cylinder. Each had a verified calibrated fit within the early-read budget. **The flat failed the two-read score. The cylinder failed the two-read score.** The late budget included \(0.001\) assumed measurement error, a \(10^{-8}\) numerical allowance, and the last-mesh shifts of the cone and rival. The cone’s late shift was \(1.51\times10^{-6}\). The mesh shifts are empirical discretization estimates. [Full residuals and budgets](/Users/will/.codex/visualizations/2026/12/04/01a242c2-3b2c-7fd1-9d44-dda0e3a605f5/score.json)
+
+The late gap is accounted for by **where the heat can equilibrate**. B deposits heat in the cone’s two sealed compartments in a \(7:1\) ratio, while their volumes approach \(2:1\). The resulting equilibrium return approaches \(153/1024\), and the late cone reads agree with the exact finite-mesh equilibria within \(10^{-11}\). The flat’s equal-volume halves and the cylinder’s connected volume both give \(1/8\). A pooled receiver with access to these fixed windows can distinguish the calibrated models through that difference in heat retention. This experiment measures compartment-level retention and leaves the number of resolvable leakage modes open.
+
+The two-stage replay regenerated the forecast and score byte for byte using the pinned `48e62f5` host definitions. [Replay script](/Users/will/.codex/visualizations/2026/12/04/01a242c2-3b2c-7fd1-9d44-dda0e3a605f5/folding_forecast.py) · [Validated replay manifest and command](/Users/will/.codex/visualizations/2026/12/04/01a242c2-3b2c-7fd1-9d44-dda0e3a605f5/replay/manifest.json)
+
+
+11 78.1.302 U is this a good outcome in your estimation?
+
+12 78.1.306 A Yes. I’d count it as a good outcome for the receiver experiment and a modest advance on the folding-memory question.
+
+The strongest part is that **both rivals fit the calibration aperture and could match the early held-out reading**. The late reading then separated them. At the finest mesh, the cone returned **14.94%** of the injected heat, while both rivals forecast **12.50%**. That gap was about **24 times the scoring budget**, and it persisted as the mesh was refined with the physical aperture held fixed.
+
+What tempers my assessment is that the late return has a simple explanation. The aperture deposits heat into the cone’s two sealed compartments in a **7:1** ratio, while their capacities approach **2:1**. Those two ratios predict the late reading. So the simulation establishes that a pooled receiver can resolve compartment-level retention. How much of the cone’s hidden *dynamics* the receiver can resolve remains open.
+
+I’d keep this as a benchmark. The more consequential result would be a held-out **transient** that still separates the cone from a rival after both have been given the correct compartment capacities and equilibrium return.
+13 78.1.316 U alright so where is there still opportunity? we're not fuckin done my nigga. quick research pass, find the genuine opportunities
+
+14 78.1.319 C I’ll check what the repo already settles, look at the closest published methods, and run a small calculation with the equilibrium signal removed. That should tell us which opportunities are worth pursuing first.
+15 78.1.324 U i mean zero the fuck in we're going for a breakthrough
+
+16 78.1.353 C I’m testing one specific possibility: write a smooth heat pattern with zero total in each sealed compartment, then read a different spatial pattern. I’ve chosen the patterns so a flat two-rate model and a depth-uniform cylinder predict exactly zero transfer at every diffusivity. I’ll test whether the cone produces a transient above the earlier \(0.001\) noise floor. This requires a patterned pooled receiver.
+17 78.1.357 C The write uses a constant, \(\cos(\pi r)+\cos(\pi z)\), and \(\cos(\pi r)\cos(\pi z)\). I’ll fix the two free coefficients from the compartment volumes alone. The read is \(\cos(2\pi r)\cos(2\pi z)\). Both have unit volume-weighted norm. The primary read is at \(t=1/32\), with \(1/128,1/64,1/16\) for the time course, on 16, 32, 64, and 128 bins.
+18 78.1.374 C The first pattern missed the noise floor: \(0.000272\) at the primary time on 128 bins. I’ll keep that result. For a second test, I’ll design the patterns on 32 bins using depth harmonics 1, 3, 5 for writing and 0, 2, 4 for reading. I’ll also require the cone’s exact folded single-field model to give zero on that training mesh. Then I’ll freeze the patterns and check them at the same time on finer meshes and the alternative diagonal-volume convention.
+19 78.1.385 C On the 32-bin design mesh, the selected pattern gives \(+0.003120\) on the cone and zero on the folded table. The coefficients are now frozen. I forecast a positive cone–table gap above \(0.002\), enough to separate two readings with errors of \(\pm0.001\), on 64, 128, and 256 bins under both diagonal conventions. The only mesh-specific adjustment uses compartment volumes to keep the write balanced. Freeze hash `560d4c6f4447158b330839f8d6d50e93c2019498b3fc87442078789d04213c1e`.
+20 78.1.409 C The frozen pattern cleared \(0.002\) on all six held-out cases. The strongest remaining rival is the folded single-field model with its diffusion rate allowed to change. I’ll calibrate that rate against the earlier aperture A data and check the full compatible range against this transient.
+21 78.1.448 A **I’d zero in on one result: the cone can transfer a heat pattern into a different, measurable pattern even when each sealed half contains exactly zero net added heat.** That removes the equilibrium explanation for the earlier win. I found a write and read that expose this transient in simulation.
+
+The write makes some regions warmer and others cooler around a common baseline. The receiver pools mirror partners and looks for a different spatial pattern at \(t=1/32\). The flat two-rate model and the matched cylinder predict **exactly zero** at every diffusivity because their heat flow cannot transfer these particular spatial frequencies into one another.
+
+The harder rival is the **single-field folded model**. It keeps the cone’s pooled volumes and conductances and matches its initial heat derivative for every pooled write. I selected the patterns on 32 bins, froze them, and forecast a cone–folded gap above **0.002** on three finer meshes under both diagonal-volume conventions. All six cases cleared it. [Frozen patterns and held-out scores](/Users/will/.codex/visualizations/2026/12/04/01a242c2-3b2c-7fd1-9d44-dda0e3a605f5/transient-transfer.md)
+
+| Held-out mesh | Equal-half cone | Folded model | Gap |
+|---:|---:|---:|---:|
+| 64 | 0.003120 | 0.000003 | 0.003117 |
+| 128 | 0.003120 | 0.000004 | 0.003116 |
+| 256 | 0.003120 | 0.000004 | 0.003116 |
+
+Giving the folded model every diffusion rate compatible with the previous aperture calibration still left a gap above **0.00314** at 256 bins. Two readings with errors of \(\pm0.001\) would have disjoint ranges. The first pattern I tried reached only **0.000272**. The choice of what to write and what to read mattered. [Calibration stress test](/Users/will/.codex/visualizations/2026/12/04/01a242c2-3b2c-7fd1-9d44-dda0e3a605f5/mode_calibrated.json)
+
+**The breakthrough target is to read this transient through Obelisk’s exterior setpoints.** Projection theory already explains how unresolved variables can affect later observations. What we now have is a specific pattern, read time, predicted amplitude, and error threshold for this cone. The missing capability is physical access: this calculation grants a signed spatial write and read. The two earlier windows alone cannot synthesize this balanced write in one pulse, because they deposit heat into the two halves in different ratios, \(11:5\) and \(7:1\). Demonstrating the transfer through exterior controls at the same energy and precision would connect the folding theorem to something the instrument can actually observe. [Projection and memory](https://doi.org/10.1073/pnas.97.7.2968)
+
+
+22 78.1.459 U alright what is the dominant strategy
+
+23 78.1.462 C I’ll check which exterior controls the model actually implements and what the folded rival can reproduce. That determines which experiment is worth running next.
+24 78.1.480 A **Start at the exterior setpoints and work backward. The decisive question is whether a pulse sent and read there can reveal the hidden side of the fold.**
+
+There’s an exact obstruction. In the sealed heat model, the exterior and interior evolve independently. If a pad drives only the exterior and reads only the exterior, then **every possible pulse and return is reproduced by the exterior sheet alone**. More pads, finer meshes, and better pulse shapes cannot change that. Our \(0.00312\) transient used a patterned write and read across both halves. The existing surface-pad experiment uses a different, two-mode evolution. [Transient calculation](/Users/will/.codex/visualizations/2026/12/04/01a242c2-3b2c-7fd1-9d44-dda0e3a605f5/transient-transfer.md) · [Surface-pad model](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/arena/shared_setpoint/surface-terminals.md)
+
+**My bet is on one reciprocal contact experiment.** Establish how a finite surface pad couples to each side on send and receive, using an independent calibration. Give the rival the same contact and calibration data. Then compute the largest return gap achievable by *any* allowed pulse and readout at fixed energy, bandwidth, and duration, against the best-fitting single-field rival.
+
+That gives us a decision either way. If a specific pulse clears twice the measured read error plus calibration and discretization uncertainty, freeze it and predict the return at a withheld pad depth. If an upper bound puts **every** pulse below that threshold, we’ve identified exactly what this instrument cannot see.
+
+The highest-value unknown now is **the contact law**. It determines whether the folding result becomes a measurable prediction for an Obelisk cell.
+25 78.1.489 U okay. plan your move. envision it. feel it
+
+26 78.1.492 A I picture one pad sending a short warm pulse, then an equal cool pulse. After the second pulse, the net heat we added is zero. The first pulse has had longer to spread, so a spatial pattern remains. A second pad listens after the drive is off. **The bet is that the timing and size of that return reveal heat transport the calibrated single-sheet model cannot reproduce.**
+
+I’d make the move in three steps.
+
+1. **Establish what the pad touches.** Fix its physical size and measure or independently bound how it sends heat into each side and how it receives heat back. If it touches only the exterior and the interface is sealed, the exterior sheet reproduces every return exactly. That settles the question for that instrument. If we can only stipulate the contact, the result stays a prediction conditional on that contact.
+
+2. **Make the rival earn its forecast.** Give the single-sheet model the same pads, calibration traces, and freedom to fit contact gain and diffusivity. Keep every fit the data allow. Then choose the pulse spacing and listening window that maximize the **smallest** predicted cone–rival gap at the same energy and bandwidth. The earlier \(0.00312\) signal tells us what was possible with spatial control. The pad experiment has to establish its own margin.
+
+3. **Go blind at one new depth.** Freeze the pulse, the read window, and the predicted sign and amplitude range before evaluating the return there. I’d call it a win only if the cone and the entire calibrated rival range stay separated after measured noise, contact uncertainty, and mesh refinement are included.
+
+**My first move is to write down the two pad-coupling maps and identify which coefficients an independent calibration can actually determine.** That is where the experiment lives or dies. The result worth chasing is simple enough to say before it happens: *send this pulse here, listen there at this time, and the single-sheet model will miss by at least this much.*
+27 78.1.501 U alright go. write down the pad coupling maps, figure out what we can actually calibrate, and if that leaves a real test, freeze the prediction and run it blind at a new depth.
+
+28 78.1.504 C I’ll check what the existing pad measurements identify, then write the heat coupling maps and test whether the remaining uncertainty permits a distinct forecast. If it does, I’ll record the forecast here before evaluating the new depth.
+29 78.1.544 C The existing heat runs prescribe the input on both halves. The surface-pad calibration uses a different, two-mode wave model. I found a way to check thermal contact using only the two old pads: four late-time heat readings can test whether the pads couple to the sealed halves in different proportions, even with unknown transmitter and receiver gains. I’ll verify the criterion and whether the project has those readings.
+30 78.1.564 A **The guaranteed separation at a new depth is zero with the available calibration.** The existing measurements still allow every thermal pad to couple entirely to the exterior. In that case a single exterior sheet reproduces every send-and-return experiment exactly, at every depth and for every pulse shape. I left the new depth blind.
+
+### The pad maps
+
+Let \(a_d\) be the fraction of heat that pad \(d\) deposits on the interior side. Let \(w_{dE}\) and \(w_{dI}\) be its normalized footprints on the two faces. Its coupling column is
+\[
+q_d=\big((1-a_d)w_{dE},\;a_dw_{dI}\big).
+\]
+A pulse of power \(u_d\) adds temperature at rate \(g_d^{\rm send}M^{-1}q_d u_d\), where \(M\) contains the site heat capacities. Under reciprocal contact, the same pad reads \(g_d^{\rm read}q_d^\top T\). Total deposited heat calibrates the send gain. A known uniform temperature step calibrates the read gain. **Both measurements give the same answer for every \(a_d\).** The existing surface-pad readings use a two-mode wave law, and the earlier heat runs prescribe the input directly on both bulk windows. Neither measures the thermal split. [Pad maps and calibration audit](/Users/will/.codex/visualizations/2026/12/04/01a242c2-3b2c-7fd1-9d44-dda0e3a605f5/heat-pad-calibration.md)
+
+### What the two existing pads can establish
+
+There is a thermal calibration that uses only the old depths, \(3/8\) and \(1/2\). Send one positive heat pulse at each pad in separate trials. After equilibration, read **both** pads in each trial. Call the four temperature rises \(H_{ij}\), with \(j\) sending and \(i\) receiving. Form
+\[
+J=1-\frac{H_{12}H_{21}}{H_{11}H_{22}}.
+\]
+
+A connected single sheet gives \(J=0\): after equilibration, both receivers see the same temperature up to their gains. For two sealed compartments, **\(J>0\) exactly when the two pads couple to the compartments in different proportions**. All four constant send and receive gains cancel. A positive lower bound after accounting for noise and incomplete settling would rule out the connected-sheet explanation using the old pads alone. A zero result still allows both pads to touch the interior in the same proportion.
+
+I verified that identity in exact arithmetic and checked the exterior-only equivalence on both diagonal conventions at 16 and 32 bins. The all-time equivalence follows directly from the sealed generator’s two independent blocks. [Exact checker](/Users/will/.codex/visualizations/2026/12/04/01a242c2-3b2c-7fd1-9d44-dda0e3a605f5/heat_pad_calibration.py) · [Results](/Users/will/.codex/visualizations/2026/12/04/01a242c2-3b2c-7fd1-9d44-dda0e3a605f5/heat_pad_calibration.json)
+
+**The missing datum is those four thermal readings.** They can establish whether the instrument sees two distinguishable compartment weightings. A blind transient at a third depth would then also need either an independent bound on that pad’s split or a prediction that survives its entire admissible range.
+31 78.1.578 C I’ll check whether any newer pad record constrains thermal transmission or reception separately. I’ll also test whether one differential measurement could exclude exterior-only contact without assuming reciprocity.
+32 78.1.598 A **The gap the actual pads can certify is exactly zero.** The \(0.003116\) gap used a spatially patterned write and read across both sealed halves. The existing pad measurements leave exterior-only thermal contact admissible, so I left the withheld depth unread. [Patterned-write benchmark](/Users/will/.codex/visualizations/2026/12/04/01a242c2-3b2c-7fd1-9d44-dda0e3a605f5/transient-transfer.md)
+
+At both old depths, \(3/8\) and \(1/2\), the interior fraction of heat deposited, \(s\), can range from **0 to 1**. The interior share of the temperature reading, \(r\), can independently range from **0 to 1**. The exterior shares are \(1-s\) and \(1-r\). These bounds come entirely from assuming nonnegative, normalized contact. **Independent thermal calibration supplies no tighter bound.** The pad records measure wave-mode amplitudes, and the heat runs prescribe their input on both halves. Assuming reciprocity would impose \(s=r\), which still permits zero. [Pad measurements](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/arena/shared_setpoint/absolute-pads.md) · [Thermal calibration audit](/Users/will/.codex/visualizations/2026/12/04/01a242c2-3b2c-7fd1-9d44-dda0e3a605f5/heat-pad-calibration.md)
+
+**The exact rival** is one sheet with the cone exterior’s heat capacities, conductances, pad footprints, and gains. Set \(s=r=0\) at every pad. Because the interface is sealed, the interior stays at baseline and the sheet reproduces every exterior return at every depth. More energy, bandwidth, or precision cannot separate that admissible pair. [Exact replay](/Users/will/.codex/visualizations/2026/12/04/01a242c2-3b2c-7fd1-9d44-dda0e3a605f5/heat_pad_calibration.py)
+
+**The smallest calibration I’d trust for a two-way path is one differential measurement at one old pad.** Send a metered heat pulse \(Q\), let each half equilibrate, and read the pad. Then return only the interior to baseline and read the same pad again. With receiver gain \(g\) and interior heat capacity \(C_I\), the predicted drop is
+\[
+y_{\rm before}-y_{\rm after}=gQ\,sr/C_I.
+\]
+A drop exceeding both read errors and the independently bounded disturbance to the exterior proves that the pad **both sends heat inward and senses it afterward**, without assuming reciprocity. That conclusion requires a verified interior-selective intervention. No such calibration is recorded. With exterior-only access, the available alternative is the four-return equilibrium test at the two old pads. [Calibration formulas and decision criteria](/Users/will/.codex/visualizations/2026/12/04/01a242c2-3b2c-7fd1-9d44-dda0e3a605f5/heat-pad-calibration.md)
+33 78.1.609 U Keep the withheld depth sealed. Take the proposed four heat returns between the two old pads and answer one harder question: **at a finite observation time, can these readings distinguish two sealed compartments from one connected sheet with a sufficiently slow thermal bottleneck?**
+
+Under the same pulse energy, pad gains, and error allowance, build the strongest connected rival you can. Start with two thermal compartments joined by a conductance \\(g>0\\). Bound how closely its four finite-time returns approach those of the sealed model as \\(g\\) decreases. Then reverse the calculation: what independently calibrated lower bound on \\(g\\), or upper bound on equilibration time, would make a measured nonzero determinant decisive? Include uncertainty from reading a plateau early.
+
+Apply the criterion to any existing thermal records that qualify. If no such records exist, give the four-read protocol and a numerical acceptance threshold under clearly stated assumptions. The deliverable is a test that can distinguish a second sealed compartment from slow mixing, or a bound showing why the available time and precision cannot do so.
+
+34 78.1.610 C I’ll keep the withheld depth sealed. I’ll derive the finite-time determinant for a connected rival, then check which independent mixing and measurement bounds would let the four old-pad readings rule it out.
+35 78.1.636 C A weak link creates a stronger ambiguity than noise alone. At one finite read window, a connected model can sometimes match all four sealed readings exactly by changing the uncalibrated pad fractions. I’ll include that construction and compute the determinant threshold that survives even the most favorable pad placement for the connected rival.
+36 78.1.652 A **At finite time, a nonzero determinant alone cannot distinguish a seal from a slow thermal bottleneck.** With the same pulse, pad gains, and pad contacts, a connected rival can bring all four returns within the \(0.001\) read allowance. The withheld depth stayed sealed.
+
+### How closely a connected sheet can match
+
+Give the exterior and interior heat capacities \(C_E,C_I\), and join them by conductance \(g>0\). Their temperature difference decays at rate \(\lambda=g(1/C_E+1/C_I)\). For two internally equilibrated compartments, every pad return has a common equilibrium term plus a term proportional to \(e^{-\lambda t}\). The four-return determinant likewise retains a fraction \(e^{-\lambda t}\) of its sealed value. A finite pulse and read window replace that exponential by its average over the windows.
+
+For a concrete example, take \(C_E=1/3,\ C_I=1/6\), pulse and read widths \(1/32\), and start reading two diffusion-time units after the pulse ends. At **\(g=0.000025\)**, every normalized return is within **0.000928** of the sealed return, for **every** pad partition. With uncalibrated partitions the ambiguity can be exact: at that same window, a connected model with \(g=0.02\) reproduces all four sealed readings for interior pad fractions \((0.2,0.6)\) by using fractions \((0.173255,0.653490)\). The gains and pulse stay fixed. Adding one weak link to the full spatial heat grid also makes its entire finite-time response converge to the sealed response as \(g\to0\). [Derivation and checked examples](/Users/will/.codex/visualizations/2026/12/04/01a242c2-3b2c-7fd1-9d44-dda0e3a605f5/finite-pad-bottleneck.md)
+
+### When the four readings become decisive
+
+Use the gain-independent contrast
+\[
+J=1-\frac{H_{12}H_{21}}{H_{11}H_{22}}.
+\]
+A lower bound on \(g\) sets an upper bound on the contrast that a connected rival can retain. For example, **if the uncertainty-adjusted measurement gives \(J_{\rm low}=0.020\)**, then with the capacities and wait above, an independently established **\(g_{\min}>0.300273\)**, equivalently **\(\tau_{\max}<0.370034\)**, suffices to exclude the two-compartment connected rival. For a general connected sheet, the calibration must cover its slowest pad-visible relaxation. A conductance measurement on one bond can miss a slower region elsewhere.
+
+**Four-read protocol.** Pulse the old \(3/8\) pad once and read both old pads over the same window. Restore baseline, pulse the old \(1/2\) pad with the same heat and waveform, and read both again. For an illustrative acceptance rule, assume \(g\ge1/3\) for every connected rival, the timing above, and readings normalized to a common-temperature signal of one. Allow **0.001 measurement error plus 0.0005 residual within-compartment settling error per entry**. With \(e=0.0015\), require positive lower diagonal readings and
+\[
+J_{\rm low}
+=1-\frac{(H_{12}+e)(H_{21}+e)}
+         {(H_{11}-e)(H_{22}-e)}
+>\mathbf{0.010107}.
+\]
+That ceiling already includes incomplete mixing through the bottleneck and maximizes over the unknown pad partitions. Hypothetical diagonal readings of \(1.005\) and cross readings of \(0.995\) give \(J_{\rm low}=0.013903\) and pass. [Numerical replay](/Users/will/.codex/visualizations/2026/12/04/01a242c2-3b2c-7fd1-9d44-dda0e3a605f5/finite_pad_bottleneck.py)
+
+**No existing record qualifies.** The heat runs used prescribed bulk windows. The old-pad records used a wave fixture. Neither supplies the four thermal readings or an independent upper bound on connected-sheet settling time. With the evidence available today, the guaranteed finite-time gap is **zero**. The measurement that changes that verdict is an independent bound on how long an admissible connected sheet can sustain a temperature difference visible to these pads. [Heat records](/Users/will/.codex/worktrees/session-evidence/obelisk-v5/arena/fold_memory/aperture/README.md) · [Old-pad records](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/arena/shared_setpoint/surface-terminals.md)

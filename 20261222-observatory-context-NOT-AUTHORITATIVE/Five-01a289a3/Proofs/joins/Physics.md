@@ -1,0 +1,47 @@
+# What fixes a geometric response?
+
+A calibrated comparison can determine curvature within a specified class of geometries. A tensor response can also erase an exchange sign that a joint quantum measurement reads exactly. The recovery criterion in O008 and P001 applies to either map. Two admissible inputs sharing the record must share the proposed answer. The geometry, permitted release, and future menu determine which collisions occur.
+
+## The same angular record can describe different tidal forces · J016–J017, C010–C017
+
+The bi-invariant Lorentz calculation starts with $g([u,v],w)=\operatorname{vol}(a,u,v,w)$. It gives $R(u,v)w=-[[u,v],w]/4$ and screen tidal operator $K=(g(a,k)^2/4)I$ for an affinely parametrized null generator $k$. At a fresh comparison let the detector angle be $\theta(s)$ with $\theta(0)=0$, and let $\gamma$ be the active comparison weight. The mismatch probability is $q=(1-\gamma\sin\theta)/2$. Since $h_2'(1/2)=0$ and $h_2''(1/2)=-4/\ln2$,
+$$
+-(h_2\circ q)''(0)=\gamma^2\theta'(0)^2/\ln2 .
+$$
+The pooled detector has $\gamma=1/3$ and the adjoint rotation gives $\theta'(0)^2=g(a,k)^2$. Thus $\operatorname{Ric}(k,k)=-(9\ln2/2)(h_2\circ q)''(0)$. Recording with time $\tau$ where $s=s(\tau)$ multiplies the measured launch second derivative by $s'(0)^2$. The finite signatures of C010–C017 distinguish discrete transport returns under their prescribed interface. The curvature conversion requires a calibrated affine rate. [Bracket and comparator](archive/72)
+
+The pulse metric in the same archive allows a central-ray tidal matrix
+$$
+K=(b^2/4-h)I-\begin{pmatrix}d&e\\e&-d\end{pmatrix}.
+$$
+Its comparator is driven by $\theta(s)=\int_0^s b(u_0+r)\,dr$, giving the same complete angular history for every $h,d,e$ at fixed $b$. When $h=d=e=0$, the trace is $b^2/2$. When $h=b^2/4$ and $d=e=0$, the transverse metric is the square $\lVert dX+(b/2)JX\,du\rVert^2$, where $X=(x,y)$ and $J$ is a quarter-turn. A rotation with angular derivative $b/2$ absorbs the connection, giving a flat metric. With $h=0$ and varying $d,e$, the trace stays fixed while the traceless tidal force varies. These collisions occur even for the signed mismatch record. [Pulse calculation and flat control](archive/72)
+
+**Three readings recover the local tidal matrix.** Let $L(s)$ be the screen Jacobi map of an initially parallel pencil in a parallel frame, with $L(0)=I$, $L'(0)=0$. For a unit line $w$, its squared width $W_w(s)=\lVert L(s)w\rVert^2$ satisfies $W_w''(0)=-2w^{\mathsf T}Kw$. The normalized area satisfies $(\det L)''(0)=-\operatorname{tr}K$. Put $T=-(\det L)''(0)$ and $F_i=-W_{w_i}''(0)/2$ for $w_1=(1,0)$ and $w_2=(1,1)/\sqrt2$. Then
+$$
+h=b^2/4-T/2,\qquad d=T/2-F_1,\qquad e=T/2-F_2 .
+$$
+At fixed $b$ the three free coefficients attain every symmetric screen matrix, so fewer than three scalar linear readings leave a kernel. With $h=0$ imposed, calibrated entropy curvature supplies $T$ and the two line readings complete the reconstruction. The homogeneous bracket case fixes $K$ to a scalar matrix before taking data. [Pulse and homogeneous models](archive/72)
+
+## Seven squared projections and nine linear readings · J016–J018
+
+Within the bracket family put $\alpha=g(a,\cdot)$. Entropy curvature gives calibrated squares $\alpha(k)^2$. Take $k(r)=(1+r^2+r^4,2r,2r^2,1-r^2-r^4)$ at $r=0,\ldots,6$. Each four rays span, since an annihilating functional gives a polynomial in $1,r,r^2,r^4$ and a nonzero quartic with four distinct nonnegative roots has a nonzero cubic coefficient. If two covectors match the squares, each ray kills their difference or their sum. At least four rays kill the same one, forcing agreement up to sign and hence equal curvature. Conversely split any six rays into two triples and choose nonzero covectors $\mu,\nu$ annihilating their respective triples. The covectors $\mu+\nu,\mu-\nu$ agree on all six squares and differ modulo sign. Equality of Ricci would give equality of scalar curvature and then equality of the outer products, forcing agreement modulo sign. Thus the six-ray collision changes curvature. [Seven-ray proof](archive/72)
+
+For an arbitrary symmetric form $S$, the null readings $S(k,k)$ are linear. Take all $k=(1,w)$ with $|w|=1$ in a Lorentz frame. If the readings vanish, comparing $w$ with $-w$ kills the mixed time–space terms. The spatial quadratic form is constant on the sphere, making $S$ a scalar multiple of the metric. The quotient has dimension nine. The null readings span its dual, so nine independent readings are necessary and sufficient. J017's unit-timelike small-ball experiment takes paired gaps of $G(u,u)$ and removes the same metric line. The five-circle design gets nine independent coefficients by covering six edges and doubling a spanning tree of directions. Null Ricci data leave the traceless pulse tide undetermined. [Five-circle design](../../../gravity-five-circles/README.md)
+
+Suppose calibrated geometric and matter gaps satisfy
+$$
+G(u_+,u_+)-G(u_-,u_-)=\kappa[T(u_+,u_+)-T(u_-,u_-)]
+$$
+on the complete design at every point. Its kernel gives $G-\kappa T=f g$. Given constant $\kappa$ and conserved matter tensor $T$, the contracted Bianchi identity and metric compatibility give $df=0$. On a connected region, $G+\Lambda g=\kappa T$ with $\Lambda=-f$. The observed proportionality is the empirical premise. The Lie family directly matches the canonical stress of its parallel scalar gradient with $\kappa=1/2$ in its normalization. Multiplying the stress normalization by $\lambda$ divides that coefficient by $\lambda$. The O010 pressure control also permits equal energies at the reference volume and different pressures and fitted couplings after imposing the static field equations. The energy value leaves its volume derivative free. [Lie-family source](archive/72) · [Pressure audit](archive/222)
+
+## What the tensor forgets about the neutral route · J018–J020, O010, P003, X004, B016
+
+For the neutral code $|s,-s\rangle$, require release to leave every definite survivor pure and correct. Include all discarded registers in the outlet. The isometry is $V|s,-s\rangle=|-s\rangle|e_s\rangle$, giving survivor matrix elements $\rho_{st}\langle e_t,e_s\rangle$. The true bank marginal deletes all off-diagonal entries. Testing superpositions of each pair proves that exact agreement requires and is guaranteed by mutual orthogonality of distinct outlet vectors, costing at least $2^n$ outlet dimensions. [Outlet test](archive/221)
+
+The pooled release exports orthogonal labels for $r(s)=(\sum_i s_i,(s_1s_i)_{i>1})$. Equality of relative signs implies $t=s$ or $t=-s$, and the signed total permits the latter only for balanced words. For even $n$ there are $b=\binom n{n/2}/2$ coherent doublets and $2^n-2b$ singletons. For odd $n$ put $b=0$. Each doublet has two opposite exchange eigenstates with identical true marginals and opposite sharp exchange readings after pooled release. Exporting one further first-site sign resolves every doublet and restores the true marginal after tracing out the outlet. [Pooled release and sign repair](archive/221)
+
+For exact delayed retrieval of all survivor observables, $m$ flags of coherent dimension $d$ require $md\ge2^n$ and $m\lfloor d/2\rfloor\ge b$. If the unital adjoint of encoding sends a decoding effect to a projection, the Schwarz inequality and the effect bound force equality in the multiplicative-domain condition. The generated decoding algebra maps onto the survivor algebra. Every singleton and doublet uses its full dimension, and a flag can fit at most $\lfloor d/2\rfloor$ doublets. Placing doublets first and then singletons attains both bounds. At $n=2$ four classical labels suffice for the true marginal and fail for pooled release, for which two flags of dimension two suffice. The O010 strength $1/17$ concerns calibrated product means for classical input pairs. Its statistical premise gives no sharp-effect equality. X004's exact product constraints and B016's witnessed-experiment ratios likewise depend on the permitted operation. [Delayed Pauli storage](archive/224) · [Parity strength theorem](archive/220)
+
+Assume an individual regular release puts $J(\rho)-J(D_i\rho)$ on the line of $pp^{\mathsf T}$, where $D_i$ dephases route digit $i$. Assume a covariant half-turn intertwines $D_i$ and puts the same difference, on the same preparations after the frame comparison, on the line of $qq^{\mathsf T}$. Distinct momentum lines have zero intersection, so iterating over the digits gives $J(\rho)=J(\operatorname{diag}\rho)$. A common definite-route response and averaging on diagonal mixtures then give a constant tensor on the code. Opposite exchange states thus collide on every observer gap of $J$, and the joint exchange separates them. With just the $p$ contact condition, the correction $\lambda\langle X_{\rm ex}\rangle pp^{\mathsf T}$ distinguishes the phases while vanishing on definite routes. Obtaining the second condition requires covariant preparations and apparatus as well as the exchanged velocities. [Contact-line proof and one-sided control](archive/221) · [Gain and averaging premises](archive/222)
+
+The local screen repair and the comparison of reconstruction contracts are written derivations. The archive reports Lean checks for selected bracket, derivative, contact and packing steps, and a symbolic pulse check. Experimental realization of the marked detector, regular contacts and common gain remains open.

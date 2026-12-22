@@ -1,0 +1,15 @@
+# Ideal local attenuation at endpoint 1. The ten rows pair each edge with
+# its complementary triple. A 1 means its response direction changes
+# under stable injective transfer and strictly positive endpoint weights.
+# This finite incidence check models positions 43 and 50.
+# Both change columns induce the same partition, despite different binary
+# labels and counts. Keep the meaning of 1 when comparing the hypotheses.
+model Arity { case [pab,pac,pad,pae,pbc,pbd,pbe,pcd,pce,pde] }
+read PairChange = [1,1,1,1,0,0,0,0,0,0]
+read TripleChange = [0,0,0,0,1,1,1,1,1,1]
+read Button = [1,2,3,4,5,6,7,8,9,10]
+prove covers(PairChange,TripleChange)
+prove covers(TripleChange,PairChange)
+refute covers(PairChange,Button)
+prove covers(Button,PairChange)
+prove covers(Button,TripleChange)

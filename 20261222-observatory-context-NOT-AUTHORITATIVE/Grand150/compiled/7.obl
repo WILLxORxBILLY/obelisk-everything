@@ -1,0 +1,53 @@
+model ContinueAfterLoss { case [r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15] }
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read nilBit = other(unit,unit)
+read input0 = [0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0]
+read input1 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1]
+read input2 = [0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0]
+read input3 = [0,0,1,1,1,0,0,1,0,0,0,0,0,0,0,0]
+read input4 = [0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0]
+read input5 = [1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read input6 = [0,0,0,1,1,0,0,0,0,1,0,1,0,0,0,0]
+read node10 = other(nilBit,change(input4,other(nilBit,unit)))
+read node11 = other(node10,change(input2,other(node10,unit)))
+read node12 = other(node11,change(input1,other(node11,nilBit)))
+read node13 = other(unit,change(input6,other(unit,nilBit)))
+read node14 = other(node12,change(input3,other(node12,node13)))
+read node15 = other(nilBit,change(input6,other(nilBit,unit)))
+read node16 = other(node14,change(input0,other(node14,node15)))
+read stateb0 = node16
+read node18 = other(nilBit,change(input4,other(nilBit,unit)))
+read node19 = other(node18,change(input2,other(node18,nilBit)))
+read node20 = other(node19,change(input1,other(node19,unit)))
+read node21 = other(nilBit,change(input6,other(nilBit,unit)))
+read node22 = other(node20,change(input3,other(node20,node21)))
+read node23 = other(node22,change(input0,other(node22,nilBit)))
+read stateb1 = node23
+read node25 = other(unit,change(input6,other(unit,nilBit)))
+read node26 = other(nilBit,change(input0,other(nilBit,node25)))
+read stateb2 = node26
+read node28 = other(nilBit,change(stateb0,other(nilBit,unit)))
+read reader0b0 = node28
+read node30 = other(nilBit,change(stateb1,other(nilBit,unit)))
+read node31 = other(nilBit,change(stateb1,other(nilBit,unit)))
+read node32 = other(node30,change(stateb0,other(node30,node31)))
+read reader0b1 = node32
+read node34 = other(nilBit,change(stateb2,other(nilBit,unit)))
+read node35 = other(node34,change(stateb1,other(node34,nilBit)))
+read node36 = other(node35,change(stateb0,other(node35,nilBit)))
+read reader0b2 = node36
+read mismatchstateb0 = other(stateb0,[0,0,1,0,0,1,1,1,0,1,0,1,1,1,0,0])
+prove force(unit,1,mismatchstateb0,0)
+read mismatchstateb1 = other(stateb1,[0,0,0,1,1,1,1,0,0,0,0,0,0,0,1,1])
+prove force(unit,1,mismatchstateb1,0)
+read mismatchstateb2 = other(stateb2,[0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0])
+prove force(unit,1,mismatchstateb2,0)
+read mismatchreader0b0 = other(reader0b0,[0,0,1,0,0,1,1,1,0,1,0,1,1,1,0,0])
+prove force(unit,1,mismatchreader0b0,0)
+read mismatchreader0b1 = other(reader0b1,[0,0,0,1,1,1,1,0,0,0,0,0,0,0,1,1])
+prove force(unit,1,mismatchreader0b1,0)
+read mismatchreader0b2 = other(reader0b2,[0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0])
+prove force(unit,1,mismatchreader0b2,0)
+read answer0 = [0,0,1,2,2,3,3,1,4,1,4,1,1,1,2,2]
+prove covers([reader0b0,reader0b1,reader0b2],answer0)
+prove covers(answer0,[reader0b0,reader0b1,reader0b2])

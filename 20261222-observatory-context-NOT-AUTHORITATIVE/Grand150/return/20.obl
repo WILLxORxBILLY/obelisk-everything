@@ -1,0 +1,56 @@
+model ReceiverResponse { case [abWithCa,baWithCa,abWithBc,baWithBc] }
+read reversedSource = [0,1,0,1]
+read receiverIsBc = [0,0,1,1]
+read responseFlips = [0,0,0,1]
+read jointCondition = change(reversedSource,receiverIsBc)
+refute covers(reversedSource,responseFlips)
+refute covers(receiverIsBc,responseFlips)
+prove covers(jointCondition,responseFlips)
+prove covers(responseFlips,jointCondition)
+read sharedLabel = [0,1,1,0]
+prove covers([reversedSource,sharedLabel],responseFlips)
+prove covers([receiverIsBc,sharedLabel],responseFlips)
+prove covers([receiverIsBc,reversedSource],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([receiverIsBc,reversedSource,acquired],[responseFlips])
+prove covers([receiverIsBc,reversedSource,responseFlips],acquired)
+prove covers([receiverIsBc,reversedSource,acquired],sharedLabel)
+read fixed = [0,0,0,1]
+prove covers([receiverIsBc,reversedSource],fixed)
+prove covers([receiverIsBc,reversedSource,acquired],fixed)
+read fixedOutput0 = [0,0,0,1]
+prove covers(fixed,fixedOutput0)
+prove covers([reversedSource,fixedOutput0],responseFlips)
+prove covers([reversedSource,responseFlips],fixedOutput0)
+prove covers([receiverIsBc,fixedOutput0],responseFlips)
+prove covers([receiverIsBc,responseFlips],fixedOutput0)
+read split = [0,0,0,1]
+prove covers([receiverIsBc,reversedSource],split)
+prove covers([receiverIsBc,reversedSource,acquired],split)
+read splitOutput0 = [0,0,0,1]
+prove covers(split,splitOutput0)
+prove covers([reversedSource,splitOutput0],responseFlips)
+prove covers([reversedSource,responseFlips],splitOutput0)
+read splitOutput1 = [0,0,0,1]
+prove covers(split,splitOutput1)
+prove covers([receiverIsBc,splitOutput1],responseFlips)
+prove covers([receiverIsBc,responseFlips],splitOutput1)
+prove covers(fixedOutput0,responseFlips)
+prove covers(responseFlips,fixedOutput0)
+prove covers([fixedOutput0],responseFlips)
+prove covers([responseFlips],fixedOutput0)
+prove covers(fixedOutput0,responseFlips)
+prove covers(responseFlips,fixedOutput0)
+prove covers([fixedOutput0],responseFlips)
+prove covers([responseFlips],fixedOutput0)
+read afterLoss = [0,0,0,1]
+prove covers(afterLoss,[responseFlips])
+prove covers([responseFlips],afterLoss)
+read returnCode0 = [0,0,0,1]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,responseFlips)
+prove covers(responseFlips,returnCode0)
+read returnCode1 = [0,0,0,1]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,responseFlips)
+prove covers(responseFlips,returnCode1)

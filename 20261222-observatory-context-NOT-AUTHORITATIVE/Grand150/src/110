@@ -1,0 +1,101 @@
+1 110.1.14 U The damping wall is priced. Two modes stay under 4(1+η²). If H commutes with T the detuning cancels and every dimension stays under 4. One leaked mode, the soft ancilla, has an exact wall L∞(η) that beats 4(1+η²) and stays under 5(1+η²). All of that is proved in theory/acquisition/coactivity-overhead-bound.md as Theorems 4b, 4c, 4d, and checked in engine/coherent_bridge/test_coactivity_overhead.py. Do not redo it. Do not touch the g=0 ratio, the floor, or the four-record experiment. Do not commit.\
+\
+The only open sentence is whether every further leak stays under 5(1+η²) as g→k₀. It should fall out, and not by the Frobenius estimate. That (1−γ)⁻⁵ bound is slack. The reason the ancilla closed is that the dark block is invertible at g=k₀, so it eliminates, and the port that remains is 2×2. A bigger dark space is the same elimination. The Schur complement of the dark block onto the slow mode is one complex number: a frequency, which already cancelled in Theorem 4c, plus a positive damping. So every finite-dimensional leak is an effective ancilla, and 5(1+η²) is the dimension-free wall. Prove that reduction. The wall is then the ancilla formula evaluated at the effective damping, and the budget is 5(1+η²) in every dimension.\
+\
+If the elimination does not close — if the leak couples the slow mode to the fast mode strongly enough that the port block is not a renormalized ancilla — then the counterexample is a 4×4, two dark modes, and it has a closed wall the same way Theorem 4d did. Solve that Lyapunov. If a symbolic 4×4 hangs, do not wait on it. Set g=k₀ in the eliminated block and read the limit off. Run Python from the repo with .venv/bin/python. A random search is the wrong afternoon. The scans already stayed under the ancilla.\
+\
+Either outcome finishes the shot budget. Write the theorem next to 4d, with a test that checks the reduction or the 4×4 wall against overhead().
+
+2 110.1.15 C I’ll use the Obelisk theory and proof-audit skills to check what survives the dark-block elimination, then test the resulting wall against `overhead()` with `.venv/bin/python`.
+3 110.1.88 C The scalar Schur complement gives the slow mode’s response at one frequency. The Lyapunov covariance also depends on how that response varies with frequency. I’ll make the distinction explicit with a four-mode example and compute its wall exactly.
+4 110.1.186 C The four-mode wall exceeds 9 at a concrete coupling. Theorem 4d’s formula stays below 9 for every effective damping, so no choice of that scalar can reproduce this example. I’ll verify the exact value against `overhead()` and certify the shot budget along the full family.
+5 110.1.333 C All 27 tests in the overhead module pass. The new tests match the wall against `overhead()` and verify the family’s bound by exact polynomial arithmetic at both noise endpoints. The repository-wide check is still running.
+6 110.1.515 A The scalar reduction fails. With two dark modes, eliminating them leaves a frequency-dependent coupling between the slow and fast ports. In the explicit \(4\times4\) example, the infinite-noise wall is **9.686875907**, while Theorem 4d’s soft-ancilla formula stays **below 9 for every effective damping**. [Theorem 4e and exact Lyapunov solution](/Users/will/Developer/obelisk-v3/theory/acquisition/coactivity-overhead-bound.md:601)
+
+The wall stays below \(5(1+\eta^2)\) for **every coupling strength and noise ratio in this four-mode family**. The dimension-free bound remains open.
+
+All 27 overhead tests passed, including the comparison with `overhead()` and the exact polynomial certificate. All six repository check gates passed. The changes are uncommitted. [Regression tests](/Users/will/Developer/obelisk-v3/engine/coherent_bridge/test_coactivity_overhead.py:382)
+7 110.1.529 U Keep the frequency dependence. Prove the 5(1+η²) wall for arbitrary finite dark space from the full 2×2 port Schur complement, or give an exact leak that beats the budget. No scans. Do not commit.
+
+8 110.1.530 C I’ll use the Obelisk theory skill, keep the full frequency-dependent port response, and work from exact identities. I’ll check any proposed bound or counterexample against the Lyapunov equations.
+9 110.1.688 C The full port response gives an exact identity: the covariance slope equals the covariance shift plus a positive matrix whose trace is twice the measured slope. That removes the divergent damping factor. I can prove the factor 5 at small and large spectral diameter, and am checking where the estimates lose it in between.
+10 110.1.868 A The full \(2\times2\) port Schur complement proves the \(5(1+\eta^2)\) wall for every finite dark space and every noise ratio when **\(\eta\le \tfrac12\)** or **\(\eta\ge27\)**. It also proves the bound at any diameter when the normalized wall slope satisfies \(q'\le1/576\). I did not settle the remaining range or find an exact leak that exceeds the budget. [Theorem 4f](/Users/will/Developer/obelisk-v3/theory/acquisition/coactivity-overhead-bound.md:699)
+
+The frequency dependence gives the exact identity \(C'=C-I+P\), where \(P\succeq0\) and \(\operatorname{Tr}P=2q'\). A two-frequency kernel built entirely from the port response recovers the optimal readout, including its dark component. This also gives a finite dimension-free upper bound of \(\max\{3600,5(1+\eta^2)\}\) across the whole wall.
+
+All 29 overhead tests and the repository fast check passed. The new test compares the frequency integral with `overhead()` on a fixed complex five-mode leak. No scans or commits. [Regression tests](/Users/will/Developer/obelisk-v3/engine/coherent_bridge/test_coactivity_overhead.py:382)
+11 110.1.882 C I’ll check which wall result the handoff patch preserves, then work on the remaining interval using the full two-port response and both noise endpoints.
+12 110.1.895 C I’ll use the Mathbox research-program skill to organize the proof attempt. The main issue is whether the driven Lyapunov equation gives a stronger bound than the two trace identities in Theorem 4f.
+13 110.1.1027 C The reverse-drift covariance gives a stronger bound on both noise endpoints. It lowers the upper edge of the unresolved interval from \(27\) to \(\sqrt{631/45}\), about \(3.745\). I’m checking the remaining middle range against the full Lyapunov constraints.
+14 110.1.1335 C I now have certificates for the entire zero-noise endpoint and for every negative-slope readout. They cover continuous parameter ranges with rational inequalities. The only remaining case is a positive-slope readout at infinite noise.
+15 110.1.1607 C The infinite-noise estimate now closes for \(\eta\ge 3/2\) as well. It uses the trace of \(C^{-2}W\) to bound how much of the slope correction \(W\) can concentrate on the largest covariance mode. I’ll record the inequality and its exact interval check.
+16 110.1.1746 A The universal factor of five remains open. I proved a dimension-free bound of \(\tfrac{21}{4}(1+\eta^2)\) for every detector noise level, using the full frequency-dependent two-port response. I did not obtain an exact leak exceeding five. [Theorem 4j](/Users/will/Developer/obelisk-v3/theory/acquisition/coactivity-overhead-bound.md:852)
+
+The factor of five now holds at **zero detector noise for every \(\eta\)**, and at **every noise level for \(\eta\le 1/2\) or \(\eta\ge 3/2\)**. Negative-slope readouts also satisfy it throughout. The only unresolved endpoint is a positive-slope readout at infinite noise with \(1/2<\eta<3/2\), normalized \(q'>1/576\), and excess total power \(\tau>9/70\). [Corollary 4h and Theorems 4i–4j](/Users/will/Developer/obelisk-v3/theory/acquisition/coactivity-overhead-bound.md:803)
+
+The remaining gap is how strongly the positive Lyapunov correction can concentrate on the largest covariance mode. Its two trace constraints and the soft-mode flux inequality certify \(21/4\) across that interval. The checker uses exact rational bounds on whole parameter boxes. [Interval certificate](/Users/will/Developer/obelisk-v3/engine/coherent_bridge/test_coactivity_overhead.py:411)
+
+All 33 overhead tests passed, including a comparison of the full Schur response with `overhead()` on a fixed complex five-mode leak. The repository fast check passed. The changes are uncommitted. [Five-mode check](/Users/will/Developer/obelisk-v3/engine/coherent_bridge/test_coactivity_overhead.py:577)
+17 110.1.1757 U Preserve the global \\(21/4(1+\eta^2)\\) certificate and all established factor-five regimes. Continue on the remaining positive-slope infinite-noise endpoint: \\(1/2<\eta<3/2\\), \\(q'>1/576\\), and excess power \\(\tau>9/70\\).
+
+Identify the joint constraint missing from the two trace constraints and soft-mode flux inequality. Work with the positive Lyapunov correction and covariance generated by the same admissible finite model, retaining the full frequency-dependent two-port response, complex phases, and arbitrary finite dark dimension. Control their alignment rather than optimizing their spectra independently.
+
+Extract an obstruction allowed by the current relaxation. Either exclude it using a proved additional constraint and establish the resulting scope, or reconstruct an admissible finite model and certify its actual wall ratio. A relaxed value above five is not a physical counterexample.
+
+Return a checkable certificate or the precise remaining obstruction. Preserve the endpoint reduction used to cover finite detector noise. No scans; do not commit.
+
+18 110.1.1758 C I’ll look for a concrete obstruction admitted by the current trace bounds, then test it against the Lyapunov equations that generate both the covariance and its correction. I’ll use the obelisk-theory skill and keep the existing endpoint certificates intact.
+19 110.1.1819 C I found a rank-one correction that passes the scalar trace and flux bounds and puts the relaxed ratio above five. The shared Lyapunov equation rules it out for every finite model. I also have an exact factor-five certificate whenever \(C-I\) has rank two, including models whose Hamiltonian couples the ports to additional modes.
+20 110.1.1879 C The rank-two result extends to a uniform neighborhood: the factor of five holds when the third singular value of \(C-I\) is at most \(1/128\), in any finite dimension. For the remaining models, I have a matrix certificate that measures how much of the correction the same drift forces outside a proposed readout.
+21 110.1.2015 C On a four-mode model outside the new \(1/128\) regime, one matrix term already certifies the budget. An independent exact Lyapunov solve brackets its infinite-noise wall between \(2.8053^2\) and \(2.8054^2\), below the budget of \(10\).
+22 110.1.2044 A The factor-five wall holds at every noise level whenever the third singular value of \(C-I\) is at most \(1/128\), in arbitrary finite dimension. The global \(\tfrac{21}{4}(1+\eta^2)\) certificate and the earlier factor-five regimes remain intact. [Theorem 4k](/Users/will/Developer/obelisk-v3/theory/acquisition/coactivity-overhead-bound.md:873)
+
+The missing constraint is directional. On each covariance eigenspace, the shared drift fixes the diagonal weight of \(W\) through the off-diagonal products \(\operatorname{Re}\operatorname{Tr}(E_i T E_j W)\). Those terms cancel in the scalar trace. Keeping them exposes an exact false obstruction at \(\eta=3/4\): the relaxed readout gives \(7.83833679\) against a budget of \(7.8125\). The joint Lyapunov equations force \(W=(C-I)^2/2\) on its support, excluding that correction at any bandwidth. [Obstruction and exclusion](/Users/will/Developer/obelisk-v3/theory/acquisition/coactivity-overhead-bound.md:893)
+
+For a specified physical model, the new matrix certificate bounds how much correction the full response forces outside a proposed readout. On a four-mode leak with all four covariance shifts larger than \(1/128\), its first term certifies the budget. An independent exact solve puts the infinite-noise wall strictly between \(2.8053^2\) and \(2.8054^2\), below \(10\). [Certificate and `overhead()` check](/Users/will/Developer/obelisk-v3/engine/coherent_bridge/test_coactivity_overhead.py:487)
+
+The universal factor of five remains open for the positive infinite-noise endpoint in the stated middle interval. Any violation must also have \(s_3(C-I)>1/128\), \([C,W]\ne0\), and \(\lambda_2(W)>1/114688\). The certificate converges to the physical margin for each finite model. What remains is a uniform bound on that margin. [Remaining obstruction](/Users/will/Developer/obelisk-v3/theory/acquisition/coactivity-overhead-bound.md:933)
+
+All 37 overhead tests passed, and the repository fast check passed. The changes are uncommitted.
+23 110.1.2053 U Continue from Theorem 4k on the surviving positive-slope, infinite-noise domain, including \\(s_3(C-I)>1/128\\), \\([C,W]\ne0\\), and \\(\lambda_2(W)>1/114688\\).
+
+The next target is the sign of the actual factor-five margin uniformly over admissible finite models. Write the physical margin and the matrix-certificate approximation with their exact remainder relation. Resolve the remaining terms into covariance eigenspace blocks and use the shared-drift directional Lyapunov identities before taking traces.
+
+Seek a dimension-independent inequality that controls the unresolved contribution using the positive terms already present, or an exact positivity identity that bypasses convergence estimates. Retain the full frequency-dependent two-port response and complex phases. Keep the covariance and correction tied to the same admissible model.
+
+Establish universal factor five or construct a certified finite-model violation. If the problem remains open, return the strongest new uniform bound or excluded regime and the precise inequality still missing. Distinguish a failure of the certificate estimate from an actual negative physical margin. The established regimes and global \\(21/4\\) bound remain inputs.
+
+24 110.1.2054 C I’ll use the obelisk-theory skill to work from the exact remainder in 4k. I’ll keep its covariance-eigenspace blocks intact and look for a bound on the physical margin that holds uniformly across models.
+25 110.1.2164 C The covariance blocks give an exact cancellation: \(\operatorname{Tr}W-N/2=i\operatorname{Tr}H[C,W]\), where \(N=\operatorname{Tr}(C-I)^2\). A second identity expresses the squared size of \(W-(C-I)^2/2\) through the same off-diagonal blocks. I’m using these identities to bound how much adverse transfer a violation would require.
+26 110.1.2287 C The soft mode gives a second constraint through the inverse covariance. Combining it with the covariance variance bound forces \(\eta\,\lambda_{\max}(C)\ge 1+\sqrt5\). With that constraint, an exact rational certificate closes the entire remaining interval at factor five. I’ll check the proof and see whether the certificate can be simplified.
+27 110.1.2398 C All 37 overhead tests passed, including the new 67,783-box certificate and the comparison with `overhead()` on a complex five-mode model. The repository fast check has passed its first five gates and is running the broader test suite.
+28 110.1.2424 A **The universal factor-five wall is proved.** For every admissible finite-dimensional model and every detector noise ratio,
+\[
+\limsup_{g\uparrow k_0}\mathcal L(g)\le 5(1+\eta^2).
+\]
+The proof retains the full frequency-dependent two-port response and arbitrary complex phases. [Theorem 4l](/Users/will/Developer/obelisk-v3/theory/acquisition/coactivity-overhead-bound.md:961)
+
+The closing constraint comes from evaluating the covariance equation and its inverse on the **same soft mode** \(u\). In wall units they give \(\operatorname{Var}_u(C)\ge\eta^{-2}\) and \(\langle C^{-1}\rangle_u\le\eta/2\). A positive spectral identity combines them to force \(\eta\,\lambda_{\max}(C)\ge1+\sqrt5\). Adding this constraint to the 4j certificate proves the physical margin \(Rq'I-D\succeq0\) throughout the surviving positive-slope, infinite-noise interval. The established endpoint reduction then covers finite noise. [Positive identity and margin proof](/Users/will/Developer/obelisk-v3/theory/acquisition/coactivity-overhead-bound.md:991)
+
+The exact remainder is \(E-E_m=(R/2)\operatorname{Tr}(\Delta_m)I-\Delta_m\succeq0\), where \(\Delta_m=J_a^mW(J_a^\dagger)^m\). The proof resolves its covariance-eigenspace blocks before taking traces and certifies the sign of \(E\) directly.
+
+The rational checker covered all 67,783 terminal boxes. All 37 overhead tests and all six repository fast-check gates passed. The changes are uncommitted. [Interval certificate](/Users/will/Developer/obelisk-v3/engine/coherent_bridge/test_coactivity_overhead.py:566)
+29 110.1.2433 U Theorem 4l now reports the requested universal closure. Run one fresh independent audit of its closing argument and exact certificate.
+
+Check that the variance and inverse-covariance inequalities are derived on the same unit soft mode, with the stated wall normalization; verify the positive spectral identity and its use in the physical margin. Check the condition making \\((R/2)\operatorname{Tr}(\Delta_m)I-\Delta_m\succeq0\\), and verify complete coverage of the remaining interval and the established noise-endpoint reduction.
+
+Replay the new rational certificate against the exact source revision. If those checks pass, record the universal theorem, its assumptions, source/checker fingerprints, and verification receipt, update the owning claim map, and close this proof task. If a check fails, identify the precise implication that fails. Preserve the current no-commit instruction.
+
+30 110.1.2434 C I’ll use the obelisk-theory and Mathbox proof-audit skills to check the derivation independently, then replay the certificate from a fingerprinted copy of the uncommitted source. I’ll record the receipt and update the owning claim map if both checks pass.
+31 110.1.2519 C The frozen checker passed. Its closing subcase accepted 67,783 terminal boxes at maximum depth 30, and their exact volumes sum to \(13/2\), the volume of the starting rectangle in \((\eta,b,y)\). All 37 overhead tests also passed without skips. The independent reviewer is finishing the endpoint checks.
+32 110.1.2590 C The independent reviewer found the theorem proved as written, including the invariant soft mode and the reduction from finite noise to the two endpoints. I’ve recorded the verdict, source fingerprints and replay transcript, and marked the owning claim map and handoff closed. The final repository check is running.
+33 110.1.2635 A **Independent audit verdict: proved as written.** For every fixed admissible finite-dimensional model and every detector noise ratio,
+\[
+\limsup_{g\uparrow k_0}\mathcal L(g)\le 5(1+\eta^2).
+\]
+
+The audit confirmed that both moment inequalities use the same unit soft mode in wall units. Their positive spectral identity gives \(\eta\lambda_{\max}(C)\ge1+\sqrt5\). The physical-margin argument, the remainder sign for \(R>2\), and the noise-endpoint reduction all passed. [Audit and source fingerprints](/Users/will/Developer/obelisk-v3/reports/20261124-damping-wall-audit.md)
+
+The frozen checker replay certified **67,783 terminal boxes** at maximum depth 30. Their exact volumes sum to the full domain volume of \(13/2\). All 37 overhead tests passed without skips, and all six repository fast gates passed. [Verification receipt](/Users/will/Developer/obelisk-v3/reports/20261124-damping-wall-audit.md:42)
+
+The proof task is closed in the [owning claim map](/Users/will/Developer/obelisk-v3/theory/acquisition/coactivity-overhead-bound.md:1167) and the [research handoff](/Users/will/Developer/obelisk-v3/reports/20261124-cursor-sessions-closeout.md:56). The changes remain uncommitted.

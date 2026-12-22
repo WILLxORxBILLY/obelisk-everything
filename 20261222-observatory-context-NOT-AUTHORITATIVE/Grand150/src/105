@@ -1,0 +1,85 @@
+1 105.1.14 U Paste this to a fresh agent:\
+\
+\---\
+\
+You are on Obelisk v3 (\`/Users/will/Developer/obelisk-v3\`). Will’s word governs. Findings first. One question at a time with your pick first. Do not re-litigate Case 1/3 package math, witnesses, or tolerances. Do not touch \`/Users/will/researchpass/integrated_finite_model\*\` except read-only. Do not deploy. Do not seal unless Will says seal.\
+\
+\## Where the stack just landed\
+\
+\- \*\*Operable floor (DONE):\*\* \`N=96→r=62\` is \`CERTIFIED_FINITE_MODEL\`. Public budgets ≪ 1e-3 (mean \~1.5e-6). Engine entry: \`engine/coherent_bridge/certified_finite_model.py\` → \`operate_certified_native()\`.\
+\- \*\*Lemma (DONE):\*\* On the composed even chart, boundary is port-supported (\`‖B(:,d:)‖\~1e-14\`). Port Kalman sees only \`(e_port, E_π)\`. Theory: \`theory/dynamics/port-supported-finite-model.md\`. Probe: \`lab/native_finite_model_certificate/run_port_block_62_to_60.py\`.\
+\- \*\*Jump arithmetic (DONE / exhausted):\*\* Spectral \`‖Bc P‖₂\`, sharper \`μ\`, directional \`‖Hᵀ Sr⁻¹ ν‖\` + frozen S-vs-Sr rem. Mean \`2.88e-3 → 2.31e-3\`. Write clears. First post already \`>1e-3\`.\
+\- \*\*Open wound:\*\* Composed spectral \`62→60\` still \`REFUSED\` at public \`1e-3\`. True port-mean error \`4.64e-4\` (inside tol). Cert \~\`2.3e-3\`. Gap is \*\*continuous Metzler fattening of \`E_π\` / \`s₁₁\`\*\* (\~4.5e-4 cert vs \~7e-5 true at first obs), \*\*not\*\* more observation-jump algebra.\
+\
+Read before touching code: \`AGENTS.md\`, \`theory/DEAD_ENDS.md\`, \`theory/dynamics/port-supported-finite-model.md\`, \`lab/native_finite_model_certificate/{manifest.json,results.json,spectral_62_to_60_results.json,port_block_62_to_60_results.json}\`, \`run_native_verification.py\` (Metzler + jump), \`run_spectral_62_to_60.py\`.\
+\
+\## Your mission (ONE tangent — kill or crown)\
+\
+\*\*Close composed \`62→60\` to \`CERTIFIED_FINITE_MODEL\` at the same public tolerances by shrinking the continuous \`E_π\` tube — or name a failed sufficient bound so precise that the next agent cannot waste a week.\*\*\
+\
+Target path (your pick first unless math forbids it):\
+\
+1\. \*\*Energy-correct \`E_π\` comparison that exploits skew cancellation\*\* (\`F_po\`/\`F_op\` cross terms die in Frobenius energy — already written in the theory note). Do \*\*not\*\* reintroduce naive block-Lipschitz \`‖F_po‖₂\` into a split \`(u_p,u_o)\` Metzler matrix; that destroys dissipativity (\`‖F_po‖‖F_op‖ > κγ\` on this chart).\
+2\. \*\*Structured cross forcing:\*\* only \`X_p\` (omit↔port) feeds \`E_π\` under port-supported \`B\`. Split or dominate \`‖X‖\` vs \`‖X_p‖\` with a proved bound; don’t pretend \`‖Bp Pp‖₂ < ‖B P‖₂\` without evidence (they matched on this trajectory).\
+3\. If (1)+(2) still miss: one structured-omit or tube-inflation attack with a numeric forecast of the cert mean \*\*before\*\* a full horizon run. No blind 10-minute certificate lottery.\
+\
+Success = \`CERTIFIED_FINITE_MODEL\` on composed spectral/port-energy \`62→60\` \*\*and\*\* triangle with prior \`96→62\` both clear \`1e-3\` on the public class — wired into \`certified_finite_model.py\` as an optional sharper operable chart.  \
+Failure = one named failed sufficient bound + the exact state/component that refuses + why true error sits inside anyway.\
+\
+\## Hard rules\
+\
+\- Same fixed native \`ConstitutiveMemorySystem\` / \`ApexReference\` config. Package zip SHA must stay \`2c7f6f0394fe0d37d5345ccedeb9a4e8792e1874374171c3dee60cfdc37dbb90\`.\
+\- Keep validated entry points separate from legacy. Keep reduction / numerical / resolved-space error separate. No continuum claim.\
+\- Do not rediscover Mori–Zwanzig under a new name (\`theory/DEAD_ENDS.md\`). Do not hunt another energy mode drop — drop \`{10}\` is already the unique trajectory winner.\
+\- Jump algebra is closed unless you find a \*\*theorem error\*\* in the current directional/\`μ\` implementation — not another 5% tweak.\
+\- Findings first. Plain words before labels. When you break through, update theory + lab results + operable API in the same pass.\
+\
+\*\*Start now:\*\* forecast whether an \`X_p\`-only + skew-energy \`E_π\` tube can get first-obs \`s_π ≲ 2.7e-4\` (needed for post-jump mean ≤1e-3). If the forecast says no, name the bound and stop. If yes, implement and run until CERTIFIED or the forecast is falsified.\
+\
+\---
+
+2 105.1.17 C I’ll pass the brief verbatim to a fresh agent in this workspace and wait for its forecast and result.
+3 105.1.73 C The fresh agent found a sign error in the theory note. Skew coupling cancels in the full retained covariance energy, but it can increase the port block. I’ll use the Obelisk theory skill to correct the note while the agent checks what this means numerically at the first observation.
+4 105.1.154 C The structured-omit forecast puts the first post-observation mean at `8.84e-4`, inside tolerance. It also points to a second obstruction before the observation at `t = 1`. The agent is checking whether the continuous mean comparison alone already exceeds `1e-3` there.
+5 105.1.279 A **`62→60` remains `REFUSED`.** The fresh agent proved that the existing retained/omitted mean comparison charges at least **`1.0742075031087e-3`** to the public port mean just before the second observation at `t = 1`. That exceeds `1e-3` even with every covariance, memory, numerical-error and observation-gain charge set to zero. Shrinking `E_π` alone cannot close the `96→60` triangle. [Proof and results](/Users/will/Developer/obelisk-v3/lab/native_finite_model_certificate/port_energy_forecast_results.json)
+
+The first-observation target looks attainable. Skew coupling cancels in the full retained energy, but the port block receives transfer from off-port covariance. Including that transfer and using measured trajectory inputs gives a diagnostic `s_π = 1.66e-4`, below the `2.7e-4` target. Independently, centering the omitted covariance forecasts a first post-observation mean budget of `8.84e-4`. [Corrected theory note](/Users/will/Developer/obelisk-v3/theory/dynamics/port-supported-finite-model.md)
+
+The measured maximum port-mean error is `4.64e-4`. The comparison loses forcing direction and charges the whole retained mean radius to the ports. **The next bound to sharpen is the continuous port mean.** Rank 62 remains the certified operating chart.
+
+I reproduced the forecast and exact lower bound byte for byte and verified the package SHA. The metadata and link checks passed. I stopped the repository-wide test suite once the refusal was established. [Reproduction script](/Users/will/Developer/obelisk-v3/lab/native_finite_model_certificate/run_port_energy_forecast.py)
+6 105.1.296 U Send a fresh agent after the continuous port mean. Forecast a direction-aware bound at t=1⁻, then run the 62→60 certificate only if the full 96→60 triangle looks under 1e-3. Otherwise name the exact term that refuses.
+
+7 105.1.298 C I’ll send a fresh agent to forecast the continuous port mean at `t = 1⁻`. The full certificate run will depend on whether the forecast clears `1e-3` after adding the certified `96→62` budgets.
+8 105.1.362 C The direction-aware forecast puts the port-mean budget at `6.37e-4` just before the second observation. The second observation’s covariance-driven gain lifts the forecast above `1e-3`, so the full certificate run stays closed. The agent is recording the calculation with the same observations used by the `96→62` certificate.
+9 105.1.441 A The fresh agent forecast a **`6.362e-4` port-mean budget at `t = 1⁻`** by preserving the direction of the boundary forcing and projecting the first observation’s uncertainty through the continuous flow. After the second observation, the full `96→60` mean triangle rises to **`1.08022e-3`**, above `1e-3`. The other public metrics clear the forecast gate. I skipped the full `62→60` certificate run. [Forecast results](/Users/will/Developer/obelisk-v3/lab/native_finite_model_certificate/projected_port_mean_forecast_results.json)
+
+**Refusing term:** the second observation’s covariance-driven mean gain charges `4.448e-4`, with only `3.646e-4` available after the other terms and the certified `96→62` budget. Holding those terms fixed, the pre-observation retained covariance radius needs to fall from `1.503e-4` to `1.232e-4` or lower. [Derivation](/Users/will/Developer/obelisk-v3/theory/dynamics/port-supported-finite-model.md#6-signed-mean-forcing-and-projected-jump-uncertainty)
+
+The floating-point forecast used the exact observations from the parent certificate and reproduced byte for byte. Rank 62 remains the certified operating chart.
+10 105.1.458 U **The full midpoint family is certified at \\(\eta=2\sqrt2\\).** The sufficient quartic satisfies \\(\mathcal P\le0\\) for negative-port levels \\((-\sqrt2,0,\sqrt2)\\), with arbitrary admissible masses, complex coherences, and compatible positive completions in every finite dimension.
+
+Two validated covers close the gap above \\(g=7/10\\). The first uses the full residual and the stable core projector through \\(g=24/25\\). The second uses \\(t=\sqrt{1-g^2}\le9/32\\) and bounds the spare-complement energy where the core test needs it. The covers overlap and certify both phase signs with their original positive denominators. They include zero spare mass, completion collisions, and interval endpoints. The earlier lower-support and endpoint certificates remain in force.
+
+The rescaled certificate retains the vanishing margin. Along the feasible family where the leading squares vanish, it gives the exact asymptotic \\(-\mathcal P\sim(263/8100)(1-g^2)^2\\).
+
+Saved as `critical-midpoint-closure-cc69ff9727d3`. The exact checker and both interval covers passed. The repository-wide link check still reports existing broken links in the turn ledger. [Proof](/Users/will/Developer/obelisk-v3/theory/acquisition/critical-midpoint-high.md) · [Exact checker](/Users/will/Developer/obelisk-v3/engine/coherent_bridge/verify_critical_midpoint_high.py) · [Validated covers](/Users/will/Developer/obelisk-v3/engine/coherent_bridge/verify_critical_midpoint_high.cpp)
+
+11 105.1.461 A The two overlapping covers close the full midpoint family at \(\eta=2\sqrt2\), including both phase signs and degenerate completions. The endpoint rescaling also captures the exact vanishing rate \(-\mathcal P\sim \frac{263}{8100}(1-g^2)^2\).
+
+The reported verification is complete for the exact checker and both interval covers. The repository-wide link check remains open on the existing turn-ledger links. [Proof](/Users/will/Developer/obelisk-v3/theory/acquisition/critical-midpoint-high.md)
+12 105.1.475 C I’ll resume from the second-observation gain term and check whether keeping the covariance forcing signed can bring the full triangle below `1e-3`. I’m using the Obelisk lab and theory skills for the forecast and its justification.
+13 105.1.526 C The signed witness comparison puts the forecast `96→60` mean budget at `4.70e-4` across both observations and the continuous steps. All four public metrics clear the forecast gate. I’ve started the outward-interval checks that will bound the integration error on each chart.
+14 105.1.667 C The rank-62 interval check passed. The rank-60 check hit a setup error before integration because it inherited the 62-column observation matrix. I rebuilt that matrix on the 60-coordinate chart and restarted validation. The parent replay also matched the rank-62 witness bit for bit.
+15 105.1.797 C The parent replay passed on the exact observations and the matching rank-62 witness. At the second observation, the signed covariance difference applied to the innovation direction has a proposal bound of `2.08e-5`. The running checks will add the integration radii needed to turn that into a bound on the exact covariance difference.
+16 105.1.865 C The full validation passed. The composed `96→60` mean budget is `4.695e-4` over the full horizon, including `4.683e-4` just after the second observation. I’ll now smoke-test the optional rank-60 entry point against the validated witness.
+17 105.1.894 A **`62→60` is now `CERTIFIED_FINITE_MODEL`.** The validated `96→60` triangle bounds the port-mean error by **`4.695e-4`** over all 200 steps and both observations, below the original `1e-3` tolerance. The covariance, write, and memory bounds are `9.044e-5`, `2.032e-5`, and `5.557e-6`. The conditional KL sum is bounded by `3.064e-6`. [Certificate](/Users/will/Developer/obelisk-v3/lab/native_finite_model_certificate/paired_witness_62_to_60_results.json)
+
+At the second observation, the composed mean bound is `4.6051e-4` before the update and `4.6830e-4` after it. The paired proof preserves the sign of the covariance difference. Applied to the fixed candidate innovation direction, that difference contributes at most `2.094e-5`, including both covariance integration radii. The proof accounts for numerical error separately and makes a finite-model claim. [Derivation](/Users/will/Developer/obelisk-v3/theory/dynamics/port-supported-finite-model.md:108)
+
+`operate_certified_native(rank=60)` passed its replay smoke test. Rank 62 remains the default, and its accepted certificate was preserved. Repository gates 1–5 passed. The broad engine suite was still running. [Engine entry point](/Users/will/Developer/obelisk-v3/engine/coherent_bridge/certified_finite_model.py:144)
+18 105.1.914 C I’ll reproduce the rank-62 scheduling behavior, then enforce the certified schedule and check the rank-60 guards with focused regression tests.
+19 105.1.931 C The 50-step call returned a certified budget while its event indices fell outside the run. I’m restricting rank 62 to the certificate’s 200-step, full-horizon schedule and testing both ranks’ rejection paths.
+20 105.1.947 A Confirmed and fixed. A rank-62 call with 50 steps returned the certified budget while skipping both observations. Certified rank-62 calls now require the recorded full horizon and 200-step schedule, and the smoke path uses that schedule. [Runtime change](/Users/will/Developer/obelisk-v3/engine/coherent_bridge/certified_finite_model.py)
+
+Three focused regression tests passed. They cover rank-62 schedule rejection and smoke operation, plus rank-60 schedule and witness-fingerprint guards. [Regression tests](/Users/will/Developer/obelisk-v3/engine/coherent_bridge/test_certified_finite_model_runtime.py)

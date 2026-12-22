@@ -1,0 +1,9 @@
+# Hypothetical address pair illustrating positions 64 and 73.
+# In quarter units the swapped coordinates are (3,1) and (1,3).
+# Both matrix magnitudes have eigenvalues 4 and 2 in the shared basis.
+model Fold { case [inside,outside] }
+read folded = [0,0]
+read branchRead = [0,1]
+read bisector = [3,1]
+refute covers(folded,branchRead)
+prove covers([folded,bisector],branchRead)

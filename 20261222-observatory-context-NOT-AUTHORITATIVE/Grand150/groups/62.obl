@@ -1,0 +1,10 @@
+model ExactGrouping { case [c0,c1,c2,c3,c4,c5] }
+read q0 = [0,1,2,1,1,1]
+read q1 = [0,1,2,3,4,5]
+read q2 = [0,1,2,3,4,5]
+prove covers(q1,q0)
+refute covers(q0,q1)
+prove covers(q2,q0)
+refute covers(q0,q2)
+prove covers(q2,q1)
+prove covers(q1,q2)

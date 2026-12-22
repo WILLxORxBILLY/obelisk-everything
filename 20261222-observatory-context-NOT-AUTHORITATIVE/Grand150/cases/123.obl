@@ -1,0 +1,10 @@
+# Positions 122 and 128. Two hypothetical spring-response worlds have the
+# same measured diagonals (0.45 each), but cross entries 0 and 0.4.
+# The differing determinants of I-T produce distinct joint entropy releases.
+model Witness { case [uncoupled,coupled] }
+read firstdiag = [45,45]
+read seconddiag = [45,45]
+read crossentry = [0,40]
+read releaseclass = [0,1]
+refute covers([firstdiag,seconddiag],releaseclass)
+prove covers(crossentry,releaseclass)

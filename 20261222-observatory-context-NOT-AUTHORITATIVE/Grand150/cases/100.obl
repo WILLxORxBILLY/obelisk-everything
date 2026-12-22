@@ -1,0 +1,10 @@
+# Hypothetical finite readings for the schedule-counterexample mechanism at positions 4–9.
+# The two missed cases represent separate ways an overpermissive label can occur.
+model Witness { case [scheduled,short,missed] }
+read label = [1,1,1]
+read grid = [1,0,1]
+read observations = [1,0,0]
+read eligible = [1,0,0]
+refute covers(label,eligible)
+refute covers([label,grid],eligible)
+prove covers([label,grid,observations],eligible)

@@ -1,0 +1,82 @@
+model ReturnDisagreement {
+  case [uniformPositive,uniformNegative,secondLeftDissents,thirdLeftDissents,secondRightDissents,thirdRightDissents]
+}
+read leftFirst = [0,1,0,0,0,0]
+read leftSecond = [0,1,1,0,0,0]
+read leftThird = [0,1,0,1,0,0]
+read rightFirst = [0,1,0,0,0,0]
+read rightSecond = [0,1,0,0,1,0]
+read rightThird = [0,1,0,0,0,1]
+read firstReturn = other(leftFirst,rightFirst)
+read secondLeftReturn = other(leftSecond,rightFirst)
+read thirdLeftReturn = other(leftThird,rightFirst)
+read secondRightReturn = other(leftFirst,rightSecond)
+read thirdRightReturn = other(leftFirst,rightThird)
+read spanningReturns = [firstReturn,secondLeftReturn,thirdLeftReturn,secondRightReturn,thirdRightReturn]
+read secondLeftSecondRight = other(leftSecond,rightSecond)
+read secondLeftThirdRight = other(leftSecond,rightThird)
+read thirdLeftSecondRight = other(leftThird,rightSecond)
+read thirdLeftThirdRight = other(leftThird,rightThird)
+read otherReturns = [secondLeftSecondRight,secondLeftThirdRight,thirdLeftSecondRight,thirdLeftThirdRight]
+read unanimous = [1,1,0,0,0,0]
+refute covers(firstReturn,unanimous)
+prove covers(spanningReturns,unanimous)
+prove covers(spanningReturns,otherReturns)
+refute covers(spanningReturns,leftFirst)
+read sharedLabel = [0,1,2,2,2,2]
+prove covers([firstReturn,sharedLabel],unanimous)
+prove covers([firstReturn,secondLeftReturn,thirdLeftReturn,secondRightReturn,thirdRightReturn,sharedLabel],leftFirst)
+refute covers([firstReturn,secondLeftReturn,secondRightReturn,thirdLeftReturn,thirdRightReturn],sharedLabel)
+read acquired = [0,1,0,0,0,0]
+prove covers([firstReturn,secondLeftReturn,secondRightReturn,thirdLeftReturn,thirdRightReturn,acquired],[leftFirst,unanimous])
+prove covers([firstReturn,secondLeftReturn,secondRightReturn,thirdLeftReturn,thirdRightReturn,leftFirst,unanimous],acquired)
+prove covers([firstReturn,secondLeftReturn,secondRightReturn,thirdLeftReturn,thirdRightReturn,acquired],sharedLabel)
+read fixed = [0,1,2,2,2,2]
+refute covers([firstReturn,secondLeftReturn,secondRightReturn,thirdLeftReturn,thirdRightReturn],fixed)
+prove covers([firstReturn,secondLeftReturn,secondRightReturn,thirdLeftReturn,thirdRightReturn,acquired],fixed)
+read fixedOutput0 = [0,0,1,1,1,1]
+prove covers(fixed,fixedOutput0)
+prove covers([firstReturn,fixedOutput0],unanimous)
+prove covers([firstReturn,unanimous],fixedOutput0)
+read fixedOutput1 = [0,1,0,0,0,0]
+prove covers(fixed,fixedOutput1)
+prove covers([firstReturn,secondLeftReturn,thirdLeftReturn,secondRightReturn,thirdRightReturn,fixedOutput1],leftFirst)
+prove covers([firstReturn,secondLeftReturn,thirdLeftReturn,secondRightReturn,thirdRightReturn,leftFirst],fixedOutput1)
+read split = [0,1,2,2,2,2]
+refute covers([firstReturn,secondLeftReturn,secondRightReturn,thirdLeftReturn,thirdRightReturn],split)
+prove covers([firstReturn,secondLeftReturn,secondRightReturn,thirdLeftReturn,thirdRightReturn,acquired],split)
+read splitOutput0 = [0,0,1,1,1,1]
+prove covers(split,splitOutput0)
+prove covers([firstReturn,splitOutput0],unanimous)
+prove covers([firstReturn,unanimous],splitOutput0)
+read splitOutput1 = [0,1,0,0,0,0]
+prove covers(split,splitOutput1)
+prove covers([firstReturn,secondLeftReturn,thirdLeftReturn,secondRightReturn,thirdRightReturn,splitOutput1],leftFirst)
+prove covers([firstReturn,secondLeftReturn,thirdLeftReturn,secondRightReturn,thirdRightReturn,leftFirst],splitOutput1)
+prove covers(fixedOutput0,unanimous)
+prove covers(unanimous,fixedOutput0)
+prove covers([fixedOutput0],unanimous)
+prove covers([unanimous],fixedOutput0)
+prove covers(fixedOutput1,leftFirst)
+prove covers(leftFirst,fixedOutput1)
+prove covers([secondLeftReturn,thirdLeftReturn,secondRightReturn,thirdRightReturn,fixedOutput1],leftFirst)
+prove covers([secondLeftReturn,thirdLeftReturn,secondRightReturn,thirdRightReturn,leftFirst],fixedOutput1)
+prove covers([firstReturn,thirdLeftReturn,secondRightReturn,thirdRightReturn,fixedOutput1],leftFirst)
+prove covers([firstReturn,thirdLeftReturn,secondRightReturn,thirdRightReturn,leftFirst],fixedOutput1)
+prove covers([firstReturn,secondLeftReturn,secondRightReturn,thirdRightReturn,fixedOutput1],leftFirst)
+prove covers([firstReturn,secondLeftReturn,secondRightReturn,thirdRightReturn,leftFirst],fixedOutput1)
+prove covers([firstReturn,secondLeftReturn,thirdLeftReturn,thirdRightReturn,fixedOutput1],leftFirst)
+prove covers([firstReturn,secondLeftReturn,thirdLeftReturn,thirdRightReturn,leftFirst],fixedOutput1)
+prove covers([firstReturn,secondLeftReturn,thirdLeftReturn,secondRightReturn,fixedOutput1],leftFirst)
+prove covers([firstReturn,secondLeftReturn,thirdLeftReturn,secondRightReturn,leftFirst],fixedOutput1)
+read afterLoss = [0,1,2,2,2,2]
+prove covers(afterLoss,[leftFirst,unanimous])
+prove covers([leftFirst,unanimous],afterLoss)
+read returnCode0 = [0,0,1,1,1,1]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,unanimous)
+prove covers(unanimous,returnCode0)
+read returnCode1 = [0,1,0,0,0,0]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,leftFirst)
+prove covers(leftFirst,returnCode1)

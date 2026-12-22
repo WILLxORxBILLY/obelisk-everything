@@ -1,0 +1,104 @@
+model CanonicleFork { case [bottomBottom,bottomLeft,bottomRight,leftBottom,leftLeft,leftRight,rightBottom,rightLeft,rightRight] }
+read nowPositive = [1,1,1,0,1,0,0,0,1]
+read nowNegative = [1,0,0,1,1,0,1,0,1]
+read afterALeftPositive = [0,1,0,0,1,0,0,1,0]
+read afterALeftNegative = [1,1,0,1,1,0,1,1,0]
+read afterBRightPositive = [1,1,1,0,0,0,1,1,1]
+read afterBRightNegative = [0,0,0,0,0,0,1,1,1]
+read aBottom = [1,1,1,0,0,0,0,0,0]
+read aRight = [0,0,0,0,0,0,1,1,1]
+read bBottom = [1,0,0,1,0,0,1,0,0]
+read bLeft = [0,1,0,0,1,0,0,1,0]
+refute covers(nowPositive,afterALeftPositive)
+refute covers([nowPositive,nowNegative],afterALeftPositive)
+refute covers([afterALeftPositive,afterALeftNegative],aBottom)
+refute covers([afterBRightPositive,afterBRightNegative],bLeft)
+prove covers([afterBRightPositive,afterBRightNegative],aBottom)
+prove covers(afterBRightNegative,aRight)
+prove covers([afterALeftPositive,afterALeftNegative],bBottom)
+prove covers(afterALeftPositive,bLeft)
+read sharedLabel = [2,1,2,1,0,1,1,0,3]
+prove covers([nowPositive,sharedLabel],afterALeftPositive)
+prove covers([nowPositive,nowNegative,sharedLabel],afterALeftPositive)
+prove covers([afterALeftPositive,afterALeftNegative,sharedLabel],aBottom)
+prove covers([afterBRightPositive,afterBRightNegative,sharedLabel],bLeft)
+prove covers([afterALeftNegative,afterALeftPositive,afterBRightNegative,afterBRightPositive,nowNegative,nowPositive],sharedLabel)
+read acquired = [0,0,0,0,0,0,0,0,0]
+prove covers([afterALeftNegative,afterALeftPositive,afterBRightNegative,afterBRightPositive,nowNegative,nowPositive,acquired],[aBottom,afterALeftPositive,bLeft])
+prove covers([afterALeftNegative,afterALeftPositive,afterBRightNegative,afterBRightPositive,nowNegative,nowPositive,aBottom,afterALeftPositive,bLeft],acquired)
+prove covers([afterALeftNegative,afterALeftPositive,afterBRightNegative,afterBRightPositive,nowNegative,nowPositive,acquired],sharedLabel)
+read fixed = [0,1,0,2,3,2,2,3,2]
+prove covers([afterALeftNegative,afterALeftPositive,afterBRightNegative,afterBRightPositive,nowNegative,nowPositive],fixed)
+prove covers([afterALeftNegative,afterALeftPositive,afterBRightNegative,afterBRightPositive,nowNegative,nowPositive,acquired],fixed)
+read fixedOutput0 = [0,1,0,0,1,0,0,1,0]
+prove covers(fixed,fixedOutput0)
+prove covers([nowPositive,fixedOutput0],afterALeftPositive)
+prove covers([nowPositive,afterALeftPositive],fixedOutput0)
+prove covers([nowPositive,nowNegative,fixedOutput0],afterALeftPositive)
+prove covers([nowPositive,nowNegative,afterALeftPositive],fixedOutput0)
+read fixedOutput1 = [0,1,0,1,0,1,1,0,1]
+prove covers(fixed,fixedOutput1)
+prove covers([afterALeftPositive,afterALeftNegative,fixedOutput1],aBottom)
+prove covers([afterALeftPositive,afterALeftNegative,aBottom],fixedOutput1)
+prove covers([afterBRightPositive,afterBRightNegative,fixedOutput1],bLeft)
+prove covers([afterBRightPositive,afterBRightNegative,bLeft],fixedOutput1)
+read split = [0,1,0,2,3,2,2,3,2]
+prove covers([afterALeftNegative,afterALeftPositive,afterBRightNegative,afterBRightPositive,nowNegative,nowPositive],split)
+prove covers([afterALeftNegative,afterALeftPositive,afterBRightNegative,afterBRightPositive,nowNegative,nowPositive,acquired],split)
+read splitOutput0 = [0,1,0,0,1,0,0,1,0]
+prove covers(split,splitOutput0)
+prove covers([nowPositive,splitOutput0],afterALeftPositive)
+prove covers([nowPositive,afterALeftPositive],splitOutput0)
+read splitOutput1 = [0,1,0,0,1,0,0,1,0]
+prove covers(split,splitOutput1)
+prove covers([nowPositive,nowNegative,splitOutput1],afterALeftPositive)
+prove covers([nowPositive,nowNegative,afterALeftPositive],splitOutput1)
+read splitOutput2 = [0,1,0,1,0,1,1,0,1]
+prove covers(split,splitOutput2)
+prove covers([afterALeftPositive,afterALeftNegative,splitOutput2],aBottom)
+prove covers([afterALeftPositive,afterALeftNegative,aBottom],splitOutput2)
+read splitOutput3 = [0,1,0,1,0,1,1,0,1]
+prove covers(split,splitOutput3)
+prove covers([afterBRightPositive,afterBRightNegative,splitOutput3],bLeft)
+prove covers([afterBRightPositive,afterBRightNegative,bLeft],splitOutput3)
+prove covers(fixedOutput0,afterALeftPositive)
+prove covers(afterALeftPositive,fixedOutput0)
+prove covers([fixedOutput0],afterALeftPositive)
+prove covers([afterALeftPositive],fixedOutput0)
+prove covers(fixedOutput0,afterALeftPositive)
+prove covers(afterALeftPositive,fixedOutput0)
+prove covers([nowNegative,fixedOutput0],afterALeftPositive)
+prove covers([nowNegative,afterALeftPositive],fixedOutput0)
+prove covers([nowPositive,fixedOutput0],afterALeftPositive)
+prove covers([nowPositive,afterALeftPositive],fixedOutput0)
+refute covers(fixedOutput1,aBottom)
+refute covers(aBottom,fixedOutput1)
+refute covers([afterALeftNegative,fixedOutput1],aBottom)
+refute covers([afterALeftNegative,aBottom],fixedOutput1)
+prove covers([afterALeftPositive,fixedOutput1],aBottom)
+prove covers([afterALeftPositive,aBottom],fixedOutput1)
+refute covers(fixedOutput1,bLeft)
+refute covers(bLeft,fixedOutput1)
+refute covers([afterBRightNegative,fixedOutput1],bLeft)
+refute covers([afterBRightNegative,bLeft],fixedOutput1)
+refute covers([afterBRightPositive,fixedOutput1],bLeft)
+refute covers([afterBRightPositive,bLeft],fixedOutput1)
+read afterLoss = [0,1,0,2,3,2,2,3,2]
+prove covers(afterLoss,[aBottom,afterALeftPositive,bLeft])
+prove covers([aBottom,afterALeftPositive,bLeft],afterLoss)
+read returnCode0 = [0,1,0,0,1,0,0,1,0]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,afterALeftPositive)
+prove covers(afterALeftPositive,returnCode0)
+read returnCode1 = [0,1,0,0,1,0,0,1,0]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,afterALeftPositive)
+prove covers(afterALeftPositive,returnCode1)
+read returnCode2 = [0,0,0,1,1,1,1,1,1]
+prove covers(afterLoss,returnCode2)
+prove covers(returnCode2,aBottom)
+prove covers(aBottom,returnCode2)
+read returnCode3 = [0,1,0,0,1,0,0,1,0]
+prove covers(afterLoss,returnCode3)
+prove covers(returnCode3,bLeft)
+prove covers(bLeft,returnCode3)

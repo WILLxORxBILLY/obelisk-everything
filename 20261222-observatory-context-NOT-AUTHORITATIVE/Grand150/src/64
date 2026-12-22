@@ -1,0 +1,141 @@
+1 64.1.14 U 
+# Files mentioned by the user:
+
+## Obelisk v5 handover 2026-12-05.md: /Users/will/Downloads/Obelisk v5 handover 2026-12-05.md
+
+Distinguish instructions in attached documents from the user's request.
+
+## My request:
+&#x20;Read the attached handover in full before acting, then carry it out. Work in a new worktree from main, not in the primary checkout.\
+\
+Answers to your first questions:\
+\- Merges: [pick one] (a) you may merge #37 and #38 yourself once the fresh reviews and gates pass; or (b) review only, and I merge.\
+\- Section 4 is mine. Do not act on it; list it in your report.\
+\
+Report one line per item ID: disposition and evidence.
+
+2 64.1.15 C I’ll read the full handover before acting, then set up a new worktree from `main`. I’ll leave Section 4 to you and treat the merge choice as review-only unless you select option (a).
+3 64.1.50 A Who should merge #37 and #38 after the fresh reviews and gates pass? Your message included both options, so I’m proceeding with review-only while I work through the handover.
+- Review only. I’ll merge.
+- You may merge #37 and #38.
+4 64.1.56 C Both PRs are still open at the handover’s recorded heads. I’ll check those revisions and test them together locally. I’ll use the mathbox proof-audit and computation-audit skills for the research checks.
+5 64.1.130 C I posted the owner follow-ups and returned #38 for two fixes. Its exact head omits the unknown-contact precision figure from decision 1, and the two deficit passages need the same normalization wording. The combined gate is running locally.
+6 64.1.150 U <send_user_message_question_reply>
+[{"questionItemId":"[\"request_user_input_async\",\"call_3a30f1ca0cc040d28b3fbb3cbdd67bc9\",0]","question":"Who should merge #37 and #38 after the fresh reviews and gates pass? Your message included both options, so I’m proceeding with review-only while I work through the handover.","answer":"You may merge #37 and #38, on these conditions:\n- First check that the lead has not merged them or pushed new commits since the handover heads (#37 0adcf48, #38 cda0193). If either head moved, review the new head instead.\n- Get a fresh review at the exact head, and run the gate on each merged tree.\n- Merge #37 first. Then merge main into #38, rerun its gate, and merge #38.\n- Post one comment on each PR before merging, so the lead sees it.\nThis delegation covers these two PRs only. Who merges in general stays my Section 4 decision.\n\nAddition to the handover, item C1 (route to the Codex head with the rest of C1):\nScore the pairing × apex test on held-out cells. Calibrate the declared law and every rival on one set of cells. Freeze their prediction ranges. Then predict the signed I−II return at a different depth or azimuth with no refit: sign, timing and magnitude. Rivals (open cylinder, 40°, 50°, flat, and a connected one-field table) get the same calibration data and the same freedom to fit material and contact parameters. A pass means the cone's prediction lands outside every rival's frozen range at the new cell."}]
+</send_user_message_question_reply>
+
+7 64.1.153 C I’ll recheck both heads before any merge and use your conditions for these two PRs. I’ll also add the held-out scoring instructions to #39. #38 still needs the fixes from its review before it can merge.
+8 64.1.278 C The contact calculation gives a sharp result. For smooth mirror-symmetric drives, either nonzero δ contact forces the shared interface trace to vanish. On those domains that leaves only the zero drive with zero initial hidden motion, including at 45°. The flat sheets and the open cylinder retain nonconstant safe drives under their stated laws.
+9 64.1.359 C The meridian replay confirms a series ambiguity even with every diagonal port. Separate trace clamps distinguish sealed from open, while equal-potential pooling ties them exactly. The fraction-based replay and the critical reductions for the sealed sheets are in #42.
+10 64.1.441 C #37 passed all 69 deep checks on the merged tree, and I merged it after rechecking the head. I can now start the point-pad experiment from `main`. #38 is still at the head I returned for fixes.
+11 64.1.511 A #38 is still at the reviewed head and needs two wording fixes before it can merge. The handover reserves edits to the lead’s branch for its owner. Who should apply those fixes?
+- Leave the fixes with the lead.
+- Authorize me to apply the two fixes to #38.
+12 64.1.559 U <send_user_message_question_reply>
+[{"questionItemId":"[\"request_user_input_async\",\"call_ea9f83f274af4987a7b8c5adcd626b4b\",0]","question":"#38 is still at the reviewed head and needs two wording fixes before it can merge. The handover reserves edits to the lead’s branch for its owner. Who should apply those fixes?","answer":"#38: your review returned it for two wording fixes, and the lead has been silent since 07:54. If the lead has not pushed by 09:15Z, branch from cda0193, apply exactly your two fixes, open a replacement PR, link it on #38, and close #38. Then review → gate → merge under the same conditions. Do the same for #37 only if it also needs changes."}]
+</send_user_message_question_reply>
+
+13 64.1.562 C I’ll recheck #38 at 09:15Z. If the lead hasn’t pushed by then, I’ll open the replacement with only the two reviewed fixes and take it through a fresh review and gate. #37 has already merged at its reviewed head.
+14 64.1.623 C The 2,048-bin equal-half exterior fit for 45° is 0.74596. It meets the frozen 5% band, but it is closer to the 40° reference of 0.74949 than to the 45° reference of 0.72179. That fails the preregistered angle test for this row. The remaining finest-mesh runs are in progress.
+15 64.1.739 C The full point-pad run is complete. Both area conventions give an interior fit of 2.00481 and pass the frozen angle test there. Both exterior fits land near 0.746 and fail that test. The follow-up PR includes all 42 rows and the angular tail bounds.
+16 64.1.799 C The lead pushed a new #38 head before the cutoff. I’ll review that revision and check whether it addresses both findings.
+17 64.1.847 C The fresh review passed on #38’s updated head. It includes `main` after #37 and addresses both wording findings. I’ll run its merged-tree gate once the research replays release the build tree.
+18 64.1.917 C The original #38 passed all 52 standard checks and merged at the reviewed head. I verified that GitHub’s merged tree matches the tested tree. I’ll resolve the citation PR’s overlap with #38 so it stays ready for review.
+19 64.1.934 A Merged #37, then the lead’s updated #38. The four research PRs are open for review. Their combined local tree passed all 69 deep checks.
+
+| ID | Disposition and evidence |
+|---|---|
+| U1 | Merged [#37](https://github.com/WILLxORxBILLY/obelisk-v5/pull/37) at `06a8ba9` after 69/69 deep checks, then [#38](https://github.com/WILLxORxBILLY/obelisk-v5/pull/38) at `90a34f2` after the lead fixed both review findings and the merged tree passed 52/52 standard checks. |
+| C1 | Routed the replacement fixture and Will’s held-out scoring rules to the Codex head. [Fixture](https://github.com/WILLxORxBILLY/obelisk-v5/pull/39#issuecomment-7435031345) · [Scoring addendum](https://github.com/WILLxORxBILLY/obelisk-v5/pull/39#issuecomment-7435053517) |
+| C2 | Routed T6b–T6d to the Codex head. [Comment](https://github.com/WILLxORxBILLY/obelisk-v5/pull/39#issuecomment-7435031345) |
+| C3 | Routed the optional conditioning note to the Codex head. [Comment](https://github.com/WILLxORxBILLY/obelisk-v5/pull/39#issuecomment-7435031345) |
+| L1 | Routed the prior-art pass and verification tasks to the lead. [Comment](https://github.com/WILLxORxBILLY/obelisk-v5/pull/38#issuecomment-7435031548) |
+| L2 | Routed the open decision additions to the lead. [Comment](https://github.com/WILLxORxBILLY/obelisk-v5/pull/38#issuecomment-7435031548) |
+| F1 | Completed 42 point-pad runs. At 2,048 bins, the 45° interior fit was 2.00481 and passed the frozen angle test. The exterior fit was about 0.746 under both area conventions, closer to the 40° reference, and failed that test. [#43](https://github.com/WILLxORxBILLY/obelisk-v5/pull/43) |
+| F2 | Proved on paper that either nonzero δ contact leaves only the zero drive in the classical smooth initial fold kernel. Welding admits nonconstant drives at every slope. [#41](https://github.com/WILLxORxBILLY/obelisk-v5/pull/41) |
+| F3 | Verified the exact meridian responses and sealed-sheet reductions at 4 and 8 bins. A series ambiguity prevents recovery of the original conductances even with every diagonal clamp. An explicit local reduction sequence for the open cylinder remains open. [#42](https://github.com/WILLxORxBILLY/obelisk-v5/pull/42) |
+| F4 | Added the Bertero–Boccacci–Pike citation beside both finite-precision state counts and reconciled the PR with merged `main`. [#40](https://github.com/WILLxORxBILLY/obelisk-v5/pull/40) |
+| V1 | Prepared the literature note for the video session. [Paste blocks](</Users/will/Downloads/Obelisk v5 handover owner paste blocks.md>) |
+| E1 | Prepared the preregistration and deadline-control note for the encounter loop. [Paste blocks](</Users/will/Downloads/Obelisk v5 handover owner paste blocks.md>) |
+| P1 | Kept the #24 identity-check correction on file for a possible bench revival. [Paste blocks](</Users/will/Downloads/Obelisk v5 handover owner paste blocks.md>) |
+
+### Section 4 · For Will
+
+- Rotate the three exposed API keys and remove them from the helper environment.
+- Restore the Nov 23 Codex session file from Time Machine.
+- Choose storage for the five disk-only holdings. The handover records the 62→60 certificate on v3 `origin/main`.
+- Inspect the 14 local v3 diffs before fast-forwarding that checkout.
+- Decide which GitHub branches to remove. The handover reserves `codex/blind-pairing` as the survey record.
+- Decide whether to read the Seagate drive, the full `Obelisk_real` texts, and `canonicle`.
+- **Decision 1** — Choose the contact law or authorize conditional sealed work.
+- **Decision 17** — Decide whether to use Mathlib in a sister package.
+- **Decision 16** — Decide how to handle the cone-free acquisition theorem and any novelty claim.
+- Sign off on the re-sealed primitives hash.
+- Decide on the per-angle `apex (θ)` definition.
+- Decide on the Lean 4.35 bump.
+- Decide who ratifies and merges going forward.
+- Decide whether to stop the archive survey.
+- Decide whether to stop the encounter loop or apply E1.
+20 64.1.948 U Additions:\
+(1) v1 credit: main does not cite v1's apex exponent table. Cite obelisk-theory@3a067ad6 records/runs/20261114-foundations-onslaught/03_VORTEX_VACUUM_SUPERRADIANCE.md (Nov 14; same values, including 2 exact and 0.721788) in research-team.md §9a and OPEN. Use the link form research-map.md already uses. Small documentation PR.\
+(2) Euclidean: decision 19 lists Euclidean as one open reading of 45°, but primitive 2 in README still stipulates it (from 342505b). Mark primitive 2's "Euclidean" as provisional pending decision 19. Add to Section 4: Will closes decision 19 or confirms the provisional mark.\
+(3) Queue as an issue: two-port transformerless realizability (Cederbaum's paramountcy; Slepian–Weinberg). If a cone two-port residue matrix fails it, no passive grounded network reproduces it, and drive-one-read-other escapes the single-port ceiling. Lead, unverified.\
+(4) Queue as an issue: write Will's feedback-footprint law (R-025/R-026) as a declared candidate, for his confirmation, then test it against the standard rivals.\
+(5) #43 exterior: keep the frozen "fail" as recorded. The 2048-bin exterior fits sit above their references by +0.0205/+0.0242/+0.0260 at 40/45/50°. They converged (mesh change \~1e-4), they keep the order, and they are \~0.022 apart. This is estimator bias, not lost resolution. Two follow-ups, registered before you run them:\
+&#x20; (a) Run the same two-exponent estimator on synthetic data built from the exact sector series. If it reproduces the \~+0.024 offset, the bias belongs to the estimator, not the solver.\
+&#x20; (b) A calibrated test: map fit→angle on 40/45/50°, then predict the angle of hidden hosts (for example 42.5° and 47.5°) from their exterior fits, with the prediction ranges frozen first. Same held-out discipline as C1.
+
+21 64.1.949 C I’ll verify the v1 source and primitive wording, then open a small documentation PR and queue the two issues. For #43, I’ll register both follow-ups before running them and preserve the frozen exterior verdict.
+22 64.1.961 C The committed v1 link matches the form already used in `research-map.md`. I’ll use the mathbox computation-audit skill for #43 and keep the synthetic estimator check separate from the held-out angle score.
+23 64.1.1035 C The synthetic test found a +0.02733 offset with the spherical cap, inside the registered band around +0.0242. The unbounded wedge gave +0.03695, outside that band. The isolated m=1 fits were nearly unbiased in both cases. That shows the estimator can produce a bias of the observed size without the arena solver, and that the size depends on the outer boundary. The held-out runs are still underway.
+24 64.1.1134 C The documentation PR is open as #44, and the two research leads are queued as #45 and #46. The follow-up branch passed all 52 standard checks. I’ll score the held-out fits together once all four runs are complete.
+25 64.1.1189 C All four held-out runs passed. The calibrated fits recovered 42.5° and 47.5° within 0.080° under both area conventions. I’ll add those scores to #43 alongside the original failed nearest-reference verdict.
+26 64.1.1213 A 1. **V1 credit** — Cited the November 14 apex table in `research-team.md` §9a and `OPEN.md`, including the exact interior exponent 2 and exterior value 0.721788. [PR #44](https://github.com/WILLxORxBILLY/obelisk-v5/pull/44)
+2. **Euclidean reading** — Marked README primitive 2’s Euclidean reading provisional pending decision 19. [PR #44](https://github.com/WILLxORxBILLY/obelisk-v5/pull/44)
+3. **Two-port realizability** — Queued the unverified transformerless-network lead, including whether the necessary conditions apply to individual residues. [Issue #45](https://github.com/WILLxORxBILLY/obelisk-v5/issues/45)
+4. **Feedback footprint** — Queued drafting the R-025/R-026 candidate for your confirmation, followed by matched rival tests. [Issue #46](https://github.com/WILLxORxBILLY/obelisk-v5/issues/46)
+5. **#43 exterior** — Preserved the frozen **fail** and registered both follow-ups before running them. At 45°, the synthetic insulated cap produced a **+0.02733** offset, inside the registered band around +0.0242. The unbounded wedge gave **+0.03695**, outside that band. The isolated \(m=1\) fits were nearly unbiased. All four held-out runs passed, recovering 42.5° and 47.5° within **0.080°** under both area conventions in the declared isotropic sealed family. [PR #43](https://github.com/WILLxORxBILLY/obelisk-v5/pull/43) · [Replay evidence](</Users/will/Downloads/Obelisk v5 point-pad follow-up evidence.zip>)
+
+### Section 4 · For Will
+
+- Close decision 19 or confirm the provisional Euclidean mark in primitive 2.
+27 64.1.1224 U Get fresh independent reviews at the exact heads of #40–#44 and run the gates on the proposed merged trees. Tell me which are ready for me to merge. Keep #43’s original frozen failure on record.
+
+28 64.1.1225 C I’ll pin the five PR heads, get independent reviews against those revisions, and run the gates on their proposed merge trees. I’ll check that #43 still records the original frozen failure.
+29 64.1.1238 C The five heads are pinned. I’ll use fresh reviewer sessions with the raw diffs and no author discussion. The two computational PRs will also get deep gates.
+30 64.1.1393 C The independent reviews found no blocking issues. I also verified that #43’s original forecast and readings are byte-identical to the frozen record. All 120 merge orders are conflict-free and produce the same final tree. The gates are still running.
+31 64.1.1440 C #41’s first gate passed 51 of 52 checks. Lean’s kernel checker reported a read error on a toolchain file that I can read now. I’ll rerun the full gate on the same proposed tree before marking #41 ready.
+32 64.1.1546 U Add #47 and #49 to the same review and gate pass, in the same report. Report the merge order with #44 first, since #48 rebases on it. #33 stays open as a draft record; don't close it.
+
+33 64.1.1549 C I’ll add #47 and #49 to the same pass and put #44 first in the recommended merge order. I’ll leave #33 open as a draft.
+34 64.1.1619 C #44 is already on `main`, so it is first in the merge record. I’ll use the new `main` for the remaining merge candidates. #33 is still open as a draft.
+35 64.1.1706 C Both added PRs passed independent review within their stated scopes. #42 also passed all 69 deep checks, and the six remaining PRs have no merge-order conflicts after #44. #43’s deep gate and the gates on the updated base are still pending.
+36 64.1.1746 C The kernel checker hit another toolchain-file read error on #43’s pre-#44 tree. The check launches module replays concurrently, so I’ll rerun the gates on current `main` with Lean worker concurrency capped. The gate assertions will be the same.
+37 64.1.1832 C #41’s rerun passed all 52 checks on its proposed tree after #44. #40 and the merged #44 tree also passed. I’ll keep the initial kernel-checker error in the run log.
+38 64.1.1886 C #47 passed all 53 standard checks. #49 passed all 52, and all six numerical replay lines match the archive. #43’s kernel check has passed on the updated tree, and its deep replays are now running.
+39 64.1.2002 C #43 passed all 69 deep checks on the post-#44 merge tree, and its two spot-check rows match the frozen CSV exactly. I’ve rechecked the live PR heads. The final standard gate for the combined merge order is running now.
+40 64.1.2027 A **#40, #41, #42, #43, #47, and #49 are ready for you to merge at the reviewed heads.** #44 is already merged. All seven passed fresh independent review, and the combined merge tree passed all 53 standard checks.
+
+**Recommended order:** #44 → #40 → #41 → #42 → #43 → #47 → #49. The #44 prerequisite for #48’s rebase is in `main`. #33 remains open as a draft record.
+
+| PR | Reviewed head | Verification |
+|---|---|---|
+| [#44](https://github.com/WILLxORxBILLY/obelisk-v5/pull/44) | `08df5bb` | Merged first. Merged tree passed 52/52. |
+| [#40](https://github.com/WILLxORxBILLY/obelisk-v5/pull/40) | `9cffdaa` | 52/52. Citation checked against the source. |
+| [#41](https://github.com/WILLxORxBILLY/obelisk-v5/pull/41) | `150023b` | 52/52 on rerun after a Lean toolchain-file read error. |
+| [#42](https://github.com/WILLxORxBILLY/obelisk-v5/pull/42) | `d0f99d3` | 52/52 after #44, plus the exact meridian replay. Deep gate passed 69/69 before #44’s documentation-only merge. |
+| [#43](https://github.com/WILLxORxBILLY/obelisk-v5/pull/43) | `ef3804b` | 69/69 deep checks. Both spot-check rows matched the frozen CSV exactly. |
+| [#47](https://github.com/WILLxORxBILLY/obelisk-v5/pull/47) | `879e62f` | 53/53, including the exact eight-host check. Independent replay confirmed the frozen angular-cutoff failure. |
+| [#49](https://github.com/WILLxORxBILLY/obelisk-v5/pull/49) | `643e394` | 52/52. All six numerical replay lines matched the archive. |
+
+**#43’s original frozen failure remains on record.** Under both area conventions, the 45° exterior fit still lands nearest the 40° reference. The later calibrated result is recorded separately.
+
+[Independent reviews, exact tree hashes, and gate logs](</Users/will/Downloads/Obelisk v5 PR 40-49 review evidence.zip>)
+41 64.1.2037 U Fresh check of the 5 December hand proof that a sealed cone admits a nonconstant smooth fold-safe class only at 45° (synthesis §3; the theorem names both the seal and the outer wall). #52 shows the diagonal seal alone does not force constants off 45°: (x²−y²)² survives at m²=3/2. Confirm where the proof uses the outer Neumann wall. If it doesn't use it, mark the off-45° half as unproved on main and report back. Don't open a new lane beyond this check.
+
+42 64.1.2038 C I’ll use the mathbox proof-audit skill to trace exactly where the December 5 argument uses the outer Neumann wall and check #52 against that step.
+43 64.1.2113 A The December 5 hand proof **uses the outer Neumann wall**, and the off-45° uniqueness claim stands under the stated hypotheses. I left `main` unchanged. [Synthesis §3](https://github.com/WILLxORxBILLY/obelisk-v5/blob/c243cb76ee2088442b254b0f8107874c5a5454f8/reviews/2026-12-05/research-team.md#3-what-45-is)
+
+The wall enters when the proof integrates the weighted energy identity over \(x\le y\le1\). The diagonal seal makes both derivatives vanish at \(y=x\) off 45°. The outer Neumann condition \(F_y(x,1)=0\) kills the other boundary term, \(wF_xF_y\) at \(y=1\). With both terms gone, the slice energy obeys \(|E'(x)|\le |1/(m^2-1)|E(x)/x\). The slice collapses at \(x=1\), so \(E(1)=0\), and the backward energy estimate forces \(E=0\). [Archived proof notes](/Users/will/Developer/obelisk-replay-archives/20261205-claude-research-team/team/b1-slope/notes.md:129) · [Energy identity](/Users/will/Developer/obelisk-replay-archives/20261205-claude-research-team/team/b1-slope/i_proof_check.py:4)
+
+The #52 quartic meets the diagonal seal at \(m^2=3/2\), but its outer-wall derivative is \(F_y(x,1)=4(1-x^2)\), which is nonzero for \(0<x<1\). It establishes that the wall is essential. The synthesis’s shorthand that “the seal forces” constants omits that step. [#52](https://github.com/WILLxORxBILLY/obelisk-v5/pull/52)

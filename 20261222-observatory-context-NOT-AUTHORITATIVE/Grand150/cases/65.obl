@@ -1,0 +1,8 @@
+# Positions 67 and 79. Rows are the two mirror partners at their shared endpoint.
+# Hypothetical readings: endpoint identity is fixed, endpoint role is exchanged.
+model Square { case [exterior,interior] }
+read endpoint = [0,0]
+read role = [0,1]
+read field = [0,1]
+refute covers(endpoint,field)
+prove covers(role,field)

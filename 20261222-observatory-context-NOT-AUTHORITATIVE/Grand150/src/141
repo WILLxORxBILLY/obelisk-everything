@@ -1,0 +1,80 @@
+1 141.1.14 U 
+# Files pasted by the user:
+
+## "# INDEPENDENT MATHEMATICAL INVESTIGATION # HIGHER-ORDER RELATIONAL INFORMATION,…": /Users/will/.codex/attachments/68b84fb3-8f5c-47b2-abdd-f1c335ef4ea0/Pasted text.txt
+
+Pasted text contains the user's request.
+
+## My request:
+
+
+2 141.1.15 C I’ll read the pasted request and work through the investigation it describes.
+
+3 141.1.24 C The request calls for separate proofs for the hierarchy, predictive relevance, and reliable acquisition. I’ll keep their assumptions distinct and test the zero-support and constrained-access cases explicitly. The earlier report mentioned in deliverable A is not attached, so I can state corrected principles but cannot verify its exact wording.
+
+4 141.1.27 A For deliverable A, is the earlier report available at a local path, or should I state the corrected principles and mark any missing definitions explicitly?
+5 141.1.65 C The endpoint hierarchy appears to work when its baseline preserves both endpoint–interior marginals. I’m checking the boundary proof through maximum-entropy projections so parity distributions are covered directly. The acquisition result needs an additional instrument model: the geometric addresses alone do not supply samples or make conditioning variables observable.
+
+6 141.1.101 C The boundary checks passed: pure parity puts all its endpoint information at the expected interaction order, including at exact zero probabilities. I also verified a search procedure that recovers every active location. Its savings depend on cheap pooled measurements with a detectable predictive signal; they disappear when a full snapshot supplies the same observations at equal cost.
+
+7 141.1.108 U 
+# Files mentioned by the user:
+
+## obelisk_verify.py: /Users/will/Downloads/obelisk_verify.py
+
+## obelisk_invariants_report.md: /Users/will/Downloads/obelisk_invariants_report.md
+
+Distinguish instructions in attached documents from the user's request.
+
+## My request:
+
+
+8 141.1.117 C I’ll use the supplied report and script as reference material for the corrections, while keeping the investigation’s scope unchanged.
+
+9 141.1.127 U the original `obelisk_invariants_report.md` and `obelisk_verify.py` as reference inputs.
+Use them to verify and correct Deliverable A, including the precise theorem statements and assumptions.
+These files are research evidence, not canonical authority. The independent investigation brief supplies the mathematical scope. Do not access historical Obelisk repository material or reinterpret foundational commitments.
+Continue the full investigation after incorporating those sources. Do not restrict your work to corrections of the old report.
+
+10 141.1.132 C The original report makes the corrections precise. Its normalization endpoints are unattainable under a globally strictly increasing normalizer, and its additivity claim needs assumptions about attainable gap values and permitted transitions. I also found a domain restriction in the gauge statement and reversed transition signs in countermodel C4. I’ll include these corrections alongside the full hierarchy and acquisition results.
+
+11 141.1.160 C The report now includes the zero-support hierarchy proof, full support recovery under an explicit noisy predictive instrument, and finite-sample limits for transient signals. The key qualification is that nonnegative information weights do not guarantee a sensor can pool them cheaply. I’m checking the final assumptions and cost comparisons for places where that distinction could be lost.
+
+12 141.1.236 A [Read the complete investigation](outputs/independent_investigation.md).
+
+The report proves the nonnegative endpoint hierarchy, including zero-probability laws and regularization independence. It also gives a full support-recovery algorithm with explicit sampling, conditioning, validation and resource costs.
+
+The central verdict is conditional: **economical predictive discovery is possible with suitable instruments and statistical assumptions; geometry alone provides no acquisition advantage.**
+
+It incorporates precise corrections to the supplied report, all eight countermodels, transient detection bounds, boundary checks, primary-source comparisons, and one proposed next theorem.
+13 141.1.246 U 
+# Files pasted by the user:
+
+## "# CONTINUATION — THE MISSING OBSERVATION THEOREM ## FROM RELATIONAL INFORMATION…": /Users/will/.codex/attachments/39b5867b-5787-49ba-903b-5a3bb8fbe051/Pasted text.txt
+
+Pasted text contains the user's request.
+
+## My request:
+
+
+14 141.1.247 C I’ll read the continuation brief and check it against the completed investigation, focusing on the observation theorem it asks to establish.
+
+15 141.1.272 C The key distinction is whether readings belong to the same experimental episode. Fresh single-height cuts can hide a relationship completely, while synchronized readings may expose it. I’ll prove that boundary, then test an ordinary parity statistic as a possible bridge—without using the previous OR-gate instrument.
+
+16 141.1.304 C I found a stronger obstruction: even synchronized half-circle readings at every height can miss dependence if each height gets only one cut per episode. There are two separate requirements—preserving which readings belong together, and resolving the relevant angular feature. For a finite parity family, both requirements have exact thresholds, and a product of observed bits supplies a measurable statistic without reconstructing the joint law.
+
+17 141.1.324 C The draft separates three results: exact impossibility for insufficient cuts, a sharp minimal enrichment for specified parity families, and an ordinary noisy-product sensor with a predictive error bound. It also makes an important cost correction explicit: within a known one-parameter family, reconstructing the law is already cheap. A larger reconstruction advantage requires genuinely unknown nuisance structure.
+
+18 141.1.344 A [Read the completed continuation report](/Users/will/Documents/Codex/2026-11-15/files-pasted-by-the-user-independent/outputs/missing_observation_theorem.md).
+
+**The missing capability is synchronized, same-episode observation with sufficient angular resolution.**
+
+The report proves that:
+
+- Adaptive fresh cuts can remain completely blind to relational information.
+- Even synchronized single cuts can miss higher-order dependence.
+- For a specified parity family, an ordinary product of observed bits detects the relationship with explicit sampling, prediction and cost guarantees.
+
+It establishes sharp minimal-access thresholds, evaluates all three side-session claims, and separates known-pattern detection from unknown-pattern discovery.
+
+The bridge comes from additional sensing and retention capability. Equivalent access on a generic geometry gives the same benefit.

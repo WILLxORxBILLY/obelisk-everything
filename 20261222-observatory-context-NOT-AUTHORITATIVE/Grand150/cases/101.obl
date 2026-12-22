@@ -1,0 +1,8 @@
+# Hypothetical two-mode illustration of the midpoint and continuation distinction in 101 positions 10, 13, 18.
+# Prepare basis states left and right and apply the same Hadamard at each step.
+# The midpoint vectors (1,1)/sqrt(2) and (1,-1)/sqrt(2) give the same site distribution.
+# Applying Hadamard again returns the respective basis states. Read labels encode distributions.
+model Phase { case [left,right] }
+read midpoint = [0,0]
+read later = [0,1]
+refute covers(midpoint,later)

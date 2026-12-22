@@ -1,0 +1,11 @@
+# Session 92 position 3. Hypothetical preparations illustrating the pooled/product gap.
+# Each preparation is an equal mixture of two pairs with depths in units of 1/8.
+# cross uses (1,5),(3,7); swap uses (1,7),(3,5).
+# Each pooled read counts one depth among the four endpoints. Product is in units of 1/64.
+model Pairing { case [cross,swap] }
+read pooledOne = [1,1]
+read pooledThree = [1,1]
+read pooledFive = [1,1]
+read pooledSeven = [1,1]
+read product = [13,11]
+refute covers([pooledOne,pooledThree,pooledFive,pooledSeven],product)

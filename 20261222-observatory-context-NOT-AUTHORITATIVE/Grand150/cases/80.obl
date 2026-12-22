@@ -1,0 +1,8 @@
+# 80.1.91. The two reported metadata hits have different applications.
+# Meanings and application domains are coded 0 for the PDE paper and 1 for cognition.
+model Library { case [pde,cognition] }
+read keyword = [1,1]
+read meaning = [0,1]
+read domain = [0,1]
+refute covers(keyword,meaning)
+prove covers([keyword,domain],meaning)

@@ -1,0 +1,20 @@
+1 88.1.15 C I’ll read the saved audit and the shared arena hosts, then build and verify the replay under `arena/mirror_controls/` in the existing checkout.
+2 88.1.66 C The saved audit uses native exchange strength before scaling the lattice clock. I’ll preserve that convention and anchor the fast check to the exact four-bin derivative and the saved time-one gap. The deeper replay will compare the numerical controls across all archived grid sizes.
+3 88.1.129 C The four-bin check passes on all eight current arena hosts. On the cone, partner exchange preserves every shell bin at the instant of exchange, yet it changes a later shell reading. The check gives an exact counterexample starting from unit mass at interior site `(0, 1)`. The integration command is `python3 -B arena/mirror_controls/replay.py`.
+4 88.1.213 C The deep replay matched all 15 saved shell maxima and bin indices, plus all five store and unequal-speed controls. Two full runs also produced byte-identical JSON after I seeded SciPy’s sparse norm estimator.
+5 88.1.225 A Implemented the portable replay in [arena/mirror_controls](/Users/will/Developer/obelisk-v5/arena/mirror_controls/README.md). The [fast check](/Users/will/Developer/obelisk-v5/arena/mirror_controls/replay.py) uses all eight shared arena hosts. The [deep replay](/Users/will/Developer/obelisk-v5/arena/mirror_controls/numerical.py) compares against the [archived readings](/Users/will/Developer/obelisk-v5/arena/mirror_controls/saved_values.json).
+
+**Exact result.** On the four-bin cone, the first pooled heat derivative agrees for every finite partner strength, while the second derivative differs by `1/15` in the first bin. Locking partner densities gives a first-derivative difference of `1/240` there. The matched-weight table reproduces the locked dynamics. A separate exact witness shows that exchange preserves shell membership locally while changing a later shell histogram.
+
+**Verification.** The deep replay passed 672 flat heat and zero-velocity wave comparisons, all five store and unequal-speed controls, the finite and locked partner sweeps, and all 15 shell maxima and bin indices. Two full runs produced byte-identical JSON. The large-strength comparisons are floating-point observations on finite grids. Continuum behavior remains open.
+
+Commands run from the repository root:
+
+```sh
+python3 -B arena/mirror_controls/replay.py
+
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 \
+  /Users/will/Developer/obelisk-v3/.venv/bin/python -B arena/mirror_controls/replay.py --deep
+```
+
+All four files are in the assigned directory on `main`, ready for parent integration.

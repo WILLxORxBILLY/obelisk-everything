@@ -1,0 +1,14 @@
+# Session 78 positions 33–36. Hypothetical reciprocal two-compartment pads.
+# With equal capacities and normalized common equilibrium, H_ij = 1 + k b_i b_j,
+# where b_i = 2a_i - 1, a_i is the interior fraction, and k is retained contrast.
+# The sealed model has a=(1/4,3/4), k=1. Both connected models have a=(0,1).
+# Slow uses k=1/4 and fast uses k=1/16. Returns are in units of 1/16.
+model Bottleneck { case [sealed,slow,fast] }
+read firstself = [20,20,17]
+read secondself = [20,20,17]
+read firstcross = [12,12,15]
+read secondcross = [12,12,15]
+read connected = [0,1,1]
+read highcontrast = [1,1,0]
+refute covers([firstself,secondself,firstcross,secondcross],connected)
+prove covers([firstself,secondself,firstcross,secondcross],highcontrast)

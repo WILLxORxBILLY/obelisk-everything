@@ -1,0 +1,9 @@
+# Positions 31 and 41, hypothetical rank-two ports on the same levels (0,sqrt(2),sqrt(8)).
+# endpoint uses T12=0,T13=1; adjacent uses T12=1,T13=0, each with its Hermitian adjoint.
+# diagonal uses T=diag(1,-1,0). The theorem labels only endpoint as attaining 9.
+model Witness { case [endpoint,adjacent,diagonal] }
+read squareddiameter = [8,8,8]
+read fullgap = [1,0,0]
+read equality = [1,0,0]
+refute covers(squareddiameter,equality)
+prove covers(fullgap,equality)

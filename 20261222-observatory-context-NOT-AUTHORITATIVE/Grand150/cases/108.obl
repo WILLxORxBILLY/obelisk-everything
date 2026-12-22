@@ -1,0 +1,10 @@
+# Hypothetical numerical settings illustrating the paired ranks in position 14.
+# Within each setting, joint 124 ranks first, product 128 second, joint 123 third.
+model Witness { case [ajlow,ajhigh,ap,bjlow,bjhigh,bp] }
+read shots = [123,124,128,123,124,128]
+read setting = [0,0,0,1,1,1]
+read rank = [2,0,1,2,0,1]
+read risk = [2,0,1,5,3,4]
+prove covers(shots,rank)
+refute covers(shots,risk)
+prove covers([shots,setting],risk)

@@ -1,0 +1,3939 @@
+1 43.1.15 U what's your standard of proof for the wave function? schrodinger? can you show schrodinger and other formulations of the wave function in a compiled, compacted, and composed way?
+
+2 43.1.16 C I’ll check how Obelisk uses “wave function,” then put Schrödinger alongside the other formulations and show what each one proves, assumes, or tests.
+3 43.1.42 C I’ll use the PDF and visualization skills to make a compact reference and an interactive example. The example will let you change a relative phase and see whether each formulation predicts the same detector counts.
+4 43.1.177 C I found two relevant Obelisk results. One gives a normalized squared overlap for finite records. The other gives continuous one-qubit motion under additional assumptions. I’m checking whether the first can represent the second exactly, using a half-step where the predicted probability is irrational.
+5 43.1.261 C The Lean check passed. Under the finite signed-record law, every normalized prediction is rational, so neither exact half-tick value is available there. I’ll show both the proof and what approximation can still recover, alongside the standard quantum formulations.
+6 43.1.338 C The three-page reference now works through one detector prediction four ways. I also found a finite record whose prediction comes within \(10^{-6}\) of the continuous value. That makes the distinction between exact agreement and experimental precision concrete.
+7 43.1.445 A **My standard of proof for the wave function is whether it preserves everything needed to predict the consequences of composition.**
+
+Schrödinger gives us a law governing its evolution. There are three separate questions.
+
+- **Existence.** What assumptions force a wave function to emerge?
+- **Evolution.** What assumptions force it to obey Schrödinger's equation?
+- **Measurement.** What forces its squared magnitude to correspond to probability?
+
+Each deserves its own proof.
+
+## 1. The compact formulation
+
+I would compress quantum mechanics into the following identity.
+
+\[
+\boxed{
+\underbrace{|\langle b|U|\psi\rangle|^2}_{\text{Amplitude}}
+=
+\underbrace{\operatorname{Tr}(P_bU\rho U^\dagger)}_{\text{Evolving state}}
+=
+\underbrace{\operatorname{Tr}(\rho U^\dagger P_bU)}_{\text{Evolving question}}
+}
+\]
+
+These are three ways of computing the same observable prediction.
+
+The wave function carries the amplitudes. The evolution operator transforms them. The measurement extracts a probability.
+
+## 2. Schrödinger and the other formulations
+
+| Formulation | Mathematical expression |
+|---|---|
+| **Schrödinger** | \(i\hbar\partial_t\psi=H\psi\) |
+| **Schrödinger in space** | \(i\hbar\partial_t\psi=(-\frac{\hbar^2}{2m}\nabla^2+V)\psi\) |
+| **Dirac** | \(\psi(x,t)=\langle x\mid\psi(t)\rangle\) |
+| **Stationary states** | \(H\psi_n=E_n\psi_n\) |
+| **Heisenberg** | \(i\hbar\dot A=[A,H]\) |
+| **Von Neumann** | \(i\hbar\dot\rho=[H,\rho]\) |
+| **Feynman** | \(K(b,a)=\int\mathcal Dq\,e^{iS[q]/\hbar}\) |
+| **Madelung** | \(\psi=\sqrt n\,e^{iS/\hbar}\) |
+| **Wigner** | \(W=\mathcal F_{\mathrm{relative}}(\rho)\) |
+| **Born** | \(p(x)=|\psi(x)|^2\) |
+
+These encompass representations, evolution equations and measurement rules. Their equivalences have specific conditions, which I included in the compiled reference. [MIT quantum mechanics](https://ocw.mit.edu/courses/22-02-introduction-to-applied-nuclear-physics-spring-2012/b5106a499ae03e36b5a2e002355668f9_MIT22_02S12_lec_ch6.pdf) · [Feynman's original formulation](https://doi.org/10.1103/RevModPhys.20.367)
+
+## 3. What actually forces Schrödinger?
+
+Assume differentiable, unitary, time-homogeneous composition.
+
+\[
+U(t+s)=U(t)U(s),\qquad U(0)=I
+\]
+
+Differentiate at zero, writing \(G=U'(0)\).
+
+\[
+U^\dagger U=I
+\quad\Longrightarrow\quad
+G^\dagger=-G
+\]
+
+Consequently,
+
+\[
+H=i\hbar G=H^\dagger
+\]
+
+and therefore
+
+\[
+\boxed{
+U(t)=e^{-iHt/\hbar}
+\quad\Longleftrightarrow\quad
+i\hbar\frac{d}{dt}|\psi\rangle=H|\psi\rangle
+}
+\]
+
+That is a mathematical deduction. [Stone's theorem](https://math.ucr.edu/home/baez/stoch_stable.pdf#page=108) establishes the more general Hilbert-space result.
+
+The deeper challenge for Obelisk is deriving the assumptions themselves.
+
+## 4. What survives composition?
+
+Give two equally probable paths a relative phase \(\phi\).
+
+\[
+\psi_{\mathrm{return}}
+=\frac{e^{i\phi/2}+e^{-i\phi/2}}{2}
+\]
+
+\[
+\boxed{P_{\mathrm{return}}=\cos^2(\phi/2)}
+\]
+
+Move the phase below, then switch on the path record. The colored arrows represent amplitudes. The dashed line represents their sum.
+
+visualize{"path":"/Users/will/.codex/visualizations/2026/12/13/01a26d68-39e6-7261-bce5-6ed05c61e55f/interference.html"}
+
+**Relative phase is information that becomes observable through composition.** Retaining only the individual path probabilities destroys that information.
+
+[Grangier, Roger and Aspect's 1986 experiment](https://courses.grainger.illinois.edu/phys513/sp2019/reading/week1/GrangierSinglePhoton1986.pdf) reported single-photon interference visibility exceeding 98%.
+
+## 5. What I found in Obelisk
+
+I replayed your existing detector and dynamics proofs and established an additional result in Lean.
+
+Your quaternion construction conditionally produces Schrödinger evolution. Your finite signed-record construction conditionally produces the Born transition rule.
+
+**There is an exact obstruction between them.**
+
+Every normalized finite-record prediction under the existing exchange law is rational. Yet two admissible continuous evolutions that agree at every whole tick predict, halfway through an exchange,
+
+\[
+\boxed{
+\frac{2+\sqrt2}{4}
+\quad\text{or}\quad
+\frac{2-\sqrt2}{4}
+}
+\]
+
+Both are irrational.
+
+Neither can be represented exactly by a single finite-record reading under that law. However, I constructed a finite record giving
+
+\[
+\frac{332929}{390051}=0.853552484\ldots
+\]
+
+within \(10^{-6}\) of the first prediction.
+
+The distinction matters. **Continuous quantum predictions can emerge as limits of these finite representations.** Whether the original exchange axiom forces that completion remains open.
+
+## Compiled reference
+
+Three pages covering the formulations, their composition, the interference calculation and the Obelisk obstruction.
+
+:codex-file-citation{path="/Users/will/.codex/visualizations/2026/12/13/01a26d68-39e6-7261-bce5-6ed05c61e55f/output/pdf/Wave-function.pdf" purpose="output"}
+
+[Complete source and verification archive](</Users/will/.codex/visualizations/2026/12/13/01a26d68-39e6-7261-bce5-6ed05c61e55f/output/Wave-function.zip>) · [New Lean proof](</Users/will/.codex/visualizations/2026/12/13/01a26d68-39e6-7261-bce5-6ed05c61e55f/verification/Obstruction.lean>) · [Verification log](</Users/will/.codex/visualizations/2026/12/13/01a26d68-39e6-7261-bce5-6ed05c61e55f/verification/check.log>)
+
+My ultimate standard for Obelisk would be to derive **complex amplitude, phase, composition, normalization and evolution** from the original primitive, with every additional assumption accounted for. Recovering Schrödinger would be one consequence of that achievement.
+
+
+8 43.1.454 U i wonder if its reducible?
+
+9 43.1.457 C I’ll test two readings of “reducible” together. How much of the wave function can we discard without losing a future prediction, and how little extra structure does Obelisk need to recover the half-tick exactly?
+10 43.1.553 C For the exchange experiment, I can start with a single measurable quantity, the chance of returning to the initial answer. Two readings of it, now and one tick later, recover the phase. I’m checking the converse in Lean to pin down which assumption makes those two readings sufficient.
+11 43.1.620 C The proof now recovers the squared-amplitude rule and the rotation that generates this two-state evolution. It also identifies the extra assumption: every shifted return curve must be a linear combination of two fixed curves. I’ll include a counterexample showing why reversibility alone falls short.
+12 43.1.663 C The counterexample passed. Two curves agree at every whole tick, yet predict 85.36% and 67.68% halfway through. I also verified that pairing integer records can represent an exact half-tick, though the original exchange law leaves two ways to read the pair.
+13 43.1.691 A **Yes. I found a reduction and verified it in Lean.**
+
+For the two-state exchange we've been studying, we can start without a wave function, complex numbers, a Hamiltonian or an assumed squared-amplitude rule.
+
+Start with one observable.
+
+\[
+c(t)=2P(\text{return at }t)-1
+\]
+
+And one proposed composition law.
+
+\[
+\boxed{c(x+y)+c(x-y)=2c(x)c(y)}
+\]
+
+This is the classical [d'Alembert functional equation](https://www.numdam.org/item/AMBP_2001__8_1_1_0.pdf). It has a particularly interesting interpretation for Obelisk.
+
+**The average of acting forward and backward equals the agreement between two independent binary experiments**, expressed in terms of their signed responses.
+
+## What emerges
+
+Given an initially certain answer and a balanced tick \(a\), define \(s(t)=c(t-a)\).
+
+The composition law forces
+
+\[
+c(t)^2+s(t)^2=1
+\]
+
+Then the wave function can be reconstructed directly.
+
+\[
+\boxed{
+\psi(t)=
+\begin{pmatrix}
+c(t/2)\\
+i\,s(t/2)
+\end{pmatrix}
+}
+\]
+
+And the squared-amplitude rule follows immediately.
+
+\[
+\boxed{P(\text{return at }t)=c(t/2)^2}
+\]
+
+With differentiability, Schrödinger follows too.
+
+\[
+i\hbar\dot\psi=-\frac{\hbar\omega}{2}\sigma_x\psi
+\]
+
+## The more interesting discovery
+
+I proved the converse as well.
+
+Under the stated calibration and reversal conditions, the smallest possible linear dimension of the shifted response curves is **two**. Achieving that minimum is mathematically equivalent to the composition law above.
+
+That gives us a possible chain of emergence.
+
+\[
+\begin{gathered}
+\text{Binary comparison}\\
+\downarrow\\
+\text{Minimal linear memory}\\
+\downarrow\\
+\text{Circular composition}\\
+\downarrow\\
+\text{Complex amplitude}\\
+\downarrow\\
+\text{Squared probability}\\
+\downarrow\quad\text{with differentiability}\\
+\text{Schrödinger evolution}
+\end{gathered}
+\]
+
+The wave function could therefore be a representation of the minimum information required to preserve future distinctions in this experiment.
+
+**The remaining foundational question is whether otherness itself forces that minimum.** I have not established that, or the corresponding reduction for arbitrary quantum systems.
+
+I also found an exact representation of the previously obstructed half-tick using pairs of integer records. Choosing between the two possible readings remains an additional assumption.
+
+## Compiled proof
+
+:codex-file-citation{path="/Users/will/.codex/visualizations/2026/12/13/01a26d68-39e6-7261-bce5-6ed05c61e55f/output/pdf/Reduction.pdf" purpose="output"}
+
+[Complete proof package](</Users/will/.codex/visualizations/2026/12/13/01a26d68-39e6-7261-bce5-6ed05c61e55f/output/Reduction.zip>) · [Lean source](</Users/will/.codex/visualizations/2026/12/13/01a26d68-39e6-7261-bce5-6ed05c61e55f/reduction/Reduction.lean>) · [Verification log](</Users/will/.codex/visualizations/2026/12/13/01a26d68-39e6-7261-bce5-6ed05c61e55f/reduction/check.log>)
+
+All 18 Lean theorem checks passed. The extracted archive replay matched.
+
+
+14 48.1.15 U i wonder if its reducible?
+
+15 48.1.16 C I’ll check whether the previous reduction can go further, especially whether the second reading can be replaced by a single bit. I’ll read the v7 canon and replay the relevant counterexamples first.
+16 48.1.90 C A neighboring study already proved the one-bit result for a known curve. I replayed its checks, including the rival that passes all 343 sampled comparisons. I’ll go after a different reduction now, asking how few exact readings can determine whether the whole curve obeys the law, and what assumptions that costs.
+17 48.1.226 C The proof now shows how two exact readings can test the whole curve under specific assumptions. I also have a counterexample for every possible single reading. I’m checking the reconstruction step and the exact arithmetic behind an example.
+18 48.1.302 C Lean checked the two-reading test, the single-reading counterexample, and recovery of the curve after a pass. Both native engines also verified the finite example. I’m writing up where the result stops, especially why two estimated probabilities from a lab can’t certify the exact equality.
+19 48.1.323 C All 48 axiom reports passed, and the saved counterexamples replayed unchanged. I also found a sharp limit on the result. Two curves can agree within any positive measurement tolerance at both test times and still differ by over 35 percentage points at another time.
+20 48.1.334 A Yes. **I think the wave function is reducible in a precise mathematical sense, and I was able to prove a further reduction for a particular class of quantum responses.**
+
+The deeper question is whether we can recover the structure that makes the wave function necessary from something more primitive.
+
+## 1. What constitutes proof?
+
+I would hold a proposed reduction to four standards.
+
+| Standard | Requirement |
+|---|---|
+| Sufficiency | Recover every permitted observation from the reduced representation. |
+| Necessity | Exhibit two distinguishable systems that become indistinguishable when information is removed. |
+| Composition | Preserve the result of successive operations and interactions. |
+| Minimality | Prove that a smaller representation cannot accomplish the same task. |
+
+There is also a separate empirical standard. Experiments establish that the predictions agree with nature. Mathematical equivalence alone cannot establish what physically exists.
+
+## 2. The wave function, compiled
+
+These formulations describe overlapping aspects of the same mathematical structure.
+
+| Formulation | Mathematical expression | Essential operation |
+|---|---|---|
+| Schrödinger | \(i\hbar\partial_t\psi=\hat H\psi\) | Evolution |
+| Dirac | \(\psi(x)=\langle x\mid\psi\rangle\) | Projection |
+| Heisenberg | \(A(t)=U^\dagger A U\) | Transformation |
+| Born | \(p=|\langle\phi\mid\psi\rangle|^2\) | Observation |
+| Density matrix | \(\rho=|\psi\rangle\langle\psi|\) | State representation |
+| Feynman | \(K=\int\mathcal Dq\,e^{iS[q]/\hbar}\) | Composition of alternatives |
+| Composite systems | \(\mathcal H_{AB}=\mathcal H_A\otimes\mathcal H_B\) | Composition of systems |
+
+Feynman's formulation makes the composition of alternative histories particularly explicit. [Feynman, 1948](https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.20.367)
+
+For a closed system with a time-independent Hamiltonian, much of this compresses into one expression.
+
+\[
+\boxed{
+p(P,t)=
+\operatorname{Tr}
+\left(
+P\,e^{-iHt/\hbar}
+\rho_0
+e^{iHt/\hbar}
+\right)
+}
+\]
+
+Preparation, transformation, observation.
+
+But we can go further.
+
+## 3. Remove the wave function
+
+Suppose we begin with only a binary observation whose probability varies with a signed displacement in time.
+
+\[
+p(t)\in[0,1]
+\]
+
+Center it around zero.
+
+\[
+c(t)=2p(t)-1
+\]
+
+Now consider one compositional relationship.
+
+\[
+\boxed{
+c(x+y)+c(x-y)=2c(x)c(y)
+}
+\]
+
+This is d'Alembert's functional equation.
+
+There are no complex numbers, Hamiltonians, Hilbert spaces, particles or wave functions in that expression.
+
+Given a calibrated origin, reversal symmetry and a balancing displacement \(a\), where
+
+\[
+c(0)=1,\qquad c(-t)=c(t),\qquad c(a)=0,
+\]
+
+the relationship is equivalent to the entire family of translated responses occupying a two-dimensional real linear space.
+
+Define
+
+\[
+s(t)=c(t-a).
+\]
+
+The following structure emerges.
+
+\[
+c(t)^2+s(t)^2=1
+\]
+
+\[
+\begin{aligned}
+c(x+y)&=c(x)c(y)-s(x)s(y)\\
+s(x+y)&=s(x)c(y)+c(x)s(y).
+\end{aligned}
+\]
+
+Those are precisely the composition rules for rotations and complex multiplication.
+
+We can now construct a wave function.
+
+\[
+\boxed{
+\psi(t)=
+\begin{pmatrix}
+c(t/2)\\
+i\,s(t/2)
+\end{pmatrix}
+}
+\]
+
+Its squared components recover the original probabilities.
+
+\[
+|\psi_1(t)|^2=p(t)
+\]
+
+\[
+|\psi_2(t)|^2=1-p(t)
+\]
+
+With continuity, the composition law also supplies differentiability, yielding
+
+\[
+\boxed{
+i\hbar\frac{d\psi}{dt}
+=
+-\frac{\hbar\omega}{2}
+\begin{pmatrix}
+0&1\\
+1&0
+\end{pmatrix}
+\psi
+}
+\]
+
+A two-state Schrödinger equation.
+
+**The wave function has become a constructed representation of the compositional relationship between observations.**
+
+## 4. Can that relationship itself be reduced?
+
+This is where I pushed the proof further today.
+
+The equation above appears to require verification across infinitely many pairs of displacements.
+
+I proved that under additional assumptions, the entire relationship can be certified from **two exact probabilities**.
+
+Suppose the response is continuous, has a known period \(T\), satisfies the calibration above, and has positive semidefinite correlation matrices on the four positions \(0,y,-y,x\).
+
+Choose a displacement \(h\) such that \(h/T\) is irrational.
+
+Then
+
+\[
+\boxed{
+p(2h)=\big(2p(h)-1\big)^2
+}
+\]
+
+is **necessary and sufficient** for
+
+\[
+\forall x,y,\quad
+c(x+y)+c(x-y)=2c(x)c(y).
+\]
+
+That is the reduction.
+
+\[
+\underbrace{p(h),p(2h)}_{\text{Two exact observations}}
+\quad\Longrightarrow\quad
+\underbrace{\text{Universal composition law}}_{\text{All displacements}}
+\]
+
+\[
+\Downarrow
+\]
+
+\[
+\underbrace{\text{Two-dimensional geometry}}_{\text{Rotation}}
+\quad\Longrightarrow\quad
+\underbrace{\text{Wave function}}_{\text{Squared amplitudes}}
+\]
+
+\[
+\Downarrow
+\]
+
+\[
+\underbrace{\text{Schrödinger evolution}}_{\text{Generator}}
+\]
+
+Once the test passes, **one of those exact probabilities is sufficient to determine the entire response curve**, given the supplied clock and assumptions.
+
+### Why it works
+
+Define the failure of the composition law as
+
+\[
+D(x,h)=c(x+h)+c(x-h)-2c(x)c(h).
+\]
+
+Positivity forces the inequality
+
+\[
+D(x,h)^2
+\leq
+4\left[p(2h)-(2p(h)-1)^2\right].
+\]
+
+If the right side vanishes, the failure must vanish for every \(x\).
+
+Repeated composition extends that result to every integer multiple of \(h\). Because the displacement is an irrational fraction of the period, those multiples are dense across the entire period.
+
+Continuity completes the proof.
+
+## 5. Is two actually minimal?
+
+Yes, for this decision problem. I proved the lower bound as well.
+
+Consider three possible responses.
+
+\[
+c_1(t)=\cos t
+\]
+
+\[
+c_3(t)=\cos 3t
+\]
+
+\[
+c_5(t)=\cos 5t
+\]
+
+All three obey the composition law.
+
+At any single observation time, a mixture of two of these curves can reproduce the reading of a pure curve while violating the composition law elsewhere.
+
+Here is an exact numerical witness using \(h=\arccos(1/3)\).
+
+| Response | \(p(h)\) | \(p(2h)\) | Composition law |
+|---|---:|---:|---|
+| \(\cos t\) | **2/3** | 1/9 | Pass |
+| \(\cos 3t\) | 2/27 | 529/729 | Pass |
+| \(\cos 5t\) | 242/243 | 58081/59049 | Pass |
+| \(\frac{5\cos3t+9\cos5t}{14}\) | **2/3** | 5849/6561 | Fail |
+
+The first and fourth systems are indistinguishable at the first observation.
+
+The second observation separates them.
+
+The general lower-bound proof covers every possible choice of a single observation time.
+
+## 6. What remains irreducible?
+
+There are several different answers depending on what we want to preserve.
+
+| Target | Minimum or limitation |
+|---|---|
+| Certify this composition law | Two exact probability queries under the stated assumptions |
+| Recover the certified curve | One exact probability, given the clock and promises |
+| Determine future direction from a current probability on a known curve | One additional orientation bit in the worst case |
+| Represent an arbitrary pure quantum state in \(d\) dimensions for all measurements | \(2d-2\) independent real parameters locally |
+| Determine the physical substance underlying quantum mechanics | Open |
+
+The general quantum case still requires relative phase information. For example,
+
+\[
+\psi_+=\frac{|0\rangle+|1\rangle}{\sqrt2},
+\qquad
+\psi_-=\frac{|0\rangle-|1\rangle}{\sqrt2}.
+\]
+
+Both produce identical 50/50 probabilities in the original basis. A subsequent projection onto \(\psi_+\) produces certainty for one and impossibility for the other.
+
+Something must preserve that distinction.
+
+This is also an important limitation of my new result. The two observations are exact real numbers. I established a counterexample showing that two curves can agree within arbitrarily small positive measurement tolerances at both test times and still differ by more than 35 percentage points elsewhere. Physical implementation would require additional restrictions or measurements.
+
+## 7. What I actually verified
+
+I formalized the reduction in Lean using the existing Obelisk recovery, overlap and trace results.
+
+| Result | Status |
+|---|---|
+| Scalar composition law equivalent to a two-dimensional translation space | Kernel checked, prior result |
+| Construction of normalized squared amplitudes | Kernel checked, prior result |
+| Conditional infinitesimal generator | Kernel checked, prior result |
+| Two exact observations imply the entire composition law under the stated promises | **Kernel checked** |
+| Every single observation admits a counterexample | **Kernel checked** |
+| Exact minimum of two queries | **Kernel checked** |
+| Entire certified curve recoverable from one reading | **Kernel checked** |
+| Five-system rational witness | **Verified by both native Obelisk engines** |
+| Derivation of general quantum mechanics from these premises | Open |
+
+All 48 axiom reports passed. The existing adversarial fixtures replayed unchanged.
+
+- [Compiled mathematical explanation](./wave-function-01a288f9/README.md)
+- [Lean proofs](./wave-function-01a288f9/Probe.lean)
+- [Kernel verification log](./wave-function-01a288f9/lean.log)
+- [Native verification receipt](./wave-function-01a288f9/evidence/receipt.json)
+- [Complete study archive](./wave-function-01a288f9/ReturnTest.zip)
+
+---
+
+## My interpretation
+
+The most interesting possibility is that the wave function is a minimal representation of distinctions that must survive composition.
+
+A probability describes what can be observed now.
+
+A phase preserves a distinction that can become observable later.
+
+A wave function packages both into a structure that survives transformation.
+
+That suggests a more foundational question.
+
+**What is the minimum information that must be preserved about the present so that every permissible future remains recoverable?**
+
+For this restricted system, we now have an exact answer.
+
+The outstanding question is whether the correlation positivity, continuity, clock structure and composition constraints can themselves be derived from something more primitive. That is where I would concentrate the next reduction. Those assumptions still carry substantial mathematical structure, and I would want to account for every one of them before claiming that the wave function has been derived from first principles.
+
+
+21 48.1.347 U [Compare wave function formulations](codex://threads/01a26d68-39e6-7261-bce5-6ed05c61e55f) [Compare wave function formulations](codex://threads/01a28906-7181-7b62-98e7-58f29137b6f9) [Compare wave function formulations](codex://threads/01a288e6-8421-7fd0-8c44-fc10ebb4b332)
+
+READ BACK YOUR ENTIRE SESSION AS WELL AS THESE SESSIONS AND COMPILE COMPOSE AND CONNECT ALL DOTS AND UNIFY THE WAVE FUNCTION UNDER OBELISK
+
+22 48.1.348 C I’ll read the full records of this thread and the three you linked, then trace which results actually fit together. I’ll keep the assumptions, counterexamples, and open questions visible in the unified account.
+23 48.1.429 C I found 49 completed answers across the four records, including seven compactions in the longest thread. One correction already matters for the synthesis. A hidden distinction can become visible through a later operation, but the operation may require a reference the original observer didn’t have. I’ll track those permissions explicitly.
+24 48.1.502 C I found a direct connection between the last 36-charge counterexample and the wave-function studies. The same operation that reveals the hidden bit can generate a two-state rotation if we specify how it acts between discrete exchanges. I’ll prove what that assumption buys, test a rival, and use the PDF skill to package the synthesis.
+25 48.1.541 C The connection goes further than the 36-charge example. I found a general argument that isolates a pair of response coordinates using Obelisk’s comparison rule. With explicit assumptions about mixing preparations, reversible motion, and which comparisons the motion respects, that pair has to rotate. I’ll separate this deduction from the extra step needed to recover a full quantum state.
+26 48.1.588 C The 15-charge model adds a second result. If the disjoint triples admit joint binary readings with fixed product signs, and the rotations preserve those readings’ consistency, the signs can’t be chosen arbitrarily. I’ll check every assignment and compare the surviving ones with the two-qubit Pauli table. This is a conditional reconstruction, with joint measurement as a real extra assumption.
+27 48.1.606 C The exhaustive check passed. Of 32,768 possible sign assignments, 1,024 survive the rotation constraints. They’re exactly the two-qubit Pauli assignments obtained by reversing individual answer labels. I’m writing out why the remaining assumptions are enough to recover density matrices, including a counterexample that passes every single binary test and fails a joint test.
+28 48.1.623 C I’ve connected the two phase examples. The pair that stays indistinguishable under waiting becomes the pair with opposite futures after one extra phase control. The same distinction explains why the 36-charge model changes from one observable class to six reusable states when the extra exchange is allowed.
+29 48.1.641 C The reconstruction now has matching bounds. Joint probabilities exclude matrices with negative eigenvalues. One preparation with three certain answers, together with the allowed rotations and mixing, reaches every two-qubit density matrix. I’m adding the assumptions and counterexamples beside the proof so it’s clear where each conclusion comes from.
+30 48.1.701 C The 12-page draft is rendered and visually checked. I’m testing one more connection before I finalize it. The long thread also reached 255 directions, the size of the four-qubit Pauli table. I’ll check whether the consistency argument works across that whole table or only inside its 15-label parts.
+31 48.1.769 C The four-qubit calculation exposed a gap in the first pass. The grid checks I assembled supplied 5,100 independent constraints, nine short of the target. Nine more equations follow from comparing three rotation planes of the same actor. Together they reach 5,109. I’m saving the exact constraints so the result can be checked without repeating the search.
+32 48.1.827 C The source index now covers all 49 completed answers, with the corrections attached to the results they affect. I’m checking the packaged files from a clean copy, including the four-qubit rank certificate and the diagrams in the 14-page PDF.
+33 48.1.864 A I read back all four sessions, including the material preceding the conversation compactions. There were **49 completed answers across the four threads**, covering everything from the original Schrödinger comparison to the final 36-charge countermodel.
+
+I compiled them into a single mathematical argument, reconciled the discrepancies, and pursued the connection between the discrete Obelisk geometry and continuous quantum evolution considerably further.
+
+# The Obelisk wave function
+
+[**Read the complete 14-page mathematical synthesis**](./wave-function-01a288f9/unified/output/pdf/Obelisk-Wave.pdf)
+
+[Interactive edition](./wave-function-01a288f9/unified/Wave.html) · [Detailed mathematical proofs](./wave-function-01a288f9/unified/Proof.md) · [All 49 answers reconciled](./wave-function-01a288f9/unified/Lineage.md) · [Complete verification archive](./wave-function-01a288f9/unified/Obelisk-Wave.zip)
+
+---
+
+## I. The unifying principle
+
+I would return to your original formulation.
+
+> Two fields meet at a boundary. The dualities emerge.
+
+The four investigations approached the consequences of that premise from different directions.
+
+| Session | What it established |
+|---|---|
+| [01a26d68](codex://threads/01a26d68-39e6-7261-bce5-6ed05c61e55f) | Charge, otherness, realization, historical identity, hidden distinctions, incompatible possibilities, recurrence and the emergence of Pauli comparison geometry. |
+| [01a28906](codex://threads/01a28906-7181-7b62-98e7-58f29137b6f9) | The equivalence of quantum formulations and the dependence of minimum predictive information on available operations. |
+| [01a288e6](codex://threads/01a288e6-8421-7fd0-8c44-fc10ebb4b332) | The orientation bit, shared setpoint continuation, multiplicative agreement and recovery of the cosine from repeated threshold observations. |
+| This session | The exact two-reading criterion, reconstruction of the entire calibrated response, and the limits of finite precision. |
+
+They converge on one mathematical object.
+
+Let \(h\) denote a history and \(C\) any permissible continuation.
+
+Define
+
+\[
+\boxed{
+h_1\sim h_2
+\iff
+\forall C,\quad
+p(C\mid h_1)=p(C\mid h_2)
+}
+\]
+
+Then define the predictive state as
+
+\[
+\boxed{
+\mathcal S=
+\mathcal H_{\mathrm{histories}}/{\sim}
+}
+\]
+
+This is the Obelisk recovery principle applied to the entire collection of future consequences.
+
+**The minimum state preserves every distinction that any permissible future can expose.**
+
+When the permitted futures change, the minimum state can change with them.
+
+That is the common foundation of all four investigations.
+
+---
+
+## II. The connection we were missing
+
+The longest session ended with an especially consequential counterexample.
+
+Three intervening charges,
+
+\[
+AB,\quad AC,\quad AD,
+\]
+
+could collectively conceal two different spanning distinctions.
+
+\[
+EF\qquad\text{and}\qquad ABCDEF
+\]
+
+Every internally generated comparison was blind to their difference.
+
+Introduce one additional exchange, \(ABC\).
+
+\[
+\begin{aligned}
+EF&\longrightarrow EF\\
+ABCDEF&\longrightarrow DEF
+\end{aligned}
+\]
+
+Now the existing charge \(AD\) distinguishes them.
+
+| Available information | Distinguishable states |
+|---|---:|
+| Original internal operations on the two spans | 1 |
+| Present readings across the enlarged reachable system | 5 |
+| Complete future response profiles | 6 |
+
+The other wave-function sessions found exactly this kind of phenomenon in continuous experiments.
+
+Two states give identical present probabilities. A subsequent rotation reveals their distinction.
+
+The question joining those results is therefore very precise.
+
+**Does the existing structure of otherness determine which response coordinates can evolve into one another?**
+
+I found a conditional affirmative answer.
+
+---
+
+## III. Deriving the two-dimensional plane from Obelisk
+
+Let \(B(a,b)\) be binary otherness, and let \(R(a)\) denote the complete comparison profile of charge \(a\).
+
+Use the previously established positive-pair closure condition.
+
+\[
+B(a,b)=1
+\Longrightarrow
+R(a\oplus b)=R(a)\oplus R(b)
+\]
+
+For an acting distinction \(a\), consider every charge silent to it.
+
+\[
+S_a=\{w:B(a,w)=0\}
+\]
+
+I derived the following result for separated, symmetric, positive-closed comparison systems.
+
+Whenever \(B(a,b)=1\),
+
+\[
+\boxed{
+R(y)|_{S_a}=R(b)|_{S_a}
+\iff
+y\in\{b,a\oplus b\}
+}
+\]
+
+In plain English, **exactly two charges share the active charge's entire comparison signature against everything silent to the actor.**
+
+I checked this independently across the geometries developed in the previous sessions.
+
+| Geometry | Ordered active pairs examined | Size of each resulting class |
+|---|---:|---:|
+| 15 charges | 120 | 2 |
+| 36 charges | 720 | 2 |
+| 45 directions | 720 | 2 |
+| 255 directions | 32,640 | 2 |
+
+Now introduce a signed response coordinate for each distinction. Require continuous, reversible evolution that preserves mixtures, fixes silent readings and respects the corresponding silent comparison symmetries.
+
+The preceding theorem restricts each active response to a plane.
+
+\[
+\boxed{
+\operatorname{span}\{e_b,e_{a\oplus b}\}
+}
+\]
+
+This connects directly to the two-dimensional minimum that the original wave-function investigation had identified independently.
+
+The response symmetry and completeness of those coordinates remain supplied assumptions. The dimension of the resulting active plane follows from them and the comparison structure.
+
+---
+
+## IV. Why a wave emerges
+
+Within that plane, bounded reversible evolution has very little room left.
+
+The generator must have the form
+
+\[
+G=
+\begin{pmatrix}
+0&u\\
+v&0
+\end{pmatrix}
+\]
+
+Consequently,
+
+\[
+G^2=uvI.
+\]
+
+There are three possibilities.
+
+| Condition | Consequence |
+|---|---|
+| \(uv>0\) | Exponential growth violates bounded response. |
+| \(uv=0\) | Linear drift violates bounded response unless the generator vanishes. |
+| \(uv<0\) | Oscillatory evolution. |
+
+The bounds on both response coordinates then force equal magnitudes and opposite signs.
+
+\[
+\boxed{
+G=
+\omega
+\begin{pmatrix}
+0&-1\\
+1&0
+\end{pmatrix}
+}
+\]
+
+Exponentiate.
+
+\[
+\boxed{
+U(t)=
+\begin{pmatrix}
+\cos\omega t&-\sin\omega t\\
+\sin\omega t&\cos\omega t
+\end{pmatrix}
+}
+\]
+
+We have arrived at the cosine through a different route from the previous sessions.
+
+The corresponding return response is
+
+\[
+c(t)=\cos(\omega t).
+\]
+
+Therefore the agreement law follows.
+
+\[
+\boxed{
+\frac{c(x+y)+c(x-y)}2=c(x)c(y)
+}
+\]
+
+This is precisely the equation we had been trying to derive.
+
+### Now recover the wave function
+
+Apply the existing half-time reduction.
+
+\[
+\boxed{
+\psi(t)=
+\begin{pmatrix}
+\cos(\omega t/2)\\
+i\sin(\omega t/2)
+\end{pmatrix}
+}
+\]
+
+The probability follows.
+
+\[
+\boxed{
+p(t)=\frac{1+c(t)}2
+=\cos^2(\omega t/2)
+=|\psi_0(t)|^2
+}
+\]
+
+And differentiation gives
+
+\[
+\boxed{
+i\hbar\frac{d\psi}{dt}
+=
+-\frac{\hbar\omega}{2}\sigma_x\psi
+}
+\]
+
+Schrödinger evolution.
+
+The previously independent scalar, geometric, compositional and differential results now meet.
+
+---
+
+## V. The stronger result — from 15 distinctions to two qubits
+
+I continued beyond the individual rotation.
+
+Recall the fifteen-charge geometry obtained in the longest session through two separate constructions.
+
+\[
+\binom62=15=4^2-1
+\]
+
+Consider three disjoint pairs of the six marks.
+
+\[
+AB,\quad CD,\quad EF
+\]
+
+Suppose their binary answers are jointly measurable, with a fixed product sign for that triple. Allow the sign itself to be unknown.
+
+Require active continuous rotations and the existence of a preparation giving three certain answers in at least one such triple.
+
+The rotations must now agree with one another wherever their observable consequences overlap.
+
+I derived constraints on their relative orientations and exhaustively checked every possible assignment of the fifteen product signs.
+
+| Calculation | Result |
+|---|---:|
+| Possible sign assignments | 32,768 |
+| Assignments satisfying the rotation constraints | 1,024 |
+| Assignments generated by relabeling the two-qubit Pauli answers | 1,024 |
+| Discrepancies | **0** |
+
+The two sets coincide exactly.
+
+Furthermore, every actor's rotation planes must share a common speed magnitude, with their relative orientations determined by those joint signs.
+
+This recovers the Pauli representation up to answer conventions and the free signed speed of each actor.
+
+\[
+\boxed{
+P_aP_b=(-1)^{B(a,b)}P_bP_a
+}
+\]
+
+The relationship between two charges has become the sign governing the exchange of two operators.
+
+The finite Pauli geometry itself is established mathematics. The contribution of this synthesis is the conditional argument connecting it to the response dynamics and joint constraints developed across these sessions. Related research includes [Lévay, Holweck and Saniga](https://arxiv.org/abs/1704.01598) and [Höhn and Wever's quantum reconstruction from binary questions](https://arxiv.org/abs/1511.01130).
+
+---
+
+## VI. The 255-direction result
+
+I then extended the calculation to the larger geometry from the original investigation.
+
+\[
+\boxed{255=2^8-1=4^4-1}
+\]
+
+This is the four-qubit comparison geometry.
+
+There are 5,355 commuting triples whose product signs must be reconciled.
+
+The original grid constraints I assembled fell nine independent equations short. The missing equations followed from requiring consistency among three mutually commuting representatives of active rotation planes.
+
+| Exact binary calculation | Independent dimensions |
+|---|---:|
+| Unknown triple signs | 5,355 |
+| Independent grid constraints found | 5,100 |
+| Additional rotation consistency constraints | 9 |
+| Remaining freedom | **246** |
+| Freedom from reversing individual answer conventions | **246** |
+
+Thus every surviving assignment is again equivalent to the corresponding Pauli signs under relabeling.
+
+I independently checked all **65,025 ordered comparisons** and **514,080 relative rotation conditions**.
+
+The exact binary constraint certificates are included in the archive.
+
+[Four-qubit verification source](./wave-function-01a288f9/unified/four.py) · [Results](./wave-function-01a288f9/unified/four.txt)
+
+---
+
+## VII. The unified state
+
+We can now assemble the individual signed responses into one mathematical object.
+
+For either the two- or four-qubit construction, write
+
+\[
+\boxed{
+\rho=
+\frac1d
+\left(
+I+\sum_{b=1}^{d^2-1}r_bP_b
+\right)
+}
+\]
+
+where
+
+\[
+r_b=2p_b-1
+\]
+
+and \(d=4\) or \(16\).
+
+This is where the separate Obelisk distinctions become coordinates of a single state.
+
+There is one remaining mathematical requirement before this is a density matrix.
+
+\[
+\rho\succeq0
+\]
+
+Individual bounded readings are insufficient to establish it.
+
+However, under the joint measurement requirements, an available rank-one outcome and the complete family of derived rotations, positivity follows because every rank-one projector becomes testable.
+
+The same controls applied to a certain preparation generate every pure state. Convex mixing generates every density matrix.
+
+For the four-qubit construction, this argument requires an additional maximal joint measurement setting. The smaller three-answer settings alone admit explicit countermodels with negative eigenvalues.
+
+Within these conditions, the reconstructed state space is exactly the corresponding quantum state space.
+
+For pure preparations,
+
+\[
+\boxed{\rho=|\psi\rangle\langle\psi|}
+\]
+
+The wave function is recovered up to a global phase.
+
+---
+
+## VIII. All formulations unified under Obelisk
+
+| Quantum structure | Obelisk interpretation |
+|---|---|
+| State | The information required to preserve all permissible future distinctions |
+| Observable | An available comparison |
+| Measurement | An answer to an available comparison |
+| Relative phase | Orientation information that subsequent composition can expose |
+| Superposition | A linear representation of simultaneously retained response components |
+| Interference | The consequence of recombining amplitudes before extracting probabilities |
+| Pauli commutation | The signed exchange structure associated with binary otherness, under the reconstructed representation |
+| Density matrix | The joint organization of the full set of expectation coordinates |
+| Pure wave function | A ray representing an extreme admissible state |
+| Hamiltonian | The generator of continuous reversible transformation |
+| Schrödinger equation | The differential expression of that transformation |
+| Heisenberg picture | Transferring evolution from the state to the comparison |
+| Born rule | The probability assigned to the corresponding projective outcome |
+| Entanglement | Joint state information that cannot be reconstructed from the separate local states |
+
+The central equation becomes
+
+\[
+\boxed{
+\begin{aligned}
+\rho&=\frac1d\left(I+\sum_b r_bP_b\right)\\[5pt]
+U(t)&=e^{-iHt/\hbar}\\[5pt]
+p(a,t)&=\operatorname{Tr}
+\left(P_a^{\mathrm{out}}U(t)\rho U^\dagger(t)\right)
+\end{aligned}
+}
+\]
+
+Here \(P_a^{\mathrm{out}}\) denotes the outcome projector.
+
+All three expressions have explicit roles in the Obelisk interpretation.
+
+**Distinction. Transformation. Consequence.**
+
+---
+
+## IX. What is proved, and what remains
+
+I want to be exceptionally precise about the strength of this result.
+
+| Proposition | Status |
+|---|---|
+| Minimum predictive records follow from the recovery criterion | Proved |
+| The two-dimensional scalar reduction and its conditional Schrödinger generator | Previously Lean-verified |
+| Orientation requires one additional bit on the calibrated orbit | Previously Lean-verified |
+| Two exact observations certify agreement under the specified assumptions | Previously Lean-verified |
+| Silent comparison signatures isolate active pairs | New written proof and finite checks |
+| Bounded continuous evolution on those pairs forces rotation or rest | New written proof |
+| Rotation consistency forces the Pauli sign structure in the 15- and 255-label models | New written proof and exact computational certificates |
+| The corresponding state spaces coincide with two- and four-qubit density matrices under the stated operational assumptions | New conditional mathematical reconstruction |
+| Charge and otherness alone force those operational assumptions | **Unresolved** |
+| Universal quantum mechanics for arbitrary systems, physical time, spatial Hamiltonians and measurement dynamics | **Unresolved** |
+
+The new argument has not been kernel-verified in Lean. I verified the finite computations from the extracted archive, including the independently checked constraint ranks. I did not rerun historical fixtures or modify the protected checkouts.
+
+---
+
+## X. What I think we have actually found
+
+All four sessions were approaching the same question from opposite directions.
+
+One started with the wave function and removed structure.
+
+The other started with otherness and accumulated structure.
+
+They now meet at the rotation of a pair of distinctions.
+
+\[
+\boxed{
+\begin{gathered}
+\text{Charge and otherness}\\
+\downarrow\\
+\text{Comparison profiles}\\
+\downarrow\quad\text{positive closure}\\
+\text{Indistinguishable active pairs}\\
+\downarrow\quad\text{response symmetry and continuity}\\
+\text{Two-dimensional rotation}\\
+\downarrow\\
+\text{Multiplicative agreement}\\
+\downarrow\\
+\text{Normalized amplitudes}\\
+\downarrow\quad\text{joint consistency}\\
+\text{Pauli structure}\\
+\downarrow\quad\text{complete controls and joint readout}\\
+\text{Quantum state space}\\
+\downarrow\\
+\text{Wave function and Schrödinger evolution}
+\end{gathered}
+}
+\]
+
+My proposed unified interpretation is this.
+
+> **The wave function is a representation of the minimum relational information that must remain recoverable through every permissible composition of distinctions.**
+
+We have a rigorous conditional realization of that interpretation for the systems studied here.
+
+The most consequential remaining assumption, in my judgment, is the completeness of the signed response record. The earlier harmonic counterexample now has a particularly clear explanation. Two hidden planes can agree at every discrete exchange and evolve at different rates between exchanges. Their combined reading conceals information required for subsequent evolution.
+
+That brings us directly back to the final question of the longest session.
+
+**Can two distinctions that are indistinguishable to every comparison capable of participating in their realization nevertheless possess different consequences under a permissible continuation?**
+
+If yes, the record must expand.
+
+If no, the operational state is complete.
+
+That is the precise point at which the original question of relational identity meets the mathematical necessity of a wave function.
+
+
+34 48.1.874 U 
+# Response annotations:
+Each item contains text selected from an earlier Codex response and may include a user comment. Treat items as Annotation 1, Annotation 2, and so on in array order. Use every selection as context and address every comment. For every annotation you address, include `:codex-annotation{index="N" id="ID"}`, where N is its one-based array position and ID is its exact id (omit the id attribute if absent). Do not use unstructured annotation labels.
+<response-annotations>
+[{"id":"3c49b0bb-42dd-4cbd-bd5e-5ebd63ff2c8e","text":"Can two distinctions that are indistinguishable to every comparison capable of participating in their realization nevertheless possess different consequences under a permissible continuation?","annotation":"ANSWER FORCIBLY","source":{"bodyOffsets":{"startOffset":16097,"endOffset":16288},"messageId":"msg_0ad0e3493d79b43e016b254514fdfc87d281e9ada7f4d6c440","turnId":"01a28988-3297-7661-a3fe-3836cf534bab","startOffset":16097,"endOffset":16288}}]
+</response-annotations>
+
+## My request:
+
+
+35 48.1.877 C I’ll test the strongest reading of “every comparison capable of participating.” In particular, I’ll check whether the earlier counterexample still works when the comparison that exposes the difference must come from the participants themselves.
+36 48.1.892 C The original 36-charge example fails the stronger test. One of the possible endpoints already distinguishes the two spans. I found a different example with the same preparation, actor, and detector throughout. I’ll check whether every current reading agrees and how much memory the full orbit needs.
+37 48.1.908 A :codex-annotation{index="1" id="3c49b0bb-42dd-4cbd-bd5e-5ebd63ff2c8e"}
+
+**No. If every permissible continuation is constituted exclusively by the distinctions already available to its participants, two completely indistinguishable configurations cannot subsequently produce distinguishable consequences.**
+
+I can prove that directly from the Obelisk exchange structure.
+
+And I can prove what must be missing whenever the opposite occurs.
+
+## 1. The impossibility theorem
+
+Let the complete available configuration be its table of otherness.
+
+\[
+G_{ij}=B(x_i,x_j)
+\]
+
+Allow an existing charge \(a\) to act on any selection of participants through the established exchange operation.
+
+\[
+x_i'=x_i+f_iB(x_i,a)a
+\]
+
+Here \(f_i\) determines whether the participant undergoes the exchange.
+
+Calculate the resulting otherness between any two participants.
+
+\[
+\boxed{
+G'_{ij}
+=
+G_{ij}\oplus
+G_{ia}G_{ja}(f_i\oplus f_j)
+}
+\]
+
+Look at what survives on the right-hand side.
+
+Every quantity is already available in the existing comparison table and the participation instruction.
+
+There is no dependence on an inaccessible charge identity.
+
+Consequently, if two configurations begin with identical complete comparison tables and receive the same instruction,
+
+\[
+G_1=G_2
+\quad\Longrightarrow\quad
+G'_1=G'_2.
+\]
+
+Repeat indefinitely.
+
+\[
+\boxed{
+G_1=G_2
+\quad\Longrightarrow\quad
+\forall C,\quad C(G_1)=C(G_2)
+}
+\]
+
+This survives:
+
+- Selective participation.
+- Reversible exchanges.
+- Creation of new distinctions through permitted XOR composition.
+- Arbitrarily long sequences.
+- Adaptive decisions based on previous comparison answers.
+
+I checked the exchange identity across **1,048,576 combinations**, including every actor, participant pair and participation selection in the six-mark binary space.
+
+The general proof follows by induction.
+
+## 2. The previous counterexample is now resolved
+
+Return to the two hidden distinctions from the 36-charge construction.
+
+\[
+EF,\qquad ABCDEF
+\]
+
+We previously established that every comparison generated by the intervening charges was blind to their difference.
+
+But consider one of the charges capable of participating in the original realization.
+
+\[
+\boxed{
+\begin{aligned}
+B(AE,EF)&=1\\
+B(AE,ABCDEF)&=0
+\end{aligned}
+}
+\]
+
+**The distinction was already distinguishable within the enlarged participant population.**
+
+The earlier result established blindness of the restricted middle. It never established complete indistinguishability among every possible participant.
+
+That resolves the apparent contradiction.
+
+## 3. I then attacked the stronger quantum claim
+
+Can two configurations agree on every presently accessible quantum measurement, undergo the same subsequent operation, and produce opposite results?
+
+Yes, if something participating in the evolution is missing from the observed state.
+
+I constructed an exact example.
+
+Take two equally weighted, hidden rotation rates.
+
+\[
+\omega_1=1,\qquad \omega_2=-3.
+\]
+
+Their combined signed response is
+
+\[
+\boxed{
+z(t)=\frac{e^{it}+e^{-3it}}2
+=e^{-it}\cos(2t)
+}
+\]
+
+Consider two histories.
+
+\[
+t_1=\frac{\pi}{4},
+\qquad
+t_2=\frac{5\pi}{4}.
+\]
+
+At both times,
+
+\[
+z(t_1)=z(t_2)=0.
+\]
+
+I embedded this construction in the two-qubit system. All fifteen observable Pauli expectations agree. The observed density matrices are identical.
+
+Now apply exactly the same additional displacement.
+
+\[
+\Delta t=\frac{3\pi}{4}.
+\]
+
+| | History 1 | History 2 |
+|---|---:|---:|
+| Present observable expectations | Identical | Identical |
+| Present return probability | 50% | 50% |
+| Additional displacement | \(3\pi/4\) | \(3\pi/4\) |
+| Subsequent return probability | **0%** | **100%** |
+
+Where did the distinction survive?
+
+In the relationship between the hidden rotation rate and the observed system.
+
+Even the hidden rotation rates have identical marginal distributions in both histories. Their **correlations** differ.
+
+I also established the exact minimum repair for this particular orbit. Four histories collide at the zero response, and subsequent operations distinguish all four. Two additional binary digits are necessary and sufficient for complete future prediction when the elapsed phase is unavailable.
+
+## 4. The fundamental necessity
+
+We can now state the result independently of any particular geometry.
+
+Let \(R\) be everything currently retained.
+
+Let \(T\) be any permissible transformation.
+
+Then
+
+\[
+\boxed{
+\begin{aligned}
+&\text{Complete predictive sufficiency}\\
+&\quad\Longleftrightarrow\\
+&R(x)=R(y)\implies R(Tx)=R(Ty)
+\quad\forall T.
+\end{aligned}
+}
+\]
+
+If a future distinction appears, at least one of the following must hold.
+
+1. A distinction survived outside the retained record.
+2. A relationship between participants survived outside their individual records.
+3. The continuation consumed additional information.
+4. A restriction on admissible histories prevented their independent recombination.
+
+Under deterministic evolution constituted entirely by the retained comparisons, a new distinguishable consequence cannot arise from identical complete records.
+
+---
+
+## 5. What this means for the wave function
+
+This gives us a considerably stronger way to formulate the wave-function problem.
+
+We no longer have to begin by asking why a particle possesses a wave function.
+
+We can ask:
+
+**What is the smallest collection of distinctions closed under every permissible transformation?**
+
+Write
+
+\[
+\mathcal D_0=\text{currently observable distinctions}.
+\]
+
+Recursively include every distinction that can become observable through a permitted operation.
+
+\[
+\mathcal D_{n+1}
+=
+\mathcal D_n
+\cup
+\{d\circ T:d\in\mathcal D_n,\ T\text{ permissible}\}.
+\]
+
+Then
+
+\[
+\boxed{
+\mathcal D_\infty=\bigcup_{n\geq0}\mathcal D_n
+}
+\]
+
+is the smallest such closed collection for finite continuations.
+
+Two histories agreeing on every member of this collection can never subsequently be distinguished by those operations.
+
+Within standard pure-state quantum mechanics, when all projective measurements are available, the resulting equivalence classes are precisely the rays represented by wave functions.
+
+Within our finite Obelisk constructions, the same procedure produces the minimum reusable relational record.
+
+That is the unification.
+
+### Verification
+
+- [Complete mathematical deduction](./wave-function-01a288f9/continuation/Result.md)
+- [Exact computational verification](./wave-function-01a288f9/continuation/check.py)
+- [Calculated results](./wave-function-01a288f9/continuation/check.txt)
+
+The new results are written proofs with exact computational checks. I have not kernel-verified them in Lean.
+
+---
+
+**My strongest conclusion is that predictive completeness is compulsory whenever the permitted transformations are entirely constituted by the available distinctions.**
+
+The remaining issue is whether that condition itself follows from your original premise.
+
+If charges are constituted exclusively by their otherness, and every permissible transformation is likewise constituted exclusively by that otherness, then the answer follows necessarily.
+
+There is nowhere else for a difference in consequence to come from.
+
+The next foundational question is therefore whether **the otherness constituting a charge must also constitute every possible transformation of that charge.**
+
+That is the precise remaining separation between relational identity and relational dynamics.
+
+
+38 48.1.920 U 
+# Response annotations:
+Each item contains text selected from an earlier Codex response and may include a user comment. Treat items as Annotation 1, Annotation 2, and so on in array order. Use every selection as context and address every comment. For every annotation you address, include `:codex-annotation{index="N" id="ID"}`, where N is its one-based array position and ID is its exact id (omit the id attribute if absent). Do not use unstructured annotation labels.
+<response-annotations>
+[{"id":"be6077c8-f7a1-4a58-9689-abac42d113ac","text":"The next foundational question is therefore whether the otherness constituting a charge must also constitute every possible transformation of that charge.","annotation":"answer forcibly","source":{"bodyOffsets":{"startOffset":7196,"endOffset":7350},"messageId":"msg_0a0d31e32a205d8f016b2552de7bfc87d284cafa11cf0bbcbc","turnId":"01a289ca-50da-7260-913b-3758af586f7d","startOffset":7196,"endOffset":7350}}]
+</response-annotations>
+
+## My request:
+
+
+39 48.1.924 C I’ll test whether the same complete table can support two different active, reversible laws even when every charge is uniquely identified and neither law uses hidden state or privileged names.
+40 48.1.937 C I found a stronger result than the earlier exchange argument. If every actual move must lead to a positively related charge, symmetry alone rules out moving a silent target. I’ll check whether that also forces the destination of an active move, and which assumptions still let a rival law survive.
+41 48.1.967 C I found two reversible laws on the 15-charge table that give the same first move, `AB → AC`. Repeating the first law returns to `AB`. Repeating the second reaches `BC`. I’m checking whether those are the only possibilities under the same movement rule.
+42 48.1.1003 C The enumeration corrected my first count. Five reversible transformations can produce `AB → AC`. Exactly two can be selected from that ordered move without privileging any unused mark. I also found that specifying one acting charge in advance narrows the answer further.
+43 48.1.1013 A :codex-annotation{index="1" id="be6077c8-f7a1-4a58-9689-abac42d113ac"}
+
+**No. The otherness constituting a charge does not, by itself, determine every possible transformation of that charge.**
+
+But I have derived a considerably stronger necessity.
+
+**A charge cannot select a positive transformation of itself through its own relational constitution alone. Another distinction is required. And once that distinction is supplied, we can force the elementary Obelisk exchange law under remarkably few additional conditions.**
+
+## 1. Prove that a charge cannot move itself
+
+Start with our existing comparison structure.
+
+\[
+B(x,y)\in\{0,1\}
+\]
+
+Require symmetry, silent self-comparison, distinct relational profiles and our previous positive-pair closure condition.
+
+\[
+B(x,y)=1
+\implies
+R(x+y)=R(x)\oplus R(y)
+\]
+
+Now suppose a charge determines its own transformation.
+
+\[
+x\longrightarrow F(x)
+\]
+
+Require that this determination respect every symmetry of its relational constitution. No privileged names or external coordinates.
+
+Consider the previously established exchange symmetry associated with \(x\).
+
+\[
+T_x(y)=
+\begin{cases}
+y+x & B(x,y)=1\\
+y & B(x,y)=0
+\end{cases}
+\]
+
+Because nothing is other to itself,
+
+\[
+T_x(x)=x.
+\]
+
+The input remains completely unchanged under this symmetry.
+
+Consequently, the output must also remain unchanged.
+
+\[
+F(T_x(x))=T_x(F(x))
+\]
+
+Therefore,
+
+\[
+F(x)=T_x(F(x)).
+\]
+
+But the exchange fixes precisely those charges silent to \(x\).
+
+Hence
+
+\[
+\boxed{B(x,F(x))=0}
+\]
+
+This has an immediate consequence.
+
+If an actual change must constitute positive otherness between the previous and subsequent charge, then
+
+\[
+\boxed{F(x)=x}
+\]
+
+**A charge cannot determine its own positive change exclusively from its unmarked relational identity.**
+
+This does not require probability, time, amplitude, reversibility or a prescribed equation of motion.
+
+It requires the stated relational structure and symmetry-respecting determination.
+
+---
+
+## 2. Introduce exactly one other distinction
+
+Now allow another charge \(a\) to participate.
+
+\[
+x\longrightarrow F(a,x)
+\]
+
+I derived the following classification.
+
+### When the two charges are silent
+
+\[
+B(a,x)=0
+\]
+
+The exchange symmetry \(T_x\) fixes both inputs.
+
+The preceding argument applies again.
+
+\[
+\boxed{F(a,x)=x}
+\]
+
+**Locality of the elementary response follows from the symmetry and positive-movement requirements.**
+
+We no longer need to independently prescribe that silent participants remain unchanged.
+
+### When the two charges distinguish one another
+
+\[
+B(a,x)=1
+\]
+
+Their combined distinction exists.
+
+\[
+c=a+x
+\]
+
+I proved that precisely three possible destinations survive the symmetry and positive-movement requirements.
+
+\[
+\boxed{F(a,x)\in\{x,a,a+x\}}
+\]
+
+| Destination | Interpretation |
+|---|---|
+| \(x\) | No change |
+| \(a\) | The target becomes identical to the actor |
+| \(a+x\) | The distinction between actor and target becomes the transformed target |
+
+Every other destination is excluded.
+
+### Why?
+
+Every charge \(w\) silent to both inputs generates a symmetry fixing those inputs.
+
+Consequently,
+
+\[
+B(w,a)=B(w,x)=0
+\implies
+B(w,F(a,x))=0.
+\]
+
+The destination must remain silent to everything silent to both participants.
+
+Combining that condition with positive-pair closure and separation of relational identities leaves exactly the three destinations above.
+
+I independently checked the candidate bound across all four relevant geometries.
+
+| Charge system | Ordered inputs checked | Positive inputs | Possible changed destinations per positive input |
+|---|---:|---:|---:|
+| 15 | 225 | 120 | 2 |
+| 36 | 1,296 | 720 | 2 |
+| 45 | 2,025 | 720 | 2 |
+| 255 | 65,025 | 32,640 | 2 |
+
+The two possible changed destinations are the actor and the combined distinction.
+
+---
+
+## 3. Force the transformation
+
+Now require that the encounter preserve the separate identities of the actor and target.
+
+This eliminates
+
+\[
+F(a,x)=a.
+\]
+
+Require an actual positive change somewhere in the connected component.
+
+This eliminates the universally idle law.
+
+What remains?
+
+\[
+\boxed{
+F(a,x)=
+\begin{cases}
+x & B(a,x)=0\\
+x+a & B(a,x)=1
+\end{cases}
+}
+\]
+
+Or, compactly,
+
+\[
+\boxed{F(a,x)=x+B(a,x)a}
+\]
+
+**The Obelisk exchange law.**
+
+I also established that the choice propagates throughout each connected component because the comparison symmetries can carry every ordered positive pair to every other ordered positive pair within that component.
+
+This is stronger than our previous derivation of the exchange law.
+
+| Assumption | Required in this derivation? |
+|---|:---:|
+| Prescribed exchange equation | No |
+| Assumed reversibility | No |
+| Assumed preservation of every comparison by the update | No |
+| Assumed inactivity of silent participants | No |
+| Probability | No |
+| Clock | No |
+| Hilbert space | No |
+| Symmetric, separated comparison structure | Yes |
+| Positive-pair distinction closure | Yes |
+| Symmetry-respecting determination | Yes |
+| Positive movement when a change occurs | Yes |
+| Preservation of separate actor and target identities | Yes |
+| Some actual activity | Yes |
+
+Once those conditions hold, reversibility itself follows.
+
+\[
+T_a(T_a(x))=x.
+\]
+
+We have therefore derived reversibility from weaker conditions within this model.
+
+---
+
+## 4. Why the original unconditional proposition still fails
+
+I wanted an adversarial example that eliminated the easy explanation of an idle universe.
+
+I returned to our fifteen-charge geometry and enumerated all **720 comparison-preserving symmetries**.
+
+I required every changed charge to move through positive otherness.
+
+Exactly 56 transformations survived.
+
+| Transformation | Number |
+|---|---:|
+| Identity | 1 |
+| Involutive exchanges | 15 |
+| Three-cycles | 40 |
+| **Total** | **56** |
+
+Every nonidentity transformation is active, reversible and preserves the entire comparison structure.
+
+Now suppose we observe exactly the same initial transformation.
+
+\[
+AB\longrightarrow AC
+\]
+
+What happens if we apply that same transformation again?
+
+There are five possibilities.
+
+| Transformation of the underlying marks | First movement | Second movement |
+|---|---|---|
+| \((B\,C)\) | \(AB\rightarrow AC\) | \(AC\rightarrow AB\) |
+| \((A\,C\,B)\) | \(AB\rightarrow AC\) | \(AC\rightarrow BC\) |
+| \((B\,C\,D)\) | \(AB\rightarrow AC\) | \(AC\rightarrow AD\) |
+| \((B\,C\,E)\) | \(AB\rightarrow AC\) | \(AC\rightarrow AE\) |
+| \((B\,C\,F)\) | \(AB\rightarrow AC\) | \(AC\rightarrow AF\) |
+
+Remove every possibility that privileges an otherwise indistinguishable unused mark.
+
+Exactly two remain.
+
+### Law I — Exchange
+
+\[
+AB\rightarrow AC\rightarrow AB
+\]
+
+### Law II — Circulation
+
+\[
+AB\rightarrow AC\rightarrow BC
+\rightarrow AB
+\]
+
+Both laws can be specified intrinsically from the ordered initial movement. Both preserve the complete otherness table. Both are reversible. Both respect relabeling.
+
+Their consequences differ.
+
+\[
+\begin{aligned}
+B(AB,AB)&=0\\
+B(AB,BC)&=1
+\end{aligned}
+\]
+
+One additional binary distinction is necessary and sufficient to distinguish these two candidate laws, given access to the retained initial charge and the subsequent outcome.
+
+That refutes the claim that relational constitution uniquely determines dynamics.
+
+---
+
+## 5. The deeper connection between the two transformations
+
+Consider the distinction between the initial and subsequent charge.
+
+\[
+d=AB\oplus AC=BC.
+\]
+
+Now compare what happens to that distinction under the two canonical laws.
+
+| | Exchange | Circulation |
+|---|---|---|
+| \(AB\) | \(AC\) | \(AC\) |
+| \(AC\) | \(AB\) | \(BC\) |
+| \(BC\) | \(BC\) | \(AB\) |
+| Combined distinction | Preserved | Transformed |
+| Period | 2 | 3 |
+
+There is the exact remaining freedom.
+
+\[
+\boxed{
+\begin{gathered}
+\text{Does the distinction constituting a transformation}\\
+\text{remain fixed during that transformation?}
+\end{gathered}
+}
+\]
+
+If it must remain fixed, exchange is forced among these two laws.
+
+If it must itself change, circulation is forced.
+
+This connects directly to our earlier investigations of participation, the persistence of distinctions, the orientation of histories and the hidden information required for subsequent evolution.
+
+---
+
+## 6. Return to the wave function
+
+We now have a considerably sharper foundational sequence.
+
+\[
+\boxed{
+\begin{gathered}
+\text{Charge and otherness}\\
+\downarrow\\
+\text{Relational identity}\\
+\downarrow\\
+\text{Impossibility of autonomous positive change}\\
+\downarrow\\
+\text{Necessity of another distinction for such change}\\
+\downarrow\\
+\text{Three possible elementary responses}\\
+\downarrow\quad\text{activity and non-merger}\\
+\text{Forced exchange}\\
+\downarrow\\
+\text{Reversibility}\\
+\downarrow\quad\text{continuous response assumptions}\\
+\text{Rotation}\\
+\downarrow\\
+\text{Wave function}
+\end{gathered}
+}
+\]
+
+The assumptions underlying the upper and lower portions of this sequence remain distinct. In particular, continuous response, complete predictive coordinates and the joint measurement conditions from the previous reconstruction have yet to be derived.
+
+### Verification
+
+- [Complete mathematical derivation](./wave-function-01a288f9/transformation/Result.md)
+- [Exhaustive computational classification](./wave-function-01a288f9/transformation/classify.py)
+- [Verified results](./wave-function-01a288f9/transformation/checks.txt)
+
+The general results are written mathematical proofs. The finite classification passed independent exact enumeration. They have not yet been kernel-verified in Lean.
+
+---
+
+## My conclusion
+
+The otherness constituting a charge constrains its possible transformations. Under the stated conditions, it can determine the entire form of an elementary encounter once the acting distinction is specified.
+
+But it cannot independently select that encounter.
+
+And the most interesting result is that **the transformation of a charge can be forced to become the very distinction between that charge and the charge acting upon it.**
+
+\[
+\boxed{x'=x+a}
+\]
+
+That is a direct mathematical connection between identity, difference and transformation.
+
+The next foundational question I would attack is now considerably more precise.
+
+**If a distinction is constituted exclusively by the otherness between its participants, can it remain the same distinction while transforming those participants, without requiring another distinction to preserve its identity?**
+
+Because if it cannot, the supposed fixed actor becomes another dynamical participant.
+
+And that may be where the necessity of circulation, rather than simple exchange, begins.
+44 48.1.1023 U 
+# Response annotations:
+Each item contains text selected from an earlier Codex response and may include a user comment. Treat items as Annotation 1, Annotation 2, and so on in array order. Use every selection as context and address every comment. For every annotation you address, include `:codex-annotation{index="N" id="ID"}`, where N is its one-based array position and ID is its exact id (omit the id attribute if absent). Do not use unstructured annotation labels.
+<response-annotations>
+[{"id":"166e85c0-9035-4d8c-82e8-353c773dfa37","text":"If a distinction is constituted exclusively by the otherness between its participants, can it remain the same distinction while transforming those participants, without requiring another distinction to preserve its identity?","annotation":"answer forcibly and finally using obelisk algorithm","source":{"bodyOffsets":{"startOffset":10465,"endOffset":10689},"messageId":"msg_0ad0e3493d79b43e016b2558575ce087d2a851766c642af8fb","turnId":"01a289de-8cc0-7781-8b98-8426a2655396","startOffset":10465,"endOffset":10689}}]
+</response-annotations>
+
+## My request:
+
+
+45 48.1.1024 C I’ll use the Obelisk algorithm to test whether the participants alone can preserve their distinction through an actual change. I’ll separate recovering the distinction from recovering which participant started on which side.
+46 48.1.1109 C The earlier controls replayed successfully, including the exchange-versus-circulation case. I’m now testing a stricter question. If both participants change and their full comparison difference survives, can their own relation select a completely new pair, or can it only swap them?
+47 48.1.1186 C The two-participant case gives a direct answer. Each participant can take the other’s place while the full difference stays exactly the same. I’m checking the stronger uniqueness claim in Lean and using both Obelisk engines to measure what extra information it takes to recover the pair or its history.
+48 48.1.1241 C Lean verified that the full difference determines the exchange rule and that the rule’s moving participants recover that difference. In the 15-charge model, four different unordered pairs share each difference. I’m checking the last step of the proof that rules out selecting a different pair without introducing an extra choice.
+49 48.1.1285 A :codex-annotation{index="1" id="166e85c0-9035-4d8c-82e8-353c773dfa37"}
+
+# Yes. A distinction can preserve itself through the very transformation it produces.
+
+I ran the Obelisk algorithm, constructed the mathematical proof, verified it in Lean, and tested the competing possibilities.
+
+**The distinction can constitute its own transformation without requiring another distinction to preserve its identity.**
+
+And under the relational assumptions we have been developing, the form of that transformation is forced.
+
+It is exchange.
+
+---
+
+## 1. Start with otherness
+
+Let two participants be \(A\) and \(B\).
+
+Let their identities be constituted by their respective relationships to everything capable of distinguishing them.
+
+Write those relational identities as \(R(A)\) and \(R(B)\).
+
+Their complete distinction is
+
+\[
+\boxed{D=R(A)\oplus R(B)}
+\]
+
+Here \(\oplus\) is Boolean addition, or XOR.
+
+\(D\) specifies every comparison on which the two participants disagree.
+
+Now allow that distinction to act upon both participants.
+
+\[
+\begin{aligned}
+R(A')&=R(A)\oplus D\\
+R(B')&=R(B)\oplus D
+\end{aligned}
+\]
+
+Substitute the definition of \(D\).
+
+\[
+\begin{aligned}
+R(A')&=R(A)\oplus R(A)\oplus R(B)\\
+R(B')&=R(B)\oplus R(A)\oplus R(B)
+\end{aligned}
+\]
+
+Everything appearing twice cancels.
+
+\[
+\boxed{
+\begin{aligned}
+A'&=B\\
+B'&=A
+\end{aligned}}
+\]
+
+Now reconstruct the distinction from the transformed participants.
+
+\[
+\begin{aligned}
+D'
+&=R(A')\oplus R(B')\\
+&=R(B)\oplus R(A)\\
+&=D
+\end{aligned}
+\]
+
+Therefore,
+
+\[
+\boxed{D'=D}
+\]
+
+Both participants have changed.
+
+The distinction constituting their transformation has remained exactly the same.
+
+No additional distinction was required to reconstruct it.
+
+---
+
+## 2. The smallest possible realization
+
+We can eliminate everything except the two participants.
+
+Their entire comparison table is
+
+| | A | B |
+|---|---:|---:|
+| **A** | 0 | 1 |
+| **B** | 1 | 0 |
+
+Their identities and distinction evolve as follows.
+
+| | Before | Transformation | After |
+|---|---|---|---|
+| A | 01 | \(\oplus 11\) | 10 |
+| B | 10 | \(\oplus 11\) | 01 |
+| **Distinction** | **11** | | **11** |
+
+There is no third participant.
+
+There is no external reference needed to reconstruct the distinction.
+
+There is no independently stored representation of its identity.
+
+The participants themselves continue to constitute it.
+
+\[
+\boxed{
+\underbrace{(A,B)}_{\text{constitution}}
+\;\longrightarrow\;
+\underbrace{D}_{\text{distinction}}
+\;\longrightarrow\;
+\underbrace{(B,A)}_{\text{transformation}}
+\;\longrightarrow\;
+\underbrace{D}_{\text{reconstitution}}
+}
+\]
+
+This resolves the apparent infinite regress in which every preserved distinction would require another distinction to preserve it.
+
+**Self-preservation is possible through reciprocal transformation.**
+
+---
+
+## 3. Can the distinction produce an entirely new pair while remaining itself?
+
+This is where I pushed the algorithm further.
+
+Suppose
+
+\[
+(A,B)\longrightarrow(C,E)
+\]
+
+with
+
+\[
+R(A)\oplus R(B)=R(C)\oplus R(E).
+\]
+
+Could the original distinction intrinsically select two completely different participants to embody itself?
+
+I proved the following stronger result.
+
+### Theorem — Preservation under intrinsic transformation
+
+Assume the established Boolean relational model has these properties.
+
+- Comparisons are symmetric.
+- Nothing distinguishes itself.
+- Complete relational profiles distinguish different participants.
+- The XOR of positively related profiles is represented within the system.
+- The transformation respects relabelings that preserve all available relational information.
+- Both the original and resulting pairs compare positively.
+
+Then any deterministically selected pair preserving the complete original distinction satisfies
+
+\[
+\boxed{
+(C,E)\in\{(A,B),(B,A)\}
+}
+\]
+
+Consequently, if transformation actually occurs,
+
+\[
+\boxed{(C,E)=(B,A)}
+\]
+
+**Exchange is the unique nontrivial possibility under those assumptions.**
+
+I verified this general theorem in Lean as `SelfContrast.noReplacement`.
+
+The proof even allows the transformation to select an unordered output pair. It does not require assuming that the transformation itself is reversible.
+
+---
+
+## 4. What the Obelisk algorithm actually recovered
+
+I ran both native Obelisk engines against the 15-charge geometry developed in our previous work.
+
+The calculation covered all 120 ordered positive pairs and their 960 candidate outputs preserving the complete distinction.
+
+For every input, exactly two intrinsically selectable ordered outputs survived.
+
+| Transformation | Preserves the distinction | Requires an additional choice |
+|---|---|---|
+| Identity | Yes | No |
+| Exchange | Yes | No |
+| Replacement by another realizing pair | Yes | Yes |
+| Earlier three-participant circulation | No, in the tested construction | — |
+
+The algorithm also established the exact information requirements.
+
+| What is available | What must be recovered | Minimum additional bits |
+|---|---|---:|
+| Complete distinction | Its canonical exchange operation | **0** |
+| Mutual positive comparison alone | Which complete distinction exists | 4 |
+| Complete distinction | Which unordered pair realizes it | 2 |
+| Complete distinction | Which ordered pair realizes it | 3 |
+| Unordered pair | Original orientation | 1 |
+| Preserved distinction | Whether exchange occurred or nothing happened | **1** |
+
+The first and last results are particularly important.
+
+**Preserving the distinction costs zero additional bits.**
+
+**Distinguishing its transformation from its inactivity costs one additional bit when both are permissible.**
+
+That is an exact separation between identity and history.
+
+---
+
+## 5. The distinction and its transformation determine one another
+
+There is an even stronger connection.
+
+Let \(T_D\) denote the canonical transformation generated by the distinction \(D\).
+
+For every participant \(x\),
+
+\[
+R(T_Dx)=R(x)\oplus D(x)D.
+\]
+
+Here \(D(x)\) determines whether \(x\) participates in the exchange.
+
+The operation fixes every participant that cannot distinguish the original pair and transforms every participant that can.
+
+Conversely, given the transformation, we can reconstruct the distinction by asking which participants it moves.
+
+\[
+\boxed{
+D(x)=
+\begin{cases}
+0 & T_D(x)=x\\
+1 & T_D(x)\ne x
+\end{cases}}
+\]
+
+Therefore, whenever the canonical exchange is total,
+
+\[
+\boxed{D\;\longleftrightarrow\;T_D}
+\]
+
+Each determines the other exactly.
+
+I verified both directions using the Obelisk recovery and witness-exchange results.
+
+This gives us a precise mathematical sense in which **a distinction can be expressed as a transformation, and a transformation can be expressed as a distinction.**
+
+---
+
+## 6. What this means for the emergence of time
+
+Apply the operation repeatedly.
+
+\[
+\begin{array}{c|cc|c}
+n&A_n&B_n&D_n\\
+\hline
+0&A&B&D\\
+1&B&A&D\\
+2&A&B&D\\
+3&B&A&D\\
+4&A&B&D
+\end{array}
+\]
+
+We obtain
+
+\[
+T_D^2=I.
+\]
+
+Exchange supplies a period-two structure.
+
+But there is an important consequence. From the perspective of the preserved distinction alone,
+
+\[
+D_0=D_1=D_2=D_3=\cdots
+\]
+
+No observation of that invariant can establish whether anything has happened.
+
+Even an infinite sequence of observations of \(D\) cannot distinguish repeated exchange from permanent rest.
+
+To establish that the system has changed, some comparison must retain a difference between its earlier and later realizations.
+
+That is where an additional distinction becomes necessary.
+
+| Capacity | Additional distinction required? |
+|---|---|
+| Existence of the original distinction | No |
+| Preservation of its relational identity | No |
+| Reciprocal transformation | No |
+| Reconstitution after transformation | No |
+| Recognition that transformation occurred | **Yes, if inactivity is also possible** |
+| Retention of transformation history | **Yes** |
+
+The mathematical result supports a foundational distinction between **the possibility of change and the realization of observable history.**
+
+It does not independently derive physical time or establish that an exchange must spontaneously occur.
+
+---
+
+## 7. Connect this back to the wave function
+
+The elementary exchange has the matrix representation
+
+\[
+X=
+\begin{pmatrix}
+0&1\\
+1&0
+\end{pmatrix}.
+\]
+
+It satisfies
+
+\[
+X^2=I.
+\]
+
+Its two eigenmodes are
+
+\[
+\begin{aligned}
+|+\rangle&=\frac{|A\rangle+|B\rangle}{\sqrt2}\\
+|-\rangle&=\frac{|A\rangle-|B\rangle}{\sqrt2}.
+\end{aligned}
+\]
+
+Under exchange,
+
+\[
+\begin{aligned}
+X|+\rangle&=|+\rangle\\
+X|-\rangle&=-|-\rangle.
+\end{aligned}
+\]
+
+One mode remains unchanged.
+
+The other reverses sign.
+
+If we now supply a complex Hilbert-space representation and a continuous unitary evolution generated by this exchange, we obtain
+
+\[
+U(t)=e^{-i\omega tX}
+\]
+
+and therefore
+
+\[
+U(t)=I\cos(\omega t)-iX\sin(\omega t).
+\]
+
+Applying this to an initial participant gives
+
+\[
+\boxed{
+|\psi(t)\rangle
+=
+\cos(\omega t)|A\rangle
+-i\sin(\omega t)|B\rangle
+}
+\]
+
+which satisfies the Schrödinger equation
+
+\[
+\boxed{
+i\hbar\frac{d}{dt}|\psi(t)\rangle
+=
+\hbar\omega X|\psi(t)\rangle
+}
+\]
+
+This connects our original question about the reducibility of the wave function directly to the relational result.
+
+The elementary exchange has been derived under the stated Obelisk assumptions. Complex amplitudes, continuous evolution, the frequency scale and the Born probability rule remain additional mathematical or physical inputs. This proof does not establish their inevitability.
+
+---
+
+## 8. Verification
+
+The general results compiled successfully in Lean using the existing read-only Obelisk cache. The proof uses no custom axioms or placeholders. Both native engines agreed on all six recovery calculations, including checked SHA-256 replays.
+
+- [Complete mathematical deduction](file:///Users/will/Developer/obelisk-v6-wt/wave-function-01a288f9/self-preservation/Result.md)
+- [Lean-verified proofs](file:///Users/will/Developer/obelisk-v6-wt/wave-function-01a288f9/self-preservation/Probe.lean)
+- [Lean verification and axiom report](file:///Users/will/Developer/obelisk-v6-wt/wave-function-01a288f9/self-preservation/lean.log)
+- [Native Obelisk calculation](file:///Users/will/Developer/obelisk-v6-wt/wave-function-01a288f9/self-preservation/native.py)
+- [Exact computational results](file:///Users/will/Developer/obelisk-v6-wt/wave-function-01a288f9/self-preservation/native.log)
+- [Replayed adversarial controls](file:///Users/will/Developer/obelisk-v6-wt/wave-function-01a288f9/self-preservation/replay/checks.log)
+
+---
+
+# Final conclusion
+
+The question was whether a distinction constituted exclusively by the otherness between its participants can remain the same distinction while transforming those participants, without another distinction preserving its identity.
+
+**Yes.**
+
+Its own difference can be the operation by which its participants exchange identities.
+
+\[
+\boxed{
+\begin{gathered}
+D=A\oplus B\\[4pt]
+A'=A\oplus D=B\\
+B'=B\oplus D=A\\[4pt]
+D'=A'\oplus B'=D
+\end{gathered}
+}
+\]
+
+Here \(A\) and \(B\) denote their complete relational profiles.
+
+Under the stated symmetry and closure conditions, if the distinction preserves itself and intrinsically selects a nontrivial transformation of its participants, exchange is forced.
+
+The extra distinction enters when the system must establish **that the exchange happened**.
+
+That is the precise result.
+
+**Otherness can preserve itself through change. Another distinction is required to remember the change when the preserved otherness is all that remains available.**
+
+
+50 48.1.1294 U READ BACK EVERY SINGLE TURN EVERY WORD OF THIS SESSION AND WEAVE IT ALL TOGETHER CONNECT ALL THE DOTS COMPILE AND COMPOSE AND SYNTHESIZE WITH THE IRREDUCIBLE FOUNDATIONAL OBJECTS AND MODELS AND THEOREMS ETC
+
+51 48.1.1295 C I’ll read the session from the saved transcript, including the turns before compaction, and check the proofs and calculations it points to. Then I’ll compose a single account that separates what Obelisk forces from what the quantum models add.
+52 48.1.1352 C I recovered the two opening answers from the parent thread and the five later answers from this branch, including both compactions. One point needs a correction in the synthesis. An unsigned exchange, a signed rotation of responses, and a transformation of amplitudes have different periods. I’ll use the PDF skill to show exactly how they fit together.
+53 48.1.1403 C I found a way to make “irreducible” precise across two of the models. With one fixed detector in the 15-label geometry, three selectable exchanges can identify any single charge. Recovering every coordinate of an arbitrary mixed quantum state takes five selectable Pauli controls. I checked every control set through size five and found the corresponding seven-versus-nine result for 255 labels.
+54 48.1.1428 C The opening chapters now distinguish three things the earlier answers sometimes called “identity” — the difference itself, the pair that realizes it, and the history of their exchange. Each has a different recovery cost. I’m carrying that distinction through the scalar and quantum proofs.
+55 48.1.1444 C The scalar proof and its limits are in the draft. Two exact readings can certify the law under the stated clock and positivity assumptions. I’ve included the counterexample showing why measurements with any positive tolerance can still miss a large difference later.
+56 48.1.1455 C The quantum reconstruction now includes the tests that show why its assumptions matter. I’ve kept the examples of matrices that pass every available coarse test yet fail a rank-one test, and I’ve separated the exact sign calculations from the written proof of positivity.
+57 48.1.1504 C The 16-page edition is rendered. I also checked whether forming new actors from existing positive pairs could lower the control counts. Each such exchange is already a sequence of three available exchanges, so it adds no reachable detector questions. I’m finishing the source guide and checking the links and proof records.
+58 48.1.1513 A # OBELISK — The irreducible foundations of the wave function
+
+I read back the complete conversational history of this session, including the two answers inherited from the original thread, the five subsequent answers, your annotations, the intervening corrections and the material preceding both conversation compactions.
+
+I also reconciled it with the earlier four-session synthesis and its 49-answer research index.
+
+I have compiled everything into a **16-page mathematical synthesis**, including a further theorem connecting relational identity, accessible transformations and quantum state reconstruction.
+
+### The compiled investigation
+
+[**Read Obelisk — The Irreducible Foundations of the Wave Function (PDF)**](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288f9/synthesis-final/output/pdf/Obelisk-Foundations.pdf)
+
+[Full mathematical text](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288f9/synthesis-final/Foundations.md) · [Source guide and proof boundaries](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288f9/synthesis-final/Guide.md) · [New computational verification](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288f9/synthesis-final/controls.log) · [Earlier 49-answer synthesis](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288f9/unified/Lineage.md)
+
+---
+
+# I. The original premise
+
+Return to your original formulation.
+
+> **Two fields meet at a boundary. The dualities emerge.**
+
+Every investigation in this session has approached the consequences of that premise from a different direction.
+
+We began with Schrödinger's equation and attempted to remove its mathematical scaffolding.
+
+We subsequently began with otherness and attempted to establish how much mathematical structure could emerge from it.
+
+Those investigations now meet.
+
+The intersection is the relationship between **distinction, transformation, preservation and recoverability**.
+
+The most important result of the entire investigation, in my judgment, is that these four concepts can be connected mathematically without initially assuming a wave function.
+
+---
+
+# II. The irreducible foundational objects
+
+We have to distinguish the objects introduced by the model from the objects subsequently derived within it.
+
+| Object | Mathematical representation | Function |
+|---|---|---|
+| Participant | \(x\) | Something capable of entering a comparison |
+| Otherness | \(B(x,y)\) | Whether two participants compare positively |
+| Relational identity | \(R(x)=B(\cdot,x)\) | Everything the available population can say about \(x\) |
+| Distinction | \(D(x,y)=R(x)\oplus R(y)\) | Where their relational identities disagree |
+| Participation | \(D(z)\) | Whether a particular participant detects that distinction |
+| Transformation | \(T_D\) | The action associated with the distinction |
+| Composition | \(T_2\circ T_1\) | The consequences of successive transformations |
+| History | \(h\) | A realization through successive operations |
+| Continuation | \(C\) | A permissible future operation or experiment |
+| Predictive state | \([h]\) | Everything that must survive to determine future answers |
+
+The first objects describe the relational model.
+
+The subsequent objects describe what becomes possible when those relations can participate in transformations.
+
+The final object gives us the general mathematical definition of an irreducible predictive state.
+
+## The foundational distinction
+
+We have repeatedly encountered the difference between four questions.
+
+1. **What exists?**
+2. **What distinguishes it?**
+3. **What can transform it?**
+4. **What must survive that transformation?**
+
+Each requires its own proof.
+
+The session has supplied substantial answers to the last three within particular mathematical models.
+
+---
+
+# III. The master theorem of Obelisk
+
+Everything begins with the recovery criterion.
+
+Let \(R\) be a retained record and \(g\) a consequence we need to recover.
+
+Then
+
+\[
+\boxed{
+\exists f:\ g=f\circ R
+\quad\Longleftrightarrow\quad
+R(x)=R(y)\Rightarrow g(x)=g(y)
+}
+\]
+
+A consequence is recoverable exactly when it is constant across every collection of inputs sharing the same retained record.
+
+This is the existing Lean-verified Obelisk recovery theorem.
+
+Now generalize the target to **every permissible future consequence**.
+
+Let \(h_1,h_2\) be histories and \(C\) a permissible continuation.
+
+Define
+
+\[
+\boxed{
+h_1\sim h_2
+\iff
+\forall C,\quad
+p(\cdot\mid h_1,C)=p(\cdot\mid h_2,C)
+}
+\]
+
+The minimum predictive state is
+
+\[
+\boxed{
+\mathcal S_{\mathrm{min}}
+=
+\mathcal H_{\mathrm{histories}}/{\sim}
+}
+\]
+
+This is the central mathematical object connecting the entire investigation.
+
+### Sufficiency
+
+The equivalence class determines every permitted future answer.
+
+### Necessity
+
+If two histories belong to different classes, at least one future experiment distinguishes them.
+
+### Minimality
+
+Any sufficient representation must retain enough information to determine the equivalence class.
+
+### Composition
+
+For deterministic permitted operations, the induced transformation
+
+\[
+[h]\longmapsto[T(h)]
+\]
+
+is well defined because every subsequent question can be prefixed by \(T\).
+
+This gives a state space, a transformation structure and an exact criterion for when information can be discarded.
+
+It requires no initial assumption of complex numbers, Hilbert space, amplitudes or Schrödinger evolution.
+
+**It is the foundation upon which the rest of the reduction stands.**
+
+---
+
+# IV. Identity emerges through otherness
+
+Take the Boolean comparison model developed throughout the investigation.
+
+\[
+B(x,y)\in\{0,1\}
+\]
+
+Supply the following conditions.
+
+\[
+B(x,y)=B(y,x)
+\]
+
+\[
+B(x,x)=0
+\]
+
+\[
+R(x)=R(y)\Rightarrow x=y.
+\]
+
+The third condition states that the entire relational profile identifies a participant.
+
+We can now express the distinction between two participants.
+
+\[
+\boxed{
+D(x,y)=R(x)\oplus R(y)
+}
+\]
+
+The distinction has its own structure.
+
+For any three participants,
+
+\[
+D(x,y)\oplus D(y,z)=D(x,z).
+\]
+
+Consequently,
+
+\[
+D(x,y)\oplus D(y,z)\oplus D(z,x)=0.
+\]
+
+And reversal preserves the distinction.
+
+\[
+D(x,y)=D(y,x).
+\]
+
+We already possess a compositional algebra of differences.
+
+A net difference can cancel. An intermediate occurrence can still have happened. This explains why the earlier investigations of occurrence, memory, hidden returns and transport produced different information requirements.
+
+\[
+\boxed{
+\text{Net difference}\neq\text{history of difference}
+}
+\]
+
+That separation will eventually become essential to understanding phase.
+
+---
+
+# V. The emergence of transformation
+
+Introduce the positive-closure condition developed in the earlier Obelisk studies.
+
+Whenever two participants compare positively, their combined distinction has a representative.
+
+\[
+B(x,y)=1
+\Longrightarrow
+R(x+y)=R(x)\oplus R(y).
+\]
+
+Here addition denotes binary profile composition.
+
+This assumption has real mathematical content. Earlier 512-record examples demonstrated that a difference can act without possessing an internal representative.
+
+Once positive closure is supplied, consider the transformation
+
+\[
+\boxed{
+T_a(x)=x+B(a,x)a
+}
+\]
+
+where addition of the actor occurs only for a positive comparison.
+
+This transformation has several consequences.
+
+\[
+T_a(a)=a
+\]
+
+\[
+T_a^2=I
+\]
+
+\[
+B(T_a x,T_a y)=B(x,y).
+\]
+
+It is reversible, fixes its own actor and preserves the complete comparison table under common application.
+
+But the subsequent investigation went further.
+
+## Theorem 1 — An unmarked charge cannot select its own positive change
+
+Let \(F(x)\) be an intrinsic deterministic transformation respecting every symmetry of the available relational structure.
+
+Since \(T_x\) fixes \(x\),
+
+\[
+F(x)=F(T_xx)=T_xF(x).
+\]
+
+Therefore,
+
+\[
+\boxed{B(x,F(x))=0}
+\]
+
+If every genuine change must constitute positive otherness between the initial and resulting participant, then
+
+\[
+\boxed{F(x)=x.}
+\]
+
+Under these conditions, an isolated charge cannot select its own positive transformation.
+
+## Theorem 2 — One additional acting distinction constrains the entire elementary response
+
+Supply an actor \(a\) and a target \(x\).
+
+When the participants are silent,
+
+\[
+B(a,x)=0\Rightarrow F(a,x)=x.
+\]
+
+When the participants are positive,
+
+\[
+\boxed{F(a,x)\in\{x,a,x+a\}.}
+\]
+
+There are three possibilities.
+
+| Output | Consequence |
+|---|---|
+| \(x\) | Inactivity |
+| \(a\) | Merger into the actor |
+| \(x+a\) | Transformation into the combined distinction |
+
+Require that the encounter preserve separate actor and target identities, and that actual activity occurs somewhere in the connected component.
+
+The symmetry classification then forces
+
+\[
+\boxed{
+F(a,x)=x+B(a,x)a.
+}
+\]
+
+Within these assumptions, the elementary exchange law is derived.
+
+Reversibility follows from the law.
+
+This is a particularly important reduction because reversibility did not have to be independently prescribed in that derivation.
+
+---
+
+# VI. A distinction can maintain itself through its own transformation
+
+This was the final foundational question of the session.
+
+Let
+
+\[
+D=R(A)\oplus R(B).
+\]
+
+Allow this distinction to act on its two participants.
+
+\[
+\begin{aligned}
+R(A')&=R(A)\oplus D\\
+R(B')&=R(B)\oplus D.
+\end{aligned}
+\]
+
+Substitution yields
+
+\[
+\begin{aligned}
+R(A')&=R(B)\\
+R(B')&=R(A).
+\end{aligned}
+\]
+
+Therefore,
+
+\[
+\boxed{
+(A,B)\longrightarrow(B,A).
+}
+\]
+
+Reconstruct the distinction.
+
+\[
+D'=R(B)\oplus R(A)=D.
+\]
+
+Thus
+
+\[
+\boxed{D'=D.}
+\]
+
+The distinction remains identical while both indexed participants change.
+
+### The stronger preservation theorem
+
+The last investigation established considerably more.
+
+Under symmetric separated comparison, positive closure, preservation of the complete distinction and symmetry-respecting deterministic selection, any positive resulting pair must satisfy
+
+\[
+\boxed{
+(A',B')\in\{(A,B),(B,A)\}.
+}
+\]
+
+If a transformation actually occurs, exchange is forced.
+
+This result was kernel-verified in Lean.
+
+[Self-preservation theorem and proof](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288f9/self-preservation/Probe.lean#L187)
+
+### The equivalence between distinction and action
+
+The canonical exchange can be reconstructed from its distinction.
+
+\[
+R(T_Dx)=R(x)\oplus D(x)D.
+\]
+
+Conversely, its distinction can be reconstructed from the set of participants it moves.
+
+\[
+D(x)=
+\begin{cases}
+0&T_Dx=x\\
+1&T_Dx\ne x.
+\end{cases}
+\]
+
+Therefore, for the total canonical exchange,
+
+\[
+\boxed{D\longleftrightarrow T_D.}
+\]
+
+The distinction and the action determine one another.
+
+This is one of the strongest results of the session.
+
+**The relational structure defining an elementary distinction can also define its associated transformation.**
+
+---
+
+# VII. Why the existence of otherness does not determine every law
+
+We must preserve the counterexample that prevented us from making a stronger unconditional claim.
+
+In the fifteen-charge model, consider
+
+\[
+AB\longrightarrow AC.
+\]
+
+Five reversible transformations preserving the comparison structure and satisfying the positive-movement condition can produce this first observation.
+
+| Transformation | Subsequent output |
+|---|---|
+| \((B\,C)\) | \(AB\) |
+| \((A\,C\,B)\) | \(BC\) |
+| \((B\,C\,D)\) | \(AD\) |
+| \((B\,C\,E)\) | \(AE\) |
+| \((B\,C\,F)\) | \(AF\) |
+
+Requiring the operation to be intrinsically selected from the ordered observation eliminates the arbitrary choice among unused marks.
+
+Two laws remain.
+
+\[
+\text{Exchange:}\qquad AB\rightarrow AC\rightarrow AB
+\]
+
+\[
+\text{Circulation:}\qquad AB\rightarrow AC\rightarrow BC\rightarrow AB
+\]
+
+Both are active, reversible and preserve the comparison table under common transformation.
+
+But examine their original distinction.
+
+\[
+D=AB\oplus AC=BC.
+\]
+
+| | Exchange | Circulation |
+|---|---|---|
+| First participant | \(AB\to AC\) | \(AB\to AC\) |
+| Second participant | \(AC\to AB\) | \(AC\to BC\) |
+| Original contrast | \(BC\to BC\) | \(BC\to AB\) |
+| Period | 2 | 3 |
+| Preserves original contrast | Yes | No |
+
+This establishes exactly where the additional assumption enters.
+
+The preservation of a specified distinction selects exchange among these two laws.
+
+The existence of the underlying table alone leaves both laws available.
+
+That is why a mathematical theory of identity and a mathematical theory of dynamics must be distinguished.
+
+---
+
+# VIII. The emergence of history and memory
+
+Now compare successive exchanges.
+
+\[
+\begin{array}{c|ccc}
+n&A_n&B_n&D_n\\
+\hline
+0&A&B&D\\
+1&B&A&D\\
+2&A&B&D\\
+3&B&A&D\\
+4&A&B&D
+\end{array}
+\]
+
+The participants exchange.
+
+The distinction persists.
+
+An observer possessing only the invariant sees exactly the same record at every step.
+
+This supplies an exact separation between three informational objects.
+
+| Target | Required information |
+|---|---|
+| Preservation of the distinction | The distinction itself |
+| Recognition of a single exchange versus inactivity | One additional binary witness |
+| Reconstruction of an arbitrary sequence of occurrences | A sufficient history record for the permitted questions |
+
+The two-participant exchange produces an ordering of possible states.
+
+Recognizing that the order has changed requires a reference capable of distinguishing the alternatives.
+
+The earlier studies of absent identities, forbidden recombination, shared realization, hidden returns and transport all converge here.
+
+A difference can persist in several ways.
+
+- In a participant.
+- In a relationship between participants.
+- In a restriction on their possible joint realizations.
+- In the permissible continuation of a history.
+- In a correlation invisible to the participants' separate records.
+
+These are mathematically distinguishable mechanisms.
+
+Physical time has yet to be derived from them. What we have established is the information necessary to distinguish change under the specified experiments.
+
+---
+
+# IX. When is the relational record complete?
+
+The earlier question about indistinguishable configurations now has an exact answer.
+
+Let
+
+\[
+G_{ij}=B(x_i,x_j)
+\]
+
+be the complete comparison table of all available indexed participants.
+
+Allow an actor \(a\) to exchange any selected participants.
+
+\[
+x_i'=x_i+f_iB(x_i,a)a.
+\]
+
+The resulting comparison table is
+
+\[
+\boxed{
+G'_{ij}
+=
+G_{ij}
+\oplus
+G_{ia}G_{ja}(f_i\oplus f_j).
+}
+\]
+
+Every quantity on the right is already determined by the original table and the participation instruction.
+
+Therefore,
+
+\[
+G_1=G_2\Rightarrow G'_1=G'_2.
+\]
+
+Induction gives
+
+\[
+\boxed{
+G_1=G_2
+\Longrightarrow
+\forall C,\quad C(G_1)=C(G_2)
+}
+\]
+
+for the internally constituted operations specified in this model.
+
+The exchange identity was previously checked across **1,048,576 combinations**.
+
+## The apparent contradiction of the hidden distinction
+
+The 36-charge model supplied two different contrasts.
+
+\[
+EF,\qquad ABCDEF.
+\]
+
+The intervening population
+
+\[
+AB,\quad AC,\quad AD
+\]
+
+could not distinguish them.
+
+Supply the additional actor \(ABC\).
+
+\[
+EF\longrightarrow EF
+\]
+
+\[
+ABCDEF\longrightarrow DEF.
+\]
+
+The existing comparison \(AD\) now exposes the difference.
+
+But the larger participant population already contains a distinguishing probe.
+
+\[
+B(AE,EF)=1
+\]
+
+\[
+B(AE,ABCDEF)=0.
+\]
+
+The original record was incomplete relative to the enlarged population.
+
+The contradiction disappears once the permissible comparisons are explicitly specified.
+
+## The stronger quantum counterexample
+
+We subsequently constructed an example in which all fifteen immediately available two-qubit Pauli expectations agree.
+
+Let
+
+\[
+z(t)=\frac{e^{it}+e^{-3it}}2
+=e^{-it}\cos(2t).
+\]
+
+Two histories give
+
+\[
+z(\pi/4)=z(5\pi/4)=0.
+\]
+
+Their visible density matrices are identical.
+
+Apply the same subsequent displacement.
+
+\[
+\Delta t=3\pi/4.
+\]
+
+| | History 1 | History 2 |
+|---|---:|---:|
+| Present probability | 50% | 50% |
+| Present visible expectations | Identical | Identical |
+| Additional displacement | \(3\pi/4\) | \(3\pi/4\) |
+| Future probability | **0%** | **100%** |
+
+The distinction survived in the correlation between a persistent hidden rotation rate and the observed system.
+
+Four histories collide at the zero response.
+
+Two supplementary bits are necessary and sufficient for complete prediction on this particular orbit when elapsed phase is unavailable.
+
+This is the exact point where the investigation into the wave function becomes an investigation into **the completeness of the state**.
+
+---
+
+# X. The reduction of the wave function
+
+We can now approach quantum mechanics again from below.
+
+Begin with one binary return probability.
+
+\[
+p(t)\in[0,1].
+\]
+
+Define its signed response.
+
+\[
+c(t)=2p(t)-1.
+\]
+
+Supply the calibrated conditions
+
+\[
+c(0)=1,\qquad c(-t)=c(t),\qquad c(a)=0.
+\]
+
+The foundational compositional relationship is
+
+\[
+\boxed{
+c(x+y)+c(x-y)=2c(x)c(y).
+}
+\]
+
+This is d'Alembert's functional equation.
+
+Its two sides have operational interpretations.
+
+\[
+\underbrace{\frac{c(x+y)+c(x-y)}2}_{\text{Average over opposite continuations}}
+=
+\underbrace{c(x)c(y)}_{\text{Signed agreement of independent trials}}.
+\]
+
+## Theorem 3 — Minimum linear dimension
+
+The previous Lean investigation established that, under the calibration and reversal conditions, the composition law is equivalent to the translated response curves occupying a two-dimensional real linear space.
+
+\[
+\boxed{
+\dim\operatorname{span}\{c(\cdot-t):t\in\mathbb R\}=2.
+}
+\]
+
+Define the complementary coordinate
+
+\[
+s(t)=c(t-a).
+\]
+
+Then
+
+\[
+c(t)^2+s(t)^2=1
+\]
+
+and
+
+\[
+\begin{aligned}
+c(x+y)&=c(x)c(y)-s(x)s(y),\\
+s(x+y)&=s(x)c(y)+c(x)s(y).
+\end{aligned}
+\]
+
+Now define
+
+\[
+z(t)=c(t)+is(t).
+\]
+
+The entire composition law becomes
+
+\[
+\boxed{z(x+y)=z(x)z(y).}
+\]
+
+Complex multiplication has become a representation of the composition of two real response coordinates.
+
+With continuity,
+
+\[
+z(t)=e^{i\Omega t}.
+\]
+
+Thus
+
+\[
+c(t)=\cos(\Omega t),\qquad
+s(t)=\sin(\Omega t).
+\]
+
+The existence of the plane, the circular composition law and the complex representation have become connected.
+
+---
+
+# XI. The independent derivation of the rotation plane
+
+The geometric study reached the same plane through a different route.
+
+For an acting distinction \(a\), define its silent comparisons.
+
+\[
+S_a=\{w:B(a,w)=0\}.
+\]
+
+Under the separated, positive-closed comparison model, an active \(b\) satisfies
+
+\[
+\boxed{
+R(y)|_{S_a}=R(b)|_{S_a}
+\iff
+y\in\{b,b+a\}.
+}
+\]
+
+Exactly two participants possess that complete silent signature.
+
+This was checked across four geometries.
+
+| Geometry | Ordered positive pairs | Size of resulting class |
+|---|---:|---:|
+| 15 labels | 120 | 2 |
+| 36 labels | 720 | 2 |
+| 45 labels | 720 | 2 |
+| 255 labels | 32,640 | 2 |
+
+Introduce the additional continuous response assumptions developed in the synthesis.
+
+- Complete signed expectation coordinates.
+- Convex mixtures with the signed coordinate axes available.
+- Continuous reversible evolution.
+- Preservation of silent readings.
+- Compatibility with the corresponding signed comparison symmetries.
+
+The active response is then restricted to
+
+\[
+\boxed{
+\operatorname{span}\{e_b,e_{b+a}\}.
+}
+\]
+
+Boundedness constrains its generator to
+
+\[
+G=
+\begin{pmatrix}
+0&u\\
+v&0
+\end{pmatrix}.
+\]
+
+Since
+
+\[
+G^2=uvI,
+\]
+
+we have three possibilities.
+
+| Condition | Behavior |
+|---|---|
+| \(uv>0\) | Unbounded exponential behavior |
+| \(uv=0\) | Drift or inactivity |
+| \(uv<0\) | Oscillation |
+
+The unit bounds on both response coordinates further force equal magnitudes and opposite signs.
+
+Hence every nontrivially moving block has
+
+\[
+\boxed{
+G=\Omega
+\begin{pmatrix}
+0&-1\\
+1&0
+\end{pmatrix}.
+}
+\]
+
+Exponentiation produces
+
+\[
+\boxed{
+R(\theta)=
+\begin{pmatrix}
+\cos\theta&-\sin\theta\\
+\sin\theta&\cos\theta
+\end{pmatrix}.
+}
+\]
+
+Here the two investigations meet.
+
+\[
+\boxed{
+\begin{array}{ccc}
+\text{Minimal translated responses}
+&&\text{Silent comparison signatures}\\
+\downarrow&&\downarrow\\
+\text{Two real coordinates}
+&&\text{Two active labels}\\
+&\searrow\quad\swarrow&\\
+&\text{Rotation plane}&
+\end{array}
+}
+\]
+
+The first route assumes the scalar composition law or equivalent minimal translate rank.
+
+The second assumes the continuous operational structure and its symmetries.
+
+Both produce the same mathematics of the active plane.
+
+---
+
+# XII. The emergence of the wave function
+
+Use the half-angle identity.
+
+\[
+c(t)=2c(t/2)^2-1.
+\]
+
+Consequently,
+
+\[
+\boxed{p(t)=c(t/2)^2.}
+\]
+
+Define
+
+\[
+\boxed{
+\psi(t)=
+\begin{pmatrix}
+c(t/2)\\
+i\,s(t/2)
+\end{pmatrix}.
+}
+\]
+
+This gives
+
+\[
+\psi^\dagger\psi=1
+\]
+
+and
+
+\[
+|\psi_0(t)|^2=p(t),
+\qquad
+|\psi_1(t)|^2=1-p(t).
+\]
+
+Substituting the continuous rotation,
+
+\[
+\boxed{
+\psi(t)=
+\begin{pmatrix}
+\cos(\Omega t/2)\\
+i\sin(\Omega t/2)
+\end{pmatrix}.
+}
+\]
+
+Differentiate.
+
+\[
+\frac{d\psi}{dt}
+=
+i\frac{\Omega}{2}
+\begin{pmatrix}
+0&1\\
+1&0
+\end{pmatrix}
+\psi.
+\]
+
+Multiply by \(i\hbar\).
+
+\[
+\boxed{
+i\hbar\frac{d\psi}{dt}
+=
+-\frac{\hbar\Omega}{2}\sigma_x\psi.
+}
+\]
+
+**Schrödinger's equation has been recovered for this two-state realization.**
+
+The exchange matrix is
+
+\[
+\sigma_x=
+\begin{pmatrix}
+0&1\\
+1&0
+\end{pmatrix}.
+\]
+
+The corresponding Hamiltonian is
+
+\[
+H=-\frac{\hbar\Omega}{2}\sigma_x.
+\]
+
+The amplitude representation preserves the information needed to compose transformations and recover the observable probability.
+
+---
+
+# XIII. A correction that connects exchange, phase and amplitude
+
+There is a distinction that I now regard as essential to the entire synthesis.
+
+We have encountered three different mathematical objects that can all appear to express exchange.
+
+They have different periods.
+
+| Representation | Quarter-turn action | Period in quarter-turns |
+|---|---|---:|
+| Unsigned comparison labels | Exchange the active axes | 2 |
+| Signed response coordinates | \((c,s)\to(-s,c)\) | 4 |
+| Quantum amplitude in the chosen lift | \(e^{i\pi X/4}\psi\) | 8 |
+
+Explicitly,
+
+\[
+\begin{array}{c|c|c}
+\theta&(c,s)&\psi\\
+\hline
+0&(1,0)&(1,0)\\
+\pi/2&(0,1)&(1,i)/\sqrt2\\
+\pi&(-1,0)&(0,i)\\
+3\pi/2&(0,-1)&(-1,i)/\sqrt2\\
+2\pi&(1,0)&(-1,0)\\
+4\pi&(1,0)&(1,0)
+\end{array}
+\]
+
+The signed response has returned at \(2\pi\).
+
+The chosen amplitude vector acquires a minus sign.
+
+The physical ray is already unchanged.
+
+The vector returns at \(4\pi\) in this phase convention.
+
+This resolves the apparent discrepancy between the earlier Hamiltonians
+
+\[
+H=\hbar\omega X
+\]
+
+and
+
+\[
+H=-\frac{\hbar\Omega}{2}X.
+\]
+
+They agree under
+
+\[
+\Omega=-2\omega.
+\]
+
+The factor of two arises because the signed observable coordinate and the amplitude coordinate use different rotation angles.
+
+An unsigned swap alone cannot force this continuous extension. Its real permutation matrix has determinant \(-1\), while a continuous real rotation has determinant \(+1\).
+
+That is a mathematical boundary we must retain.
+
+---
+
+# XIV. The emergence of quantum geometry
+
+The investigation of joint realization gave us a sequence of finite structures.
+
+\[
+5\longrightarrow10\longrightarrow15
+\longrightarrow45\longrightarrow255.
+\]
+
+The earlier construction establishes this sequence under its particular compatibility and extension conditions.
+
+Two stages have especially significant mathematical representations.
+
+\[
+15=4^2-1=2^4-1
+\]
+
+\[
+255=4^4-1=2^8-1.
+\]
+
+These correspond to the nonidentity Pauli directions of two- and four-qubit systems.
+
+The underlying comparison spaces are binary symplectic spaces.
+
+\[
+V=\mathbb F_2^{2n}.
+\]
+
+For labels \(u=(x,z)\) and \(v=(x',z')\),
+
+\[
+\boxed{
+B(u,v)=x\cdot z'+z\cdot x'\pmod2.
+}
+\]
+
+The canonical exchange becomes a symplectic transvection.
+
+\[
+\boxed{
+T_a(v)=v+B(a,v)a.
+}
+\]
+
+Under the reconstructed Pauli representation,
+
+\[
+\boxed{
+P_aP_b=(-1)^{B(a,b)}P_bP_a.
+}
+\]
+
+The binary relation determining participation now appears as the sign governing operator order.
+
+But geometry alone does not establish the quantum interpretation.
+
+That required the next result.
+
+---
+
+# XV. The emergence of joint quantum structure
+
+The earlier synthesis imposed additional operational conditions.
+
+For commuting labels \(b,c\), require the triple
+
+\[
+b,\quad c,\quad b+c
+\]
+
+to admit joint binary readings with a state-independent product sign.
+
+\[
+A_bA_cA_{b+c}=\sigma_{bc}.
+\]
+
+The signs are initially unknown.
+
+Supply active response rotations and an available sharp preparation.
+
+Overlapping rotations and joint measurements constrain the signs.
+
+## The fifteen-label calculation
+
+| Quantity | Result |
+|---|---:|
+| Possible assignments | 32,768 |
+| Assignments satisfying the constraints | 1,024 |
+| Pauli assignments up to answer reversals | 1,024 |
+| Discrepancies | **0** |
+
+## The 255-label calculation
+
+| Quantity | Result |
+|---|---:|
+| Commuting triples | 5,355 |
+| Independent grid constraints | 5,100 |
+| Additional independent rotation constraints | 9 |
+| Remaining binary dimensions | 246 |
+| Dimensions generated by relabeling answers | 246 |
+
+The surviving sign assignments coincide with the corresponding Pauli signs up to answer conventions.
+
+The larger construction includes 65,025 ordered comparison checks and 514,080 relative rotation checks.
+
+[Exact two-qubit calculations](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288f9/unified/verification.txt) · [Exact four-qubit certificates](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288f9/unified/four.txt)
+
+The significant result is that the signs and relative rotation orientations become mutually constrained by joint consistency.
+
+The earlier open issue of phase has acquired a concrete mathematical setting.
+
+---
+
+# XVI. The emergence of the density matrix
+
+For the corresponding quantum models, assemble the signed expectation coordinates.
+
+\[
+r_b=2p_b-1.
+\]
+
+Construct
+
+\[
+\boxed{
+\rho=
+\frac1d
+\left(
+I+\sum_{b=1}^{d^2-1}r_bP_b
+\right).
+}
+\]
+
+The result is Hermitian and has unit trace.
+
+We must still establish
+
+\[
+\rho\succeq0.
+\]
+
+This cannot be inferred from individual probability bounds alone.
+
+For example,
+
+\[
+\rho=
+\frac15
+\begin{pmatrix}
+-1&0&0&0\\
+0&2&0&0\\
+0&0&2&0\\
+0&0&0&2
+\end{pmatrix}
+\]
+
+has unit trace.
+
+Every rank-two projector gives an admissible probability, even after arbitrary unitary rotations.
+
+Yet one rank-one projector produces
+
+\[
+p=-\frac15.
+\]
+
+The joint measurement assumption matters.
+
+With the reconstructed rotations, an available complete rank-one joint setting and the corresponding certainty preparation, every rank-one projector becomes testable.
+
+Consequently,
+
+\[
+\langle\phi|\rho|\phi\rangle\ge0
+\quad\forall\phi
+\]
+
+forces positivity.
+
+The available rotations of a sharp preparation produce every pure state.
+
+Convex mixing produces every density matrix.
+
+Thus under the stated operational assumptions,
+
+\[
+\boxed{
+\mathcal S_{\mathrm{Obelisk}}
+\cong
+\{\rho:\rho\succeq0,\ \operatorname{Tr}\rho=1\}
+}
+\]
+
+for the two- and four-qubit constructions.
+
+The pure extreme states satisfy
+
+\[
+\boxed{\rho=|\psi\rangle\langle\psi|.}
+\]
+
+The wave function is recovered up to a global phase.
+
+[Complete conditional reconstruction](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288f9/unified/Proof.md)
+
+---
+
+# XVII. A further theorem connecting all the investigations
+
+While synthesizing this session, I pursued an additional question that connects the original charge model, the acting distinction, predictive completeness and quantum observability.
+
+**How many independently selectable acting distinctions are required to recover everything through a single fixed detector?**
+
+I obtained different exact answers depending on what we are trying to recover.
+
+## Theorem 4 — The minimum control requirements
+
+Let \(V\) be a nondegenerate binary symplectic space of even dimension \(m\ge4\).
+
+Allow:
+
+- One fixed nonzero detector.
+- A specified set of acting distinctions.
+- Arbitrarily repeated application of the selected actors.
+- Exact observation on reproducible inputs.
+
+Then the minimum number of distinct actors required to identify an arbitrary single charge is
+
+\[
+\boxed{m-1.}
+\]
+
+The minimum number of distinct Pauli rotation actors required to recover every signed coordinate of an arbitrary mixed quantum state is
+
+\[
+\boxed{m+1.}
+\]
+
+Consequently,
+
+\[
+\boxed{\text{Difference in required control labels}=2.}
+\]
+
+### Exact results
+
+| Geometry | Single charge identification | Full response reconstruction |
+|---|---:|---:|
+| 15 directions | **3** | **5** |
+| 63 directions | 5 | 7 |
+| 255 directions | **7** | **9** |
+| 1,023 directions | 9 | 11 |
+
+The quantum control count agrees with the established \(2N+1\) minimum for universal Pauli Lie generation in the related control problem. [Smith et al., *Optimally generating su(2ᴺ) using Pauli strings*](https://arxiv.org/abs/2408.03294)
+
+The connection here is the direct comparison between two different Obelisk recovery targets on the same geometry.
+
+## Proof
+
+Let \(b\) be the fixed detector, \(A\) the available actors, and
+
+\[
+\mathcal O_b=
+\operatorname{Orb}_{\langle T_a:a\in A\rangle}(b)
+\]
+
+the complete collection of questions accessible through the permitted exchanges.
+
+For an unknown charge \(x\), we want to recover
+
+\[
+B(x,y),\qquad y\in\mathcal O_b.
+\]
+
+These observations identify the charge exactly when
+
+\[
+\operatorname{span}_{\mathbb F_2}(\mathcal O_b)=V.
+\]
+
+Every exchange adds either zero or one actor.
+
+Therefore,
+
+\[
+\mathcal O_b\subseteq b+\operatorname{span}(A).
+\]
+
+Consequently,
+
+\[
+\dim\operatorname{span}(\mathcal O_b)
+\le1+|A|.
+\]
+
+Thus
+
+\[
+|A|\ge m-1.
+\]
+
+A chain of adjacent exchanges on the even subsets of \(m+1\) marks attains that bound.
+
+For a general mixed quantum state, every Pauli expectation can independently carry information.
+
+If a label \(z\) lies outside the reachable detector orbit, the two admissible states
+
+\[
+\rho_\pm=\frac{I\pm P_z}{d}
+\]
+
+agree on every accessible question and differ on \(z\).
+
+Therefore full reconstruction requires
+
+\[
+\mathcal O_b=V\setminus\{0\}.
+\]
+
+Now \(m\) independent actors are still insufficient. Every binary basis admits a quadratic form \(Q\) satisfying
+
+\[
+Q(a_i)=1
+\]
+
+and
+
+\[
+Q(x+y)=Q(x)+Q(y)+B(x,y).
+\]
+
+Each basis exchange preserves that quadratic form.
+
+\[
+Q(T_{a_i}x)=Q(x).
+\]
+
+Both quadratic values occur among nonzero vectors. The detector cannot reach every direction.
+
+Hence
+
+\[
+|A|\ge m+1.
+\]
+
+The additional actor can be constructed explicitly using a four-mark distinction alongside the adjacent exchanges.
+
+This attains the bound.
+
+I also checked whether positive closure could evade the minimum. Whenever \(B(a,c)=1\),
+
+\[
+\boxed{T_{a+c}=T_aT_cT_a.}
+\]
+
+Thus any actor built exclusively through these positive compositions already acts through the existing control menu.
+
+It supplies no additional reachable detector questions.
+
+### Computational verification
+
+The new calculation exhaustively checked every actor subset through size five in the fifteen-label system and checked the explicit attaining constructions in dimensions four, six, eight and ten.
+
+In the 255-label construction:
+
+| Selectable actors | Accessible directions | Accessible binary rank | Missing response directions |
+|---:|---:|---:|---:|
+| 7 | 8 | 8 | 247 |
+| 8 | 36 | 8 | 219 |
+| 9 | 255 | 8 | 0 |
+
+The complete relational identity of a single charge is recoverable at seven.
+
+An arbitrary mixed quantum response still has 247 inaccessible directions.
+
+At nine, all response directions become accessible.
+
+[Written proof, pages 13–14](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288f9/synthesis-final/output/pdf/Obelisk-Foundations.pdf) · [Calculation source](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288f9/synthesis-final/controls.py) · [Exact output](/Users/will/Developer/obelisk-v6-wt/wave-function-01a288f9/synthesis-final/controls.log)
+
+This general proof is a written deduction with independent finite checks. It has not been kernel-verified in Lean.
+
+---
+
+# XVIII. How far is the wave function actually reducible?
+
+We can now give precise answers to the original question.
+
+| Object or task | Irreducible requirement under the stated model |
+|---|---|
+| Identify a participant | A separating relational profile or equivalent code |
+| Preserve its complete distinction | The contrast \(D\) |
+| Recover its canonical exchange | Zero supplementary bits given \(D\) |
+| Identify which of four unordered pairs realizes a contrast in the 15-label model | Two supplementary bits |
+| Recover the ordered pair from the contrast | Three supplementary bits |
+| Recognize one exchange versus inactivity | One additional witness bit |
+| Predict a calibrated rotation from its present probability | One orientation bit in the worst case |
+| Recover a complete certified scalar curve with known calibration | One exact reading at the specified irrational displacement |
+| Certify the scalar composition law under the positivity promises | Two exact readings |
+| Recover the hidden two-rate orbit at zero response | Two supplementary bits |
+| Represent the calibrated translation family linearly | Two real dimensions |
+| Identify a single charge with one fixed detector | \(m-1\) selectable actors |
+| Recover every mixed-state response with one fixed detector | \(m+1\) selectable Pauli actors |
+| Represent an arbitrary pure state in complex dimension \(d\) | \(2d-2\) local real parameters |
+| Represent arbitrary density matrices | \(d^2-1\) real dimensions |
+| Preserve every permitted future consequence | The predictive equivalence class |
+
+These minima refer to different resources. An exact real reading, a bit, a linear dimension and an available control are not interchangeable units of information.
+
+The distinction is essential to an honest statement of irreducibility.
+
+---
+
+# XIX. Schrödinger and the other formulations unified
+
+We can finally return to the original request.
+
+| Formulation | Mathematical expression | Role in the unified construction |
+|---|---|---|
+| Relational | \(D=R(x)\oplus R(y)\) | Distinction |
+| Obelisk exchange | \(T_a(x)=x+B(a,x)a\) | Elementary transformation |
+| Predictive equivalence | \(h_1\sim h_2\) | Minimum sufficient state |
+| Scalar response | \(c=2p-1\) | Signed observation |
+| Agreement | \(c(x+y)+c(x-y)=2c(x)c(y)\) | Compositional constraint |
+| Rotation | \(z(t)=e^{i\Omega t}\) | Continuous phase |
+| Wave function | \(\psi=(c(t/2),is(t/2))^T\) | Amplitude representation |
+| Schrödinger | \(i\hbar\dot\psi=H\psi\) | Differential evolution |
+| Heisenberg | \(A(t)=U^\dagger AU\) | Evolution of the question |
+| Dirac | \(\psi(x)=\langle x\mid\psi\rangle\) | Representation in a basis |
+| Von Neumann | \(i\hbar\dot\rho=[H,\rho]\) | Density-matrix evolution |
+| Born | \(p=\operatorname{Tr}(\rho P)\) | Projective outcome probability |
+| Feynman | \(K=\int\mathcal Dq\,e^{iS[q]/\hbar}\) | Coherent composition of alternatives |
+| Madelung | \(\psi=\sqrt n\,e^{iS/\hbar}\) | Density and phase representation |
+| Wigner | \(W=\mathcal F_{\mathrm{relative}}(\rho)\) | Phase-space representation |
+| Composite systems | \(\mathcal H_A\otimes\mathcal H_B\) | Joint quantum structure |
+
+Feynman's path formulation in particular expresses the importance of combining amplitudes before extracting probabilities. [Feynman, *Space-Time Approach to Non-Relativistic Quantum Mechanics*](https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.20.367)
+
+The central quantum prediction is
+
+\[
+\boxed{
+\begin{aligned}
+p
+&=|\langle b|U|\psi\rangle|^2\\
+&=\operatorname{Tr}(P_bU\rho U^\dagger)\\
+&=\operatorname{Tr}(\rho U^\dagger P_bU).
+\end{aligned}
+}
+\]
+
+The state can be evolved.
+
+The question can be evolved.
+
+The amplitudes can be composed.
+
+The observable prediction remains the same.
+
+In Obelisk's language, they are representations that preserve the same recoverable consequences within the specified quantum experiment.
+
+---
+
+# XX. The complete foundational architecture
+
+The entire investigation can now be composed as follows.
+
+\[
+\boxed{
+\begin{gathered}
+\textbf{FIELDS MEET AT A BOUNDARY}\\
+\downarrow\\
+\text{Emergence of dualities}\\
+\downarrow\quad\text{binary comparison model}\\
+B(x,y)\\
+\downarrow\\
+\text{Relational identity}\\
+R(x)=B(\cdot,x)\\
+\downarrow\\
+\text{Distinction}\\
+D(x,y)=R(x)\oplus R(y)\\
+\downarrow\quad\text{closure and intrinsic selection}\\
+\text{Elementary transformation}\\
+T_a(x)=x+B(a,x)a\\
+\downarrow\\
+\text{Exchange and reversibility}\\
+T_a^2=I\\
+\downarrow\\
+\text{Preservation and participation}\\
+D'=D\\
+\downarrow\\
+\text{Composition of permissible futures}\\
+\downarrow\\
+\text{Minimum predictive state}\\
+\mathcal S=\mathcal H/{\sim}\\
+\downarrow\quad\text{signed continuous response assumptions}\\
+\text{Two-dimensional active planes}\\
+\downarrow\\
+\text{Rotation and agreement}\\
+c(t)=\cos(\Omega t)\\
+\downarrow\\
+\text{Normalized amplitude}\\
+\psi(t)\\
+\downarrow\quad\text{joint measurement and consistency}\\
+\text{Pauli structure}\\
+\downarrow\quad\text{complete rotations and sharp tests}\\
+\text{Density matrices and pure rays}\\
+\downarrow\\
+\textbf{SCHRÖDINGER EVOLUTION}
+\end{gathered}
+}
+\]
+
+The arrows carrying additional premises are explicitly marked.
+
+They distinguish the established conditional mathematical construction from a universal foundational derivation.
+
+---
+
+# XXI. What has actually been proved?
+
+| Proposition | Status |
+|---|---|
+| Recovery exactly equals constancy on record fibres | **Lean verified** |
+| Calibrated scalar composition equivalent to minimum translate dimension two | **Lean verified** |
+| Normalized two-state amplitude construction | **Lean verified** |
+| Conditional rotation generator | **Lean verified** |
+| One-bit orientation repair | **Lean verified** |
+| Two exact readings certify the composition law under supplied promises | **Lean verified** |
+| Single-query impossibility in the benchmark class | **Lean verified** |
+| Complete contrast determines its canonical exchange graph | **Lean verified** |
+| Exchange participation recovers its contrast | **Lean verified** |
+| Intrinsic positive replacement preserving the contrast forces rest or swap | **Lean verified** |
+| Internal comparison updates preserve predictive indistinguishability | Written proof and exact checks |
+| An unmarked charge cannot intrinsically select positive movement | Written proof and exact checks |
+| Elementary encounter classification | Written proof and exact checks |
+| Silent signatures isolate two active labels | Written proof and exact checks |
+| Continuous bounded active planes rotate | Written proof |
+| Joint rotation consistency determines Pauli sign classes for 15 and 255 labels | Written proof and exact certificates |
+| Corresponding density-matrix state spaces under stated operational assumptions | Conditional mathematical reconstruction |
+| New \(m-1\) versus \(m+1\) detector theorem | Written proof and exact checks |
+| Physical time follows from otherness alone | **Open** |
+| Complex quantum mechanics follows from the original boundary premise alone | **Open** |
+| The universal Born rule follows without additional operational structure | **Open** |
+| The physical occurrence of a particular transformation is forced | **Open** |
+
+The historical Lean and native results refer to their saved proof records and verification logs. In this synthesis I checked the supporting material and prior archive hashes, ran the new control calculations and verified the rendered 16-page document. I did not rerun the historical Lean builds or conduct a physical experiment.
+
+---
+
+# XXII. My final synthesis
+
+The first question you asked was what standard of proof should apply to the wave function.
+
+The next was whether it could be reduced.
+
+Then we pursued otherness, realization, preservation, transformation, participation, history, composition and the minimum information necessary to sustain a future.
+
+All of those questions now have a common mathematical formulation.
+
+\[
+\boxed{
+\text{What must remain distinguishable for every permissible consequence to remain recoverable?}
+}
+\]
+
+The answer depends on the structure of the possible consequences.
+
+For a single relational charge, the answer is its separating profile.
+
+For an elementary canonical transformation, the answer can be its acting distinction.
+
+For a calibrated continuous exchange, the answer can be a rotation coordinate and its orientation.
+
+For a complete pure quantum experiment, the answer is a ray.
+
+For a general quantum preparation under complete projective access, the answer is a density matrix.
+
+For an arbitrary operational system, the answer is its predictive equivalence class.
+
+The most compact general statement I can justify is therefore
+
+\[
+\boxed{
+\begin{aligned}
+\text{Identity}
+&=\text{recoverable relational distinctions},\\[3pt]
+\text{Transformation}
+&=\text{an action on those distinctions},\\[3pt]
+\text{Memory}
+&=\text{distinctions retained across transformations},\\[3pt]
+\text{State}
+&=\text{the minimum record sufficient for future answers}.
+\end{aligned}
+}
+\]
+
+And the corresponding interpretation of the wave function is
+
+\[
+\boxed{
+\begin{gathered}
+\textbf{The wave function represents the irreducible}\\
+\textbf{predictive distinctions of a pure quantum state}\\
+\textbf{under the permitted compositions of its experiment.}
+\end{gathered}
+}
+\]
+
+That interpretation has a rigorous conditional realization in the models developed throughout this session.
+
+The deeper result is that we can now identify exactly which mathematical objects may be eliminated, which can be reconstructed, which are necessary relative to a specified task, and which assumptions still carry the weight of the physical theory.
+
+**The wave function is reducible as a representation. The distinctions required to preserve its observable consequences are irreducible relative to the operations capable of exposing them.**
+
+

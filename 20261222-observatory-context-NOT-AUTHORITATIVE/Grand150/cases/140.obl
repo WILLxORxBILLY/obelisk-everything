@@ -1,0 +1,8 @@
+# Hypothetical histories for the hidden-state point at 140.1.80 and 140.1.110.
+# The present read groups histories that have different future outcomes.
+model MediatedMemory { case [aa,bb,cc,dd] }
+read present = [0,0,1,1]
+read hidden = [0,1,0,1]
+read future = [0,1,1,0]
+refute covers(present,future)
+prove covers([present,hidden],future)

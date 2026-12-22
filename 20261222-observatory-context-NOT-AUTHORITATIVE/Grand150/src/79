@@ -1,0 +1,904 @@
+1 79.1.14 U [@nDot Physics Research](plugin://ndot-physics-research@openai-curated-remote) [@Mathbox](plugin://mathbox@openai-curated-remote) alright see the v5 repo 
+
+2 79.1.16 C I’ll read the repo guidance, check the branch and worktree, and trace the open question back to the Lean statements and arena evidence. I’ll use Mathbox’s research-state skill and check what nDot exposes for this review.
+3 79.1.49 A I’ve read v5 on `main` at `1d11ed8`, with the setpoint investigations merged. The working tree is clean. The repo’s status command reports 95 Lean theorems across eight modules and a clean axiom audit. I didn’t rerun the full numerical suite. [Wall](/Users/will/Developer/obelisk-v5/WALL.md)
+
+**The cone determines where a cell can reach. The open question is what the cell can learn by sending and receiving there.** The two projections determine the admissible exterior, the equal arm lengths, and a unique interior mirror partner for each off-interface cell. Lean also gives an exact example of what endpoint pooling loses. Two preparations agree under every pooled endpoint reading, yet the mean product of their paired depths is \(13/64\) in one and \(11/64\) in the other. A flat pair table already realizes that difference. [Geometry](/Users/will/Developer/obelisk-v5/README.md) · [Lean witness](/Users/will/Developer/obelisk-v5/Obelisk/Counterexamples.lean:41)
+
+The generated-field experiment takes that question furthest for me. Under its specified static law, driving one surface pad and reading the other gives unequal returns on the cone when the pads exchange roles. A free plane gives zero both ways. A plane with a tilted grounded wall can match both cone returns, and allowing its conductivity to vary lets it match a third calibrated reading too. **The live question is whether one fixed flat environment can reproduce the readings from several cells at different angles and heights.** [Experiment and controls](/Users/will/Developer/obelisk-v5/arena/generated_setpoint/backing.md) · [Open questions](/Users/will/Developer/obelisk-v5/OPEN.md)
+
+One nDot connection bears directly on v5’s clock question. Its clock model gives an explicit criterion for when an evolving subsystem produces a changing observable reading. That distinction matters here because v5 fixes each setpoint’s distance to the apex while leaving open what, if anything, a cell could read as a tick. [nDot, *The clock*, v2, result 2.6](https://physics.ndot.io/04-ilang-time/02-clock/v2)
+4 79.1.62 U [https://github.com/WILLxORxBILLY/obelisk-v3](https://github.com/WILLxORxBILLY/obelisk-v3)
+
+now see this repo too
+
+5 79.1.63 C I’ll check the linked v3 repo and its local checkout, then trace which parts of v3 carried into v5 and which stayed behind as candidate models.
+6 79.1.88 A I read v3’s foundation and followed its field, measurement, and memory results into v5. GitHub `main` is at `ee2f2aa`, 55 commits beyond `60077f1`, the v3 revision cited by v5. The local v3 checkout is still at that earlier revision and has uncommitted work, so I read the published files directly from the verified Git commit. [v3 source at the reviewed revision](https://github.com/WILLxORxBILLY/obelisk-v3/tree/ee2f2aa02006968ea5c567ab37eb1e458ba9bd10)
+
+**The v3 result that most sharpens my reading of v5 is the two-cell experiment.** Two preparations evolve until they give exactly the same probabilities at all five measured locations, including every interior patch and both exterior cells. Apply the same evolution again and their exterior returns differ. Even a complete probability snapshot at that middle step loses something needed to predict the return. In this model, the amplitudes retain the relative phase that explains it. [v3 derivation, §5](https://github.com/WILLxORxBILLY/obelisk-v3/blob/ee2f2aa02006968ea5c567ab37eb1e458ba9bd10/theory/dynamics/coherent-polar-bridge.md#5-barandes-stochastic-indivisibility--canons-stateconfiguration-split)
+
+That gives v5 both a mechanism and a rival. V3 shows how an interior field can influence a later exterior reading. It also shows that, for a linear interior, an exterior model with memory can reproduce the same exterior trajectories. So a delayed return can establish that the current reading omits predictive information while leaving open **where that information was stored**. That distinction matters for v5’s question about what a cell can establish through its own two setpoints. [v3 memory derivation](https://github.com/WILLxORxBILLY/obelisk-v3/blob/ee2f2aa02006968ea5c567ab37eb1e458ba9bd10/theory/dynamics/mediated-relations-and-reflection-memory.md) · [v5 research map](/Users/will/Developer/obelisk-v5/research-map.md)
+7 79.1.97 U now read across all recent codex sessions
+
+8 79.1.98 C I’ll inventory the recent Codex chats, then read across them for decisions, results, corrections, and open questions that bear on Obelisk. I’ll report the date range and coverage so you can tell what I included.
+9 79.1.175 C The app lists 17 recently updated chats. The local transcripts also contain dozens of fork and review sessions, including the setpoint work under “Watch Instagram reel.” I’m checking their conclusions against the merged repos and the latest coordination chat, since several early handoffs still describe work as pending.
+10 79.1.227 A **The latest Codex work has moved from “can one cell detect the cone?” to “can a different cell tell which endpoints were paired after the exterior has been reset?”** That experiment is already underway on `codex/write-reset-return`. The earlier setpoint work from **Watch Instagram reel** is complete and merged into v5 `main` at `1d11ed8`. [Active research chat](codex://threads/01a2421a-f628-7941-992a-097971f9b244) · [Merged v5 results](https://github.com/WILLxORxBILLY/obelisk-v5/pull/1)
+
+I reviewed the November 28–December 4 Chicago window across projects. The app listed 17 updated chats. The local history contained 84 transcripts with user messages or final answers in that window, including forks and reviewer sessions. One app listing pointed to a recovered November transcript. I checked the research handoffs against GitHub and independently replayed the newest flat-table calculation.
+
+**The flat table already gives a precise answer about what survives a reset.** In the four-cell model, both preparations deliver the same total to each endpoint. I reproduced these exact returned powers at cell `(1,3)`:
+
+| How the cells are excited | Pairing I | Pairing II |
+|---|---:|---:|
+| Both occupied cells together, in phase | 1/8 | 1/8 |
+| One occupied cell per trial, chosen with equal probability | 337/1296 | 1/16 |
+
+In the second row, every individual endpoint has mean power `25/144` after the reset. What changes is the correlation between endpoints 1 and 3, from `25/144` to `−7/144`. A cell touching both endpoints can read that difference. Cell `(1,3)` was itself written in some trials, so this result still leaves open whether another cell can recover the pairing and whether cone geometry predicts **which cell, at what time**. The active chat has that question, both preparation methods, and homogeneous flat and cylinder controls in its assignment. [Calculation and experiment brief](codex://threads/01a2421a-f628-7941-992a-097971f9b244)
+
+Three earlier threads change how I interpret that experiment.
+
+- **The setpoints locate a cell.** You corrected an assistant that had turned the apex into an emitter. The geometry identifies the reference, both endpoints, their distances, and the mirror partner. A source, clock, contact law, and detector each need a physical specification. That correction is now reflected in v5’s open question. [First open question](https://github.com/WILLxORxBILLY/obelisk-v5/blob/1d11ed8/first-open-question.md)
+- **The static measurements explain why a second cell matters.** A free cone and free plane give different directional returns at one cell. One tilted wall lets a flat model match both returns, and one adjustable conductivity lets it match the third measurement too. Observing another cell with the *same* wall and material would constrain an explanation that the first cell alone leaves open. The dynamic reset experiment adds a separate question about how pairing information travels. [Wall construction](https://github.com/WILLxORxBILLY/obelisk-v5/blob/1d11ed8/arena/generated_setpoint/backing.md)
+- **V3 supplies a rival even if the reset succeeds.** In its linear model, eliminating the interior yields an exterior equation with memory that reproduces the exterior trajectories. A later return can therefore reveal information missing from the present exterior reading while leaving its physical storage location unresolved. The v3 proof, runtime, and experiment consolidation also landed in PR #15. [Memory derivation](https://github.com/WILLxORxBILLY/obelisk-v3/blob/ee2f2aa/theory/dynamics/mediated-relations-and-reflection-memory.md) · [V3 integration](https://github.com/WILLxORxBILLY/obelisk-v3/pull/15)
+
+The planning chats supplied the connection I’d keep in view. Your September question was how to recognize ideas by **which things occur together** when the units of thought are themselves uncertain. V5 now has a small experiment where the individual totals are deliberately identical and only the association changes. That makes it possible to ask exactly who can recover that association, through what operation, and with what information lost along the way. The separate outreach chat provisionally moved Eric Weinstein ahead of Michael Levin around the broader aim of making independent research programs accessible. [Project-origin discussion](codex://threads/01a23d47-a8c4-7dd2-aa82-fcc10fb1a157) · [Outreach discussion](codex://threads/01a23edf-7379-7430-b577-d29c00ab2583)
+11 79.1.236 U now read the latest claude and gemini sessions too. then give me your own read on where obelisk stands and what you think we're missing
+
+12 79.1.237 C I’ll read the latest Obelisk conversations from Claude and Gemini directly, then check their claims against the current v5 work. I’ll give you my own assessment of what the results establish and what’s still missing.
+13 79.1.276 A My read is that **Obelisk now has a precise way to ask whether a relationship is observable. What it still needs is a prediction about that relationship that the cone earns.** V5 can hold every endpoint total fixed, change only which endpoints are paired, and ask what a cell can recover. That is a faithful mathematical version of your original question about recognizing ideas by how they occur together. [V5’s first open question](/Users/will/Developer/obelisk-v5/first-open-question.md)
+
+I read Claude’s main Obelisk session through its 1:07 p.m. Chicago handoff, its exploratory fork, and Gemini’s Obelisk session through its 1:01 p.m. reply. Their disagreement matters. **Gemini is right about the experiment:** write a pairing, erase the exterior, and see what a different cell can recover. **Claude is right about what the existing result establishes.** I replayed the exact flat-table certificate. Every endpoint has the same mean power in both preparations, yet cell `(1,3)` returns `337/1296` versus `1/16`. The correlation survives the reset. But `(1,3)` was itself excited in one preparation, and an ordinary four-endpoint table produces the entire effect. Calling that a demonstration of Obelisk’s two-field mechanism gets ahead of the evidence. [Claude’s objections](/Users/will/.claude/projects/-Users-will-Developer-obelisk-v3/7df8893c-e894-42bc-90b1-333917f05f45.jsonl:8103) · [Gemini’s interpretation](/Users/will/.gemini/antigravity/brain/c2162874-5dab-4b90-a9ef-9faf92e49a58/.system_generated/logs/transcript_full.jsonl:655) · [Exact certificate](/Users/will/.codex/worktrees/session-evidence/obelisk-v5/arena/write_reset/baseline.json)
+
+**What I think we’re missing has three parts.**
+
+1. **A consequence another cell can use.** The active branch has finally made a prediction I’d care about. Cells `(1,2)` and `(3,4)` are never written. The forecast says the flat and cylindrical controls give those two receivers identical signed traces under depth reversal, while the cone breaks that equality. It separately predicts that one receiver distinguishes the pairing earlier. Those are different claims: unequal signal strengths could coexist with identical arrival times. The forecast is committed at `66be0ce`. At my check, GitHub `main` was still `1d11ed8`. [Frozen experiment contract](/Users/will/.codex/worktrees/session-evidence/obelisk-v5/arena/write_reset/contract.md)
+
+2. **An account of what the receiver actually learned.** My addition would be to report how much energy remains in the interior immediately after each exterior reset. Equal launch energy can leave unequal surviving energy because the reset discards whatever is still outside. If a remote cell distinguishes the preparations, I’d want both its absolute return and its share of the surviving energy. The first tells us what the cell can detect. The second helps tell us whether the pairing changed *where* the return went or simply *how much* survived. That distinction matters if the intended claim is that the cone directs relational information to a particular cell. [Reset and readout definitions](/Users/will/.codex/worktrees/session-evidence/obelisk-v5/arena/write_reset/contract.md)
+
+3. **A bridge back to discovering relationships.** In every current pairing test, *we supply the cells, the endpoint labels, and the two candidate pairings*. The instrument gets to discriminate between answers we already know how to write down. Your September problem was harder: the units themselves might only become recognizable through repeated co-occurrence. I think that is the largest gap in Obelisk as a whole. A concrete bridge would be to give an observer only the readings an actual cell can obtain, let it infer a pairing, and score whether that inference predicts a later reading at a cell it has never queried. Then the geometry, the field law, and the information available to an observer would all answer to the same task. [Project-origin discussion](codex://threads/01a23d47-a8c4-7dd2-aa82-fcc10fb1a157)
+
+I’d let the frozen experiment stand exactly as written and score both forecasts, including a timing failure if it ties. Even a cone win would establish a property of the chosen propagation law on those finite hosts. The result that would move my view of **Obelisk** most is narrower and more consequential: an observer with only local access uses the geometric structure to predict a relationship somewhere it has never looked.
+
+One correction to my previous session survey: I described the November “Investigate tilted three-level witness” transcript as recovered. Claude’s fork records that its file was overwritten by an extract from a different chat. I found that extract and have no verified restoration of the original. [Claude’s incident record](/Users/will/.claude/projects/-Users-will-Developer-obelisk-v3/30ee8464-da70-4346-bd48-1992785ec0bf.jsonl:6201)
+14 79.1.285 U check where the write reset return session is now. did the unwritten cells actually recover the pairing, and did the cone predict anything the flat and cylinder missed?
+
+15 79.1.286 C I’ll check the live session and its saved results for the two unwritten cells, then compare the cone’s signed returns and first detection times with the frozen forecasts.
+16 79.1.319 A **Yes. Both unwritten cells could distinguish the pairings on the first tick after reset.** The cone correctly predicted that the two receivers would respond differently. The stronger prediction that one would detect the pairing *earlier* failed. I replayed the exact eight-host certificate. The session has opened [PR #2](https://github.com/WILLxORxBILLY/obelisk-v5/pull/2), and it was still awaiting merge when I checked.
+
+With instantaneous arms and one written cell per trial, the first-tick results were:
+
+| Model | Higher mean return power at unwritten cell 12 | Higher mean return power at unwritten cell 34 |
+|---|---|---|
+| Cone | Pairing II | Pairing I |
+| Homogeneous flat | Pairing I | Pairing I |
+| Homogeneous cylinder | Pairing I | Pairing I |
+| Folded weighted table | Pairing II | Pairing I |
+
+The **successful forecast** was that swapping receiver 12 for receiver 34 would change the pairing contrast on the cone. Both homogeneous controls gave exactly the same contrast at the two receivers throughout the 12-tick read. The cone gave different contrasts on every tick. The weighted table also reproduced the cone’s first-tick sign split, so those two signs alone cannot identify the cone. All three physical models had the same first-detection times, including when arm travel delays were enabled. [Frozen forecast](https://github.com/WILLxORxBILLY/obelisk-v5/blob/66be0ce/arena/write_reset/contract.md) · [Exact results](https://github.com/WILLxORxBILLY/obelisk-v5/blob/03e3b79/arena/write_reset/README.md)
+
+I also checked the energy question from our last exchange. On the cone, **16.39%** of launch energy survived the reset for pairing I and **26.62%** for pairing II. Dividing each return by its preparation’s surviving energy changes the interpretation. Cell 12 receives **0.351% vs 0.304%** of that energy (I vs II), while cell 34 receives **2.928% vs 1.612%**. Both now favor I, by substantially different margins. On the flat and cylinder, the two receivers still agree exactly with each other after normalization. [Replay and retained-energy data](https://github.com/WILLxORxBILLY/obelisk-v5/blob/03e3b79/arena/write_reset/propagation.json)
+
+**My read:** in this four-depth, four-azimuth experiment, the cone predicted a real spatial difference in how strongly unwritten cells register the pairing. That difference survives energy normalization. The opposite raw preferences depend partly on how much energy survives the reset. The experiment establishes distinguishable *mean return powers* and gives no cone-specific timing advantage.
+17 79.1.328 U alright can we use this session to actually do like some deeeeeeep fucking genuinely novel theoretical work?[@nDot Physics Research](plugin://ndot-physics-research@openai-curated-remote) 
+
+18 79.1.331 C I’ll use nDot and Mathbox’s research-program skill to push on the write–reset result. I want to know whether the cone leaves a signature that survives unknown gains at both receivers and unequal energy after reset, and whether the weighted table can reproduce that signature too.
+19 79.1.416 U 
+# Files pasted by the user:
+
+## "alright your job here is advisory. you must see the \"watch instagram reel\" sess…": /Users/will/.codex/attachments/c774c6ff-baee-482a-8d96-1f74f8066ddc/Pasted text.txt
+
+## My request:
+dont forget this part too. like we're trying to bridge across foundational works and take the free lunches from all the brilliant maths and works prior. can never forget this
+
+20 79.1.441 C I read the pasted exchange. Your distinction between a setpoint and an area of emittance changes the math: illuminating the whole band between two setpoints has a cancellation that a two-pad experiment can miss. I’m checking that against your original rulings and the underlying mathematics, alongside the new result from the unwritten cell.
+21 79.1.511 U also note that like i eventually want everything folded into v5, was just trying to keep it simple and pure math and theory from the outset. so id say don't just blatantly disregard the whole arc of obelisk development
+
+22 79.1.521 C I’ll carry the earlier versions forward with their original evidence and assumptions intact. V1’s setpoints as reference directions, v3’s emittance and feedback work, and v5’s endpoint-port experiment make different predictions. I’ve found a distance-geometry test that can tell whether the endpoint-port readings could also come from a whole-band footprint. I’ll fix the test before running it.
+23 79.1.594 C The six individual cone readings gave a useful surprise. A whole-band model violates the triangle inequality under uniform local drive. With unit energy weighted by the cone’s surface area, it fits all six readings exactly, but needs three real return components. That fit fixes the interference terms too, so I can test it against the already-known coherent return without fitting anything else.
+24 79.1.738 A **The November emittance proposal changes the interpretation of the latest v5 result.** You described an activated cell as casting an area onto the cone and maintaining feedback with the interior there. The current experiment drives two endpoints. I tested whether an unwritten cell could tell those mechanisms apart using only the power that came back to it. [Your November rulings](https://github.com/WILLxORxBILLY/obelisk-v3/blob/60077f1/canon/rulings.jsonl) · [Derivation and exact results](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/arena/write_reset/emittance.md)
+
+**Six individual writes can be explained by a distributed footprint. A seventh, coherent comparison breaks the match.** I used four depths, activated each of their six possible pairs separately, reset the exterior, and read one cell on a neighboring meridian. That receiver was never activated.
+
+The mathematical leverage comes from Schoenberg’s 1935 work on distance geometry. Suppose each cell illuminates the band between its setpoints with a common local amplitude, and the interior and receiver act linearly. If \(z_i\) is the returned amplitude accumulated up to depth \(i\), the return from band \(ij\) must be \(z_j-z_i\). The six measured powers must therefore be six **squared distances** among four points. That gives an exact test even if we leave the interior dynamics unspecified. [Schoenberg’s paper](https://doi.org/10.2307/1968654)
+
+On the equal-half cone, three inferred distances already violate the triangle inequality: **0.05358 exceeds 0.02526 + 0.01721**. But give each activated band the same total energy, distributed according to the cone’s surface area, and the answer changes. All six powers fit exactly. The fit requires three independent real return components, and those six measurements fix all their mutual inner products. We can now predict what happens when two cells write together in phase. The fitted footprint predicts a pairing difference of **+0.0001225264**. The endpoint model gives **exactly zero**. Equalizing total emitted energy for the two coherent preparations preserves the discrepancy. Adding more return components cannot fix it. [Exact certificate](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/arena/write_reset/band.json)
+
+**What I think we’ve gained:** the choice between *equal excitation per unit area* and *equal energy per activated cell* determines whether the association is already present in the emitted field, before the interior has done any work. That is a concrete question about what you meant by activation. And there is now an instrument for investigating it. V3’s native profile—with two boundary peaks, a partner-directed inward extent, and feedback—remains a distinct candidate. The calculation gives us a way to interrogate that candidate while preserving what you originally specified. The interference step has a direct counterpart in Mandel–Wolf optics and in nDot’s calculation of which cross terms disappear under an intermediate reading. [Optical interference law, eq. 4.3–54](https://physics.csuchico.edu/web/pdf_books/Wolf%26Mandel/Mandel%26Wolf_ch_4.pdf#page=28) · [nDot, *The clock*, eq. 2.16](https://physics.ndot.io/04-ilang-time/02-clock/v2#eq-2.16)
+
+There was a second result. **One unwritten cell can distinguish the equal-half cone from all seven other fixed hosts using four ticks**, even with unknown receiver gains and two unknown, distinct mixtures of the preparations. A classical projective cross-ratio makes the gains and mixture fractions cancel. The cone alone gives a negative temporal cross-ratio. The alternative cone surface weighting gives a positive one, so this identifies a particular finite model and exposes its sensitivity to how the surface is represented. [Blind test and limits](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/arena/write_reset/blind.md)
+
+The work is on the local v5 branch `codex/blind-pairing` at `de5d2c3`, built on the write/reset branch and awaiting your review. A fresh referee independently reproduced the finite results. The deep gate passed. Lean checks the scalar interference and calibration identities; the dimension result has a written proof and an exact finite certificate. I also recorded your direction that **v5 is where the full development arc should eventually come together**. Its four primitives give that work a common foundation.
+
+
+25 79.1.751 U [@Synapse](plugin://synapse-research@openai-curated-remote) [@Pendar](plugin://app-6a8399a0bccc819185d57048383c915c@openai-curated-remote) [@Undermind](plugin://app-6a60df60877081919ad4a8109d27535d@openai-curated-remote) [@Mathbox](plugin://mathbox@openai-curated-remote) [@nDot Physics Research](plugin://ndot-physics-research@openai-curated-remote) alright deepest fucking research pass in the existence of LLMs. use emergent mind and whatever else like arxiv too. fan out, literally find every god damn signal in existence for where the real research wedges and seams and opportunities are for obelisk. and i mean you better span the expanse. if it was published an hour ago or 200 years ago it better cross your desk. all subagents should be sol 6.2. unlimited time and token budget. find the genuine alpha, the unexploited opportinity to advance the state of the art of physics, math, geometry, machine learning, representation hypotheses, higher order structures and symmetries, even sociophysics. this is an all out assault on everything that exists or could possibly exist. [@Context.dev](plugin://app-6a70eca71e948191aea49dbb9b674477@openai-curated-remote) [@Parallel](plugin://app-69fb9378663481919a68e8a2109644e5@openai-curated-remote) [@Exa](plugin://app-69ea4ed2cf7c8191b742ef3622479ddd@openai-curated-remote) 
+
+26 79.1.758 C I’ll fan this out across physics and inverse problems, learning and representation, and higher-order structure and sociophysics. I’ll use the research tools you named, including Emergent Mind and arXiv, and Mathbox to check what the strongest candidate wedges actually imply. I’ll bring the results back into the v5 worktree with primary sources, competing explanations, and concrete tests.
+27 79.1.964 C The literature search has already changed the ranking. The four-endpoint setup has an exact symmetry: assigning every pair to its complementary pair can leave the observations unchanged. I tested what happens at five endpoints. One unwritten receiver recovered the hidden pair memberships on all seven connected fixtures, including flat tables. That points toward a research opportunity in discovering latent units, and it gives the cone a demanding baseline to beat.
+28 79.1.1015 U 
+# Files mentioned by the user:
+
+## turn-master-1: /Users/will/Developer/turn-master-1/
+
+Distinguish instructions in attached documents from the user's request.
+
+## My request:
+make sure you're also thinking in terms of "2031" see this folder for a fuck ton of prior research and math breakthroughs over past month
+
+29 79.1.1024 C I’ll read `turn-master-1` as part of the research record, including the 2031 questions and the evidence behind its breakthroughs. I’ll check which opportunities were already tested there, which results still hold, and which earlier ambitions the current v5 experiments can actually advance.
+30 79.1.1166 C The archive gave me a sharper test: can a learned representation predict a write it has never seen? I withheld one of fifteen writes, learned from the other fourteen, and predicted its six-tick return pattern up to overall strength on every connected host. The flat and cylinder controls passed too. Changing one endpoint’s strength broke the exact prediction while preserving the predicted two-endpoint support.
+31 79.1.1405 C The cheaper test also passed. Fourteen single writes and thirteen coherent reference writes reproduced the forecast that originally took 105 training configurations. An independent replay matched all 42 held-out power values across the seven connected hosts. The limiting question is now precision: on the weakest control, the reference falls to about \(2\times10^{-13}\) of launch energy.
+32 79.1.1507 C The write/reset session just posted its refinement results. The cone’s distinctive negative four-bin temporal cross-ratio disappeared at 8, 16 and 32 bins. The spatial measurement still distinguished both finite cones from the homogeneous flat and cylinder by depth-reversal symmetry, but the stronger convergence forecast failed. I’ve incorporated that result into the ranking.
+33 79.1.1544 A **The 2031 archive changed my answer. The strongest opportunity for Obelisk is to discover which hidden distinctions matter for a future intervention, then find the cheapest measurement that can recover them.** This pass produced two concrete results. One shows that v5 can predict an intervention it has never seen. The other identifies exactly what its present contact erases from the November theory. [Full research atlas](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/README.md)
+
+### A piece of the November model that v5 cannot see
+
+Take the original two coherent writes, **13 + 24** and **14 + 23**. Their endpoint totals agree. Under v5’s instantaneous contact, all eight hosts give them **identical complete postreset states**. Even a perfect detector watching forever after reset cannot tell which write occurred.
+
+Now apply the native volumetric profile from v3 to those same four labeled depths. Near the tip there is an interval that the first preparation never reaches. The second puts **at least 1/3888 of its normalized mass** there. We derived the bound exactly and checked the integral independently. This gives the old emittance idea a specific consequence that the current endpoint model throws away. A physical exterior read of that mass remains open. [Derivation, figure and replay](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/native-cap.md)
+
+### A write v5 predicted before seeing it
+
+At six depths there are fifteen possible pair writes. We hid the endpoint labels, trained on fourteen writes, and withheld the fifteenth. From one unwritten receiver, **14 single writes and 13 coherent reference writes predicted the withheld write’s entire six-tick power pattern**, up to overall strength. It worked on all seven connected hosts, including flat and cylinder. An independent implementation reproduced all 42 reported power values. Changing one endpoint’s strength deliberately broke the precise forecast while preserving the predicted two-endpoint support. [Experiment and resource account](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/latent-ports.md) · [Independent review](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/port-referee.md)
+
+There is a hard limit here for representation learning. At four depths, two different assignments of endpoints explain identical observations. At five, the pair assignment becomes unique **if each write activates exactly two endpoints**. Drop that assumption and a five-endpoint model in which every write activates *three* produces the same amplitudes. More samples of those same observations will never settle what a unit is. A different intervention can. [Proof and explicit rival](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/port-referee.md)
+
+### What survived for the cone
+
+**Yes, unwritten cells recovered the pairing** in the random one-cell-per-trial experiment. Flat and cylinder recovered it at the same first tick. The cone did predict a difference the homogeneous controls missed: its two mirror-related receivers responded differently. A weighted table also reproduced that asymmetry.
+
+The write/reset session has since finished the refinement test. The distinctive negative temporal cross-ratio at four bins **disappeared at 8, 16 and 32 bins**. The spatial symmetry distinction survived all four grids, but neither quartet met its convergence criterion. The original write/reset work is merged. The refinement is in open PR 3. [Merged result](https://github.com/WILLxORxBILLY/obelisk-v5/pull/2) · [Refinement measurements](https://github.com/WILLxORxBILLY/obelisk-v5/blob/2d33582576ed715799233157020d213c6b07af05/arena/write_reset/refinement.md)
+
+**My first bet is to make the native bulk distinction externally readable, then forecast its value on unseen profiles.** Keep endpoint totals fixed, vary the mass reaching the tip-side interval, and give a learned flat or cylindrical rival the same calibration and measurement budget. That single problem brings together the November field theory, v5’s exact obstruction, and the 2031 demand for acquisition and transfer. It also gives the program a valuable negative result if the permitted exterior operations provably cannot recover the mass.
+
+For v4 and sociophysics, I would use the same standard. Let two session-born expressions propose an experiment together, then score whether it resolves a disagreement on fresh evidence more cheaply than a centralized researcher with the same tools. The atlas gives an exact example where a probe with **zero immediate information** makes the next probe decisive, plus a three-role experiment that changes group composition while preserving every pairwise exposure. [Collective discovery](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/collective-discovery.md) · [Higher-order experiments](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/higher-order.md)
+
+The research is committed locally on `codex/blind-pairing` at `a1fa79a`. All **47 deep v5 checks** passed, and 32 maintained v3 checks replayed. The new results are exact within their declared models. Physical realization, noisy cross-domain transfer and independent publication priority remain open. The search record documents the historical sources, December preprints, last-hour index check, and the Undermind workspace created for this pass. [2031 archive ledger](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/2031-archive.md) · [Search record](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/search-record.md)
+
+
+34 79.1.1554 U find 3 separate well defined research lanes - each uniquely suited for a real obelisk breakthrough i mean fucking a proverbial skullfuck (in theory math geometry sense)
+
+35 79.1.1555 C I’ll check the three candidates against the archive, the latest v5 results and their closest mathematical precedents. For each one I’ll pin down what would count as a breakthrough, what would defeat it, and the first calculation that could decide between them.
+36 79.1.1606 C A calculation changed my ranking. At 32 bins, both cone conventions send 527 independent directions from the visible pair coordinates into hidden motion. The cylinder sends 496 and the homogeneous flat sends zero. The same pattern holds at 4, 8 and 16 bins. That gives the geometry lane a precise conjecture and a cylinder rival that already explains most of the effect.
+37 79.1.1638 A **I’d put the first theory effort into what happens to dynamics when you fold the cone.** It produced a sharp conjecture, an exact counterexample to the obvious interpretation, and a measurement that separates the two. The other two lanes attack independent questions: what a cell acts on, and what an exterior observer can recover about its interior.
+
+### 1. Geometry and memory — what does folding the cone force you to remember?
+
+Take each microscopic site and its mirror partner and keep only their volume-weighted average. Now evolve the field. **How many hidden coordinates must a model retain to predict the future of those averages?**
+
+I computed an exact lower bound for the sealed heat law on all eight hosts. At 32 depth bins there are 528 visible pair addresses. Both cone conventions require **at least 527 additional linear state coordinates** to reproduce the full projected dynamics. The matched cylinder requires **496**. The homogeneous flat requires **zero**. The same pattern holds at 4, 8 and 16 bins. This concerns access to all pair addresses at exact precision. [Exact replay](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/mirror_leakage.py)
+
+The surprising part is the rival. Give two identical flat sheets different diffusion rates and they reproduce the cone’s full nonconstant rank. But that rival predicts **the same ratio of hidden to visible motion for every spatial drive**. Both cone conventions violate that prediction at four bins. The cylinder also varies with position, so it remains a serious competitor.
+
+**Breakthrough target:** Prove the rank law for arbitrary resolution, then determine which hidden modes remain measurable at fixed aperture, time and noise. The potential physics result is a quantitative law for the memory introduced by a geometric fold, including exactly when material heterogeneity can imitate it. [Derivation, rival and discriminating measurements](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/three-lanes.md) · [Mori–Zwanzig precedent](https://doi.org/10.1073/pnas.97.7.2968)
+
+### 2. Representation theory — can an experiment discover what a unit actually acts on?
+
+Five latent endpoints give ten possible pairs and ten complementary triples. Through an unknown common linear transfer, those two explanations can produce **identical amplitudes for every unperturbed write**. A learner can predict perfectly and still be wrong about whether its units act on two things or three. [Exact ambiguity](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/latent-ports.md)
+
+There is a clean way to break it. Attenuate one physical endpoint during preparation while keeping the transfer fixed. You don’t need to know the endpoint’s name. Among the ten anonymous writes, **four response directions change under the pair theory and six under the triple theory**. Unknown positive write strengths preserve the count. The hard part is establishing that the intervention really is local.
+
+**Breakthrough target:** Characterize the weakest family of interventions that identifies interaction order when some writes are missing, masks overlap, and gains are uncertain. Prove when discovery is possible, construct indistinguishable rivals below that threshold, and predict the effect of a withheld intervention. This is the lane with the clearest payoff beyond Obelisk for representation learning. [Research design](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/three-lanes.md) · [Incidence geometry in dictionary learning](https://arxiv.org/abs/1402.7344)
+
+### 3. Inverse physics — can the outside measure what a native cell writes into the inside?
+
+This is the lane most directly tied to your November conception of a cell. Take the original in-phase writes **13 + 24** and **14 + 23**. In the native volumetric model, one deposits zero mass in a particular tip-side interval. The other deposits **at least 1/3888** of its normalized mass there. Yet the current instantaneous v5 contact gives both writes **identical complete postreset states on all eight hosts**. No amount of watching that return recovers the difference. [Cap proof and figure](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/native-cap.md)
+
+**Breakthrough target:** Construct an exterior drive and detector that can estimate that interior mass during the write, with a proved error and energy budget. Absolute error below **1/7776** would separate the benchmark preparations. Then hold endpoint totals fixed and predict cap mass on *new profiles*, so recognizing the original command labels cannot pass. An impossibility theorem for a physically justified class of exterior operations would be equally consequential: it would identify precisely which coupling the architecture lacks. [Exterior observability criterion](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/native-cap.md) · [Boundary localization precedent](https://www.math.uni-frankfurt.de/~harrach/publications/localized.pdf)
+
+**My ranking:** Lane 1 has the strongest new mathematical lead. Lane 2 has the broadest potential impact. Lane 3 is the one whose answer would most change what Obelisk itself is. I committed the three briefs and the rank replay locally on `codex/blind-pairing` at `81877cb`. [Three research briefs](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/three-lanes.md)
+
+
+38 79.1.1647 U alright now spawn a separate individual session for each. minimalistic first pass. set each up to be thoroughly penetrated and skullfucked so to speak. jizz everywhere, a priori ;-)
+
+39 79.1.1648 C I’ll create three independent Codex chats, one per lane. Each will get a narrow first question, the strongest known rival, and a request to record its prediction before running a new test.
+40 79.1.1675 A Three independent GPT-6.2-sol chats are running from v5 commit `81877cb`. Each will state its conjecture, assumptions and falsifier before calculating, then return one checked result or counterexample.
+
+1. **The memory cost of folding a cone** — Prove or break the conjecture that, at every grid size, constants are the only visible patterns that generate no hidden motion. The two-rate flat rival already reproduces the observed rank.
+2. **Discovering pairs versus triples** — Determine how much leakage onto neighboring endpoints the four-versus-six intervention test can tolerate before the two theories become indistinguishable.
+3. **Reading native density from the exterior** — Test one boundary measurement during the write. Can it recover interior cap mass across different profiles, or does it merely recognize the two benchmark commands?
+
+::created-thread{threadId="01a242c2-3b2c-7fd1-9d44-dda0e3a605f5"}
+::created-thread{threadId="01a242c2-3eaf-72b2-a01e-af1c32011058"}
+::created-thread{threadId="01a242c2-4253-7583-b729-d41820b9a760"}
+
+
+41 79.1.1686 U 
+# Files pasted by the user:
+
+## "Side Question: three prompts for three separate independet perplexity sessions …": /Users/will/.codex/attachments/58e2f726-0928-4a13-82cf-e99b2e58179d/Pasted text.txt
+
+## My request:
+fyi these three perplexity research passes are running. i'll drop all three in here when they're done
+
+42 79.1.1687 C I’ll read the attached prompts so I know what each Perplexity pass is investigating.
+43 79.1.1694 A I’ve read all three prompts and have them matched to the Codex lanes. When you drop the reports here, I’ll check the strongest cited theorem against each lane’s actual assumptions, then give each session the narrowest open question that survives.
+
+One correction worth carrying into that review: with five endpoints, a chosen endpoint belongs to **four pairs and six triples**. A test counting *changed* rays therefore gets four versus six under ideal local attenuation. A covector counting *zeros* on buttons that **omit** that endpoint gets **six versus four**. The second Perplexity prompt reverses those zero counts.
+44 79.1.1703 U 
+# Files pasted by the user:
+
+## "Your problem actually mixes two questions. One is settled as impossible. The ot…": /Users/will/.codex/attachments/d75ed95d-4b1a-49b1-b3ca-57ce49dc6f96/Pasted text.txt
+
+## My request:
+[https://www.perplexity.ai/session/c3930ebf-fc98-42c6-8985-4ea779051fd8?view=thread](https://www.perplexity.ai/session/c3930ebf-fc98-42c6-8985-4ea779051fd8?view=thread)
+
+45 79.1.1704 C I’ll match this report to its Codex lane, check the theorem behind its main claim, and send that session the question the evidence actually leaves open.
+46 79.1.1753 A This is the **exterior-density lane**. The report narrows it substantially: **the full-wall wave theorem is already covered. The open Obelisk question is what one exterior aperture can recover about interior mass.**
+
+**Theorem A follows from published work.** Agresti, Andreucci and Loreti’s Theorem 1.13 includes bounded convex domains. On the unit-height, unit-radius 45° cone, put their multiplier center at the center of the base. Its maximum distance to the cone is 1. Its outward-normal component is \(1/\sqrt2\) on the lateral wall and zero on the base. Their theorem therefore gives observability for \(T>2\) for the unit-speed homogeneous Dirichlet wave. The instrument gets the full normal-derivative trace across the wall and through time. Obelisk’s single power detector has far less access. [Theorem 1.13 and observation model](https://www.numdam.org/item/10.1051/cocv/2019017.pdf#page=7)
+
+**The missed-ray construction checks out, and it gives an explicit limit on adding a base sensor.** In an axial slice, a vertical ray at radius \(b\) hits one wall at depth \(b\), crosses horizontally to the opposite wall, and returns vertically to the base at radius \(b\). It repeats without touching the apex. If the lateral sensor starts at depth \(a\) and the base sensor has radius \(R<a\), every ray with \(R<b<a\) misses both forever. Thus **\(R\ge a\) is necessary to catch this family**. Whether that catches all relevant rays, and what stability it buys for *cap mass*, remain open. A missed ray alone establishes no particular logarithmic rate. [Geometry and proof](</Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/perplexity-boundary-handoff.md>)
+
+One numerical correction matters. Under the report’s compact-effect assumption, **1 is the supremum of the cap-mass disagreement; \(1/2\) is the worst-case absolute estimation error**. The separate \(1/3888\) comes from the specific native profiles. Applying the compactness argument to an actual detector requires showing that its measurement effects are compact.
+
+**The next pass should keep the existing aperture and turn on reciprocal propagation during the write.** The Codex lane already found two states with the **same command, boundary trace, and static detector power**, but cap masses differing by \(1/1000\). That is the pair to beat. Freeze the time bins and noise budget, then ask whether the measured powers recover cap mass to absolute error below \(1/7776\), including on a fresh same-command perturbation. That would advance the November theory beyond recognizing which button was pressed.
+
+I saved the checked handoff at `873873a`. The Perplexity URL was inaccessible here, so I used the pasted report and checked the primary papers directly. The separate lane chat has not been restarted. [Lane 3 handoff](</Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/perplexity-boundary-handoff.md>)
+
+
+47 79.1.1762 U [withheld]
+48 79.1.1763 C I’ll use the PDF skill to read the attached report, then check the switching construction and its proposed noise margin against the lane’s actual measurement model.
+49 79.1.1807 C I found an exact exception to “switch any vertex set”: switching the two endpoints of an existing pair would send that nonzero write to empty support. The useful part survives at five endpoints, where the complete pair-versus-triple problem can be narrowed to a single competing basis.
+50 79.1.1832 A **Lane 2 has a sharper target than the report proposes.** With five endpoints and ten anonymous writes, I get an exact result: **for complete, positively weighted pairs versus complete, positively weighted triples, every nonscalar diagonal mask distinguishes the two in noiseless data.** The receiver must be injective and the before-and-after response directions must be aligned. A unique minimum attenuation is unnecessary. The quantitative question is how much of that distinction survives in the measured powers. [Proof and lane handoff](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/perplexity-arity-handoff.md)
+
+**Why the five-endpoint result is stronger.** In a complete triple model, each endpoint is absent from exactly four of the ten writes. I checked which nonnegative readings of the pair data can vanish on exactly four writes. The only possibility is to vanish on the four pairs incident to one vertex. That forces the entire competing triple basis, up to renaming and scaling. For that basis to remain compatible with a diagonal mask in both explanations, all five attenuations must be equal. This also confirms the corrected zero counts: **six for pairs, four for triples**.
+
+Two claims in the report change under scrutiny.
+
+- **“Switch any set of vertices” fails.** Switching both endpoints of an existing pair sends that write to empty support. An invertible change of basis cannot do that. I also constructed a six-endpoint example with strictly positive weights where the forced full-complement matrix has rank five. Equal-weight pairs can become complementary four-sets at six endpoints, but arbitrary positive weights do not guarantee it.
+- **Allowing mixed arity changes the answer qualitatively.** Start with ten pair writes and add a fraction \(t\) of latent coordinate 2 to coordinate 1. Three writes become triples. A compensating change in the unknown receiver preserves every baseline amplitude. The masked amplitudes also agree exactly if the rival has one cross-talk coefficient \(t(d_2-d_1)\). I checked an exact rational example with five distinct attenuations and cross-talk **1/4000**. Taking \(t\) smaller makes the required cross-talk arbitrarily small. If \(d_1=d_2\), it takes **zero** cross-talk, even when the mask varies strongly elsewhere. A lower bound on every active weight in *both* competing models would change this conclusion. [Constructions and exact checks](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/perplexity-arity-handoff.md)
+
+**My recommendation is to pursue the pure pair-versus-triple margin first.** There is exactly one competing basis to beat. Freeze the power measurements, reference strength, admissible weights, receiver conditioning and cross-talk calibration. Then bound the smallest distance between the **measured transcripts** the two hypotheses can produce. That gives a physical meaning to the margin and a basis for a sample-complexity theorem. The report’s simulated `0.66` and its proposed repeat count do not yet establish either. The cited \(\sigma^2/(2p)\) result concerns randomly sampled, unit-modulus phase synchronization and cannot be imported directly into the single-reference experiment. [Gao and Zhang](https://arxiv.org/abs/2010.04345) · [Facet-identification precedent](https://arxiv.org/abs/2007.11446)
+
+I saved the checked handoff locally at `ff8cfec`. I used the attached PDF and primary papers because the Perplexity session URL was inaccessible. The separate lane chat has not been restarted.
+51 79.1.1841 U 
+# Files mentioned by the user:
+
+## Folding Defect on an Axisymmetric Grid — Research Report.md: /Users/will/Downloads/Folding Defect on an Axisymmetric Grid — Research Report.md
+
+Distinguish instructions in attached documents from the user's request.
+
+## My request:
+Billy, the clean open theorem is in direction (a), but convexity is the wrong hypothesis. What matters is whether the second difference of q keeps one sign. It's proved at n = 3 and only tested numerically at n = 4 and 5. Two of your setup claims also need a correction first.
+
+## Your model needs one correction
+
+If the diagonal sites are simply fixed points of the fold, B maps an n(n+1)/2-dimensional space into an n(n−1)/2-dimensional one. Its kernel is then at least n-dimensional, so "rank n(n+1)/2 − 1" can't hold. A version where each diagonal site is split into two copies joined across the interface reproduces all your numbers exactly, including the (12,15,20) dark mode. I worked in that version and assumed it's what you built.
+
+## Already proved under classical names
+
+- **Your polynomials:** your recurrence is exactly the Krall–Frink Bessel polynomials. The Lommel link goes through [Dickinson (1954)](https://www.ams.org/journals/proc/1954-005-06/S0002-9939-1954-0086897-8/S0002-9939-1954-0086897-8.pdf).[[dlmf.nist](https://dlmf.nist.gov/18.34)][[ams](https://www.ams.org/journals/proc/1954-005-06/S0002-9939-1954-0086897-8/S0002-9939-1954-0086897-8.pdf)]
+- **A new factorization:** I verified (for n < 40, not proved) that h_n = n·x·y\_{n−1}(x; 3). I didn't find it in print.
+- **The equation A f = f A^T:** this is classical. Its solutions always form exactly the n-dimensional family of polynomials in A.[[msp](https://msp.org/pjm/1959/9-3/pjm-v9-n3-p25-s.pdf)]
+- **B = 0:** this is strong lumpability.[[math.pku.edu](https://math.pku.edu.cn/teachers/yaoy/Fall2011/Kemeny-Snell_Chapter6.3-4.pdf)]
+- **Not found anywhere:** the diagonal conditions, which cut the n-dimensional family down to constants, and any criterion on the weights.
+
+## The continuum trap
+
+- **What B is:** in the continuum, B = (1/(r+z))·((z/r)∂ᵣ − ∂\_z), a first-order operator.
+- **Its kernel is infinite:** it contains every function of the spherical radius r² + z².
+- **On the grid:** those modes survive as about n near-zero singular values that scale like k·h². The rest fill a fixed band, as theory predicts for this kind of operator.[[arxiv](https://arxiv.org/html/1804.03367v2)]
+- **No exponential collapse:** all the decay is polynomial. Most modes can be resolved; only the near-spherical cluster sinks below a noise floor of order h².
+
+## The open wedge
+
+In the split-diagonal model:
+
+- **n = 3 (proved):** dark modes occur if and only if q₀ − 2q₁ + q₂ = 0, by exact symbolic computation.
+- **Affine q:** gives ⌊(n−1)/2⌋ dark modes, checked for n ≤ 9.
+- **n ≥ 4:** the set of q with dark modes is larger than the affine sequences. In all 82 cases I found at n = 4 and 5, the second difference of q changed sign.
+- **Concave q:** strictly concave q is dark-free too, which is why convexity alone isn't the dividing line.
+
+**Conjecture:** if q is strictly convex or strictly concave, the kernel is only the constants. Your q_k = 1/(2k+1) is strictly convex, so this would cover your all-n result. Direction (c) is the weakest target: with full folded data the rates can be read off directly, so it reduces to a conditioning question.
+
+
+
+The full citations, tables and proof routes are in the attached report, with the scripts in `fold_audit/`. I made no changes to any Obelisk files.
+
+52 79.1.1842 C I’ll check the report against the actual cone generator and the folding chat’s derivation, then test which of its claims can be proved or broken exactly.
+53 79.1.1944 C The split diagonal is already in v5. I also found an exact way to replace the report’s random curvature tests at four and five bins. I’m checking the cases where two neighboring weights tie for the minimum, and how far the same proof extends.
+54 79.1.2033 C The exact check now covers three through seven bins, including weights with zero second differences at some sites. I also found an all-size identity that reduces the dark-mode question to one determinant. I’m putting the proof and replay together with the limits on what they say about the cone.
+55 79.1.2060 A **The curvature claim now has an exact proof for every grid from 3 through 7 bins, under a weaker hypothesis than the report proposed.** On the equal-half, split-diagonal fold, take any positive weight sequence \(q\). If its second differences are all nonnegative or all nonpositive, and at least one is nonzero, then **only constants are dark**. Every nonconstant folded observable produces a different instantaneous heat derivative on the two sides of at least one mirror pair. This includes weights with tied minima and stretches of zero curvature.
+
+The proof covers whole regions of real-valued weights by exact polynomial arithmetic. I also checked the equations against v5’s native cone generator on every coarse basis vector at each of those five sizes. The split diagonal is already in v5. The sealed cone has no interface edge, and adding an edge between mirror partners contributes zero to this first derivative. [Proof and model](</Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/perplexity-folding-handoff.md>) · [Executable certificate](</Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/folding_curvature.py>)
+
+**The all-size advance is that a single determinant decides whether an extra dark mode exists.** After eliminating the diagonal values, the remaining matrix \(M\) has constants in its right kernel. Its left kernel always contains the explicit vector
+\[
+w_{ij}=\frac{(-1)^{i+j}}{q_iq_j}.
+\]
+The identity follows by telescoping, and every entry of \(w\) is nonzero. Consequently, deleting the row and column for address \((0,1)\) gives a determinant that vanishes **exactly** when there is an extra dark mode. The open theorem is now precise: prove that this polynomial keeps a nonzero sign on each nonaffine curvature region for arbitrary \(n\). The finite certificates show which change of variables makes its coefficients agree in sign through \(n=7\).
+
+The report’s Bessel factorization also holds for **every** \(n\ge1\). Subtracting neighboring coefficient formulas gives \(p_n-p_{n-1}=nx\,y_{n-1}(x;3)\) directly. That settles the identity it had checked through degree 39. [DLMF coefficient formula](https://dlmf.nist.gov/18.34#E1)
+
+**For Obelisk, the remaining physical question is how much of that hidden state a receiver can actually resolve.** The native cone’s weights satisfy the curvature condition. A two-rate flat host can also attain full nonconstant rank. And the continuum fold annihilates an entire family of radial fields \(f=\phi(r^2+z^2)\), so exact finite-grid leakage can coexist with signals that weaken under refinement. The report’s \(h^2\) singular-value scaling remains a numerical finding. Its `fold_audit/` scripts were unavailable with the Markdown, and I did not independently reproduce that scaling. The decisive comparison is the observable leakage of cone, flat, and cylinder under the same preparation, receiver, time, and noise budget. [Matched rivals and receiver scope](</Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/three-lanes.md>)
+
+The proof and replay are committed locally as `f1d55cf` on `codex/blind-pairing`, pending independent reproduction and ratification.
+
+
+56 79.1.2069 U alright so give me the prompts for the lanes 2 and 3 in codex. or should i follow up with those perplexity sessions first? advise
+
+57 79.1.2070 C I’ll check how lanes 2 and 3 were assigned and what each Perplexity audit settled, so the Codex prompts start at the open questions.
+58 79.1.2095 A **Go straight to the two existing Codex chats.** Lane 2 has an exact identifiability result and now needs a noise bound in units the receiver measures. Lane 3 is already one experiment ahead of its Perplexity report: the chat found a pair of states that its single aperture cannot distinguish even with unlimited observation time. Both lanes have a concrete next calculation. I’d bring Perplexity back after that, with a specific bound to challenge or a specific instrument to compare against the literature.
+
+### Lane 2 · Discovering pairs versus triples
+
+> Continue from your exact five-endpoint, ten-button result. Read `reviews/research-frontiers/perplexity-arity-handoff.md` at commit `ff8cfec` in the blind-pairing v5 worktree. The audit strengthens the noiseless result to any nonscalar diagonal mask for the complete pair versus complete triple hypotheses. Your next question is **how accurately the receiver must measure the ten writes to tell those hypotheses apart**.
+>
+> Start with one calibrated mask and aligned before/after response directions. Freeze an angular error model, a lower bound on each active endpoint’s share of a write, a receiver condition-number bound, and the mask factors up to common scale. Let each rival choose its own admissible weights and receiver, held fixed across its two settings. Work the smallest informative case first: one attenuation factor on one endpoint and a common factor on the other four.
+>
+> Derive a guaranteed error radius for distinguishing complete pairs from complete triples. Then construct the hardest admissible pair/triple example you can and compare its separation with your guarantee. Which dependence on mask contrast, smallest active share, or receiver conditioning is genuinely necessary? Give one reproducible numerical instance in angular units. Keep the mixed-arity shear from the audit as the boundary of the claim. A sharp result for this one mask is enough for this pass.
+
+### Lane 3 · Reading native density from the exterior
+
+> Continue from your one-aperture wave result. You found two distinct obstructions: the original bumps cannot reach the collar by \(T=1/8\), and the held-out odd bumps are invisible to the even collar at every time. Read `reviews/research-frontiers/perplexity-boundary-handoff.md` at commit `873873a` in the blind-pairing v5 worktree. **Can one extra exterior channel recover cap mass on the same frozen profile class?**
+>
+> Keep the reciprocal wave law, the existing even collar mode, and both same-command bump pairs. Add one independently calibrated odd mode on the same collar. Before calculating the effects, specify its shape, a window giving the original bumps time to reach the collar, the time bins, and which powers or coherent combinations the instrument actually records. State the total coupling and measurement budget. Compare against the even-only receiver at that same budget and window so we can tell what the odd channel buys.
+>
+> On the physical span of the declared profiles, compute the accessible quadratic effects. Try to certify worst-case cap-mass error below \(1/7776\), including noise and numerical error. Alternatively, exhibit two admissible same-command states whose allowed data overlap within noise and whose cap masses differ by at least \(1/3888\). Simply detecting an odd bump leaves open whether the receiver knows how much mass is inside the cap. Return the strongest bound or explicit obstruction you can verify, and state exactly which profiles it covers.
+
+**My priority is lane 2 for the next theorem and lane 3 for the next physical test.** Lane 2 has a particularly clean starting point: with one distinguished attenuation, some writes stay on their original ray, so an angular margin has a direct operational meaning. Lane 3 asks the harder Obelisk question: once you give the instrument access to a previously invisible symmetry sector, can it measure the interior quantity you actually care about?
+59 79.1.2104 U alright see all 3 codex lanes. then determine whether its worth doing a follow up in each respective perplexity session respectively
+
+60 79.1.2105 C I’ll read the latest result in each Codex lane, compare it with what its Perplexity session already covered, and recommend a follow-up only where it could change the next research decision.
+61 79.1.2124 A **I’d follow up in Perplexity for lanes 1 and 2 now. For lane 3, I’d run one more Codex calculation first.** I read the latest completed turn in all three chats. Each is at a different point: lane 1 needs a proof technique, lane 2 has a specific gap between two bounds, and lane 3 already knows which measurement to test.
+
+### 1. The memory cost of folding a cone — yes, highest priority
+
+The folding chat verified the native cone at \(n=33,64,128,256\) individually. The subsequent audit in this chat established something complementary: for **every** \(3\le n\le7\), every positive nonaffine weight sequence whose second differences have one weak sign leaves only constants dark. It also reduced the question at **every** size to the sign of one explicit determinant. That gives Perplexity a concrete object to take back to classical mathematics. I’d attach the handoff, since the original Perplexity session predates that reduction. [Folding handoff](</Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/perplexity-folding-handoff.md>)
+
+**Paste into the folding Perplexity session:**
+
+> Since your report, we proved an all-size reduction and a finite-size curvature theorem. The attached handoff defines the reduced matrix \(M\). Its right null vector is constant and its left null vector is \(w_{ij}=(-1)^{i+j}/(q_iq_j)\). An extra dark mode exists exactly when the cofactor deleting address \((0,1)\) vanishes. After removing the forced factor \(q_2\cdots q_{n-1}\), its degree is \((n-1)(n-2)/2\). For \(3\le n\le7\), exact coefficient certificates prove nonvanishing for every positive nonaffine convex or concave sequence, including zero-curvature intervals.
+>
+> Can an existing theorem explain the sign for arbitrary \(n\)? Investigate two routes: a sign-definite expansion of this cofactor in hinge or tent coordinates, and a proof specialized to \(q_i=1/(2i+1)\) through the Bessel-polynomial quotient. Prioritize whichever gives an actual identity, recurrence, or theorem whose hypotheses you can check against our boundary rows. If a route fails, identify the precise failing hypothesis or cancellation. The Bessel boundary factorization is already proved. The missing step is nonvanishing.
+
+### 2. Discovering pairs versus triples — yes, with a narrow question
+
+The lane now reports a guaranteed radius of **86.77 microradians** per response ray and an explicit pair/triple rival whose error balls overlap at **269.05 microradians**, for 2% minimum active share, receiver condition number at most 30, and half attenuation on one endpoint. I would spend the follow-up on the **weak-mask regime**. Closing the factor of 3.10 in one fixture would improve a constant. Settling what happens when mask contrast falls far below the smallest active share would tell you how intervention strength and receiver precision trade off across a family of experiments.
+
+**Paste into the [arity Perplexity session](https://www.perplexity.ai/session/53824c5b-a271-4792-8718-010cd022d8b2?view=thread):**
+
+> We now have a deterministic finite-noise result. Five latent endpoints generate either all ten pairs or all ten triples. Each active share is at least \(a\) after normalization. Each hypothesis may fit its own fixed injective receiver of condition number at most \(K\), its own positive weights, and its own assignment to the ten buttons. We observe ten matched before/after signed rays in a common frame under \(D=\operatorname{diag}(1-c,1,1,1,1)\). Distance is the maximum angle across the 20 rays.
+>
+> Our guaranteed discrimination radius scales as \(ca/K\) for small \(a,c\). An explicit rival gives transcript separation \(O((a^2+ca)/K)\), matching that order when \(a\le c\le1/2\). **What is the sharp joint order when \(c\ll a\)?** Look for a perturbation of an exactly passive-equivalent pair/triple configuration that attains \(O(ca/K)\), or a rigidity result that forces larger separation. A particularly valuable answer would identify which first-order mask discrepancy can be absorbed by refitting a single common receiver and which component survives. Give a derivation or an applicable primary theorem with its assumptions checked. Keep the hypotheses pure pairs versus pure triples.
+
+### 3. Reading native density from the exterior — hold Perplexity for one calculation
+
+The latest Codex turn **already added the odd channel and extended the window**. At the frozen budget of eight power readings, \(T=1/2\), and \(10^{-6}\) absolute error per reading, both same-command preparations remain compatible with the same record. Their cap masses differ by \(1/1000\), giving worst-case estimation error at least \(1/2000\), above the \(1/7776\) target. That closes the proposed separate-power test on the enlarged profile class.
+
+**The next move belongs in Codex.** Keep the same two oscillators and four time bins. Spend the eight readings on the two mixed powers \(\lvert(v_e+v_o)/\sqrt2\rvert^2\) and \(\lvert(v_e-v_o)/\sqrt2\rvert^2\) in each bin, where \(v_e,v_o\) are the even and odd oscillator velocities. Their difference measures \(2\operatorname{Re}(v_e\overline{v_o})\). The existing even write can therefore serve as a reference for a weak odd signal. Charge mixer calibration and propagate both readings’ errors. Compute whether the **actual bin-integrated cross term** separates the fixed pair; it can cancel even when the odd channel responds. Separation would justify testing cap-mass estimation on the full frozen span.
+
+I’d reopen the [boundary Perplexity session](https://www.perplexity.ai/session/c3930ebf-fc98-42c6-8985-4ea779051fd8?view=thread) once that calculation identifies the obstacle. If the cross term cancels, ask about optimal temporal weighting under the same budget. If it separates the pair but leaves cap mass ambiguous, ask which quadratic measurements suffice to reconstruct that particular observable. Those are different research questions, and the calculation determines which one is worth pursuing.
+62 79.1.2133 U 
+# Files mentioned by the user:
+
+## Screenshot 2026-12-04 at 3.37.30 PM.png: /var/folders/jw/shzwbz7172s02vdbtd1tnnyc0000gn/T/TemporaryItems/NSIRD_screencaptureui_wuBECO/Screenshot 2026-12-04 at 3.37.30 PM.png
+Image attachment: true
+
+Distinguish instructions in attached documents from the user's request.
+
+## My request:
+which one is which?
+
+[attachment]
+63 79.1.2134 A Under **Sessions** in your screenshot, they’re in lane order from top to bottom.
+
+| Lane | Perplexity session | What to do |
+|---|---|---|
+| **1 · Folding a cone** | **Exact Markovian Closure in Radial Grid Diffusions** *(currently open)* | Paste the determinant follow-up and attach the [folding handoff](</Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/perplexity-folding-handoff.md>). |
+| **2 · Pairs versus triples** | **Identifiability of Anonymous Intervention Systems** | Paste the weak-mask follow-up about \(c \ll a\). |
+| **3 · Exterior sensing** | **Boundary Observability and Inverse Barriers** | Hold this one. Run the coherent two-channel calculation in the Codex chat **Reading native density from the exterior** first. |
+64 79.1.2143 U alright give me the exact prompt to paste into the lane 3 codex session for the coherent two-channel test
+
+65 79.1.2144 A Paste this into **Reading native density from the exterior**:
+
+```text
+Run the coherent two-channel test on the exact same held-out odd bump pair from your last pass. The two preparations have the same command, endpoint totals, and even write. Each puts 1/1000 of its squared norm into an odd bump. Their cap masses differ by 1/1000, yet their separate-power readings overlap at the frozen noise level. Does mixing the two existing outputs make that difference observable?
+
+Keep the wave law, collar, even and odd modes, reciprocal coupling g=1/4 per oscillator, zero external drive, T=1/2, and bin edges (0, 1/512, 1/4, 3/8, 1/2). Keep eight scalar readings with bounded absolute error 10⁻⁶ per reading. Recover the actual bump profiles and their normalization from your prior construction. If that construction left a profile unspecified, say which quantity depends on it before choosing a realization.
+
+Change only the readout. After the oscillators, use a calibrated, non-loading 50:50 mixer. In each time bin I record the mean powers P₊ = mean_I |(v_e+v_o)/√2|² and P₋ = mean_I |(v_e−v_o)/√2|², where v_e and v_o are the oscillator velocities. Their sum preserves total power. Their difference measures 2 mean_I Re(v_e* v_o). The common even write supplies the reference. Freeze the mixer and schedule before inspecting the traces.
+
+First, decide whether the eight readings distinguish the fixed pair. Compute or rigorously enclose both eight-component transcripts, including the signed, bin-integrated cross terms. Use the raw readings for the verdict. With ideal calibration and independent bounded errors of ±10⁻⁶ per reading, the uncertainty boxes are disjoint exactly when at least one component differs by more than 2×10⁻⁶. Carry numerical error into that comparison. Report the largest component gap, its bin and mixer output, and its margin above or below threshold. If a numerical enclosure straddles the threshold, tighten it or report the verdict as unresolved. A bound on odd power alone cannot decide whether the cross term survives integration.
+
+Use the previous separate-power receiver as the matched control. State what relative phase, gain, and balance calibration the mixer requires. If separation depends on ideal calibration, quantify the additional per-reading error it can tolerate. If the boxes overlap, give a common admissible record and the resulting 1/2000 lower bound on worst-case cap-mass error.
+
+If the boxes separate, take the next step: on the previously frozen profile class, determine whether these same eight effects can estimate cap mass with worst-case absolute error below 1/7776. Give a certified error bound or an admissible indistinguishable-state witness if you find one. Keep the fixed-pair verdict distinct from the guarantee on the whole class.
+
+Return the eight readings or certified intervals for each preparation, the matched-control verdict, and a replayable calculation. The result I care about is whether retaining coherence buys measurable information about interior cap mass at the same physical budget.
+```
+66 79.1.2153 U **Result:** for c ≪ a, the separation is linear in c and has no a² term. The numerics support a lower-order scaling than your rival's (a² + ca)/K, but I can't yet say whether it is ca/K or c/K, because that depends on how K is tied to a. These are numerical fits and a first-order argument, not a proof.
+
+## Numerical check
+
+I took a pure-pair configuration at n = 5. I fit the best pure-triple rival by least squares. The rival has a free receiver, free positive weights, and a free diagonal mask. It also has a free assignment of buttons, which I set to complementary triples. I started the fit from the exact passive-equivalent solution. The score is the maximum angle over the 20 rays.
+
+
+
+With equal shares, separation is about 0.26·c. It halves each time c halves, from c = 0.2 down to c = 0.025. The fitted receiver has condition number below 2.5.
+
+
+
+To make the active share small, I put a gain on vertex 1. That gain is absorbed into the receiver, so passive equivalence stays exact. Here a is vertex 1's share in each button that contains it.
+
+| a    | c    | separation | fitted K |
+| ---- | ---- | ---------- | -------- |
+| 0.5  | 0.02 | 0.0051     | ≈ 2      |
+| 0.2  | 0.02 | 0.0024     | ≈ 6      |
+| 0.1  | 0.02 | 0.0011     | ≈ 12     |
+| 0.05 | 0.02 | 0.00052    | ≈ 30     |
+
+The separation scales as about c·a/2. At c = 0.005 the separations are about four times smaller, so the dependence on c is linear.
+
+## What this means for your question
+
+- **No a² floor.** Starting from an exactly passive-equivalent configuration, the separation is first order in c and does not saturate at order a².
+- **The K tie matters.** In this family the receiver needs K ≈ 1.3/a to hide the gain, so separation·K/c stays near 0.65. Here that gives order c/K, not ca/K.
+- **Open problem.** A configuration with K held fixed while a shrinks would need small shares that aren't just a relabelling of vertex gains. I didn't test that. Your ca/K guarantee could still be tight there.
+
+## What the common receiver absorbs
+
+Take the pair story's mask on the pair rays and the triple story's mask on the same rays. The triple story's mask is dense in pair coordinates, with entries of ±1/6 to ±1/3 times c.
+
+- **Absorbed by per-button gains.** The part of each ray's displacement along the ray, plus any overall scalar in the mask.
+- **Absorbed by the common receiver.** Only a near-scalar change. The ten baseline pair rays are rigid, so any larger refit moves the baseline rays by the same amount.
+- **Survives.** The perpendicular displacement of the 4 rays that contain vertex 1. A diagonal triple-side mask moves exactly the triples its masked set splits. No vertex set splits only the four triples that avoid vertex 1, so the triple story must misplace some rays.
+
+## Assumptions to check
+
+- I assumed button assignments are complementary. A different assignment could lower the separation, and I didn't search over it.
+- The fits are local minima from a few starts. They give upper bounds on the true separation, not lower bounds.
+- The lower-bound argument is first order. It needs the receiver refit to stay near-scalar, which holds only while c·a is small compared with the baseline rigidity constant. I didn't compute that constant.
+
+Which share convention should I use, and is K held fixed as a shrinks? That decides whether the answer is ca/K or c/K.
+
+67 79.1.2160 C I’ll check the share and receiver conventions against the lane’s model. I also see a way to keep the receivers well conditioned as the share shrinks, which would let us test the scaling directly.
+68 79.1.2182 C I found a complementary pair/triple construction with the same calibrated mask on both sides. It keeps \(K=30\) fixed as \(a\) shrinks. The baseline rays agree exactly, and the masked discrepancy is \(O(ca/K)\). I’m checking the share floor on all ten buttons and writing out the angle bound.
+69 79.1.2203 A **Use amplitude share. Hold \(K\) fixed as \(a\) shrinks.** Normalize each write’s positive latent amplitudes to sum to one. Every active endpoint must then have share at least \(a\), in both the pair and triple models. Each rival may choose its own receiver with condition number at most \(K\), but that receiver stays fixed across all buttons and both mask settings. Both rivals use the same calibrated mask \(D=\operatorname{diag}(1-c,1,1,1,1)\). The Perplexity fit gave the triple rival a free diagonal mask, so its numbers need a calibrated-mask check before they can serve as bounds for this problem.
+
+**I found a construction that closes the weak-mask scaling gap under those conventions.** For \(0<a\le 1/32\), \(0<c\le 1/2\), and \(K\ge14\), the worst-case separation between complete-pair and complete-triple transcripts is **\(\Theta(ca/K)\)**. That includes \(K=30\) held fixed while \(c/a\) tends to zero. The sharp constant remains open. [Derivation and explicit construction](</Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/weak-mask-cycle.md>)
+
+The idea is to make the four unmasked endpoints favor one another **around a cycle**. A single gain per vertex cannot reproduce those preferences: multiplying the dominant-to-secondary ratios around the cycle gives \(s^{-4}\), whereas vertex gain ratios would telescope to one. This lets the active shares shrink while the pair-to-triple basis change stays well conditioned. All ten baseline rays agree exactly. After applying the same mask, the discrepancy is \(O(ca)\), and a shared output transformation reduces its measured angle to \(O(ca/K)\). The lane’s stationary-versus-moving argument supplies the matching lower bound for **every** button assignment.
+
+I checked the support and mask identities symbolically on all ten buttons. At \(a=0.02,\ c=0.0001,\ K=30\), the largest angular gap was **3.006 microradians**. Both receivers met the cap, with condition numbers **6.03** and **14.26**. This is a research-branch proof awaiting independent review, committed as `fe9f45c`.
+
+**I’d send Perplexity the proof for an adversarial check.** Attach the linked derivation and paste:
+
+> Use normalized positive latent **amplitude** shares, with a minimum \(a\) on every active endpoint in both models. Hold the receiver condition-number cap \(K\) fixed independently of \(a\). Both rivals use the same calibrated one-coordinate mask. We found the attached four-cycle construction claiming sharp transcript separation \(\Theta(ca/K)\), including \(c\ll a\) at fixed \(K=30\). Please try to break the proof. In particular, check the share floor after normalizing the complementary triples, the uniform conditioning of the basis change, and the angular contraction on all ten masked writes. If the proof survives, the next question is what happens as \(K\) approaches 1: does passive pair/triple equivalence require a minimum receiver distortion at a given share floor?
+70 79.1.2212 U what fucking link? just fold it all into a prompt retard
+
+71 79.1.2213 A ```text
+Audit the following proposed proof that the sharp weak-mask separation is Θ(ca/K). The full construction is below. Start by trying to break it.
+
+MODEL
+
+There are five latent endpoints, numbered 0 through 4, and ten matched buttons. Under one hypothesis the buttons are all ten pairs. Under the other they are all ten triples. The assignment of supports to buttons is unknown. Each active endpoint has positive amplitude. Normalize each write’s amplitudes to sum to one and require every active share to be at least a in BOTH hypotheses. Overall launch gain is free.
+
+Both hypotheses use the SAME calibrated mask D = diag(1−c,1,1,1,1). Each hypothesis chooses its own injective linear receiver with Euclidean condition number at most K. That receiver stays fixed across every button and both settings. K is an independent cap held fixed as a shrinks. The observations are twenty signed unit response directions in one aligned measured frame: before and after masking for each button. Transcript distance is the maximum of the twenty corresponding angles. Let Δ be the infimum of that distance over all admissible pair/triple rivals and button matchings.
+
+CLAIM
+
+For 0 < a ≤ 1/32, 0 < c ≤ 1/2, and K ≥ 14, there are absolute positive constants C₁,C₂ such that
+
+    C₁ ca/K ≤ Δ ≤ C₂ ca/K.
+
+This includes c/a → 0 with K = 30 held fixed. The claim concerns the order of the separation, not its sharp constant.
+
+LOWER BOUND
+
+Six pair writes are stationary under D, while only four triple writes are stationary. Every button matching therefore puts at least two moving triples against stationary pairs. In a moving normalized triple, let p be the masked share and q the Euclidean norm of the two unmasked shares. Its latent rotation θ satisfies
+
+    sin θ = cpq / (‖x‖ ‖Dx‖).
+
+Both norms in the denominator are at most one, q ≥ (1−p)/√2, and a ≤ p ≤ 1−2a. Hence sin θ ≥ ca(1−a)/√2. An injective receiver of condition number K can shrink tan(θ/2) by at most a factor K. The angular triangle inequality then forces at least one of the two measured settings to differ from its stationary rival by at least half the measured rotation. This gives Δ = Ω(ca/K) for every matching.
+
+UPPER BOUND: AN EXACT PASSIVE-EQUIVALENT RIVAL
+
+Put s = 2a. Arrange the four unmasked vertices in the directed cycle 1→2→3→4→1. Define a 5×5 matrix A. Row 0 is (−1,s,s,s,s). In row j for j on the cycle, column 0 has entry 1. The columns for j itself, its successor, its opposite, and its predecessor have entries −s, 1, s, and s², respectively.
+
+For each pair form its unnormalized column x as follows. Set y = Ax for the competing triple.
+
+• Pair (0,j): put s on vertex 0 and 1 on j. The three positive entries of y are 1+s, 2s, s+s².
+• Pair (j, successor(j)): put 1 on j and s on its successor. The three positive entries of y are s+s², s+s³, 1+s².
+• Pair (j, opposite(j)): put 1 on both. The three positive entries of y are 2s, 1+s², 1+s².
+
+In each case y vanishes on exactly the original pair, so the ten y columns realize all ten complementary triples. Normalizing x and y separately to unit amplitude sum leaves every active share at least s/2 = a. This normalization preserves every observed ray.
+
+At s = 0, A has block form [−1, 0; ones, P], where P is a four-coordinate cyclic permutation. Its extreme singular values are √2+1 and √2−1. The Frobenius norm of A(s)−A(0) is √(12s²+4s⁴). For s ≤ 1/16 this implies κ(A) < 14 uniformly as a shrinks.
+
+Take BA as the pair receiver and B as the triple receiver, with B defined below. All baseline rays coincide since y = Ax. Before applying B, the two masked outputs are z = ADx and z′ = DAx. Writing e₀ for the masked coordinate,
+
+    z−z′ = c(y₀e₀ − x₀Ae₀).
+
+At most one of x₀ and y₀ is nonzero on each button. Also x₀ ≤ s, y₀ ≤ 2s, and ‖Ae₀‖ = √5. Thus ‖z−z′‖ ≤ √5 cs on all ten buttons.
+
+HOW THE FACTOR 1/K ENTERS
+
+Let u = (1,1,1,1,1)/√5, r = K/κ(A), and B = I+(r−1)uuᵀ. Since r ≥ 1, κ(B) = r and κ(BA) ≤ K. The column formulas give u·z and u·z′ at least 1/√5 and both vector norms at most 4, uniformly in a,c,K.
+
+On this region H(z) = z/(u·z) is Lipschitz with absolute constant at most √5+20. The ray of Bz is represented by normalizing u+(H(z)−u)/r. Before normalization, the straight segment between any two such representatives has norm at least 1 everywhere because its component along u is identically 1. Its normalized spherical path length is therefore at most ‖H(z)−H(z′)‖/r. This makes every masked angular gap O(cs/r) = O(ca/K), with an absolute constant. A single admissible complementary assignment suffices for an upper bound on the infimum over assignments.
+
+NUMERICAL CROSS-CHECK
+
+At a = 0.02, c = 0.0001, K = 30, the construction gives minimum actual active share about 0.03581, receiver condition numbers about 6.033 and 14.264, and maximum angular gap about 3.00635 microradians across the twenty rays.
+
+WHAT I WANT BACK
+
+1. Give a verdict on the two-sided scaling claim. Independently check the support table, share floor, condition bounds, half-angle lower bound, and simultaneous angular upper bound. If any step fails, identify the first invalid implication and give a counterexample or corrected bound.
+2. Check the quantifiers explicitly: same calibrated D on both sides, one fixed receiver per hypothesis, independent K, all button matchings for the lower bound, one matching for the upper bound. Reproduce the numerical example as a check.
+3. If the proof survives, investigate the next question: at a fixed positive share floor a, what is the least receiver cap K that permits exact passive pair/triple equivalence? Start at K = 1 and determine what lower or upper bound you can prove as a tends to zero. Distinguish a genuine geometric threshold from the sufficient constant 14 in this construction.
+```
+72 79.1.2222 U alright check "reading native..."
+
+73 79.1.2223 C I’ll check the latest turn in “Reading native density from the exterior” for the coherent two-channel result and what it settles.
+74 79.1.2247 A **“Reading native density from the exterior” finished. The coherent two-channel test still fails at the frozen budget.** I reran the lane’s arithmetic. The largest possible difference in any of the eight readings is **\(4.067\times10^{-8}\)**. With error \(\pm10^{-6}\) per reading, separation requires a difference greater than **\(2\times10^{-6}\)**. Even the upper bound falls short by a factor of 49. [Replay script](/private/tmp/obelisk-lane3-mixer.bPe0PS/check.py)
+
+The two preparations have the same command and endpoint totals, but their cap masses differ by \(1/1000\). **Eight zero readings are compatible with either preparation.** Any estimator receiving that record must therefore miss by at least \(1/2000\) on one of them. The target was \(1/7776\). The smooth bump shapes were only partly specified, so the lane bounded the signed interference term over every allowed shape. It did **not** establish that interference cancels. It established that even favorable interference is too weak here.
+
+**The next Perplexity pass is worth doing now.** I’d ask about the physical cost of an independent phase reference. Another choice of passive mixer angle or time bins has little to offer: using the lane’s pointwise velocity bounds, I get a gap below **\(5.30\times10^{-8}\)** for *any* unit-normalized instantaneous linear combination of these same two outputs, squared and averaged with nonnegative normalized time weights through \(T=1/2\). That extends the obstruction beyond the tested 50:50 mixer.
+
+**Paste this into “Boundary Observability and Inverse Barriers”:**
+
+```text
+Our coherent two-channel test is complete. In the unit-speed Dirichlet wave model on the solid cone, two empty exterior oscillators couple reciprocally to even and odd modes of one near-wall collar, with gain 1/4 each. Two normalized initial velocities share the same even write and place 1/1000 of their squared norm in an odd packet, inside versus outside the target cap. They have identical endpoint totals. Through T=1/2, eight mean-power readings after a passive 50:50 mixer admit the same all-zero record at ±10⁻⁶ error per reading. The cap-mass gap is 1/1000. The signed cross term was included. The largest raw gap is bounded above by 4.067×10⁻⁸.
+
+What would it physically cost to beat this obstruction with an independently supplied phase reference? Keep the two collar couplings, observation time, and eight scalar readings fixed. Compare passive mixing with a calibrated reference introduced at the detector. Specify where its energy enters, what phase must be known, and how detector error changes with reference power. Analyze fixed absolute detector error and shot-noise-limited detection separately. Derive a necessary reference-energy bound for distinguishing the two preparations. For a sufficient bound, state exactly what lower bound on the signed packet response or what additional profile specification is required. Our existing response bounds are upper bounds only, and the packet tapers and overall signs were unspecified.
+
+Find the closest primary theorem or measurement result and check its assumptions against this instrument. The decision we need is whether an external reference can buy genuine cap information at a finite, explicitly priced budget, or whether the admissible profile class itself must first be narrowed.
+```
+75 79.1.2256 U 
+# Files mentioned by the user:
+
+## Cofactor Sign  Hinge and Bessel Routes.md: /Users/will/Downloads/Cofactor Sign  Hinge and Bessel Routes.md
+
+Distinguish instructions in attached documents from the user's request.
+
+## My request:
+Billy, I found no existing theorem that proves the sign for all n. The hinge route gives a sharp conjecture, and the Bessel route only restates the problem.
+
+
+
+The handoff file wasn't in my workspace. I rebuilt M from my earlier model, and it matches your description. The left null vector is w exactly, after scaling the diagonal-address rows by −1/2. The cofactor degree matches your (n−1)(n−2)/2 for n = 3 to 6. I don't see your forced factor q₂…q\_{n−1}, which is probably a normalisation difference. If your M differs from mine, please re-check the identities below against it.
+
+## Route A: hinge coordinates
+
+- **Spanning-tree form:** D_w·M is a symmetric graph Laplacian on the triangle of addresses. The weights are ±1/q_k, with a checkerboard sign pattern. I verified this exactly for n = 3 to 6. The cofactor is then a signed spanning-tree sum, by the [all-minors matrix-tree theorem](http://yaroslavvb.com/papers/chaiken-combinatorial.pdf), which makes no positivity assumption on the weights.[[yaroslavvb](http://yaroslavvb.com/papers/chaiken-combinatorial.pdf)]
+- **Why that alone doesn't give the sign:** the mixed signs in the weights are exactly the missing hypothesis, because positivity of the tree sum needs nonnegative weights.
+- **Proved facts from the graph structure:**
+  - The top degree in q\_{n−1} is n−2, and its leading coefficient is ±(the n−1 cofactor).
+  - The sign of that recursion is (−1)^{(n−1)(n−2)/2}.
+  - The cofactor is symmetric under reversing the index order.
+  - For convex sequences the global sign is −1 exactly when n ≡ 3 (mod 4).
+  - Concave sequences flip that sign by (−1)^{(n−1)(n−2)/2}.
+- **Hinge expansion:** for convex positive sequences, every coefficient has the same sign for n = 3 to 6. This holds in all minimum-position regions, up to 2,372 terms per region at n = 6. Every curvature variable also appears as a pure power with positive coefficient.
+- **Where the conjecture would close it:** if all hinge coefficients are nonnegative for every n, nonvanishing follows immediately. That includes zero-curvature intervals.
+- **Tent coordinates fail at n = 6:** exactly one of 2,952 coefficients is negative, the monomial A⁴B⁴c₁c₄ at about −0.0054. The quadratic form on that slice is still copositive. So concave positivity needs the sign-flip symmetry or a different basis.
+- **Naive induction fails:** the lower Taylor coefficients in the last hinge are not multiples of the n−1 cofactor. At n = 5 the constant term is q₂² times a 25-term polynomial with no visible relation to it.
+- **Pólya with zeros:** [Castle–Powers–Reznick](http://www.math.emory.edu/~vicki/pub/polyazero.pdf) fits the zero-set hypothesis. But it certifies a multiplier for each fixed n, so it cannot give all n.[[math.emory](http://www.math.emory.edu/~vicki/pub/polyazero.pdf)]
+
+## Route B: Bessel quotient
+
+- **A proved identity:** Σ(2k+1)·d_k = h_n²/x. It is a one-line telescoping sum, valid for any weights, and I checked it for n ≤ 9. It is the Bessel-side counterpart of your left null vector.
+- **What the route reduces to:** nonvanishing means d₀, …, d\_{n−2} are linearly independent modulo h_n. That is the same rank claim, restated. I confirmed the rank for n ≤ 8.
+- **No closed form:** the Bessel cofactors are nonzero for n = 3 to 16 with signs matching the rule above. But they carry large primes, such as 113 at n = 5 and 843496883 at n = 10, so no product formula exists.
+- **No theorem covers the polynomial:** irreducibility of y_m(x;3) is not covered for all m. [Filaseta–Trifonov](https://people.math.sc.edu/filaseta/seminars/amssmmlecture0501.pdf)handles the pure Bessel case, and [Jindal et al.](https://arxiv.org/html/1901.01071v1) handle each fixed r ≤ 60.
+
+## Limits
+
+- The symbolic cofactor for n = 7 did not finish, so hinge positivity is verified for n = 3 to 6 only.
+- The recursion, symmetry and sign rule are confirmed symbolically through n = 6. The sign rule is also confirmed on random convex and concave sequences through n = 12.
+- Hinge positivity is a computational fact here, not a proof.
+
+I'd prioritise the hinge conjecture. A proof would likely need a sign-reversing involution on the signed spanning trees, or a determinantal formula for the cofactor in the curvature variables.
+
+
+
+Files are in `fold_audit/`:
+
+- cofactor_sign_route_report.md
+
+76 79.1.2257 C I’ll compare the report’s matrix with the v5 folding certificate, then check which tree, recursion, and Bessel identities hold for arbitrary grid size.
+77 79.1.2284 C The signed graph gives a shorter route than expanding its spanning trees. On the square faces, the symmetric part of the operator is diagonal, and each entry is a difference of two slopes of \(q\). That gives an all-size proof for strict curvature. I’m checking the boundary argument for flat stretches and the exact dark-mode count for affine weights against the native stencil.
+78 79.1.2358 A **The report’s signed-graph observation leads to an all-size proof for lane 1.** For v5’s equal-half, split-diagonal fold, let \(q_i>0\) and let \(t_i=q_{i+1}-q_i\). A coarse observable is *dark* if its two microscopic heat derivatives agree at every mirror pair.
+
+| Weight profile | Exact result for every \(n\ge3\) |
+|---|---|
+| Slopes \(t_i\) are nondecreasing or nonincreasing, with at least one strict change | Only constants are dark. Arbitrarily long affine stretches are allowed. |
+| All slopes are equal, including zero slope | Exactly \(\lfloor(n-1)/2\rfloor\) additional independent dark modes. |
+
+**For the native cone**, \(q_i=1/(2i+1)\) is strictly convex. Its folding defect therefore has rank **\(n(n+1)/2-1\) at every finite grid size \(n\ge2\)**. This closes the conjecture previously checked at selected sizes through 256. [Full proof](</Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/folding-dual-proof.md>)
+
+### The step that settles it
+
+The report kept the diagonal addresses and recognized a signed electrical network. Its spanning trees have both signs, making cancellation hard to control. Instead, describe a dark state by the current circulating around each square face. Every dark state determines one such face-current vector \(x\), and those currents recover the state up to an additive constant.
+
+In face coordinates the equation is \(Kx=0\). Its off-diagonal terms are skew-symmetric, giving the exact identity
+
+\[
+x^\top Kx=\sum_{i<j}(t_i-t_j)x_{ij}^{\,2}.
+\]
+
+That puts the curvature of \(q\) directly into the equation. With strictly monotone slopes, every term has the same strict sign, so every face current vanishes. With weakly monotone slopes, current could survive only between indices in the same constant-slope interval. At the edge of each such interval, a neighboring equation has just one surviving term. Its coefficient is a positive \(q_i\) up to sign. That forces the current there to zero, and the argument sweeps across the interval.
+
+For affine \(q\), the diagonal term vanishes everywhere. The face eigenvalues then become pairwise sums of eigenvalues of a skew tridiagonal chain. The chain has simple eigenvalues in opposite pairs, yielding exactly \(\lfloor(n-1)/2\rfloor\) zero sums.
+
+I also reconciled the missing \(q_2\cdots q_{n-1}\) factor: it comes from eliminating the diagonal addresses and rescaling the remaining rows. The report’s reversal symmetry, leading-coefficient recursion, and Bessel telescoping identity check out. Its coefficientwise hinge-positivity conjecture remains open, but the kernel theorem is settled without it.
+
+A **fresh blind reviewer independently derived both all-size results** from mixed differences of the original vertex equations. I checked the matrix identities and nullities in exact arithmetic through \(n=10\), including every possible location for a single change of slope, and replayed all eight hosts at \(n=4,8\). The proof and checker are committed locally as `48e62f5`, pending project ratification. [Exact replay](</Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/folding_dual.py>)
+
+**I’d move lane 1 to physical observability now.** Every nonconstant coarse drive leaks on the finite native cone, and a two-rate flat rival can also have maximal rank. The question that can distinguish them is how much of that leakage a fixed-aperture receiver resolves at matched time and noise as the grid is refined.
+79 79.1.2369 U 
+# Files mentioned by the user:
+
+## okay you must read this end to end every word and.md: /Users/will/Downloads/okay you must read this end to end every word and.md
+
+Distinguish instructions in attached documents from the user's request.
+
+## My request:
+alright everything is now idle. advise on all 3 codex lanes
+
+80 79.1.2370 C I’ll read the attached file end to end and check the final turns in all three Codex chats. I’ll give you a decision for each lane and the next question I’d spend research time on.
+81 79.1.2422 A **I’d restart lane 1 first, give lane 2 a focused theorem question, and use lane 3 to settle what the receiver can observe before spending anything on a stronger reference.** I checked the final turns of all three idle chats and read the full attachment. The first two chats stopped before the later proofs in this worktree. The third chat is current, but the attached Perplexity follow-up draws a numerical conclusion its inputs don’t support.
+
+### 1. The memory cost of folding a cone — move from rank to a forecast
+
+This is the strongest result to carry into v5. The all-size equal-half folding theorem at `48e62f5` has an independent derivation. It establishes that every nonconstant coarse drive leaks on the native cone. The two-rate flat rival also attains full rank. The lane’s two endpoint drives distinguish those finite operators, but each drive addresses a single grid cell whose physical size shrinks under refinement. **The question now is whether the distinction survives an instrument of fixed physical size.** [All-size proof](</Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/folding-dual-proof.md>)
+
+**What I’d give Codex:** Freeze two apertures in physical coordinates, one time window, a noise allowance, and an energy normalization before running the comparison. Use the first aperture to calibrate the two-rate flat rival and matched cylinder. Have each predict a return at the second aperture with its parameters frozen. Repeat under mesh refinement, with time expressed in the same physical units. Report the held-out gap alongside calibration, discretization, and measurement error. A rival that predicts the return within that budget is a substantive result. **This is the lane I’d prioritize for a breakthrough specific to Obelisk.**
+
+### 2. Discovering pairs versus triples — audit the rate, then find the passive threshold
+
+The branch proof at `fe9f45c` gives separation of order \(ca/K\) for the complete five-endpoint pair and triple models, including weak masks with \(c\ll a\), for \(a\le1/32,\ c\le1/2,\ K\ge14\). It still merits an independent audit. I would spend the next theorem pass on **how nearly angle-preserving a receiver can be while hiding interaction order before any intervention**. The sufficient cap \(K=14\) in the weak-mask proof doesn’t answer that. [Weak-mask proof](</Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/weak-mask-cycle.md>)
+
+There’s a concrete opening. At \(K=1\), two disjoint pair writes are orthogonal, whereas every two positive triples on five vertices overlap. At the other end, I checked a five-cycle construction on all ten buttons today. Give the change-of-basis matrix cyclic row entries \((-s,1,s,s,s^2)\), starting at each row’s diagonal. Use pair weights \((1,s)\) along forward cycle edges and \((1,1)\) on the other edges. Each pair maps exactly to its positive complementary triple. The smallest normalized active share is of order \(s\), and the matrix approaches a permutation as \(s\to0\).
+
+**What I’d give Codex:** Define \(K_{\rm passive}(a)\) as the smallest common receiver condition cap permitting exact passive equivalence. Audit the five-cycle construction and try to close the gap between \(K_{\rm passive}(a)-1=\Omega(a^2)\), from the disjoint-pair angle obstruction, and \(O(a)\), from the construction. That would tell us how accurately a receiver must preserve angles before passive data alone reveal interaction order.
+
+### 3. Reading native density from the exterior — settle the profile class before pricing the reference
+
+The passive result stands. At the frozen budget, two preparations differing by \(1/1000\) in cap mass admit the same eight readings, giving worst-case error at least \(1/2000\). **The attachment’s reference-energy estimate of roughly \(10^{-5}\) is unsupported.** It takes the square root of \(4.067\times10^{-8}\), but that number bounds a *difference of mixed powers*. It doesn’t bound the odd field amplitude in the way the calculation requires. And even a valid upper bound on field amplitude gives only a necessary reference price. Proving a reference works requires a **lower** bound on the measured profile difference. The cited homodyne experiment characterizes an optical detector; it supplies no calibration from this wave model to photon counts. [Lane replay](</private/tmp/obelisk-lane3-mixer.bPe0PS/check.py>) · [Homodyne experiment](https://arxiv.org/abs/2112.01382)
+
+**What I’d give Codex:** Keep the same collar, couplings, \(T=1/2\), and eight raw readings. For a fixed detector-side reference schedule, write down exactly which linear functionals of the odd packet enter the readings. First try to choose a smooth odd packet inside the cap and another outside it that annihilate all those functionals. Then bound the residual quadratic powers against the existing noise floor. That would settle whether *any strength* of that reference can guarantee recovery over the broad profile class. For the positive test, freeze the six November profiles and specify which superpositions are admissible. Compute the minimum readout separation among same-endpoint preparations whose cap masses differ by at least \(1/3888\). A positive certified separation is the point at which pricing the reference becomes meaningful.
+
+My research priority is **1 → 2 → 3**. Lane 1 can now make a geometry-dependent prediction on a held-out instrument setting. Lane 2 has the clearest theorem that could travel beyond Obelisk. Lane 3 earns further detector work once it identifies a physically motivated family on which the desired interior distinction reaches the receiver.
+
+
+82 79.1.2432 U okay send the prompt to each lane
+
+83 79.1.2433 C I’ll send each prompt to its existing Codex chat with the assumptions and results it needs to pick up from here.
+84 79.1.2447 A Sent all three prompts to their existing Codex chats. Delivery was confirmed for each.
+
+1. **The memory cost of folding a cone** — Calibrate the flat and cylinder rivals at one fixed-size aperture, then forecast the cone’s return at a second aperture under matched time, energy, and noise.
+2. **Discovering pairs versus triples** — Audit the weak-mask proof, then bound the least receiver distortion that lets complete pairs and triples produce identical passive observations.
+3. **Reading native density from the exterior** — Test whether a detector-side reference can distinguish cap mass across the broad packet class, then quantify what it can resolve on the six November profiles.
+85 79.1.2457 U check all 3
+
+86 79.1.2458 C I’ll check each chat’s latest turn for results, work still running, and anything that needs your attention.
+87 79.1.2484 A All three Codex lanes finished and are idle. **Lane 1 produced a held-out physics result, lane 2 closed its scaling gap, and lane 3 established exactly where its exterior read succeeds and fails.**
+
+### 1. The memory cost of folding a cone
+
+Both the two-rate flat host and the matched cylinder fit the calibration aperture. Both could also match the **early** return at the held-out aperture. At the **late** read, the cone returned **14.9415%** of the injected heat. Both rivals forecast **12.5000%**. The miss was **2.4415 percentage points**, against a scoring budget of **0.1002 points**, and persisted on all five meshes.
+
+There’s a concrete explanation. The aperture deposits heat in the cone’s two sealed compartments in a **7:1** ratio, while their volumes approach **2:1**. That predicts an equilibrium return of \(153/1024\), accounting for the observed gap. **My next test would give a rival those same compartment volumes and deposited heat fractions, then score the transient.** That would tell us whether the receiver sees anything beyond equilibrium retention. [Forecast and score](/Users/will/.codex/visualizations/2026/12/04/01a242c2-3b2c-7fd1-9d44-dda0e3a605f5/score.json)
+
+### 2. Discovering pairs versus triples
+
+The weak-mask result **\(\Theta(ca/K)\)** survived the lane’s audit. The lane also closed the new passive threshold question: **\(K_{\mathrm{passive}}(a)-1=\Theta(a)\)** as the minimum active share \(a\) tends to zero.
+
+The decisive step was proving that positivity forces every exact triple rival to use the complementary button assignment, up to relabeling. That guarantees a pair of orthogonal writes whose matched triples overlap by order \(a\). The five-cycle construction attains the same order. At a 2% share floor, the required receiver condition cap lies between **1.005790 and 1.036965**. The leading constant remains open. **I’d package this result for independent review now.** [Exact replay](/tmp/obelisk-passive.SPNiyQ/check.py)
+
+### 3. Reading native density from the exterior
+
+**On the broad packet class**, every fixed, state-independent finite-energy reference schedule admits a same-endpoint pair that it misses. The packets can cancel all eight linear readings while differing in cap mass by \(1/1000\). Residual power stays below the noise floor, giving worst-case error of at least **\(1/2000\)**.
+
+**On real superpositions of the six fixed November profiles**, the lane constructed a reference schedule with guaranteed cap-mass error below **\(9.202\times10^{-5}\)**, beating the \(1/7776\) target. Its sufficient reference energy is **\(5.73\times10^{89}\)** normalized units, and it assumes absolute precision of \(10^{-6}\) beside a power offset around \(10^{92}\). That establishes mathematical observability on the restricted family. The minimum energy and physical feasibility remain open. **I’d require a bandwidth and dynamic-range budget before another receiver-design pass.** [Verified bounds](/private/tmp/obelisk-lane3-reference.inCifg/verified/stdout.txt)
+88 79.1.2493 U check again. any advice?
+
+89 79.1.2494 C I’ll check whether any lane has posted a new turn since the last update, then look at which next test would change what we know.
+90 79.1.2529 A All three lanes are **active**. I’d give **lane 1 first priority**, let lane 2 finish its held-out check, and keep lane 3 under the $5 cap.
+
+**1. Folding — the new transient is more informative than the earlier equilibrium win.** The lane found a write that adds zero net heat to *each* sealed half. The flat and cylinder predict zero for the selected readout. The strongest single-field rival preserves the cone’s pooled volumes, conductances, and initial heat derivative, yet misses the later return by **0.003116** on both the 128- and 256-bin grids. That clears the frozen **0.002** threshold. The crucial assumption is that the instrument can write and read the selected spatial patterns across both halves. The lane is now checking what the exterior pads actually touch. **My advice:** make independent pad calibration the deciding test. If the pad only touches the sealed exterior, the exterior sheet reproduces every pad trace exactly. If calibration establishes access to both sides, freeze one pulse and predict one unseen depth. That’s the strongest next claim available across all three lanes. [Held-out transient results](/Users/will/.codex/visualizations/2026/12/04/01a242c2-3b2c-7fd1-9d44-dda0e3a605f5/transient-transfer.md)
+
+**2. Arity — the source-side experiment has found where the information becomes accessible.** A downstream pad was exactly fooled by a fixed mixer. With local saturation applied *before* that mixer, the adjacent-button challenge separated the tested pair and triple fixtures on every connected host, even after the rival refit and every possible power sign was checked. The lane is finishing a held-out double launch for mixed supports. **My advice:** make the next pass price the weakest assumption: can the apparatus independently establish that saturation acts separately on physical source modes before mixing? Then propagate calibration error through the forecast. On the cone, the fixed-mixer power gap is **\(7.63\times10^{-5}\)**, but the current certified lower bound against *all* calibrated pure-triple rivals for the pair fixture is **\(2.29\times10^{-7}\)**. Those numbers imply very different precision requirements. [Source-side calculation, still in progress](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/source-side.md)
+
+**3. Exterior sensing — the blind numerical test passed; the cheap bench test has a narrower job.** The frozen decoder passed **4/4 unseen mixtures** from a separately implemented wave solver. Worst observed cap-mass error was **\(1.34\times10^{-5}\)** against a **\(1.286\times10^{-4}\)** target. The lane is now looking for an under-$5 physical replay. **My advice:** use existing hardware, blind the trial order, include reference-only blanks, and keep gains fixed before the reveal. A successful playback would establish that real electronics can recover the correlation from supplied waveforms. Measuring cap mass from a physical preparation still requires the receiver trace to come from that preparation. I’d spend nothing beyond the cap for the playback result. [Blind reveal and scores](/private/tmp/obelisk-cap-blind.lgC7C4/public/reveal.txt)
+91 79.1.2538 U okay send the follow ups to all 3 accordingly. we're trying to squeeze the absolute most out of these sessions. be aggressive when you should and keep it relatively simple not overcomplicated. just fucking execute
+
+92 79.1.2539 C I’ll send each lane one focused follow-up with a concrete test and a clear stopping point.
+93 79.1.2554 A Sent all three follow-ups. Delivery confirmed.
+
+1. **Folding:** Use pad calibration to rule out the exterior-only rival, then predict one withheld depth. If the rival survives, identify the one measurement that could distinguish it.
+2. **Arity:** Finish the held-out double launch, test whether calibration can locate saturation upstream of the mixer, and quantify how much measurement error the result tolerates.
+3. **Exterior sensing:** Attempt a blind B/C hardware replay under $5 with frozen gains and reference-only blanks. Report the physical recording or the exact missing connection.
+94 79.1.2563 U alright check all 3 again and lmk thoughts
+
+95 79.1.2564 C I’ll check the latest turn in each chat and see whether the evidence supports the claim each lane set out to test.
+96 79.1.2590 A **Lanes 1 and 2 finished. Lane 3 is still analyzing the physical recording.** I’d prioritize lane 2 now: it has the clearest next measurement and a numerical prediction for what would settle the question.
+
+| Lane | Latest result | My advice |
+|---|---|---|
+| **1 · Folding** | The patterned write still gives a simulated **0.003116** transient gap. The guaranteed gap through the existing pads is **zero**: their thermal calibration allows exterior-only contact, in which case a single exterior sheet reproduces every return exactly. The lane preserved the withheld depth. | Keep that depth sealed. If thermal measurements are available, run the four equilibrium returns between the **two old pads** first. A resolved nonzero determinant would rule out the connected, equilibrated single-sheet rival under the stated calibration assumptions. If those measurements can’t be made, park the pad forecast. [Calibration audit](/Users/will/.codex/visualizations/2026/12/04/01a242c2-3b2c-7fd1-9d44-dda0e3a605f5/heat-pad-calibration.md) |
+| **2 · Arity** | The held-out double launch matched **all five predicted powers on all seven connected hosts**. But a triple source mixed into pairs *before* saturation reproduces every downstream observation exactly. | This lane has earned a specific upstream test. Measure two brightness classes immediately before the mixer, with the actuator off and on. Upstream local saturation predicts an attenuation ratio of **36/49 ≈ 0.735**; downstream saturation or global gain predicts **1**. The lane calculates that absolute ratio error below **0.129** separates them under its curvature assumptions. Establish whether a calibrated monitor can make that measurement. Another downstream launch cannot resolve placement. [Proof and replay](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/actuator-placement.md) |
+| **3 · Exterior sensing** | The **$0 physical recording** captured all 24 timing tones, with median level **35 dB above nearby background**. Only **2/24** met the frozen timing criterion, and only **2/24** calibration slots met the gain tolerance. The run is invalid; there is no physical B/C or blank score. | Let the lane finish its phase-stability check on the saved recording. If phase is repeatable, use that finding to design a new decoder, freeze it, and score a **fresh** blinded capture. That keeps this recording useful for diagnosis and the next one credible as a test. [Physical run status](/Users/will/Downloads/obelisk-acoustic-bench/runs/20261204T235317.650755Z/status.txt) |
+
+The distinction I’d carry forward is that **lane 2 successfully predicted what the receiver would see**. What remains ambiguous is *where in the apparatus the mechanism acted*. The **0.735 versus 1** test targets that ambiguity directly.
+97 79.1.2599 U ALRIGHT EV MAXIMIZING FOLLOW UPS FOR ALL 3 LAY THEM ON ME
+
+98 79.1.2600 C I’ll check the latest state of each lane so the prompts push on what’s still open, especially whether lane 3 finished its phase check.
+99 79.1.2613 A All three are idle. **I’d run lane 2 first, lane 1 in parallel, and give lane 3 nine seconds of calibration before another blind run.** These are the prompts I’d paste.
+
+### Lane 2 · Discovering pairs versus triples
+
+> Find the cheapest observation that can tell whether saturation happened before or after the mixer. The existing downstream receiver has exactly zero margin. A calibrated image immediately before the mixer predicts **36/49 versus 1**, but a full image gives us more access than we may need.
+>
+> Try **one removable coarse mask and one power detector** at that plane. Use the same detector for masked and unmasked readings, with the actuator bypassed and enabled. Select the mask from bypass calibration alone, without endpoint labels. Give the rival unknown static gains and realistic spillover between the two brightness classes. Can these four readings still distinguish upstream local saturation from downstream saturation or a global gain?
+>
+> Freeze the mask and statistic before scoring. Return one of two things: a certified separation with the maximum tolerable spillover and measurement error, or an explicit rival that matches all four readings. If the coarse test works, say exactly what physical access it saves and what still has to be calibrated. Keep the result scoped to actuator placement.
+
+**Why first:** This could replace a proposed mode-resolving instrument with a mask and a scalar detector. Even a failure would tell us which spatial information is indispensable.
+
+### Lane 1 · The memory cost of folding a cone
+
+> Keep the withheld depth sealed. Take the proposed four heat returns between the two old pads and answer one harder question: **at a finite observation time, can these readings distinguish two sealed compartments from one connected sheet with a sufficiently slow thermal bottleneck?**
+>
+> Under the same pulse energy, pad gains, and error allowance, build the strongest connected rival you can. Start with two thermal compartments joined by a conductance \(g>0\). Bound how closely its four finite-time returns approach those of the sealed model as \(g\) decreases. Then reverse the calculation: what independently calibrated lower bound on \(g\), or upper bound on equilibration time, would make a measured nonzero determinant decisive? Include uncertainty from reading a plateau early.
+>
+> Apply the criterion to any existing thermal records that qualify. If no such records exist, give the four-read protocol and a numerical acceptance threshold under clearly stated assumptions. The deliverable is a test that can distinguish a second sealed compartment from slow mixing, or a bound showing why the available time and precision cannot do so.
+
+**Why this move:** An exactly equilibrated connected sheet has a rank-one return matrix. A slowly mixing sheet can appear to have two compartments throughout a short experiment. Resolving that distinction is worth more than another forecast made with assumed pad contact.
+
+### Lane 3 · Reading native density from the exterior
+
+> Run the cheapest informative test next. Use the **nine-second phone-microphone preflight** you already prepared, with the Beats disconnected. Keep the ten timing marks and 2% gain tolerance frozen. If physical setup or recording needs my hand, give me the single action you need.
+>
+> If the preflight passes, immediately freeze a fresh shuffled B/C-and-blanks schedule and run the blind capture with the same placement and gain. Commit the predictions before revealing the labels. Report the blank response, worst cap-mass error, and actual incremental cost.
+>
+> If the preflight fails, skip the 93-second run. Test the **phase alternative on known pilots only**. Score the near-180° slips as well as the median phase error, and determine whether the resulting worst-case correlation error fits the existing B/C margin. Advance to fresh blind data only if it does. Keep the paper-and-light design parked for this round. State exactly what was physically recorded and which part of the signal came from the solver.
+
+**Why this move:** The Beats already heard all 24 tones. The open question is whether a free recording path preserves the quantity the decoder needs. The phone preflight can answer that in nine seconds without spending a blind trial.
+100 79.1.2622 U sent them all. don't fuck me here are you fucking me?
+
+101 79.1.2625 C I’ll verify that each chat received its prompt and give you my candid read on what these tests can establish.
+102 79.1.2635 A No. I checked the actual messages: **all three chats received the intended prompts, and all three are active.**
+
+My honest assessment:
+
+- **Lane 2 is the best bet for a new result.** Four readings could locate the saturation with one coarse mask. The catch is whether the mask can be calibrated without quietly relying on the full image it’s supposed to replace. That belongs in the cost of any claimed win.
+- **Lane 1 is a pressure test.** I expect a sufficiently slow connected sheet can mimic sealed compartments over any fixed observation window. The valuable result is a quantitative answer to *how slow*, so we know what an experiment could legitimately claim.
+- **Lane 3 is a $0 electronics test.** A blind pass would show that the physical audio path preserves the correlation in solver-generated signals. It would leave physical cone sensing open. The phone preflight is worth nine seconds; the blind run is worth doing only if calibration passes.
+
+I stand behind those choices. **Lane 2 is the one I’d push hardest.**
+103 79.1.2644 U what now
+
+104 79.1.2645 C I’ll check what each lane has finished and whether any of them needs a move from you now.
+105 79.1.2663 A **All three lanes are idle. I’d push lane 2 one more step and park lanes 1 and 3.**
+
+**Lane 2 has a clean experiment left.** One removable mask and one detector distinguished a spatially selective upstream change from a global gain in the simulated fixture. Turning on the actuator left **74.00%** of bypass power in the masked reading and **59.15%** in the open reading. But a fixed spatial attenuator switched on with the actuator can reproduce both numbers at that one launch intensity. The cheapest way to challenge it is to change only the intensity. [Four-reading result](/Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/coarse-mask.md)
+
+**I’d give lane 2 this prompt:**
+
+> Keep the same buttons, mask position, detector, and upstream tap. Repeat the masked/open, actuator-on/off test at one second launch intensity. A fixed spatial attenuator predicts that its on/bypass power ratio stays constant in each channel when the entire drive is rescaled. Local saturation predicts intensity dependence. Choose the second intensity from bypass calibration and the existing model, freeze both rivals’ prediction intervals before scoring, and carry spillover, gain drift, source repeatability, and detector nonlinearity into the error budget. Can one additional intensity exclude every fixed spatial attenuator consistent with the first test? Return the smallest certified gap and the precision needed to see it. If a rival still fits, exhibit it.
+
+That result would distinguish **intensity-dependent upstream action** from a static spatial loss. It would give the arity argument a stronger physical premise; identifying every endpoint’s local law would still take more evidence.
+
+**Lane 1 reached a useful stopping point.** A connected rival with conductance \(g=0.000025\) matched all four sealed-compartment returns within **0.000928**, inside the **0.001** allowance. At one read window, refitting the uncalibrated pad fractions even produced an exact match. Keep the withheld depth sealed. Resume when there’s an independent bound on mixing time, or when the research question is explicitly *how much heat can cross during a specified time*. The latter is measurable without having to prove a perfect seal.
+
+**Lane 3 respected its stop rule.** The phone passed only **2 of 10** timing marks. Phase was steadier, but propagating its measured worst error gave possible B/C correlation errors of **\(4.66\times10^{-5}\)** and **\(5.51\times10^{-5}\)** against a half-gap of **\(2.02\times10^{-5}\)**. The blind run stayed unused and the cost was **$0**. Preserve it for a receiver that passes known pilots.
+
+The second-intensity test is my pick because it changes one variable, keeps the apparatus fixed, and forces the strongest surviving rival to make a prediction before seeing the result.
+106 79.1.2672 U send that shit
+
+107 79.1.2673 C I’ll send the second-intensity test to lane 2.
+108 79.1.2680 A Sent to lane 2, **Discovering pairs versus triples**. Delivery confirmed. The prompt asks for a frozen second-intensity prediction, the precision needed to rule out fixed spatial loss, and an explicit rival if one still fits.
+109 79.1.2690 U and the rest is all good, breakthrough done, committed, everything up to par with expectations? authoritative? adopted? 
+
+110 79.1.2693 C I’ll check what’s committed, what reached v5 `main`, what the verification suite covers, and whether there’s a record of your ratification. Those are separate milestones here.
+111 79.1.2752 C I found an important split: the earlier folding results are merged, and the all-size native theorem has a separate Lean PR that is still open. I’ll check that exact PR head as well as `main`.
+112 79.1.2812 A **No. The folding breakthrough is proved and independently reproduced. Adoption across v5 is still partial.** I checked live GitHub, both local checkouts, and the published project records. I also ran the standard verification suite on `main` and on the exact head of the folding theorem PR.
+
+| Lane | What’s done | What’s authoritative in v5 |
+|---|---|---|
+| **1 · Folding** | The all-size native equal-half theorem has a Lean proof for rational patterns. I reran **all 39 standard checks** on its PR head, including Lean kernel replay, statement pins, and the generated `WALL.md`. | The earlier finite-rank and smooth continuum results merged through PRs #4 and #5. **The all-size theorem is still in open PR #6.** Current `main` still calls it a conjecture. The broader real-weight curvature and affine-multiplicity proof is on the research branch. The aperture study is separately open in PR #8. [Theorem PR](https://github.com/WILLxORxBILLY/obelisk-v5/pull/6) · [Current `OPEN.md`](</Users/will/Developer/obelisk-v5/OPEN.md:24>) · [Aperture PR](https://github.com/WILLxORxBILLY/obelisk-v5/pull/8) |
+| **2 · Arity** | The second-intensity test finished and is committed as **`b26fabc`**. The working tree is clean. The two intensities distinguish local saturation from a fixed spatial attenuator in simulation under the stated detector tolerances. Without an independent detector-linearity bound, an exact rival survives. | The weak-mask proof is on the published research branch. **The five later pad, source, and actuator commits are local:** GitHub’s branch still ends at `48e62f5`. I found no open integration PR for them. [Two-intensity result and assumptions](</Users/will/.codex/worktrees/blind-pairing/obelisk-v5/reviews/research-frontiers/two-intensities.md>) |
+| **3 · Exterior sensing** | The restricted six-profile model has a numerical blind pass. The physical audio preflight failed its frozen criteria, so there is no valid physical blind cap-mass score. | I found **no landing on `main` for that closeout**. Key replay artifacts are in temporary directories, and the physical recordings are in Downloads. The numerical result and the failed physical preflight both deserve a durable record. |
+
+`main` is clean at **`8ed9366`** and passed **38/38 standard checks**. I ran the standard suite, not the optional `--deep` suite. Those green checks validate what’s on `main`; they don’t cover the five local arity commits or the exterior bench artifacts.
+
+**My recommendation is to switch from research to landing.** First, put **PR #6** in front of you for ratification. It already contains the Lean theorem and the corresponding `OPEN.md` and `WALL.md` updates. Second, publish the five local arity commits and prepare a scoped integration PR that keeps the detector assumptions alongside the results. Third, preserve the lane 3 replay and failed-preflight receipt before the temporary files disappear.
+
+By your standing standard, **lane 1 is ready for your adoption decision, lane 2 is committed locally and needs integration, and lane 3 needs archival closeout.** I would not call the three-lane package authoritative today.
+113 79.1.2821 U nope. you're carrying it all out from here. one last dance on all of it alright fuckface swarm of researchers no half assing this is your princeton stonybrook cambridge dream team... world class. go
+
+114 79.1.2824 C I’ll take ownership of the closeout: verify the folding PR against live `main`, integrate the arity work, preserve the exterior evidence, and check what actually lands. I’ll use separate reviewers for the three lanes so each result gets challenged on its own terms.
+115 79.1.3076 C The all-size folding theorem has landed. The exterior reviewer also reproduced both blind numerical predictions and traced the phone recording back to its original file. I’m checking the remaining merges and the combined replay before calling the three lanes adopted.
+116 79.1.3248 C All three folding PRs are merged. The integration PR now puts the arity proofs, exterior blind scores, failed physical trials, and replay commands in v5. The combined gate has reproduced the frozen folding results. I’m waiting for the remaining checks before merging that PR.
+117 79.1.3302 A **All three lanes are committed and adopted on v5 `main` at `6840a23`.** The local checkout is clean and matches GitHub. All **57 deep checks passed** on the exact file tree that landed, including Lean’s kernel replay, the frozen forecasts, the blind scores, and the primitives lock. The README, research map, open questions, and generated Wall now point to the results. [Merged integration PR](https://github.com/WILLxORxBILLY/obelisk-v5/pull/22) · [Three-lane closeout](/Users/will/Developer/obelisk-v5/reviews/research-frontiers/three-lane-closeout.md)
+
+| Lane | What stands | What remains open |
+|---|---|---|
+| **1. Folding** | **The conjecture is closed for the native equal-half grid at every size.** Lean proves that only constant symmetric rational patterns have zero fold defect everywhere. A separate paper proof covers positive weights with monotone, nonconstant successive slopes and counts the extra dark modes for affine weights. | The current thermal pad can couple entirely to the exterior. An exterior sheet then reproduces every pad pulse exactly. Physical discrimination requires evidence of interior coupling. [Lean theorem](/Users/will/Developer/obelisk-v5/Obelisk/Bridges/EqualHalfGrid.lean:430) · [Pad controls](/Users/will/Developer/obelisk-v5/reviews/research-frontiers/fold-closeout/README.md) |
+| **2. Interaction order** | **The \(ca/K\) versus \(c/K\) question is settled in the stated five-endpoint model.** With the receiver condition cap \(K\) held independently fixed, the optimal weak-mask separation is \(\Theta(ca/K)\) on the proved parameter range. The paper bounds and exact rational witness are in v5. | Exterior traces alone leave actuator placement ambiguous. The second-intensity simulation separates the fixed-attenuator rival under explicit calibration bounds. Those bounds still need hardware measurements. [Weak-mask proof](/Users/will/Developer/obelisk-v5/reviews/research-frontiers/weak-mask-cycle.md) · [Second-intensity test](/Users/will/Developer/obelisk-v5/reviews/research-frontiers/two-intensities.md) |
+| **3. Exterior sensing** | **There is a precise boundary between recoverable and unrecoverable cap mass.** For the broad odd-packet class, each fixed eight-reading reference admits worst-case error of at least \(1/2000\). On the restricted six-profile model, a second solver passed **4/4 blind preparations**, then passed the same four at finer resolution. The largest primary error was **0.00001343** against a **0.00012860** limit. | **Zero valid physical blind scores.** The acoustic timing gates failed. The failures and recording hashes are in v5, and the private raw recordings were independently replayed. [Exterior proof, scores, and acquisition record](/Users/will/Developer/obelisk-v5/reviews/research-frontiers/exterior-closeout/README.md) |
+
+My judgment is that **folding is the strongest formal breakthrough, arity resolves the sharpest disputed prediction, and exterior sensing gives the clearest experimental target**. These are now authoritative results inside v5 at their stated scopes. The larger physical question remains open: can an accessible, calibrated instrument distinguish the cone from its strongest matched rival?
+118 79.1.3313 U alright then go after that last physical question. what's the cheapest calibrated measurement that could actually separate the cone from the strongest matched rival? run whatever you can with what we've got. please just one time do a genuine mathematical breakthrough everything is so well defined you just need to focus and execute
+
+119 79.1.3314 C I’ll start from the rival that matched the whole heat operator and check exactly which measurements it can imitate. Then I’ll run the cheapest candidate I can justify against that rival and the calibration evidence we already have.
+120 79.1.3352 C I found a simpler test for the connected rival: heat one side at constant power and read one temperature difference. A calibrated conductive path puts a ceiling on that difference at every instant, so the test doesn’t need a mixing-time estimate. I’ll check the bound on all eight hosts and give the identically cut cylinder the same contacts.
+121 79.1.3481 C The frozen run gave 24.4936 on the cone and 0.4955 on the open cylinder at 32 bins. The identically cut cylinder gave exactly the cone’s answer, and flat sealed sheets also crossed the threshold. That pins down what the instrument detects: a calibrated heat path between the contacts. I’ve also derived a sharp bound on how large the connected reading can get at any read time.
+122 79.1.3508 U as you're going through this if you're seeing opportunity to really dial it up and go aggressive mode and breakthrough by all means please dial it the fuck up. free reign.
+
+123 79.1.3518 C I see a way to remove one more measurement: use only a thermometer on the initially cold side. A seal predicts exactly zero there. I’m checking whether the same calibration forces a positive minimum reading on every connected rival, then I’ll try it on a mesh outside the first run.
+124 79.1.3670 C The cold-side thermometer passed both new mesh tests. I also found a lower bound on the energy cost: with total capacity capped at \(C\) and read error \(\varepsilon\), the ideal one-read experiment can approach \(2C\varepsilon\) joules. Below that budget, even a two-lump connected rival can remain indistinguishable from a seal. I’m putting the proof, calibration assumptions, and holdout results together.
+125 79.1.3823 C An independent calculation reproduced both cold-side readings to better than \(10^{-12}\), and the committed replay reproduced the saved output byte for byte. The result is in PR #24. The remaining verification is the repository’s older deep regression suite.
+126 79.1.3894 A **No heat measurement can distinguish the native cone from the cylinder with the identical diagonal seal.** They have the same heat capacities and conductances under an explicit coordinate matching. Give them the same heater, thermometer, and initial temperature, and their entire temperature histories agree. Better precision and adaptive pulses cannot break that tie.
+
+For the strongest **connected** rival with a calibrated heat path, I found a cheaper experiment: **one heater, one thermometer on the other side, one baseline-corrected reading.** The thermometer at the heater can be removed.
+
+The mathematical result is a sharp bound. Deliver constant power \(P\) for time \(t\). If the two footprints are connected, the remote temperature rise obeys
+
+\[
+\Delta T_{\rm remote}\ \ge\ P\max\!\left(0,\frac{t}{C}-\frac{R}{4}\right),
+\]
+
+where \(C\) is the connected body’s heat capacity and \(R\) is the effective thermal resistance between the footprints. If the footprints lie in separate insulated components, the remote rise is **exactly zero**. Two equal thermal masses prove that the factor \(1/4\) cannot be improved uniformly. The bound works before the body equilibrates and allows finite heater and thermometer footprints. [Proof and calibration protocol](/Users/will/.codex/worktrees/v5-research-landing/obelisk-v5/arena/fold_memory/one_pulse/cold-read.md)
+
+That also answers **how cheap** in deposited energy. With capacity bounded by \(C_{\max}\), absolute read error \(\varepsilon\), ideal insulation, and unlimited time, the infimum for one reliable reading is **\(2C_{\max}\varepsilon\) joules**. Above it, a sufficiently slow heat step works. At or below it, a two-mass connected rival can stay inside the sealed model’s error interval for **any** nonnegative heating waveform. Real heat loss and thermometer drift determine how closely a bench can approach that limit.
+
+I froze the thermometer position, power, time, and threshold before scoring two new meshes. The connected prediction was **at least 1** and the sealed prediction **0**, in model units. [Frozen protocol](/Users/will/.codex/worktrees/v5-research-landing/obelisk-v5/arena/fold_memory/one_pulse/cold-forecast.md)
+
+| Remote thermometer | 24 bins | 48 bins |
+|---|---:|---:|
+| Open matched cylinder | 4.00095641 | 4.00173848 |
+| Native cone, both area conventions | 0 | 0 |
+| Cylinder with either matching seal | 0 | 0 |
+| Flat sealed sheets | 0 | 0 |
+
+An independent solver reproduced both positive readings to better than \(10^{-12}\). All 59 registered checks passed across the deep run and the separately replayed final check. These are paper proofs and simulated readings. No calibrated physical specimen was available. [Research PR #24, open for ratification](https://github.com/WILLxORxBILLY/obelisk-v5/pull/24)
+
+**The physical result worth pursuing is a rise on the sealed cold side above independently measured parasitic heating.** One remote thermometer is enough to look for it. Such a rise would falsify both current sealed heat models. For it to favor Obelisk specifically, a two-field law must predict the size or timing of that rise before the heater turns on.
+127 79.1.3905 U so what does it all mean?[@Math / Algo / Opti / Quantum](plugin://gpt-6a174635da86f37f6fe38594c1cf5300@openai-curated-remote) [@Mathbox](plugin://mathbox@openai-curated-remote) [@nDot Physics Research](plugin://ndot-physics-research@openai-curated-remote) 
+
+128 79.1.3907 C I’ll use Mathbox and Math / Algo / Opti / Quantum to check the interpretation, and nDot for the physics perspective. I’ll focus on what these results let you say about Obelisk as a whole.
+129 79.1.3929 A **Obelisk now has a mathematical answer to “what can an observer learn about hidden structure from the outside?” The open physics question is whether the cone’s two fields ever produce a reading that an ordinary material with the same geometry and connections cannot reproduce.**
+
+The thermometer gives the clearest example. You heat one patch and read another. In the simulations, the open cylinder’s remote patch warmed by about **4 model units** on both new grids. The cone’s remote patch stayed at **zero**. Then we put the same insulating cut in the cylinder, and its reading also became **exactly zero**. We know why: after the cut, every heat capacity and conductive connection matches the cone’s. Even a perfect thermometer watching the entire temperature history would see the same thing. **What the experiment detected was the heat path.** [Frozen experiment and results](https://github.com/WILLxORxBILLY/obelisk-v5/pull/24)
+
+The mathematical gain is that **silence can now count as evidence**. Ordinarily, a cold thermometer leaves you wondering whether you waited long enough or supplied enough heat. The proof gives conditions under which any connected rival in the calibrated class *had* to warm the remote patch by a detectable amount. It even prices that distinction: under ideal insulation and with enough time, the minimum one-read heat budget can approach \(2C_{\max}\varepsilon\), where \(C_{\max}\) is the largest allowed heat capacity and \(\varepsilon\) is the thermometer’s absolute error. A two-mass example proves why you cannot guarantee the distinction below that budget. This is a paper result with numerical checks. The physical trial is still open. [Proof and assumptions](/Users/will/.codex/worktrees/v5-research-landing/obelisk-v5/arena/fold_memory/one_pulse/cold-read.md)
+
+The other three results give that idea substance across the project:
+
+- **Folding tells you what a representation loses.** Merge each pair of mirror locations into one address. On the native grid, every nonconstant symmetric temperature pattern has somewhere that the two partners begin changing at different rates. The shared address hides a difference that matters for predicting what happens next. That holds at every grid size covered by the Lean theorem. [Formal theorem](/Users/will/.codex/worktrees/v5-research-landing/obelisk-v5/Obelisk/Bridges/EqualHalfGrid.lean:430)
+- **Interaction order tells you what action reveals the loss.** Five hidden endpoints can give identical passive observations under a pair explanation and a triple explanation. Selectively weakening one endpoint breaks that ambiguity in the specified model. The bounds tell you how much separation survives when an endpoint contributes little or the receiver distorts the signal. [Arity result](/Users/will/.codex/worktrees/v5-research-landing/obelisk-v5/reviews/research-frontiers/weak-mask-cycle.md)
+- **Exterior sensing tells you when inference is possible.** Eight exterior readings leave some interior preparations indistinguishable. Restrict preparation to six known profiles, and a calibrated decoder recovered the target on four blind simulations with a second solver. What you know about the preparation changes what you can legitimately infer from the reading. [Blind results and physical limits](/Users/will/.codex/worktrees/v5-research-landing/obelisk-v5/reviews/research-frontiers/exterior-closeout/README.md)
+
+**My read for 2031:** Obelisk’s strongest demonstrated idea is that you can judge a representation by three concrete questions. *Which future prediction does it lose? Which intervention would reveal the missing distinction? What would that intervention cost?* That gives the geometry, the learning work, and the physics a common research question with answers you can test.
+
+For the cone itself, the decisive step is narrower. Write down a two-field coupling law that predicts **where, when, and by how much** a signal should appear while the matched sealed material stays within a calibrated background range. Freeze that prediction before measuring. A warm sensor alone would tell us the sealed heat model missed something. Getting the **size and timing right in advance**, against the strongest rival, would give us a reason to believe Obelisk had identified what it missed.
+130 79.1.3938 U okay this sounds promising, yes? where specifically are the prime targets for breakthroughs right now?
+
+131 79.1.3939 C I’ll check the current research record and rank the targets by what a success would establish, which rival it would have to beat, and how close we are to a decisive test.
+132 79.1.3966 A **Yes. The promising part is that Obelisk can now say which measurement would change the verdict.** I see three prime targets: one experiment close to a decision, one theorem with a concrete foothold, and one physics question that could change what the cone means.
+
+First, a correction to my last answer. I treated the cylinder cut along the cone’s diagonal as the strongest rival. **That construction is the native cone heat host itself**, site for site and link for link. Its identical thermometer reading checks the implementation. I drew too broad a conclusion from that tie. The interesting rival is a genuinely different system: a connected, one-field table that can imitate the cone’s measured returns. [Merged correction #25](https://github.com/WILLxORxBILLY/obelisk-v5/pull/25)
+
+### 1. Best immediate experiment: measure the heat capacity the rival needs
+
+At four bins, a connected table on ten addresses can mimic the cone across the entire tested two-contact impulse response closely enough that the observation bands overlap at **±0.001**. Its freedom to change the *accessible heat capacity* makes that fit possible. That gives us a specific physical quantity to measure independently.
+
+The prepared experiment uses one heat pulse at the shared pad and one reading at model time \(T=1\). With capacity calibrated to **±1%**, and the stated contact, gain, and settling bounds met, the qualified connected reading is at most **0.120466**. Even the lower sealed prediction is **0.122505**. At **±2%** capacity uncertainty, the integrated-area intervals overlap. **The first bench milestone is to qualify that 1% calibration, including how much fixture material participates by the deadline.** Passing the subsequent frozen test would exclude a whole calibrated class of connected explanations. No specimen has been scored yet. [Frozen experiment and uncertainty budget](https://github.com/WILLxORxBILLY/obelisk-v5/blob/ce8ce74/arena/fold_memory/setpoint_order/capacity-forecast.md)
+
+### 2. Best mathematical target: how much hidden memory can a real observer resolve?
+
+The equal-half cone’s pooled four-bin heat trace needs **19 states** for an exact noiseless realization. Yet at the stated error floor, with launch and equilibrium fixed, **three positive decay rates suffice, and two provably fail**. At finer grids the exact orders already reach **71 and 271**. The unanswered question is what happens to the *resolvable* order. [Finite-precision results in PR #23](https://github.com/WILLxORxBILLY/obelisk-v5/pull/23)
+
+**This is the theorem I would pursue first.** Hold the physical footprint, observation window, launch budget, and error fixed while refining the grid. Prove an upper bound by constructing the smallest passive model that fits every allowed read. Prove a matching lower bound with a finite set of readings that every smaller model misses. If the required order stays small, we learn exactly how much geometry the observer can compress away. If it grows, we learn which additional hidden motions become observable, and at what precision. Either outcome advances the 2031 representation question. Classical realization theory supplies the starting point; the Obelisk target adds finite error and physically admissible rivals. [Ho–Kalman’s original realization paper](https://ntrs.nasa.gov/citations/19670049337)
+
+### 3. Highest-upside physics target: predict a pairing-sensitive return at an untouched cell
+
+Start with the two preparations that have identical endpoint totals and different pairings. Specify **what quantity passes between the fields at a setpoint**, how the receiving cell measures it, and which parameters can be calibrated elsewhere. Then use that one law to predict a **signed return over a fixed time window at a held-out depth or azimuth**. Give the flat and connected one-field rivals the same calibration data and the same freedom to fit their material and contact parameters. Freeze their prediction ranges alongside the cone’s before scoring. [The foundational question and known rivals](https://github.com/WILLxORxBILLY/obelisk-v5/blob/main/first-open-question.md)
+
+**The breakthrough would be a quantitative prediction that travels from one cell to another without refitting.** A warm sensor or a pairing-sensitive signal alone has several explanations. A law that gets the sign, timing, and magnitude right at a new cell, outside the calibrated rivals’ ranges, would be evidence for the proposed two-field operation. A rival that predicts the same return would tell us precisely which part of the proposed law the instrument still cannot see.
+
+My call: **put the research effort into target 2 now, and the first physical calibration effort into target 1.** Target 3 is the north star. The strongest route to it is to find out exactly what a simpler observer can explain, then make one prediction beyond that boundary.

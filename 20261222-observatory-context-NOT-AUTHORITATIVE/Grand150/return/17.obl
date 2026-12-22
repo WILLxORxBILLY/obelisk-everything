@@ -1,0 +1,63 @@
+model CardiacAdaptiveReading { case [lowRecur,lowPersist,neutralRecur,neutralPersist] }
+read tile15 = [0,0,1,1]
+read tile18 = [0,1,0,0]
+read tile14 = [0,0,0,1]
+read persistence = [0,1,0,1]
+read neutral = change(tile15,tile14)
+read lowBranch = [1,1,0,0]
+read low = change(lowBranch,tile18)
+read adaptive = other(low,neutral)
+refute covers([tile15,tile18],persistence)
+refute covers([tile15,tile14],persistence)
+prove covers([tile15,adaptive],persistence)
+read sharedLabel = [0,1,0,1]
+prove covers([tile15,tile18,sharedLabel],persistence)
+prove covers([tile15,tile14,sharedLabel],persistence)
+prove covers([tile14,tile15,tile18],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([tile14,tile15,tile18,acquired],[persistence])
+prove covers([tile14,tile15,tile18,persistence],acquired)
+prove covers([tile14,tile15,tile18,acquired],sharedLabel)
+read fixed = [0,1,0,1]
+prove covers([tile14,tile15,tile18],fixed)
+prove covers([tile14,tile15,tile18,acquired],fixed)
+read fixedOutput0 = [0,1,0,1]
+prove covers(fixed,fixedOutput0)
+prove covers([tile15,tile18,fixedOutput0],persistence)
+prove covers([tile15,tile18,persistence],fixedOutput0)
+prove covers([tile15,tile14,fixedOutput0],persistence)
+prove covers([tile15,tile14,persistence],fixedOutput0)
+read split = [0,1,0,1]
+prove covers([tile14,tile15,tile18],split)
+prove covers([tile14,tile15,tile18,acquired],split)
+read splitOutput0 = [0,1,0,1]
+prove covers(split,splitOutput0)
+prove covers([tile15,tile18,splitOutput0],persistence)
+prove covers([tile15,tile18,persistence],splitOutput0)
+read splitOutput1 = [0,1,0,1]
+prove covers(split,splitOutput1)
+prove covers([tile15,tile14,splitOutput1],persistence)
+prove covers([tile15,tile14,persistence],splitOutput1)
+prove covers(fixedOutput0,persistence)
+prove covers(persistence,fixedOutput0)
+prove covers([tile18,fixedOutput0],persistence)
+prove covers([tile18,persistence],fixedOutput0)
+prove covers([tile15,fixedOutput0],persistence)
+prove covers([tile15,persistence],fixedOutput0)
+prove covers(fixedOutput0,persistence)
+prove covers(persistence,fixedOutput0)
+prove covers([tile14,fixedOutput0],persistence)
+prove covers([tile14,persistence],fixedOutput0)
+prove covers([tile15,fixedOutput0],persistence)
+prove covers([tile15,persistence],fixedOutput0)
+read afterLoss = [0,1,0,1]
+prove covers(afterLoss,[persistence])
+prove covers([persistence],afterLoss)
+read returnCode0 = [0,1,0,1]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,persistence)
+prove covers(persistence,returnCode0)
+read returnCode1 = [0,1,0,1]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,persistence)
+prove covers(persistence,returnCode1)

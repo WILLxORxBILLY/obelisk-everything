@@ -1,0 +1,41 @@
+1 126.1.14 U 
+# Files pasted by the user:
+
+## "1. Folded into obelisk-v2/2031/ (both stdlib-verified) Frozen Cross-Lane Synthe…": /Users/will/.codex/attachments/399dd3ea-d97f-4b5c-912d-00a051e7b0e2/Pasted text.txt
+
+## My request:
+alright read this gemini chat and you'll take over. lotta work to do
+
+2 126.1.15 C I’ll read the Gemini handoff and the repository instructions, then pick up the outstanding work.
+
+3 126.1.39 C I’ve read the handoff. Several proposed cuts overreach: the closure theorem has specific assumptions and does not rule out nonlinear memory generally; a failed transfer experiment does not invalidate the KL identities; and the full multi-time Wasserstein result is restricted to independent walkers.
+
+I’m checking the current files against those claims before carrying any elimination forward. Memory and trace are central to that review.
+
+4 126.1.66 C The memory sources are recoverable locally: I found the three-site loop result, the scale-dependent reflection theorem, and the holonomy note in the archive.
+
+There’s a consequential error in Gemini’s holonomy summary. The trace changes the **response to a later probe**, not the gap directly. The source differentiates the probe’s gap-change rate with respect to trace; Gemini wrote a derivative of the gap itself, which is zero under this model. That distinction is exactly how the construction respects canon’s separation of configuration and trace.
+
+5 126.1.76 A I’ve read the full chat and checked the central claims against the current repository and original memory sources. **I have enough context to take over. Gemini’s elimination list needs correction before it guides any cuts.**
+
+Your direction is clear: **2031 is the curated theoretical peak**, and memory/trace is central—not a peripheral mechanism to discard.
+
+The first audit already found consequential problems:
+
+- **Closure rigidity does not prohibit nonlinear memory generally.** It constrains particular local kinetics under exact closure of a specified linear summary. Eliminating the store corpus on that basis is unjustified.
+- **The order-kernel result does not replace the entire SSEP program.** Its full multi-time Wasserstein bound requires independent walkers; the current note explicitly leaves the exclusion-process version open.
+- **Failed transfer experiments do not invalidate the scale/location identities.** The KL decomposition, invisible-dependence example, and experimental transfer hypothesis need separate judgments.
+- **Claim 36 is not simply false.** Shared endpoint gains and independent arm gains are different assumptions. Changing reference measure exposes that distinction; it does not refute the original shared-gain theorem.
+- **Gemini misstated the holonomy formula.** The observable coefficient differentiates the *probe-induced gap-change rate* with respect to trace. Differentiating the gap itself gives zero. The original construction preserves precisely the configuration/trace distinction you care about.
+
+I also recovered all three supposedly missing memory sources from the local archive: **turn 178’s three-site loop, M2 §6’s scale spectrum, and the holonomy note**. They are available for direct examination.
+
+The first substantive priority is the connected memory argument:
+
+**A write returns configuration → retained trace changes a common subsequent response → sufficient state must retain that distinction → an acquisition protocol must expose it.**
+
+The release criterion, reflection echo, holonomy construction, three-site loop, and predictive-state results address different links in that chain. Their assumptions must fit together before we call it one established mechanism. That is where the synthesis should begin.
+
+The handoff also misses newer work, including [spectral predictive state](/Users/will/Developer/obelisk-v2/2031/spectral-predictive-state.md) and [entropy-binding portfolios](/Users/will/Developer/obelisk-v2/2031/entropy-binding-portfolio.md), so its “every last item” inventory is already incomplete.
+
+Current baseline: Python checks, hashes, and run records pass. The repository check fails on the existing `matplotlib` import and a source link in `minimum-viable-boundary.md`; Lean was skipped. This was a source audit, not certification of every theorem.

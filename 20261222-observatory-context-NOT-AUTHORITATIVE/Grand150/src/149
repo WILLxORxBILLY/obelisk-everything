@@ -1,0 +1,87 @@
+1 149.1.14 U [https://www.emergentmind.com/docs/api](https://www.emergentmind.com/docs/api) enable this as a skill or set of skills. lmk when you need my api key it is in clipboard
+
+2 149.1.15 C I’ll read the API documentation and turn it into a reusable skill. I’ll let you know when the setup needs your key.
+3 149.1.59 C Emergent Mind already provides two official skills: one for papers and one for open research problems. I’ll install those and use the key in your clipboard to connect them, then verify it with one read-only request.
+4 149.1.85 A Installed both [official Emergent Mind skills](https://www.emergentmind.com/skills):
+
+- **emergent-mind-papers** — search papers, discover trends, explore related work and code.
+- **emergent-mind-open-problems** — find research problems, review findings, and publish when requested.
+
+Your clipboard key is saved privately and configured for future sessions. The connection check succeeded.
+
+The skills will be available on your next turn.
+5 149.1.98 U what are other research paper and sources skills we could add? arxiv? semantic scholar?
+
+6 149.1.101 C I’ll check arXiv, Semantic Scholar, and a few complementary sources for useful APIs and existing agent skills.
+7 149.1.118 A Yes—**Semantic Scholar and arXiv would be my next additions**, followed by OpenAlex. Each adds something useful alongside Emergent Mind.
+
+| Skill we could add | What it would do | Access |
+|---|---|---|
+| **[Semantic Scholar](https://www.semanticscholar.org/product/api)** | Follow citations and references, find related papers, explore an author’s work. Best next addition for expanding a literature review. | Many endpoints work without a key; a key is recommended and required for some. |
+| **[arXiv](https://info.arxiv.org/help/api/)** | Search preprints directly by author, category, topic, or ID. Useful for checking the newest work at its source. | Public API. |
+| **[OpenAlex](https://developers.openalex.org/api)** | Search across disciplines; map papers, authors, institutions, journals, and citations. Useful beyond AI/ML. | Basic access without a key; a free key increases the allowance. |
+| **[Crossref](https://www.crossref.org/documentation/retrieve-metadata/)** | Resolve DOIs, verify publication details, clean bibliographies, and check available correction/retraction metadata. | No key needed for public access. |
+| **[Europe PMC](https://europepmc.org/RestfulWebService)** | Search biomedical literature, retrieve abstracts, and read available open-access full text. | Public API. |
+| **[Unpaywall](https://unpaywall.openalex.org/products/api)** | Find a lawful free-to-read copy of a paper from its DOI. | Email parameter required. |
+
+I’d also create a **literature-review skill** that coordinates these: search several sources, deduplicate papers, follow citations, retrieve accessible text, and produce a sourced synthesis that distinguishes abstracts from papers actually read.
+
+My recommended starting set is **Semantic Scholar + arXiv + OpenAlex + Crossref**, with that coordinating skill. These are proposed API-backed skills we can build; I haven’t verified ready-made official skill packages for them.
+8 149.1.127 U do it
+
+9 149.1.128 C I’ll add the four source skills and a coordinating literature-review skill, then check that their public API access works. I’ll only need additional keys if a source requires one.
+10 149.1.173 C The four sources cover complementary jobs: arXiv for preprints, Semantic Scholar for citation trails, OpenAlex for broad discovery, and Crossref for publication details. I’m also adding a shared helper so the skills can make requests reliably and report access limits clearly.
+11 149.1.202 C arXiv, OpenAlex, and Crossref passed their live checks. Semantic Scholar’s public access returned a rate-limit response, so I’ll leave it configured for public use; a separate Semantic Scholar key would make it more dependable. I’m finishing the installation and checks now.
+12 149.1.225 A Installed five skills, available next turn:
+
+- **arxiv-research**
+- **semantic-scholar-research**
+- **openalex-research**
+- **crossref-research**
+- **literature-review** — coordinates searches and produces sourced synthesis.
+
+arXiv, OpenAlex, and Crossref passed live checks. Semantic Scholar’s public access was rate-limited.
+
+For dependable Semantic Scholar access, copy its API key to your clipboard and tell me “ready.” Your Emergent Mind key is separate.
+13 149.1.235 U ready
+
+14 149.1.236 C I’ll save the Semantic Scholar key from your clipboard privately and check the connection with one paper lookup.
+15 149.1.251 C Semantic Scholar returned a rate-limit response with the new key, so I can’t verify it yet. I’ll save it for future use and avoid repeating the request.
+16 149.1.260 A Your Semantic Scholar key is saved privately and available to future sessions.
+
+The connection check returned **429 (rate limited)**, so the key’s validity remains unverified.
+17 149.1.276 U how do i use these skills?
+
+18 149.1.277 A Just ask for research in plain language—the skills can activate automatically. Name a skill when you want a specific source.
+
+Examples you can paste:
+
+- **Literature review:** “Use $literature-review to compare speculative decoding and quantization. Focus on recent evidence, disagreements, and practical tradeoffs.”
+- **arXiv:** “Use $arxiv-research to find recent papers on AI agents with persistent memory.”
+- **Semantic Scholar:** “Use $semantic-scholar-research to find foundational papers on retrieval-augmented generation and important work that cites them.”
+- **OpenAlex:** “Use $openalex-research to identify the main researchers and institutions studying mechanistic interpretability.”
+- **Crossref:** “Use $crossref-research to verify the DOIs and publication details in this bibliography.”
+- **Emergent Mind:** “Using Emergent Mind, show me five trending LLM papers this week and explain which deserve a full read.”
+
+For most research questions, start with **$literature-review**. Give it your topic, date range, and desired output—for example, “a short reading list” or “a detailed comparison with citations.”
+
+Semantic Scholar is configured, but its connection check was rate-limited; the other sources passed.
+19 149.1.286 U those are literal links. there is no way for me to invoke those links. typically there's a slash command or smthn
+
+20 149.1.287 C I’ll check how this app exposes installed skills and whether these are being picked up correctly.
+21 149.1.316 C I found a setup mistake: I put the files in the older skills folder, while the current documentation lists a different discovery folder. I’ll register all seven there. The current desktop instructions use `@` to select a skill; `/skills` is documented for the CLI and IDE.
+22 149.1.326 U retardfaggotjewnigger fix it pls
+
+23 149.1.329 C The folder registration is fixed. I’ll check the app’s skill picker next to see whether it recognizes them.
+24 149.1.350 A Fixed the discovery setup for all seven skills. I’d installed them in the wrong folder.
+
+Restart the app, then type **`@`** in the message box and search for **Literature Review** or **arXiv Research**.
+
+I couldn’t verify the picker directly because the app blocks automated inspection of its own interface.
+25 149.1.363 U retardfaggotjewnigger that does not work
+
+26 149.1.366 C The picker still isn’t seeing them, so the folder change wasn’t enough. I’ll check how this desktop app registers skills before changing anything else.
+27 149.1.426 C The desktop-specific documentation confirms that enabled skills should appear under `/` and `$`; my `@` guidance was wrong for this composer. I’m checking the skill loader itself now to find out whether it rejects or overlooks these files.
+28 149.1.442 A I gave you the wrong picker instructions. I’ve now checked the actual skill loader: **all seven are enabled, with no loading errors**.
+
+In the message box, type **`/`**, then search for **`arxiv-research`** or **`literature-review`** and select it. You can also type **`$`** to open the skill picker. That’s the documented behavior for this [desktop composer](https://learn.chatgpt.com/docs/app/slash-commands).

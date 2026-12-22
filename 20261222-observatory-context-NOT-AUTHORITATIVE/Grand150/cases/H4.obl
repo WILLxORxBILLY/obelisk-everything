@@ -1,0 +1,10 @@
+# H4 position 166. Restrict the physical signed Pauli inputs to +I, -I, +X, -X.
+# The identity flag distinguishes the two signed identity inputs only.
+model SignedReturn { case [plusI,minusI,plusX,minusX] }
+read unsigned = [0,0,1,1]
+read identity = [1,0,0,0]
+read phase = [0,1,0,1]
+read signed = [0,1,2,3]
+refute covers(unsigned,signed)
+refute covers([unsigned,identity],signed)
+prove covers([unsigned,phase],signed)

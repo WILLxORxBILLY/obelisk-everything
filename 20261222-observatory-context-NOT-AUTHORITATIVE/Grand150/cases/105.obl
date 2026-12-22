@@ -1,0 +1,9 @@
+# Hypothetical schedule branches illustrating positions 18–20.
+# All branches agree on the shortened trace, which skips both observations.
+model ScheduleWitness { case [quiet,first,second,both] }
+read ShortTrace = [0,0,0,0]
+read FirstObservation = [0,1,0,1]
+read SecondObservation = [0,0,1,1]
+read ScheduleBranch = [0,1,2,3]
+refute covers(ShortTrace,ScheduleBranch)
+prove covers([ShortTrace,FirstObservation,SecondObservation],ScheduleBranch)

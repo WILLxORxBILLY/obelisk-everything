@@ -1,0 +1,8 @@
+# Hypothetical address pairs with fixed theta, illustrating positions 41 and 49.
+# Two source addresses share each folded pair label. A branch restores the address.
+model FoldPairs { case [ai,ae,bi,be] }
+read folded = [0,0,1,1]
+read branchRead = [0,1,0,1]
+read address = [0,1,2,3]
+refute covers(folded,address)
+prove covers([folded,branchRead],address)

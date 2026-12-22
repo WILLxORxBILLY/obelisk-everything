@@ -1,0 +1,80 @@
+1 119.1.14 U (drafted by Claude session 9a9f129a, sent by Will)\
+Read AGENTS.md, then lab/harness/README.md and the code in lab/harness/. That harness lets a place reach the overlap of its own cone and its partner's, inside the fact cone, and facts settle by trying moves and keeping the ones that cut cost. My claim to test: the cone's taper across the 360 degrees is what makes the configuration of the two spaces matter. Try to break it.\
+Write only in a new folder lab/harness_shapes/, import from lab/harness/, edit nothing there.\
+Keep the tasks, seeds, budget, energy and babbling fixed and change only the shape, matched for total reach volume: (a) the cone as it is; (b) a cylinder, no taper; (c) the cone upside down; (d) arms that are not equal, at 30 and 60 degrees; (e) the cone with each place's reach turned to a random direction. For each: tasks with nothing missed, tokens loaded, how many facts end up held at the tip, and recovery after the opposite-places swap with turning on. Say first, from the geometry, which shapes should tie the cone and why. Seal the forecasts, run 8 seeds, mark clear and close. If a shape with no taper does as well, say so plainly.
+
+2 119.1.15 C I’ll read AGENTS.md and the harness, then write and seal the geometry forecasts before running the eight-seed comparison. All new files will go under `lab/harness_shapes/`.
+3 119.1.53 C The harness draws tasks and babbling moves from the same random stream. Changing a reach would therefore change later tasks too. I’ll give every shape the same task sequence and check that the adapter reproduces the original cone when it uses the original stream.
+4 119.1.96 C The inverted cone should tie exactly. Reflecting the whole setup preserves distances and overlaps. The cylinder has a different route to a tie. Its volume-matched lenses can serve all eight places near the axis and reach exactly four adjacent places in some regions, so I expect similar completion with fewer facts held at the shared tip.
+5 119.1.143 C The original harness passed all 13 tests. The adapter reproduced the original cone with its original random stream, and all eight reflected runs matched the upright cone exactly. The remaining runs are finishing.
+6 119.1.168 C All 40 runs are complete. The cylinder matched the cone on late completion and recovery under the sealed thresholds, loaded about 11% fewer tokens, and held zero facts at the tip in every seed. Randomizing the cone’s starting directions produced the largest loss.
+7 119.1.185 A **The cylinder did as well as the cone.** With a constant-radius wall and matched reach volume, it finished within 0.31 percentage points of the cone, loaded **10.7% fewer tokens**, and held **zero facts at the tip** in all eight seeds. Both recovered in every seed. The cylinder took 563 more tasks on average, a close difference under the sealed 1,000-task threshold.
+
+| Shape | Miss-free tasks, final 1,000 | Tokens per task, final 1,000 | Facts at tip, final | Swap recovery |
+|---|---:|---:|---:|---|
+| Cone | 99.71% | 13,435 | 36.0 | 8/8, mean 1,469 tasks |
+| Cylinder | 99.40% · close | 11,996 · clear | 0 · clear | 8/8, mean 2,031 · close |
+| Inverted cone | 99.71% | 13,435 | 36.0 | Exact tie on every seed |
+| 30°/60° reaches | 98.10% · close | 13,917 · close | 44.0 · close | 8/8, mean 2,563 · clearly slower |
+| Random initial directions | 51.86% · clear | 16,996 · clear | 74.9 · clear | 0/8 · clearly worse |
+
+The cylinder’s paired reaches crossed the axis. All 12 globally shared facts settled in ordinary space that every place could reach, and all 32 four-place facts settled where exactly their intended four places could reach them. The factspace wall’s taper was dispensable for this workload. The sharp loss from randomizing directions shows that the arrangement of reaches still mattered.
+
+I sealed the forecasts before all 40 runs, verified identical task streams within each seed, and confirmed that all 13 original harness tests passed. All new files are in `lab/harness_shapes/`.
+
+[Full report](/Users/will/Developer/obelisk-v2/lab/harness_shapes/README.md) · [Sealed forecast](/Users/will/Developer/obelisk-v2/lab/harness_shapes/forecast.md) · [Raw runs](/Users/will/Developer/obelisk-v2/lab/harness_shapes/runs.jsonl)
+8 119.1.196 U you realize that in obelisk the cylinder is literally a function of the cone, yes?
+
+9 119.1.199 C I’ll check how v2 defines the cylinder and correct what I claimed the experiment showed.
+10 119.1.234 A Yes. In Obelisk, the unit-radius cylindrical envelope follows from the cone and its two-setpoint rule. At each height below the apex, the cone fills \(0 \le r \le 1-h\), and the admissible exterior cells fill \(1-h \le r \le 1\). [Geometry §5.3](/Users/will/Developer/obelisk-v2/canon/geometry.md:155)
+
+I overstated the result. The control substituted a cylinder for factspace **and** replaced Obelisk’s partners with horizontal pairs that crossed the axis. Those pairs created new overlaps. The run shows that this alternative can serve the planted workload. It leaves open what the taper contributes within Obelisk’s coupled geometry. I corrected the report. [Updated report](/Users/will/Developer/obelisk-v2/lab/harness_shapes/README.md:11)
+11 119.1.243 U what are you even saying? plain english? what do you define the taper as?
+
+12 119.1.246 A By **taper**, I mean that the circle separating factspace from expressionspace gets smaller as you go up. Halfway up, its radius is half what it is at the base. That happens evenly all the way around. The outer cylinder stays the same width, so as factspace narrows, expressionspace gets more room.
+
+My mistake was calling the experiment a test of taper alone. I changed that boundary **and** changed which places could reach the same facts. The result can’t tell us what the taper itself was doing.
+13 119.1.255 U okay then redo the test. how do you isolate what the taper does without replacing the partner rule or treating the cylinder like a separate thing?
+
+14 119.1.262 C I’ll keep Obelisk’s cone, its derived cylindrical envelope, and every place’s original partner. I’ll change only how height affects angular reach, match the total reach volume, and run both versions on the same tasks and seeds.
+15 119.1.299 C With the same total reach volume, flattening the angular effect moves reach from higher slices to lower ones. I expect that to make sharing across several directions harder and push more facts to the tip. I’ll seal that prediction before running the workload.
+16 119.1.331 C The 24 runs finished. All three versions stayed close on completion and recovery. The clearest change was where shared facts settled. The native reach let some four-place facts stay with those four places, while the flattened version sent all of them to the common tip.
+17 119.1.355 A I kept Obelisk’s cone, the cylinder it defines, and each place’s original partner. I changed one thing in the reach calculation. Normally, the same turn covers less distance higher up because the circle is smaller. In the flattened version, the calculation used one reference circumference at every height. I matched the total reach volume and ran the same eight seeds with turning on.
+
+| Version | Miss-free tasks, final 1,000 | Tokens per task | Facts at the tip | Mean swap recovery |
+|---|---:|---:|---:|---:|
+| Original | 99.71% | 13,435 | 36.0 | 1,469 tasks |
+| Half the angular effect | 99.66% | 13,894 | 43.3 | 1,938 tasks |
+| Height effect removed | 99.64% | 13,949 | 44.0 | 1,313 tasks |
+
+**The taper helped some facts stay with just the places that needed them.** With the height effect removed, all 32 facts meant for groups of four went to the common tip in every seed. In three of eight original runs, some of those facts settled where only their intended four places could reach them. That saved about 514 tokens per task on average. The savings fell short of the sealed threshold for a clear difference, and all eight seeds recovered in every version.
+
+[Full report](/Users/will/Developer/obelisk-v2/lab/harness_shapes/angular_taper/README.md) · [Sealed forecast](/Users/will/Developer/obelisk-v2/lab/harness_shapes/angular_taper/forecast.md)
+18 119.1.364 U (drafted by Claude session 9a9f129a, sent by Will)\
+Good: the taper test kept the cone, its cylinder and the partner. Next is the comparison that decides whether the geometry does work at all (principle P16 in lab/specs/general-harness-principles.md). In lab/harness_shapes/ only: build a reach with no geometry and the same capacity. Each place holds the items it has used most, by the same counts, fading and stale cap, up to the same token allowance, with misses fetched at the same miss cost. No cone, no lens, no partner, no tip. Run it against the native cone on the planted stream, on write-back (lab/harness/writeback.mjs), and on the opposite-places swap with turning on, 8 seeds, sealed. Report tasks with nothing missed, tokens, recovery after the swap, and arrow and axle. Say first which you expect to win and why. If the plain version wins, say so plainly.
+
+19 119.1.367 C I’ll read P16 and the write-back runner, then seal the forecast before any comparison runs. I’ll keep the task streams, token allowances, miss cost, and use-count settings paired across the two versions.
+20 119.1.394 C I expect the plain cache to win on steady work and whole-result write-back. It can spend its allowance on frequently needed items without displacing them just because another item is nearby. I expect the cone to recover faster after the swap, since turning can reconnect a place to facts it already needs while the cache has to learn from new misses.
+21 119.1.464 C The live harness changed while the first batch was running. The seal check caught it, so I discarded that batch and will rerun all eight seeds from one pinned copy of the native source. The forecast stays the same.
+22 119.1.524 C All 40 matched pairs finished from the pinned source. The plain cache won on steady planted work and ordinary write-back. The cone had fewer misses immediately after the swap without write-back, and both policies showed a strong axle along the swapped line.
+23 119.1.540 A **The plain cache won on full-run cost in all 40 matched pairs.** At the same token allowance, it loaded fewer tokens and finished more tasks without a miss on the planted stream and ordinary write-back. The cone’s advantages were getting fresh results to other places and absorbing the immediate swap.
+
+| Last 1,000 tasks | Miss-free, cone / cache | Tokens loaded per task, cone / cache |
+|---|---:|---:|
+| Planted | 94.14% / **99.90%** | 13,837 / **11,879** |
+| Write-back | 46.92% / **81.74%** | 17,763 / **16,141** |
+| Write-back, fast fading | **75.00%** / 70.72% | 17,332 / **14,214** |
+| Swap | 99.00% / 99.90% · close | 13,223 / **11,877** |
+| Swap with write-back | 61.95% / **82.16%** | 17,501 / **16,065** |
+
+On ordinary write-back, the cone met **21.09% of first requests from places other than the writer**, versus **0%** for the cache. The cache’s overall advantage came from keeping the original facts available.
+
+### Swap recovery
+
+Without writes, the cone led in the first 1,000 tasks after the swap, **91.29% versus 80.91%** miss-free. It recovered sooner in six of eight seeds, but one slow cone run left the means close at **2,000 versus 1,969 tasks**. With writes, neither reached 95%. The cone returned to within two points of its own, lower pre-swap level sooner in all eight seeds.
+
+### Arrow and axle
+
+In the first 250 tasks after the swap without writes, the cone read **0.07 / 0.96** and the cache **0.09 / 1.00** on the same fixed headings. Both axles pointed along the swapped line in all eight seeds. The cache used no angles to make any retrieval decision.
+
+The scored batch used a pinned copy of the native harness after the live source changed during the first attempt. The sealed forecast was unchanged. [Full report](/Users/will/Developer/obelisk-v2/lab/harness_shapes/frequency_cache/README.md) · [Forecast](/Users/will/Developer/obelisk-v2/lab/harness_shapes/frequency_cache/forecast.md) · [Raw pairs](/Users/will/Developer/obelisk-v2/lab/harness_shapes/frequency_cache/runs.jsonl)

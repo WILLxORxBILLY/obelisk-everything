@@ -1,0 +1,11 @@
+# Hypothetical finite readout of the relay protocols in position 27.
+# Start with complete return and ideal matched releases.
+# At a fixed t > 0, the event is whether the release gap increased.
+model RelayRelease { case [subthreshold,written,erased] }
+read returned = [0,0,0]
+read crossed = [0,1,1]
+read cleared = [0,0,1]
+read increased = [0,1,0]
+refute covers(returned,increased)
+refute covers(crossed,increased)
+prove covers([crossed,cleared],increased)

@@ -1,0 +1,45 @@
+model OpenFuture { case [objectA,objectB,objectC,expressionAB] }
+read againstA = [0,1,1,1]
+read againstB = [1,0,1,1]
+read againstC = other(againstA,againstB)
+read againstD = [1,1,1,0]
+read futureDifference = other(againstC,againstD)
+prove covers([againstA,againstB],againstC)
+refute covers([againstA,againstB,againstC],futureDifference)
+prove covers([againstA,againstB,againstD],futureDifference)
+read sharedLabel = [0,0,0,1]
+prove covers([againstA,againstB,againstC,sharedLabel],futureDifference)
+refute covers([againstA,againstB,againstC],sharedLabel)
+read acquired = [0,0,0,1]
+prove covers([againstA,againstB,againstC,acquired],[futureDifference])
+prove covers([againstA,againstB,againstC,futureDifference],acquired)
+prove covers([againstA,againstB,againstC,acquired],sharedLabel)
+read fixed = [0,0,0,1]
+refute covers([againstA,againstB,againstC],fixed)
+prove covers([againstA,againstB,againstC,acquired],fixed)
+read fixedOutput0 = [0,0,0,1]
+prove covers(fixed,fixedOutput0)
+prove covers([againstA,againstB,againstC,fixedOutput0],futureDifference)
+prove covers([againstA,againstB,againstC,futureDifference],fixedOutput0)
+read split = [0,0,0,1]
+refute covers([againstA,againstB,againstC],split)
+prove covers([againstA,againstB,againstC,acquired],split)
+read splitOutput0 = [0,0,0,1]
+prove covers(split,splitOutput0)
+prove covers([againstA,againstB,againstC,splitOutput0],futureDifference)
+prove covers([againstA,againstB,againstC,futureDifference],splitOutput0)
+refute covers(fixedOutput0,futureDifference)
+refute covers(futureDifference,fixedOutput0)
+prove covers([againstB,againstC,fixedOutput0],futureDifference)
+prove covers([againstB,againstC,futureDifference],fixedOutput0)
+prove covers([againstA,againstC,fixedOutput0],futureDifference)
+prove covers([againstA,againstC,futureDifference],fixedOutput0)
+prove covers([againstA,againstB,fixedOutput0],futureDifference)
+prove covers([againstA,againstB,futureDifference],fixedOutput0)
+read afterLoss = [0,0,1,0]
+prove covers(afterLoss,[futureDifference])
+prove covers([futureDifference],afterLoss)
+read returnCode0 = [0,0,1,0]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,futureDifference)
+prove covers(futureDifference,returnCode0)

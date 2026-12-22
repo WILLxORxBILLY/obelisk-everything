@@ -1,0 +1,8 @@
+# Positions 1 and 5. Fix g=1/5. Test strict excess over the two caps.
+# The soft ancilla has h=(2-g)/2. The cofactor case uses the Rayleigh direction w.
+# The weaker quarter comparison is false in both rows: neither displayed defect exceeds it.
+model MiddleDefect { case [soft,cofactor] }
+read exceedsquarter = [0,0]
+read exceedssharp = [0,1]
+refute covers(exceedsquarter,exceedssharp)
+prove covers(exceedssharp,exceedsquarter)

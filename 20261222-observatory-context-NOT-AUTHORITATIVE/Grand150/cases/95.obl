@@ -1,0 +1,10 @@
+# Positions 304–312. Four conditions pair host with preparation.
+# The interface partition grants the known preparation. The angular bin
+# supplies its exact probability class: positive on cone, zero on flat.
+# This represents probabilities, not the outcome of one detector trial.
+model Witness { case [coneone,conetwo,flatone,flattwo] }
+read compact = [0,1,0,1]
+read host = [0,0,1,1]
+read bulkprob = [1,1,0,0]
+refute covers(compact,host)
+prove covers([compact,bulkprob],host)

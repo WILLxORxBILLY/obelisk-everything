@@ -1,0 +1,5 @@
+# Hypothetical snapshots at two sites, each with fixed setpoints (positions 64–65).
+model State { case [quietfirst,activefirst,quietsecond,activesecond] }
+read location = [0,0,1,1]
+read excited = [0,1,0,1]
+refute covers(location,excited)

@@ -1,0 +1,298 @@
+16415 I found a result that changes the recommendation. The existing calculation already tests all four triples of quaternion boundaries. Under C76, two adjacent junctions can have full stabilizers while the third cannot. I’m checking what happens to the actual lines when those first two junctions compose. That’s where this branch’s distinctions could affect fusion.
+16527 I extracted the four endomorphism lines of the composite from the existing solver. In all six cyclic intersections, every line squares to the identity without the twist. Under C76, the two lines exchanging the sites square to the nontrivial sign. I’m checking that calculation directly in Lean so the conclusion doesn’t depend on the solver’s numbering.
+16624 Lean checked the square formula for arbitrary rational phase choices satisfying the two-site equations. It also checked that those equations have solutions for every admissible path. I’m now testing the key distinction for construction, whether composing lines from the two inputs actually supplies a line that exchanges the output sites.
+16775 The four-boundary check found a concrete gap. Across all 1,536 compatible ordered paths per twist, both parenthesizations give two copies of the same output. That count leaves open how the two copies correspond and what phases the correspondence carries. I’m checking the underlying permutations so the next problem starts exactly where the tables stop.
+16899 Lean verified that the left and right exchanges each swap the two copies. Applying both preserves the copy and exchanges its internal sites. I’ll check all five ways of bracketing a closed four-junction product. That will separate the part already settled by object multiplication from the coherence proof this branch should take on.
+16981 All 15,360 bracketings passed the exact object calculation across the two twists. Each returns two copies in each of the two blocks. The next construction has a specific job now, to give the maps between those decompositions and verify that the two routes around the pentagon agree with the required phase data.
+17013 **Yes. We should change trajectory in this session.** I would stop trying to derive increasingly restrictive conditions on the autonomous controller and start constructing the actual composition of boundary junctions in the fusion 2-category.
+
+I found a concrete connection between those two investigations, proved part of it in Lean, and identified precisely where the existing fusion calculations stop.
+
+[Full mathematical review](</Users/will/Developer/obelisk-v7-wt/topological-twist/.lake/fusion-read/Review.md>) · [Lean proofs](</Users/will/Developer/obelisk-v7-wt/topological-twist/.lake/fusion-read/Mixed.lean>) · [Exact calculations](</Users/will/Developer/obelisk-v7-wt/topological-twist/.lake/fusion-read/pentagon.txt>)
+
+## 1. What I actually checked
+
+I screened the accessible Codex session records through approximately 15:04 UTC on December 18.
+
+| Coverage | Count |
+|---|---:|
+| Local session records | 808 |
+| Compressed records | 329 |
+| Archived records | 30 |
+| Active within 72 hours | 180 |
+| Active within 24 hours | 168 |
+
+I cross-checked the desktop history, including ongoing sessions, and inspected the relevant mathematical sources and Lean declarations. This was a full screening of accessible session records followed by focused mathematical verification. I did not independently replay every investigation.
+
+[Session coverage ledger](</Users/will/Developer/obelisk-v7-wt/topological-twist/.lake/fusion-read/scope.tsv>)
+
+The most consequential connections are these.
+
+| Investigation | What it contributes |
+|---|---|
+| **CLOCK — this session** | Quaternion selection, boundary transport, coincidence subgroups and autonomous composition. |
+| **[MONOIDAL](</Users/will/Developer/obelisk-v6-wt/c76-fusion-2cat/README.md>)** | Actual decorated boundary products, simple 1-morphism composition, mixed-boundary compatibility and subsequent coherent measurement constructions. |
+| **[C76 fusion frontier](</Users/will/Developer/obelisk-frontier/lanes/c76fusion/RESULT.md>)** | Bulk associator, braiding and pentagonator identities, with explicit distinctions between twisted and untwisted centers. |
+| **Governor** | The coarsest reusable representation for the existing mixed writes, including the latest 33-state theorem. |
+| **[Five-session synthesis](</Users/will/Developer/obelisk-v6-wt/continuation-readout/four-sessions/README.md>)** | The distinction between recoverable information and information required by reversible implementation. |
+| **[Grand Synthesis](</Users/will/Developer/obelisk-v6-wt/Grand-Synthesis-01a28995/Synthesis.md>) and [Grand Weave](</Users/will/Developer/obelisk-v6-wt/Grand-Weave-01a28996/Synthesis.md>)** | The relationship between the distinctions required by future questions and those that survive repeated interaction. |
+
+The common conclusion is that **we have developed considerably more machinery for determining which distinctions survive composition than we have used to construct composition itself.**
+
+## 2. Which distinctions actually matter to the fusion 2-category?
+
+| Distinction | Relevance | Decision |
+|---|---|---|
+| Untwisted versus C76 | Changes the admissible objects and composition of lines | **Essential** |
+| \(D_8\) versus \(Q_8\) | Changes the actual endomorphism multiplication | **Essential** |
+| Quaternion sign \(z\) | Carries a distinction in the square of an exchange | **Essential** |
+| Boundary subgroup \(H\) and decoration \(\psi\) | Determine admissibility and compatibility of junctions | **Essential** |
+| One versus two independent coincidence directions | Determines which subgroup or intersection is represented | **Essential to the mixed-boundary construction** |
+| Zero versus nonzero graph character | Selects the autonomous controllers under our operational conditions | **Keep available. Categorical necessity remains unsettled.** |
+| \(t\) versus \(zt\) | Same permutation on the relevant sites, potentially different phase lifts | **Retain until the coherence calculation resolves it** |
+| Fifth bit, history retention, prediction and clock direction | Constrain operational implementation | **Separate investigation** |
+| Particular four-wire measurement protocols | Establish physical detectability under specified operations | **Already being pursued by MONOIDAL** |
+
+The most important correction to our previous trajectory concerns the coincidence directions.
+
+## 3. The six cases we were trying to eliminate have a categorical role
+
+Our previous work found four graph subgroups
+
+\[
+H_\phi=\{(q,\phi(q)):q\in Q_8\},
+\qquad
+\phi\in\{0,x,y,x+y\}.
+\]
+
+It also found six weaker coincidence structures, each retaining one nonzero direction.
+
+We spent considerable effort determining why the fields should progress beyond those weaker cases.
+
+**I have now verified in Lean that those six structures are exactly the six pairwise intersections of the four quaternion graph boundaries.**
+
+\[
+\boxed{
+H_\phi\cap H_\psi\cong C_4
+\quad(\phi\neq\psi)
+}
+\]
+
+And for any three distinct graphs,
+
+\[
+\boxed{
+H_\phi\cap H_\psi\cap H_\chi
+=\{1,z\}\cong C_2.
+}
+\]
+
+[Lean theorem — intersections and stabilizers](</Users/will/Developer/obelisk-v7-wt/topological-twist/.lake/fusion-read/Mixed.lean#L227>)
+
+That substantially changes how I understand the earlier results.
+
+| Structure we derived | Its role in the mixed-boundary model |
+|---|---|
+| Four quaternion graphs | Boundary subgroups |
+| Six single-direction coincidence sets | Pairwise junction stabilizers |
+| Common central sign | Triple-intersection stabilizer |
+| Exchange between two alternatives | Permutation of the sites of a composite |
+
+The single-direction case can fail as a complete autonomous controller while being exactly the structure needed to join two boundaries.
+
+**We were trying to exclude something that belongs in the construction.**
+
+## 4. A new Lean result connecting our work to MONOIDAL
+
+MONOIDAL had already established an important triangle obstruction.
+
+Take three distinct quaternion boundaries \(A,B,C\). Choose compatible decorations so that full junctions exist between \(A,B\) and between \(B,C\).
+
+With zero twist, the closing \(AC\) junction can also have full stabilizer. With C76 it cannot.
+
+The existing calculation obtains one composite object \(P\) with stabilizer \(\langle z\rangle\) in both cases.
+
+I pursued what happens **inside that same composite object**.
+
+The result is
+
+| Property of the composite \(P\) | Untwisted | C76 |
+|---|---:|---:|
+| Sites | 2 | 2 |
+| Simple endomorphism lines | 4 | 4 |
+| Site-exchanging lines | 2 | 2 |
+| Lines squaring to the identity | **4** | **2** |
+| Endomorphism composition group | **\(C_2\times C_2\)** | **\(C_4\)** |
+
+These tables were extractable from MONOIDAL's existing solver. The new contribution here is a direct Lean derivation of the square distinction from the registered mixed-boundary overlap equations.
+
+Let \(p_s\) be the rational transport phases of an exchanging line at site \(s\), measured in eighths of a turn. Write \(w=0\) for zero twist and \(w=1\) for C76.
+
+The module and exchange equations force
+
+\[
+\boxed{
+p_0(2)+p_1(2)\equiv 4w\pmod 8.
+}
+\]
+
+Equivalently, the phase of the square on the central stabilizer is
+
+\[
+\boxed{(-1)^w.}
+\]
+
+I checked three separate statements in Lean.
+
+- [The square is forced](</Users/will/Developer/obelisk-v7-wt/topological-twist/.lake/fusion-read/Mixed.lean#L62>) for every rational phase assignment satisfying the specified equations.
+- [Solutions exist](</Users/will/Developer/obelisk-v7-wt/topological-twist/.lake/fusion-read/Mixed.lean#L107>) for every admissible path in the registered family.
+- [Obelisk recovery](</Users/will/Developer/obelisk-v7-wt/topological-twist/.lake/fusion-read/Mixed.lean#L184>) recovers the twist from the square, while the corresponding support information admits an explicit collision.
+
+This gives us another instance of the phenomenon we have been investigating throughout CLOCK.
+
+**Two interactions can have identical visible exchange behavior while having fundamentally different laws of composition.**
+
+Here that distinction occurs directly inside a mixed boundary sector.
+
+## 5. I pushed one composition further
+
+Take four distinct graph boundaries and compose three junctions.
+
+\[
+A\xrightarrow{X}B\xrightarrow{Y}C\xrightarrow{Z}D.
+\]
+
+There are two ways to parenthesize the composition.
+
+\[
+(X\boxtimes_B Y)\boxtimes_C Z
+\qquad\text{and}\qquad
+X\boxtimes_B(Y\boxtimes_C Z).
+\]
+
+I ran the existing exact decorated multiplication formula across every compatible assignment.
+
+**Both parenthesizations produce two copies of the same output object.**
+
+I also derived the underlying two-bit representation of these copies. Write the prefix cosets as \((u,v)\in\mathbb F_2^2\).
+
+The outer cyclic group acts by
+
+\[
+(u,v)\longmapsto(u+1,v+1).
+\]
+
+Its two orbits are distinguished by \(u+v\).
+
+Now consider the two exchanges generated by the separate intermediate compositions.
+
+| Operation | Action | Effect |
+|---|---|---|
+| Left exchange | \((u,v)\mapsto(u+1,v)\) | Changes copy |
+| Right exchange | \((u,v)\mapsto(u,v+1)\) | Changes copy |
+| Both exchanges | \((u,v)\mapsto(u+1,v+1)\) | Preserves copy and exchanges its internal sites |
+
+[Lean proof of the two copies and exchange actions](</Users/will/Developer/obelisk-v7-wt/topological-twist/.lake/fusion-read/Mixed.lean#L268>)
+
+This is a particularly interesting reappearance of the two-field structure.
+
+An individual transformation changes which copy is occupied. Their joint transformation preserves that distinction while acting internally on the occupied copy.
+
+The permutation calculation is proved. The associated phase and coherence maps are where the construction now needs to advance.
+
+## 6. The actual frontier is the pentagon
+
+I closed the fourth junction back onto \(A\).
+
+\[
+A\longrightarrow B\longrightarrow C
+\longrightarrow D\longrightarrow A.
+\]
+
+Four composable junctions have five parenthesizations. I checked all five using exact arithmetic.
+
+| Calculation | Untwisted | C76 |
+|---|---:|---:|
+| Compatible ordered three-boundary paths | 768 | 768 |
+| Compatible ordered four-boundary paths | 1,536 | 1,536 |
+| Closed parenthesizations evaluated | 7,680 | 7,680 |
+| Object-level disagreements between parenthesizations | **0** | **0** |
+
+All **15,360** closed calculations give two copies of the central-stabilizer object in each of the identity and odd blocks.
+
+[Exact Python calculation](</Users/will/Developer/obelisk-v7-wt/topological-twist/.lake/fusion-read/probe.py>) · [Receipt](</Users/will/Developer/obelisk-v7-wt/topological-twist/.lake/fusion-read/pentagon.txt>)
+
+This establishes agreement of object decompositions. It leaves the actual comparisons between those decompositions to be constructed.
+
+And this is where the previous sessions converge.
+
+- MONOIDAL has the decorated products and substantial local line calculations.
+- The fusion frontier has the bulk coherence identities.
+- CLOCK has the exchange, square, stabilizer and recovery structure.
+- The other sessions have developed ways of determining which distinctions must survive subsequent operations.
+
+**The missing construction joins all four.**
+
+## 7. What I would pursue in this session
+
+### Construct the mixed-boundary associator and pentagonator for C76.
+
+Specifically, I would pursue the following in order.
+
+**First. Construct the balanced tensor product on actual 1-morphisms and 2-morphisms.**
+
+Determine how exchanging lines and their intertwiners propagate through the composite junctions. Construct the inclusion and projection maps that resolve the summands already found by the exact engine.
+
+**Second. Construct the associator equivalence on the two-copy output.**
+
+Determine exactly how
+
+\[
+\alpha_{X,Y,Z}:
+(X\boxtimes_B Y)\boxtimes_C Z
+\longrightarrow
+X\boxtimes_B(Y\boxtimes_C Z)
+\]
+
+transports the two copies, their internal sites, the quaternion sign and the left and right exchanges.
+
+Prove naturality with respect to the exchanging lines.
+
+**Third. Construct and verify the pentagonator.**
+
+Compare the two routes around the five parenthesizations. Derive their required comparison 2-morphism from the registered bulk and boundary cochains. Carry out the corresponding coherence checks, including changes of cochain representative.
+
+**Fourth. Apply the Obelisk algorithm to the resulting categorical structure.**
+
+Determine which distinctions can be forgotten while preserving all these compositions and comparison maps.
+
+That is the point at which we can rigorously answer whether the categorical construction actually requires the previously investigated memory, orientation, graph selection and sign distinctions.
+
+This is a substantially stronger question than whether an isolated controller can preserve them.
+
+## 8. Verification and workspace
+
+I kept the work inside the isolated `topological-twist` checkout.
+
+- Lean 4.36.0, standalone `-j1`, warnings treated as errors.
+- **18 public theorems checked** in the new research calculation.
+- Zero `sorry` and zero new axioms.
+- Existing cached branch dependencies reused, with `GluingRecovery` and `CosetLoops` compiled locally.
+- Exact modular Python controls passed.
+- Branch remains clean at `89165085`.
+- No changes to `main`, other worktrees or Codex session records.
+
+[Lean axiom report](</Users/will/Developer/obelisk-v7-wt/topological-twist/.lake/fusion-read/check.txt>) · [Recheck script](</Users/will/Developer/obelisk-v7-wt/topological-twist/.lake/fusion-read/recheck.sh>)
+
+I kept these findings as an uncommitted research prototype under the isolated checkout's `.lake` directory because this turn requested a trajectory assessment. They have not been promoted into the guarded proof registry.
+
+---
+
+**My recommendation is decisive. Pursue the associator and pentagonator here.**
+
+We have already established that some distinctions survive, that some disappear, that some are conditionally necessary and that some are invisible until subsequent composition.
+
+We now have an explicit mathematical setting in which those distinctions determine how multiple boundary interactions fit together.
+
+That is precisely the work needed to turn the existing fusion data into a functioning higher-categorical construction. I found no completed implementation of this particular mixed-boundary coherence calculation in the sessions or sources I checked.
+

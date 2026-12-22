@@ -1,0 +1,943 @@
+1 L284.1 user [automated context omitted]
+SAVE THE FUCKING ZIP NIGGER
+2 L284.6 assistant [withheld]
+3 L284.7 user [automated context omitted]
+<!-- letta:pasted-text:v1:eyJraW5kIjoicGFzdGVkLXRleHQiLCJ2ZXJzaW9uIjoxLCJpZCI6InB0XzU5MWJkMzNlZWQwMCIsImxpbmVzIjoyNCwiY2hhcnMiOjk5OCwiYnl0ZXMiOjEwMjAsInByZXZpZXciOiJvcGVuLiBUaGUgYWxsLWRpbWVuc2lvbmFsIFJpY2NhdGkgcHJvb2YgYW5kIGl0cyB0ZXN0cyBhcmUgdW50cmFja2VkIGluIHRoZSB0aHJlZS1tb2RlLWRpcmVjdC10aHJlc2hvbGQgd29ya3RyZWUuIFRoZSBwb3N0LWZpeCBydW4gcGFzc2VkIGFsbCIsInNvdXJjZSI6InRyYW5zY3JpcHQtc2VsZWN0aW9uIiwic2VsZWN0aW9uQ291bnQiOjF9 -->
+open. The all-dimensional Riccati proof and its tests are untracked in the three-mode-direct-threshold worktree. The post-fix run passed all six fast gates. I’d bring the proof and tests onto current main as a focused change, update the stale theorem status, and rerun the gates against that combined tree. No merge or commit was made this turn.
+Then go after the sharp coefficient just above 
+2
+2
+2 
+2
+​	
+ . The worktree already establishes that for both overheads, the excess above 
+1
++
+η
+2
+1+η 
+2
+  grows quadratically as 
+η
+↓
+2
+2
+η↓2 
+2
+​	
+  from above. The open question is no longer “how fast?” but “by how much, and does keeping total power change that coefficient?”
+My next mathematical move would be to optimize the three-mode perturbation to fourth order separately for the two readouts, then compare each candidate coefficient with the unrestricted Riccati upper bound. A three-mode calculation alone gives a lower bound; matching it uniformly over dimension is what would make it sharp.
+NOW LETS PICK BACK UP FROM HERE
+4 L284.8 assistant I’ll check the mini’s current `main` against the saved proof bundle first. Then I’ll work on the coefficient just above \(2\sqrt2\), keeping the three-mode lower bounds separate from anything proved uniformly over dimension.
+5 L284.13 assistant The mini has newer work than the ZIP: another handoff already derives \(1/384\) and \(1/784\) in dimension three, using \(\delta=\eta^2-8\). I’ll avoid redoing that calculation. I’ll put the verified bundle alongside the current checkout without overwriting the concurrent edits, then test whether keeping the terms discarded by the Riccati bound improves the all-dimensional upper coefficient \(9/224\).
+6 L284.28 assistant The two readouts already have different three-mode coefficients. I’ve now tightened the **arbitrary-dimensional** upper coefficient from \(9/224\) to \(1/96\), in the same normalization \(\delta=\eta^2-8\). The key is that a Riccati probe near its worst cost must concentrate its remaining weight in effectively one direction. I’m checking whether \(1/96\) is a limit of the probe itself before treating it as a target for the actual overhead.
+7 L284.39 assistant [withheld]
+8 L284.40 user [automated context omitted]
+Von, what can a fourth mode actually buy the measurement just above \(2\sqrt2\)? You’ve shown exactly where the Riccati probe stops at \(1/96\). The clue I’d follow is that the probe gives one number for both readouts, while the actual three-mode measurements already distinguish \(1/384\) from \(1/784\). Where does that distinction first enter the mathematics?
+Try to break the three-mode answer. Can many weak response eigenvalues share the balancing trace, pay less in \(\operatorname{Tr}(X^2)\), and still come from a rank-two drive? Let the dimension grow as the threshold approaches. If that construction works, turn it into an explicit family. If it fails, find the identity that forces the cost back in. Use whichever representation makes that mechanism visible.
+Bring me the mechanism in plain English, the equation that establishes it, and what it settles for each readout.
+9 L284.41 assistant I’ll work with the actual response spectrum, not just the Riccati probe. The test is whether splitting the balancing trace lowers its squared cost once the rank-two drive and the diameter budget are both enforced. I’ll keep the common-power term explicit so the two readouts don’t get conflated.
+10 L284.55 assistant The weak response modes appear to obey a stronger constraint than tracelessness: after removing the two large eigenvalues, their leading matrix is \(-kk^\dagger\), not an arbitrary matrix with trace \(-\|k\|^2\). I’m checking that statement in trace norm. That matters here because an operator-norm error could hide a large total contribution across a growing number of modes.
+11 L284.60 assistant [withheld]
+12 L284.61 user [withheld]
+13 L284.63 assistant [withheld]
+14 L284.64 user [automated context omitted]
+This answers the unrestricted quadratic-onset question. Preserve and commit the proof, attaining constructions, tests, and updated theorem status as one focused result.
+Make the final argument explicit about three connections: why every relevant near-optimizer enters the stated regime uniformly in dimension; how the Schur-complement estimate transfers to the actual weak eigenvalues of \(X\); and why the common-power expansion holds uniformly over that class. Attach the independent audit and nine passing targeted tests to the exact revision. Record the directory-name failure and cost_per_shot failure separately, with their owning fixes.
+Then take one bounded next problem: the full-pair objective at spectral diameter \(\eta=3\). Determine whether three modes still attain the unrestricted supremum. Either prove a dimension reduction at that fixed gap or produce a certified higher-dimensional example exceeding the best three-mode value. Keep the completed threshold and onset results closed; the target is now finite-gap optimality.
+15 L284.65 assistant I’ll isolate the onset result from the other changes on `main`, attach the audit and test evidence to the revision I commit, and record the two unrelated failures separately. For \(\eta=3\), I’ll compare against the best over **all** three-mode configurations, not just the midpoint construction.
+16 L284.102 assistant The nine onset tests passed in the isolated tree. At \(\eta=3\), I have an exact three-mode construction with \(R>10.00117405246\). The fourth-mode insertion search did not beat it, but that is local evidence only. I’m preserving the exact witness and the remaining global comparison separately from the onset commit.
+17 L284.117 assistant [withheld]
+18 L284.118 user [automated context omitted]
+Keep 1e34122 as the preserved threshold/onset result. Continue the fixed-gap problem at \(\eta=3\): obtain a certified upper bound over all three-mode configurations, including complex ports and arbitrary interior levels, and challenge it with finite-amplitude four-mode configurations. A higher-dimensional win must exceed that three-mode upper bound. Keep the rational witness, numerical candidates, and certified bounds explicitly distinguished.
+19 L284.119 assistant I’ll leave `1e34122` untouched. I’ll work on a three-mode-specific upper certificate and run the four-mode challenge at finite amplitude, rather than testing only infinitesimal insertions.
+20 L284.146 assistant The exact certificate passed: every three-mode full-pair configuration at diameter at most \(3\) satisfies \(R<10.001174053854021\). This includes complex ports and arbitrary interior levels. That decimal is an exact rational upper bound, not a rounded optimizer output; it’s the threshold I’ll use for the four-mode comparison.
+21 L284.153 assistant The independent arithmetic check agrees on the upper certificate. I’ll verify the four-mode scores from the saved configurations themselves, especially any score within floating-point error of the three-mode bound.
+22 L284.177 assistant [withheld]
+23 L284.178 user [automated context omitted]
+Full transcript available at: /var/folders/jw/shzwbz7172s02vdbtd1tnnyc0000gn/T/letta-background-yUt7pW/task_46.log
+24 L284.184 assistant [withheld]
+25 L284.185 user [automated context omitted]
+Full transcript available at: /var/folders/jw/shzwbz7172s02vdbtd1tnnyc0000gn/T/letta-background-yUt7pW/task_47.log
+26 L284.186 assistant The independent exact-arithmetic check confirmed that all four polynomial inequalities hold on the entire closed parameter square, including its edges and corners. This independently verifies the computational step behind \(F_3(3)<10.001174053854021\), not the preceding reduction from arbitrary complex ports to those two parameters.
+
+No certified four-mode winner was found. The unrestricted fixed-gap question remains open.
+27 L284.187 user [automated context omitted]
+Von, what would let the measurement tell two nearly coincident modes apart? Start with your saved near-tie. Project both ports onto the repeated-energy eigenspace and compute the determinant of their \(2\times2\) Gram matrix. If it vanishes, a basis rotation exposes an unused fourth direction. If it’s positive, both directions already participate at exactly the same energy. Which case did the search actually find?
+Then let the levels split and the ports rotate together. After reoptimizing the three-mode parameters, find the first term in the full-pair score that only a fourth direction can produce. Its sign is the experiment: a gain gives you a family to push past the certified upper bound; a loss in every transverse direction could explain why the search keeps collapsing. A flat direction is the one to follow further. Give me the mechanism and the strongest local or global statement its sign supports.
+28 L284.188 assistant I’ll compute the Gram determinant from the saved port vectors, without rounding the Gram entries. Then I’ll separate three effects in the score: motion along the three-mode family, rotation within a degenerate eigenspace, and coupling to a genuinely new direction.
+29 L284.202 assistant The saved rational near-tie has a **positive** Gram determinant, \(5.4790170790\times10^{-18}\). The unrounded optimizer output gives \(5.4771\times10^{-18}\), so the small second port direction was already present before rationalization. I’ll now subtract the effect of moving the occupied endpoint, which a three-mode model can imitate, to isolate the effect of resolving the split itself.
+30 L284.231 assistant [withheld]
+31 L284.232 user [withheld]
+32 L284.233 assistant All six repository fast gates passed for the preserved threshold/onset result, commit `1e34122`. That includes Gate 6, the proof and test suites. This run covered the isolated preservation worktree, not the later \(\eta=3\) endpoint-splitting work.
+33 L284.234 user [automated context omitted]
+Full transcript available at: /var/folders/jw/shzwbz7172s02vdbtd1tnnyc0000gn/T/letta-background-yUt7pW/task_48.log
+34 L284.235 assistant An independent rerun confirmed the sign distinction: **splitting helps at fixed mean energy, but a feasible split of the lower endpoint loses locally.** If \(h\) is the gap and \(s=\sin^2\theta\) is the bright direction’s weight on the higher level, the inward shift costs \(6.013514\,hs\) to leading order. Even after optimizing the complex port rotation, the gain from resolving the two levels is only \(6.573915\,h^2s(1-s)\).
+
+Thus the first nonzero change for small \(h\) and \(\theta\) is **\(-6.013514\,h\theta^2\)**. At \(h=0\), rotating the degenerate eigenspace is an exact symmetry: there is no hidden pure \(\theta^4\) term.
+
+The coefficient signs are interval-certified. The argument establishes local loss for sufficiently small feasible splits, but does not give an explicit neighborhood radius or rule out a four-mode win at finite separation.
+35 L284.236 user [automated context omitted]
+Full transcript available at: /var/folders/jw/shzwbz7172s02vdbtd1tnnyc0000gn/T/letta-background-yUt7pW/task_49.log
+36 L284.237 assistant The independent audit extends the local no-win result to **both endpoints** of the maximizing three-mode configuration. Near either one, the four-mode score satisfies
+\[
+R_3(\text{compressed triple})-R_4 \;\ge\; c\bigl(hs+|z|^2\bigr)
+\]
+for some \(c>0\). Here \(h\) is the inward split, \(s\) is the fraction of the occupied endpoint direction moved inward, and \(|z|\) is the port amplitude in the nearly unused direction. The estimate is uniform in the complex phase and does not require these quantities to shrink at comparable rates. Comparing with the *actual compressed triple* is what allows the other three-mode parameters to reoptimize.
+
+**The only locally flat cases are exact redundancies:** rotate an unsplit eigenspace without populating a second independent port direction, or move a completely unused mode. Every other sufficiently small endpoint split loses. This rules out both endpoint-collapse routes; it does not rule out splitting the **interior** level, where there is no forced inward shift of the mean energy.
+37 L284.238 user [withheld]
+38 L284.239 assistant All six repository fast gates passed for the \(\eta=3\) three-mode certificate and finite-amplitude four-mode challenge. The later endpoint-splitting result was checked separately: its stationary-root and transverse-sign certificates both passed. These checks support the local endpoint result; they do not establish a global four-mode upper bound.
+39 L284.240 user [automated context omitted]
+Sharp has completed the independent domain review and rerun the exact three-mode certificate. The adopted benchmark is
+\[ 10.001174053854020<F_3(3)<10.001174053854021. \]
+Preserve the certificate and Sharp’s review against the exact source revision.
+Continue with the full-pair objective in dimension four at \(\eta=3\), retaining all complex phases, the fourth response eigenvalue, and the common-power term. The target is either a dimension reduction comparing every admissible four-dimensional configuration with a three-dimensional one, or an explicit four-dimensional configuration whose certified lower bound exceeds the three-dimensional upper endpoint.
+An upper bound inside the existing bracket is a tighter enclosure; exact optimality requires comparison with \(F_3(3)\)itself. Use the completed threshold, onset, and three-mode certificate as established inputs.
+40 L284.241 assistant I’ll pin the reviewed certificate to its exact source bytes and look for Sharp’s original review. For dimension four I’ll compare against the attained three-mode value, not substitute its decimal upper bound into an equality claim.
+41 L284.259 assistant I’ve certified the sign of an initially unused fourth mode at **every** allowed energy, not just on a grid. Away from the three occupied energies, every nonzero complex port insertion lowers the full-pair score to second order. At the middle energy, where the quadratic has a flat rotation, splitting the level and optimizing that rotation still gives a local loss. This rules out branches emerging from an embedded maximizer; it does not yet rule out a finite-amplitude winner elsewhere.
+42 L284.279 assistant [withheld]
+43 L284.280 user [automated context omitted]
+Full transcript available at: /var/folders/jw/shzwbz7172s02vdbtd1tnnyc0000gn/T/letta-background-yUt7pW/task_52.log
+44 L284.286 assistant [withheld]
+45 L284.287 user [automated context omitted]
+Continue with the remaining four-dimensional region identified by your necessary winner conditions. Preserve the local insertion results and the reviewed three-mode benchmark.
+Work with the actual full-pair objective while retaining both weak response eigenvalues and the common-power trace. One exact formulation is \(D=\operatorname{diag}(1,-k,p,q)\), \(p+q=k-1\), \(Q=D+i[G,D]\), and \(\tau=\operatorname{Tr}(Q^2)/2\), with \(Q^3=\tau Q\), \(\tau>0\), and \(\|G\|\le3/2\). The objective is
+\[ \mathcal R_4= \frac{4\tau^2}{\tau(\operatorname{Tr}D^2)^2+(\operatorname{Tr}(Q^2D))^2}. \]
+Derive a joint bound in your localized region that retains the loss discarded by the auxiliary-cost merge. The target is exclusion relative to the attained three-mode maximum, or an explicit admissible configuration whose certified score exceeds \(10.001174053854021\).
+If you remove a neighborhood from a computational search using the local theorem, supply a quantitative exclusion region and controlled remainder. Keep a tighter upper enclosure distinct from a proof of equality.
+46 L284.288 assistant I’ll work in the response eigenbasis and use the rank-two constraint before bounding the score. I won’t discard any neighborhood on the strength of the qualitative insertion theorem.
+47 L284.313 assistant The first exact joint certificate passed: \(F_4(3)<10.00161\), down from \(10.010142982161\). It uses the weak-block Schur determinant and both three-coordinate cycle identities in the actual full-pair score. The checker covered the whole localized box, including the three-mode contact; it removed no neighborhood. I’ll audit the reduction before reporting the bound as final.
+48 L284.334 assistant [withheld]
+49 L284.335 user [automated context omitted]
+Full transcript available at: /var/folders/jw/shzwbz7172s02vdbtd1tnnyc0000gn/T/letta-background-yUt7pW/task_56.log
+50 L284.339 assistant [withheld]
+51 L284.340 user [automated context omitted]
+Full transcript available at: /var/folders/jw/shzwbz7172s02vdbtd1tnnyc0000gn/T/letta-background-yUt7pW/task_57.log
+52 L284.341 assistant The independent audit **passed for the \(F_4(3)<10.00161\) certificate**. It verified that the proof covers coincident and zero weak eigenvalues, retains the common-power term, and uses the generator budget once across both weak modes. The exact checker reproduced all 54 leaves of the final polynomial bound; no local neighborhood was removed.
+
+The sharper \(F_4(3)<10.0015\) bound comes from a **separate certificate**, not the one this audit reviewed. Neither bound proves \(F_4(3)=F_3(3)\).
+53 L284.342 user [automated context omitted]
+Full transcript available at: /var/folders/jw/shzwbz7172s02vdbtd1tnnyc0000gn/T/letta-background-yUt7pW/task_55.log
+54 L284.346 assistant [withheld]
+55 L284.347 user [automated context omitted]
+what do u think should be done next?
+56 L284.349 assistant I’d **stop trying to shave decimals off \(10.001426\)**. My next move would be to test whether the configurations responsible for the remaining gap can actually come from one Hermitian generator \(G\).
+
+The current bound uses the determinant and both diagonal entries of the weak-block Schur equation. The piece I’d use next is its **complex off-diagonal entry**. Write \(A=Q_{\mathrm{extreme},\mathrm{extreme}}\), and let \(b_p,b_q\) be the two columns coupling the extreme directions to the weak ones. Rank two gives the exact identity
+\[
+\boxed{\quad i(q-p)G_{34}=b_p^\dagger A^{-1}b_q.\quad}
+\]
+In plain English: **once the two weak directions have borrowed amplitude from the strong pair, their coupling to each other is no longer a free choice.** Its phase and magnitude have to match those same two columns, and the resulting \(G\) still has to fit the diameter budget. That is the compatibility test the scalar bound does not fully use.
+
+I’d make the next pass a bounded experiment:
+
+1. **Locate where the current upper bound still permits \(R>F_3(3)\).** Those are candidates of the *bound*, not yet physical configurations.
+2. **Try to reconstruct \(G\) there**, enforcing the boxed equation and \(\tfrac32 I\pm G\succeq0\) together. Keep the equation undivided so \(p=q\) is covered. If reconstruction succeeds, evaluate the actual full-pair score and turn any apparent win into a rational witness above `10.001174053854021`.
+3. **If reconstruction fails, certify the reason.** The useful result would be an inequality showing that the phase needed for a high score violates the matrix norm budget. Test it against the **attained** \(F_3(3)\), where the embedded triple must give equality. Don’t discard a neighborhood unless its radius and remainder are certified.
+
+I lean toward **three modes being optimal**: every insertion direction has been accounted for locally, and the finite-amplitude searches haven’t produced a winner. But neither fact decides the interior. The highest-value next result is to learn whether the remaining gap is **a real fourth-mode effect or an artifact of allowing incompatible couplings**.
+57 L284.350 user [automated context omitted]
+okay, craft a full research prompt for perplexity to do a deep research pass. or do u think you just keep it moving in here?
+58 L284.351 assistant [withheld]
+59 L284.352 user [automated context omitted]
+The Perplexity brief is sent. Execute Priority A here on one high-scoring candidate from the existing relaxation: enforce the full undivided Schur compatibility, then test whether an admissible Hermitian generator can realize it.
+Include every free generator entry in the completion. In particular, at \(p=q\), optimize \(G_{34}\) along with the diagonal; a dual exclusion must annihilate those free directions.
+If completion fails, return a rigorously verified dual witness with a positive margin and explain the compatibility condition it detects. If completion succeeds, reconstruct the admissible symbol and certify its actual full-pair score. State whether the result excludes that candidate alone or supplies an inequality valid over a larger region.
+60 L284.353 assistant I’ll test a specific point, not just a high value of the upper-bound polynomial. I’ll check its Schur equations exactly, identify which entries of \(G\) they leave free, and give either a feasible completion or a dual witness that rules out every completion of that point.
+61 L284.369 assistant I found a point whose formal full-pair score is \(10.001370341120276\). It satisfies the full rank-two Schur equation and the relaxation’s shared and individual row budgets. The failure is specific: the Schur equation forces a weak-to-weak coupling of \(70/51\), while the other five edges allow that coupling only within about \(0.00185\) of \(0.00122\). I’ve verified a dual witness that excludes every real diagonal completion with margin greater than \(0.0224\).
+62 L284.372 assistant [withheld]
+63 L284.373 user [automated context omitted]
+Perplexity has added a second rational exclusion example on pages 23–24. Preserve it alongside your existing example as a regression case. The exported formulas are incomplete: a reconstruction using the printed hyperbola parameters and \(b_q=i(104/153)b_p\) reproduces its reported score \(10.001210657611173\ldots\) and coupling magnitude \(15912/12593\). That reconstructed point passes the displayed Schur and budget conditions but has no admissible diagonal completion. Recover the complete executable source if available, and distinguish the reconstructed certificate from the PDF’s partially missing dual witness.
+Correct Stage 2 before using the completion test over regions. Near \(p=q\), retain bounded complex \(g_{34}\) and enforce \(i(q-p)g_{34}=b_p^\dagger A^{-1}b_q\). Impose the zero right-hand side only at exact equality. Freely minimizing over \(g_{34}\) off that set is allowed as a necessary relaxation, without adding the zero constraint; passing it does not establish feasibility.
+Retain the closed-lens range conditions, singular-boundary treatment, and Stage 1 safeguard. Use the corrected compatibility condition to certify an explicitly specified remaining region or reconstruct an admissible symbol. Compare the actual full-pair score with the attained \(F_3(3)\). Report a tighter enclosure separately from equality, and preserve the existing \(10.001426\) bound until a stronger certificate is obtained.
+64 L284.374 assistant I’ll look for the original Perplexity source, label any reconstruction separately, and keep \(g_{34}\) bounded and complex in the undivided equation. For the regional test I’ll give explicit parameter ranges and a checkable exclusion margin, without treating a relaxed completion as feasible.
+65 L284.385 assistant Got it—the `-6.pdf` export in `~/Downloads`. I’ll use pages 23–24 of that file as the source of record.
+66 L284.396 assistant I have the `-6.pdf` on the mini. The corrected strip check already rules out a winner for \(|p-q|\le 0.0005\) without setting the Schur right-hand side to zero. I’ll finish the page-23–24 regression against that export directly.
+67 L284.428 assistant [withheld]
+68 L284.429 user [automated context omitted]
+zip file in downloads form perplexity
+69 L284.430 assistant I’ll check the ZIP in Downloads for Perplexity’s executable source and compare it with the reconstruction.
+70 L284.438 assistant [withheld]
+71 L284.439 user [automated context omitted]
+Use the certified complex strip \(|p-q|\le1/2000\), the established exterior localization, and the completed original-source regressions as inputs. Work on the remaining localized region with \(|p-q|>1/2000\).
+Exploit the nonzero gap to eliminate \(\gamma=G_{34}\) exactly through
+\[ i(q-p)\gamma=b_p^*A^{-1}b_q. \]
+Retain its complex phase, the complete Hermitian norm-completion constraints, and both PSD range conditions at singular anchors. Track denominator signs when converting the constraints to polynomial inequalities.
+Seek a complete certificate against the exact attained \(F_3(3)\), or a certified admissible four-mode winner. If equality remains unresolved, return a rigorously improved global upper bound or an explicit additional region excluded from winning, together with the precise remaining domain and reproducible checker coverage. Evaluate the actual full-pair objective, including common power.
+72 L284.440 assistant I’ll order the weak eigenvalues before eliminating \(G_{34}\), so the gap has a fixed sign. I’ll use the full Hermitian completion constraints to look for a region-wide cut, and check that any claimed improvement is for the full-pair score—not just for the completion norm.
+73 L284.463 assistant The large-gap part now has a certificate: throughout the localized region, every gap \(\lvert p-q\rvert\ge 0.0065\) scores below the attained three-mode value. I also have a separate completion exclusion around Perplexity’s point that allows independent complex perturbations of all four coupling entries. I’m replaying both and checking the endpoints of the remaining domain.
+74 L284.477 assistant [withheld]
+75 L284.478 user [automated context omitted]
+Locate the exact embedded three-mode maximizers in the remaining domain using the certified optimizer, generator, and ports. Check the \(q=0\), \(d=b\) face without assuming that every zero response eigenvalue is removable.
+Use the exact defining equations and isolating interval for the attained \(F_3(3)\). With the common-diagonal PSD pencils, seek a certificate of \(F_3(3)-R\ge0\) that permits equality on the attaining configurations.
+Make the next concrete target an explicit quantitative neighborhood of that equality set, retaining singular PSD cases and complex phases. Then apply the existing coverage method to its complement. The earlier qualitative insertion theorem supplies no numerical radius by itself.
+Return the equality conditions, the certified neighborhood, and any remaining directions where the comparison fails. A further global enclosure is useful, but keep it distinct from equality.
+76 L284.479 assistant I’ll separate two questions on \(q=0\): which configurations actually embed the certified three-mode optimizer, and whether nearby nonremovable configurations can beat it. For the neighborhood I’ll compare to the algebraic optimum itself and report exactly which perturbations the radius covers.
+77 L284.507 assistant The \(q=0\) face is not removable in general: I constructed a feasible point on \(d=b\) whose zero-response line couples to the other modes. The exact optimizer does have an unused line. I now have quantitative estimates for both separated and colliding fourth energies, and I’m checking how to combine them into one radius in generator-and-port distance.
+78 L284.521 assistant [withheld]
+79 L284.522 user [automated context omitted]
+Use the explicit equality tube as an established input. Make the next milestone a complete \(q=0,d=b\) face theorem at the exact algebraic \(Q_*=F_3(3)\), including nonremovable zero-response modes.
+Cover every admissible common-diagonal PSD completion over the remaining face leaves. Give a quantitative bridge between the collision charts, the \((G,V)\) distance, and the reduced parameter cover. Remove a box using the tube only when every feasible completion is certified inside it; retain the other completions.
+Seek an analytic bound or enlarged certified charts connecting the equality neighborhood to the remaining Bernstein cover. Return a replayable face certificate with its equality cases, a certified admissible winner, or the precise surviving obstruction. Preserve the current global enclosure and all prior exclusions.
+80 L284.523 assistant I’ll keep the completion variables on the face. A \((b,y)\) box touching the optimizer is not grounds to discard it: the test must either bound the score for every completion or identify which completions are inside the tube and retain the rest.
+81 L284.541 assistant I found a bound that covers the entire remaining face rectangle without a tube deletion. The zero-response Schur equation fixes how much of the shared norm budget the fourth column spends; that cost exceeds its possible gain in the full-pair score. Equality then forces the column to vanish. I’m replaying the bound against the exact three-mode certificate and checking the metric bridge separately.
+82 L284.548 assistant [withheld]
+83 L284.549 user [withheld]
+84 L284.550 assistant I’ll track the fourth-column norm separately from \(q\). The key test is whether the exact Schur equations let the face penalty absorb the new terms; if not, a two-sided band needs to account for both large couplings and configurations near equality.
+85 L284.572 assistant The sign matters: for \(q>0\), the exact Schur correction gives a loss throughout the localized region, not just near the face. For \(q<0\), I have an explicit error bound proportional to \(|q|\). It forces any would-be winner sufficiently near the face into the established physical equality tube. I’m checking the constants and end-to-end replay now.
+86 L284.576 assistant [withheld]
+87 L284.577 user [withheld]
+88 L284.578 assistant I’ll use the normalized Gram equations to test the forced weak edge against the norm budget of the *same* generator. I’ll report separately any exclusion from infeasibility and any exclusion from a bound on the cleared full-pair score.
+89 L284.599 assistant The remaining negative sector now gives a contradiction. Nonloss leaves only an \(O(ac)\) budget after clearing the score denominator. In a gauge fixed by the active anchor direction, the normalized Gram equations force an imaginary weak-edge contribution larger than that budget permits for the same \(G\). I’m checking the phase signs and packaging the replay before reporting equality.
+90 L284.604 assistant [withheld]
+91 L284.605 user [withheld]
+92 L284.606 assistant I’ll audit the frozen ZIP from a clean extraction, starting with `FINAL-REPLAY.txt`. I’ll have a fresh referee rederive the closing implication separately from the replay, and keep the receipt outside the repository.
+93 L284.622 assistant The frozen final replay matched the archived transcript byte-for-byte. The three-mode benchmark also matched Sharp’s pinned source and stdout, and the primary 64-box calculation passed with exact rational interval endpoints. The independent referee is still checking the algebra and domain joins.
+94 L284.626 assistant [withheld]
+95 L284.627 user [automated context omitted]
+alright. another agent has been installing tools and whatnot. yo
+Optimus
+I'll set a title for this chat, then say hello.
+Hey. What do you want to work on?
+tell me everything i have installed so far
+Optimus
+I'll inventory what's on this machine and in the workspace, then give you one list.
+Looked through Relics
+Explored the workspace, searched past chats
+Previous chats point at lab tooling, not just Mac apps. I'll inventory both and keep them separate.
+Explored the workspace
+The lab has a tooling folder and several install logs. I'll read those and check Homebrew, Python, and Julia next.
+Explored the workspace, ran a command
+Lab tooling is the main install trail. I'll pull versions from those environments and a short machine-level list.
+Explored the workspace
+The tooling README covers most of the lab installs. I'll confirm versions on disk and add the Hilbert tools plus what's on the Mac.
+Ran commands, explored the workspace, used an integration
+The lab installs are confirmed. I'll finish the Mac side: casks, the owner-only tool, and Julia packages.
+Ran a command, explored the workspace
+The last scan dumped too much provenance text. I'll pull just package names and versions.
+Ran codefrom pathlib import Path
+I have the main lists. One more pass for the owner-only tool and Obelisk’s own Python, then I’ll write it up.
+Ran a command, explored the workspace
+This is what is installed on this Mac and in the lab, checked on disk just now. I did not open the 19 Obelisk virtualenvs under ~/Developer/obelisk, so those are a separate pile.
+Lab tools
+These live under .arkenos/tooling/ and were installed for this project.
+ToolVersionWhereCheckKQSEcommit 921bb51src/kqse, venv on Python 3.12.16Vacuum and one-photon fixtures passed. Not a full noisy reconstruction.Tensorgrad0.3.0 at 59c85e4its own venvImport and a named dimension checked. Also pulled NumPy, SymPy, and PyTorch 2.15.0.ModelingToolkit11.46.1Julia 1.12.3 projectBuilt D(x) ~ -x. No solve.canonicle-build0.0.0 at 89e040eowner-only/venv, Python 3.13.1CLI matched a synthetic archive and rejected a bad SHA-256. That venv also has Torch, Transformers, sentence-transformers, Anthropic, OpenAI, and MCP as dependencies.ContraDocd1c42d1source checkout onlyLoaded 891 documents. BERTScore was not set up.Symbolica3.0.3its own venvFactor/expand round trip passed. Unlicensed: non-commercial, one thread.browser-controlv0.1.1.arkenos/tooling/bin/browser-controlBinary matches the release. No Chrome DevTools endpoint, so live control is untested.QuTiP skillskill c21d13b, QuTiP 5.3.1src/scientific-agent-skills/skills/qutipOne-photon check passed. Only the QuTiP skill was checked out, not the rest of that catalog.hilbertcurve2.0.5its own venvEncode/decode smoke passed, including a 5D 80-bit round trip.numpy-hilbert-curve1.0.1 (import name hilbert)its own venvSame checks passed. Exact match with hilbertcurve.HilbertSFC0.5.1 (import name hilbertsfc)its own venv, plus Numba2D and 3D only. Axis convention does not match the other two.GeometricIntegrators0.19.1Julia projectHarmonic-oscillator smoke passed. Full Pkg.test() was not run.DiscreteExteriorCalculus0.1.0Julia project20×20 lattice checks passed. Unmaintained 2019 package; manifest tracks master.PhaseSpaceTools1.0.7Julia projectCoherent +P, Laguerre, and Wigner smokes passed. Upstream has moved on to QuantumPhaseSpace.
+Julia itself is 1.12.3 at ~/Developer/dropped/opt/julia-1.12.3. The lab depot has 119 packages; most of those are dependencies of the four projects above, not tools you asked for by name.
+Skipped on purpose because they were already in Obelisk’s environment: SymPy, GAlgebra, PyZX, toqito, scikit-learn, PyTorch, and QuGIT. QuGIT still imports there, but its count and homodyne APIs failed earlier checks.
+This Mac
+Apps in /Applications: 1Password, 1Password for Safari, ChatGPT, Claude, Cursor, Discord, Gemini, Grok Bot, Mudlet, Obsidian, Obsidian Web Clipper, OpenCode, Safari, Tailscale, Zotero, arkenOS. ~/Applications has Claude Code URL Handler.
+Homebrew formulas you would actually invoke: colima 0.10.3, docker 29.9.3, docker-buildx 0.38.2, docker-compose 5.7.0, fd 10.5.1, gh 2.103.3, git 2.56.0, htop 3.5.3, jq 1.8.2, node 26.13.0, python@3.12 3.12.16, ripgrep 15.2.0, tmux 3.8, tree 2.3.2, uv 0.13.7, wget 1.25.0. Fifty-eight formulas total; the rest are libraries those depend on. No Homebrew casks. Global pip on that Python has only pip and wheel. Node is installed, but it is not on this shell’s PATH, so npm does not run from here.
+System Python is 3.9.6.
+arkenOS
+No Relic is installed.
+Recruited agents: Megatron, Quintus, Ratchet, Skyfire, Soundwave, Starscream.
+Local skills: arxiv, Crossref, Emergent Mind papers, Emergent Mind open problems, literature review, OpenAlex, Semantic Scholar.
+MCP servers that have a cached tool catalog: OpenAlex, DeepWiki, GitLab, Hugging Face, Semantic Scholar, Kaggle, Context.dev. Configured but not connected: Zotero, arXiv, Consensus, Readwise, Obsidian, GitHub, Wolfram, Lean, Label Studio, Google Colab, PubMed, Paper Search, Weights & Biases, Comet, MLflow, Optuna.
+I am confident in the lab and Mac lists above. I am not claiming that is every package inside Obelisk or ~/Developer/dropped.
+ok go ahead and install whatever you skipped
+Optimus
+The skip list was SymPy, GAlgebra, PyZX, toqito, scikit-learn, PyTorch, and QuGIT, plus the rest of the scientific-skills checkout. I'll match the existing isolated installs and do them one at a time — free memory is very low.
+Explored the workspace
+The skip list is those six scorecard packages plus QuGIT. Free memory is about 100 MB, so I’ll pin the exact packages first and install them one at a time.
+Explored the workspace
+The skip list is those six scorecard packages plus QuGIT. I’ll get their source pins, then install them one at a time.
+Explored the workspace
+Those seven were left out because Obelisk already had them. I’ll copy that isolation pattern and install them here without touching Obelisk.
+Explored the workspace
+Memory is still tight, so I’ll pin versions from the existing checks, then install one isolated environment at a time.
+Explored the workspace
+Those seven were left out because Obelisk already had them. I’ll install matching versions into isolated lab environments, one at a time, and leave Obelisk alone.
+Ran a command, explored the workspace
+Obelisk already has those seven, including a QuGIT path into dropped. I’ll install fresh copies under the lab tooling and leave both of those trees alone. Memory is still very low, so this will be one package at a time.
+Explored the workspace
+Free memory is only about 250 MB, so I’ll install these one at a time into isolated lab environments and leave Obelisk and dropped untouched.
+Explored the workspace
+Free memory is still about 250 MB, so I’ll install the seven skipped tools one at a time into isolated lab environments and leave Obelisk and dropped alone.
+Explored the workspace
+Free memory is still under half a gigabyte, so I’m installing the seven skipped tools one at a time into isolated lab environments. Obelisk and dropped stay untouched.
+Edited 2 files
+The board path was wrong, and free memory is only about 145 MB. I’ll correct that, keep PyTorch from unpacking until there is room, and start the smaller installs.
+Explored the workspace
+Free memory is down to about 90 MB, so I’ll install the smaller packages one at a time and hold PyTorch until there is room to unpack it.
+Edited 2 files
+Free memory is still about 100 MB, so I’m starting the installs one at a time and leaving PyTorch until there is room.
+Ran codeimport os
+https://github.com/aplavin/Dictionaries.jl
+Optimus
+That link looks like another install. I’ll check the sequential install that’s already running, then add Dictionaries.jl the same way, without overlapping the heavy steps.
+Ran codejob = None
+SymPy, GAlgebra, and PyZX are in and checked. toqito is installing now. scikit-learn, QuGIT, and a held PyTorch copy are still in that same queue. I'll add Dictionaries.jl after this batch finishes, in its own Julia project, so it doesn't stack on the low memory.
+The install is still running. I’ll check how far it got before deciding whether to wait or pick up the next package.
+Ran 2 commands
+toqito is in and checked. scikit-learn is installing now. QuGIT is next, and PyTorch stays held until free memory is above 1.5 GB.
+The installer is still running. I’ll check whether scikit-learn finished or stalled before waiting on it.
+Ran codefrom pathlib import Path
+scikit-learn’s packages are in. I’m checking whether its smoke check is still running or stuck under the low memory.
+Ran codeimport subprocess
+scikit-learn is in and checked. PyTorch was held again because free memory is about 200 MB, under the 1.5 GB line. QuGIT is installing now.
+The installer is still running and free memory is about 118 MB. I’ll check whether QuGIT finished or stalled.
+Ran codefrom pathlib import Path
+The batch finished. QuGIT’s vacuum check passed and its count API still errors. I’ll confirm each smoke line, check the PyTorch copy already in the lab, and write that down. PyTorch’s second copy stays held: free memory is about 130 MB.
+Ran a command, explored the workspace
+Six of the seven are in. I’ll smoke-check the PyTorch copy already in the lab, then record versions and the QuGIT count failure. A second PyTorch unpack still isn’t safe at about 200 MB free.
+Ran codeimport os, subprocess, json
+PyTorch’s existing lab copy passed the same smoke check. I’ll write the versions and the QuGIT failure into the tooling notes, then close this install.
+Explored the workspace
+Free memory is about 97 MB, so I’m recording the finished installs and the held PyTorch copy, not starting another unpack.
+Edited 3 files
+The notes match the logs. I’ll close the install record and mark the goal done. Dictionaries.jl still waits: free memory is about 110 MB.
+Edited
+The skipped scorecard tools are now in isolated lab environments. Obelisk and dropped were not touched. Logs are in .arkenos/runs/skipped-tool-install/.
+ToolVersionCheckSymPy1.14.0a|2⟩ = √2|1⟩GAlgebra0.6.1rc4Signed cone wedge and reverse-order check passedPyZX0.10.8One-qubit Hadamard matchedtoqito1.3.1Choi witness, identity, and dephasing checks passedscikit-learn1.9.1Ridge prediction was 7.0PyTorch2.15.0One-thread float64 contraction passed on the copy already in the tensorgrad environmentQuGITcommit 1208325Vacuum mean and covariance passed
+Two limits remain. QuGIT’s number_statistics still raises TypeError: only 0-dimensional arrays can be converted to Python scalars on NumPy 2.5.5. A second PyTorch copy was not unpacked: free memory stayed near 80–200 MB, under the 1.5 GB guard. The lab copy that was already there is the one that passed.
+SymPy here is the PyPI 1.14.0 release. Obelisk’s copy is still the development checkout 1.16.0.dev81.
+Dictionaries.jl is not installed yet. Free memory is about 80 MB, so a Julia precompile would swap the machine. I can add it as soon as there is room.
+wait just having these all installed fucks up memory?
+Optimus
+No. Installed packages sit on disk until something loads them. I’ll check what is actually holding the RAM.
+Ran codeimport subprocess
+No. The packages are on disk. They use RAM only while a process has them loaded, and those install processes have already exited.
+What is holding memory right now is other running apps. The biggest ones:
+WhatAboutSafari and other WebKit tabs3 GBLean (lake)760 MBCursor1.5 GBChatGPT and Codex1.2 GBarkenOS680 MBGemini, Grok, and a couple of Node processesa few hundred MB each
+Together, 544 processes are using about 15.5 GB of the 24 GB. macOS also has roughly 6 GB compressed and a large swap history, so the immediately free pool looks tiny even though the system still reports about 56% reclaimable. That pressure was already there before these installs.
+ok. then fix the limits you named
+Optimus
+The holds were the memory guard, not the packages themselves. I’ll install the dedicated PyTorch copy and Dictionaries.jl, and fix the QuGIT count error in the lab checkout.
+Explored the workspace
+The count error is in the lab QuGIT checkout. I’ll get the exact line, then patch that copy only.
+Explored the workspace, ran a command
+The count failure is a NumPy 2 indexing error in the lab QuGIT copy. I’ll read that function and patch only that checkout.
+Readquantum_gaussian_toolbox.py:1230-1320
+The count crash is a NumPy 2 indexing bug in the lab QuGIT copy. I’ll patch that path, then install the dedicated PyTorch copy and Dictionaries.jl.
+Explored the workspace
+The count crash is a NumPy 2 scalar bug in the lab QuGIT copy. I’ll patch that path, then install the dedicated PyTorch environment and Dictionaries.jl.
+Tried editing
+The patch didn’t land because that import line wasn’t in the last snapshot. I’ll apply it again against the lines I already checked.
+Edited
+The QuGIT patch is in. I’ll recheck the count API, then install the dedicated PyTorch environment and Dictionaries.jl.
+Ran codeimport os, subprocess, textwrap
+QuGIT’s count checks now pass. I’ll install the dedicated PyTorch environment next, then Dictionaries.jl.
+Edited a file, ran a command
+The dedicated PyTorch install is still running. I’ll check whether it has finished or stalled.
+Ran codefrom pathlib import Path
+PyTorch 2.15.0 is in its own environment. The smoke check is still running.
+The PyTorch smoke check is still running. I’ll see whether it is working or stuck before waiting on it.
+Ran codefrom pathlib import Path
+The dedicated PyTorch copy passed its check. I’ll install Dictionaries.jl in its own Julia project next, the same way as the other lab Julia tools.
+ReadProject.toml
+PyTorch’s dedicated copy is in and checked. I’m installing Dictionaries.jl into its own Julia project now, without touching Obelisk or dropped.
+Ran codeimport os
+Dictionaries.jl is still installing. I’ll check whether it is moving or stuck.
+Ran codefrom pathlib import Path
+Dictionaries.jl is still installing. Julia is compiling the package manager first, so the install log is still empty.
+Dictionaries.jl is still installing. I’ll check whether Julia is compiling or stuck.
+Ran codefrom pathlib import Path
+Dictionaries.jl is still installing. Julia is compiling the download step, and the install log has not flushed yet.
+Dictionaries.jl is still installing. I’ll check whether Julia has moved past compiling.
+Ran codefrom pathlib import Path
+Dictionaries.jl is still installing. Julia is compiling package-manager dependencies, and the install log has not flushed yet.
+Dictionaries.jl is still installing. I’ll check whether Julia has reached the package itself.
+Ran codefrom pathlib import Path
+The Dictionaries install is still running, and free memory is low again. I’ll see whether Julia is still compiling or stuck.
+Ran codeimport subprocess
+Dictionaries.jl is still installing. Julia is compiling the package manager into the lab depot first, so the package itself has not been added yet.
+Dictionaries.jl is still installing. I’ll check whether Julia is still compiling or has stalled.
+Ran codeimport subprocess
+Dictionaries.jl is still installing. Julia is compiling the package manager into the lab depot, and the package itself has not been added yet.
+The Dictionaries install is still running. I’ll check whether Julia is still compiling or has stalled.
+Ran codeimport subprocess, time
+Dictionaries.jl finished. I’ll read the check, then record the versions and what’s still limited.
+Explored the workspace
+Dictionaries.jl passed. I’ll record the commit and the remaining limits, then close this out.
+Explored the workspace
+The checks passed. I’ll write the versions into the lab notes, including the PyTorch NumPy warning that is still there.
+ReadManifest.toml:1-20
+The checks are in. I’ll write the versions and the remaining PyTorch warning into the lab notes, then close this out.
+Edited 3 files
+The notes are in. I’ll mark the record finished and close the goal.
+CreatedREADME.md
+The three limits are fixed in the lab only. Obelisk and dropped were not touched.
+LimitResultCheckPyTorch2.15.0 in .arkenos/tooling/venvs/torch/One-thread float64 contraction returned [[7, 10], [15, 22]]Dictionaries.jl0.3.21 from GitHub master, tree 37b8b2e5Dictionary([:a, :b], [1, 2]) lookups passed on Julia 1.12.3QuGIT countsLab checkout 1208325 onlyVacuum, thermal, and coherent counts matched at cutoff 4, with a maximum absolute error below 5e-16
+The QuGIT fix was a NumPy 2 scalar-indexing bug in the Hermite routine, plus np.math.factorial, which NumPy 2 removed. The earlier TypeError is gone on that path.
+Two limits remain. The dedicated PyTorch environment has no NumPy, so import warns and NumPy interop was not tested. QuGIT still prints invalid-escape syntax warnings, and the old homodyne mismatch was not retested.
+
+---
+
+want you to do a really deep research pass (emergent mind api arxiv too) to figure out what could really unlock some value for obelisk as it relates to testing, maths, quantum physics, projective geometry, differential topology and the like, and nontrivially as it relates to visualizing the mode at work such that its math and theory map cleanly on to the way it behaves visually
+96 L284.628 assistant I’ll start with what Obelisk already computes and renders, then look for research that adds a measurable capability. I’ll use Emergent Mind and arXiv where available, and separate three things in the report: what the math guarantees, what a visualization can faithfully show, and what experiment would tell you it’s useful.
+97 L284.647 assistant One useful distinction is already in the canon: the native cell profile has two designated peaks, but the combined evolving field need not peak at either one. A viewer that pins both to the same spots would look consistent while showing the wrong math. I’m building the recommendations around cases like that, with numerical tests that can catch the mistake.
+98 L284.664 assistant [withheld]
+99 L284.665 user [automated context omitted]
+okay now go and find say a dozen more open source repos or tools that ought to tie it all together
+100 L284.666 assistant I’ll look for a dozen projects that fill different gaps between Obelisk’s math, its replay data, and what the browser actually shows. I’ll check the upstream repos and distinguish the few I’d use first from tools worth keeping optional.
+101 L284.671 assistant I found **12 open-source projects** I’d shortlist for Obelisk. My first pick is **Playwright**, not another quantum package: you already have numerical oracles, but you still need to prove that selecting an event in the browser shows the right geometry, state, detector, and reading.
+
+The piece that ties the tools together is **one versioned replay record**. Give every event an ID, a clock type, a coordinate frame, a state type, a detector definition, units, validity, and a source revision. Python produces it; the browser consumes it; independent tools try to prove the two disagree.
+
+### 1. Make the existing replay trustworthy — use these first
+
+| Tool | What I’d use it for in Obelisk |
+|---|---|
+| **[Pydantic](https://github.com/pydantic/pydantic)** | Define distinct Python record types for a native profile, combined field, signed response, physical state, and detector estimate. Give **valid zero** and **undefined** different representations. Export the JSON Schema rather than hand-maintaining a second specification. |
+| **[Ajv](https://github.com/ajv-validator/ajv)** | Validate that same schema when the browser loads a replay. First negative test: a record labeled “probability” contains a signed response value of \(-0.3\); reject it before rendering. Use a joint Python/JS fixture suite—custom Python validators don’t automatically transfer to JSON Schema. |
+| **[Hypothesis](https://github.com/HypothesisWorks/hypothesis)** | Generate admissible cells, rephasings, basis changes, and near-boundary cases; shrink failures to small counterexamples. Start with \(\Phi^2(P)=P\), coalescence at \(d=0\), and invariance of a detector probability under a simultaneous basis change of state **and** detector. |
+| **[Playwright](https://github.com/microsoft/playwright)** | Test the actual browser. Select event 17, orbit the camera, change the detector, scrub to event 18. Assert which IDs, coordinates, and readings **must change** and which **must not**. Use a screenshot for clipping or missing marks, not as the oracle for the math. |
+
+### 2. Move real scientific data into the browser without losing its meaning
+
+| Tool | What I’d use it for in Obelisk |
+|---|---|
+| **[xarray](https://github.com/pydata/xarray)** | Give field arrays named dimensions such as `time, radius, azimuth, height`, with coordinates and units. A transposed array can look convincing in 3-D; named-axis selection makes that mistake testable. Keep mesh weights explicit—labels alone do not supply the cylindrical volume measure. |
+| **[Zarr-Python](https://github.com/zarr-developers/zarr-python)** | Store larger field replays in chunks so selecting one moment or slice doesn’t load the whole run. Keep event metadata and exact certificate strings in a small manifest. **Defer until JSON fixtures are demonstrably too large.** |
+| **[zarrita.js](https://github.com/manzt/zarrita.js)** | The browser half of that pipeline: read the same Zarr chunks instead of writing a custom exporter. Before adopting it, write a tiny asymmetric array in Python and verify exact indices in JS, including axis order, dtype, chosen codec, and real/imaginary convention. |
+| **[Observable Plot](https://github.com/observablehq/plot)** | Put quantitative panels beside the existing 3-D scene: contrast and common power, detector uncertainty, or motion/purity/connectivity over time. Link them by **event ID**, not by nearest screen position. This is where a difference like \(10\) versus \(10.001174\ldots\) belongs; it should not depend on noticing a tiny change of shape. |
+
+### 3. Add independent ways to catch a plausible-looking lie
+
+| Tool | What I’d use it for in Obelisk |
+|---|---|
+| **[PyVista](https://github.com/pyvista/pyvista)** | Generate an independent plane cut or isosurface from an exported field. Compare **world-space probe values and feature locations** with the browser, not pixel colours. Particularly useful for catching “the partner was drawn as the second peak” and point-data versus cell-data mistakes. |
+| **[GUDHI](https://github.com/GUDHI/gudhi-devel)** | Test whether a displayed split survives changes in the density threshold. Start with two peaks joined by a known neck, then put the same fixture across the angular seam. If fragmentation appears only because the grid treats \(0\) and \(2\pi\) as disconnected, the display found a mesh error. Use this to **check** the connectivity reading, not silently redefine \(L3\). |
+| **[Geomstats](https://github.com/geomstats/geomstats)** | Build geometric test cases where the underlying subspace stays fixed while its frame rotates. The displayed projector must not move. Check the library’s manifold, real/complex convention, and metric normalization first; use a direct Hermitian-projector/SVD oracle for complex cases rather than assuming a real Grassmann implementation is interchangeable. |
+| **[Rerun](https://github.com/rerun-io/rerun)** | Use it as a **lab debugger**, not a replacement viewer. Log the selected cell, its world coordinates, the field slice, and detector scalar on synchronized timelines. If the Obelisk scene and the debug recording disagree, the intermediate records help locate the first divergence. Keep simulation time separate from event index. |
+
+**The first experiment I’d actually run:** export **two events**. One contains the known \(r=.8,h=.6\) geometric fixture; the other contains the gap-three quantum fixture with the \(+y\) analyzer reading **0.65**. Make Python and the browser agree on both. Then deliberately introduce three bugs: swap the event IDs, draw the partner as a peak, and reverse the commutator sign so **0.65 becomes 0.35**. If the tests catch all three *for the right reasons*, you’ve built a useful bridge between theory and behavior. If they don’t, adding a more sophisticated renderer won’t fix it.
+
+I checked the official repositories, pinned their source revisions and README links, and verified none of the 12 was marked archived. **Nothing was installed**; this is a shortlist, not a claim of runtime compatibility. The source pins are saved on the mini at **`/Users/will/Downloads/obelisk-12-tool-source-pins.json`**.
+102 L284.672 user [automated context omitted]
+very good. fuck it do another pass and find the orthogonal alpha this time.
+103 L284.674 assistant I’ll look for tools that change what Obelisk can learn, rather than adding another way to display what it already knows: find rival explanations, choose the next measurement that separates them, and test whether the distinction survives noise and numerical error.
+104 L284.679 assistant [withheld]
+105 L284.680 user [automated context omitted]
+I’ll rebuild the full list from the original send and the install records, then score each one for Obelisk rather than guessing from the last shortlist.
+The catalogs are in the source-review notes. I’ll read those inventories and the install records so the grid covers every option, not just the last batch.
+The inventories are long. I’ll extract every named tool from the reviews and match it to what is actually installed.
+I have the candidate names. Next I’ll pull each review’s value note and check which of those names actually exist on disk.
+The reviews name the candidates. I’ll match each one to a real install path before I score the value.
+The batch you ordered is in. Most of the earlier catalog is not. "Installed" here means an isolated lab environment with a smoke check, not a mention in a review. Generous use is the best honest fit for Obelisk, not a claim that any of these already computes a Bargmann invariant, a divisibility test, or a SymTFT sandwich.
+## Original catalog
+| Tool | Installed? | Generous use for Obelisk |
+|---|---|---|
+| GeometricIntegrators.jl 0.19.1 | Yes. Lab smoke passed. | Closed-loop \(p\,dq\) check is the nearest existing pattern for a loop-holonomy test. The idea is about 30 lines of NumPy if you do not want to stay in Julia. |
+| DiscreteExteriorCalculus.jl 0.1.0 | Yes. Lab smoke passed. | Cochain, Hodge star, and Laplace–de Rham on a lattice, if a seam is a mesh rather than a probability. Stale 2019 package. A small Python rebuild would be safer to depend on. |
+| PhaseSpaceTools.jl 1.0.7 | Yes. Lab smoke passed. | Sample P, +P, Wigner, and Q states. Superseded upstream. QuantumPhaseSpace 2.0.0 is also installed and passed the same coherent +P check. |
+| hilbertcurve 2.0.5 | Yes. Lab smoke passed. | N-dimensional index to point map. Useful only if you need a space-filling order on a grid. Not Hilbert space. |
+| numpy-hilbert-curve 1.0.1 | Yes. Agreed 100% with hilbertcurve on the compared sequences. | Same Skilling convention, vectorized. Same name collision. |
+| HilbertSFC 0.5.1 | Yes. 2D/3D smoke passed. | Faster curve indexer, not a Skilling substitute. Eight of 64 points differ in 3D at p=2 even after axis reversal. GPU path not installed. |
+| GeometricMachineLearning.jl | Not a lab install. Source and compiled code sit in `~/Developer/dropped`. Import not rechecked. | Symplectic nets and structure-preserving reduced models, if a learned shadow must keep a symplectic form. It does not touch phase or non-invertibility. |
+| TensorKitSectors.jl | No | The one real fusion-data source. Ising and Tambara–Yamagami F-symbols. We ported that data into `.arkenos/lib/fusion_categories.py` instead of installing Julia. Still the reference if the port disagrees. |
+| TensorKit.jl | No | Sector-graded tensors, if the port grows into actual contractions. README does not mention non-invertible symmetry. |
+| CategoryData.jl | No | Lookup of F/R data for multiplicity-free fusion categories up to rank 7. Needs TensorKit. Best table if you outgrow Ising and TY. |
+| SymQuPS 0.0.1 | Yes, in `.optimus/venv312`. Not a new lab venv. | Exact symbolic s-ordered maps and star products for shadow-versus-operator comparisons. Closest existing tool to that comparison. |
+| toqito 1.3.1 | Yes. Lab Choi, identity, and dephasing checks passed. | Qubit-lens witnesses and channels. Already the right tool for that lens, not for the geometric fold. |
+| QuGIT | Yes. Lab copy, with local NumPy fixes. Counts and homodyne smoke passed. | Gaussian covariance moments. Licence files disagree (README says CC BY-NC, LICENSE.md is BSD-3). No loop-phase use. |
+| KQSE | Yes. Vacuum and one-photon kernel passed. | Negative-Wigner physicality from homodyne data. Weak fit. No local experimental dataset, so the reconstruction was not rerun. |
+| DisCoPy | Checkout in `~/Developer/dropped`. Earlier Obelisk import, not a new lab venv. | Diagrams for non-invertible processes. No fusion data inside it. |
+| QuantumOptics.jl | No | A Julia QuTiP. QuTiP 5.3.1 is already smoked in the lab. Nothing extra for the hard problems. |
+| quimb | No. Name hits are PyZX's quimb bridge, not the library. | Best general MPS/MPO sandbox if a SymTFT sandwich has to be built by hand. Symmetries live in symmray, which is also not installed. |
+| symmray | No | The symmetry and fermion layer quimb does not include. Still abelian and SU(2), not Tambara–Yamagami. |
+| yastn | No | Block-sparse Z2 and U1 tensors. GPL-3. A Z2 shadow, not a fusion category. |
+| Nicole | No | Same abelian and SU(2) niche as yastn. GPL-3. |
+| pyMOR | No | Projection with error bounds, if you need to say what a reduced shadow loses. Analogy, not phase. |
+| hypertiling | No | Hyperbolic lattices. Geometry only. |
+| TQEC | No | Stim-based topological QEC compilation. No fit. |
+| Cirq | No. A skill note exists. The library does not. | Circuit sandbox. PennyLane and PyZX already cover the small checks we have run. |
+| Stim | Not as a chosen install. A `stim` binary sits inside the pyGSTi venv. | Clifford tableau speed. Useful only if a circuit check becomes a stabilizer check. |
+| Tenet.jl | No | Tensor-contraction order. No categorical content. |
+| pyfermions | No | Free-fermion MERA circuits. Concrete, but not the symmetry question. |
+| dephased_ttn_mera | No | Dephasing as a phase-loss channel, in an old TensorFlow MNIST model. Stretch only. |
+| TensorSimulations | No | Abandoned Kraus demo. Its own README points at quimb. |
+| multishake | No | Abandoned 2016 wave-map solver. No licence file. |
+| klein-gordon-solver | No | 1-D leapfrog. No licence. |
+| Second-Order-Symplectic-PRK-Scheme | No | MATLAB seismic scripts. No licence. |
+| symplectic-adjoint-method | No | Memory trick for neural-ODE gradients. No licence. |
+| symflux | No | Symbolic regression of Hamiltonians. Not phase. |
+| SIMPLE | No | Stellarator orbit classifier. A separatrix is a seam only by metaphor. |
+| diffusion_maps | Not installed as a chosen tool. | Magnitude and kernel projection. It throws loop phase away by construction. |
+| hugohertault/quantum-geometry | Not installed. Do not rely on it. | Self-check of its own constants. Not evidence. |
+| Girokonto/Holographic-Network-Routing | Not installed. Do not download it. | Install-lure README, not code. |
+## Later lab installs
+These were a separate scorecard and bridge shortlist. They are in. Full upstream test suites were not run.
+| Tool | Installed? | Generous use for Obelisk |
+|---|---|---|
+| ModelingToolkit 11.46.1 | Yes. Euler smoke passed. | Symbolic ODEs for a dilation, if the stochastic process is written as a vector field. |
+| Dictionaries.jl 0.3.21 | Yes. Lookup passed. | Indexed sector tables. Plumbing. |
+| SymPy, Obelisk revision | Yes. `qapply(a\|2⟩)=√2\|1⟩`. | Exact cone and bosonic identities. Already the working engine for that. |
+| GAlgebra 0.6.1rc4 | Yes. Cone wedge passed. | Geometric product on the cone. Directly on the demo's algebra. |
+| PyZX 0.10.8 | Yes. Hadamard check passed. | Small ZX rewrites. Diagrams, not fusion data. |
+| QuTiP 5.3.1 | Yes. One-photon check passed. | Numeric bosonic states when SymPy is the wrong tool. Matplotlib path also checked. |
+| PyTorch 2.15.0 | Yes. Dedicated venv. | Contractions if a sandwich is built in tensors. |
+| Symbolica 3.0.3 | Yes, unlicensed. One thread, non-commercial. | Faster exact algebra than SymPy. SymPy remains the unblocked path. |
+| scikit-learn 1.9.1 | Yes. Ridge smoke passed. | Baselines and probes. Not physics. |
+| tensorgrad 0.3.0 | Yes. Import smoke. | Named symbolic tensor dimensions. Thin. |
+| ContraDoc | Checkout only. 891 documents loaded. No BERTScore model. | Label checks on notes. Not an engine tool. |
+| browser-control 0.1.1 | Binary only. No Chrome endpoint. | Live viewer control. Blocked until Chrome is running. |
+| pydantic, hypothesis, ajv | Yes. Schema smokes passed. | Reject a bad probability before it enters a replay. |
+| xarray, zarr, zarrita | Yes. Round trip passed. | Named, reopenable run arrays. |
+| Observable Plot | Yes. Spec built. No browser draw. | Replay charts. |
+| GUDHI 3.13.0 | Yes. Five bars. | Persistence of a point cloud, if a cone or seam is a filtration. |
+| CVXPY 1.9.3 | Yes. Interval check passed. | Convex witnesses and bounds. |
+| PyLops 2.9.0 | Yes. Adjoint mismatch 0. | Linear inverse problems on a shadow. |
+| POT 0.9.7 | Yes. Transport costs matched. | Distance between two shadows as a transport cost. |
+| SALib 1.6.0 | Yes. Sobol split used from unused input. | Which engine input actually moves the readout. |
+| python-flint | Yes. Midpoint check passed. | Exact balls around a floating comparison. |
+| pyGSTi 0.10.2 | Yes. One gate-sequence probability. | Process characterization. Heavy for the current fixture. |
+| StructuralIdentifiability 0.6.1 | Yes. Both states came back globally identifiable on a toy ODE. | Whether a dilation's parameters are recoverable from its output. |
+| SumOfSquares 0.8.3 | Yes. SCS returned t ≈ 1. | Certify a polynomial inequality. The surveyed pin has no licence assertion. |
+| PyVista 0.49.2 | Yes. Unit sphere check. | 3-D cone geometry outside the browser. |
+| Geomstats 2.8.0 | Yes. Sphere log and exp error ~1e-16. | Manifold operations if the state space is a sphere or cone, not a vector space. |
+| Rerun 0.43.2 | Yes. Saved a scalar. Viewer not opened. | Trajectory viewer. |
+| Pyro 1.9.2 | Yes. One normal draw. | A probabilistic model of the stochastic process, if you leave exact SymPy. |
+| Herbie 2.3 | Yes, on Rival 2. Default Rival 3 crashed. | Rewrite an unstable engine expression. Workspace Racket, not system-wide. |
+| FPBench | Checkout only. 55 files. Nothing evaluated. | A language for those rewritten expressions. |
+| Playwright 1.63.0 | CLI only. No browser launched. | Viewer checks. Memory was too low to open one. |
+| Penrose 3.3.1 | Installed. Compile failed. | Diagrams of the cone. Needs a browser `window`. |
+The three gaps no installed tool fills are still a 3-cycle Bargmann invariant, a real divisibility search over factorizations, and a SymTFT sandwich. TensorKitSectors is the reference for the third. The other two would be written here.
+
+alright let's think about this.
+106 L284.681 assistant I’d pause the installs. The interesting question now is: **can two Obelisk configurations look identical to the current observer, yet behave differently under a test the model actually permits?** If yes, you’ve found something worth visualizing. If not, adding more mathematical machinery won’t make the distinction real.
+
+The three gaps in that inventory are different kinds of gaps. I wouldn’t give them equal priority.
+
+**1. The Bargmann invariant is a cheap way to test whether the current view throws away orientation.** Take three normalized rays \(A,B,C\) and compute
+\[
+\mathcal B=\langle A|B\rangle\langle B|C\rangle\langle C|A\rangle.
+\]
+For \(A=|0\rangle\), \(B=(|0\rangle+|1\rangle)/\sqrt2\), and \(C=(|0\rangle+i|1\rangle)/\sqrt2\), every pairwise transition probability is \(1/2\). Replace \(i\) by \(-i\): those three probabilities stay identical, but \(\mathcal B\) changes from \((1+i)/4\) to \((1-i)/4\). That’s a clean visual: **same triangle by every edge-length test; opposite loop phase**.
+
+The interesting Obelisk-specific wrinkle is that its native amplitudes \(\phi_P=\sqrt{p_P}\) are real and nonnegative. For three such profiles with the usual bulk inner product, the product is nonnegative real: the loop phase is **zero when defined**. So I would deliberately show the native profiles first, then switch to rays from a **declared coherent evolution**. If a nonzero loop phase appears, you know which layer introduced it. If the native-profile view already spins, you’ve caught the renderer inventing physics. And computing the invariant from latent rays is not the same as measuring it from port records; the viewer should say which it did.
+
+**2. Divisibility is the higher-value behavioral question—but only after naming what is supposed to factor.** Suppose \(S\) is the displayed observation and \(U\) is one declared evolution step. Does there exist a rule \(K\) on displayed observations such that \(S(Ux)=K(S(x))\)? A single pair with
+\[
+S(x)=S(x'),\qquad S(Ux)\ne S(Ux')
+\]
+rules that out on the tested domain. You don’t need a factorization search to get that result.
+
+The loop fixture already supplies an example. Use the two conjugate \(C\) states as rivals and observe only their \(Z\)-basis populations: both read \((1/2,1/2)\). Apply the **same** \(+\pi/2\) Bloch rotation about \(X\), then read \(Z\) again. One gives \(P(0)=1\), the other \(P(0)=0\). The point is not that the full process has memory; it’s that **today’s displayed populations are insufficient to predict tomorrow’s displayed populations**. That is distinct from asking whether a family of quantum channels is CP-divisible, or whether an individual map admits a nontrivial factorization. I’d keep those as separately named tests.
+
+**3. A SymTFT sandwich should have to earn its place.** The fusion-data port gives you something concrete to check, but reproducing an Ising fusion rule or an \(F\)-move verifies the implementation of that category—not its relevance to Obelisk. Before building the sandwich, I’d ask for one sentence: **“These are the two Obelisk operations represented by the defects, this is their composition, and this observable distinguishes the categorical prediction from an ordinary coarse-graining.”** If we can write that sentence, the tensor tooling has a job. Until then, this is a research lens, not missing infrastructure.
+
+**My pick: one replay called “same now, different next.”** Start with two indistinguishable detector records. Toggle the latent rays to reveal the conjugate loop phases. Apply the same declared intervention to both. Watch the next readings separate. Then repeat with native nonnegative profiles as the zero-phase control. The qubit example is the calibration fixture; the actual research milestone is finding—or ruling out—the analogous pair using **Obelisk’s own states, ports, and running generator**. That’s where this stops being a quantum demo and starts teaching you something about the model.
+107 L284.682 user [automated context omitted]
+do a bit deeper research pass on this to figure out where there's rich data and how we can genuinely fold obelisk in with its new toolset
+108 L284.683 assistant I’ll look for data with the right experimental structure: known preparations, declared interventions, and repeated outcomes. I’ll also check what Obelisk can already generate natively, so the recommendation distinguishes an actual test of its model from a demo on somebody else’s data.
+109 L284.703 assistant I found a real trapped-ion run with the exact pattern we wanted: two preparations both gave 28/50 on the displayed detector, but appending the same gate gave 50/50 versus 0/50. That’s four independently prepared circuits, not two successive clicks. It gives us a hardware benchmark without pretending that matching finite counts proves identical states.
+110 L284.719 assistant [withheld]
+111 L284.720 user [automated context omitted]
+okay the obelisk agent is ready for lab instructions. do not make this test tedious expensive and ceremonious. do make it one that actually uses obelisk to its greatest extent. write up the instructions for the head agent now. for 1, that is
+112 L284.722 assistant [withheld]
+113 L284.723 user [automated context omitted]
+not so rigid.
+114 L284.724 assistant [withheld]
+115 L284.725 user [automated context omitted]
+116 L284.726 assistant I’d call Lab 1 done. The strongest result isn’t the 28/50 coincidence. It’s that **Obelisk identifies exactly what its own histogram discarded**: both branches show four equal cell probabilities, but \(\operatorname{Im}\rho_{02}\) has opposite signs. One more gate turns that difference into an odd/even split. Change the detector to adjacent pairs and the split disappears; remove the coherence and it never forms. That explains *when* the hidden distinction matters. The ion counts are consistent with it, but don’t establish that this is the ion’s unique internal description.
+
+Here’s what I’d send Optimus next:
+
+> **Can Obelisk predict when the order of two operations matters?** Stay with the same ion file. So far you’ve used one gate repeatedly, where the ring and an ordinary qubit agree by construction. Look for a short pair using the same gates in different orders, with a common preparation or final analyzer if needed to expose the difference. Before looking at those counts, see whether Obelisk already supplies two operations whose order makes a prediction. Don’t invent a generator for each sequence. If there’s a natural mapping, freeze it and compare both predictions with the counts and the qubit baseline. If there isn’t, bring back exactly what the bridge is missing. Either answer is useful.
+
+I’d choose that over adding another visualization right now. It asks whether the bridge can **compose interventions**, not just replay a single rotation.
+117 L284.727 user [automated context omitted]
+The Gy-only family cannot answer this: one generator and a qubit rotation agree by construction. I’ll look first for a second Obelisk operation that is already in the bridge, and only then touch the order-pair counts.
+The ring exposes one evolution and a phase layer. I’ll read those operators before deciding whether their order is already a prediction.
+The ring has one stage and a phase layer whose angles are not a gate. I’ll check whether any declared operator fails to commute with that stage on the odd-cell reading.
+The ring’s stage is one generator. I’ll check which other declared operators fail to commute with it, and whether any of those is already a second gate.
+That phase pattern did not move the odd-cell reading. I’ll check whether any cell-phase layer can, without treating a chosen pattern as a second gate.
+The phase layer can change the odd-cell reading, but only if someone picks the angles. I’ll confirm the short qubit witness, then stop without opening those counts.
+No. The four-cell bridge does not yet predict when the order of two ion gates matters, and I did not open those counts.
+The bridge has one drive, `evolve_fourier`. It multiplies each Fourier mode by a phase set by `√λ_k`. Two stages of that drive commute, and the odd-cell reading is insensitive to their order. The cyclic shift and the reflection `k → −k` also commute with it. Those are not a second gate.
+The only other state update is `apply_coordinated_cell_phases`. It is a gauge layer in the commutant of `R`, and the class does not fix its angles. A phase layer by itself never changes the odd-cell probabilities, because both are diagonal in the cell basis. Order can change that reading, but only after someone chooses the angles. On a quarter-turn grid the gap reached `1/2` for one caller-supplied pattern. That pattern is not declared as `Gx`. Treating it as `Gx` would be inventing the generator. Using the `Gy` stage for both axes would not be an extension either. The kit already says so: one generator is enough for the commuting `Gy` family, and a second operator has to be independently motivated.
+What is missing is one unitary, or one Hamiltonian, on the same four Fourier amplitudes, frozen before any sequence is seen, in the same sense that the `Gy` stage length is frozen. It has to be the same operator every time `Gx` appears. It cannot be a power of the existing stage, a shift, or that reflection.
+The qubit baseline already has that pair. From `|0⟩`, with the same Bloch map used for `Gy`, `GxGy` and `GyGx` both give plus probability `1/2`, so that two-gate pair does not expose the order. `GyGxGy` gives `1`, while `GxGyGy` and `GyGyGx` give `1/2`. Those are the same gates in different orders, and the existing plus analyzer is enough. Until the bridge has a frozen `U` for `Gx`, it cannot be scored against those counts or against that baseline.
+118 L284.729 assistant That’s a useful negative result. **The bridge can exhibit order dependence, but it doesn’t yet say which operation the ion label `Gx` means.** Leaving the counts unopened was the right call.
+
+There’s one lead I’d give Optimus before moving on. In Lab 1, the detector already gave the four cells a distinction: **even versus odd**. Instead of searching over four arbitrary cell phases, ask what happens if you use that *existing detector axis* as a phase reference. Let \(D_\phi\) leave the even cells alone and multiply the odd cells by \(e^{i\phi}\). Then consider
+\[
+U_\phi=D_\phi U_y D_\phi^\dagger.
+\]
+This uses the **same native drive** in a different phase frame. The lab’s two occupied Fourier modes span the even/odd cell superpositions, so this particular phase layer preserves the lab subspace rather than leaking amplitude into two new modes. On that subspace, a quarter-turn of the relative phase rotates the drive axis into an orthogonal one. That gives a concrete candidate for an `X` pulse without fitting a matrix.
+
+**What it does *not* give you is a native reason that the ion’s `Gx` uses that frame, or which sign of the quarter-turn its controller calls positive.** That’s the part worth researching. A passive basis change, applied to preparation, drive, and detector together, predicts nothing new. A phase shift of the **drive relative to a fixed preparation and detector** is a physical intervention.
+
+I’d send Optimus this:
+
+> Keep the order-pair counts closed. Check how the ion experiment actually defines its `X` and `Y` pulses: are they the same calibrated rotation with a documented quarter-turn change of microwave phase? If so, try expressing that relationship through the even/odd phase reference already used in Lab 1. Work out what is fixed by Obelisk, what comes from the apparatus, and whether any remaining sign choice even affects the proposed reading. If the documentation fixes enough to make a prediction, write it down and then look. If it doesn’t, leave `Gx` unassigned. No phase-pattern search needed.
+
+The payoff isn’t beating the qubit on a qubit experiment. It’s finding out whether **one native drive plus one independently calibrated control reference** is enough for Obelisk to compose interventions it was never fitted on.
+119 L284.730 user [automated context omitted]
+The order-pair counts stay closed. I’ll check the ion paper’s definition of the X and Y pulses, then see whether Lab 1’s even/odd phase reference already writes that relationship down.
+The abstracts name `Gx` and `Gy` as π/2 rotations, but not yet the phase relation. I’ll read the experimental section before deciding whether Lab 1’s phase reference can carry it.
+The papers are in. I’ll pull the passages that define the X and Y pulses, and leave the count file alone.
+The fetches are stored. I’ll pull the pulse-definition passages from those pages.
+Those pages don’t contain the phrase “microwave phase” as a single string. I’ll search the pulse section for how the X and Y axes are actually set.
+The last search treated the word list as one phrase. I’ll pull the pulse-definition passages one term at a time.
+The gate sentence is there, but not the phase relation. I’ll read the methods section around that passage.
+The main text names the axes but not the phase offset. I’ll check the methods and the supplement before deciding whether that offset is documented.
+The methods mention DDS phase control and a BB1 offset. I’ll read that section in full before deciding whether X and Y are the same pulse with a fixed quarter-turn.
+The methods control microwave phase, but I have not yet found a stated quarter-turn between X and Y. I’ll search the same paper for that relation before using Lab 1’s phase reference.
+The main text names the axes and says the DDS sets the phase, but it has not stated a quarter-turn between them. I’ll check the rest of the methods and the supplement before leaving `Gx` unassigned.
+The paper names the axes and says the DDS sets the phase, but it has not stated a quarter-turn between them. I’ll check the supplement and the remaining methods before deciding.
+The methods control the DDS phase, but they never state the X–Y offset. I’ll check the supplement’s notes, then separate what Lab 1 already fixes from what the apparatus would still have to supply.
+The supplement has no phase note. I’ll take the sign check, then decide whether anything is fixed enough to score.
+The sign check is in. The documents still do not fix a second gate, so `Gx` stays unassigned and the counts stay closed.
+Gx stays unassigned. The March 30 documentation does not say that the X and Y pulses are the same calibrated rotation with a quarter-turn change of microwave phase, so there is no prediction to score. The order-pair counts stayed closed.
+The paper defines the targets as a π/2 rotation about X and a π/2 rotation about Y, both applied by the same microwave horn. The methods say the DDS controls the microwave frequency and phase, and that an extra offset was added inside the BB1 sequence to compensate for switching. They also servo one microwave π-time, and they estimate frequency with a Ramsey that applies Gx, waits, then applies Gy. That is all. The text does not say the two waveforms are the same, does not state a quarter-turn offset between them, and does not give the sign of any such offset. I found no “quarter,” “quadrature,” “relative phase,” or “orthogonal” in that paper, and none in the supplement’s notes. The tilt-error formula later in the paper is a target-model example, not a description of how the horn was phased.
+Lab 1’s even/odd phase reference cannot supply the missing sentence. It is the relative phase between Fourier modes 0 and 2. One Gy stage advances that phase by −π/2, and the odd-cell reading is the cosine of it, (1 − cos(mπ/2))/2. The sign of the advance changes the imaginary part of ρ₀₂ and leaves that reading unchanged, because cosine is even. Routing a microwave quarter-turn through this reference would just add another power of the same drive. Powers of that drive commute, so the order of two such stages still makes no difference.
+What Obelisk fixes is that one stage, that preparation, and that the odd-cell detector sees the cosine rather than the sign. What the apparatus would still have to supply is the statement that Gx and Gy are one waveform, the quarter-turn itself, its sign, and the identification of that DDS phase with the mode-0/mode-2 phase. None of those is in the documents.
+A remaining sign would not have changed the Lab 1 reading. On the qubit Bloch map already used for Gy, flipping the sign of the Y rotation also left the plus probability unchanged for the short words y, yyy, xy, yx, yxy, xyy, and yyx. That only means the sign is not the missing fact. The missing fact is the operator.
+120 L284.731 assistant I agree with keeping the counts closed. I’d change one conclusion in the report: **the hardware mapping is undocumented; the proposed second operation is not another power of `Gy`.** Two different meanings of “phase” got conflated.
+
+On the occupied subspace, the native stage is diagonal in the **Fourier basis** \((|0_F\rangle,|2_F\rangle)\). Advancing the relative phase *in that basis* is indeed more of the same drive. But the proposed \(D_\phi\) applies a phase to **odd cells** relative to even cells. Those are different axes. There’s a quick way to see it: at \(\phi=\pi\), the cell-phase pattern is \((1,-1,1,-1)\). Multiplying the uniform Fourier mode by that pattern turns it into Fourier mode 2. A power of the native drive can phase mode 0, but it **cannot turn mode 0 into mode 2**.
+
+So there are two defensible claims:
+
+- **About the March 30 apparatus:** the sources you checked don’t establish the exact pulse-level identification. Don’t label \(D_{\pi/2}U_yD_{\pi/2}^\dagger\) as the *implemented* `Gx`.
+- **About the published ideal targets:** the stated orthogonal \(X\) and \(Y\) quarter-turns are enough to pose a target-level comparison. Conjugating the native stage by a quarter-turn of the even/odd phase gives an orthogonal-axis rotation on the occupied subspace. That imports a control convention from the ideal qubit model; it is **not** a second gate discovered independently by Obelisk.
+
+What I’d send Optimus:
+
+> Good stop on the hardware claim. Leave the counts alone and stop searching for a missing sentence. Try one small thing in the ring itself: apply a \(\pi\) phase to odd cells and see where Fourier mode 0 goes. Then compare “advance the Fourier phase” with “change the cell-phase frame of the drive,” keeping preparation and detector fixed. Show me one observable difference. Call it a native control experiment, not a reconstruction of the ion pulse.
+
+That’s the useful next result: **does the bridge distinguish changing how far a drive runs from changing the axis it runs about?** It can answer that without opening a single hardware count.
+121 L284.732 user [automated context omitted]
+The counts stay closed. I’ll apply a π phase to the odd cells in the ring and compare that frame change with advancing the Fourier phase, using the same preparation and detector.
+The ring calculation is still running. I’ll read it as soon as it finishes and report the one difference it produces.
+This is a native control on the ring, not a reconstruction of the ion pulse. The counts stayed closed.
+A π phase on the odd cells sends Fourier mode 0 entirely to Fourier mode 2. Applying it twice returns mode 0. The cell histogram does not move: every cell stays at 1/4, so the odd-cell reading stays 1/2.
+The comparison uses the Lab 1 preparation, (1, 0, 1, 0)/√2, and the Lab 1 detector, the odd-cell probability. One arm advances the Fourier phase by one stage. The other changes the cell-phase frame of that same drive: apply the odd-cell π phase, advance the Fourier phase, and apply the π phase again. That operator is an involution, so this is the drive conjugated by the frame change.
+Both arms read 1/2 on the odd cells. The adjacent-pair reading is also 1/2 in both. The difference is the sign of the coherence. Advancing the Fourier phase gives ρ₀₂ = −i/2. Changing the cell-phase frame of the drive gives ρ₀₂ = +i/2.
+The frame change swaps the two dynamical phases. Mode 0 normally picks up the faster phase, from √(3/2), and mode 2 the slower one, from √(1/2). After the odd-cell π phase those roles are exchanged, so the relative phase advances by +π/2 instead of −π/2. The odd-cell detector reads the cosine of that phase, and cosine does not see the sign.
+122 L284.733 assistant The \(\pi\) test shows **reversal**, not yet a second axis. It’s the odd-cell phase mask \(D_\pi\) that is an involution. On modes 0 and 2, it swaps the two drive phases, so \(D_\pi U D_\pi\) acts like \(U^{-1}\) up to a global phase. Forward and reverse give opposite coherences, but they still commute.
+
+There’s a clean way to make the difference visible **without changing the detector**. Append one ordinary stage \(U\) to both arms before measuring:
+
+| Arm | Predicted odd-cell probability |
+|---|---:|
+| Forward, then forward | \(1\) |
+| Reversed, then forward | \(0\) |
+
+In the first arm the relative phase accumulates to \(\pi\); in the second it cancels. That turns the reported sign difference into a detector reading, without treating \(\rho_{02}\) as directly measured.
+
+I’d send Optimus this:
+
+> Try that extra stage as an echo. Then use the **quarter-turn** odd-cell mask, \(V=D_{\pi/2}UD_{\pi/2}^\dagger\), where the closing mask has the opposite sign. The \(\pi\) mask asked whether the drive can run backward; this one asks whether it can run about a different axis. With the same preparation and odd-cell detector, compare the chronological sequences **\(U,V,U\)** and **\(V,U,U\)**. The ideal ring prediction is **\(1/2\) versus \(1\)**: same operations, different order. Keep it a native-control result—no ion counts and no assignment of \(V\) to the hardware `Gx`.
+123 L284.734 user [automated context omitted]
+124 L284.736 assistant Optimus got it right; **I assigned the two predictions backwards.** With the first symbol applied first, `U → V → U` gives odd-cell probability **1**, and `V → U → U` gives **½**. Changing the sign of the quarter-turn mask doesn’t explain my reversal.
+
+The clearest replay is actually **one step earlier**. Pause after `U → V` and `V → U`. Both branches read **½** on the odd-cell detector, but they’re at different points on the equator of the occupied two-mode Bloch sphere. Now append the **same** `U`. One branch moves entirely into the odd cells; the other stays balanced. That’s the “same now, different next” result again, but this time **the order of the controls created the hidden distinction**.
+
+I’d give Optimus just this:
+
+> Show the two branches at that pause, with the odd-cell reading and the complex coherence side by side. Let me press `U` once on both. Label it **native ring control** and leave the ion counts closed. That’s enough for this lab.
+125 L284.737 user [automated context omitted]
+Native ring control. The ion counts stayed closed, and V is still not a hardware gate.
+The pause is after one U and one V, in opposite orders. Both branches have the same cell histogram, every cell at 1/4, so the odd-cell detector reads 1/2 on both. The coherence does not.
+Branch at the pauseOdd-cell readingCoherence ρ₀₂U, then V1/2−i/2V, then U1/20
+One U on both, same preparation and same detector:
+After that UOdd-cell readingCoherence ρ₀₂U, then V, then U1−1/2V, then U, then U1/20
+The engine’s residuals are at 10⁻¹⁶. At the pause the detector cannot tell the branches apart. The press makes one of them certain and leaves the other at 1/2. That is enough for this lab.
+126 L284.738 assistant That closes the lab. **The full four-cell histogram—not just the odd-cell reading—is insufficient to predict the histogram after one more native \(U\).** Both branches pause at \((¼,¼,¼,¼)\), yet the same \(U\) produces odd-cell probabilities \(1\) and \(½\).
+
+One correction to my earlier description: the paused states are **not** both on the equator in the Fourier \((0,2)\) basis. The \(U\)-then-\(V\) branch has \(\rho_{02}=-i/2\); the \(V\)-then-\(U\) branch is a pure Fourier-mode pole with \(\rho_{02}=0\), not a dephased mixture. The cell histogram hides that distinction. The next \(U\) reveals it.
+
+That’s the native-control result. No hardware interpretation of \(V\) is needed, and the ion order-pair counts stayed closed.
+127 L284.739 user [automated context omitted]
+....... okayyy
+128 L284.740 assistant Yeah. I kept giving you another version of the same test when you were asking what Obelisk actually buys you.
+
+For this lab: **Obelisk makes it easy to see what the detector forgot. It didn’t predict anything the ordinary qubit model couldn’t.** Useful demo, not a breakthrough. I’d keep the replay and stop there.
+129 L284.741 user [automated context omitted]
+and what does the ordinary qubit predict?
+130 L284.742 assistant The ordinary qubit predicts **½ versus ½ at the pause, then 1 versus ½ after the same final \(U\)**. Same as Obelisk.
+
+Take Fourier modes 0 and 2 as the qubit basis. In that basis the odd-cell detector measures the minus-\(X\) outcome:
+\[
+P(\mathrm{odd})=\tfrac12-\operatorname{Re}\rho_{02}.
+\]
+The ordinary stage \(U\) is a quarter-turn about \(Z\): it multiplies \(\rho_{02}\) by \(-i\).
+
+| Branch | Coherence at pause | \(P(\mathrm{odd})\) now | Coherence after \(U\) | \(P(\mathrm{odd})\) after \(U\) |
+|---|---:|---:|---:|---:|
+| \(U\) then \(V\) | \(-i/2\) | \(1/2\) | \(-1/2\) | **1** |
+| \(V\) then \(U\) | \(0\) | \(1/2\) | \(0\) | **\(1/2\)** |
+
+So this isn’t just two models fitting the same numbers. **These controls keep the ring inside a two-dimensional subspace; on that subspace it *is* a qubit mathematically.** The detector can’t see imaginary coherence directly. The last quarter-turn rotates it into a component the detector can see. That’s a prediction for the native control \(V\), not an identification of \(V\) with the ion’s hardware `Gx`.
+131 L284.743 user [automated context omitted]
+so....
+132 L284.744 assistant So this lab was a **positive control, not a test that could distinguish Obelisk from a qubit**. The ring has four cells, but the preparation and controls use only two independent modes. For this setup, the qubit and Obelisk agree for *every* sequence of those controls—not just the ones we tried. I should have said that before sending you through more variations.
+
+What it established is that the bridge preserves phase information that the cell histogram loses. What it didn’t establish is whether **Obelisk’s geometry predicts anything we’d otherwise have to fit**.
+
+That’s where I’d go next: choose a cell layout, derive its mode frequencies and detector couplings from the geometry, then change the layout and predict how a detector trace changes **without recalibrating**. Standard quantum mechanics can use those same operators once supplied; the question is whether Obelisk tells us *which operators to use* before seeing the trace. That would test Obelisk’s contribution rather than test a qubit twice.
+133 L284.745 user [automated context omitted]
+FUCKFACE HOW DID WE GET HERE FROM ME ASKING YOU ABOUT THE TOOLING?
+134 L284.746 assistant You asked what the new tools could do for Obelisk. I picked one example to illustrate that, then kept handing Optimus follow-ups as if the example itself were your goal. That was my mistake.
+135 L284.748 assistant You asked which tools genuinely help Obelisk and how they fit together. The ion demo was supposed to illustrate one answer. When Optimus finished it, I should’ve come back with **what the tools did, which ones earned their place, and which ones we didn’t need**. Instead I kept writing sequels to the demo. That was my detour. I’m sorry.
+
+The actual tooling takeaway: **the native bridge** generated the predictions; **CVXPY** tested what the detector record alone could explain; **the existing replay** made the difference inspectable. The rest of the stack wasn’t needed for that example. That’s not a verdict on those tools—it’s the limit of what this lab told us.
+
+The lab is done. No more qubit follow-ups.
+136 L284.749 user [automated context omitted]
+what tools could it still benefit from?
+137 L284.750 assistant **The biggest gap is an independent way to check that Obelisk’s visuals mean what its math says.** For that, I’d prioritize two tools already in your inventory: **PyVista** and **Playwright**. They catch different mistakes. PyVista can tell you whether a peak is at the wrong physical coordinate; Playwright can tell you whether clicking that peak opens the wrong cell or event. A screenshot alone can’t distinguish those failures.
+
+Beyond those, here’s what I’d keep or add:
+
+| Tool | Status from your inventory | What Obelisk gains |
+|---|---|---|
+| **PyVista** | Installed; sphere smoke test passed | An independent cross-section of the **actual bulk field**. Compare peak locations, probe values, and the axle against the browser in world coordinates. Particularly useful for distinguishing a native profile’s designated peaks from maxima of the combined field. |
+| **Playwright** | CLI present; browser run not verified | A check on what a person actually sees and selects. This closes a known gap: executing page JavaScript against stored JSON checked the controls’ logic, not the rendered view. |
+| **Hypothesis** | Installed | Tests across admissible geometries instead of a handful of attractive examples. It can generate near-coincident peaks, cells across the azimuth seam, and changes of basis—and shrink a failure to a small reproducible case. |
+| **[scikit-fem](https://github.com/kinnala/scikit-fem)** | Not listed; **my first new addition** | An independent finite-element calculation of bulk overlaps and gradient energies for a **specified** profile. This checks the geometry-to-mode calculation *upstream* of the viewer: did Obelisk integrate the right field with the right measure? A 3-D volume mesh is especially useful as a cross-check against cylindrical quadrature. |
+| **GUDHI** | Installed; persistence smoke test passed | A way to tell whether a visibly fragmented field really has persistent separate regions, or whether the split comes from a threshold, mesh, or unjoined angular seam. Useful as a diagnostic of connectivity, not a replacement for the full organization measure. |
+| **[pyMOR](https://github.com/pymor/pymor)** | Previously surveyed; not installed | A way to ask **what a reduced mode display leaves out**. Compare detector outputs from the full and reduced systems; for supported model classes, use an error estimator. Worth adding when a replay compresses many modes into a few, not before. |
+
+For the **math** side, I’d keep **SymPy + python-flint + Lean** in distinct roles: derive the expression, enclose its numerical value with a rigorous error bound, and machine-check the theorem when one is being claimed. For the **fusion-category** side, I’d use **TensorKitSectors.jl as an upstream reference** for the local Ising/Tambara–Yamagami data before adopting a full tensor-network stack.
+
+**My call: use PyVista and Hypothesis now, get one real Playwright browser run working, and add scikit-fem if you want one genuinely new capability.** That combination checks four different things: what Obelisk computes, whether it survives edge cases, whether an independent numerical method agrees, and what the user actually sees.
+138 L284.751 user [automated context omitted]
+deeeeeeep research pass to find what else obelisk might benefit from
+139 L284.752 assistant I’ll keep this pass on tooling: what new capability each project adds, where it would fit in Obelisk, and whether it earns its place beside what’s already installed. I’ll check upstream sources and look beyond the quantum and visualization shortlists.
+140 L284.774 assistant The four additions I’d put at the top are **MEDCoupling for geometry-to-measurement, the Topology ToolKit for faithful visualization, HomotopyContinuation.jl for mathematical discovery, and TensorCategories.jl for the fusion work**. Each adds something the existing toolset does not already do well.
+
+I compared the tools against Obelisk’s local `main` at `41d755a`, inspected upstream source and APIs, and checked relevant papers through arXiv and Emergent Mind. This was a tooling review: **nothing installed, no lab run, no repository changes**.
+
+## The four strongest additions
+
+| Tool | What Obelisk gains | Why it earns a place beside the current tools |
+|---|---|---|
+| **[SALOME MEDCoupling](https://github.com/SalomePlatform/medcoupling)** | A way to turn a bulk field into a **finite sensor reading**, even when the sensor grid and the field mesh don’t line up. It can compute how much volume each sensor shares with each field cell. | **scikit-fem** can independently compute a field or stiffness matrix; **PyVista** can display a slice. Neither job is the same as determining precisely *what region the detector averaged*. MEDCoupling fills the gap between them. |
+| **[Topology ToolKit — TTK](https://topology-tool-kit.github.io/)** | A way to show **which peaks and saddles a field actually requires**, and where they can be, given lower and upper scalar bounds. | **GUDHI** can tell you how long a topological feature persists. TTK can put the relevant regions back onto the physical mesh. That matters when the question is *“Is this second lobe real, and where is it?”* rather than *“How many bars are in the diagram?”* |
+| **[HomotopyContinuation.jl](https://github.com/JuliaHomotopyContinuation/HomotopyContinuation.jl)** | A systematic way to **find stationary solutions on different branches** of polynomial equations, then certify individual nonsingular roots. | Obelisk already has SymPy, Z3, FLINT and hand-built verifiers. Those are strong once you know what candidate or inequality to check. Homotopy continuation is strongest **before that point**: a local optimizer may repeatedly find one branch and never reveal another. It complements the proof stack; it doesn’t replace it. |
+| **[TensorCategories.jl](https://github.com/TensorCategories/TensorCategories.jl)** | Actual **algebra objects, modules, bimodules and associator checks**. Its upstream Ising test exercises these structures. | This is a more direct answer to the SymTFT question than adding another tensor-contraction engine. **TensorKitSectors** supplies fusion data; TensorCategories can represent candidate boundary objects and check how they compose. Obelisk’s operator identity alone does not specify those objects. |
+
+**MEDCoupling is my strongest overall pick.** Suppose a bright patch appears to move from one Obelisk cell to another. There are at least three possibilities: the field moved, the rendering interpolation moved the apparent peak, or a finite sensor averaged the same field differently. An intersection-volume matrix makes that last operation explicit: each row says exactly how much of each field cell the sensor saw. You can use the same matrix in the numerical readout and expose its footprint in the viewer. That’s a concrete connection between the math, the observation, and the picture. I’d use it as an **offline reference**, not put SALOME inside the viewer.
+
+**TTK is my strongest visual pick.** Its [`ttkMandatoryCriticalPoints`](https://topology-tool-kit.github.io/doc/html/classttkMandatoryCriticalPoints.html) is unusually well matched to Obelisk: instead of drawing one authoritative dot for a peak whose location is numerically uncertain, the viewer could draw the **region in which a peak is required**. That is a genuinely different visualization, not a prettier rendering of the same values. The catch matters: it needs defensible field bounds and the correct mesh connectivity. A broken angular seam or a made-up uncertainty band invalidates the interpretation.
+
+## Other finds worth keeping, with a specific reason to reach for each
+
+| Tool | Reach for it when… | Important limit |
+|---|---|---|
+| **[DREiMac](https://github.com/scikit-tda/DREiMac)** | You have a cloud of **observations**, not known state vectors, and want to see whether circular, toroidal, or real/complex projective coordinates describe its organization. It accepts distance matrices as well as point clouds. | If Obelisk already has the rays, use their projectors directly. Recovering projective-looking coordinates from data is not proof that the underlying physics is projective. [Methods paper](https://arxiv.org/abs/1612.02861). |
+| **[IBEX](https://github.com/ibex-team/ibex-lib)** | The math question is *“Can any point in this bounded real parameter region violate the inequality?”* and you want interval branch-and-bound over the region, not a collection of optimizer runs. | Its [optimizer documentation](https://ibex-team.github.io/ibex-lib/optim.html) makes an important distinction: ordinary mode relaxes equality constraints; `--rigor` changes their treatment. An unfinished search is not an exclusion certificate. |
+| **[PythTB](https://github.com/pythtb/pythtb) and [Kwant](https://kwant-project.org/)** | You want independent checks on the existing `topological_polarity.py`. PythTB exposes subspace Wilson loops; Kwant exposes complex reflection and transmission blocks. These check different aspects of the bridge. | A Berry phase modulo \(2\pi\) need not distinguish opposite integer windings. A Kwant lead is not automatically the same detector as an Obelisk port. Compare only quantities whose conventions match. |
+| **[Anyonica](https://github.com/gert-vercleyen/Anyonica)** | Obelisk’s local fusion-data port and an upstream table disagree entry by entry, and you need to know whether they differ **only by a change of fusion basis**. Its output can include the transformation itself. | Needs complete, consistently labeled multiplicity-free inputs, not just fusion matrices. The code is MIT-licensed; the documented runtime is Mathematica. |
+| **[OQuPy](https://github.com/tempoCollaboration/OQuPy)** | The question becomes *“How does this specified environment affect a sequence of interventions?”* A reusable process tensor adds something a single QuTiP trajectory does not. | Requires a specified bath/model. Its bond dimension is not, by itself, evidence of CP-indivisibility or a measurement of Obelisk memory. |
+| **[PRIMME](https://github.com/primme/primme)** | The resolved apex or angular basis grows large, but Obelisk needs only a few seam modes, extreme eigenpairs, or small singular values. | For four modes, NumPy is simpler. This becomes valuable when the dense decomposition is the bottleneck. A singular Gram matrix also needs explicit handling. |
+| **[Open CASCADE](https://github.com/Open-Cascade-SAS/OCCT)** | You need an **independent geometric reference** for the cone, its surface, or its closed-solid volume, rather than another evaluation of Obelisk’s own formulas. | Its cone surface parameter is *slant distance*, not Obelisk’s axial depth. That distinction is precisely the kind of convention error an independent reference can catch. |
+
+## One finding that changes what I **wouldn’t** install
+
+The inspected viewer uses weighted sites and separately normalized display brightness. **That brightness is not automatically a calibrated voxel density.** Adding a sophisticated volume renderer first would make it easier to show a convincing picture of the wrong quantity.
+
+If Obelisk exports a physical scalar field with coordinates, units, and normalization, **[NiiVue](https://github.com/niivue/niivue)** makes sense for a manageable volume; **[Neuroglancer](https://github.com/google/neuroglancer)** makes sense for large, chunked, multiscale volumes with labels. Until then, the higher-value additions are tools that establish **what the pixels mean**: MEDCoupling for sensor footprints, TTK for field features, and the already-available PyVista for independent sections.
+
+**My call:** prioritize **MEDCoupling + TTK** for the original goal of making the theory legible in the visualization. Keep **HomotopyContinuation.jl** ready for the next genuinely open polynomial problem, and use **TensorCategories.jl** as the reference for categorical structures the current Ising checks do not express. I would not bulk-install the rest.
+
+The full report, pinned upstream source links, API evidence, licensing notes, and integration limits are saved on the mini at **`~/Downloads/obelisk-tooling-gap-atlas.zip`**.
+141 L284.775 user [automated context omitted]
+nice. now look at everything i have starred on gh (WILLxORxBILLY). out of that lot, what stands out for obelisk?
+142 L284.776 assistant I’ll pull the full starred list for `WILLxORxBILLY`, then check the strongest candidates against what Obelisk already has. I’ll distinguish tools I’d actually use from repos that are more valuable as references.
+143 L284.781 assistant I checked **all 180 repos starred by `WILLxORxBILLY`** and inspected commit-pinned READMEs for 22 likely fits. **[pyqula](https://github.com/joselado/pyqula) is the strongest find I hadn’t already recommended.** The most interesting *combination* in your stars is **OCCT → SymForce → POT**: independent geometry, sensitivity of the predicted reading, and a way to quantify how much the resulting field actually moved.
+
+### The standouts
+
+| Your starred repo | Why it stands out for Obelisk | How I’d use it |
+|---|---|---|
+| **[joselado/pyqula](https://github.com/joselado/pyqula)** | Obelisk already has `topological_polarity.py`, where different bridge operators can share the same overlap matrix. pyqula ships worked implementations of **one-dimensional winding numbers**, Berry quantities, and tight-binding topology. That is a much closer match than another general quantum simulator. | **Independent physics reference.** Give it the corresponding periodic Hamiltonian and compare the signed winding and boundary behavior after matching basis and orientation conventions. It can check the topological calculation; it cannot by itself validate Obelisk’s detector interpretation. |
+| **[Open-Cascade-SAS/OCCT](https://github.com/Open-Cascade-SAS/OCCT)** | The best geometry star. It can represent a cone as a geometric surface and a closed solid independently of both Obelisk’s formulas and the viewer’s triangles. | **Independent geometry reference.** Check sections, surface positions, and volumes. One useful trap: OCCT’s cone parameter measures slant distance; Obelisk’s depth is axial. A visually plausible model can silently mix those units. |
+| **[symforce-org/symforce](https://github.com/symforce-org/symforce)** | The sleeper. SymPy already handles exact identities, but SymForce combines symbolic expressions, Jacobians, code generation, and nonlinear optimization. Its distinctive question is: **which change in layout could have produced this change in reading?** | **Use selectively for inverse geometry.** Generate derivatives of a declared geometry-to-observation map. If two parameter changes produce nearly the same detector response, reveal that ambiguity rather than reporting two confidently fitted values. No need to replace SymPy. |
+| **[QuantumKitHub/TensorKitSectors.jl](https://github.com/QuantumKitHub/TensorKitSectors.jl)** | Still your strongest fusion-data star. Obelisk already has a local port; that makes the upstream tables **more** useful as a reference, not less. | **Keep as the source of truth for cross-checking the port.** Compare Ising/Tambara–Yamagami values in matched conventions. Its sibling [TensorOperations.jl](https://github.com/QuantumKitHub/TensorOperations.jl) becomes valuable when there is an actual network to contract; it doesn’t supply the category data. |
+| **[PythonOT/POT](https://github.com/PythonOT/POT)** | Already in your reported installed batch, and one of the most underused for visualization. It gives a number to the difference between **a lobe shifting slightly** and **mass reappearing far across the domain**—something pixel error represents poorly. | **Use what you have.** Compare nonnegative physical densities with the correct volume weights and a declared ground distance. Don’t apply it to display brightness or signed coherence, and don’t draw the optimal transport plan as though it were the field’s actual path. |
+| **[JuliaSymbolics/Metatheory.jl](https://github.com/JuliaSymbolics/Metatheory.jl)** | Your most interesting math-tooling wildcard. Equality saturation can retain several equivalent symbolic forms rather than relying on a single sequence of simplification choices. | **Discovery aid, not proof authority.** Useful when one form exposes a symmetry and another is numerically stable. Domain-sensitive rewrites—especially division or cancellation near degeneracy—need explicit conditions. Keep Lean and the existing certificates as the arbiters. |
+
+### Three stars I’d borrow from rather than install
+
+- **[topocm/topocm_content](https://github.com/topocm/topocm_content)** — Pair this with pyqula. The course material is a reference for **how to explain** the relation between a bulk invariant and a boundary observable. That is directly relevant to making Obelisk’s topology legible without asking the viewer to trust a colored integer.
+- **[ATaylorAerospace/Photonic-Waveguide](https://github.com/ATaylorAerospace/Photonic-Waveguide)** — The useful part is not the agent wrapper. It’s the separation between **device geometry, a mode solver, circuit response, and a reported observable**. That’s a concrete engineering analogue for how Obelisk could organize its own geometry-to-reading pipeline. I would not treat the advertised dataset as measured evidence without checking its provenance.
+- **[KrishnaswamyLab/PHATE](https://github.com/KrishnaswamyLab/PHATE)** — Worth using as a **comparison view** of high-dimensional run records. If PHATE separates runs that overlap in Obelisk’s chosen projection, you have a reason to inspect what that projection discards. PHATE’s axes are not physical coordinates, and a branch in its plot is not evidence of a dynamical bifurcation.
+
+**One to keep in reserve:** [ChASE](https://github.com/ChASE-library/ChASE). Its specific advantage is solving **sequences of related Hermitian eigenproblems**, reusing the previous eigenspace as the layout or generator changes. That makes it unusually well matched to a *large* geometry sweep—and unnecessary for the tiny matrices in the recent labs.
+
+**My pick from your stars:** **pyqula** for the clearest new capability, **SymForce** for the least obvious one, and **POT** for value you can get without another install. I’d leave the general ML frameworks and agent-orchestration repos out of the Obelisk engine shortlist: the missing pieces here are physical mappings and independent checks, not more orchestration.
+
+The complete 180-repo inventory and the 22 pinned README links are on the mini at **`~/Downloads/obelisk-github-stars-review.zip`**. Nothing was installed or changed in the repo.
+144 L284.782 user [automated context omitted]
+what about RMT PatchLab is a benchmark dashboard for testing whether structure-aware byte boundaries improve language modeling. It lays out a matched comparison against BPE, fixed-length byte patches, and BLT, using metrics such as bits per byte, training FLOPs, and throughput. Benchmark README
+The interactive lab runs a lightweight proxy on identical input bytes so you can see where each method puts boundaries. The four-pipeline benchmark is still untested, and the dashboard reports measurements from the phase, resonant, and SINDy work separately. Published app bundle
+The connection to Obelisk is methodological. PatchLab asks what information survives when a byte stream is grouped into patches. The acquisition work asks what information survives a restricted readout. PatchLab could inform how to present an experiment that compares those losses. The \(\eta=3\) certificates concern a separate mathematical objective.
+145 L284.784 assistant **RMT PatchLab belongs on the Obelisk shortlist as a dashboard design reference, not an engine dependency.** The part I’d borrow is the synchronized comparison: select one span of input and see exactly how each method groups those same bytes. That makes the difference between methods inspectable before anyone argues about the aggregate score.
+
+One distinction sharpens the analogy: if the patches retain their bytes and order, changing boundaries **doesn’t discard the input**. It changes what the model processes as a unit and what it can learn at a given compute budget. Obelisk’s contrast-only readout, by comparison, actually discards the common-strength channel.
+
+The direct translation is: **select one two-port record and show, side by side, what contrast alone retains and what retaining both contrast and total adds.** Keep the underlying observations fixed. If the total changes an estimate, the user can see which part of the record accounts for the difference.
+
+Based on your description, PatchLab’s other useful choice is labeling the boundary proxy separately from the unrun four-pipeline benchmark. I’d borrow that distinction too: an interactive example shows *how a representation differs*; it doesn’t establish *which method wins*. No reason to import the language-model stack or tie it to the \(\eta=3\) certificate.
+146 L284.785 user [automated context omitted]
+147 L284.786 assistant **Hypothesis and GUDHI earned their place for different reasons.** The clearest result in Optimus’s report is the azimuth seam: two cells just across \(0/2\pi\) had overlap **0.126** with periodic geometry and **0** when the angle was treated as a line. That’s a useful regression fixture: the same cells shouldn’t look disconnected just because the viewer puts its cut between them.
+
+**GUDHI distinguished two things that can look identical on screen.** In the sampled profile, two lobes persisted until the threshold fell to about \(\psi=0.038\). In the seam control, one region looked like two solely because the circle was cut open. So two bright islands in a screenshot are not, by themselves, evidence of fragmentation.
+
+**The highest-value tooling change needs no new install:** save the actual profile half-widths in the replay. The comparison had to substitute a fallback width, so it couldn’t settle whether the combined field’s maximum matched the engine’s. Then label the three-component view with the number the replay already has: **43.1% of variance shown**. That’s a description of the projection, not a dynamical error estimate.
+
+I’d keep Hypothesis and GUDHI, prioritize those replay fixes, and leave **scikit-fem** and **pyMOR** marked *not tested*, not *failed*.
+148 L284.787 user [automated context omitted]
+alright fucker no commit yet. i wanna just do this. your job right now is to find 3 perfect different "A"s. think deeply about obelisk and what it's designed to colorize and explain. systems, at the fundamental general level, but if the data is google trends and wikipedia evolution, which 3 simulations in the history of those data are amazing starting points for obelisk?
+149 L284.790 assistant I’d choose **Pluto’s reclassification, the 2024 total solar eclipse, and the disappearance of MH370**. Not because they were three big search spikes. Because they give Obelisk three fundamentally different things to explain: **a rule changes, a predicted event arrives, and an unexpected event remains unresolved.**
+
+In each replay, **A is a fixed statement you supply**. Google Trends and Wikipedia revisions show how the public record changes *around* it. They don’t select A, and neither source measures what people believe.
+
+### 1. Pluto — the object stays put while the system changes around it
+
+**A:** *On August 24, 2006, the International Astronomical Union classified Pluto as a dwarf planet under its adopted definition of a planet.* [IAU resolutions B5 and B6](https://iauarchive.eso.org/static/resolutions/Resolution_GA26-5-6.pdf)
+
+**This is the one I’d build first.** Nothing happened to Pluto’s orbit that afternoon. What changed was a rule, and that rule had consequences for how people described other things. That gives Obelisk something richer to colorize than popularity: **a change in relationships**.
+
+Replay July–October 2006. On Trends, compare searches for **Pluto**, **dwarf planet**, and **how many planets** rather than treating every Pluto search as the same question. On Wikipedia, follow revisions to **Pluto**, **Planet**, **Solar System**, and **Ceres**. The revealing frame isn’t necessarily the busiest day. It’s the first revision where the Solar System article changes its planet count, beside the revision where Ceres acquires its new classification. Those are two different consequences of the same A. Then advance a month: did the new wording persist after search interest subsided?
+
+**What the viewer could explain:** the difference between a burst of attention and a durable reorganization of knowledge. Use the 2006 page identities and redirects, not just today’s titles; for Trends, distinguish the astronomical topic from the Disney character wherever the historical series permits.
+
+### 2. The April 8, 2024 eclipse — a system organizes *before* the event
+
+**A:** *A total solar eclipse crossed North America on April 8, 2024.* [NASA event reference](https://eclipse.gsfc.nasa.gov/SEsearch/SEsearchmap.php?Ecl=20240408)
+
+Most event dashboards put a spike at time zero and tell a story about the aftermath. The eclipse gives you the opposite opportunity: **the date and path were known in advance**. The interesting question is what was already organized a month, a week, or a day before totality.
+
+Replay the six weeks before and two weeks after. Separate practical searches such as **eclipse glasses** and **eclipse time** from explanatory ones such as **what is a solar eclipse**. Pair those with the revision histories of the **2024 event article** and **Solar eclipse**. Watch for the event article’s transition from future-tense prediction to past-tense account. That single text change is more interpretable than a thousand undifferentiated edits. The **2017 eclipse** gives you a natural comparison under the same selection rule, without pretending the two paths or audiences were identical.
+
+**What the viewer could explain:** preparation versus retrospective documentation. The strongest visual might be a period in which practical searching is changing rapidly while the encyclopedia’s account is already stable. Don’t animate an hourly wave from daily Trends bins; the geometry should never claim finer time resolution than the source.
+
+### 3. MH370 — the attention can return without the central question being settled
+
+**A:** *Malaysia Airlines Flight 370 disappeared on March 8, 2014, during its scheduled flight from Kuala Lumpur to Beijing.* [ATSB investigation reference](https://www.atsb.gov.au/sites/default/files/media/5772107/ae2014054_final-first-principles-report.pdf)
+
+Here the reference is **the disappearance**, not a proposed cause or crash location. That choice matters: Obelisk can replay a record that changes without making uncertainty look like progress toward a predetermined answer.
+
+Use two windows rather than flattening years into one curve: **March–April 2014**, then **July–August 2015**, around the discovery of the Réunion flaperon. Compare searches for the flight, the search operation, and the debris with actual revisions to the flight and search articles. The most useful comparison is between revisions, not just dates: **what could the article say after the debris finding that it could not responsibly say before?** A renewed search spike and a narrow change in supported wording are different events. Let the viewer see both.
+
+**What the viewer could explain:** the difference between renewed attention, new evidence, and resolution. Wikipedia edits are changes to the public account—not independent verification of each claim. Nothing about this replay needs a speculation or sentiment score.
+
+**Why these three together:** Pluto asks **what changed even though the object didn’t?** The eclipse asks **what changed before the event happened?** MH370 asks **what changed even though the central question remained open?** A generic popularity globe could make all three look alike. Obelisk earns its place if the viewer can tell those three histories apart.
+
+These are proposed historical replays, not claims that the Trends curves or edit patterns have already been measured. The external references establish each A; **only Google Trends and Wikipedia revision history would populate the scenes**. No edits or commit.
+150 L284.791 user [automated context omitted]
+Look at the actual repo. are you really saying that A should be defined semantically by an event, like the most coarse grained way to describe an event happening? i'm not against it, this is just something i hadn't yet considered
+151 L284.795 assistant **No. The repo defines A by its role, not by its level of semantic detail.** I gave you three historical episodes worth replaying and called them three A’s. That skipped the most important choice: **within each episode, what are you holding fixed while everything else changes?**
+
+I checked local `main` at `60077f1`. [`canon/geometry.md` §1.1–1.2](https://github.com/WILLxORxBILLY/obelisk-v3/blob/60077f1/canon/geometry.md) says A is independently given, externally established, and fixed. Nothing inside the space selects, evaluates, or alters it. The apex **designates** A. There’s no requirement that A be an event, a sentence, or the coarsest description of anything.
+
+The engine makes that distinction concrete. Under `[R-038]`, [`ApexReference`](https://github.com/WILLxORxBILLY/obelisk-v3/blob/60077f1/theory/dynamics/apex-reference-extension.md) supplies an externally declared apex boundary parameter to the operator governing the dynamics. The repo explicitly distinguishes that from an `axiom` string used as identity metadata. **Writing “Pluto was reclassified” above the cone does not, by itself, make Pluto operative in the model.**
+
+Pluto is still my favorite example, but for a more precise reason. There are three distinct things we could do with it:
+
+- **“Pluto was reclassified on August 24” as the clock origin.** This aligns before and after. It makes a good replay, but a timestamp alone is not a reason to call the event A.
+- **The 2006 IAU definition of a planet as the fixed reference.** Now the replay asks how a changing public record relates to one unchanged classification rule. Pluto, Ceres, and the Solar System article can change differently relative to the *same* reference. This is my stronger candidate for a **semantic A**.
+- **The adoption of that rule as the fixed historical fact.** This is also a coherent choice, but it asks a different question: how did anticipation and response unfold around one decision? Here the event itself matters, not primarily the content of the rule.
+
+What’s interesting about your suggestion is that an event **could** supply a semantic reference. But I wouldn’t define it by stripping the event down to its vaguest true description. *“Something changed in astronomy”* is coarser and less useful. I’d choose **the most precise external commitment you want to keep invariant**. Search intensity, edit volume, agreement, and wording can then all move without moving that commitment.
+
+So I’d revise my recommendation: **keep the historical episode, the semantic reference you declare, and its numerical realization separate.** For Pluto, the episode is the reclassification; my proposed reference is the adopted rule; the mapping from that rule to an operative `ApexReference` was **not** established by my proposal. That last part should stay open rather than assigning an arbitrary \(\alpha\) to a sentence.
+152 L284.796 user [automated context omitted]
+nigga the repo leaves it open because we are still unsure on how to classify and define an A. stop oscillating. think really deeply and tell me, in generalized form, how do we define an A for obelisk? indeed it is a radically difficult question because it is an axiomatic question about axioms pretty much
+153 L284.797 assistant My proposed definition: **An A is the commitment Obelisk takes as given in order to describe variation relative to it. Changing the state gives a different answer within the same frame. Changing A changes what the answer is relative to.**
+
+That last distinction matters more than whether A is a fact, a rule, an object, or an event. Lots of things are fixed during a run—a random seed, a color palette, a date range. That doesn’t make them axioms. **A is fixed in a particular role:** it establishes a reference that the activity being observed is allowed to respond to, depart from, or ignore, but not redefine.
+
+I’d use three tests to decide whether a proposed A actually has that role:
+
+1. **What would count as the same A?** Two people should be able to tell whether they are invoking the same reference without having to agree about what the data show. Different wording can designate the same A. The same word—“planet,” for example—can designate different A’s.
+2. **What is genuinely free to vary under it?** There must be at least two meaningfully different histories compatible with the reference. If A says *“the public gradually accepted Pluto’s reclassification,”* it has already written the conclusion into the premise. Acceptance, resistance, indifference, and no discernible response should all remain possible.
+3. **What would replacing A change if we kept the record identical?** Point to a comparison, distinction, or dynamical condition that would now mean something different. If replacing A changes only the dashboard title, it was a topic label. The change need not appear in every detector; it must exist somewhere in the declared model.
+
+For Pluto, this gives a sharper choice than “event or no event.” Take the historical sentence **“Pluto is the ninth planet.”** Hold the sentence, its timestamp, and its edit history fixed. Relative to the 2006 IAU classification, it expresses a classification at odds with the reference. Relative to the familiar pre-2006 nine-planet convention, it expresses agreement. **Nothing in the record changed. What changed was the relation the record bears to the reference.** That is work an A can do. By contrast, if August 24 merely sets day zero on the chart, it is doing the work of a clock, not necessarily the work of A.
+
+This is also why I would choose neither the *coarsest* description nor the *most precise* one. I’d choose **the least commitment that makes the intended distinction determinate**. Strip something away: if you can no longer say what the observation is relative to, you stripped too much. Add something: if it starts deciding how the system must respond, you added too much.
+
+The apparent regress—*what axiom tells us which axiom to choose?*—ends by separating **eligibility** from **selection**. Obelisk can specify what qualifies something to serve as A. It cannot derive which eligible A you *ought* to care about from the very history it will interpret. That choice belongs to the person posing the inquiry. It can have reasons, provenance, and alternatives without becoming an output of the model.
+
+And there’s one boundary I’d preserve: **defining A is not the same as implementing it**. A semantic commitment can be well-defined before anyone knows how to realize it as an apex boundary condition. Conversely, a fixed numerical \(\alpha\) can operate in the engine without telling us what it means for Wikipedia. A defensible Obelisk application needs an explicit bridge between those two; naming both “A” doesn’t supply it.
+
+So the question I’d put above the blank field for A is not *“What happened?”* It’s: **“What are we taking as given here, such that the system’s relationship to it—not the thing itself—is what we want to watch change?”**
+154 L284.798 user [automated context omitted]
+wow yeah i think the pluto sentence is a fantastic test case. it is an ought at one point, an is prior, etc, yet the sentence itself never changes a bit.
+155 L284.799 assistant Yes. The word **“is”** never changes, but what someone is *doing* by saying it can change completely.
+
+Imagine the exact sentence **“Pluto is the ninth planet”** in three places: a 1995 textbook, a placard outside the 2006 vote, and a museum exhibit quoting the textbook today. In the textbook it reports the accepted classification. On the placard it can mean *this is how we ought to classify Pluto*. In the exhibit it documents what people were taught, without asking the reader to agree. The placard and the exhibit could even appear on the same day. **The date alone doesn’t tell you which use you’re seeing.**
+
+That sharpens the A question for me. **“Pluto is the ninth planet” can be the sentence Obelisk follows, or it can be the proposition you declare as A. Those are different inquiries.** In the first, you hold the wording fixed and watch its role change. In the second, you hold the proposition fixed as a reference—not as a verdict—and watch a changing record affirm it, reject it, quote it, or leave it unaddressed.
+
+The revealing Wikipedia edit would be one that **doesn’t delete a single word** of the sentence. Imagine an editor moving it from the article lead into a quotation under *History of classification*. A word counter sees continuity. A reader sees that the encyclopedia has stopped asserting the sentence and started reporting that somebody asserted it. Google Trends might tell you that attention surged that week; only the revision context could show you that particular change.
+
+**That’s what I’d want Obelisk to colorize: not the sentence as inherently “is” or “ought,” but the changing relationship between an unchanged sentence and the system using it.**
+156 L284.800 user [automated context omitted]
+agreed
+157 L284.801 assistant Then Pluto is our first test case, not our definition of every A. Hold **“Pluto is the ninth planet”** fixed. Let the record show whether someone is asserting it, arguing for it, or quoting it—and leave the role open when the context doesn’t tell us. **The color belongs to the relationship, not the sentence.**
+158 L284.802 user [automated context omitted]
+will you deeeeeeeeeeeply research the data needed specifically for obelisk to become richly colorized around this A?
+159 L284.803 assistant I’ll look for actual historical revisions and Trends data around **“Pluto is the ninth planet.”** The key question is which changes the two sources can show—especially whether we can document a shift in how the claim was used, rather than infer one from the date of the vote. No repo edits or commit.
+160 L284.825 assistant The revision history already shows something richer than a before/after flip. Before the vote, the Pluto article called it ninth *and* said the classification was disputed. On the day of the vote, the lead changed into a statement about what Pluto had been considered. I’m separating those documented changes from the harder question of where someone explicitly argued what Pluto *ought* to be called.
+161 L284.830 assistant The strongest piece of evidence I found is an occurrence of **your exact words that would be miscolored if Obelisk matched only the words**. A [Wikipedia policy discussion](https://en.wikipedia.org/w/index.php?oldid=468784369) says:
+
+> some astronomers question whether **Pluto is the ninth planet**
+
+The string is present. The writer isn’t asserting it, rejecting it, or even asking the question directly. The writer is **attributing a question to somebody else**. Meanwhile, a different [Pluto discussion](https://en.wikipedia.org/w/index.php?oldid=390325340) contains an unmistakable *ought*—“i think pluto should be a planet, and so should eris and ceres”—without asserting that Pluto should be **ninth**.
+
+That distinction is why this A works. **The exact words can be present without endorsement; endorsement of part of the proposition can be present without the exact words.** Obelisk has something real to colorize between those cases.
+
+## What the historical record actually gives us
+
+I collected **4,361 public English Wikipedia revision records across eight pages** in two windows: the August 2006 classification and the July 2015 New Horizons flyby. I also inspected 20 original versions of the *Pluto* lead and nine contextual examples elsewhere. The following are source-backed relationships to the same fixed A—not stages I’m assuming the whole public passed through.
+
+| Source | What the record does with A |
+|---|---|
+| [*Solar System*, January 2005](https://en.wikipedia.org/w/index.php?oldid=9872967) | Lists the nine bodies “traditionally labelled as such,” ending with Neptune and Pluto. **Conventional ordering**, already qualified as traditional. |
+| [*Pluto*, August 23, 2006](https://en.wikipedia.org/w/index.php?oldid=71484307) | Presents Pluto as ninth among the traditional planets **and says its status was disputed**. Assertion and qualification coexist in one sentence before the vote. A binary “accepted before/rejected after” picture would already be wrong. |
+| [*Pluto*, August 24, 13:41 UTC, adjacent diff](https://en.wikipedia.org/w/index.php?oldid=71593165&diff=71593296) | The lead changes to “was until recently considered” ninth. **The article moves the classification into the past.** What it now asserts is a fact about earlier classification, not A in the present. |
+| [*Pluto*, August 31](https://en.wikipedia.org/w/index.php?oldid=73105778) | The lead calls Pluto a dwarf planet while retaining the older ninth-planet description as history. **The new classification did not erase the old proposition; it changed where that proposition lived in the account.** |
+| [*Talk:Pluto*, archived discussion](https://en.wikipedia.org/w/index.php?oldid=390325340) | A participant explicitly advocates planet status. **Direct ought, partial match**: the writer does not specify ninth. This is a participant’s view, not the encyclopedia’s. |
+| [*Planets beyond Neptune*](https://en.wikipedia.org/w/index.php?oldid=754613195) | The article reports a debate over whether Pluto “should remain a planet.” **Reporting an ought is not issuing one.** |
+| [*Planetary mnemonic*](https://en.wikipedia.org/w/index.php?oldid=593013098) | “My Very Educated Mother Just Served Us Nine Pizzas” preserves Pluto’s place in a taught sequence. **A relationship can survive in a memory aid without making any present-day taxonomic claim.** |
+
+I did **not** verify a historical edit that moved the identical standalone sentence from assertion to advocacy. None of the 20 sampled *Pluto* leads contained that exact standalone sentence. What I verified is more interesting than a scripted *is → ought* transition: the same proposition appears as convention, disputed description, historical attribution, a subject of advocacy, and a remembered ordering. Some of those roles coexist.
+
+## What makes this a system rather than a history of one page
+
+Compare two days on which Pluto was news. These are **revision counts**, not pageviews, unique editors, or votes:
+
+| English Wikipedia page | Aug 24, 2006: classification | July 14, 2015: flyby |
+|---|---:|---:|
+| Pluto | 269 | 116 |
+| Planet | 110 | 4 |
+| Solar System | 96 | 2 |
+| Dwarf planet | 106 | 9 |
+| New Horizons | 2 | 169 |
+
+**Both episodes activated the Pluto article. Different neighbors changed with it.** In 2006 the activity extended through pages that define categories and membership. In 2015 it concentrated much more heavily on the mission page. Counts alone don’t tell us what each edit meant, but they tell us where to look. For Obelisk, the flyby is valuable precisely because it separates **attention to Pluto the object** from **attention to A, the ninth-planet proposition**. A popular Pluto story should not automatically light up as a change in the system’s relationship to A.
+
+The record also gives us duration. On August 24, the [entire Pluto article was briefly replaced](https://en.wikipedia.org/w/index.php?oldid=71594321) by “PLUTO: JUST A ROCK.” [Forty-five seconds later](https://en.wikipedia.org/w/index.php?oldid=71594321&diff=71594435), the prior text was restored, with an identical content hash. A replay that jumps by day misses the episode. A replay that weights every revision equally makes it look as substantial as the lasting change in the lead. **It happened, and it did not persist. The viewer should be able to see both facts.**
+
+## What Google can and cannot color
+
+I found two usable historical observations from Google itself:
+
+- In [Google’s August 2006 Zeitgeist archive](https://archive.google/press/zeitgeist/weeks-aug06.html), the bare query `pluto` was absent from the top 15 gaining queries for the week ending August 21, then ranked **#1** for the week ending August 28. That is rank **by gain**, not total search volume or evidence of agreement.
+- In [Google’s July 2015 roundup](https://blog.google/products-and-platforms/products/search/through-google-lens-search-trends-july_17/), Google reported **more than five million searches for news about the mission** and **100,000+ for photos**. Those are mission-related figures, not the same quantity as the 2006 rank.
+
+I verified Google’s topic identifier for **Pluto — Dwarf planet** (`/m/0c3qy`), distinct from Pluto TV. The [prepared historical Trends comparison](https://trends.google.com/trends/explore?date=2004-01-01%202016-12-31&q=%2Fm%2F0c3qy,Pluto,%22dwarf%20planet%22,%22new%20horizons%22,%22is%20pluto%20a%20planet%22) was rate-limited, and I found no suitable Pluto series in Google’s curated archive. So **there is no verified continuous Trends curve in this package, and no basis here to claim which event drew the larger spike**. Keep those two historical observations discrete. Even a successful export could color attention, not belief.
+
+## What I’d give Obelisk
+
+I would make **one contextualized passage change** the basic unit of semantic evidence. Not a word, not a whole article, and not an edit count. For each passage, preserve:
+
+1. **What part of A is at stake?** Pluto’s identity, its planet status, its ordinal position, or the full proposition. “Pluto should be a planet” and “Pluto should be the ninth planet” are not interchangeable.
+2. **Who is taking what position?** Article voice, quoted source, discussion participant, or nobody identifiable. Keep assertion, recommendation, question, historical description, and mere mention distinct. Allow more than one role.
+3. **What changed, and for how long?** Parent revision, new revision, exact passage, section, timestamp, and whether the wording persisted or returned. Where only snapshots were inspected, leave duration unknown.
+4. **What can the other source tell us at that moment?** Show search attention at its actual time resolution beside the passage. Don’t make it vote on the passage’s meaning.
+
+**The first scene I’d build is August 23–31, 2006.** Keep **“Pluto is the ninth planet”** fixed. Let the viewer select the moment the encyclopedia changes from describing Pluto to describing *how Pluto had been described*. Show the neighboring pages changing at their own rates. Put Google’s week-level observation beside the week, not at the minute of the edit. Then switch to July 2015 with **the same A and the same drawing rule**. The viewer should be able to see Pluto become enormously salient without being told that its planetary status changed again.
+
+The most valuable remaining data is **a human-reviewed set of claim-changing parent/child passages**, especially explicit advocacy, quotation, and shifts in attribution—not more undifferentiated edit volume. That’s what would let Obelisk color relationships richly while still letting someone click a mark and ask, *“What actual words earned this color?”*
+
+**Research package on the mini:** `~/Downloads/obelisk-pluto-A-research.zip` — revision metadata, pinned passages and diffs, collection scripts, Google source notes, coverage, and a proposed annotation guide. **No repo edits or commit.**

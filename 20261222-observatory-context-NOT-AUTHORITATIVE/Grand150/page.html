@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obelisk | The Observatory</title>
+<link rel="stylesheet" href="style.css">
+<script src="../Five-01a289a3/Foundations/lib/marked.umd.js"></script>
+<body><button onclick="document.querySelector('aside').classList.toggle('on')">Observatory · Chapters and sources</button>
+<aside><strong>OBELISK / OBSERVATORY</strong>
+<input id="search" type="search" placeholder="Search the entire edition" aria-label="Search">
+<select id="kind" aria-label="Collection"><option value="">All collections</option><option>Grand Plan</option><option>Codex</option><option>Letta</option><option>Hermes</option></select>
+<small id="total"></small><nav></nav></aside>
+<main><header></header><article></article><footer></footer></main>
+<script>
+const data=BOOKDATA, el=s=>document.querySelector(s);
+const current=()=>data.find(d=>d.id===location.hash.slice(1))||data[0];
+function list(){
+let q=el('#search').value.toLowerCase().trim(),kind=el('#kind').value,nav=el('nav');nav.replaceChildren();
+for(let d of data){
+if(kind&&kind!==d.group||q&&!(d.title+' '+d.id+' '+d.text).toLowerCase().includes(q))continue;
+let a=document.createElement('a');a.textContent=d.title;a.href='#'+d.id;if(d===current())a.className='now';nav.append(a)}
+el('#total').textContent=nav.children.length+' of '+data.length+' chapters'}
+function view(){
+let d=current();list();el('aside').classList.remove('on');
+el('header').textContent=d.group+'   /   '+d.title;
+let a=el('article');a.innerHTML=marked.parse(d.text.replace(/<(?=[a-zA-Z!\/])/g,'&lt;'));
+a.querySelectorAll('img,iframe,script,style').forEach(n=>n.remove());
+for(let l of a.querySelectorAll('a'))if(!/^(#|\.\.?\/|\/|[a-zA-Z0-9_-]+(?:[./]|$)|https?:|codex:)/.test(l.getAttribute('href')||''))l.removeAttribute('href');
+for(let l of a.querySelectorAll('a[href]')){
+let h=l.getAttribute('href'),id=h.replace(/^notes\//,'').replace(/\.md$/,'')
+if(h.endsWith('.md')&&data.some(x=>x.id===id))l.href='#'+id;
+else if(d.group!=='Grand Plan' && !h.startsWith('/') && !h.startsWith('#') && !h.includes(':') && !/^(notes|src|traces|cases|compiled|return|close-|pre-|\.\.\/Pass62)/.test(h) && !l.closest('p')?.innerText.includes('Local text'))l.href='notes/'+h
+}
+for(let [k,s]of Object.entries(d.code||{})){let h=document.createElement('details'),t=document.createElement('summary'),p=document.createElement('pre');t.textContent=k;p.textContent=s;h.append(t,p);a.append(h)}
+let f=el('footer');f.replaceChildren();
+for(let n of [data[data.indexOf(d)-1],data[data.indexOf(d)+1]])if(n){let link=document.createElement('a');link.href='#'+n.id;link.textContent=n.title;f.append(link,document.createElement('br'))}
+scrollTo(0,0)}
+el('#search').oninput=list;el('#kind').onchange=list;onhashchange=view;view()
+</script></body></html>

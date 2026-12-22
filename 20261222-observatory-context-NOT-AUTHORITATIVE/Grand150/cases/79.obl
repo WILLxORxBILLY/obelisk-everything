@@ -1,0 +1,9 @@
+# Position 126. Four reported host classes on the 24-bin mesh.
+# Above is the frozen remote thermometer threshold; only the open cylinder crosses it.
+# Position 132 corrects the matching cut cylinder to an equivalent realization of the native mesh.
+model Heat { case [opencylinder,nativecone,cutcylinder,flatsealed] }
+read above = [1,0,0,0]
+read heatpath = [1,0,0,0]
+read host = [0,1,2,3]
+prove covers(above,heatpath)
+refute covers(above,host)

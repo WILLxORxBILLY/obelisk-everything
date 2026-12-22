@@ -1,0 +1,8 @@
+# Hypothetical fixed preparation for the reciprocal-probe distinction at 40–42.
+# The second agent uses the same probe in both histories. Only the first action varies.
+model History { case [idle,preceded] }
+read preparation = [0,0]
+read prioraction = [0,1]
+read secondreading = [0,1]
+refute covers(preparation,secondreading)
+prove covers([preparation,prioraction],secondreading)

@@ -1,0 +1,11 @@
+# Positions 108, 121, 172. Each preparation puts equal mass on its two listed cells.
+# I uses (1,3),(2,4). II uses (1,4),(2,3).
+# Entries are twice the probabilities, so a unit means one of the two cells.
+model PairContainment { case [first,second] }
+read cutone = [1,1]
+read cuttwo = [2,2]
+read cutthree = [1,1]
+read bothmiddle = [0,1]
+read preparation = [1,2]
+refute covers([cutone,cuttwo,cutthree],preparation)
+prove covers([cutone,cuttwo,cutthree,bothmiddle],preparation)

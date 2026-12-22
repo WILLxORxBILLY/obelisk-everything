@@ -1,0 +1,9 @@
+# Positions 4–8. Two histories have identical current patch means.
+# Both receive A=1 next. Binary columns encode whether B moves negative.
+model RetainedUnion { case [fresh,retained] }
+read currentmeans = [0,0]
+read nextinput = [1,1]
+read priorunion = [0,1]
+read negativeb = [0,1]
+refute covers([currentmeans,nextinput],negativeb)
+prove covers([currentmeans,nextinput,priorunion],negativeb)

@@ -1,0 +1,7 @@
+# Hypothetical finite illustration of the route ambiguity at positions 49–52.
+# The two histories agree on the ordinary return and switched return.
+model PadRoute { case [interior, exterior] }
+read ordinary = [4,4]
+read switched = [3,3]
+read traversed = [1,0]
+refute covers([ordinary,switched],traversed)

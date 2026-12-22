@@ -1,0 +1,13 @@
+# Session 114 positions 48, 51 and 55. Three compatible ring scaffolds.
+# Raised sectors by row are {0,1}, {0,5}, and {4,5}.
+# Sector reads encode zero as 0 and 1/4 as 1.
+# Each raised sector has excess 1/4; all other sectors have zero excess.
+# Pooled sums (1/4,1/4,0,0), engagement {0,1}, and G=pi/64 coincide.
+model Ring { case [joined,islands,otherjoin] }
+read pooled = [0,0,0]
+read sectorzero = [1,1,0]
+read sectorone = [1,0,0]
+read patches = [1,2,1]
+refute covers(pooled,patches)
+refute covers([pooled,sectorzero],patches)
+prove covers([pooled,sectorzero,sectorone],patches)

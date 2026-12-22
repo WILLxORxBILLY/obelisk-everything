@@ -1,0 +1,8 @@
+# Positions 247–257. Hypothetical bipartite layouts on eight alternating sites.
+# One eight-cycle versus two disjoint four-cycles. Unit-weight incident links in both.
+model Reach { case [onecycle,twocycles] }
+read degree = [2,2]
+read largest = [8,4]
+read joined = [1,0]
+refute covers(degree,largest)
+prove covers([degree,joined],largest)

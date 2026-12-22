@@ -1,0 +1,6 @@
+# L286 position 2. Cases set v/delta to 0, 1/64, and 3/392.
+# Flags record positive leading gain above sigma squared for the two overheads.
+model Tune { case [zero,qtune,rtune] }
+read qgain = [0,1,1]
+read rgain = [0,0,1]
+refute covers(qgain,rgain)

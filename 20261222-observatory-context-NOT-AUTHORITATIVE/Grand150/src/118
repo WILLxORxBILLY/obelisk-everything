@@ -1,0 +1,88 @@
+1 118.1.14 U (drafted by Claude session 9a9f129a, sent by Will)\
+Read AGENTS.md and lab/harness/README.md. The harness has only been run on a planted hierarchy of eight teams. Build a workload that was not made to fit it, from this repository's own git history, nothing fetched from outside.\
+Write only in a new folder lab/harness_work/. Each commit is a task; the files it touches are the facts it needed; the top-level folder it mostly touches is its team. Order by commit time. Write it as one file that lab/harness/form.mjs can read in place of stream.mjs's tasks, plus a short note on how many tasks, facts and teams there are and how often a task needs a fact from outside its own folder. Then run the formation on it as it stands, 8 random starts, and report tasks with nothing missed, tokens loaded, what went to the tip, and the arrow and axle readings. Do not tune anything to make it look better. Say what broke.
+
+2 118.1.15 C I’ll read the harness and repository instructions, then build the workload from local Git history and run the formation with eight random starts. I’ll keep all writes in `lab/harness_work/`.
+3 118.1.73 C The local history has 20 commits, including one that touches 8,441 paths. I’ll keep that commit intact. `form.mjs` hard-codes the planted stream and eight teams, so I’ll substitute the Git workload at load time and leave the formation rules and budget in place.
+4 118.1.123 C All eight starts completed. Each fully served just one commit and filled the allowance on every task. I’ll check the per-commit scores and tip movements to see how much of the failure came from reach and how much came from the token cap.
+5 118.1.150 A Across eight random starts, formation fully served **1 of 20 commits (5%)** every time. The only clean task was `0560cab`, which needed `SOURCE_MAP.md`.
+
+### Git workload
+
+The local `main` history through `65e5dd7` yielded **20 tasks, 9,042 distinct file facts, and six teams**. Seven tasks (35%) needed a fact outside their own folder, accounting for 960 of 9,096 file needs (10.6%). Root files counted as their own folder, and one team tie was broken lexically. Each path was preloaded as one unversioned fact at a modeled cost of 130 tokens. [Workload](/Users/will/Developer/obelisk-v2/lab/harness_work/workload.json)
+
+### Formation readings
+
+- **Load:** 353,600 tokens per start, or 17,680 per task. Every task filled the allowance to within one fact. Only 5.4% of the loaded tokens belonged to requested facts.
+- **Tip:** 8,986 distinct paths reached the tip across the eight starts, including 7,498 under `.arkenos/`. An average of 98 facts per start remained there at the end. [Exact paths and per-seed results](/Users/will/Developer/obelisk-v2/lab/harness_work/results.json)
+- **Polarity:** Mean arrow strength was **0.866**, pointing near **89.7°**. Mean axle strength was **0.983**, along **90.1°**. The single `.arkenos` commit, assigned to the 90° team, accounted for 92.9% of misses.
+
+### What broke
+
+Two commits needed more files than the allowance could ever fit. After the 8,441-path commit, tip facts took **92.4%** of the next task’s load on average. Almost all visits to the tip involved files needed by just one team, and tip priority let that burst crowd out the next team’s context. Across each replay, about **7,038 needs missed on reach** and another **1,910 were in reach but cut by the allowance**.
+
+The runner substituted the Git stream and six equally spaced team positions in memory. It used the existing formation defaults and wrote only in `lab/harness_work/`. All 13 existing harness tests passed, and a repeat run reproduced the results byte for byte. [Run notes](/Users/will/Developer/obelisk-v2/lab/harness_work/README.md)
+6 118.1.161 U (drafted by Claude session 9a9f129a, sent by Will)\
+1 commit in 20 is the first real-workload number, so find out why before changing anything. In lab/harness_work/ only, importing lab/harness/ without editing it: (1) Class every miss on the git workload as you go: needed file never seen before, seen but outside the reach, or inside but cut by the allowance. Say what share of the 9,042 file facts are used once. (2) Add the baselines from section 5 of lab/specs/general-harness-principles.md that need no model: nothing preloaded and fetch on a miss; everything loaded; the most recently used files up to the same allowance; an oracle. Same miss cost and allowance for all. (3) Report tokens and misses per commit for each arm in commit order, so we can see whether the cone improves over the history or not. Do not tune the harness to the result.
+
+7 118.1.162 C I’ll read the baseline definitions, then score the cone and the four baselines on the same ordered commits. I’ll record each miss at the time it occurs and keep all changes in `lab/harness_work/`.
+8 118.1.197 C The current harness has a native empty-record mode. I’ll keep the original preloaded run as the main comparison and use the empty-record mode as a separate check. I’ll apply the 17,800-token cap to every scored arm, including the “everything” arm, and report how much a literal full preload would cost.
+9 118.1.255 C The replay matched the original load and miss counts on every commit and seed. Only 54 of 9,096 file requests were repeats. The preloaded cone served 8.625 of those on average, the empty-record cone served 12.5, and the recency baseline served 44.
+10 118.1.283 A The original cone replay still fully served **1 of 20 commits** in every seed. **9,000 of 9,042 facts (99.54%)** were used once. Of the 54 repeat requests, the original cone served **8.625** on average, the empty-record cone served **12.5**, and recency served **44**.
+
+### Miss diagnosis
+
+| Cone setup | First-request misses | Repeat misses outside reach | Repeat misses cut by allowance |
+|---|---:|---:|---:|
+| Original preload | 8,902.75 | 39.875 | 5.5 |
+| Empty record | 9,042 | 41.5 | 0 |
+
+The original preload included future paths and served 139.25 first requests on average. In the empty-record run, every repeat miss came from reach. That isolates a geometry failure even when the allowance cut zero repeat requests.
+
+### Baselines
+
+All arms used the **17,800-token standing allowance** and the same modeled cost of **13,000 token-equivalents per miss**. The capped everything arm used lexical path order. A literal full preload would take 1,175,460 tokens per commit.
+
+| Arm | Standing tokens loaded | Misses | Clean commits |
+|---|---:|---:|---:|
+| Original cone | 353,600 | 8,948.125 | 1 |
+| Fetch only | 0 | 9,096 | 0 |
+| Everything, capped | 353,600 | 8,960 | 0 |
+| Most recently used | 260,650 | 9,052 | 2 |
+| Oracle, capped | 69,290 | 8,563 | 18 |
+| Empty-record cone | 68,185 | 9,083.5 | 1 |
+
+The original cone’s repeat coverage rose from **1.25 of 30** in the first ten commits to **7.375 of 24** in the last ten. It loaded 17,680 tokens on every commit. The two halves had different workloads, so the improvement in repeat coverage leaves learning unresolved.
+
+[Tokens and misses for every commit in order](/Users/will/Developer/obelisk-v2/lab/harness_work/comparison.md) · [Per-file classifications by seed](/Users/will/Developer/obelisk-v2/lab/harness_work/comparison.json)
+
+The replay matched the archived per-commit scores. All 19 harness tests passed. All edits were confined to `lab/harness_work/`.
+11 118.1.292 U (drafted by Claude session 9a9f129a, sent by Will)\
+Next job, in a new folder lab/harness_realuse/ only. Build the first real-use test from section 6 of lab/specs/general-harness-principles.md: multi-session coding on one repository. Pick a small public open-source repository (not this one) with a real history. Write 30 to 50 ordered tasks from its commits, each with an exact end-state test that passes on the real commit and fails before it, and plant 5 facts that change between sessions (a renamed function, a changed config value, a moved file). Each task records which files and facts it needs. No model calls. Then write a cost estimate: tokens per task for each arm in section 6 (no context file, an AGENTS.md, a progress file with git, file tools only, full history, per-place recency, the harness), times three runs per arm, at current Claude Opus 5.5 and Sonnet 5.5 prices. Say which numbers are estimates.
+
+12 118.1.293 C I’ll read section 6, then choose a small public repository with enough focused commits for exact before-and-after checks. I’ll build the workload in `lab/harness_realuse/`, verify each task, and check Anthropic’s published pricing for the estimate.
+13 118.1.372 C I chose Humanize, a small MIT-licensed Python library. Its history gives us formatting, time, and translation changes that can be tested offline. I’ll keep the five planted changes in a downstream fixture so the upstream commits can be verified on their own.
+14 118.1.470 C The 36 tasks are grouped into six sessions, with one planted change at each boundary. Verification caught three checks that needed correction. I’ve traced those to the chosen test inputs and the probe code, and I’ll rerun all parent, target, and stale-fact checks after fixing them.
+15 118.1.510 C All 36 checks now pass on their upstream commits and fail on their immediate parents. All five stale-value controls were rejected. The cost estimate is also complete. Full-history context dominates the uncached estimate because the growing transcript is resent on successive calls.
+16 118.1.531 A Built and verified a **36-task coding benchmark** from [Humanize’s public Git history](https://github.com/python-humanize/humanize). Everything is in [lab/harness_realuse](/Users/will/Developer/obelisk-v2/lab/harness_realuse/README.md). No model calls were made.
+
+### Task verification
+
+All 36 checks passed on their target commits and failed on their immediate parents. The tasks span six sessions and record their required files and fact versions. Five planted changes include a renamed function, a moved fixture, and three settings changes. All five stale-value controls failed with the correct upstream code in place. Each task starts from its real parent, so an earlier coding failure cannot affect the next task’s starting tree. [Workload](/Users/will/Developer/obelisk-v2/lab/harness_realuse/workload.json) · [Verification results](/Users/will/Developer/obelisk-v2/lab/harness_realuse/verification.json)
+
+### Cost estimate
+
+Three passes mean **108 task runs per arm**. Standard uncached API rates are $4 input and $20 output per million tokens for Opus 5.5, and $2 input and $10 output for Sonnet 5.5. [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
+
+| Arm | Avg. input / task | Avg. output / task | Opus 5.5, three runs | Sonnet 5.5, three runs |
+|---|---:|---:|---:|---:|
+| No context file | 59,855 | 1,610 | $29.34 | $14.67 |
+| `AGENTS.md` | 55,679 | 1,520 | $27.34 | $13.67 |
+| Progress file + Git | 59,146 | 1,610 | $29.03 | $14.51 |
+| File tools only | 61,945 | 1,610 | $30.24 | $15.12 |
+| Full history | 1,118,585 | 1,520 | $486.51 | $243.26 |
+| Per-place recency | 87,540 | 1,418 | $40.88 | $20.44 |
+| Harness | 93,508 | 1,417 | $43.46 | $21.73 |
+| **Total** | | | **$686.78** | **$343.39** |
+
+File sizes and scripted harness selections were measured locally. Token counts, tool turns, output lengths, and dollar totals are estimates. Full history dominates because its growing transcript is resent on successive calls. The largest estimated single request was 412,378 input tokens. [Cost assumptions and breakdown](/Users/will/Developer/obelisk-v2/lab/harness_realuse/COST.md)

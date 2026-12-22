@@ -1,0 +1,91 @@
+87 2.1.6414 C The tensor-product construction, both distance lower bounds, and the logical action now compile in Lean. I’m connecting those proofs to the sparse checks and the \(1-\varepsilon\) estimate. The existence of the underlying one-qubit codes is still a separate dependency.
+88 2.1.6542 C Lean now checks the weight-eight and degree-eight bounds, the quotient identifying exactly \(k\) logical bits, and the action of every invertible binary map on a common basis. I also found a route to weight five with degree six. I’m testing whether the physical permutations survive that reduction and what it costs in length.
+89 2.1.6727 C The \(1-\varepsilon\) implication now compiles in Lean with one explicit input, a family of sparse one-qubit codes of length \(O(D\log D)\) and distance at least \(D\). I’m checking that input separately. The formal proof also gives a converse for this product construction, which tells us where a better general tradeoff would need a different construction.
+90 2.1.6805 C I found a stronger converse for ordinary hypergraph products. Minimum logical representatives identify the layers from the code itself, so the argument can cover physical permutations that mix the original coordinates. This gives a candidate optimal distance exponent for that whole subclass. I’m checking the proof against redundant rows, zero coordinates, and permutations that change layers.
+91 2.1.6927 C The weight-five construction now has an explicit symmetric filling. The finite checks passed for every required size and all six arm permutations. I also caught a gap in my hypergraph-product converse. Splitting overlapping supports can double a hidden witness’s size. The revised proof budgets for that increase and is under independent review.
+92 2.1.7100 C The independent review strengthened the hypergraph-product result to every target distance \(D\ge2\). Above the flag scale, the matching length is \((4+o(1))D^2\), improving the earlier example’s constant. Lean also now checks that the physical permutations act on arbitrary complex superpositions in one common logical basis, with no unwanted phase.
+93 2.1.7310 C The cube routing and incidence proofs now compile, including simultaneous logical fixing on overlapping supports. Lean derives the one-qubit family from two explicit literature inputs, Panteleev–Kalachev’s code family and Hsieh–Li–Lin’s weight reduction. I’m linking this to a final theorem that states the distance and permutation guarantees directly on physical qubits.
+94 2.1.7538 C All 24 Lean modules compiled from source in a clean directory. The extra `leanchecker` run crashed while loading modules. I’m rerunning the checks one module at a time and using a second verifier. I also found a December 19 Obelisk proof of the \(1-\varepsilon\) exponent by a different route, so I’m correcting the attribution.
+95 2.1.7810 C The exported proof passed Lean’s default kernel, its paranoid checker, and Nanoda. I’m now testing a stronger weight-five converse that would allow arbitrary changes of stabilizer generators. The difficult case is a physical permutation that uses coordinates where the classical code is always zero.
+96 2.1.7907 C Both independent reviews found no gap in the intrinsic weight-five argument for ordinary hypergraph products at \(D\ge6\). That covers the strict \(d>5\) regime. I’m keeping this written converse separate from the Lean-checked construction and the numerical limits.
+97 2.1.7943 A **The \(1-\varepsilon\) theorem survives.** The strongest result I would now put forward is substantially better than the original B03a statement.
+
+[Full B03a report](./b03a-frontier-20261220/Report.md) · [Lean theorem](./b03a-frontier-20261220/Gauge/Result.lean) · [Verification receipt](./b03a-frontier-20261220/verified.log)
+
+## 1. What actually survives
+
+For every fixed \(0<\varepsilon<1\), the construction gives binary CSS phantom codes with
+
+\[
+\boxed{
+k=\Theta_\varepsilon(\sqrt{\log n}),\qquad
+d\ge n^{1-\varepsilon}
+}
+\]
+
+Every invertible binary logical transformation is implemented by a physical qubit permutation, including every ordered logical CNOT.
+
+The stronger written construction achieves **maximum check weight five and total qubit degree six**. Its additional symmetric filling passed all six arm permutations at every required gadget size. [Construction and proof](./b03a-frontier-20261220/Flags/Tripod.md)
+
+## 2. How far Problem 6.2 goes
+
+Put \(c=k/\sqrt{\log_2 n}\) asymptotically.
+
+| \(c\) | Optimal ordinary hypergraph-product exponent | Achieved general CSS exponent |
+|---:|---:|---:|
+| 0.5 | 0.500 | **0.875** |
+| 0.707 | 0.500 | **0.750** |
+| 1 | 0.500 | 0.500 |
+| 1.225 | 0.250 | 0.250 |
+
+The new converse gives the sharp ordinary hypergraph-product exponent
+
+\[
+\boxed{\beta_{\rm HGP}(c)=\min\left\{\frac12,1-\frac{c^2}{2}\right\}.}
+\]
+
+The general construction achieves \(1-c^2/2\). This establishes a separation between the two classes for \(0<c<1\).
+
+I also obtained a sharper **intrinsic weight-five** converse for ordinary hypergraph products with \(D\ge6\):
+
+\[
+N_{\rm HGP}(k,D;5)
+=\Theta\!\left(D\max\{D,kF_k\}\right),
+\qquad F_k=\prod_{j=1}^k(2^j-1).
+\]
+
+Both independent reviewers found no gap in the argument. [Proof](./b03a-frontier-20261220/IntrinsicFive.md) · [Adversarial review](./b03a-frontier-20261220/Flags/IntrinsicReview.md)
+
+The unrestricted optimal tradeoff in [Mao–Sun–Zhang Problem 6.2](https://arxiv.org/html/2609.16542v1#S6) remains open.
+
+## 3. Lean verification
+
+:codex-annotation{index="1" id="d367b1f6-0d93-42da-8725-b82cd0b96442"}
+
+- **24 modules** compiled from source.
+- The exported proof passed the default Lean kernel, paranoid kernel and Nanoda.
+- The formalization covers sparse routing, overlapping logical fixing, both distances, mixed Pauli support, physical permutations, orthonormal complex code states and phase-free logical action.
+- The unconditional Lean construction achieves square-root distance with both budgets five.
+
+The \(1-\varepsilon\) Lean theorem still has **two explicit external hypotheses**, [Panteleev–Kalachev](https://arxiv.org/abs/2012.04068) and [Hsieh–Li–Lin](https://arxiv.org/abs/2510.09601). Their underlying existence proofs have not been reconstructed entirely in Lean. The weight-five improvement and structural converse remain written proofs.
+
+## 4. Publication judgment
+
+**I would prioritize this paper now.** The December 19 archive already contained a different derivation of the near-linear exponent. The strongest publication contribution is the combination of the improved sparse construction, the intrinsic hypergraph-product obstruction, and the resulting separation.
+
+That is a more consequential mathematical story than the original threshold-attainability result alone.
+
+
+98 2.1.7952 U UNIFY, GENERALIZE COMPILE COMPOSE REDUCE TO THE FOUNDATIONS. SEE EVERYTHING. CONSIDER EVERYTHING. CONNECT EVERYTHING, ALL IN ACCORDANCE. THEN DELIVER FINAL REPORT ON THE ORIGINAL REQUEST AS WELL AS EVERY SUBSEQUENT REQUEST IN THIS SESSION. LAST TURN. BREAKTHROUGH. MAKE IT ALL COUNT. NO BUDGET
+
+99 2.1.7953 C I’ll reconcile the original portfolio audit with the later proof work, check which claims changed, and build one final report with the strongest surviving results, their dependencies, and the publication order. I’ll use the proof-audit and literature-check skills for the final pass.
+100 2.1.8060 C I found two changes that matter for the final ranking. The December 19 library already contains the bare \(1-\varepsilon\) claim, and the later weight-five argument adds a separation from ordinary hypergraph products. I’m also carrying forward the corrected nine-mode count of 240 failed certificates out of 283.
+101 2.1.8106 C I’m testing a connection between two parts of the portfolio. A release with the smallest possible alphabet can require exponentially more reversible memory than a slightly larger release. I’ll check the exact formula against exhaustive small cases and keep it separate from the earlier results.
+102 2.1.8224 C The graph argument now gives an exact formula for every release alphabet size. The key quantity is how many vertices must be deleted to make the graph colorable with that alphabet. The coding review also found a way to reach weight five and degree six without the earlier weight-reduction theorem. I’m checking which assumptions still remain.
+103 2.1.8329 C The independent recurrence matched the graph formula in 59,310 checks. The B03a replay also passed all 24 modules and the export checks. A separate distance-three example shows exactly where the stronger converse proof fails, so I’m including that counterexample alongside the extension to distance four.
+104 2.1.8472 C I found a quantum version of the memory result. When every requested measurement stays sharp under the allowed command histories, the classical counting rule extends to matrix algebras. I’m checking the lower bound and whether one fixed unitary per command really attains it, since a construction that quietly uses a clock would change the answer.
+105 2.1.8579 C The quantum proof survived an independent review. It also gives a precise test for when two commands can share one unitary. Matching memory costs alone is insufficient. I’ve incorporated that distinction into the report and rechecked the selected source hashes, branch files, and the recovered Fisher archive.
+106 2.1.8761 C I’ve also worked through the two most concrete proposals in the research memo. The Majorana graph formula follows from the sharp-test theorem, including the global parity correction. For return times, I found a two-probe test for composition with every partner and a stronger criterion for a fixed pair of lazy reversible chains.
+107 2.1.8807 C The return criterion matched all 1,156 exact rational comparisons. I also found a small counterexample to a broad identification of forgetting with condensation. I’ll include it with the assumptions under which the narrower statement works.
+108 2.1.8858 C The report now includes all 50 ranked programs and promotions, with the 167 selected rows and 269 library records searchable separately. I’m checking the reader’s links, filters, score rationales, and proof receipts, including whether any older card still overstates a result that a later review narrowed.
+109 2.1.8994 C The reader passed its navigation and filtering tests. Both new Lean files also passed direct kernel replay. I’m sealing the evidence package now, with separate records for machine-checked statements, written proofs, failed certificates, and the archive items that still lack original bytes.

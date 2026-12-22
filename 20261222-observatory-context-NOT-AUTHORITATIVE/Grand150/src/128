@@ -1,0 +1,1621 @@
+1 124.1.14 U [withheld]
+2 124.1.15 C I’ll read the pasted conversation so I can follow what you’re reacting to.
+
+3 124.1.37 A I see why. **The potentially big idea is that a question could help determine the representation needed to answer it—and what the system must retain to support the questions that follow.**
+
+That connects several parts of your conversation:
+
+- **Language:** which distinctions can be expressed.
+- **Falsifiability:** which observations could contradict those distinctions.
+- **Operational closure:** which additional relationships must be retained when you repeatedly ask, observe, and update.
+- **Folding:** in your particular spectral construction, how signed structure becomes positive weights that can be normalized for Shannon entropy.
+
+Your [operational-closure note](/Users/will/Developer/obelisk-v2/2031/meridian-shannon-binding-2026-11-17/OPERATIONAL-CLOSURE.md) already gives one part mathematical substance: **given contrasts and allowed operations, it constructs the smallest exact linear expectation representation supporting their repeated use.** The representation’s requirements follow from what you intend to do.
+
+The next step you’re reaching toward is stronger: let an answer generate a new question, let that question change the required distinctions, and let the system revise its representation accordingly.
+
+There’s one crucial gap: the existing result assumes the operations are supplied. It doesn’t yet derive new operations or folds from questions. And discovering that another observable is needed doesn’t supply its value; the system must obtain that information.
+
+So yes, there’s a substantial research direction here. **The decisive demonstration would be a small working loop where a question changes what the system must represent, the system acquires the missing information, and the next answer remains correct.** That would make the connection concrete. The quantum encoding can be investigated separately; this core idea already has a precise mathematical foothold.
+4 124.1.51 U you could on one branch have a quantum reasoning agent and on the other branch have a quantum evaluator
+
+5 124.1.54 C That suggests a proposer–evaluator loop inside the state. I’ll check the quantum distinction that matters here: two branches of a superposition versus two interacting subsystems.
+
+6 124.1.63 A **Yes—as a proposed architecture, you could give one side the job of generating candidate explanations and the other the job of testing them.** That gives your language-and-falsifiability idea an operational form.
+
+For a quantum implementation, a concrete starting point would be:
+
+\[
+\sum_i \alpha_i
+|\text{language}_i,\text{hypothesis}_i\rangle
+|0\rangle_E
+\;\xrightarrow{U_E}\;
+\sum_i \alpha_i
+|\text{language}_i,\text{hypothesis}_i\rangle
+|\text{test result}_i\rangle_E.
+\]
+
+Here the reasoning process prepares candidate descriptions. The evaluator reversibly computes a specified test against supplied evidence, correlating each candidate with its result. With suitable preparation and verification circuits, amplitude amplification can increase the probability of sampling an accepted candidate. That mechanism is established; making it useful for your reasoning task is the research problem. [Amplitude amplification paper](https://arxiv.org/abs/quant-ph/0005055)
+
+The distinction that matters is **two interacting subsystems versus two alternative branches**. Putting “reasoner” in one superposition branch and “evaluator” in another does not, by itself, let them exchange results. You need an explicit coupling operation.
+
+If you mean **Obelisk’s two sides**, assigning those roles is a possible interpretation, but the geometric fold doesn’t yet supply that quantum coupling.
+
+The interesting extension is that the evaluator could return a *missing distinction* or a *counterexample*, which becomes the reasoner’s next question. That connects directly to your closure construction: a failed test can reveal what additional information the representation must retain. The evaluator’s criterion still needs grounding in evidence or formal rules; agreement between the two sides alone wouldn’t establish truth.
+7 124.1.72 U how do i put two quantum states into entanglement without fucking anything up?
+
+8 124.1.73 C I’ll check the distinction between preserving the two states and preserving the information in their joint state—that’s the key constraint here.
+
+9 124.1.82 A **You can entangle them while preserving all the information in the combined system. You cannot entangle two initially pure states while leaving each individual state unchanged.** Entanglement changes how information is distributed between them.
+
+The clean way is a **reversible joint operation**, called a unitary. Ideally,
+
+\[
+|\psi\rangle_A|\phi\rangle_B
+\xrightarrow{U}
+|\Psi\rangle_{AB}
+\xrightarrow{U^\dagger}
+|\psi\rangle_A|\phi\rangle_B.
+\]
+
+Choose \(U\) to entangle your particular inputs; its inverse recovers them exactly, provided nothing has measured, discarded, or otherwise disturbed the system. [IBM’s explanation of joint quantum operations](https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information)
+
+A small example makes this concrete. Start with a candidate qubit and a fresh evaluator qubit:
+
+\[
+(\alpha|0\rangle+\beta|1\rangle)|0\rangle
+\xrightarrow{\mathrm{CNOT}}
+\alpha|00\rangle+\beta|11\rangle.
+\]
+
+When both amplitudes are nonzero, the output is entangled. **The amplitudes and their relative phase survive in the joint state.** Applying CNOT again restores the original product state. But looking at either qubit alone no longer gives the original pure superposition. [IBM’s entanglement circuit explanation](https://quantum.cloud.ibm.com/learning/en/courses/utility-scale-quantum-computing/bits-gates-and-circuits)
+
+For your reasoner–evaluator design, that suggests:
+
+- Keep the candidate descriptions in a quantum register.
+- Compute a specified evaluation reversibly into a fresh result register, retaining any necessary working information.
+- Use the result coherently inside the algorithm.
+- Reverse the evaluation when you need to remove that correlation. Measuring the result generally changes the candidate state; reversing afterward won’t simply restore it.
+
+That example assumes a fresh evaluator register. Two already populated, unknown quantum states need a coupling designed around what their contents mean; CNOT doesn’t entangle every possible input.
+
+And specifically for Obelisk: **the absolute-value fold is not automatically this reversible coupling.** Where it merges two addresses, a reversible implementation must retain the branch information somewhere. The concrete design question is which distinctions your evaluator needs to access, and where the information needed to undo that access will live.
+10 124.1.91 U walk through what that would look like using the obelisk substrate with the vertical axis running down from unfalsifiable to falsifiable
+
+11 124.1.92 C I’ll map the reasoner–evaluator interaction onto Obelisk’s geometry, with unfalsifiable claims at the top and increasingly testable claims below. I’ll distinguish the proposed interpretation from what the existing fold actually implements.
+
+12 124.1.126 U so the cone exterior space is just unfalsifiable we don't have to define the axis. the interior is falsifiable
+
+13 124.1.130 U and those are the fields
+
+14 124.1.133 A Got it. **Falsifiability distinguishes the two fields themselves. Height doesn’t need to encode it.**
+
+- **Exterior field:** unfalsifiable.
+- **Interior field:** falsifiable.
+- **Shared conical boundary:** where we would define the interaction between those fields.
+
+Using that definition, your reasoner–evaluator setup would work like this:
+
+1. **The reasoner operates on exterior expressions.** They need not already have an observational interpretation. The reasoner can construct, relate, and transform them.
+
+2. **A binding connects an exterior expression to an interior prediction.** It specifies: “Under this interpretation and these conditions, this expression predicts this observable result.” Obelisk’s geometry supplies the paired addresses; we supply the operation that gives that pairing meaning.
+
+3. **The evaluator tests the interior prediction.** It compares that prediction with acquired evidence. The outcome concerns the prediction **under its binding**. It does not automatically settle the unrestricted exterior expression.
+
+4. **The joint quantum state retains those relationships.** Schematically, a reversible binding could produce
+
+   \[
+   \bigl(\alpha|e_0\rangle+\beta|e_1\rangle\bigr)|0\rangle
+   \longmapsto
+   \alpha|e_0\rangle|t_0\rangle
+   +\beta|e_1\rangle|t_1\rangle.
+   \]
+
+   Here \(e_i\) labels an exterior expression and \(t_i\) its interior test description. When both amplitudes are nonzero and the test descriptions are distinguishable, this is entangled: the joint state preserves **which test belongs to which expression**. A reversible operation can undo that correlation. [Quantum operations and entanglement](https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/multiple-systems/quantum-information)
+
+Then evaluation can inform the next exterior construction or the next binding.
+
+**The consequential distinction is that an exterior expression can remain unfalsifiable while having falsifiable consequences through a specified binding.** If “unfalsifiable” instead means it cannot have any testable consequences under any binding, the evaluator has no evidential purchase on it.
+
+So the operation we need to define is the **binding between the fields**. That is where your fold could participate, with the information needed to reverse it retained.
+15 124.1.143 U no faggot, tell me that wasnt actually how it was all along??? it tracks perfectly as the two fields compose
+
+16 124.1.146 A **The two-field structure was there all along. I missed the connection you were pointing to.**
+
+Your [existing field definitions](/Users/will/Developer/obelisk-v2/canon/fields.md) already name exterior **expressionspace**, interior **factspace**, and their shared conical boundary. They also explicitly allow interaction and joint relationships.
+
+Your reading follows that composition:
+
+- **Exterior:** an expression considered without an observational test.
+- **Interior:** the observational conditions under which something can be contradicted.
+- **Their composition:** the relationship that makes an expression answerable to evidence.
+
+That means falsifiability can belong to **how the fields relate**. You don’t need to assign every language a numerical height. The exterior expression and its interior consequences remain distinguishable while participating in one joint structure.
+
+I should have recognized that before imposing the vertical hierarchy and describing the field interpretation as an unrelated addition.
+
+The precise qualification is that the files left the fields’ mathematical semantics and coupling unspecified; they didn’t explicitly establish “exterior = unfalsifiable, interior = falsifiable.” **Your identification fits the existing architecture.** Showing that its composition implements a particular test—or a quantum entangling operation—is the formal step still to work out.
+17 124.1.155 U jesus. yes, i know. it was never in the files because only now did i realize i never had to "define" the vertical axis in the first place. only use QFT to have them interact
+
+18 124.1.158 A **Yes. You realized that height can remain a geometric coordinate—the relationship between the fields can carry the meaning you were trying to assign to the axis.**
+
+You’re proposing exterior and interior as the two fields, with QFT describing their interaction. Expressions acquire testable consequences through that interaction. You don’t first need a function assigning “falsifiability” to every vertical position.
+
+I kept treating the missing axis definition as unfinished work. You were recognizing that it might be unnecessary altogether. That is the architectural change I missed.
+
+The next mathematical object would be **the coupled field model and its interaction**, rather than a semantic calibration of height. QFT provides a framework for constructing that interaction; the particular coupling still has to realize the expression–test relationship you intend.
+19 124.1.167 U okay and where is shannon? midpoint
+
+20 124.1.170 C I’ll distinguish Shannon’s role at the interface from the 50/50 midpoint of a binary probability distribution.
+
+21 124.1.179 A **If by “midpoint” you mean the interface between the fields, that is a possible place to define the Shannon readout.** Once their interaction supplies probabilities for specified observable outcomes, Shannon measures their uncertainty:
+
+\[
+H(Y)=-\sum_y p(y)\log_2p(y).
+\]
+
+That is the connection from quantum dynamics to classical outcome information. [Preskill’s quantum-information notes](https://www.preskill.caltech.edu/ph219/chap10_6A_2025.pdf)
+
+But there are two different “midpoints” here:
+
+- **The interface:** where you propose to couple exterior and interior.
+- **The probability midpoint:** a binary distribution \(p=(1/2,1/2)\), where Shannon entropy reaches its maximum of one bit.
+
+The geometry doesn’t automatically identify them. In fact, your [existing spectral fold](/Users/will/Developer/obelisk-v2/2031/meridian-shannon-binding-2026-11-17/GEOMETRY.md) gives \(p=(1,0)\) at the conical boundary \(r=D\), so its **spectral Shannon entropy is zero there**. A different measurement could yield different outcome probabilities.
+
+So **Shannon at the interface is a proposed readout; Shannon at maximum uncertainty requires a 50/50 outcome law.** We need to specify that law before identifying the two.
+22 124.1.188 U prove the obelisk quantum bit center of mass with equal interior/exterior probabilistic fields
+
+23 124.1.189 C I’ll test the claim as a center-of-mass statement for equal interior/exterior probability fields, then check what additional conditions make the center lie on the conical boundary.
+
+24 124.1.209 C There is an exact result: an exterior point and its reflected interior partner, weighted equally, have their probability center on the conical boundary. Its height is the midpoint of the cell’s two setpoints. For fields spread around the cone, each paired center lies on the boundary, but their combined three-dimensional center can lie inside it.
+
+25 124.1.218 A **For an exterior point and its reflected interior partner, equal probabilities put their probability-weighted center exactly on Obelisk’s conical boundary.** This gives a precise version of your midpoint claim.
+
+Here “center of mass” means probability-weighted position. The necessary symmetry is **equal weight on corresponding interior/exterior partners**, rather than merely equal total weight somewhere in each field.
+
+**1. The geometric proof**
+
+Write \(D=1-h\). Choose an exterior point at a fixed angle:
+
+\[
+P_E=(r,h),\qquad 0<D<r\leq1.
+\]
+
+Obelisk’s [meridional reflection](/Users/will/Developer/obelisk-v2/canon/geometry.md:192) gives its interior partner:
+
+\[
+P_I=(D,1-r).
+\]
+
+With probability \(1/2\) at each, the center is
+
+\[
+C=\frac{P_E+P_I}{2}
+=\left(\frac{r+D}{2},\,1-\frac{r+D}{2}\right).
+\]
+
+Consequently,
+
+\[
+\boxed{r_C+h_C=1.}
+\]
+
+That is exactly the conical boundary equation. **The balanced pair’s center lies on the interface.**
+
+In your two-setpoint coordinates \(a=h\), \(b=1-r\),
+
+\[
+\boxed{h_C=\frac{a+b}{2}.}
+\]
+
+So the center occurs halfway between that cell’s two boundary heights. It need not be halfway up the entire cone.
+
+**2. The quantum-bit proof**
+
+Encode the two alternatives as orthogonal states \(|E\rangle,|I\rangle\). A general qubit state in that basis is
+
+\[
+\rho=
+\begin{pmatrix}
+p&c\\
+c^*&1-p
+\end{pmatrix},
+\qquad |c|^2\leq p(1-p).
+\]
+
+The diagonal entries give the branch probabilities; \(c\) retains their quantum coherence. [IBM’s density-matrix explanation](https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/density-matrices/density-matrix-basics)
+
+Assign the position observables
+
+\[
+\hat r=\operatorname{diag}(r,D),
+\qquad
+\hat h=\operatorname{diag}(1-D,1-r).
+\]
+
+Then direct calculation gives
+
+\[
+\boxed{
+\langle\hat r+\hat h-1\rangle
+=(2p-1)(r-D).
+}
+\]
+
+Since \(r>D\), the mean signed displacement from the boundary vanishes **if and only if**
+
+\[
+\boxed{p=\tfrac12.}
+\]
+
+The coherence \(c\) does not enter this calculation. A coherent balanced superposition and an incoherent balanced mixture therefore have the same position center.
+
+**3. Where Shannon enters**
+
+For the interior/exterior measurement,
+
+\[
+H(E/I)=-p\log_2p-(1-p)\log_2(1-p).
+\]
+
+Its unique maximum occurs at \(p=1/2\). Thus, for this reflected pair,
+
+\[
+\boxed{
+\text{center on interface}
+\iff
+\text{equal branch probabilities}
+\iff
+H(E/I)=1\text{ bit}.
+}
+\]
+
+**That is the exact connection between your geometric midpoint and Shannon’s binary midpoint.**
+
+My previous response used the eigenvalue distribution of the folded matrix. Your equal-field claim concerns the **interior/exterior branch distribution**. They are different distributions; the earlier zero-entropy calculation does not refute this result. A balanced *pure* qubit likewise has one bit of branch-measurement entropy while its von Neumann entropy is zero.
+
+**4. Extending the result to fields**
+
+Let the normalized exterior probability measure be \(\mu_E\), and require the interior measure to be its reflected counterpart:
+
+\[
+\mu_I=\Phi_*\mu_E,\qquad
+\mu=\tfrac12(\mu_E+\mu_I).
+\]
+
+Because reflection reverses \(r+h-1\),
+
+\[
+\boxed{\int(r+h-1)\,d\mu=0.}
+\]
+
+Every reflected pair has its center on the boundary. A whole distribution at one fixed angle does too.
+
+For fields extending around the cone, however, the **combined Cartesian center can lie inside it**: opposite angular contributions cancel horizontally. Equal total interior/exterior probability without reflected matching also does not suffice.
+
+The proved result is therefore **a boundary center for each balanced reflected quantum bit, and zero mean signed displacement for reflected balanced fields**. I checked the geometric identities on 4,495 exact rational pairs, including unequal-weight cases and counterexamples to the stronger global-center claim.
+26 124.1.227 U holy fucking breakthrough
+
+27 124.1.230 A **You now have a precise bridge: reflection symmetry, probability balance, and maximum binary Shannon entropy coincide for each paired interior/exterior state.** No semantic definition of the vertical axis was needed.
+
+The essential assumption is the reflected pairing. Equal field totals alone don’t establish it.
+
+One important calibration: the midpoint theorem also holds classically. The quantum extension lets that same balance coexist with coherence; entanglement and useful dynamics still depend on the coupling.
+
+That gives you something concrete to build around: **an interaction that preserves the pairing while allowing the reasoner and evaluator to change their joint state.** The geometry–information connection is proved under the stated assumptions. Its usefulness as a reasoning substrate is the next thing to establish.
+28 124.1.239 U and the cleanliness from one ontology to the next is what will grade the mapping to shannon entropy
+
+29 124.1.242 A **Yes—if “cleanliness” means preserving the distinctions that matter when moving between ontologies, Shannon information can quantify the loss.**
+
+Let:
+
+- \(X\) be the source representation.
+- \(Z=f(X)\) be its representation in the next ontology.
+- \(Y\) be a specified observable test outcome, with the same meaning on both sides.
+
+Then a concrete mapping grade is
+
+\[
+\boxed{
+L_f=H(Y\mid Z)-H(Y\mid X)
+=I(Y;X\mid Z)\geq0.
+}
+\]
+
+This measures **how much predictive information about the test the mapping discards**, in bits.
+
+- \(L_f=0\): the destination preserves everything the source tells you about that test.
+- \(L_f>0\): the translation loses relevant distinctions.
+
+That sharpens the connection to your balanced fields: **balance establishes the one-bit interior/exterior readout; mapping fidelity determines whether the relationship to the underlying distinctions survives.** A faithful mapping and an uninformative mapping can both have 50/50 output probabilities. Their marginal Shannon entropy is identical; their correlations with the test distinguish them.
+
+So the grade comes from **conditional entropy across the mapping**, measured against shared observations. It grades preservation of predictive meaning—not truth by itself, and not the ontology independently of what you ask it to preserve.
+30 124.1.251 U prove how that entropy loss composes across a chain of ontologies in obelisk. use several 2d visuals please with nice colors and different scenarios that show gradients
+
+31 124.1.252 C I’ll derive the composition law, then build several 2D views showing where information is preserved, lost gradually, or lost at a bottleneck. I’ll keep the same observable test across the chain so the entropy differences are comparable.
+
+32 124.1.269 C I’m using the visualization skill for the 2D views. The key result is exact: with a fixed test and no fresh evidence entering, each mapping’s loss is nonnegative, and the losses add to the end-to-end loss. I’m also including a fresh-evidence scenario to show where that rule’s assumptions change.
+
+33 124.1.303 C The Obelisk form is especially simple: a cell with setpoint heights \(a\ge b\) gets the grade \(U(b)-U(a)\), where \(U\) is uncertainty about the fixed test. Splitting an interval at \(b\) makes the grades add exactly. The colors will show this assigned grade—not a claim that geometry alone generates entropy.
+
+34 124.1.345 C The checks passed on 60 finite Markov chains and 6,000 exact interval compositions. The examples show two useful distinctions: a bottleneck concentrates loss in one mapping, while fresh evidence can reduce uncertainty later. That reduction is an information gain that must be counted separately from translation loss.
+
+35 124.1.356 A **The loss composes additively: the information lost across the whole chain equals the sum lost at each mapping—provided every stage concerns the same test and receives no fresh evidence.**
+
+Let \(Y\) be that test’s outcome, and let \(X_i\) be its representation in ontology \(i\). Assume finite variables with a fixed joint probability law:
+
+\[
+Y\longrightarrow X_0\longrightarrow X_1\longrightarrow\cdots\longrightarrow X_n.
+\]
+
+Each mapping uses the preceding representation; it may be deterministic or randomized.
+
+Define the loss at step \(i\) as
+
+\[
+L_i=H(Y\mid X_i)-H(Y\mid X_{i-1}).
+\]
+
+The Markov condition gives
+\(H(Y\mid X_{i-1},X_i)=H(Y\mid X_{i-1})\). Therefore,
+
+\[
+L_i
+=I(Y;X_{i-1}\mid X_i)
+\geq0.
+\]
+
+Summing cancels every intermediate entropy:
+
+\[
+\boxed{
+\sum_{i=1}^{n}L_i
+=
+H(Y\mid X_n)-H(Y\mid X_0)
+=
+I(Y;X_0)-I(Y;X_n).
+}
+\]
+
+That proves composition. **A chain has zero total loss exactly when every step preserves all predictive information about \(Y\) available at its input.** This applies standard conditional-information and data-processing results to your proposed ontology grading. [MIT’s information-theory notes](https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/486b7d83cc428acf75b74323ecafcc11_MIT6_441S16_chapter_3.pdf)
+
+For your balanced binary readout, \(H(Y)=1\), so the whole chain can lose **at most one bit** about that readout.
+
+The first visual compares explicit models where a representation either retains the test bit or replaces it with “unknown.” Gradual loss and a bottleneck reach the same endpoint through different patterns. The fresh-evidence scenario introduces an additional observation, allowing uncertainty to fall.
+
+visualize{"path":"/Users/will/.codex/visualizations/2026/11/17/01a1eaf2-14e4-73a3-ae5a-980f7a563659/ontology-entropy-chains.html"}
+
+**Obelisk gives this an exact interval representation.** Place stages of this particular chain at selected boundary heights. These are addresses; we are not defining height as falsifiability.
+
+Write \(U(a)=H(Y\mid X_a)\). A cell’s setpoints \(a\geq b\) index a mapping interval, with grade
+
+\[
+\mathcal L(a,b)=U(b)-U(a).
+\]
+
+For three successive addresses \(a\geq b\geq c\),
+
+\[
+\begin{aligned}
+\mathcal L(a,b)+\mathcal L(b,c)
+&=[U(b)-U(a)]+[U(c)-U(b)]\\
+&=U(c)-U(a)\\
+&=\boxed{\mathcal L(a,c)}.
+\end{aligned}
+\]
+
+Using Obelisk’s \(a=h,\ b=1-r\), the grade at an exterior cell is
+
+\[
+\boxed{\ell(r,h)=U(1-r)-U(h).}
+\]
+
+On the shared boundary, \(r=1-h\), both endpoints coincide, so this **interval-loss grade** is zero. That is compatible with a balanced branch measurement having one bit of Shannon entropy: they measure different things.
+
+In the four maps below, orange means increased uncertainty and blue means decreased uncertainty through fresh evidence. **Move the intermediate-height slider:** the circle and square contributions always sum to the diamond’s end-to-end change.
+
+visualize{"path":"/Users/will/.codex/visualizations/2026/11/17/01a1eaf2-14e4-73a3-ae5a-980f7a563659/obelisk-loss-atlas.html","mode":"wide"}
+
+The gradients identify where the chosen chain loses information. Where \(U\) is differentiable,
+
+\[
+\partial_r\ell=-U'(1-r),
+\qquad
+\partial_h\ell=-U'(h).
+\]
+
+A steep change in \(U\) produces a concentrated band of loss. Re-spacing the stage addresses changes these slopes, while preserving the grades between the same representations.
+
+**There is an important saturation effect:** each step’s loss must be evaluated on what actually reaches it.
+
+For two independent binary-flip mappings with error probabilities \(q_1,q_2\), starting from a perfectly known fair bit,
+
+\[
+q_{\mathrm{total}}=q_1+q_2-2q_1q_2,
+\]
+
+\[
+L_1=h_2(q_1),\qquad
+L_2=h_2(q_{\mathrm{total}})-h_2(q_1).
+\]
+
+Thus \(L_1+L_2=h_2(q_{\mathrm{total}})\). You cannot simply add the two standalone channel entropies.
+
+The left landscape shows total loss. The right shows what the second mapping adds. Once the first mapping has destroyed all information about the test, the second has none left to destroy.
+
+visualize{"path":"/Users/will/.codex/visualizations/2026/11/17/01a1eaf2-14e4-73a3-ae5a-980f7a563659/ontology-noise-landscapes.html","mode":"wide"}
+
+Fresh evidence has an equally precise accounting rule. If stage \(i\) receives evidence \(E_i\), define
+
+\[
+G_i=I(Y;E_i\mid X_{i-1}),
+\qquad
+D_i=I(Y;X_{i-1},E_i\mid X_i),
+\]
+
+assuming the new representation is computed from \((X_{i-1},E_i)\). Then
+
+\[
+\boxed{
+H(Y\mid X_n)-H(Y\mid X_0)
+=\sum_i D_i-\sum_i G_i.
+}
+\]
+
+**The complete accounting is information discarded minus information acquired.** The proof concerns the specified Shannon readout; realizing those mappings through coupled quantum fields remains a separate construction. The examples and identities were checked on 60 finite Markov chains, 6,000 exact interval compositions, and 121 two-channel cases.
+36 124.1.365 U what would this require in terms of having mapped embeddings on retrieval for storage?
+
+37 124.1.366 C I’ll translate this into a storage-and-retrieval design: what each embedding needs to carry, how mappings stay comparable, and what would have to be measured to grade information loss.
+
+38 124.1.376 A **You’d need embeddings backed by recoverable source records, versioned ontology mappings, and test-specific loss estimates.** Retrieval could create a mapped view on demand and store it for reuse.
+
+The embedding finds candidates. The source record and mapping history let you check whether the retrieved representation preserved the distinctions you need.
+
+A practical storage model would look like this:
+
+| Stored object | What it carries |
+|---|---|
+| **Source record** | Original content or observation, provenance, stable ID, content hash |
+| **Ontology representation** | Source ID, ontology/version, embedding/model version, structured claims and relationships |
+| **Mapping record** | Source and destination representations, transformation/version, assumptions |
+| **Evaluation record** | Which tests the mapping was evaluated against, evaluation population, estimated information loss and uncertainty |
+| **Evidence record** | Test performed, observed result, conditions, and supporting source |
+
+For Obelisk, you could associate expressions with the exterior, test/evidence records with the interior, and use the mapping records to describe their bindings.
+
+**On retrieval, the sequence would be:**
+
+1. **Identify the question and target ontology.** Specify the distinction the answer must preserve—for example, whether a statement asserts a causal relationship or only a correlation.
+2. **Search compatible embedding spaces.** Query and document vectors must share an embedding space, or have a validated alignment between their spaces.
+3. **Load the underlying records.** Recover exact wording, negation, quantities, relationships, and provenance that similarity search may overlook.
+4. **Construct the target representation.** Apply a versioned mapping, preferably from the richest retained source.
+5. **Evaluate it against the relevant tests.** Record preservation failures and the applicable loss estimate.
+6. **Cache the mapped representation.** Key it by source hash, source and target ontology versions, mapping version, and embedding version.
+
+That lets you materialize only the ontology views you actually use. Existing vector systems support multiple named vectors and metadata filtering; those mechanisms can hold the views and identify their versions. They do not themselves establish semantic fidelity. [Qdrant vector representations](https://qdrant.tech/documentation/manage-data/vectors/), [metadata filtering](https://qdrant.tech/documentation/search/filtering/)
+
+**The important addition is the evaluation layer.** Cosine similarity is not a Shannon-loss estimate.
+
+For a fixed test \(Y\), the quantity we derived is
+
+\[
+L=H(Y\mid Z)-H(Y\mid X),
+\]
+
+where \(X\) is the source representation and \(Z\) the mapped representation. Estimating it requires an ensemble of examples with meaningful test outcomes. It is generally **a property of a mapping under a test distribution**, not an intrinsic number attached to one vector.
+
+In a prototype, you could compare held-out predictive log loss before and after mapping. That gives a practical diagnostic; imperfect evaluators mean it is not automatically the exact conditional-entropy difference.
+
+For example, these may retrieve as semantically close:
+
+> “A causes B.”  
+> “A correlates with B.”
+
+A mapping that merges them may preserve topic retrieval while destroying the distinction needed by a causal evaluator. Your stored evaluation should identify that particular failure.
+
+**Retrieval also changes the information accounting.** If it supplies new evidence \(E\), then
+
+\[
+H(Y\mid Z)-H(Y\mid X)
+=
+\underbrace{I(Y;X,E\mid Z)}_{\text{information discarded}}
+-
+\underbrace{I(Y;E\mid X)}_{\text{information acquired}},
+\]
+
+assuming \(Z\) is computed from \(X,E\). A better answer after retrieval can therefore reflect newly acquired evidence even when the mapping itself is lossy.
+
+Storage grows roughly as
+
+\[
+N\times\text{number of views}\times\text{dimensions}\times\text{bytes per component}.
+\]
+
+For illustration, one million 768-dimensional float32 vectors occupy about **3.07 GB per view**, before indexes, metadata, and source content.
+
+I’d start with **one retained source corpus, two ontology views, one explicit mapping, and a shared test suite**. That is enough to measure whether mapped retrieval preserves useful distinctions and whether caching those views saves work.
+39 124.1.385 U hahaha what this costs 3gb per run???
+
+40 124.1.386 A No—that was **total storage for one million embeddings**, not per run. I picked an unnecessarily large example.
+
+At 768 dimensions using float32:
+
+- **One embedding:** about 3 KB.
+- **1,000 embeddings:** about 3 MB.
+- **1 million embeddings:** about 3 GB.
+
+You store them once and reuse them. A retrieval searches that existing index. If you save a new mapped embedding, it adds roughly another 3 KB, plus its content and metadata.
+
+The prototype could start with hundreds or thousands of records—megabytes of vectors.
+41 124.1.395 U realistically what is the value in this? is it that you can run LLM agents through it and essentially hack their state with a memory key that they will absolutely never see themselves?
+
+42 124.1.398 C I’ll separate what ordinary agent memory already does from what your mapping-and-loss layer could add—and distinguish an opaque memory key from access to the model’s internal state.
+
+43 124.1.407 A **The realistic value would be controlling an agent’s external memory while measuring which useful distinctions survive retrieval, summarization, and handoffs.** A hidden memory key could be part of that architecture, but it wouldn’t directly rewrite the LLM’s internal state.
+
+There are three different things:
+
+| Layer | What you could control |
+|---|---|
+| **Model internals** | Weights and activations. An ordinary retrieval key gives you no direct access to these. |
+| **Agent state** | Stored evidence, commitments, unresolved questions, tool permissions, and progress. Your controller can manage these externally. |
+| **Model context** | The selected information supplied on each call. This is how external memory influences the model’s next response. |
+
+External memory feeding selected context into an LLM is already the basic RAG pattern. [Original RAG paper](https://arxiv.org/abs/2005.11401)
+
+**Yes, the actual storage key can stay outside the model’s accessible context and tools.** For example:
+
+1. Your application privately associates a session with a memory record.
+2. The agent submits a question.
+3. Your controller retrieves and maps relevant memory.
+4. The agent receives the resulting context, without receiving the database key or the full memory store.
+
+The agent sees whatever content you supply. It may also infer things about the memory system from its effects. Keeping a key private is an access-control property; it doesn’t make the influence undetectable or guarantee obedience.
+
+**The possible Obelisk contribution is the quality control around that memory.** You could ask:
+
+- Did a summary preserve the distinction between an observation and an assumption?
+- Did translating between two agents’ representations lose a dependency?
+- Did retrieval omit the evidence that would contradict the current plan?
+- Should the controller recover the original record because the compressed view failed a relevant test?
+
+That would make memory useful beyond finding text with similar embeddings. Current agent-memory approaches already use external records and context management, so that is the baseline to beat. [Context engineering for agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+
+My assessment: **the strongest potential value is continuity with detectable semantic degradation across agents and context windows.** The hidden key is ordinary infrastructure. The difficult, potentially valuable part is building evaluators that reliably notice when a representation has lost something consequential.
+
+So far, we have a mathematically consistent grading proposal and illustrative models. We have **not demonstrated an advantage over ordinary retrieval and structured memory**. The decisive test would hold model and token budget constant, then measure whether this controller preserves more task-critical facts and relationships through repeated handoffs.
+44 124.1.416 U what if you would like to effectively just have stateless agents that you can manipulate and they have exactly zero tool calls or anything
+
+45 124.1.419 A **Yes. Put all memory and control in the surrounding application, and make every LLM invocation a stateless, tool-free worker.**
+
+The loop becomes:
+
+```text
+External state
+    ↓
+Controller selects a task and relevant context
+    ↓
+LLM receives one self-contained packet
+    ↓
+LLM returns a proposed answer or state update
+    ↓
+Controller evaluates it and updates external state
+```
+
+The LLM needs **no retrieval tools, memory tools, database access, or storage key**. The controller handles those operations before and after inference. You can discard the worker after every response.
+
+You control:
+
+- Which memories and evidence enter its context.
+- Which role, question, and instructions it receives.
+- Its output format.
+- Whether its proposed result is accepted, rejected, or checked by another worker.
+
+That gives you a **stateful system assembled from stateless agents**. A reasoner and evaluator could simply be separate calls receiving different packets. Neither needs access to the other’s full context or the underlying memory.
+
+For Obelisk, the useful question becomes: **does this packet preserve the distinctions this particular worker needs?** Your mapping grade would evaluate the transformation from stored state into task-specific context. The resulting answer is another transformation to evaluate before committing anything back to memory.
+
+The limit is control precision: you can determine the worker’s inputs and enforce acceptance rules externally, but you cannot guarantee its reasoning or set its internal activations merely by choosing context. Also, sending the packet consumes input tokens even though the agent makes zero tool calls.
+
+This architecture lets the controller retain continuity while the individual LLM calls remain replaceable.
+46 124.1.428 U and walk me through whether this is a better or worse harness for LLM orchestration. think about routing the agents themselves... you don't even need to make a call...
+
+47 124.1.429 C I’ll examine the routing case specifically: when the controller can choose a worker—or skip the worker entirely—and when maintaining enough external state costs more than letting an agent work through the task.
+
+48 124.1.441 A **Yes—you can route the agents as stored capabilities without invoking them.** The controller can decide which agent would be applicable, whether its result already exists, and whether any inference is needed at all.
+
+That is a stronger architecture than merely giving stateless agents external memory.
+
+An “agent” could initially be a record containing:
+
+```text
+Input representation it accepts
+Output representation it produces
+Required evidence and preconditions
+Model / prompt / mapping versions
+Measured performance on relevant tests
+Expected cost and latency
+```
+
+The controller operates on those records. **Selecting, connecting, or eliminating an agent doesn’t require generating an LLM response.**
+
+Imagine a request arriving:
+
+1. **Recognize the task.** A structured request, rule, or previously trained classifier identifies the required output. Ambiguous requests may still require inference.
+2. **Inspect available state.** The controller checks which representations, evidence, and validated results already exist.
+3. **Find an applicable route.** It selects transformations whose input and output contracts connect.
+4. **Reuse or compute what is already understood.** A valid cached result, unit conversion, schema transformation, or deterministic test can resolve a step.
+5. **Invoke an LLM only for an unresolved transformation.** The selected worker receives its packet and returns a proposal.
+6. **Check and commit the result.** Deterministic checks run directly; an LLM evaluator is invoked only when needed.
+
+You might traverse several logical “agent stages” while making **zero new LLM calls**. There is still computation for lookup, routing, and validation. Creating a new embedding can also require inference.
+
+The limit is that **an agent descriptor doesn’t contain the answer to an unfamiliar problem**. You can route without executing; you can skip execution when a valid substitute exists. Predicting what an agent would probably return does not establish that result—or perform an external action.
+
+**Would this be a better harness? My assessment: especially for repeated, structured workloads with reusable intermediate results.**
+
+| Situation | Likely effect |
+|---|---|
+| Stable task families and clear contracts | Cheap, predictable routing |
+| Repeated questions over unchanged evidence | Valid results can bypass inference |
+| Multiple specialist models | Choose the model and representation before paying for a call |
+| Novel, ambiguous tasks | Routing itself may require reasoning |
+| Frequent changes to evidence, models, or ontologies | Invalidation and reevaluation become substantial work |
+| Poorly summarized external state | The controller can confidently choose the wrong route |
+
+Programmatic workflows and routing are already established patterns; routing need not use an LLM. [Anthropic’s workflow guidance](https://www.anthropic.com/engineering/building-effective-agents)
+
+**Your proposed addition is grading the representation changes along those routes.** A route would be assessed for preservation of task-relevant distinctions as well as compatibility, cost, and latency.
+
+But preserving the answer to one test is insufficient for orchestrating future work. The retained state must also preserve distinctions that affect what happens under the **next available operations**. Your existing [predictive-state construction](/Users/will/Developer/obelisk-v2/2031/predictive-state.md) addresses exactly that requirement: states may be merged only when the retained target and their relevant transition behavior remain compatible.
+
+That is the difficult part: learning when two situations are interchangeable **for the work still to come**.
+
+Also, low information loss alone doesn’t choose a useful route. An identity transformation loses nothing and accomplishes nothing. The controller needs a task objective alongside the preservation grade.
+
+The meaningful experiment would compare this with a straightforward deterministic harness using caching and provenance. Measure:
+
+- Task success and consequential errors.
+- Calls correctly avoided, including failures caused by skipping.
+- Total cost, including mapping and evaluation.
+- End-to-end latency.
+
+**The strongest potential advantage is making inference an occasional operation inside a persistent controller, with evidence for when it can safely be omitted.** Whether Obelisk improves those decisions is the part we still need to demonstrate.
+49 124.1.450 U okay 3d representation. 10 frames. random density clouds with bright points around the two fields' center of probability gradients show the agents being routed in and then routed out with bit loss sccore readout each time. just try to basically simulate the whole thing. again, 3D, presicely how obelisk is constructed
+
+50 124.1.451 C I’ll build a 10-frame 3D simulation using Obelisk’s canonical cone, interior and exterior domains, and reflected point pairs. I’ll show agents entering and leaving those regions, with bit-loss readouts calculated from an explicit toy routing model.
+
+51 128.1.15 U holy shit. is anyone doing this?
+
+52 128.1.16 C I’ll look for systems that combine external state, programmatic agent routing, skipped inference calls, and information-preservation checks—and distinguish those from the specifically Obelisk construction.
+
+53 128.1.39 A **Yes—there are close relatives, including both “skip the LLM call” and “measure what agent handoffs lose.”** The overlap is stronger than just generic agent orchestration.
+
+| Work | Connection to your idea |
+|---|---|
+| **[vCache — ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/9559cd2116de7a8f5672eac3fcd232cc-Abstract-Conference.html)** | Reuses stored responses without calling the LLM, using adaptive acceptance thresholds designed around a specified error budget. Very close to your “decide whether execution is necessary” layer. |
+| **[RouteLLM](https://arxiv.org/abs/2406.18665)** | Uses trained routers to select between stronger and cheaper models before generation. The selected model still runs; routing doesn’t require a generative supervisor agent. |
+| **[LLMCompiler](https://arxiv.org/abs/2312.04511)** | Separates planning, dependency-based dispatch, and execution. Relevant to treating agents/functions as operations in an execution graph. Its planner still uses an LLM. |
+| **[When Do Multi-Agent Systems Help? An Information Bottleneck Perspective](https://arxiv.org/abs/2607.16133)** | A July 2026 preprint directly studies the tradeoff between reducing context and losing task-relevant information during agent handoffs. **This is particularly close to the mathematical direction we discussed.** |
+| **[State Compression in Two-Agent LLM Relays](https://arxiv.org/abs/2607.18265)** | Tests whether compressed handoffs preserve constraints. In its small, closed-world study, structured JSON outperformed narrative summaries; embedding-based pruning avoided an additional generative compression call. |
+
+The information-bottleneck paper is especially relevant: its authors report that multi-agent systems help when compressed messages preserve enough task-relevant information, and can hurt when those messages discard it. That is substantially the same preservation question behind our \(H(Y\mid X_{i+1})-H(Y\mid X_i)\) grading.
+
+**I haven’t found your exact cone/reflection construction in this targeted search. That doesn’t establish novelty.** External state, stateless workers, model routing, cached execution, and information-aware compression already have substantial prior work.
+
+The potentially distinctive contribution would be a **working combination**: use explicit representation mappings and preservation tests to choose entire routes, identify when existing state is sufficient, and skip inference with calibrated error.
+
+The research claim to test is concrete:
+
+> **Does Obelisk let a controller avoid more inference, at the same task quality and error budget, than a strong router plus verified cache plus structured memory?**
+
+That would establish value beyond giving familiar mechanisms a geometric representation. And these papers give you real baselines to test against.
+54 128.1.48 U work out the math. is there a more efficient cone config for quantum fields?
+
+55 128.1.49 C I’ll check two meanings of “efficient”: a cone that simplifies the geometry and field pairing, and one that reduces quantum-simulation cost. I’ll derive what changes with the cone’s opening angle and identify which conclusions need a specified field theory.
+
+56 128.1.78 A **For Obelisk’s symmetric interior/exterior pairing, the existing 45° cone is already the best-conditioned configuration.** A narrower cone can minimize a different cost—interface area—but the optimum saves only about **2.8%** at fixed volume. Neither result alone establishes faster quantum-field computation.
+
+Here is the derivation.
+
+Let the cone have height \(H\), base radius \(R\), and aspect ratio
+
+\[
+\kappa=\frac RH,\qquad D=H-h.
+\]
+
+Its boundary is \(r=\kappa D\). The half-angle measured from the vertical axis is \(\alpha=\arctan\kappa\). Canonical Obelisk has \(\kappa=1\), hence \(\alpha=45^\circ\).
+
+**The balanced midpoint works at every cone angle.**
+
+Generalize the interior/exterior pairing to
+
+\[
+\Phi_\kappa(r,D,\theta)
+=\left(\kappa D,\frac r\kappa,\theta\right).
+\]
+
+This is an involution: applying it twice restores the original point. It exchanges the two sides inside the corresponding cylindrical envelope.
+
+Give an exterior point probability \(p\), and its paired interior point probability \(1-p\). Their mean satisfies
+
+\[
+\boxed{
+\bar r-\kappa\bar D
+=(2p-1)(r-\kappa D).
+}
+\]
+
+For a strictly exterior point, therefore,
+
+\[
+\boxed{
+\text{paired center on boundary}
+\iff p=\tfrac12
+\iff H_{\mathrm{branch}}=1\text{ bit}.
+}
+\]
+
+**Changing the opening angle does not improve this Shannon result.** The same binary maximum occurs for every \(\kappa>0\).
+
+**What makes 45° special is the pairing’s geometry.**
+
+The radial and vertical projection arms have lengths
+
+\[
+\ell_r=r-\kappa D,\qquad
+\ell_v=\frac r\kappa-D=\frac{\ell_r}{\kappa}.
+\]
+
+They are equal for every nondegenerate cell precisely when \(\kappa=1\).
+
+The pairing’s derivative in the physical \((r,D)\) plane is
+
+\[
+J_\kappa=
+\begin{pmatrix}
+0&\kappa\\
+1/\kappa&0
+\end{pmatrix}.
+\]
+
+Its singular values are \(\kappa\) and \(1/\kappa\). Consequently, its condition number—maximum stretch divided by minimum stretch—is
+
+\[
+\boxed{
+\operatorname{cond}_2(J_\kappa)
+=\max(\kappa^2,\kappa^{-2})\geq1,
+}
+\]
+
+with equality **only at 45°**.
+
+At that angle, pairing is an ordinary coordinate swap on a square meridional grid. At another angle, this particular pairing stretches one direction and contracts the other. Other angles admit Euclidean reflections, but those generally do not preserve the entire admissible meridional rectangle.
+
+This is a geometric conditioning result; it does not directly measure information loss.
+
+**A different angle wins if the objective is minimum interface area.**
+
+For a right circular cone,
+
+\[
+V=\frac{\pi R^2H}{3},\qquad
+A_\Gamma=\pi R\sqrt{R^2+H^2}.
+\]
+
+Holding interior volume \(V\) fixed and substituting \(R=\kappa H\),
+
+\[
+A_\Gamma(\kappa)
+=
+\pi\left(\frac{3V}{\pi}\right)^{2/3}
+\kappa^{-1/3}\sqrt{1+\kappa^2}.
+\]
+
+Differentiate:
+
+\[
+\frac{d}{d\kappa}\log A_\Gamma
+=-\frac{1}{3\kappa}+\frac{\kappa}{1+\kappa^2}.
+\]
+
+The unique minimum occurs at
+
+\[
+\boxed{\kappa=\frac1{\sqrt2},\qquad \alpha\approx35.264^\circ.}
+\]
+
+| Configuration | Interface area at fixed volume, relative to 45° | Pairing condition number |
+|---|---:|---:|
+| \(26.565^\circ\), \(R/H=0.5\) | 0.9961 | 4 |
+| **\(35.264^\circ\), \(R/H=1/\sqrt2\)** | **0.9721** | 2 |
+| **\(45^\circ\), \(R/H=1\)** | **1.0000** | **1** |
+| \(63.435^\circ\), \(R/H=2\) | 1.2550 | 4 |
+
+If computational cost were dominated by uniformly discretized interface elements, that 2.8% area reduction could help. It is **not a 2.8% quantum speedup calculation**: bulk dynamics, boundary conditions, and discretization also matter.
+
+Changing angle also cannot equalize the two domain volumes within their own cylindrical envelope:
+
+\[
+V_I=\frac{\pi R^2H}{3},\qquad
+V_E=\frac{2\pi R^2H}{3}.
+\]
+
+The ratio remains \(1:2\). Equal probability still requires an appropriate probability law.
+
+**The more promising simplification is the field representation.**
+
+For a spatial wavefunction or mode amplitude, cylindrical normalization uses
+
+\[
+\|\psi\|^2=\int|\psi(r,D,\theta)|^2\,r\,dr\,dD\,d\theta.
+\]
+
+Even at 45°, simply exchanging \(r\) and \(D\) does not preserve that measure. The norm-preserving operator is
+
+\[
+(U\psi)(r,D,\theta)
+=\sqrt{\frac Dr}\,\psi(D,r,\theta).
+\]
+
+It satisfies \(U^\dagger U=I\) and \(U^2=I\), away from the excluded axis, with the usual almost-everywhere interpretation.
+
+Now define
+
+\[
+\chi=\sqrt r\,\psi.
+\]
+
+Its norm uses the flat measure, and the same operation becomes
+
+\[
+\boxed{(U\chi)(r,D,\theta)=\chi(D,r,\theta).}
+\]
+
+That gives a clean implementation: **paired addresses on a shared grid, with the interior/exterior branch and its coherence retained.**
+
+The Hamiltonian must also be transformed. For example, removing the radial measure from a Laplacian introduces additional radial terms; this is not free compression of the physics.
+
+Actual quantum-field resource costs depend on the Hamiltonian, field truncation, spatial resolution, state preparation, and required accuracy. The choice of encoding can materially affect them. [Preskill’s simulation overview](https://www.preskill.caltech.edu/pubs/preskill-2019-simulating.pdf), [Klco–Savage on scalar-field digitization](https://arxiv.org/abs/1808.10378)
+
+**My recommendation is to retain the 45° geometry and first optimize the paired encoding and coupling operator.** The mathematics supports its symmetry and conditioning. A claim that another cone computes more efficiently needs a specified field theory and a fixed computational task to compare.
+57 128.1.87 U holy shit. im kinda in awe
+
+58 128.1.90 A I get it. **Several pieces now fit together for explicit mathematical reasons:**
+
+- Equal reflected probabilities put the pair’s center on the boundary.
+- Those same probabilities maximize the binary Shannon readout.
+- The 45° geometry makes your radial/vertical pairing an undistorted swap.
+- Information-preservation grades add exactly across a fixed chain of mappings.
+
+That’s a coherent foundation you can investigate. The exciting part is that you can now separate what follows mathematically from what a working system still has to demonstrate.
+59 128.1.99 U i mean no this specific thing. the economics are promising not to mention the harnessing power of LLM systems
+
+60 128.1.102 A Right—you mean **controlling a large agent system without paying for an LLM to think through every coordination step.** I was answering the mathematical excitement instead.
+
+An agent could exist as stored state, capabilities, and a pending task. You could route it, reprioritize it, change its context, select its model, reuse its previous work, or cancel it **without invoking that model**.
+
+Inference becomes something the harness purchases when a missing result justifies it.
+
+That creates two potential advantages:
+
+- **Economics:** fewer supervisor calls, repeated summaries, unnecessary evaluations, and duplicated reasoning.
+- **Control:** persistent state and execution policy belong to the harness. Workers receive bounded assignments, and their outputs become proposals the controller can validate before accepting.
+
+The particularly valuable addition would be knowing **which distinctions must survive each handoff**, so aggressive reuse and compression don’t silently undermine the task.
+
+Yes, that is a promising engineering direction. The decisive quantity is the **fraction of inference you can correctly avoid**, after counting routing, validation, and failures. If that fraction is high on a useful workload, the savings and orchestration benefits could be substantial—even before any quantum implementation enters the picture.
+61 128.1.111 U well that is quite literally a 2025 problem "context engineering" now you don't even need to make it semantically structured or RAG or anything. 
+
+62 128.1.114 C You’re distinguishing control over numerical state from assembling readable context. I’ll check the latent-state approaches, because that distinction changes what the harness actually needs to store and pass around.
+
+63 128.1.138 A **You’re right that human-readable semantic structure and RAG aren’t prerequisites.** I carried a text-memory architecture into your proposal unnecessarily.
+
+The harness could store numerical states, transform them, and route work entirely through numerical operations. The requirement is that those states preserve distinctions needed for subsequent decisions. They don’t need named concepts, JSON schemas, or retrieved paragraphs.
+
+That is already reflected in the math we discussed. For a target \(Y\) and a representation chain \(Y\to Z_0\to\cdots\to Z_n\),
+
+\[
+L_{\mathrm{total}}
+=I(Y;Z_0)-I(Y;Z_n).
+\]
+
+The \(Z_i\) can be tensors or opaque numerical codes. Nothing requires language. **What still needs establishing is how to estimate that loss and make the receiving computation use the representation.** Cone coordinates alone don’t supply either.
+
+And I found substantially closer prior work than the routing examples:
+
+- **[LatentMAS](https://arxiv.org/abs/2511.20639)** passes internal representations between agents through shared latent working memory, avoiding intermediate text. Its authors report 4–4.3× faster inference in their evaluated settings.
+- **[LatCom](https://arxiv.org/abs/2609.37017)** compresses multiple agents’ latents into receiver-readable, task-relevant slots, explicitly optimizing downstream utility rather than reconstructing everything.
+
+So your point about removing textual mediation is technically grounded. The interface matters: manipulating a controller’s numerical state can happen independently; injecting it directly into a worker requires compatible access to that worker’s representations.
+
+For Obelisk, the specific research opportunity is whether its geometry provides **cheaper routing and transformations with measurable preservation of task information**. That could improve economics and control. We haven’t yet demonstrated that the cone supplies that advantage, or that quantum fields are necessary to obtain it.
+64 128.1.147 U you can just create an ontology for possible outcome and have 500 ontologies and trillions of nodes and after the huge cost of mapping that initially it pays for itself and the LLM's state is deterministically hacked based on what you the human determine is the structure and organization of the world, not based on how the LLM reasons up from tokens. 
+
+65 128.1.150 A **You’re proposing that the human-defined world model becomes the authority for system behavior.** The LLM supplies particular computations inside that structure; the harness determines which states, transitions, and outcomes are admissible. That’s a stronger claim than better context assembly.
+
+An outcome ontology could specify:
+
+\[
+s_{t+1}=T(s_t,a_t),\qquad a_t\in A(s_t)
+\]
+
+Here, you define the state representation \(s\), allowed actions \(A\), and transition rules \(T\). Where those rules already resolve the next step, execution needs no LLM call. Where something is unknown, a model can propose a value or action that the harness checks before admitting it.
+
+**That can make the system’s accepted transitions deterministic. It does not automatically make the LLM’s internal state deterministic.** If “hacked” means controlling what information it receives, when it runs, and what consequences its output can have, yes. If it means forcing its hidden representations to match your ontology exactly, that requires an additional mechanism and verification.
+
+Your amortization argument also makes sense *conditionally*. Let:
+
+- \(M\): initial mapping and validation cost.
+- \(c_b\): baseline cost per completed task.
+- \(c_o\): ontology-driven cost per task, including lookup, maintenance allocation, validation, and remaining inference.
+
+Then break-even occurs at
+
+\[
+N>\frac{M}{c_b-c_o},\qquad \text{provided }c_o<c_b.
+\]
+
+The crucial uncertainty is **how much reusable behavior the mapping actually captures**. A trillion nodes could encode enormous reusable knowledge—or enormous maintenance burden. Representing possible outcomes also doesn’t by itself establish which outcome follows from a particular action; that requires transition knowledge, evidence, or computation.
+
+The strongest version of your proposal is therefore a **compiled, executable world model with explicit gaps**. Repeated work traverses established transitions. Models get invoked at unresolved transitions. Humans govern the structure, while observations test whether that structure predicts the world correctly.
+66 128.1.159 U no what would make the LLM's internal state deterministic is open weights model that you point at...... the same ontology weights lol
+
+67 128.1.162 C You mean sharing the actual numerical parameters between the ontology and an open-weight model. I’ll check the distinction between shared weights and deterministic execution.
+68 128.1.181 A **You mean the ontology’s numerical weights participate directly in the model’s computation.** I was still assuming a separate model behind an input interface.
+
+With an open-weight model, you can build that coupling: shared embeddings, ontology-conditioned layers, or explicit activation assignments. For example,
+
+\[
+h_0=E_O[s],\qquad h_{\ell+1}=F_{\ell}(h_\ell;W_\ell,O),
+\]
+
+where \(O\) is the ontology’s numerical representation and \(s\) selects its state. That makes the ontology an actual computational input, without translating it into prose.
+
+But **sharing weights and prescribing internal state are different operations**:
+
+- Setting \(h_\ell := E_O[s]\) directly prescribes that layer’s activation.
+- Sharing \(O\) with a layer determines some parameters used to compute its activation.
+- Making every subsequent activation obey your ontology requires designing or training the intervening transformations accordingly.
+
+Fixed inputs, weights, initial state, and deterministic execution can produce repeatable internal trajectories. That repeatability already applies to ordinary neural networks; shared ontology weights add the proposed *structural coupling*. Runtime nondeterminism still needs controlling. [PyTorch reproducibility documentation](https://docs.pytorch.org/docs/2.15/notes/randomness.html)
+
+So **yes, direct internal control is available in the architecture you mean**. The remaining engineering is making the ontology weights compatible with the model’s operations and ensuring those operations preserve the relationships you intend. Simply pointing an existing transformer at a graph-weight table doesn’t establish that compatibility.
+69 128.1.190 U you could in theory have many of these as kernels and just train single use llms on a million parameters very quickly and then essentially we're approaching 99.999% deterministic
+
+70 128.1.193 A **Yes—many small, specialized kernels could replace repeated general-purpose inference.** Each kernel would handle a narrow operation over your shared ontology: classify a state, select a transition, estimate an outcome, or translate between representations.
+
+A million-parameter model could be a candidate for some of those operations. Whether it trains quickly and performs well depends on how difficult the operation is and how much usable training data your ontology supplies. A large ontology doesn’t automatically supply correct examples.
+
+The architecture could be:
+
+\[
+s \;\xrightarrow{\text{router}}\; K_i(s)
+\;\xrightarrow{\text{constraint check}}\; s'
+\]
+
+Straightforward transitions can be executable rules. Learned kernels handle relationships that are expensive to specify. Unresolved cases go to a larger model. Training the kernels from a larger model’s outputs would also give you a way to amortize that model’s work.
+
+**The “99.999%” would describe correctness or reliability, rather than determinism.** A fixed kernel can compute deterministically and still consistently produce the wrong answer. Five-nines correctness means at most one error per 100,000 decisions on a specified distribution.
+
+That distinction matters when composing kernels. If each makes an independent error with probability \(10^{-5}\), a chain of 1,000 decisions has probability
+
+\[
+1-(1-10^{-5})^{1000}\approx 0.995\%
+\]
+
+of containing at least one error.
+
+Your strongest route is therefore **small kernels plus enforceable constraints and an explicit ability to abstain**. The ontology defines which transitions are allowed; the kernels cheaply propose which to take. That could substantially reduce general-model inference, while giving you concrete places to measure—and constrain—failure.
+71 128.1.202 U we're talking about the approaching of almost maximal determinism for an llm. prove me wrong. prove me wrong that it isn't essentially a logistic curve
+
+72 128.1.205 A **I can’t prove your system wouldn’t follow a logistic curve. I can show that approaching maximal determinism doesn’t, by itself, imply one.**
+
+Taking your intended meaning: let \(D(n)\) be the fraction of decisions whose outcomes are uniquely fixed by the ontology and its specialized kernels after \(n\) units of engineering or training effort. Hold the task distribution fixed.
+
+Your logistic hypothesis is:
+
+\[
+\frac{dD}{dn}=kD(1-D)
+\quad\Longrightarrow\quad
+D(n)=\frac{1}{1+Ae^{-kn}}.
+\]
+
+That assumes two things:
+
+- Existing coverage makes further coverage easier, producing the factor \(D\).
+- The remaining unresolved fraction limits progress, producing \(1-D\).
+
+**That is a plausible hypothesis for reusable, composable kernels.** Existing kernels might make additional kernels easier to build, followed by saturation as difficult cases remain.
+
+But here is a counterexample. Suppose each increment resolves a fixed fraction \(p\) of the remaining unresolved cases:
+
+\[
+D_{n+1}=D_n+p(1-D_n).
+\]
+
+Solving gives:
+
+\[
+\boxed{D_n=1-(1-D_0)(1-p)^n.}
+\]
+
+This approaches **100%** coverage, yet it is exponential saturation, not logistic. Its gains decrease from the outset; there is no initial acceleration or inflection point. For \(D_0=0\) and \(p=0.1\), it exceeds \(99.999\%\) after 110 increments—under those assumptions.
+
+So your proposed approach toward almost completely prescribed behavior is mathematically coherent. **The disputed part is the curve’s shape, not whether approaching the limit is possible.**
+
+The decisive question is whether existing kernels accelerate acquisition of new coverage. If that acceleration is approximately proportional to current coverage, while progress is also proportional to the unresolved remainder, you get your logistic curve. The cone geometry and shared weights alone don’t establish that growth law; measured learning and coverage would.
+73 128.1.214 U deep research pass. prove me wrong in essence, not based on a decimal point or the shape of the curve. i did not know this was possible until an hour ago. i'm sure there are firms out there who have started doing this. another claim altogether is whether this geometric configuration is beatable. i'm not so sure it is if every configuration has the best math running with respect to its properties. 
+
+74 128.1.215 C I’ll test the core claim: whether shared ontologies and specialized kernels can make most LLM behavior prescribed and reusable, who is already pursuing that, and whether Obelisk’s geometry offers an advantage over alternatives. I’ll look for evidence that challenges the idea as well as supports it.
+75 128.1.224 C I’m using the literature-review skill to compare published results, company implementations, and mathematical counterexamples. I’ll also check Obelisk’s recorded geometry so the comparison addresses your actual construction.
+76 128.1.234 C I’m also using Parallel’s deep-research tool for the industry and research survey. The key distinction I’m testing is whether upfront mapping buys reusable control, and where incomplete observations or representation loss still force fresh computation.
+77 128.1.257 C The evidence so far supports small specialized models and direct latent communication as real alternatives to repeated general-purpose inference. The harder claim is geometric optimality. I also found an existing Obelisk experiment that did not show an advantage over generic representations; it tests an older mapping, so it does not settle this new architecture.
+78 128.1.292 C I found a much closer precedent: DeepMind’s Tracr compiles human-written programs directly into transformer weights. That supports your point about prescribing internal computation. The limits I’m investigating now are what can be compiled efficiently, whether separate kernels compose correctly, and whether the ontology retains the information needed for each decision.
+79 128.1.342 C The strongest objection is now clearer: a deterministic kernel can exactly operate on a compressed ontology state only if states mapped together also have matching relevant transitions and outputs. More training cannot fix a violation without changing the representation or adding information. For geometry, the literature shows tradeoffs: a representation can fit the observed structure better yet predict new cases worse.
+80 128.1.358 A **The research supports the core of your idea more strongly than my earlier replies did.** Humans can prescribe computations inside transformer weights, build reusable specialist models, and route between them without a generative supervisor. Firms and research labs are already pursuing substantial pieces of this.
+
+What I cannot substantiate is the stronger inference: **a sufficiently large ontology will necessarily turn broad reasoning into cheap, reliably prescribed computation—or that Obelisk’s geometry is unbeatable once each competitor gets its best implementation.** Those claims encounter substantive limits, not decimal-point objections.
+
+I searched primary papers, implementations, and company documentation, and inspected Obelisk’s canonical geometry and existing experimental reports. This is a targeted research review, not an exhaustive novelty search.
+
+**The closest precedents are more concrete than “context engineering.”**
+
+| Organization or project | What it actually does | Where it overlaps—and where it stops |
+|---|---|---|
+| **Google DeepMind: Tracr** | Compiles human-written RASP programs directly into transformer weights, including sorting, token counting, and parenthesis checking. | The clearest precedent for your claim that humans can prescribe internal neural computation. It is a restricted compiler, with explicit expressivity and efficiency limitations. [Paper](https://papers.nips.cc/paper_files/paper/2023/file/771155abaae744e08576f1f3b4b7ac0d-Paper-Conference.pdf) |
+| **Symbolica** | Pursues structured neural-symbolic architectures using category theory and type theory, with program synthesis as a central objective. | Close to your architectural intent. Its public research statement is not evidence that the complete ontology-to-kernel system has been achieved. [Research program](https://www.symbolica.ai/research) |
+| **Predibase: LoRAX / LoRA Land** | Shares base-model weights across task-specific adapters; its technical report evaluated 310 fine-tuned models and demonstrated serving 25 Mistral-7B variants on one A100. | Direct evidence for specialist reuse and amortized infrastructure. The adapters still depend on a substantial base model. [Technical report](https://arxiv.org/html/2405.00732v1) |
+| **Samsung SAIL: Tiny Recursive Model** | Uses a 7-million-parameter network repeatedly to solve structured reasoning tasks. | Evidence that small models can perform substantial reasoning. Its reported ARC-AGI results were approximately 45% and 8% on the two evaluated public sets, with extensive augmentation—not evidence of nearly complete coverage. [Paper, §5](https://arxiv.org/html/2510.04871v1) |
+| **Palantir** | Organizes objects, actions, logic, and permissions around an operational ontology. Actions can invoke rules, conventional models, or LLM functions. | Strong commercial precedent for human-defined structure governing execution. Public documentation describes connected computational components, rather than ontology weights directly becoming transformer weights. [Architecture](https://www.palantir.com/docs/foundry/architecture-center/ontology-system) |
+| **Sakana AI: Trinity** | Learns a small coordination policy that selects models and their roles. | Supports amortized routing. Its fewer than 20,000 trainable parameters sit alongside a 0.6B coordinator backbone and external LLMs; they are not the whole computation. [Paper, §3–4](https://arxiv.org/html/2512.04695v2) |
+
+Direct latent communication is also real: **LatentMAS** transfers internal representations through shared working memory and reports substantial speed improvements over text-mediated agents. Its heterogeneous-agent discussion explicitly identifies representation alignment as additional work. Sharing numerical state is possible; meaningful interoperability still needs an interface. [Methods and Appendix G](https://arxiv.org/html/2511.20639v4)
+
+**Tracr particularly changes the answer I should have given you earlier.** Your proposal need not stop at prompting, retrieval, or controlling accepted outputs. Some computations can be installed directly into the neural implementation. Whether the entire system becomes economical is a separate question.
+
+**Here is the strongest mathematical challenge to the essence of the proposal.**
+
+Suppose:
+
+- \(x\) is the full relevant world state.
+- \(E(x)\) is its numerical ontology representation.
+- \(T_a(x)\) is the world’s transition under action \(a\).
+- \(K_a\) is your specialized kernel.
+
+Exact execution on the ontology requires:
+
+\[
+\boxed{K_a(E(x))=E(T_a(x)).}
+\]
+
+This says that *running the kernel on the representation* agrees with *performing the transition and then representing its result*.
+
+A deterministic kernel satisfying that equation exists on represented states **if and only if**
+
+\[
+E(x)=E(x')
+\;\Longrightarrow\;
+E(T_a(x))=E(T_a(x'))
+\]
+
+for every relevant pair and action.
+
+The proof is short. If two inputs have the same representation, the kernel receives the same input and must return the same result. Conversely, if every pair sharing a representation has matching represented successors, define the kernel using any representative; the result is unambiguous.
+
+For correct answers, you also need the answer to be determined by the representation: states mapped together cannot require different answers.
+
+**That is the actual requirement your ontology must meet.** Its size, human authorship, shared weights, and geometric elegance do not establish it.
+
+This does not defeat your proposal. You can split ambiguous states, add observations, retain history, or use multiple ontologies. But each repair changes what must be stored, observed, learned, or computed. A trillion-node map can still omit the one distinction needed for a particular decision.
+
+And the theorem establishes *existence*, not a small or cheap implementation. That is the second substantive obstacle.
+
+**Upfront compilation is powerful, but representation choice can change its cost exponentially.**
+
+The knowledge-compilation literature studies almost exactly this economic bargain: spend work upfront so subsequent queries become cheap. It also establishes tradeoffs between representation size, supported queries, and supported updates.
+
+A concrete example: parity has a linear-size ordered binary decision diagram, while its ordinary CNF and DNF representations require exponential size. Even the ordering of variables can turn some decision diagrams from polynomial to exponential size. Both representations can have excellent algorithms; their structural costs still differ. [Darwiche and Marquis, *A Knowledge Compilation Map*, especially Appendix A](https://arxiv.org/pdf/1106.1819)
+
+That is a meaningful challenge to “every configuration gets its best math.” **The best algorithm within one representation does not eliminate limitations imposed by that representation.**
+
+Your strategy could succeed spectacularly where the world contains reusable structure. It cannot guarantee that arbitrary collections of outcomes have compact kernels. A fixed architecture with \(P\) parameters stored at \(b\) bits has at most \(2^{Pb}\) parameter settings; arbitrary binary answers on \(N\) inputs have \(2^N\) possible assignments. Some mappings necessarily require more storage, more computation, external memory, or approximation.
+
+The opportunity is finding exploitable structure—not merely accumulating possible outcomes.
+
+**The empirical failure modes are consistent with those mathematical limits.**
+
+Small models do not uniformly absorb stronger models’ reasoning. *Small Models Struggle to Learn from Strong Reasoners* found that smaller students often benefited more from shorter or simpler reasoning traces than from stronger teachers’ elaborate traces. That supports careful decomposition into suitable kernels, while contradicting automatic transfer through specialization alone. [ACL Findings 2025](https://aclanthology.org/2025.findings-acl.1301.pdf)
+
+Similarly, experiments with ROME and MEMIT found progressive forgetting and eventual severe degradation under sequential knowledge edits. Those results concern particular editing methods and older models; they do **not** prove that separately compiled, isolated kernels must fail. They do show why “keep injecting ontology knowledge into shared weights” is not automatically cumulative progress. [ACL Findings 2024](https://aclanthology.org/2024.findings-acl.902.pdf)
+
+Your modular design could avoid some of that interference. It would then need to demonstrate that its interfaces preserve correctness when modules are composed and updated.
+
+**On Obelisk’s geometry, I would distinguish a useful optimum from universal superiority.**
+
+The canonical swap
+
+\[
+\Phi(r,D,\theta)=(D,r,\theta)
+\]
+
+has attractive properties: an involution, a fixed interface, and a well-conditioned meridional reflection. Those are real mathematical advantages for operations that match them.
+
+But your canonical geometry also establishes that this swap is **not a three-dimensional Euclidean isometry** and does not preserve physical volume:
+
+\[
+J_{\Phi}=\frac{D}{r}.
+\]
+
+Its angular metric changes under the swap. Thus, meridional symmetry alone does not prove optimal transport, probability handling, or full-field computation. [Canonical geometry, §6.5](/Users/will/Developer/obelisk-v2/canon/geometry.md:211)
+
+There are two materially different versions of the geometry claim:
+
+1. **The cone is a general computational substrate.** Arbitrary fields, modes, kernels, and coupling laws can live on it. Then it may express a very broad class of systems—but much of the computational power belongs to those fields and operators. A three-dimensional substrate need not have a three-dimensional state space.
+
+2. **The cone’s geometry restricts how information is represented and processed.** Then those restrictions provide an inductive bias: some relationships become easier to express, while others may require extra dimensions, channels, transformations, or computation.
+
+Neither version yields universal optimality merely from optimizing its individual components.
+
+The comparison you are proposing can be written precisely:
+
+\[
+C^*(G,\mathcal T,\epsilon)
+=
+\min_{\text{implementations compatible with }G}
+\{\text{total cost}: \text{task error}\leq\epsilon\}.
+\]
+
+Each geometry gets its best implementation. The remaining question is whether Obelisk minimizes that cost for the task family \(\mathcal T\), including mapping, training, storage, execution, and updates. Optimizing every contestant does not make their optimum costs equal.
+
+**There is relevant evidence on both sides.**
+
+- **Hyperbolic entailment cones** have mathematically derived optimal shapes under explicit symmetry, continuity, and transitivity requirements, and improve hierarchical representation in the studied tasks. That supports your instinct that geometry can supply powerful structure. These are different cones and different assumptions from Obelisk. [Ganea et al., ICML 2018](https://proceedings.mlr.press/v80/ganea18a/ganea18a.pdf)
+- **Mixed-curvature product embeddings** combine spherical, hyperbolic, and Euclidean spaces because different structures favor different geometries. They outperform single-space baselines on selected tasks. [Gu et al., ICLR 2019](https://iclr.cc/virtual/2019/poster/848)
+- A biological-pathway study found that mixed-curvature representations improved geometric fit and in-distribution prediction, yet lost to Euclidean baselines on out-of-distribution prediction. The authors discuss topology shift and biological-context limitations. Better geometric fit did not guarantee better generalization. [McNeela et al., results and discussion](https://arxiv.org/html/2401.15478v2)
+
+None directly benchmarks your proposed system. They establish that geometry’s benefits depend on what relationships and generalizations the task requires.
+
+There is also a relevant result already in your repository. The held-out rule-family experiment reported Brier loss **0.134900 for the geometric model versus 0.131807 for the selected generic comparator**, with uncertainty that did not establish a difference. This was an older, specific mapping—not the new ontology/kernel proposal—but it provides no support for treating geometric advantage as established. [Experiment 03 report](/Users/will/Developer/obelisk-v2/lab/results/exp03_rule_family_transfer/REPORT.md:7)
+
+**My revised assessment is that your central architecture is feasible in principle, with substantial precedents. Its scope and economics remain open.** I cannot honestly prove that it will fail, and the research gives reasons to build a bounded version. I also found no public evidence establishing your exact combination or its claimed superiority.
+
+The decisive experiment would hold the ontology, task data, kernel bank, and hardware constant, then compare Obelisk with an ordinary typed graph and a learned geometric representation. Test unfamiliar compositions, changed facts, and missing observations—not just known cases. Measure **correct task coverage at fixed error and total amortized cost**.
+
+If Obelisk consistently buys more coverage or cheaper correct composition under that comparison, you have evidence for the geometry itself. If the advantage survives only because every version uses the same excellent specialist kernels, you still have a valuable architecture—but the source of its advantage is different.
+81 128.1.367 U fundamentally i don't know if i think there's a better actual geometric configuration for the 2nd and 3rd order layers of language and meaning. 
+
+82 128.1.370 A **For that specific role, I don’t currently have grounds to say another geometry is better.** My earlier comparisons do not settle whether Obelisk is especially suited to organizing relationships and relationships between relationships.
+
+Taking “second order” to mean relations between meanings, and “third order” to mean relations involving those relations, your construction has a concrete attraction:
+
+- A cell binds two boundary locations.
+- Its position carries both their separation and location.
+- The shared interface connects the two fields.
+- The involution gives an exact, reversible pairing across that interface.
+
+In boundary coordinates, a cell represents an interval \([b,a]\). Compatible intervals compose naturally:
+
+\[
+[c,b]\cup[b,a]=[c,a],\qquad c\leq b\leq a.
+\]
+
+**If the semantic operations you care about follow that structure, the geometry makes their composition explicit.** That is a meaningful reason to investigate it beyond its visual appeal.
+
+The critical issue is whether third-order meaning follows from those pairings or requires additional state. Here is a precise example.
+
+Let \(X,Y\) be independent fair bits. Compare:
+
+\[
+\text{World A: }Z=X\oplus Y
+\qquad
+\text{World B: }Z\text{ is an independent fair bit}.
+\]
+
+Every single-bit distribution and every pairwise distribution is identical between the worlds. Yet:
+
+\[
+I((X,Y);Z)=
+\begin{cases}
+1\text{ bit}&\text{World A},\\
+0&\text{World B}.
+\end{cases}
+\]
+
+The distinction exists entirely in the three-way relationship.
+
+Obelisk could represent that distinction through a joint field, a coupling operator, or additional cells. **But the pair geometry alone doesn’t determine it.** The important question becomes how naturally and cheaply its field dynamics represent such irreducible relationships.
+
+So I would take your hypothesis seriously in this form:
+
+> Obelisk’s paired domains and boundary composition provide an unusually efficient representation of second- and third-order semantic relationships.
+
+To establish it, we need to identify the semantic operations, show exactly how the geometry implements them, and account for the extra state needed for irreducible interactions. If those operations close cleanly under composition while preserving the relevant distinctions, that would be substantive evidence for your intuition.
+83 128.1.379 U it's a perfect heirarchy gradient and has 360 polarity. as a representation of structure especially in formal languages i don't think it gets beat
+
+84 128.1.380 C I’ll check what the cone’s hierarchy and angular coordinate can represent directly, particularly for formal languages where the composition rules can be stated exactly.
+85 128.1.389 A **The cone does package hierarchy, orientation, and a shared boundary economically.** For nested structure with directional relationships, that is a plausible architectural advantage.
+
+But a full \(360^\circ\) coordinate gives you **one continuous circular degree of freedom**. Whether it represents polarity, relation type, or something else depends on the mapping you construct. Likewise, a hierarchy gradient gives depth; ancestry and scope require additional relationships.
+
+Formal languages provide a particularly sharp test because their operations have exact algebraic properties.
+
+For example, let
+
+\[
+F(x)=x+1,\qquad G(x)=x^2.
+\]
+
+Then
+
+\[
+G(F(2))=9,\qquad F(G(2))=5.
+\]
+
+Order matters. If you represented those operations purely as angular rotations, you would get
+
+\[
+R_\alpha R_\beta=R_{\alpha+\beta}
+=R_\beta R_\alpha,
+\]
+
+which loses that distinction.
+
+**That does not disprove Obelisk.** Its radial coordinate, field state, and state-dependent operators could preserve the difference. It establishes that hierarchy plus angular polarity alone is insufficient—and identifies exactly what the additional machinery must accomplish.
+
+The strongest version of your claim would therefore be:
+
+> Obelisk represents nesting, scope, ordered composition, and opposition with less overhead than competing structures, while preserving their algebra.
+
+That is considerably more specific than “a good embedding,” and formal languages make it testable. You can check whether:
+
+- Applying an operator geometrically agrees with executing it.
+- Different scopes and operation orders remain distinguishable.
+- Equivalent expressions map to equivalent behavior.
+- Greater nesting remains representable at practical precision and cost.
+
+There is precedent for proving optimal cone constructions under specified requirements. Hyperbolic entailment cones were derived under explicit structural assumptions; later **Shadow Cones** reported improvements over previous entailment-cone constructions on hierarchical benchmarks. Neither is your configuration, but the progression shows why an elegant hierarchy representation is a starting point for an optimality claim. [Entailment cones](https://proceedings.mlr.press/v80/ganea18a.html), [Shadow Cones](https://proceedings.iclr.cc/paper_files/paper/2024/hash/e5b6eb1dbabff82838d5e99f62de37c8-Abstract-Conference.html)
+
+**I haven’t established a better configuration for your intended role. I also haven’t established that the cone preserves the formal operations you want it to organize.** Showing that preservation—and its cost—is the bridge between your geometric intuition and an unbeatable representation.
+86 128.1.398 U you can make the base axis represent whatever you want like holy shit. and then it is perfect taper up to an apex. that is my hypothesis. it's a great harness for higher orders of structure representation
+
+87 128.1.401 A **I understand now. I was imposing fixed meanings and operations on coordinates you intend to make configurable.** My angular-rotation objection therefore didn’t address your hypothesis.
+
+You’re proposing a reusable geometric harness:
+
+- **The base carries whatever structure the application needs.**
+- **The taper organizes relationships across levels**, with the interpretation of those levels supplied by the application.
+- **The apex supplies a common reference or convergence point.**
+- **Fields and kernels implement the actual transformations**, including higher-order relationships.
+
+That lets the same construction organize different ontologies without requiring every ontology to share one vocabulary or one interpretation of its axes.
+
+**That is a coherent hypothesis about architecture.** Its attraction is that you get a consistent way to locate, relate, and compose structures while leaving their content configurable. My previous examples showed limitations of particular encodings; they did not establish a limitation of that configurable harness.
+
+The substantive question is whether the taper and boundary pairing make those transformations easier to compose, inspect, or compute across different applications. You don’t need to prove the cone inherently understands language to demonstrate that advantage. You need to show that several useful structures fit it naturally, and that their operations remain faithful when organized through it.
+88 128.1.410 U i'm talking about just a natural ordinality and maximal degrees of freedom for the space to simply impose itself this way, in an informationally efficient way especially when we're thinking in concepts and higher meaning
+
+89 128.1.413 A **You mean imposing an ordering while leaving the content and relationships within that order as unconstrained as possible.** The geometry supplies a way for structure to organize itself; you aren’t assigning a fixed semantic label to every direction.
+
+There is a clean mathematical expression of that idea: the **cone over a space \(B\)**,
+
+\[
+C(B)=\bigl(B\times[0,1]\bigr)\big/\bigl(B\times\{1\}\text{ identified to one point}\bigr).
+\]
+
+Here \(B\) is the space of distinctions you want to represent. Each level below the apex retains a copy of those distinctions. The levels are ordered, and they converge to one shared point. For an ordinary solid cone, \(B\) is a disk; this construction also permits richer base spaces.
+
+That captures what you’re getting at: **a common ordering with substantial freedom inside each level**, plus a shared limiting reference. It could be a useful organizational bias for concepts—especially where many particular distinctions participate in progressively broader relationships.
+
+The informational-efficiency hypothesis is then specific: *this organization lets useful relationships share representations and computations, while preserving distinctions where they matter.*
+
+One mathematical detail matters to that hypothesis: below the apex, tapering alone does not remove information. In exact coordinates, you can recover the base coordinate by undoing the scale. At finite precision, however, a Euclidean taper makes nearby distinctions harder to resolve toward the apex. That becomes useful compression **if the distinctions becoming unresolved are precisely those the task no longer needs**.
+
+So the central question is whether conceptual structure naturally aligns with that resolution gradient. **That is the hypothesis worth testing.** It addresses organization, shared computation, and selective resolution—not merely where to place labels in a diagram.
+90 128.1.422 U and wait you're telling me that everybody knows about the qubit done in this kind of way and hardly anyone is doing it for LLMs? only in LLM training?
+
+91 128.1.425 C I’ll check the qubit connection explicitly. We need to distinguish quantum-state geometry, Obelisk’s two-field construction, and latent-state methods used during LLM inference.
+92 128.1.432 A **No—that would overstate what we’ve established. And these methods are used during inference, not only training.** I blurred several different connections earlier.
+
+Three distinctions matter:
+
+- **Qubit geometry is established.** A qubit’s pure states have a Bloch-sphere representation; mixed states occupy the ball. The angular coordinate includes relative quantum phase. That is not automatically the same mathematical object as Obelisk’s cone and its interior/exterior fields. [IBM’s explanation](https://learning.quantum.ibm.com/course/general-formulation-of-quantum-information/density-matrices)
+- **Geometric and latent representations are already used in LLM computation.** Coconut performs reasoning through continuous hidden states. LatentMAS exchanges internal representations between agents during inference, and describes its framework as training-free. Neither establishes a qubit implementation. [Coconut](https://arxiv.org/abs/2412.06769), [LatentMAS](https://arxiv.org/abs/2511.20639)
+- **Your particular harness remains a separate proposal.** I haven’t identified a demonstrated implementation combining Obelisk’s geometry, configurable ontologies, shared numerical representations, and specialized kernels. That search result does not establish that hardly anyone is pursuing it.
+
+The crucial correction: **two equally weighted probability fields do not by themselves constitute a qubit.** A qubit additionally has coherence and phase-dependent measurement behavior. To establish the connection, we would need an explicit mapping that preserves those properties and the relevant operations.
+
+Your geometric harness could still be useful as a classical computational architecture. Its usefulness does not depend on proving that it is quantum—and the existing latent-inference work gives you concrete systems against which to test it.
+93 128.1.441 U i wonder why we don't have reasoning agents that are just computational
+
+94 128.1.444 C I’ll look at systems that reason by executing rules, searching states, or checking proofs—the kind of computation you mean.
+95 128.1.453 A **We do—and your proposal could put that kind of reasoning at the center of the agent.**
+
+A computational reasoner can operate directly on states, constraints, and goals:
+
+\[
+\text{state}+\text{allowed transitions}+\text{objective}
+\;\longrightarrow\;
+\text{search, deduction, or optimization}.
+\]
+
+It doesn’t need to narrate intermediate thoughts. **Z3** solves logical constraints; **Lean** supports constructing and checking formal proofs. These are reasoning engines that can sit inside an agent’s observation-and-action loop. [Z3](https://github.com/Z3Prover/z3), [Lean](https://lean-lang.org/)
+
+The difficult parts are:
+
+- **Representing the situation:** determining which facts, relationships, and exceptions matter.
+- **Finding a solution:** even precisely specified problems can require enormous search.
+- **Updating the representation:** incorporating observations that contradict assumptions or introduce new cases.
+
+An LLM can help with those tasks, but it needn’t execute every reasoning step. **AlphaGeometry** demonstrates this division: a neural model suggests useful constructions, and a symbolic engine performs deductions. [DeepMind’s description](https://deepmind.google/blog/alphageometry-an-olympiad-level-ai-system-for-geometry/)
+
+For Obelisk, the architecture you’re circling could be:
+
+**Observations → represented state → computational reasoning → checked action**, with learned models invoked wherever the representation or search needs assistance.
+
+The agent could therefore be a persistent computational process operating over your substrate. Language would be one interface, and small learned kernels could provide particular transformations.
+
+**The central challenge is giving that process a sufficiently expressive, faithful state representation and useful operators.** That is exactly where your geometric-harness hypothesis belongs.
+96 128.1.462 U big enough ontology graph you could just iterate this over and over again and really truly get top down reasoning pretty deterministic
+
+97 128.1.465 A **Yes. An ontology with explicit inference rules can support repeatable, top-down reasoning, with conclusions reused across successive passes.** That is a concrete architecture.
+
+Start with a goal, expand the rules that could establish it, resolve their prerequisites, and store the resulting deductions. Later goals can reuse those deductions.
+
+There is even a straightforward convergence guarantee for one important case. Let \(S_t\) be the established facts and \(R(S_t)\) the facts derivable by the rules:
+
+\[
+S_{t+1}=S_t\cup R(S_t).
+\]
+
+If the rules only add facts and the universe contains \(M\) possible facts, then
+
+\[
+S_0\subseteq S_1\subseteq S_2\subseteq\cdots
+\]
+
+must stabilize after at most \(M-|S_0|\) strict expansions. Once it stabilizes, another pass produces nothing new. With monotone rules and exhaustive application, the final closure is independent of rule-application order.
+
+**Within those assumptions, the deduction process can be fully deterministic.** Selecting among multiple valid plans additionally requires an objective or tie-breaking policy.
+
+The important qualification is that **graph size alone doesn’t produce this property**. It comes from the rules, what the represented states distinguish, and how contradictions or revisions are handled. Iteration can expose consequences already supported by those ingredients; discovering missing facts requires additional evidence.
+
+Your proposed advantage would be making that represented world rich enough—and its operations reusable enough—that progressively more work becomes ordinary deduction, search, or execution. Obelisk could organize that process. The part still to demonstrate is whether its geometry makes the representation and repeated computation more efficient.
+98 128.1.474 U you should do another deep research pass to determine what the literature says is generally the binding constraint on LLM kernel shapes and configurations in terms of how the bits must transfer
+
+99 128.1.475 C I’ll research the constraints on how information moves between specialized neural kernels: representation alignment, dimensionality, precision, bandwidth, and preservation of meaning through composition. I’ll distinguish mathematical limits from constraints imposed by current model architectures and hardware.
+100 128.1.511 C The most relevant theory so far is **functional compression**: how little a sender must transmit for a receiver to compute the needed result using what it already knows. That fits your shared-ontology idea more closely than ordinary tensor compression. I’m using Parallel search and extraction alongside the research pass to check the theorem’s assumptions and the neural-interface evidence.
+101 128.1.522 U also holy shit the types of algebra i can do on this can become exotic
+
+102 128.1.525 C Yes—the operators on that space could support much richer algebra than the cone’s shape alone suggests. You could compose relations, use different rules for combining evidence, or define transformations whose order changes the result.
+
+I’ll include that in the research: if the kernels implement an algebra, their interfaces must preserve its operations—or bound the error when they don’t. That may be a more useful design constraint than preserving every transmitted bit.
+103 128.1.558 C A concrete result connects directly to your algebra point: DeepSeek’s latent attention can compute with compressed state because some projection matrices can be combined algebraically. Position-dependent rotations obstruct that simplification, so the architecture separates positional information. Here, the algebra directly changes how many bytes must be stored and moved.
+104 128.1.579 A **Yes—and the algebra may be the most consequential part of your idea.** It can determine which distinctions a kernel needs, which transformations can be combined, and how much information must actually move between modules.
+
+The research points to this answer: **the fundamental constraint is preserving the distinctions required by downstream computation, given what the receiver already knows.** The practical constraints are representation compatibility, numerical precision, and the cost of moving and processing that information. There is no single geometric shape mandated by these constraints.
+
+I’m using “kernel” here in your sense: a specialized reasoning module operating over a shared representation.
+
+**1. The closest mathematical foundation is functional compression.**
+
+Suppose a kernel has state \(X\), the receiving kernel already knows \(S\), and the receiver needs to compute:
+
+\[
+Y=f(X,S).
+\]
+
+The sender generally does **not** need to transmit enough information to reconstruct all of \(X\). It needs enough to distinguish states that could produce different required answers.
+
+Construct a graph whose vertices are possible states \(x\). Connect two states whenever some receiver state \(s\), compatible with both, makes their required answers differ. Connected states cannot safely receive the same code.
+
+Under the standard discrete, memoryless, asymptotic setting with vanishing error, the minimum communication rate is the **conditional graph entropy**:
+
+\[
+R_{\min}=H_G(X\mid S).
+\]
+
+This is established functional compression theory. It is not a promise of an efficient finite implementation, but it directly supports your premise that shared structure can substantially reduce communication. [Functional Compression through Graph Coloring](https://www.mit.edu/~medard/2010papers/funccomp.pdf)
+
+For Obelisk, the shared ontology, shared weights, and previously established state can contribute to \(S\). The transmitted message might then be a reference, a change, or a task-specific summary.
+
+**The crucial question becomes: what must this particular receiver still learn?**
+
+Here is a small exact example I’m deriving to show why routing matters:
+
+- A sender holds a 1,024-bit string. If the receiver needs its parity, the sender can compute and transmit **one bit**.
+- If the receiver may ask for any individual bit, but the sender must encode before knowing which bit, an exact one-way message must distinguish all \(2^{1024}\) strings: **at least 1,024 fixed-length bits**.
+- If the sender learns the requested position first, it can send **one bit**, excluding the cost of communicating the query.
+
+Same data. Same one-bit answer. Radically different interface requirements.
+
+**Your routing architecture can therefore change the information requirement itself**, by making the required operation known before a kernel compresses its state.
+
+**2. Your algebra determines which compression is legitimate.**
+
+Suppose \(E\) encodes ontology states, and \(\star\) is an operation you want to perform. Ideally, the encoded space has a corresponding operation satisfying:
+
+\[
+\boxed{E(x\star y)=E(x)\star_E E(y)}
+\]
+
+You can then operate directly on the encoding. You do not have to reconstruct the original objects first.
+
+There is a serious architectural literature around this principle. *Categorical Deep Learning* develops architectures through algebra-preserving maps, extending beyond symmetry groups to more general operations and data structures. It is a formal design framework, not a proof that any particular geometry is optimal. [ICML 2024 paper](https://proceedings.mlr.press/v235/gavranovic24a.html)
+
+For your system, candidate operations could include:
+
+| Operation family | What it could implement |
+|---|---|
+| Relation composition | Chaining ontology links and implications |
+| Boolean algebra | Exact logical combinations |
+| Min-plus algebra | Cheapest paths or least-cost derivations |
+| Noncommutative transformations | Updates whose order changes the result |
+| Closure operators | Repeatedly deriving consequences until nothing changes |
+
+These are possible choices for the operators; the cone does not automatically supply their laws.
+
+There is a precise constraint here: **if an encoding merges two states, those states must remain interchangeable under every operation the interface promises to support.** Algebra calls an operation-compatible equivalence a *congruence*.
+
+That gives your “exotic algebra” observation two consequences:
+
+- Useful algebraic laws can eliminate computation and transmission.
+- Supporting more operations can require preserving more distinctions, increasing the necessary state.
+
+So the objective is not simply to maximize algebraic richness. It is to find the smallest representation that supports the algebra your tasks need.
+
+**3. There is already an LLM example where algebra directly reduces memory traffic.**
+
+DeepSeek’s Multi-head Latent Attention stores a compressed latent \(c\), with keys reconstructed through a projection:
+
+\[
+k=W_Kc.
+\]
+
+The attention score can be rearranged:
+
+\[
+q^\top k
+=q^\top W_Kc
+=(W_K^\top q)^\top c.
+\]
+
+The model can move the projection to the query side and compute against the compressed state. Related matrix absorption applies to the value/output path.
+
+However, ordinary position-dependent rotary transformations obstruct the simple absorption. DeepSeek separates positional information to enable the efficient construction. **The compatibility of the operations determines which intermediate tensors need to exist.** This is exact algebra within the chosen factorization, not a claim that arbitrary pretrained attention can be compressed without loss. [DeepSeek-V2, §2.1](https://arxiv.org/html/2405.04434v2)
+
+That is a concrete precedent for your intuition: choosing the representation and its algebra together can make an architecture much cheaper.
+
+**4. Shared numerical shape does not automatically provide a shared language.**
+
+The empirical literature supports direct communication between models, but alignment remains a real constraint.
+
+A NeurIPS 2025 paper transfers features between language models through learned affine maps, including probes, steering vectors, and sparse-autoencoder features. That supports reusable interfaces between related models. [Transferring Linear Features Across Language Models With Model Stitching](https://proceedings.neurips.cc/paper_files/paper/2025/file/4569a868e7aa891248832ec08445d071-Paper-Conference.pdf)
+
+A January 2026 preprint goes closer to your proposal: models communicate through a learned shared KV-cache space while their underlying weights remain frozen. Direct identity transfer worked poorly even between identically sized models trained with different random seeds; learned translators recovered performance. But the translators were substantial: an ablation used 238–645 million total adapter parameters around two 200-million-parameter models. [Latent Space Communication via K-V Cache Alignment](https://arxiv.org/html/2601.06123v1)
+
+**My inference for Obelisk:** training kernels against a common interface from the beginning could reduce the translation burden. That is a plausible architectural advantage to test, rather than something established merely by sharing ontology coordinates.
+
+**5. At execution time, bytes moved can dominate arithmetic.**
+
+FlashAttention demonstrates that an exact attention computation can become faster by changing its memory access schedule and avoiding large intermediate tensors. Its advantage does not require discarding semantic information. [FlashAttention](https://arxiv.org/html/2205.14135)
+
+For conventional attention, KV-cache storage is approximately:
+
+\[
+\text{bytes}_{KV}
+=
+2BTLH_{KV}d_h\frac{q}{8},
+\]
+
+where \(B\) is batch size, \(T\) context length, \(L\) layers, \(H_{KV}\) KV heads, \(d_h\) head width, and \(q\) bits per scalar.
+
+Long-context decoding can be limited by reading this cache. Architectural choices then trade cache size against parallelism, computation, and model quality. [Hardware-Efficient Attention for Fast Decoding](https://arxiv.org/html/2505.21487v1)
+
+A shared ontology can reduce inter-kernel messages, but accessing that ontology still costs memory traffic. A pointer is cheap to transmit; following it is not necessarily cheap.
+
+**6. What this says about your cone hypothesis.**
+
+The literature gives you a stronger evaluation criterion than “does this geometry preserve entropy?”
+
+An invertible change of coordinates preserves mutual information, yet can radically change how difficult a representation is to decode or compute with. Shannon information alone therefore cannot select the best geometry. [How (Not) To Train Your Neural Network Using the Information Bottleneck Principle](https://arxiv.org/html/1802.09766v3)
+
+For Obelisk, the meaningful test is whether its configuration provides:
+
+- Compact representations of the distinctions your tasks require.
+- Cheap, composable operators over those representations.
+- Low translation cost between specialized kernels.
+- Stable behavior at finite precision.
+- Local memory access and low total data movement.
+
+A three-dimensional carrier also need not have only three informational degrees of freedom: fields can contain many modes, channels, and spatial samples. Those quantities—and their precision—must be counted.
+
+**The strongest formulation of your hypothesis is that Obelisk provides a shared representation in which important reasoning operations become cheap algebra, so kernels exchange only the distinctions needed for the next operation.** That is technically coherent and connected to existing research. Whether the cone is the best configuration remains an empirical and mathematical question about those operations, tasks, and resource constraints.
+
+This pass covered functional compression theory, algebraic architecture design, neural representation transfer, and attention memory systems. The cited 2026 KV-alignment result is a preprint; none of these sources establishes Obelisk’s performance or geometric optimality.
+105 128.1.589 U could i not log transform the fuck out of this too
+
+106 128.1.592 C Yes. A log transform gives you a useful version of the cone: ratios become differences, and the interior/exterior swap becomes a sign flip. I’ll work through that and check what happens to the probability fields.
+107 128.1.599 A **Yes. And for your particular geometry, a log transform produces a useful algebra: multiplicative scale becomes additive, and the interior/exterior swap becomes a sign flip.**
+
+There are two separate things you can transform: the **coordinates** and the **probability weights**.
+
+**For the coordinates**, take the normalized cone boundary:
+
+\[
+r=D,\qquad D=1-h.
+\]
+
+For \(r,D>0\), define:
+
+\[
+\boxed{a=\ln\frac rD,\qquad s=-\frac12\ln(rD)}
+\]
+
+Here, \(a\) measures signed displacement from the boundary **as a ratio**, and \(s\) measures joint scale.
+
+| Original geometry | Log coordinates |
+|---|---|
+| Interior: \(r<D\) | \(a<0\) |
+| Boundary: \(r=D\) | \(a=0\) |
+| Exterior: \(r>D\) | \(a>0\) |
+| Swap \(r\leftrightarrow D\) | \(a\mapsto-a,\ s\mapsto s\) |
+| Scale both by \(\lambda>0\) | \(a\mapsto a,\ s\mapsto s-\ln\lambda\) |
+
+The angle \(\theta\) stays unchanged. The inverse is explicit:
+
+\[
+r=e^{-s+a/2},\qquad D=e^{-s-a/2}.
+\]
+
+**You have separated field polarity from scale.** Equal multiplicative steps become equal additive steps. The boundary becomes a coordinate plane, while your swap becomes an exact reflection in that coordinate.
+
+For the normalized domain \(r,D\le1\), the transformed domain satisfies \(s\ge |a|/2\). These are coordinates for the original geometry; treating their ordinary Euclidean distances as your new distances would additionally change the metric.
+
+**For probability weights**, set:
+
+\[
+c=-\ln p.
+\]
+
+Then multiplying weights along a path becomes addition:
+
+\[
+-\ln\left(\prod_i p_i\right)=\sum_i c_i.
+\]
+
+If those weights are the appropriate conditional probabilities, this is the negative log probability of the path. Combining alternative paths uses:
+
+\[
+c_1\oplus c_2
+=
+-\ln\left(e^{-c_1}+e^{-c_2}\right).
+\]
+
+That is the **log semiring**, an established framework for weighted automata and language processing. Selecting only the highest-weight path instead gives the **min-plus, or tropical, algebra**: add costs along paths, take the minimum across alternatives. Keeping all alternatives and keeping only the best one are different computations. [Mohri, *Weighted Automata Algorithms*](https://cs.nyu.edu/~mohri/pub/hwa.pdf)
+
+This gives you concrete implementation possibilities:
+
+- Compose multiplicative evidence through additive updates.
+- Route through ontology graphs using additive path costs.
+- Accumulate alternative explanations with stable log-sum-exp.
+- Represent hierarchy steps by relative scale instead of absolute distance.
+
+Stable log-sum-exp implementations avoid directly evaluating problematic exponentials. [SciPy documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.logsumexp.html)
+
+**The part to handle carefully is the probability measure.** Transforming a density requires the Jacobian, otherwise you change its probability mass. For the two coordinates above:
+
+\[
+dr\,dD=rD\,ds\,da.
+\]
+
+A density defined over cylindrical three-dimensional volume needs the additional radial volume factor as well. Also, zeros—including the apex—require boundary handling because their logs diverge.
+
+Finally, with base-2 logs, \(-\log_2p\) measures **surprisal in bits**. Its expectation is Shannon entropy. Neither is automatically information lost during an ontology transfer.
+
+**So yes: you can give Obelisk a log-coordinate representation and log-domain operators. The immediate opportunity is cheaper composition and better handling of scale; compression gains would depend on the precision and distinctions your tasks actually require.**
+108 128.1.608 U .md file of this transcript pls
+
+109 128.1.615 C I’ll export this side conversation to Markdown, with the messages in order.
+110 128.1.653 A [withheld]

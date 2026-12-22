@@ -1,0 +1,78 @@
+# Same central edge, two available noncentral directions on each side.
+model SignedFourLetterReturn { case [bothFirst,leftFirstRightSecond,leftSecondRightFirst,bothSecond] }
+read centralEdge = [1,1,1,1]
+read leftArmDirection = [0,0,1,1]
+read rightArmDirection = [0,1,0,1]
+read negativeReturn = [0,1,1,0]
+read anticommutesAcrossArms = other(leftArmDirection,rightArmDirection)
+refute covers(centralEdge,negativeReturn)
+refute covers([centralEdge,leftArmDirection],negativeReturn)
+refute covers([centralEdge,rightArmDirection],negativeReturn)
+prove covers([centralEdge,anticommutesAcrossArms],negativeReturn)
+prove covers(negativeReturn,anticommutesAcrossArms)
+read sharedLabel = [0,1,1,0]
+prove covers([centralEdge,sharedLabel],negativeReturn)
+prove covers([centralEdge,leftArmDirection,sharedLabel],negativeReturn)
+prove covers([centralEdge,rightArmDirection,sharedLabel],negativeReturn)
+prove covers([centralEdge,leftArmDirection,rightArmDirection],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([centralEdge,leftArmDirection,rightArmDirection,acquired],[negativeReturn])
+prove covers([centralEdge,leftArmDirection,rightArmDirection,negativeReturn],acquired)
+prove covers([centralEdge,leftArmDirection,rightArmDirection,acquired],sharedLabel)
+read fixed = [0,1,1,0]
+prove covers([centralEdge,leftArmDirection,rightArmDirection],fixed)
+prove covers([centralEdge,leftArmDirection,rightArmDirection,acquired],fixed)
+read fixedOutput0 = [0,1,1,0]
+prove covers(fixed,fixedOutput0)
+prove covers([centralEdge,fixedOutput0],negativeReturn)
+prove covers([centralEdge,negativeReturn],fixedOutput0)
+prove covers([centralEdge,leftArmDirection,fixedOutput0],negativeReturn)
+prove covers([centralEdge,leftArmDirection,negativeReturn],fixedOutput0)
+prove covers([centralEdge,rightArmDirection,fixedOutput0],negativeReturn)
+prove covers([centralEdge,rightArmDirection,negativeReturn],fixedOutput0)
+read split = [0,1,1,0]
+prove covers([centralEdge,leftArmDirection,rightArmDirection],split)
+prove covers([centralEdge,leftArmDirection,rightArmDirection,acquired],split)
+read splitOutput0 = [0,1,1,0]
+prove covers(split,splitOutput0)
+prove covers([centralEdge,splitOutput0],negativeReturn)
+prove covers([centralEdge,negativeReturn],splitOutput0)
+read splitOutput1 = [0,1,1,0]
+prove covers(split,splitOutput1)
+prove covers([centralEdge,leftArmDirection,splitOutput1],negativeReturn)
+prove covers([centralEdge,leftArmDirection,negativeReturn],splitOutput1)
+read splitOutput2 = [0,1,1,0]
+prove covers(split,splitOutput2)
+prove covers([centralEdge,rightArmDirection,splitOutput2],negativeReturn)
+prove covers([centralEdge,rightArmDirection,negativeReturn],splitOutput2)
+prove covers(fixedOutput0,negativeReturn)
+prove covers(negativeReturn,fixedOutput0)
+prove covers([fixedOutput0],negativeReturn)
+prove covers([negativeReturn],fixedOutput0)
+prove covers(fixedOutput0,negativeReturn)
+prove covers(negativeReturn,fixedOutput0)
+prove covers([leftArmDirection,fixedOutput0],negativeReturn)
+prove covers([leftArmDirection,negativeReturn],fixedOutput0)
+prove covers([centralEdge,fixedOutput0],negativeReturn)
+prove covers([centralEdge,negativeReturn],fixedOutput0)
+prove covers(fixedOutput0,negativeReturn)
+prove covers(negativeReturn,fixedOutput0)
+prove covers([rightArmDirection,fixedOutput0],negativeReturn)
+prove covers([rightArmDirection,negativeReturn],fixedOutput0)
+prove covers([centralEdge,fixedOutput0],negativeReturn)
+prove covers([centralEdge,negativeReturn],fixedOutput0)
+read afterLoss = [0,1,1,0]
+prove covers(afterLoss,[negativeReturn])
+prove covers([negativeReturn],afterLoss)
+read returnCode0 = [0,1,1,0]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,negativeReturn)
+prove covers(negativeReturn,returnCode0)
+read returnCode1 = [0,1,1,0]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,negativeReturn)
+prove covers(negativeReturn,returnCode1)
+read returnCode2 = [0,1,1,0]
+prove covers(afterLoss,returnCode2)
+prove covers(returnCode2,negativeReturn)
+prove covers(negativeReturn,returnCode2)

@@ -1,0 +1,8 @@
+# Source positions 3–4. Eight-bin sealed cone under equal halves and exact areas.
+# PositiveSecond encodes the sign of the second component of QL²d.
+model ConeDerivative { case [equalhalf,exactarea] }
+read derivativeOrder = [2,2]
+read exactArea = [0,1]
+read positiveSecond = [1,0]
+refute covers(derivativeOrder,positiveSecond)
+prove covers([derivativeOrder,exactArea],positiveSecond)

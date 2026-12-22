@@ -1,0 +1,10 @@
+# Positions 56–61. Exact flat Cayley table, comparing I and II.
+# Coherent power in eighths, marginal power in 144ths, mixture return in 1296ths.
+# Correlation records whether the 1–3 correlation is positive (25/144 vs -7/144).
+model Pairing { case [first,swap] }
+read coherent = [1,1]
+read marginal = [25,25]
+read correlation = [1,0]
+read mixture = [337,81]
+refute covers([coherent,marginal],mixture)
+prove covers([coherent,marginal,correlation],mixture)

@@ -1,0 +1,232 @@
+236 H2.28739 assistant **I derived a sharp recovery threshold for the periodic critical Ising chain.** The crucial result is that a single Kramers–Wannier-dual bond changes what an information-preserving device is mathematically forced to retain.
+
+There is also a matching asymptotic law for finite-precision memory, and a quantitative transition between recoverability and irreversible information loss.
+
+## 1. The exact theorem — one bond changes everything
+
+Work on the entire even-parity sector of the periodic critical Ising model:
+
+\[
+H=-\sum_j(X_j+Z_{j-1}Z_j),\qquad \eta=+1.
+\]
+
+Encode an arbitrary quantum state once. Only afterward choose which single observable to measure.
+
+Take \(m\) distinct sampling times, including zero, in \([0,1/4]\), with \(1\le m\le L-1\).
+
+The exact observable algebras forced by the measurement requirements are:
+
+\[
+\boxed{
+\mathcal A_X
+=
+\bigoplus_{k=0}^{m} M_{\binom{m}{k}}
+}
+\]
+
+and, after adding **one dual bond** \(B_0=Z_{L-1}Z_0\),
+
+\[
+\boxed{
+\mathcal A_{X,B}=M_{2^m}.
+}
+\]
+
+The distinction is fundamental.
+
+| Requirement | Minimum total memory dimension | Minimum quantum dimension with free classical storage |
+|---|---:|---:|
+| Sampled field alone | \(2^m\) | \(\binom m{\lfloor m/2\rfloor}\) |
+| Sampled field + one dual bond | \(2^m\) | \(2^m\) |
+
+The total dimension does not change. **The obligation to preserve quantum coherence does.**
+
+At \(m=L-1\), this yields the stronger conclusion:
+
+> Any quantum channel capable of exactly reproducing those \(L\) individual binary measurement probabilities for every even-sector input must possess a quantum left inverse on the entire even sector, including entanglement with an external reference.
+
+No list of fewer than \(L\) simple Majorana-plane observables can force that conclusion.
+
+This is an optimal question count within that class.
+
+## 2. The finite-precision breakthrough
+
+I then attacked the exact theorem's weakest point: whether its rigidity survives imperfect measurements.
+
+Let \(\epsilon\) be the worst-case absolute probability error, and define
+
+\[
+R=\ln(1/\epsilon).
+\]
+
+For the entire time interval, the leading minimum memory cost in qubits is
+
+\[
+\boxed{
+C(L,\epsilon)
+=
+(1+o(1))
+\min\left\{
+L-1,\,
+\frac{R}{2\ln R}
+\right\}.
+}
+\]
+
+The upper and lower constructions agree on the leading coefficient.
+
+The upper bound uses an encoder that retains a block of folded modes and **one randomly selected additional mode**, together with its address. Rescaling the selected mode cancels the first-order truncation error.
+
+The converse uses conditioned polynomial recovery, approximate multiplicative-domain relations, and coherent extraction from the generated operator algebra.
+
+Neither argument assumes a particular neural architecture, tensor network, or unitary implementation of the encoder.
+
+## 3. The recovery phase transition
+
+The strongest result of this pass goes beyond memory dimension.
+
+For any fixed \(0<\xi<1\), as \(L\to\infty\):
+
+\[
+\boxed{
+\ln(1/\epsilon)\ge(2+\xi)L\ln L
+\;\Longrightarrow\;
+\text{every admissible encoder becomes recoverable}.
+}
+\]
+
+Conversely,
+
+\[
+\boxed{
+\ln(1/\epsilon)\le(2-\xi)L\ln L
+\;\Longrightarrow\;
+\text{an admissible encoder can become maximally irreversible}.
+}
+\]
+
+Recovery error here is measured in half diamond norm, so the conclusion includes arbitrary external references.
+
+The first implication requires only the finite field samples and the dual bond. The second construction passes every field time in the interval and preserves the bond exactly.
+
+**The leading transition scale is \(2L\ln L\).**
+
+### Concrete 64-spin consequence
+
+| Quantity | Result |
+|---|---:|
+| Exact memory requirement | 63 qubits |
+| Constructed approximate memory | 12 qubits |
+| Maximum certified field probability error | \(<5.54\times10^{-9}\) |
+| Dual-bond probability error | Zero |
+| Minimum possible recovery error for that encoder | \(\ge 1-2^{-51}\) |
+
+A device can reproduce these local physical predictions to extraordinary precision while losing almost all ability to recover the original quantum state.
+
+That separates **predictive accuracy** from **reversibility** quantitatively.
+
+MEDIA:/Users/will/open-probs/gauging-kramers-wannier-symmetry-in-critical-ising-model/dual-bond-memory-0f42/internal/view.png
+
+The upper panel shows which matrix elements the measurement contract forces the encoder to preserve. The lower panel shows the proved finite-size resource bounds, not a fitted optimum.
+
+## 4. Obelisk execution — actual collision, repair and compilation
+
+I used the native algorithm on an explicit physical family of states with identical field expectations but different bond and bond-derivative signs.
+
+The resulting recovery calculation was:
+
+| Obelisk operation | Verified result |
+|---|---|
+| Physical cases | 32 |
+| Distinct original records | 8 |
+| Ambiguous records | 8 |
+| Distinct targets | 4 |
+| One-probe repair | Insufficient |
+| Minimum auxiliary symbols | 4 |
+| Minimum auxiliary bits | **2** |
+| Optimal probe sets | **1** |
+| Compiled decoder | **32/32 recovered** |
+
+Both probes were independently indispensable.
+
+The full native receipt is:
+
+`05d9302c513788058ca2145faf70faf134589966e0187c4f87f11f2e8e8dbf98`
+
+Four executable `.obl` models were checked and run:
+
+| Model | Satisfied judgments |
+|---|---:|
+| `Seam.obl` — signed Majorana products and physical seam | 4 |
+| `Contrast.obl` — force, collision and minimum repair | 10 |
+| `Sectors.obl` — occupation-sector connectivity | 7 |
+| `Commands.obl` — autonomous signed updates | 19 |
+| **Total** | **40** |
+
+The finite two-probe minimum concerns recovery of two classical signs from expectation records. The one-bond theorem concerns what a common physical quantum encoder must preserve. The distinction between these two contracts is essential to the reduction.
+
+## 5. Independent verification
+
+- Native core, local solver, expected-digest replay and decoder application passed.
+- All 144 ordered Majorana pairs in the six-site `.obl` model were checked against the signed product law.
+- 476 approximate-encoder diagnostics passed.
+- 81 sampled-space projection diagnostics passed.
+- Eight finite coherent-extraction frames passed exact Gram verification.
+- All 247 marked elements of the exported scientific figure were checked.
+- The packaged archive passed a fresh-directory reproduction.
+
+Lean also compiled the algebraic and recovery certificates:
+
+| Declaration | Axioms |
+|---|---|
+| `DualBond.liftWords` | None |
+| `DualBond.factor` | `Classical.choice` |
+| `DualBond.sharp` | `propext`, `Classical.choice` |
+
+The general physical and asymptotic theorems are written mathematical proofs supported by executable checks, not yet fully formalized Lean theorems.
+
+## 6. Complete research package
+
+**All proofs, executable `.obl` sources, the 32-word language dictionary, Python reproductions, Lean certificates, native receipts and visualizations:**
+
+MEDIA:/Users/will/open-probs/gauging-kramers-wannier-symmetry-in-critical-ising-model/dual-bond-memory-0f42/DualBond.zip
+
+Individual documents:
+
+- **Exact classification and optimal measurement count**
+
+MEDIA:/Users/will/open-probs/gauging-kramers-wannier-symmetry-in-critical-ising-model/dual-bond-memory-0f42/Theorem.md
+
+- **Matching finite-precision memory law**
+
+MEDIA:/Users/will/open-probs/gauging-kramers-wannier-symmetry-in-critical-ising-model/dual-bond-memory-0f42/Precision.md
+
+- **Strong recovery transition and coherent extraction proof**
+
+MEDIA:/Users/will/open-probs/gauging-kramers-wannier-symmetry-in-critical-ising-model/dual-bond-memory-0f42/Recovery.md
+
+---
+
+## The foundational reduction
+
+The original Obelisk question was whether an observation determines a target on every fibre.
+
+The quantum extension exposes a further distinction:
+
+\[
+\text{Individual observations}
+\;\longrightarrow\;
+\text{forced operator algebra}
+\;\longrightarrow\;
+\text{compulsory quantum memory}
+\;\longrightarrow\;
+\text{recoverability}.
+\]
+
+The first transition is where complete positivity and sharpness enter. The last is where coherence, rather than merely distinguishability, becomes compulsory.
+
+For the original Kramers–Wannier gauging problem, this establishes a concrete obstruction: **an encoding that irreversibly identifies even-sector states cannot simultaneously preserve the exact measurement contract proved here.**
+
+It does not yet establish that every admissible microscopic gauging must satisfy that contract. That implication is the remaining physical bridge. Nor am I claiming literature priority without an independent review.
+
+But the reduction is now considerably sharper. We have an explicit minimal family of physical questions, a complete exact algebra classification for that family, a matching leading memory law, and a quantitative threshold separating forced recovery from almost complete information loss.

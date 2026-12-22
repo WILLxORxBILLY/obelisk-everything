@@ -1,0 +1,30 @@
+model ContinueAfterLoss { case [r0,r1,r2,r3,r4,r5,r6] }
+read unit = [1,1,1,1,1,1,1]
+read nilBit = other(unit,unit)
+read input0 = [0,1,0,0,0,0,0]
+read input1 = [1,1,1,1,1,1,1]
+read input2 = [0,0,0,0,0,1,0]
+read node6 = other(nilBit,change(input0,other(nilBit,unit)))
+read stateb0 = node6
+read node8 = other(nilBit,change(input2,other(nilBit,unit)))
+read node9 = other(node8,change(input0,other(node8,nilBit)))
+read stateb1 = node9
+read node11 = other(nilBit,change(stateb0,other(nilBit,unit)))
+read reader0b0 = node11
+read node13 = other(nilBit,change(stateb1,other(nilBit,unit)))
+read node14 = other(node13,change(stateb0,other(node13,nilBit)))
+read reader1b0 = node14
+read mismatchstateb0 = other(stateb0,[0,1,0,0,0,0,0])
+prove force(unit,1,mismatchstateb0,0)
+read mismatchstateb1 = other(stateb1,[0,0,0,0,0,1,0])
+prove force(unit,1,mismatchstateb1,0)
+read mismatchreader0b0 = other(reader0b0,[0,1,0,0,0,0,0])
+prove force(unit,1,mismatchreader0b0,0)
+read mismatchreader1b0 = other(reader1b0,[0,0,0,0,0,1,0])
+prove force(unit,1,mismatchreader1b0,0)
+read answer0 = [0,1,0,0,0,0,0]
+prove covers([reader0b0],answer0)
+prove covers(answer0,[reader0b0])
+read answer1 = [0,0,0,0,0,1,0]
+prove covers([reader1b0],answer1)
+prove covers(answer1,[reader1b0])

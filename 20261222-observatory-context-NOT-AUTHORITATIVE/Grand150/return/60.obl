@@ -1,0 +1,73 @@
+model PrivateClassicalFlag { case [quietNoFlag, quietFlag, markedNoFlag, markedFlag] }
+read publicReport = [0,0,1,1]
+read privateFlag = [0,1,0,1]
+read retainedQubits = [0,0,0,0]
+read continuation = change(publicReport,privateFlag)
+refute covers(publicReport,continuation)
+refute covers([publicReport,retainedQubits],continuation)
+refute covers(privateFlag,continuation)
+prove covers([publicReport,privateFlag],continuation)
+read sharedLabel = [0,1,1,0]
+prove covers([publicReport,sharedLabel],continuation)
+prove covers([publicReport,retainedQubits,sharedLabel],continuation)
+prove covers([privateFlag,sharedLabel],continuation)
+prove covers([privateFlag,publicReport,retainedQubits],sharedLabel)
+read acquired = [0,0,0,0]
+prove covers([privateFlag,publicReport,retainedQubits,acquired],[continuation])
+prove covers([privateFlag,publicReport,retainedQubits,continuation],acquired)
+prove covers([privateFlag,publicReport,retainedQubits,acquired],sharedLabel)
+read fixed = [0,0,0,1]
+prove covers([privateFlag,publicReport,retainedQubits],fixed)
+prove covers([privateFlag,publicReport,retainedQubits,acquired],fixed)
+read fixedOutput0 = [0,0,0,1]
+prove covers(fixed,fixedOutput0)
+prove covers([publicReport,fixedOutput0],continuation)
+prove covers([publicReport,continuation],fixedOutput0)
+prove covers([publicReport,retainedQubits,fixedOutput0],continuation)
+prove covers([publicReport,retainedQubits,continuation],fixedOutput0)
+prove covers([privateFlag,fixedOutput0],continuation)
+prove covers([privateFlag,continuation],fixedOutput0)
+read split = [0,0,0,1]
+prove covers([privateFlag,publicReport,retainedQubits],split)
+prove covers([privateFlag,publicReport,retainedQubits,acquired],split)
+read splitOutput0 = [0,0,0,1]
+prove covers(split,splitOutput0)
+prove covers([publicReport,splitOutput0],continuation)
+prove covers([publicReport,continuation],splitOutput0)
+read splitOutput1 = [0,0,0,1]
+prove covers(split,splitOutput1)
+prove covers([publicReport,retainedQubits,splitOutput1],continuation)
+prove covers([publicReport,retainedQubits,continuation],splitOutput1)
+read splitOutput2 = [0,0,0,1]
+prove covers(split,splitOutput2)
+prove covers([privateFlag,splitOutput2],continuation)
+prove covers([privateFlag,continuation],splitOutput2)
+prove covers(fixedOutput0,continuation)
+prove covers(continuation,fixedOutput0)
+prove covers([fixedOutput0],continuation)
+prove covers([continuation],fixedOutput0)
+prove covers(fixedOutput0,continuation)
+prove covers(continuation,fixedOutput0)
+prove covers([retainedQubits,fixedOutput0],continuation)
+prove covers([retainedQubits,continuation],fixedOutput0)
+prove covers([publicReport,fixedOutput0],continuation)
+prove covers([publicReport,continuation],fixedOutput0)
+prove covers(fixedOutput0,continuation)
+prove covers(continuation,fixedOutput0)
+prove covers([fixedOutput0],continuation)
+prove covers([continuation],fixedOutput0)
+read afterLoss = [0,0,0,1]
+prove covers(afterLoss,[continuation])
+prove covers([continuation],afterLoss)
+read returnCode0 = [0,0,0,1]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,continuation)
+prove covers(continuation,returnCode0)
+read returnCode1 = [0,0,0,1]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,continuation)
+prove covers(continuation,returnCode1)
+read returnCode2 = [0,0,0,1]
+prove covers(afterLoss,returnCode2)
+prove covers(returnCode2,continuation)
+prove covers(continuation,returnCode2)

@@ -1,0 +1,69 @@
+model TomographyBeforeTarget { case [maskZero,maskOne,maskTwo,maskThree,maskFour,maskFive,maskSix] }
+read legalRead = [1,1,1,1,1,1,1]
+read drawOneLoss = [1,0,1,1,2,1,2]
+read drawOneLossNonzero = [1,0,1,1,1,1,1]
+read drawFourLoss = [1,1,1,1,1,0,1]
+read drawOneOptimal = [0,1,0,0,0,0,0]
+read drawFourOptimal = [0,0,0,0,0,1,0]
+read jointlyOptimal = change(drawOneOptimal,drawFourOptimal)
+prove force(drawOneLoss,0,drawOneOptimal,1)
+prove force(drawOneOptimal,1,drawOneLossNonzero,0)
+prove force(drawFourLoss,0,drawFourOptimal,1)
+prove force(drawFourOptimal,1,drawFourLoss,0)
+refute force(legalRead,1,drawOneOptimal,0)
+refute force(legalRead,1,drawFourOptimal,0)
+prove force(legalRead,1,jointlyOptimal,0)
+refute force(drawOneOptimal,1,jointlyOptimal,1)
+refute force(drawFourOptimal,1,jointlyOptimal,1)
+refute covers(legalRead,drawOneOptimal)
+prove covers(drawOneLoss,drawOneOptimal)
+refute covers(drawOneOptimal,drawFourOptimal)
+read sharedLabel = [2,0,2,2,2,1,2]
+prove covers([legalRead,sharedLabel],drawOneOptimal)
+prove covers([drawOneOptimal,sharedLabel],drawFourOptimal)
+refute covers([drawOneOptimal,legalRead],sharedLabel)
+read acquired = [0,0,0,0,0,1,0]
+prove covers([drawOneOptimal,legalRead,acquired],[drawFourOptimal,drawOneOptimal])
+prove covers([drawOneOptimal,legalRead,drawFourOptimal,drawOneOptimal],acquired)
+prove covers([drawOneOptimal,legalRead,acquired],sharedLabel)
+read fixed = [0,1,0,0,0,2,0]
+refute covers([drawOneOptimal,legalRead],fixed)
+prove covers([drawOneOptimal,legalRead,acquired],fixed)
+read fixedOutput0 = [0,1,0,0,0,0,0]
+prove covers(fixed,fixedOutput0)
+prove covers([legalRead,fixedOutput0],drawOneOptimal)
+prove covers([legalRead,drawOneOptimal],fixedOutput0)
+read fixedOutput1 = [0,0,0,0,0,1,0]
+prove covers(fixed,fixedOutput1)
+prove covers([drawOneOptimal,fixedOutput1],drawFourOptimal)
+prove covers([drawOneOptimal,drawFourOptimal],fixedOutput1)
+read split = [0,1,0,0,0,2,0]
+refute covers([drawOneOptimal,legalRead],split)
+prove covers([drawOneOptimal,legalRead,acquired],split)
+read splitOutput0 = [0,1,0,0,0,0,0]
+prove covers(split,splitOutput0)
+prove covers([legalRead,splitOutput0],drawOneOptimal)
+prove covers([legalRead,drawOneOptimal],splitOutput0)
+read splitOutput1 = [0,0,0,0,0,1,0]
+prove covers(split,splitOutput1)
+prove covers([drawOneOptimal,splitOutput1],drawFourOptimal)
+prove covers([drawOneOptimal,drawFourOptimal],splitOutput1)
+prove covers(fixedOutput0,drawOneOptimal)
+prove covers(drawOneOptimal,fixedOutput0)
+prove covers([fixedOutput0],drawOneOptimal)
+prove covers([drawOneOptimal],fixedOutput0)
+prove covers(fixedOutput1,drawFourOptimal)
+prove covers(drawFourOptimal,fixedOutput1)
+prove covers([fixedOutput1],drawFourOptimal)
+prove covers([drawFourOptimal],fixedOutput1)
+read afterLoss = [0,1,0,0,0,2,0]
+prove covers(afterLoss,[drawFourOptimal,drawOneOptimal])
+prove covers([drawFourOptimal,drawOneOptimal],afterLoss)
+read returnCode0 = [0,1,0,0,0,0,0]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,drawOneOptimal)
+prove covers(drawOneOptimal,returnCode0)
+read returnCode1 = [0,0,0,0,0,1,0]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,drawFourOptimal)
+prove covers(drawFourOptimal,returnCode1)

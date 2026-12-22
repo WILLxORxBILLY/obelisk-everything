@@ -1,0 +1,10 @@
+# Hypothetical finite ontology example (positions 29–38, 48).
+# Each view is balanced on four equiprobable cases. The destination
+# merges opposite answers; retaining the test distinction repairs coverage.
+model Mapping { case [aa,bb,cc,dd] }
+read source = [0,1,0,1]
+read destination = [0,0,1,1]
+read answer = [0,1,0,1]
+prove covers(source,answer)
+refute covers(destination,answer)
+prove covers([destination,source],answer)

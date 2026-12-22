@@ -1,0 +1,14 @@
+# H1 158,183. Faithful scalar shadows in zero momentum sectors.
+# minus, zero, plus represented by labels 0,1,2. U squared and Pi are bits.
+model MomentumZero { case [positiveEven,negativeEven,oddKernel] }
+read nonzero = [1,1,0]
+read signbit = [0,1,0]
+read valueCode = [2,0,1]
+read squareBit = change(nonzero,nonzero)
+read oddBit = other([1,1,1],squareBit)
+read negativeSector = change(nonzero,signbit)
+read positiveSector = other(nonzero,negativeSector)
+refute covers(squareBit,valueCode)
+prove covers([squareBit,signbit],valueCode)
+prove covers([positiveSector,negativeSector],oddBit)
+refute covers(signbit,oddBit)

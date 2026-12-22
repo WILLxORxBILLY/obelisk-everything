@@ -1,0 +1,89 @@
+model BoundaryMotionRecords {
+  case [diagonal,swapAB,swapAC,swapBC,forwardCycle,reverseCycle]
+}
+read noRecord = [0,0,0,0,0,0]
+read moved = [0,1,1,1,1,1]
+read swapABFlag = [0,1,0,0,0,0]
+read swapACFlag = [0,0,1,0,0,0]
+read swapBCFlag = [0,0,0,1,0,0]
+read forwardFlag = [0,0,0,0,1,0]
+read reverseFlag = [0,0,0,0,0,1]
+read cycleClass = other(forwardFlag,reverseFlag)
+refute covers(noRecord,moved)
+refute covers(moved,cycleClass)
+prove covers([swapABFlag,swapACFlag,swapBCFlag,cycleClass],moved)
+refute covers([swapABFlag,swapACFlag,swapBCFlag,cycleClass],forwardFlag)
+prove covers([swapABFlag,swapACFlag,swapBCFlag,forwardFlag,reverseFlag],cycleClass)
+prove covers([cycleClass,forwardFlag],reverseFlag)
+read sharedLabel = [0,3,3,3,1,2]
+prove covers([noRecord,sharedLabel],moved)
+prove covers([moved,sharedLabel],cycleClass)
+prove covers([swapABFlag,swapACFlag,swapBCFlag,cycleClass,sharedLabel],forwardFlag)
+refute covers([cycleClass,moved,noRecord,swapABFlag,swapACFlag,swapBCFlag],sharedLabel)
+read acquired = [0,0,0,0,0,1]
+prove covers([cycleClass,moved,noRecord,swapABFlag,swapACFlag,swapBCFlag,acquired],[cycleClass,forwardFlag,moved])
+prove covers([cycleClass,moved,noRecord,swapABFlag,swapACFlag,swapBCFlag,cycleClass,forwardFlag,moved],acquired)
+prove covers([cycleClass,moved,noRecord,swapABFlag,swapACFlag,swapBCFlag,acquired],sharedLabel)
+read fixed = [0,1,1,1,2,3]
+refute covers([cycleClass,moved,noRecord,swapABFlag,swapACFlag,swapBCFlag],fixed)
+prove covers([cycleClass,moved,noRecord,swapABFlag,swapACFlag,swapBCFlag,acquired],fixed)
+read fixedOutput0 = [0,1,1,1,1,1]
+prove covers(fixed,fixedOutput0)
+prove covers([noRecord,fixedOutput0],moved)
+prove covers([noRecord,moved],fixedOutput0)
+read fixedOutput1 = [0,0,0,0,1,1]
+prove covers(fixed,fixedOutput1)
+prove covers([moved,fixedOutput1],cycleClass)
+prove covers([moved,cycleClass],fixedOutput1)
+read fixedOutput2 = [0,0,0,0,0,1]
+prove covers(fixed,fixedOutput2)
+prove covers([swapABFlag,swapACFlag,swapBCFlag,cycleClass,fixedOutput2],forwardFlag)
+prove covers([swapABFlag,swapACFlag,swapBCFlag,cycleClass,forwardFlag],fixedOutput2)
+read split = [0,1,1,1,2,3]
+refute covers([cycleClass,moved,noRecord,swapABFlag,swapACFlag,swapBCFlag],split)
+prove covers([cycleClass,moved,noRecord,swapABFlag,swapACFlag,swapBCFlag,acquired],split)
+read splitOutput0 = [0,1,1,1,1,1]
+prove covers(split,splitOutput0)
+prove covers([noRecord,splitOutput0],moved)
+prove covers([noRecord,moved],splitOutput0)
+read splitOutput1 = [0,0,0,0,1,1]
+prove covers(split,splitOutput1)
+prove covers([moved,splitOutput1],cycleClass)
+prove covers([moved,cycleClass],splitOutput1)
+read splitOutput2 = [0,0,0,0,0,1]
+prove covers(split,splitOutput2)
+prove covers([swapABFlag,swapACFlag,swapBCFlag,cycleClass,splitOutput2],forwardFlag)
+prove covers([swapABFlag,swapACFlag,swapBCFlag,cycleClass,forwardFlag],splitOutput2)
+prove covers(fixedOutput0,moved)
+prove covers(moved,fixedOutput0)
+prove covers([fixedOutput0],moved)
+prove covers([moved],fixedOutput0)
+prove covers(fixedOutput1,cycleClass)
+prove covers(cycleClass,fixedOutput1)
+prove covers([fixedOutput1],cycleClass)
+prove covers([cycleClass],fixedOutput1)
+refute covers(fixedOutput2,forwardFlag)
+refute covers(forwardFlag,fixedOutput2)
+prove covers([swapACFlag,swapBCFlag,cycleClass,fixedOutput2],forwardFlag)
+prove covers([swapACFlag,swapBCFlag,cycleClass,forwardFlag],fixedOutput2)
+prove covers([swapABFlag,swapBCFlag,cycleClass,fixedOutput2],forwardFlag)
+prove covers([swapABFlag,swapBCFlag,cycleClass,forwardFlag],fixedOutput2)
+prove covers([swapABFlag,swapACFlag,cycleClass,fixedOutput2],forwardFlag)
+prove covers([swapABFlag,swapACFlag,cycleClass,forwardFlag],fixedOutput2)
+refute covers([swapABFlag,swapACFlag,swapBCFlag,fixedOutput2],forwardFlag)
+refute covers([swapABFlag,swapACFlag,swapBCFlag,forwardFlag],fixedOutput2)
+read afterLoss = [0,1,1,1,2,3]
+prove covers(afterLoss,[cycleClass,forwardFlag,moved])
+prove covers([cycleClass,forwardFlag,moved],afterLoss)
+read returnCode0 = [0,1,1,1,1,1]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,moved)
+prove covers(moved,returnCode0)
+read returnCode1 = [0,0,0,0,1,1]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,cycleClass)
+prove covers(cycleClass,returnCode1)
+read returnCode2 = [0,0,0,0,1,0]
+prove covers(afterLoss,returnCode2)
+prove covers(returnCode2,forwardFlag)
+prove covers(forwardFlag,returnCode2)

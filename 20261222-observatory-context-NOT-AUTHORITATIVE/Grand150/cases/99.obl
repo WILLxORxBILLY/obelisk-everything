@@ -1,0 +1,9 @@
+# Position 7. Rows are two preparations of a single mode, with
+# surely one excitation or equiprobably zero and two.
+# Meannumber is E[N]. Paircount is twice E[N(N-1)/2].
+model Excitations { case [sureone,split] }
+read meannumber = [1,1]
+read paircount = [0,1]
+read preparation = [0,1]
+refute covers(meannumber,paircount)
+prove covers([meannumber,paircount],preparation)

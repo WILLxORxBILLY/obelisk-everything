@@ -1,0 +1,8 @@
+# Hypothetical traceless spectra at a=1/3 (positions 7–13).
+# endpoint: (1/3,-1/3,0), and comparison: (1/2,-3/10,-1/5).
+# Both obey y>=2*a*lambda. Only endpoint obeys min<=-a.
+# The comparison is a scalar example, with no assertion of resolvent realizability.
+model Spectrum { case [endpoint,comparison] }
+read ratiobound = [1,1]
+read floorbound = [1,0]
+refute covers(ratiobound,floorbound)

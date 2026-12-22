@@ -1,0 +1,83 @@
+model CrossingPermissions {
+  case [g000,g001,g010,g011,g100,g101,g110,g111]
+}
+read firstAdjacent = [0,0,0,0,1,1,1,1]
+read secondAdjacent = [0,0,1,1,0,0,1,1]
+read crossComparison = [0,1,0,1,0,1,0,1]
+read afterSecond = other(firstAdjacent,crossComparison)
+read firstThenSecond = change(firstAdjacent,crossComparison)
+read secondThenFirst = change(secondAdjacent,afterSecond)
+
+refute covers([firstAdjacent,secondAdjacent],firstThenSecond)
+refute covers([firstAdjacent,secondAdjacent],secondThenFirst)
+prove covers([firstAdjacent,secondAdjacent,crossComparison],firstThenSecond)
+prove covers([firstAdjacent,secondAdjacent,crossComparison],secondThenFirst)
+refute covers(firstThenSecond,secondThenFirst)
+read sharedLabel = [1,1,1,0,1,0,0,1]
+prove covers([firstAdjacent,secondAdjacent,sharedLabel],firstThenSecond)
+prove covers([firstAdjacent,secondAdjacent,sharedLabel],secondThenFirst)
+prove covers([firstThenSecond,sharedLabel],secondThenFirst)
+refute covers([firstAdjacent,firstThenSecond,secondAdjacent],sharedLabel)
+read acquired = [0,0,0,1,0,0,0,0]
+prove covers([firstAdjacent,firstThenSecond,secondAdjacent,acquired],[firstThenSecond,secondThenFirst])
+prove covers([firstAdjacent,firstThenSecond,secondAdjacent,firstThenSecond,secondThenFirst],acquired)
+prove covers([firstAdjacent,firstThenSecond,secondAdjacent,acquired],sharedLabel)
+read fixed = [0,0,0,1,0,2,1,2]
+refute covers([firstAdjacent,firstThenSecond,secondAdjacent],fixed)
+prove covers([firstAdjacent,firstThenSecond,secondAdjacent,acquired],fixed)
+read fixedOutput0 = [0,0,0,0,0,1,0,1]
+prove covers(fixed,fixedOutput0)
+prove covers([firstAdjacent,secondAdjacent,fixedOutput0],firstThenSecond)
+prove covers([firstAdjacent,secondAdjacent,firstThenSecond],fixedOutput0)
+read fixedOutput1 = [0,0,0,1,0,0,1,0]
+prove covers(fixed,fixedOutput1)
+prove covers([firstAdjacent,secondAdjacent,fixedOutput1],secondThenFirst)
+prove covers([firstAdjacent,secondAdjacent,secondThenFirst],fixedOutput1)
+prove covers([firstThenSecond,fixedOutput1],secondThenFirst)
+prove covers([firstThenSecond,secondThenFirst],fixedOutput1)
+read split = [0,0,0,1,0,2,1,2]
+refute covers([firstAdjacent,firstThenSecond,secondAdjacent],split)
+prove covers([firstAdjacent,firstThenSecond,secondAdjacent,acquired],split)
+read splitOutput0 = [0,0,0,0,0,1,0,1]
+prove covers(split,splitOutput0)
+prove covers([firstAdjacent,secondAdjacent,splitOutput0],firstThenSecond)
+prove covers([firstAdjacent,secondAdjacent,firstThenSecond],splitOutput0)
+read splitOutput1 = [0,0,0,1,0,0,1,0]
+prove covers(split,splitOutput1)
+prove covers([firstAdjacent,secondAdjacent,splitOutput1],secondThenFirst)
+prove covers([firstAdjacent,secondAdjacent,secondThenFirst],splitOutput1)
+read splitOutput2 = [0,0,0,1,0,0,1,0]
+prove covers(split,splitOutput2)
+prove covers([firstThenSecond,splitOutput2],secondThenFirst)
+prove covers([firstThenSecond,secondThenFirst],splitOutput2)
+prove covers(fixedOutput0,firstThenSecond)
+prove covers(firstThenSecond,fixedOutput0)
+prove covers([secondAdjacent,fixedOutput0],firstThenSecond)
+prove covers([secondAdjacent,firstThenSecond],fixedOutput0)
+prove covers([firstAdjacent,fixedOutput0],firstThenSecond)
+prove covers([firstAdjacent,firstThenSecond],fixedOutput0)
+prove covers(fixedOutput1,secondThenFirst)
+prove covers(secondThenFirst,fixedOutput1)
+prove covers([secondAdjacent,fixedOutput1],secondThenFirst)
+prove covers([secondAdjacent,secondThenFirst],fixedOutput1)
+prove covers([firstAdjacent,fixedOutput1],secondThenFirst)
+prove covers([firstAdjacent,secondThenFirst],fixedOutput1)
+prove covers(fixedOutput1,secondThenFirst)
+prove covers(secondThenFirst,fixedOutput1)
+prove covers([fixedOutput1],secondThenFirst)
+prove covers([secondThenFirst],fixedOutput1)
+read afterLoss = [0,0,0,1,0,2,1,2]
+prove covers(afterLoss,[firstThenSecond,secondThenFirst])
+prove covers([firstThenSecond,secondThenFirst],afterLoss)
+read returnCode0 = [0,0,0,0,0,1,0,1]
+prove covers(afterLoss,returnCode0)
+prove covers(returnCode0,firstThenSecond)
+prove covers(firstThenSecond,returnCode0)
+read returnCode1 = [0,0,0,1,0,0,1,0]
+prove covers(afterLoss,returnCode1)
+prove covers(returnCode1,secondThenFirst)
+prove covers(secondThenFirst,returnCode1)
+read returnCode2 = [0,0,0,1,0,0,1,0]
+prove covers(afterLoss,returnCode2)
+prove covers(returnCode2,secondThenFirst)
+prove covers(secondThenFirst,returnCode2)

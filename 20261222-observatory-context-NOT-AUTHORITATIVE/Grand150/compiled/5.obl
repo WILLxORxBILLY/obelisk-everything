@@ -1,0 +1,51 @@
+model ContinueAfterLoss { case [r0,r1,r2,r3,r4,r5,r6] }
+read unit = [1,1,1,1,1,1,1]
+read nilBit = other(unit,unit)
+read input0 = [1,1,1,1,1,0,0]
+read input1 = [1,1,0,0,0,0,0]
+read input2 = [1,1,1,1,0,0,0]
+read input3 = [1,1,1,0,0,0,0]
+read input4 = [1,0,0,0,0,0,0]
+read input5 = [0,1,0,1,0,1,0]
+read input6 = [0,0,0,0,0,0,0]
+read node10 = other(nilBit,change(input5,other(nilBit,unit)))
+read node11 = other(node10,change(input0,other(node10,nilBit)))
+read node12 = other(unit,change(input3,other(unit,nilBit)))
+read node13 = other(unit,change(input4,other(unit,nilBit)))
+read node14 = other(node12,change(input1,other(node12,node13)))
+read node15 = other(node11,change(input2,other(node11,node14)))
+read stateb0 = node15
+read node17 = other(unit,change(input5,other(unit,nilBit)))
+read node18 = other(node17,change(input0,other(node17,nilBit)))
+read node19 = other(unit,change(input1,other(unit,nilBit)))
+read node20 = other(node18,change(input2,other(node18,node19)))
+read stateb1 = node20
+read node22 = other(nilBit,change(stateb0,other(nilBit,unit)))
+read reader0b0 = node22
+read node24 = other(nilBit,change(stateb1,other(nilBit,unit)))
+read node25 = other(nilBit,change(stateb1,other(nilBit,unit)))
+read node26 = other(node24,change(stateb0,other(node24,node25)))
+read reader1b0 = node26
+read node28 = other(nilBit,change(stateb1,other(nilBit,unit)))
+read node29 = other(nilBit,change(stateb1,other(nilBit,unit)))
+read node30 = other(node28,change(stateb0,other(node28,node29)))
+read reader2b0 = node30
+read mismatchstateb0 = other(stateb0,[0,1,0,1,0,1,0])
+prove force(unit,1,mismatchstateb0,0)
+read mismatchstateb1 = other(stateb1,[0,0,1,1,0,0,1])
+prove force(unit,1,mismatchstateb1,0)
+read mismatchreader0b0 = other(reader0b0,[0,1,0,1,0,1,0])
+prove force(unit,1,mismatchreader0b0,0)
+read mismatchreader1b0 = other(reader1b0,[0,0,1,1,0,0,1])
+prove force(unit,1,mismatchreader1b0,0)
+read mismatchreader2b0 = other(reader2b0,[0,0,1,1,0,0,1])
+prove force(unit,1,mismatchreader2b0,0)
+read answer0 = [0,1,0,1,0,1,0]
+prove covers([reader0b0],answer0)
+prove covers(answer0,[reader0b0])
+read answer1 = [0,0,1,1,0,0,1]
+prove covers([reader1b0],answer1)
+prove covers(answer1,[reader1b0])
+read answer2 = [0,0,1,1,0,0,1]
+prove covers([reader2b0],answer2)
+prove covers(answer2,[reader2b0])

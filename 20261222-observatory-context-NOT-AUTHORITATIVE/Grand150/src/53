@@ -1,0 +1,2596 @@
+1 53.1.14 U [withheld]
+2 53.1.16 C I’ll locate the original session, check its last turns against the dossier, and bring forward the exact research question, assumptions, and proof status.
+3 53.1.66 C I found the original session and matched all 71 archived research messages to it. The last turn packaged the work. The preceding turn left a question about regenerating memory, and I’m checking its scope against the earlier one-bit result for indefinite reuse.
+4 53.1.87 A [withheld]
+5 53.1.96 U SO LETS DERIVE WHETHER FINITE AUTONOMOUS REGENERATION FORCES EXPONENTIAL CONVERGENCE TO ONE BIT WITHOUT SMUGGLING IN COMMON AMPLITUDES, A QUBIT, FRESH HISTORY OR AN INFINITE FUTURE. INVOKE THE OBELISK ALGORITHM IN FULL. FULL VISUALIZATIONS.
+
+6 53.1.97 C I’ll replay the saved counterexamples and check the Obelisk canon first. Then I’ll test whether a finite regeneration requirement can force a dimension-independent exponential rate, keeping the preparation, clock, and memory costs explicit.
+7 53.1.177 C I’m testing a possible counterexample in which several histories share a small part of the memory. The hard part is keeping that shared component safe on rare outcome sequences while charging every internal register, including any storage used to update it.
+8 53.1.223 C I found a construction that appears to keep the initial cost below one bit at every finite horizon. It uses 32 overlapping groups of histories and a finite internal record of later outcomes. I’m checking the rare-branch bound and the dimension count now. The key qualification is that the device can grow with the horizon.
+9 53.1.276 C The key bound passed Lean. At the original tolerance of \(1/5000\), the construction keeps even the rarest allowed prefixes within tolerance. It also exposes a cost distinction. The initial state saves information, but later states can cost more than one bit. I’ll show both in the visualization.
+10 53.1.319 C The exact replay covered 269,440 prefixes and 32,896 tests of the first informative interaction after rotations. Both native Obelisk and the local suite found the same minimum for choosing the initial group of histories, five binary answers. That’s a preparation decision, separate from the hidden information cost.
+11 53.1.336 C The interactive lab now lets you choose each command and outcome, rotate the three-dimensional matrix view, and compare the cost before and after a report. I’m testing it against the exact calculations and writing out why the finite construction and the stationary one-bit result can both hold.
+12 53.1.383 C The proof now separates two cases. Allowing the dimension to grow defeats convergence of the initial cost. With a fixed dimension cap, I found a compactness argument for convergence that depends on the earlier written rank proof. It gives no exponential rate. I’ll keep that dependency explicit in the report.
+13 53.1.433 A [withheld]
+14 53.1.442 U SO LETS DERIVE WHETHER PEAK HIDDEN COST ACROSS ALL CUTS CONVERGES EXPONENTIALLY TO ONE BIT WITHOUT SMUGGLING IN COMMON AMPLITUDES, BOUNDED DIMENSION, FRESH MEMORY, REVERSIBILITY OR AN INFINITE FUTURE. FULL OBELISK. FULL VISUALIZATIONS.
+
+15 53.1.443 C I’ll replay the finite-regeneration witness, then test whether its later cost increase is unavoidable. I’ll charge the full memory at every cut, including any internal storage used to track time or outcomes.
+16 53.1.552 C The prior counterexample fails the peak test after its first report. I’m checking whether a different device can spread its memory back out after each update, and whether a rare branch can prevent that. The distinction matters because the peak includes outcomes that almost never occur.
+17 53.1.698 C I found an exponential bound that works in arbitrary dimension when each reported outcome has one update matrix. With several unobserved updates behind the same report, the device can add entropy. I’m quantifying exactly how much it would need to add to evade the bound.
+18 53.1.826 C The alternating command sequence gives a likelihood ratio of at least \(704^{N-1}\) between two preparations. I also found a device that stays strictly below one bit at every finite cut, with a saving that shrinks exponentially. That rules out exact finite saturation and leaves the rate as the central question.
+19 53.1.874 C I found a separate six-step result. Any simulator that answers twelve specified tests from one common classical readout needs more than 1.03 bits, even with unbounded memory dimension. I’m checking all 4,096 response patterns exactly and testing the quantum case where that classical argument stops applying.
+20 53.1.962 C All 4,096 classical response patterns passed the exact check. I also verified a pair of devices with identical future reports and peak costs, even though one restores a full bit of internal entropy after filtering. That shows why the report record alone can’t settle the unrestricted case through this entropy calculation.
+21 53.1.1015 C I caught a factor-of-two issue in the classical bound and reran the arithmetic with the larger error allowance. The result still exceeds 1.03 bits. The report also separates the 19 Lean-checked supporting statements from the written entropy and operator arguments.
+22 53.1.1097 A [withheld]
+23 53.1.1106 U SO LETS DERIVE WHETHER IRREVERSIBLE INTERNAL ENTROPY RESTORATION CAN EVADE THE EXPONENTIAL ONE-BIT BOUND WHILE PRESERVING EVERY FUTURE DISTINCTION WITHOUT SMUGGLING IN AN UNCHARGED ENVIRONMENT. FULL OBELISK. FULL VISUALIZATIONS.
+
+24 53.1.1109 C I’ll trace the entropy through the observer, the report, and whatever receives discarded information. I’ll replay the previous counterexamples first, then test which ways of charging the environment actually restore the exponential bound.
+25 53.1.1173 C The earlier tag-reset example gives a useful test. I found a way to reuse one auxiliary bit through arbitrarily many reports. Both registers stay individually uniform, but together they carry one bit of correlation. I’ll check the construction and prove how much joint storage that reset necessarily costs.
+26 53.1.1251 C The prior fixtures passed, including the peak-cost collision. I’m extending the Lean checks to the entropy inequality itself and the sum over all memory coordinates. That’s the step that makes the bound independent of dimension.
+27 53.1.1318 C The native engine confirmed the collision. Two devices give identical local readings, while a joint parity test distinguishes them with certainty. The visualization will show the reset continuously, so you can see local entropy return as the correlation grows.
+28 53.1.1377 C The proof now covers a mixed auxiliary register as well as a pure one. It also gives a stronger result for the specific tag-reset design. That design approaches two charged bits, and the explicit reusable construction attains two. The extra bit is specific to reading the tag from a hidden register.
+29 53.1.1408 C I’ve derived the bound for the complete hidden system and built a reset example that shows where the missing bit goes. I’m checking the numerical values, proof logs, and interactive figures before packaging them.
+30 53.1.1450 C I found a distinction worth tightening. The mixed preparation keeps different inputs distinguishable after the same report sequence, but two different sequences could bring them together. I’ll check that case explicitly and extend the construction to cover it.
+31 53.1.1487 C The collision is real. I found an exact example with two different commands, then proved that changing the initial mixture on finitely many input directions prevents every such merger at a fixed horizon. The repair needs no later history or extra register. It assumes exact preparation control, and I’ve made that limit explicit in the report.
+32 53.1.1544 A [withheld]
+33 53.1.1553 U check across all the various codex sessions... does it all jive and does it give you more clarity on what we should attack next?
+
+34 53.1.1554 C I’ll compare the session records against the saved proofs and counterexamples, especially where “memory” or “irreversible” changed meaning. Then I’ll test the most promising next attack against what’s already failed.
+35 53.1.1646 C I found several nearby studies that use “one bit” for different quantities, including a binary answer, the size of a reusable register, and an entropy deficit. I’m checking which conclusions actually transfer to the five-command experiment.
+36 53.1.1776 C The strongest connection is to the sessions on how a system recognizes a beginning. Here that becomes a precise test. Prepare a target state directly, then reach the same state through earlier reports. Can a later allowed experiment tell which route was taken? I’m checking what a sub-one-bit device would have to reveal.
+37 53.1.1903 C The replay found a concrete difference. In the seven-report mixed example, the fresh and reached states predict the next allowed report differently by about \(1.70\times10^{-22}\) in total variation. Exact arithmetic detects it. That’s why I’d separate whether a difference exists from whether a finite experiment can reliably see it.
+38 53.1.1967 C I also found a limit on how long a device can hide that difference. Under the earlier rank argument and flat-display assumption, a two- or three-dimensional device costing less than one bit must reveal its route within seven reports. A larger device can escape this particular test. That narrows the search for a counterexample.
+39 53.1.2077 C I refreshed the active threads. The newest participation result sharpens the question further. A relationship can enable the next action without anyone recording that it’s new. So the test should ask whether the five existing commands can expose a device’s earlier use, without adding a question about its age.
+40 53.1.2139 C The new Lean checks, native calculation, and 448 interactive settings passed. The earlier nonlinear encoder is still replaying its 36.7 million exact comparisons. That’s the counterexample that prevents us from assuming every rival uses the same amplitude representation.
+41 53.1.2176 C The nonlinear counterexample passed its full arithmetic replay and native check. It still rules out the shortcut through common amplitudes. I’ve put the two-route experiment and the dimension bound together so you can see where the proposed test stops deciding the question.
+42 53.1.2247 C One older local calculation hit its 15-second timeout. The pinned sources, arithmetic audits, and interactive controls passed. I’m rerunning the six local cases individually and comparing each result with the saved receipt.
+43 53.1.2266 A [withheld]
+44 53.1.2275 U SO LETS USE THE OBELISK ALGORITHM TO FORCIBLY DERIVE WHETHER A FINITE AUTONOMOUS SYSTEM CAN CONCEAL ITS OWN BEGINNING WHILE PRESERVING EVERY FUTURE DISTINCTION AT A PEAK HIDDEN COST BELOW ONE BIT. START WITH SEVEN REPORTS AND FOUR DIMENSIONS. FULL OBELISK. FULL VISUALIZATIONS.
+
+45 53.1.2276 C I’ll start with seven reports and four dimensions, keeping the original five commands and the carried-memory charge. I’ll test both ways this could go, looking for an explicit device and for a proof that every such device must expose its beginning.
+46 53.1.2326 C I found a way to make the two routes agree exactly for a finite horizon. A small part of the memory compensates for the noise in the rest. The key check is whether the entropy saving still pays for every internal stage, including unused ones. I’ll verify that and keep the four-dimensional case separate.
+47 53.1.2356 C The construction works on paper for every finite horizon, including seven reports. It matches the exact report laws and charges all internal storage. I also found a version with one matrix per public report, so it needs no discarded private outcome. Its dimension is enormous. I’m checking the proof and testing how far the four-dimensional case can be narrowed.
+48 53.1.2430 C For seven reports, I can now rule out every four-dimensional design whose charged states share a fixed block decomposition. That includes a qubit with a classical flag. A fully coherent four-dimensional device remains a candidate. The larger construction passes the symbolic entropy bound even when the final cut is charged.
+49 53.1.2498 C I verified the cancellation with exact rational arithmetic. The four-dimensional version that reuses its correction immediately matches the first report, then leaks its route on the next one. The larger device keeps the laws identical through report seven. I’ll show where report eight first exposes the difference.
+50 53.1.2554 C The interactive lab now lets you choose commands and reports, rotate the state coordinates, compare the two implementations, and test the deadline. All 780 simulated updates passed. I’m finishing the proof write-up, including why the tiny saving survives the cost of the unused slots.
+51 53.1.2587 C The proof now includes the terminal cut. I’m adding an independent check of the closed construction’s node routing and branch matrices, since that’s where a hidden clock or discarded outcome could otherwise slip into the model.
+52 53.1.2658 C The independent check passed 41,240 routing tests and 210 exact completeness sums. It also verified a positive difference on report eight after seven rotations. The finite deadline matters even though every earlier report law agrees exactly.
+53 53.1.2712 C I narrowed the four-dimensional case further. With exact laws, if all charged states can be made real in one basis, every first-step difference between fresh and reached states must point along the same matrix direction. I’ve included that restriction and its assumptions in a separate proof.
+54 53.1.2754 A [withheld]
+55 53.1.2764 U SO LETS FORCIBLY DERIVE WHETHER FOUR FULLY COHERENT DIMENSIONS CAN CONCEAL THE BEGINNING FOR SEVEN REPORTS WHILE PRESERVING EVERY FUTURE DISTINCTION AT A PEAK HIDDEN COST BELOW ONE BIT. FULL OBELISK. FULL VISUALIZATIONS.
+
+56 53.1.2765 C I’ll keep the dimension fixed at four and test the fully coherent case directly. I’ll check which constraints follow from exact seven-report concealment, then look for either a working instrument or a contradiction that doesn’t assume a classical flag.
+57 53.1.2874 C The earlier study rules out a fixed split of the four dimensions. It leaves open whether coherence across all four can hide the start. I’ll test that loophole directly and keep exact agreement separate from a discrepancy too small to see numerically.
+58 53.1.2983 C I found a sharper bound for a closed four-dimensional device. A bright six-report path must leave enough entropy in its output, which forces the path to transmit at least two independent directions. The same path then limits how much entropy the dark input can carry. I’m checking the constants and testing whether this rules out every strict saving.
+59 53.1.3042 C I found a second restriction from the uniform display. For closed four-dimensional updates, the states through cut five can span at most 11 real directions. I’m checking whether that ceiling is attainable and whether a device that reaches it can still give away its start.
+60 53.1.3143 C The exact calculation reached the 11-direction ceiling after one report. That device has no common block split and stays below one bit, yet its next-report laws differ by about \(1.70\times10^{-22}\) between the fresh and reached routes. The difference is a positive rational number. I’ll show it alongside the bound so the visualization makes clear why this example fails.
+61 53.1.3177 C A separate test rules out a broad class of complex updates. I checked a unitary whose repeated action exposes all 15 traceless matrix directions in four steps. With a uniform display, that would force every fresh input to be maximally mixed. This test also applies to irreversible updates, though specially structured devices can evade it.
+62 53.1.3233 C The interactive experiment passed its browser checks. I’ll finish the written proof and replay the calculations, including the assumptions behind the 11-direction ceiling and the distinction between a tiny saving and zero.
+63 53.1.3302 C I found a way to use the seventh report without charging the state after it. The earlier cuts constrain how strongly the last update can concentrate probability. I’ll check that argument against all four outcomes of the last command and update the bound if it holds.
+64 53.1.3356 C All four final outcomes passed the arithmetic checks. The stronger bound leaves less than \(2.25\times10^{-19}\) bit of possible saving under exact prediction, with only cuts zero through six charged. That still leaves a strict inequality to settle, so I’m keeping the verdict open.
+65 53.1.3384 C The updated visualization now shows why the seventh report helps. Each outcome needs almost a quarter of the command’s total measurement weight, leaving little room for one outcome to concentrate the state. I’m finishing the proof of the display restriction and checking the saved replay.
+66 53.1.3442 C The replay passed, including the Lean checks, the native engine, the exact fractions and the browser tests. I also found a finite way to screen proposed devices for exact prediction. It combines the simulator and target into 19 real coordinates, so the law checks can use a small basis instead of enumerating every possible history.
+67 53.1.3525 C I tested a way to couple the two factors of the near miss. A symbolic identity rules out every nonreal controlled phase in that family, even an arbitrarily small one. The real phase flip fails a separate entropy test. I’ll include both proofs and state exactly which updates they cover.
+68 53.1.3592 A [withheld]
+69 53.1.3603 U SO LETS FORCIBLY DERIVE WHETHER FOUR COHERENT DIMENSIONS CAN GENERATE SIX INDEPENDENT HIDDEN DIFFERENCES WHILE PRESERVING EVERY FUTURE DISTINCTION AT A PEAK HIDDEN COST BELOW ONE BIT. FULL OBELISK. FULL VISUALIZATIONS.
+
+70 53.1.3604 C I’ll separate two questions that matter here. Can the device generate six independent differences that are invisible now, and can those differences stay hidden for exactly the required continuations? I’ll replay the previous study before testing both.
+71 53.1.3676 C There’s a sharper distinction now. Six differences can arise successively even when every future report ignores them. For the original problem, a difference must eventually become visible. I’ll construct the first case exactly and derive what the second case forces on the first report sequence that can reveal it.
+72 53.1.3710 C I found a four-dimensional construction with six independent differences from one repeated update. The determinant is nonzero in exact arithmetic, and all twenty branches keep those six directions invisible. I’m now checking a stronger requirement on the encoder so that distinct target rays stay distinguishable even when reached by different report sequences.
+73 53.1.3771 C The stronger encoder works by changing the noise level on a countable set of rays. It keeps distinct target rays separate across different routes, but it still gives away a fresh start after a filter. I also found a restriction on any successful delayed construction. At least two of its first five cuts must reduce the earliest detectable error to one scalar response.
+74 53.1.3804 C The six differences can all be brought to the same target ray. That gives seven histories, including the fresh start, with identical public future laws and affinely independent physical states. I’ll verify the exact minimum repair for recovering which arrival occurred and add it to the lab.
+75 53.1.3872 C The seven-arrival test passed. Recovering the arrival index requires seven labels, while predicting all public continuations for those arrivals requires only one shared answer. The native and local engines agreed, and Lean checked the label lower bound and the attaining decoder. I’m packaging the proof and the interactive tests.
+76 53.1.3895 A [withheld]
+77 53.1.3904 U SO LETS FORCIBLY DERIVE WHETHER FOUR COHERENT DIMENSIONS CAN CARRY SIX INDEPENDENT HIDDEN DIFFERENCES THROUGH TWO FORCED RANK-ONE RESPONSE CUTS WITHOUT REVEALING THE BEGINNING PREMATURELY OR REACHING ONE BIT. FULL OBELISK. FULL VISUALIZATIONS.
+
+78 53.1.3905 C I’ll replay the six-direction study, then test whether the two rank-one cuts can carry a delayed signal under the same four-dimensional updates. I’ll keep physical state rank, response rank and entropy separate throughout.
+79 53.1.4024 C I found a way to exclude a whole neighborhood of the previous six-direction device. Its rotations spread any candidate delayed signal across too many directions. At the only dimension left by that argument, the uniform display forces the two internal sectors to stop exchanging information. I’m checking the size of the excluded neighborhood with exact arithmetic.
+80 53.1.4056 C There’s a second advance. For closed four-dimensional devices, the first discrepancy can be forced using just two alternating filters and finite matrix estimates. That removes the earlier dependence on the indefinite-depth rank theorem for this test. I’ll check the constants and the resulting finite search limit.
+81 53.1.4147 C The finite argument now works for each of the sixteen W reports separately. It forces a stronger condition than two rank-one response tables. At least two cuts must add exactly one physical direction, and every repeated W branch must carry a nonzero signal between those same two directions. I’m checking how many repetitions each branch can take.
+82 53.1.4243 C I found a four-level control that actually delays a signal until the seventh question. It uses one operator per report, keeps the display flat and stays below one bit. It changes the measurements, so it tests whether positivity and the rank-one cuts alone forbid delay. I’ll verify the full response table and show exactly where the original filters impose a stronger requirement.
+83 53.1.4284 C The control passed the exact check. Its first visible sequence is A–B–A–B–A–B–A, and all six cuts have rank one. Repeating either command alone stays blind. That’s the key difference from Obelisk’s original filters, where every individual W report must eventually reveal a discrepancy by repetition alone.
+84 53.1.4340 C The lab checked all 16,384 seven-step patterns in the control. Exactly 16 signed patterns reveal the signal, all on the alternating sequence. I’ll finish the proof of the shared cuts and the explicit exclusion radius around the previous construction.
+85 53.1.4375 A [withheld]
+86 53.1.4387 U SO LETS FORCIBLY DERIVE WHETHER ALL SIXTEEN ORIGINAL FILTERS CAN CARRY A NONZERO SIGNAL THROUGH THE SAME TWO RANK-ONE CUTS IN FOUR COHERENT DIMENSIONS WITHOUT REVEALING THE BEGINNING OR REACHING ONE BIT. FULL OBELISK. FULL VISUALIZATIONS.
+
+87 53.1.4388 C I’ll check the current side-study protocol, then attack the shared-cut condition directly. I’ll keep the sixteen original filters fixed and distinguish a signal that can cross either cut from one that can cross both without exposing the start.
+88 53.1.4591 C The earlier result gets all sixteen filters across the same cuts when each filter repeats alone. I’m now testing what happens when the filters switch. A device could pass every repetition test and still lose the signal on an alternating sequence.
+89 53.1.4663 C The exact matrix checks found 192 directed switches with enough alignment for the proof, including 72 distinct alternating pairs. I also found a way to rule out singular implementations of every original filter using just three charged reports. I’m checking the constants and the link from those physical constraints to the two cuts.
+90 53.1.4725 C I built two invertible linear examples with identical results on all 256 earlier tests. One loses the signal on 16 alternating pairs and on a cycle visiting every filter. The other passes them. That shows exactly what the earlier tests miss. I’ll keep these examples separate from the physical four-dimensional question.
+91 53.1.4769 C The proof now covers every cycle made from the 192 certified switches. For an alternating pair, some segment must cross the two cuts within 13 letters at most. That’s a test of the fixed matrices. The observer still gets seven reports. I’m checking the interactive diagrams against the exact calculations.
+92 53.1.4828 C The interactive checks passed for all 256 switch cells and all 200 choices of profile and cut pair. I also derived a lower bound on a detectable probability difference in terms of the claimed entropy saving. That makes the test quantitative, even when the proposed saving is extremely small.
+93 53.1.4858 C The Lean checks, exact arithmetic, native Obelisk run and browser replay passed. I’m adding one more consequence of invertibility. It gives a direct test on the rows of the sixteen physical matrices and narrows which cut profiles can still work.
+94 53.1.4945 C I found a four-angle family that fails for every nonzero amount of mixing in all four planes. The rotations preserve the original one-step effects. The obstruction comes from the common flat display and the hidden dimensions required for delayed visibility. I’m checking the exact determinant and where this exclusion stops.
+95 53.1.5052 C The full replay passed, including the four-angle determinant. I’m checking whether a second round of display measurements rules out a candidate that survives the first rank test. That would show whether the next test adds real information.
+96 53.1.5163 C The second display test caught a family that passes the first one. At the checked rotation, the display constraints grow from eight independent readings to sixteen, which rules out even a normalized starting state. I’m checking the exceptional angles separately before extending that conclusion.
+97 53.1.5207 C The exceptional angles are resolved for this family. A second exact determinant covers the extra roots of the first. Quarter turns fail at the third display test, and zero mixing leaves only five visible directions. The unrestricted four-dimensional question remains open. I’m finishing the package replay now.
+98 53.1.5224 A [withheld]
+99 53.1.5233 U HAVENT WE ALREADY BEEN HERE BEFORE?
+
+100 53.1.5234 C I’ll compare the proposed three-pullback attack with the earlier proofs and session records, including what each one actually ruled out.
+101 53.1.5260 A [withheld]
+102 53.1.5271 U > **HAVE WE BEEN CHARGING THE WRONG RESOURCE? USE THE FULL OBELISK ALGORITHM TO DERIVE WHAT AN AUTONOMOUS SYSTEM MUST PHYSICALLY PRESERVE TO CONCEAL ITS OWN BEGINNING WHILE MAINTAINING EVERY FUTURE DISTINCTION. ACCOUNT FOR DIMENSION, ENTROPY, PRECISION AND DURATION WITHOUT ASSUMING WHICH ONE IS FUNDAMENTAL. RECONCILE EVERY PREVIOUS THEOREM AND COUNTEREXAMPLE.**
+
+103 53.1.5272 C I’ll trace what each earlier proof actually charges, then test whether dimension, entropy, precision and duration can substitute for one another. I’ll use the native Obelisk checks and keep the original counterexamples in scope.
+104 53.1.5339 C I found a way to separate two costs using the original five commands. A rare report sequence can amplify a tiny preparation error even when the entropy deficit stays below one bit. I’ll quantify that amplification and check which part follows from the original rules and which part requires a noise model.
+105 53.1.5409 C I found a sharper test than another four-dimensional filter search. Two closed devices can share the same dimension, entropy cost and clean future laws, yet react differently to the same tiny preparation fault. I’ll build that pair using the earlier exact construction and check whether one extra measurement separates them.
+106 53.1.5448 C There’s a new finite argument for the dimension bound. The earlier proof relied on an indefinite-reuse result. The new route uses two finite blocks of alternating reports and the entropy at their endpoints. I’m checking the constants and the small dimensions separately.
+107 53.1.5559 C The exact checks now rule out every odd dimension through 40,000,001 for seven reports at the original tolerance, under the full joint charge. That leaves four dimensions open. One historical replay also regenerated an SVG differently under Node 22. I restored the original bytes using Node 26 and am checking all the study manifests.
+108 53.1.5609 C The controlled fault test succeeded. With the same contamination odds of \(5\times10^{-23}\), one device stays within the reporting tolerance and the other exceeds it by more than a factor of 17. All 16 prior study manifests now match. I’ll include the failed SVG replay and its resolution in the verification record.
+109 53.1.5728 C The derivation and reconciliation are written. I’m packaging them with the interactive calculations, the original dossier, the earlier reports and the verification receipts. I’ll also check that the package opens offline and that the precision figures match the exact calculations.
+110 53.1.5756 A # What Memory Must Preserve
+
+## Yes. We have been charging an incomplete resource.
+
+The entropy deficit we have spent the last several investigations studying is a legitimate information resource. The previous one-bit results survive.
+
+**But entropy alone does not determine what it physically takes to preserve a distinction.**
+
+I found a way to demonstrate this while holding the original experiment fixed. Two autonomous systems can have identical dimensions, identical entropy costs, identical clean physical states at every charged cut, identical future predictions and identical concealment of their beginnings — yet respond differently to the same microscopic preparation error.
+
+That gives us an exact Obelisk collision.
+
+The investigation also produced three new mathematical results concerning dimension, precision and duration.
+
+---
+
+## Research package
+
+**[Download the complete research archive — 82 files](</Users/will/Developer/obelisk-v6-wt/resource-preservation/Preservation.zip>)**
+
+| Deliverable | Contents |
+|---|---|
+| [Illustrated research edition](</Users/will/Developer/obelisk-v6-wt/resource-preservation/Research.html>) | Complete derivation and reconciliation |
+| [Interactive laboratory](</Users/will/Developer/obelisk-v6-wt/resource-preservation/Explore.html>) | Adjustable dimension, duration, precision, rotating operator coordinates and fault experiment |
+| [Mathematical report](</Users/will/Developer/obelisk-v6-wt/resource-preservation/REPORT.md>) | Eight sections of proofs and explicit assumptions |
+| [Historical reconciliation](</Users/will/Developer/obelisk-v6-wt/resource-preservation/RECONCILIATION.md>) | Original 16 chapters and subsequent investigations, including counterexamples |
+| [Original December dossier](</Users/will/Developer/obelisk-v6-wt/resource-preservation/prior/Memory.pdf>) | Preserved original research report |
+| [Lean proofs](</Users/will/Developer/obelisk-v6-wt/resource-preservation/Probe.lean>) | Recovery, dimension arithmetic, entropy inequalities and propagation |
+| [Verification receipt](</Users/will/Developer/obelisk-v6-wt/resource-preservation/verify.log>) | Successful computational, browser, native and kernel checks |
+
+[![Interactive investigation of dimension, entropy, precision and duration](</Users/will/Developer/obelisk-v6-wt/resource-preservation/Overview.png>)](</Users/will/Developer/obelisk-v6-wt/resource-preservation/Explore.html>)
+
+---
+
+# I. Return to the original Markov question
+
+Before introducing a qubit, a Hilbert space, entropy, clocks or physical dimensions, there is a more elementary question.
+
+**When are two histories genuinely different?**
+
+Let
+
+\[
+F_N(h)
+\]
+
+denote the complete set of probability laws that history \(h\) produces under every permitted continuation through \(N\) reports.
+
+Define
+
+\[
+h\sim_N h'
+\quad\Longleftrightarrow\quad
+F_N(h)=F_N(h').
+\]
+
+The Obelisk recovery theorem gives us the exact preservation requirement.
+
+A memory record \(M\) is sufficient precisely when
+
+\[
+\boxed{
+M(h)=M(h')
+\implies
+F_N(h)=F_N(h')
+}
+\]
+
+If a permitted future can distinguish two histories, an exact predictive memory must preserve their distinction.
+
+If every permitted future agrees, the predictive task permits their identification.
+
+This is the part of the investigation that survives every change of physical representation.
+
+It also tells us what concealing the beginning actually requires.
+
+Suppose the device reaches a state after an interaction. Compare that state with a separately initialized device representing the same successor history.
+
+Their physical states may differ.
+
+Their preparation procedures may differ.
+
+Their available microscopic information may differ.
+
+Yet concealing the beginning requires their permitted future laws to agree.
+
+\[
+\boxed{
+F_{N-1}(\text{arrived})
+=
+F_{N-1}(\text{fresh})
+}
+\]
+
+We can now separate two simultaneous obligations.
+
+- **Preservation.** Keep apart histories whose permitted futures differ.
+- **Concealment.** Keep differences in preparation history from appearing in the permitted future.
+
+Everything else concerns how a physical system accomplishes those two obligations.
+
+---
+
+# II. The four resources
+
+The previous investigations were primarily measuring
+
+\[
+P=\sup_{h,w}
+\left[\log_2D-S(\rho_{h,w})\right].
+\]
+
+This measures how far the device departs from maximal mixing.
+
+There are at least four distinct quantities involved.
+
+| Resource | What it measures | What it can conceal |
+|---|---|---|
+| **Dimension** \(D\) | Available independent physical directions | Extremely large internal structures |
+| **Entropy deficit** \(P\) | Departure from maximal mixing | Tiny populations distributed across enormous spaces |
+| **Precision** | Sensitivity to errors in preparation and evolution | Distinctions encoded at extremely small scales |
+| **Duration** \(N\) | How long the predictive obligations survive | Failures postponed beyond the observation horizon |
+
+These quantities are related. They are not interchangeable.
+
+A simple example already demonstrates the problem.
+
+Attach a maximally mixed spectator of dimension \(r\).
+
+Then
+
+\[
+D'=rD,
+\]
+
+\[
+S'=S+\log_2r,
+\]
+
+and consequently
+
+\[
+P'=\log_2(rD)-S-\log_2r=P.
+\]
+
+Physical dimension has increased while the entropy charge remains identical.
+
+We knew this from the earlier purity counterexample.
+
+The deeper question is whether the same independence persists when every resource must actively support prediction and concealment.
+
+That is what the new investigation tests.
+
+---
+
+# III. New result — precision has an exponential cost
+
+I returned to the original five commands and sixteen W filters.
+
+No replacement instrument was introduced.
+
+Each elementary W filter has condition number 32. The previous investigation used conservative likelihood amplification factors of 704 under tolerance and 986 under exact laws.
+
+We can determine the actual exponential rate much more closely.
+
+Define
+
+\[
+T=
+\left(32+\frac1{32}\right)\frac{100}{101}
++\frac2{101},
+\]
+
+\[
+\lambda=
+\frac{T+\sqrt{T^2-4}}2.
+\]
+
+Then
+
+\[
+\boxed{\lambda=31.70236750557\ldots}
+\]
+
+and
+
+\[
+\boxed{\chi=\lambda^2=1005.0401054584\ldots}
+\]
+
+For any word length \(m\), let \(C_m\) be the largest attainable ratio between the strongest and weakest input probabilities of a word.
+
+The original matrices give
+
+\[
+\boxed{
+\chi^m
+\leq C_m
+\leq
+\left(\frac{32}{\lambda}\right)^2\chi^m
+}
+\]
+
+The multiplicative gap between these bounds is below 1.019.
+
+This determines the exponential rate.
+
+## What does that mean physically?
+
+Every additional report can amplify the relative probability of an initially suppressed alternative by approximately **a factor of one thousand**.
+
+Consider two preparations following the same selected reports.
+
+One follows the strong direction of the filter.
+
+The other follows the weak direction.
+
+Along the derived alternating sequence, their conditional probabilities are approximately
+
+\[
+q=0.4948662245,
+\]
+
+\[
+p=0.0004923846.
+\]
+
+The likelihood ratio grows multiplicatively.
+
+| Reports already executed | Likelihood amplification | Equivalent logarithmic scale |
+|---:|---:|---:|
+| 1 | \(1.005\times10^3\) | 9.97 |
+| 2 | \(1.010\times10^6\) | 19.95 |
+| 3 | \(1.015\times10^9\) | 29.92 |
+| 6 | \(1.031\times10^{18}\) | 59.84 |
+| 10 | \(1.052\times10^{30}\) | 99.73 |
+| 20 | \(1.106\times10^{60}\) | 199.46 |
+
+These logarithmic figures quantify sensitivity. They do not establish an equivalent number of stored bits or qubits.
+
+Nevertheless, the sensitivity is real.
+
+The same device that occupies a two-dimensional Hilbert space can be required to maintain probability distinctions on scales that shrink exponentially with duration.
+
+**[Explore the amplification and actual operator trajectories](</Users/will/Developer/obelisk-v6-wt/resource-preservation/Explore.html>)**
+
+---
+
+# IV. A new law connecting entropy, precision and duration
+
+We can now derive a relationship without introducing an external noise model.
+
+Let \(\sigma\) be the initial physical density corresponding to the dark preparation.
+
+Define
+
+\[
+\alpha=D\lambda_{\min}(\sigma).
+\]
+
+This measures the smallest occupied weight relative to a uniform population.
+
+Define
+
+\[
+b=-\log_2\alpha.
+\]
+
+If the smallest eigenvalue is exactly zero, \(b=\infty\).
+
+The spectral argument in the report gives
+
+\[
+\boxed{
+b+P\geq m\log_2\chi
+}
+\]
+
+for exact target laws, where \(m=N-1\).
+
+With the original conditional tolerance, we obtain
+
+\[
+\boxed{
+b+P\geq m\log_2 714
+}
+\]
+
+This holds for arbitrary finite dimension under the complete joint accounting convention.
+
+No common-amplitude preparation rule is required.
+
+## Apply it to seven reports
+
+For \(N=7\),
+
+\[
+m=6.
+\]
+
+Suppose the peak entropy deficit is at most one bit.
+
+Then under exact laws,
+
+\[
+b\geq 58.838224142\ldots
+\]
+
+Consequently the device must admit a preparation satisfying
+
+\[
+\boxed{
+D\lambda_{\min}(\sigma)
+\leq1.94\times10^{-18}.
+}
+\]
+
+That is a severe physical constraint.
+
+A system may reside close to maximal mixing in the entropy sense while having a direction whose population is suppressed by approximately eighteen orders of magnitude relative to uniform.
+
+Shannon or von Neumann entropy alone can obscure that difference.
+
+There is an important qualification. An exactly zero population might be enforced by a symmetry or structural prohibition. The inequality does not tell us how many manufacturing digits or control bits are needed to produce it.
+
+For that, we need an operational test.
+
+---
+
+# V. Precision itself splits into two different resources
+
+This was one of the most consequential findings.
+
+There is no single universal meaning of precision.
+
+I tested two independently specified error mechanisms.
+
+## A. Error in the original source angle
+
+Suppose the device is initialized with a slightly incorrect real input ray.
+
+The worst-case angular sensitivity grows at rate
+
+\[
+\lambda^m.
+\]
+
+For a uniform conditional accuracy requirement \(\varepsilon=1/5000\), the required angular tolerance scales as
+
+\[
+\boxed{
+\delta_{\max}=\Theta(\lambda^{-m})
+}
+\]
+
+under exact clean prediction.
+
+That is approximately
+
+\[
+4.98652
+\]
+
+additional binary orders of angular precision per report.
+
+## B. Contamination by another physical preparation
+
+Suppose instead that the intended density \(\sigma\) is contaminated by a second density \(\xi\), with initial contamination odds \(o\).
+
+\[
+\widetilde{\sigma}
+=
+\frac{\sigma+o\xi}{1+o}.
+\]
+
+After the selected report sequence, the relative odds can become
+
+\[
+o_{\mathrm{posterior}}=o\chi^m.
+\]
+
+The resulting precision requirement scales as
+
+\[
+\boxed{
+o_{\max}=\Theta(\chi^{-m})
+}
+\]
+
+or approximately
+
+\[
+9.97304
+\]
+
+additional binary orders of probability precision per report.
+
+I derived both a necessary upper bound and an attaining exponential rate using the earlier closed, concealed, strictly sub-bit construction.
+
+### Seven-report comparison
+
+| Preparation error | Sufficient tolerance in the demonstrated construction | Universal upper bound on guaranteed tolerance |
+|---|---:|---:|
+| Angular displacement | \(1.951\times10^{-13}\) radians | \(9.949\times10^{-13}\) radians |
+| Arbitrary contamination odds | \(6.468\times10^{-23}\) | \(2.044\times10^{-22}\) |
+
+The difference between these rates comes from the distinction between amplitudes and probabilities.
+
+This reconnects with the original quantum investigation.
+
+The physical quantity being disturbed matters. A perturbation of a direction and a perturbation of its probability weight behave differently under the same interaction.
+
+---
+
+# VI. Full Obelisk collision — the decisive experiment
+
+I took the earlier exact finite autonomous construction, including its complete internal correction tree and all its charged dimensions.
+
+Then I created two versions.
+
+## Device A
+
+Every unused terminal direction produces fair reports.
+
+## Device B
+
+One unused terminal direction produces the selected reports deterministically.
+
+Everything else remains identical.
+
+The altered direction has zero weight during every clean run before its terminal outgoing operation would become available.
+
+Consequently:
+
+| Property | Device A | Device B |
+|---|---|---|
+| Joint dimension | Identical | Identical |
+| Initial physical states | Identical | Identical |
+| Every clean charged state | Identical | Identical |
+| Peak entropy deficit | Identical | Identical |
+| Exact original report probabilities | Yes | Yes |
+| Every required future distinction preserved | Yes | Yes |
+| Beginning concealed | Yes | Yes |
+| Closed autonomous implementation | Yes | Yes |
+| Strictly below one bit | Yes | Yes |
+
+Now introduce identical preparation contamination in both devices.
+
+\[
+o=5\times10^{-23}.
+\]
+
+Execute the same six original reports.
+
+Then ask the seventh original question.
+
+## Exact result
+
+| Quantity | Device A | Device B |
+|---|---:|---:|
+| Contaminating path likelihood | \(1/4096\) | \(1\) |
+| Posterior contaminating population | \(8.6415\times10^{-7}\) | \(0.00352709\) |
+| Seventh-report TV error | \(4.22694\times10^{-7}\) | \(0.00350794\) |
+| Required tolerance | \(0.0002\) | \(0.0002\) |
+| Verdict | **Pass** | **Fail** |
+
+Device B exceeds the allowed error by more than seventeen times.
+
+Device A satisfies the stronger guarantee against arbitrary contaminating densities at the selected odds.
+
+[Run the fault experiment interactively](</Users/will/Developer/obelisk-v6-wt/resource-preservation/Explore.html>) · [Inspect the exact rational calculations](</Users/will/Developer/obelisk-v6-wt/resource-preservation/exact.log>)
+
+### The Obelisk recovery result
+
+Let the supplied record contain dimension, entropy, duration, all clean states and every permitted clean prediction.
+
+Then
+
+\[
+\mathcal R(A)=\mathcal R(B).
+\]
+
+Let the required target be whether the device survives the stated preparation fault.
+
+Then
+
+\[
+\mathcal T(A)\neq\mathcal T(B).
+\]
+
+Therefore,
+
+\[
+\boxed{
+\nexists f:\mathcal R\rightarrow\mathcal T
+}
+\]
+
+on this two-device domain.
+
+The clean record is insufficient to determine physical robustness.
+
+### Exact minimum repair
+
+One additional binary distinction is necessary and sufficient.
+
+The diagnostic asks whether the selected seventh conditional error exceeds \(1/5000\).
+
+The native Obelisk engine confirmed the collision and the minimum repair. The independent local engine confirmed the two-symbol requirement.
+
+That one-bit diagnostic repair measures the missing information required to answer this particular question. It does not establish another bit of physical entropy cost.
+
+**This is the precise reason the original resource accounting was incomplete.**
+
+---
+
+# VII. New result — dimension and entropy are coupled more tightly than we thought
+
+The earlier work established that concealment requires a sufficiently large space of independent physical differences.
+
+The new argument derives an additional restriction.
+
+Consider a selected word with dark input distribution \(x\) in its right singular basis and bright output distribution \(y\) in its corresponding left singular basis.
+
+Let
+
+\[
+z=\frac{x+y}{2}.
+\]
+
+The two-cut entropy calculation yields
+
+\[
+1-P+\big[\log_2D-H(z)\big]
+\leq
+\sum_i\sqrt{x_i y_i}
+\leq
+\sqrt{R},
+\]
+
+where \(R\) is the dark-to-bright word probability ratio.
+
+When \(P\leq1\) and \(R\) becomes extremely small, two things must happen simultaneously.
+
+1. The average distribution \(z\) must approach uniformity.
+2. The two distributions must have extremely little overlap.
+
+Together, these force a nearly complementary allocation of singular directions.
+
+Under the dimension-dependent conditions derived in the report, the allocation must contain **exactly the same number of directions on each side**.
+
+## Seven-report consequence
+
+| Accuracy requirement | Newly excluded odd dimensions |
+|---|---|
+| Exact target probabilities | Every odd \(D\) from 3 through **100,000,001** |
+| Conditional TV ≤ \(1/5000\) | Every odd \(D\) from 3 through **40,000,001** |
+
+These are conservative certified ranges.
+
+The two sides concern the matched singular directions of the selected word. The proof does not establish a permanent classical flag or a common decomposition across all filters.
+
+Nevertheless, this is a substantial restriction on the physical geometry.
+
+The apparent one-bit threshold is associated with an emerging two-way allocation of physical support.
+
+That is a considerably more specific statement than a generic entropy inequality.
+
+---
+
+# VIII. Duration forces dimension — now by a finite argument
+
+The earlier synthesis established the conditional dimension ceiling
+
+\[
+N\leq D^2-D-1.
+\]
+
+Its proof previously depended on an indefinite-reuse rank argument.
+
+I have now derived that ceiling using finite products for the closed joint model.
+
+The proof uses the bright and dark preparations, finite blocks of alternating interactions, entropy at their charged endpoints and the resulting survival of a physical subspace.
+
+It does not require an infinite observer.
+
+For a strictly sub-bit, concealed system with a common flat display,
+
+\[
+\boxed{
+D\geq
+\left\lceil
+\frac{1+\sqrt{4N+5}}{2}
+\right\rceil
+}
+\]
+
+is necessary.
+
+| Required duration | Minimum dimension from this bound alone |
+|---:|---:|
+| 2 reports | 3 |
+| 7 reports | 4 |
+| 12 reports | 5 |
+| 20 reports | 6 |
+| 100 reports | 11 |
+| 1,000 reports | 33 |
+| 1,000,000 reports | 1,001 |
+
+The new evenness condition can exclude additional dimensions.
+
+These are lower bounds. They do not provide matching constructions.
+
+The earlier large exact construction remains valid and extremely expensive in dimension.
+
+**We have closed the logical dependence on indefinite reuse for this dimension inequality, while leaving the optimal dimension growth unresolved.**
+
+---
+
+# IX. Reconciling the entire investigation
+
+The apparent contradictions largely disappear once we identify which resource each experiment measures.
+
+| Previous finding | Why it survives |
+|---|---|
+| Majorana and Markov | A physical carrier and predictive sufficiency are different questions. |
+| Hyperbolic invariant and Planck-scale discussion | Geometry constrains transformations. A physical length scale needs additional assumptions. |
+| The \(\sqrt7\) recording advantage | Valid under its stipulated generator norm and path constraints. Alternative charging conventions change the advantage. |
+| Cancellation and recursive capacity | Additional distinguishable futures can force additional capacity. Repetition alone need not. |
+| Relational memory and internal clocks | Information can reside in correlations while local marginals reveal nothing. |
+| Quantum relay and monitored indivisibility | Which observations are permitted changes the recoverable information. |
+| Complete-index saturation | Capacity and the minimum cost of a particular process can differ. |
+| Infinite classical predictive complexity | A continuum of distinct probability laws can be represented by nonorthogonal quantum states. |
+| Uniform discrimination floor | Different future laws do not require perfect single-shot discrimination. |
+| Five fixed commands | A fixed finite menu can generate unbounded conditioning through composition. |
+| Failure of universal purity | Mixed spectators and weakly participating dimensions defeat literal purity. |
+| Common-amplitude theorem | Valid for its preparation class. Nonlinear classical initialization escapes that class. |
+| Nonlinear encoding advantage | An expected initial-cost advantage does not promise regeneration or a low peak. |
+| Finite autonomous regeneration | A persistent initial saving is possible when the horizon-specific implementation can increase in size. |
+| Peak hidden cost | Charging every relevant cut restores exponential convergence in the supported models. |
+| Irreversible entropy restoration | Full joint accounting captures information displaced into the environment or correlations. |
+| Concealing the beginning | Exact finite concealment below one bit is possible with sufficiently large finite resources. |
+| Four coherent dimensions | Still open at strict inequality. Severe quantitative restrictions remain. |
+| Six independent hidden differences | Physical independence can exist with permanent observational invisibility. |
+| Two rank-one cuts | Genuine delayed visibility requires independent future response profiles. |
+| Sixteen original filters | Switching, invertibility and physical display constraints are further necessary conditions. |
+| New precision collision | Even complete clean state trajectories cannot determine responses to an enlarged fault domain. |
+
+The [complete reconciliation](</Users/will/Developer/obelisk-v6-wt/resource-preservation/RECONCILIATION.md>) preserves the individual counterexamples, assumptions and evidence boundaries.
+
+---
+
+# X. What is actually fundamental?
+
+Here is my strongest conclusion from the investigation.
+
+We should distinguish three levels.
+
+### Level 1 — What must survive
+
+The equivalence classes of histories under every permitted continuation.
+
+This follows from recovery.
+
+### Level 2 — What must continue to work
+
+The ability to transform those distinctions correctly under successive interactions without receiving fresh history.
+
+This follows from autonomous prediction.
+
+### Level 3 — What it costs to achieve that physically
+
+The available dimension, spectral allocation, entropy deficit, error tolerance and duration.
+
+This depends on the allowed implementation and intervention domain.
+
+The operational resource problem is therefore better represented by an achievable region,
+
+\[
+\boxed{
+\mathcal A=
+\left\{
+(D,P,N,\varepsilon,\delta,o):
+\text{an admissible autonomous realization exists}
+\right\}.
+}
+\]
+
+The new investigation places simultaneous restrictions on that region.
+
+\[
+\begin{aligned}
+N &\leq D^2-D-1 &&\text{under strict sub-bit concealment},\\
+P &\geq1-\chi^{-(N-1)/2} &&\text{under exact joint accounting},\\
+b+P &\geq(N-1)\log_2\chi &&\text{for the selected dark preparation},\\
+\delta_{\max}&=\Theta(\lambda^{-(N-1)}) &&\text{under angular perturbations},\\
+o_{\max}&=\Theta(\chi^{-(N-1)}) &&\text{under preparation mixtures}.
+\end{aligned}
+\]
+
+Each equation carries its stated hypotheses.
+
+There is currently no justification for adding these quantities into a single universal physical price.
+
+---
+
+## Verification and limitations
+
+The completed investigation includes:
+
+- All sixteen original W matrices checked against the original implementation.
+- Original five-command experiment retained.
+- Exact rational fault witnesses.
+- Sixteen historical study manifests verified.
+- Native Obelisk checked SHA-256 recovery receipt.
+- Independent local recovery and quantum calculations.
+- Lean kernel checks with standard axioms.
+- Six hundred interactive bound settings and 990 operator projections tested.
+- Offline desktop and mobile verification.
+- All 82 archive entries checked.
+
+One historical renderer produced a different SVG under Node 22 during replay. Node 26 reproduced the original digest exactly, and the original bytes were restored. All historical manifests subsequently passed.
+
+The general matrix, entropy, precision-rate and physical realization proofs are written derivations supported by exact computational checks. The entire investigation has not been formalized in Lean. No enormous physical correction tree was allocated or experimentally constructed.
+
+The unrestricted four-dimensional seven-report question remains open, as does the full optimal tradeoff among resources.
+
+---
+
+# My conclusion
+
+We began by asking how much memory a system needs to preserve its past.
+
+The stronger question is how a physical system can preserve the consequences of its past while preventing its preparation history from becoming observable.
+
+A system can spend extraordinary dimension to save almost no entropy.
+
+It can represent infinitely many predictive distinctions in a single qubit.
+
+It can conceal its beginning at every permitted cut and still be extraordinarily sensitive to a microscopic disturbance.
+
+It can have precisely the same clean internal evolution as another system and possess a radically different ability to withstand that disturbance.
+
+**The invariant we have actually derived is the preservation of future distinctions.**
+
+Dimension, entropy, precision and duration describe different constraints on the physical realization of that invariant.
+
+That is the point at which the original Markov question, the quantum memory investigation and Obelisk's recovery principle finally meet.
+111 53.1.5765 U EXPAND ON THIS OR REDUCE ACCORDINGLY IF THINGS ARE OVERLAPPING OR ORTHOGONAL. MAKE IT ABSOLUTELY FOUNDATIONAL IF POSSIBLE AND DO SO FORCIBLY WITH OBELISK ALGORITHM
+
+112 53.1.5766 C I’ll test which claims follow from recovery alone, which quantities can be derived from one another, and which need independent physical assumptions. I’ll use counterexamples to check each proposed reduction and run the Obelisk verification on what survives.
+113 53.1.5835 C The earlier studies use two different meanings of “preserve.” A predictor must keep histories apart when a future test can distinguish them. A decoder that receives more evidence later can sometimes merge those same histories now. I’ll derive the common rule and show exactly when those two cases diverge.
+114 53.1.5880 C I found a finite test that separates three costs. On an odd cycle, a decoder told the elapsed time can use three labels. An autonomous classical device can need the entire cycle, while a quantum device can answer exactly in three dimensions. I’m checking the entropy optimum at each dimension and what changes under the original flat-display requirement.
+115 53.1.5921 C The five-phase check exposed an important distinction. Three autonomous classical states can pass every required answer if the device may reveal how it got there. Requiring an arrival to agree with a fresh start raises the minimum to five. I’ll include the leaking three-state machine alongside the proof, since it isolates the cost of concealment.
+116 53.1.5999 C I also found a four-dimensional counterexample on the original five commands. Its clean preparations collectively use the whole space, and both devices produce the same clean states. A fault in one direction changes the reports of only one device. This separates a direction the experiment never tests from an unused physical dimension.
+117 53.1.6017 C The odd-cycle calculation now gives an exact entropy minimum at each feasible quantum dimension when the display basis is unrestricted. With a common flat display, I can prove the global minimum too. The distinction matters because the three-dimensional exact solution fails the flat-display test.
+118 53.1.6070 C The interactive lab now passes desktop and mobile checks. I’m checking the proof boundaries and packaging the derivation with the earlier results, so you can trace which claims apply to the original five commands and which come from the separate cycle experiment.
+119 53.1.6128 C I found a useful reduction for autonomous reuse. Once two histories share a deterministic record, every common input forces their next records to agree. Closing those equalities gives a finite test for whether a proposed merger works. It also explains why several safe pairwise mergers can fail when combined.
+120 53.1.6193 C The merger test agreed with exhaustive searches over 2,916 cases. I’m now applying the reduction directly to the original five commands, where the number of independent probability coordinates can be computed exactly and compared with physical dimension.
+121 53.1.6266 C All sixteen original filters give the same result. The clean probability table reaches rank three after one report and stays there. Longer sequences can still amplify errors exponentially. I also checked that two devices with identical clean trajectories reveal different numbers of independent coordinates under the same physical faults.
+122 53.1.6320 A # What must survive a meeting?
+
+**Yes. We were charging several overlapping consequences of a more fundamental requirement.**
+
+I took the investigation back through Obelisk's recovery and continuation theorems, the original sixteen filters, the previous resource study and its counterexamples. I then constructed new experiments to determine which distinctions are genuinely independent.
+
+The most consequential result is that **the original system stops acquiring independent predictive coordinates after its very first report, even though its physical precision requirements continue growing exponentially.**
+
+That changes what we should regard as fundamental.
+
+## Research package
+
+| Deliverable | Contents |
+|---|---|
+| [Full mathematical derivation](/Users/will/Developer/obelisk-v6-wt/preservation-foundations/Research.html) | Eight sections, proofs, constructions and counterexamples |
+| [Interactive visual laboratory](/Users/will/Developer/obelisk-v6-wt/preservation-foundations/Explore.html) | Overlap, physical faults, observable coordinates, rotating quantum states, entropy and precision |
+| [Complete research archive](/Users/will/Developer/obelisk-v6-wt/preservation-foundations/Foundations.zip) | 128 files, including the previous study, source code and verification receipts |
+| [Earlier theorem reconciliation](/Users/will/Developer/obelisk-v6-wt/preservation-foundations/baseline/RECONCILIATION.md) | The preceding investigation from Majorana through the sixteen-filter problem |
+| [Lean formalization](/Users/will/Developer/obelisk-v6-wt/preservation-foundations/Probe.lean) | Recovery, continuation, overlap, autonomous update and supporting deductions |
+
+---
+
+# I. The foundational reduction
+
+Return to your original premise.
+
+> **Two fields meet at a boundary. The dualities emerge.**
+
+Suppose something arrives at that boundary carrying the consequences of its past. Something else arrives that determines which consequences matter.
+
+What, if anything, must survive?
+
+Let
+
+- \(x\) be a possible past.
+- \(c\) be the context encountered at the boundary.
+- \(A(x,c)\) be the set of acceptable responses.
+- \(r(x)\) be everything retained from the past.
+
+Assuming there is no additional route through which the past reaches the decision, Obelisk forces the following criterion.
+
+\[
+\boxed{
+\forall \ell,c,\qquad
+\bigcap_{x:r(x)=\ell}A(x,c)\neq\varnothing
+}
+\]
+
+**A collection of pasts may share a record exactly when a common acceptable response exists wherever they must answer the same question.**
+
+This precedes the introduction of probability, quantum mechanics, entropy, distance, numerical precision and physical clocks.
+
+The proof goes both ways.
+
+If a decoder exists, its answer belongs to the intersection. If every intersection is nonempty, selecting an answer from each constructs a decoder.
+
+This is the first irreducible requirement under the supplied operational assumptions.
+
+## Autonomy adds a second requirement
+
+A reusable deterministic record must satisfy
+
+\[
+\boxed{
+r(x)=r(y)
+\Longrightarrow
+r(T_a x)=r(T_a y)
+}
+\]
+
+for every commonly permitted operation \(a\).
+
+Otherwise the system would have to know which forgotten past it came from in order to update itself.
+
+That gives us two fundamental tests.
+
+| Requirement | What it demands |
+|---|---|
+| **Sufficiency** | The retained distinction supports every required answer. |
+| **Autonomous reuse** | The retained distinction can generate its own successor. |
+
+Concealment imposes equality between the observable responses of different routes to the same predictive condition.
+
+For a completely specified, consistent target law reproduced exactly, concealment follows from that reproduction. For partial specifications or tolerated errors, concealment can impose additional constraints.
+
+I implemented the resulting finite merger procedure and compared it against exhaustive enumeration of partitions and decoders.
+
+**All 2,916 comparisons passed.**
+
+[Merger algorithm](/Users/will/Developer/obelisk-v6-wt/preservation-foundations/closure.py) · [Verification](/Users/will/Developer/obelisk-v6-wt/preservation-foundations/closure.log)
+
+---
+
+# II. Which resources actually overlap?
+
+The previous investigation treated dimension, entropy, precision and duration as four candidates for fundamental status.
+
+They occupy different mathematical roles.
+
+| Quantity | Foundational role | Reduction |
+|---|---|---|
+| Duration | Determines which future tests can occur | Part of the experimental specification |
+| Accuracy | Determines which answers are acceptable | Part of the success criterion |
+| Dimension | Restricts available physical realizations | Independent implementation constraint |
+| Entropy | Describes the distribution of a physical state | State statistic |
+| Hidden cost | Measures departure from maximal mixing | Derived from dimension and entropy |
+| Spectral suppression | Describes extremely small populations | Additional information about the spectrum |
+| Fault tolerance | Describes survival under physical perturbation | Requires a specified fault family |
+| Reversibility | Restricts permitted transformations | Additional dynamical assumption |
+| Concealment | Equates observations reached by different routes | Constraint on observable behavior |
+
+In particular,
+
+\[
+P=\log_2D-\inf_{\text{charged cuts}}S(\rho).
+\]
+
+Once dimension and the relevant entropies are known, hidden cost is determined. Charging all three independently would count overlapping information.
+
+However, the smallest eigenvalue generally cannot be recovered from entropy alone. Two three-dimensional states can have identical entropy while one possesses a zero eigenvalue and the other has full support.
+
+There is another distinction that matters for Obelisk itself.
+
+**Failure of mutual recovery does not establish orthogonality.**
+
+Two questions can have three possible joint answers, making neither recoverable from the other, while still excluding one of the four possible combinations. Geometric orthogonality requires an inner product. Statistical independence requires a probability law.
+
+The recovery relation supplies neither automatically.
+
+---
+
+# III. What physically survives?
+
+Once we introduce linear quantum probabilities, the foundational criterion acquires an exact physical representation.
+
+Let \(R\) be the real linear span of admitted preparations and \(O\) the real linear span of permitted future measurement effects.
+
+An operator difference \(\Delta\) is invisible precisely when
+
+\[
+\operatorname{tr}(E\Delta)=0
+\qquad\text{for every }E\in O.
+\]
+
+Consequently, the smallest exact linear predictive representation is
+
+\[
+\boxed{\mathcal M_N=R/(R\cap O^\perp)}
+\]
+
+Its dimension is the rank of the table containing preparation-versus-future probabilities.
+
+This quotient discards exactly those linear differences that cannot affect an admitted future observation.
+
+Furthermore, the physical update carries invisible differences into differences invisible to the remaining future. That is the linear form of autonomous predictive reuse.
+
+It does not require storing a separate history.
+
+## The original sixteen filters
+
+Here is where the investigation becomes especially revealing.
+
+I recomputed all sixteen original \(W\) filters with rational arithmetic.
+
+Their effects are real symmetric two-dimensional matrices. The two independent report contrasts recover
+
+\[
+\kappa Z,\qquad \kappa X,
+\]
+
+where
+
+\[
+\kappa=\frac{1023}{1025}\frac{99}{101}.
+\]
+
+Normalization supplies \(I\).
+
+Every subsequent effect remains inside this three-dimensional real operator space.
+
+Therefore,
+
+\[
+\boxed{
+\operatorname{rank}H_N=
+\begin{cases}
+1&N=0,\\
+3&N\geq1.
+\end{cases}
+}
+\]
+
+The entire exact predictive representation can be expressed using
+
+\[
+(1,\cos 2\theta,\sin 2\theta).
+\]
+
+These are several descriptions of the same clean process.
+
+| Description | Required amount |
+|---|---:|
+| Continuous angular parameters | 1 |
+| Variable expectation coordinates | 2 |
+| Linear coordinates including normalization | 3 |
+| Exact predictive classes | Infinitely many |
+| Minimum quantum dimension with one bit permitted | 2 |
+
+[Exact sixteen-filter calculation](/Users/will/Developer/obelisk-v6-wt/preservation-foundations/ranks.py) · [Results](/Users/will/Developer/obelisk-v6-wt/preservation-foundations/ranks.log)
+
+### Why this changes the investigation
+
+The earlier exponential theorem survives.
+
+Under its original complete-accounting assumptions,
+
+\[
+P\geq1-\chi^{-(N-1)/2},
+\qquad
+\chi\approx1005.0401054584.
+\]
+
+Yet the predictive rank remains three.
+
+At seven reports, the same three linear coordinates are being subjected to an extraordinarily demanding sequence of conditional observations.
+
+**The difficulty is increasingly accurate preservation of distinctions that were already present at the first report.**
+
+This explains how finite predictive structure and exponentially demanding physical preservation can coexist.
+
+---
+
+# IV. A new counterexample that forces the distinction
+
+I constructed two four-dimensional autonomous devices using the original five commands.
+
+Both have
+
+- Identical clean report laws.
+- Identical clean physical state trajectories.
+- Identical charged dimension.
+- Identical peak entropy deficit.
+- Identical duration.
+- Exact concealment.
+- No common unused input subspace.
+
+The devices differ in how their internal operations respond to physical preparation errors.
+
+Apply the same small private displacement of magnitude \(1/1000\).
+
+| Measurement | Device A | Device B |
+|---|---:|---:|
+| Clean prediction error | 0 | 0 |
+| Fault-induced total variation | \(1/4000\) | 0 |
+| Passes the original \(1/5000\) tolerance | No | Yes |
+
+The native Obelisk calculation confirmed this collision.
+
+The minimum repair for distinguishing these two verdicts is one additional binary ensemble test.
+
+More importantly, the exact observable ranks change when we expand the admitted physical preparations.
+
+| Admitted preparations | Device A | Device B |
+|---|---:|---:|
+| Clean | 3 | 3 |
+| All flat-display private faults | 6 | 3 |
+| All private faults | 9 | 6 |
+
+These ranks are attained by observations through two reports.
+
+Even the robustness ordering reverses depending on which physical faults are permitted.
+
+This establishes that **physical precision cannot generally be inferred from clean predictive complexity, dimension, entropy and duration together.**
+
+The four-dimensional example reaches two bits of hidden cost. I also derived a larger, fully charged finite construction that preserves the separation below one bit, with arbitrarily small nonzero signals. It does not establish the original fixed-tolerance four-dimensional conjecture.
+
+[Native Obelisk receipt](/Users/will/Developer/obelisk-v6-wt/preservation-foundations/native-checked.json) · [Exact operator checks](/Users/will/Developer/obelisk-v6-wt/preservation-foundations/checks.log)
+
+---
+
+# V. Strip away the original matrices completely
+
+To test whether the one-bit behavior was foundational, I constructed a separate finite experiment with no original filter constants.
+
+Take five phases arranged cyclically.
+
+The system advances one phase per tick. At the final reading, phase zero must answer yes and phase one must answer no. Other answers are initially unrestricted.
+
+The system receives no external time index.
+
+Concealment requires an arrival at a phase to agree with an independent initialization at that phase for every remaining permitted test.
+
+This relatively small requirement produces a substantial separation.
+
+| Realization | Minimum |
+|---|---:|
+| Encoder already knows the requested delay | 2 labels |
+| Decoder knows the delay | 3 labels |
+| Autonomous deterministic machine allowed to reveal its origin | 3 states |
+| Concealed autonomous classical machine, including stochastic updates | 5 states |
+| Concealed autonomous quantum machine without a flat-display restriction | 3 levels |
+| Concealed quantum machine with a common flat display | 4–5 levels |
+
+I exhaustively tested **104,330 deterministic machines** through five states.
+
+| States | Satisfy the partial demands | Also conceal their beginning |
+|---:|---:|---:|
+| 1 | 0 | 0 |
+| 2 | 0 | 0 |
+| 3 | 18 | 0 |
+| 4 | 636 | 0 |
+| 5 | 22,520 | 720 |
+
+The classical stochastic lower bound follows separately by a finite Fourier and characteristic-polynomial argument. It requires no infinite future.
+
+## An exact entropy theorem
+
+For this experiment generalized to an odd prime number of phases \(p=2k+1\), I derived the exact minimum peak hidden cost at every feasible quantum dimension, without imposing the common flat display.
+
+\[
+\boxed{
+P_{\min}(D)=
+\log_2\left(
+\frac{D}{\lfloor kD/p\rfloor}
+\right)
+}
+\]
+
+A zero denominator means the task is impossible at that dimension.
+
+The proof supplies both a lower bound using intersections of neighboring orthogonal supports and an attaining construction using a fixed unitary.
+
+For five phases,
+
+| Dimension | Minimum peak cost |
+|---:|---:|
+| 2 | Impossible |
+| 3 | 1.584963 bits |
+| 4 | 2 bits |
+| 5 | **1.321928 bits** |
+| 6 | 1.584963 bits |
+| 10 | 1.321928 bits |
+
+The global minimum, including when a common flat display is required, is
+
+\[
+\boxed{P_{\min}=\log_2\frac{2p}{p-1}}.
+\]
+
+Increasing physical dimension can decrease the required entropy deficit. It can also increase it.
+
+This experiment establishes that dimension minimization and entropy minimization are genuinely different optimization problems.
+
+The interactive model includes the actual rotating three-dimensional Hilbert-space construction, its measurement probabilities and the exact qubit approximation threshold.
+
+[Open the interactive laboratory](/Users/will/Developer/obelisk-v6-wt/preservation-foundations/Explore.html)
+
+![Obelisk foundations laboratory showing overlap, fault sensitivity, predictive coordinates, finite concealment, quantum geometry and entropy tradeoffs](/Users/will/Developer/obelisk-v6-wt/preservation-foundations/Overview.png)
+
+---
+
+# VI. What remains after every reduction?
+
+I would now organize the investigation into three levels.
+
+### 1. Logical necessity
+
+Which distinctions must remain available for a successful future response?
+
+This is the common-answer and recovery criterion.
+
+### 2. Dynamical necessity
+
+Can those surviving distinctions produce their own successors under the operations the system is allowed to perform?
+
+This is autonomous reuse.
+
+### 3. Physical necessity
+
+What realizations preserve those distinctions with the required accuracy, concealment and resistance to perturbation?
+
+This is where dimension, spectral structure, entropy, precision and duration interact.
+
+The first two can be formulated without selecting a particular physical theory. The third requires stating which physical transformations and resources exist.
+
+No unconditional one-bit law follows from the bare existence of two fields meeting at a boundary. A task with identical acceptable responses requires no retained distinction at all. The earlier one-bit results acquire their force from the particular future obligations and physical accounting that we imposed.
+
+## Verification status
+
+- **Lean checked** — the abstract recovery, continuation, refinement, common-answer, update and supporting arithmetic results.
+- **Native Obelisk and local engines checked** — the finite collisions, repairs and selected quantum probabilities.
+- **Exact computational checks** — all sixteen original effects, the new rank witnesses, 2,916 merger comparisons, 104,330 deterministic machines and 560 conditional fault comparisons.
+- **Written mathematical deductions** — the general quantum entropy frontier, classical stochastic lower bound and physical constructions.
+- **Open** — the original seven-report, four-dimensional, fully coherent strict-sub-bit problem. The new reduction does not settle it.
+
+[Full verification receipt](/Users/will/Developer/obelisk-v6-wt/preservation-foundations/verify.log) · [Previous-study replay](/Users/will/Developer/obelisk-v6-wt/preservation-foundations/replay.log)
+
+All new work is isolated in its own study folder. The protected repositories and previous research remain unchanged.
+
+---
+
+# VII. What I believe we should attack next
+
+The exact rank-three result is the decisive clue.
+
+We have been asking how much memory is required as the future grows longer. We now know that, in the original experiment, the independent linear predictive coordinates have already stabilized.
+
+What changes is the sensitivity with which future operations interrogate them.
+
+The next foundational question is therefore:
+
+> **Given two presently distinct states, what must an autonomous physical system preserve today because of how strongly an admissible future interaction can distinguish them tomorrow?**
+
+I would attack that through the geometry of the entire family of future tests, including rare conditional branches, and derive the minimum physically realizable separation they jointly demand.
+
+That would connect the earlier Markov investigation, incomplete observers, quantum relays, nonlinear encodings, hidden entropy and exponential precision bounds within the same mathematical problem.
+
+**The candidate foundational principle is preservation of future-required distinctions under composition.**
+
+The amount of matter, dimension, entropy, precision or time needed to accomplish that remains a consequence to derive for each physical regime.
+
+That is as far as the current evidence allows us to reduce it without introducing another axiom.
+
+
+123 53.1.6329 U 
+# Response annotations:
+Each item contains text selected from an earlier Codex response and may include a user comment. Treat items as Annotation 1, Annotation 2, and so on in array order. Use every selection as context and address every comment. For every annotation you address, include `:codex-annotation{index="N" id="ID"}`, where N is its one-based array position and ID is its exact id (omit the id attribute if absent). Do not use unstructured annotation labels.
+<response-annotations>
+[{"id":"814e3839-bc99-4687-86bb-25fbbb21281d","text":"Given two presently distinct states, what must an autonomous physical system preserve today because of how strongly an admissible future interaction can distinguish them tomorrow?","annotation":"SEARCH AROUND REPO. WE'VE ALREADY HIT ON ALOT OF THIS. THEN ANSWER THIS QUESTION FORCIBLY","source":{"bodyOffsets":{"startOffset":14620,"endOffset":14799},"messageId":"msg_043dbb58c8afe624016b254a4cbc3c87d2bc4b0f65d516ec1b","turnId":"01a28998-4eac-7262-b8fe-d73229f6c186","startOffset":14620,"endOffset":14799}}]
+</response-annotations>
+
+## My request:
+
+
+124 53.1.6330 C I’ll search the workspace for earlier answers to this exact question, then use those results to derive what a future distinction forces the system to preserve now.
+125 53.1.6416 C The repo already contains the qualitative future-equivalence theorem, the five-command discrimination floor, and the exponential amplification example. The key distinction is whether the observer sees the whole experiment or gets to select a rare outcome. I’ll derive the exact present requirement for both cases.
+126 53.1.6526 C I found an exact seven-report example. Two starting rays less than two billionths apart in trace distance can produce a 97.83% conditional difference after the same six reports. That prefix occurs about once in \(3.5\times10^{19}\) runs. I’ve checked the best adaptive strategy and both extreme likelihood ratios across the full command menu.
+127 53.1.6618 C The seven-report pair reaches the exact lower bound on relative likelihood spread. I also found a three-start counterexample showing why optimizing every pair separately can understate what one shared machine must preserve. I’ll include that limit alongside the pairwise result.
+128 53.1.6658 C The earlier studies and all 16 source checks replayed successfully. The exact pairwise minimum is attainable with a finite internal response table, but that table can be enormous. I’ll keep its storage cost explicit and separate that result from what the one-bit qubit achieves.
+129 53.1.6674 C The derivation is written. I’m building the visual comparison so you can follow the same two states through the six selected reports and see how their conditional separation grows as the chance of reaching that point falls.
+130 53.1.6730 A [withheld]
+131 53.1.6739 U 
+# Response annotations:
+Each item contains text selected from an earlier Codex response and may include a user comment. Treat items as Annotation 1, Annotation 2, and so on in array order. Use every selection as context and address every comment. For every annotation you address, include `:codex-annotation{index="N" id="ID"}`, where N is its one-based array position and ID is its exact id (omit the id attribute if absent). Do not use unstructured annotation labels.
+<response-annotations>
+[{"id":"10282e55-de12-44dd-a439-824316add5a4","text":"When every possible future encounter imposes a relative distinction on the present, what is the minimum single physical structure capable of satisfying all those distinctions simultaneously, while generating its own successors?","annotation":"ANSWER FORCIBLY","source":{"bodyOffsets":{"startOffset":16710,"endOffset":16937},"messageId":"msg_043dbb58c8afe624016b254de2e81887d2b1149069d2928e8f","turnId":"01a289ad-b5a1-7d53-a3bc-aaa4a041f62b","startOffset":16710,"endOffset":16937}}]
+</response-annotations>
+
+## My request:
+
+
+132 53.1.6740 C I’ll start with the three-state gap from the last turn, then test what changes when the same device has to generate its own successors. I’ll keep the physical cost and the permitted future tests explicit.
+133 53.1.6834 C I found a tighter classical construction for the three-start test. Six internal labels bring the worst likelihood ratio down from 5 to \(2+\sqrt7\). I’m checking the matching lower bound and whether quantum states can do better.
+134 53.1.6974 C The quantum calculation points to a smaller optimum, about 4.064319, attained by combining three classical labels with a two-level quantum system. I’m checking a lower-bound certificate with integer arithmetic so the conclusion won’t depend on the numerical optimizer.
+135 53.1.7022 C The integer certificate passed. It also identifies the structure forced at equality. I’m checking whether the five-dimensional minimum survives the original flat-display requirement, and whether an informative report can leave every successor equally capable of answering the next question.
+136 53.1.7056 C The five-dimensional construction also passes the flat-display test. There’s a sharp limit on reuse at the optimum. The machine can permute all three states indefinitely, but an intermediate report that reveals anything about the start forces a higher cost if all three questions must remain available afterward.
+137 53.1.7111 C The equality proof gives a second exact result. Five levels minimize dimension at the optimal likelihood ratio. Twelve levels are the first to minimize peak entropy deficit at that same ratio. I’ll show why the two optima differ and make the certificate independently runnable.
+138 53.1.7134 C I’ve written out the proof, including why the lower bound covers arbitrary finite quantum dimension. The interactive model will let you change the starting label, apply updates, and inspect how the classical and quantum parts combine to give each required answer.
+139 53.1.7213 C I’ll check which verification steps finished before the interruption, then confirm the archive contains the working proof and interactive model.
+140 53.1.7271 A :codex-annotation{index="1" id="10282e55-de12-44dd-a439-824316add5a4"}
+
+# One machine for every comparison
+
+**We closed the three-state problem from the previous investigation.**
+
+The answer is surprisingly specific. When we minimize the relative distinctions that must be physically preserved, the optimum forces a particular combination of classical and quantum structure.
+
+It also forces a restriction on what the system can reveal while generating its own successors.
+
+## The result
+
+| Resource being minimized | Exact result |
+|---|---:|
+| Relative likelihood ratio for any isolated pair | 3 |
+| Relative likelihood ratio for one shared classical machine | \(2+\sqrt7\approx4.645751311\) |
+| Relative likelihood ratio for one shared quantum machine | **4.064318705377437** |
+| Minimum classical capacity at its optimum | 6 states |
+| Minimum quantum dimension at its optimum | **5 levels** |
+| Peak hidden cost at five levels | **0.370585832 bits** |
+| Minimum peak hidden cost at the optimal quantum ratio | **0.341138987 bits** |
+| First dimension attaining that entropy optimum | 12 levels |
+
+These results apply to the three-start comparison problem from the preceding investigation. The quantum lower bound allows arbitrary finite dimension and arbitrary coherent preparations.
+
+## Research package
+
+| Deliverable | Contents |
+|---|---|
+| [Full mathematical derivation](/Users/will/Developer/obelisk-v6-wt/joint-successors/Research.html) | Nine sections covering necessity, attainment, structural classification and autonomous reuse |
+| [Interactive quantum model](/Users/will/Developer/obelisk-v6-wt/joint-successors/Explore.html) | Manipulate the preparations, rotate the qubit, generate successors and change physical capacity |
+| [Complete research archive](/Users/will/Developer/obelisk-v6-wt/joint-successors/Joint-Successors.zip) | 38 files with proofs, certificates, source code and verification receipts |
+| [Independent integer certificate checker](/Users/will/Developer/obelisk-v6-wt/joint-successors/certify.py) | Verifies the dimension-independent quantum bound without a numerical optimizer |
+| [Lean formalization](/Users/will/Developer/obelisk-v6-wt/joint-successors/Probe.lean) | Recovery, continuation, balance, dimension and amplification deductions |
+
+---
+
+# I. What is absolutely forced?
+
+Start with the original premise.
+
+> Two fields meet at a boundary. The dualities emerge.
+
+Suppose the system can arrive at that boundary in different conditions. Each future encounter demands a particular response.
+
+The system must retain enough structure to satisfy three simultaneous requirements.
+
+1. **Distinction.** Every pair of pasts requiring different future responses must remain distinguishable in the relevant sense.
+2. **Compatibility.** All those distinctions must be represented by the same physical carrier.
+3. **Regeneration.** The carrier must generate its next condition using the operations available to it.
+
+The second requirement is where the previous pairwise answer stopped.
+
+Let \(H(i,w)\) be the probability of a future word \(w\) given starting condition \(i\).
+
+For the closed quantum model, the common physical realization requires
+
+\[
+\boxed{
+H(i,w)=\operatorname{tr}(K_w\rho_iK_w^\dagger)
+}
+\]
+
+with
+
+\[
+K_{way}=K_{ay}K_w
+\]
+
+and
+
+\[
+\sum_yK_{ay}^{\dagger}K_{ay}=I.
+\]
+
+The same preparations and the same operators must satisfy every required comparison.
+
+Now impose the relative preservation requirement from the previous experiment.
+
+\[
+\boxed{\rho_i\preceq r\rho_j
+\qquad\text{for every ordered pair }i,j.}
+\]
+
+Here \(r\) is the largest permitted directional likelihood ratio across the physical state space.
+
+This gives a precise optimization problem. We can minimize the relative differentiation required inside a single compatible autonomous machine.
+
+And for the three-state experiment, we can solve it exactly.
+
+---
+
+# II. The experiment that forces the structure
+
+There are three possible starting conditions, \(A,B,C\).
+
+The system must be prepared before it knows which question will be asked.
+
+| Starting condition | Is it A? | Is it B? | Is it C? |
+|---|---:|---:|---:|
+| **A** | 75% | 25% | 25% |
+| **B** | 25% | 75% | 25% |
+| **C** | 25% | 25% | 75% |
+
+Every isolated pair can be realized with a biased bit and likelihood ratio three.
+
+The previous investigation established that a common machine required more than 3.259186, with a construction achieving five.
+
+We have now closed that interval.
+
+## Classical optimum
+
+\[
+\boxed{r_{\mathrm{classical}}=2+\sqrt7}
+\]
+
+Exactly six classical labels are necessary at equality.
+
+This follows from classifying the allowed classical likelihood columns and proving a matching weighted decision bound.
+
+There are only six extremal response patterns that can attain equality. All six are required by the complete table.
+
+The independent checker verified all 64 combinations of extremal likelihood columns and deterministic answer patterns.
+
+## Quantum optimum
+
+The optimal ratio is the unique root between four and five of
+
+\[
+\boxed{
+r^4+2r^3-19r^2-20r-12=0.
+}
+\]
+
+Numerically,
+
+\[
+\boxed{
+r_{\mathrm{quantum}}
+=
+4.064318705377436980144444\ldots
+}
+\]
+
+This is approximately **12.52% less relative differentiation** than the optimal classical realization requires.
+
+The lower bound applies regardless of the finite Hilbert-space dimension supplied to a rival.
+
+---
+
+# III. What structure did the mathematics actually force?
+
+This is the most interesting part.
+
+At the quantum optimum, the system must contain two sectors.
+
+### Sector A — Three classical alternatives
+
+The classical sector carries half the total probability.
+
+For starting condition \(A\), its normalized distribution is
+
+\[
+p_A=\frac{(r,1,1)}{r+2}.
+\]
+
+Approximately,
+
+\[
+p_A=(0.670202,\ 0.164899,\ 0.164899).
+\]
+
+The other preparations permute these coordinates.
+
+### Sector B — One shared coherent qubit
+
+The quantum sector carries the other half.
+
+Its three preparations correspond to Bloch vectors separated by exactly \(120^\circ\).
+
+\[
+\tau_i=\frac{I+v\,\mathbf n_i\cdot\boldsymbol\sigma}{2}
+\]
+
+where
+
+\[
+v=\frac4{r+2}\approx0.659596
+\]
+
+and
+
+\[
+\mathbf n_A+\mathbf n_B+\mathbf n_C=0.
+\]
+
+The complete carrier is
+
+\[
+\boxed{
+\rho_i=
+\frac12\operatorname{diag}(p_i)
+\oplus
+\frac12\tau_i.
+}
+\]
+
+Its minimum dimension is therefore
+
+\[
+\boxed{3+2=5.}
+\]
+
+The direct sum represents two mutually exclusive sectors. The machine does not require six tensor-product dimensions.
+
+## Why the two sectors cooperate
+
+Consider preparing \(A\) and asking whether the condition is \(A\).
+
+| Contribution | Conditional probability |
+|---|---:|
+| Classical sector | 67.0202% |
+| Quantum sector | 82.9798% |
+| Combined result | **75%** |
+
+For either mismatch,
+
+| Contribution | Conditional probability |
+|---|---:|
+| Classical sector | 16.4899% |
+| Quantum sector | 33.5101% |
+| Combined result | **25%** |
+
+Neither sector independently produces the required table at the optimum.
+
+Together they do.
+
+And the weights of the sectors are forced.
+
+Let \(c\) and \(q\) denote their total probability masses.
+
+Normalization gives
+
+\[
+c+q=1.
+\]
+
+The sum of the three required yes probabilities gives
+
+\[
+c+\frac32q=\frac54.
+\]
+
+Consequently,
+
+\[
+\boxed{c=q=\frac12.}
+\]
+
+We did not stipulate equal weighting as a physical resource requirement. It emerges from the simultaneous comparison constraints once the optimal structure has been established.
+
+---
+
+# IV. The visualization
+
+[Open the interactive five-dimensional machine](/Users/will/Developer/obelisk-v6-wt/joint-successors/Explore.html)
+
+![Joint classical and quantum realization, autonomous updates, likelihood requirements and entropy optimization](/Users/will/Developer/obelisk-v6-wt/joint-successors/Overview.png)
+
+You can independently manipulate the starting condition and the terminal question, rotate the quantum representation, advance the system through its permitted transformations and change the multiplicities of its physical sectors.
+
+The visualization also lets you introduce an informative intermediate report and see where the optimal realization fails.
+
+---
+
+# V. Can it generate its own successors?
+
+**Yes, under an exact and restrictive condition.**
+
+I added an explicitly defined autonomous extension to the previously static experiment.
+
+Before the final question, allow operations that permute the three possible starting conditions.
+
+The classical sector updates by permuting its three coordinates.
+
+The quantum sector updates through reflections satisfying
+
+\[
+T_kT_iT_k=T_{2k-i\pmod3}.
+\]
+
+Together these operations generate every permutation of the three conditions.
+
+In particular, a single fixed unitary can implement the cycle
+
+\[
+A\rightarrow B\rightarrow C\rightarrow A.
+\]
+
+The machine requires no replacement preparation, external history register or increasing capacity to implement those transitions.
+
+A fresh preparation of \(B\) is physically identical to an arrival at \(B\) through an allowed permutation.
+
+The beginning is concealed.
+
+The independent calculation checked **9,840 preparation trajectories through seven operations**. The generator identities establish closure for arbitrary finite sequences.
+
+But then we encounter a stronger obstruction.
+
+---
+
+# VI. The system cannot freely reveal its own condition
+
+Suppose the machine produces an intermediate report \(y\).
+
+After that report, require all three original comparisons to remain possible with their prescribed probabilities, allowing a known permutation of the labels.
+
+At the exact optimal likelihood ratio, I derived
+
+\[
+\boxed{
+P(y\mid A)=P(y\mid B)=P(y\mid C).
+}
+\]
+
+Every intermediate report must be independent of the starting condition.
+
+This follows even when we require only equality of the subsequent observable laws. We do not need to assume that the post-report physical state is identical to the initial preparation.
+
+The reason is that a report which distinguishes the starts would partition the carrier into branches with different starting weights. The equality conditions of the optimal common representation force the quantum sector to contribute the same mass for each start within every such branch.
+
+The sector-balance equation then forces the entire branch probabilities to agree.
+
+Conversely, every start-independent report law can be implemented with the appropriate successor permutations.
+
+This is a necessity-and-attainment result for that extension.
+
+### What happens if we demand repeated informative readings?
+
+Suppose each reading must produce the same conditional 75% versus 25% contrast while preserving the ability to repeat the experiment.
+
+Following the all-yes branch gives
+
+\[
+\boxed{r\geq3^N.}
+\]
+
+| Required informative readings | Necessary initial ratio |
+|---:|---:|
+| 1 | 3 |
+| 2 | 9 |
+| 3 | 27 |
+| 4 | 81 |
+| 5 | 243 |
+| 6 | 729 |
+| 7 | **2,187** |
+
+The seven-reading lower bound is different from the single-terminal-read optimum of 4.064319.
+
+The distinction is fundamental.
+
+A system can regenerate its predictive distinctions indefinitely through the permitted permutations. Repeatedly exporting information about those distinctions while retaining their full original predictive strength imposes an additional physical requirement.
+
+The exact optimum for this more demanding repeated-report problem remains open between the derived lower and upper bounds.
+
+---
+
+# VII. Dimension and entropy separate again
+
+The five-level structure minimizes capacity at the optimal likelihood ratio.
+
+Its peak entropy deficit is
+
+\[
+\boxed{P_5=0.370585832026\text{ bits}.}
+\]
+
+We can preserve exactly the same response laws and likelihood ratio while changing the multiplicity of the physical components.
+
+This produces a second optimization problem.
+
+The exact minimum across dimensions is
+
+\[
+\boxed{
+P_{\min}
+=
+\frac12\left[
+\log_2 3-H(p)+1-H(q)
+\right].
+}
+\]
+
+Numerically,
+
+\[
+\boxed{P_{\min}=0.341138987499\text{ bits}.}
+\]
+
+Equality requires the average preparation to be maximally mixed.
+
+The three classical sectors must each occupy one sixth of the total dimension. The coherent sector must occupy one half.
+
+Hence the physical dimension must be divisible by both six and four.
+
+\[
+\boxed{\operatorname{lcm}(6,4)=12.}
+\]
+
+| Structure | Minimum dimension | Peak hidden cost |
+|---|---:|---:|
+| Minimum-capacity optimal machine | 5 | 0.370586 bits |
+| Minimum-entropy-deficit optimal machine | 12 | 0.341139 bits |
+
+Both possess a common, exactly uniform display.
+
+The five-level flat-display result required a separate certified existence calculation. The twelve-level version has an explicit Fourier-basis construction.
+
+[Flat-display certificate](/Users/will/Developer/obelisk-v6-wt/joint-successors/display.log)
+
+---
+
+# VIII. Why I am confident in the lower bound
+
+The difficult part was excluding every higher-dimensional coherent rival.
+
+The proof uses a positive sum-of-squares identity constructed from 22 reduced measurement words through length three.
+
+The resulting certificate establishes a rank-18 positive semidefinite matrix with a four-dimensional null space. The equality relations in that null space force the measurement representation to decompose into the three classical alternatives and the shared qubit.
+
+The numerical optimizer was used for discovery. The final verification uses independent integer and rational calculations, including an exact correction argument.
+
+| Verification | Result |
+|---|---|
+| Quartic root enclosure | Width \(10^{-24}\) |
+| Nonconstant certificate equations | All 57 certified |
+| Positive matrix rank | 18 of 22 |
+| Classical dual controls | All 64 passed |
+| Autonomous trajectory controls | All 9,840 passed |
+| Uniform-display conditions | All 12 certified |
+| Earlier common-memory engine | BM-009 and BM-010 replayed |
+| Previous future-separation study | Passed |
+| Lean kernel and standard axiom audit | Passed |
+| Portable verification after ZIP extraction | Passed |
+
+[Proof certificate]( /Users/will/Developer/obelisk-v6-wt/joint-successors/certificate.log) · [Model checks](/Users/will/Developer/obelisk-v6-wt/joint-successors/model.log) · [Complete verification](/Users/will/Developer/obelisk-v6-wt/joint-successors/verify.log)
+
+This is a computer-assisted mathematical proof. The full operator classification and certificate argument have not been formalized entirely in Lean. The corresponding supporting deductions have been checked.
+
+---
+
+# IX. What this means for Obelisk
+
+There is a more fundamental answer underneath the specific numbers.
+
+An autonomous system must preserve a **jointly realizable representation of its future comparisons**, together with transformations that carry that representation into its successors.
+
+Pairwise sufficiency does not guarantee this.
+
+The experiment forces a hierarchy.
+
+| Requirement | What emerges |
+|---|---|
+| One isolated comparison | A binary distinction |
+| Several overlapping comparisons | A common compatibility constraint |
+| Minimum relative differentiation | Classical alternatives and coherent quantum structure |
+| Autonomous regeneration | Transformations preserving the comparison structure |
+| Informative repeated participation | Additional relative differentiation |
+| Minimum entropy deficit | A constraint on the multiplicities of the physical representation |
+
+The most interesting finding is the emergence of the two equally weighted sectors.
+
+We supplied the three comparison probabilities and the quantum realization framework. We did not supply the optimal number of levels, the mandatory coexistence of the classical and coherent components, their equal weights or the required multiplicities at the entropy optimum.
+
+Those were deduced.
+
+I would be careful about promoting this to a universal physical law. The original five-command, four-dimensional, seven-report problem is still separate and unresolved. Different admissible future encounters can force different structures.
+
+But we have established a concrete mechanism by which **the obligations of future interaction determine the internal architecture of the present**.
+
+That is the foundational implication I would carry forward from this experiment.
+
+
+141 53.1.7282 U READ BACK EVERY SINGLE TURN EVERY WORD OF THIS SESSION AND WEAVE IT ALL TOGETHER CONNECT ALL THE DOTS COMPILE AND COMPOSE AND SYNTHESIZE WITH THE IRREDUCIBLE FOUNDATIONAL OBJECTS AND MODELS AND THEOREMS ETC
+
+142 53.1.7283 C I’ll locate the original session record, check every user turn and final reply against it, then build a synthesis that traces each foundational claim back to its assumptions, proofs, and counterexamples.
+143 53.1.7332 C [withheld]
+144 53.1.7409 C The records show why the four-dimensional question kept coming back. Several constructions carried six hidden differences, but the original problem also requires the same sixteen filters to expose those differences at the right time. I’ll show exactly where each construction stops and how the later three-state result changes the question.
+145 53.1.7510 C I matched all 358 public messages across the two records against their parallel message entries. The four later study manifests also matched on all 284 entries. I’ve found a useful connection for the synthesis. The five-command experiment needs only three linear coordinates from the first report onward, yet longer sequences demand exponentially finer control of those same coordinates.
+146 53.1.7563 C The synthesis now connects the finite counterexample to the exponential bound. A machine can save a positive amount at every finite horizon if its dimension can grow, while the largest possible saving still tends to zero. I’ve also included a counterexample showing why the entropy proof must use a ratio witnessed by an allowed experiment.
+147 53.1.7624 C The essay and searchable reader are built. The reader keeps the original wording beside the synthesis, so you can follow the corrections in order. I’ll now check the embedded transcripts, navigation, and interactive examples against the source data.
+148 53.1.7690 C One distinction in the four-dimensional argument needed extra care. The space of differences a machine can generate grows forward, while the space of differences a longer test cannot see shrinks backward. I’ll add a diagram showing where those spaces meet and why six independent differences alone don’t settle the problem.
+149 53.1.7725 A # OBELISK — What a present must preserve
+
+I went back to the original session records, recovered every public message, and composed the investigation into a single mathematical synthesis, beginning with Majorana and Markov and ending with the simultaneous physical realization of future distinctions.
+
+I also went back through the foundational Obelisk studies on comparison, composition, relational memory, reciprocal observation, participation, continuation and the emergence of a beginning.
+
+**There is a substantially simpler structure underneath the entire investigation.**
+
+## The complete synthesis
+
+### [Open the interactive research edition](</Users/will/Developer/obelisk-v6-wt/memory-session-weave/Reader.html>)
+
+The research edition contains 13 chapters, both searchable conversations, three interactive mathematical experiments, the derivations, counterexamples, corrections and links to the underlying proofs.
+
+| Deliverable | Contents |
+|---|---|
+| [Foundational synthesis](</Users/will/Developer/obelisk-v6-wt/memory-session-weave/Synthesis.md>) | 8,136-word mathematical treatment |
+| [This entire session](</Users/will/Developer/obelisk-v6-wt/memory-session-weave/Session.md>) | Every public message through your present request |
+| [Original Majorana and Markov session](</Users/will/Developer/obelisk-v6-wt/memory-session-weave/Parent.md>) | Complete December 11–18 parent conversation |
+| [Turn-by-turn index](</Users/will/Developer/obelisk-v6-wt/memory-session-weave/Turns.tsv>) | Source locations, message counts and content hashes |
+| [Verification results](</Users/will/Developer/obelisk-v6-wt/memory-session-weave/checks.log>) | Integrity checks and independent arithmetic |
+| [Complete research folder](</Users/will/Developer/obelisk-v6-wt/memory-session-weave/>) | All source files, visualizations and verification scripts |
+
+### Reading coverage
+
+| | Original session | This session | Total |
+|---|---:|---:|---:|
+| User messages | 37 | 16 | 53 |
+| Completed replies | 36 | 15 | 51 |
+| Progress messages | 144 | 110 | 254 |
+| **Public messages** | **217** | **141** | **358** |
+| Characters | 400,371 | 328,126 | **728,497** |
+
+Every recovered message body was matched against the parallel session record. Both interruption points are preserved. All 284 manifest entries across the four later research studies matched their recorded hashes.
+
+---
+
+# I. What have we actually been investigating?
+
+We started here.
+
+> What is Majorana, and what is its Markov relation?
+
+We ended here.
+
+> When every possible future encounter imposes a relative distinction on the present, what is the minimum single physical structure capable of satisfying all those distinctions simultaneously, while generating its own successors?
+
+These are remarkably close to the same question once the intervening mathematics is organized properly.
+
+Majorana concerns a possible physical realization of memory.
+
+Markov sufficiency concerns what must be available in the present for the past to become unnecessary.
+
+Obelisk asks what forces that necessity in the first place.
+
+The investigation progressively removed assumptions about the carrier, the observer, the measurement, the encoding, the clock, the dimension, the entropy, the precision and the permitted future.
+
+What survived is the following.
+
+> **A present is sufficient precisely to the extent that it preserves the distinctions required by its admissible continuations, including the ability to produce the next sufficient present.**
+
+The last clause is where most of the difficulty lives.
+
+---
+
+# II. The irreducible foundational objects
+
+I would now organize the operational foundations of this investigation around five objects.
+
+| Object | Mathematical role |
+|---|---|
+| **Distinction** | Two possible situations may require different treatment. |
+| **Encounter** | A common admissible interaction can expose a distinction. |
+| **Response** | The encounter specifies what must be observable or recoverable. |
+| **Composition** | Encounters can produce situations capable of further encounters. |
+| **Realization** | One physical structure must support the required responses and their continuation. |
+
+Everything else we investigated can be positioned relative to these.
+
+- Memory concerns which distinctions must survive.
+- Measurement concerns which distinctions can be exposed.
+- Concealment concerns which distinctions must remain inaccessible.
+- Markov sufficiency concerns which distinctions may be forgotten.
+- Autonomy concerns whether the surviving distinctions can generate their own successors.
+- Dimension concerns the capacity of a proposed realization.
+- Entropy concerns the distribution of occupied capacity.
+- Precision concerns the sensitivity of a realization to specified perturbations.
+- Duration determines how much continuation must remain possible.
+
+These are related. Several overlap. They are not interchangeable.
+
+There is also an important foundational limit. Bare otherness alone does not yet supply an admissible encounter, an obligation to preserve a difference or a rule of composition. The earlier counterexamples establishing that limitation remain valid.
+
+---
+
+# III. The mathematical object underneath all of it
+
+Let \(x\) denote a possible present.
+
+Let \(w\) denote an admissible sequence of future encounters and reports.
+
+Define
+
+\[
+\boxed{H(x,w)=\Pr(w\mid x)}
+\]
+
+This is the response of a present to its possible future.
+
+Two presents are predictively equivalent through horizon \(N\) when
+
+\[
+x\sim_N y
+\quad\Longleftrightarrow\quad
+H(x,w)=H(y,w)
+\quad\forall |w|\leq N.
+\]
+
+The smallest exact deterministic predictive description is the quotient
+
+\[
+\boxed{\mathcal M_N=X/{\sim_N}.}
+\]
+
+Every sufficient deterministic description must preserve its distinctions.
+
+But we also have continuation.
+
+After command \(a\) and observed outcome \(b\), the successor response is
+
+\[
+\boxed{
+F_{xab}(w)=
+\frac{F_x(abw)}{F_x(ab)}
+}
+\]
+
+whenever the denominator is positive.
+
+That is extremely important.
+
+**The future response profile already determines the next future response profile.**
+
+We have derived a notion of succession directly from the composition of conditional responses, once the admissible operations and probability laws are supplied.
+
+We have not assumed a qubit, a common-amplitude encoding, a reversible update, an infinite horizon or an externally supplied history.
+
+The distinction between this abstract predictive object and an actual autonomous physical carrier remains essential. The latter must implement these successor relations using the same physical operations.
+
+---
+
+# IV. The connection to Obelisk's native geometry
+
+This is where the earlier comparison and polarity investigations reconnect with the memory investigation.
+
+In the completed binary comparison model, we have a pairing
+
+\[
+B(x,p).
+\]
+
+Two objects are indistinguishable under all available probes when
+
+\[
+B(x,p)=B(y,p)
+\]
+
+for every permitted \(p\).
+
+By bilinearity,
+
+\[
+B(x+y,p)=0.
+\]
+
+Consequently the irreducible comparison geometry, given all probes, is
+
+\[
+\boxed{V/\operatorname{rad}B.}
+\]
+
+Now consider the physical memory investigation.
+
+Let
+
+- \(R\) be the linear span of reachable preparations,
+- \(O\) be the span of permitted observational effects.
+
+Then the irreducible linear predictive description is
+
+\[
+\boxed{\frac{R}{R\cap O^\perp}.}
+\]
+
+Its dimension is the response-table rank.
+
+These are two instances of the same mathematical reduction. Remove differences annihilated by every permitted comparison.
+
+And the relationship between forward physical evolution and backward observation is
+
+\[
+\boxed{
+\langle e,Tx\rangle
+=
+\langle T^*e,x\rangle.
+}
+\]
+
+In the quantum instrument model this becomes
+
+\[
+\operatorname{tr}(E K\rho K^\dagger)
+=
+\operatorname{tr}(K^\dagger E K\rho).
+\]
+
+The state moves forward.
+
+The test can be pulled backward.
+
+The observable answer is identical.
+
+This is the precise mathematical connection I would retain between the earlier duality investigations and the current memory results.
+
+It does not establish that binary comparison uniquely generates complex quantum mechanics. That stronger conclusion would require additional derivation.
+
+[Comparison and intrinsic generation](</Users/will/Developer/obelisk-v6-wt/Grand-Recovery-01a28995/Weave-Foundations.md>) · [Common continuation](</Users/will/Developer/obelisk-v6-wt/memory-arrow/README.md>) · [Memory through composition](</Users/will/Developer/obelisk-v6-wt/memory-from-composition/core.md>)
+
+---
+
+# V. The equation that connects the concealed beginning to the entire investigation
+
+This is the most useful reduction I arrived at while composing everything together.
+
+Let \(\Phi_a\) denote the unnormalized physical transformation associated with a command and report.
+
+Define the space of differences invisible through \(n\) further reports.
+
+\[
+Z_n=
+\left\{
+X:\operatorname{tr}\Phi_w(X)=0
+\quad\forall |w|\leq n
+\right\}.
+\]
+
+Including the empty word gives
+
+\[
+Z_0=\{X:\operatorname{tr}X=0\}.
+\]
+
+Composition immediately gives
+
+\[
+\boxed{
+Z_{n+1}
+=
+Z_0\cap
+\bigcap_a\Phi_a^{-1}(Z_n).
+}
+\]
+
+Therefore
+
+\[
+Z_0\supseteq Z_1\supseteq Z_2
+\supseteq\cdots.
+\]
+
+The longer the observer is permitted to continue, the fewer differences can remain hidden.
+
+Now take a history \(h\), its fresh physical encoding \(\sigma(h)\), and an actual encounter \(a\).
+
+Define
+
+\[
+\boxed{
+\Delta_{h,a}
+=
+\Phi_a(\sigma(h))
+-
+\widehat p(a\mid h)\sigma(ha).
+}
+\]
+
+This measures the difference between having actually arrived at the successor and having been independently prepared there.
+
+We can now express several months' worth of apparently different questions in one language.
+
+| Requirement | Exact mathematical condition |
+|---|---|
+| Physical regeneration | \(\Delta=0\) |
+| Concealment through \(n\) reports | \(\Delta\in Z_n\) |
+| Permanent observational invisibility | \(\Delta\in\bigcap_n Z_n\) |
+| First exposure at report \(n+1\) | \(\Delta\in Z_n\setminus Z_{n+1}\) |
+| Newly accessible distinctions | \(Z_n/Z_{n+1}\) |
+
+This follows because the difference between the two conditional probabilities of a future word \(w\) is exactly
+
+\[
+\frac{\operatorname{tr}\Phi_w(\Delta)}
+{\widehat p(a\mid h)}.
+\]
+
+**Concealing a beginning is therefore a condition on which physical differences the future can evaluate.**
+
+A device can retain evidence of its own beginning internally while reproducing precisely the same observable future as a freshly prepared device.
+
+Our large finite correction-tree construction established that possibility explicitly.
+
+---
+
+# VI. Why we kept returning to six differences and two rank-one cuts
+
+We were studying two different spaces from opposite directions.
+
+The first is \(Z_n\), the decreasing space of differences invisible to progressively longer futures.
+
+The second is the increasing space of differences the physical system generates.
+
+Let \(A\) span the one-step discrepancies. Define
+
+\[
+L_{-1}=0,\qquad L_0=A,
+\]
+
+\[
+L_{i+1}
+=
+L_i+\sum_a\Phi_a(L_i).
+\]
+
+Suppose the earliest possible diagnostic distinction has length \(k\).
+
+Then
+
+\[
+L_i\subseteq Z_{k-i-1},
+\]
+
+and
+
+\[
+L_{i-1}\subseteq Z_{k-i}.
+\]
+
+These inclusions yield an induced map
+
+\[
+\boxed{
+\frac{L_i}{L_{i-1}}
+\longrightarrow
+\frac{Z_{k-i-1}}{Z_{k-i}}.
+}
+\]
+
+A shortest exposing word makes this map nonzero.
+
+This connects the physical dimension argument directly to future distinguishability.
+
+![The six independent differences and their shortest exposing suffixes](/Users/will/Developer/obelisk-v6-wt/memory-session-weave/Delay.png)
+
+The determinant of this response table is
+
+\[
+\det M=d^6\neq0.
+\]
+
+That is why six independent differences are necessary in the delayed seven-report problem.
+
+It also explains why our successful six-direction construction did not solve it. That construction produced six permanently invisible directions. Its corresponding response table vanishes.
+
+The subsequent four-dimensional calculation gave
+
+\[
+\dim L_4\leq8.
+\]
+
+Five positive integer increments must fit inside eight dimensions.
+
+If fewer than two increments were one-dimensional, their sum would be at least
+
+\[
+1+4(2)=9.
+\]
+
+Impossible.
+
+Hence at least two one-dimensional increments are forced.
+
+We then derived the common transfer constraints, the sixteen invertible filters and the switching restrictions.
+
+**Those results are genuine. The full four-dimensional existence question remains open.**
+
+Your intervention — *HAVENT WE ALREADY BEEN HERE BEFORE?* — identified a real duplication. The proposed next display-rank attack was already present in the earlier coherent-dimension analysis.
+
+I have preserved that correction explicitly in Chapter 7.
+
+---
+
+# VII. What every possible future distinction forces today
+
+:codex-annotation{index="1" id="814e3839-bc99-4687-86bb-25fbbb21281d"}
+
+For two starts, the complete quantitative requirement is a family of weighted testing advantages.
+
+\[
+\boxed{
+B_{ij}(t)=
+\max_{\pi,A}
+\left[
+P_i^\pi(A)-tP_j^\pi(A)
+\right].
+}
+\]
+
+Here \(\pi\) is an admissible future policy and \(A\) is an event in its resulting transcript.
+
+Every exact quantum realization must satisfy
+
+\[
+\boxed{
+\operatorname{tr}(\rho_i-t\rho_j)_+
+\geq B_{ij}(t)
+\qquad\forall t\geq0.
+}
+\]
+
+The earlier pair study established that the entire curve is simultaneously attainable for a fixed pair, given unrestricted finite capacity and cost.
+
+At \(t=1\), this measures ordinary discrimination.
+
+At the extremes, it measures the relative likelihood of rare evidence.
+
+The seven-report witness makes the distinction striking.
+
+| Quantity | Result |
+|---|---:|
+| Initial target qubit distance | \(1.952884606\times10^{-9}\) |
+| Best adaptive seven-report discrimination TV | \(1.906889013\times10^{-9}\) |
+| Probability of the selected six-report prefix | Approximately \(2.8\times10^{-20}\) |
+| Conditional final discrimination TV | **97.82854383%** |
+| Required relative likelihood spread | **8,299.955675** |
+
+Two preparations can be almost indistinguishable initially while requiring extremely different relative populations to support a rare future encounter.
+
+The interactive reader lets you follow those exact two preparations through all seven cuts.
+
+[Original pair proof](</Users/will/Developer/obelisk-v6-wt/future-separation/REPORT.md>) · [Interactive experiment](</Users/will/Developer/obelisk-v6-wt/future-separation/Explore.html>)
+
+---
+
+# VIII. The deeper connection between duration, entropy and precision
+
+The original five-command system needs only three linear response coordinates.
+
+\[
+\boxed{\operatorname{rank}H=3.}
+\]
+
+That rank has already saturated after the first report.
+
+Nevertheless, its future likelihood contrast grows exponentially.
+
+Let \(C_m\) be the largest witnessed directional probability ratio across all starts and words through the final charged cut \(m=N-1\).
+
+Combining the pair calculation with the joint entropy proof gives
+
+\[
+\boxed{
+P\geq1-\frac1{\sqrt{C_m}}
+}
+\]
+
+and
+
+\[
+\boxed{
+b_{\max}+P\geq\log_2 C_m,
+}
+\]
+
+where
+
+\[
+b(\rho)=-\log_2\left(D\lambda_{\min}(\rho)\right).
+\]
+
+For the original exact five-command experiment,
+
+\[
+\chi^m\leq C_m
+\leq
+\left(\frac{32}{\lambda}\right)^2\chi^m,
+\]
+
+with
+
+\[
+\lambda=31.70236750557\ldots,
+\qquad
+\chi=\lambda^2=1005.0401054584\ldots.
+\]
+
+Consequently,
+
+\[
+\boxed{
+P\geq1-\chi^{-(N-1)/2}.
+}
+\]
+
+At conditional TV tolerance \(1/5000\), the corresponding established lower bound is
+
+\[
+\boxed{
+P\geq1-714^{-(N-1)/2}.
+}
+\]
+
+These statements use the complete joint accounting convention and the charged endpoints of the word.
+
+### An additional consequence of the synthesis
+
+Suppose the device has a uniform positive minimum relative population floor
+
+\[
+D\lambda_{\min}(\rho)\geq2^{-b_0}.
+\]
+
+Then its guaranteed exact duration satisfies
+
+\[
+\boxed{
+N\leq1+\frac{b_0+P}{\log_2\chi}.
+}
+\]
+
+This is a finite lifetime bound conditional on the supplied population floor. An exact structural zero can evade that premise.
+
+The important insight is that **the number of independent distinctions can stop increasing while the required sensitivity to those distinctions continues increasing exponentially.**
+
+That reconciles the three-dimensional linear response table with the one-bit entropy theorem.
+
+It also explains why paying exclusively for dimension, exclusively for entropy or exclusively for conventional preparation precision gave incomplete answers.
+
+---
+
+# IX. One machine for every distinction
+
+:codex-annotation{index="1" id="10282e55-de12-44dd-a439-824316add5a4"}
+
+The last completed investigation supplied the decisive counterexample to treating the entire problem pairwise.
+
+Consider three starts and three possible questions.
+
+| | Question 0 | Question 1 | Question 2 |
+|---|---:|---:|---:|
+| Start 0 | ¾ | ¼ | ¼ |
+| Start 1 | ¼ | ¾ | ¼ |
+| Start 2 | ¼ | ¼ | ¾ |
+
+Each isolated pair has a minimum directional likelihood ratio of three.
+
+The simultaneous problem has a strictly greater minimum.
+
+| Physical optimization | Exact result |
+|---|---:|
+| Every isolated pair | \(3\) |
+| Common classical implementation | \(2+\sqrt7=4.645751311\ldots\) |
+| Common quantum implementation | **\(4.064318705377437\ldots\)** |
+| Minimum quantum dimension at optimal ratio | **5** |
+| Least peak entropy deficit at dimension five and optimal ratio | **0.3705858320 bits** |
+| Least peak entropy deficit across dimensions at optimal ratio | **0.3411389875 bits** |
+| First dimension attaining that entropy minimum | **12** |
+
+The exact quantum optimum is the unique root in \((4,5)\) of
+
+\[
+\boxed{
+r^4+2r^3-19r^2-20r-12=0.
+}
+\]
+
+The physical structure forced at equality consists of three classical sectors and a common two-dimensional quantum sector.
+
+\[
+\boxed{
+\rho_i=
+\frac12\operatorname{diag}(p_i)
+\oplus
+\frac12\tau_i.
+}
+\]
+
+The quantum states occupy three directions separated by \(120^\circ\).
+
+The machine can generate every permutation of the three starts without fresh preparation, including a silent autonomous cycle.
+
+And there is a remarkably strong restriction.
+
+**At the optimal likelihood ratio, any intermediate public report that leaves the complete future comparison problem intact must have the same probability on every start.**
+
+The apparatus can continue autonomously. It can change its internal state. It can preserve the entire future comparison structure.
+
+It cannot reveal even a little about the start through an intermediate report while retaining that full obligation at the same optimum.
+
+[Exact proof and equality classification](</Users/will/Developer/obelisk-v6-wt/joint-successors/REPORT.md>) · [Interactive physical model](</Users/will/Developer/obelisk-v6-wt/joint-successors/Explore.html>) · [Certificate](</Users/will/Developer/obelisk-v6-wt/joint-successors/certificate.log>)
+
+---
+
+# X. A new consequence of combining the investigations
+
+We can now connect the three-start result directly to the exponential entropy argument.
+
+Change the requirement.
+
+Instead of permitting silent permutations followed by one terminal question, require \(N\) informative, conditionally correct questions, each preserving the label up to a known permutation.
+
+Repeatedly ask about the current image of one candidate.
+
+The all-yes history has likelihood ratio
+
+\[
+\left(\frac{3/4}{1/4}\right)^N=3^N.
+\]
+
+Therefore
+
+\[
+\boxed{r\geq3^N.}
+\]
+
+At the final charged pre-read cut,
+
+\[
+C_{N-1}\geq3^{N-1}.
+\]
+
+Applying the joint peak theorem now gives
+
+\[
+\boxed{
+P\geq1-3^{-(N-1)/2}.
+}
+\]
+
+For seven reports,
+
+\[
+\boxed{
+r\geq2187,\qquad
+P\geq\frac{26}{27}
+=0.962962963\ldots\text{ bits}.
+}
+\]
+
+These are lower bounds. Their optimality remains open.
+
+Compare the two requirements.
+
+| Required continuation | Hidden cost |
+|---|---:|
+| Arbitrarily many silent permutations and one terminal question, at optimal ratio | 0.341139 bits attainable |
+| Seven informative reads preserving the specified distinctions, under joint accounting | At least 0.962963 bits |
+
+This distinction is foundational.
+
+A system can preserve the ability to make future distinctions indefinitely in the silent model. Requiring it continually to furnish new evidence while retaining that ability imposes a different physical constraint.
+
+**What matters is what continued existence requires the system to keep doing.**
+
+---
+
+# XI. What survived every major counterexample?
+
+| Proposed foundational claim | Final disposition |
+|---|---|
+| Otherness alone forces memory | Refuted |
+| Recoverable future differences require present differences | Proved under a common admissible continuation and complete carrier |
+| Recording forces irreversibility | Refuted |
+| Recording forces a geometric loop | Refuted |
+| Anticommutation uniquely determines physical cost | Refuted |
+| A continuous invariant forces a minimum physical scale | Refuted |
+| Finite memory necessarily produces cancellation | Conditional on the required identifications and reuse |
+| Internal relational time requires a preferred orientation | Refuted |
+| Incomplete observers cannot recover global information | Refuted |
+| Hidden information necessarily saturates available capacity | Refuted |
+| Infinite classical predictive complexity requires infinite quantum memory | Refuted |
+| Finite participation forces near-pure states | Refuted |
+| Common amplitudes are universally optimal | Refuted |
+| Autonomous regeneration forces initial cost toward one bit uniformly over dimension | Refuted |
+| Peak joint hidden cost approaches one exponentially in the original experiment | Proved |
+| Concealing a finite beginning below one bit is impossible | Refuted |
+| Four coherent dimensions can do it for the original seven-report experiment | **Open** |
+| Pairwise optimal distinctions determine the simultaneous optimum | Refuted |
+| One simultaneous carrier can generate its successors without fresh history | Proved for the specified ternary model |
+| Every informative intermediate report preserves the optimal ternary structure | Refuted |
+
+The full report includes the assumptions attached to each of these verdicts.
+
+---
+
+# XII. Where I think Obelisk has actually arrived
+
+I would now reduce the central operational principle to this.
+
+> **Whatever differences an admissible continuation can require must survive in the present through a structure capable of generating that continuation.**
+
+And its complementary statement is equally important.
+
+> **Whatever differences no admissible continuation can require are candidates for elimination from the predictive description.**
+
+Physical elimination can be harder. A physical machine may need extra internal distinctions to generate the correct observable quotient.
+
+That is exactly what the concealed-beginning construction demonstrates.
+
+The deepest remaining issue is therefore the gap between
+
+\[
+\boxed{\text{Minimum sufficient predictive structure}}
+\]
+
+and
+
+\[
+\boxed{\text{Minimum autonomous physical realization}}.
+\]
+
+We have already established that this gap can be substantive.
+
+We have established that classical and quantum realizations can price it differently.
+
+We have established that individual pairwise demands can underestimate it.
+
+We have established that duration can increase its precision requirements without increasing its linear rank.
+
+We have established that hidden internal history can make observable history disappear.
+
+And we have an exact nontrivial example where simultaneous optimality forces a particular hybrid physical structure.
+
+---
+
+## The question I would attack next
+
+I would retain the original four-dimensional problem as a specific unresolved theorem. I would avoid another round of exclusions of individually chosen matrix families.
+
+The broader foundational question is now much clearer.
+
+> **Given only a family of admissible encounters, their required relative responses and their composition, what necessary and sufficient conditions determine the minimum autonomous positive physical realization of the resulting predictive quotient?**
+>
+> **Which features of that realization are forced by the continuation structure itself, and which remain choices of representation?**
+
+That question contains the Markov problem, the concealed beginning, the two rank-one cuts, the simultaneous likelihood obstruction, the entropy theorem and the classical–quantum separation.
+
+It also reconnects with the original Obelisk question about whether dual structure can emerge from the relations themselves.
+
+We now have sufficiently strong counterexamples to prevent several circular derivations, and sufficiently explicit positive models to test a proposed general theorem.
+
+---
+
+**Verification boundary.** The two transcripts preserve the public conversation text, including progress messages and corrections. I independently checked their integrity, the four later study manifests, the numerical consequences and the interactive reader's 53 turn views, seven conditional cuts, sixteen horizon settings and 27 ternary combinations. The reader tests used a simulated DOM. I did not rerun the historical Lean builds, native fixtures or full computer-assisted proof suites, and I have retained the distinction between their recorded certificates and the written mathematical arguments. All new material is isolated in the [memory-session-weave folder](</Users/will/Developer/obelisk-v6-wt/memory-session-weave/>). Existing research and frozen inputs remain unchanged.
+
+

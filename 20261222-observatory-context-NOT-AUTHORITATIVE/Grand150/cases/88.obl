@@ -1,0 +1,9 @@
+# Hypothetical finite illustration of session 88 positions 3 and 5.
+# The two states represent unit masses at exchange partners within one shell.
+# Their immediate shell readings agree, and their later readings differ.
+model Witness { case [original, partner] }
+read shellnow = [0,0]
+read shelllater = [0,1]
+read site = [0,1]
+refute covers(shellnow,shelllater)
+prove covers([shellnow,site],shelllater)

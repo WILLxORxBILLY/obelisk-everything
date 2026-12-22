@@ -1,0 +1,6 @@
+# Position 19. Both admissible odd-bump preparations allow all-zero mixer powers.
+# Cap values are in units of 1/1000. One read encodes the common eight-entry record.
+model CollarPair { case [capbump,outsidebump] }
+read record = [0,0]
+read capValue = [1,0]
+refute covers(record,capValue)

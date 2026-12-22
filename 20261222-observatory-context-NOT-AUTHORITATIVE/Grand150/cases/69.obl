@@ -1,0 +1,14 @@
+# Positions 13–16. Hypothetical explicit square coordinates for the reported cutoff.
+# Reflect [−1,1]² about axes at 7.5° or 37.5°, then scale by a.
+# For either reflection the absolute output coordinates are
+# a*(cos 15° + sin 15°, cos 15° − sin 15°) at corner (1,1),
+# and the same pair swapped at (1,−1). Opposite corners have the same absolute coordinates.
+# Rows give either corner at a=sqrt(2/3), then either corner at a=1.
+# coordinate readings are 1 exactly when the corresponding absolute value is at most 1.
+model SquareSixty { case [edgeSame,edgeMixed,fullSame,fullMixed] }
+read xInside = [1,1,0,1]
+read yInside = [1,1,1,0]
+read squareInside = [1,1,0,0]
+refute covers(xInside,squareInside)
+refute covers(yInside,squareInside)
+prove covers([xInside,yInside],squareInside)

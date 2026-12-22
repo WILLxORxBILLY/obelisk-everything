@@ -1,0 +1,33 @@
+# COPY
+
+The [39-turn record](../data/X.txt) follows three distinct quantities. The first is the minimum common dimension of two fixed calibrated detector families. The second is the size of a record predicting what happens after further tests. The third is the minimum number of settings needed to answer all cut observations using one common menu. The [earlier proof volume](../../Derivations/volumes/X.md) develops their definitions and principal results. The derivations below fill in steps where a change of access, or the difference between a scalar test and a jointly realizable witness, changes the answer. Numerical certificates are historical unless an argument here establishes the count directly.
+
+## The 101 masks and their product law [X003–X012]
+
+Write $q=2^n$. The data are fixed two-station detector families, prepared at a chosen offset $d$ before the questions. The full calibration table is
+$$
+ \operatorname{Tr}(\rho_d(A_x\otimes C_y))=[x=y](-1)^{B(x,d)}.
+$$
+A selected line ${a,b,a+b}$ additionally requires a joint two-bit response on the zero-offset occupied support. Exact agreement with each of Bob's corresponding detectors forces commuting sharp marginals on that support, and exact agreement with their parity forces the positive product equation. This fixes the contract of $\beta$ through the Petersen census, the split-offset counterexample, and its subsequent use as a set function. The brief prior-art inventory at X001–X002 is a separate historical classification.
+
+In the X007/X008 family the 26 triples have one incidence dependency supported on eight core lines. When the core is incomplete, the native form works. With the core present, its linear exchange and sorting constraints leave 128 forms, 16 nonsingular. Each nonsingular form extends across an additional line precisely when its pairing vanishes there. Every extra sign equation is soluble once these commutations and the one existing dependency have been checked. Keeping the inclusion-maximal allowed sets gives twelve core-containing maximal successes. Eight further maximal successes each omit just one core line and retain every other line.
+
+Let $S$ be the present selection. Its 20-bit profile marks the maximal successes containing $S$. It updates by intersection. For any budget and downward-closed family, a marked member $F$ is itself a legal continuation that distinguishes absence from presence of that mark: no other maximal member contains $F$. In this instance the twelve core-containing successes induce 101 different intersections on the 18 non-core lines. The eight core omission bits are independently selectable. This explains the factor $256\cdot101=25{,}856$ in the 15-bit lower bound. The 101 intersections are a finite certificate obtained from the accepted-line lists of the 16 forms. They can be counted by starting at the all-twelve mask and, for each non-core line, retaining the old masks and adjoining each old mask intersected with that line's acceptance mask. The [saved independent form and census checks](../../../beta-relations/README.md#from-the-equations-to-the-tetrahedron) supply the lists and their check.
+
+With all cross-copy products imposed, a native form for $t$ copies must be block diagonal, because each pair of pure labels from distinct copies must commute. It is nonsingular exactly when every component is nonsingular. For the upper bound at zero offset, tensor the independently verified signed permutations. At all other offsets the native tensor detectors suffice in a second block. A single shared block selector gives common budget $2\cdot8^t$, and the doubling gap proves optimality whenever a factor fails the floor. The composite continuation quotient has $25{,}855^t+1$ states. All tuples containing a failed factor are absorbing at the higher price. Among surviving tuples an addition in one differing factor separates the future-price functions while all other factors are left alone. This count uses within-copy additions. The larger grammar in X013 separates all $2^{26}$ initial selections of a single copy.
+
+## A two-device test for a live relationship [X012–X017]
+
+Write $L(X)$ for all equations in a finite menu $U$ satisfied by a calibrated device $X$. At budget $D$ the feasible sets are the down-set of these lists. Adding $t$ to $S$ changes some future feasibility precisely if there exist $D,X$ with $X$ calibrated at that budget and
+$$S\subseteq L(X),\qquad\forall Y\text{ calibrated at budget }D,\quad L(X)\cup\{t\}\not\subseteq L(Y).$$
+Indeed if some continuation $T$ is feasible before adding $t$ and infeasible afterwards, take a witness $X$ for $S\cup T$. Enlarging the challenge to all of $L(X)$ cannot restore feasibility after adding $t$. Conversely choose $T=L(X)$ in the full addition grammar. The premise fails if this continuation is forbidden. Comparing only the current optimal devices misses this distinction.
+
+## Why an odd triangle forces so many frequencies [X025–X039]
+
+In a hypothetical family of $2^{30}$ binary rows projecting bijectively on every balanced cut of eleven roles, write $m(S)=\sum_x\prod_{e\in S}x_e$. For any $S$ inside such a cut, $m(S)=2^{30-|S|}$. Every graph with at most three edges except a triangle admits a balanced cut through them all. Bipartition its nontrivial components and pad the smaller sides with unused vertices to sizes five and six. Consequently the only possibly odd moments of orders at most three are triangles.
+
+Expand the integral Walsh sum for a frequency $u$:
+$$W(u)=\sum_x\prod_e(1-2u_ex_e)\equiv-8\sum_{T\ {\rm triangle}}(m(T)\bmod 2)\prod_{e\in T}u_e\pmod {16}.$$
+Terms of higher degree vanish modulo sixteen. If any triangle moment is odd the binary cubic is nonzero. A nonzero multilinear polynomial of degree at most $d$ on $n$ bits is one on at least $2^{n-d}$ inputs. Split on a variable occurring in a highest monomial. Its derivative is nonzero of degree $d-1$ in $n-1$ bits and each one gives one success across the two slices. Constants start the induction. So at least $2^{52}$ frequencies have nonzero integral Walsh sums.
+
+For a period $v$, translate the four-edge moment on $T\cup\{e\}$ for $e$ outside the odd triangle. Lower-degree terms vanish modulo two and only the triple $T$ can be odd, so $v_e=0$. The period is supported on $T$. Choose a balanced cut placing its three vertices together. Translation then leaves the cut word unchanged and bijectivity forces $v=0$. These conclusions require the stated hypotheses. They do not prove existence of such a sharp menu. The [earlier chapter](../../Corpus/chapters/X.md) supplies the signed constraints, stability and limitations of the proposed common quotient.

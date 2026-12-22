@@ -1,0 +1,9 @@
+# Session 63 positions 13–17. Fix the published Enriques boundary on one end.
+# The other end is GTVW or the other Enriques placement with intersection eight.
+# evenramond records whether the common Ramond parity is even.
+model SpinAnnulus { case [gtvw,enriques] }
+read ordinary = [8,8]
+read evenramond = [1,0]
+read partner = [0,1]
+refute covers(ordinary,partner)
+prove covers([ordinary,evenramond],partner)

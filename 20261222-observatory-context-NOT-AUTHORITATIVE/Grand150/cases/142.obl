@@ -1,0 +1,9 @@
+# Position 14. A coincident write switches the retained coupling after expressed reset.
+model RetainedCoupling { case [unwritten,written] }
+read first = [0,0]
+read second = [0,0]
+read basin = [0,1]
+# 0 encodes a negative slope and 1 a positive slope under the same positive probe.
+read slope = [0,1]
+refute covers([first,second],slope)
+prove covers([first,second,basin],slope)

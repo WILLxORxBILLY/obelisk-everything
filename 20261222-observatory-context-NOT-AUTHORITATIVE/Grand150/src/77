@@ -1,0 +1,237 @@
+1 77.1.14 U 
+# Files pasted by the user:
+
+## "You are starting fresh on Obelisk v5. Read this whole message before touching a…": /Users/will/.codex/attachments/fcf8c6df-32c1-4f5d-a480-f8b58eeea41b/Pasted text.txt
+
+Pasted text contains the user's request.
+
+## My request:
+
+
+2 77.1.15 C I’ll read the full attachment first so I can follow its scope and instructions.
+3 77.1.54 C I confirmed `main` is at `8ed9366` and created a separate worktree with 23 GiB free. I’ll reuse one Lean build tree across the PRs. I’ll check each audit claim against its source, including where the older theorem has narrower hypotheses.
+4 77.1.192 C The first PRs passed the gate. Two source checks changed the wording of the results. V3 already proves when an exterior site contracts into the cells. Its volume calculation also distinguishes two sampling laws: reflecting an exterior draw preserves Exp(1), while uniform interior volume gives Exp(2). I’m keeping those hypotheses explicit.
+5 77.1.394 C The all-size interval proof now covers diagonal cells and repeated entries. The endpoint-kernel proof constructs the hidden square weights from prefix sums, and the exact rank replay checks every arena host. I also traced the “four primary comparisons” result to the v2 umpire study summarized in v3, so the obstruction record will credit the original experiment.
+6 77.1.554 C All twelve theorem PRs and the obstruction-record PR are open. I found a core proof of the dimension count as well: prefix sums recover each square coefficient independently, and Lean counts the legal coefficients without Mathlib. I’m running the gates again on that addition and on the stronger statements from the independent review.
+7 77.1.813 C The independent review identified two scope issues that are now covered in Lean. The apex theorem gives a strict exterior cell and an interior point inside every positive rational radius at the specified azimuth. The dual-norm theorem now includes signed spatial directions and proves that alignment attains the bound. I also found that v3 flags the historical 30/30 relay result as transcript-reported, and the record preserves that qualification.
+8 77.1.872 A All **12 theorem PRs** and the **obstruction-record PR** are open and ready for review. Every final PR head passed all 38 checks in the normal gate. I also tested the 13 heads together at local commit `5c5b377`. The combined library passed all 38 checks and grew from 116 to **229 pinned Lean theorems**. `main` remains at `8ed9366`, and the primitive hash is unchanged. [Combined wall](/Users/will/.codex/worktrees/primitive-carryover/obelisk-v5/WALL.md)
+
+| Group | What the PR proves | Review |
+|---|---|---|
+| 1. Slope family | Each of the four characterizations forces slope one. The pair bijection and setpoint-ratio identities hold at every positive slope. The isometry is meridional. | [#17](https://github.com/WILLxORxBILLY/obelisk-v5/pull/17) |
+| 2. Contraction | All 23 source theorems, mirror commutation, depth-ratio preservation, the unique fixed site, and the exact cell-entry condition for exterior sites. Built on #9. | [#10](https://github.com/WILLxORxBILLY/obelisk-v5/pull/10) |
+| 3. Endpoint kernel | Adjacent squares span the kernel and their coefficients are independent. **The dimension count went through in core.** The PR also proves the additive-reading criterion, cut ties, and first- versus second-moment result. Exact ranks agree on every arena host at 1–8 bins. | [#20](https://github.com/WILLxORxBILLY/obelisk-v5/pull/20) |
+| 4. Lasting blindness | Commuting actions preserve blindness through finite iteration and adaptive observation histories. Later linear transport reveals a particular transfer exactly when some positive-time sensor reading of its evolved difference is nonzero. | [#11](https://github.com/WILLxORxBILLY/obelisk-v5/pull/11) |
+| 5. Domain boundaries | Separation and axis exclusion, with an interior point and a strict exterior cell at the specified azimuth inside every positive rational radius about the apex. | [#9](https://github.com/WILLxORxBILLY/obelisk-v5/pull/9) |
+| 6. Surface blindness | Reciprocal mirror weights, unit surface weight, and blindness of any reading of the surface-value trace to a mirror-odd perturbation. | [#12](https://github.com/WILLxORxBILLY/obelisk-v5/pull/12) |
+| 7. Volume laws | Rational ratio CDFs, folded odds, hemisphere slice equality and departure density. The prose derives Exp(1) under exterior volume and Exp(2) under interior volume. Reflecting an exterior draw preserves Exp(1). The exterior height centroid is **5/8**. | [#16](https://github.com/WILLxORxBILLY/obelisk-v5/pull/16) |
+| 8. Dual norms | The cone and closed cylinder have the stated upper unit balls. Lean proves both signed three-dimensional polar bounds and exhibits directions attaining them. | [#15](https://github.com/WILLxORxBILLY/obelisk-v5/pull/15) |
+| 9. Unknown gains | Nonzero endpoint product gains cancel in the directed cross-ratio. The pooled example gives exactly 16/25 against a resolved ratio of 1. | [#14](https://github.com/WILLxORxBILLY/obelisk-v5/pull/14) |
+| 10. Interval telescoping | Window telescoping, four-window cancellation and recovery of every ordered pair mass at arbitrary size, including diagonal cells and repeated entries. | [#18](https://github.com/WILLxORxBILLY/obelisk-v5/pull/18) |
+| 11. Recovery | A target admits a decoder on attainable readings exactly when it is constant on each fibre. The cited Lean source proves side-memory injectivity. The general target criterion was a hand proof in the lens. | [#13](https://github.com/WILLxORxBILLY/obelisk-v5/pull/13) |
+| 12. Interior gradients | Positive densities agree outside and in every slice mass, with first-order contact in every meridional direction at the surface. Their radial derivatives at the witness are exactly **±168/15625**. | [#19](https://github.com/WILLxORxBILLY/obelisk-v5/pull/19) |
+
+**The obstruction record** adds all 18 Layer 4 entries with pinned sources and evidence grades. It scopes the apex exclusion to bounded heat and displacement-wave clocks and preserves unitary evolution as viable. The four-primary-comparison result belongs to the v2 umpire study summarized in v3. The historical 30/30 relay result is marked transcript-reported because the ledger flags missing primary fixtures. [#21](https://github.com/WILLxORxBILLY/obelisk-v5/pull/21)
+
+The continuous measure and log-law interpretations and the \(L^2\) change-of-variables theorem remain outside the core formalization. The flat fold law remains deferred. Its port needs the half-diagonal unfolding, the shared directional rate profile, the generator identity through the rim, induction on steps, and the whole-cell and unequal-profile counterexamples. [Deferred flat fold in OPEN.md](/Users/will/.codex/worktrees/primitive-carryover/obelisk-v5/OPEN.md)
+9 77.1.885 U do another pass. inevitably you're overlooking some things i think
+
+10 77.1.886 C I’ll go back to the original request and check the actual Lean statements, source citations, and PR diffs against it. I’ll use the proof-audit skill to look for claims that can pass the gate while proving less than the prose says.
+11 77.1.948 C I found a concrete gap in the volume PR. At depth \(1/2\), the hemisphere slice has squared radius \(3/4\), but the theorem requires a rational radius whose square is \(3/4\). I’ll fix that and check that the integration bounds follow from the actual cell predicates.
+12 77.1.1101 C The fresh review found two more gaps. The endpoint-kernel proof used a dense grid without proving that its row and column sums equal v5’s sparse-table readings. The lasting-blindness proof compared a state with its mirror, while `OPEN.md` also claimed blindness to a signed transfer added to any background. I’m adding the missing statements to their original PRs.
+13 77.1.1286 C The geometry checks now distinguish two results that the source map put close together. Euclidean self-duality forces slope one for the signed meridional cone. The cone and cylinder’s three-dimensional norm balls have a separate duality proof. I also checked the exterior centroid independently by exact rational quadrature and got \(5/8\).
+14 77.1.1374 C The obstruction audit found all 18 requested entries and corrected several evidence grades. The one-bit bound at a single folded address has a Lean proof. The cylindrical average uses a hand calculation. The record now also identifies the rotated-setpoint tie and the 30/30 relay result as transcript-reported.
+15 77.1.1451 A The second pass found gaps in seven theorem PRs and in the historical record. I updated all eight. The combined library now has **263 pinned theorems**, up from 229, and passed **all 46 deep-gate checks**. [Verified integration commit](https://github.com/WILLxORxBILLY/obelisk-v5/commit/5d95e32b6638a37966ed0f20dc28166d167ad314)
+
+| Area | What the first pass missed |
+|---|---|
+| Endpoint totals | The square-span proof used a dense grid. Lean now proves the equivalence directly for v5’s sparse tables and their actual endpoint readings. At depths \(1/2,3/4,1\), two preparations have the same mean departure \(1/4\) and different second moments \(1/16\) and \(1/8\). [PR #20](https://github.com/WILLxORxBILLY/obelisk-v5/pull/20) |
+| Mirror blindness | Comparing a state with its mirror left open what happens when a signed transfer is added to an arbitrary background. The new proof covers that case through fixed and adaptive steps. The surface proof now needs oddness only on the surface. [PR #11](https://github.com/WILLxORxBILLY/obelisk-v5/pull/11) · [PR #12](https://github.com/WILLxORxBILLY/obelisk-v5/pull/12) |
+| Volume | At depth \(1/2\), the old hemisphere theorem required a rational radius whose square is \(3/4\). The replacement works in squared radius at every rational cell depth and proves preservation of each annular band’s area. Lean also checks the exterior height centroid \(5/8\). [PR #16](https://github.com/WILLxORxBILLY/obelisk-v5/pull/16) |
+| Geometry | Lean now proves that the partner exchanges the strict physical domains at every positive invertible slope, identifies the ratio it preserves, and compares it to the explicit Euclidean reflection. The cylinder proof now derives its envelope from the cone and admissible cells, including how every top-disk point is approached. [PR #17](https://github.com/WILLxORxBILLY/obelisk-v5/pull/17) · [PR #15](https://github.com/WILLxORxBILLY/obelisk-v5/pull/15) |
+| Interior inference and historical evidence | The opposite-gradient example now rules out **every decoder of the full exterior density trace**. The record distinguishes the Lean one-address entropy bound from its hand-derived cylindrical average, and identifies the setpoint tie and 30/30 relay result as transcript-reported. [PR #19](https://github.com/WILLxORxBILLY/obelisk-v5/pull/19) · [PR #21](https://github.com/WILLxORxBILLY/obelisk-v5/pull/21) |
+
+Each revised PR passed its 38 ordinary checks. Independent rational checks also covered all eight host address sets at sizes 1–8. I published the combined branch because individual PRs overlap in the import list and generated wall. All 13 PRs remain open for review. `main` is still at `8ed9366`.
+16 77.1.1460 U well okay then fucking test and probe them and make them all prove their worth. 21 fucking prs in an hour is insane also like why not just batch them? make it make sense
+
+17 77.1.1461 C I’ll check the actual PR count and overlap, then test which claims fail when their assumptions are removed. I’ll use the proof-audit skill for the mathematical probes. I’ll also check whether the verified carryover branch can serve as one review against `main`.
+18 77.1.1511 C I opened 13 carryover PRs in 12 minutes because the brief specified one per numbered group, with a separate historical record. That explains the count. The shared wall and import list made them costly to review separately. I’ll reuse #21 for the batch, verify it contains every original head, then close the other 12.
+19 77.1.1664 C One result already earns its keep as a measurement rule. At eight bins, the 36 ordered pair masses give only 15 independent endpoint totals. I tested a specific set of 21 extra band readings that recovers all 36 masses on every host. Dropping any one lets two probability tables tie again. The bare table passes too, so this tells us what to measure without claiming evidence for cone geometry.
+20 77.1.1814 A **The 13 carryover PRs are now one review.** I reused [PR #21](https://github.com/WILLxORxBILLY/obelisk-v5/pull/21), verified it contains every original head, and closed #9–#20. The original brief asked for one PR per group. I followed that split even though the groups shared proofs, imports, and a generated wall. That created review work without a corresponding scientific benefit. Four PRs are open now: the batch and the other session’s #6–#8. Nothing was merged to `main`.
+
+The probes produced three judgments that matter for Obelisk.
+
+- **The endpoint work earns its place.** At eight bins, 36 pair masses give only 15 independent endpoint totals. We now have an all-size Lean proof specifying exactly which additional band readings recover every mass. At eight bins it takes 21. Drop any one and two explicit probability tables become indistinguishable. All eight hosts passed. This tells you exactly what an instrument would need to measure.
+- **The mirror result survives, but the cone interpretation fails the strongest control.** At eight bins, all 36 individual mirror transfers appear in the equal-half cone’s first pooled heat derivative. With integrated diagonal areas, one appears only in the second derivative. The flat meridian hides all 36 forever. A cylinder given the same diagonal seal and preparation sites reproduces the cone’s generator and sensor **entry for entry**. Those readings can detect a transfer, but they cannot identify the cone.
+- **Several groups belong in the reference library.** A three-point permutation reproduces surface-value blindness. A flat response reproduces the gain invariant. The strongest use of those results is to rule out bad inferences. Before this pass, none of the 147 added theorems had a cross-module theorem consumer. The batch now uses the kernel and inversion proofs together, applies the recovery criterion to the gradient obstruction, and reuses contraction in the existing second-moment proof.
+
+All **46 deep-gate checks passed** at `4dc838c`. The PR records the challenge and verdict for each group. [Independent probe scripts and outputs](</Users/will/.codex/attachments/75e607eb-fa3d-4416-bfda-180e9bd36007/carryover-probes.zip>)
+21 77.1.1823 U are you fucking sure now? 
+
+22 77.1.1826 C I’ll check the live PR head and merge state, rerun the deep gate, and independently test the two claims my last answer relied on most: the 21 band readings and the cut-cylinder match.
+23 77.1.1877 A Yes. I reran all **46 deep checks** on the live head of [PR #21](https://github.com/WILLxORxBILLY/obelisk-v5/pull/21). They passed. That one PR contains all 13 original carryover heads. #9–#20 are closed, and `main` is still at `8ed9366`.
+
+I independently rechecked the two strongest conclusions:
+
+- **The 21-band result holds.** At eight bins, 15 independent endpoint totals plus 21 internal band readings recover all 36 pair masses. I dropped each band in turn and verified an explicit pair of probability tables that became indistinguishable.
+- **The cone-identification claim fails this control.** At 4, 8, and 9 bins, a cylinder with the same diagonal seal matched every site volume, transport edge, and pooled sensor address under both area conventions. With matched preparations, those readings cannot distinguish the two geometries.
+
+One integration detail surfaced: combining #21 with the separate #6 produces text conflicts in `WALL.md` and the theorem-pin registry. I checked the pins by declaration and found zero incompatible fingerprints. **#21 itself is mergeable against current `main`.**
+24 77.1.1886 U launch a couple sol 6.2 independent reviewers both to make sure you aren't overlooking important things and that you aren't just blindly being a retard and that there's genuine reason and purpose behind all that you're proposing. and that you are executing these things or are prepared to as if you are a world class theoretical physicisist and geometrist working on a genuinely promising project
+
+25 77.1.1887 C I’ll launch two fresh GPT‑6.2 Sol reviewers. Both will judge the mathematics and the scientific case for landing the batch. One will work from the geometry and physical assumptions, the other from the measurements, rival models, and code. I’ll check any material objections against the actual PR.
+26 77.1.1991 C The reviewers have found a distinction the batch didn’t quantify: detecting every individual mirror transfer is easier than reconstructing an unknown mixture of them. I independently checked the eight-bin equal-half cone. One fine-bin derivative gives only seven independent constraints on 36 transfer amounts. The accumulated first six derivatives give all 36, assuming exact readings and the specified heat law.
+27 77.1.2052 C Two wording issues held up under review. The duality proof uses the full, vertically reflected bodies, and the quoted interior gradients use density relative to normalized cylinder volume. I’ll clarify both in the existing batch. I also tested finite readings: in one twelve-read schedule, two disjoint model preparations gave pooled readings within \(2.9\times10^{-6}\) per bin. That puts a practical limit on what the exact rank result establishes.
+28 77.1.2181 A [withheld]
+29 77.1.2190 U alright fuckface swarm of researchers no half assing this is your princeton stonybrook cambridge dream team... world class. go
+
+30 77.1.2191 C I’ll split the next research pass across independent reviewers and run a separate check myself. The question is whether the two pads can produce the predicted joint reading, and what a successful experiment would establish about the geometry.
+31 77.1.2283 C The two-pad test works in the existing finite model. Two local power meters recover the pairing on every host, including the host with no propagation links. I’m now testing a stronger question: if I change one pad after the source has fired, does the other pad respond, and can the contact electronics alone explain that response?
+32 77.1.2302 C The sign flip changed the far pad even on the disconnected host. The contact itself can carry the effect. I’ll rerun the intervention with that contact switched off after launch. I expect the disconnected host to stay silent, the cylinder to respond first, and the cone and flat slice to share an arrival time because their pad sites are the same number of graph edges apart.
+33 77.1.2403 C With contact switched off, the disconnected host stayed silent. The cylinder responded after two ticks, and both cones and the flat slice responded after three, as predicted from their graph distances. Two researchers independently checked the contact explanation. I’m adding the replay to the existing batch, including what a small residual contact would do to the timing test.
+34 77.1.2688 C Four other PRs landed on `main` during this pass, and GitHub now reports a conflict with the research batch. I’ll bring those changes into the existing PR branch, preserve both sets of results, and rerun the combined checks.
+35 77.1.2840 C The conflicts are resolved on the PR branch. Both sets of theorem fingerprints are present: 303 in total. The combined Lean library builds, and the full replay is running against the updated base.
+36 77.1.2977 C The pad calculation also generalizes. With \(n\) pads and fixed energy per launch, the active pad power falls as \(16/n^2\), even though it grows relative to the inactive background. So a finer grid makes the two levels easier to distinguish proportionally while demanding a more sensitive meter. The new replay checks the formula by direct solves through 12 pads.
+37 77.1.3081 U WHAT ARE YOU DOING? PAUSE
+
+38 77.1.3082 C I was running the combined verification suite after resolving the PR conflict. I’ll stop my run now.
+39 77.1.3096 U FUCKER I SAID PAUSE
+
+40 77.1.3097 A Paused. The verification run and its child processes are suspended. PR #21 is open.
+41 77.1.3107 U alright zoom out and assess. what is the current state of affairs and where should you go fucking this is sparta mode?
+
+42 77.1.3110 C I’ll leave the verification run paused and check the current PR, the last completed checks, and what the research actually established.
+43 77.1.3122 A **I’d put the strongest effort into one question: can an intervention at an actual setpoint reveal that a signal passed through the interior field?** That’s where Obelisk’s geometry, its two-field premise, and an observable prediction finally have to agree.
+
+**Where we are.** The mathematics of what the endpoints can reveal is substantial. At eight bins, the two labeled endpoint profiles give 15 independent constraints on 36 pair masses. The work identifies 21 further readings that recover the whole table and constructs two distributions that become indistinguishable if any one of those readings is omitted. We also showed how two local power meters can acquire one such joint event in the finite walk. That gives a precise answer to what information the experiment needs. A plain ordered table reproduces it. [Research batch](https://github.com/WILLxORxBILLY/obelisk-v5/pull/21)
+
+**Where the physics stands.** Flipping one pad changed the other pad’s power even on a host with **zero bulk links**. The contact electronics alone carried the effect. When we interrupted that contact, the disconnected host stayed silent, the cylinder responded after two ticks, and the cone and flat slice both responded after three. Independently, the thermal work found that the available pad calibration admits a model with zero interior coupling and an exactly equivalent exterior sheet. These results identify the same weakness from different directions: a far-pad response can be real while its physical route remains ambiguous. [Pad intervention](https://github.com/WILLxORxBILLY/obelisk-v5/blob/c11b5a6fa657633243aec2db232d71ff50d294b2/arena/write_reset/pad-intervention.md) · [Thermal controls and other research lanes](https://github.com/WILLxORxBILLY/obelisk-v5/blob/6840a2314db97acdd0eae226c98abb58d7150266/reviews/research-frontiers/three-lane-closeout.md)
+
+**Where I’d go hard.** Give one team one deliverable. Can the cell’s permitted controls establish a **positive lower bound on transmission through the interior**, after independently bounding direct contact and pickup? Have the theorist derive the bound from quantities the pads can actually measure. Give a rival builder the same calibration data and freedom to fit an exterior-only network. Freeze both predictions before revealing one held-out intervention. The decisive number is how far the measured response lies outside the entire calibrated rival range, including uncertainty. If the ranges necessarily overlap, the result should identify the smallest additional physical control that would separate them. Even a win there establishes interior participation first. Cone-specific behavior is the next claim to earn.
+
+I’d keep the five-endpoint interaction-order experiment as the strongest secondary lead. It already has a quantitative held-out prediction and a concrete calibration target. I’d park further acoustic runs until the timing pilot passes. And I’d change how I ran this: **one scientific question, one adversarial comparison, one batch.** Twenty-one PR numbers made the project look further along than the physical evidence justified.
+
+**Operationally:** PR #21 is open and mergeable at `c11b5a6`. All 47 checks passed before integration with the new `main`. The combined run recorded 44 passing checks before you paused it. I verified that it is still suspended. [PR #21](https://github.com/WILLxORxBILLY/obelisk-v5/pull/21)
+44 77.1.3131 U alright do what you need to do to prep for the next fucking assault
+
+45 77.1.3134 C I’ll prepare a research brief with the exact claim, the strongest exterior-only rival, and a decision rule for the held-out test. I’ll check which controls the existing pad model actually grants. The paused verification run can stay paused for that work.
+46 77.1.3169 A The next research pass is prepared around one question: **can a signal measured at the second pad certify that some of the injected heat traveled through the interior?** [Research brief](</Users/will/.codex/attachments/bb6ac3c3-0c5a-43c0-85f8-da2e303531e0/Research brief.md>)
+
+**Start with calibration.** I constructed an exterior-only counterexample that passes every uniform-temperature calibration but produces a **¼ signal difference** on a localized pulse, with zero interior heat. The first job is to determine whether the actual receiver can bound that effect independently. Until it can, another simulated cone return adds little.
+
+The brief gives the theorist, rival builder, and instrument researcher one shared decision. If the smallest credible measured contrast exceeds the largest contrast the exterior, electronics, and drift can produce together, the excess gives a quantitative lower bound on interior transmission. If an exterior fixture reproduces the calibration and the return, that fixture is the result. Either outcome advances the project.
+
+I tested the scorer on synthetic cases covering a positive bound, exact equality at the threshold, a wrong-sign result, and the exterior-only counterexample. Physical calibration and the held-out measurement are still ahead. The prep is saved outside the checkout. PR #21 was untouched, and verification remains paused. [Runnable scorer](/Users/will/.codex/attachments/bb6ac3c3-0c5a-43c0-85f8-da2e303531e0/score.py)
+47 77.1.3178 U alright launch the sol 6.2 swarm and run the brief. make one team prove what the pads can actually calibrate and another try to reproduce the whole return with zero interior heat. one verdict, one batch. go[@PTS Pivotal Token Search](plugin://pts-pivotal-token-search@openai-curated-remote) [@Pendar](plugin://app-6a8399a0bccc819185d57048383c915c@openai-curated-remote) [@Undermind](plugin://app-6a60df60877081919ad4a8109d27535d@openai-curated-remote) [@Mathbox](plugin://mathbox@openai-curated-remote) [@Esbiko Science Lab](plugin://esbiko-science-lab@openai-curated-remote) [@nDot Physics Research](plugin://ndot-physics-research@openai-curated-remote) 
+
+48 77.1.3182 C I’ll launch separate GPT‑6.2 Sol teams for calibration and the exterior-only rival. I’ll use Mathbox to audit the inference and check what the tagged research tools can contribute. Both teams will use the same pad controls and error budget, and I’ll bring their evidence into one verdict.
+49 77.1.3324 C The calibration team found no measured thermal bound on which face either old pad senses. The rival team went further: an exterior skin and backing can reproduce every raw channel of a target with positive interior contact, including its response to the proposed switch. I’m checking that construction across the host inventory and testing how much a uniform calibration can miss even when the exterior is connected.
+50 77.1.3439 A **Verdict: the two old pads cannot establish a positive lower bound on heat transmitted through the interior. The guaranteed lower bound is zero.** Three independent GPT‑6.2 Sol researchers tested the calibration, built the exterior rival, and audited the inference.
+
+The decisive case used a target with **positive interior contact**. On the 32-bin cone, its normal return was **1.73333** and attenuating the receiver changed that return by **0.50000** per unit of modeled heat. An exterior skin and insulated backing, with zero heat in the physical interior, reproduced both numbers. It also reproduced **every raw channel for every pulse and switch schedule**. That equality follows from the heat equations when the pickup locations and exterior construction are unverified. The largest numerical discrepancy in the scored window across all eight hosts and both grid sizes was below \(3\times10^{-12}\). [Proof and replay](https://github.com/WILLxORxBILLY/obelisk-v5/blob/ad0c471f76f966f4ff1e53f9a5f361f9143477db/reviews/research-frontiers/fold-closeout/exterior-copy.md)
+
+**The next measurement that can change the verdict is a spatially nonuniform exterior calibration.** A uniform temperature step can establish total receiver gain while leaving the pickup location unknown. Independently locate the receiver, excite the exterior where the two read settings could differ, and bound the response over the temperature patterns the trial can actually produce. That supplies an exterior ceiling against which a fresh pad return could count as evidence. The existing records supplied no measured ceiling, so the physical holdout stayed unread.
+
+One commit landed on the existing PR branch. The complete fold verification suite passed. PR #21 is open and mergeable, and the separate repository-wide verification run remains paused. [PR #21](https://github.com/WILLxORxBILLY/obelisk-v5/pull/21) · [Verification log](/Users/will/.codex/attachments/737fad84-b98b-4587-b03d-7f8af47919c7/fold-checks.log)
+51 77.1.3448 U [@PartnerProf - Quanntum Core](plugin://app-6aa7ad131c4c81918373561ab7de3699@openai-curated-remote) alright then run the outside-only test. heat different spots and see if you can actually put a ceiling on what the pads can read from the outside alone
+
+52 77.1.3451 C I’ll use the PartnerProf guide to frame the test, then move a unit heat pulse between exterior sites and compute what the two old pads can read. I’ll report which ceilings follow from the modeled fixture and what would be needed to claim one for the physical pads.
+53 77.1.3491 C I’ll test two exterior fixtures under the same pulse and clock: the specified exterior sheet, and the earlier rival with a second exterior layer behind it. In each fixture I’ll move the heater across every modeled site, including sites away from both thermometers. PartnerProf’s published contract checks declared states; the heat sweep and its ceiling use the repository’s heat solver.
+54 77.1.3594 C The integrated-area model gives an outside-only ceiling of 2.500001 for the switch contrast at the original read time. The earlier 0.5 result falls inside it. I’m checking a stricter question now: can two fixtures agree on the full readings from several calibration spots and still disagree when heat lands at an untested spot?
+55 77.1.3707 A **Yes, for the specified exterior model.** I moved one unit of simulated heat across all 528 exterior sites of the 32-bin integrated-area cone. At the original read time, **3.000001 is a certified ceiling for either unit-gain pad**. Moving the heater from the first ring to the rim changed the early reading at pad 3/8 from **8.0943 to 0.7114**. By the late window, both readings rounded to **3.000000**. [Heat map](/Users/will/.codex/attachments/17b369bc-bf15-4266-8e4c-b27f59ded143/outside-heat-map.png) · [Per-spot readings](/Users/will/.codex/attachments/17b369bc-bf15-4266-8e4c-b27f59ded143/spots.csv)
+
+**For the actual switch comparison, the outside-only ceiling is 2.500001** when heat can also reach the specified exterior backing. Putting one fifth of the pulse into that backing reproduced the earlier **0.5** contrast entirely from outside. The ceiling covers every nonnegative mixture of the enumerated spots with the same total heat.
+
+The limit on transferring that result to a physical fixture is concrete. Two connected exterior fixtures gave **identical complete pad traces** when heated at either of two calibration spots. Heating a third spot, away from every pickup, gave switched contrasts of **0.7562** and **38.1308**. A smaller local heat capacity accounted for the difference. A specimen-level ceiling therefore needs evidence that the calibration covers where the trial heat can land, or an independent bound on the missed regions.
+
+This was a numerical heat experiment. PartnerProf’s state-admissibility contract supplied no physical temperature readings. The bounds reproduced at 16 and 32 bins, an independent forward solver checked representative spots and mixtures, and the full fold verification passed. The result is in the existing batch. [Proof and replay](https://github.com/WILLxORxBILLY/obelisk-v5/blob/00f015de4cab4054375720ef065c0b89ffa098d1/reviews/research-frontiers/fold-closeout/outside-spots.md) · [PR #21](https://github.com/WILLxORxBILLY/obelisk-v5/pull/21)
+56 77.1.3717 U PR #21 (codex/carry-obstruction-record): finish it for merge. No new research in this session. The thermal pad line is closed.\
+\
+STATE\
+\- Head 00f015d. Base 6840a23. main is 9bbbca3 (#25 merged). GitHub reports the PR mergeable and clean, and a test merge with main keeps main's corrected aperture paragraph in OPEN.md and arena/fold_memory/README.md. Keep those as main has them.\
+\- The independent referee review (PR #21, 02:36Z, at c11b5a6) lists 8 required changes. None is done at 00f015d.\
+\- ad0c471 and 00f015d (thermal pads, outside-spot sweep) came after that review and have no referee.\
+\- Work only in your own worktree. Leave every other branch and worktree alone, including claude/team-lean-certificates (PR #26).\
+\
+1\. Split out the thermal work. Make a new branch from main, cherry-pick ad0c471 and 00f015d onto it, and open it as a DRAFT PR titled as a negative result: "the two old pads cannot identify interior transmission; outside-only ceilings under the stated exterior model". On #21, revert those two commits (git revert, no force-push). Remove the "Thermal pad verdict" section and the thermal clause in the OPEN.md "Folding" bullet from #21. They go with the draft.\
+\
+2\. Make the referee's 8 changes:\
+&#x20;  a. Cut cylinder. arena/mirror_controls/README.md:39 still says the cut cylinder equals the cone "under relabeling". Drop "under relabeling". Say: the cone hosts are, site for site, the matched cylinder with its diagonal split and Γ sealed (C ∪ E is the unit cylinder), so the sealed traces depend on geometry only through the radial weight, the seal and the declared partner pairs. Fix the PR description the same way: delete "A cylinder given the same diagonal seal ... reproduces the cone's generator ... Thus these ideal traces alone cannot identify the cone." The open cylinder isolates the seal, and the flat sheets isolate the ring measure.\
+&#x20;     Add an in-repo assertion to arena/mirror_controls/replay.py (gate step): cut_cylinder(MatchedCylinder(n)) equals Cone3D(n) and Cone3DExactArea(n) in sites, volumes, seeds, bins and conductances at n = 2, 3, 4, 8, 16.\
+&#x20;  b. Next to the derivative-order result (mirror_controls/README.md:37), say that first-order onset is not specific to weight r or to 45°: with weight r² or 1+r every transfer is also visible at first order, a constant weight hides all of them, and nothing in this PR varies the seal's angle.\
+&#x20;  c. README.md:42. canonical_cells_iff tests size, not slope, because the apex height is fixed at 1 (a 45° cone of apex height 2 puts cell (2,0) outside the canonical domain; v3 FortyFive.lean: "Normalisation, not 45°"). Take it out of the list of conditions that force m = 1, or add that caveat.\
+&#x20;  d. "On every host" / "all eight hosts" for the endpoint-rank and pad-coincidence checks (first-open-question.md:14, arena/interval_read.py:82–84, tools/obelisk.py and WALL). Say "host-independent by construction": the rank check uses only the address triangle, which every host shares, and the coincidence check is decided at the contact.\
+&#x20;  e. Obelisk/Contraction.lean (16 "reference N.N" citations) and Obelisk/DomainBoundary.lean cite section numbers from v3's retired canon/reference.md and canon/fields.md. Add a provenance header pinned to v3 60077f1, or drop the numbers.\
+&#x20;  f. first-open-question.md:47. For the two locally retained v2 score files, give each file's sha256 and the comparison script, or mark the claim "local, unarchived".\
+&#x20;  g. README §5. Say plainly that Lean proves the rational slice and volume identities and that the integrals, densities and the Exp(1)/Exp(2) laws follow by calculus in prose.\
+&#x20;  h. The description's theorem count: state the number from the regenerated wall at the final head.\
+&#x20;  Optional, also from the referee: record in the obstruction record that v3's exterior centroid 7/12 and its KL value are wrong; the correct centroid is 5/8.\
+\
+3\. Merge origin/main into the branch (merge, not rebase). Run python3 tools/obelisk.py wall, then check, then check --deep (check free disk first; one build tree only). The last deep run stopped after 44 checks; this one must finish.\
+\
+4\. Rewrite the PR description. Keep the 12-group table and the historical record. For each of 2a–2h, say how it was handled and give the commit. Lead with what the referee called the strongest result: EndpointKernel plus BandInversion, proved for every n.\
+\
+5\. Stop. Mark #21 ready for review and report the head SHA and the gate result. Do not merge; Will merges. If PR #26 merges first, merge main again, regenerate the wall and pins, rerun check, and report again.
+
+57 77.1.3718 C I’ll split the two thermal commits into their own draft, make the referee’s eight changes on #21, then run the wall, standard gate, and deep gate on the final branch. I’ll leave the merge to Will.
+58 77.1.3821 C The thermal commits are now in draft #27, and #21 contains both reverts. The merge with main preserved its corrected aperture text. Main also supplied a shared cut-cylinder constructor, so I’ll point the new gate assertion directly at it.
+59 77.1.3895 C The regenerated wall lists 303 theorems. All 48 standard checks passed at `77605b0`, including the statement pins and the new cut-cylinder assertion. The deep gate is running on that same head and build tree.
+60 77.1.3930 A [PR #21](https://github.com/WILLxORxBILLY/obelisk-v5/pull/21) is ready for review at `77605b080427d97d1b68becfeba8c899ecb2f54b`. GitHub reports it clean and mergeable. Merge is yours.
+
+**All 48 standard checks and all 64 deep checks passed** on that head, through the final primitive-hash check. The regenerated wall lists **303 Lean theorems**. The new assertion passed for both cone area conventions at 2, 3, 4, 8 and 16 bins.
+
+The PR description leads with EndpointKernel and BandInversion, preserves the 12-group table and historical record, and links each of the eight referee changes to its commit. The branch includes main at `ab1322a` and preserves its corrected aperture paragraphs.
+
+The two thermal commits were reverted on #21 and are now in [draft PR #27](https://github.com/WILLxORxBILLY/obelisk-v5/pull/27). [PR #26](https://github.com/WILLxORxBILLY/obelisk-v5/pull/26) was still open at the final check.
+61 77.1.3939 U Check whether #26 merged. If it did, merge main into #21, regenerate the wall and pins, rerun check, and give me the new head. Leave the merge to me.
+
+62 77.1.3940 C I’ll check #26 on GitHub. If it merged, I’ll update #21, regenerate the wall and pins, and run the gate on the new head.
+63 77.1.3962 C #21 merged before #26. Both are now on `main` at `b4a0993`. I’ll verify the wall, pins, and standard gate on that integrated commit in this worktree, then restore the checkout.
+64 77.1.4022 A [#26](https://github.com/WILLxORxBILLY/obelisk-v5/pull/26) merged after [#21](https://github.com/WILLxORxBILLY/obelisk-v5/pull/21) had already merged. #21’s final head remains `77605b080427d97d1b68becfeba8c899ecb2f54b`.
+
+I verified the commit containing both PRs, `b4a09934c170abcbdb781bc7832bd7ed3c1eaa06`. **All 48 standard checks passed.** The regenerated wall and all 336 theorem pins matched the committed files byte for byte. [Gate log](/tmp/obelisk-b4a0993-gate.RL65vD/check.log)
+
+`main` subsequently advanced to `ccf49d065aa635766a905b188d7022734140770a` through a documentation-only PR. I restored the worktree to #21’s clean branch without merging or pushing.
+65 77.1.4032 U Run the full deep gate on current main with #21, #26, and #29 together. Give me the exact SHA and pass count. No new research or PRs.
+
+66 77.1.4033 C I’ll verify that current `main` contains all three PRs, then run the full deep gate on that exact commit and count the passing checks.
+67 77.1.4083 A **64/64 checks passed** on `main` at `ccf49d065aa635766a905b188d7022734140770a`, with #21, #26, and #29 all included. The full deep gate exited successfully. [Gate log](/tmp/obelisk-main-deep.loldh8/deep.log)
+68 77.1.4099 U ### 2. primitive-carryover ("Carry over primitive theorems"): don't ask it to zoom out
+
+That session's context stops at #29. It has not seen #32 (the sealed-apex certificates), #35 and #36 (the contact-law correction), #37 (sector hosts), #39 (the validity cutoff) or the handover. Its summary would miss the main results and could reintroduce the corrected "any exchange hides A". The canonical answer will be `OPEN.md`, `first-open-question.md` and `decisions.md` once #38 merges. Leave this session idle.
+
+
+
+Here is the zoom-out from where I sit:
+
+
+
+**Proved in Lean (core):**
+
+- The pairing is invisible to the endpoint totals, and the internal bands recover it, at every size (#21).
+- 45° is one invariant: equal arms, self-duality under the metric pairing, the mirror being an isometry, and slices round about A all hold exactly at slope 1 (#21, #26).
+- The cell domain corresponds to half the qubit ball through Archimedes' map (#26). Only the rational identities are in Lean; the measure readings are not.
+- Of the contact laws, only the δ family commutes with the mirror (#26).
+- xz has zero flux through the wall only at 45°, with exact cancellation on the equal-half grid (#32).
+- On the finite grid only constants fold safely (#6).
+- The pairing switch stops being valid before reaching A (#39, still a draft).
+
+**Proved on paper:**
+
+- Under the sealed law, a nonconstant safe fold class exists only at 45°: the functions of distance from A.
+- Positive-time leakage.
+- The single-port ceiling, at its stated scope.
+- Welded and bounded contacts hide A at leading order. A scale-free c/ρ contact moves the apex exponent; this is computed.
+
+**Held only in finite or numerical tests:**
+
+- Cells approaching A read the apex exponents on sector hosts (6 of 6 rows at 45°, 2048 bins). The integrated-area exterior m=1 row fails convergence.
+- The 19 / 71 / 271 state counts. They are generic, not a cone fingerprint.
+- Recovering c, and separating 5° from 40–50° when c is unknown. This is ill-conditioned.
+- The echo exponent k^−1/4. It is the general grazing law, not specific to 45°.
+- The chord-read slope (ranging).
+
+**The first open question now:** no result yet contains both the pairing and the cone. The live attempt is C1: the pairing × apex test with the new three-endpoint setup and held-out scoring, which the Codex head has. Every apex result is conditional on your decision 1, whether the fields are sealed at Γ.
+
+
+69 77.1.4101 A I’ll leave this session idle.

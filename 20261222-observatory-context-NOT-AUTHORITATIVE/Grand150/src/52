@@ -1,0 +1,1590 @@
+1 52.1.14 U WE MUST MAINTAIN OUR EYES ON THE FRONTIER OF FUSION BOUNDARIES AND SYMTFT AND WILSON LOOPS AND KNOTS AND BRAIDS AND ALL OF THIS. USE OBELISK ALGORITHM TO DO A BROAD SURVEY OF THE PAST WEEK OF WORK IN CODEX AND ELSEWHERE TO SEE WHAT WE'VE BEEN OVERLOOKING IN TERMS OF HIGHER GEOMETRIES AND ALL OF THE STUFF ON THE FRONTIER OF INFORMATIONAL GEOMETRY AND PHYSICS ETC /[@Math / Algo / Opti / Quantum](plugin://gpt-6a174635da86f37f6fe38594c1cf5300@openai-curated-remote) [@nDot Physics Research](plugin://ndot-physics-research@openai-curated-remote) [@Mathbox](plugin://mathbox@openai-curated-remote) [@Esbiko Science Lab](plugin://esbiko-science-lab@openai-curated-remote) [@alphaXiv](plugin://app-6a69834b831c8191a0281d6aca1722f0@openai-curated-remote) [@SciSpace](plugin://app-69439d715a7c8191aed9e2f6649e105f@openai-curated-remote) 
+
+2 52.1.19 C I’ll use the tagged research tools and Mathbox’s research-state skill to compare the past week’s Codex work with the physics literature. I’ll start with Obelisk’s canon and saved failures, then test the strongest gap I find with the native algorithm.
+3 52.1.75 C The local record already covers toric braiding, knot evaluations and a substantial C76 boundary census. I’ll use Mathbox’s literature-check skill to verify which newer papers bear on the remaining gaps. I’m also screening compressed and archived sessions so work outside the main checkout counts.
+4 52.1.173 C I found a useful gap between the knot and memory work. The repo computes closed knots and proves a 24-element braid image. I’m testing how much of an unfinished braid survives a closure measurement, and whether changing the number of link components lets us recover what a knot hides.
+5 52.1.263 C The three-strand calculation gives a sharp result. One closure has four possible readings. Four chosen closures distinguish all 24 states, and an exhaustive search found that even the best three fixed closures distinguish only 16. I’m checking the all-strand proof and the independent native replay now.
+6 52.1.401 C The all-strand argument connects two pieces of the week’s work. With the endpoint permutation known, two-component closures realize every binary parity question in the earlier Fisher-distance calculation. I also found a December 14 SymTFT paper whose two-toric-code example gives us a separate test of how local boundary choices fit together.
+7 52.1.433 C An independent Kauffman bracket calculation matched all 576 three-strand closures. It also exposed a crucial distinction. The unknot and trefoil examples have equal intensity and opposite signs. I’m checking whether keeping that sign lets knot closures recover the entire unfinished braid record.
+8 52.1.509 C Keeping the sign changes the answer. For a known endpoint permutation, exactly \(n\) signed knot readings recover the full signed response on \(n\) strands. I checked the construction through eight strands. The Lean file verifies the decoder and a three-strand separation result. I’ll keep the general braid proof and those kernel checks clearly separated in the report.
+9 52.1.586 C The three-strand decision trees found an extra benefit to keeping the sign. With unknown endpoints, both sensors need four fixed readings. If the next closure can depend on the last answer, the signed sensor needs only three. I’ve saved the trees and checked every row against them.
+10 52.1.682 C I also tested the open C76 question about hidden line labels. With a fresh uniformly drawn line on each trial, nine binary closure readings are necessary and sufficient for worst-case error below 5%. If the source can drift far enough from uniform, the two twists can produce exactly the same observations. I’ve saved that collision too.
+11 52.1.755 C The survey and interactive model are written. The full replay has matched the fusion census, Hopf tables and Borromean traces. The last check is the closed-boundary projector, which is the input to the hidden-line error calculation.
+12 52.1.785 A # We’ve been overlooking what happens when we close the geometry.
+
+I surveyed the past seven days of Obelisk research, including **373 Codex sessions, 14 Claude sessions, 14,366 messages and 326 distinct Git commits** across v6 and v7. I compared that work against the current physics and mathematics literature, ran the native Obelisk algorithm, and developed several additional mathematical results.
+
+The strongest connection I found is between **fusion boundaries, braid topology, recoverable information and the geometry of distinguishability.**
+
+[**Read the complete frontier survey**](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/README.md) · [**Open the interactive 3D experiment**](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/index.html)
+
+## 1. The shape of information emerges from how we close the braid
+
+Consider an unfinished braid. We can append another braid, close it into a knot or link, and ask what the resulting invariant tells us about its history.
+
+I applied Obelisk’s collision and minimum-repair algorithm to precisely this problem.
+
+At the Ising value of the Jones polynomial, the following geometries emerge under the specified observation rules.
+
+| Permitted observation | Information geometry for three pure strands |
+|---|---|
+| Knot intensities | A single point |
+| All two-component link intensities | A tetrahedron |
+| Three independent signed knot readings | A cube |
+| All signed chain-knot readings | A four-dimensional cross-polytope |
+
+**The underlying braid has not changed. The accessible geometry has.**
+
+This connects directly to our December 11 Fisher-distance work. We previously supplied a family of binary questions and derived its information geometry. Here, we can construct those questions from the topology of actual link closures.
+
+For arbitrary \(n\geq2\), with the endpoint permutation known, I obtained the following written results.
+
+- Exactly **\(n-1\)** two-component link readings recover the complete future intensity record.
+- Every binary cut parity is realizable through such a closure.
+- Exactly **\(n\)** signed knot readings recover the complete signed record in the knot-only experiment.
+- Even unlimited intensity measurements lose one central sign. One signed knot reading repairs that loss.
+
+[Mathematical derivation]( /Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/Proof.md) · [Information geometry]( /Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/Geometry.md)
+
+## 2. More distinguishable histories can require fewer linear dimensions
+
+This is the result that surprised me most.
+
+For three strands, allowing an unknown endpoint permutation, I obtained these exact results.
+
+| Quantity | Intensity | Signed amplitude |
+|---|---:|---:|
+| Distinguishable reusable states | 24 | 48 |
+| Linear response rank | 10 | 4 |
+| Minimum fixed measurements | 4 | 4 |
+| Minimum adaptive measurements | 4 | 3 |
+
+Keeping the sign **doubles the number of distinguishable histories while reducing the linear dimension from ten to four**.
+
+We have been investigating memory, geometry, dimension and information capacity as related quantities. This gives us a concrete mathematical system in which they separate sharply.
+
+The result uses the established Clifford braid representation. The recovery bounds and comparison of observation geometries are deductions from it. I have not established publication priority.
+
+## 3. The physics frontier moved this week
+
+Five developments deserve particular attention.
+
+| Research | Why it matters to Obelisk |
+|---|---|
+| **December 17 — [Twice-extended 4D TQFT, Reisch](https://arxiv.org/abs/2612.28058)** | Explicit higher-categorical gluing down to one-manifolds. This is a direct route toward studying knotted surfaces, boundary junctions and the circle 2-category. |
+| **December 14 — [Anyonic non-invertible subsystem symmetries, Gorantla and Hsin](https://arxiv.org/abs/2612.23322)** | A SymTFT in which the existence of a compatible boundary depends on how the symmetry moves the layers. Local boundary choices can exist while global compatibility fails. |
+| **December 14 — [Fusion rules for knot complements, Guicardi, Guo and Ji](https://arxiv.org/abs/2612.21266)** | New recoupling machinery beyond our finite Ising setting, with explicit applications to knot complements and open questions about higher-genus gluing. |
+| **December 15 — [Krylov complexity of Wilson loops, Hadad](https://arxiv.org/abs/2612.25118)** | The history of an extended operator retains distinctions that its asymptotic growth rate can erase. This fits our continuation approach closely. |
+| **December 15 — [Quantum geometric periodic table, Jiang and Yan](https://arxiv.org/abs/2612.25307)** | A hierarchy relating nonlinear transport to quantum geometric quantities, with important dependence on the relaxation mechanism. |
+
+These are recent preprints. Their physical conclusions retain their original hypotheses.
+
+**The Reisch paper is especially important.** It gives us a reason to move beyond treating knots as closed one-dimensional excitations. In four-dimensional spacetime, the corresponding codimension-two objects are surfaces. We should be asking what information survives cutting, transporting and regluing those surfaces.
+
+## 4. I tested the new SymTFT example directly
+
+I implemented the order-four anyon permutation from Gorantla and Hsin’s two-toric-code example.
+
+The exact enumeration gives:
+
+- 35 binary planes.
+- 15 isotropic planes under the bilinear pairing.
+- 6 admissible bosonic Lagrangian planes.
+- 0 fixed by the symmetry.
+- 2 fixed by its square.
+- 6 fixed by its fourth power.
+
+I extended this into a graph of transported junction choices.
+
+For a connected graph with \(V\) vertices and \(E\) edges, the minimum number of linear parity observations required to decide whether a compatible assignment exists is
+
+\[
+\boxed{E-V+1}.
+\]
+
+The proof supplies both the collision and an attaining decoder. The native engine checked the two-cycle instance.
+
+This connects our existing graph gauge theorem to an actual contemporary SymTFT boundary obstruction. The extension assumes the specified junction-label model and leaves additional corner coherence open.
+
+[Read the junction calculation and proof](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/Geometry.md)
+
+## 5. Our C76 work is already closer to this frontier than it appears
+
+I replayed the existing fusion census, charged Hopf calculations, Borromean traces and closed-boundary projector.
+
+The important result is how sensitive the distinction is to the allowed record.
+
+| C76 observation | Result |
+|---|---|
+| All 160 commuting double-slant classes | Blind |
+| Full reduced charged Hopf data | Separates |
+| Borromean trace with ordinary character coordinates fixed | \(8\) versus \(8\) |
+| Borromean trace with spins fixed | \(8\) versus \(-8\) |
+| Squared magnitude of that trace | Blind |
+| Closed projector on a selected exchange line | \(1\) versus \(0\) |
+
+That is a remarkable parallel with the braid calculation. A distinction can survive in the sign of a closed operation and disappear when we retain only its magnitude.
+
+I also addressed the latest open question about hidden C76 line labels. Under independent fresh preparations, uniform over the available simple lines, the exact minimum number of binary observations is:
+
+| Maximum permitted error | Minimum observations |
+|---|---:|
+| 5% | 9 |
+| 1% | 19 |
+
+If the preparation distribution can differ from uniform by a total variation distance of \(1/4\), the two models admit identical observation laws. No number of repetitions can then guarantee separation.
+
+This preserves the earlier counterexample for a single fixed arbitrary line.
+
+[Hidden-line theorem and exact sampling bounds](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/Hidden.md)
+
+---
+
+## Where I would concentrate the research
+
+The question I would elevate above the others is:
+
+> **Can the boundary itself generate the reference needed to recover a distinction that disappears under every ordinary intensity measurement?**
+
+We have three pieces of evidence that make this worth pursuing immediately.
+
+1. Our C76 projector already recovers a distinction after scalar rephasing has erased it.
+2. The braid calculation identifies exactly one missing central sign and supplies the minimum mathematical repair.
+3. The new twice-extended TQFT machinery offers a framework for constructing and comparing closed networks of surfaces, lines and junctions.
+
+There is a real obstruction here. Two unitaries differing by a global minus sign induce identical ordinary quantum channels. A coherent controlled implementation can distinguish them, but that implementation supplies additional structure. The research question is whether the internal boundary operations can furnish that structure themselves.
+
+That is where I think the most consequential connection between Obelisk and contemporary mathematical physics lies.
+
+## Verification
+
+The complete replay **passed**.
+
+- [Native Obelisk SHA-256 receipts](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/checks.log)
+- [Lean proofs](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/Probe.lean) and [axiom audit](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/Probe.log)
+- [Independent Kauffman bracket calculation over all 576 three-strand closures](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/bracket.log)
+- [Complete replay log](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/full.log)
+- [Research folder](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18)
+
+The general mathematical derivations are written proofs. Lean verifies the specified finite separation, recovery and Boolean continuation results. The physical realization and the proposed higher-dimensional correspondence remain open.
+
+The session survey was textual screening with selected substantive review. SciSpace was unavailable, nDot returned no directly relevant matches, and Esbiko lacked the required simulation. I used alphaXiv and primary papers to complete the literature comparison. Both main Obelisk checkouts remain read-only. Zero Lake builds were run.
+
+
+13 52.1.795 U USE THE OBELISK ALGORITHM TO DETERMINE WHETHER THE BOUNDARY ITSELF CAN GENERATE THE REFERENCE NEEDED TO RECOVER THE MISSING SIGN. STRIP AWAY EVERY SUPPLIED CHOICE AND SEE WHAT IS ACTUALLY FORCED.[@alphaXiv](plugin://app-6a69834b831c8191a0281d6aca1722f0@openai-curated-remote) [@Pendar](plugin://app-6a8399a0bccc819185d57048383c915c@openai-curated-remote) [@EmpirioLabs AI](plugin://empiriolabs@openai-curated-remote) [@Math / Algo / Opti / Quantum](plugin://gpt-6a174635da86f37f6fe38594c1cf5300@openai-curated-remote) [@Mathbox](plugin://mathbox@openai-curated-remote) [@Esbiko Science Lab](plugin://esbiko-science-lab@openai-curated-remote) [@nDot Physics Research](plugin://ndot-physics-research@openai-curated-remote) 
+
+14 52.1.800 C I’ll test the sign from the weakest boundary record upward. I’ll use the native Obelisk algorithm and Mathbox’s proof-audit skill to check each claimed recovery against a counterexample, including whether the proposed reference survives a change of phase convention.
+15 52.1.866 C The first distinction is between the sign of a completed operation and the sign between two ways of reaching the same endpoint. I’ll use Pendar’s citation check and the tagged research tools to verify the quantum-control limits while I test both cases against the local examples.
+16 52.1.997 C I found a construction that uses the exchange operation itself. Three distinct ports generate a fourth, and the resulting pairs can record whether two orders agree without a prepared plus state. I’ll check whether that record reproduces the braid sign for every word and whether equally valid boundary rules can erase it. Pendar required reauthentication, so I checked primary papers directly.
+17 52.1.1089 C The distinction that matters is when the boundary gets access. Once the braid is sealed, opposite signs give identical observations. If the boundary sees intermediate states, even a four-step loop can carry a sign. I’m checking exactly which geometric assumptions force that result.
+18 52.1.1170 C Lean checked that the exchange law can make a reversible sign register from any three distinct ports. I also found a way to test the C76 boundary directly from its two sites, without choosing or sampling a line. I’ll check that calculation against every saved boundary case and under changes of basis.
+19 52.1.1287 C The C76 calculation now uses four entries of the boundary’s own composition table. Two ways of cutting the same closed path should give the same bit. I also found newer work on unlabelled preparations and duality, so I’m replaying those controls and checking which extra access my calculation uses.
+20 52.1.1375 C All 4,608 eligible C76 loops agreed across 216 boundary cases, including after rephasing. On the braid side, two histories gave the same full sequence of closure intensities, 4, 2, 0, 2, 4, and opposite signs. That pins down what the intermediate record has to preserve.
+21 52.1.1515 C There’s a stronger collision. Two three-strand knots have opposite Jones signs even though every contiguous piece of their braid words gives the same intensity. I’m checking the shortest such example and whether the ambiguity survives when both paths return to the identity.
+22 52.1.1570 C I found the missing operation. Keeping every contiguous piece can still lose the sign, even for a loop that returns to the identity. If the boundary can skip crossings and reclose the ones it keeps, four crossings suffice for any strand count. I’m checking the matching lower bound and building the decoder from those unsigned readings alone.
+23 52.1.1635 C The decoder matched the independent calculation on 115,792 short braid words and 96 longer cases. Lean verified the four-crossing lower bound, the local sign calculation, and the C76 identity for every admissible rational decoration in the guarded model. I’m packaging the proofs and a visual demonstration of the collision.
+24 52.1.1731 C The latest counterexample shows why the boundary needs to remember which crossings went into each comparison. Two knots give identical counts for every possible subset size, including all 64 subsets, yet have signs −1 and +1. I’m keeping that failure case alongside the decoder so the remaining assumption is explicit.
+25 52.1.1774 C I removed the observer’s need to know the time order as well. The device still has to preserve the original order when it recloses a subset. That distinction matters on three strands, where knowing the order reduces the required test from four crossings to two. The order-blind decoder passed 768 shuffled-label checks.
+26 52.1.1853 A **Yes, the boundary can generate its own relative reference. But the existence of a boundary alone does not force it to retain one.**
+
+I ran the Obelisk algorithm against the missing-sign problem, removed the supplied choices successively, and found a stronger result than the previous one-bit repair.
+
+The boundary can reconstruct the signed Jones evaluation from **entirely unsigned observations of its own constituent crossings**. It requires no externally calibrated braid, privileged positive state, supplied crossing orientations, or even knowledge of the chronological order by the observer.
+
+[Read the complete research study](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/reference/README.md) · [Explore the experiment in 3D](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/reference/index.html)
+
+## 1. What is actually forced?
+
+| What the boundary retains | Can it recover the sign? |
+|---|---|
+| The completed quantum channel | **No.** Opposite lifts induce identical channels. |
+| Every possible unsigned continuation | **No.** The central sign remains invisible. |
+| Every contiguous portion of the braid, including cyclic windows | **No.** Explicit counterexamples survive. |
+| Every subset's intensity, pooled by subset size | **No.** Even complete histograms can coincide. |
+| The ability to identify and reclose particular subsets of crossings | **Yes. Four crossings per test suffice and are necessary in general.** |
+| The two-site C76 boundary's composition data | **Yes. Four composition entries suffice without selecting an exchange line.** |
+| The abstract port exchange law alone | **Conditional.** It generates a comparator, but does not uniquely determine what that comparator observes. |
+
+These are different observation regimes. I established collisions and attaining decoders for the relevant regimes.
+
+## 2. The four-crossing result
+
+Consider these two eight-crossing histories on four strands.
+
+\[
+\begin{aligned}
+A&=\sigma_1^2\sigma_2^2\sigma_1^2\sigma_2^2\\
+B&=\sigma_1^2\sigma_3^2\sigma_1^2\sigma_3^2
+\end{aligned}
+\]
+
+Both return to the identity in the projected geometry.
+
+Their lifts return with opposite signs.
+
+\[
+U_A=-1,\qquad U_B=+1.
+\]
+
+Every contiguous window has the same intensity in both histories. Every selection of up to three crossings also fails to distinguish them.
+
+Now allow the boundary to retain positions **1, 3, 5 and 7**, closing those crossings in their original order.
+
+| Observation | A | B |
+|---|---:|---:|
+| Complete history intensity | 8 | 8 |
+| Four alternating crossings | **2** | **0** |
+| Recovered central sign | −1 | +1 |
+
+The comparison is supplied by the history itself.
+
+The general proof reconstructs a binary quadratic form from the unsigned two-crossing and four-crossing observations. Its signed sum gives the Jones evaluation.
+
+\[
+G=\sum_{z\in\mathbb F_2^m}(-1)^{q(z)}
+\]
+
+\[
+\boxed{J(w)=(-1)^{n-1+L}2^{(n-1-L)/2}G}
+\]
+
+The temporary choice of basis disappears from the answer. The calculation admits polynomial-time quadratic elimination.
+
+[All-length proof and sharp lower bound](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/reference/Four.md) · [Executable decoder](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/reference/width.py)
+
+## 3. The deeper discovery is what happens when we remove identity itself
+
+I went one step further.
+
+I found two three-strand knots whose signed Jones values are respectively **−1 and +1**, yet their unsigned intensity distributions agree across **every one of the 64 possible subsets** when pooled by size.
+
+| Crossings retained | Intensity 0 | Intensity 1 | Intensity 2 | Intensity 4 |
+|---:|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 | 1 |
+| 1 | 0 | 0 | 6 | 0 |
+| 2 | 4 | 9 | 0 | 2 |
+| 3 | 12 | 0 | 8 | 0 |
+| 4 | 5 | 10 | 0 | 0 |
+| 5 | 4 | 0 | 2 | 0 |
+| 6 | 0 | 1 | 0 | 0 |
+
+Both knots produce exactly this table.
+
+Identifying a particular pair of crossings immediately distinguishes them.
+
+**This isolates a critical surviving resource for Obelisk: the ability to recognize which distinctions participate together across different observations.**
+
+Even complete statistical knowledge of the anonymous measurements can lose the sign. Preserving their shared identities makes recovery possible.
+
+That is a concrete mathematical connection between memory, higher-order relations, information geometry and braid topology.
+
+## 4. The fusion boundary can also generate its own comparison
+
+I independently pushed the C76 calculation past the previous selected-line, unlabelled-object and duality experiments.
+
+Take the two sites \(p,q\) and their own module composition phases \(B_p(g,h)\). Define
+
+\[
+R_p(g,h)=\frac{B_q(g,h)}{B_p(g,h)}.
+\]
+
+For any eligible order-four stabilizer \(a\) and site exchange \(b\), the boundary determines
+
+\[
+\boxed{
+R_p(b,a)R_p(a,ba)
+=
+R_p(ab,a)R_p(a,b)
+=
+(-1)^t
+}
+\]
+
+where \(t\) is the C76 twist bit.
+
+The two sites supply each other's reference. All local basis phases cancel. The two independent cuts agree.
+
+This eliminates the need to supply:
+
+- A selected simple exchange line.
+- A kernel character.
+- A preferred site or cyclic axis.
+- A prepared comparison vector.
+- An enumeration of simple lines.
+- The earlier endomorphism projector.
+
+**All 4,608 eligible comparisons across 216 boundary cases passed**, including after rephasing.
+
+I also stripped away the crossing-sector label.
+
+| Remaining access | Exact minimum |
+|---|---:|
+| Known responsive sector | 1 boundary reading |
+| Unknown sector with stabilizer matching preserved | 2 readings |
+| Six distinct anonymous objects | 4 readings |
+| Arbitrary repeated anonymous object | Impossible in general |
+
+The remaining assumption is access to the boundary's composition cells. The existing wire-only impossibility result remains intact.
+
+[C76 derivation](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/reference/TwoSites.md) · [Lean proof](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/reference/Seam.lean)
+
+## 5. How far down does this reach into Obelisk?
+
+Starting with the guarded exchange axiom, take any three distinct ports \(a,b,e\).
+
+The fourth is generated internally.
+
+\[
+d=S_{ab}e
+\]
+
+From these ports alone, I proved that exchange expressions implement negation, parity and conjunction. They can implement the actual quaternion sign update for pure braid histories.
+
+Crucially, the comparison can start with **either value in the sign register**. Run one history and undo the other. Whether the slot returns unchanged or exchanges its values gives the relative sign.
+
+No prepared positive state is necessary.
+
+However, I constructed a competing circuit using the same exchange law that preserves the projected transitions and individual squares while making the neighboring operations commute. It loses the commutator sign.
+
+That countermodel identifies the outstanding foundational question. The exchange law provides the computational capacity. The law selecting the physical coupling between neighboring exchanges remains additional structure.
+
+[Port construction, rival model and geometric reconstruction](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/reference/Geometry.md)
+
+## 6. Verification
+
+| Check | Result |
+|---|---:|
+| New Lean theorems | **18 passed** |
+| Exhaustive short braid words | **115,792 passed** |
+| Longer words through 104 crossings | **96 passed** |
+| Shuffled occurrence identifiers with hidden chronological order | **768 passed** |
+| Five-strand relative intensity entries | **3,686,400 passed** |
+| C76 closed comparisons | **4,608 passed** |
+| Native Obelisk receipt families, rerun with expected SHA-256 | **3 passed** |
+
+The all-length reconstruction argument is a written mathematical proof. Lean checks the finite obstruction, local quadratic identities, port construction, and guarded C76 result. The numerical replays are separate evidence.
+
+The physical limitation agrees with the established distinction between an unknown unitary channel and a coherently controlled implementation. [Araújo et al.](https://arxiv.org/pdf/1309.7976#page=2) [Vanrietvelde and Chiribella](https://arxiv.org/pdf/2106.12463#page=16)
+
+[Verification report and checked receipts](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/reference/Checks.md)
+
+Both canonical repositories and the native algorithm packages remained untouched. Pendar required renewed authentication, so I verified the relevant literature directly.
+
+---
+
+## My conclusion
+
+The strongest result here is that **the reference can emerge from the relations among the boundary's own operations.**
+
+The absolute sign of a sealed channel remains unrecoverable. The boundary can nevertheless recover a relative sign from how its constituent operations participate in different closures.
+
+What survives the stripping process is remarkably specific.
+
+**Distinction. Reuse. Shared identity. Composition.**
+
+The next foundational problem is whether the original Obelisk axiom itself forces the particular persistence and composition law that makes these internal comparisons unavoidable. The commuting countermodel shows precisely why that final step has yet to be earned.
+
+
+27 52.1.1862 U USE THE OBELISK ALGORITHM TO DETERMINE WHETHER THE ORIGINAL AXIOM ITSELF FORCES PERSISTENCE, SHARED IDENTITY AND THE COMPOSITION LAW THAT RULES OUT THE COMMUTING COUNTERMODEL. IF NOT, PROVE EXACTLY WHAT MUST BE ADDED.
+
+28 52.1.1863 C I’ll check the original axiom against the commuting countermodel, then separate what it forces from what a working boundary has to supply. I’ll look for a necessary and sufficient condition and test whether each part can be removed.
+29 52.1.1947 C I verified your earlier wording in the original transcripts, including “positivity exists,” “it is just charge and otherness,” and “the dualities emerge.” I’ll test those statements separately from the stronger port axiom. That prevents the proof from assuming the exchange law it’s meant to derive.
+30 52.1.2032 C The earlier results separate two questions. A reversible boundary can preserve every distinction and still commute. I found a test using only repeated operations that rules out that rival. I’ll also check whether it forces persistence from the first step, since an initial state can disappear before the repeating behavior begins.
+31 52.1.2131 C Lean has checked a necessary-and-sufficient result for the whole eight-state behavior. It starts from observations of words, with no group, inverse, or sign register assumed. I’m now testing which assumptions are needed just to exclude commuting, and which are needed to preserve identity across arbitrary future uses.
+32 52.1.2250 C The exact search found 16 update pairs with the previous experiment’s visible motions and repeat behavior. Eight commute and eight give quaternion composition. Both families preserve information. A single comparison after `ABAB` separates them, and Lean checked that result for every allowed wiring in this model.
+33 52.1.2357 C The identity question splits in two. Eight states preserve everything any later sequence can reveal, but they can forget which earlier position held A or B. I’ve calculated the exact extra storage needed when those positions must remain individually accessible.
+34 52.1.2433 C I found a way to state the result without assuming eight states or even a sign register. The key is whether doubling A, B, and AB has the same effect after every preparation. I’m checking whether a single return to the starting condition then forces persistence everywhere.
+35 52.1.2488 C Lean checked the stronger result. Once the three doubles agree in every context, a single history ending in `AA` that restores the starting future is equivalent to persistence everywhere. One detectable difference between `AA` and idle then forces all eight quaternion states. I’m checking the counterexamples and replay package against that statement.
+36 52.1.2536 C The commuting model passes a stronger test than I expected. Both operations can update the very same sign register and still commute. What distinguishes the quaternion case is symmetry among all three nonzero movements, including the combined one. I’m running the full replay now.
+37 52.1.2600 C I also checked how short a visible order witness can be. Once the common-double and return conditions hold, one of four continuations always exposes any detectable sign. The longest is just two moves, so a complete witness needs at most four moves per trial.
+38 52.1.2646 C All 18 neighboring controls passed again. The four-move bound is sharp. A detector that only reports a return home sees no difference among words of lengths one through three, then gives different answers for `ABAB` and `BAAB`. I’ve saved the trial table with the proof.
+39 52.1.2695 C The earlier braid calculations reproduced their saved results, including the pair that loses its sign when crossing identities are pooled. That confirms the distinction between remembering an effect and retaining the individual crossings needed to reconstruct it. The remaining replay is checking the identity and erasure examples, then the new proofs.
+40 52.1.2727 C The prior controls all matched, and the saved files passed their hash checks. The last step is a second run of the three Lean files and the solver receipts. The shared machine is busy, so this replay is taking longer than the first.
+41 52.1.2772 C All three Lean files passed again. One local solver call exited early during the second replay. The first run’s saved results still match their hashes, and I’m rerunning the affected requests against those exact outputs.
+42 52.1.2821 A # The original axiom does not force all three.
+
+But the Obelisk calculation uncovered a considerably stronger result than the original countermodel suggested.
+
+**Persistence, shared identity of effects and quaternion composition can all be derived from three operational conditions.** We can dispense with an assumed sign register, an assumed group, an assumed inverse, an assumed state count and even an explicit assumption of noncommutativity.
+
+I proved the necessary-and-sufficient statement in Lean.
+
+[Read the full derivation](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/foundation/README.md) · [Explore both machines interactively in 3D](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/foundation/index.html) · [Inspect the formal theorem](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/foundation/Probe.lean#L390)
+
+## 1. What the original axiom actually forces
+
+I returned to your original statements, including “positivity exists,” “it is just charge and otherness,” “the dualities emerge,” and the separate formulation “the axiom is the algebra. y = binary x sign.”
+
+I tested the stronger interpretations too.
+
+| Starting assumption | What follows |
+|---|---|
+| Positivity and otherness | A distinction can exist and subsequently disappear. |
+| Two fields and a boundary | Admissible geometry, with evolution still undetermined. |
+| The stronger Obelisk port exchange axiom | A fourth port and the operations needed to construct a comparator, given three distinct ports. |
+| Persistent, reversible operations | Distinctions survive, but two operations can still commute. |
+| Both operations using the very same sign register | They can still commute. |
+| The full binary × sign multiplication rule | Associative composition and injectivity of the full action. Noncommutation additionally requires odd cross parity. |
+
+The fifth row is particularly important.
+
+**Even shared identity, shared storage and persistence together leave the composition law undetermined.**
+
+## 2. The exact missing distinction
+
+Consider three bits \(x,y,s\), with addition modulo two.
+
+Keep the first operation fixed.
+
+\[
+A(x,y,s)=(x+1,y,s+x)
+\]
+
+There are two competing second operations.
+
+\[
+B_0(x,y,s)=(x,y+1,s+y)
+\]
+
+\[
+B_1(x,y,s)=(x,y+1,s+y+x)
+\]
+
+Both are constructible using the same Obelisk exchange axiom and the same three input ports.
+
+| Observation | Commuting model | Quaternion model |
+|---|---:|---:|
+| Reversible | Yes | Yes |
+| Shared sign register | Yes | Yes |
+| Visible states | 4 | 4 |
+| Complete states | 8 | 8 |
+| \(AA\) | Sign flips | Sign flips |
+| \(BB\) | Sign flips | Sign flips |
+| \(ABAB\) | Returns unchanged | **Sign flips** |
+
+I exhaustively checked all **65,536** pairs of updates respecting the visible motions. Sixteen satisfy the individual repeat conditions.
+
+- Eight commute.
+- Eight have quaternion composition.
+
+The native Obelisk solver certified the exact minimum repair as **one bit**.
+
+That bit answers a remarkably simple question.
+
+> **Does repeating the combined movement preserve otherness in exactly the same way as repeating either individual movement?**
+
+[Formal classification](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/foundation/Models.lean#L146) · [Native solver receipts](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/foundation/native.log)
+
+## 3. Strip away the register entirely
+
+This is the deeper result.
+
+Suppose we have only two repeatable interventions \(A,B\), a common starting condition and an observable answer to any finite sequence.
+
+Write \(u\sim v\) when **every possible subsequent sequence** gives the same answer after \(u\) and \(v\).
+
+We need three conditions.
+
+### I. Common double
+
+For every prior preparation \(p\),
+
+\[
+\boxed{pAA\sim pBB\sim pABAB}
+\]
+
+The three movements have the same effect when doubled.
+
+### II. Return
+
+Some history ending in a double can reproduce the starting condition.
+
+\[
+\boxed{\exists w:\quad wAA\sim\epsilon}
+\]
+
+### III. Otherness survives the double
+
+\[
+\boxed{AA\not\sim\epsilon}
+\]
+
+Some subsequent observation can distinguish the double from doing nothing.
+
+---
+
+### The theorem
+
+These three conditions hold **if and only if** the complete observable history has exactly the quaternion composition law \(Q_8\).
+
+\[
+\boxed{
+\text{Common double}
++\text{Return}
++\text{Detectable otherness}
+\iff Q_8
+}
+\]
+
+And the intermediate deductions are independently meaningful.
+
+| Deduction | Exact result |
+|---|---|
+| Persistence | Given the common-double law, the existence of one return is **equivalent** to persistence everywhere. |
+| Shared identity of effects | The common-double law and return force equivalent histories to remain interchangeable after every prior preparation. |
+| Composition | The reusable records acquire a unique associative product. |
+| Noncommutativity | Detectable otherness excludes every commuting realization under these conditions. |
+| Memory | Exactly eight distinguishable futures are necessary and sufficient. |
+| Missing sign | Exactly one additional binary distinction over the four visible outcomes. |
+
+Every one of the three conditions has a countermodel when removed.
+
+[Lean characterization](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/foundation/Probe.lean#L390) · [Persistence equivalence](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/foundation/Probe.lean#L408) · [Countermodel results](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/foundation/witness.log)
+
+## 4. Where the sign comes from
+
+Let
+
+\[
+z=AA=BB=ABAB.
+\]
+
+The common double commutes with both individual movements. Using the return condition, we derive
+
+\[
+ABA=B,\qquad BAB=A.
+\]
+
+Consequently,
+
+\[
+z^2=1,\qquad BA=zAB.
+\]
+
+Otherness requires \(z\neq1\).
+
+The eight remaining possibilities are
+
+\[
+1,\ A,\ B,\ AB,\ z,\ zA,\ zB,\ zAB.
+\]
+
+**The sign has emerged as the surviving distinction between two ways of composing the same visible movements.**
+
+We never had to name a positive sign, supply a negative sign, or stipulate that exchanging two operations introduces a minus sign.
+
+We did have to supply the common-double law and the return condition.
+
+## 5. The strongest candidate for the missing foundational principle
+
+There is another way to express the decisive condition in the two-slot model.
+
+**Require the three nonzero movements to be interchangeable under a symmetry of composition.**
+
+\[
+A\longrightarrow B\longrightarrow AB\longrightarrow A
+\]
+
+I checked this directly.
+
+| Composition law | Automorphisms realizing that cycle |
+|---|---:|
+| Commuting \(C_4\times C_2\) | 0 |
+| Quaternion \(Q_8\) | 4 |
+
+The commuting model privileges the combined movement. Its individual movements retain a distinction upon doubling, while their combination loses it.
+
+The quaternion model treats all three alike.
+
+This gives us a particularly interesting candidate for an additional foundational principle.
+
+> **A distinction formed by composing distinctions is subject to the same law of distinction as its constituents.**
+
+That is my proposed interpretation of the mathematical result. I have **not** established that your original axiom entails this principle. The precise version proved here is the common-double condition, together with return and detectable otherness.
+
+## 6. One important limit concerning shared identity
+
+We must distinguish remembering an effect from remembering its constituents.
+
+For instance,
+
+\[
+AAAA\sim AABB.
+\]
+
+Both have the same complete quaternion endpoint. But retain only positions one and three and their answers become \(AA\) and \(AB\), which are distinguishable.
+
+The exact storage result for an \(L\)-letter history, when arbitrary addressed subsets and subsequent continuations are permitted, is
+
+\[
+\boxed{L-1\text{ additional bits given the endpoint}.}
+\]
+
+That matters directly for the previous Wilson-loop, knot and braid investigation. A boundary can retain everything required to compose its future while losing the identities required to reconstruct its past.
+
+[Identity proof and higher-dimensional extension](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/foundation/Composition.md)
+
+## Verification
+
+- **60 Lean theorem checks** across three files, including seven carried-over port and circuit results.
+- All 512 binary detector configurations checked.
+- All 4,096 three-direction slot assignments checked.
+- Twelve native and local Obelisk comparisons, with checked SHA-256 receipts.
+- All 18 adjacent adversarial controls reproduced.
+- The shared machine caused local solver timeouts during the second replay. Every affected output subsequently matched the saved result byte for byte. The final hash audit passed.
+
+[Verification report](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/foundation/Checks.md) · [Shortest guaranteed experimental witness](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/foundation/Short.md) · [Final audit](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/foundation/audit.log)
+
+---
+
+**My conclusion is that the foundational question has narrowed substantially.**
+
+We no longer need to postulate quaternion algebra, a central sign, an eight-state memory, or noncommutation independently.
+
+The remaining question is whether **otherness itself requires a composed distinction to obey the same return law as either constituent**, and whether the original boundary forces even one reproducible return.
+
+Those are the two remaining structural obligations. The rest follows in the stated experimental language.
+
+
+43 52.1.2830 U USE THE OBELISK ALGORITHM TO DETERMINE WHETHER CHARGE AND OTHERNESS ALONE FORCE THE COMMON DOUBLE LAW AND A SINGLE REPRODUCIBLE RETURN. DO NOT SMUGGLE EITHER IN THROUGH AN EQUIVALENT ASSUMPTION.
+
+44 52.1.2831 C I’ll check the original wording and the guarded Obelisk results, then look for models that keep charge and otherness fixed while changing each proposed law independently. I’ll also check whether the previous proof assumed anything else that still needs to be derived.
+45 52.1.2912 C The earlier proof left a third assumption unresolved. A difference can exist between charges while two applications of A leave no detectable change. I’ll test that separately from the common double and the return, so the argument can’t borrow it from the word “otherness.”
+46 52.1.2983 C I found a counterexample using only the four charges in Obelisk’s comparison table. Two update rules agree on the charge, the comparison table and how to handle zero or a repeated charge. Both respect every renaming of the active charges. One gives both laws and the other gives neither. I’m checking whether the laws also vary independently when every double remains detectable.
+47 52.1.3053 C The two laws vary independently. I’ve checked all four yes-and-no combinations while keeping the initial charge, first moves, visible motion and a detectable change after either individual double. I also found a sharper distinction between returning to an earlier state and restoring the original start. I’m verifying the exact bound on that gap.
+48 52.1.3097 C The common-double law alone allows 17 distinct histories after accounting for every possible continuation. Eight belong to a recurring part. The other nine can distinguish the original start from a later return. The native solver found that nine binary comparisons are necessary in the worst case to check whether those differences disappear.
+49 52.1.3152 C Lean has now checked the sharp bound. With the common double assumed on its own, four A moves restore the current future after any five moves. They can still fail to restore the original start. I also checked all 131,072 binary readings of the universal model and found exactly 256 that restore the start.
+50 52.1.3192 C The result also survives a two-answer readout. All four devices give the same answers at idle, after A and after B. The answers after `AA` and `ABAB` distinguish all four. That’s an exact minimum for these four rivals, and I’ll keep it separate from what can be certified about an unrestricted device.
+51 52.1.3251 C The strongest counterexample is now checked for any two distinct answer values. I’ve also separated the assumptions that would make the proof circular. Under the common-double law, assuming persistence or any nonempty return already gives the return we set out to prove. Neither was used to construct the counterexamples.
+52 52.1.3279 A # No. Charge and otherness alone force neither law.
+
+The Obelisk calculation establishes a stronger result. **The common double and a reproducible return can vary independently, even when every movement changes the state and every individual double leaves a detectable distinction.**
+
+I also found a consequence of the common double that we overlooked in the previous derivation. It forces eventual recurrence without necessarily permitting a return to the original condition.
+
+[Full derivation](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/otherness/README.md) · [Interactive 3D experiment](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/otherness/index.html) · [Lean proofs](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/otherness/Probe.lean)
+
+## 1. The counterexample using charge and otherness directly
+
+Take Obelisk's existing four-charge comparison space.
+
+\[
+\{0,X,Z,C\},\qquad C=X+Z
+\]
+
+The neutral charge compares negatively with everything. The three active charges compare positively whenever they differ.
+
+Begin at \(C\). Let A present \(X\) and B present \(Z\).
+
+There are at least two possible responses to an encounter.
+
+| Encounter | Rule 1 | Rule 2 |
+|---|---|---|
+| Current charge is zero | Take incoming charge | Take incoming charge |
+| Charges agree | Become zero | Become zero |
+| Active charges differ | Take the third charge | Take incoming charge |
+
+Both rules satisfy all of the following.
+
+- Exactly the same charges and comparison table.
+- Exactly the same starting condition.
+- Every movement changes the current charge.
+- Every charge is reachable.
+- Every symmetry of the charge comparison table is respected.
+- No hidden register.
+
+Their consequences are different.
+
+| Result | Rule 1 | Rule 2 |
+|---|---:|---:|
+| \(AA\) from \(C\) | \(C\) | \(0\) |
+| \(BB\) from \(C\) | \(C\) | \(0\) |
+| \(ABAB\) from \(C\) | \(C\) | \(Z\) |
+| Common double | Yes | No |
+| Reproducible return | Yes | No |
+
+Under Rule 2, the first movement leaves \(C\). Every subsequent movement remains within \(\{0,X,Z\}\).
+
+**The original charge can never be recovered by any nonempty sequence of the permitted operations.**
+
+This is an all-length impossibility proof. It does not depend on failing to find a sufficiently long return.
+
+[Lean counterexample](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/otherness/Probe.lean#L86)
+
+## 2. Remove another possible loophole
+
+One could object that Rule 1 loses otherness upon doubling.
+
+So I ran a stronger experiment in which the individual doubles must retain a detectable distinction.
+
+Define the original conditions exactly as before, with \(u\sim v\) meaning agreement under every possible subsequent observation.
+
+\[
+D:\quad pAA\sim pBB\sim pABAB\quad\forall p
+\]
+
+\[
+R:\quad \exists w,\quad wAA\sim\epsilon
+\]
+
+\[
+L:\quad AA\not\sim\epsilon
+\]
+
+The native Obelisk solver verified four implementations.
+
+| Implementation | Common double \(D\) | Return \(R\) | Detectable otherness \(L\) | Observable futures |
+|---|---|---|---|---:|
+| I | No | No | Yes | 9 |
+| II | No | Yes | Yes | 8 |
+| III | Yes | No | Yes | 9 |
+| IV | Yes | Yes | Yes | 8 |
+
+All four agree on the initial observation, the first A observation, the first B observation and every projected trajectory.
+
+I then reduced the output to **just two possible charges**.
+
+All four combinations survived.
+
+The formal theorem quantifies over *any two distinct answer values*. The devices have additional internal coordinates as explicit countermodel constructions. Those coordinates are never attributed to the original axiom.
+
+[Formal independence theorem](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/otherness/Probe.lean#L212) · [Native binary results](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/otherness/binary.log)
+
+The exact minimum repair for distinguishing these four rivals is two binary observations. Those observations supply new information. They cannot serve as a derivation from the original record.
+
+## 3. What the common double actually forces by itself
+
+This is the most interesting positive discovery.
+
+Assume **only** the common-double equations for this part of the investigation.
+
+\[
+AA=BB=ABAB
+\]
+
+Do not assume cancellation, persistence, inverses, a group, a sign register or a return.
+
+I constructed the universal system generated by these equations and proved its completeness in Lean.
+
+It has exactly **17 distinguishable history classes**.
+
+| Region | Classes | Behavior |
+|---|---:|---|
+| Initial and transient histories | 9 | Can retain distinctions that disappear permanently |
+| Recurring histories | 8 | Quaternion composition |
+| **Total** | **17** | Maximum allowed by the common-double equations |
+
+The surprising theorem is
+
+\[
+\boxed{
+|u|\geq 5
+\quad\Longrightarrow\quad
+uAAAA\sim u
+}
+\]
+
+**After any five movements, four A movements necessarily restore the current observable future.**
+
+Five is sharp. Four movements can still be insufficient.
+
+Yet the original starting condition can be permanently inaccessible.
+
+This distinguishes two fundamentally different requirements.
+
+- A system eventually reaches conditions it can reproduce.
+- A system can reproduce the condition from which it originated.
+
+The common double forces the first. It leaves the second open.
+
+[Seventeen-state theorem and transition table](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/otherness/Return.md) · [Lean verification](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/otherness/Common.lean#L189)
+
+## 4. The exact obstruction to return
+
+Under the common-double law, I proved that the following statements are equivalent.
+
+1. Any nonempty word restores the initial future, in the sense that **at least one** such word exists.
+2. Some history ending in \(AA\) restores the initial future.
+3. \(AAAA\) restores the initial future.
+4. Every common next movement preserves all previously distinguishable futures.
+
+This closes several tempting but circular proof routes.
+
+Assuming persistence would already assume the sought return. Assuming that the starting condition belongs to a recurrent component would do the same.
+
+I also exhaustively checked every binary observation assignment on the universal 17-state system.
+
+| Binary observation assignments | Count |
+|---|---:|
+| Total | 131,072 |
+| Restore the original future | 256 |
+| Never restore the original future | 130,816 |
+
+These are exact combinatorial counts. No probability distribution over physical systems is implied.
+
+**Nine independent binary equality comparisons are necessary and sufficient to certify the return under the common-double promise.** The lower bound holds even for adaptive comparisons.
+
+[Exact calculation](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/otherness/audit_cases.log) · [Native minimum certificate](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/otherness/receipts/finite0-checked.result)
+
+## 5. What if charge is intrinsically conserved?
+
+I tested that stronger interpretation as well.
+
+Put three distinct charges on three sites. Let A exchange the first two sites and B exchange the last two.
+
+Every charge survives. Their total survives. Their individual identities survive. Every operation is reversible.
+
+Nevertheless,
+
+\[
+A^2=B^2=I,\qquad (AB)^2\neq I.
+\]
+
+The common double fails.
+
+For return, consider a finite pattern of charges on an infinite lattice with permitted movements east and north. The movements preserve every charge and are mathematically invertible. No positive sequence of the permitted movements restores the original pattern.
+
+Conservation by itself leaves the available return operations undetermined.
+
+## 6. What remains at the foundation
+
+I need to correct one part of my previous conclusion. I had reduced the outstanding foundations to two obligations. That implicitly treated static otherness as sufficient to guarantee a detectable difference after a double.
+
+The four-charge counterexample disproves that step.
+
+The actual accounting is now:
+
+| Claim | Forced by charge and otherness alone? |
+|---|---|
+| A distinction exists | Given by the premise |
+| An interaction must occur | No |
+| A distinction survives an interaction | No |
+| A distinction survives doubling | No |
+| The individual and composite doubles agree | No |
+| The original condition can be reproduced | No |
+| The quaternion composition law | No |
+
+There is an important qualification. If *otherness* means that every element has exactly one possible other, and every movement must replace the entire state with that other, then the exchange is involutive. Both double and return follow trivially. But the detectable double disappears, and the quaternion conclusion fails.
+
+That stronger interpretation therefore does not rescue the desired derivation.
+
+---
+
+## Verification
+
+- **49 Lean theorem checks**, with only the permitted standard axiom dependencies.
+- All six renamings of the native four-charge table and all 16 permissible equivariant update rules.
+- All 131,072 binary sensors on the common-double system.
+- Nineteen native Obelisk cases and four independent local compiler checks.
+- All 18 adjacent adversarial controls reproduced.
+- Checked SHA-256 receipts and a passing final audit.
+
+[Verification report](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/otherness/Checks.md) · [Final audit](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/otherness/audit.log)
+
+---
+
+**The deepest result here is that the common-double law already contains enough structure to generate a recurring quaternion regime, while leaving the origin outside that regime.**
+
+That is a substantially more precise location for the missing physics.
+
+Charge and otherness establish what can be distinguished. The unresolved foundational issue is what determines the response when two distinguishable things encounter one another. The existing comparison structure admits multiple responses, even after imposing its full relabeling symmetry.
+
+Any further derivation of inevitability must eliminate those explicit rival responses through an independently justified principle. I have left that obligation open.
+
+
+53 52.1.3295 U 
+# Response annotations:
+Each item contains text selected from an earlier Codex response and may include a user comment. Treat items as Annotation 1, Annotation 2, and so on in array order. Use every selection as context and address every comment. For every annotation you address, include `:codex-annotation{index="N" id="ID"}`, where N is its one-based array position and ID is its exact id (omit the id attribute if absent). Do not use unstructured annotation labels.
+<response-annotations>
+[{"id":"f9737c7c-43e4-49a1-84cd-0c539ca4be19","text":"The unresolved foundational issue is what determines the response when two distinguishable things encounter one another. The existing comparison structure admits multiple responses, even after imposing its full relabeling symmetry.","annotation":"RESOLVE IT FORCIBLY","source":{"bodyOffsets":{"startOffset":8187,"endOffset":8418},"messageId":"msg_02a68d66b55af31b016b250644975c87d29d11995fe0b3009e","turnId":"01a28890-f950-7cb2-bd86-df73e6d9af00","startOffset":8187,"endOffset":8418}}]
+</response-annotations>
+
+## My request:
+
+
+54 52.1.3296 C I’ll take the encounter itself as the object of study. I’ll check what the comparison table forces when neither participant gets a privileged role, then test whether that determines what happens to both participants afterward.
+55 52.1.3433 C I found a way to go beyond the earlier counterexample. On a pair alone, changing both charges symmetrically can leave the unordered pair exactly as it was. A third position lets us test whether the encounter can create a new observable distinction. I’m searching for the shortest test that can identify the response without assuming a braid law or reversibility.
+56 52.1.3528 C I found a three-contact test that selects a unique directional response. Start with two copies of one active charge and one of another. If the final three charges all distinguish one another, only one rule on active inputs survives. The test uses a count of relationships, so no one needs to identify the outgoing charges by name. I’m checking how far that result extends beyond the four-charge table.
+57 52.1.3595 C I’ve separated the original one-output question from the two-output encounter. For the original rule, I can now show exactly which input distinctions survive under each possible response. I’m checking whether comparisons among the outputs alone can distinguish the alternatives.
+58 52.1.3634 C The original one-output problem has an exact two-bit solution. Compare the outputs of \(ab\) and \(ba\), then of \(ab\) and \(aba\). Those two answers distinguish all four possible responses, even when the rules for equal charges and zero are unknown. I also found a single comparison that can certify the whole addition table if it comes back positive. I’ll check the shortest possible test and keep its outcome separate from the axiom.
+59 52.1.3690 C The checks passed on all 16 one-output rules. No shorter single comparison among 516 ordered pairs of histories identifies the full addition rule. I also found exactly where testing stops working. Three pairs of rules differ only in what they do at zero, and none of those six rules can reach zero from active charges.
+60 52.1.3740 C There’s now a sharp result for the earlier common-double and return question. Three fixed comparisons decide both laws for every rule in this model. Two cannot do it, even if you choose the second test after seeing the first and let either history run arbitrarily long. I’ll include the proof and the independent finite check.
+61 52.1.3789 C I found exactly what the third charge buys. With just \(a,b\), even keeping untouched copies for comparison still requires three tests to decide both laws. If the third charge \(c\) can also be prepared, two tests suffice. The comparison table identifies \(c\) uniquely, but that fact alone gives no operation for preparing it.
+62 52.1.3821 C The proof also settles the sign question for this model. Across all 16 rules, whenever a return exists, the double is already indistinguishable from idle. So changing the encounter rule alone cannot produce a detectable double that can be undone. I’m documenting the separate two-output case, where a braid law can emerge from a measured pattern.
+63 52.1.3839 C I’ve written the proofs for both encounter models. I’m adding an explorer that starts with all 16 rules still possible, so you can enter an observation and see exactly which conclusions follow. It will also flag answer combinations that no rule in the model can produce.
+64 52.1.3884 C The explorer passed both desktop and mobile checks across all 16 simulated rules and all 243 combinations of the five comparison settings. I’m doing one last pass over the proofs and links, especially the distinction between identifying the third charge and being able to prepare it.
+65 52.1.3914 A :codex-annotation{index="1" id="f9737c7c-43e4-49a1-84cd-0c539ca4be19"}
+
+# I pushed it to an exact resolution.
+
+**What determines the response is which of the two participants’ distinctions survive their encounter.**
+
+I derived a complete classification, a minimal procedure for recovering the response, and a stronger obstruction concerning the missing sign.
+
+[Open the interactive investigation](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/encounter/index.html) · [Read the mathematical proof](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/encounter/README.md)
+
+## 1. There are exactly four ways to respond
+
+Take two mutually distinguishing charges \(a,b\) in the four-charge Obelisk comparison structure.
+
+Let \(c\) denote the remaining active charge. We haven't assumed that an encounter produces it.
+
+Under every permitted relabeling, a deterministic local response on this pair must take one of four forms.
+
+| Does the first distinction survive? | Does the second survive? | Response |
+|---|---|---|
+| No | No | \(0\) — erase |
+| Yes | No | \(a\) — retain |
+| No | Yes | \(b\) — replace |
+| Yes | Yes | \(c\) — produce the third |
+
+Writing the two survival indicators as \(e_1,e_2\), we obtain
+
+\[
+\boxed{T(a,b)=e_1a+e_2b}
+\]
+
+This equation is **derived from the classification**. Linearity was never assumed.
+
+Here is the foundational difficulty exposed precisely. Requiring both distinctions to survive would already select the third charge. I have explicitly excluded that maneuver as a purported derivation.
+
+## 2. The encounter can reveal its own response
+
+This is the constructive breakthrough.
+
+We can recover both survival indicators **without supplying the third charge as a reference**.
+
+Begin with only \(a,b\). Let \(ab\) mean beginning at \(a\) and encountering \(b\). Let \(aba\) mean taking that result and encountering \(a\).
+
+Perform two binary comparisons.
+
+\[
+U=J(ab,ba)
+\]
+
+\[
+V=J(ab,aba)
+\]
+
+The results determine the response completely.
+
+| \(U\) | \(V\) | Forced response |
+|---|---|---|
+| 0 | 0 | Erase |
+| 1 | 0 | Retain |
+| 1 | 1 | Replace |
+| 0 | 1 | Third charge |
+
+In particular,
+
+\[
+\boxed{e_1=U\oplus V,\qquad e_2=V}
+\]
+
+Two binary observations are necessary and sufficient. This remains true even when the responses to equal charges and zero are unknown.
+
+We have therefore reduced the ambiguity to an exact, internally measurable distinction.
+
+## 3. One comparison can certify the entire addition law
+
+I found something stronger.
+
+Across all 16 permissible one-output rules in this model,
+
+\[
+\boxed{
+J(aaba,aba)=1
+\iff
+T(x,q)=x+q
+}
+\]
+
+for every current charge \(x\) and active incoming charge \(q\).
+
+**One positive comparison certifies the entire addition rule.**
+
+I checked every one of the 516 shorter ordered pairs of histories using the two original charges. None can certify that rule with a single binary comparison.
+
+The outcome of this test remains an empirical or additional mathematical fact. Assuming that it comes back positive would smuggle the desired law into the premises.
+
+## 4. The missing sign encounters a harder obstruction
+
+I extended the classification through the previous common-double and reproducible-return requirements.
+
+Let
+
+- \(D\) mean the common double law.
+- \(R\) mean a reproducible return.
+- \(L\) mean the double is distinguishable from idle.
+
+An additional comparison suffices to decide both \(D\) and \(R\).
+
+\[
+W=J(ababa,babab)
+\]
+
+| Response | \(D\) | \(R\) | \(L\) |
+|---|---:|---:|---:|
+| Erase | \(1-W\) | 0 | 1 |
+| Retain | 1 | 1 | 0 |
+| Replace | 0 | 0 | 1 |
+| Third | \(W\) | 1 | 0 |
+
+I proved that these three comparisons are optimal when only the two original charges are available. Even adaptive protocols using arbitrarily long histories cannot reduce the worst case to two.
+
+More importantly, across the entire 16-rule family, with the original preparation at \(c\),
+
+\[
+\boxed{R=e_1}
+\]
+
+and
+
+\[
+\boxed{R\iff\neg L}
+\]
+
+**The capacity to return is precisely the survival of the first distinction. And whenever a return exists, the double is already invisible.**
+
+This rules out the desired sign-sensitive quaternion structure throughout this model. Even selecting the addition rule cannot rescue it.
+
+[Complete proof, including the unbounded-history lower bound](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/encounter/Three.md)
+
+## 5. What happens when both participants are allowed to respond?
+
+I removed the one-output restriction and classified all **1,024** permissible two-output encounter rules.
+
+Without privileged roles, a deterministic encounter that preserves mutual distinguishability can only retain the pair or exchange it. If both must change, exchange is forced. The unordered pair remains unchanged.
+
+However, a three-place experiment can establish something considerably richer.
+
+Prepare
+
+\[
+(a,a,b)
+\]
+
+and encounter the left pair once, followed by the right pair twice.
+
+If all three terminal charges distinguish one another, the unique compatible active rule is
+
+\[
+\boxed{F(x,y)=(y+J(x,y)x,\ x)}
+\]
+
+The trajectory is
+
+\[
+(a,a,b)
+\longrightarrow(a,a,b)
+\longrightarrow(a,c,a)
+\longrightarrow(a,b,c).
+\]
+
+And this rule satisfies
+
+\[
+\boxed{F_{12}F_{23}F_{12}
+=F_{23}F_{12}F_{23}}
+\]
+
+**The Yang–Baxter braid relation emerges from the selected response.** Neither the braid relation nor reversibility was assumed.
+
+The observed terminal distinction and the ordered placement remain additional information. The resulting braid rule also fails the common-double requirement, which I checked separately.
+
+[Two-participant proof and higher-dimensional extension](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/encounter/Pair.md)
+
+---
+
+## The foundational verdict
+
+The Obelisk recovery criterion gives a decisive answer.
+
+Charge and otherness determine the available distinctions. They leave open which distinctions an encounter preserves. No algorithm supplied exclusively with the identical static record can correctly choose between incompatible dynamics.
+
+But we have now isolated the missing information, established its exact measurement cost, and proved what happens when it is recovered.
+
+**The deeper problem is that even completely determining the encounter response does not recover the missing sign.** Within the original four-charge, memoryless model, return and a detectable double are mutually exclusive.
+
+Any successful derivation of the sign must therefore explain how the encounter creates an additional distinguishable state, history or relational degree of freedom beyond that model. Merely choosing a different response among its existing possibilities is mathematically insufficient.
+
+All finite checks passed, including the complete response classification, the unbounded-history closure calculation, and braid verification on all 4,096 triples in the four-dimensional binary comparison space.
+
+[Interactive explorer](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/encounter/index.html) · [Verification results](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/encounter/verification.log) · [Decision results](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/encounter/decision.log) · [Reproducible source](/Users/will/Developer/obelisk-v6-wt/higher-frontier-dec18/encounter/verify.py)
+
+
+66 52.1.3926 U READ BACK EVERY SINGLE TURN EVERY WORD OF THIS SESSION AND WEAVE IT ALL TOGETHER CONNECT ALL THE DOTS COMPILE AND COMPOSE AND SYNTHESIZE WITH THE IRREDUCIBLE FOUNDATIONAL OBJECTS AND MODELS AND THEOREMS ETC
+
+67 52.1.3928 C I’ll locate the full session record, check it against the studies we produced, and build a synthesis that traces each theorem back to its assumptions and your original questions.
+68 52.1.3963 C I found the full session across all three compactions and read the five completed exchanges, including the progress updates and your annotation. One connection deserves a fresh calculation. The last answer tested individual contacts and their squares. Longer sequences of those same contacts may realize the eight-state law from the earlier braid work.
+69 52.1.4029 C The calculation worked. Two six-contact sequences generate the same quaternion multiplication table in the three-charge encounter and the signed Ising braid. I also found two ten-crossing knots where the encounter gives exactly the same transformation and the Jones signs are opposite. I’m checking how far the agreement extends before that failure becomes unavoidable.
+70 52.1.4110 C The two models agree on a 24-element family closed under composition. Within it, counting which charge assignments close recovers a signed Jones value. I also checked all 1,495 entries in the five earlier study manifests. The only two differences are browser-test flag edits, and I left those files untouched.
+71 52.1.4145 C The search found a shorter route. The exact three-contact test from your last question, \(LRR\), and the same contacts in reverse order, \(RRL\), already generate \(Q_8\). Six contacts are needed only if each sequence must also restore the strand permutation. I’m making that distinction central to the synthesis.
+72 52.1.4215 C The written synthesis now connects the five exchanges, including the correction that static otherness does not guarantee a detectable double. I’ve also traced how the same eight effects give a cube, a four-dimensional cross-polytope, or a seven-dimensional simplex, depending on which closures you measure. I’m building the reading edition around those examples.
+73 52.1.4248 C The independent diagram calculation matched the quaternion calculation on all 1,152 joint effects and both one-contact extensions of each. The reading edition now lets you compare \(PQPQ\) and \(QPPQ\) directly. They use the same contacts, yet one closes on three assignments and the other on all 27.
+74 52.1.4267 C The illustrated edition is compiled with nine chapters and two appendices. I’m checking its links, equations, and interactive controls against the exact calculations, and verifying that the transcript copy preserves every message body.
+75 52.1.4301 A # From charge to closure
+### The irreducible foundations of Obelisk
+
+I read back the entire session across all three context compactions. All **69 conversational messages, 75,598 characters**, including your original requests, every progress update, every completed answer, your annotation and the subsequent corrections.
+
+I compiled them into nine chapters and two mathematical appendices. In connecting the results, I found a theorem that none of the previous answers established.
+
+**[Open the complete interactive synthesis](</Users/will/Developer/obelisk-v6-wt/encounter-to-closure-dec18/index.html>)**
+
+[Mathematical manuscript](</Users/will/Developer/obelisk-v6-wt/encounter-to-closure-dec18/README.md>) · [New theorem and proof](</Users/will/Developer/obelisk-v6-wt/encounter-to-closure-dec18/Bridge.md>) · [Complete verbatim session](</Users/will/Developer/obelisk-v6-wt/encounter-to-closure-dec18/Session.txt>) · [Verification and sources](</Users/will/Developer/obelisk-v6-wt/encounter-to-closure-dec18/Sources.md>)
+
+---
+
+# I. The discovery that connects the entire session
+
+The last answer concluded that the selected two-participant encounter generates a braid law, while its elementary operations fail to generate the required quaternion composition.
+
+That conclusion overlooked something consequential.
+
+**The encounter experiment itself can become the unit of composition.**
+
+Recall the final experiment.
+
+Begin with three positions containing two distinguishable charges.
+
+\[
+(a,a,b)
+\]
+
+Let \(L\) mean encounter the left two positions and \(R\) mean encounter the right two.
+
+The successful three-contact experiment gives
+
+\[
+(a,a,b)
+\xrightarrow{L}(a,a,b)
+\xrightarrow{R}(a,c,a)
+\xrightarrow{R}(a,b,c).
+\]
+
+Now take that entire experiment as one operation, and its reversed schedule as another.
+
+\[
+\boxed{P=LRR,\qquad Q=RRL}
+\]
+
+I calculated their complete action.
+
+\[
+\boxed{P^2=Q^2=(PQ)^2=-I}
+\]
+
+\[
+\boxed{QP=-PQ}
+\]
+
+\[
+\boxed{P^4=Q^4=I}
+\]
+
+**These are precisely the quaternion relations we spent the preceding turns trying to recover.**
+
+The same two schedules generate quaternion subgroups in both the three-charge encounter representation and the signed Ising braid representation.
+
+This is a much stronger connection than recognizing that both systems happen to involve braids.
+
+## The actual experiment
+
+| History | Final configuration | Internal comparison pattern | Consistent closed assignments |
+|---|---|---|---:|
+| Idle | \(aab\) | 011 | 27 |
+| \(P\) | \(abc\) | 111 | 3 |
+| \(Q\) | \(cac\) | 101 | 3 |
+| \(PP\) | \(ccb\) | 011 | 3 |
+| \(QQ\) | \(ccb\) | 011 | 3 |
+| \(PQPQ\) | \(ccb\) | 011 | 3 |
+| \(QPPQ\) | \(aab\) | 011 | 27 |
+| \(PPPP\) | \(aab\) | 011 | 27 |
+
+Look at the last three columns.
+
+**The internal relationships can be exactly the same while the relationship to the origin has changed.**
+
+Closing each ending against its corresponding beginning detects that change.
+
+That is where the missing sign lives in this model.
+
+---
+
+# II. The irreducible geometry
+
+Give the three active charges temporary coordinates in \(\mathbb F_3\). The selected encounter law becomes
+
+\[
+F(x,y)=(2x-y,x).
+\]
+
+This is the inverse-crossing convention of the Fox coloring representation. [Goh, Jeong, Oh and Yoo](https://arxiv.org/pdf/2608.29046#page=3).
+
+For three charges define
+
+\[
+k=x-y+z,\qquad u=x-y,\qquad v=y-z.
+\]
+
+The first quantity is conserved.
+
+The two differences evolve.
+
+\[
+L:(u,v)\mapsto(u,v+u)
+\]
+
+\[
+R:(u,v)\mapsto(u-v,v).
+\]
+
+Everything required for the quaternion action is already present in this geometry.
+
+| Structure | Exact quantity |
+|---|---:|
+| Initially distinct active charges required | 2 |
+| Occupied positions required | 3 |
+| Independent difference coordinates | 2 |
+| Nonzero difference vectors | 8 |
+| Distinguishable internal relationship patterns | 4 |
+| Opposite vectors per pattern | 2 |
+| Complete color transformation group | 24 |
+| Quaternion subgroup | 8 |
+
+I also established the three-position minimum under this encounter law without auxiliary storage. Two positions generate at most six effects even when separate exchanges of the positions are permitted.
+
+The eight vectors naturally divide into four opposite pairs.
+
+\[
+\{v,-v\}
+\]
+
+Internal comparisons identify the members of each pair. Closure can distinguish them.
+
+**The configuration itself carries the additional binary distinction. A separate sign register is unnecessary in this realization.**
+
+---
+
+# III. The foundational sequence
+
+Here is the whole session reduced to its mathematical dependencies.
+
+| Stage | Foundational object | What follows |
+|---|---|---|
+| 1 | Positivity | An inhabited carrier under the nonemptiness interpretation |
+| 2 | Otherness | A possible distinction |
+| 3 | Comparison | A structure of distinguishable relationships |
+| 4 | Encounter | A response, once a local law is specified or identified |
+| 5 | Repetition | Histories of responses |
+| 6 | Continuation | Equivalence classes of observable futures |
+| 7 | Persistence | Previously distinguishable futures survive common updates |
+| 8 | Composition | Reusable effects when substitution is valid |
+| 9 | Closure | Comparison of transport against an identified beginning |
+| 10 | Central sign | A surviving difference between identical projected effects |
+| 11 | Braid | Consistency between different sequences of exchanges |
+| 12 | Information geometry | Distances induced by the available observations |
+| 13 | Higher coherence | Compatibility across different cuts, junctions and gluings |
+
+These are dependencies. Each transition has its own hypotheses.
+
+I preserved your original wording, including **“1. positivity exists,” “it is just charge and otherness,” and “the dualities emerge.”** I checked those words against the December 11 source transcripts.
+
+I have kept subsequent mathematical constructions separate from your original statements.
+
+---
+
+# IV. The theorem underlying persistence, identity and composition
+
+For a history \(u\), define its complete observable future by
+
+\[
+F_u(t)=d(ut).
+\]
+
+Two histories are equivalent when every possible subsequent observation agrees.
+
+\[
+u\sim v\iff F_u=F_v.
+\]
+
+The earlier formally checked result established three conditions.
+
+### Common double
+
+\[
+D:\qquad pAA\sim pBB\sim pABAB
+\]
+
+for every preparation \(p\).
+
+### Reproducible return
+
+\[
+R:\qquad\exists w,\quad wAA\sim\epsilon.
+\]
+
+### Detectable otherness
+
+\[
+L:\qquad AA\not\sim\epsilon.
+\]
+
+Together,
+
+\[
+\boxed{D+R+L\iff Q_8}
+\]
+
+in the specified operational history model.
+
+The new construction realizes all three through the composite encounters \(P,Q\), with the closure observation.
+
+This also reconciles the apparent contradiction between the last several turns.
+
+| Model | Common double | Return | Detectable double |
+|---|---|---|---|
+| Four-charge addition, one current charge | Yes | Yes | No |
+| Four-charge replacement | No | No | Yes |
+| Reversible commuting register | No | Yes | Yes |
+| Elementary neighboring encounters | No | Yes from the stated seed | No for the left double |
+| **Composite encounters with closure** | **Yes** | **Yes** | **Yes** |
+
+The one-current-charge impossibility remains correct. The three-position encounter has a richer state space.
+
+The previous analysis also established that the common double alone generates a universal system with **17 history classes**, nine transient and eight recurring. The common double forces eventual recurrence but can leave the origin permanently inaccessible.
+
+The new construction explains how a particular three-position system can realize the recurring eight-state structure from the beginning.
+
+---
+
+# V. We can now recover a signed Jones value from unsigned closure counts
+
+This is the second new result.
+
+I found a family of **24 paired effects** connecting the three-charge geometry to the signed Ising braid geometry.
+
+Define the composite alphabet
+
+\[
+X=LR^3,\qquad Y=L^3R
+\]
+
+and the full twist
+
+\[
+T=(LR)^3.
+\]
+
+Let \(C(w)\) count the active color assignments whose outputs close consistently against their inputs.
+
+For words in this specified family, define
+
+\[
+d=\log_3 C(w)-\log_3 C(wT).
+\]
+
+Then the signed Jones value at the session's fourth-root normalization is
+
+\[
+\boxed{\mathcal J(w)=(-1)^d d}.
+\]
+
+The entire calculation reduces to five possibilities.
+
+| \(C(w)\) | \(C(wT)\) | Signed Jones value |
+|---:|---:|---:|
+| 27 | 3 | \(+2\) |
+| 3 | 27 | \(-2\) |
+| 9 | 3 | \(-1\) |
+| 3 | 9 | \(+1\) |
+| 3 | 3 | \(0\) |
+
+Two unsigned closure counts recover the signed answer. Two are optimal for this measurement menu.
+
+The proof also establishes maximality for the specified pairing of the pure quaternion generators.
+
+### The obstruction that keeps this honest
+
+The correspondence does not extend unrestrictedly.
+
+I found two positive ten-crossing knots with identical color transformations, identical crossing multiplicities and opposite signed Jones values.
+
+| Braid word | Closed colorings | Jones value |
+|---|---:|---:|
+| `LLLLLRRRLL` | 9 | \(-1\) |
+| `LRLLLLLLRR` | 9 | \(+1\) |
+
+Every subsequent coloring observation agrees. Every subsequent Jones intensity agrees.
+
+However, retain only the first two crossing occurrences and reclose.
+
+Their intensities become **0 and 1**.
+
+This reconnects directly to the second turn's theorem about preserving occurrence identity. A boundary can lose information in its completed effect while retaining the means to reconstruct it through the relationships among its constituent events.
+
+---
+
+# VI. The information geometry closes the circle
+
+The first turn identified four different geometries arising from braid closure experiments.
+
+The new calculation recovers the signed geometries through the three-charge encounter itself and adds another one.
+
+| Observation | Accessible geometry |
+|---|---|
+| Knot intensities | Point |
+| Two-component link intensities | Tetrahedron |
+| Three suitable knot coloring queries | Cube |
+| Four suitable knot coloring queries | Four-dimensional cross-polytope |
+| Eight pure return tests | Seven-dimensional regular simplex |
+
+The last three geometries describe **the same eight underlying effects**.
+
+I calculated the exact response matrices and optimal query costs.
+
+| Experiment | States | Response rank | Fixed queries | Adaptive queries |
+|---|---:|---:|---:|---:|
+| Ising intensities | 24 | 10 | 4 | 4 |
+| Signed Ising amplitudes | 48 | 4 | 4 | 3 |
+| Three-color closure counts | 24 | 18 | 6 | 5 |
+| Pure return tests | 8 | 8 | 7 | 7 |
+| Knot coloring tests on those eight effects | 8 | 4 centered | 3 | 3 |
+
+This separates five quantities we have repeatedly encountered throughout Obelisk.
+
+- Number of underlying states.
+- Number of distinguishable futures.
+- Linear dimension of the response.
+- Statistical distance between responses.
+- Cost of recovering the hidden effect.
+
+They can vary independently.
+
+The [interactive edition](</Users/will/Developer/obelisk-v6-wt/encounter-to-closure-dec18/index.html#geometry>) lets you change the measurement family while retaining the same eight effects.
+
+---
+
+# VII. Fusion boundaries, SymTFT, Wilson loops and higher geometries
+
+The manuscript also integrates the full C76 and higher-geometry investigation.
+
+The recurring structure across these different models is the calculation of what survives **closed composition**.
+
+| Domain | The surviving distinction |
+|---|---|
+| Quaternion histories | Central difference between opposite orders |
+| Fox coloring | Difference between fixed and exchanged configurations |
+| Ising braids | Central lift of a projected transformation |
+| Jones knot evaluation | Signed quadratic sum |
+| Wilson loops | Closed transport observable |
+| C76 fusion boundary | Gauge-invariant comparison of module composition phases |
+| SymTFT junction network | Compatibility of transported boundary choices around cycles |
+| Higher-dimensional gluing | Agreement between different decompositions of the same contraction |
+
+The C76 result is particularly relevant.
+
+At two boundary sites, with composition data \(B_p(g,h)\), form
+
+\[
+R_p(g,h)=\frac{B_q(g,h)}{B_p(g,h)}.
+\]
+
+The closed comparison gives
+
+\[
+\boxed{
+R_p(b,a)R_p(a,ba)
+=
+R_p(ab,a)R_p(a,b)
+=
+(-1)^t
+}
+\]
+
+The two sites supply each other's reference. Local rephasings cancel around the comparison.
+
+The previous investigation checked **4,608 eligible comparisons across 216 cases**.
+
+The C76 twist and the Jones sign are distinct mathematical quantities. Their common feature is that a relationship surviving a closed comparison can disappear under a weaker observation.
+
+That distinction is central to extending this work toward higher categories, knotted surfaces and gluing along boundaries. The synthesis incorporates the relevant hypotheses from [Reisch's twice-extended 4D TQFT](https://arxiv.org/abs/2612.28058), [Gorantla and Hsin's SymTFT investigation](https://arxiv.org/abs/2612.23322), and [Guicardi, Guo and Ji's recoupling framework](https://arxiv.org/abs/2612.21266).
+
+---
+
+# VIII. What is actually irreducible?
+
+My strongest conclusion after synthesizing the session is this.
+
+**A distinction can survive in the relationship between an ending and its beginning even when every relationship observable inside the ending is unchanged.**
+
+The three-site calculation demonstrates this explicitly.
+
+\[
+(a,a,b)\longrightarrow(c,c,b)
+\]
+
+Both configurations have identical internal comparison patterns.
+
+Both have two equal participants and one different participant.
+
+Both remain equivalent under every subsequent operation observed solely through those internal comparisons.
+
+Yet one has returned to the origin and the other has not.
+
+The closure exposes the difference.
+
+That is a precise mathematical mechanism connecting otherness, persistence, memory, composition, reference, sign, braiding and information geometry.
+
+## What remains unearned
+
+I have preserved the restriction you insisted upon throughout this session.
+
+Charge and otherness alone still do not logically force:
+
+- An encounter to occur.
+- The successful three-contact triangle.
+- The continued availability of corresponding sites.
+- The ability to compare an ending to its beginning.
+- The particular correspondence between arbitrary physical representations.
+
+Assuming any of those without justification would overstate the result.
+
+**What we have established is that once the triangle response is realized, the actual encounter law already contains the quaternion dynamics we were seeking.** No separate sign register, imposed anticommutation relation or independently postulated quaternion multiplication is needed in that construction.
+
+---
+
+## Verification and complete research package
+
+The new calculations passed independent checks across all **1,152 joint effects**, their **31,104 input-triple evaluations**, the signed diagram calculation, the 24-effect correspondence, the shorter quaternion generators and the counterexample under every suffix class.
+
+The new proofs are written mathematical deductions supported by exact computation. They have not been formally checked in Lean. I verified the interactive controls computationally without launching a browser, so the rendered layout remains visually uninspected.
+
+Of the 1,495 entries in the earlier five research manifests, 1,493 matched exactly. The only differences were two browser-test flag edits. All mathematical source and result entries matched. I preserved every preceding study and frozen input.
+
+| Deliverable | Contents |
+|---|---|
+| [Interactive research edition](</Users/will/Developer/obelisk-v6-wt/encounter-to-closure-dec18/index.html>) | Nine chapters, two appendices, 359 rendered mathematical expressions and two interactive experiments |
+| [Complete synthesis](</Users/will/Developer/obelisk-v6-wt/encounter-to-closure-dec18/README.md>) | The foundational objects, dependencies, models, theorems and physical interpretation |
+| [New mathematical proof](</Users/will/Developer/obelisk-v6-wt/encounter-to-closure-dec18/Bridge.md>) | Three-site minimum, quaternion emergence, signed closure decoder, maximality and counterexamples |
+| [Every word of the session](</Users/will/Developer/obelisk-v6-wt/encounter-to-closure-dec18/Session.txt>) | Chronological, verbatim conversational record |
+| [Verification results](</Users/will/Developer/obelisk-v6-wt/encounter-to-closure-dec18/verify.log>) | Exact arithmetic and independent diagram checks |
+| [Optimal measurement results](</Users/will/Developer/obelisk-v6-wt/encounter-to-closure-dec18/queries.log>) | Response ranks, minimum panels and decision trees |
+| [Source register](</Users/will/Developer/obelisk-v6-wt/encounter-to-closure-dec18/Sources.md>) | Provenance, historical corrections, evidence boundaries and reproduction instructions |
+
+The single most consequential equation from this synthesis is
+
+\[
+\boxed{
+P=LRR,\quad Q=RRL
+\quad\Longrightarrow\quad
+P^2=Q^2=(PQ)^2=-I
+}
+\]
+
+under the identified three-charge encounter law.
+
+**The experiment that determines how the participants respond is itself one of the generators of the emerging quaternion structure.**
+
+

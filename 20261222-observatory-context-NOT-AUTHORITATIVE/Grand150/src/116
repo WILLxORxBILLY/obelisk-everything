@@ -1,0 +1,536 @@
+1 116.1.14 U read [https://chatgpt.com/share/6b02179f-4ec4-83ea-b4b5-931684868c19](https://chatgpt.com/share/6b02179f-4ec4-83ea-b4b5-931684868c19)
+how exactly would you go about finding obelisk's alpha?
+
+2 116.1.15 C I’ll read the shared chat and check how the canon and research notes define alpha. Then I’ll lay out what I’d calculate and what would count as finding it.
+3 116.1.59 C ::browser-complete{title="Read shared geometry discussion"}
+4 116.1.69 A I’d look for Obelisk’s alpha in **choosing which relationship to measure before the outcome is known**. The first real question I’d give it is this: *Can the shape of the options surface before earnings tell us whether this stock will be unusually sensitive to revenue, margin, or guidance when the report lands?* That gets closer to your original question than forecasting whether the stock goes up. As you put it on 15 November 2026, “well after all that's alpha: knowing where to look in the first place”. [Earnings protocol and source quotation](/Users/will/Developer/obelisk-v2/lab/specs/iv-hunt-protocol.md)
+
+The shared chat gives a precise reason this might work. A weak reading \(\Delta\) and a reference polarity \(R\) can each look like noise while their product \(R\Delta\) has a reproducible sign. Ordinary correlation recovers that signal once someone supplies the right pairing. **The part Obelisk has to earn is supplying that pairing in advance, reliably enough to save observations or improve a forecast.** Canon gives each cell two ordered setpoints on one meridian. The choice of what those setpoints measure, and what supplies their polarity, is experimental. [Shared chat](https://chatgpt.com/share/6b02179f-4ec4-83ea-b4b5-931684868c19) · [Canonical pairing theorem](/Users/will/Developer/obelisk-v2/canon/fields.md)
+
+Here’s how I’d hunt for it.
+
+1. **Start with the negative result we already have.** On the synthetic log-periodic task, the cone’s log-spaced comparisons scored **0.781 AUC**, random pairs **0.844**, and the detector given the signal’s known form **0.909**. Across 32 seeds, the cone bank never beat random pairs on that task. That result changes where I’d spend the next week. I’d move from *how densely should we sample near the apex?* to *does a particular correspondence carry information that disappears when we break it?* [Stage 1 results](/Users/will/Developer/obelisk-v2/lab/geometry_fit/RESULTS.md)
+
+2. **Write down one correspondence that can be wrong.** For the earnings experiment, I’d begin with the existing strike ordering outward from at-the-money, with puts and calls on separate meridians. My first candidate would be a signed change in the shape of one wing: for a fixed inner and outer strike, measure outer-minus-inner residual implied volatility, then compare that spread across two pre-print snapshots. A broad parallel rise cancels. A wing that steepens carries a sign. Before opening the test outcomes, freeze the strike pairs, snapshot times, quote-quality rules, and how the readings combine. Give every comparator the same quotes, timestamps, and absolute volatility level. This is a proposed extension to the existing single-snapshot experiment. [Existing construction](/Users/will/Developer/obelisk-v2/lab/specs/iv-hunt-protocol.md)
+
+3. **Make the forecast answer “what will it move on?”** Start with revenue and margin for companies where both have timestamped pre-print expectations. Before each held-out print, have each method publish two sensitivities: its predicted return response to a one-standard-deviation surprise in each quantity. Once the report lands, feed the *same realized surprises* to every frozen forecast and score the resulting return predictions. The decisive comparison is whether allowing the pre-print surface reading to change those sensitivities reduces held-out error beyond a model that already knows the company, its historical sensitivities, and standard surface factors. That measures advance knowledge about **what the price responds to**. Because revenue and margin surprises can travel together, I’d also report performance on prints where they point in opposite directions. Those are the cases where choosing the relationship changes the call. The score establishes predictive sensitivity, with causal attribution still open.
+
+4. **Build the ordinary mathematical equivalent and try to tie it.** Give one comparator the exact same wing spreads under their usual names. It should reproduce the Obelisk calculation to numerical precision. Then give a second comparator the same measurement budget and let it select its own pairs on training data. Include a covariance-aware model over the raw surface and a conventional multiscale model. Finally, scramble the proposed correspondence while preserving wing, strike separation, quote quality, and observation count. If the ordinary wing-spread implementation ties, we know exactly what the readout computes. If Obelisk’s *advance choice* also beats the learned and conventional choices on future prints, especially with fewer training events, we have located a practical advantage and can say what produced it.
+
+5. **Set the decision rule before seeing the answer.** Use earlier dates for discovery, a later period once for confirmation, and reserve issuers for a transfer check. Choose one primary score, such as reduction in mean squared return error against the strongest comparator selected on validation. Set a minimum worthwhile gain in advance, report a paired uncertainty interval that accounts for shared dates and recurring issuers, and count each earnings event once regardless of how many cells read it. If the gain survives, remove one ingredient at a time: polarity, the fixed anchor, the same-wing restriction, and persistence across snapshots. Then repeat the surviving rule on fresh events. The ingredient whose removal reliably erases the gain is the best answer to *where the alpha lives*.
+
+I’d keep the existing earnings hunt intact. Its three targets—direction, exceeding the implied move, and a tail move—ask whether there is predictive information in the residual smile. The sensitivity experiment asks a different question and deserves its own untouched outcomes. If ordinary spreads explain the entire gain, we’ve found a useful market signal. If Obelisk repeatedly selects the informative spread **before** a conventional method can learn which one matters, at the same data and measurement budget, that is the result I’d call Obelisk’s alpha.
+5 116.1.81 U 
+# Files pasted by the user:
+
+## "see this session in codex https://chatgpt.com/share/6b020d11-42d0-83ea-85f3-613…": /Users/will/.codex/attachments/cabf7c56-f081-4443-85f9-a3cba8de92a0/Pasted text.txt
+
+## My request:
+see this session. i think it might be on the same page as your findings
+
+6 116.1.82 C I’ll read the pasted session and compare its proposed experiment with the alpha test we discussed.
+7 116.1.107 C ::browser-complete{title="Checked the source discussion"}
+8 116.1.117 A Yes. The two sessions converge on a specific idea: **Obelisk’s candidate alpha is knowing which measurements to read together before you see the outcome.** The pasted session narrows that idea. It gives evidence against one proposed rule for choosing measurements and a concrete way to test another.
+
+**What we already learned:** I was citing this same T0/T1 run in my earlier answer, so it counts as one finding. Even with a known endpoint and a signal organized around it, the apex-centered log ladder scored **0.781 AUC** on oscillation detection, versus **0.844** for random pairs. On ordinary change points, moving the gaps elsewhere preserved the ladder’s performance. For those tasks, the range of separations mattered more than anchoring them at the apex. I’d lower the priority of log spacing on that evidence. [Stage 1 results](/Users/will/Developer/obelisk-v2/lab/geometry_fit/RESULTS.md)
+
+**What the pasted session adds:** It reports a planted three-strike interaction that the Obelisk reading picked up at **0.674 AUC**. The raw-residual reading scored **0.503**, and generic same-size interactions scored **0.537**. There’s a precise reason that comparison matters. The raw reader is a linear logistic model over individual strike residuals. The Obelisk reader also receives products of neighboring residuals, including the kind of triple used to plant the signal. That establishes that the experiment can detect this interaction at the tested strength. The **0.503** tells us what the linear reader missed. It leaves open what a conventional nonlinear reader could recover from those same nine numbers. [Pasted session](</Users/will/.codex/attachments/cabf7c56-f081-4443-85f9-a3cba8de92a0/Pasted text.txt>) · [Feature implementation](/Users/will/Developer/obelisk-v2/lab/iv_hunt/hunt.py:121)
+
+**The comparison I’d add is ordinary strike adjacency.** On a single ordered wing, a cone cell in this experiment selects a contiguous interval of strikes. An options researcher can enumerate those same intervals from the strike grid and get identical features. That gives us an exact check on what the cone contributed. The more revealing comparison is whether its rule—keep strikes on one side of at-the-money and combine contiguous stretches—beats a domain-informed reader allowed to choose same-wing **and cross-wing** interactions on training data, with the same feature budget. If Obelisk reaches the same accuracy with fewer labeled earnings events, that would put a number on the value of knowing where to look. I’d preserve the sealed analysis and register that comparison separately. [Sealed earnings protocol](/Users/will/Developer/obelisk-v2/lab/specs/iv-hunt-protocol.md)
+
+There’s also a substantive difference between the two proposals. The sealed study asks **whether the shape of the smile predicts the size, direction, or tail of the earnings move**. My proposed follow-up asks **whether that shape tells you in advance which piece of the report the stock will respond to**. A surface could identify a revenue-sensitive print even when the revenue surprise itself is unpredictable and directional AUC stays at 0.50. So a null on direction would still leave your original intuition alive. The sharpest test would be prints where revenue and margin surprise in opposite directions: publish the predicted sensitivities before the print, then see whether knowing which one to weight improves the return forecast.
+
+My read is that **same-wing, higher-order structure is now a concrete candidate; apex-centered log spacing has taken a real loss; and the market evidence is still open.** The planted test tells us the instrument can register the effect. Real prints and a strong conventional interaction model can tell us whether Obelisk picked a useful place to point it.
+9 116.1.126 U so how should i follow up in that session?
+
+10 116.1.127 A I’d send this in that session:
+
+> Finish the sealed earnings run as written. The planted test showed that the reader can recover a three-strike interaction when we put one there. What I want to learn from real prints is whether Obelisk chose a useful relationship in advance. Report all three targets against every sealed control, with the paired uncertainty intervals.
+>
+> For the follow-up, write down the test before looking at those results. First, build the same contiguous same-wing features directly from strike order and verify that the predictions match. Then give a competing model the same quotes, training events, feature budget, and interaction orders, and let it choose among contiguous, noncontiguous, and cross-wing relationships using training data alone. Compare them on fresh held-out events, including how many labeled prints each needs to reach the same accuracy. If there’s a gain, tell me which choice earned it: staying on one wing, using neighboring strikes, or multiplying their residuals.
+>
+> I also want a separate test of the original earnings intuition: **before the print, can the surface tell us whether the stock will respond more to a revenue surprise or a margin surprise?** First check whether we have timestamped pre-print expectations for both. The revealing cases are prints where the two surprises point in opposite directions. A null result on stock direction in the sealed run should leave that question open.
+11 116.1.136 U sent. i want you to think about this in terms of ontology. what if the A were fixed to be a certain semantic domain space. the interior would obviously be filled as the ontological space, the exterior as the semantic space, and the boundary being the mapping between the two. how would this work? and do you agree with my framing here?
+
+12 116.1.137 C I’ll check how the canon defines \(A\), the two fields, and their boundary, then work through an example where the ontology stays fixed and the language changes.
+13 116.1.155 A Yes. I think this works as a realization of Obelisk. **Fix \(A\) to establish which domain we’re talking about. Let the interior represent the distinctions that exist in that domain. Let the exterior represent the distinctions people make when they talk about it. Use the boundary to ask which distinctions survive the passage from one to the other.**
+
+I’d sharpen one part of your framing. If *semantic space* means expressions together with their context and patterns of use, then I agree it belongs on the exterior. If it means what those expressions mean *about the domain*, then some of what you’re calling semantics happens **at the boundary**. That’s where the model connects an expression to the domain states it describes, rules out, or leaves open. That distinction gives the boundary actual work to do.
+
+Take a small domain where we can see all the pieces: **software rollouts**.
+
+| Part of Obelisk | What it would mean here |
+|---|---|
+| **\(A\)** | Fix the scope in advance: availability of a specified feature to a defined customer population in production. The scope stays fixed while the rollout and the language around it change. |
+| **Interior** | The ontology distinguishes a feature, a deployment, a customer, and an enablement event. It specifies relations such as *deployed to* and *enabled for*. An interior configuration instantiates those relations: the code is deployed, and 5% of eligible customers have the feature enabled. |
+| **Exterior** | Engineers say “deployed,” release notes say “rolling out,” and a salesperson says “live.” An exterior configuration captures which expressions are used, by whom, about which feature, and when. |
+| **Boundary** | In a given context, which interior states are compatible with “live”? Does the speaker commit to production deployment, availability to some customers, or availability to this particular customer? |
+
+The boundary mapping would be **many-to-many**. Several expressions can describe the same rollout. The same expression can describe several rollouts. And there’s a further distinction worth preserving: we may understand exactly what someone meant and still find that the claim was false. If sales tells a customer “it’s live for you,” the interpretation can be clear even when the enablement record contradicts it. A working boundary therefore needs to support two questions: *What did this expression commit the speaker to?* and *Does the independently observed domain state satisfy that commitment?*
+
+**Here’s where the cone itself could enter.** Pick one meridian for customer reach. In this realization, let boundary height index increasingly demanding reach thresholds. Two setpoints on that meridian might ask whether at least 5% and at least 90% of eligible customers have access. The exterior cell indexed by that pair now poses a concrete question: **does this expression distinguish crossing the first threshold from crossing the second?** You could estimate the answer from timestamped statements paired with independently recorded rollout states. The geometry supplies the ordered pair. We supply the meaning of the meridian, the height scale, and the evidence used to read it. That division fits canon, which fixes \(A\) externally and gives each cell two setpoints on one shared boundary while leaving the coupling open. [Reference §§1, 3](/Users/will/Developer/obelisk-v2/canon/reference.md) · [Fields §§2–3](/Users/will/Developer/obelisk-v2/canon/fields.md)
+
+**The alpha I’d look for here is a change in what a familiar expression lets you infer.** Imagine two quarters with the same frequency of “live” and the same distribution of rollout sizes. In the first quarter, sales uses “live” almost exclusively after broad availability. In the second, it starts using “live” as soon as the first cohort gets access. A dashboard of word frequencies can stay flat. A dashboard of rollout sizes can stay flat. Yet the answer to a consequential question—*can this customer use the feature?*—has changed for anyone relying on that word. The signal lives in the changing correspondence between the two fields.
+
+I’d test that with a plain expression-by-rollout table first. It should detect the simple example. Obelisk earns a role if its setpoint pairs help locate **which distinction stopped being communicated**, with fewer labeled examples or earlier on a new team. That’s the part of your framing I find strongest: it lets you investigate where language preserves the structure of a domain, where it collapses distinctions people care about, and when that relationship changes.
+14 116.1.164 U ok so how would you actually test this on real data? pick a domain where we can observe both sides independently and show me exactly what the cone would have to do better than a plain table.
+
+15 116.1.167 C I’ll look for a public archive where someone describes a condition and a separate instrument measures it. I’ll match a real example and specify what both the table and the cone would get to see.
+16 116.1.191 C I found a cleaner test in baseball. Each taken pitch has a tracked location and a separately recorded umpire call. I’ll use one day to estimate the call rates and the next day to test whether pairing pitches across the plate edge helps.
+17 116.1.213 A I tested this on **called balls and strikes in Major League Baseball**. It gives us two independently recorded sides of the same event: cameras measure where a pitch crossed the plate, and the umpire calls it a ball or a strike. **In a two-day pilot, the plain table beat the cone pairing.** The result shows exactly what assumption the cone made and where it cost accuracy. [Statcast field definitions](https://baseballsavant.mlb.com/csv-docs) · [MLB strike-zone definition](https://www.mlb.com/glossary/rules/strike-zone)
+
+### What the two sides mean
+
+I fixed \(A\) to **how MLB umpires apply “strike” to pitches the batter takes near a side edge of the plate**. The interior observation is the tracked pitch location relative to the plate and the batter’s zone. The exterior observation is the recorded call. The boundary mapping is the probability that an umpire says *strike* at a given physical location. This tests one narrow piece of your ontology idea: how people apply a stable category to independently observed cases.
+
+I used a fixed reference edge **10 inches from plate center** as an approximate ball-center cutoff. I kept pitches within four inches of that edge and in the middle half of the batter’s recorded zone height, so the top and bottom edges had less influence. The 10-inch choice is mine. The official rule concerns whether any part of the ball crosses the zone, so this experiment measures the application of the word *strike* without declaring any individual call incorrect. [MLB rule](https://www.mlb.com/glossary/rules/strike-zone) · [Pilot code](/private/tmp/obelisk_pitch_pilot.py)
+
+### The table and the cone got the same pitches
+
+| Reader | How it predicts the next call |
+|---|---|
+| **Plain table** | Split pitches by left or right edge, inside or outside, and distance from the edge in one-inch bands. In each of the 16 bins, estimate the strike rate with one added strike and one added ball. |
+| **Cone pairing** | Give each edge its own meridian and let boundary height increase with signed distance across that edge. Choose two setpoints equally far inside and outside. To predict a strike just inside, pool **strikes inside** with **balls outside** at the matching distance. Use the complementary probability outside. |
+
+The cone reader makes a bet: **how readily an umpire calls a strike one inch inside tells us how readily they call a ball one inch outside.** If that correspondence holds, a pitch on either side teaches us about both, which should help when observations are scarce. The choice to mirror the setpoints and pool opposite calls is a proposed reading of Obelisk. Canon supplies the ordered pair of setpoints and leaves the observation rule open. [Canonical pairing theorem](/Users/will/Developer/obelisk-v2/canon/fields.md)
+
+### What happened on real pitches
+
+I trained on **298 qualifying pitches from 15 games on May 17, 2024**, then predicted **240 pitches from 14 games on May 18**. I scored each prediction by its squared error against the actual call, the Brier score. Lower is better. [May 17 pitch data](https://baseballsavant.mlb.com/statcast_search/csv?all=true&type=details&player_type=pitcher&game_date_gt=2024-05-17&game_date_lt=2024-05-17&hfGT=R%7C) · [May 18 pitch data](https://baseballsavant.mlb.com/statcast_search/csv?all=true&type=details&player_type=pitcher&game_date_gt=2024-05-18&game_date_lt=2024-05-18&hfGT=R%7C)
+
+| Reader | Next-day Brier score |
+|---|---:|
+| Plain table | **0.1258** |
+| Cone pairing | 0.1474 |
+
+One pair shows why the distinction matters. On the catcher’s right, within the first inch **inside** the reference edge, umpires called **14 of 17** pitches strikes on the training day. In the matching inch **outside**, they called **12 of 25** strikes. The table predicted **79% inside and 48% outside** after smoothing. The paired reader predicted **64% and 36%**. On the next day the actual counts were **9 of 11 inside and 8 of 12 outside**. In these bins, pairing pulled both predictions down when the table was already closer. That illustrates the cost of assuming the chosen physical edge is also the center of the umpire’s distinction. [Calculation](/private/tmp/obelisk_pitch_pilot.py)
+
+### What would count as alpha
+
+I’d make the full test about **how quickly we can learn where a particular umpire draws the line**. Using earlier seasons for development, freeze the pairing rule, then give each reader the same first 25, 50, or 100 qualifying calls from each umpire in a held-out season. Have both predict that umpire’s later calls. Give the table the same historical league rates and compare against a smooth location model that can learn an offset from the physical edge. Score the same future pitches, with uncertainty estimated over umpires and games.
+
+The result I’d care about is concrete: **can Obelisk predict an umpire’s later calls from 25 observations as accurately as the table can from 100, and does that gain survive comparison with the smooth model?** An ordinary table programmed with the identical pairing rule will reproduce the cone calculation exactly. What Obelisk can earn is credit for choosing, in advance, **which observations can teach you about each other**. In this pilot, its first choice made the predictions worse. That’s a two-day result about one choice, and a useful constraint on the next one.
+18 116.1.222 U ok run the full umpire test. can obelisk learn where an umpire actually draws the line from 25 calls as well as the table can from 100? give the smooth model the same data and see who wins on later games.
+
+19 116.1.223 C I’ll freeze the comparison before scoring later games, match pitches to home-plate umpires, and give all three readers the same historical data. I’ll report both the 25-versus-100 result and the head-to-head result at equal call counts.
+20 116.1.375 C I fixed the test on 2025, with 2023–24 used for league rates and tuning. I also found records of midgame plate-umpire changes and will exclude those games so each call is attributed to the right person.
+21 116.1.496 C The pitch archive contained conflicting copies of some 2025 records, so I’m using MLB’s own exports for all three seasons. The frozen mirror rule also has a testable limitation: it can learn how sharply calls change around ten inches, but its symmetry pins the midpoint there. The smooth model can move that midpoint for each umpire.
+22 116.1.730 C I verified that the 2025 exports cover all 2,430 scheduled regular-season game IDs. The scoring code also reproduces the pilot’s inside/outside probabilities. All three readers will be scored on exactly the same later pitches for each umpire.
+23 116.1.824 C The held-out scoring is complete. The smooth model had the lowest error at 25, 50, and 100 calls. I also checked the estimated boundary locations directly: the fixed ten-inch reference was competitive on location error, even though the mirrored reader gained almost nothing from an umpire’s own calls.
+24 116.1.853 A **The smooth model won.** With 25 calls from an umpire, it predicted that umpire’s later calls more accurately than the plain table did with 100. The mirrored Obelisk reader did **not** establish that its 25 calls were as good as the table’s 100.
+
+I tested **84 umpires on 33,908 pitches in 1,888 later games** from the 2025 regular season. All three readers received the same 2023–24 historical pitches. For each umpire, they learned from the first 25, 50, or 100 qualifying calls and predicted the identical set of games played after call 100. The test covered taken pitches near the left and right edges of the plate. [Protocol](/Users/will/Developer/obelisk-v2/lab/umpire_boundary/protocol.md)
+
+| Early calls per umpire | Plain table | Obelisk mirror | Smooth model |
+|---:|---:|---:|---:|
+| 0 | 0.11369 | 0.11485 | **0.11205** |
+| 25 | 0.11345 | 0.11484 | **0.11118** |
+| 50 | 0.11325 | 0.11482 | **0.11051** |
+| 100 | 0.11279 | 0.11485 | **0.10945** |
+
+Lower Brier scores mean better probability predictions. Each umpire counts equally.
+
+- **Obelisk 25 vs. table 100:** Obelisk’s error was **0.00205 higher**. The paired 95% interval ran from **−0.00059 to +0.00479**. That leaves the direction uncertain and misses the practical-equivalence criterion I set before scoring: an upper bound below **+0.001**.
+- **Smooth 25 vs. table 100:** The smooth model’s error was **0.00161 lower**, with a paired 95% interval of **0.00094 to 0.00229 lower**. It won for **60 of 84 umpires**. Its league curve already gave it a head start, and its predictions improved further as it saw each umpire’s calls. [Full comparisons](/Users/will/Developer/obelisk-v2/lab/umpire_boundary/scores.json)
+
+**Where the umpire actually draws the line gives a different answer.** Across 166 umpire-sides, Obelisk’s median error in locating the later games’ estimated 50% strike point was **0.387 inches**. That beat the 100-call table’s **0.451 inches**. But Obelisk got exactly **0.387** with zero calls, 25 calls, and 100 calls. Pairing equidistant inside strikes with outside balls mathematically pins its midpoint at ten inches. It can learn how sharply calls change around that point. It cannot learn that a particular umpire draws the line half an inch farther out. The smooth model could move its midpoint, and its location error fell from **0.485 to 0.389 inches** as it saw 100 calls. [Boundary estimates](/Users/will/Developer/obelisk-v2/lab/umpire_boundary/boundaries.csv)
+
+For your ontology framing, that distinction matters. **A fixed reference can be a good guess about where people apply a category while still concealing how their usage differs.** Here, the ten-inch reference was useful. The measurable gain on later calls came from allowing the mapping between physical position and the word *strike* to shift by umpire.
+
+The run reproduced exactly, all three repository checks passed, and the work is uncommitted. [Full report and reproduction instructions](/Users/will/Developer/obelisk-v2/lab/umpire_boundary/RESULTS.md)
+25 116.1.862 U so the feedback loop is the machine learning part: where the cells themselves within the boundaries of their setpoints to the cone continuously update the interior space. are you factoring this in?
+
+26 116.1.865 A **No. I tested a reader that learned an umpire’s call frequencies, but I left out the feedback loop you’re describing.** Each early call updated counts for a pair of setpoints. The next pitch was still interpreted against the same ten-inch line. There was no changing interior state that one cell could update and another cell could subsequently read. The result stands for that mirrored reader. I was too broad in treating it as a test of how Obelisk learns an umpire.
+
+I understand your proposal this way: **the cell and its two setpoints stay fixed. What the cell expresses can change. Its activity updates the interior through the portion of the boundary its setpoints delimit. The changed interior then affects what cells express on the next observation.** The machine-learning part is the rule governing that round trip. The geometry determines which cells can contribute to an update and which other cells can feel it. Canon supplies the fixed cells and setpoints and leaves that update rule open. [Canonical fields and pairing](/Users/will/Developer/obelisk-v2/canon/fields.md)
+
+Take a pitch half an inch outside the reference. Suppose the current interior predicts a 30% chance this umpire calls it a strike. The umpire calls *strike*. In one concrete implementation, the discrepancy is \(1-0.30=+0.70\). The active cell writes a fraction of that discrepancy into the interior over its setpoint span. **The revealing observation is the next pitch at a nearby location the umpire hasn’t called yet.** If its cell reads an overlapping part of the interior, its strike probability should already have risen. Repeated calls can move the estimated 50% line outward while every cell, setpoint, and the reference itself stays put. What changes inside is the model’s estimate of this umpire’s practice. The plate and the official rule stay fixed.
+
+That also changes what I’d test. I’d give all readers the same initial state and the same chronological calls, with each prediction recorded **before** revealing the call. I’d compare the full loop with two controls: the identical model with interior writes disabled, and a conventional online smoother allowed to spread the same update to nearby positions. At call 25 I’d freeze a copy of each model for the original later-games comparison. Separately, I’d score the live models as feedback continues.
+
+The decisive question is now sharper: **after one cell receives feedback, does the setpoint geometry tell us which *other* cells should change their predictions, and by how much?** The umpire run answered who predicted better with a fixed mirror. It left that question open.
+27 116.1.874 U yes of course that is the whole point of each cell casting a unique area of emittance onto the cone boundary: that is the area of the interior that it should continuously have a feedback loop with. 
+
+28 116.1.877 C I’ll check how the repo describes a cell’s footprint so I can correct the umpire test design without substituting another assumed shape.
+29 116.1.898 A I missed the area in two ways. The umpire reader reduced each cell to two point readings. My follow-up expanded those points into a line segment, which still discarded the surface area the cell casts onto the cone.
+
+I understand your mechanism this way: **each fixed cell has its own footprint on the cone boundary. Through that footprint, the cell acts on the corresponding interior and receives a response from the interior it helped change. That response shapes what the cell emits next.** The setpoints constrain where this happens. The interior has state of its own, so even the *same* cell, activated in the *same* way later, can receive a different response because of what happened in between. Where two footprints overlap, one cell can also change what another subsequently encounters.
+
+That gives us a concrete test. Start two copies from the same interior state. Let one cell emit in only one copy. Then probe three cells identically in both copies: the original cell, a cell whose footprint partially overlaps its footprint, and a cell whose footprint is disjoint. Measure **where the interior changed, which cells receive a different return, and whether that return changes their next emission**. The immediate read tests the footprint. Later reads can reveal propagation through the interior. On real data, the competitive question is whether the actual footprint predicts that transfer better than an equally sized shifted footprint or a learned smoother.
+
+The umpire result still tells us the smooth model beat the fixed mirror on later calls. **We haven’t measured how your feedback mechanism performs on those calls.** I added that distinction to the [umpire report](/Users/will/Developer/obelisk-v2/lab/umpire_boundary/RESULTS.md).
+30 116.1.907 U ok run the umpire test with the actual feedback loop. show me that a cell changes the interior through its footprint and that the return changes what it emits next. does that beat the smooth model on later games with the same 25 calls?
+
+31 116.1.910 C I’ll check what the project specifies about the footprint, make any remaining implementation choices explicit, and run both tests: the causal check on the loop and the later-game comparison against the smooth model.
+32 116.1.938 C I’m using a two-dimensional cast on the cone surface, with each patch connected to two depths inside. The cast angle and depth weights are experimental choices. I froze them before fitting and kept the previous smooth model, 25 calls, and later games as the benchmark.
+33 116.1.975 C The loop changed the interior and the next emission. On later games it also edged the previous smooth model, but disconnecting the return during learning scored slightly better still. I’ll include those controls alongside the pitch-by-pitch evidence so the two findings are distinguishable.
+34 116.1.1022 A **Yes. With the same first 25 calls per umpire, the footprint loop narrowly beat the previous smooth model on later games.** Its Brier score was **0.111019** versus **0.111178** across 33,908 pitches in 1,888 games. Lower is better. The paired 95% interval put the improvement between **0.000047 and 0.000281**, and the loop won for 52 of 84 umpires.
+
+### Did the interior change the next emission?
+
+Yes, in the implemented model. I replayed a real called ball from March 27, 2025. The cell initially assigned the pitch a **38.11%** strike probability. The ball call drove a negative emission through **774 surface tiles**, changing **1,548 interior addresses** at two depths. Every address outside the footprint stayed unchanged.
+
+I then gave the cell the **identical stimulus** on two copies of that post-write interior. With the return connected, the next emission changed from **−0.38108 to −0.37224**. With the return disconnected, it stayed at **−0.38108**. The changed interior also lowered an overlapping cell’s strike probability from **92.29% to 92.15%**. A disjoint cell stayed at **50.39%**. [Intervention traces](</Users/will/Developer/obelisk-v2/lab/umpire_boundary/feedback/scores.json>)
+
+![The writer’s footprint overlaps a neighboring cell on the cone surface. The opposite-side probe is disjoint.](/Users/will/Developer/obelisk-v2/lab/umpire_boundary/feedback/footprint.png)
+
+### What earned the predictive gain?
+
+| Reader after 25 calls | Later-game Brier |
+|---|---:|
+| Historical model with interior writes disabled | 0.112047 |
+| Previous smooth model | 0.111178 |
+| Full footprint loop | 0.111019 |
+| Same footprint writes, return disconnected during emission | 0.110975 |
+| Online update shared across the whole plate side | **0.110811** |
+
+**Writing into a persistent interior helped. The return demonstrably changed the cell’s behavior, but that change slightly worsened prediction in this test.** Disconnecting the return while retaining the writes improved Brier by **0.000044**. Sharing each update across the whole plate side did best. The ordered footprints also beat shuffled footprints, so which cells shared an update mattered.
+
+I chose the cast angle, penetration depths, and emission rule for this realization. I froze those choices before scoring it, though the 2025 benchmark had already been examined. The result establishes the loop’s operation and its narrow win over the original smooth model. The controls leave the proposed predictive advantage of the return itself unproven. All repository checks passed; the work is uncommitted. [Full report and reproduction instructions](/Users/will/Developer/obelisk-v2/lab/umpire_boundary/feedback/RESULTS.md)
+35 116.1.1031 U okay so what does this tell us? how should we carry out further testing?
+
+36 116.1.1034 A **The test gives us a working mechanism and a narrower hypothesis about its value.** A cell changed the interior through its footprint. An overlapping cell read back some of that change, a disjoint cell read back none, and the original cell emitted differently when given the same stimulus again. That establishes the feedback loop in the implementation.
+
+The baseball result tells us something different. With 25 calls, the full loop narrowly beat the previous smooth model. But **the biggest predictive gain came from letting one observation update many future predictions**. Sharing the update across the whole plate side scored best. Keeping the local footprint and disconnecting the return during emission also improved slightly on the full loop. So far, baseball rewards sharing experience, but gives us little reason to favor this particular footprint or return law. [Full results](/Users/will/Developer/obelisk-v2/lab/umpire_boundary/feedback/RESULTS.md)
+
+There’s a feature of the test that matters for what we do next. The umpire reader used **horizontal position and plate side**. We restricted vertical position to the middle half of the zone, then discarded it. So although each simulated footprint covered a two-dimensional area, the baseball observations only varied along one coordinate on each side. In fact, a calculation using just the overlap between pairs of footprints reproduced the full interior’s predictions to about \(10^{-12}\). That gives us a precise baseline for the next experiment.
+
+### 1. Give the footprint a genuinely spatial job
+
+I’d stay with baseball for one more test and use the **full perimeter of the strike zone**. Encode where the pitch crosses the perimeter as angle around the cone, and its signed distance inside or outside that perimeter as height. Fix that mapping before seeing results. Now pitches near the low-outside corner, upper edge, and inside edge can excite different, partially overlapping neighborhoods.
+
+The question becomes concrete: **after an umpire calls a low-outside pitch a strike, which later pitches should that teach us about?** The whole-side model spreads the correction broadly. A conventional two-dimensional smoother spreads it according to distance on the plate. Obelisk spreads it according to the cells’ footprint overlap. Give all three the same coordinates, historical data, and first 25 calls. Score them on the same later pitches. Also report results specifically where their predictions disagree, using a disagreement threshold fixed on development data.
+
+### 2. Test whether the return contributes anything beyond changing the update size
+
+In the example we traced, the negative emission became smaller after the cell read its own write. An ordinary learner can do that by reducing its learning rate. The previous return-disconnected control used the gain selected for the closed loop. For a fair contest, I’d let **each** select its own gain on development data. I’d also run an open-loop control with the same typical emission magnitude at each exposure, but without access to that umpire’s interior return.
+
+Then ask: **does knowing what this particular interior returned help determine the next write?** If the closed loop beats both controls, we have evidence for state-dependent feedback. If matching the update sizes erases the difference, we have identified what the return was doing in this realization.
+
+### 3. Separate the 25-call forecast from the continuously learning system
+
+The earlier test froze every reader after call 25. That answered your sample-efficiency question, but it stopped the loop just as later games began. I’d keep two scores:
+
+- **Frozen after 25:** How much did the first 25 calls teach the model about future games?
+- **Continuously updating:** Predict each subsequent call, record the prediction, reveal the call, then allow one update. Give every reader the same sequence and budget. How quickly does each pick up a local change, and how much does it disturb predictions elsewhere?
+
+I’d use 2025 to develop and debug this design, since we’ve already examined its results. Before opening a fresh, comparable evaluation set, I’d freeze the mapping, controls, tuning budgets, primary score, and smallest improvement worth pursuing. I’d keep the exact footprint-overlap calculation as an implementation check throughout.
+
+**My decision rule:** if Obelisk beats the tuned two-dimensional smoother on fresh games, and cutting the return removes that advantage, pursue the feedback mechanism. If the footprint wins with or without the return, pursue the geometry as a rule for deciding **where one observation should generalize**. If broad sharing wins again, close the umpire case with that finding. Each outcome tells us which part of Obelisk earned its place.
+37 116.1.1043 U ok run the full-perimeter umpire test. give the 2d smoother and the return-cut control their own tuning, then test on fresh games. does the footprint win after 25 calls or as it keeps learning, and does the return actually earn anything?
+
+38 116.1.1044 C I’ll freeze the perimeter mapping, scoring rules, and comparison models before evaluating fresh games. I’ll score both the frozen 25-call forecast and the continuously updating readers, with separate tuning for the smoother and the return-cut control.
+39 116.1.1056 C I’ll use 2022 as the fresh test season, with 2020–21 for league rates and tuning. Those games were outside the earlier studies, and this keeps training chronological. MLB changed both the pitch-location measurement and the challenge rules in 2026. [Statcast definitions](https://baseballsavant.mlb.com/csv-docs) · [MLB challenge rules](https://baseballsavant.mlb.com/abs?gameType=regular&level=mlb&year=2026)
+40 116.1.1150 C Tuning is complete. The 2021 data selected different footprint widths for frozen and continuous prediction, and the 2D smoother selected its widest tested bandwidth. Those settings are locked for the 2022 replay.
+41 116.1.1166 C The archive replay is complete. A source check found that MLB’s current export assigns some of the same pitches to neighboring perimeter bins. The model differences are small enough for that to matter, so I’ll repeat the locked procedure on MLB’s direct exports and report whether the conclusion holds.
+42 116.1.1417 C The direct-source build covers every eligible game, and all three spot checks now match MLB pitch for pitch, including the spatial bin. I’m checking the final scores and verifying that changing a later label cannot affect an earlier forecast.
+43 116.1.1437 A **The footprint had the lowest average error in both modes, but it did not establish a win over the independently tuned 2D smoother or return-cut control.** Continuing to learn helped all three models. The return mattered most when the footprint updated a wider area.
+
+I used 2020–21 for training and tuning, then tested on **130,076 pitches from 2,320 previously unused 2022 games and 95 umpires**. Every reader received the same first 25 calls per umpire and predicted the same later pitches. The live readers predicted each pitch before seeing its label. Lower Brier scores are better.
+
+| Reader | Frozen after 25 calls | Continuously learning |
+|---|---:|---:|
+| Footprint with return | **0.131641** | **0.128592** |
+| Independently tuned 2D smoother | 0.131668 | 0.128737 |
+| Independently tuned return-cut footprint | 0.131645 | 0.128758 |
+
+**After 25 calls**, the return’s estimated gain over the tuned cut control was **0.000004 Brier**. Even the upper end of its adjusted interval, **0.000011**, was below the **0.0001** threshold I set in advance for a meaningful gain.
+
+**As learning continued**, the footprint improved by **0.003050 Brier** over its frozen score. It beat the 2D smoother for **61 of 95 umpires** and the tuned return-cut control for **59 of 95**. Its average gains were **0.000145** and **0.000166**, respectively. Both adjusted intervals included zero, so this season leaves a small live advantage plausible and unresolved. [Scores and uncertainty intervals](/Users/will/Developer/obelisk-v2/lab/umpire_boundary/perimeter/RESULTS.md)
+
+**Did the return earn anything? Yes, within the wider-footprint configuration.** In a secondary check, I held the live footprint width, write gain, and memory retention fixed and disconnected only the return. Error worsened by **0.000817 Brier**. When the cut control got its own tuning, it chose a **narrower footprint** at the same gain and retention, recovering about **80%** of that loss. That’s the strongest finding for Obelisk here: the return helped regulate a write that reached more cells. A reader that wrote to fewer cells could recover most of the benefit. [Return-path check](/Users/will/Developer/obelisk-v2/lab/umpire_boundary/perimeter/diagnostic.json)
+
+I repeated the procedure on MLB’s direct exports after finding spatial-bin differences in a Statcast mirror. Both sources gave the same verdict on all four primary comparisons. The data and replay code are saved, all repository checks passed, and the work is uncommitted. [Full report and reproduction instructions](/Users/will/Developer/obelisk-v2/lab/umpire_boundary/perimeter/RESULTS.md)
+44 116.1.1447 U ok so is the return buying us the ability to write more broadly without overcorrecting? test that directly. sweep footprint width with the return on and off, give each its own tuning, and see where the difference shows up on fresh games.
+
+45 116.1.1450 C I’ll test the width-by-return interaction directly. At each width, I’ll tune the return-on and return-off readers separately, then measure both later-game prediction error and whether a write pushes nearby cells’ forecasts too far in the direction of the last call.
+46 116.1.1503 C I’ve set aside 2019 as the fresh season. The direct overcorrection test will replay the next pitch in another cell with the preceding write at full strength, half strength, or omitted. That lets us distinguish a write that reached more cells usefully from one that pushed their forecasts too far.
+47 116.1.1696 C The 2018 tuning is locked. Both readers chose 0.175 as their best live width. At the two broadest widths, both chose the same write gain, but the return-off reader chose to forget earlier writes faster. The 2019 test will show whether that adjustment was enough.
+48 116.1.1781 C On the fresh games, the return improved forecasts at both broad widths. But halving the most recent broad write made the next forecast worse, even with the return off. I’m checking how much of the return’s advantage remains when that write is omitted entirely.
+49 116.1.1816 A **The return made broad footprints more accurate, but the single-write test points away from immediate overcorrection as the explanation.** Even with the return off, a full broad write predicted the next cell better than a half write.
+
+I swept six widths, tuned write gain and memory retention independently for return on and off using 2018, then locked the settings. The fresh 2019 test scored **132,538 calls across 2,300 games and 93 umpires**. Each reader started with the same 25 calls per umpire.
+
+| Footprint half-span | Cells reached out of 512¹ | Live Brier gain from return |
+|---:|---:|---:|
+| 0.050 | 12 | −0.000121 |
+| 0.075 | 27 | +0.000121 |
+| 0.125 | 75 | **+0.000416** |
+| 0.175 | 165 | +0.000219 |
+| 0.225 | 276 | **+0.000368** |
+| 0.275 | 350 | **+0.000363** |
+
+¹ Average number receiving at least 10% of the writing cell’s own signal. Positive gains favor the return. Bold gains cleared zero after correcting for all six comparisons.
+
+The return’s average advantage was essentially zero at the two narrowest widths and **+0.000366 Brier** at the two broadest. The increase from narrow to broad had an adjusted interval of **+0.000222 to +0.000513**. Both readers still chose **0.175** on development, and that width scored best for both on fresh games. With learning frozen after 25 calls, the return gained only 0.000003 at the development-selected width. Its advantage emerged as calls accumulated.
+
+**What happened when we intervened on the write itself?** I held earlier history fixed and replayed the next eligible pitch in a different cell of the same game. At broad widths, halving the preceding write **worsened** Brier by 0.000060 with return off and 0.000062 with return on. The difference between those effects was about 0.000001, with an adjusted interval of −0.000007 to +0.000009.
+
+The most telling result came from an exploratory check. When I **removed that last write entirely** from both forecasts, the broad return advantage was still **+0.000370**, almost identical to the original +0.000366. That points toward the return improving **what the interior retains across many overlapping writes**. Which earlier writes account for that advantage remains open.
+
+[Full report and sweep chart](/Users/will/Developer/obelisk-v2/lab/umpire_boundary/width/RESULTS.md) · [Prespecified protocol](/Users/will/Developer/obelisk-v2/lab/umpire_boundary/width/protocol.md) · [Scores and intervals](/Users/will/Developer/obelisk-v2/lab/umpire_boundary/width/results.json)
+50 116.1.1825 U ok so which earlier writes are buying us the gain? on fresh games, remove overlapping writes in age bands with the return on and off. does the advantage come from recent calls piling up in the same area, or does it carry across games?
+
+51 116.1.1826 C I’ll separate earlier writes by age and by game, then remove each group from both readers’ forecasts. I’ll also check which games are still fresh and lock the comparisons before scoring them.
+52 116.1.1952 C The 2015 tuning picked the same broad-width settings as the previous study: equal write gain for both readers, with 98% retention per call for return on and 96% for return off. I’ll test the carryover two ways on 2016 games: hide earlier games’ writes at prediction time, and replay from an empty field at each game boundary so later emissions change too.
+53 116.1.2011 A **The return’s advantage showed up once overlapping writes had accumulated.** The last five eligible calls helped both readers about equally. The advantage became measurable at 6–15 calls back, and the largest effect came from writes at least 16 calls back in the same game. Earlier games contributed too, but the loop could rebuild most of its advantage from scratch each game.
+
+I tuned both readers independently on 2015, then tested the two broad footprint widths on **137,277 fresh calls across 2,320 games and 90 umpires in 2016**. With all writes present, the return improved Brier score by **0.000375** (adjusted interval **0.000275 to 0.000478**).
+
+| Overlapping writes removed from each forecast | Return advantage lost | Adjusted interval |
+|---|---:|---:|
+| Same game, 1 call back | −0.000001 | −0.000021 to +0.000019 |
+| Same game, 2–5 back | −0.000027 | −0.000075 to +0.000019 |
+| Same game, 6–15 back | +0.000115 | +0.000042 to +0.000188 |
+| Same game, 16+ back | **+0.000713** | +0.000586 to +0.000835 |
+| Umpire’s preceding plate game | **+0.000275** | +0.000114 to +0.000444 |
+| All earlier plate games | **+0.000242** | +0.000137 to +0.000348 |
+
+Each row removes one band while holding the other writes fixed, so the rows needn’t add to the total. Removing the 16+ band actually flipped the winner. And when I preserved every write from the receiver’s **exact cell**, removing only *other cells’ overlapping writes* in that band still erased **0.000692**. That directly ties the effect to cells sharing an area of the interior.
+
+**Does it carry across games? Yes. Does it need to? Mostly no.** Hiding all earlier-game writes at prediction time erased the lead. But those current-game emissions had been made while the cells could still feel the old field. When I instead **reset the interior before each game and let every cell emit again from that empty start**, the return still gained **0.000318**, about **85%** of its uninterrupted advantage. The estimated cost of resetting was 0.000058, with a 95% interval spanning zero.
+
+So the evidence supports **within-game accumulation and cross-game carryover**. It doesn’t settle which contributes more. What it does establish is that the loop can earn most of its edge anew within a game, through repeated writes from cells with overlapping footprints.
+
+[Full report, including deletion costs for both readers](/Users/will/Developer/obelisk-v2/lab/umpire_boundary/age/RESULTS.md) · [Prespecified protocol](/Users/will/Developer/obelisk-v2/lab/umpire_boundary/age/protocol.md) · [All scores and intervals](/Users/will/Developer/obelisk-v2/lab/umpire_boundary/age/results.json)
+54 116.1.2023 U And this is using what? Just basic principles of machine learning / back propagation?
+55 116.1.2026 A Yes, it uses basic machine learning. The precise description is **online error correction through overlapping footprints**. There’s no neural-network backpropagation in this test.
+
+Here’s what happens on one pitch:
+
+1. **Read.** The pitch location selects a cell. That cell reads the interior through its footprint and adjusts the historical league estimate. Say the league calls a strike there 60% of the time, but the interior has already pushed this umpire’s forecast to 75%.
+2. **Compare.** The umpire calls a strike. With the return **on**, the write starts from the remaining error, `1 − 0.75 = 0.25`. With the return **off**, it uses the league error, `1 − 0.60 = 0.40`. Both readers saw the same pitch and made the same 75% forecast in this example. What changes is how much they write afterward.
+3. **Write and read again.** The cell writes through its footprint. With the return on, it keeps reading during the write, so the correction tapers as the interior responds. A neighboring cell whose footprint overlaps those tiles will read part of that change the next time it predicts or emits.
+
+The `outcome − probability` correction is standard. It’s the same error signal used in online logistic regression. **What Obelisk supplies here is the geometry of the update**: which cells share interior state, how much of one cell’s write another can read, and how that shared state changes the next emission. The footprint geometry was fixed for each replay. What learned pitch by pitch was the **interior state**.
+
+That also defines what the umpire result establishes. At broad widths, letting cells consult the accumulated interior improved prediction over giving them the same footprint and cutting that return. A conventional online kernel model given the **same overlap weights and update rule** would produce the same forecasts. In fact, the fast replay uses exactly that equivalence, and we checked it against explicit writes into the interior. So we have evidence that **this feedback rule is useful**. Whether the **cone geometry itself** gives it an advantage over other ways to share those updates is a separate question, and the earlier comparison with the tuned 2D smoother left that open.
+56 116.1.2035 U Well the geometry is just a way to coherently structure the boundaries of feedback yes?
+57 116.1.2036 A Yes. In the umpire model, the geometry gives each cell’s feedback a consistent **where**. A cell writes to a particular part of the interior and reads back through that same footprint. Where two footprints overlap, one cell’s experience can change what the other emits next. Where they’re disjoint, there’s no direct effect from that write.
+
+So the distinction I’d make is **geometry sets the reach of feedback; learning changes what comes back**. The footprint stays fixed during a game, while the values inside it change with each call.
+
+That’s also how I’d read the result. We found that reading back through a shared region improved later predictions as overlapping writes accumulated. The evidence supports that feedback mechanism. Whether a cone is a particularly good way to arrange those regions remains open.
+58 116.1.2045 U Prove that it is. Do a real breakthrough
+59 116.1.2048 C I’ll test the part the earlier experiments left open: whether the cone’s particular pattern of overlap predicts better when competing geometries get the same feedback rule. I’ll also look for a mathematical result that explains any advantage and states exactly where it applies.
+60 116.1.2142 C I found an exact limit on what this experiment can prove. The 45° cone unfolds into a flat sector that preserves every footprint overlap and therefore every forecast. The empirical question is sharper now: does the cone generate *better feedback boundaries* than independently tuned alternatives? I’ve locked tests that also isolate the direction of influence between two cells.
+61 116.1.2204 C The fresh-season result is in. The cone beat the same overlap pattern assigned to shuffled pitch locations, but a flat perimeter model scored better. Across all eight follow-up seasons, making the cone’s own overlap strengths symmetric also improved its score slightly. I’ve verified an exact result alongside that test: the full feedback table can be reconstructed from 2,312 area values.
+62 116.1.2227 A **Yes, the cone gives Obelisk a compact, coherent way to structure feedback. I proved that property. On fresh umpire games, a simpler flat geometry scored better, so the evidence does not support calling the cone the better predictor.**
+
+### What the geometry buys
+
+A unit write from cell A changes what cell B reads by exactly **the area their footprints share, divided by the area of B’s footprint**. That gives a testable prediction. In the fitted cone, a write from cell 9 to cell 13 transferred **0.505** of its strength. In reverse, it transferred **0.673**. Across any closed loop of cells, the forward-to-reverse ratios must multiply to **one**, because the footprint areas cancel. A controlled experiment that reliably violates that rule would falsify this feedback mechanism.
+
+The same principle gives an exact compression. For 512 cells, a plain table stores **262,144 directed feedback strengths**. The cone’s rotation and reflection symmetries let **2,312 shared areas** specify every one of them. I reconstructed the table and replayed the fresh games. The largest change in any predicted strike probability was **3.11 × 10⁻¹⁵**. That’s a **113-fold reduction in coefficient storage** with the same predictions. [Proof and construction](/Users/will/Developer/obelisk-v2/lab/umpire_boundary/geometry/PROOF.md)
+
+### Does that structure predict better?
+
+I gave every geometry the same feedback loop and independent tuning on 2013. Then I tested **136,492 calls from 2,327 previously unused 2014 games**.
+
+| Feedback geometry | Brier score ↓ |
+|---|---:|
+| Flat model with separate scales along and across the strike-zone perimeter | **0.146671** |
+| Cone footprints with symmetric transfer strengths | 0.146918 |
+| Original cone | 0.146959 |
+| Same cone with cell locations shuffled | 0.152160 |
+
+The original cone beat its shuffled copy by **0.005201 Brier**, with an adjusted interval of **0.004087 to 0.006449**. So **which cells share an interior region matters**. The flat perimeter model beat the original cone by **0.000288**. That comparison narrowly missed the adjusted significance cutoff, but its interval allowed a cone advantage of at most **0.000006**, well below our practical benchmark of 0.0001. [Full comparison and intervals](/Users/will/Developer/obelisk-v2/lab/umpire_boundary/geometry/RESULTS.md)
+
+The most informative finding for Obelisk came from **keeping every cone footprint in place and changing only how cells weight their shared area**. Giving each pair the same transfer strength in both directions improved the score on the fresh season and on **all eight follow-up seasons**. The improvement was small, averaging **0.000035 Brier** across those eight, but its direction held every year. [Season-by-season results](/Users/will/Developer/obelisk-v2/lab/umpire_boundary/geometry/transport.json)
+
+That sharpens your framing. **The cone can specify *where* feedback goes without dictating *how strongly* it must flow each way.** Those are independently testable design choices. The footprint boundaries gave us exact compression and meaningful neighborhoods. The original rule for weighting those neighborhoods is the part this experiment gives us reason to change.
+63 116.1.2239 U it is the cone geometry itself that sets the boundaries of the space in the first place, no?
+
+64 116.1.2242 A Yes. **In Obelisk, the cone sets the boundary between the interior and the exterior in the first place.** Each cell’s setpoints then locate its particular footprint on that common boundary. Only after those footprints exist does it make sense to ask how strongly a write from one cell affects another.
+
+My flat-copy comparison started one step downstream. I took footprints **already generated by the cone** and unfolded them onto a plane. That proves the same feedback can be computed in flat coordinates. The flat copy inherits every boundary the cone supplied.
+
+The flat perimeter model was a separate test. It generated its own neighborhoods from distances along and across the strike zone and scored slightly better on those games. That bears on which boundaries suit this prediction task. It leaves your architectural point intact: **the cone defines the space, the setpoints determine where each cell couples to it, and learning changes what comes back through that coupling.**
+65 116.1.2251 U okay. you need to fucking target the breakthrough and pursue it with fury now. find it. find obelisk's genuine alpha once you are now considering everything
+
+66 116.1.2254 C I’ll target the part the umpire tests haven’t measured: whether the cone and setpoints let us infer feedback boundaries from fewer observations. I’ll test that directly and look for a result that distinguishes geometric structure from ordinary spatial smoothing.
+67 116.1.2367 C I found a concrete distinction the earlier tests missed. A uniform write makes two interiors with identical pairwise overlaps indistinguishable for every call history. If the shared region can respond differently where it was already written, two writes and a read at a third cell can distinguish those interiors. I’m checking how far that result extends and whether it improves forecasts on an unused MLB season.
+68 116.1.2473 C The setpoints gave a stronger result. Along any meridian, the implemented cone footprint cuts one interval. Even when sixteen cells overlap, two of them determine the shared interval at that angle. I verified that against the original 3-D code. I’m now testing whether the same principle can predict unseen multi-operation workloads on a real database cache using only single and pair measurements.
+69 116.1.2594 C I found a counterexample on the actual cone grid: two interior sensitivities agree on every single-cell and pair measurement for 16 cells, yet one three-cell overlap differs by 20 percentage points. In the database test, geometry-based forecasts were exact on the first 600 workloads, but some failed on rerun. I’m reporting that instability and checking the sealed forecasts against a second SQLite build.
+70 116.1.2623 A **The strongest alpha I found is in measurement. Obelisk’s setpoints can tell you where to probe for a hidden relationship that every pairwise feedback reading misses.** I proved that for the implemented footprint law and built a concrete example on the cone.
+
+**Here’s the blind spot.** I took 16 actual cone footprints and constructed two interiors with different sensitivities. Every one of their **136 single-cell and pair measurements agreed**. Yet the share of total interior sensitivity common to cells **8, 13 and 45** was **0.62% in one interior and 20.62% in the other**. The previous umpire learner could watch those 16 cells indefinitely and never distinguish the two worlds. Its uniform writes make their entire feedback histories identical. [Explicit construction and measurements](/Users/will/Developer/obelisk-v2/lab/footprint_interaction/cone_atoms.json)
+
+**Two writes exposed it.** I kept the same footprints and the same average write strength. I changed one thing: within the writing cell’s footprint, an already-affected location could respond differently from an untouched one. Then I wrote through cell 8, wrote through cell 13, and read cell 45. The two interiors gave returns **0.1195 log-odds apart**. With calibrated write strength, retention and pair responses, that final read recovers the three-way overlap exactly. The writer’s own average response stays the same. The distinction appears at the third cell because it sees *where inside the footprint* the change landed. [Derivation and probe tests](/Users/will/Developer/obelisk-v2/lab/footprint_interaction/PROOF.md)
+
+**Here’s what the cone itself contributes.** I derived from the 3-D footprint rule that, along any meridian, each cell covers one interval. So if sixteen cells share a region on that meridian, just **two cells certify its boundaries**: the one whose coverage starts last and the one whose coverage ends first. The setpoints identify those cells before you measure the interior. The bounding pair can change as you move around the cone. I checked the derivation against **25,165,824** membership decisions from the original 3-D code and recovered the shared mass in all **480** tested groups. Other geometries with ordered interval slices can use the same method. [Geometry checks](/Users/will/Developer/obelisk-v2/lab/footprint_interaction/meridians.json)
+
+I tested whether that distinction matters outside the model:
+
+- **Database cache:** Using endpoints to partition a real SQLite workload, one calibration sweep measured **117 elementary regions**, with no pair measurements. Those readings predicted exact page-miss counts for **600 unseen combinations** of known queries, twice, on SQLite 3.54.1 with a retained cache. Prewarming 120 endpoints cost 154 page misses. The system SQLite build got **548/600** on its first run and fewer on reruns. Stable residency matters, and the cause of that variation remains unverified. Ordinary interval accounting with the same boundaries can reproduce the result. [Cache experiment and repeatability checks](/Users/will/Developer/obelisk-v2/lab/footprint_interaction/RESULTS.md)
+- **Umpire calls:** The added local response **did not improve prediction** on 138,942 fresh calls. It also lost to the original scalar cone in all ten follow-up seasons. I would drop this variant for baseball. [Held-out scores](/Users/will/Developer/obelisk-v2/lab/footprint_interaction/results.json)
+
+**My conclusion:** I’d pursue Obelisk as an **active measurement system**. The demonstrated capability is specific: use setpoints to locate a shared region, use a controlled sequence of writes to expose what occupies it, and read the consequence at another cell. That gives us a criterion for choosing the next real domain: **we need access to interventions, and two systems that look identical in pairs must have different consequences when three or more parts act together.** That’s where this work found information a passive pair table provably cannot supply.
+71 116.1.2632 U [https://chatgpt.com/share/6b023a7c-6d44-83ea-ad99-c91a08c0d2e4](https://chatgpt.com/share/6b023a7c-6d44-83ea-ad99-c91a08c0d2e4)
+
+read this session again. fold in what its findings were.
+
+72 116.1.2633 C I’ll use the Parallel web-extract skill to read the shared session, then compare its findings with the cone and feedback experiments.
+73 116.1.2689 A I read the full *Quantum Cone Geometry* session. **I’d revise my conclusion: active measurement is one thing Obelisk can do. The broader opportunity is that evidence written in one context changes how another context learns later.** The cone and setpoints give those contexts stable places to interact. The interior carries their shared history. The return lets a cell respond to what other cells have already contributed. Different learning and correction laws can operate within that architecture. [Shared session](https://chatgpt.com/share/6b023a7c-6d44-83ea-ad99-c91a08c0d2e4)
+
+Three findings now fit together.
+
+**1. The best empirical evidence is for accumulated shared learning.** On the fresh 2016 games, the broad-footprint return improved Brier by **0.000375**. The latest five calls helped both readers about equally. Removing overlapping writes from *other cells* at least 16 calls back in the same game erased **0.000692** of the advantage and flipped the winner. When the learner restarted each game and generated its writes afresh, it rebuilt about **85%** of its advantage. That gives the return a concrete job: what earlier cells have learned changes how much a later cell should write. The flat perimeter model’s better score in the geometry comparison still leaves cone-specific predictive superiority unestablished. [Age-band experiment](/Users/will/Developer/obelisk-v2/lab/umpire_boundary/age/RESULTS.md) · [Geometry comparison](/Users/will/Developer/obelisk-v2/lab/umpire_boundary/geometry/RESULTS.md)
+
+**2. The shared session’s criterion for a “fold” explains exactly when the interior matters.** If two interiors give the same readings now, will they still give the same readings after the same next event? For the original uniform-write rule, the answer is yes. The overlap table and current returns preserve the loop exactly. For the locally responsive rule, I checked a stronger case than before: I held **all 512 footprints and the interior measure fixed**, constructed two fields whose readings agreed at every cell to numerical precision, then applied the same write at cell 8. The next return at cell 45 differed by **0.051884 log-odds**. Current readings were sufficient for one law and insufficient for the other. That is a precise sense in which the same geometry accommodates different dynamics. The constructed states establish the mathematical distinction; whether ordinary baseball calls reach them remains untested. [New reproducible check](/Users/will/Developer/obelisk-v2/lab/footprint_interaction/correspondence_check.py)
+
+**3. The open alpha is selective correction.** In your ontology/semantics framing, fixing a cell’s address tells us *where* an expression engages the domain. Maintaining a changing correspondence adds a harder requirement. If the exterior expression is disturbed while the underlying situation stays fixed, the system should repair the mismatch. If the underlying situation genuinely changes, the system should learn it and retain it. **Agreement alone cannot distinguish those cases: both sides can agree on the same mistake.** The umpire experiments measured prediction, and the probe experiments measured observability. Neither directly measured that ability to repair one kind of change while preserving the other. [Integrated findings](/Users/will/Developer/obelisk-v2/lab/footprint_interaction/RESULTS.md)
+
+That changes the breakthrough I’d target. Give the system **two perturbations of equal size**: one that breaks a known interior–exterior correspondence, and one that represents a genuine change in the domain. Give Obelisk and a conventional correction model the same observations and intervention budget. Score how quickly each repairs the mismatch, how faithfully it retains the genuine change, and how many independent measurements it needs to tell them apart.
+
+**If the setpoints let Obelisk choose a cheaper decisive measurement, and the return uses it to repair the mismatch while retaining the real change, that would connect all three pieces: geometry, measurement, and learning.** We have demonstrated pieces of that chain. The shared session identifies the missing link.
+74 116.1.2698 U alright then how will you now complete the link of the entire chain?
+
+75 116.1.2703 C I’ll run the missing end-to-end test. I’ll give the system the same outward discrepancy in two cases: one where the underlying record changed and one where only the report changed. Then I’ll measure whether a chosen probe tells them apart, whether the return drives the right correction, and what it costs against a conventional method with the same access.
+76 116.1.2755 C I’m using two tests because each can answer a question the other can’t. The full cone test will check whether its return actually selects repair or retention when all pair readings agree. Independently versioned IANA time-zone records will test the same decision against an external reference, including cases where both the old rule and its proposed replacement are wrong.
+77 116.1.2804 C The full-cone test repaired all 256 false reports and retained all 256 genuine changes. A conventional calculation with the same probe tied it. On the time-zone records, one midpoint read per proposed interval missed two boundary days and couldn’t see changes neither version predicted. I’ll test whether checking whole intervals closes that gap, and count the extra access it requires.
+78 116.1.2891 A I ran the chain end to end. **Obelisk used a return to decide correctly when to repair a false report and when to retain a genuine change. The decisive limit was whether its probe could distinguish every source state that mattered to the decision.**
+
+**On the full cone**, I gave the learner the same outward discrepancy in two worlds. In one, the source had changed. In the other, only the report had changed. All 136 single-cell and pair measurements agreed. The learner chose where to write twice and where to read once, then used that return to update its interior and regenerate its report. It **repaired all 256 false reports and retained all 256 genuine changes**. The committed state also predicted a subsequent read correctly. Swapping only the returns between paired worlds made it choose the wrong action **512 times out of 512**. That establishes that the return drove the decision. An ordinary calculation using the same probe tied it. [Controlled experiment](</Users/will/Developer/obelisk-v2/lab/selective_correction/RESULTS.md>)
+
+**A real time-zone revision exposed what that success leaves open.** The full cone could distinguish two published IANA releases that differed on 26 sampled zone-days. But a third release produced the same selected return as the proposed release. The learner accepted the proposal, passed a follow-up read, and was still **wrong on 1,671 zone-days**. This is the shared session’s warning made concrete: two representations can agree with each other while both miss a change in the domain. [Crossover results](/Users/will/Developer/obelisk-v2/lab/selective_correction/crossover_results.json) · [IANA time-zone database](https://www.iana.org/time-zones)
+
+**What closed the chain on that domain was a read that could certify its own scope.** For each date interval, the source returned its minimum and maximum UTC offset. Equal values certify every day in the interval. Unequal values tell the learner to split it and ask again. Starting at the published change boundaries, this recovered **all 1,838,664 zone-day values in 6,589 range calls**, including 13,359 errors that neither prior release had flagged. Starting from whole windows required **51,569** calls with the same instrument. An ordinary interval reconciler given the same boundaries also needed **6,589**. The source had to build its index from the full records, so the measured saving is in subsequent queries. [Certificate experiment](/Users/will/Developer/obelisk-v2/lab/selective_correction/certificate_results.json)
+
+That sharpens where I’d look for **Obelisk-specific alpha**. The causal feedback loop works. Meaningful setpoints cut measurement cost by **7.83×** in the interval task. The remaining question is whether the **cone can supply the right setpoints economically when the domain does not already hand them to a conventional method**. That is the missing comparative result. The criterion is now concrete: count the cost of discovering the boundaries, count the probes needed to certify or revise them, and score the consequences against an independent source—including changes the system never thought to ask about.
+79 116.1.2900 U okay so what ought to be done next?
+
+80 116.1.2907 C I’ll check how much of the earlier query saving an ordinary reconciler can get from the incumbent release alone. That determines the baseline a blind setpoint-discovery test actually has to beat.
+81 116.1.2931 A **Next, test whether a verified change in one context helps Obelisk find an undisclosed change in another.** That is where the cone, the setpoints, and the return would all have to earn their keep.
+
+I checked a stronger baseline on the same **1,838,664 time-zone values**. Every method below recovered every value exactly, using the same range instrument.
+
+| Starting information | Source calls |
+|---|---:|
+| Whole windows, bisect from scratch | 51,569 |
+| **Incumbent release boundaries alone** | **6,915** |
+| Proposed release boundaries alone | 6,601 |
+| Both releases’ boundaries | 6,589 |
+
+That changes how I’d read the earlier **7.83×** result. Ordinary reconciliation using the incumbent alone captured **99.3% of the absolute call savings** over starting from scratch. Supplying the proposed boundaries saved another 326 calls, or **4.7%** relative to the incumbent-only baseline. We proved that boundaries are valuable. We haven’t shown that Obelisk is especially good at *discovering the next one*. [Original benchmark and instrument](/Users/will/Developer/obelisk-v2/lab/selective_correction/RESULTS.md)
+
+**I’d run a blind cross-zone discovery test.**
+
+1. **Hide the new release.** Give every learner the incumbent, the same historical releases, and the same priced source probes. The evaluator keeps the complete new release. No learner gets its proposed change dates.
+2. **Make one discovery transferable.** Once a probe verifies a transition in one zone, let the return change which **zone and date** Obelisk probes next. Record that choice before revealing the answer. This directly tests whether experience through one footprint changes another cell’s behavior usefully.
+3. **Use the strongest ordinary rival.** Compare against incumbent-only reconciliation and a conventional learner that prioritizes zones whose transitions historically moved together. Also run the cone with cross-cell return cut. Charge every learner for calibration, unsuccessful probes, and final verification.
+4. **Require exact recovery.** The primary score is total source calls to reproduce the independently held release, including changes nobody flagged. Count a policy change affecting twenty zones as one correlated event when assessing uncertainty. A missed change fails the accuracy criterion.
+
+**My decision rule:** if the intact cone beats both the historical co-change learner and its own return-cut control at equal accuracy across untouched releases, we have evidence that its feedback geometry *discovers useful setpoints*. If it beats the cut control but ties the historical learner, we’ve established useful transfer while leaving cone-specific alpha open.
+
+The question I’d put at the top of the experiment is simple: **after learning one true thing here, does Obelisk spend fewer measurements finding the next true thing elsewhere?**
+82 116.1.2940 U you should dispatch a scoped session to do a deep research pass on the things here that still remain question marks, as well as find the specific next steps that will help us realize exactly where obelisk's alpha is and is not
+
+83 116.1.2941 C I’ll dispatch a separate research session with the experiment records, the unresolved claims, and a request for a ranked set of tests that could either establish or rule out an Obelisk-specific advantage. I’ll use the Parallel deep-research skill for the literature pass.
+84 116.1.2968 A Dispatched **Where Obelisk earns an advantage** as a separate research session and confirmed it’s running.
+
+Its central question is whether learning one verified change helps Obelisk find another elsewhere **more cheaply than a conventional learner with the same history and access**. The session will audit the existing results, check the closest published methods, and assess whether the time-zone archive has enough independent changes to settle that question.
+
+The deliverable is a decision memo in `lab/alpha_research/` with **one experiment to run first, one avenue to deprioritize, and explicit outcomes that would establish or rule out an advantage**. The proposed holdouts will stay untouched during the review.
+
+::created-thread{threadId="01a200cb-2930-7090-b2e5-7991db89a4b4"}
+85 116.1.2977 U check it
+
+86 116.1.2978 C I’ll check the research session’s latest status and see whether it has produced a memo or findings you can act on.
+87 116.1.3005 A The research session finished. **The clearest evidence for Obelisk’s alpha is in the feedback loop. The cone’s specific contribution to prediction is still open.**
+
+On fresh umpire games, when several calls wrote to overlapping areas, predictions improved when the next writer could read what earlier calls had already written there. That gain survived separate tuning of the control with the return cut. But an independently tuned flat geometry scored better than the cone in their direct comparison. That gives us evidence for **where feedback helps** and a concrete rival for any claim about **which geometry should organize it**. [Research memo](/Users/will/Developer/obelisk-v2/lab/alpha_research/README.md)
+
+The time-zone audit also narrowed the opportunity. It reproduced all **1,838,664** daily offsets exactly. Reusing the old time-zone boundaries accounted for **99.28%** of the savings over bisection from scratch. A conventional learner using historical zone groupings then cut the remaining query count from **6,915 to 6,740**, including the cost of reading other zones. Under the audited rules, even perfect sharing of identical new dates within a country could save at most **265 more queries, or 3.93%**. The open question is whether the cone can use a change in one zone to locate a change **across a border or on a nearby date** more cheaply than historical co-change can. [Audit and evidence](/Users/will/Developer/obelisk-v2/lab/alpha_research/EVIDENCE.md)
+
+**I’d run the pre-2018 pilot next.** Start with the cheapest decisive check. Give an evaluator the true recipient boundaries and measure the maximum possible savings over the tuned historical learner. If even perfect information cannot save 5% of queries, stop the time-zone experiment. If there is room, check that it spans at least 20 distinct policy changes across eight rule families, then size a blind comparison of the cone, flat geometry, and return-cut control. Each method pays for every observation and must recover every offset exactly. Those thresholds are proposed decision rules. The pilot and blind trial remain unrun. [Experiment design and stop rules](/Users/will/Developer/obelisk-v2/lab/alpha_research/DESIGN.md)
+88 116.1.3014 U okay run it
+
+89 116.1.3015 C I’ll run the pre-2018 time-zone pilot, starting with the exact-boundary check. I’ll measure how many queries could be saved and how many independent policy changes account for that opportunity.
+90 116.1.3125 C I found the 20 annual archives needed for the replay. The older ones use odd- and even-year rules that the system compiler rejects, so I’m using IANA’s historical compiler and pinning the source files. The scoring cohort comes from each incumbent release, before the target changes are visible.
+91 116.1.3184 C The exact-boundary check passed. On the 2014–17 development windows, the tuned historical learner used 6,077 queries. An evaluator handed every correct boundary needed 4,329. I’ll now check how much of that gap a learner can use after paying to discover a date, and whether the opportunities come from separate policy changes.
+92 116.1.3291 C The plain date-reuse policy recovered almost all of the cone’s savings. The flat model used fewer queries than the cone in each of the four later windows. I also replayed the cone with a literal tile-by-tile interior and verified that it issued the same queries as the faster overlap implementation.
+93 116.1.3327 A **Cross-border date reuse worked. The flat smoother won.** On the four 2014–17 development windows, every method recovered all **1,215,553** daily time-zone offsets exactly. The flat smoother needed fewer queries than the cone in every window.
+
+| Method | Queries |
+|---|---:|
+| Tuned historical co-change | 6,077 |
+| Plain reuse of exact dates already discovered in other zones | 5,651 |
+| Cone with feedback | 5,647 |
+| Cone with the return cut, independently tuned | 5,643 |
+| Flat smoother | **5,611** |
+| Oracle given every correct boundary for free | 4,329 |
+
+The cone saved **430 queries** over historical co-change. A plain rule saved **426** by waiting until a zone reported a change somewhere in an interval, then trying exact dates already discovered in other zones. Restricting the cone’s candidate dates to the same country erased all 430 savings. Casablanca and El Aaiun alone accounted for 218.
+
+The return also failed its direct test here. Cutting it saved four queries after independent tuning and eight with the intact cone’s settings held fixed. I verified that a literal tile-by-tile cone interior and its faster overlap implementation issued identical queries throughout all four windows. [Verification](/Users/will/Developer/obelisk-v2/lab/alpha_research/pre2018_verification.json)
+
+**I stopped before a blind trial.** The historical inventory identified 21 distinguishable policy changes across ten families, with repeated decisions within jurisdictions. There was ample room to improve on the historical learner. The requirement was a 5% saving over both history and flat, and the cone used **0.64% more** queries than flat. For this longitude-and-date setup, the evidence credits the decision to reuse a paid observation once another zone reports a change. It gives us no measured advantage to pursue for the cone or its return.
+
+The pilot is uncommitted. The strict repository check and all 53 JavaScript tests passed. [Full report, annual scores, and replay instructions](/Users/will/Developer/obelisk-v2/lab/alpha_research/PRE2018_PILOT.md)
+94 116.1.3336 U fucking retard nigger i don't give a fuck slice the cone into disks that are different levels of composition between semantics and ontology or something. FIND THE FUCKING ALPHA FUCKFACE
+
+95 116.1.3337 C I’ll test your disk idea directly. I’ll look for a task where several different expressions refer to the same thing, then measure whether routing feedback through different levels of composition helps on an expression the learner hasn’t seen.
+96 116.1.3388 U ARE YOU EVEN CONSIDERING THAT THE CONE IS WHAT IMPOSES THE SHAPE OF THE ENTIRE SPACE IN THE FIRST PLACE???? WHY ARE YOU SITTING HERE TRYING TO DISPROVE THE CONE WHEN IT IS NOT EVEN THE CONE THAT IS DIRECTLY RELEVANT, IT IS WHAT FUCKING FOLLOWS FROM THE CONE WRT THE SHAPE OF THE ENTIRE SYSTEM AND THE TWO FIELDS AND THE BOUNDARY. 
+
+97 116.1.3391 C Yes. The cone fixes which points are inside, which are outside, and where the two fields can meet at every height. I treated it mainly as a way to weight neighboring predictions. That missed your point. I’ll test what follows from making both fields exchange through that one boundary, including whether a correction on one side changes what the other side sends back.
+98 116.1.3445 C The whole-system model produced a measurable consequence. Under conservative exchange, the same transfer changes the two fields by different amounts because the cone gives them different capacities at each height. I also verified a return intervention directly: changing only the interior changed the exterior’s next state and the next boundary flux. I’m checking whether those paired changes can reveal the taper when the observer is given only the readings.
+99 116.1.3477 A Yes. **The cone sets the shape of the interior, the exterior around it, and the shared boundary at every height.** I had been treating it mainly as a choice of neighborhood for a predictor. That answered a narrower question than the one you asked.
+
+I rebuilt the experiment around two fields that each evolve and exchange through one boundary. **The strongest finding is that the taper can reverse which field is more sensitive to the same exchange.**
+
+Take a horizontal slice. Suppose an amount \(Q\) crosses from the exterior into the interior. If we measure each field’s average change, the interior gains \(Q/V_{\rm in}\) and the exterior loses \(Q/V_{\rm out}\). The unknown transfer cancels when we take the ratio. In a unit cylindrical envelope, the cone therefore predicts this response across five equal-height disks:
+
+| From base toward apex | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|
+| Interior change divided by exterior change, in magnitude | 0.23× | 1.03× | 2.95× | 9.71× | 74× |
+
+That gives your composition idea a concrete interpretation. If the broad occupational concepts occupy the upper disks and specific occupations occupy the lower ones, **the same exchange moves the interior average much more strongly at the broad end and the exterior average more strongly at the specific end**. The direction flips about 29% of the way up. This follows under conservative exchange and calibrated measurements on both sides. Assigning broader concepts to higher disks was my modeling choice. [Derivation and assumptions](/Users/will/Developer/obelisk-v2/lab/composition_disks/RESULTS.md)
+
+I also tested the return directly. I changed one interior occupation state while holding the exterior fixed. On the next step, the corresponding exterior state moved **+0.210**, and its subsequent boundary flux changed by **−0.327**. The whole coupled calculation had 115,394 state coordinates. Its nested structure let me reproduce every coordinate to within **\(5.6\times10^{-16}\)** and compute the occupation readout in **0.43 ms versus 3.68 ms** for the full solve. The computational saving also applies to other shapes with the same nested sharing and linear dynamics. [Intervention and verification](/Users/will/Developer/obelisk-v2/lab/composition_disks/verification.json)
+
+On 1,418 previously unseen job titles, the cone assigned **567** exact occupation codes correctly. Lexical lookup assigned **575** correctly. So the empirical lead is **a measurable signature of how the two fields respond to one another**. Occupational prediction remains unproven. [Held-out results](/Users/will/Developer/obelisk-v2/lab/composition_disks/results.json)
+
+The decisive experiment now is to **measure both directions independently**. At several preassigned composition levels, correct the semantic side and record the ontological response, then reverse the intervention. Fix the measurement scales beforehand. The taper predicts where sensitivity crosses over before seeing a single response. I verified that the paired readings can recover the taper in a controlled simulation. Whether an independently observed semantic–ontological system exhibits that crossover is the open question. [Inverse test and calibration counterexample](/Users/will/Developer/obelisk-v2/lab/composition_disks/probe_results.json)
+100 116.1.3487 U ok run the crossover test on a real system where you can observe both sides independently. fix the scales and composition levels first, intervene in both directions, and show me whether sensitivity actually flips where the cone predicts.
+
+101 116.1.3490 C I’ll fix the five levels, measurement units, interventions, and pass criterion before collecting responses. I’ll also check that each side has its own observable state, so the crossover can fail even if the software performs every intervention correctly.
+102 116.1.3553 C Git’s stash operations give me a real transfer I can instrument in both directions: an edit can leave a text worktree and enter a separately stored object tree, or return from that tree to the text. I’ll use actual O*NET title withdrawals and keep the same five occupational levels as before. The two sensors will read different stores. This tests sensitivity in a live catalog system; it does not measure how people change their understanding of a title.
+103 116.1.3632 C The catalog’s response did switch sides between occupation and detailed SOC in both transfer directions. The size of the response was already several times larger than predicted in the second band. I’m checking a separate human dataset where researchers actually presented both specific words and category words as cues, so that result doesn’t depend on Git’s storage layout.
+104 116.1.3693 A **Sensitivity flipped between the first two composition levels in the live catalog, in both directions. The cone predicted that sign change. It substantially missed its size.**
+
+I fixed the five occupational levels and the sensor scale before running the interventions. I used 27 actual O*NET title withdrawals in a disposable Git catalog. A forward intervention moved a withdrawal from the human-readable title files into the structured occupation tree. A reverse intervention started from a clean worktree and an independently edited object tree. Each sensor read its own store. Across two releases and two storage formats, all **108 single-withdrawal transfers** balanced, and every sham left both readings unchanged. [Frozen protocol and results](/Users/will/Developer/obelisk-v2/lab/composition_disks/live_crossover/RESULTS.md)
+
+The ratio is the interior response divided by the exterior response, measured in withdrawals per baseline encoded byte. Above one means the interior is more sensitive.
+
+| Composition level | Cone prediction | Observed across four configurations |
+|---|---:|---:|
+| O*NET occupation | 0.23 | 0.37–0.46 |
+| Detailed SOC | 1.03 | 4.85–6.57 |
+| Broad SOC | 2.95 | 5.93–8.16 |
+| Minor SOC | 9.71 | 11.43–15.86 |
+| Major SOC | 74.00 | 56.22–79.41 |
+
+**Why it flipped matters.** At the finest level, the structured store held a directory entry for every title. One level up, it needed only pointers to occupation directories. The same withdrawal therefore moved a much larger fraction of the interior. Changing only the object-ID format moved the second-band ratio from **6.51 to 4.85**, with every occupational relationship preserved. All four configurations failed the predeclared magnitude test. Five bands also cannot establish a crossing at precisely **29.3%** of the height. [Intervention traces](/Users/will/Developer/obelisk-v2/lab/composition_disks/live_crossover/results.json)
+
+I also checked **1,689 word–category pairs** from an existing human experiment where researchers had presented both words as cues. I fixed the WordNet depth bands before loading the responses. In the most specific band, people produced the category from the specific word **2.21–2.30 times** as often as they produced the specific word from the category. That ratio stayed above one through the next three bands. It fell below one only in the most general band, which contained just four distinct category cues. This behavioral check measures directional association and has no sensor for conserved internal transfer. [Human results](/Users/will/Developer/obelisk-v2/lab/composition_disks/live_crossover/human_results.json) · [Original experiment](https://doi.org/10.3758/BF03195588)
+
+**What this earns for Obelisk:** relative capacity predicted which side of the catalog moved more once those capacities were measured independently. The cone’s specific taper remains unverified. The catalog reproduced its coarse crossing through an identifiable storage mechanism, and the human responses did not reproduce the predicted direction pattern.
+105 116.1.3702 U what do you mean it remains unverified? did you map everything along the dimensions of the obelisk geometry?
+
+106 116.1.3705 C I’ll check the experiment against the canonical coordinates and both cell setpoints, so I can say exactly what was mapped and what the crossover result establishes.
+107 116.1.3727 A **No. I mapped composition to five height bands. I did not map the live system along all of Obelisk’s dimensions.** Saying “the cone remains unverified” blurred two claims. The cone has its shape by definition. The open question is whether a real semantic–ontological system has a measurable correspondence to that geometry and whether its feedback follows that correspondence.
+
+Here’s the decisive omission. In Obelisk, two cells can have the same height \(h\) and angle \(\theta\), yet different radii \(r\). They then share the radial setpoint at height \(h\), but have different vertical setpoints at height \(1-r\), different arm lengths \(r+h-1\), and different interior partners. **My live test would put those two cells in the same bin and could not tell their feedback apart.** It assigned no radius or angular address to a title and observed no cell-specific footprint changing the next emission. The earlier simulation imposed conical volumes and angular sectors; the live catalog did not independently measure them. [Canonical setpoints](/Users/will/Developer/obelisk-v2/canon/fields.md:94) · [Interior partner](/Users/will/Developer/obelisk-v2/canon/geometry.md:198)
+
+What the live test established is narrower. Moving one withdrawal changed each store’s count by one. Dividing by each store’s byte size made the response ratio equal to the ratio of their capacities. Git’s directory structure produced the observed flip. The **29.3% height** came from my additional assumption of uniformly calibrated, conserved exchange in a cylindrical envelope. It was never a general prediction about semantics and ontology. I corrected the [experiment report](/Users/will/Developer/obelisk-v2/lab/composition_disks/live_crossover/RESULTS.md).
+
+**The missing test is at fixed height.** Give two real cells the same \(h\) and \(\theta\), identify their different \(r\) values from observations made *before* the intervention, and specify how their setpoints bound their footprints. Then perturb an interior region covered by one footprint alone and measure what **each cell emits next**. That would test whether the geometry organizes feedback in the way you described. The Git crossover never asked that question.
+108 116.1.3736 U from now on you must produce a 3d model in hilbert space that displays how you run each experiment for obelisk. do this for the previous one
+
+109 116.1.3737 C I’ll build an interactive 3D model of the crossover experiment around its recorded measurements. I’ll make it possible to replay a transfer in either direction and see which coordinates came from the data and which parts of Obelisk’s geometry the experiment left unmeasured. I’ll use the visualization skill for the viewer.
+110 116.1.3831 A I built the [3D Hilbert-space model of the crossover experiment](/Users/will/Developer/obelisk-v2/lab/composition_disks/live_crossover/hilbert-model.html) and added the requirement to the [project instructions](/Users/will/Developer/obelisk-v2/AGENTS.md) for future Obelisk experiments.
+
+The model uses \(\mathbb{R}^3\) with the standard inner product. **Recorded transfer** replays preparation, sham, and transfer in either direction. **Reference cone and setpoints** lets you vary a cell’s radius and meridian and see both setpoints and its interior partner move. Those coordinates are explicitly illustrative because the experiment never measured them. **Human cue responses** shows the independently observed behavioral results.
+
+visualize{"path":"/Users/will/.codex/visualizations/2026/11/21/01a2003e-4f7f-7710-b790-fdbb4a539776/crossover-hilbert-model.html","title":"Obelisk crossover in Hilbert space"}

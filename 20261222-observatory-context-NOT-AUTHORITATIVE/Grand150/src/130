@@ -1,0 +1,20 @@
+1 130.1.14 U Build an interactive network graph visualizing the entropy-mapping isomorphism between equal-arm cells and higher geometric structures, complete with node transformations and constraint solvers
+
+2 130.1.15 C I’ll inspect the app and any existing entropy-mapping definitions, then build an interactive graph with transformations and constraint controls that fit the project.
+
+3 130.1.39 C The repository has useful geometric maps, but it explicitly separates them from entropy laws. I’m using those definitions for the graph and making the probability model selectable, so you can explore entropy without implying that the geometry alone determines it. I’m using the Sites skill for the interactive app and preview.
+
+4 130.1.70 C The model now distinguishes invertible coordinate maps, the spectral fold that loses a branch label, and entropy under a chosen law. I’m adding live geometry views and two solvers: one for a target branch entropy, and one that projects an invalid address to the nearest admissible cell.
+
+5 130.1.87 C The graph, geometry views, coordinate actions, and solvers are implemented. I’m checking boundary cases and the browser controls now, especially where the fold’s two branches coincide and where a requested entropy cannot satisfy the held constraint.
+
+6 130.1.163 C The numerical tests pass, including map round trips, half-ball volume preservation, entropy targets, and infeasible constraints. Browser testing caught two UI issues—numeric input synchronization and switching SVG views—which I’ve fixed. I’m finishing the responsive check and private publication.
+
+7 130.1.227 A Built and privately published: [Open Entropy Atlas](https://obelisk-entropy-atlas-wn17.will560437.chatgpt.site).
+
+- Draggable graph with nine inspectable representations.
+- Live geometry views, transformations, undo, and export.
+- Entropy-target and admissibility solvers.
+- Explicit separation of geometric equivalences and probability assumptions.
+
+Seven numerical tests pass; browser interactions verified. [Local source and instructions](/Users/will/Developer/obelisk-v2/entropy-atlas/README.md).
