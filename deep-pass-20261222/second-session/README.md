@@ -10,6 +10,7 @@ Billy pointed this session at the running deep-pass session (branch `claude/mode
 |---|---|
 | `ALGORITHM-LATEST-FIRST.md` | What the record says the Obelisk algorithm is, newest first, with a source for every statement. Version 2: corrected after a second check |
 | `review/are-you-sure/` | The second check. Billy asked "You sure?". Three more agents tried to disprove the summary and version 1 of the account. No wrong quote or date. Ten statements overstated, twelve short of context, one wrong. |
+| `overnight-sessions/` | A second read of the newest material: the 99 source reports of the overnight sessions of 2026-12-21. 13 readers, 677 checked claims. No report defines the algorithm or lists its steps |
 | `drive-live-20261222/` | The first check against the live Google Drive folder. Seven files are there and not in the repo. What is in them, and what they change |
 | `review/write-up-check/` | A statement-by-statement check of the first session's write-up (version 4). Of 113 statements, 71 hold, 38 need rewording and 4 are wrong. |
 | `review/STEP-LISTS.md` | Every list of steps for the algorithm found in the first session's reader claims (242), newest first |
@@ -29,6 +30,7 @@ Billy pointed this session at the running deep-pass session (branch `claude/mode
 |---|---|---|---|
 | The account | `ALGORITHM-LATEST-FIRST.md`, `review/account-sections/` | Seven sections by seven writers, and a top part by the orchestrating agent | A second agent fact-checked each section sentence by sentence. A third applied the corrections. A script checked every id and quote. The top part had the script check only. |
 | The second check | `review/are-you-sure/` | Three agents tried to disprove the account's top part and this session's summary, each from the source files | 78 new evidence quotes, all script-checked. The corrections are in version 2 of the account. |
+| The overnight sessions | `overnight-sessions/` | Thirteen readers read the 99 source reports in full. One agent wrote the section of the account from their reports. | 677 quotes script-checked. The section passed the id and quote check. Nobody checked the readers' choice of what to report. |
 | The live Drive | `drive-live-20261222/` | The live folder was listed and seven new files were downloaded to a scratch folder. Four readers read the 583 KB of text that the repo does not have. | 140 quotes script-checked. Each file inside was compared with the repo by checksum. |
 | Check of the first write-up | `review/write-up-check/` | Six agents tried to refute it from the original files | 388 evidence quotes, all script-checked |
 | Sweep of reader claims | `review/sweep/`, `review/STEP-LISTS.md`, `review/ACCOUNTS-BY-KIND.md` | Ten agents went through 3,924 of the first session's 18,370 claims and pulled out 1,958 accounts of the algorithm | Each row points to a real claim id. The rows were not checked a second time. |

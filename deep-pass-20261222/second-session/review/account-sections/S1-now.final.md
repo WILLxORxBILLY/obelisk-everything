@@ -10,7 +10,7 @@ The six-step list of 2026-12-18 is not repeated in these days. No text withdraws
 |12-21 |Pauli dossier |Strip to the invariant core; locate the collision; add the separating observable; certify in Lean [W3-s09-e13, F-outside-048-009, F-outside-048-010, W3-s09-e14]|
 |12-21 |Cone3D dossier |"What is forced?"; "What collides?"; "Minimum repair & complete index"; "Inhabitance & next irreducible reduction" [F-outside-047-001]|
 |12-21 |Fourth-moment dossier |Reduce by symmetry; hunt counterexamples; certify exactly; Lean; Core receipts and probes [W3-s09-e1, F-outside-048-006]|
-|Undated (file stamp 12-22) |Screen-recording transcription, headed as the governing test |Two cases with one record and different answers; then "the smallest additional distinction" [B-recovery-exports-000-022]|
+|12-21, screen clock |Beal session, rebuilt from a screen recording. Headed as the governing test. Beal does not call it the algorithm [O-02-017] |Two cases with one record and different answers; then "the smallest additional distinction" [B-recovery-exports-000-022]|
 |12-20, 09:43 UTC |Session answer, a "procedure" |"assumption-stripping, collision, repair and composition" [S-sessions-020-001]|
 |12-20, 07:30 UTC |Session answer, a "sequence" |Admissible cases; observation; cases that look alike; required future answer; collision or recovery; minimum supplement; physical implementation [S-sessions-019-037]|
 |12-20, 02:21 UTC |Session answer |Distinctions preserved; collapsed; whether a required consequence changes; what repairs it [S-sessions-006-010]|

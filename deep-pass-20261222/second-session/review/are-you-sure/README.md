@@ -14,4 +14,4 @@ Billy answered this session's summary with "You sure?". Three more agents then t
 
 The corrections are in version 2 of the account, in the part "What the second check changed".
 
-A separate script check found that 2 of the 251 quotes cited in version 1 were not in the file that their record named. Another copy of the same session has the words. Version 2 cites that copy. Of the 325 ids cited in version 2, 324 match their file word for word. The last one is the notebook photo, which readers transcribed by eye.
+A separate script check found that 2 of the 251 quotes cited in version 1 were not in the file that their record named. Another copy of the same session has the words. Version 2 cites that copy. Of the 362 ids cited in version 2, 361 match their file word for word. The last one is the notebook photo, which readers transcribed by eye.
