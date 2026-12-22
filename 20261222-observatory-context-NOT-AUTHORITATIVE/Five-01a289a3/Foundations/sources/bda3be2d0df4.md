@@ -1,0 +1,9 @@
+# Named third endpoints from q = 16 incidence
+
+Open [Twin.html](Twin.html) offline. The default fixed pair 129 and 137 is completed by vertex 8 in the source triple list. Exchanging vertices 8 and 12 in every triple gives a second completion by 12 without changing any of the 762 projected edges. Both q = 16 fixtures admit this same witness. Drag to rotate the two copies of the induced octahedron together. Use **Edges only** to erase the selected faces. The controls expose every pair of graph twins, the associated cycles, and the four possible fixed edges in each cycle. Relabel applies the same permutation to both drawings.
+
+The octahedron is a 3D rendering of six vertices and their actual induced graph. Its twelve edges are covered exactly once by each of the two choices of four alternate faces. Swapping the poles changes all four triangles in each displayed cycle. The example 8 ↔ 12 has four cycles, so 16 named triples are replaced and 238 remain fixed. Only one cycle is displayed at a time. Distances in the drawing are illustrative.
+
+The HTML embeds names, triples, possible third labels, and order indices from the two orders files. It reconstructs the graph, detects all twin pairs, and verifies the swap for every twin pair. The complete-list costs in the lower right use the order indices in the source files. The diagram does not certify those group orders independently. The displayed alternatives at any single highlighted pair each have explicit witnesses.
+
+Run `sh render.sh` here for the source hashes, HTML, vector poster, checks, and 6240 × 4504 PNG. The Node test exercises 216 displayed choices across 54 cycles and 27 twin transpositions. Some queries can appear in more than one cycle. These swaps give explicit collisions and need not exhaust all possible graph automorphisms. Use `sh browser.sh` for a separate offline Chromium test on the local runtime.

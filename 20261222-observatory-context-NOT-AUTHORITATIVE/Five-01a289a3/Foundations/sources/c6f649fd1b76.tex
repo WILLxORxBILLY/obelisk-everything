@@ -1,0 +1,690 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.94in,right=.94in,top=.93in,bottom=.94in,headheight=18pt,headsep=17pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,hyperref}
+\definecolor{ink}{HTML}{102C40}\definecolor{sea}{HTML}{006D70}\definecolor{rust}{HTML}{AC4225}
+\definecolor{grayblue}{HTML}{425B69}\definecolor{foam}{HTML}{E8F4F1}\definecolor{sand}{HTML}{FCF2E9}
+\hypersetup{pdftitle={The Obeliskal Theory of Otherness},pdfsubject={A general theory of special otherness},colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksopen=true}
+\makeatletter
+\def\ps@book{\def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small\bfseries\color{sea}OBELISK\quad\color{grayblue}\mdseries Theory of Otherness\hfill\hyperlink{index}{Contents}\quad/\quad\hyperlink{check}{Verification}\quad/\quad\hyperlink{sources}{Sources}}\vskip6pt\color{ink}\hrule height .55pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\vbox{\color{grayblue}\hrule height .3pt\vskip6pt\hbox to\textwidth{\sffamily\small 12 December 2026\hfill\color{ink}Obelisk v6\qquad\bfseries\thepage}}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{book}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{3em}\raggedbottom
+\newcommand{\ch}[3]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#3}{bk#1}{\sffamily\bfseries\color{rust}\small\MakeUppercase{#2}\par}\vspace{2pt}{\fontsize{24}{26}\selectfont\raggedright\color{ink}#3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\sffamily\large\bfseries\color{sea}#1\par}\nopagebreak}
+\newcommand{\term}[1]{{\color{ink}\bfseries #1}}
+\newcommand{\panel}[2]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}#2\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\law}[1]{\panel{foam}{\centering$\displaystyle #1$}}
+\newcommand{\test}[2]{\par\vfill{\color{sea}\hrule height .65pt}\vspace{3pt}{\small\raggedright\textcolor{sea}{\sffamily\bfseries Recovery test}\quad #1\par\vspace{-2pt}\textcolor{grayblue}{\textsf{Evidence}\quad #2}\par}}
+\newcommand{\pic}[3]{\par\noindent\begin{minipage}[c]{.49\linewidth}\includegraphics[width=\linewidth]{plates/#1.pdf}\end{minipage}\hfill\begin{minipage}[c]{.48\linewidth}{\sffamily\small\bfseries\color{rust}PLATE #1\qquad #2\par}\vskip4pt{\small\raggedright #3\par}\end{minipage}\par}
+\newcommand{\route}[3]{\noindent\hbox to \linewidth{\makebox[23pt][l]{\textcolor{rust}{\sffamily\bfseries #1}}\hyperlink{#2}{#3}\hfill}\par}
+\newcommand{\F}{\mathbb F_2}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+\newcommand{\im}{\operatorname{im}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\rk}{\operatorname{rank}}\newcommand{\spn}{\operatorname{span}}\newcommand{\id}{\operatorname{id}}\newcommand{\rad}{\operatorname{rad}}\newcommand{\ii}{\mathrm i}
+\newcommand{\file}[1]{{\ttfamily\small\detokenize{#1}}}
+\newcommand{\status}[1]{\textcolor{rust}{\sffamily\bfseries #1}}
+\begin{document}\color{ink}\thispagestyle{empty}
+\pdfbookmark[0]{The Obeliskal Theory of Otherness}{book}
+{\sffamily\bfseries\color{sea}OBELISK\hfill VOLUME VI\quad / \quad RESEARCH EDITION}\par
+\vspace{6pt}\hrule height 1.1pt\vspace{28pt}
+{\fontsize{40}{43}\selectfont The Obeliskal Theory\\[3pt]of Otherness\par}
+\vskip10pt{\fontsize{18}{22}\selectfont\color{rust}\itshape A general theory of special otherness\par}
+\vfill
+\centerline{\includegraphics[width=.89\linewidth]{plates/1.pdf}}
+\vfill
+{\large\itshape Three objects together can make a distinction that none of them, alone or together, can detect. A fourth can give that distinction its first witness.\par}
+\vspace{12pt}\hrule height .5pt\vspace{7pt}
+{\sffamily\small Logic\quad / \quad Mathematics\quad / \quad Physics\quad / \quad Biology\hfill 12 December 2026}
+
+\ch{index}{Reading guide}{The argument in one sitting}
+A theory of otherness has to answer two questions. What can be different? What could tell the difference? The second question becomes decisive when the things being compared can also be used to compare. A deletion then changes the answers \emph{and the language in which an answer could be given}.
+
+\panel{foam}{\term{The thesis.} A distinction is special relative to a question when erasing it would make two different answers indistinguishable. The general theory studies how that fact changes when comparisons are composed, restricted, carried through an interaction or made available to a living system.}
+
+\noindent\begin{minipage}[t]{.49\linewidth}
+\sub{I\quad Special otherness}
+\route{03}{begin}{The difference a fourth makes}
+\route{04}{read}{The recovery criterion}
+\route{05}{logic}{When a logic is complete}
+\route{06}{profile}{A third answer emerges}
+\route{07}{erase}{The reciprocal witness}
+\route{08}{bit}{All possible one-bit repairs}
+\route{09}{block}{Many deletions and one balance}
+\route{10}{birth}{What a new probe creates}
+\route{11}{three}{How a third becomes necessary}
+\route{12}{join}{Which triples actually occur}
+\route{13}{gate}{From a comparison to NAND}
+\route{14}{exchange}{The one exchange sentence}
+\route{15}{execute}{An expression and its execution}
+\route{16}{cycle}{Which traces must survive}
+\route{17}{memory}{The cost of a future question}
+\end{minipage}\hfill\begin{minipage}[t]{.49\linewidth}
+\sub{II\quad Changing the experiment}
+\route{18}{pair}{Pairing and fusion}
+\route{19}{network}{Capacity has a location}
+\route{20}{sign}{Where the phase lives}
+\route{21}{born}{Why two squares appear}
+\route{22}{detector}{A detector that disagrees}
+\route{23}{fieldscone}{The two fields and the boundary}
+\route{24}{entropy}{What entropy remembers}
+\route{25}{winding}{What makes a clock}
+\route{26}{metric}{Four counts and a signature}
+\route{27}{fall}{What selects a trajectory}
+\route{28}{gravity}{What a gravitational record costs}
+\route{29}{life}{The cell and the returning light}
+\route{30}{error}{One matrix across two domains}
+\route{31}{universality}{The reach of the theory}
+\route{32}{check}{How the claims were checked}
+\route{33}{sources}{Sources and further arguments}
+\route{34}{joins}{Six independent missing bits}
+\route{35}{threshold}{The smallest witness}
+\route{36}{phase}{The phase around a loop}
+\end{minipage}
+\vfill
+{\small\color{grayblue}The titles are links. The numbered plates in the companion atlas rotate and change with their inputs. The green lines at the foot of each page identify what was kept, what was asked, and where a proof or counterexample can be inspected. The term \emph{special otherness} receives its definition in this synthesis.\par}
+
+\ch{begin}{I \quad The static question}{The difference a fourth makes}
+Write four names across a page. Each name answers a question about the one above it. Give a mark for a different name and leave a blank for the same one. Now use 1 and 0 to print the marks and blanks.
+\[
+\begin{array}{c|cccc}
+ & A&B&C&D\\ \hline
+ A&0&1&1&1\\B&1&0&1&1\\C&1&1&0&1\\ D&1&1&1&0
+\end{array}
+\qquad
+\begin{array}{r@{\ }l}
+ A&0111\\B&1011\\C&1101\\ \hline
+ A+B+C&0001
+\end{array}
+\]
+Here $+$ asks, column by column, whether the two answers differ. Two marks cancel. Read the last row carefully. \emph{It is made entirely of the first three names. Only the fourth name can tell it from a blank row.}
+
+There is a considerable difference between losing an ingredient and losing a question. The four rows generate sixteen words. Stop using $D$ as an ingredient and the first three still generate eight. Stop asking about $D$ and each surviving word has a twin. Precisely four classes remain.
+\[
+\begin{array}{ccc}
+0000,\ 0001 &\longmapsto&000\\
+0110,\ 0111 &\longmapsto&011\\
+1010,\ 1011 &\longmapsto&101\\
+1100,\ 1101 &\longmapsto&110
+\end{array}
+\]
+Every remaining original is active. Every two remaining originals are different. An inventory of their individual lives would miss the loss entirely.
+
+\sub{What was asked at the beginning}
+The sessions contain ``positivity exists'', ``two alternatives'', ``there exist fields'', ``it is just charge and otherness'', and the correction ``the dualities emerge''. They are distinct formulations. Mere existence permits a singleton. A positive off-diagonal comparison supplies a witness and its other. It still says nothing about how comparisons compose.
+
+I take the positive comparison as the entry into this example. Retaining the same probe across comparisons and allowing disagreement of answers are the first constructive choices. A clock, a site, and a measure of separation can wait.
+\test{Keep the three old columns. Ask whether a surviving word was $0000$ or $0001$. Both read $000$. The missing column separates them.}{Fresh Lean, FourthProbe.scene and Obeliskal.cube8\_count. Source history, 01a267c5 and 01a267ee. Plate 1.}
+
+\ch{read}{I \quad The verifier}{The recovery criterion}
+Let $X$ contain the admissible realizations of a problem. Let $R:X\to Y$ be the record left by an observation and $f:X\to Z$ the question one wishes to answer. A realization might be an assignment of labels, an entire preparation, a law of motion, or a history. Changing $X$ changes the problem.
+\law{\exists g:\im R\to Z,\quad f=g\circ R
+\quad\Longleftrightarrow\quad
+\forall x,y,\quad R(x)=R(y)\Rightarrow f(x)=f(y).}
+\term{Proof.} A decoder must give equal answers on equal records. Conversely, take any realization in a nonempty record class and assign its answer to the class. The condition makes the answer independent of the choice. No output is required at impossible records. This is the native Obelisk recovery criterion.
+
+\sub{A precise use of special}
+Define the set of unresolved pairs
+\[
+D_R(f)=\{(x,y):R(x)=R(y),\ f(x)\ne f(y)\}.
+\]
+A further question $p$ repairs $R$ exactly when $p(x)\ne p(y)$ for every pair in $D_R(f)$. In a family of records a component is \emph{indispensable for $f$} if all components together recover $f$ and removing that one leaves a pair in $D_R(f)$. An indispensable component has an explicit witness to its special role. It may cease to be special when a new observation is introduced.
+
+\sub{The algorithm}
+For finite $X$, group realizations by record. Save the first target in each group. On encountering a different target in the same group, return the two realizations. Otherwise the saved targets are a decoder. The Lean verifier checks the equivalent all-pairs condition. An exhaustive pass needs a complete enumeration. A single collision needs only two legal inputs.
+
+If further experiments may be prepared independently, a single split also supplies a binary choice at every copy. Choose a diagonal pair for agreement or the witness for disagreement. The projection of finite partial assignments can meet any listed countable family of dense requirements and avoid every listed prior bit stream. This is the Cohen argument. Independent copies do real work here.
+\test{Ask whether the retained reading determines the target. A decoder and a conflicting pair are mutually exclusive, and together exhaust the alternatives.}{Obelisk.Recovery, line 7. Fresh Lean, Obeliskal.audit, audit\_failure and improve. Forcing.split\_iff and missing\_is\_cohen.}
+
+\ch{logic}{I \quad Logic}{When a logic is complete}
+Each yes-or-no question $b$ on $X$ pairs with an ordered pair $(x,y)$ by the difference $b(x)-b(y)$. Write $b\perp(x,y)$ when this is zero. For a family $S$ of questions, $S^\perp$ consists of all pairs the questions fail to separate. Pair again to get every question constant on those pairs.
+\law{b\in S^{\perp\perp}\quad\Longleftrightarrow\quad
+ b\text{ is recoverable from the answers to }S.}
+This orthogonality is a relation of agreement. No inner product is required. The equality $S=S^{\perp\perp}$ says the family is closed. A calculus is complete when it can express the entire closure.
+
+\sub{The cost of a connective}
+For finite $S$, a truth table on the realized answer rows extends arbitrarily to a truth table on all rows. Disjoin the conjunctions specifying its positive rows. To implement this proof one needs a functionally complete language. Disagreement and constants alone give affine Boolean functions. Their outputs on two input bits have even parity across the four rows. AND has odd parity.
+
+A controlled reversible sign supplies the missing connective. Compare a mark $x$ with the mark $(-1)^y x$, where $x,y\in\{0,1\}$. They differ exactly for $x=y=1$. A reversible action fixing one mark and moving another needs at least three marks. One fixed mark and a transposed pair suffice. A detector of magnitude alone loses this gate.
+
+\sub{Why complexity survives the proof}
+For infinitely many independent bits, the question ``does any bit equal one?'' is determined by the full record and by no fixed finite subset. For strings, polynomial-time tests include equality to any fixed string. Their static hidden pairs are only the diagonal. Ordinary double complementation cannot resolve computational complexity.
+
+Instead, let a sequence of pairs be hidden when each fixed test eventually agrees along it, with a threshold allowed to depend on the test. Enumerate a countable Boolean-closed class. If no finite initial segment decides $f$, choose a conflicting pair at each stage. This proves the eventual version of the criterion. Applied to polynomial-time tests and satisfiability it reformulates the separation question. Constructing such a sequence remains open.
+\test{The same input pair cannot witness failure against every polynomial-time test. Changing the quantifier to eventual agreement makes the question meaningful.}{Perp.exact\_recovery, Calculus, Limit and Asymptotic. The complexity identification is a written application.}
+
+\ch{profile}{I \quad The finite construction}{A third answer emerges}
+Let $D$ be any symmetric Boolean comparison with zero diagonal. On an edge $D(a,b)=1$, keep the probe slot open. The questions $X(t)=D(a,t)$ and $Z(t)=D(b,t)$ read $01$ and $10$ on $a,b$. Their disagreement $Y=X+Z$ reads $11$. The self-comparison $X+X$ reads $00$.
+
+The crucial operation is \emph{asking both questions of the same probe}. If the probe is fixed once and for all, any depth of recursion still gives a single bit. When the probe can vary, a derived question is distinguishable from both parents. This proves the existence of a third active question. The original set may still contain just $a,b$.
+
+\sub{A theorem for every finite comparison table}
+Let $M$ be the binary matrix of $D$. A word of original questions has a vector of leaf multiplicities modulo two. Extend $D$ to words by summing the answers over every pair of leaves. The only symmetric extension additive in open comparisons is the one given by this rule. Quotient by agreement on all original probes.
+\law{W=\F^n/\ker M,\qquad B([u],[v])=u^{\mathsf T}Mv,\qquad
+\dim W=\rk_{\F}M .}
+Symmetry cancels the off-diagonal terms of $u^{\mathsf T}Mu$ in pairs. The diagonal is zero. Thus $B$ is alternating. A word invisible to every probe is in the kernel, so $B$ is nondegenerate on the quotient. Every expression of expressions flattens to the same calculus. The quotient specifies observational identity, leaving open any claim about the identity of raw objects.
+
+\pic{2}{The four names}{A different route labels the four Boolean rules by their two outputs. Opposite edges in the diagram have the same XOR. On the plane generated by one positive pair the inherited comparison is $B((i,j),(k,l))=il+jk$ modulo two. It isolates zero and joins all three active charges. This is precisely the v6 table $\chi_B$.}
+
+\test{Close a question first and there are two possible answers. Keep both probe choices available to a single decoder and all four words are needed.}{Fresh Lean, Profiles.entries, alternating, agreement, generates and edge. Recursive.Term, Cell and Identity. Trials oneProbe and twoProbes.}
+
+\ch{erase}{I \quad The central result}{The reciprocal witness}
+Let $W$ be generated by the finite list $S=R\cup\{x\}$ of original profiles. Let $H=\spn R$. Two operations that sound alike have different effects. Removing $x$ as a generator leaves $H$. Removing it also as a probe leaves
+\law{W_R=H/(H\cap H^\perp).}
+Indeed, $a,b\in H$ agree on all survivors exactly when $a+b$ pairs to zero with every vector in $H$. Every vector in this intersection is internally indistinguishable from zero.
+
+\sub{Theorem 1 \quad A missing original has an internal witness}
+If $x$ is recoverable from the other generators, $H=W$ and nothing is lost. Otherwise $H$ is a hyperplane. There is a unique $u$ such that
+\[
+ B(u,R)=0,\qquad B(u,x)=1 .
+\]
+\term{Proof.} The linear functional taking the $x$ coefficient in the decomposition $H\oplus\langle x\rangle$ is represented by exactly one $u$ by nondegeneracy in finite dimension. Consequently $H=u^\perp$. Since $B(u,u)=0$, we have $u\in H$. This last line is the reason the others can make the very distinction they cannot register.
+
+Now $C=\langle x,u\rangle$ has the nonsingular alternating two-by-two table. Put $L=C^\perp$. Every $w$ has residual
+\[
+ P(w)=w+B(w,u)x+B(w,x)u.
+\]
+Direct substitution gives $P(w)\in L$, and adding the same correction recovers $w$. Thus
+\[
+ W=C\oplus L,\qquad H=\langle u\rangle\oplus L,\qquad W_R\simeq L .
+\]
+The counts are $|W|$, $|W|/2$, $|W|/4$. The two missing placements consistent with the old readings on $R$ are $x$ and $x+u$. They detect one another. The map $w\mapsto w+B(w,u)u$ fixes every survivor and exchanges those placements.
+
+\panel{sand}{The four-element charge cell is an exact cost in this calculus. A loss of two binary coordinates need not remove two bits of Shannon entropy. A probability distribution would be needed even to ask that question.}
+\test{The test $B(x,\cdot)$ distinguishes $0$ and $u$. Every composite of survivor probes fails.}{Reciprocity, Dual.unique\_dual, Split.internal\_classes and RepoBridge.missing\_cell. The separate Lean proof of block deletion uses finite-dimensional linear algebra.}
+
+\ch{bit}{I \quad A synthesis proved in this edition}{All possible one-bit repairs}
+Suppose a record $R:X\to Y$ is incomplete and one bit $q:X\to\{0,1\}$ restores the whole input. Allow the alternative side record $p$ to be \emph{any} Boolean function. No linearity or preferred orientation is required.
+
+\sub{Theorem 2 \quad Classification of repairs}
+\law{(R,p)\text{ recovers }\id_X\quad\Longleftrightarrow\quad
+p(x)=q(x)\oplus c(R(x))\quad\text{for some }c:\im R\to\F.}
+\term{Proof.} On a fibre of $R$, the bit $q$ is injective. Each fibre therefore has either one or two members. Any successful $p$ must be injective on that same fibre. On two members, both bits change together. On one member their XOR is automatically constant. By recovery, $p+q$ is a function $c$ of the old record. Conversely $R,p$ determine $q$, hence the whole input. On each occupied fibre the choice of $c$ is unique. This also proves the formula when $R$ already suffices.
+
+If there are $m$ occupied records, there are exactly $2^m$ repairing functions. Every repair on a restricted domain extends to a global repair when a global $q$ exists. Keep its offset on each occupied class and choose an offset freely on the others.
+
+\sub{The exact price of the fourth probe}
+In Theorem 1, take the old record to be evaluation on $R$ and $q(w)=B(x,w)$. Together they separate all words. On the eight constructible words of the opening example there are four occupied records. Of $2^8$ possible Boolean side functions, exactly $2^4=16$ work. On the full sixteen words, eight records remain and $2^8=256$ of $2^{16}$ work. The same missing column repairs both experiments.
+
+\panel{foam}{A particular sensor can be dispensable while the distinction it carries is indispensable. Every successful replacement says the same thing up to a reversal that the surviving record itself specifies.}
+\test{Turn the verifier on the proposed repair. The full-state problem becomes the smaller question of whether the old record recovers $p\oplus q$.}{Fresh Lean, Obeliskal.binary\_repair, irreducible\_bit, repair\_cell. Applications.offset\_bijective, count\_repairs, survivor\_repair, cube8\_count and full\_count.}
+
+\ch{block}{I \quad Memory and representation}{Many deletions and one balance}
+Erase a block of names. Let $\dim W=2m$, let $H$ be the span of the survivors, and set $d=\operatorname{codim} H$, $t=\dim(H\cap H^\perp)$. The number $d$ measures independent generators lost. The number $t$ counts independent surviving distinctions that can no longer be tested internally.
+
+\sub{Theorem 3 \quad The accounting identity}
+The internal quotient has dimension $2q$ for an integer $q$. There is an integer $k\ge0$ with
+\law{2q=2m-d-t,\qquad d=t+2k,\qquad m=q+t+k .}
+\term{Proof.} The induced pairing on the quotient is nondegenerate and alternating. In any such nonzero space take a positive pair, split off its plane as on page 7 and continue. The dimension is even. Rank-nullity gives $\dim H^\perp=d$, so $t\le d$. The identities now follow. Equivalently the number of lost cells is $(d+t)/2$.
+
+\sub{What a faithful quantum representation would keep}
+Assume that all $2^t$ joint sign patterns of the $t$ central directions occur, each with a full complex matrix block of order $2^q$. Take their direct sum as the algebra. Any faithful unital matrix representation must represent each central summand on a nonzero subspace. Matrix units force each such space to have dimension at least $2^q$. The direct sum attains the bound.
+\[
+\log_2 D_{\min}=q+t=m-k,\qquad
+\underbrace{m-q}_{\text{internal cells lost}}=
+\underbrace{k}_{\text{log dimension saved}}+
+\underbrace{t}_{\text{central signs}} .
+\]
+For a single indispensable deletion $d=t=1$. The internal charge count drops by one. The minimum faithful dimension of this specified algebra does not drop at all. The comparison quotient identifies a central sign with silence. A readout of the central observable itself must preserve it.
+
+\panel{sand}{Two apparently incompatible memory costs are both right. They answer different questions about the same surviving system.}
+\test{Ask first for agreement on survivor comparisons, then for a faithful action of every matrix block. A central sign separates the two tasks.}{Fresh Lean, BlockDeletion, Carrier and Link.accounting. The representation by this sector algebra is an explicit premise.}
+
+\ch{birth}{I \quad Extension and motion}{What a new probe creates}
+Adjoin a probe whose answers to the old $n$ names form the column $d$. Symmetry adds the corresponding row. Its own answer is zero.
+\[
+ M'=\begin{pmatrix}M&d\\d^{\mathsf T}&0\end{pmatrix}.
+\]
+\term{Extension rule.} All old identities survive exactly when $d\in\im M$. For if $d=Mv$, the new question agrees with $v$ on the old names. Replacing the last basis vector by itself plus $v$ isolates a zero row and column. The rank is unchanged. Otherwise some $u\in\ker M$ has $u^{\mathsf T}d=1$. The new probe detects a formerly silent relation. Rank increases, can grow by at most two, and is even. It grows by exactly two.
+
+Adding a probe can make a formerly legitimate quotient too coarse. The new charge plane contains a partner made out of old names. Calling the algebra complete must therefore be relative to the comparisons permitted.
+
+\sub{The least change with a named centre}
+The transvection $T_v(w)=w+B(w,v)v$ preserves every comparison. Expand the pairing to see the two equal cross terms cancel. Since $B(v,v)=0$, applying it twice returns $w$. For nonzero $v$ exactly half of a finite space moves. An automorphism moving $w$ to $w'$ can fix only vectors perpendicular to $w+w'$. This bounds its fixed set and explains why a transvection has minimum nonempty support.
+
+\pic{6}{Transfer between two cells}{With perpendicular planes and generators $p,q$ on one cell, apply $T_{(p,p)},T_{(q,q)},T_{(p+q,p+q)}$. They swap both cells. Exhaustion of all $16^2$ ordered pairs of centres excludes two steps even for transferring just the left plane. A step here costs one transvection.}
+
+\test{Ask whether a new column factors through the old profile. A silent old word that the column detects is a certificate of failure.}{Fresh Lean, Probe.lean. 01a2673d, line 6294. Native cost, MinimalChange and Three. Trials transfer and halfTransfer. This step count supplies no unit of physical action.}
+
+\ch{three}{I \quad Necessity}{How a third becomes necessary}
+Three events have been called the birth of a third. A new question can appear by addition. A third pattern of answers can be unavoidable. A particular encounter can involve three different things. The hypotheses change at each step.
+
+\sub{The shortest cover}
+A marking gives one bit at every site. Allow XOR of markings. A cover gives each site a nonzero word. If the shortest cover takes $d$ markings, \term{all $2^d-1$ nonzero words occur}.
+
+Suppose a nonzero $v$ is missing. Pick $j$ with $v_j=1$. Replace $u_i$ by $u_i+v_i u_j$ for $i\ne j$ and drop coordinate $j$. Only $0$ and $v$ could disappear. Neither was present. This contradicts minimality. The same reduction on any longer cover proves the lower bound on its number of distinct reports.
+
+\pic{3}{An odd cycle}{A cut marks the edges whose endpoints get opposite bits. On five edges around a ring a single cut cannot mark everything. Two suffice, so all three nonzero reports occur. Change the coloring and look for three consecutive different names.}
+
+For endpoint cuts of a graph $G$, $d=\lceil\log_2\chi(G)\rceil$. Assign a binary word to each vertex. Adjacent words must differ. Reserving zero as unavailable to vertices changes the logarithm to $\log_2(\chi(G)+1)$ before rounding.
+
+To avoid a three-name encounter on every selected path $x,y,z$, identify $x$ with $z$ throughout. The resulting graph $Q$ must admit the chosen number of colors. A loop makes that impossible.
+
+\test{Keep all constraints, including shared vertices. At width $k$, a third occurs somewhere in every solution exactly when $\chi(G)\le 2^k<\chi(Q)$, with infinity for loops.}{Study sources in critical-cover, realization and inevitability. Mathematical appendix, section 2.}
+
+\ch{join}{I \quad Composition}{Which triples actually occur}
+Two changes can share their middle. If we keep the full XOR differences, $(a+b)+(b+c)=a+c$ in a binary vector space. If the only records are the yes or no answers to $a\ne b$ and $b\ne c$, two yes answers leave $a=c$ open.
+
+For four labels a reusable report $R$ that determines $[a\ne c]$ from $R(a,b),R(b,c)$ needs at least four values. At fixed $b$ a collision $R(b,c)=R(b,c')$ for $c\ne c'$ fails after prepending $R(c,b)$. Two-bit XOR attains four.
+
+\pic{4}{The same three pair tables}{Read one coordinate per slot, with four possible names. A point is a triple. Switch the multiplicities and see the previously absent triples appear. A line of sight along any one axis retains the same sum at each pair.}
+
+\sub{Ninety-six rows, two ways}
+Per ordered triple, assign the following repetitions.
+\[
+\begin{array}{lrrr}
+&\text{all equal}&\text{exactly two equal}&\text{all different}\\\hline
+\text{number of triples}&4&36&24\\
+\text{collection I}&6&2&0\\
+\text{collection II}&9&1&1
+\end{array}
+\]
+Each equal pair occurs $12$ times and each unequal pair four times in both collections. But the supports of the two consecutive XOR changes have sizes $10$ and $16$. The six missing pairs are exactly the distinct nonzero changes.
+\test{Keep all three pair histograms. Ask for one specified pair of distinct nonzero changes. The counts are zero and four. A common row identifier would restore the joint.}{Trials loop, relations, occurrence and joint. Page 34 removes their common symmetry assumption. See notes/domains.md, section 1.}
+
+\ch{gate}{I \quad Computation}{From a comparison to NAND}
+A comparison table can express Boolean computations once a wire can occur in several tests and hidden values can be existentially quantified. On the three active v6 charges, an edge means inequality. The neutral charge satisfies no edge.
+
+Use a triangle $F,T,B$ to define false, true and spare. Write $uv$ for an edge. Install $Bx,By,Bz$ to restrict the terminals to Boolean values. The entire gate is completed by
+\law{Ba,\quad za,\quad Fb,\quad xb,\quad ab,\quad Tc,\quad xc,\quad bc,\quad yd,\quad ad,\quad bd.}
+The triangle $x,b,c$ forces $(b,c)=(T,B)$ when $x=F$ and $(B,F)$ when $x=T$. In the first case $a$ avoids $B,T$, so $a=F$. In the second, $a,d$ are opposite Boolean values and $d$ avoids $y$. Hence $a=y$. Always $z=\neg a$.
+
+\pic{5}{A truth table you can turn}{Switch either input. Every edge must retain unlike ends. With the reference triangle fixed, the four private values and the output are uniquely determined. The wires in space have no extra crossing constraint.}
+
+NAND builds a conditional. Recursively select between the two subtables at each input. Every finite vector of Boolean outputs follows, with potentially exponential size. With two charges every connected component propagates a single bit or its complement. That cannot implement NAND. The four-private-port minimum comes from a separate exhaustive enumeration for this frame and wiring convention.
+\test{Keep $x,y$ and the frame. Decode the five remaining values. Keeping $z$ alone merges three input rows.}{Forcing computation study, ChargeGate, ChargeCircuit, Fan and Binary. Trials nand and nandLost. See the prior-art study for antecedents in graph coloring.}
+
+\ch{exchange}{I \quad A proposed law}{The one exchange sentence}
+Can a single table govern how comparisons themselves transform? The exchange session proposed the following exact sentence. Write $S_{ab}z$ for a ternary table on ports. Use $S_{aa}z=z$ by convention. Composition acts from the right.
+
+Choose $b,c$ each distinct from $a$. Choose $F=S_{ab}$ or $S_{ba}$ and independently $G=S_{ac}$ or $S_{ca}$. Choose $p,q$ independently from
+\[
+\{b\}\ \cup\ \{S_{t,Ft}(Gb)\mid t\notin\{a,b\},\ S_{t,Ft}(Gb)\ne a\}.
+\]
+Set $M_p=S_{a,S_{bp}a}$. For $p\ne b$ put $L_p=S_{ab}M_p$, $R_p=M_p S_{ab}$. Let $L_b=R_b=\id$. Use the same definitions for $q$. For every such choice and all $x,y,z$ impose
+\law{ F\big(S_{xy}(G(L_p z))\big)=S_{Fx,Fy}(R_q z)
+\quad\Longleftrightarrow\quad b=c\ \lor\ z=a.}
+\term{What follows.} Set $x=y$ and $p=q=b$. Equal second anchors give involutions and orientation independence. For $b\ne c$, both $FG$ and $GF$ have the unique fixed point $a$. Conjugation makes $F$ fix $a$. With three distinct ports available, each proper exchange fixes exactly its anchors. Restoring $x,y$ at $b=c$ gives transport $F S_{xy}F=S_{Fx,Fy}$. If $F$ interchanges $e,d$, then $S_{ed}$ commutes with $F$ and permutes its fixed pair. It fixes neither, so it interchanges the original anchors.
+
+\term{Consistency.} In a projective frame taking the anchors to infinity and zero, negate the coordinate. Over the rationals this gives
+\[
+ S_{ab}z=\frac{(a+b)z-2ab}{2z-a-b},\qquad S_{\infty,b}z=2b-z.
+\]
+The full sample restriction excludes a first return in the generated progression. A finite prime cycle would require $-1$ to evade representation as a sum of two squares, impossible by intersection of two sets of size $(p+1)/2$ for odd prime $p$.
+\test{The equality on the left recovers exactly the stated disjunction. Three distinct ports are an extra hypothesis. A singleton satisfies the sentence vacuously.}{Forcing axiom study, Axiom, One, Prime and Free. Mathematical appendix, section 5. The sentence is a proposal, with no claim of shortest possible length.}
+
+\ch{execute}{I \quad Recursion and control}{An expression and its execution}
+Take distinct $i,o,e$ and put $d=S_{io}e$. Reciprocity gives a fixed-point-free partner operation $J=S_{io}S_{ed}$ with $J^2=\id$. Define
+\law{M_x=S_{x,Jx},\qquad E(x)=M_xo,\qquad T_x=M_xM_o.}
+The operation $M_x$ commutes with $J$. By transport $M_x M_o M_x=M_{E(x)}$. Append $M_o$ and get $T_x^2=T_{E(x)}$. This is a doubling law. In the rational projective model $E([a:b])=[a^2-b^2:2ab]$. Hitting $1$ would require $(a-b)^2=2b^2$, impossible for a rational projective point. Exact halving needs another hypothesis.
+
+\sub{Who supplies the control?}
+With fixed-anchor exchanges and wire permutations, a single output depending on one variable is constant or injective. Let another register supply one anchor while one reference stays fixed. In the study model ten controlled exchanges suffice for
+\[
+ (x,o,i,o,e)\ \longmapsto\ (x,x,i,o,e).
+\]
+Compute the anchors of a finite expression, act, then undo the anchor computations. This builds a separate reversible circuit for each expression.
+
+These are port labels. For arbitrary pure quantum inputs a unitary copier with common blank would preserve the inner product $s$ while changing it to $s^2$. Taking $0<|s|<1$ disproves such a copier. See \href{https://www.nature.com/articles/299802a0}{Wootters and Zurek}.
+
+\sub{The diagonal}
+Suppose a total evaluator $U$ on these ports expresses its own diagonal. Then $D(x)=J(U(x,x))$ differs from the program at $p$ on input $p$ for every $p$. No program in that table evaluates $D$. This is the fixed-point argument of \href{https://www.tac.mta.ca/tac/reprints/articles/15/tr15.pdf}{Lawvere} in the present notation.
+\test{A proposed self-code $p$ requires the same reading $U(p,p)$ to equal its fixed-point-free partner. Partial evaluation and distinct program types change the premises.}{Partner, Tower, Register, Diagonal, Replacement and Residual. Appendix, section 6, also gives the support counts $6,12,16$ as the control budget changes.}
+
+\ch{cycle}{I \quad Simultaneous updates}{Which traces must survive}
+An exchange can undo itself while its two anchors are available. A sequence of such updates is reversible in reverse order. If the anchors also change in the same round, the argument loses its premise.
+
+With one exchange per register, controlled by two distinct other registers and no constants, the three-register map $(S_{bc}a,S_{ac}b,S_{ab}c)$ squares to the identity by reciprocity and transport. Four registers already admit
+\law{F(a,b,c,d)=(S_{cd}a,S_{cd}b,S_{ab}c,S_{ab}d).}
+Use the previous frame and put $r=S_{oe}i$, $q=S_{ie}o$. Then direct exchange identities give
+\[
+ F(i,r,o,q)=F(o,q,i,r)=(e,d,e,d).
+\]
+\pic{17}{Break the dependence cycle}{An arrow points from a control to its target. Save an old control and test the remaining directed graph. The guarantee concerns every allowed rule. Some individual cyclic maps are perfectly reversible.}
+In a finite control graph with unrestricted locally invertible target updates over a common alphabet of at least two symbols, predetermined saved vertices guarantee inversion precisely when they meet every directed cycle. The remaining graph has a topological order. Recover old controls first, then invert the next local map. Conversely, on any missed cycle use the preceding old value to conditionally swap two symbols. The two uniform cycle inputs collapse. Leave other vertices unchanged.
+
+Any reversible implementation of a lossy display must leave residual states injective on each display fibre. This turns a collision into a lower bound on memory.
+\test{Keep all four new values. The two inputs above still collide. Saving their first old value separates them.}{Forcing reversibility study, Triple, Balanced, Record, FiniteNetwork and Lift. The study was active at cutoff. Later files are identified as supplementary verification.}
+
+\ch{memory}{I \quad Memory and trace}{The cost of a future question}
+Take histories $h$ as the objects. Let the permitted future experiments be $u$. Retain the row $R(h)=(f_u(h))_u$ of their answers or their probability laws. Any two unequal rows have a separating experiment. Equal rows can share a state. Thus $K$ distinct rows require exactly $\lceil\log_2 K\rceil$ fixed-width bits for an unrestricted deterministic summary, for $1\le K<\infty$.
+
+If every continuation is allowed, the row after action $a$ is obtained by looking up words starting with $a$. With outcomes, divide the joint law by the common positive probability of the observed branch. This makes a predictive state Markov. Restrict the questions without retaining their continuations and the update may be undefined.
+
+\sub{One turn, three answers}
+A bright half of a 32-slot turn starts at any $i=1,\ldots,16$. The duration takes zero bits. Whether slot eight was bright takes one. If the observer can name a single slot \emph{after} the turn, four bits are essential. For $i<j$, slot $i$ separates the starts.
+
+\sub{Two numbers that both happen to be 56}
+Record one of three probes and one of two outcomes per letter. Under a conditional product law the likelihood depends on six multiplicities. At length $k$ there are at most $\binom{k+5}{5}$ types. Probabilities $(5,7,11)/24$ for yes and $(19,17,13)/24$ for no attain it by prime factorization. At length three, 216 words give 56 likelihoods.
+
+For four half-axis preparations, two binary readouts and the seven words of length at most two, there are also 56 probabilities. The damped reflections $\theta\mapsto-\theta$ and $\theta\mapsto\pi/3-\theta$ admit a four-state classical realization for all words, with $0\le a\le1$, exactly when $3a^2\le2$, where $a$ multiplies the radius. In the separate BM-004 example the second reflection swaps coordinates. At $a=b=3/4$ and $0<\lambda\le1/2$, three classical states suffice per word but reuse requires four. See \file{notes/BM.md}.
+\test{The products of $K_+=\operatorname{diag}(2,1)/\sqrt5$ and $K_-=\operatorname{diag}(1,2)/\sqrt5$ return the state on every balanced word. The probability of a specified such word of length $2j$ is $(4/25)^j$. State recovery can lose a past probability.}{Obeliskal.continuation, Words, record-cutoffs and notes/domains.md, section 4. Trials weak, past, future and arcs.}
+
+\ch{pair}{II \quad A change of pairing}{Pairing and fusion}
+A perfect pairing is a map $p$ with $p(i)=j$ exactly when $p(j)=i$ and $i\ne j$. A finite carrier has $2m$ occurrences. Compare two solutions $p,q$. Each occurrence has one edge of each color. The union falls into alternating even cycles, counting a shared pair as a cycle of length two.
+
+\law{\text{minimum two-pair flips from }p\text{ to }q=m-\ell(p,q)}
+Here $\ell$ counts the cycles. A flip can increase the count by at most one. In any long cycle, install a missing target pair and reconnect the two abandoned ends. This splits off one target pair and attains the bound by induction.
+
+\pic{7}{Four pairs in motion}{A configuration with two alternating components takes two flips to reach four shared pairs. The slider changes a discrete matching. The coordinates in the drawing carry no energy or duration.}
+
+A one-edge rotation on each cycle exchanges the matchings. Any strict order invariant under every relabeling would therefore order a related pair both ways. Causality needs more structure.
+
+\sub{When paths have labels}
+In the separate categorical study the association of fusion outcomes constrains which paths can be identified. For the specified fixed-vacuum, label-consistent Fibonacci cable, the reported overlap index is $LF_L/F_{L-1}$ for $L=2$ or $L\ge4$, with $F_1=F_2=1$. The unrestricted three-column alternatives remain six and eleven. A pure braid already gives index three on a tree in the study model.
+
+The v6 symmetry topological field theory (SymTFT) sandwich reads the charge labels as surface operators. It joins a topological description of the interior to a dynamical description of the exterior at one boundary. A fusion 2-category is the structural target. The finite charge calculation alone supplies only part of its data.
+\test{The component count decodes flip distance. It cannot select an orientation of time, and it forgets braid data. A finite search through length 18 cannot rule out an exceptional longer word.}{Pairings and Reconciliation, 01a2673d. Trial pairDistance checks the four displayed cases. Categorical-overlap manuscript at revision 14b1973 and thread 01a26755.}
+
+\ch{network}{II \quad The physical carrier}{Capacity has a location}
+The global observables $X\otimes X$ and $Z\otimes Z$ commute. Their restrictions to either end anticommute. In exact separate encoding, a common classical description of the two global answers can underestimate what each end must preserve before the records meet.
+
+\sub{A cost difference of two qubits}
+At each of ten sites request three qubits. Prepare the normalized projector fixed by the all-site $X$ and $Z$ checks on each layer. Begin with one qubit of capacity installed on every Petersen edge. Allow common classical randomness. Local alternating forms $B_e$ on six binary coordinates must be consistent at the vertices in the low-capacity converse,
+\[
+ \sum_{e\ni v} B_e=J,\qquad \rk B_e\le 2q_e,
+\]
+where $J$ is the canonical alternating form and $q_e$ the assigned capacity.
+
+\pic{8}{Move before preparing}{For movement budgets $m=0,1,2,3$ the reported optimal totals are $17,17,16,15$. Individual cut constraints permit fifteen. Their solutions need not supply compatible forms on the installed links.}
+
+With independent sources, no communication and $h$ common random bits available, the written refinement for one module is
+\law{Q^*(m,h)=\max\{15,\ 17-\lfloor2m/3\rfloor,\ 27-\lfloor h/2\rfloor\}.}
+For Majorana monomials of bounded even degree, a single approximate encoder and decoder must also pay for the flag. The shared-cut paper improves on random discard by a factor exceeding $1.078066$ in leading \emph{savings}. The optimum is open.
+\test{The same fifteen installed links give different total requirements once the movement budget changes. At zero common seed the stricter model gives 27.}{Boundary-carriers at f474a64, frontier/Placement.md and notes/domains.md, section 6. Trial placement checks the recorded table, with the converse supplied by the manuscript.}
+
+\ch{sign}{II \quad Quantum structure}{Where the phase lives}
+The binary plane remembers that two operations differ in order through a comparison bit. To see an actual sign, start with two partners and two slots. In each slot keep one partner or the whole pair. Omit the all-whole record. Joint reversal $C$ pairs the eight remaining records.
+
+Swap the slots by $X$. Reverse the second by $Z$. Applying these operations in the other order reverses both slots, so $XZ=CZX$. This is an equality of permutations. It takes another decision to read $C$ as a negative sign.
+
+\sub{A signed record}
+Allow finite sums and identify simultaneous reversal with additive inversion. Four reversal pairs give $\Z^4$. In the chosen order of the four names, write $v=(a,b,s,t)$. Then
+\law{Xv=(b,a,s,-t),\qquad Zv=(a,-b,t,s),\qquad XZ=-ZX.}
+
+\pic{9}{The missing quadrature}{The pure states $(1,\pm i)/\sqrt2$ have equal $X$ and $Z$ means, both zero. The $Y$ means are $+1$ and $-1$. A comparison with a known $+Y$ preparation can recover that sign.}
+
+A related signed lift of the binary plane takes $01,10,11$ to $i\sigma_x,i\sigma_z,i\sigma_y$. For $u=(a,b),v=(c,d)$ multiplication contributes $(-1)^{ac+bd+ad}$. Exchanging their order contributes $(-1)^{ad+bc}$. Forget phases and only XOR remains. The squares of the three active lifts equal $-I$, whereas the slot operators above square to $I$.
+
+For the slot lift $X^{a_2}Z^{a_1}$ the product sign exponent is $\omega(a,b)=a_1b_2$. The square exponent $q(a)=a_1a_2$ distinguishes the $XZ$ boundary. All three active lines have zero internal commutator. Only two have zero square exponent. See OneFormSandwich and SpinBoundary.
+\test{Keeping the charge class recovers the commutation bit. It loses the absolute sign of the lift. Keeping populations can also lose a relative phase.}{Forcing second, Changes, ChargeBridge and Pauli. Trials hiddenPhase and phaseReference. Compare the binary formalism of \href{https://arxiv.org/abs/quant-ph/0304125}{Dehaene and De Moor}.}
+
+\ch{born}{II \quad Quadratic readings}{Why two squares appear}
+On the signed records introduce the filling and erasure rule $H$ and the complementary exchange $\Pi$,
+\[
+ Hv=(-s-t,t-s,a+b,a-b),\qquad \Pi v=(-b,a,-t,s).
+\]
+Then $H^2=-2I$. At a fixed nonzero label $z$, require a real reading to obey one balance for every $x,y\in\Z^4$.
+\law{w(x+y)+w(x-y)=w(z+Hx)+w(z+Hy).}
+Put $Q=w-w(0)$. Zero substitutions give $Q(z)=0$, $Q(z+Hx)=2Q(x)$ and evenness. Thus $Q$ obeys the parallelogram identity. Polarization makes it quadratic on the integer lattice. Adding the equations for $x,-x$ gives $Q(Hx)=2Q(x)$.
+
+In complex coordinates $\psi_v=(a+i(s+t)/\sqrt2,\ b+i(s-t)/\sqrt2)$ the map $H$ multiplies by $i\sqrt2$. The real polynomial extension is Hermitian. Polarizing against $z$ gives zero on every $Hx$, hence everywhere. One complex direction remains. For $u=\Pi z$ the complete family is
+\[
+ w(v)=c+\lambda N_z(v),\qquad N_z(v)=2(u\cdot v)^2+(Hu\cdot v)^2.
+\]
+\pic{10}{Complementary counts}{For $u=(1,0,0,0)$ and $v=(1,b,1,0)$ the counts are $3$ and $2b^2+1$. Change the integer $b$. Only the displayed samples belong to this family of preparations.}
+
+For nonconstant $w$ and $v\ne0$, the share $Q(v)/(Q(v)+Q(\Pi v))$ equals $|\langle\psi_u,\psi_v\rangle|^2/(\|\psi_u\|^2\|\psi_v\|^2)$. Reading this share as a frequency gives the Born probability.
+\test{The shifted balance fixes a quadratic direction up to offset and gain. A constant reading also passes. Without the shift an arbitrary Hermitian form remains.}{Reduction, Formal, Key, Count and Shift. Appendix, section 7 gives the lattice argument and the converse.}
+
+\ch{detector}{II \quad Falsification}{A detector that disagrees}
+Take the same label as before and $v=(2,1,1,0)$. The complementary counts are nine and three. Normalizing the counts gives $3/4$. Squaring each before normalizing gives $9/10$. Both laws respect interchange of the outcomes. Which experimental equality excludes the second?
+
+\sub{Even all the ties can be insufficient}
+Let $v,w$ be unit Bloch vectors, $t=v\cdot w$, $c=v\times w$. Consider the response
+\law{p(v,w)=\frac{1+t}{2}+\frac{t}{4}(c_1c_2c_3)^2.}
+It is reciprocal. Reversing one vector complements the probability. It agrees on the axes, at certainty, and on every orthogonal tie. It stays in range since $(c_1c_2c_3)^2\le(1-t^2)^3/27$ by the arithmetic-geometric mean inequality. The perturbation is bounded by $(1-|t|)/2$.
+
+Now use $v=(1,2,2)/3$, $w=(2,2,-1)/3$. The dot product is $4/9$. The usual answer and the altered answer are
+\[
+ \frac{13}{18}\qquad\text{and}\qquad \frac{768437}{1062882}.
+\]
+A randomized mixture can test affinity. Comparison on the calibrated axes alone cannot select a continuation away from those axes.
+
+\sub{One further consequence of a quadratic rule}
+For $Q$ from page 21, direct expansion cancels
+\[
+ Q(x+y+z)-Q(x+y)-Q(x+z)-Q(y+z)+Q(x)+Q(y)+Q(z)=0.
+\]
+This is the third-order interference expression for additive alternatives, in the sense of \href{https://arxiv.org/abs/gr-qc/9401003}{Sorkin}. Whether an apparatus implements those same alternatives with the same calibration is an experimental assumption. Composing two apparatuses also needs a composition rule.
+\test{A shared input pair and all the calibrated ties admit unequal answers. The stronger pooling condition on page 21 rules out the rival.}{Minimum recovery, falsification, Covariant. Trials detector and calibration check the exact rational discrepancies. No measured deviation is asserted.}
+
+\ch{fieldscone}{II \quad The native boundary}{The two fields and the boundary}
+In the native chart write $r\ge0$ for the radius and $h$ for the supplied height. On a meridian with $x^2+z^2=r^2$ the remainder of a two-level form after subtracting $hI/2$ has determinant
+\law{4\det(\text{remainder})=(1-h)^2-r^2.}
+At legal heights the closed region is $r\le1-h$. On the rational chart take four truth values from the form tests. $A$ is the apex, $E$ the exterior site, $C$ membership of the closed region, and $K$ cell admissibility. The two further answers are
+\[
+ \text{lateral interface}=E\land C,\qquad
+ \text{interior}=C\land\neg A\land\neg E.
+\]
+Four is minimal among selections from the six original answers. Six explicit chart points force both $E,K$ and at least two more. This bound concerns a subset of predicates.
+
+\pic{12}{A statistical way to read the same boundary}{Use the same uniformly selected axis on independent copies, then forget which axis it was. If the pooled disagreement probability is $q$, the highest admitted $h$ is $1-\sqrt{3-6q}$.}
+
+Independent signs in $\{-1,1\}$ of means $u,v$ disagree with probability $(1-uv)/2$. For vectors in the unit ball, $0\le h\le1$ and three equally weighted axes,
+\[
+ q(v,w)=(1-v\cdot w/3)/2,\qquad r^2=3-6q(v,v).
+\]
+Conversely the whole family of allowed heights determines $r$. Unequal weights $a,b$ on two axes give identical self-disagreement for axial lengths $\sqrt b,\sqrt a$. Their heights differ. Hence uniform sampling is necessary in this model.
+\test{A pooled bit is a random outcome. Its probability can recover the radial record, while a single realized bit cannot. Direction remains hidden.}{Fresh Lean, Locked.four\_reads, alternative, rows and necessary on ObeliskV6.Bridges.FormBoundary. Pooled and Calibrated. Trials radius, directions and bias.}
+
+\ch{entropy}{II \quad Reading a direction}{What entropy remembers}
+Take the \href{https://cs-www.cs.yale.edu/homes/yry/readings/general/shannon1948.pdf}{Shannon entropy} $h_2(q)$ of the pooled bit. It identifies $|v\cdot w|$ since $h_2$ is symmetric about $1/2$ and strictly increasing below it. One bit of entropy means zero dot product of bias vectors. Orthogonal pure rays have antipodal Bloch vectors. These are different tests.
+
+\sub{Five sufficient references in three dimensions}
+\law{e_1,\quad e_2,\quad e_3,\quad (1,2,2)/3,\quad (2,1,-2)/3.}
+Equal readings for $v,w$ imply each reference annihilates $v-w$ or $v+w$. Three annihilate the same vector. Every triple spans, by inspecting the determinants. Thus $v=\pm w$. With four references split them into two pairs. Pick a nonzero perpendicular to each pair and take the sum and difference of these perpendiculars. A common scaling puts both in the ball. They are distinct even up to reversal and have the same absolute projections.
+
+\pic{11}{What survived the pooling}{The three axial magnitudes leave multiple possible relative signs. Include the two oblique directions and one antipodal ambiguity remains. A calibrated signed overlap on a nonzero component resolves it.}
+
+Eleven initially balanced tests force an affine ball map to be scalar in the specified calibration problem. Nine remove translation and off-diagonal terms. Two equate the diagonal entries. Ten homogeneous constraints on twelve affine parameters leave a nonscalar direction, which can be scaled into the ball.
+
+For three outcomes even support size can disappear. Both $(1/2,1/2,0)$ and $(2/3,1/6,1/6)$ have independent mismatch probability $1/2$.
+\test{A tight inverse on the binary experiment fails for a larger alphabet. The five-reference result is for the whole real unit ball.}{Reverse and falsification studies, notes/domains.md, section 5. Trials signs, fiveLines and entropy are finite controls. The spanning argument proves the unrestricted claim.}
+\ch{winding}{II \quad Physics and time}{What makes a clock}
+An exchange tells us where the two ends land. How much of the motion between them follows from the products the motion preserves?
+
+Pass to the real quaternion span of the signed frame $A=i\sigma_x$, $B=i\sigma_z$, $C=i\sigma_y$. Here $AB=C$, $BC=A$, $CA=B$. Supply a real time parameter and a real linear action $T_t$ with $T_0=I$, $T_{s+t}=T_sT_t$, differentiable at zero. Require it to fix $1$ and preserve these three cyclic products.
+
+\sub{A Hamiltonian from three identities}
+Write $D=T'_0$. Differentiation gives $(DA)B+A(DB)=DC$ and its cyclic partners. Their scalar and vector components force a skew matrix on the three imaginary directions. A unique pure quaternion $K$ generates it.
+\law{Dx=Kx-xK,\qquad T_t x=e^{tK}x e^{-tK}.}
+Indeed, conjugating $T_t x$ back by $e^{-tK}$ gives zero derivative. In complex coordinates $H=i\hbar K$ is Hermitian. Thus $i\hbar\dot\rho=[H,\rho]$ on the complex extension. The action fixes the traceless generator. A scalar shift of $H$ leaves conjugation unchanged.
+
+\pic{15}{Eight contributions}{Take the squared length of eight unit amplitudes added in order. Equal phases give $64$. A phase advance of $\pi/4$ closes the polygon and gives zero. The vertical coordinate counts terms. Only the planar displacement enters the score.}
+
+Let $U$ be a unitary involution with both eigenspaces nonzero. With $P=(I-U)/2$, both $e^{-i\pi P}$ and $e^{-3i\pi P}$ give $U$. Halving their durations exposes two different phases on the negative eigenspace.
+
+\test{Compare a superposition of the two eigenspaces after a half step. The relative phases are $-i$ and $i$. A whole step conceals the winding.}{Forcing, Dynamics. Tangent, Flow and Derivation check the quaternion argument in Lean. Gravity Scale supplies the winding example.}
+
+\ch{metric}{II \quad Geometry from comparison}{Four counts and a signature}
+There are four Boolean rules on a comparison with two attainable answers. Make a list of rule tokens. Compare every token in one list with every token in another. Count one whenever their rules differ. For multiplicity vectors $p,q$ the answer is $p^{\mathsf T}Dq$, with $D=\mathbf 1\mathbf 1^{\mathsf T}-I$.
+
+Concatenation adds counts. Formal subtraction extends the pairing uniquely to signed lists. On the diagonal it gives
+\law{Q(v)=v^{\mathsf T}Dv=\Big(\sum_i v_i\Big)^2-\sum_i v_i^2.}
+The constant vector has eigenvalue three. Every nonzero change of zero total has eigenvalue minus one. This accounts for all four directions. Normalize every list to unit mass before taking differences and the positive direction disappears.
+
+\pic{13}{A section of the zero set}{In the real extension let $T$ be total count and $X,Y,Z$ the three scaled contrasts. The condition $Q=0$ reads $T^2=X^2+Y^2+Z^2$. A fixed value of $Z$ separates the tips by $2|Z|$.}
+
+\sub{From a tally to an interval}
+For $p=(a,b,c,d)$ of total $t$ take the contrasts $\mathbf X=(a+b-c-d,a-b+c-d,a-b-c+d)/\sqrt 3$. Then $4Q(p)=3(t^2-|\mathbf X|^2)$. On strictly positive real lists choose the score below, with $s$ the total of $q$.
+\law{K_0(p,q)=1+\frac{2Q(p-q)}{3ts},\qquad
+g_0=\frac{-dt^2+|d\mathbf X|^2}{t^2}.}
+The quadratic part of $2(1-K_0)$ at coincidence gives the displayed metric. This is a de Sitter patch in count coordinates. Interpreting its intervals requires a prescription for clocks and rods.
+
+\test{For a single token $v$ the pair count gives $Q(v)=0$. Summing the squared responses to four single probes gives $|Dv|^2=3$. The latter form has spectrum $9,1,1,1$.}{Minimum Recovery, Counts. Counts.lean checks the algebra. The real extension and choice of score enter the geometric construction.}
+
+\ch{fall}{II \quad Geometry and motion}{What selects a trajectory}
+Start two nearby trajectories with unit transverse separation and zero relative speed. Does the entire comparison score determine whether they draw together or move apart?
+
+Let $f=4Q(p)/(3t^2)=1-|\mathbf X|^2/t^2$. On the positive domain $f$ can be recovered from the global score profiles. Consider the geodesic paths of $g_\lambda=f^{-\lambda}g_0$. With constant $g_0$ speed and $W=-\tfrac12\operatorname{grad}_{g_0}\log f$, the acceleration is
+\law{\nabla^0_VV=\lambda\big[g_0(V,V)W-g_0(V,W)V\big].}
+It is orthogonal to $V$, even under velocity reversal and parallel to $V$ on null paths. Every member respects the global score symmetries and has the same unparametrized light paths. At the central launch $\mathbf X=0$, linearization gives $j''=(1-\lambda)j$ for transverse separation.
+
+\pic{14}{One launch, three futures}{At $\lambda=0,1,2$ the solutions with $j(0)=1$ and $j'(0)=0$ are $\cosh s$, $1$ and $\cos s$. The three display planes separate the laws. Their spacing represents no measured distance.}
+
+\sub{The force of a local language}
+Assume instead that a reversible law of position and velocity has a unique definition using only local score tests on an unmarked neighborhood closed under reflection. Reflecting every input transports the answer. At the centre the derivative of reflection is $-I$. Covariance therefore makes tangent acceleration odd in velocity. Reversibility makes it even. It vanishes.
+
+The crucial premise is access. Both $(30,4,1,1)$ and $(6,4,1,1)$ score one against $(12,4,1,1)$ because the differences each have a single nonzero entry. Their internal rates $Q(p)/t^2$ differ. A marked operation taking $p$ to $cp$ would reveal that rate through a single additional score at any positive $c\ne1$.
+
+\test{With the static record fixed, $j''(0)=1-\lambda$ ranges over the real line. No estimate from that record has finite uniform error.}{Selection derives the motion. ReversalTest checks the syntax. SensorProof, Minimax checks the scalar obstruction in Lean.}
+
+\ch{gravity}{II \quad Physics and inference}{What a gravitational record costs}
+Two experiments separate the problem of reading curvature from the problem of producing it.
+
+\sub{A compass with one missing number}
+At one event suppose the Lorentz inner product, frames and boosts are known. Launch initially parallel infinitesimal geodesic separations. In one observer's frame let $A$ be the symmetric tidal matrix, with separation map $I-\tfrac12s^2A+o(s^2)$. Second derivatives of cosines between initially orthogonal axes give $-2A_{ij}$. Rotating the axes by $45^\circ$ gives differences of diagonal entries. An isotropic term moves every length together and leaves all these readings unchanged.
+
+Four observer velocities supply at most seventeen independent angular measurements. Take a rest frame, three boosts of speed $3/5$ along its axes and the unit four-velocity $(2,1,1,1)$. These five give rank nineteen. Relative volume acceleration $-\operatorname{tr} A$ resolves the remaining constant-curvature mode. All twenty curvature components are then determined.
+
+\sub{Keeping a source in phase}
+In a separate spherical model, stack odd exchange projections $P_j=(I-U_j)/2$ into $C\psi=\bigoplus_j P_j\psi$. Put $K=C^\dagger C$, $L=CC^\dagger$, $U=e^{-i\pi K}$ and $V=e^{-i\pi L}$. Since $LC=CK$, advancing a comparison is equivalent to comparing the advanced source. Starting from $B_0=0$,
+\law{B_{k+1}=VB_k+CU^{k+1},\qquad B_m=mCU^m,\qquad B_m^\dagger B_m=m^2K.}
+For tick duration $h$, assign positive energy $E=\pi\hbar\langle K\rangle/h$. Let the squared record $\beta=m^2\langle K\rangle$ enter the radial prescription $G_*=h\beta/(2E)$. Then $G_*=T^2/(2\pi\hbar)$ at $T=mh$ in units $c=1$. The comparison register, matched phase, nonunitary shear and duration $T$ enter this proposed source law. An independent determination of $T$ is still needed.
+
+\test{At sixteen ticks the normalized coupling is $1$ with matched accumulation, $1/16$ with independent signs and $1/256$ for one tick. Restarting the matched record after eleven ticks gives $25/256$.}{Compass.lean checks the explicit inverse. The general rank bound is a written proof. Gravity Scale records the numerical controls.}
+
+\ch{life}{II \quad Biology and observation}{The cell and the returning light}
+A photosensitive cell rolls as it swims. After one roll the light at its sensor is just as bright as before. What could tell the cell which way to turn?
+
+\pic{16}{A reading with an angle}{Plot $2+\cos\phi\pm a\sin\phi$ over a roll. Both curves give $3$ in front and $1$ behind. Reflection of the angle preserves the entire histogram under uniform sampling. At a quarter turn the readings are $2+a$ and $2-a$.}
+
+Pairing brightness with orientation restores the side. Does a cell use such a relation?
+
+\sub{A change before the turn}
+Under steady light, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12184369/}{Wang and Tsang} measured the phase offset between eyespot rotation and helical swimming in \emph{Chlamydomonas reinhardtii}. During retreat the mean shifted from $4.54\pm0.30$ radians in the first half to $2.24\pm0.44$ in the second. The approach mean was $1.89\pm0.36$. The errors shown are standard errors. Six cells contributed 34 phase samples during retreat and 21 during approach.
+
+The offset moved toward its approach value while the cell still swam away. The later turn defined the halves. Could an observer anticipate that turn?
+
+\sub{A prospective comparison}
+Fix a prediction horizon. During retreat, use only past motion to predict whether approach begins within that horizon. Add recent phase to a second predictor. Compare errors on unseen cells. Repeat with phase shifted within each track.
+
+\test{An advantage for aligned phase would establish predictive information beyond motion in that test. Showing that the cell uses the signal requires a causal test.}{Wang and Tsang, Fig.~2C--D. \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC2483371/}{Berthold and colleagues} measured light-induced currents. The mirror sensors are mathematical examples.}
+
+\ch{error}{II \quad A synthesis proved in this edition}{One matrix across two domains}
+How large a mistake can the missing side force? For an exact record and a real question, any two compatible answers a distance $d$ apart force some absolute error of at least $d/2$. If the gaps are bounded, reporting the midpoint of each fibre's infimum and supremum attains the best uniform bound. Extremes need never be observed.
+
+\sub{From a roll to a matrix}
+Take the nonnegative response $r(\phi)=a+x\cos\phi+y\sin\phi$. Fix front and back $f=a+x$, $b=a-x$, with $s=f+b>0$. Left and right are $a+y$ and $a-y$. Nonnegativity at every angle means $a^2\ge x^2+y^2$. Hence every $y$ with $y^2\le fb$ occurs. The same inequality makes the following trace-one matrix positive semidefinite.
+\law{\rho=\frac1s\begin{pmatrix}f&y\\y&b\end{pmatrix},\qquad
+\frac{L-R}{s}=\frac{2y}{s},\qquad e=\frac{2\sqrt{fb}}{s}.}
+The signed contrast ranges from $-e$ to $e$. Predicting zero attains minimax error $e$.
+
+\sub{What entropy can price}
+Delete the off-diagonal entries. Let $D$ be the increase in spectral entropy in nats and $h$ the binary entropy with natural logarithms. Before deletion the larger eigenvalue is $(1+\sqrt{1-4(fb-y^2)/s^2})/2$. As $|y|$ increases, the spectrum moves continuously from the observed diagonal spectrum to a pure state. The attainable losses fill the interval
+\law{0\le D\le h\!\left(\frac{1+\sqrt{1-e^2}}{2}\right).}
+Estimating loss itself costs half this interval in worst absolute error. At maximum loss both saturated signs remain possible. Revealing loss therefore leaves the worst error for the signed question unchanged. This equality of calculations requires no hypothesis about quantum processing in a swimming cell.
+
+\test{For $f=b=1$, $y=\pm1$ gives opposite unit contrasts at loss $\ln 2$. At $y=0$ the loss vanishes. An extra reading with $\sin\phi\ne0$ recovers $y$.}{SensorProof. Minimax, Bearing, Loss and Angle check the bounds, every intermediate loss and exact probe recovery in Lean using the native recovery and fold definitions.}
+
+\ch{universality}{III \quad The general theory}{The reach of the theory}
+Return to the fourth probe. One name was withdrawn. What vanished was the ability of the three others to witness a distinction they still made. On a turning cell, the lost fourth entry has an analogue. The light is still there and the cell still has an angle. The record may have lost which angle went with which light.
+
+\sub{Theorem 4 \quad The price of an answer}
+For any family of questions $F=(f_i)_i$ and record $R$, let
+\[
+ A_y=\{F(x):R(x)=y\}.
+\]
+An unrestricted auxiliary record in an alphabet of $n$ symbols can recover \emph{every} answer on demand exactly when every $A_y$ is finite with at most $n$ elements.
+\law{\text{least auxiliary alphabet size}=\max_{y\in\im R}|A_y|}
+The display assumes a nonempty range and a finite uniform bound. Choose one representative per answer at $y$. Any successful repair separates these representatives, giving the lower bound. Conversely, number the answers separately at each $y$. Store that number. The old record supplies the right dictionary. The individual possibilities in a class can even be infinite.
+
+\sub{The universal statement}
+Logic asks which questions survive indistinguishability. Mathematics constructs the quotient and classifies the maps that respect it. Physics specifies the operations, carriers, composition laws and costs that a decoder must obey. Biology asks whether the organism can acquire a useful distinction in time to act on it.
+
+\panel{sand}{The part common to all four is the test for a lost distinction. A claim about the world becomes vulnerable to experiment when it names the record that ought to suffice and the future question that could expose its failure.}
+
+No unique dynamics follows from the bare criterion. The competing detectors and free-fall laws give explicit reasons. The stronger research conjecture is that a small, independently justified family of permitted exchanges will select the right records across scales. Its next task is to predict a calibration before observing it.
+\test{Apply the theorem to future response rows. Closure under control gives a sufficient state that every exact deterministic predictor with a valid update must refine.}{Fresh Lean, Capacity.lean, auxiliary, bounded, simultaneous, future\_minimal and future\_closed. Page 34 applies it to the triple experiment.}
+
+\ch{check}{III \quad Scope and verification}{How the claims were checked}
+The research window runs from 10 December at 19:04:17.319 up to the same instant on 12 December 2026, Chicago time. The writing session is excluded. The two-day window contains 203 prior v6 threads in 208 files. Eighteen roots carry substantive exchanges, two are shells, and 183 are delegated. There are 972 thread-and-turn starts and 705 distinct turn identifiers. Repeated context can occur in more than one branch.
+
+\sub{Three distinct checks}
+\term{The registered proofs.} At checkout \file{b52ee004}, Lean 4.36.0 reproduced the recorded axiom sets for all 10,990 entries in the theorem register. Every reported dependency set was contained in propositional extensionality, classical choice and quotient soundness. The later \file{bccd86d3} adds 14 bisector results for 11,004 in all. Repository CI accepted both kernel exports.
+
+\term{The studies.} A separate source replay of 460 selected modules passed 457 on the initial dependency choices. One more passed unchanged with its matching historical imports. Two required local proof corrections. The original failures, proof edits and logs are retained. The extended audit distinguishes a cached axiom report from traversal of dependencies. The counts overlap and should never be added together as independent proofs.
+
+\term{This edition.} The fresh Lean files check the recovery algorithm, the class counts, the charge embedding, deletion balance, probe extension, finite capacity, sensor bounds and join certificates. A separate set of 44 finite trials gives 18 recoveries and 26 collisions on 391 inputs. Python constructed those supports. Lean checked each encoded joint table. For the new 64 witnesses it checks the integer multiplicities directly. The edition checks 254 named statements in 27 files, including helpers and finite cases. A kernel replay accepted 547 declarations in 22 files above their imports. The five general threshold modules passed a fresh replay from the empty kernel.
+
+\sub{Where the argument still depends on judgment}
+A formal result checks a mathematical sentence. Choosing that sentence as a model of a detector, gravity or living motion remains a scientific commitment. A short trial cannot establish an unbounded theorem. One admissible collision refutes a universal decoder.
+
+\test{An index records where a claim was found. A proof log records which precise statement was accepted. See the verification report for the scope of each replay.}{The local source catalogue retains duplicates, locators and dates. The BM archive was indexed separately. Claims in the companion papers retain their original proof status.}
+
+\ch{sources}{III \quad A guide to the evidence}{Sources and further arguments}
+\sub{How to follow a statement home}
+Start with \file{Sourcebook.html}. Enter a phrase, a theorem name or the opening digits of a thread identifier. The entries point to source segments and lines. It links 3,333 message locations to 917 final answers, 1,913 public updates and 503 input excerpts, including 264 inherited copies. It also indexes 38,485 tool events. Tool arguments, private reasoning and private credentials have no role in the book.
+
+The base survey lists 22,957 paths with 5,372 distinct file digests. The cross-check adds 35 linked files with provenance. Its 551 further TeX occurrences and 83 Word equation locations supplement 85,734 original formula locations. These are lexical matches including repeats, partial fragments and restricted locators. The BM handoff adds 8,107 locators across 297 research notes. All 3,862 direct members passed checks on their size and CRC.
+
+\sub{Four ways to read this edition}
+\term{For the premises}, read the source history in \file{notes/steering.md}. It preserves the sequence of objections, proposals and corrections, including the questions about whether even positivity is needed.
+
+\term{For the proofs}, use \file{notes/proofs.md} and \file{Theorems.html}. The mathematical appendix includes the support thresholds, the two exchange reductions, doubling and the classification of readings.
+
+\term{For the physical hypotheses}, read \file{notes/domains.md}. The biological comparison uses \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12184369/}{Wang and Tsang} and the adaptive response studied by \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC7616094/}{Leptos and colleagues}. For the quantum conventions see \href{https://arxiv.org/abs/quant-ph/9705052}{Gottesman} and \href{https://www.alphaxiv.org/abs/2302.07966}{the qudit Pauli analysis}. For the geometric convention compare \href{https://ned.ipac.caltech.edu/level5/March01/Carroll3/Carroll3.html}{Carroll on geodesic deviation}.
+
+\term{For the experiments}, open \file{Atlas.html} or \file{Bearing.html}. The former has 17 rotatable plates with vector export. The latter shows the effect of one phase reading. In \file{Verifier.html} try adding a minimal code to any of 44 records.
+
+\test{Each proposed bridge can be challenged by changing one premise and asking for a pair it no longer separates. The three research notes that follow give examples.}{The extended volume also binds the earlier Formula Atlas and the seventeen Exchange and Reconstruction papers in their original order.}
+
+\ch{joins}{Research note A \quad A synthesis proved in this edition}{Six independent missing bits}
+Fix all three pair tables on page 12. Keep every triple using at most two names present. Call the two consecutive changes $x=a\oplus b$, $y=b\oplus c$. A join is one ordered pair $(x,y)$ that occurs at least once. When $x=0$, $y=0$ or $x=y$, at most two names suffice. This accounts for ten joins. Six remain,
+\law{(1,2),\ (1,3),\ (2,1),\ (2,3),\ (3,1),\ (3,2).}
+The labels $0,1,2,3$ denote two-bit words. Under full symmetry of renaming, the first row with three distinct names brings all the rest with it. This explains the single-bit distinction between the two symmetric examples. Now release this symmetry alone.
+
+\sub{Theorem 5 \quad Complete freedom at fixed pair counts}
+Every subset of the six joins is attainable with the \emph{same} diagonal counts 12 and off-diagonal counts 4. The support requires six additional bits. Even its size requires three.
+
+\term{Proof by certificate.} For mask $i$ between 0 and 63 take line $i+1$ of \file{checks/subsets.txt}. Digit $16a+4b+c$ (from zero) is the multiplicity $n_{abc}$. For every line the kernel checks the three sums
+\[
+ \sum_k n_{ijk}=\sum_k n_{ikj}=\sum_k n_{kij}=4+8[i=j]
+\]
+and positivity on $iij,iji,jii$. Bit $(x,y)$ is present just when $\sum_j n_{x\oplus j,j,j\oplus y}>0$. The six tests give the line's mask. Thus 64 distinct answers occur at one record. The sizes run from ten through sixteen. Apply Theorem 4 to the mask and to the size, respectively.
+
+\panel{foam}{This is a loss of joint occurrence under pairwise observation. Even perfect estimation of every pair probability cannot close it. In plate 4 each switch exhibits an independent choice, while all three pair tables stay unchanged.}
+\test{Any four-symbol repair fails even for size alone. A flag for one three-name row leaves six possible sizes when true.}{Fresh Lean, Joins.all64, realizes, lower, everySize and size\_lower. The fixed data are hexadecimal encodings of the same multiplicities in reverse digit order.}
+
+\ch{threshold}{Research note B \quad A synthesis proved in this edition}{How small can the example be?}
+Let each of the three pair tables have $d$ on its diagonal and $m$ off it, with nonnegative integer multiplicities. Require every triple having at most two labels. Ask when every subset of the six optional joins can be realized while keeping $(d,m)$ fixed.\par\sub{Theorem 6 \quad The exact threshold}
+\law{\text{All 64 masks occur}\quad\Longleftrightarrow\quad m\ge3,\qquad d\ge 1+\lceil3m/2\rceil.}
+\sub{The lower bound}
+An unequal pair already has two compulsory completions. Some mask needs a third. For the empty mask every nonconstant row spends two unequal pair entries. Across the three tables there are $36m$ of these. Hence $18m$ nonconstant rows each spend one diagonal entry. The four required constant rows spend at least twelve more. Thus $12d\ge18m+12$.
+
+\sub{Why the bound is attained}
+At $(d,m)=(6,3)$ the integer certificate in \file{checks/base_cases.py} covers all 64 masks using ten representatives under slot and label permutations. This first step is checked separately by exact arithmetic.
+
+For each representative let $x_i$ be the count of $iii$. There are sixty rows and at most 54 nonconstant rows. Thus $\sum x_i\ge6$ and every $x_i\ge1$. Order them increasingly. Choose an orientation of the six edges on four labels with outdegrees $s_i=(1,1,2,2)$ if $x_3\ge2$, indexing here from one. Otherwise choose $(1,1,1,3)$. Both are realizable, by a directed four-cycle with diagonals or by a source over a triangle. In either case $s_i\le x_i$.
+
+For every $i\to j$ add $iij,iji,jii$. Replace the count of $iii$ by $x_i+1-s_i$. Every cell of each pair table gains one, giving $(7,4)$. Adding every exactly-two-name triple once adds $(3,2)$. Adding all four constant triples adds $(1,0)$. These steps attain every allowed pair of integers and preserve the mask.
+\test{The least total is $4d+12m=60$. If $d=3m$ it is 72. Both conclusions use the compulsory two-name support condition.}{Fresh Lean, OthernessThreshold.exact\_threshold, size\_formula, minimum, ratio\_minimum and attaining. The proof checks 128 base tables directly at $(6,3)$ and $(7,4)$. The shorter orbit argument here is independent.}
+
+\ch{phase}{Research note C \quad Quantum geometry}{What the pairwise answers leave open}
+Some questions about three systems are constrained by their pair answers. The shared object is now a Hilbert space. Let three rank-$r$ code spaces have isometric embeddings $V_i$ into a common complex Hilbert space with
+\[
+ V_i^\dagger V_j=\sqrt{p_{ij}}U_{ij},\qquad 0<p_{ij}<1\quad(i\ne j),
+\]
+where the $U_{ij}$ are unitary. Right multiply $V_2$ by $U_{12}^\dagger$ and $V_3$ by $(U_{12}U_{23})^\dagger$. This leaves $H=U_{12}U_{23}U_{31}$ in the third overlap. Put $a=\sqrt{p_{12}}, b=\sqrt{p_{23}}, c=\sqrt{p_{31}}$. The Gram matrix becomes
+\law{G=\begin{pmatrix} I&aI&cH^\dagger\\aI&I&bI\\cH&bI&I\end{pmatrix},\qquad
+q=\frac{a^2+b^2+c^2-1}{2abc}.}
+The first two diagonal blocks together are positive definite. Eliminate them. The remaining Schur complement is
+\[
+ I-\frac{(b^2+c^2)I-abc(H+H^\dagger)}{1-a^2}
+ =\frac{2abc}{1-a^2}(\operatorname{Re}H-qI).
+\]
+Consequently the triple exists precisely when $\operatorname{Re}H\succeq qI$. Its smallest common carrier has dimension $2r+\rk(\operatorname{Re}H-qI)$, by factoring the positive Gram matrix. This is the obstruction supplied by one shared carrier.
+
+\sub{Three fair transitions}
+For $p_{ij}=1/2$ we get $q=1/\sqrt2$. A carrier of dimension $2r$ forces $\operatorname{Re}H=I/\sqrt2$. Its eigenphases are $\pm\pi/4$. For rank one the same pair probabilities still permit either orientation of the phase. On a larger carrier they even permit zero phase.
+
+\sub{The cost of orientation}
+\begin{minipage}[c]{.34\linewidth}\includegraphics[width=\linewidth,trim=138 53 138 53,clip]{plates/Loop.pdf}\end{minipage}\hfill\begin{minipage}[c]{.63\linewidth}
+For rank one write $H=x+iy$. Fix the three probabilities. The allowed arc is $x^2+y^2=1$, $x\ge q$. If $q\le1$, even knowing $\det G=2abc(x-q)$ leaves worst absolute error
+\[
+ e=\sqrt{1-\max(q,0)^2}
+\]
+for $y$. At $x=\max(q,0)$ the two signs give $\pm e$ at the same determinant. Predicting zero attains the bound. One sign bit beside the determinant recovers the entire phase.
+\end{minipage}
+\test{In \file{Loop.html}, reverse the phase. The two points have the same height, yet their imaginary parts may have opposite signs. Compare the light experiment on page 30.}{Lean, SharedLoop.frames\_iff and frames\_min for arbitrary frames. Orientation.det\_minimax and sign\_suffices on the scalar arc. Earlier argument, boundary-composition-theorems.md, line 327.}
+\end{document}

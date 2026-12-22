@@ -1,0 +1,5 @@
+# Follow-up prediction · light and splitting
+
+This is a follow-up to the tests in protocol.md. Treat the output for a single null packet as its energy times a positive normalized measure of delay displacements. Ask for covariance under the boost B that doubles the packet energy along +x. Splitting one input of twice the energy into two co-located identical inputs should leave the total record unchanged if that record forgets the division into packets.
+
+Prediction before testing examples. Under covariance, the distance between the unsplit and split normalized responses is the total variation distance between the original measure and its boost. If every delay finishes by T in the original laboratory and at most one quarter finishes by T/2, this distance is at least 3/16. Test exact rational examples, both orientations, transverse displacements, finite kernels and the exceptional instantaneous measure. Use total variation distance sup over sets, half the L1 norm. Timing restrictions apply only in the original laboratory. This is a mathematical bound, with no observational input.

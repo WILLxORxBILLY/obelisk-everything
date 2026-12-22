@@ -1,0 +1,405 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.91in,right=0.91in,top=0.99in,bottom=1in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{172E42}
+\definecolor{teal}{HTML}{00695E}
+\definecolor{tint}{HTML}{EAF5F2}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={A variational formula for joint Majorana memory}}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{5.7pt}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\setlength\abovedisplayshortskip{3pt}
+\setlength\belowdisplayshortskip{4pt}
+\setlength\emergencystretch{2em}
+\newcommand{\lead}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\head}[1]{{\color{ink}\sffamily\bfseries\fontsize{19}{23}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\color{teal}\sffamily\bfseries\large #1\par}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathbb{I}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}#1\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\ot}{\otimes}
+\newcommand{\gam}{\gamma}
+\newcommand{\e}{\varepsilon}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CQ}{C_{\rm Q}}
+\newcommand{\CO}{C_{\rm occ}}
+\newcommand{\defect}{\mathfrak d}
+\newcommand{\gain}{\mathfrak s}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\one}{\mathbf{1}}
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont
+A variational formula for\\joint Majorana memory\par}
+\vspace{5pt}
+\lead{Result.} A collective encoder can save at least $7.8066\%$ more memory than random discard at leading order. The scaled limit exists. Its exact value reduces to an entropy inequality on finite matrices with no encoder or decoder in the optimization. The numerical optimum over all such matrices remains undetermined.
+
+\sub{Operational problem}
+In either parity sector of $2m$ Majoranas, $D=2^{m-1}$. Let $P_S$ be a Hermitian unitary monomial on an even subset $S$. Minimize the dimension $k$ of a common memory for two completely positive trace-preserving maps $\mathcal E:M_D\to M_k$ and $\mathcal D:M_k\to M_D$ satisfying
+\[
+ \max_{\substack{|S|\le 2t\\|S|\ {\rm even}}}
+ \norm{(\mathcal D\circ\mathcal E)^*(P_S)-P_S}_{\op}\le\varepsilon .
+\]
+All flags count. Write $R_t=\liminf_{m\to\infty}(\log_2 k_{\min})/(m-1)$,
+$a_t=1-(1-\e)^{1/(2t)}$. Entropies and memory sizes are in bits.
+
+\sub{A state optimization}
+For any $n\ge1$, take two full $n$-mode Fock spaces $R,B$, each of dimension $2^n$. Let $\Pi$ be parity and $\rho$ any density matrix supported on the $+1$ eigenspace of $\Pi\T\ot\Pi$. This allows coherent superpositions of the two matching parity sectors. Define
+\[
+ T_n=\frac1{2n}\sum_{i=1}^{2n}\gamma_i\T\ot\gamma_i,\qquad
+ \defect(\rho)=1-\tr(\rho T_n),\qquad
+ \gain(\rho)=\frac{S(\rho_R)-S(\rho_B)}{n}.
+\]
+Let $g(x)=\sup\{\gain(\rho): n\ge1,\ \defect(\rho)\le x\}$ for $0\le x\le1$. Conjugating $B$ by parity reverses the sign of $\langle T_n\rangle$ without changing either entropy.
+
+\panel{\textbf{Theorem.} For every fixed integer $t\ge1$ and $0<\e<1/2$, the ordinary limit in $m$ exists and
+\[
+  1-R_t(\e)=g(a_t),\qquad
+  \lim_{t\to\infty}t(1-R_t(\e))=\frac{-\ln(1-\e)}2\,\CQ,
+\]
+where
+\[
+  \CQ=\sup_{\substack{n,\rho\\0<\defect(\rho)\le1}}
+       \frac{\gain(\rho)}{\defect(\rho)},\qquad
+  1.078066172756<\CQ\le\frac{2u_*}{\cosh(u_*)\ln2}<1.91227328896.
+\]}
+Here $u_*$ is the positive root of $u\tanh u=1$. The supremum allows arbitrarily large finite blocks. Pages 2--5 prove the rate formula. Page 6 gives a physical code. Pages 7--8 identify a class of decoders with a sharp coefficient, and pages 9--11 prove the numerical bounds.
+\par\lead{What remains.} The optimum for decoder outcomes diagonal in occupation bases is between $1.078066172756$ and $1.078066172757$. It is open here whether coherent output subspaces can raise it.
+
+\newpage
+\head{What the two marginals enforce}
+\sub{An exact exclusion of the translated filter}
+Use input-first vectorization $|A\rangle\!\rangle=\sum_x|x\rangle\ot A|x\rangle$. With encoder Kraus operators $A_i$ and decoder Kraus operators $B_j$, set
+\[
+ X=\sum_i|A_i\rangle\!\rangle\langle\!\langle A_i|,\qquad
+ Y=\sum_j|B_j^\dagger\rangle\!\rangle\langle\!\langle B_j^\dagger|.
+\]
+The conditions $\tr_kX=I_D$, $\tr_D Y=I_k$ give $\tr X_{xx}=1$ and $\sum_xY_{xx}=I_k$, where the blocks are in any common occupation basis. In the fixed sector index the basis by $m-1$ free bits. Let $Z_v$ be its diagonal characters, and $U_u$ the shift by $u$. Up to phases $U_u Z_v$ are the sector monomial labels in this convention. For $p_W=D^{-2}\tr[X(W\T\ot I)Y(\overline W\ot I)]$,
+\[
+  \boxed{\displaystyle\sum_v p_{U_u Z_v}
+    =\frac1D\sum_x\tr(X_{xx}Y_{x\oplus u,x\oplus u})\le \frac{k}{D}.}       \tag{1}
+\]
+Summing characters removes the off-diagonal blocks. The inequality uses $0\le X_{xx}\le I$ and the sum of the $Y$ blocks. It works also with any common extra phases in the shift. The translated-filter channel has only diagonal Kraus operators, so the left side at $u=0$ is one. It requires $k\ge D$, even though its individual Kraus ranks are small. The $36b$ independent occupation bits correspond to $m=36b+1$ in a fixed sector. If one uses $m=36b$ physical modes, there are only $36b-1$ free bits.
+
+For the supplied example, the squared Walsh weights by set size are proportional to $\binom{36}{j}(42-2j)^2$. Their sum is $72\cdot2^{36}$ and their $2j$-weighted sum is 30 times that value. These identities follow by differentiating $(1+x)^{36}$ through order three at one. The smaller representative has the same asymptotic degree per block since $30<36$. Equation (1) still rules out the putative memory $37^b$.
+\sub{Why the state optimization is concave}
+Take products of admissible states on consecutive blocks, grouping all references together and all outputs together. In Jordan--Wigner order a later Majorana carries the parity of the earlier modes. In $\gamma_i\T\ot\gamma_i$ that factor is the earlier \emph{joint} parity, equal to $+1$ on the support. Both $\defect$ and $\gain$ thus average with weights equal to the fractions of modes. Repetition approximates any desired mixing weight from the side respecting the defect bound. Taking suprema proves concavity of $g$. It is nondecreasing, bounded between 0 and 1, and continuous on $(0,1)$.
+
+The commuting involutions $H_i=\gamma_i\T\ot\gamma_i$ have a unique common $+1$ eigenvector up to scaling. Its matrix commutes with the full Clifford algebra and is therefore scalar. Thus $g(0)=0$. Also $g(1)=1$ by using the maximally mixed state on one parity sector of $R$ and a pure state of the same parity on $B$, then increasing $n$.
+
+\lead{From tests to a spectral moment.} Let $|\psi\rangle_{REBF}$ be the pure state from applying encoder and decoder isometries to half a normalized sector Bell pair. Here $E,F$ are their respective environments. Embed $R,B$ into full Fock spaces. Write $T=T_m$. Products of the $H_i$ over even $S$ equal $P_S\T\ot P_S$, so each expectation is $D^{-1}\tr(P_S\Lambda^*(P_S))\ge1-\e$. In $T^{2t}$ repeated indices cancel in pairs, always leaving an even set of size at most $2t$. Hence $\langle T^{2t}\rangle\ge1-\e$ exactly.
+
+\newpage
+\head{Filtering the Choi state across the cut}
+Put $\alpha=(1-\e)^{1/(2t)}$. Fix $0<\xi<\alpha/2$. Since the spectrum of $T$ lies in $[-1,1]$, the moment bound forces positive mass, bounded away from zero as $m$ grows, on $|T|\ge\alpha-\xi$. On $R$ alone the initial parity is fixed and anticommutes with $T$, so the spectral law is symmetric. In particular $T\ge\alpha-\xi$ has mass at least some $c>0$.
+
+\sub{A filter with sublinear cost}
+Set $r=\lfloor\sqrt m\rfloor$, $L=((I+T)/2)^r$, $P=\|L\psi\|^2$, and $|\phi\rangle=L|\psi\rangle/\sqrt P$. The filter is used only in the proof. We have
+\[
+ P\ge c\left(\frac{1+\alpha-\xi}{2}\right)^{2r},\qquad -\log_2 P=o(m).
+\]
+In the filtered law, mass below $\alpha-2\xi$ is at most
+$c^{-1}[(1+\alpha-2\xi)/(1+\alpha-\xi)]^{2r}=o(1)$. Thus $\langle T\rangle_\phi\ge\alpha-2\xi-o(1)$.
+
+Expansion gives $L$ as a convex combination of at most $N_r=(2m+1)^r$ product unitaries on $R:B$. The two ends of the physical cut now give complementary entropy estimates.
+\begin{itemize}
+\setlength\itemsep{3pt}
+\item The unfiltered $R$ marginal is the sector projector divided by $D$. For any vectors $v_a$ and probabilities $w_a$, the outer product of $\sum w_av_a$ with itself is bounded above by $\sum w_a |v_a\rangle\langle v_a|$. Applying this to the unitary expansion and tracing gives $\phi_R\le I/(PD)$, hence $S(R)_\phi\ge\log_2(PD)$.
+\item Before filtering, the Schmidt rank across $RE:BF$ is at most $k$. The decoder acts isometrically on a single $k$-dimensional input. Each product unitary preserves this rank and the expansion increases it by a factor at most $N_r$. Thus $S(RE)_\phi\le\log_2(kN_r)$.
+\end{itemize}
+\sub{Removing the environments}
+Measure $F$ in a rank-one basis. Let $p_j$ be the probabilities and $\rho_j$ the $RB$ marginals of the resulting pure $REB$ states. Each is supported on matching parity because $L$ preserves joint parity. By strong subadditivity [1], conditioning on this classical outcome can only decrease $S(E|R)$. With $\Delta=\log_2(D/k)$ we obtain
+\[
+\begin{aligned}
+ \Delta+\log_2P-\log_2N_r
+ &\le S(R)_\phi-S(RE)_\phi\\
+ &\le\sum_j p_j [S(R)_{\rho_j}-S(B)_{\rho_j}]\\
+ &\le m\,g(1-\langle T\rangle_\phi).
+\end{aligned}                                                          \tag{2}
+\]
+For the last line, reverse each negative sign of $\langle T\rangle_j$ by output parity and use concavity and monotonicity. Divide by $m$, take a limsup, then send $\xi$ to zero. This gives $\limsup_m\Delta/m\le g(a_t)$. The argument uses both trace-preserving maps.
+
+\lead{Tail version.} Let $d_B$ be the smaller degree of complementary Bell labels. In full space, vectorized even monomials have $T$ eigenvalue $1-|U|/m$. Restriction to one parity sector combines complementary representatives with the same absolute eigenvalue. Thus $d_B/m$ has the law of $1-|T|$. If $\Delta/m\to d$ and $g(x)<d$ at $0<x<1$, then $\Prb\{d_B/m\le x\}\to0$. Otherwise the same filter starting with mass at $|T|\ge1-x$ gives $d\le g(x)$ by continuity.
+
+\newpage
+\head{Turning a state into a shared memory}
+Fix an admissible $n$-mode state $\rho$ with $\beta=\tr(\rho T_n)>1-a_t$. Write $s_R=S(\rho_R)$, $s_B=S(\rho_B)$. Use $m=nh+b$ modes, $0\le b<n$, and form $\omega$ from $h$ copies and a maximally entangled reference-output pair on the last $b$ modes. We work first on the full space of dimension $d=2^m$.
+
+\sub{Project both ends}
+Take $\delta=h^{-1/4}$. On $R$ keep the eigenspaces of $\rho_R^{\otimes h}$ whose positive eigenvalues $z$ satisfy $|-\log_2 z/h-s_R|\le\delta$. Apply the corresponding rule on $B$, leaving padding alone. Both projectors commute with parity because the marginal states do. For each side the failure probability tends to zero by the variance bound for $h$ independent draws of the finite random variable $-\log_2 z_1$ under the one-copy eigenvalue distribution. Their joint success tends to one.
+
+Denote the joint projection by $Q$ and set $\sigma=Q\omega Q$. Splitting $\omega-Q\omega Q=(I-Q)\omega+Q\omega(I-Q)$ and applying trace Cauchy--Schwarz gives $\|\omega-\sigma\|_1=o(1)$. Partial trace after projection on the other side can only reduce the unnormalized marginal in positive order. Consequently
+\[
+ d\|\sigma_R\|_{\op}\le K:=2^{h(n-s_R+\delta)},\qquad
+ \operatorname{rank}\sigma_B\le 2^{b+h(s_B+\delta)} .                      \tag{3}
+\]
+Read $\sigma$ as the normalized-convention Choi matrix of a CP map $\Phi$ so that $\Phi^*(I)=d\,\sigma_R\T$. All its Kraus operators can be chosen even by decomposing $\sigma$ in the joint $+1$ parity subspace. Their ranges lie in $\operatorname{supp}\sigma_B$.
+
+For example, write $\sigma=\sum_e|A_e\rangle\!\rangle\langle\!\langle A_e|$. Then $\sqrt d\, A_e$ are Kraus matrices for $\Phi$. This normalization makes $\tr[\sigma(P\T\ot P)]=d^{-1}\tr[P\Phi^*(P)]$.
+\sub{Sample the conjugations}
+For a uniform full Majorana monomial $U$, conjugate the input by $U$ and undo it on the output to obtain $\Phi_U$. For any Hermitian monomial $P$, write $Z_U=\Phi_U^*(P)$ and $J_U=\Phi_U^*(I)$. Orthogonality of the monomial conjugation signs gives
+\[
+ \E Z_U=\tr[\sigma(P\T\ot P)]P,\qquad
+ \E J_U=(\tr\sigma)I .
+\]
+Indeed two distinct monomials have distinct sign characters because their quotient is not central. Also $-J_U\le Z_U\le J_U\le KI$. Writing $Z_U=J_U^{1/2} C J_U^{1/2}$ for a Hermitian contraction on its support gives $Z_U^2\le KJ_U$.
+
+For $M=\lceil K\,2^{h\delta}\rceil$ independent samples the centered summands have norm at most $2K$ and total variance norm at most $MK$. The two-sided matrix Bernstein bound [2] gives
+\[
+ \Prb\left\{\left\|M^{-1}\sum_{i=1}^M Z_{U_i}-\E Z_U\right\|_{\op}>\delta\right\}
+ \le 2d\exp\left(-\frac{M\delta^2}{2K(1+2\delta/3)}\right).
+\]
+This tends to zero even after a union bound over all $4^m$ monomials. Fix a successful list, including the guarantee for $P=I$.
+
+\newpage
+\head{A single decoder for all the tests}
+\sub{Normalize and compress}
+Put $J=M^{-1}\sum_i J_{U_i}$. We have $\|J-I\|_{\op}=o(1)$ and $J$ commutes with parity. Replace the averaged map by
+\[
+       \Psi(X)=\frac1M\sum_{i=1}^M\Phi_{U_i}(J^{-1/2}XJ^{-1/2}).
+\]
+It is exactly trace preserving. Normalization changes every adjoint image by $o(1)$ in operator norm since the original images lie between $-J$ and $J$. Thus, uniformly,
+\[
+       \Psi^*(P)=\tr[\omega(P\T\ot P)]P+o(1).                              \tag{4}
+\]
+All Kraus operators stay even, including when $U_i$ is odd. Restriction to either input parity sector therefore lands in the same output sector. Label $i$ has output support in $U_i^\dagger\operatorname{supp}\sigma_B$ intersected with that sector. Encode each unnormalized branch in a separate summand of that dimension. Decode by reading the summand and isometrically including its state. The encoder traces sum to one and the inclusion maps are individually trace preserving. The full dimension satisfies
+\[
+    \log_2 k\le\log_2 M+b+h(s_B+\delta)
+          \le m-h(s_R-s_B)+3h\delta+O(1).                                \tag{5}
+\]
+
+More explicitly, let $V_i$ include the $i$th support, $C_e$ be Kraus operators for $\Phi$, and $\iota_i$ inject the $i$th summand into memory. The two families, on the given input sector, are
+\[
+ A_{ie}=M^{-1/2}\iota_i V_i^\dagger U_i^\dagger C_e U_i J^{-1/2},
+ \qquad B_i=V_i\iota_i^\dagger.
+\]
+Since $V_i V_i^\dagger$ acts identically on the branch range, $\sum A_{ie}^\dagger A_{ie}=I_D$. Orthogonality of the summands gives $\sum B_i^\dagger B_i=I_k$. Products with mismatched labels vanish.
+\sub{Randomize positions with a charged selector}
+For $w=|S|\le 2t$, the coefficient in (4) is the expectation of $\prod_{i\in S}H_i$. If all hits are in distinct copies, the earlier joint parity strings act as $+1$. The coefficient factors into one-copy expectations of the indicated $H_i$. A uniform permutation has probability $O_t(n/m)$ of hitting padding or repeating a block. Comparing to independent positions, the expected coefficient is therefore $\beta^w+O_t(n/m)$. One may use only even permutations, which have the same subset statistics for large $m$. They act within the sector by Majorana exchanges, and signs cancel on undoing the permutation.
+
+Match the average vector of these real coefficients for all tests. Its dimension is $O_t(m^{2t})$. A convex combination in dimension $d'$ reduces to at most $d'+1$ points by varying weights along affine dependencies until a weight vanishes. Store the permutation in another direct sum, adding $O_t(\log m)$ bits to (5). The same decoded channel now has worst error at most $1-\beta^{2t}+o(1)<\e$ eventually.
+
+Thus $\liminf_m\log_2(D/k_{\min})/m\ge\gain(\rho)$. Take the supremum with strict margin, using continuity of $g$ at $a_t$, and combine with (2). Replacing $m$ by $m-1$ in the denominator has no effect. Finally $g(x)/x$ increases as $x$ decreases to zero by concavity, with limit $\CQ$ by definition. Since $ta_t\to-\ln(1-\e)/2$, this proves both formulas on page 1. Pages 8--10 supply finite upper bounds.
+
+\newpage
+\head{An explicit improvement over discard}
+For $0<q<p\le1/2$ define
+\[
+ s=h_2(p)-h_2(q),\qquad \beta=2\sqrt{(1-p)q},\qquad
+ C(p,q)=s/(1-\beta),
+\]
+where $h_2$ is binary entropy. A simple diagonal measurement realizes these numbers. This also gives a direct refutation independent of the converse.
+
+\sub{A charged measurement with a fixed list}
+Select $L=\lfloor fm\rfloor$ disjoint ordered pairs $(u_j,v_j)$ and a spare endpoint $g_0$ outside them. Write $a_j=(\gamma_{u_j}+\mathrm i\gamma_{v_j})/2$ and $n_j=a_j^\dagger a_j$. Use $x$ for the $L$ occupation bits. Let $\delta=L^{-1/4}$ and truncate the Bernoulli$(p)$ product law to $||x|/L-p|\le\delta$, without renormalizing. Call the resulting weight $w(x)$. There is a fixed list of $M=2^{L[1-h_2(p)]+o(L)}$ shifts $c_i$ such that, for every $x$ and $|J|\le2t$,
+\[
+ B_J(x)=\frac{2^L}{M}\sum_i\sqrt{w(x\oplus c_i)w(x\oplus c_i\oplus J)}
+       =(2\sqrt{p(1-p)})^{|J|}+o(1).
+\]
+Indeed take uniform independent shifts with $\log_2M=L[1-h_2(p)+(1+|\log_2((1-p)/p)|)\delta]+O(1)$ rounded up. Each summand with prefactor is at most $2^{-L\delta}$. The expectation factors before truncation and changes by $o(1)$ by Cauchy--Schwarz. The scalar case of [2] gives simultaneous concentration as on page 4. The diagonal measurement $D_i(x)=\sqrt{2^L w(x\oplus c_i)/(M B_0(x))}$ obeys $\sum_iD_i^2=I$ exactly.
+
+\sub{Damp, encode and undo}
+Flip bits of $c_i$ by products of $\mathrm i\gamma_{g_0}\gamma_{u_j}$. With $r=\sqrt{q/p}$, apply at each pair the two even Kraus operators $I-(1-r)n_j$ and $\sqrt{1-r^2}\gamma_{g_0}a_j$. They thin occupied bits independently with survival $r^2$. Each branch starts with at most $L(p+\delta)$ occupied bits. The probability of exceeding $L(q+2\delta)$ after damping is at most $1/(4L\delta^2)$ by variance. Compress into that cutoff, replacing failures by a fixed state there. The trace error vanishes uniformly by the estimate on page 4 plus failure probability. Decode by inclusion and undo the flips.
+
+If $S$ avoids $g_0$ and hits at most one endpoint per selected pair, each hit multiplies the adjoint image by $r$. The first Kraus term gives $r\gamma$ on the hit generator, the second gives zero. The measurement supplies $B_J(x)/\sqrt{B_0(x)B_0(x\oplus J)}$ on the flipped coordinates $J$. Hence retention is $\beta^{|J|}+o(1)$. Random placement as on page 5, matching both $\beta^{|S\cap W|}$ for the paired endpoints $W$ and the exceptional-event indicator per test, gives $[1-f(1-\beta)]^{|S|}+o(1)$, since exceptions have probability $O_t(1/m)$.
+
+The cutoff has dimension $2^{m-L-1}\sum_{j\le L(q+2\delta)}\binom Lj$ by the remaining parity constraint. Counting the outcome and placement as well gives
+\[
+ \log_2 k=m-1-L[1-h_2(q)]+\log_2 M+o(m)=m-1-Ls+o(m).                    \tag{6}
+\]
+Take $f$ up to $a_t/(1-\beta)$ from below when that ratio is below one. At $p=0.46444181346$, $q=0.01946846090$ this works for every stated $t,\e$ and gives $C(p,q)>1.078066172756$.
+
+\lead{Failure of the proposed tail.} Use $\max(t,2)$ in both the shift-list and placement constructions, so both cover four endpoints even at $t=1$. The second and fourth moments of $T$ converge to $\lambda^2,\lambda^4$ with $\lambda=1-f(1-\beta)$, so $T^2$ has vanishing variance. Thus $d_B/\Delta\to(1-\beta)/s<0.928$ in probability. For every fixed $f>0$ small enough the mass below $0.95\Delta$ tends to one, and the conclusion persists as $f$ decreases to zero.
+
+\newpage
+\head{A sharp bound for occupation readouts}
+Define $\CO=\sup_{0<q<p\le1/2} C(p,q)$. Consider codes admitting a decoder Kraus family $B_j$ such that each unnormalized output $B_j\mathcal E(I_D/D)B_j^\dagger$ is diagonal in some occupation basis, possibly different for every $j$. Here a basis comes from a pairing and ordering of the endpoints. The code on page 6 qualifies if the replacement state is diagonal. We prove that the best leading multiplier in this class is exactly $\CO$.
+
+\sub{A scalar entropy estimate}
+For any full-space joint state, measure both sides in matching occupation bases, with conjugation on $R$. Write the resulting strings as $X,U$. In Jordan--Wigner order the arithmetic mean of $H_{2i-1}$ and $H_{2i}$ is
+\[
+  Z_{<i}^{R} Z_{<i}^{B}
+  (|00\rangle\langle11|+|11\rangle\langle00|)_i ,
+\]
+where $Z_{<i}$ is the earlier parity string. Condition on $W=(U_{<i},X_{>i})$. The conditioning projectors commute with this observable. Write $p,q$ for the respective conditional one-bit probabilities at $i$. Positivity bounds the absolute conditional expectation by twice the square root of the product of probabilities of $00$ and $11$, hence by
+\[
+   b(p,q)=2\sqrt{\min(p,q)\min(1-p,1-q)} .
+\]
+This uses Cauchy--Schwarz on the two components of a purification, with the parity sign a unitary. For all $p,q$,
+\[
+ h_2(p)-h_2(q)\le \CO\,[1-b(p,q)] .
+\]
+If the left side is positive, complement both bits if needed to make $q\le1/2$. Then $q<p<1-q$ and replacing $p$ by $\min(p,1-p)$ preserves entropy and only increases $b$. Use continuity for boundary values. Telescoping $H(U_{<i},X_{\ge i})$ one bit at a time therefore gives
+\[
+       H(X)-H(U)\le \CO\,m(1-\langle T_m\rangle).                         \tag{7}
+\]
+
+\sub{The filter may create coherence}
+For decoder outcome $j$ let $\tau_j$ be its unnormalized $B$ state before filtering, $q_j=\tr\tau_j$. Use $p_j$ from page 3 after filtering. In its own occupation basis each output unitary in the expansion of $L$ is a signed permutation up to phases. The same outer-product inequality as on page 3 gives
+\[
+             P p_j(\rho_j)_B\ \le\ q_j\,\theta_j ,
+\]
+for a diagonal density matrix $\theta_j$ obtained by mixing unitary images of $\tau_j/q_j$. Terms with $p_j=0$ can be omitted. Thus for $(\rho_j)_B=\nu$,
+\[
+  H(U_j)-S(\nu)\le D_2(\nu\|\theta_j)\le\log_2\frac{q_j}{Pp_j},
+\]
+where $D_2$ denotes quantum relative entropy in bits. The first bound subtracts the nonnegative classical relative entropy of the diagonals. The second follows from order preservation of $\ln A$ by integrating $(1+t)^{-1}I-(A+tI)^{-1}$ over $t\ge0$ and taking a limit on the support.
+
+\newpage
+\head{Sharpness and remaining optimization}
+The average coherence cost on page 7 is at most $-\log_2 P$ by nonnegativity of classical relative entropy between $(p_j)$ and $(q_j)$. Since measuring $R$ in a basis gives $H(X_j)\ge S((\rho_j)_R)$, equations (2) and (7) give
+\[
+ \Delta+\log_2 P-\log_2 N_r
+     \le \CO\,m(1-\langle T_m\rangle_\phi)-\log_2 P .
+\]
+After the same limits this gives $1-R_t^{\rm occ}\le\CO a_t$, where $R_t^{\rm occ}$ uses this decoder condition. Conversely, for each fixed $p,q$ on page 6, $a_t<1-\beta$ eventually. Taking the supremum after the limits gives the matching leading multiplier $\CO$. A genuine improvement on the entire family must leave this decoder class.
+
+\sub{The unrestricted constant is finite}
+Decompose an admissible $\rho$ as a pure-state mixture, vectorizing the normalized components as even matrices $A$ with $\tr A^\dagger A=1$. On monomial vectors $|P_U\rangle\!\rangle$, $T_n$ has eigenvalue $1-|U|/n$ for even $U$. Thus the mean Clifford degree of a component is $n(1-\langle T_n\rangle_A)$.
+
+For clarity, let $\tau=\tr/2^n$, $X=2^{n/2}A$ and $\mathcal N$ the Clifford degree operator. Carlen--Lieb [3] gives $\|\exp(-u\mathcal N)X\|_{2,\tau}\le\|X\|_{1+\exp(-2u),\tau}$ for $u>0$. Both sides equal one at zero. Differentiating there gives
+\[
+  (n-S(AA^\dagger))\ln 2
+     \le 2\,\tau(X^\dagger\mathcal N X)
+     = 2n(1-\langle T_n\rangle_A).
+\]
+Average over the components and use entropy concavity and $S(R)\le n$ to obtain $\CQ\le 2/\ln 2$. This also bounds $\CO$ by the construction. The finite-dimensional inequality still to optimize is particularly simple. For even matrices $A_i$ with $\sum_i\tr A_i^\dagger A_i=1$ the optimal constant in
+\[
+ S\left(\sum_i A_i^\dagger A_i\right)-S\left(\sum_i A_i A_i^\dagger\right)
+ \ \le\ \frac{\CQ}4\sum_{i,j}\|[\gamma_j,A_i]\|_{\rm F}^2                   \tag{8}
+\]
+is exactly $\CQ$. Vectorize the $A_i$ and sum their outer products. One quarter of the sum of squared Frobenius norms equals $n(1-\langle T_n\rangle)$. A negative mean can be reversed on $B$ to reduce the right side. This leaves open whether $\CQ=\CO$. Pages 9--10 improve the universal upper bound by working with the two entropies together.
+
+\sub{Consequence for every fixed order}
+In fact the derivative argument yields a small extra correction at positive defect. Put $U_*=2u_*/(\cosh(u_*)\ln2)$. The refinement on page 10 and the rate formula give
+\[
+   1-R_t(\e)\ \le\ U_*\,a_t(1-a_t/6).
+\]
+To see the translation, take the energy of a state to be $E=n\defect(\rho)$. The refined estimate is $|S(R)-S(B)|\le U_* E(1-E/(6n))$. Divide by $n$ and maximize at defect at most $a_t$, using monotonicity of $x(1-x/6)$ on $[0,1]$. In particular no state with fixed strictly positive defect attains the linear upper bound $U_*\defect(\rho)$.
+
+
+\newpage
+\head{A stronger unrestricted converse}
+Use natural logarithms on pages 9--11. For a possibly unnormalized vector $\psi$ on $RBE$, let $L_R,L_B$ denote the two reduced matrices. Set
+\[
+ \mathcal H(L)=\tr L\ln L,\qquad F(\psi)=\mathcal H(L_B)-\mathcal H(L_R).
+\]
+Consider $\psi+zY$ with complex $z$ and the Wirtinger derivative $\partial_z=(\partial_x-\mathrm i\partial_y)/2$ for $z=x+\mathrm i y$. If necessary, add $\sqrt{\eta}\,|I\rangle\!\rangle$ in a new orthogonal environment label, independent of $z$. This adds $\eta I$ to each marginal and keeps all derivatives smooth. We let $\eta\downarrow0$ after integration.
+
+\sub{One marginal}
+At any point absorb the current $zY$ into $\psi$. For either marginal $L$, write $M=\tr_{\rm rest}|Y\rangle\langle\psi|$. Since $\partial_z^2 L=0$,
+\[
+ \partial_z^2\mathcal H(L)=\tr M\,D\ln_L[M],\qquad
+ D\ln_L[M]=\int_0^\infty (L+tI)^{-1}M(L+tI)^{-1}\,dt .
+\]
+The formula follows by differentiating the logarithm integral and using $\tr L\,D\ln_L[M]=\tr M$. Take a Schmidt basis $\psi=\sum_i\sqrt{\lambda_i}\,|i,e_i\rangle$ across this marginal. Then $M_{ij}=\sqrt{\lambda_j}\,y_{ij}$ for $y_{ij}=\langle i,e_j|Y\rangle$.
+
+Let $P_L$ be the real orthogonal projection onto $\{h_L\psi:h_L=h_L^\dagger\}$ with scalar product $\operatorname{Re}\langle\cdot,\cdot\rangle$. On an off-diagonal pair $(y_{ij},\overline{y_{ji}})$ put $u=\frac12|\ln(\lambda_i/\lambda_j)|$, $c(u)=u/\sinh u$, $d(u)=1/\cosh u$, continuously at zero. The quadratic form $\operatorname{Re}\partial_z^2\mathcal H(L)$ and the projector have matrices
+\[
+ \begin{pmatrix}0&c\\c&0\end{pmatrix},
+ \qquad \frac1{\lambda_i+\lambda_j}
+ \begin{pmatrix}\lambda_j&\sqrt{\lambda_i\lambda_j}\\
+                 \sqrt{\lambda_i\lambda_j}&\lambda_i\end{pmatrix}.
+\]
+The first uses $\sqrt{\lambda_i\lambda_j}(\ln\lambda_i-\ln\lambda_j)/(\lambda_i-\lambda_j)=c$. The second projects onto $(\sqrt{\lambda_j},\sqrt{\lambda_i})$. Subtracting $a$ times the projector from the first form leaves largest eigenvalue $-a/2+\sqrt{a^2/4+c^2-acd}$. Diagonal coordinates contribute $\operatorname{Re} y_{ii}^2-a(\operatorname{Re}y_{ii})^2$, covered by $c=d=1$. Components off the Schmidt support contribute zero.
+
+\sub{Both marginals together}
+Suppose $a,K>0$ and $c^2-acd\le K$ for all $u$, and put $b=\sqrt{a^2/4+K}-a/2$. The bound for one marginal is $a\|P_LY\|^2+b\|Y\|^2$. Apply it on $B$ to $Y$ and on $R$ to $\mathrm iY$, which reverses the second form. The spaces $\{h_B\psi\}$ and $\{\mathrm i h_R\psi\}$ are real-orthogonal since the two Hermitian actions commute. Their projection costs sum to at most $\|Y\|^2$. Rotating $Y$ by arbitrary phases therefore gives
+\[
+                    |\partial_z^2 F|\le(a+2b)\|Y\|^2.                     \tag{9}
+\]
+
+\sub{Removing the radial direction}
+The complex bilinear second derivative of $F$ at $\psi$ vanishes whenever one slot equals $\psi$. For each marginal the mixed derivative with slots $\psi,Y$ is $\tr L D\ln_L[M]=\tr M=\langle\psi,Y\rangle$, which cancels in the difference. Thus (9) remains true if its right side uses the squared norm of $Y$ after projection off the complex line through the current vector. This also applies to the enlarged vector containing the regularizing component.
+\newpage
+\head{From the derivative to memory}
+\sub{The scalar bound in (9)}
+Let $x=u_*$ be the unique positive solution of $x\tanh x=1$. Write $c_*=c(x)$ and $d_*=d(x)$ and set
+\[
+ a=2c_* d_*=2(x^2-1),\qquad K=c_*^2-a c_* d_*=(x^2-1)(2-x^2).
+\]
+Here $1.19<x<1.20$ by substitution, so $K>0.23$. We claim $c^2-acd\le K$. Equivalently the following function of $v=u^2$ is nonnegative:
+\[
+ \frac{K\sinh^2 u\cosh u-u^2\cosh u+a u\sinh u}{u^2}
+ =\sum_{j\ge1}\frac{K(9^j-1)/4-2j(2j-1)+2ja}{(2j)!}\,v^{j-1}.
+\]
+The identity follows from $4\sinh^2 u\cosh u=\cosh(3u)-\cosh u$. Coefficients for $j\ge3$ are positive since even $0.23(9^j-1)/4>2j(2j-1)$ starting at 3 and the left side grows faster. The function is convex. At $u=x$ it vanishes and has zero slope, since there the derivative of $c^2-acd$ equals that of $c^2-(cd)^2=u^2/\cosh^2u$, which is zero. This proves the claim and gives $a+2b=2x/\cosh x$.
+
+\sub{Reverse the order of the Majorana products}
+Use the tensor $\psi=\sum_i |A_i\rangle\!\rangle|i\rangle$ of (8). Split it as $X+Y$ according to whether its monomials omit or contain endpoint $j$. Conjugating every even matrix by $\gamma_j$ changes precisely the latter signs. Thus $f(z)=F(X+zY)$ satisfies $f(z)=f(-z)$. This holds also for the regularization since its added matrix is scalar.
+
+Set $z=(s+t)/2+\mathrm i(s-t)/2$ for $-1\le s,t\le1$. Then $\partial_s\partial_t f=\operatorname{Re}\partial_z^2 f$. The four-corner difference is $2(f(1)-f(\mathrm i))$. Integrating (9) on this square and then removing regularization gives
+\[
+               |f(1)-f(\mathrm i)|\le 2(a+2b)\|Y\|^2.
+\]
+Do this once for each endpoint. The weights of all monomials stay unchanged. The final multiplier $\mathrm i^{|U|}=(-1)^{|U|(|U|-1)/2}$ on even monomials reverses product order. This is $A\mapsto V A\T V^\dagger$ for a fixed unitary $V$. The transposed generators satisfy the same relations, and the map taking them to the original ones is a matrix algebra automorphism, implemented by a unitary. Thus the two marginal spectra exchange and $F$ changes sign.
+
+The sum of the $\|Y\|^2$ over endpoints is the mean degree, equal to one quarter of the commutator sum in (8). Telescoping bounds $2|F|$ by twice this degree times $a+2b$. Returning to bits gives
+\[
+                 \boxed{\displaystyle\CQ\le\frac{2x}{\cosh x\ln 2}
+                       =1.91227328895\ldots .}
+\]
+
+\lead{Refinement.} For a normalized initial tensor let $e_j=\|Y\|^2$ at step $j$. Since $X\perp Y$, removing the radial direction replaces $e_j$ in (9) by
+\[
+  e_j-\frac{|z|^2 e_j^2}{1-e_j+|z|^2e_j+\eta 2^n}
+      \le e_j-\frac{|z|^2e_j^2}{1+\eta 2^n}.
+\]
+The square average of $|z|^2=(s^2+t^2)/2$ is $1/3$. After integration and $\eta\downarrow0$ we can replace the degree $E=\sum e_j$ by $\sum(e_j-e_j^2/3)\le E(1-E/(6n))$.
+\newpage
+\head{Certifying the occupation optimum}
+Let $C=1.078066172757$, $c=C\ln2$, $a=1-p$ and $b=q$. To upper-bound $\CO$ it suffices to show that on $1/2\le a\le1-b$ and $0\le b\le1/2$,
+\[
+  F(a,b)=h(a)-h(b)-c+2c\sqrt{ab}\le0,\qquad
+  h(z)=-z\ln z-(1-z)\ln(1-z).
+\]
+The sides $b=0$ and $a=1-b$ obey the bound directly. For $b>0$ the function is strictly concave in $a$, with derivative positive at $1/2$. Its unconstrained maximizer $A=A(b)$ satisfies $\ln(A/(1-A))=c\sqrt{b/A}$. It increases from $1/2$ until meeting the boundary $1-b$. Beyond that point the constrained maximum lies on the boundary.
+
+\sub{Only one interior maximum needs checking}
+For $G(b)=F(A(b),b)$ put $z=c(1-A)\sqrt{b/A}$. Differentiation gives
+\[
+ \frac{b A'}A=\frac z{2+z},\qquad
+ \frac{b z'}z=\frac{1-c\sqrt{Ab}}{2+z}>0,\qquad
+ G'=\ln\frac b{1-b}+c\sqrt{A/b},
+\]
+\[
+ b(1-b)G''=1-\frac{c\sqrt{A/b}(1-b)}{2+z}.
+\]
+The last expression is increasing. Hence $G'$ first decreases then increases, allowing at most one interior local maximum. The rational rectangle below traps it.
+\[
+\begin{aligned}
+ a_-&=0.53555818654149,&a_+&=0.53555818654151,\\
+ b_-&=0.01946846089537,&b_+&=0.01946846089539 .
+\end{aligned}
+\]
+Both partial derivatives are positive at the lower corner and negative at the upper corner. Since $A$ is increasing and $F_b$ increases in $a$, this implies $G'(b_-)>0>G'(b_+)$ and $a_-<A(b)<a_+$ throughout the interval. There,
+\[
+      F(a,b)\le h(a_-)-h(b_-)-c(1-2\sqrt{a_+ b_+})<-2\cdot10^{-13}.
+\]
+Thus $\CO<C$. Strictness follows also at the excluded corner $p=q=1/2$ since the ratio tends to zero there by the mean value theorem and $1-2\sqrt{(1-p)q}\ge p-q$.
+
+\sub{Exact certificates}
+The accompanying script \texttt{certify.py} checks the signs, the last upper bound, the lower witness from page 6, the hyperbolic root and the translated-filter mean with rational arithmetic. It brackets square roots with integer squares, exponentials by Taylor sums with a geometric tail, and logarithms after dyadic scaling by the positive series for $2\operatorname{atanh}((x-1)/(x+1))$, $1\le x\le2$. The two-sided conclusion is
+\[
+               1.078066172756<\CO<1.078066172757 .
+\]
+\vfill
+{\small
+\lead{Sources checked on 11 December 2026.}
+[1] M. B. Ruskai, \href{https://arxiv.org/abs/quant-ph/0205064v2}{\emph{Inequalities for Quantum Entropy}}, Eq.~(3) and Sec.~4. Apply strong subadditivity to $E,R$ and the outcome register, extending to singular states by continuity.\\
+{}[2] J. A. Tropp, \href{https://arxiv.org/abs/1004.4389v7}{\emph{User-Friendly Tail Bounds for Sums of Random Matrices}}, Thm.~6.1(ii). Apply to independent centered Hermitian matrices and their negatives.\\
+{}[3] E. A. Carlen and E. H. Lieb, \href{https://arxiv.org/abs/hep-th/9209053v1}{\emph{Optimal Hypercontractivity for Fermi Fields and Related Non-Commutative Integration}}, Thm.~4 with target exponent 2 and normalized trace.
+}
+\end{document}

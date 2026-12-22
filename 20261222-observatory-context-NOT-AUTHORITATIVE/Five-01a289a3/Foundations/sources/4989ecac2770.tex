@@ -1,0 +1,267 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.91in,right=.91in,top=.96in,bottom=.96in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{152E48}
+\definecolor{pine}{HTML}{006753}
+\definecolor{wash}{HTML}{EAF5EF}
+\hypersetup{colorlinks=true,urlcolor=pine,linkcolor=pine}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.7pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\head}[1]{\par{\color{ink}\sffamily\bfseries\fontsize{18}{22}\selectfont #1\par}\vspace{1pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\color{pine}\sffamily\bfseries\large #1\par}}
+\newcommand{\lead}[1]{\textcolor{pine}{\textbf{#1}}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}#1\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\eps}{\varepsilon}
+{\color{ink}\sffamily\bfseries\fontsize{24}{28}\selectfont What does an unknown sign cost?\par}
+{\color{pine}\sffamily\large A sharp causal test for a proposed gravity detector\par}
+\medskip
+An electric field can have either sign. A light beam in the proposed
+gravitational model sees the same focusing for both. Can a finite detector
+free the same quantum memory, using one code and no sign flag?
+
+\panel{\lead{Exact answer for an even number of parallel phase comparisons.}
+Take $m\ge2$ even, a uniform electric component of known magnitude $|E|$,
+and duration $s$ in the rest frame of the apparatus. In units with light
+speed one, normalize $E$ so a determinant comparison has phase twice
+the flux. Define $L=m|E|s^2/2$.
+For an observed register of dimension $D$ and a memory of dimension
+$1\le k\le D$, the exact criterion for $0\le L\le\pi/2$ is
+\[
+           \boxed{1-k/D\ \le\ \tan^4(L/2).}
+\]
+For one known sign it is $1-k/D\le\sin^2 L$. Thus weak simultaneous
+savings begin at fourth order in phase. Page 3 gives the odd case.
+Larger available budgets allow smaller loops.}
+
+\sub{The precise experiment}
+Each comparison has two future causal paths between the same tips,
+$(0,0)$ and $(s,0)$ in flat laboratory coordinates. Only a constant pure
+electric field contributes a relative phase. All $m$ calls occur in one
+parallel layer. Before and after it we allow arbitrary fixed joint unitaries
+and pure ancillas, idealized as free controls. Neither control learns the
+sign externally. A preparation may be designed for the magnitude.
+
+Immediately before compression the global state on the observed register
+$A$ and reference $R$ is pure. At zero field with the \emph{same controls},
+$A$ must be maximally mixed. This is a calibration condition. Only the two
+nonzero signs are required to pass the memory test. $R$ includes all
+unobserved preparation systems, cannot help decode and is untouched
+thereafter. One common trace-preserving quantum encoder and decoder on $A$
+must preserve the full purification for either sign. All transmitted flags
+count toward $k$. Preparation controls may act jointly before this cut.
+
+\sub{A laboratory scale}
+For $k=D/2$, the two-sign threshold is $L_*=\arccos(3-2\sqrt2)
+=1.398370329\ldots$, against $\pi/4$ for one sign.
+The ratio is $1.78046\ldots$ before rounding to whole calls.
+The experiment preserves the prepared states. It does not independently
+require the two signs to encode perfectly distinguishable messages, or
+preserve arbitrary initial states.
+
+\newpage
+\head{1. Why no common decoder can beat it}
+\sub{The area available to a causal comparison}
+At time $t$ an arm's position projected along the field lies between
+$\pm\min(t,s-t)$. Thus the projected area between two arms is at most
+$2\int_0^s\min(t,s-t)\,dt=s^2/2$, attained by opposite lightlike
+out-and-back paths. Scaling down the excursions realizes every smaller
+area. The resulting phase difference is at most $|E|s^2$.
+The tips are timelike separated. For null-separated tips in Minkowski
+space only the straight null trajectory is available.
+
+Removing global phases, every parallel layer and fixed preparation gives
+\[
+ \Psi_\pm=e^{\pm iH}\Psi_0,\qquad
+ \operatorname{spec} H\subseteq\left\{\sum_i\pm y_i\right\},\qquad
+          0\le y_i\le a=|E|s^2/2.
+\]
+Here $y_i$ is half the unsigned relative phase. The last fixed unitary
+conjugates the sum of the commuting generators. In particular
+$\|H\|\le L=ma$. The determinant phase convention comes from
+$(U\otimes U)w=(\det U)w$ on the alternating pair $w$.
+
+\sub{The common subspace is necessary}
+Let $S_\pm$ be the supports of the two reduced states. Exact purification
+recovery fixes every matrix unit in each support, by comparing coefficients
+in the Schmidt expansions. Choose a basis of $S_++S_-$ from the union
+of the two supports. For each basis vector $\xi_j$, its encoded state
+decodes to the pure state $\xi_j$. A decoder isometry must therefore take
+any unit vector in that encoded support to $\xi_j\otimes f_j$ for a unit
+environment vector $f_j$. The products are independent by applying dual
+functionals to the $\xi_j$. Thus the memory has dimension at least
+$\dim(S_++S_-)$. Conversely, isometrically storing this span is enough.
+
+\sub{Why the two signs cost more}
+For a feasible code let $P$ project onto the complement of a common
+$k$-space, tensored with identity on $R$. Then
+$\|P\Psi_0\|=p=\sqrt{1-k/D}$, and $P\cos(H)\Psi_0=0$ by averaging the
+two recovered inputs. If $cI\le\cos H\le bI$, centering the operator yields
+\[
+     (b+c)p\le b-c .
+\]
+Take $b=1$, $c=\cos L$ to obtain the bound on page 1. A single known sign
+needs only to rotate through the angle $\arcsin p$ into the common space.
+In detail, the overlap with $\Psi_0$ is at least $\cos L$ in magnitude
+and at most $\sqrt{1-p^2}$ in that space. A plane rotation attains the
+bound, using the two extremal phase eigenstates with adjusted phase.
+
+\newpage
+\head{2. The sharp construction, including odd counts}
+Fix a target $k$-space with $1\le k<D$. Write the maximally entangled
+calibration vector in its two sectors,
+\[
+ \Psi_0=p\,b_0+\sqrt{1-p^2}\,g_0,\quad
+ p=\sqrt{1-k/D},\quad A=\sqrt{(1+p)/2},\quad B=\sqrt{(1-p)/2}.
+\]
+Here $b_0$ is a unit vector outside the chosen space and $g_0$ a unit
+vector inside it, in both cases including the reference. Define
+$f=A b_0+B g_0$ and $u=-B b_0+A g_0$. They are orthonormal and
+$\Psi_0=A f+B u$. Choose two further orthonormal good vectors $g_1,g_2$
+orthogonal to $g_0$, enlarging the inaccessible reference if needed.
+
+Give all calls equal half-phase $y\le a$. Set $d=m\bmod 2$.
+Use the two independent rotations
+\[
+ \Psi_\pm=A(\cos(my)f\pm\sin(my)g_1)
+             +B(\cos(dy)u\pm\sin(dy)g_2).
+\]
+A fixed basis change realizes them because their two-plane generators
+require only eigenvalues $\pm my,\pm dy$, available as parallel phase
+sums. Idle ancillary dimensions provide multiplicities. The same inverse
+basis change after the queries restores the required zero-field state.
+The bad amplitude for either sign is exactly
+$A^2\cos(my)-B^2\cos(dy)$.
+
+\panel{For every $m\ge1$ define $y_*$ as the smallest root in
+$[0,\pi/(2m)]$ of
+\[
+              \cos(my_*)=\frac{1-p}{1+p}\cos(dy_*).
+\]
+A common exact code exists if and only if $a\ge y_*$. The construction
+above proves sufficiency. For even $m$ the page 2 bound proves necessity.}
+
+\sub{Unequal phases cannot improve the odd case}
+For $a<y_*$ let $S=\sum y_i$ so $S\le ma<\pi/2$. When $m$ is odd,
+one side of any signed sum uses at most $(m-1)/2$ terms. Its absolute
+value is at least $z=(S-(m-1)a)_+$. Thus the centering argument uses
+$c=\cos S$, $b=\cos z$. The ratio $\cos S/\cos z$ is nonincreasing in
+$S$ since its logarithmic derivative is $-\tan S$ or $-\tan S+\tan z$.
+Consequently it is at least $\cos(ma)/\cos a$, strictly greater than
+$(1-p)/(1+p)$ below the root. This contradicts the required bound.
+For $m=1$ the first root is $\pi/2$. The case $k=D$ costs zero.
+
+The two-sign result also holds if the original comparison phase is
+reversed by convention. The proof depends only on the pair of opposite
+phases and on the one-layer restriction.
+
+\newpage
+\head{3. What the test says about gravity}
+\sub{Small error leaves a fourth-order obstruction}
+Suppose the same channel has squared purification overlap at least
+$1-\epsilon$ at each sign. Let $V$ be its Stinespring isometry, acting
+trivially on $R$, and write $U=e^{iH}$ on input and output, extended by
+identity on the environment. Put $P_0=\ket{\Psi_0}\langle\Psi_0|\otimes I$.
+The vectors $U^\dagger VU\Psi_0$ and $UVU^\dagger\Psi_0$ have norms
+outside $P_0$ at most $\sqrt\epsilon$. Their average differs from
+$V\Psi_0$ by at most $2\sin^2 L$ when $L\le\pi/2$. Indeed the central
+second difference is a double commutator up to unitary factors.
+Use $U-\cos L\,I$ in both commutators, of norm at most $\sin L$.
+
+At zero field the squared overlap is at most $(k/D)^2$. With encoder
+and decoder Kraus operators $E_i,D_j$ it equals
+$D^{-2}\sum|\tr(D_jE_i)|^2$. Move the trace to the memory, bound each
+square by $k\|E_iD_j\|_{\rm HS}^2$ and sum by trace preservation. Thus
+\[
+       \boxed{\sqrt{1-(k/D)^2}\le\sqrt\epsilon+2\sin^2 L.}
+\]
+The order is robust when $\epsilon$ is smaller than the desired saving.
+This estimate does not claim an optimal finite-error constant.
+
+\sub{A test with a specified scaling}
+At fixed $m$, $1-k/D$ is at most $m^4 |E|^4 s^8/256+O(s^{12})$
+in the exact two-sign experiment. To ask for a small target fraction
+$\delta(s)\sim\beta s^2$, $\beta>0$, take growing $D$ with integer
+rounding negligible. The least exact number of calls obeys
+\[
+ m_{\pm}(s)\sim\frac{4\beta^{1/4}}{|E|s^{3/2}},
+ \qquad
+ m_{+}(s)\sim\frac{2\sqrt\beta}{|E|s}.
+\]
+These follow by inverting the two bounds and rounding up to even counts
+if necessary. A fraction of dimension is different from a fraction of
+log memory. For a fractional log saving $\alpha s^2$, insert
+$\delta=1-\exp(-\alpha s^2\ln D)$ with integer rounding into the exact
+criterion. When $s^2\ln D\to\infty$, both exact thresholds instead
+satisfy $m|E|s^2\to\pi$.
+
+An open interval of unknown field magnitudes with a single exact fixed
+protocol admits no saving. Every matrix element of the recovery identity
+is analytic in field strength, so equality extends to zero. The theorem
+handles two specified signs. It leaves extended probes, sequential coherent
+controls and direct matter interactions open. It does not derive a coupling
+between physical beam area and compressed memory.
+
+\newpage
+\head{4. The sharp small-error coefficient}
+For even $m$ and $L,\epsilon\to0$, every common memory satisfies
+\[
+ \boxed{\displaystyle
+  p=\sqrt{1-k/D}\ \le\ L^2/4+\sqrt{\epsilon/2}
+                          +o(L^2+\sqrt\epsilon).}
+\]
+The leading expression is attainable up to integer rounding. In particular
+if $\epsilon=o(L^4)$ the optimal dimension fraction saved is
+$L^4/16+o(L^4)$ when $1/D=o(L^4)$.
+
+\sub{Why the same decoder matters}
+Write $V\Psi_\pm=\Psi_\pm\otimes f_\pm+r_\pm$, with $r_\pm$ orthogonal
+to the corresponding $\Psi_\pm$ tensored with the environment.
+Then $\|r_\pm\|\le e=\sqrt\epsilon$ and $\|f_\pm\|\le1$.
+The input overlap has magnitude at least $\cos(2L)>0$ for $L<\pi/4$.
+In the isometry identity for this overlap each cross term with one residual
+has magnitude at most $e\sin(2L)$ by orthogonality. Therefore
+\[
+ \left\|\frac{f_+-f_-}{2}\right\|^2
+ \le \frac{|1-\langle f_+,f_-\rangle|}{2}
+ \le \frac{2e\sin(2L)+e^2}{2\cos(2L)} .
+\]
+Let $c=(\Psi_++\Psi_-)/2$. The distance of $Vc$ from
+$c\otimes\mathrm{Env}$ is at most
+$R=e+\sin L\,\|(f_+-f_-)/2\|=e+o(L^2+e)$.
+Indeed averaging the two decompositions gives the difference vector
+$(\Psi_+-\Psi_-)/2$ times the environment half-difference,
+plus the mean residual. Here $\cos L\le\|c\|\le1$.
+
+The optimal root fidelity through $k$ dimensions equals the leading
+$k$-eigenvalue mass of the observed state
+(\href{https://arxiv.org/abs/2610.14785}{Farber and Gour},
+or the proof on page 11 of \textit{Charge and otherness}).
+Apply this to $c/\|c\|$. A rank-$k$ space leaves a complementary
+amplitude of $c$ at most
+$R/\sqrt{1+\sqrt{1-R^2/\|c\|^2}}$.
+The centering argument of page 2 lower bounds that amplitude by
+$[(1+\cos L)p-(1-\cos L)]/2$. Expanding proves the claim.
+
+\sub{Attainment}
+The even construction tuned down if needed leaves the same nonnegative
+leakage amplitude $\ell=[(1+\cos L)p-(1-\cos L)]_+/2$ at either sign.
+Project onto the good space, dumping the complement to one code vector.
+The squared fidelity is at least $(1-\ell^2)^2$. Taking
+$\ell\le\sqrt{1-\sqrt{1-\epsilon}}$ gives the matching leading bound.
+The companion \texttt{check.py} verifies the exact construction and
+walks. The limiting argument is a paper proof.
+\end{document}

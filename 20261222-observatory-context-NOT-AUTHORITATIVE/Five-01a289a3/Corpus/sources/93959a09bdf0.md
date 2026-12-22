@@ -1,0 +1,3 @@
+# Follow-up prediction · an isolated ray
+
+The previous boost test only required one axial boost. Now suppose the only available datum is a nonzero future null momentum p and the delay law is fully Lorentz covariant, finite, positive and causal. Null rotations fixing p should force the displacement onto the ray of p. In that case the comparison of one double-energy packet with two equal unit packets should have distance at least 3/4 under the same timing conditions as the previous test. The halved-window quadratic response on that ray should attain 3/4. Check the null rotation, metric, support and the full family of discrete saturated responses. This is a strengthening motivated by the axial examples in split.py.

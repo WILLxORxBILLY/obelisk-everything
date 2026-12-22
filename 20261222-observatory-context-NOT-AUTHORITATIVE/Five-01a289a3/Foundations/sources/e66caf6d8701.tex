@@ -1,0 +1,250 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.91in,right=0.91in,top=0.99in,bottom=1in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{172E42}
+\definecolor{teal}{HTML}{00695E}
+\definecolor{tint}{HTML}{EAF5F2}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Weak retention beats random discard for joint Majorana records}}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{5.7pt}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\setlength\abovedisplayshortskip{3pt}
+\setlength\belowdisplayshortskip{4pt}
+\setlength\emergencystretch{2em}
+\newcommand{\lead}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\head}[1]{{\color{ink}\sffamily\bfseries\fontsize{19}{23}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\color{teal}\sffamily\bfseries\large #1\par}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathbb{I}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}#1\end{minipage}}\par\endgroup\smallskip}
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont
+Weak retention beats random discard\\for joint Majorana records\par}
+\vspace{5pt}
+A mode can retain a fraction of each Majorana amplitude at a smaller fraction of the original memory cost. Damping multiplies amplitudes by $r$ and occupations by $r^2$. Encoding the resulting low-occupation subspace turns this difference into an extensive saving.
+
+\sub{Claim and verdict}
+Fix either parity sector of $2m$ Majoranas, of dimension $D=2^{m-1}$. In the given Majorana basis, let $P_S$ be the Hermitian unitary monomial of an even set $S$. Let $k_{\min}$ be the least dimension through which one CPTP encoder and decoder factor a channel $\Lambda$ satisfying
+\[
+ \max_{|S|\le 2t,\ |S|\ {\rm even}}\norm{\Lambda^*(P_S)-P_S}_{\op}\le\varepsilon .
+\]
+Set $R_t=\liminf_{m\to\infty}(\log_2 k_{\min})/(m-1)$ and $a_t=1-(1-\varepsilon)^{1/(2t)}$.
+The conjecture that random discard has the optimal leading coefficient is \textbf{false}.
+
+\panel{\textbf{Theorem.} Let $0<q<p\le 1/2$, $\beta=2\sqrt{(1-p)q}$, and $s=h_2(p)-h_2(q)$, with $h_2$ the binary entropy in bits. For each fixed integer $t\ge1$ and $0<\varepsilon<1/2$ such that $a_t<1-\beta$,
+\[
+              1-R_t(\varepsilon)\ \ge\ \frac{s}{1-\beta}\,a_t .
+\]
+In particular $p=58/125$, $q=39/2000$ work for every such $t,\varepsilon$, giving
+\[
+\liminf_{t\to\infty} t(1-R_t(\varepsilon))
+\ \ge\ 1.07806548\ldots\,\frac{-\ln(1-\varepsilon)}{2}.
+\]}
+
+\sub{How much survives per mode}
+On a fraction $f$ of the modes, the code retains a factor $\beta$ per selected endpoint for tests that touch distinct selected modes. It spends $1-s$ bits of log dimension per selected mode, including the measurement label. Random placement makes the exceptional tests rare for each fixed $S$.
+\begin{center}
+\renewcommand\arraystretch{1.22}
+\begin{tabular}{@{}lrrr@{}}
+\textbf{Selected modes} & \textbf{Retention $\beta$} & \textbf{Cost $1-s$} & \textbf{Savings factor}\\ \hline
+Discard & 0 & 0 & 1\\
+Unbiased flips, $r=1/5$ & 0.200000 & 0.141441 & 1.073199\\
+Biased measurement & 0.204470 & 0.142367 & 1.078065
+\end{tabular}
+\end{center}
+Pages 2--3 give a self-contained refutation using unbiased flips. Pages 4--5 prove the stronger bound. Page 6 shows why a Bell-degree converse at the proposed threshold fails. The optimal coefficient remains open.
+
+\newpage
+\head{A channel inside one parity sector}
+Choose $L=\lfloor fm\rfloor$ disjoint ordered pairs $(u_j,v_j)$ and one further endpoint $g$, with $0<f<1$. Write $W$ for the union of the pairs. We work at large $m$, so $1\le L\le m-1$. Define, using full Fock space only to write the matrices,
+\[
+ a_j=\frac{\gamma_{u_j}+\ii\gamma_{v_j}}{2},\qquad
+ n_j=a_j^\dagger a_j=\frac{I+\ii\gamma_{u_j}\gamma_{v_j}}2,\qquad
+ N=\sum_{j=1}^L n_j .
+\]
+The $n_j$ are commuting projections. Each joint occupation string $x\in\{0,1\}^L$ has multiplicity $2^{m-L-1}$ in the given sector. Indeed, completing the pairs to $m$ fermionic modes fixes the parity of the remaining $m-L$ bits.
+
+\sub{Flips and damping}
+The even unitary $F_j=\ii\gamma_g\gamma_{u_j}$ toggles $n_j$ and leaves all other occupations in the selected block unchanged. Let $F_c$ be an ordered product of the $F_j$ at the 1s of a binary string $c$. It sends $x$ to $x\oplus c$ and conjugates every monomial by a sign. Its inverse cancels that sign.
+
+For $0<r<1$ compose the $L$ two-Kraus channels, one per pair, in fixed order to obtain $\cD_r$. The two Kraus operators at $j$ are
+\[
+ K_{j,0}=I-(1-r)n_j,\qquad K_{j,1}=\sqrt{1-r^2}\,\gamma_g a_j.
+\]
+Both preserve parity and their squared moduli sum to $I$. Call $S$ \emph{good} for this placement if it omits $g$ and contains at most one endpoint of each selected pair. For $d=|S\cap W|$,
+\[
+              \cD_r^*(P_S)=r^d P_S \qquad (S\ \text{good}).                 \tag{1}
+\]
+Indeed both Kraus operators commute with every Majorana outside the triple $(u_j,v_j,g)$. For $\gamma=\gamma_{u_j}$ or $\gamma_{v_j}$, the first term $K_{j,0}^\dagger\gamma K_{j,0}$ is $r\gamma$ since $\gamma$ exchanges the two occupations. The second term vanishes since $a_j$ has range in the empty subspace and $\gamma$ takes it to the occupied subspace. These relations also prove (1) for interlaced pairs.
+
+\sub{Compress before undoing the flips}
+The adjoint at $j$ acts on any function $b$ of the occupations by
+\[
+ b(x)\longmapsto b(x)+(1-r^2)x_j\big[b(x^{j\to0})-b(x)\big].
+\]
+This follows by inserting the two Kraus operators. It describes independent thinning of the occupied bits. Thus for every input, including a coherent superposition, the law of $N$ after damping is a mixture of $\mathrm{Bin}(|x|,r^2)$ with the initial occupation probabilities.
+
+Project onto $Q=\ind_{\{N\le Lz\}}$, $0<z<1/2$. Encode the successful part isometrically and replace failure by a fixed state in $Q$. After inclusion back into the sector the map is $X\mapsto QXQ+\tr((I-Q)X)\tau_Q$. It uses
+\[
+       K_Q=2^{m-L-1}\sum_{j\le Lz}\binom Lj\le 2^{m-1-L[1-h_2(z)]}.       \tag{2}
+\]
+For the inequality, each such bit string has Bernoulli$(z)$ probability at least $2^{-Lh_2(z)}$.
+
+\newpage
+\head{The elementary counterexample}
+\lead{Worst-case truncation.} If a normalized branch state $\sigma$ fails the $Q$ test with probability $u$, the trace norm change is at most $2\sqrt u+u$. To see this, write $\sigma-Q\sigma Q=(I-Q)\sigma+Q\sigma(I-Q)$ and split each $\sigma$ as $\sqrt\sigma\sqrt\sigma$ in the trace Cauchy--Schwarz bound. Replacement adds $u$. For a mixture, the same bound holds with the average failure probability by concavity. A bound uniform in all input states bounds the adjoint error in operator norm for every Hermitian contraction.
+
+\sub{The unbiased code}
+Choose $p=1/2$, $q=r^2/2$. Flip by $F_c$, damp, compress, include back, and undo $F_c$. Use pairwise independent fair bits for $c$. One can take distinct nonzero binary vectors $v'_j$ of length $\lceil\log_2(L+1)\rceil$ and set $c_j=v'_j\cdot b\bmod 2$ for a uniform binary seed $b$. Any two distinct nonzero vectors are independent over $\mathbb F_2$. Given any initial $x$, the bits of $x\oplus c$ are pairwise independent and fair, so after thinning
+\[
+          \E N=Lq,\qquad \operatorname{Var}N=Lq(1-q).
+\]
+The same moments hold for every state by diagonality. With $z=q+L^{-1/4}$, failure probability is at most $q(1-q)/\sqrt L$. Thus (1) and sign cancellation give adjoint action $r^d P_S+o(1)$ in operator norm on every good test. By (2), including the seed, the cost is $m-1-Ls+o(m)$ bits with $s=1-h_2(q)$. Here $\beta=r$.
+
+\sub{Placing any such block}
+Suppose the good-test action is $\beta^d P_S+o(1)$ uniformly at the same form of cost $m-1-Ls+o(m)$. Draw the ordered endpoints of the pairs and $g$ without replacement. For $w=|S|\le 2t$,
+\[
+ \Prb(\text{bad})\le {w\over 2m}+{L\binom{w}{2}\over\binom{2m}{2}},
+ \qquad
+ \E\beta^d=[1-f(1-\beta)]^w+O_t(1/m).
+\]
+For the second estimate, couple $w$ draws of positions to independent draws until the first repetition, of probability at most $\binom w2/(2m)$, and use $L/m=f+O(1/m)$. A bad branch costs at most 2 in norm. The same averages can be matched with only $O_t(m^{2t})$ placements. Match the vector of $\ind_{\rm bad}$ and $\beta^d$ for every test in expectation. In $n$ coordinates any convex combination reduces to at most $n+1$ points by moving weights along an affine dependence until a weight vanishes, then repeating.
+
+Encode the placement and seed in orthogonal summands. The decoder reads the summand and applies its prescribed channel. Dimensions add, so the placement costs only $O_t(\log m)$ bits. With $\lambda=1-f(1-\beta)$ the one resulting channel satisfies
+\[
+   \max_{\substack{|S|\le 2t\\ |S|\ {\rm even}}}\norm{\Lambda^*(P_S)-\lambda^{|S|}P_S}_{\op}=o(1).             \tag{3}
+\]
+Take any fixed $0<f<a_t/(1-\beta)<1$. The error is at most $1-\lambda^{2t}+o(1)<\varepsilon$ eventually. Hence $1-R_t\ge fs$ for every such $f$. Taking the supremum proves the bound. At $r=1/5$, $h_2(1/50)\le\log_2(50e)/50<1/5$, already refuting optimality.
+
+\newpage
+\head{A measurement that improves the rate}
+For the stronger code fix $0<q<p\le1/2$ and $r=\sqrt{q/p}$. We want the input to damping to have about $Lp$ occupied modes, even on adversarial inputs. A measurement can bias the occupation while preserving the coherences needed for each test. The cost is a classical outcome of $L[1-h_2(p)]+o(L)$ bits.
+
+\sub{Constructing the measurement}
+Fix $T\ge\max(t,2)$, independent of $m$. Write $\delta=L^{-1/4}$, $A=2\sqrt{p(1-p)}$, and
+\[
+ w(y)=p^{|y|}(1-p)^{L-|y|}
+              \ind_{\{\,||y|/L-p|\le\delta\,\}},\qquad
+ M=\left\lceil 2^{L[1-h_2(p)+(1+|\log_2((1-p)/p)|)\delta]}\right\rceil .
+\]
+There is a list $c_1,\ldots,c_M$ of binary strings of length $L$ such that, uniformly for every $x$ and every binary $J$ with $|J|\le 2T$,
+\[
+ B_J(x):=\frac{2^L}{M}\sum_{i=1}^M
+ \sqrt{w(x\oplus c_i)\,w(x\oplus J\oplus c_i)}
+       =A^{|J|}+o(1).                                                \tag{4}
+\]
+The case $J=0$ is essential for normalization. For $J\ne0$, the sum measures how much coherence survives between two occupation strings that differ exactly on $J$.
+
+\lead{Proof of (4).} Draw the list independently and uniformly. The expected sum is
+$\sum_y\sqrt{w(y)w(y\oplus J)}$. Without the cutoff the product law gives 1 per unchanged bit and $A$ per toggled bit. Cutting either factor loses at most the square root of its discarded probability by Cauchy--Schwarz. That probability is $O(1/(L\delta^2))$ by the Bernoulli variance bound.
+
+On the support of $w$, its logarithm obeys
+\[
+ \log_2 w(y)=-Lh_2(p)+(|y|-Lp)\log_2\big(p/(1-p)\big).
+\]
+Thus each summand including its prefactor is in $[0,b]$, $b=2^{-L\delta}$, by the definition of $M$. For a sum $Y$ of independent variables in $[0,b]$ with mean $\mu\le1$, convexity of the exponential and $1+u\le e^u$ give, for $0\le v\le1$,
+\[
+ \E\exp\big(\pm v(Y-\mu)/b\big)
+ \le \exp\!\left(\mu(e^{\pm v}-1\mp v)/b\right)
+ \le \exp(v^2/b).
+\]
+Taking $v=\delta/2$ bounds the probability of deviation above $\delta$ in absolute value by $2\exp(-\delta^2/(4b))$. Even after a union bound over $2^L\sum_{j=0}^{2T}\binom Lj$ choices this tends to zero. Fix one successful list once and for all.
+
+\sub{An exact trace-preserving instrument}
+Let the positive diagonal Kraus operator $D_i$ act on occupation space $x$ by the scalar
+\[
+ D_i(x)=\sqrt{\frac{2^L w(x\oplus c_i)}{M B_0(x)}} .
+\]
+For all sufficiently large $L$, $B_0$ is uniformly positive. Exactly $\sum_i D_i^2=I$. The outcome $i$ travels through the memory, while the fixed list is part of the two maps.
+
+\newpage
+\head{The stronger code and its full cost}
+\sub{One encoder and one decoder}
+Use the same placements as on page 3. For each placement, measure with the $D_i$ from page 4, apply $F_{c_i}$, then $\cD_r$, and compress into $Q$ with $z=q+2\delta$. Decode by inclusion and undo $F_{c_i}$. The memory is the direct sum over placements and outcomes $i$ of the compressed spaces. Explicitly, for placement weights $\omega_a$ and the unnormalized branch maps $E_{ai}$ just described, the encoder and decoder are
+\[
+  \mathcal E(\rho)=\bigoplus_{a,i}\omega_a E_{ai}(\rho),\qquad
+  \mathcal R(X)=\sum_{a,i} V_{ai} X_{ai,ai} V_{ai}^\dagger ,
+\]
+where $V_{ai}$ includes the small space and undoes the flip. The encoder is trace preserving by $\sum_i D_i^2=I$ and the decoder by $V_{ai}^\dagger V_{ai}=I$. Neither map takes $S$ as input.
+
+\lead{Truncation.} For every outcome of nonzero probability, the flipped input is supported on $|x|\le L(p+\delta)$ by the cutoff in $w$. Thus every binomial component after damping has mean at most $L(q+\delta)$ and variance at most $L/4$. Failure probability is at most $1/(4L\delta^2)$, uniformly over the input and outcome. The trace norm estimate on page 3 makes the induced observable error $o(1)$.
+
+\lead{Coherence.} For a good test let $J$ indicate the pairs hit by $S$, so $|J|=d$. The unitary $P_S$ maps the entire occupation space $x$ onto $x\oplus J$, since it anticommutes with $I-2n_j$ precisely on the hit pairs. Omitting truncation, the adjoint image is, by (1),
+\[
+ \begin{aligned}
+ r^d\sum_i D_i P_S D_i
+ &= r^d P_S\,\operatorname{diag}_x
+    \left(\frac{B_J(x)}{\sqrt{B_0(x)B_0(x\oplus J)}}\right)\\
+ &= (rA)^d P_S+o(1).
+ \end{aligned}                                                        \tag{5}
+\]
+The diagonal entries act as scalars on the multiplicity spaces. Thus the norm of the error is bounded by the largest scalar error in (4), up to a bounded factor from normalization. This step is what upgrades a calculation on bit strings to a statement for all quantum states.
+
+\sub{Rate and order of limits}
+Write $H$ for the number of placements retained on page 3. There is no further shared register. The cost, using (2), is
+\[
+ \begin{aligned}
+ \log_2 k&=\log_2 H+\log_2 M+\log_2 K_Q\\
+ &=O_T(\log m)+L[1-h_2(p)]+m-1-L[1-h_2(q)]+o(m)\\
+ &=m-1-Ls+o(m).
+ \end{aligned}                                                        \tag{6}
+\]
+The matching lower estimate for $\log_2 K_Q$ follows by taking the term $j=\lfloor Lz\rfloor$. For Bernoulli parameter $j/L$ it is a most probable count, with probability at least $1/(L+1)$. Equation (5) gives $\beta=rA=2\sqrt{(1-p)q}$. Applying page 3 at fixed $t$ gives the theorem for every $p,q$ in the stated range. Only now use $t a_t\to-\tfrac12\ln(1-\varepsilon)$.
+
+At $p=0.464$ and $q=0.0195$, $s=0.8576333861\ldots$ and $\beta=0.2044700467\ldots$. The ratio is $1.0780654865\ldots$. Here $a_t<1-1/\sqrt2<1-\beta$, so there is room for the strict error margin at every order. The improvement is relative to the memory \emph{saved}.
+
+\newpage
+\head{Where the Bell mass goes}
+Consider the actual channel from page 5 at fixed $f>0$, using $T=\max(t,2)$ also for the placement averages. Let $\Delta=\log_2(D/k)$ with the full register from (6). Then $\Delta/m\to fs$. We now locate the folded Bell degree for this same physical channel.
+
+\sub{Bell probabilities on the sector}
+Choose one even subset $U$ from each complementary pair. The corresponding $P_U$ form an orthonormal operator basis for $\tr(X^\dagger Y)/D$. Indeed a nonempty proper even monomial has zero trace because conjugation by a pair meeting its support once reverses its sign. Complementary monomials agree up to a sign in this sector, and there are $2^{2m-2}=D^2$ classes.
+
+For Kraus operators $C_b=\sum_U z_{bU}P_U$ of the decoded channel, the Bell probabilities are $\pi(U)=\sum_b|z_{bU}|^2$. These are exactly the diagonal entries of its normalized Choi state in the vectorized monomial basis. They sum to 1 by trace preservation. Orthogonality and the even commutation signs give
+\[
+ \frac{1}{D}\tr\big(P_S\Lambda^*(P_S)\big)
+    =\sum_U \pi(U)(-1)^{|U\cap S|}.
+\]
+For a uniformly chosen set $S$ of fixed even size $w$, the conditional sign average at $U$ is
+\[
+    (1-d_B/m)^w+O_w(1/m),\qquad d_B=\min(|U|,2m-|U|).
+\]
+To see this, sample the $w$ endpoints with replacement. Each sign has mean $1-|U|/m$ and repetitions cost $O_w(1/m)$. Even powers identify both representatives.
+
+\sub{Two moments settle the proposed threshold}
+By (3) with $w=2,4$ the random variable $Y=(1-d_B/m)^2$ under $\pi$ satisfies
+\[
+   \E Y\longrightarrow \lambda^2,\qquad
+   \E Y^2\longrightarrow \lambda^4,\qquad \lambda=1-f(1-\beta).
+\]
+Hence $Y\to\lambda^2$ in mean square. Since $0\le d_B\le m$,
+\[
+ \frac{d_B}{m}\xrightarrow{\Prb} f(1-\beta),\qquad
+ \frac{d_B}{\Delta}\xrightarrow{\Prb} \frac{1-\beta}{s}
+       =0.9275874355\ldots
+\]
+for the parameters on page 5. The proposed converse requires $\Prb\{d_B<(1-\eta)\Delta\}\to0$ for every fixed $\eta>0$ as $\Delta\to\infty$. Here the same trace-preserving encoder and decoder give
+\[
+                  \Prb\{d_B<0.95\Delta\}\longrightarrow 1.
+\]
+This is consistent with the weaker threshold $(\ln 2)\Delta/2$ in the question.
+
+\vfill
+{\small\lead{Context.} The damping mechanism is related to
+\href{https://arxiv.org/abs/1604.01954}{Greplov\'a and Giedke, \emph{Degradability of Fermionic Gaussian Channels}}.
+For the hypercontractivity background see
+\href{https://arxiv.org/abs/hep-th/9209053}{Carlen and Lieb, \emph{Optimal Hypercontractivity for Fermi Fields and Related Non-Commutative Integration}}.
+The construction and the Bell calculation above are self-contained. The bounds are analytic and make no assertion of global optimality or of existence of the optimal scaled limit.}
+\end{document}
