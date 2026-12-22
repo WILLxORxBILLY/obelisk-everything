@@ -1,0 +1,176 @@
+{
+ "part": "S1-now",
+ "checked": 37,
+ "problems": [
+  {
+   "sentence": "## Now: what the newest texts say (2026-12-20 to 22)",
+   "verdict": "wrong",
+   "why": "The heading gives Dec 20 to 22. The table has a Dec 19 row and the questions for this part cover Dec 19 to 22.",
+   "fix": "## Now: what the newest texts say (2026-12-19 to 22)"
+  },
+  {
+   "sentence": "It is changed in use: other lists carry the same name.",
+   "verdict": "overstated",
+   "why": "No source says the six-step list was changed. The record shows only that different lists appear. \"Changed\" is the writer's own decision, and the passive hides who changed what. Also not all ten rows carry the name. At the source, five dossier lists and the 02:21 answer use the words \"Obelisk algorithm\". The fermionic list is headed as an Obelisk loop. The 09:43 answer says \"procedure\". The screen transcription is headed as a governing test. The Dec 19 README has no name.",
+   "fix": "No text changes it either. Different lists appear in these days. Five dossier lists use the name Obelisk Algorithm [F-outside-045-001, F-outside-049-001, W3-s09-e13, F-outside-047-001, W3-s09-e1]. So does the 02:21 answer, in the sentence before its list [S-sessions-006-010]. The other four rows do not use that name [W3-s09-e11, S-sessions-020-001, B-recovery-exports-000-022, F-outside-020-049]."
+  },
+  {
+   "sentence": "Dossier dates are file dates.",
+   "verdict": "no-evidence",
+   "why": "True, but no citation. I read the stored dates in the zips: the Dec 21 dossier files are stamped 07:42 to 08:17, the 24-cell file Dec 22, 11:10, with no time zone. The Dec 19 README is different: it has its date written in the text.",
+   "fix": "Dossier dates are the dates stored for the files inside the zips, with no time zone (read from the zips; no evidence id). The Dec 19 README has its date in the text [F-outside-020-049]."
+  },
+  {
+   "sentence": "| 12-21 | Screen transcription | Two cases with one record and different answers; then \"the smallest additional distinction\" [B-recovery-exports-000-022] |",
+   "verdict": "overstated",
+   "why": "The date is not supported at the source. The file has no date inside. Its stored date in the zip is Dec 22, 07:32, and the file index of this project also says Dec 22. It is a transcription of a screen recording, and the note on that zip says screen-recording text has no provable date. The words are found nowhere else in the collection (I searched). Only the reader's claim says Dec 21. The passage is also not named the algorithm: its heading calls it a governing test.",
+   "fix": "| Date of the words not known (file stamp 12-22) | Transcription of a screen recording, headed as the governing test, not named the algorithm | Two cases with one record and different answers; then \"the smallest additional distinction\" [B-recovery-exports-000-022] |"
+  },
+  {
+   "sentence": "Most keep the middle: a collision, then the smallest repair.",
+   "verdict": "overstated",
+   "why": "No citation, and \"smallest\" holds for three rows only (fermionic, Cone3D, transcription). The 24-cell list has a collision and no repair. \"Split -> Map -> Force -> Check -> Repair\" names a repair and no collision. The fourth-moment list names neither. The 02:21 answer and the 09:43 answer say \"repair\" without \"smallest\".",
+   "fix": "Most have a collision and then a repair. Three say the repair must be the minimum or smallest: fermionic, Cone3D and the transcription [F-outside-046-025, F-outside-047-001, B-recovery-exports-000-022]. The 24-cell list has a collision and no repair step [F-outside-045-001, F-outside-045-002]. The fourth-moment list names neither [W3-s09-e1]."
+  },
+  {
+   "sentence": "Lean is the last step in the 24-cell, fermionic and Pauli lists. Fourth-moment has Lean as stage four, Core receipts as stage five [W3-s09-e2]. The other lists have neither.",
+   "verdict": "wrong",
+   "why": "As the answer to \"is a Core receipt a step\", the paragraph gives one list. The source shows two. Step 4 of the fermionic list ends: verify in Lean \"alongside a two-pass deterministic stdlib Python + native `obelisk-core` SHA-256 receipt\" (line 17 of the file; the reader's claim F-outside-046-026 says the same, its quote stops before these words). Two smaller points. Cone3D's \"Inhabitance\" is CANON.md's duty to show a concrete Lean example [W1-L04-e1], so Lean is inside that step in other words. The quadratic dossier pairs its four Canon questions with Core receipts [W3-s09-e5]. The first sentence has no citation.",
+   "fix": "Lean is the last step in the 24-cell, fermionic and Pauli lists [F-outside-045-002, F-outside-046-026, W3-s09-e14]. The fermionic last step also asks for a Core receipt [F-outside-046-026]. Fourth-moment has Lean as stage four and Core receipts as stage five [F-outside-048-006, W3-s09-e2]. The other six lists name neither as a step. The quadratic dossier pairs its four Canon questions with Core receipts [W3-s09-e5]. (Also change the fermionic table row to: \"...promote to a theorem; verify in Lean, with a Python and a Core receipt\".)"
+  },
+  {
+   "sentence": "**The .obl conversation** names the algorithm but lists no steps.",
+   "verdict": "overstated",
+   "why": "No citation. It holds for main.md: I read every line there that names the algorithm and all headings from the 23:59 request to the end, and found no list of steps for it. But the conversation folder has a second file, implementation.md (Dec 20, 22:39 and 23:17 UTC). It lists nine stages of a lifecycle and five steps for choosing an action. That file never uses the word algorithm, so these are lists for other things. \"Lists no steps\" is too wide.",
+   "fix": "**The .obl conversation** names the algorithm and gives no list of steps for it [A-obl-000-019, W3-s07-e1, W3-L03-e2]. Its second file does not use the word algorithm. It lists nine stages of a lifecycle and five steps for choosing an action [A-obl-000-059, A-obl-000-022]."
+  },
+  {
+   "sentence": "A typed request of Dec 20, 23:59 UTC says \"Prove it forcibly using the obelisk algorithm\" [A-obl-000-010].",
+   "verdict": "no-evidence",
+   "why": "The words are right. The time is right at the source (\"Request · 2026-12-20 23:59:24 UTC\"), but the cited id holds only the date. Two other ids hold the time.",
+   "fix": "A typed request of Dec 20, 23:59 UTC says \"Prove it forcibly using the obelisk algorithm\" [A-obl-000-010, W5-s12-e2]."
+  },
+  {
+   "sentence": "A code reader found no loop in the .obl program [X-code-obl-029].",
+   "verdict": "overstated",
+   "why": "The claim says: no loop over the six steps; each prove or refute line is evaluated once, in file order. The cited quote is itself a loop over those lines. The check of that claim (bw/x/verify/X-code-obl.json) marked it weakened: the file is evaluated twice for a replay check, the compile word regroups cases in a loop until stable, and a Python settlement model repeats until nothing changes. So the program has loops. None of them is the six steps.",
+   "fix": "A code reader found no loop over the six steps in the .obl program. It evaluates each prove or refute line once, in file order [X-code-obl-029]. The check of that claim found loops that do other jobs, such as regrouping cases until nothing changes [X-code-obl-027]."
+  },
+  {
+   "sentence": "Its LaTeX version is dated Dec 21 [F-outside-045-003].",
+   "verdict": "overstated",
+   "why": "The LaTeX file is a version of the dossier, not of the list. It does not hold the step list and does not use the name \"Obelisk Algorithm\" (I searched it). It has \"December 21, 2026\" written inside (line 47), and its stored date in the zip is the same Dec 22, 11:10 as the list's file. The manifest in the same zip says \"generated_at\": \"2026-12-21T01:55:00-06:00\". So the text may be from Dec 21 and Dec 22 may be the day of packing. The section should say that this is not settled.",
+   "fix": "The LaTeX file of the same dossier has the date December 21, 2026 inside and does not hold this list [F-outside-045-003]. The dossier's manifest says it was generated on Dec 21 at 01:55 (-06:00) (read from the zip; no evidence id). Not settled: Dec 22 may be the day of packing, not of writing."
+  },
+  {
+   "sentence": "(whole section) Lean, Core receipts, .obl, invariants, complete index, inhabitance, composition",
+   "verdict": "style",
+   "why": "Terms from the collection are used without a plain gloss at first use. No sentence is over 25 words.",
+   "fix": "Add a gloss at first use, for example: Lean (a program that checks proofs); Core receipt (a hash record that the Core program writes); .obl (the Obelisk language files); collision (two cases with the same record and different required answers); inhabitance (a concrete example showing the thing exists)."
+  }
+ ],
+ "left_out": [
+  {
+   "what": "The nearest thing to a repeat of the six steps in these days. A Dec 20, 07:30 UTC answer draws a seven-item sequence: admissible cases, available observation, indistinguishability fibre, required future answer, collision or recovery, minimum supplementary information, admissible physical implementation. Items 1 to 6 follow steps 1 to 5. The last item replaces \"repeat after composition\". It is called a sequence, not the algorithm. This bears directly on \"repeated, changed or replaced\".",
+   "ids": [
+    "S-sessions-019-037"
+   ]
+  },
+  {
+   "what": "A second statement with a Dec 22 file date. A session dossier PDF (stored date Dec 22, 11:00; the 24-cell file is 11:10) names the Obelisk Algorithm as Core receipts plus obelisk-local probe menus, beside Lean proofs. The same sentence is in a .tex file stamped Dec 21, 08:04.",
+   "ids": [
+    "J-extra-063-001",
+    "J-extra-063-002"
+   ]
+  },
+  {
+   "what": "A fourth wording of the four questions, dated Dec 20 or earlier. A study README (known only from one row of works.csv) calls the four \"the Obelisk Algorithm\" and makes the fourth \"Inhabitance, Three-Way Complete Index, & Irreducible Next Reduction\". Cone3D's wording is close to it.",
+   "ids": [
+    "W3-s05-e3",
+    "W3-s05-e4"
+   ]
+  },
+  {
+   "what": "CANON.md itself adds two duties right after the four questions: a concrete Lean example before a result is registered, and three definitions with equal values for the complete index. So Cone3D folds these in; it does not invent them. This also means Lean is already in CANON.md, outside the four questions.",
+   "ids": [
+    "W1-L04-e1",
+    "W1-L04-e2"
+   ]
+  },
+  {
+   "what": "The four-part report shape of Dec 17 is still used on Dec 20. A 10:10 UTC answer gives what the record forced, what it did not force and the exact minimum repair (three of four). The 09:43 answer in the table uses the heading \"1. What the record forced\" (seen at the source).",
+   "ids": [
+    "S-sessions-059-004",
+    "W1-s10-e3"
+   ]
+  },
+  {
+   "what": "What the .obl conversation says the algorithm is when used: the 00:11 answer says \"I ran the actual Obelisk algorithm\" and that the proof uses the .obl evaluator, the Core binary, the local compiler and Lean 4.36. The same answer says the algorithm \"should be able to exhibit the recovery\". The 00:40 sentence also says it can recover the direction and certify when more than one direction is permitted. The typed request of 23:59 asks for proof that it is 100% deterministic.",
+   "ids": [
+    "A-obl-000-019",
+    "A-obl-000-020",
+    "W3-s07-e2",
+    "W3-L03-e1",
+    "W3-L03-e2",
+    "A-obl-000-010"
+   ]
+  },
+  {
+   "what": "What the other .obl texts of Dec 20 and 21 say. The in-repo audit (Dec 20) calls the 32-word compiler \"an executable candidate surface\" and says the full mission still needs an execution law, a selector and a canonical trace. A Dec 21 dossier plans a 31-word version (the 32 minus \"model\"); it is a plan, not code. The Dec 20 design files hold step lists for other procedures.",
+   "ids": [
+    "X-code-obl-057",
+    "X-code-obl-058",
+    "X-code-obl-065",
+    "X-code-obl-066",
+    "A-obl-003-052",
+    "A-obl-001-023"
+   ]
+  },
+  {
+   "what": "How the six steps map onto the .obl code, from the code reader: steps 3 and 4 are one test, step 5 gives only a count, step 6 is not in the code.",
+   "ids": [
+    "X-code-obl-022",
+    "X-code-obl-023",
+    "X-code-obl-029"
+   ]
+  },
+  {
+   "what": "The fourth-moment dossier also gives a one-line definition: the algorithm is an \"Iterative research/verification architecture\". The table uses this id only as a list of steps. The W3 check notes that no stage of this list is worded as the record test.",
+   "ids": [
+    "F-outside-048-006",
+    "W3-s09-e3",
+    "W3-s09-e1"
+   ]
+  },
+  {
+   "what": "The Sibson dossier (Dec 21) numbers the collision as step 3 and the minimum repair as step 4. The writer left it out for length.",
+   "ids": [
+    "W3-s09-e15",
+    "W3-s09-e16"
+   ]
+  },
+  {
+   "what": "Two Dec 21 dossiers name CANON.md and SIDE_STUDY_PROTOCOL.md as the source of the algorithm. SIDE_STUDY_PROTOCOL.md is not in the collection.",
+   "ids": [
+    "W3-s09-e13",
+    "W3-L05-e1"
+   ]
+  },
+  {
+   "what": "Typed messages of Dec 20 that say what to use the algorithm for: derive new maths or invariants, else reduce, falsify, generalize or unify. These are instructions, not step lists of the algorithm.",
+   "ids": [
+    "E-studies-033-003",
+    "S-sessions-007-002"
+   ]
+  },
+  {
+   "what": "The table shows ten lists. D1 holds about 59 lists dated Dec 19 to 22. Most are other procedures (choosing actions, regrouping states, a nine-stage lifecycle). The section should say in one line that it shows only lists tied to the name.",
+   "ids": [
+    "A-obl-000-059",
+    "A-obl-000-022",
+    "S-sessions-042-066"
+   ]
+  }
+ ],
+ "notes": "Checked 37 items: the heading, 26 sentences and 10 table rows. All 35 cited ids are in the index and all 9 quotes match their ids. I opened these sources and read around the cited lines: the 24-cell dossier (line 41), its LaTeX file and manifest; the fermionic, Pauli, Cone3D, quadratic and fourth-moment dossier files; the Dec 19 README; session files 19 (line 13420) and 12 (line 2185, and line 10023 of 19); CANON.md lines 15 to 26; main.md and implementation.md of the .obl conversation; the screen transcription file. Holds at the source: the six-step wording (\"Specify what survives observation\", \"Repeat after composition\") is in no file outside copies of session 28, in the repository or the unpacked zips (my own text search; images and PDFs not searched). The four .obl times (23:59:24, 00:11:23, 00:27:10, 00:40:38 UTC) are right. The 00:40 answer is the last message of main.md, and the evidence index has no saved time after it. The 24-cell file has the newest stored date of any file that states a list (Dec 22, 11:10, no time zone). The name is used at the list in the 02:21 answer (\"This gives the Obelisk algorithm a general method\"). Small points not listed as problems: CANON.md is called undated; the evidence says it links a ledger named dec17, so \"Dec 17 or later\" is supported [W3-s05-e1]. \"All are AI-written\" matches the speaker fields; for the screen transcription the file itself does not say who wrote the visible passage. \"Cone3D adds complete index and inhabitance\" is right against the four questions, but CANON.md has both just below them (see left out). Rule check: no ranking by who wrote a text; newest first is kept. The rule to say once that nobody ran any program or proof is not met inside this section; check that another section says it, since \"certify in Lean\" and \"verify\" appear here as step names. Not checked: I ran no program and no proof. I did not read the dossiers in full, only the lines that state their lists. Zip stamps have no time zone. Where the reader's Dec 21 date for the screen transcription comes from, I could not find."
+}

@@ -1,0 +1,182 @@
+{
+ "part": "S5-what-runs",
+ "checked": 39,
+ "problems": [
+  {
+   "sentence": "\"Supplied\" and \"next irreducible reduction\" are in no program [X-code-core-024, X-code-local-066].",
+   "verdict": "overstated",
+   "why": "The refuter file for obelisk-local refutes the nearest reader claim (X-code-local-067, 'the only trace'): program outputs do use the word. I read the code: recovery.py line 79 prints \"scope\": \"supplied rows only\", and core.py lines 82-85 add \"Quantum bins and the transition model are supplied assumptions\" only when those inputs are present. Later Core builds ship a Lean theorem named `supplied` (ForceSwitch.lean line 72; the draft says so itself 15 lines below). obelisk-local's Lean file has a theorem `irreducible_bit` (x/verify/X-code-local.json). What the evidence supports: no program output answers either question as a computed answer.",
+   "fix": "No program computes an answer to \"What is supplied?\" or \"What is the next irreducible reduction?\" [X-code-core-024, X-code-local-066]. The word \"supplied\" does occur: obelisk-local prints scope sentences such as \"supplied rows only\", and later Core builds ship a Lean theorem named `supplied` (refuter files x/verify/X-code-local.json and X-code-core.json)."
+  },
+  {
+   "sentence": "| v6 engine | to Dec 15 ... | Fixed cases [X-code-v6-035] | Proofs only [X-code-v6-012] |",
+   "verdict": "overstated",
+   "why": "\"Proofs only\" contradicts the draft's own later line (\"v6 computes collisions for built-in linear cases\") and the reader's own table: the engine has code for fixed cases (PREP_I/PREP_II compared host by host; `blind` and `_nullspace` give what a linear reading cannot see; interval_read.py counts the extra measurements needed; `coarsest` refines in a loop). Also the Lean theorem is general over any types, as the v7 row says for the same theorem; \"Fixed cases\" alone hides that.",
+   "fix": "| v6 engine | to Dec 15 [X-code-v6-003] | Lean, Python | No table in; pass or fail [X-code-v6-045] | Theorem: any. Engine scripts: fixed cases [X-code-v6-012, X-code-v6-035] | 3-4 as a theorem [X-code-v6-012]. Engine checks on built-in cases only: a fixed colliding pair [X-code-v6-035], extra measurements counted [X-code-v6-043], classes counted [X-code-v6-040] |"
+  },
+  {
+   "sentence": "| v7 tools | Dec 17 [X-code-v7-036] | Lean, Python | A theorem; scripts take no input [X-code-v7-019, X-code-v7-032] | Theorem: any. Scripts: fixed | None as a program [X-code-v7-031] |",
+   "verdict": "overstated",
+   "why": "(1) Date: X-code-v7-036 dates the v7-ship release manifest. The two things cited in the row (Recovery.lean and check.py) are in the 9-file v7 excerpt, whose files carry no date; the reader inferred \"17 December or later\" from a link in CANON.md, and the eight code files are byte-identical to the v6 copies (X-code-v7-022). (2) \"Scripts take no input\" and \"Scripts: fixed\" generalise from check.py. The reader's own claim X-code-v7-042 says the vacuity tool is general: it scans any folder of Lean files. The refuter adds that some certificate helpers read a file named on the command line.",
+   "fix": "| v7 tools | Release manifest Dec 17 [X-code-v7-036]; the excerpt files carry no date | Lean, Python | A theorem [X-code-v7-019]. check.py takes no input [X-code-v7-032]. The vacuity tool takes a folder of Lean files and prints findings [X-code-v7-042] | Theorem: any. check.py: fixed. Vacuity tool: any Lean folder | None as a program [X-code-v7-031] |"
+  },
+  {
+   "sentence": "| obelisk-local | Dec 13, inferred ... | As Core [X-code-local-009, X-code-local-019] |",
+   "verdict": "overstated",
+   "why": "\"As Core\" says less than the refuter found, and the draft's own refuter block says so: obelisk-local returns a smallest extra label per row built from the answers (recovery.py lines 75 and 98; Core has no such output, per x/verify/X-code-core.json), and its quantum tool reruns the test after each channel step (quantum.py lines 255-259, read by me). Step 1 is also computed in one tool: `finite_model` keeps only assignments that pass the caller's constraints (X-code-local-016). \"Any table\" needs the limit: up to 512 rows, floating-point labels refused. The date is \"on or shortly after\" Dec 13 for the 1.6.0 source that is here.",
+   "fix": "| obelisk-local | On or soon after Dec 13, inferred [X-code-local-047] | Python | JSON tool call; JSON [X-code-local-003] | Test: any table to 512 rows [X-code-local-013]. 184 jobs: fixed [X-code-local-033] | 3-4 and 5 as Core [X-code-local-009], plus a smallest extra label [X-code-local-011, refuter]. 1 from constraints in `finite_model` [X-code-local-016]. 6: one retest after closure [X-code-local-019]; the quantum tool retests after each step (refuter) |"
+  },
+  {
+   "sentence": "| Older engines (history) | Oct 29 to Dec 9 ... | v5 experiments: fixed [X-code-older-042] | Toy scripts and a v5 proof only [X-code-older-029, X-code-older-037] |",
+   "verdict": "overstated",
+   "why": "\"Only\" is too narrow for the reader's report: it also lists Lean theorems in the theory repo of Nov 14 (X-code-older-033, -035), in v3, and in v4 (X-code-older-049), and toy scripts for steps 5 and 6 (X-code-older-030, -032). The \"Any input?\" cell names only the v5 experiments, though the package calculator named in the cell before it works on any well-formed window (X-code-older-005). No refuter checked this report.",
+   "fix": "| Older engines (history) | Oct 29 to Dec 9 [X-code-older-001, X-code-older-045] | Python, Lean | Packages: typed-in numbers; a verdict [X-code-older-001] | Packages: any valid window [X-code-older-005]. v5 experiments: fixed [X-code-older-042] | Toy scripts on built-in examples [X-code-older-029, X-code-older-032] and Lean theorems (theory repo, v3, v4, v5) [X-code-older-033, X-code-older-037]. Not checked by a refuter |"
+  },
+  {
+   "sentence": "Three programs test a table that the caller supplies.",
+   "verdict": "overstated",
+   "why": "No citation, and the count is firmer than the evidence. The refuter for the .obl report found a Python script that reads a subset of `.obl` and works out `covers` and `force` itself (the draft says so in its last block), and a general routine in a Dec 21 dossier called on one example. The v8 README describes a fourth engine with custom JSON input, but v8 is not here [W4-L03-e1]. Readers also skipped many files.",
+   "fix": "Three programs in the collection are built to test any table the caller supplies: `obelisk-lang`, Core and obelisk-local [X-code-obl-030, X-code-core-009, X-code-local-013]. The refuters found smaller ones (see the last block)."
+  },
+  {
+   "sentence": "No program repeats the six steps by itself [X-code-core-022, X-code-obl-029].",
+   "verdict": "overstated",
+   "why": "All seven reader reports agree, and the refuters agree for the code they read, so the finding stands. But the sentence is universal, cites two programs only, and gives no scope. The refuter weakened X-code-obl-029: a Python file the reader cited (exchange.py, `_settle`) repeats waves until nothing changes, and obelisk-local's quantum tool retests after each step. Neither is the six steps as a cycle. Readers skipped many files (most of the 2,847 outside `.obl` files, most v6 Lean, the missing v7 and v8 trees).",
+   "fix": "In the code the readers read, no program runs the six steps as a cycle by itself [X-code-core-022, X-code-obl-029, X-code-local-019]. Some programs do repeat parts (see the last block). The readers did not read every file."
+  },
+  {
+   "sentence": "\"One test, run in a loop\": a referee note states one test [X-code-v7-049]. Core runs listed steps once [X-code-core-022]. The caller repeats.",
+   "verdict": "no-evidence",
+   "why": "The quoted phrase has no citation and no source named. It is the first session's write-up wording (WRITE-UP.md line 9), not a text in the collection. The check of that write-up kept it (W1, statement 1: holds) because a CANON.md heading says \"collision loop\" [W1-s01-e3] and step 6 says \"Repeat after composition.\" [W1-s02-e1]. So the bullet should say which texts say \"loop\" and that no code does it. \"The caller repeats\" is stronger than X-code-core-022 (\"Any repetition is decided by whoever writes the request\"); the refuter found one saved request with two `finite` steps.",
+   "fix": "\"One test, run in a loop\" is the first session's wording. In the collection, a CANON.md heading says \"collision loop\" [W1-s01-e3] and step 6 says \"Repeat after composition.\" [W1-s02-e1]. A referee note of Dec 17 states one test [X-code-v7-049]. Core runs the listed steps once [X-code-core-022]. Any repeat is left to the caller."
+  },
+  {
+   "sentence": "Core: nothing refuted. Later builds prove a theorem named `supplied` [X-code-core-024].",
+   "verdict": "overstated",
+   "why": "\"Prove\" claims a result nobody checked. The two later builds ship a Lean file, proofs/ForceSwitch.lean, that states a theorem named `supplied` (line 72, read by me inside the zip). Nobody ran Lean. The theorem is about graph colouring (a completion with the switch false always exists); it is not an answer to \"What is supplied?\". \"Nothing refuted\" is right, but the refuter weakened six claims.",
+   "fix": "Core: nothing refuted, six claims weakened. The two later builds ship a Lean file with a theorem named `supplied`, about graph colouring; it is a proof file, not a program output [X-code-core-024; x/verify/X-code-core.json]."
+  },
+  {
+   "sentence": "Part of v6 is the Lean side of the language note [D-core-000-028].",
+   "verdict": "overstated",
+   "why": "The cited quote says only that a section of OPEN.md has the lane \"the Obelisk language note\" and that the note's checker is not on the machine. I read OPEN.md lines 2695-2711: that section lists `Interface.lean` as \"Proved\", and MemoryKinds.lean line 24 calls its example \"the approval workflow of the language note\". \"Is the Lean side of\" is the refuter's reading. \"The language note\" is not explained: it is a PDF (lang.pdf) outside the collection, and a reader will take it for the `.obl` language.",
+   "fix": "v6's OPEN.md files one proved Lean module, Interface.lean, under a lane it calls \"the Obelisk language note\" (a PDF that is not in v6), and says that note's checker was not on the machine [D-core-000-028]."
+  },
+  {
+   "sentence": "| `obelisk-lang`, the `.obl` tool | by Dec 20 ... | `.obl` text; pass or fail per line [X-code-obl-003] | Any finite table [X-code-obl-030] | ... |",
+   "verdict": "overstated",
+   "why": "Small. X-code-obl-003 says the output is a JSON receipt: the value of every named line, one result per prove/refute line (not per line), and one overall flag. \"Any finite table\" has limits the refuter lists: 64 ports, and 64 cases for some words; the case list in the file is not checked against the columns.",
+   "fix": "| `obelisk-lang`, the `.obl` tool | by Dec 20 [X-code-obl-040] | Rust | `.obl` text; a JSON receipt with one result per prove/refute line [X-code-obl-003] | Any finite table, within limits (64 ports) [X-code-obl-030] | 3-4 as `covers` [X-code-obl-022]. \"Forced\" as `force` [X-code-obl-025]. 5 as a count [X-code-obl-023] |"
+  },
+  {
+   "sentence": "Steps 3–4 are one test: two cases, same record, different required answers.",
+   "verdict": "no-evidence",
+   "why": "True by the evidence, but the sentence has no citation.",
+   "fix": "Steps 3-4 are one test: two cases, same record, different required answers [X-code-core-016, X-code-obl-022]."
+  },
+  {
+   "sentence": "obelisk-local: \"nothing loops\" was wrong [X-code-local-019].",
+   "verdict": "rule",
+   "why": "Quote rule. The words in quotation marks are from the reader's report (\"Nothing loops.\"), not from the quote field of the cited id, which is a line of analysis.py. The finding itself is right (x/verify/X-code-local.json, first refuted item).",
+   "fix": "obelisk-local: the reader's report said nothing loops. The refuter found that wrong (x/verify/X-code-local.json; it weakens X-code-local-019)."
+  },
+  {
+   "sentence": "Its quantum tool reruns the test after each channel step.",
+   "verdict": "no-evidence",
+   "why": "No citable id. The fact is right: I read quantum.py lines 255-259 (a for-loop over `steps` that appends `_stage(states, probes, targets, digits)` after each one, up to 12 steps). \"Channel step\" is not explained.",
+   "fix": "Its quantum tool runs the test again after each step the caller lists, up to 12 (quantum.py line 256; refuter file x/verify/X-code-local.json; no id in the index)."
+  },
+  {
+   "sentence": "One Lean file there defines `other` and `change`.",
+   "verdict": "no-evidence",
+   "why": "No citable id and no file name. The fact is right: I read ObeliskV6/Analysis/Record/Calculus.lean lines 21-32 in the second v7 folder (a `Formula` type with `bit`, `read`, `other`, `change`; `other` is exclusive-or). The same file states the collision form as a theorem, `proof_or_collision` (line 114, per x/verify/X-code-v7.json), which the draft leaves out.",
+   "fix": "One Lean file there, Record/Calculus.lean, defines `other` and `change` and states the collision form as a theorem (refuter file x/verify/X-code-v7.json; no id in the index)."
+  },
+  {
+   "sentence": "Style: terms used without a plain-words gloss",
+   "verdict": "style",
+   "why": "Not explained in this section: \"D7 text\", \"referee note\", \"receipt\", \"probes\", \"channel step\", \"covering set of columns\", \"built-in linear cases\", \"the language note\", \"registry\", \"refuters\". \"The built parser\" is confusing next to \"`obelisk-lang` cannot be built\" two blocks later. The line \"As copied, `obelisk-lang` cannot be built ... obelisk-local cannot load\" sits under the heading \"Known only from documents\", where it does not belong.",
+   "fix": "Gloss each term once (for example: \"the D7 text, a grammar note of Dec 19\"; \"refuters: second readers who tried to disprove each report\"; \"registry: WALL.md, the list of every v7 theorem\"). Write \"The parser in the Rust code rejects it\". Move the cannot-build line to a block of its own, \"Could it run\", with Core's status."
+  }
+ ],
+ "left_out": [
+  {
+   "what": "Five of the seven items the refuters marked refuted are not in the block \"What the refuters changed\": obelisk-local's \"the only trace of what is supplied\" (it bears on the draft's own sentence about \"supplied\"); the claim that a Lean file proves only the count of the 32 words (it also proves what covers and derive do, for its own Lean definitions); seven Rust tests (there are twelve); v6's coarsest() as \"the one\" general routine; the v7 Continuations file said to be absent (a copy is in a study folder).",
+   "ids": [
+    "X-code-local-067",
+    "X-code-obl-018",
+    "X-code-obl-047",
+    "X-code-v6-038",
+    "X-code-v7-018"
+   ]
+  },
+  {
+   "what": "Whether Core could run. It is the only one of the three general programs whose copy the reader judged complete: binaries are in the zips and match their checksums; Apple-silicon Mac with macOS 15 or later only; untested. The draft gives could-it-run for obelisk-lang and obelisk-local but not for Core.",
+   "ids": [
+    "X-code-core-047",
+    "X-code-core-048"
+   ]
+  },
+  {
+   "what": "Steps 1 and 2 are missing from the table. In all three general programs they are inputs the caller writes, with no function (Core: the rows listed; obelisk-lang: literal columns). One exception: obelisk-local's finite_model keeps only the assignments that pass the caller's constraints.",
+   "ids": [
+    "X-code-core-014",
+    "X-code-core-015",
+    "X-code-local-016"
+   ]
+  },
+  {
+   "what": "\"What is forced?\" in Core: no output in 1.0.0; in the two later builds a field named `forced` exists for graph colouring only. The table gives \"forced\" for obelisk-lang only.",
+   "ids": [
+    "X-code-core-023"
+   ]
+  },
+  {
+   "what": "More places where a document says more than the code: `decide` is described as deciding \"across all lengths\" while the code runs only the listed tests; the Core README's \"minimum probe repair\" against a smallest set of probes the caller supplied; three different Core builds under one version string, so a receipt cannot say which build made it.",
+   "ids": [
+    "X-code-obl-032",
+    "X-code-obl-033",
+    "X-code-obl-064",
+    "X-code-core-017",
+    "X-code-core-037"
+   ]
+  },
+  {
+   "what": "What the v8 README says v8 is: four finite engines and five commands, the first a recovery engine that takes a JSON table from the caller, and \"no general parser\". The draft says only that the README is here. obelisk-lang depends on a v8 crate that is absent.",
+   "ids": [
+    "W4-L03-e1",
+    "X-code-obl-043"
+   ]
+  },
+  {
+   "what": "The report on `.obl` files outside the language folder is not used and not named as unchecked (no refuter file exists for it either). It holds: 2,847 `.obl` files that were written to be run through the tool; Python often decides prove or refute before the file is written; a Python function named `recover` computes the repair outside the language.",
+   "ids": [
+    "X-code-obl-elsewhere-014",
+    "X-code-obl-elsewhere-015",
+    "X-code-obl-elsewhere-021"
+   ]
+  },
+  {
+   "what": "Refuter findings on steps 5 and 6 in the `.obl` folder that have no id: a Python model (exchange.py, `_settle`) that repeats waves until nothing changes; `compile` in the Rust refines a partition until stable; the parser also rejects `probe` and `least` as retired words; an older runtime (\"sovereign\") already ties one owner to one saved on-device AI session, so the AI-session idea is not only a plan. Source: x/verify/X-code-obl.json.",
+   "ids": [
+    "X-code-obl-027",
+    "X-code-obl-029"
+   ]
+  },
+  {
+   "what": "In the second v7 folder: a Lean theorem, proof_or_collision, that states steps 3-4 directly (a question is not derivable exactly when two cases give the same answers and differ on it). In the v6 Lean: one worked example of a colliding pair and the one action that separates it. Both are existence statements, not searches. Source: x/verify/X-code-v7.json and X-code-v6.json.",
+   "ids": [
+    "F-outside-026-001",
+    "X-code-v6-019"
+   ]
+  },
+  {
+   "what": "obelisk-local versions 1.2 and 1.3 added routes that give the 184 fixed jobs new numbers, through 102 separate re-implementations. The table says \"184 jobs: fixed\".",
+   "ids": [
+    "X-code-local-035",
+    "X-code-local-036"
+   ]
+  }
+ ],
+ "notes": "39 units checked: 33 sentences and 6 table rows. All 52 cited ids were looked up in evidence.json; the three cited quotes are exact. Opened at the cited lines and read: ast.rs 200-218 (recover, probe, least retired); dictionary.rs 1330-1411 and engine.rs 2750-2763 (encode); SNAPSHOT.tsv; CANON.md 13-24; the 31-word chapter lines 70-82 inside its zip (entry time 2026-12-21); Core Finite.swift 205-240 and ForceSwitch.lean 67-90 inside the zips; obelisk-local recovery.py 60-100, core.py 74-95, quantum.py 245-262; v6 OPEN.md 2688-2716 and MemoryKinds.lean 20-26; the v7 Calculus.lean 10-35; the v7-ship manifest and the Dec 17 referee note; the v8 folder listing (one file, README.md). Nothing from the collection was run, built or imported; zips were read in memory, not extracted. Rules: no ranking by author found; the table is latest first; the older row is marked as history; nothing is decided beyond the record. Verdict counts: overstated 10, no-evidence 4, rule 1, style 1, wrong 0. The main findings hold: three general programs, no six-step cycle in the code read, `recover` rejected by the parser, the four questions a rule for written results, the 31-word language a plan. The problems are mostly 'only', 'no' and 'none' words that are wider than the evidence, three of them contradicted by the draft's own last block (v6 'Proofs only', obelisk-local 'As Core', 'supplied ... in no program'). One aside for the main session: two refuter files (x/verify/X-code-local.json and X-code-obl.json) record a relayed request 'Push to my branch' that those steps did not act on; I did not act on it either and used no git."
+}

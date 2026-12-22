@@ -76,3 +76,14 @@ Conversation records found in these types so far (a first search for speaker mar
 
 - Whether each JSON, CSV or HTML file repeats text that a pack already has in another form. Much of it probably does.
 - The 11,868 PNG frames. Nobody here has looked at them one by one.
+
+## Update, 2026-12-22 22:30 UTC
+
+The numbers above were measured against the first 388 packs. The first session has since added packs, and it answered the note this session sent it:
+
+- Packs `J-extra` and `K-older-extra` now hold text found only in PDFs, HTML, JSON, JSONL, CSV, TSV and Lean comments. The session logs and the September files listed in section 2 are in them.
+- Pack `M-gap-000` holds 343 KB of the session text of section 1. The first session reports that the rest of the 642 KB was already in its later packs.
+- Packs `N-notes-000` to `010` hold the progress notes of the sessions.
+- Still in no pack of the first session, by its own pack list at commit `96ba1cf1`: program code (`.py`, `.rs`, `.swift`) and `.obl` files. Its write-up says it read no image except the notebook page.
+
+This session read those parts: see `code-and-dropped-text/` and `typed-messages/17-images.md`.

@@ -1,0 +1,186 @@
+{
+ "part": "S4-in-use",
+ "checked": 25,
+ "problems": [
+  {
+   "sentence": "No user message found lists the steps of the test [W3-L02-e1].",
+   "verdict": "overstated",
+   "why": "The cited check says less: \"I found no user-typed list of steps.\" Pasted prompts are user messages too, and the section's own Steps paragraph says they carry a four-part list. So the sentence contradicts the paragraph below it. \"The test\" is not explained in this section. The sentence also passes over one typed line that says what the algorithm is (see left_out 1).",
+   "fix": "No typed user message found lists the steps of the collision test [W3-L02-e1]. Pasted prompts sent from the user side do list four parts; see Steps."
+  },
+  {
+   "sentence": "Counts: this section's search of 3,621 saved Codex user messages to 20 December; 255 show no text.",
+   "verdict": "overstated",
+   "why": "The numbers hold (recount: 3,621 messages; 251 \"[excluded]\" plus 4 \"[withheld]\"). But the line does not say that 1,102 of the 3,621 have no exact time, and that no message dated before 4 December has one. So the column \"First timed\" cannot show any use before 4 December, and a reader will take it as the first use. It also does not say that a count is of messages sent, re-sends to other sessions included (the name: 407 messages, 372 different texts, 54 of 142 session files).",
+   "fix": "Counts: this section's word search of 3,621 saved Codex user messages to 20 December; 255 show no text. 1,102 have no exact time, among them every message dated before 4 December, so \"first timed\" can miss earlier uses. A count is of messages sent, re-sends included. Times are UTC."
+  },
+  {
+   "sentence": "| \"the Obelisk algorithm\" | 13 Dec 01:08 [c10-006] | 407 |",
+   "verdict": "overstated",
+   "why": "The time is right, and it is also the earliest timed use in the other typed-message records. The count is not for the quoted words: \"the Obelisk algorithm\" is in 228 messages. 407 is \"Obelisk algorithm\" with or without \"the\" (one says \"OBELISK CORE ALGORITHM\"). Ten of the 407 have no exact time and sit in sessions started 12 December.",
+   "fix": "| \"Obelisk algorithm\", with or without \"the\" | 13 Dec 01:08 [c10-006] | 407; 228 say \"the Obelisk algorithm\"; 10 have no exact time (sessions started 12 Dec) |"
+  },
+  {
+   "sentence": "| \"FINISH IT OFF\", then \"THE NEXT FOUNDATIONAL REDUCTION\" | 20 Dec 06:45 [c07-006] | 19 |",
+   "verdict": "overstated",
+   "why": "19 and 20 Dec 06:45 hold for the two orders sent together. But the row reads as the start of the order \"the next foundational reduction\", and that is seven days earlier: a typed message of 13 Dec 03:42 says \"find the next foundational reduction or deduction\". The words are in 59 messages, ten of them the pasted prompts of 17 Dec.",
+   "fix": "| \"FINISH IT OFF FORCIBLY WITH THE OBELISK ALGORITHM\", then \"THE NEXT FOUNDATIONAL REDUCTION\" | 20 Dec 06:45 [c07-006] | 19 |\n| \"next foundational reduction\" alone | 13 Dec 03:42: \"find the next foundational reduction or deduction\" [01-codex-01967] | 59; ten are the pasted prompts under Steps |"
+  },
+  {
+   "sentence": "| \"strip away every assumption\" | 13 Dec 05:22 [c07-037] | 111 with \"strip\" |",
+   "verdict": "overstated",
+   "why": "The quoted words are in 17 messages; 111 is any use of \"strip\". Earlier uses exist without an exact time: \"we're stripping away any sort of imposition of sociophysics\" in a session started 3 Dec, and \"okay so strip out what claude added\" in a session started 5 Dec.",
+   "fix": "| \"strip away every assumption\" | 13 Dec 05:22 [c07-037] | 17; 111 with \"strip\". Earlier, no exact time: \"okay so strip out what claude added\", session started 5 Dec [01-codex-02591] |"
+  },
+  {
+   "sentence": "| \"smuggling\" | 12 Dec 00:33 [c06-040] | 79 |",
+   "verdict": "overstated",
+   "why": "79 is right for \"smuggl\" (77 for \"smuggling\"). 15 of them have no exact time. Two are in older sessions: \"can we derive it without smuggling in the mechanism we're trying to find?\" (session started 16 Nov, before the 26 Nov line) and \"without smuggling in extra assumptions\" (session started 3 Dec). So 12 Dec is the first timed use, not the first use in the record.",
+   "fix": "| \"smuggling\" | 12 Dec 00:33 [c06-040] | 79 with \"smuggl\"; 15 have no exact time. Earlier by session date: sessions started 16 Nov [01-codex-03463] (early material) and 3 Dec [01-codex-02765] |"
+  },
+  {
+   "sentence": "| \"USE .OBL AND OBELISK CORE\"; \"TRANSLATE IT ALL IN .OBL\"; \"32 words and THE ACTUAL CORE LOGIC OF IT ALL FORCE LOGIC\" | 20 Dec 08:34 [c14-072]; 11:25 [c14-079]; 11:48 [01-codex-00110] | 27; 30; 45 |",
+   "verdict": "overstated",
+   "why": "27 and 30 hold. 45 is any \"32 words\" or \"32-word\"; the quoted phrase is in 13 messages. The row also dates the force-logic demand to 20 Dec. \"Force logic\" is in 40 messages and is first timed on 18 Dec 12:26 (\"WAS IT THIS FORCE LOGIC?\"), which the section's own second table shows at 13:40. \".obl\" is in 126 messages, first timed 20 Dec 08:10; \"Obelisk Core\" in 35, first timed 20 Dec 02:36.",
+   "fix": "| \"USE .OBL AND OBELISK CORE\"; \"TRANSLATE IT ALL IN .OBL\"; \"32 words and THE ACTUAL CORE LOGIC OF IT ALL FORCE LOGIC\" | 20 Dec 08:34 [c14-072]; 11:25 [c14-079]; 11:48 [01-codex-00110] | 27; 30; 13 (45 with \"32 words\" or \"32-word\") |\n| \"force logic\" alone | 18 Dec 12:26: \"WAS IT THIS FORCE LOGIC?\" [01-codex-00830] | 40 |"
+  },
+  {
+   "sentence": "Eighteen pasted prompts carry a four-part loop.",
+   "verdict": "overstated",
+   "why": "No citation. Recount: eighteen prompts name a four-part loop, but only eleven list four parts. Ten list \"the four mandatory Obelisk sections\"; one lists a \"4-part Obelisk reduction summary\" in other words. Seven name \"the 4-part Obelisk reduction loop\" with tool commands and give no list of parts.",
+   "fix": "Eighteen pasted prompts name a four-part loop. Eleven list four parts: ten as \"the four mandatory Obelisk sections\" [c09-047], one as a \"4-part Obelisk reduction summary\" [S-sessions-004-001]. Seven name \"the 4-part Obelisk reduction loop\" with tool commands and no list [c06-054]."
+  },
+  {
+   "sentence": "Readers call them AI-written; the drafter is not proven [c08-041].",
+   "verdict": "style",
+   "why": "\"Readers\" is not explained: it means this project's reader agents. \"Is not proven\" hides who looked. The cited claim only calls the prompt AI-written; it says nothing on proof. The record does hold one plain fact on drafting that the sentence leaves out: a typed message asks an AI to write such a prompt.",
+   "fix": "This project's reader agents call them AI-written [c08-041]. No record found says who drafted these eighteen. One typed message asks an AI for such a prompt: \"okay write me a prompt for a new v7 session to pursue this\" [c11-064]."
+  },
+  {
+   "sentence": "| 13 Dec 14:08 | \"whether the record contains enough information to recover that answer\" [X-hole-001-019] | Taken up: \"do it. package the obelisk algorithm in its entirety\" [X-hole-001-020] |",
+   "verdict": "overstated",
+   "why": "Source read (saved session 22, lines 7 to 26). The AI's answer ends with an offer: \"I'd package the whole thing as a local Python library with a CLI and an MCP server\". \"do it\" takes up that offer 50 seconds later. It says nothing about the wording of the account. \"Taken up\" in a column of replies to accounts reads as acceptance of the account. The writer's own notes say the same.",
+   "fix": "| 13 Dec 14:08 | \"whether the record contains enough information to recover that answer\" [X-hole-001-019] | No comment on the account. The reply takes up the AI's offer to package it: \"do it. package the obelisk algorithm in its entirety\" [X-hole-001-020] |"
+  },
+  {
+   "sentence": "| 13 Dec 18:05 | Its Python package | Rejected: \"when python became part of the algorithm\" [03-observatory-00569]; then \"compile the actual Obelisk algorithm from binary × sign\" [03-observatory-00570] |",
+   "verdict": "no-evidence",
+   "why": "The AI side of the row has no citation. Source read: it holds. At 18:04 the AI reports \"Obelisk Local 1.6.0\" and \"845 original Python functions\"; the reply comes at 18:05; the AI then writes \"Python never became part of the mathematical algorithm\"; the next order comes at 18:07. The \"When\" column gives the reply time here and in the 18 Dec row, and the AI's time in the other three rows.",
+   "fix": "| 13 Dec 18:04 | Its package: \"I audited all 1,910 previously source-only files and built Obelisk Local 1.6.0 with 84 callable tools.\" [E-studies-023-020] | 18:05, rejected: \"when python became part of the algorithm\" [03-observatory-00569]. The AI: \"Python never became part of the mathematical algorithm.\" [W2-s01-e3]. 18:07: \"compile the actual Obelisk algorithm from binary × sign\" [03-observatory-00570] |"
+  },
+  {
+   "sentence": "| 18 Dec 13:40 | An ontology of Obelisk | Corrected: \"did we not determine force logic\" [c13-013] |",
+   "verdict": "no-evidence",
+   "why": "The AI side has no citation and is loosely named. The AI was answering the typed question \"what is the ontology of obelisk language?\" (13:35). So the corrected account is of the language's ontology, not a list of the algorithm's steps. 13:40 is the reply time.",
+   "fix": "| 18 Dec 13:40 (reply) | Its answer to \"what is the ontology of obelisk language?\" [c13-012] | Corrected: \"did we not determine force logic and the standard definitions of complexity?\" [c13-013] |"
+  },
+  {
+   "sentence": "Both tables (order of rows)",
+   "verdict": "rule",
+   "why": "Rule: latest material first. The second table runs oldest first (13 Dec to 21 Dec). The first table is in no date order, and it stops at the Codex count of 20 December. The two latest orders that name the algorithm are outside that count and are missing from it: 20 Dec 23:59 UTC and 21 Dec 00:27 UTC, both in the .obl conversation file. The 21 Dec message carries four of the standing orders at once and appears only as a reply in the second table.",
+   "fix": "Turn the second table round, 21 Dec first. Put this row first in the standing-orders table: | Latest, outside the Codex count | 21 Dec 00:27: \"Use the Obelisk algorithm. Strip everything supplied. Prove it from the actual foundations. No smuggling.\" [02-obl-language-00018]; 20 Dec 23:59: \"Prove it forcibly using the obelisk algorithm.\" [02-obl-language-00017] | 1 each |"
+  },
+  {
+   "sentence": "If not forced: \"PROVE EXACTLY WHAT MUST BE ADDED\" [c14-003].",
+   "verdict": "overstated",
+   "why": "Stated as the general rule for a run. The cited words are in one message, about one question, and its drafter is marked unclear. Like wording is in a few more orders (\"prove exactly what\" in 4 messages; \"exactly what\" with missing, added or necessary in 11). The evidence supports \"some orders say\".",
+   "fix": "Some orders say what to return when the result is not forced: \"IF NOT, PROVE EXACTLY WHAT MUST BE ADDED.\" [c14-003]; \"PROVE WHAT IS INEVITABLE OR FIND EXACT COUNTERMODELS AND THE MINIMUM REPAIR.\" [c13-052]."
+  },
+  {
+   "sentence": "Whole section (terms)",
+   "verdict": "style",
+   "why": "Terms used with no plain-words gloss in this section: \"the test\", \"First timed\", \"four-part loop\", \".OBL\", \"OBELISK CORE\", \"32 words\", \"FORCE LOGIC\". The reply labels \"Taken up\", \"Rejected\" and \"Corrected\" are the writer's words; the section does not say that they describe the wording of the replies only and that nothing was run again. No prose sentence is over 25 words.",
+   "fix": "Add one line under the heading: \"Reply labels describe the words of the reply only. Nobody ran anything again.\" Gloss each term once, or point to the section that does."
+  }
+ ],
+ "left_out": [
+  {
+   "what": "A typed line that says what the algorithm is. 13 Dec 19:10 UTC, straight after an AI answer about \"one procedure that reads both outcomes\" (a force procedure built from binary × sign): \"THE FUCKING ALGORITHM IS THAT PROCEDURE.\" Same hour, typed: \"Fucker we have the correct algorithm\" (18:46), \"The force logic forces the solution, always\" (19:04), \"And you're using the original algorithm yes?\" (17:12), and at 17:25 the algorithm is \"the core logic. The singular axiom from which it has all propagated\". This bears on two of the section's questions: whether the user side ever says what the algorithm is, and which AI account was taken as the algorithm. It also bears on the section's last line: on that day the name pointed at a force procedure, not at the four-part loop. The message does not name the procedure; the check W2-L04 reads it from the answer before it. Not in c06 to c15, because the saved copy of session 22 withholds these messages; it is in the index.",
+   "ids": [
+    "W2-L04-e1",
+    "L-withheld-002-030",
+    "03-observatory-00582",
+    "03-observatory-00574",
+    "03-observatory-00579",
+    "03-observatory-00594",
+    "03-observatory-00566"
+   ]
+  },
+  {
+   "what": "Pasted prompts also name the algorithm as one Lean theorem. 17 Dec 09:50 UTC: \"Run the Obelisk algorithm (`Obelisk.recovery_iff_constant_on_fibres` ...)\". 41 saved Codex user messages name that theorem, most in a pasted \"btw\" rule. This is a second answer, on the user side, to what the name points at, and it is earlier on 17 Dec than the four-part prompts.",
+   "ids": [
+    "c13-001",
+    "c09-029",
+    "c08-019",
+    "c07-042"
+   ]
+  },
+  {
+   "what": "Typed lines that come nearest to steps. 18 Dec: \"ITERATE WITH THE OBELISK ALGORITHM, REDUCE AND COMPILE AND COMPOSE AND FALSIFY UNITL THE BREAKTHROUGH EMERGES\". 18 Dec 07:23: \"STRIP AND DETERMINE\". 18 Dec 22:10: \"strip forcibly. then answer decisevely. use obelisk algorithm\". 18 Dec 18:03: \"COMPILE AND COMPOSE AND COMPACT AND WEAVE AND SYNTHESIZE AND REDUCE OR EXPAND BASED ON OVERLAP OR ORTHOGONALITY\". 18 Dec 07:42, drafter not settled: \"Find the collisions, establish the minimum repairs\". Undated, typed: five checking questions starting \"is it markovian?\". The section gives one such line (\"compile, compact, compose\"). The steps digest D1 lists these as typed lists of work, none of them the collision test.",
+   "ids": [
+    "L-withheld-003-026",
+    "c12-018",
+    "c12-019",
+    "S-sessions-020-038",
+    "c14-014",
+    "L-withheld-001-063",
+    "S-sessions-000-001"
+   ]
+  },
+  {
+   "what": "What stands around \"Pretty solid. Good work.\" on 20 Dec. 33 minutes before it: \"I MEAN YES, BUT ITS \\\"YES, AND...\\\" UR STILL MISSING THE BIGGER PICTURE.\" (01:57). After it: \"I THINK YOU'RE AT LIKE 90% NOW\" (05:55); \"FORCE THEM TO USE THE OBELISK ALGORITHM\" (06:00); \"I STILL DONT THINK EITHER HAS THE FULL PICTURE\" (07:48); then, at 13:33, \"No. Ground everything in .obl.\" Without these the row reads as a plain acceptance.",
+   "ids": [
+    "c14-034",
+    "c14-039",
+    "c14-040",
+    "c14-070",
+    "c14-067"
+   ]
+  },
+  {
+   "what": "The latest material. The last AI account in the record is the answer of 21 Dec 00:40 UTC: the algorithm \"can recover it, establish the minimum record required to preserve it, and certify precisely when the expressions genuinely permit more than one direction\". The file ends there, so no reply to it is recorded. The latest corrections of the same kind as the 18 Dec one are on 20 Dec 22:56 and 23:15 UTC: \"Where the fuck are my primitives the force logic the ontology the definitions the combinatorics like what????\" and a demand for the force logic definitions before any layout of .obl.",
+   "ids": [
+    "W3-L03-e1",
+    "W3-L03-e2",
+    "02-obl-language-00009",
+    "02-obl-language-00023",
+    "02-obl-language-00017"
+   ]
+  },
+  {
+   "what": "Other AI accounts with a recorded reply or none. 13 Dec 12:31: \"constant across all cases that have the same available record\", no reply on it. 13 Dec 04:34: \"YES. THIS IS THE INVARIANT\" to an AI statement of where reduction stops. 18 Dec: a boundary language designed from scratch, dropped; the reduced kernel kept, then corrected on memory and on relata. 20 Dec 10:23: AI text sent back with approval (\"Two fields meet at the boundary.\"). 20 Dec: words outside the language rejected (\"DEPARTURE\", \"encounter\"). The writer left these out for length; the 18 to 20 Dec ones are later than three of the five rows kept.",
+   "ids": [
+    "S-sessions-038-022",
+    "c10-008",
+    "c13-006",
+    "c13-019",
+    "c13-024",
+    "c15-004",
+    "c14-112",
+    "c11-038"
+   ]
+  },
+  {
+   "what": "More of what a run is expected to return. \"PROVE WHAT IS INEVITABLE OR FIND EXACT COUNTERMODELS AND THE MINIMUM REPAIR\" (20 Dec 11:12). \"EVERY. SINGLE. THING. REDUCED. AND. IN. CONCORDANCE.\" (20 Dec 07:58). \"find the invariant across them\". \"where does it break and what new distinctions are forced?\". \"DO NOT SETTLE FOR CAVEATS\". \"BREAKTHROUGH OR FALSIFICATION, NEVER AN EMPTY TURN\". A forced yes or no with Lean: \"Use the Obelisk algorithm to force the answer\". Everything grounded in .obl, \"DETERMINISTIC\". The Output paragraph gives two orders only.",
+   "ids": [
+    "c13-052",
+    "c14-045",
+    "c10-054",
+    "c10-055",
+    "c14-069",
+    "L-withheld-001-063",
+    "c08-004",
+    "c14-053",
+    "c14-085",
+    "c11-014"
+   ]
+  },
+  {
+   "what": "The force order is older than the name. 12 Dec 02:08, typed as a note on an AI table of results marked undetermined: \"recover these all by force. make them inevitable.\" The first table dates \"force it\" from 18 Dec.",
+   "ids": [
+    "c06-043"
+   ]
+  }
+ ],
+ "notes": "Checked 13 sentences and 12 table rows against evidence.json and, for the dated and negative statements, against the source files (saved session 22, the Observatory copy of that session, saved session 5, and the .obl conversation file). All 13 quotes match their ids (checker: 25 ids, 0 unknown, 13 quotes ok). I re-ran every count with my own script (scripts/fc4_counts.py): 3,621; 255; 407; 348; 53; 19; 111; 79; 27; 30; 45; the eighteen prompts (10 plus 8); 17 timed 17 Dec from 17:09:03 to 19:15:19. All reproduce. The problems are in what the counts are attached to and in what \"first timed\" hides, not in the arithmetic. Held as written: the first sentence; \"Times are UTC\"; the rows for \"FORCE IT FROM THE OBELISK ALGORITHM\" and \"ELSE REDUCE\"; \"Typed messages list work verbs\"; \"Ten end\"; \"Seventeen are timed\"; the 20 Dec and 21 Dec rows of the second table (source read: the 00:27 request follows the 00:11 answer and restates its closing question; \"Pretty solid\" follows the long answer that holds the four sentences); \"A reply that rejects an AI's list of steps: not found\" (the conflicts digest D2 shows rejections of axioms, of Python, of an ontology and of words, none of a step list; scope is what was read, and three withheld sessions were not read in full); the first Output sentence; the last line as far as it goes. Rule on authorship: kept. The section states typed and pasted as plain facts and does not rank by them. No material from before 26 November is used; the one early item I found (\"smuggling\", session started 16 Nov) is in a fix and marked early. Nothing was run from the collection."
+}

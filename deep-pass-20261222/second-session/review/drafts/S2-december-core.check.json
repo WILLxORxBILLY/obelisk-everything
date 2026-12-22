@@ -1,0 +1,146 @@
+{
+ "part": "S2-december-core",
+ "checked": 33,
+ "problems": [
+  {
+   "sentence": "| Dec 12 (file date) | AI glossary | Earliest found under the name: \"tests whether a requested answer is constant on each class of cases with the same available record\" [W3-s01-e1] |",
+   "verdict": "wrong",
+   "why": "\"Earliest found under the name\" does not hold, and the row's date is not in UTC although the table says times are UTC. I read the source sessions. The glossary is a file of the book \"The Obeliskal Theory of Otherness\". The user ordered that book at 2026-12-13 01:04:17 UTC [c10-004] (7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26cea-c1bf-74f0-aa1f-66031af16abf.js, message 15). At 01:08:19 UTC the user typed \"USE THE OBELISK ALGORITHM AS A VERIFIER\" [c10-006]. That is the earliest timed use of the name in the 62 timed session files of the Observatory copy and in the evidence index. Four seconds later the AI answered that it would \"apply Obelisk’s recovery test at each major claim\" [C-observatory-002-001]. The AI handed the book over at 02:00:34 UTC (same file, message 3239). So the glossary entry was written after the user's order, on Dec 13 in UTC, and it reads \"The verifier used here\", which follows the user's word \"VERIFIER\". The Dec 12 date is the zip's own clock (every member of Obelisk-Otherness-Collected-2148.zip is stamped 2026-12-12 22:10:36 to 22:10:42, no zone); with the six-hour offset that is about 04:10 UTC on Dec 13. The entry existed by 12:31 UTC on Dec 13, when another session linked its line 5 [W3-s03-e2]. What holds: it is the earliest text found that states the test under the name. Also, the cited id has no speaker; the index id that says \"ai\" is E-studies-029-058. Not settled: undated uses of the name in side sessions 66 to 68 (for example 01-codex-02615, \"use obelisk algorithm\") may be earlier than 01:08 UTC.",
+   "fix": "Two rows, placed after the 07:55 row. Row A: | Dec 13, 01:08 | user-typed | First timed use of the name found. It does not say what the algorithm is: \"USE THE OBELISK ALGORITHM AS A VERIFIER\" [c10-006]. Four seconds later the AI says it will \"apply Obelisk’s recovery test at each major claim\" [C-observatory-002-001]. | Row B: | Dec 13, after 01:04 (zip date Dec 12, local, no zone) | AI glossary [E-studies-029-058] | Earliest text found that states the test under the name: \"tests whether a requested answer is constant on each class of cases with the same available record\" [W3-s01-e1]. It is in the book the user ordered at 01:04 UTC: \"THEN WRITE THE OBELISKAL THEORY OF OTHERNESS\" [c10-004]. |"
+  },
+  {
+   "sentence": "The name covered, in turn, a test, a tool-kit, a program compiled from one line of algebra, and two lists.",
+   "verdict": "overstated",
+   "why": "No citation, and three parts say more than the record. (1) \"In turn, a test\": the first timed use of the name is a user order that gives no meaning [c10-006]; the test wording comes from AI texts after it. (2) \"Two lists\": CANON.md does not call its four questions the algorithm. The draft says so itself (\"Only its title says 'algorithm'\"). I read the file: the word is on line 1 only, and the four questions sit under \"Assumption stripping and collision loop\" [W1-s01-e3]. Only the Dec 18 list is given under the name (\"The entire algorithm follows.\") [W1-s02-e1]. (3) \"A program compiled from one line of algebra\" repeats the AI's own claim as a fact. The same answer limits it: only \"The signed calculus is derived from the core\" [W2-L01-e1], and Core's notes say the test was ported from v6 [X-code-core-057]. \"One line of algebra\" is the writer's phrase.",
+   "fix": "The name was first an order with no meaning given [c10-006]. Then it covered, in turn: a test (AI texts) [W3-s01-e1, W3-s02-e1]; all the machinery to be packaged [c10-064]; a program that the AI said it compiled from \"binary × sign\" [W2-s02-e1]; and a six-step list (AI) [W1-s02-e1]. CANON.md's four questions sit under a title with the word \"algorithm\"; the file does not call them the algorithm [X-code-v7-001, W1-s01-e3]."
+  },
+  {
+   "sentence": "| 14:08 | user-typed | The name is all machinery: \"include the quantum, memory, composition and dynamics machinery\" [c10-064]. The AI packages Python scripts as tools [W2-s01-e3]. |",
+   "verdict": "overstated",
+   "why": "\"The name is all machinery\" is a reading. The message says \"package the obelisk algorithm in its entirety\" and \"include\" four kinds of machinery [c10-064]. It does not say whether the machinery is part of the algorithm or is added to the package. The list is the AI's own: I read the 14:08:04 answer (7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Observatory-01a289a3/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js, message 146). After calling \"the algorithm itself\" compact [W3-s02-e1], it says \"The broader quantum, memory, composition and dynamics machinery lives in separate modules\" and offers to \"package the whole thing\". The user's message 50 seconds later begins \"do it.\" No id in the index holds that AI sentence. The reading has support from the checker of the first write-up (W3, Left out 1) and from the next request, \"i said in its entirety\" [W3-L01-e2], so it can stay if marked as a reading.",
+   "fix": "| 14:08 | user-typed | \"do it. package the obelisk algorithm in its entirety\" and \"include the quantum, memory, composition and dynamics machinery\" [c10-064]. The four kinds of machinery are the AI's own list, from its answer 50 seconds before. At 14:44: \"i said in its entirety\" [W3-L01-e2]. So that day the name was used for the whole body of machinery. The AI packages Python scripts as tools [W2-s01-e3]. |"
+  },
+  {
+   "sentence": "Nothing loops [X-code-core-022].",
+   "verdict": "overstated",
+   "why": "The cited claim says less: \"Across steps there is no loop either. execute() runs the listed steps once, in the order given\". Core does have a loop inside the test: closePartition() is \"the only repeat-until-stable loop in the finite operation\" [X-code-core-020]. The refuter file x/verify/X-code-core.json adds two more loops in the later builds. The code report's own sentence is \"Nothing loops over these steps.\"",
+   "fix": "Nothing loops over the six steps: Core runs the listed steps once, in the order given [X-code-core-022]. One part of `finite` repeats until nothing changes [X-code-core-020]. Whoever writes the request decides any repeat of the test."
+  },
+  {
+   "sentence": "A search found it in no other text [W1-s02-e1].",
+   "verdict": "overstated",
+   "why": "The checker's finding is narrower: the list is in no text \"outside copies of this session\", by a search for one phrase, and scanned images and PDFs were not searched (W1, statement 2 and \"could not check\" item 5). I ran the same search over the text files of the repository and the unpacked zips: the phrase \"Specify what survives observation\" is in five copies of this one session (Grand150/src/28, GrandRead/history/28, and three copies of sessions/01a2677b-b45f-7851-b9ee-fe721d2c3d28.js) and in this project's own notes, nowhere else. Also \"it\" should be \"them\".",
+   "fix": "A search of the text files found the list only in copies of this session [W1-s02-e1]. The search did not cover scanned images or PDFs."
+  },
+  {
+   "sentence": "Prompts pasted at 17:10 word the second \"What it did NOT force\" [W1-s10-e3].",
+   "verdict": "overstated",
+   "why": "The cited id is one prompt in one session (message 29.1.13198, role U). \"Prompts\" and \"pasted\" are right but come from other ids: c10-017 and c10-018 label this message \"billy-pasted\" and call it an AI-written prompt. I read the timed session files: the same closing instruction is in at least six sessions from 17:09:03 to 17:10:14 UTC, so \"at 17:10\" should be \"from 17:09\". The sentence also leaves out the part that bears on the date of CANON.md: the same prompts name \"the Obelisk assumption-stripping & collision loop\" [c10-017], which is the heading in CANON.md [W1-s01-e3]. And the passive hides who wrote and who pasted.",
+   "fix": "From 17:09 UTC the user pasted AI-written task prompts into several sessions [c10-017, c10-018]. They name \"the Obelisk assumption-stripping & collision loop\" [c10-017], the heading in CANON.md, and word the second section \"What it did NOT force\" [W1-s10-e3]."
+  },
+  {
+   "sentence": "Its heading is \"Assumption stripping and collision loop\" [W1-s01-e3].",
+   "verdict": "overstated",
+   "why": "That is the heading of one section of CANON.md (line 15), the one that holds the four questions. It is not the heading of the file. The file's title is \"Obelisk proof and algorithm index\" [X-code-v7-001]. The next sentence of the draft speaks of \"its title\", so a reader cannot tell the two apart.",
+   "fix": "The four questions sit under the section heading \"Assumption stripping and collision loop\" [W1-s01-e3]. The file's title is \"Obelisk proof and algorithm index\" [X-code-v7-001]. The word \"algorithm\" is nowhere else in the file."
+  },
+  {
+   "sentence": "| Dec 17 (undated file) | CANON.md | \"Every result must answer four questions in order.\" [W1-s10-e1] ... |",
+   "verdict": "overstated",
+   "why": "The evidence dates the collected copy \"2026-12-17 or later\" [W4-s11-e1]. A file named CANON.md was in place on Dec 17 [W4-s11-e3]; nothing shows that the four questions had this wording that day. The writer's own report says so; the row does not. The quotes are exact: I read CANON.md lines 17 to 22. The row gives only the opening words of each question, so it does not give \"the exact wording\" that the task asked for.",
+   "fix": "| Dec 17 or later (undated file) | CANON.md | (same text; if room allows, add the rest of each question, for example question 2: \"Name each choice. For each failed implication give admissible x and y with the same record and different targets.\" [W1-s11-e2]) |"
+  },
+  {
+   "sentence": "| Dec 12, 00:58 | user-typed | \"REDUCE OBELISK TO ONE SINGLE AXIOM OF ONE SINGLE TYPE WITH ONE SINGLE OPERATOR\" [c07-050]. Again at 01:35 [c09-013]. |",
+   "verdict": "overstated",
+   "why": "The 01:35 message is in a different session (45, not 33) and has a different object: \"now reduce those two exchanges to ONE SINGLE AXIOM with ONE SINGLE OPERATOR\" [c09-013]. I read it in place: it follows an AI answer about \"two exchanges\". It is not the same order given again.",
+   "fix": "| Dec 12, 00:58 | user-typed | \"REDUCE OBELISK TO ONE SINGLE AXIOM OF ONE SINGLE TYPE WITH ONE SINGLE OPERATOR\" [c07-050]. At 01:35, in another session: \"now reduce those two exchanges to ONE SINGLE AXIOM with ONE SINGLE OPERATOR\" [c09-013]. |"
+  },
+  {
+   "sentence": "Nothing was run again. / Told to use the algorithm [c09-024], it cites that glossary / Asked which of three statements [W1-s13-e2], the user does not pick / The AI's limit: only \"The signed calculus is derived from the core\" / They follow the recovery theorem",
+   "verdict": "style",
+   "why": "Passive voice hides who acted in four places: who ran nothing, who told the session (a user-typed message), who asked (the AI), who pasted the prompts (see above). Three terms are not explained: \"signed calculus\", \"recovery theorem\", \"ledger\". \"The AI's limit:\" does not say what is limited. No sentence is over 25 words apart from the quoted six steps.",
+   "fix": "Nobody ran any program again for this account. / The user typed \"Use the obelisk algorithm only to prove it\" [c09-024]; the AI's answer cites that glossary. / The AI asks which of three statements is meant [W1-s13-e2]; the user does not pick [03-observatory-00567]. / The AI says how far this goes: only \"The signed calculus is derived from the core\" [W2-L01-e1], that is, the arithmetic of signs. / They come straight after the recovery theorem: a decoder exists exactly when equal records always give equal answers [W1-s02-e3]."
+  }
+ ],
+ "left_out": [
+  {
+   "what": "The first timed use of the name, and what the AI did with it. User-typed, 2026-12-13 01:08 UTC (Dec 12, 19:08 local): \"USE THE OBELISK ALGORITHM AS A VERIFIER\". It gives no meaning. The AI's reply four seconds later turns it into the recovery test. The book that holds the glossary was ordered four minutes before. This is the point where the name and the test first meet in the timed record.",
+   "ids": [
+    "c10-006",
+    "C-observatory-002-001",
+    "c10-004",
+    "E-studies-029-058"
+   ]
+  },
+  {
+   "what": "The requests of the Dec 13 session between 14:08 and 17:25, which the task asked for (what was asked, in what order). 14:44, 15:10 and 16:10: three requests that repeat \"i said in its entirety\" or \"arbitrary problems\". 16:50: \"Use the obelisk algorithm on itself\". 17:12: \"And you’re using the original algorithm yes?\". The typed-message index labels all of these, and the 18:07 request, billy-typed. The draft calls 18:07 \"user side\" and 17:25 \"user-typed\" on the same index.",
+   "ids": [
+    "W3-L01-e2",
+    "01-codex-00927",
+    "03-observatory-00591",
+    "03-observatory-00594",
+    "03-observatory-00570",
+    "03-observatory-00566"
+   ]
+  },
+  {
+   "what": "What was built before Core, and the AI's own limits before Core. At 17:42 UTC the AI reported a package it called Obelisk Local 1.5.0 with 72 callable tools (read in the session file, message 5934; no id in the index names it) and said that deriving every research model from the one axiom \"remains unproved\". At 18:04 it said there is \"a mathematical gap in deriving the whole system from binary × sign\". The session title, \"Locate the Obelisk algorithm\", is also not given.",
+   "ids": [
+    "W2-L01-e2",
+    "W2-L01-e3",
+    "W3-s02-e6"
+   ]
+  },
+  {
+   "what": "What happened to Core the same day. The AI added to it; at 20:00 UTC the user asked whether the algorithm had been changed; the AI made a byte-for-byte copy of the first release. At 19:10 UTC a user message says the algorithm \"IS THAT PROCEDURE\" without naming the procedure. So \"Core\" is the frozen first release and a later extended build.",
+   "ids": [
+    "W2-L03-e1",
+    "W2-L03-e2",
+    "W2-L03-e3",
+    "W2-L04-e1"
+   ]
+  },
+  {
+   "what": "More date evidence for CANON.md. An AI answer links the file at 16:24 UTC on Dec 17, ten minutes before the 16:34 listing (read in the session file, message 8745; W2-L04-e4 is a quote from that answer). A pasted prompt at 19:09 UTC tells a session to read CANON.md first and run \"the 4-part Obelisk reduction loop\". The user asked for the obelisk-v7 repo at 02:52 UTC that day.",
+   "ids": [
+    "W2-L04-e4",
+    "c10-020",
+    "W4-s11-e2"
+   ]
+  },
+  {
+   "what": "CANON.md does not stop at the four questions, and it states a starting point. Straight after the questions it adds two duties (a concrete Lean example before a result is registered; three definitions with equal values). Under \"Start from the record\" it says \"Two fields meet at a boundary. The dualities emerge.\", which ties the Dec 12 statement \"the dualities emerge\" to this file.",
+   "ids": [
+    "W1-L04-e1",
+    "W1-L04-e2",
+    "W1-L02-e1"
+   ]
+  },
+  {
+   "what": "Context of the starting statements. \"the dualities emerge\" follows the user's \"no\" to the AI's restatement. \"positivity exists\" was typed at 01:21 UTC, before both. The AI answered \"or does positivity imply that?\" at once (\"Positivity implies the possibility of otherness\", read in session 45, message 45.2.315; no id in the index), and the user neither accepted nor rejected it in the messages read.",
+   "ids": [
+    "c09-017",
+    "c09-007",
+    "W1-L02-e2",
+    "c09-020"
+   ]
+  },
+  {
+   "what": "The glossary entry's second line: where the test lives (\"the v6 recovery theorem and a finite Boolean procedure\") and its limits (a finite \"yes\" needs every case checked; what can be built physically needs more assumptions).",
+   "ids": [
+    "W3-s01-e2",
+    "W1-L06-e2",
+    "W1-s19-e2"
+   ]
+  },
+  {
+   "what": "Two cautions on the six steps that the writer's report names and the section drops. The same message says the archived session and the live conversation had different endings. No reply to it is saved. The same message also lists five roles that the steps need (admissibility, distinction, record, context, requirement).",
+   "ids": [
+    "W3-s06-e3",
+    "W1-L03-e1"
+   ]
+  }
+ ],
+ "notes": "Checked all 39 cited ids in the index and read the sources for every row: the four Dec 12 messages in place (sessions 33, 45, 40), the Dec 13 session file (messages 15 to 6583), CANON.md lines 1 to 40, the glossary, the 16:34 listing, the 17:10 prompt and the Dec 18 message. Every quote is exact and every time is right. The six-hour offset holds (screenshot named 2.16.14 PM in a message stamped 20:16:28 UTC), so rows 1 to 3 are Dec 11 locally. \"Only its title says 'algorithm'\" holds: one hit in CANON.md, on line 1. \"Three statements\" holds: the 17:26 answer lists three. \"The AI takes y = binary x sign\" holds: the 17:42 answer. The main fault is the glossary row: it is not the earliest use of the name, and its date is a zip stamp in local time inside a UTC table. I found this by reading session 01a26cea (GrandRead/history/29); the zip time is my own reading of the zip directory and is not in the evidence index. Rules: no ranking by speaker found; all material is after 2026-11-26; \"The name is the test\" and \"The name is all machinery\" are the writer's labels, and the second is flagged. Not checked: nothing was run; I did not open images or PDFs; whether Glossary.md was already in the 02:00 UTC hand-over or added before the zip was made is not known; the times of the side sessions 66 to 68 are not saved."
+}

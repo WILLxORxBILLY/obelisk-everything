@@ -5,7 +5,7 @@ Agent-written, 2026-12-22. Read by the orchestrating agent of the second session
 Top of the page:
 
 - `T = The Obelisk`
-- `0 → 1 = The State ... perfectly circular orbit preserves T` and under it `= Edges refined and alpha found`
+- `0 → 1 = The State ... perfectly circular orbit preserves T` and under it `= Edges reified[?] and alpha found` (two readers read "reified" and two read "refined"; an AI answer of 2026-12-20 that saw the page speaks of "reification")
 - `-1 → 0 → 1 = Change in the residual = relative to perpetual motion` and under it `= growth vs decay`
 - `Congruency[?] of the obelisk is best hope`
 
