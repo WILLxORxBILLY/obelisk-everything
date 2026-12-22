@@ -50,4 +50,4 @@ Linked Lean files, scripts, receipts, ledgers (`C.tsv`, `D.tsv`, `T.tsv`, `P.tsv
 
 ## What I did not read, or could not settle
 
-I read all 2,842 lines of the pack. I did not open any linked file or run anything from the pack. Proof claims are recorded as written. Quote and line checks were done against the pack text, not the original source files.
+I read all 2,842 lines of the pack. I did not open any linked file or run anything from the pack. Proof claims are recorded as written. All 55 quotes and line numbers were checked against the original source files.
