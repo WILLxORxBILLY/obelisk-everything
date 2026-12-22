@@ -1,6 +1,6 @@
 # What the Obelisk algorithm is
 
-Agent-written. Version 3, 2026-12-22. Readers are still working through the older folders, so this can change. `COVERAGE.csv` shows what has been read. `NOT-READ.md` lists what each reader skipped.
+Agent-written. Version 4, 2026-12-22. Readers are still working through the older folders, so this can change. `COVERAGE.csv` shows what has been read. `NOT-READ.md` lists what each reader skipped.
 
 A script checked every quote here word for word against its file. Times are UTC, from the saved session files where they exist. "Proved" means that the source says it is proved. No proof and no program was run again.
 
@@ -23,25 +23,25 @@ If there is no such pair, the record forces the answer.
 
 **A "no" is a result.** When the test fails, it gives the pair that breaks the claim, and then the exact thing that must be added (Q36).
 
-**Where it starts.** Charge and otherness: one thing is other than another (Q10). The algebra is "binary x sign" (Q51). There is no clock, no distance and no number at the start (Q11). Shape and motion must come out of it.
+**Where it starts.** One axiom: "The singular axiom from which it has all propagated." (Q53). Charge and otherness: one thing is other than another (Q10). The algebra is "binary x sign" (Q51). There is no clock, no distance and no number at the start (Q11). Shape and motion must come out of it.
 
 **What it cannot do.** It cannot choose the question (Q12, Q13). It cannot say whether nature supplies the missing thing (Q37).
 
 ## How the parts fit
 
-Read together, the sources describe one machine with two parts. Each part has its own source. Putting the two together is a reading made here.
+On Dec 13 a session was asked to "compile the actual Obelisk algorithm from binary × sign in its entirety" (Q50). It built Core (Q49). Its answers describe one machine with two parts.
 
-1. **The algebra.** "binary x sign" (Q51): an exchange, and a sign. In Core, the sign that appears when two moves cross gives AND. With XOR, that makes every finite yes-or-no function (Q45, Q46).
-2. **The test.** The record test, with the smallest repair (Q1, Q38).
+1. **The algebra.** "binary x sign" (Q51): an exchange, and a sign. "The crossing bit implements AND. Disagreement implements XOR. With constants, those operations can express any finite Boolean function." (Q52, Q45)
+2. **The test.** The same session's first answer: "it determines whether the record contains enough information to recover that answer. If it doesn't, it produces a counterexample exposing the missing distinction." (Q47, Q1, Q38)
 
-The `.obl` language writes the same two parts down. Its two operations, `other` (XOR) and `change` (AND), come from the algebra. Its one judgement outside the language, `recover(record, query)`, is the test (Q18).
+The `.obl` language writes the same two parts down. Its two operations, `other` (XOR, disagreement) and `change` (AND, the crossing), are the algebra. Its one judgement outside the language, `recover(record, query)`, is the test (Q18).
 
 ## The same algorithm in eight places
 
 | Date | Where | What it says |
 |---|---|---|
 | Dec 12 | `Obeliskal-Theory` glossary (Q1) | "tests whether a requested answer is constant on each class of cases with the same available record" |
-| Dec 13 | Session "Locate the Obelisk algorithm" (Q47 to Q50) | Asked for the algorithm "in its entirety". It answered "Yes, Claude can run the Obelisk algorithm locally", and then built Core: "I compiled binary × sign into a standalone native executable." |
+| Dec 13 | Session "Locate the Obelisk algorithm" (Q47 to Q50, Q52, Q53) | First answer: the algorithm decides "whether the record contains enough information to recover that answer". Asked to compile it "from binary × sign in its entirety", the session built Core. |
 | Dec 13, 12:31 | Session "Write A Theorem", asked to use the algorithm only (Q2) | "If two cases share a record and require different answers, that record is insufficient." |
 | Dec 17 | v7 referee note (Q36, Q38) | The same test. Core "returns the collision, the minimum probe that repairs it, and the smallest observation-preserving quotient" |
 | Dec 17 or later | v7 `CANON.md` (Q4 to Q7), and a study README (Q39) | "What is forced?", "What is supplied?", "What is the minimum repair?", "What is the next irreducible reduction?" |
@@ -57,7 +57,7 @@ No other list of steps found so far disagrees. The name is sometimes used for so
 |---|---|---|
 | v4 | Dec 8 to 9 | Set the starting point: expressions exist, they may compete and compose, energy drives them, and time is not the main driver (Q14). The test is not in it by name. |
 | v5 and v6 | v5 by Dec 5, v6 Dec 15 | Hold the test as a proved statement (Q15). v6 took it over from v5 with "Proofs unchanged" (Q16). |
-| Core | Dec 13 | Runs the test on finite tables (Q17, Q38). It was built in the session that was asked to package the algorithm (Q47 to Q49). The "Frozen" package is the first version, with 9 source files. The later one has 12. |
+| Core | Dec 13 | Runs the test on finite tables (Q17, Q38). It was compiled from binary × sign when a session was asked for the algorithm "in its entirety" (Q49, Q50). The "Frozen" package is the first version, with 9 source files. The later one has 12. |
 | v7 | Dec 17 or later | `CANON.md` turns the test into the four-question loop (Q4 to Q7). |
 | `.obl` | Dec 18 to 20 | Turns the test into a language. A question is built from `input`, `other` (do the two differ?) and `change` (are both true?). One judgement stands outside it: `recover(record, query)` (Q18). A larger 32-word version runs for finite tables (`reports/A-obl-001.md`). |
 | `.obl`, Dec 21 | Dec 21 | Makes each expression one AI session with a private context, and cuts the 32 words to 31 (Q19). It is not built yet (Q20). |
@@ -140,18 +140,20 @@ The full quotes are in `claims/WRITE-UP.jsonl`.
 | Q44 | 2026-12-20 02:32 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a29078-4de7-7ac1-9ff7-fd22dec5a9f6.js` | 6.1.5690 |
 | Q45 | 2026-12-13 | `3-studies/apps-and-tools/earlier/obelisk-core/README.md` | 33 |
 | Q46 | 2026-12-13 | `3-studies/apps-and-tools/earlier/obelisk-core/PROVENANCE.md` | 3 |
-| Q47 | 2026-12-13 | `3-studies/obl-language/rust-lean-review-01a288cc/dec13-18/Sessions.md` | 950 |
-| Q48 | 2026-12-13 | `3-studies/obl-language/rust-lean-review-01a288cc/dec13-18/Sessions.md` | 960 |
-| Q49 | 2026-12-13 | `3-studies/obl-language/rust-lean-review-01a288cc/dec13-18/Sessions.md` | 961 |
-| Q50 | 2026-12-13 | `3-studies/computation/pnp-resume-01a29159/orthogonality/01a26fb9.md` | 108 |
+| Q47 | 2026-12-13 14:08 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.146 |
+| Q48 | 2026-12-13 18:05 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.6364 |
+| Q49 | 2026-12-13 18:22 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.6583 |
+| Q50 | 2026-12-13 18:07 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.6373 |
 | Q51 | 2026-12-12 07:55 UTC | `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Grand150/src/40` | 742 (40.2.1317) |
+| Q52 | 2026-12-13 18:40 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.6728 |
+| Q53 | 2026-12-13 17:25 UTC | `4-outside-problems/20261222-repo-obelisk-research-20261220/Pass62/sessions/01a26fb9-0fad-7540-814b-591a829b5ce7.js` | 22.1.5189 |
 
 ## What has not been read, and what is missing
 
 - **Reading packs:** `COVERAGE.csv` lists every pack and whether it has been read. `PACK-CONTENTS.csv` says which file is in which pack. `NOT-READ.md` gives what each reader skipped or only skimmed.
 - **Text found only in PDFs, web pages, tables and data files** is in packs `J-extra` (current) and `K-older-extra` (older).
-- **Hidden session messages:** 567 requests and answers that were marked `[withheld]` in the session copies were recovered from the saved session files (packs `L-withheld`). 327 are still hidden, because their sessions have no saved file here.
-- **Left out of the packs:** progress notes inside the 150 saved sessions, exact repeats, raw number files (`DATA-FILES-NOT-READ.csv`), generated or outside data (`EXTRA-TEXT-NOT-READ.csv`), generated `.obl` tables, program code, logs, and images other than the notebook page.
+- **Hidden session messages:** 567 requests and answers that were marked `[withheld]` in the session copies were recovered from the saved session files (packs `L-withheld`). This includes the Dec 13 session that built Core. 327 are still hidden, because their sessions have no saved file here.
+- **Left out of the packs:** progress notes inside the 150 saved sessions, exact repeats, raw number files (`DATA-FILES-NOT-READ.csv`), generated or outside data (`EXTRA-TEXT-NOT-READ.csv`), `.obl` programs and tables, program code, logs, and images other than the notebook page.
 - **One quote failed the check:** `F-outside-012-028`. It is not used.
 - **Cut off:** two outside papers, `2609.37699.pdf` and `2612.02613.pdf`, cannot be opened.
-- **Not in this repo:** v8, most of the v7 source, the October raw record of about 8 GB, and the ArkenOS folder where the D1 to F22 list was written. Also the full text of the Dec 13 session "Locate the Obelisk algorithm": only an index of its answers and a copy of its later part are here.
+- **Not in this repo:** v8, most of the v7 source, the October raw record of about 8 GB, and the ArkenOS folder where the D1 to F22 list was written.

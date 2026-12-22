@@ -184,20 +184,20 @@ Other things that were not read are listed at the end of `WRITE-UP.md`.
 | `G-older-talk-006` | yes | All pack lines read. Referenced files not opened. Pack itself omits most pasted Part 3 text and Part 4 prompt. |
 | `G-older-talk-007` | yes | All pack lines read. It holds only part 1 of 2 of the transcript; tool outputs and images are not reproduced. Pasted reports' mangled formulas were not verified. |
 | `G-older-talk-008` | yes | Nothing in the pack skipped. Repeated paragraphs, tool outputs, images and the founding archive zip are not in the pack. Maths claims unverified. |
-| `G-older-talk-009` | not read yet |  |
-| `G-older-talk-010` | not read yet |  |
-| `G-older-talk-011` | see report | I read all 6970 lines of the pack. The source itself is cut in many places: snippets end in "+N chars", and the Kalshi page stops at 100,000 characters. So the full cone-move report and the handoff notes are not here. Files named but absent include `DYNAMICS-SPECIFICATION.md`, `UNIFIED-MODEL-20261109.md`, `theory/CLAIMS.jsonl`, `theory/THEORY.md` and `ConeDynamics.lean` in full (027). One quoted l |
-| `G-older-talk-012` | not read yet |  |
-| `G-older-talk-013` | not read yet |  |
-| `G-older-talk-014` | not read yet |  |
-| `G-older-talk-015` | not read yet |  |
-| `H-older-docs-000` | not read yet |  |
-| `H-older-docs-001` | not read yet |  |
-| `H-older-docs-002` | not read yet |  |
-| `H-older-docs-003` | not read yet |  |
-| `H-older-docs-004` | not read yet |  |
+| `G-older-talk-009` | yes |  |
+| `G-older-talk-010` | yes | Every pack line read; title-only search listings read lightly. The pack itself omits deduplicated paragraphs. |
+| `G-older-talk-011` | yes | All 6970 pack lines read. Snippets truncated in the source itself ("+N chars"; Kalshi page cut at 100,000 characters) could not be seen. |
+| `G-older-talk-012` | yes |  |
+| `G-older-talk-013` | yes |  |
+| `G-older-talk-014` | yes | All pack lines read. The pack itself lacks text: Nov 14 turn files are headers only, and most user turns in the Oct 13 dialogue are blank. |
+| `G-older-talk-015` | yes | Read every pack line. Some September rows are empty (repeated text removed). No proofs rerun, links unopened. v4 session print has no speaker labels or date; billy-typed labels there are inferred. |
+| `H-older-docs-000` | yes | All lines loaded; long number tables and repeated comparison lines read only for pattern, figures not recomputed. |
+| `H-older-docs-001` | yes | Every pack line read. The pack itself omits repeated paragraphs; PROOF.md, SOURCE_CONTRACT.md, RULES.md and the Lean sources are not in it. Nothing was rerun. |
+| `H-older-docs-002` | yes |  |
+| `H-older-docs-003` | yes | All 3947 pack lines read. Deduplicated paragraphs (notably CANON.md's theory table and Will's quoted words) are not in the pack. No Lean rerun. |
+| `H-older-docs-004` | yes |  |
 | `H-older-docs-005` | not read yet |  |
-| `H-older-docs-006` | not read yet |  |
+| `H-older-docs-006` | yes |  |
 | `H-older-docs-007` | not read yet |  |
 | `H-older-docs-008` | not read yet |  |
 | `H-older-docs-009` | not read yet |  |
