@@ -56,7 +56,7 @@ The packs take `.md`, `.txt`, `.tex`, and the session files without an extension
 | `.html` | 348 | 345 MB | includes prints of sessions |
 | `.jsonl` | 327 | 300 MB | includes whole session logs |
 | `.tsv` | 382 | 178 MB | mostly data |
-| `.obl` | 2,862 | 54 MB | dropped by `packs.py`; 435 of these files are in `1-obl-language` |
+| `.obl` | 3,282 | 54 MB | dropped by `packs.py`; 435 of these files are in `1-obl-language` |
 | `.py` | about 3,800 | 28 MB | includes the engine code |
 | `.pdf` | 309 | 220 MB | not text files; includes prints of sessions |
 | `.png` | 11,868 | 3,381 MB | most are screen-recording frames of the Codex recovery |

@@ -1,0 +1,403 @@
+{
+ "extract:02-obl-language": {
+  "check_result": "bw_check.py: 181 exact, 0 loose, 0 missing, 0 no-such-file, 0 bad-record. The check only shows the text is in the cited file, not who wrote it.",
+  "date_range": "2026-11-27 to 2026-12-21 (82 records dated, the rest undated)",
+  "family": "02-obl-language",
+  "key_finding": "The 'Statement (author)' and 'author's verbatim' texts in sources/spec (D1-D7, F1-F22) should not be treated as Billy's writing. In 7-background GrandRead/history/20, Codex answer turn 154 holds the structure, tables and sentences of the D items (D2-D7 in particular), and answer turn 157 is the foundation text behind F1-F22. D1's exact wording differs and no user-typed original was found, so it is unproven. conversation/main.md also twice attributes an 'Execution still requires an actual law...' sentence to Billy that is turn 154 wording. None of this was recorded as his; other families or the synthesis should not count it either.",
+  "machine_entries_left_out": 4,
+  "not_done": [
+   "Text visible only in images was noted but not recorded: two unsent truncated drafts ('OK BUT WHAT ACCEPTS THE OBLIG' in main-5835.jpg, 'OK LET'S GO THROUGH THE 20 OU' in implementation-13.jpg), and a 'yes' bubble, a pasted Gemini header and a pasted audit in the two dossier screenshots.",
+   "Pasted attachments missing from the shared thread snapshots: feasibility turns 10, 13, 16 and foundations turn 4.",
+   "Repo reports, code, Lean, .obl, HTML copies and sqlite were searched by pattern or table kinds, not read in full. Paraphrases of Billy were not recorded. Plot images were not viewed.",
+   "lang.pdf, emergent_cone.pdf and frontier.pdf: no user turn found by text markers only.",
+   "example-9 PDF: a long prompt printed as body text could have been missed; the 'Obelisk transcript: literature fact-check' report has no visible sender and was left out.",
+   "UNSURE records to verify: Billy's messages inside the pasted ChatGPT thread (no role labels), Perplexity follow-up prompts labelled pasted, the reconstructed user_input trace, and the one-line oblsk README."
+  ],
+  "records": 181,
+  "records_by_kind": "typed 109, quoted-by-ai 41, pasted 31, handwritten 0",
+  "source_files": [
+   "/tmp/claude-0/s/359679107335/scratchpad/bw/raw/02-obl-language.jsonl",
+   "/tmp/claude-0/s/359679107335/scratchpad/bw/raw/02-obl-language.md",
+   "/tmp/claude-0/s/359679107335/scratchpad/bw/scripts/02_extract.py"
+  ]
+ },
+ "extract:03-observatory": {
+  "check_result": "bw_check: exact 1369, missing 77, vision 1, no loose, no-such-file or bad-record. Of the 77 missing, 76 are Codex messages cited from .js session files with JSON-escaped text that the checker cannot decode. I decoded them with a JSON parser from the same files and noted this in each record. The other one is a word read by eye from a Gemini screenshot. The checker exits non-zero because of these.",
+  "date_range": "2026-09-08 to 2026-12-21",
+  "family": "03-observatory",
+  "family_label_unused": "",
+  "key_finding": "The Observatory folder holds about 1,450 new messages of Billy's across Codex, Hermes, Letta, Claude Code, Cursor, ChatGPT, Grok and Gemini sessions, plus his handwritten notebook page and his own Sept 18 Hermes rows. The notebook page (03-observatory-01446) states the algorithm in his words: the cone with an Axiom apex, the Is/Isn't/Ought/Ought Not circle, 0 to 1 state, edges refined and alpha found, residual is entropy, and model calls that list Y and Z that are or aren't. Other key records: 03-observatory-00005, 00012, 00014 (the obelisk as the house's irreducible axiom, the state as an orbit that grinds the edges), and 03-observatory-00582 (the algorithm as a procedure). Messages that are bare prompts like \"FORCIBLY USE OBELISK ALGORITHM\" carry no definition.",
+  "machine_entries_left_out": 1138,
+  "not_done": [
+   "GrandRead/history/M5 skipped: AI-written summary, user lines paraphrased",
+   "GrandRead/history/P11 skipped: Codex chat print of a session already covered in 01-codex-sessions",
+   "GrandRead/history/P1, P4, P42, P51 skipped: assistant text or pasted briefs",
+   "Five-01a289a3 Book.html and Reader.html, WholePicture/index.html, conversation/*.md not parsed again: copies of data already read",
+   "GrandRead/corpus.json, positions.json and Pass62/turns.json: hashes and counts only, no text",
+   "Survey zips and earlier survey folders, Observatory.pdf and the Five source PDFs: AI-written, not read",
+   "Letta and Claude Code rows from other agents versus Billy: separated by wording only, so some typed or machine calls may be wrong (flagged UNSURE where long)",
+   "The remaining 2,362 messages that already exist in 01-codex-sessions.jsonl were not repeated here"
+  ],
+  "records": 1447,
+  "records_by_kind": "typed 1237, pasted 194, quoted-by-ai 15, handwritten 1",
+  "source_files": [
+   "/tmp/claude-0/s/359679107335/scratchpad/bw/raw/03-observatory.jsonl",
+   "/tmp/claude-0/s/359679107335/scratchpad/bw/raw/03-observatory.md"
+  ]
+ },
+ "extract:04-research-portfolio": {
+  "check_result": "bw_check: 3011 exact, 28 loose, 153 missing, so it does not exit clean. The 153 are a checker limit: it cannot decode the one-line session JS pages (or one escaped row) when the text has non-ASCII characters. scripts/04_verify.py confirmed all 153 as exact substrings of the decoded source, and each record says so in its note. No no-such-file or bad-record results.",
+  "date_range": "2026-09-21 to 2026-12-21 (founder-ledger entries are undated)",
+  "family": "04-research-portfolio",
+  "key_finding": "This part holds early founder statements of the model in the packet REPORT.html ledgers (quoted-by-ai, undated): records 04-research-portfolio-02626, -02628, -02629, with later typed ones at -02223 and -02224. Session messages almost all repeat family 01. Family 01 marks 123 messages as typed that this pass marks as pasted in whole (AI output, directives, or questions copied from earlier AI answers), so the merge should not take family 01's 'typed' label at face value.",
+  "machine_entries_left_out": 243,
+  "not_done": [
+   "The 243 entries counted as left out are '[metadata only]' user placeholders with no text in this part. They are not known to be machine entries.",
+   "CSV and index files (studies.csv, passages.csv, Files.csv and others) may hold more quotes of him and were not extracted.",
+   "Quotes in theory files and Lean comments were found by pattern, so unmarked or oddly formatted ones may be missed. HTML index pages were not mined.",
+   "Most PDFs were not opened (Sessions.pdf sampled, 9 report PDFs searched for chat markers). docx, xlsx and git packs were not read.",
+   "PNG files were not viewed; they look like page renders.",
+   "inputs/companion-screenshot.jpg shows a cut-off unsent draft starting 'Now, after allllll the turns in t...', which was not recorded.",
+   "Typed versus pasted for long directives was judged by hand from style. Some AI-suggested questions with no verbatim earlier source remain typed with UNSURE."
+  ],
+  "records": 3192,
+  "records_by_kind": "typed 2209, quoted-by-ai 553, pasted 430, handwritten 0 (511 carry an UNSURE note)",
+  "source_files": [
+   "/tmp/claude-0/s/359679107335/scratchpad/bw/raw/04-research-portfolio.jsonl",
+   "/tmp/claude-0/s/359679107335/scratchpad/bw/raw/04-research-portfolio.md",
+   "/tmp/claude-0/s/359679107335/scratchpad/bw/scripts/04_extract.py",
+   "/tmp/claude-0/s/359679107335/scratchpad/bw/scripts/04_verify.py"
+  ]
+ },
+ "extract:05-outside-dossiers": {
+  "check_result": "Not fully clean: 14 exact, 2 missing, 0 no-such-file, 0 bad-record, so the checker exits 1. The 2 missing (05-outside-dossiers-00014 and -00015) are messages transcribed by eye from app screenshots. The text exists only as pixels, so the script cannot match it; they are kept as typed, with a note, as the brief allows.",
+  "date_range": "2026-12-19 for the 15 dated records (clip, print or screen dates, not proven send times); 1 quoted record is undated (its session ran Dec 19-21)",
+  "family": "05-outside-dossiers",
+  "key_finding": "Billy's words here are mostly outside the dossiers' own prose: 7 prompts in a chat printed to PDF, 3 turns in a Grok clipping, 3 records from a Letta clipping (title, one message, one quoted fragment), 2 messages visible only inside screenshots, and 1 doubtful block quote in a chapter. The strongest Obelisk-related ones are the screenshot messages 'KEEP ATTACKING FORCIBLY USING OBELISK ALGORITHM' (-00015) and 'fuck yes KEEP ATTACKING FORCIBLY USING OBELISK ALGORITHMNO PUBLISH JUST PUSH LOCALLY' (-00014, spelled as shown), plus Letta's quoted fragment (-00013). None of these defines the algorithm; they tell agents to use it. Screenshots can hide typed messages that text search misses, so other families should check images too. No facts from memory were used.",
+  "machine_entries_left_out": 0,
+  "not_done": [
+   "5 .gdoc stubs under equality-resolvability-rate-and-quantum-capacity-dossier/ are pointers only; their Drive content was not fetched",
+   "The starts of the Grok and Letta chats are not in the clippings, and a Letta 'User uploaded image' is only a web link",
+   "Large data files, code, reports and the 3 loose arXiv papers were keyword-searched, not read through",
+   "Figures were viewed as thumbnails only, to find screenshots; SVGs were text-searched",
+   "Not recorded because not clearly his: the 'Under repeated Obelisk pushes (...)' quote in the closed-form-image dossier, paraphrases in the cone3d chronicle (Turns 1 and 10) and pauli 'User Prompt 4', and a truncated chat title 'Work independently, with no repository or prior context...' in the Letta sidebar (possibly a pasted prompt)",
+   "UNSURE flags are on: the Letta chat title, two short Grok turns (possibly suggested follow-ups), one PDF heading ('Final report: where the fields meet'), the PDF's platform, and the chapter 08 quote (may be AI wording)"
+  ],
+  "records": 16,
+  "records_by_kind": "typed 14, quoted-by-ai 2, pasted 0, handwritten 0",
+  "source_files": [
+   "/tmp/claude-0/s/359679107335/scratchpad/bw/raw/05-outside-dossiers.jsonl",
+   "/tmp/claude-0/s/359679107335/scratchpad/bw/raw/05-outside-dossiers.md"
+  ]
+ },
+ "extract:06-measurement-pass": {
+  "check_result": "50 exact, 0 loose, 0 missing, 0 no-such-file, 0 bad-record",
+  "date_range": "2026-10-29 to 2026-11-13 (messages: 2026-11-11 to 2026-11-13 UTC)",
+  "family": "06-measurement-pass",
+  "key_finding": "This part holds 14 typed messages, mostly steering the research on how to test and measure the theory. The most substantive statements of the algorithm are second-hand quotes in the AI-written launch brief: the surface exchange rule tied to conservation of energy (00034), the cone interior as its foundation of energy equivalence (00035) and a threshold where factspace becomes combustible (00036). Also his long what-do-we-measure message (00030), again as quoted in that brief. The 15 'pasted' records are AI-written reply-button labels he chose and should not be read as his wording.",
+  "machine_entries_left_out": 2023,
+  "not_done": [
+   "Quotes of Billy inside tool results and injected attachments got no records (machine entries). The ones a cue-word search picked up were checked against the rest of the collection; the few not found word for word were fragments, mostly agent wording. Other quotes there may have been missed; theory/APPROVALS.jsonl and research/history/decisions.jsonl should be covered by other families.",
+   "The 25 web-fetched PDFs were only keyword-searched (no hits for Obelisk or his name).",
+   "Data, code, logs, raw search results and scratch-copy were searched by pattern, not read through.",
+   "The launch brief quotes messages from earlier sessions (ab74b5fe, d4e1903d) whose originals are not in this scope."
+  ],
+  "records": 50,
+  "records_by_kind": "typed 14, pasted 15, quoted-by-ai 21, handwritten 0",
+  "source_files": [
+   "6-older/20261222-repo-obelisk-theory/research/handoffs/measurement-pass-20261112/transcript/session-export-20261112.zip!transcript.jsonl",
+   "6-older/20261222-repo-obelisk-theory/research/handoffs/measurement-pass-20261112/CROSS-CHECK.md",
+   "6-older/20261222-repo-obelisk-theory/research/handoffs/measurement-pass-20261112/PROVENANCE.md",
+   "/tmp/claude-0/s/359679107335/scratchpad/bw/raw/06-measurement-pass.jsonl",
+   "/tmp/claude-0/s/359679107335/scratchpad/bw/raw/06-measurement-pass.md"
+  ]
+ },
+ "extract:07-origin-2026-09": {
+  "check_result": "bw_check.py on raw/07-origin-2026-09.jsonl: 185 exact, 0 loose, 0 missing, 0 bad records",
+  "date_range": "2026-09-20 to 2026-10-12 (46 of 185 records are undated)",
+  "family": "07-origin-2026-09",
+  "key_finding": "The main first-hand source is two Hermes-over-Discord session exports from 21-23 September. There Billy typed the model in his own words: rising effort as the scaffold nears the cone (07-origin-2026-09-00065), the cone with a four-faced scaffold (00085) and the eternal residual (00086). Both of the latter are later qualified in the same session, where he says the faces need not stay flat. The founding sessions themselves are missing; the earliest words here are five quoted turns from 19-20 September, including the worked surface as scaffolding whose gap grows or shrinks (00095). No notebook or handwriting material appears in his messages in this part.",
+  "machine_entries_left_out": 78,
+  "not_done": [
+   "The founding sessions of 19-20 September are not in this folder. Only five turns quoted as verbatim in the 20 September proof contract survive here.",
+   "The D, H and IC source rows cited by SOURCE_CONTRACT.md and MODEL.md, and MANUSCRIPT.md's evidence appendix, are not in this folder. Only quotes written out in prose were taken.",
+   "Documents other than the session rows and main canon files were searched by pattern, not read in full, so an unmarked quote could be missed.",
+   ".lean, .py and .sh files were not read for quotes, apart from a pattern search of the research folder's .lean files.",
+   "Answers given through the Hermes clarify tool are not exported as rows. One known case is kept and marked UNSURE.",
+   "Excluded as AI-written: Obelisk conjecture.rtf, the L3 session prompts and the handoff files.",
+   "Rulings S10-S53 are quotes from an AI-written packet of 11 October (the rulings date from October, not September); nine look AI-drafted and are marked pasted with UNSURE."
+  ],
+  "records": 185,
+  "records_by_kind": "typed 92, quoted-by-ai 83, pasted 10, handwritten 0",
+  "source_files": [
+   "/tmp/claude-0/s/359679107335/scratchpad/bw/raw/07-origin-2026-09.jsonl",
+   "/tmp/claude-0/s/359679107335/scratchpad/bw/raw/07-origin-2026-09.md",
+   "6-older/20261222-repo-obelisk-theory/origin/origin-2026-09/proof-bundle-and-session-seal/obelisk-session-seal-2026-09-23-v2/prior-seal/sources/all-visible-rows.jsonl",
+   "6-older/20261222-repo-obelisk-theory/origin/origin-2026-09/proof-bundle-and-session-seal/obelisk-session-seal-2026-09-23-v2/shape-source/visible-rows.jsonl",
+   "6-older/20261222-repo-obelisk-theory/origin/origin-2026-09/founding-downloads/Archive/obelisk-proof-2026-09-20_072235/SOURCE_CONTRACT.md",
+   "6-older/20261222-repo-obelisk-theory/origin/origin-2026-09/research-20261011-deep-passes/obelisk-research-20261011/deep-pass/CANON.md"
+  ]
+ },
+ "extract:08-theory-handoffs": {
+  "check_result": "bw_check.py: 579 exact; no loose, missing, no-such-file or bad-record.",
+  "date_range": "Direct messages: 2026-11-09 to 2026-11-14 (UTC). Quoted-by-AI items state dates back to 2026-09-20 (nearest date written before the quote); 97 records have no date.",
+  "family": "08-theory-handoffs",
+  "key_finding": "Billy's direct words here come from a ChatGPT founding chat (turns 1-62), a ChatGPT investigator chat, two Codex shares and six Gemini folders. The long formatted research mandates in the investigator and Codex sessions are pasted, not his. Most important for the algorithm question: 08-theory-handoffs-00070, -00378, -00220, -00284 and -00439 (the last is quoted by an AI document). Nothing here comes from memory.",
+  "machine_entries_left_out": 2,
+  "not_done": [
+   "Image bytes for Billy's screenshots are not in the archives; 50 empty or image-only user turns have no record and could not be checked for handwriting.",
+   "The 'discover' Codex share lacks its opening request.",
+   "Quoted-by-AI search covered only attribution-cued lines in non-transcript text files (not code, JSON, or AI replies inside transcripts); picked by hand from 666 candidates, so some may be missed.",
+   "Some quoted items may be button labels or cosigned drafts rather than typed text; doubtful ones are marked UNSURE or left out.",
+   "Billy's words inside pasted blocks are split out only where clearly marked.",
+   "turns/*.md and transcript_*.md copies were treated as duplicates and not compared line by line.",
+   "No jpg files turned up in this scope, contrary to the first-survey hint."
+  ],
+  "records": 579,
+  "records_by_kind": "typed 315, pasted 86, quoted-by-ai 178, handwritten 0",
+  "source_files": [
+   "/tmp/claude-0/s/359679107335/scratchpad/bw/raw/08-theory-handoffs.jsonl",
+   "/tmp/claude-0/s/359679107335/scratchpad/bw/raw/08-theory-handoffs.md"
+  ]
+ },
+ "extract:09-theory-rest": {
+  "check_result": "bw_check: 1487 exact, 11 loose, 0 missing, 0 no-such-file, 0 bad-record",
+  "date_range": "2026-09-18 to 2026-11-15 (106 records have no date)",
+  "family": "09-theory-rest",
+  "key_finding": "The theory repo outside origin/ and handoffs holds a large body of Billy's own role-labelled messages (Hermes captures, Claude Code turn exports, markdown transcripts, a ChatGPT transcript), from 2026-09-18 to 2026-11-15. The most useful for \"what is the Obelisk algorithm\" are 09-theory-rest-00460, -00463, -00753, -00255 and -00905. The 637 quoted-by-ai records, mostly from the decision ledger, are second-hand and should rank below the typed originals. Whether a polished prompt was typed or pasted is a judgement call, marked UNSURE.",
+  "machine_entries_left_out": 160,
+  "not_done": [
+   "Scope excluded origin/ and research/handoffs/.",
+   ".gz run files (score data) were searched for speaker markers only.",
+   "Quotes inside AI documents were found by pattern search and then picked by hand; indirectly worded, unquoted, ellipsis-cut or very short quotes are likely missed. The roughly 19,000 files were not read in full.",
+   "supplied-google text (apart from the query) and supplied-godel.md are AI text with no user-turn marker; not recorded.",
+   "sources/primary 01-03 prompt files and application-source-history.md have no speaker marker; not recorded.",
+   "Quoted-by-ai records may be excerpts of messages held whole in other families; they need merging by text across families."
+  ],
+  "records": 1498,
+  "records_by_kind": "typed 675, pasted 186, quoted-by-ai 637 (109 records carry an UNSURE note)",
+  "source_files": [
+   "/tmp/claude-0/s/359679107335/scratchpad/bw/raw/09-theory-rest.jsonl",
+   "/tmp/claude-0/s/359679107335/scratchpad/bw/raw/09-theory-rest.md"
+  ]
+ },
+ "extract:11-core-and-proofs": {
+  "check_result": "bw_check.py on /tmp/claude-0/s/359679107335/scratchpad/bw/raw/11-core-and-proofs.jsonl: 21 exact; no loose, missing or bad records.",
+  "date_range": "2026-10-29 to 2026-12-11 (several quotes undated)",
+  "family": "11-core-and-proofs",
+  "key_finding": "This scope has very little of Billy's own words about the algorithm. The only direct messages are three build and handoff instructions from 11 Dec, all marked UNSURE about who composed them. The theory wording survives only as 18 short quotes inside AI-written files, mostly Lean comments, because the v6 repo was redacted. The most substantial ones are records 00006, 00009, 00012, 00014 and 00007 (ids prefixed 11-core-and-proofs-). Notes: /tmp/claude-0/s/359679107335/scratchpad/bw/raw/11-core-and-proofs.md",
+  "machine_entries_left_out": 102,
+  "not_done": [
+   "Six short quotes exist only in git history, which the checker cannot read. They are kept separately in /tmp/claude-0/s/359679107335/scratchpad/bw/raw/11-core-and-proofs_git-only.jsonl and are not counted in the 21: 'matrix and submatrix', 'we measure by 2s', 'not needed', 'undecided', 'ought', 'no geometry'.",
+   "441 places in the current v6 Lean files replace Billy's words with a redaction marker. No unredacted originals were found in this scope or its unpacked git history. Look in obelisk-v5 and obelisk-v1 material (research/history/decisions.jsonl, theory/changes/).",
+   "Quote search was pattern-based plus a full list of quoted strings in the V1 Lean files. Unmarked quotes elsewhere could be missed.",
+   "PNG figures were not opened; their names indicate computed plots. Git commit messages were only sampled and not treated as typed by Billy.",
+   "Paraphrases attributed to Billy and unclear quotes were not recorded (see notes)."
+  ],
+  "records": 21,
+  "records_by_kind": "typed 2, pasted 1, quoted-by-ai 18, handwritten 0",
+  "source_files": [
+   "2-core-and-proofs/earlier/claude-science/-Users-wrm-claude-science-obelisk-v6/8247b2d2-1365-49f0-9726-9b32dd0cd188.jsonl",
+   "2-core-and-proofs/20261222-repo-obelisk-v6/archive/ObeliskArchive/V1/ (Lean comments)",
+   "2-core-and-proofs/20261222-repo-obelisk-v6/research/thinkers-2026-12-10/throughlines-17-thinkers.json"
+  ]
+ },
+ "extract:12-studies-whole-picture": {
+  "check_result": "bw_check.py: 265 exact; 0 loose, missing, no-such-file or bad-record.",
+  "date_range": "2026-12-09 to 2026-12-19 (122 of 265 undated; some dates are borrowed from other families and may be session start dates)",
+  "family": "12-studies-whole-picture",
+  "key_finding": "This family holds real typed messages from Billy (Cursor, Grok, Letta and Codex exports) plus AI histories quoting his December 11 starting words, such as 'it is just charge and otherness' (record 00211), 'recover everything from otherness' (00202) and 'now reduce those two exchanges to ONE SINGLE AXIOM with ONE SINGLE OPERATOR' (00201). Several polished prompts that read like statements of the algorithm are AI-worded: for example 'HAVE WE BEEN CHARGING THE WRONG RESOURCE? USE THE FULL OBELISK ALGORITHM...' is the assistant's own suggestion sent back word for word, so it is marked pasted.",
+  "machine_entries_left_out": 20,
+  "not_done": [
+   "Obelisk-Stress.zip (under Otherness-Discoveries-2006/sessions/) was not unpacked and not read.",
+   "Lean files, logs, scripts and PNG diagrams were not read one by one; PNGs were not viewed. The one JPEG is a generated figure.",
+   "Sourcebook.html holds 239 clipped, censored excerpts of user messages (11-12 Dec). They were compared, not recorded. Those not matched by text had originals found by key phrase in families 01/04, except the very short reply 'I DONT', which could not be confirmed.",
+   "Quote search over AI-written prose covered only attributed, quote-marked text; unmarked quotes or paraphrases could be missed.",
+   "headings.tsv points to files outside this family that appear to hold Billy's words verbatim (obelisk-v6/lane/reconciliation/A-own-context.md, C-rulings.md, chat-messages-2026-12-06.md). Check that another family covers them.",
+   "106 records repeat text found in other families (noted on each), so merge before counting.",
+   "51 records carry UNSURE notes, mostly long briefs that another AI likely drafted and the all-caps 'SO LETS DERIVE' prompts that often restate the AI's suggested next question."
+  ],
+  "records": 265,
+  "records_by_kind": "typed 156, pasted 30, quoted-by-ai 79, handwritten 0",
+  "source_files": [
+   "/tmp/claude-0/s/359679107335/scratchpad/bw/raw/12-studies-whole-picture.jsonl",
+   "/tmp/claude-0/s/359679107335/scratchpad/bw/raw/12-studies-whole-picture.md",
+   "3-studies/whole-picture-and-reviews/verbatim-29199/cursor.md",
+   "3-studies/whole-picture-and-reviews/verbatim-29199/grok.md",
+   "3-studies/whole-picture-and-reviews/verbatim-29199/von.md",
+   "3-studies/whole-picture-and-reviews/memory-session-weave/Parent.md",
+   "3-studies/whole-picture-and-reviews/memory-session-weave/Session.md",
+   "3-studies/whole-picture-and-reviews/Obelisk-Otherness-Collected-2148.zip!Obeliskal-Theory/notes/steering.md",
+   "3-studies/whole-picture-and-reviews/verbatim-29199/agy.md",
+   "3-studies/whole-picture-and-reviews/whole-29078/origin.md"
+  ]
+ },
+ "extract:13-studies-topics": {
+  "check_result": "13-studies-topics.jsonl {'exact': 359}: no missing, no-such-file, bad-record or loose",
+  "date_range": "2026-12-04 to 2026-12-20 (a few quoted fragments give only a month and have an empty date)",
+  "family": "13-studies-topics",
+  "key_finding": "Billy's own words in this scope sit mostly in two kinds of sources. One is prints of Codex sessions (Turns.md, orthogonality/*.md, the ENT ORTH evidence files). The other is the Sessions.md index of original Codex questions (286 records). They include the core axiom statements: \"REDUCE OBELISK TO ONE SINGLE AXIOM OF ONE SINGLE TYPE WITH ONE SINGLE OPERATOR\", \"the axiom is the algebra. y = binary x sign\", \"it is just charge and otherness\" and \"the dualities emerge\". The folder holds no handwriting.",
+  "machine_entries_left_out": 11,
+  "not_done": [
+   "Session.html, Session.txt and Messages.tsv that odd-routing/session-synthesis and encounter-to-closure-dec18 point to are not in the collection.",
+   "The sessions/messages.tsv, turns.tsv and history/public.tsv files under otherness/earlier (about 3,090 user-role rows) hold only dates and sha256 digests, with no text.",
+   "The 'Question' rows in Sessions.md are cut off at about 150 characters, so those records are prefixes of the full messages. 40 further rows say only 'See original wording' or 'Attachment supplied'.",
+   "Quotes of Billy in AI documents were searched only where a quotation mark sits near 'the user', 'Will' or 'you said'. Quotes in other forms, and paraphrases, are not covered.",
+   "21 records carry an UNSURE note, for example the templated 'Stay read-only' prompts and the answers to AI questions.",
+   "No handwriting found: the PNG, JPEG and Keynote PDF files are generated plates or paper figures. The .lean, .obl and .olean files were not read as conversation."
+  ],
+  "records": 359,
+  "records_by_kind": "typed 327, pasted 12, quoted-by-ai 20, handwritten 0",
+  "source_files": [
+   "3-studies/otherness/gamma-logic-01a2913b/Turns.md",
+   "3-studies/computation/pnp-resume-01a29159/orthogonality/01a26848.md",
+   "3-studies/computation/pnp-resume-01a29159/orthogonality/01a26fb9.md",
+   "3-studies/memory-and-records/ent-orth-history-plan/evidence/episodes.md",
+   "3-studies/memory-and-records/ent-orth-history-plan/evidence/originals.md",
+   "3-studies/memory-and-records/ent-orth-history-plan/evidence/6074.md",
+   "3-studies/memory-and-records/ent-orth-history-plan/evidence/6098.md",
+   "3-studies/memory-and-records/ent-orth-history-plan/evidence/6728.md",
+   "3-studies/memory-and-records/ent-orth-history-plan/evidence/6156.md",
+   "3-studies/obl-language/rust-lean-review-01a288cc/chronological/Sessions.md",
+   "AI documents quoting Billy: context-1220 notes H02, H07, H08, E07 and README, axiom-backend/EVIDENCE.md, ActiveObservatory/synthesis.md, whole-board-01a290db reports, Cursor.md, others"
+  ]
+ },
+ "extract:16-conversations-other": {
+  "check_result": "bw_check.py on 73 records: 73 exact; no loose, missing, no-such-file or bad-record.",
+  "date_range": "2026-10-03 to 2026-10-19 (from note names); the 5 quoted fragments are undated",
+  "family": "16-conversations-other",
+  "key_finding": "No chat transcript or user-role turn is in this part. His words survive only as dated note excerpts on AI-compiled concept pages (many cut off with an ellipsis) and five short quoted fragments in an AI commentary. Record notes link many excerpts to Discord founder-account messages listed in 6-older/20261222-repo-Obelisk_real/index/founder-message-locators.jsonl (62 records carry such a match), so fuller originals may exist outside this part. Most relevant to the Obelisk algorithm: 16-conversations-other-00013, -00021, -00040, -00036, -00064.",
+  "machine_entries_left_out": 0,
+  "not_done": [
+   "The three Drive documents under will_full_export_2026-12-20/workspace/drive_docs were searched for quotes and attributions but not read line by line.",
+   "Seven title-only link or note entries on the concept pages were not recorded (no excerpt; titles look AI-written).",
+   "A quoted phrase in commentary item C38 about another dimension determining the state of A was left out because it is not clearly marked as his wording.",
+   "The source quote collections (Will_Miller_20/40/51_Quotes), the contents of the 28 indexed Gemini conversations and the native transcripts cited by the commentary are not in this part.",
+   "Fuller originals of truncated excerpts were not recovered; 6-older holds a locator index and dated notes that may help."
+  ],
+  "records": 73,
+  "records_by_kind": "quoted-by-ai 64, pasted 9, typed 0, handwritten 0",
+  "source_files": [
+   "/tmp/claude-0/s/359679107335/scratchpad/bw/raw/16-conversations-other.jsonl",
+   "/tmp/claude-0/s/359679107335/scratchpad/bw/raw/16-conversations-other.md",
+   "/home/user/obelisk-everything/5-conversations/20261222-drive-exports-obelisk-parts/william-muse-everything-NO-VIDEOS-2026-12-20/workspace/personal-moved-20261029/concepts",
+   "/home/user/obelisk-everything/5-conversations/20261222-drive-exports-obelisk-parts/william-muse-everything-NO-VIDEOS-2026-12-20/workspace/personal-moved-20261029/notes/quote-interpretations-first-pass.md"
+  ]
+ },
+ "read:X-hole-000": {
+  "check_result": "bw_check: 55 of 55 quotes exact; none missing, no-such-file or bad-record.",
+  "claims": 55,
+  "main_finding": "Two things are presented as Obelisk and the pack never joins them: a contact \"send\" rule called the original Obelisk algorithm (claims 001-004), and the 32 words of the running .obl language, dictionary v3-sovereign (010-019). The pack is almost all AI answers from the non-authoritative observatory folder. Report: /tmp/claude-0/s/359679107335/scratchpad/bw/x/reports/X-hole-000.md",
+  "not_read": "None of the pack was skipped (all 8,562 lines). Linked files, Lean proofs, .obl runs and figures were not opened or checked. Most dates are unknown.",
+  "pack": "X-hole-000"
+ },
+ "read:c01": {
+  "check_result": "bw_check_claims.py: c01.claims.jsonl {'exact': 139}; no other status. All quotes are 6 to 90 words. Labels cover all 274 messages with text: typed 192, mixed 27, pasted 24, machine 3, unsure 28. Claim labels: typed 100, mixed 16, pasted 16, unsure 7. Files written: /tmp/claude-0/s/359679107335/scratchpad/bw/read/c01.labels.tsv, /tmp/claude-0/s/359679107335/scratchpad/bw/read/c01.claims.jsonl, /tmp/claude-0/s/359679107335/scratchpad/bw/read/c01.md (910 by wc, which also counts list dashes and headings marks). Dating note for the joiner: session 75 is listed as started 2026-11-17, but from record 01-codex-02733 on its messages are from about 2026-12-04 (the AI reply names \"the December 4 v5 work\").",
+  "chunk": "c01",
+  "claims": 139,
+  "defining_claims": 23,
+  "messages_labeled": 274,
+  "not_read": "I read all 1,701 lines of the chunk. Not readable from the chunk: record 01-codex-03477 is \"[withheld]\" (repeated as 03449); 22 pasted text files and 4 screenshots appear only as a title line, so their content is unread. I did not read whole session files; I looked up the AI answer before and after about 60 messages with bw_context.py. Not settled: 28 messages are labelled unsure. They are tidy follow-ups in his voice (\"alright let's pull on that\", \"then work out\", \"keep the swarm going\"). Three messages in that style carry curly apostrophes, which his own typing does not use, and one AI reply (session 123, line 1423) mentions a draft sitting in his message box, so they may be suggested drafts he accepted. The word \"smuggling\" occurs only in one of these (01-codex-03463). Also not settled: who wrote the two-part opening prompt 01-codex-03584 (labelled mixed), and whether the form answer in 01-codex-03583 is pasted AI text (labelled pasted).",
+  "pasted_or_machine": 27,
+  "typed": 192,
+  "what_billy_says_the_algorithm_is": "He never writes \"the Obelisk algorithm\" in this chunk, and gives no steps or stop rule; twice he asks the AI what the model or primitive is. In pieces he says: \"cone is qubit. 45 degree angle makes it telescope with a theoretical probabilistic force field\"; \"obelisk is the telescope\"; the geometry should \"do the heavy lifting of information processing\" to plot the \"DMZ\"s of a domain. Start: \"finding at least one bit of negation with respect to A\", \"the minimum viable boundary\"; A defined before the Shannon bind. Then: \"hopping from one shannon entropy moledule to the next at little cost\" and reading the path; \"THE SIGNAL IS THEN CAPTURED BY CONE WALK ACROSS BOUNDARIES OF SHANNON\"."
+ },
+ "read:c02": {
+  "check_result": "bw_check_claims.py: c02.claims.jsonl {'exact': 92}, exit 0. All 92 quotes are exact. Labels: 255 lines (121 typed, 6 mixed, 52 pasted, 4 machine, 72 unsure). Report is 898 words. Files: /tmp/claude-0/s/359679107335/scratchpad/bw/read/c02.labels.tsv, /tmp/claude-0/s/359679107335/scratchpad/bw/read/c02.claims.jsonl, /tmp/claude-0/s/359679107335/scratchpad/bw/read/c02.md",
+  "chunk": "c02",
+  "claims": 92,
+  "defining_claims": 10,
+  "messages_labeled": 255,
+  "not_read": "I read all 1,090 lines of the chunk (255 messages with text, 3 REPEAT lines). Not read: attachments and linked material that are not in the chunk (six ChatGPT share links, two pasted Gemini chats, the pasted prompt of session 131, a screenshot, PROBABILITY_ENTROPY.zip, the Obsidian note). No whole session file; I looked up the AI answers around 40 messages with bw_context.py, cut to 900–2,500 characters. Not settled: (1) who wrote the 72 \"unsure\" messages — polished lower-case follow-ups (\"okay run…\", \"go ahead and…\"), some with curly apostrophes, that may be suggested or drafted prompts he sent; one of them (01-codex-03163) ends with a typed insult, which suggests he sent pre-written text with additions; (2) whether the long unmarked prompts in sessions 121 (01-codex-03284 to 03303) and 122 are Claude drafts — I labelled them pasted on style (same wording as the prompts marked \"drafted by Claude session 9a9f129a\", British spelling, escaped underscores), not on a mark; (3) the origin of the four lines given as \"in my words\" in 01-codex-03304 (L3 as departure from the cone surface, asymmetries as signals, \"walk 50/50s\", \"where is shannon? midpoint\") — their source is outside this chunk; (4) what session 95 (pure maths, Nov 23 to Dec 4) has to do with Obelisk — it never names it. Two short orders could not be quoted as claims because they are under six words (\"kill them. kill every trace\", 01-codex-03421; the Obsidian link answer, 01-codex-03412); both are noted in claim text or the report. Nothing from memory was used.",
+  "pasted_or_machine": 56,
+  "typed": 121,
+  "what_billy_says_the_algorithm_is": "He gives no steps, start, stop or questions in this chunk. What he does say: \"i want to create a quantum encoded representation. that's the whole fucking point of the algorithm\" (Nov 17). It can \"algorithmically run without determining any definition of A\". On Nov 21: \"the feedback loop is the machine learning part: where the cells themselves within the boundaries of their setpoints to the cone continuously update the interior space\"; each cell casts \"a unique area of emittance onto the cone boundary\", which he calls \"the whole point\". The cone \"imposes the shape of the entire space\". \"THE MODEL'S INVARIANTS ARE VERY CLEAR. EVERYTHING ELSE IS OPEN\" — he does not list them."
+ },
+ "read:c03": {
+  "check_result": "All 47 claims exact (bw_check_claims.py: {'exact': 47}). Files written: /tmp/claude-0/s/359679107335/scratchpad/bw/read/c03.labels.tsv (153 lines: 70 typed, 48 pasted, 7 machine, 5 mixed, 23 unsure), /tmp/claude-0/s/359679107335/scratchpad/bw/read/c03.claims.jsonl (47 claims: 3 defining, 21 supporting, 23 context; by label 31 typed, 8 pasted, 6 unsure, 2 mixed), /tmp/claude-0/s/359679107335/scratchpad/bw/read/c03.md (897 words). Build script kept at /tmp/claude-0/s/359679107335/scratchpad/bw/work/c03_build.py. Nothing in this report comes from memory.",
+  "chunk": "c03",
+  "claims": 47,
+  "defining_claims": 3,
+  "messages_labeled": 153,
+  "not_read": "I read all 1,364 lines of the chunk (153 messages with text, 14 repeats). I did not read whole session files; I looked up the AI answers around 24 messages in sessions 76, 94 and 95. Not seen: the pasted files and screenshots named in Codex wrappers, the two shared ChatGPT chats, the Letta chat, the Instagram reel, the Portal wiki page. Record 01-codex-03578 repeats three times here; its text (\"proceed\") is in chunk c01. Not settled: who wrote 23 short polished orders that restate the AI's own suggestion (labelled unsure; pasted Gemini text mentions a \"draft question\" in his Codex input box). Two such messages (01-codex-03042, 03043) were shown to be drafted by Codex session 94 at his request, so labelled pasted. The \"four primitives\" count and wording are the AI's, not his. Exact dates of single messages inside the long sessions 94 and 95 are only bounded (23 Nov to 4 Dec).",
+  "pasted_or_machine": 55,
+  "typed": 70,
+  "what_billy_says_the_algorithm_is": "He does not say it in this chunk. The word \"algorithm\" never occurs; he gives no steps, start or stop rule. What he does state (3 Dec, session 76) is what Obelisk cannot be without: \"i'm just not sure what obelisk even would be if not for the conical boundary, the interior and exterior fields, and the outer boundary imposed by the setpoint angles. and the fixed A reference point.\" Nothing else is \"settled or invariant, except for the sheer primitives\". No \"sociophysics or social systems or human meaning\" is imposed. v5 is \"obelisk as a collection of its primitives and the genuinely loadbearing maths ... just the absolute essentials, nothing more.\""
+ },
+ "read:c04": {
+  "check_result": "bw_check_claims.py on /tmp/claude-0/s/359679107335/scratchpad/bw/read/c04.claims.jsonl: {'exact': 74}, exit 0. Labels file has 141 lines (86 typed, 31 pasted, 17 unsure, 4 mixed, 3 machine). Report /tmp/claude-0/s/359679107335/scratchpad/bw/read/c04.md is 900 words.",
+  "chunk": "c04",
+  "claims": 74,
+  "defining_claims": 6,
+  "messages_labeled": 141,
+  "not_read": "I read the whole chunk file /tmp/claude-0/s/359679107335/scratchpad/bw/read/chunks/c04.txt, lines 1 to 1244, including the long Claude-app screen capture in 01-codex-02662. Not read: whole session files (I only used bw_context.py for about 40 messages in sessions 72, 73, 76, 85/101, 97 and 100); any attachment named in the messages (the pasted Claude text on v4 in 01-codex-02923, screenshots, video files, obelisk-video-handoff.zip, the claude.ai share link); the text behind the REPEAT 01-codex-02701, which points to 01-codex-02960 outside this chunk. Session 74 has only a header here, no messages. Not settled: (1) 17 messages labelled unsure repeat the AI's own proposed next step in his voice (\"okay go ahead and…\", \"alright run…\", some with curly apostrophes) and may be accepted suggested prompts, not typed; (2) 01-codex-02785 to 02787 are labelled pasted on style alone; (3) what \"the v4 primitives\" are (he names them, does not list them); (4) which claims in the Claude film he found \"blatantly untrue about obelisk\"; (5) what \"GWT\" stands for (a pasted selection in session 98 names Weinstein's \"Graph, Wall, Tome\"). The v5 terms \"four primitives\", \"two fields\", \"memory\" and the cone tests occur only in pasted AI-written prompts, so they are recorded with label pasted. One claim (c04-059) quotes his own line to Claude from inside a machine screen capture and is labelled pasted. Nothing from memory was used, and no memory entry tried to direct this task.",
+  "pasted_or_machine": 34,
+  "typed": 86,
+  "what_billy_says_the_algorithm_is": "He never uses the word \"algorithm\" in this chunk and gives no steps, start or stop for it. The nearest typed account is of the v4 system (3-4 Dec): the simulations are \"very much a hands off approach, letting the nature of the varying expressions and their states contend with one another autonomously\"; \"one agent per expression\", agent meaning \"LLM, human, or both, or neither\"; expressions are \"germed and developed and then systematically exposed to different probes and forced to contend with other forces.... i.e. quantum babbling\"; \"the development happens via evolutionary game theory\"; \"the expressions must survive one another\". On geometry: setpoints \"just tell us where an exterior excitation sits ... relative to the cone\"."
+ },
+ "read:c05": {
+  "check_result": "bw_check_claims.py on /tmp/claude-0/s/359679107335/scratchpad/bw/read/c05.claims.jsonl: {'exact': 33}, exit 0. Labels file has 68 lines, one per MSG id with text (44 typed, 18 pasted, 1 machine, 1 mixed, 4 unsure); the 5 REPEAT lines are not labelled. Report /tmp/claude-0/s/359679107335/scratchpad/bw/read/c05.md is 900 words by wc. Files written: /tmp/claude-0/s/359679107335/scratchpad/bw/read/c05.labels.tsv, /tmp/claude-0/s/359679107335/scratchpad/bw/read/c05.claims.jsonl, /tmp/claude-0/s/359679107335/scratchpad/bw/read/c05.md. One thing outside the brief: I briefly made a helper script in /tmp/claude-0/s/359679107335/scratchpad/bw/work to build the claims file, then removed that folder with rm -r. A listing shortly before showed only my file in it. A different reader's script (c03_build.py) appeared in a re-created folder of the same name about 45 seconds after my removal; I did not touch it, and c03's output files exist. If the c03 reader reports a lost helper file, my removal is the likely cause.",
+  "chunk": "c05",
+  "claims": 33,
+  "defining_claims": 0,
+  "messages_labeled": 68,
+  "not_read": "I read the whole chunk file, lines 1 to 1923. Not read: the attached files named in wrappers (three \"You are the head Codex agent for Obelisk v5\" pasted texts, \"You are starting fresh on Obelisk v5\", \"alright your job here is advisory…\", the Perplexity reports, the turn-master-1 folder, the \"okay you must read this end to end every word and.md\" file); their text is not in the chunk. The three Claude screenshots in record 01-codex-02714 are cut short by the capture itself. The texts of the 5 repeated messages (02703, 02705, 03021, 02803, 02739) belong to other chunks; I only looked them up to see that they are short pushes (\"what now\", \"dial it up\"). AI answers were read only through bw_context.py, for about 30 messages, not whole session files. Session 81 has a header but no message in this chunk. Not settled: whether 02823, 02824, 02834 and 02840 are Billy's typing or follow-up lines offered by the Codex app (labelled unsure); who wrote the polished short orders 02721, 02826, 02827 and the form answer 02715 (labelled pasted or machine); in 02718 only \"then...\" is surely his. He does not explain \"2031\".",
+  "pasted_or_machine": 19,
+  "typed": 44,
+  "what_billy_says_the_algorithm_is": "He does not say it in this chunk. The word \"algorithm\" never appears, nor otherness, expression, the language, the 32 words, smuggled or supplied. The sessions (Dec 4-5, Obelisk v5) are about the cone, the pairing and measurements. What he types about Obelisk as a whole: \"i eventually want everything folded into v5, was just trying to keep it simple and pure math and theory from the outset\"; \"don't just blatantly disregard the whole arc of obelisk development\"; \"we're trying to bridge across foundational works and take the free lunches from all the brilliant maths and works prior\"; and \"everything is so well defined you just need to focus and execute\". The v5 primitives and \"first open question\" appear only in Claude-written text he pasted."
+ },
+ "read:c06": {
+  "check_result": "c06.claims.jsonl {'exact': 85} (checker exit 0). Labels: 216 lines = 82 typed, 25 mixed, 39 pasted, 8 machine, 62 unsure. Report is 900 words. Files: /tmp/claude-0/s/359679107335/scratchpad/bw/read/c06.labels.tsv, /tmp/claude-0/s/359679107335/scratchpad/bw/read/c06.claims.jsonl, /tmp/claude-0/s/359679107335/scratchpad/bw/read/c06.md",
+  "chunk": "c06",
+  "claims": 85,
+  "defining_claims": 2,
+  "messages_labeled": 216,
+  "not_read": "I read all 1,345 lines of the chunk (216 messages with text, 6 REPEAT lines). Not read: every attachment, screenshot and pasted-text file named in the wrappers (pasted texts in ten messages are present by title only; the screenshot that holds the \"lone axiom\" is not in the chunk). I read no session file in full; I looked up the AI answers around 37 messages with bw_context.py and grepped session 9 for a few phrases. Not settled: (1) who wrote the 62 messages labelled unsure. Most are templated \"GO FURTHER\" / \"KEEP GOING\" / \"YES. Pursue all three\" follow-ups that restate the AI's closing question, and several have curly apostrophes that Billy never types, so they are probably AI-suggested prompts he sent; the only use of \"smuggling\" (01-codex-00263) is in one of these. (2) The text of the lone axiom in his words. (3) The 32 words: he demands them, the AI lists them, he does not. (4) Meaning of \"56 WORD MAX\", \"FIVE VELOCITIES\", \"6X6 GRAVITY LATTICE\". (5) Exact dates inside sessions 9 and 19: only bounds from turn ids (12, 18, 20 December UTC). Quote notes: for 01-codex-02589 and 01-codex-02599 I chose a passage that leaves out a slur (\"like started sneaking in bullshit [attachment]\", \"the fundamentals of the natural world\"); 01-codex-02570 (\"two fields\") is too short to be a claim and is cited by record id in the report. One unrelated thing seen: git status in /home/user/obelisk-everything shows deep-pass-20261222/second-session/COVERAGE-GAPS.md modified; I did not touch the repository.",
+  "pasted_or_machine": 47,
+  "typed": 82,
+  "what_billy_says_the_algorithm_is": "He does not say it in this chunk. He never gives steps, questions, a start or a stop. He only orders its use, first between 12 and 18 December (\"FORCE IT FROM THE OBELISK ALGORITHM\"), then on 20 December: \"FORCIBLY USE OBELISK ALGORITHM TO DERIVE NEW MATHS, ELSE REDUCE OR FALSIFY OR GENERALIZE OR UNIFY\"; \"FINISH IT OFF FORCIBLY WITH THE OBELISK ALGORITHM\". He names its grounding: \".OBL\", \"OBELISK CORE\", \"32 words\", \"FORCE LOGIC\". His typed base: \"stipulating simple perfect combinations\"; \"obelisk's lone axiom\" (text only in a screenshot). The one procedure (assumption-stripping and collision loop; what the record forced, did not force, minimum repair, next reduction) is in pasted AI-written prompts."
+ },
+ "read:c07": {
+  "check_result": "bw_check_claims.py: c07.claims.jsonl {'exact': 94}, exit 0. All 94 quotes are character-for-character in their records. Seven quotes are under the brief's six-word minimum because the whole message is that short (c07-017, 031, 034, 047, 053, 057, 073); the checker accepts them. Labels: 300 lines (87 typed, 58 mixed, 146 unsure, 8 pasted, 1 machine). Report is 898 words. Files: /tmp/claude-0/s/359679107335/scratchpad/bw/read/c07.labels.tsv, /tmp/claude-0/s/359679107335/scratchpad/bw/read/c07.claims.jsonl, /tmp/claude-0/s/359679107335/scratchpad/bw/read/c07.md",
+  "chunk": "c07",
+  "claims": 94,
+  "defining_claims": 9,
+  "messages_labeled": 300,
+  "not_read": "I read the whole chunk file, lines 1 to 1218 (300 messages with text, 44 repeat headers). I looked up the 13 repeated texts in the raw records; one (01-codex-03477) reads only \"[withheld]\". I opened session files only around about 45 messages with the context tool, not whole sessions. Not read: the pasted text files behind 01339, 01388, 01444, 01509, 01516; the .docx in 01526; the two PDFs and the screenshot in 00804/00808; the ChatGPT share links, the PNAS link, the linked Codex threads; the 32-word dictionary. Not settled: who worded the 146 templated follow-ups (\"KEEP GOING. derive ...\", \"attack it. can ...\", \"LETS FIND OUT. ...\"), which restate the AI's own closing question; they are labelled unsure, and claims quoting them carry label unsure. Also unsure: the \"btw, Work only in...\" paragraph sent to four sessions (c07-042). Per-message dates are not in the chunk; dating rests on a screenshot name (Dec 20) and AI output folder dates. 01-codex-01095 contains a key-like string for an outside API; I did not copy it into any output, and the main session may want to tell Billy it sits in the record. The AI's account of when a metric entered the axioms (context of c07-052) is unchecked.",
+  "pasted_or_machine": 9,
+  "typed": 87,
+  "what_billy_says_the_algorithm_is": "He does not say it in this chunk. \"Obelisk algorithm\" is in 49 messages, always as an order with no description or steps. He says what it is for: \"FORCIBLY USE OBELISK ALGORITHM TO DERIVE NEW MATHS OR INVARIANTS ETC, ELSE REDUCE OR FALSIFY OR GENERALIZE OR UNIFY\", and where it sits: fan out agents, \"THEN FINISH IT OFF FORCIBLY WITH THE OBELISK ALGORITHM\", then \"THE NEXT FOUNDATIONAL REDUCTION\". The only step list is in pasted AI-written prompts: an \"assumption-stripping & collision loop\" ending in four sections (what the record forced, what it did not, exact minimum repair, next foundational reduction). His own base terms here: \"otherness and charge\", \"is<>isnt\", \"neither<>both\"."
+ },
+ "read:c08": {
+  "check_result": "c08.claims.jsonl {'exact': 81} (exit 0). Files: /tmp/claude-0/s/359679107335/scratchpad/bw/read/c08.labels.tsv (263 lines: 84 typed, 92 mixed, 74 unsure, 11 pasted, 2 machine), /tmp/claude-0/s/359679107335/scratchpad/bw/read/c08.claims.jsonl (81 claims: 8 defining, 51 supporting, 22 context), /tmp/claude-0/s/359679107335/scratchpad/bw/read/c08.md (897 words).",
+  "chunk": "c08",
+  "claims": 81,
+  "defining_claims": 8,
+  "messages_labeled": 263,
+  "not_read": "Read all 1,365 lines of the chunk. Not read: the 44 REPEAT texts (shown in other chunks); whole session files (I looked up the AI answer around about 45 messages only, plus an automatic copy-overlap measure for every message). Not settled: (1) who worded the 74 follow-up prompts labelled unsure. They follow his \"derive from otherness itself / don't sneak X back in\" template and reuse a measured share of the AI's previous answer; the sentence-case ones with math symbols or \"Same sandbox rules\" look written by a helper AI. (2) Dates inside sessions: only the session start (2026-12-11) is recorded; Dec 17 to 18 for the \"Obelisk algorithm\" orders is inferred from AI folder names. (3) Six of his short statements are under six words, so they are in the report but not in the claims: \"USE OBELISK TO GET THERE\" (01-codex-01583), \"orthogonality is entropy\" (01788), \"It can be done\" (01793), \"p is orthogonal to np\" (01801), \"WHAT DEFINES THE RELATION?\" (01819), \"Can it? Or must it?\" (01828). (4) The two axioms he says everything was proved from: he never states them here and answers \"I DONT\" when asked; an AI points to Codex thread 01a267c5-5c63-7a83-9d43-d949105ef3ca for his words \"positivity exists\" and \"two alternatives\" (AI's report, not checked). (5) An earlier pasted loop prompt sits at session 35 file line 6185, outside this chunk. Nothing was written inside the repository.",
+  "pasted_or_machine": 13,
+  "typed": 84,
+  "what_billy_says_the_algorithm_is": "He does not say it in this chunk. He gives no steps, start or stop rule. He uses the name as a command: \"LETS USE THE OBELISK ALGORITHM TO FORCIBLY FIND OUT\", \"answer forcibly and finally using obelisk algorithm\", \"Use the Obelisk algorithm to force the answer\", \"USE THE OBELISK ALGORITHM + LEAN TO FORCIBLY DERIVE...\". He expects a forced, final yes or no on whether \"otherness alone\" forces something, with nothing \"sneaked back in\". The only step list is in pasted, AI-written prompts: \"the Obelisk assumption-stripping & collision loop\", ending in four sections (what the record forced, what it did not force, exact minimum repair, next foundational reduction)."
+ },
+ "verify:07-origin-2026-09": {
+  "added_records": 0,
+  "check_tool": "07-origin-2026-09.jsonl {'exact': 185}",
+  "family": "07-origin-2026-09",
+  "missed_sources": [],
+  "sampled": 0,
+  "summary": "Script check only: 185 records, all 185 exact. No sampling done, per the short brief. Extractor's stated gaps: founding sessions of 19-20 September absent (five quoted turns survive); D, H, IC source rows absent; most documents pattern-searched, not read in full; code files unread; clarify-tool answers not exported; 46 records undated; nine October rulings look AI-drafted.",
+  "verdict": "pass",
+  "wrong": 0
+ },
+ "verify:08-theory-handoffs": {
+  "added_records": 0,
+  "check_tool": "08-theory-handoffs.jsonl {'exact': 579}",
+  "family": "08-theory-handoffs",
+  "missed_sources": [],
+  "rework_notes": "None. Speaker labels and sources were not audited, per the short brief. Verify file: /tmp/claude-0/s/359679107335/scratchpad/bw/verify/08-theory-handoffs.json. No added-records file was written.",
+  "sampled": 0,
+  "summary": "Script check only: all 579 records exact; no sampling or source reading done. Extractor's stated gaps: 50 image-only turns unrecorded (screenshots absent), 'discover' Codex share lacks its opening request, quote search was hand-picked from 666 cued lines so some may be missed, pasted blocks only partly split, transcript copies not compared, 97 records undated.",
+  "verdict": "pass",
+  "wrong": 0
+ }
+}

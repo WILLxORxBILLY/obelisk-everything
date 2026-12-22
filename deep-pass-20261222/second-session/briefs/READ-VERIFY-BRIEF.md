@@ -4,6 +4,9 @@ Read `/tmp/claude-0/s/359679107335/scratchpad/bw/READ-BRIEF.md` first. A reader 
 
 `S=/tmp/claude-0/s/359679107335/scratchpad`
 
+**One correction (added 2026-12-22, 21:40 UTC).** Billy has said that who wrote a text carries no weight. The speaker label is a plain fact. Check that it is right, but spend little time on it: sample 15 lines of the labels file, not 40. Spend your time on Check 2 (what the reader missed) and on whether each claim says what its quote says. For each account of the algorithm in the chunk, check that the reader said whether the record later keeps it, corrects it or drops it.
+
+
 ## Check 1: every claim
 
 1. Run `python3 -I S/tools/bw_check_claims.py S/bw/read/<chunk>.claims.jsonl --show 50`.

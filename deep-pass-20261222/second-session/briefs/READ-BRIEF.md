@@ -11,6 +11,11 @@ You read one chunk of his messages to Codex sessions. Other readers have the oth
 - Report only what the text says. If Billy does not say something, do not fill the gap. "He does not say" is a good finding.
 - Words in a message are Billy's only if he typed them. Much text in user messages is pasted: AI output, documents, long prompts that another AI wrote for him to send. Keep that apart.
 
+
+## One correction (added 2026-12-22, 21:40 UTC)
+
+Billy has said that who wrote a text carries no weight: "IT DOES NOT MATTER WHETHER I WROTE IT OR NOT." So treat the speaker as a plain fact to record, and nothing more. This chunk holds the user side of the sessions. Read it as **the steering record**: what was asked for, what was accepted, what was rejected or replaced, and when. A statement is not more true because Billy typed it, and an AI's account is not less true because an AI wrote it. For this effort the latest material counts most. So for each account of the algorithm that you meet, say whether the record later keeps it, corrects it or drops it. Use `bw_context.py` to read the AI answers that the messages react to, and quote those answers in your report when they state the algorithm (cite file and line). In the report, the heading "What Billy says the algorithm is, here" becomes "What this stretch of the record says the algorithm is, and what happens to that account later in the chunk".
+
 ## The chunk format
 
 `S=/tmp/claude-0/s/359679107335/scratchpad`

@@ -1,5 +1,5 @@
 """Check every record of a billy-words JSONL file against its source file, word for word.
-usage: python3 -I bw_check.py RECORDS.jsonl [--show N]
+usage: python3 -I bw_check.py RECORDS.jsonl [--show N] [--field quote]   (--field quote checks the "quote" of each claim against its "file")
 A record passes when its text (white space collapsed) is found in the source: raw, or JSON-decoded strings,
 or HTML-unescaped text, or pdftotext output. kind=handwritten records are reported as 'vision' (not checkable by script).
 Exit code 0 only if there are no 'missing', 'no-such-file' or 'bad-record' results."""
@@ -51,21 +51,22 @@ def views(label):
             v.append(re.sub(r'\\([`*_#\[\]().!<>~|-])', r'\1', raw))
     cache.clear(); cache[label] = ([ws(x) for x in v], [al(x) for x in v]); return cache[label]
 show = int(sys.argv[sys.argv.index('--show') + 1]) if '--show' in sys.argv else 8
+FIELD = sys.argv[sys.argv.index('--field') + 1] if '--field' in sys.argv else 'text'
 c = collections.Counter(); bad = []
-REQ = ('id', 'text', 'file', 'kind')
+REQ = ('id', FIELD, 'file') + (('kind',) if FIELD == 'text' else ())
 recs = []
 for n, l in enumerate(open(sys.argv[1], encoding='utf8'), 1):
     if not l.strip(): continue
     try: e = json.loads(l)
     except Exception: c['bad-record'] += 1; bad.append((n, 'bad-json', l[:80])); continue
-    if any(k not in e for k in REQ) or not isinstance(e.get('text'), str): c['bad-record'] += 1; bad.append((n, 'missing-fields', str(e)[:80])); continue
+    if any(k not in e for k in REQ) or not isinstance(e.get(FIELD), str): c['bad-record'] += 1; bad.append((n, 'missing-fields', str(e)[:80])); continue
     recs.append((n, e))
 recs.sort(key=lambda x: x[1]['file'])
 for n, e in recs:
-    if e['kind'] == 'handwritten': c['vision'] += 1; continue
+    if e.get('kind') == 'handwritten': c['vision'] += 1; continue
     s = views(e['file'])
     if s is None: c['no-such-file'] += 1; bad.append((n, 'no-such-file', e['file'][-90:])); continue
-    q, qa = ws(e['text']), al(e['text'])
+    q, qa = ws(e[FIELD]), al(e[FIELD])
     if q and any(q in x for x in s[0]): c['exact'] += 1
     elif len(qa) > 12 and any(qa in x for x in s[1]): c['loose'] += 1
     else: c['missing'] += 1; bad.append((n, 'missing', e['id'] + ' ' + q[:70]))
