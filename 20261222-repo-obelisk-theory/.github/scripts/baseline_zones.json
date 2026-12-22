@@ -1,0 +1,138 @@
+{
+  "about": "Configuration of .github/scripts/check_baseline.py (tracker #229; agent-written by ratchet, 2026-11-14). current_zones: the pages, or the parts of pages, that state the current model; an ended picture (theory/superseded-pictures.json) may appear in them only as the history convention allows (records/HISTORY-CONVENTION.md). A zone is a path or a glob relative to the repository root; 'until' ends the zone at the first line containing that text; 'json_prose' scans the JSON file's prose fields instead of lines. entry_pages: the pages a new session reads first; each must point to both required_pointers and must not call 'current' a page that is history by the convention or that predates the newest approval. current_pages: pages that are current by designation (not dated against the approvals). dated_fronts: pages whose stated date may not be older than the newest dated row of theory/APPROVALS.jsonl. companions: files whose presence and JSON syntax are checked here once they exist (their own tests check the rest). No hash, count or line number: nothing here is re-pinned after a routine edit. bound_approved_rows: a line that an approved claims-list row binds word for word and that a later ruling ended only in part; each entry names the file, the row id, the ruling and why, and is checked on every run (records/HISTORY-CONVENTION.md).",
+  "approvals": "theory/APPROVALS.jsonl",
+  "approved_text": "theory/CURRENT-POSITION.md",
+  "pictures": "theory/superseded-pictures.json",
+  "current_zones": [
+    {
+      "path": "AGENTS.md"
+    },
+    {
+      "path": "CURRENT.md"
+    },
+    {
+      "path": "README.md"
+    },
+    {
+      "path": "theory/README.md"
+    },
+    {
+      "path": "STATUS.md",
+      "until": "Earlier notices (history)"
+    },
+    {
+      "path": "theory/current.md"
+    },
+    {
+      "path": "theory/CURRENT-POSITION.md"
+    },
+    {
+      "path": "theory/THEORY.md"
+    },
+    {
+      "path": "theory/formalization/*.md",
+      "glob": true
+    },
+    {
+      "path": "theory/formalization/ONTOLOGY.json",
+      "json_prose": [
+        "plain",
+        "status_note",
+        "referent_note",
+        "scope",
+        "status_rule",
+        "definition",
+        "authority",
+        "name_status",
+        "title",
+        "note_*"
+      ]
+    },
+    {
+      "path": "theory/decisions.md"
+    },
+    {
+      "path": ".claude/agents/*.md",
+      "glob": true
+    },
+    {
+      "path": "package/README.md",
+      "optional": true
+    },
+    {
+      "path": "package/*/README.md",
+      "glob": true
+    }
+  ],
+  "entry_pages": [
+    {
+      "path": "AGENTS.md"
+    },
+    {
+      "path": "CLAUDE.md"
+    },
+    {
+      "path": "README.md"
+    },
+    {
+      "path": "CURRENT.md"
+    },
+    {
+      "path": "STATUS.md",
+      "until": "Earlier notices (history)"
+    },
+    {
+      "path": "theory/README.md"
+    },
+    {
+      "path": ".claude/agents/*.md",
+      "glob": true
+    }
+  ],
+  "required_pointers": [
+    "theory/current.md",
+    "theory/CURRENT-POSITION.md"
+  ],
+  "current_pages": [
+    "theory/current.md",
+    "theory/CURRENT-POSITION.md",
+    "theory/APPROVALS.jsonl",
+    "CURRENT.md",
+    "STATUS.md",
+    "AGENTS.md",
+    "README.md",
+    "CLAUDE.md",
+    "theory/README.md",
+    "research/operating-state.json",
+    "theory/superseded-pictures.json",
+    "records/HISTORY-CONVENTION.md"
+  ],
+  "dated_fronts": [
+    {
+      "path": "CURRENT.md",
+      "date_from": "as_of"
+    },
+    {
+      "path": "STATUS.md",
+      "date_from": "top_section",
+      "until": "Earlier notices (history)"
+    }
+  ],
+  "superseded_section": {
+    "path": "theory/current.md",
+    "heading": "Superseded pictures: do not use as current"
+  },
+  "companions": [
+    "theory/proofs/lean/ROOTS.json",
+    "package/ERAS.json"
+  ],
+  "claims": "theory/CLAIMS.jsonl",
+  "bound_approved_rows": [
+    {
+      "file": "theory/THEORY.md",
+      "row": "CL-188",
+      "ruling": "W-105",
+      "reason": "Item 2 of the list Will approved item by item (W-010) names content; W-105 (there is no more 'content') ends only those words, the rest of the list stands, and the claims list binds it word for word, so it stays as it is with a reading sentence naming W-105 beside it."
+    }
+  ]
+}

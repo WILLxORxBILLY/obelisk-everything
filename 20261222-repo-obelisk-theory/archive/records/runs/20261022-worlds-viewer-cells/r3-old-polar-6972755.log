@@ -1,0 +1,17 @@
+........F..........
+======================================================================
+FAIL: test_sector_beyond_sqrt2_converges (test_polar.NumericAgainstClosedFormTests.test_sector_beyond_sqrt2_converges)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/status-check-406531/package/tests/test_polar.py", line 71, in test_sector_beyond_sqrt2_converges
+    self.assertAlmostEqual(default, fine, places=11)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0.8988386425453619 != 0.8988387518197115 within 11 places (1.0927434956897741e-07 difference)
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.758s
+
+FAILED (failures=1)
+old <obelisk.geometry.Place object at 0x109a3f0e0> miss 1.09e-07
+old <obelisk.geometry.Place object at 0x109a5b9d0> miss 3.55e-09
+old <obelisk.geometry.Place object at 0x109a5bb10> miss 5.23e-08

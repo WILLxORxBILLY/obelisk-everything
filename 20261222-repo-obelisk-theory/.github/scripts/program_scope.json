@@ -1,0 +1,72 @@
+{
+  "description": "Paths in this repository that program checks read but do not lint (sealed approval carriers and sources). 'external' would list Markdown outside the repository root to check as well; it is empty because the checks are scoped to this repository, and check_research.mjs rejects any scope path that leaves it (tracker #41, 2026-10-27). The canonicle layout's sibling experiments home (../experiments/) and record folders (../records/) are not part of this repository. Historical and superseded records (theory/history, sources/primary, sources/intake, records/recovered, archive/records/runs/20261029-*, formal/README.md, theory/RECONCILIATION-20261020.md, research/architecture.md, research/instrument-coverage.md, sources/README.md) are excluded from link linting: their relative links were written against the Canonicle-era oversight/ layout or point at .arkenos run evidence, which is gitignored and therefore absent in a clean checkout. Their bytes are preserved evidence and are not rewritten to satisfy a link check. The frozen theory inputs under research/experiments/system-cycles-20261031/inputs/theory/ are the same kind of snapshot: relative links written for theory/, excluded here rather than rewritten. Handoff dossiers under research/handoffs/ are excluded from link linting only, for the same reason a frozen snapshot is: math notation of the form [i←j](s) is not a link, and the files stay in the canonical walk. 'linkUnavailable' lists roots whose links are correct locally but cannot resolve in a clean checkout because the directory is gitignored (.arkenos/ holds run evidence). A link into one of these roots is reported as unavailable evidence rather than a broken link; any other missing target is still an error. 'linkBases' (tracker #149) declares, file by file, Markdown in a run folder that is a saved copy of text written for a theory file and so keeps that file's relative links; run records are immutable and are not rewritten. For a listed file a link is resolved first from the file's own folder, as for every other file, and then from the declared folder 'linksRelativeTo'; it fails if the target is missing from both. Entries carry no sha256 (tracker #214): a listed file may change like any other, and every link in it must still resolve, from its own folder or from the declared one. A listed file that does not exist, or a declared folder outside this repository or missing, is an error. An entry may also carry 'elided', a list of literal link targets that the file writes as an elision mark, each exactly '...' or '…' and each occurring as a link target in that file (anything else is an error); check_docs.py skips exactly those targets in that file only, and the same target in any other file still fails. Nothing is excluded by name pattern.",
+  "excluded": [
+    "theory/CURRENT-POSITION.md",
+    "theory/formalization/",
+    "theory/sources/",
+    "theory/current-source/",
+    "package/tests/repository/",
+    "research/arkenos-reviews/",
+    "origin/",
+    "theory/history/",
+    "sources/primary/",
+    "sources/intake/",
+    "sources/README.md",
+    "records/recovered/",
+    "archive/records/runs/20261029-seven-sentences/CHECK.md",
+    "archive/records/runs/20261029-organization/",
+    "theory/RECONCILIATION-20261020.md",
+    "research/architecture.md",
+    "research/instrument-coverage.md",
+    "formal/README.md",
+    "research/experiments/system-cycles-20261031/inputs/theory/",
+    "research/handoffs/",
+    "records/runs/20261111-order-and-watch/snapshots/",
+    "records/runs/20261114-foundations-onslaught/other-run/archive/"
+  ],
+  "included": [],
+  "external": [],
+  "linkUnavailable": [
+    ".arkenos/"
+  ],
+  "linkBases": [
+    {
+      "file": "records/runs/20261110-angle-test-out/FINAL-APPEND-BLOCK.md",
+      "linksRelativeTo": "theory/",
+      "why": "Saved copy of lines of theory/CURRENT-POSITION.md; the quoted lines keep links relative to theory/."
+    },
+    {
+      "file": "records/runs/20261110-angle-test-out/LINE-TABLE.md",
+      "linksRelativeTo": "theory/",
+      "why": "Line table for a theory/CURRENT-POSITION.md change. It holds only elided links: three quoted links are shortened to the literal target '...' (lines 20 and 44); no link in it resolves against theory/.",
+      "elided": [
+        "..."
+      ]
+    },
+    {
+      "file": "records/runs/20261110-angle-test-out/SUPERSEDED-ADDITIONS.md",
+      "linksRelativeTo": "theory/",
+      "why": "Saved copy of lines of theory/CURRENT-POSITION.md; the quoted lines keep links relative to theory/."
+    },
+    {
+      "file": "records/runs/20261110-fixed-cells/SUPERSEDED-ADDITIONS.md",
+      "linksRelativeTo": "theory/",
+      "why": "Saved copy of lines of theory/CURRENT-POSITION.md; the quoted lines keep links relative to theory/."
+    },
+    {
+      "file": "records/runs/20261111-cell-pixel-expression/CURRENT-POSITION.PROPOSED.md",
+      "linksRelativeTo": "theory/",
+      "why": "Proposed text of theory/CURRENT-POSITION.md; its links are relative to theory/."
+    },
+    {
+      "file": "records/runs/20261111-cell-pixel-expression/LINE-TABLE.md",
+      "linksRelativeTo": "theory/",
+      "why": "Saved copy of lines of theory/CURRENT-POSITION.md; the quoted lines keep links relative to theory/."
+    },
+    {
+      "file": "records/runs/20261111-cell-pixel-expression/SUPERSEDED-ADDITIONS.md",
+      "linksRelativeTo": "theory/history/",
+      "why": "Draft block to append to theory/history/CURRENT-POSITION-superseded.md; its link is relative to theory/history/."
+    }
+  ]
+}

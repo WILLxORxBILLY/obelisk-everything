@@ -1,0 +1,224 @@
+<title>Three Drawings of a Cell</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: a full-height 3D stage on the left, a narrow control column on the right; stacks on phones. */
+  :root {
+    --bg: #f5f3ee; --panel: #ebe8e0; --fg: #1d1b17; --muted: #6b665c; --line: #cfcac0;
+    --cone: #8c8578; --tent: #c8571f; --sector: #1f6f9c; --sweep: #5f8f2f; --cell: #1d1b17;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --mono: "IBM Plex Mono", "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #15161a; --panel: #1e2026; --fg: #e8e4da; --muted: #9a958a; --line: #34363d;
+    --cone: #9d968a; --tent: #e8803f; --sector: #4fa3d6; --sweep: #8cc24a; --cell: #f2eee4; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg: #15161a; --panel: #1e2026; --fg: #e8e4da; --muted: #9a958a; --line: #34363d;
+    --cone: #9d968a; --tent: #e8803f; --sector: #4fa3d6; --sweep: #8cc24a; --cell: #f2eee4; color-scheme: dark }
+  html, body { height: 100%; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 15px; line-height: 1.45; }
+  .wrap { display: grid; grid-template-columns: 1fr 330px; height: 100%; min-height: 560px; }
+  .stage { position: relative; min-width: 0; }
+  .stage canvas { display: block; width: 100%; height: 100%; }
+  .legend { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); bottom: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .legend span { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .panel { background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; min-width: 0;
+           padding-block: 18px; padding-left: 16px; padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 14px; }
+  h1 { font-size: 20px; font-weight: 600; margin: 0; text-wrap: balance; }
+  p { margin: 0; color: var(--muted); font-size: 14px; max-width: 34em; }
+  fieldset { border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px 12px; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  legend { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 0 4px; }
+  label { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; font-size: 14px; }
+  label input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--fg); }
+  .val { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
+  .draw { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 8px; font-size: 14px; }
+  .draw input { accent-color: var(--fg); }
+  .draw b { font-weight: 600; }
+  .draw small { grid-column: 2 / -1; color: var(--muted); font-size: 13px; }
+  .sw { width: 12px; height: 12px; border-radius: 2px; display: inline-block; vertical-align: -1px; margin-right: 6px; }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; text-align: right; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { font: 500 12px var(--mono); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 3px; padding: 5px 8px; cursor: pointer; }
+  button:hover { border-color: var(--fg); }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--sector); outline-offset: 2px; }
+  .note { font-size: 13px; }
+  @media (max-width: 760px) {
+    .wrap { grid-template-columns: 1fr; grid-template-rows: 58vh auto; height: auto; min-height: 0; }
+    .panel { border-left: 0; border-top: 1px solid var(--line); padding-left: max(16px, env(safe-area-inset-left, 0px)); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap">
+  <div class="stage"><canvas id="c"></canvas>
+    <div class="legend"><span style="background:var(--tent)"></span>tent &nbsp; <span style="background:var(--sector)"></span>sector &nbsp; <span style="background:var(--sweep)"></span>sweep &nbsp; <span style="background:var(--cone)"></span>the cone</div>
+  </div>
+  <div class="panel">
+    <h1>Three drawings of one cell</h1>
+    <p>The cone has its apex at height 1 and its floor at height 0. A cell sits outside it. Each drawing adds a region for that cell; the numbers are the region's volume outside the cone. Drag to turn, scroll to zoom.</p>
+
+    <fieldset><legend>Drawings</legend>
+      <div class="draw"><input type="checkbox" id="showTent" checked><b><span class="sw" style="background:var(--tent)"></span>Tent</b><span class="num" id="vTent">–</span><small>straight lines of sight from the cell to the cone</small></div>
+      <div class="draw"><input type="checkbox" id="showSector" checked><b><span class="sw" style="background:var(--sector)"></span>Sector</b><span class="num" id="vSector">–</span><small>the directions between the cell and the cone, out to the cell's own distance from the apex</small></div>
+      <div class="draw"><input type="checkbox" id="showSweep"><b><span class="sw" style="background:var(--sweep)"></span>Sweep</b><span class="num" id="vSweep">–</span><small>a copy of the cone hung from every point between the apex and the cell</small></div>
+    </fieldset>
+
+    <fieldset><legend>Cell</legend>
+      <label>Height <span class="val" id="hVal"></span><input type="range" id="h" min="0" max="0.98" step="0.005" value="0.875"></label>
+      <label>Distance out from the axis <span class="val" id="rVal"></span><input type="range" id="r" min="0.02" max="3" step="0.005" value="0.25"></label>
+      <label>Direction around the axis <span class="val" id="azVal"></span><input type="range" id="az" min="0" max="360" step="1" value="0"></label>
+      <div class="note" id="cellNote"></div>
+    </fieldset>
+
+    <fieldset><legend>Second cell</legend>
+      <div class="draw"><input type="checkbox" id="two"><b>Show a second cell</b><span></span><small>same drawings, so you can see one cell tucked under another</small></div>
+      <label>Height <span class="val" id="h2Val"></span><input type="range" id="h2" min="0" max="0.98" step="0.005" value="0.9"></label>
+      <label>Distance out <span class="val" id="r2Val"></span><input type="range" id="r2" min="0.02" max="3" step="0.005" value="3"></label>
+      <label>Direction <span class="val" id="az2Val"></span><input type="range" id="az2" min="0" max="360" step="1" value="0"></label>
+    </fieldset>
+
+    <fieldset><legend>Places to look</legend>
+      <div class="presets">
+        <button data-p="0.875,0.25,0,0">near the apex</button>
+        <button data-p="0.8,0.8,0,0">closer to the rim</button>
+        <button data-p="0.5,3,0,0">far out</button>
+        <button data-p="0.6,2,0,1;0.9,3,0">tucked under a neighbour</button>
+        <button data-p="0.6,2,0,1;0.6,2,60">two neighbours, 60° apart</button>
+      </div>
+    </fieldset>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/math/ConvexHull.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/ConvexGeometry.js"></script>
+<script>
+(function () {
+  const canvas = document.getElementById('c');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.01, 100);
+  camera.position.set(3.2, 2.0, 3.6);
+  const controls = new THREE.OrbitControls(camera, canvas);
+  controls.target.set(0, 0.45, 0);
+  controls.enableDamping = true;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x666666, 0.9));
+  const dir = new THREE.DirectionalLight(0xffffff, 0.5); dir.position.set(3, 5, 2); scene.add(dir);
+
+  const css = () => getComputedStyle(document.documentElement);
+  const tok = n => new THREE.Color(css().getPropertyValue(n).trim());
+
+  // --- fixed scenery: the cone, floor ring, axis, apex
+  const fixed = new THREE.Group(); scene.add(fixed);
+  const coneMat = new THREE.MeshStandardMaterial({ transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false });
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(1, 1, 96, 1, true), coneMat); cone.position.y = 0.5; fixed.add(cone);
+  const ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(
+    Array.from({ length: 128 }, (_, i) => new THREE.Vector3(Math.cos(i / 128 * 2 * Math.PI), 0, Math.sin(i / 128 * 2 * Math.PI)))),
+    new THREE.LineBasicMaterial()); fixed.add(ring);
+  const axis = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 1, 0)]),
+    new THREE.LineDashedMaterial({ dashSize: 0.04, gapSize: 0.03 })); axis.computeLineDistances(); fixed.add(axis);
+  const apex = new THREE.Mesh(new THREE.SphereGeometry(0.022, 16, 16), new THREE.MeshBasicMaterial()); apex.position.y = 1; fixed.add(apex);
+  const floorGrid = new THREE.GridHelper(8, 32); floorGrid.position.y = -0.002; fixed.add(floorGrid);
+
+  const regions = new THREE.Group(); scene.add(regions);
+
+  function applyTheme() {
+    scene.background = tok('--bg');
+    coneMat.color = tok('--cone');
+    ring.material.color = tok('--cone'); axis.material.color = tok('--muted'); apex.material.color = tok('--cell');
+    floorGrid.material.color = tok('--line'); floorGrid.material.opacity = 0.6; floorGrid.material.transparent = true;
+    rebuild();
+  }
+
+  // --- geometry helpers
+  const A = new THREE.Vector3(0, 1, 0);
+  const circle = (cx, cz, rad, y, n) => Array.from({ length: n }, (_, i) => new THREE.Vector3(cx + rad * Math.cos(i / n * 2 * Math.PI), y, cz + rad * Math.sin(i / n * 2 * Math.PI)));
+  const inC = v => v.y < 0 && Math.hypot(v.x, v.z) <= -v.y + 1e-12;      // direction within 45 deg of straight down
+  function inFan(u, d) {                                                  // u in cone(C ∪ {d})?
+    if (inC(u)) return true;
+    for (let k = 0; k <= 60; k++) { const b = k / 60 * 3; const w = u.clone().addScaledVector(d, -b); if (w.y < 0 && inC(w)) return true; }
+    return false;
+  }
+  function tentPoints(p) { return [A.clone(), p.clone(), ...circle(0, 0, 1, 0, 72)]; }
+  function sweepPoints(p) { return [A.clone(), p.clone(), ...circle(0, 0, 1, 0, 72), ...circle(p.x, p.z, p.y, 0, 72)]; }
+  function sectorPoints(p) {
+    const d = p.clone().sub(A); const s = d.length(); d.normalize();
+    const pts = [A.clone()];
+    for (let i = 0; i <= 44; i++) for (let j = 0; j < 120; j++) {
+      const tilt = i / 44 * (Math.PI / 2 - 0.01), az = j / 120 * 2 * Math.PI;
+      const u = new THREE.Vector3(Math.sin(tilt) * Math.cos(az), -Math.cos(tilt), Math.sin(tilt) * Math.sin(az));
+      if (!inFan(u, d)) continue;
+      const rho = Math.min(s, 1 / Math.cos(tilt));                       // cut at the floor
+      pts.push(A.clone().addScaledVector(u, rho));
+    }
+    return pts;
+  }
+  // closed forms (evidence file §4; FINDINGS §11 with errata)
+  const E = R => Math.sqrt(R * R - 1) - Math.acos(1 / R);
+  const Omega = R => Math.SQRT2 * Math.acos(1 / R) + 2 * Math.asin(Math.sqrt(1 + R * R) / (Math.SQRT2 * R)) - Math.PI;
+  function volumes(p) {
+    const t = 1 - p.y, r = Math.hypot(p.x, p.z), R = r / t, s = Math.hypot(r, t);
+    if (R <= 1) return { tent: 0, sweep: 0, sector: 0, s, R };
+    return { tent: t * E(R) / 3, sweep: t * E(R) * (3 - 3 * t + t * t) / 3, sector: s <= Math.SQRT2 ? s * s * s * Omega(R) / 3 : NaN, s, R };
+  }
+
+  function mesh(points, color, opacity) {
+    const g = new THREE.ConvexGeometry(points);
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false, roughness: 0.6 }));
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(g, 25), new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.7 }));
+    const grp = new THREE.Group(); grp.add(m); grp.add(e); return grp;
+  }
+
+  const $ = id => document.getElementById(id);
+  function cellFrom(hId, rId, azId) {
+    const h = +$(hId).value, az = +$(azId).value * Math.PI / 180;
+    let r = +$(rId).value; const rmin = 1 - h + 0.01; if (r < rmin) { r = rmin; $(rId).value = r.toFixed(3); }
+    return new THREE.Vector3(r * Math.cos(az), h, r * Math.sin(az));
+  }
+  const fmt = x => isNaN(x) ? 'beyond √2 of the apex' : x.toFixed(4);
+
+  function rebuild() {
+    while (regions.children.length) { const c = regions.children.pop(); c.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
+    const cells = [cellFrom('h', 'r', 'az')];
+    if ($('two').checked) cells.push(cellFrom('h2', 'r2', 'az2'));
+    const show = { tent: $('showTent').checked, sector: $('showSector').checked, sweep: $('showSweep').checked };
+    const col = { tent: tok('--tent'), sector: tok('--sector'), sweep: tok('--sweep') };
+    for (const p of cells) {
+      if (show.tent) regions.add(mesh(tentPoints(p), col.tent, 0.42));
+      if (show.sector) regions.add(mesh(sectorPoints(p), col.sector, 0.5));
+      if (show.sweep) regions.add(mesh(sweepPoints(p), col.sweep, 0.3));
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(0.03, 16, 16), new THREE.MeshBasicMaterial({ color: tok('--cell') })); dot.position.copy(p); regions.add(dot);
+      const los = new THREE.Line(new THREE.BufferGeometry().setFromPoints([A.clone(), p.clone()]), new THREE.LineBasicMaterial({ color: tok('--muted') })); regions.add(los);
+    }
+    const p = cells[0], v = volumes(p);
+    $('vTent').textContent = fmt(v.tent); $('vSector').textContent = fmt(v.sector); $('vSweep').textContent = fmt(v.sweep);
+    $('hVal').textContent = p.y.toFixed(3); $('rVal').textContent = Math.hypot(p.x, p.z).toFixed(3); $('azVal').textContent = $('az').value + '°';
+    $('h2Val').textContent = (+$('h2').value).toFixed(3); $('r2Val').textContent = (+$('r2').value).toFixed(3); $('az2Val').textContent = $('az2').value + '°';
+    const dep = Math.hypot(p.x, p.z) - (1 - p.y);
+    $('cellNote').textContent = `First cell: ${dep.toFixed(3)} outside the surface, ${v.s.toFixed(3)} from the apex. The rim of the floor is √2 = 1.414 from the apex.`;
+  }
+
+  for (const id of ['h', 'r', 'az', 'h2', 'r2', 'az2', 'two', 'showTent', 'showSector', 'showSweep']) $(id).addEventListener('input', rebuild);
+  document.querySelectorAll('.presets button').forEach(b => b.addEventListener('click', () => {
+    const [first, second] = b.dataset.p.split(';');
+    const [h, r, az, two] = first.split(',').map(Number);
+    $('h').value = h; $('r').value = r; $('az').value = az; $('two').checked = !!two;
+    if (second) { const [h2, r2, az2] = second.split(',').map(Number); $('h2').value = h2; $('r2').value = r2; $('az2').value = az2; }
+    rebuild();
+  }));
+
+  function resize() {
+    const w = canvas.clientWidth, hgt = canvas.clientHeight;
+    renderer.setSize(w, hgt, false); camera.aspect = w / hgt; camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', resize);
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  mq.addEventListener && mq.addEventListener('change', applyTheme);
+  new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  resize(); applyTheme();
+  (function loop() { controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); })();
+})();
+</script>

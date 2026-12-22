@@ -1,0 +1,123 @@
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/loving-vaughan-7a9d78/package/viewer/../src/obelisk/__init__.py", line 13, in <module>
+    __version__ = version("obelisk")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 551, in version
+    return distribution(distribution_name).version
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 524, in distribution
+    return Distribution.from_name(distribution_name)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 187, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: obelisk
+✔ sector gap and interior share match the one-cell closed forms (4.816083ms)
+✔ shadow quadrature is within its declared resolution of the one-cell closed form (22.278791ms)
+✔ FINDINGS 8 / 11.8 paths (17.926416ms)
+✔ conversions, presence gate and routes (0.443375ms)
+✖ Python parity with obelisk.polar (78.515666ms)
+✔ packaged entry uses local modules and does not bundle the source archive (0.690625ms)
+✔ the law is labelled as declared, and the tent is the default selection (0.997167ms)
+✔ sections match the one-cell closed forms; #17 two-cell numbers (20.29425ms)
+✔ lone cells land inward and down; sector higher, sweep lower; finite time (4.668ms)
+✔ tucked cell frozen; neighbours attract around the axis (58.560334ms)
+✔ Python parity with obelisk.regions and obelisk.flow (763.694959ms)
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/loving-vaughan-7a9d78/package/viewer/../src/obelisk/__init__.py", line 13, in <module>
+    __version__ = version("obelisk")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 551, in version
+    return distribution(distribution_name).version
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 524, in distribution
+    return Distribution.from_name(distribution_name)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 187, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: obelisk
+✖ missing L2 never coerces to measured zero; Python parity on declared cases (104.814416ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 10
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 920.7045
+
+✖ failing tests:
+
+test at tests/cells.test.mjs:53:1
+✖ Python parity with obelisk.polar (78.515666ms)
+  Error: Command failed: python3 -c import sys,json
+  sys.path.insert(0,'../src')
+  from obelisk.geometry import Place
+  from obelisk import polar
+  import math
+  out=[]
+  for conf in json.load(sys.stdin):
+   ps=[Place((1-c['height']+c['departure'])*math.cos(c['azimuth']),(1-c['height']+c['departure'])*math.sin(c['azimuth']),c['height']) for c in conf]
+   out.append([polar.interior_share(ps),polar.sector_rule(ps).gap])
+  print(json.dumps(out))
+  Traceback (most recent call last):
+    File "<string>", line 3, in <module>
+    File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/loving-vaughan-7a9d78/package/viewer/../src/obelisk/__init__.py", line 13, in <module>
+      __version__ = version("obelisk")
+    File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 551, in version
+      return distribution(distribution_name).version
+    File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 524, in distribution
+      return Distribution.from_name(distribution_name)
+    File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 187, in from_name
+      raise PackageNotFoundError(name)
+  importlib.metadata.PackageNotFoundError: obelisk
+  
+      at genericNodeError (node:internal/errors:999:15)
+      at wrappedFn (node:internal/errors:544:14)
+      at checkExecSyncError (node:child_process:990:11)
+      at execFileSync (node:child_process:1026:15)
+      at TestContext.<anonymous> (file:///Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/loving-vaughan-7a9d78/package/viewer/tests/cells.test.mjs:56:31)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12) {
+    status: 1,
+    signal: null,
+    output: [ null, '', 'Traceback (most recent call last):\n  File "<string>", line 3, in <module>\n  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/loving-vaughan-7a9d78/package/viewer/../src/obelisk/__init__.py", line 13, in <module>\n    __version__ = version("obelisk")\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 551, in version\n    return distribution(distribution_name).version\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 524, in distribution\n    return Distribution.from_name(distribution_name)\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 187, in from_name\n    raise PackageNotFoundError(name)\nimportlib.metadata.PackageNotFoundError: obelisk\n' ],
+    pid: 96008,
+    stdout: '',
+    stderr: 'Traceback (most recent call last):\n  File "<string>", line 3, in <module>\n  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/loving-vaughan-7a9d78/package/viewer/../src/obelisk/__init__.py", line 13, in <module>\n    __version__ = version("obelisk")\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 551, in version\n    return distribution(distribution_name).version\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 524, in distribution\n    return Distribution.from_name(distribution_name)\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 187, in from_name\n    raise PackageNotFoundError(name)\nimportlib.metadata.PackageNotFoundError: obelisk\n'
+  }
+
+test at tests/reading.test.mjs:6:1
+✖ missing L2 never coerces to measured zero; Python parity on declared cases (104.814416ms)
+  Error: Command failed: python3 -c import sys,json,copy
+  sys.path.insert(0,'../src')
+  from obelisk.window import assess
+  b=json.load(open('../examples/synthetic-window.json'))
+  out=[]
+  for c in json.load(sys.stdin):
+   p=copy.deepcopy(b);p['invocation']['axiom']={'fixed':c['fixed'],'name':'synthetic-local-axiom' if c['fixed'] else None};p['l1']=c['l1'];p['l2']=c['l2'];p['endpoints']={'start':{'gap':c['start']},'end':{'gap':c['end']}};p['normalization']['name']='signed_tanh';p['normalization']['scale']=c['scale'];r=assess(p);out.append({k:r[k] for k in ['status','l3','v']})
+  print(json.dumps(out))
+  Traceback (most recent call last):
+    File "<string>", line 3, in <module>
+    File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/loving-vaughan-7a9d78/package/viewer/../src/obelisk/__init__.py", line 13, in <module>
+      __version__ = version("obelisk")
+    File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 551, in version
+      return distribution(distribution_name).version
+    File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 524, in distribution
+      return Distribution.from_name(distribution_name)
+    File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 187, in from_name
+      raise PackageNotFoundError(name)
+  importlib.metadata.PackageNotFoundError: obelisk
+  
+      at genericNodeError (node:internal/errors:999:15)
+      at wrappedFn (node:internal/errors:544:14)
+      at checkExecSyncError (node:child_process:990:11)
+      at execFileSync (node:child_process:1026:15)
+      at TestContext.<anonymous> (file:///Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/loving-vaughan-7a9d78/package/viewer/tests/reading.test.mjs:11:28)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    status: 1,
+    signal: null,
+    output: [ null, '', 'Traceback (most recent call last):\n  File "<string>", line 3, in <module>\n  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/loving-vaughan-7a9d78/package/viewer/../src/obelisk/__init__.py", line 13, in <module>\n    __version__ = version("obelisk")\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 551, in version\n    return distribution(distribution_name).version\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 524, in distribution\n    return Distribution.from_name(distribution_name)\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 187, in from_name\n    raise PackageNotFoundError(name)\nimportlib.metadata.PackageNotFoundError: obelisk\n' ],
+    pid: 96004,
+    stdout: '',
+    stderr: 'Traceback (most recent call last):\n  File "<string>", line 3, in <module>\n  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/loving-vaughan-7a9d78/package/viewer/../src/obelisk/__init__.py", line 13, in <module>\n    __version__ = version("obelisk")\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 551, in version\n    return distribution(distribution_name).version\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 524, in distribution\n    return Distribution.from_name(distribution_name)\n  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 187, in from_name\n    raise PackageNotFoundError(name)\nimportlib.metadata.PackageNotFoundError: obelisk\n'
+  }

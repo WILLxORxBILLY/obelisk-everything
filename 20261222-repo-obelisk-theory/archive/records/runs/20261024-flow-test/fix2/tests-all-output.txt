@@ -1,0 +1,418 @@
+test_from_places_keeps_old_api (test_cells.ConfigurationTests) ... ok
+test_labels_order_and_duplicates (test_cells.ConfigurationTests) ... ok
+test_labels_with_numbers_keep_numeric_order (test_cells.ConfigurationTests) ... ok
+test_presence_gate_is_explicit_and_off_by_default (test_cells.ConfigurationTests) ... ok
+test_activation_is_carried_not_used (test_cells.ConversionTests) ... ok
+test_domain (test_cells.ConversionTests) ... ok
+test_findings_identities (test_cells.ConversionTests) ... ok
+test_from_a_and_pairing_convention (test_cells.ConversionTests) ... ok
+test_place_polar_round_trip (test_cells.ConversionTests) ... ok
+test_surface_cell_is_45_degrees (test_cells.ConversionTests) ... ok
+test_worked_example_points (test_cells.ConversionTests) ... ok
+test_a_dominance (test_cells.RouteBookkeepingTests) ... ok
+test_appear_and_cease (test_cells.RouteBookkeepingTests) ... ok
+test_departure_out_at_fixed_height (test_cells.RouteBookkeepingTests) ... ok
+test_motion_along_a_ray_changes_departure_not_tilt (test_cells.RouteBookkeepingTests) ... ok
+test_rise_at_fixed_axis_distance (test_cells.RouteBookkeepingTests) ... ok
+test_senses_can_disagree (test_cells.RouteBookkeepingTests) ... ok
+test_turn_across_zero_is_small (test_cells.RouteBookkeepingTests) ... ok
+test_turn_keeps_identity (test_cells.RouteBookkeepingTests) ... ok
+test_contradictory_input_writes_no_verdict (test_cli.WindowCommandTests) ... ERROR
+test_fixture_file_writes_a_reading (test_cli.WindowCommandTests) ... ERROR
+test_help_states_that_the_command_does_not_measure_text (test_cli.WindowCommandTests) ... ERROR
+test_invalid_input_exits_without_a_result_file (test_cli.WindowCommandTests) ... ERROR
+test_no_arguments_still_show_help (test_cli.WindowCommandTests) ... ERROR
+test_prose_input_is_rejected_without_a_result_file (test_cli.WindowCommandTests) ... ERROR
+test_unknown_command_is_still_rejected (test_cli.WindowCommandTests) ... ERROR
+test_agrees_with_independent_monte_carlo (test_drawing.DrawingRuleTests) ... skipped "needs the 'worlds' extra"
+test_all_rules_labels_the_hull_as_reference (test_drawing.DrawingRuleTests) ... skipped "needs the 'worlds' extra"
+test_bracket_contains_value (test_drawing.DrawingRuleTests) ... skipped "needs the 'worlds' extra"
+test_empty_state_gives_zero_gap_under_both_rules (test_drawing.DrawingRuleTests) ... skipped "needs the 'worlds' extra"
+test_findings_move_under_all_rules (test_drawing.DrawingRuleTests) ... skipped "needs the 'worlds' extra"
+test_moving_inward_shrinks_both_rules (test_drawing.DrawingRuleTests) ... skipped "needs the 'worlds' extra"
+test_rejects_non_expression_places (test_drawing.DrawingRuleTests) ... skipped "needs the 'worlds' extra"
+test_rotation_about_the_axis_keeps_volumes (test_drawing.DrawingRuleTests) ... skipped "needs the 'worlds' extra"
+test_sector_agrees_with_independent_monte_carlo (test_drawing.DrawingRuleTests) ... skipped "needs the 'worlds' extra"
+test_self_check_against_one_cell_closed_forms (test_drawing.DrawingRuleTests) ... skipped "needs the 'worlds' extra"
+test_shadow_never_exceeds_hull (test_drawing.DrawingRuleTests) ... skipped "needs the 'worlds' extra"
+test_single_expression_hull_equals_shadow (test_drawing.DrawingRuleTests) ... skipped "needs the 'worlds' extra"
+test_surface_place_from_polar_coordinates_is_accepted (test_drawing.DrawingRuleTests) ... skipped "needs the 'worlds' extra"
+test_zero_departure_gives_zero_gap (test_drawing.DrawingRuleTests) ... skipped "needs the 'worlds' extra"
+test_activation_as_speed_factor_scales_time_only (test_flow.FiniteTimeTests) ... ok
+test_activation_is_ignored_by_default (test_flow.FiniteTimeTests) ... ok
+test_departure_weighted_speed_never_lands (test_flow.FiniteTimeTests) ... ok
+test_gradient_speed_lands_in_finite_time (test_flow.FiniteTimeTests) ... ok
+test_pull_goes_as_the_square_root_of_departure (test_flow.FiniteTimeTests) ... ok
+test_start_outside_the_domain_is_refused (test_flow.FiniteTimeTests) ... ok
+test_the_law_is_declared_not_claimed (test_flow.LabelTests) ... ok
+test_landing_converges_with_the_step (test_flow.OneCellTests) ... ok
+test_landing_map_tent_and_sweep (test_flow.OneCellTests) ... ok
+test_lone_cell_heads_inward_and_down (test_flow.OneCellTests) ... ok
+test_path_stays_outside_lowers_and_keeps_its_azimuth (test_flow.OneCellTests) ... ok
+test_sector_lands_higher_and_sweep_lower (test_flow.OneCellTests) ... ok
+test_tent_gradient_is_the_closed_form_derivative (test_flow.OneCellTests) ... ok
+test_covered_cell_near_the_edge_has_zero_gradient (test_flow.TrackerTwentyEightTests) ... ok
+test_every_moving_cell_respects_the_step_reach (test_flow.TrackerTwentyEightTests) ... ok
+test_landed_sector_cell_reads_zero_in_both_paths (test_flow.TrackerTwentyEightTests) ... ok
+test_a_tucked_cell_is_frozen (test_flow.TwoCellTests) ... ok
+test_neighbours_attract_around_the_axis (test_flow.TwoCellTests) ... ok
+test_reported_gap_is_the_flows_gap (test_flow.TwoCellTests) ... ok
+test_two_cells_land_before_they_meet (test_flow.TwoCellTests) ... skipped 'two-cell descent to the floor: set OBELISK_LONG=1'
+test_asymptotic_speed_law_never_lands (test_flow_world.FlowWorldTests) ... ok
+test_every_drawing_can_drive (test_flow_world.FlowWorldTests) ... ok
+test_inoperative_window_gives_no_reading (test_flow_world.FlowWorldTests) ... ok
+test_overlapping_world (test_flow_world.FlowWorldTests) ... skipped 'overlapping cells: N-cell sections in every gradient; set OBELISK_LONG=1'
+test_read_drawings_window_reports_all_three_tent_first (test_flow_world.FlowWorldTests) ... ok
+test_tent_driven_world_reads_end_to_end (test_flow_world.FlowWorldTests) ... ok
+test_cone_volume_is_one_third_pi (test_geometry.GeometryTests) ... ok
+test_departure_on_and_off_the_surface (test_geometry.GeometryTests) ... ok
+test_expression_positions_exclude_the_apex_and_the_interior (test_geometry.GeometryTests) ... ok
+test_exterior_gap_subtracts_the_cone_volume (test_geometry.GeometryTests) ... ok
+test_invalid_geometry_is_rejected (test_geometry.GeometryTests) ... ok
+test_module_does_not_offer_a_point_volume (test_geometry.GeometryTests) ... ok
+test_opposition_requires_a_cone_point_and_an_expression (test_geometry.GeometryTests) ... ok
+test_pairing_and_opposition (test_geometry.GeometryTests) ... ok
+test_console_and_module_versions_match_metadata (test_installed.InstalledPackageTests) ... ERROR
+test_module_help_explains_current_scope (test_installed.InstalledPackageTests) ... FAIL
+test_no_arguments_shows_help (test_installed.InstalledPackageTests) ... FAIL
+test_package_has_no_runtime_dependencies (test_installed.InstalledPackageTests) ... ERROR
+test_python_interface_reports_version_and_help (test_installed.InstalledPackageTests) ... ERROR
+test_unknown_application_is_rejected (test_installed.InstalledPackageTests) ... test_console_example_writes_a_synthetic_reading (test_installed.InstalledWindowTests) ... ERROR
+test_contradictory_input_writes_no_verdict (test_installed.InstalledWindowTests) ... FAIL
+test_invalid_input_exits_without_a_result (test_installed.InstalledWindowTests) ... ERROR
+test_python_interface_calculates_a_supplied_window (test_installed.InstalledWindowTests) ... ok
+test_every_move_kind_is_exercised (test_planted_cells.PlantedCellWorldTests) ... ok
+test_l2_is_a_supplied_scalar_per_window (test_planted_cells.PlantedCellWorldTests) ... ok
+test_one_move_can_be_out_for_the_interior_and_in_for_a_gap (test_planted_cells.PlantedCellWorldTests) ... ok
+test_planted_changes_recovered_by_sector_rule_and_interior_share (test_planted_cells.PlantedCellWorldTests) ... ok
+test_planted_changes_recovered_by_shadow_and_hull (test_planted_cells.PlantedCellWorldTests) ... skipped "needs the 'worlds' extra"
+test_ray_moves_hold_the_interior_and_move_the_gaps (test_planted_cells.PlantedCellWorldTests) ... ok
+test_rigid_turn_holds_everything (test_planted_cells.PlantedCellWorldTests) ... ok
+test_hand_checks_from_findings (test_polar.ClosedFormTests) ... ok
+test_limits (test_polar.ClosedFormTests) ... ok
+test_omega_forms_agree (test_polar.ClosedFormTests) ... ok
+test_fan_contains_cell_and_cone (test_polar.MembershipTests) ... ok
+test_sector_membership (test_polar.MembershipTests) ... ok
+test_shadow_membership (test_polar.MembershipTests) ... ok
+test_omega_is_non_negative_and_follows_its_leading_term (test_polar.NearSurfaceSolidAngleTests) ... ok
+test_omega_is_unchanged_away_from_the_surface (test_polar.NearSurfaceSolidAngleTests) ... ok
+test_interior_share_at_any_azimuth (test_polar.NumericAgainstClosedFormTests) ... ok
+test_sector_beyond_closed_form_matches_monte_carlo (test_polar.NumericAgainstClosedFormTests) ... ok
+test_sector_beyond_sqrt2_converges (test_polar.NumericAgainstClosedFormTests) ... ok
+test_sector_closed_form_domain_is_sqrt2 (test_polar.NumericAgainstClosedFormTests) ... ok
+test_self_check (test_polar.NumericAgainstClosedFormTests) ... ok
+test_shadow_closed_form_matches_monte_carlo (test_polar.NumericAgainstClosedFormTests) ... ok
+test_path_a_down_a_ray_from_a (test_polar.PathTests) ... ok
+test_path_b_tilt_at_fixed_distance (test_polar.PathTests) ... ok
+test_bracket_contains_value (test_polar.SectorRuleTests) ... ok
+test_disjoint_wedges_add_and_overlaps_do_not (test_polar.SectorRuleTests) ... ok
+test_empty_and_surface (test_polar.SectorRuleTests) ... ok
+test_rotation_invariance (test_polar.SectorRuleTests) ... ok
+test_union_contains_each_member (test_polar.SectorRuleTests) ... ok
+test_components_split_far_cells (test_regions.ManyCellTests) ... ok
+test_example_1_tucked_and_lowered (test_regions.ManyCellTests) ... ok
+test_example_2_neighbour_on_the_line_of_sight (test_regions.ManyCellTests) ... ok
+test_near_identical_cells_keep_one_region (test_regions.ManyCellTests) ... ok
+test_place_level_with_a_is_refused (test_regions.ManyCellTests) ... ok
+test_polygon_sections_agree (test_regions.ManyCellTests) ... ok
+test_polygon_union_area (test_regions.ManyCellTests) ... ok
+test_three_unequal_cells_converge (test_regions.ManyCellTests) ... ok
+test_union_by_angle_rises_to_the_sum (test_regions.ManyCellTests) ... ok
+test_drawing_names (test_regions.MembershipTests) ... ok
+test_sweep_contains_tent (test_regions.MembershipTests) ... ok
+test_sweep_hangs_straight_down (test_regions.MembershipTests) ... ok
+test_near_equal_heights_are_cheap_and_continuous (test_regions.NearPointSectionTests) ... ok
+test_closed_forms_from_the_record (test_regions.OneCellTests) ... ok
+test_doubling_distance_from_a (test_regions.OneCellTests) ... ok
+test_sections_match_closed_forms (test_regions.OneCellTests) ... ok
+test_wedge_is_arccos_one_over_r_at_every_height (test_regions.OneCellTests) ... ok
+test_cell_hovering_above_the_floor_is_cheap (test_regions.ReachTests) ... ok
+test_gap_by_reach_one_cell (test_regions.ReachTests) ... ok
+test_reach_is_star_shaped_union (test_regions.ReachTests) ... ok
+test_rounding_ties_are_not_split (test_regions.ReachTests) ... ok
+test_sector_reach_is_exact (test_regions.ReachTests) ... ok
+test_window_split_of_the_10_move (test_regions.ReachTests) ... ok
+test_absent_allows_missing_activation (test_window.WindowAssessmentTests) ... ok
+test_absent_does_not_use_positive_activation_as_a_reading (test_window.WindowAssessmentTests) ... ok
+test_absent_when_no_axiom_is_fixed (test_window.WindowAssessmentTests) ... ok
+test_disagreement_between_gap_and_state_volume_is_invalid (test_window.WindowAssessmentTests) ... ok
+test_documented_synthetic_fixture_is_a_positive_reading (test_window.WindowAssessmentTests) ... ok
+test_inoperative_when_activation_is_missing (test_window.WindowAssessmentTests) ... ok
+test_inoperative_with_positive_activation_has_no_verdict (test_window.WindowAssessmentTests) ... ok
+test_known_activation_may_be_one (test_window.WindowAssessmentTests) ... ok
+test_known_zero_activation_with_inoperative_axiom_is_not_a_numeric_zero (test_window.WindowAssessmentTests) ... ok
+test_l1_without_an_axiom_is_invalid (test_window.WindowAssessmentTests) ... ok
+test_missing_gap_stays_missing (test_window.WindowAssessmentTests) ... ok
+test_missing_l1_is_not_zero (test_window.WindowAssessmentTests) ... ok
+test_multiple_structural_errors_are_reported_together (test_window.WindowAssessmentTests) ... ok
+test_nonfinite_and_out_of_range_values_are_invalid (test_window.WindowAssessmentTests) ... ok
+test_normalization_text_must_be_declared_by_the_caller (test_window.WindowAssessmentTests) ... ok
+test_numeric_zero_is_a_reading (test_window.WindowAssessmentTests) ... ok
+test_omitted_gap_is_not_coerced_to_zero (test_window.WindowAssessmentTests) ... ok
+test_operative_with_known_zero_activation_has_no_verdict (test_window.WindowAssessmentTests) ... ok
+test_point_coordinates_are_not_a_window_input (test_window.WindowAssessmentTests) ... ok
+test_prose_and_corpus_fields_are_not_window_inputs (test_window.WindowAssessmentTests) ... ok
+test_reading_quantities_stay_distinct (test_window.WindowAssessmentTests) ... ok
+test_reading_without_normalization_is_invalid (test_window.WindowAssessmentTests) ... ok
+test_result_records_assumptions_and_does_not_name_a_drawing_rule (test_window.WindowAssessmentTests) ... ok
+test_scale_changes_l3_and_stays_inside_bounds (test_window.WindowAssessmentTests) ... ok
+test_state_volume_uses_the_cone_formula (test_window.WindowAssessmentTests) ... ok
+test_supplied_zero_gap_is_evidence (test_window.WindowAssessmentTests) ... ok
+test_unknown_normalization_is_not_replaced (test_window.WindowAssessmentTests) ... ok
+test_unsigned_when_activation_evidence_is_missing (test_window.WindowAssessmentTests) ... ok
+test_read_cells_window_lists_cells_the_presence_gate_removed (test_worlds.CellReadingTests) ... skipped "needs the 'worlds' extra"
+test_read_cells_window_reports_rules_interior_and_routes (test_worlds.CellReadingTests) ... skipped "needs the 'worlds' extra"
+test_routes_stay_ungated_while_geometry_is_gated (test_worlds.CellReadingTests) ... skipped "needs the 'worlds' extra"
+test_grid_matches_direct_search (test_worlds.MegTests) ... skipped "needs the 'worlds' extra"
+test_optimal_and_anti_optimal_decisions (test_worlds.MegTests) ... skipped "needs the 'worlds' extra"
+test_reproduces_the_paper_example (test_worlds.MegTests) ... skipped "needs the 'worlds' extra"
+test_both_maps_are_admissible (test_worlds.NormalizationFamilyTests) ... ok
+test_window_accepts_second_map (test_worlds.NormalizationFamilyTests) ... ok
+test_planted_policy_is_a_distribution_and_noise_flattens_it (test_worlds.PlantedAgentTests) ... skipped "needs the 'worlds' extra"
+test_planted_signs_are_recovered_by_both_rules (test_worlds.PlantedWorldTests) ... skipped "needs the 'worlds' extra"
+test_state_law_statuses_follow_planted_flags (test_worlds.PlantedWorldTests) ... skipped "needs the 'worlds' extra"
+test_elements_are_labelled_cells_under_a_declared_mapping (test_worlds.SortingWorldTests) ... skipped "needs the 'worlds' extra"
+test_immovable_cell_blocks_swaps_but_cells_still_try (test_worlds.SortingWorldTests) ... skipped "needs the 'worlds' extra"
+test_intact_bubble_sorts (test_worlds.SortingWorldTests) ... skipped "needs the 'worlds' extra"
+test_sorted_array_wants_nothing (test_worlds.SortingWorldTests) ... skipped "needs the 'worlds' extra"
+test_wrong_axiom_reads_zero_activation (test_worlds.SortingWorldTests) ... skipped "needs the 'worlds' extra"
+
+======================================================================
+ERROR: test_contradictory_input_writes_no_verdict (test_cli.WindowCommandTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/tests/test_cli.py", line 67, in test_contradictory_input_writes_no_verdict
+    status = main(["window", "--input", str(source), "--output", str(destination)])
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/src/obelisk/cli.py", line 30, in main
+    parser.add_argument("--version", action="version", version=f"%(prog)s {version('obelisk')}")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 551, in version
+    return distribution(distribution_name).version
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 524, in distribution
+    return Distribution.from_name(distribution_name)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 187, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: obelisk
+
+======================================================================
+ERROR: test_fixture_file_writes_a_reading (test_cli.WindowCommandTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/tests/test_cli.py", line 52, in test_fixture_file_writes_a_reading
+    status = main(["window", "--input", str(FIXTURE), "--output", str(destination)])
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/src/obelisk/cli.py", line 30, in main
+    parser.add_argument("--version", action="version", version=f"%(prog)s {version('obelisk')}")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 551, in version
+    return distribution(distribution_name).version
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 524, in distribution
+    return Distribution.from_name(distribution_name)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 187, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: obelisk
+
+======================================================================
+ERROR: test_help_states_that_the_command_does_not_measure_text (test_cli.WindowCommandTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/tests/test_cli.py", line 27, in test_help_states_that_the_command_does_not_measure_text
+    main(argv)
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/src/obelisk/cli.py", line 30, in main
+    parser.add_argument("--version", action="version", version=f"%(prog)s {version('obelisk')}")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 551, in version
+    return distribution(distribution_name).version
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 524, in distribution
+    return Distribution.from_name(distribution_name)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 187, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: obelisk
+
+======================================================================
+ERROR: test_invalid_input_exits_without_a_result_file (test_cli.WindowCommandTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/tests/test_cli.py", line 83, in test_invalid_input_exits_without_a_result_file
+    status = main(["window", "--input", str(source), "--output", str(destination)])
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/src/obelisk/cli.py", line 30, in main
+    parser.add_argument("--version", action="version", version=f"%(prog)s {version('obelisk')}")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 551, in version
+    return distribution(distribution_name).version
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 524, in distribution
+    return Distribution.from_name(distribution_name)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 187, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: obelisk
+
+======================================================================
+ERROR: test_no_arguments_still_show_help (test_cli.WindowCommandTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/tests/test_cli.py", line 19, in test_no_arguments_still_show_help
+    status = main([])
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/src/obelisk/cli.py", line 30, in main
+    parser.add_argument("--version", action="version", version=f"%(prog)s {version('obelisk')}")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 551, in version
+    return distribution(distribution_name).version
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 524, in distribution
+    return Distribution.from_name(distribution_name)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 187, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: obelisk
+
+======================================================================
+ERROR: test_prose_input_is_rejected_without_a_result_file (test_cli.WindowCommandTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/tests/test_cli.py", line 42, in test_prose_input_is_rejected_without_a_result_file
+    status = main(["window", "--input", str(source), "--output", str(destination)])
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/src/obelisk/cli.py", line 30, in main
+    parser.add_argument("--version", action="version", version=f"%(prog)s {version('obelisk')}")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 551, in version
+    return distribution(distribution_name).version
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 524, in distribution
+    return Distribution.from_name(distribution_name)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 187, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: obelisk
+
+======================================================================
+ERROR: test_unknown_command_is_still_rejected (test_cli.WindowCommandTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/tests/test_cli.py", line 94, in test_unknown_command_is_still_rejected
+    main(["fed"])
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/src/obelisk/cli.py", line 30, in main
+    parser.add_argument("--version", action="version", version=f"%(prog)s {version('obelisk')}")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 551, in version
+    return distribution(distribution_name).version
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 524, in distribution
+    return Distribution.from_name(distribution_name)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 187, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: obelisk
+
+======================================================================
+ERROR: test_console_and_module_versions_match_metadata (test_installed.InstalledPackageTests) (command=['/Library/Developer/CommandLineTools/usr/bin/obelisk'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/tests/test_installed.py", line 30, in test_console_and_module_versions_match_metadata
+    result = subprocess.run(command + ["--version"], cwd=directory,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 505, in run
+    with Popen(*popenargs, **kwargs) as process:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 951, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1821, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/Library/Developer/CommandLineTools/usr/bin/obelisk'
+
+======================================================================
+ERROR: test_console_and_module_versions_match_metadata (test_installed.InstalledPackageTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/tests/test_installed.py", line 32, in test_console_and_module_versions_match_metadata
+    self.assertEqual(result.returncode, 0, result.stderr)
+UnboundLocalError: local variable 'result' referenced before assignment
+
+======================================================================
+ERROR: test_package_has_no_runtime_dependencies (test_installed.InstalledPackageTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/tests/test_installed.py", line 59, in test_package_has_no_runtime_dependencies
+    self.assertFalse([r for r in (requires("obelisk") or []) if "extra ==" not in r])
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 586, in requires
+    return distribution(distribution_name).requires
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 524, in distribution
+    return Distribution.from_name(distribution_name)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/importlib/metadata.py", line 187, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: obelisk
+
+======================================================================
+ERROR: test_python_interface_reports_version_and_help (test_installed.InstalledPackageTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/tests/test_installed.py", line 74, in test_python_interface_reports_version_and_help
+    self.assertEqual(obelisk.__version__, version("obelisk"))
+AttributeError: module 'obelisk' has no attribute '__version__'
+
+======================================================================
+ERROR: test_console_example_writes_a_synthetic_reading (test_installed.InstalledWindowTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/tests/test_installed.py", line 108, in test_console_example_writes_a_synthetic_reading
+    result = subprocess.run(
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 505, in run
+    with Popen(*popenargs, **kwargs) as process:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 951, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1821, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: '/Library/Developer/CommandLineTools/usr/bin/obelisk'
+
+======================================================================
+ERROR: test_invalid_input_exits_without_a_result (test_installed.InstalledWindowTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/tests/test_installed.py", line 151, in test_invalid_input_exits_without_a_result
+    payload = json.loads(result.stderr)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+FAIL: test_module_help_explains_current_scope (test_installed.InstalledPackageTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/tests/test_installed.py", line 19, in test_module_help_explains_current_scope
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 1 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: No module named obelisk
+
+
+======================================================================
+FAIL: test_no_arguments_shows_help (test_installed.InstalledPackageTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/tests/test_installed.py", line 40, in test_no_arguments_shows_help
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 1 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: No module named obelisk
+
+
+======================================================================
+FAIL: test_unknown_application_is_rejected (test_installed.InstalledPackageTests) (argument='run')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/tests/test_installed.py", line 49, in test_unknown_application_is_rejected
+    self.assertEqual(result.returncode, 2)
+AssertionError: 1 != 2
+
+======================================================================
+FAIL: test_unknown_application_is_rejected (test_installed.InstalledPackageTests) (argument='fed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/tests/test_installed.py", line 49, in test_unknown_application_is_rejected
+    self.assertEqual(result.returncode, 2)
+AssertionError: 1 != 2
+
+======================================================================
+FAIL: test_unknown_application_is_rejected (test_installed.InstalledPackageTests) (argument='--unknown')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/tests/test_installed.py", line 49, in test_unknown_application_is_rejected
+    self.assertEqual(result.returncode, 2)
+AssertionError: 1 != 2
+
+======================================================================
+FAIL: test_contradictory_input_writes_no_verdict (test_installed.InstalledWindowTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/flow-test-run-f86d00/package/tests/test_installed.py", line 131, in test_contradictory_input_writes_no_verdict
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 1 != 0 : /Library/Developer/CommandLineTools/usr/bin/python3: No module named obelisk
+
+
+----------------------------------------------------------------------
+Ran 179 tests in 40.040s
+
+FAILED (failures=6, errors=13, skipped=31)

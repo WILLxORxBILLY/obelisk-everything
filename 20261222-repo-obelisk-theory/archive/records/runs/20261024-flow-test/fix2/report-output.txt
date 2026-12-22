@@ -1,0 +1,134 @@
+law of motion: a declared synthetic law under test (not ruled by Will; not a truth about systems)
+drawings: tent, sector, sweep (tent = default selection for testing; not a ruling)
+
+A. One cell: exact sections vs closed forms (tent, sweep); error estimate
+  (0.8, 0.8): tent 0.1703244850 (closed 0.1703244850, diff -8.3e-17);  sweep 0.4155917433 (closed 0.4155917433, diff +5.6e-17)
+  (2.0, 0.6): tent 0.4706054773 (closed 0.4706054773, diff -5.6e-16);  sweep 0.9223867355 (closed 0.9223867355, diff -1.2e-15)
+  (3.0, 0.9): tent 0.9481957295 (closed 0.9481957295, diff -2.1e-15);  sweep 2.5696104268 (closed 2.5696104268, diff -3.1e-15)
+  (1.6, 0.6): tent 0.3406489699 (closed 0.3406489699, diff -2.8e-16);  sweep 0.6676719811 (closed 0.6676719811, diff -2.2e-16)
+  (3.0, 0.0): tent 0.5324892358 (closed 0.5324892358, diff +1.1e-16);  sweep 0.5324892358 (closed 0.5324892358, diff +1.1e-16)
+  (0.25, 0.875): tent 0.0285355523 (closed 0.0285355523, diff -3.5e-18);  sweep 0.0753516929 (closed 0.0753516929, diff +1.4e-17)
+  [section A: 0 s]
+
+B. #17 examples (packet: sections 240-gon/800 slices; quadrature for the sector)
+  {o}      tent 0.94820 (+-0.0e+00)  sector 2.09580 (+-0.0e+00)  sweep 2.56961 (+-0.0e+00)
+  {o,p}    tent 0.94820 (+-0.0e+00)  sector 2.09580 (+-0.0e+00)  sweep 2.56961 (+-0.0e+00)
+  {o,p'}   tent 0.97452 (+-1.1e-05)  sector 2.09580 (+-0.0e+00)  sweep 2.56961 (+-0.0e+00)
+  {o2}     tent 0.48002 (+-0.0e+00)  sector 0.76942 (+-0.0e+00)  sweep 0.93242 (+-0.0e+00)
+  {o2,p'}  tent 0.52546 (+-2.8e-06)  sector 0.77447 (+-2.7e-10)  sweep 0.93242 (+-0.0e+00)
+  packet: tent {o} 0.9481, {o,p} 0.9481, {o,p'} 0.9744, {o2} 0.4799, {o2,p'} 0.5253; sector 2.0958 x3, 0.7694 -> 0.7745; sweep unchanged
+  tent rise 0.02632 (packet sections 0.0263, targeted MC 0.0262 +- 0.0007)
+  polygon check (64-gon, 40 slices): tent {o,p'} 0.97411, sweep 2.56833
+  doubling distance from A, (0.8,0,0.8) -> (1.6,0,0.6): tent x2.0000  sector x7.1534  sweep x1.6066   (packet 2.000, 7.153, 1.607)
+  [section B: 4 s]
+
+C. Reach from A (#19 R1, R2): grid n x n over tilts 45-90 degrees
+  n=90: one cell (0.8,0,0.8) tent 0.17025/0.17032  sector 0.06641/0.06651  sweep 0.41529/0.41559   (19 s)
+  n=180: one cell (0.8,0,0.8) tent 0.17030/0.17032  sector 0.06648/0.06651  sweep 0.41565/0.41559   (74 s)
+  two cells {o, p'} n=90: tent 0.96728 (sections 0.97452); sector 2.08457 (quadrature 2.09580)
+  #10 move, n=90, tent  : gained +0.00000, lost -0.02200, net -0.02200   closed-form net -0.02229
+  #10 move, n=90, sector: gained +0.00217, lost -0.00110, net +0.00107   closed-form net +0.00103
+  #10 move, n=90, sweep : gained +0.00000, lost -0.06548, net -0.06548   closed-form net -0.06518
+  #10 move, n=180, tent  : gained +0.00000, lost -0.02226, net -0.02226   closed-form net -0.02229
+  #10 move, n=180, sector: gained +0.00209, lost -0.00111, net +0.00098   closed-form net +0.00103
+  #10 move, n=180, sweep : gained +0.00000, lost -0.06514, net -0.06514   closed-form net -0.06518
+  packet (90x90 whole hemisphere): tent gained 0, lost 0.02100; sector gained 0.00234, lost 0.00107, net +0.00127
+  [section C: 280 s]
+
+D. Two cells at (2, 0.6), by angle: union gap (rising = attraction)
+  angle       tent     sector      sweep
+    10    0.59142   0.94028   1.19282
+    30    0.74868   1.21101   1.54650
+    60    0.86795   1.40898   1.75044
+    90    0.91911   1.47767   1.81913
+   120    0.93761   1.49943   1.84089
+   150    0.94119   1.50329   1.84475
+   157    0.94121   1.50331   1.84477
+   180    0.94121   1.50331   1.84477
+  sum of the two alone: 0.94121   1.50331   1.84477;  wedges separate at 2 arccos(1/5) = 156.93 deg
+  packet (48-gon tent; quadrature sector): tent 0.5882 0.7448 0.8639 0.9149 0.9333 0.9368 0.9368; sector 0.9403 1.2110 1.4090 1.4777 1.4994 1.5033 1.5033
+  [section D: 1 s]
+
+E. Lone cell: start direction, off 'toward the surface' / off 'toward the apex' (packet values in brackets)
+  tent   (0.25,0.875) 5.4/77.0 [5.4/77.0]  (0.8,0.8) 8.7/67.7 [8.7/67.7]  (2.0,0.6) 9.4/65.7 [9.4/65.7]  (0.9,0.3) 2.2/85.1 [2.2/85.1]  (3.0,0.5) 9.9/64.4 [9.9/64.4]
+  sector (0.25,0.875) 14.6/56.9 [14.6/56.9]  (0.8,0.8) 15.4/43.7 [15.4/43.7]  (2.0,0.6) 14.1/70.4 [14.1/70.4]  (0.9,0.3) 7.1/75.8 [7.1/75.8]  (3.0,0.5) 27.2/81.6 [27.2/81.6]
+  sweep  (0.25,0.875) 7.7/79.3 [7.7/79.3]  (0.8,0.8) 17.5/76.6 [17.5/76.6]  (2.0,0.6) 26.7/83.0 [26.7/83.0]  (0.9,0.3) 6.3/89.1 [6.3/89.1]  (3.0,0.5) 31.1/85.6 [31.1/85.6]
+  inward-and-down on a grid of 112 starts (h 0.02-0.92, departure 0.01-3): violations tent 0, sector 0, sweep 0
+  [section E: 0 s]
+
+F. Landing map (height on the surface; rim = the floor's rim), max_step 0.005, RK2; packet Euler 0.02 in brackets
+  tent (columns r = [0.3, 0.6, 1.0, 1.5, 2.0, 3.0]; 0 s)
+    h=0.9: 0.793 0.627 0.403 0.124  rim   rim    [0.779 0.622 0.389 0.121 0 0]   landing times  0.47  1.04  1.78  2.71  4.86  8.39
+    h=0.7:   in  0.543 0.324 0.047  rim   rim    [- 0.537 0.321 0.041 0 0]   landing times   -    0.84  1.61  2.55  4.99  8.43
+    h=0.5:   in  0.449 0.238  rim   rim   rim    [- 0.442 0.233 0 0 0]   landing times   -    0.51  1.40  2.93  5.09  8.45
+    h=0.3:   in    in  0.146  rim   rim   rim    [- - 0.140 0 0 0]   landing times   -     -    1.11  3.23  5.16  8.47
+    h=0.1:   in    in  0.050  rim   rim   rim    [- - 0.043 0 0 0]   landing times   -     -    0.66  3.34  5.19  8.48
+  sector (columns r = [0.3, 0.6, 1.0, 1.5, 2.0, 3.0]; 87 s)
+    h=0.9: 0.820 0.706 0.552 0.353  rim   rim    [0.811 0.696 0.549 0.351 0 0]   landing times 11.30  7.75  5.25  3.69  4.07  8.09
+    h=0.7:   in  0.573 0.422 0.222  rim   rim    [- 0.572 0.416 0.214 0 0]   landing times   -    4.04  3.61  2.87  4.60  8.24
+    h=0.5:   in  0.452 0.288 0.056  rim   rim    [- 0.447 0.290 0.051 0 0]   landing times   -    1.67  2.42  2.17  4.91  8.36
+    h=0.3:   in    in  0.163  rim   rim   rim    [- - 0.160 0 0 0]   landing times   -     -    1.52  3.10  5.10  8.44
+    h=0.1:   in    in  0.051  rim   rim   rim    [- - 0.045 0 0 0]   landing times   -     -    0.73  3.33  5.18  8.48
+  sweep (columns r = [0.3, 0.6, 1.0, 1.5, 2.0, 3.0]; 0 s)
+    h=0.9: 0.790 0.608 0.348 0.001  rim   rim    [0.776 0.606 0.343 0 0 0]   landing times  0.19  0.45  0.93  1.86  4.70  8.20
+    h=0.7:   in  0.535 0.287  rim   rim   rim    [- 0.529 0.274 0 0 0]   landing times   -    0.42  0.95  2.59  4.86  8.30
+    h=0.5:   in  0.448 0.217  rim   rim   rim    [- 0.441 0.214 0 0 0]   landing times   -    0.30  0.95  2.94  5.00  8.38
+    h=0.3:   in    in  0.138  rim   rim   rim    [- - 0.132 0 0 0]   landing times   -     -    0.88  3.18  5.11  8.44
+    h=0.1:   in    in  0.049  rim   rim   rim    [- - 0.042 0 0 0]   landing times   -     -    0.61  3.33  5.18  8.48
+  [section F: 87 s]
+
+G. Finite time (#20 W2): pull size at departure d, h = 0.5; ratio per tenfold of d
+  tent   0.26845  0.09320  0.02978  0.00943  0.00298   ratios 2.880, 3.130, 3.159, 3.163
+  sector 0.08482  0.02382  0.00746  0.00236  0.00075   ratios 3.562, 3.192, 3.165, 3.164
+  sweep  0.48893  0.16373  0.05213  0.01650  0.00522   ratios 2.986, 3.140, 3.160, 3.163
+  tent asymptote (2/3) sqrt(d/t) at d=1e-3, 1e-5: 0.02981, 0.002981
+  landing time from (0.8, 0.8) under gradient speed, by max_step:
+    tent   1.32628  1.32613  1.32600
+    sector 4.97514  4.97131  4.97030
+    sweep  0.67120  0.67093  0.67081
+  gradient x departure from (0.8, 0.8), tent: landed None; departure at t = 1, 10, 100, 399: 3.01e-01, 1.67e-02, 2.18e-04, 1.49e-05
+  [section G: 0 s]
+
+H. Tucked cell (#20 W4): o = (3,0,0.9) covers p = (2,0,0.6)
+  tent   gradient on o (0.3331, 0.0000, 0.5125);  on p (0.0, 0.0, 0.0)
+  sector gradient on o (0.9357, 0.0000, 2.5540);  on p (0.0, 0.0, 0.0)
+  sweep  gradient on o (0.9028, 0.0000, 4.0438);  on p (0.0, 0.0, 0.0)
+  packet: tent o (0.3333, 0, 0.5222) at difference step 0.02, p (0,0,0); sector o (0.9357, 0, 2.554), p (0,0,0)
+  [section H: 0 s]
+
+I. Attraction around the axis: azimuthal velocity of cell 2 toward cell 1 (negative = toward)
+  tent   60 deg -0.07326 (full (-0.0902, -0.3027, -0.3935));  120 deg -0.00839 (full (0.1697, -0.2771, -0.4481))
+  sector 60 deg -0.10619 (full (-0.2359, -0.621, -1.0214));  120 deg -0.00929 (full (0.3458, -0.5804, -1.1203))
+  sweep  60 deg -0.10619 (full (-0.2173, -0.5887, -1.8217));  120 deg -0.00929 (full (0.3272, -0.5481, -1.9206))
+  packet: tent -0.0690, -0.0076; sector -0.1062, -0.0093
+
+I2. Sign of the azimuthal pull on a grid: h in {0.3, 0.6, 0.85}, r in {1.2, 2, 3}, angle in {30, 60, 90, 120}
+  tent   toward 35, away 0 (largest 0.00e+00), none 1 (wedges apart)
+  sector toward 35, away 0 (largest 0.00e+00), none 1 (wedges apart)
+  sweep  toward 35, away 0 (largest 0.00e+00), none 1 (wedges apart)
+  [section I: 59 s]
+
+J. Two cells from (2,0,0.6) and 60 degrees round, until both land; max_step 0.01, RK2
+  tent   status landed, 285 steps, 219 s; separation 60.0, 56.4, 54.0, 53.6, 53.6, 53.6, 53.6, end 53.60
+         a: r 1.0000, h 0.0000, landed at t 5.221; b: r 1.0000, h 0.0000, landed at t 5.221
+  sector status landed, 291 steps, 16 s; separation 60.0, 57.8, 55.8, 55.3, 55.3, 55.3, 55.3, end 55.34
+         a: r 1.0000, h 0.0000, landed at t 4.889; b: r 1.0000, h 0.0000, landed at t 4.889
+  sweep  status landed, 350 steps, 322 s; separation 60.0, 58.2, 56.5, 55.7, 55.7, 55.7, 55.7, end 55.70
+         a: r 1.0000, h 0.0000, landed at t 5.071; b: r 1.0000, h 0.0000, landed at t 5.071
+  packet: tent 60 -> 56.8 -> 54.5 -> 53.4 -> 53.4; sector 60 -> 58.1 -> 56.6 -> 55.3 -> 55.2; both on the floor's rim
+  [section J: 558 s]
+
+K. A planted world driven by the flow (tent), three cells, read end to end under all three drawings
+  generated in 218 s; law: a declared synthetic law under test (not ruled by Will; not a truth about systems); scale 0.46182 (tent gap at the first record)
+  t=0.00: c1 h 0.645 d 0.615 az 350.6; c2 h 0.429 d 0.050 az 124.5; c3 h 0.505 d 1.101 az 231.3
+  t=0.20: c1 h 0.570 d 0.480 az 350.5; c2 h 0.410 d 0.011 az 124.5; c3 h 0.424 d 0.958 az 231.4
+  t=0.40: c1 h 0.502 d 0.356 az 350.5; c2 h 0.404 d 0.000 az 124.5; c3 h 0.348 d 0.820 az 231.4
+  t=0.60: c1 h 0.444 d 0.246 az 350.5; c2 h 0.404 d 0.000 az 124.5; c3 h 0.276 d 0.690 az 231.4
+  t=0.80: c1 h 0.395 d 0.153 az 350.5; c2 h 0.404 d 0.000 az 124.5; c3 h 0.210 d 0.568 az 231.4
+  landed: {'c1': None, 'c2': 0.36927138609637683, 'c3': None}
+  window 0 (L2 0.389, planted sign tent 1): tent gap 0.4618->0.3591 L3 +0.1820 V +0.0708 [reading];  sector gap 0.5012->0.3801 L3 +0.2077 V +0.0808 [reading];  sweep gap 0.8608->0.6089 L3 +0.3530 V +0.1372 [reading]
+  window 1 (L2 0.283, planted sign tent 1): tent gap 0.3591->0.2721 L3 +0.1586 V +0.0448 [reading];  sector gap 0.3801->0.2837 L3 +0.1727 V +0.0488 [reading];  sweep gap 0.6089->0.4207 L3 +0.2895 V +0.0818 [reading]
+  window 2 (L2 0.517, planted sign tent 1): tent gap 0.2721->0.1990 L3 +0.1365 V +0.0706 [reading];  sector gap 0.2837->0.2070 L3 +0.1425 V +0.0736 [reading];  sweep gap 0.4207->0.2817 L3 +0.2313 V +0.1195 [reading]
+  window 3 (L2 0.324, planted sign tent 1): tent gap 0.1990->0.1400 L3 +0.1134 V +0.0367 [reading];  sector gap 0.2070->0.1466 L3 +0.1157 V +0.0375 [reading];  sweep gap 0.2817->0.1821 L3 +0.1775 V +0.0575 [reading]
+  [section K: 218 s]
+exit 0

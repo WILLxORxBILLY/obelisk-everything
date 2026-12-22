@@ -1,0 +1,51 @@
+test_components_split_far_cells (test_regions.ManyCellTests) ... ok
+test_example_1_tucked_and_lowered (test_regions.ManyCellTests) ... ok
+test_example_2_neighbour_on_the_line_of_sight (test_regions.ManyCellTests) ... ok
+test_polygon_sections_agree (test_regions.ManyCellTests) ... ok
+test_polygon_union_area (test_regions.ManyCellTests) ... ok
+test_union_by_angle_rises_to_the_sum (test_regions.ManyCellTests) ... ok
+test_drawing_names (test_regions.MembershipTests) ... ok
+test_sweep_contains_tent (test_regions.MembershipTests) ... ok
+test_sweep_hangs_straight_down (test_regions.MembershipTests) ... ok
+test_closed_forms_from_the_record (test_regions.OneCellTests) ... ok
+test_doubling_distance_from_a (test_regions.OneCellTests) ... ok
+test_sections_match_closed_forms (test_regions.OneCellTests) ... ok
+test_wedge_is_arccos_one_over_r_at_every_height (test_regions.OneCellTests) ... ok
+test_gap_by_reach_one_cell (test_regions.ReachTests) ... ok
+test_reach_is_star_shaped_union (test_regions.ReachTests) ... ok
+test_sector_reach_is_exact (test_regions.ReachTests) ... ok
+test_window_split_of_the_10_move (test_regions.ReachTests) ... ok
+test_activation_scales_time_only (test_flow.FiniteTimeTests) ... ok
+test_departure_weighted_speed_never_lands (test_flow.FiniteTimeTests) ... ok
+test_gradient_speed_lands_in_finite_time (test_flow.FiniteTimeTests) ... ok
+test_pull_goes_as_the_square_root_of_departure (test_flow.FiniteTimeTests) ... ok
+test_the_law_is_declared_not_claimed (test_flow.LabelTests) ... ok
+test_landing_converges_with_the_step (test_flow.OneCellTests) ... ok
+test_landing_map_tent_and_sweep (test_flow.OneCellTests) ... ok
+test_lone_cell_heads_inward_and_down (test_flow.OneCellTests) ... ok
+test_path_stays_outside_lowers_and_keeps_its_azimuth (test_flow.OneCellTests) ... ok
+test_sector_lands_higher_and_sweep_lower (test_flow.OneCellTests) ... ok
+test_tent_gradient_is_the_closed_form_derivative (test_flow.OneCellTests) ... ok
+test_a_tucked_cell_is_frozen (test_flow.TwoCellTests) ... ok
+test_neighbours_attract_around_the_axis (test_flow.TwoCellTests) ... ok
+test_two_cells_land_before_they_meet (test_flow.TwoCellTests) ... FAIL
+test_asymptotic_speed_law_never_lands (test_flow_world.FlowWorldTests) ... ok
+test_every_drawing_can_drive (test_flow_world.FlowWorldTests) ... ok
+test_inoperative_window_gives_no_reading (test_flow_world.FlowWorldTests) ... ok
+test_overlapping_world (test_flow_world.FlowWorldTests) ... ok
+test_read_drawings_window_reports_all_three_tent_first (test_flow_world.FlowWorldTests) ... ok
+test_tent_driven_world_reads_end_to_end (test_flow_world.FlowWorldTests) ... ok
+
+======================================================================
+FAIL: test_two_cells_land_before_they_meet (test_flow.TwoCellTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/loving-vaughan-7a9d78/package/tests/test_flow.py", line 206, in test_two_cells_land_before_they_meet
+    self.assertTrue(all(y <= x + 1e-9 for x, y in zip(sep, sep[1:])), d)
+AssertionError: False is not true : sector
+
+----------------------------------------------------------------------
+Ran 37 tests in 581.544s
+
+FAILED (failures=1)
+exit 1

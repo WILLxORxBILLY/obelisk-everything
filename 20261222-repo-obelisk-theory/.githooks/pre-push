@@ -1,0 +1,19 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# pre-push (tracker #236): refuse a push to main that GitHub would fail for a reason known locally.
+# In force only where `git config core.hooksPath .githooks` has been run. Push main with
+# `sh .github/scripts/push_main.sh <commit>`: it runs the full local checks and waits for GitHub's result.
+remote="$1"
+top=$(git rev-parse --show-toplevel)
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$remote_ref" = "refs/heads/main" ] || continue
+  if [ "$(git rev-parse HEAD)" != "$local_sha" ]; then
+    echo "pre-push: refused. Push main from the commit you have checked out, with sh .github/scripts/push_main.sh <commit>" >&2
+    exit 1
+  fi
+  python3 "$top/.github/scripts/check_ci_parity.py" "$top" --remote "$remote" >&2 || {
+    echo "pre-push: refused. GitHub would fail this push (see above)." >&2
+    exit 1
+  }
+done
+exit 0

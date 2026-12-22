@@ -1,0 +1,72 @@
+A. lone cell at the start: direction of motion in the (r, h) plane (deg below 'straight inward'), pull size
+   start (r,h)     tent dir/pull     sector dir/pull    sweep dir/pull
+   (0.95,0.10)   45.51/0.1523   43.44/0.1312   46.52/0.1721
+   (1.10,0.10)   46.81/0.2800   40.68/0.2932   50.61/0.3353
+   (1.40,0.10)   48.72/0.3870   54.45/0.4898   57.08/0.5214
+   (1.90,0.10)   50.73/0.4638   63.39/0.7285   64.40/0.7541
+   (2.90,0.10)   52.86/0.5249   72.15/1.1476   72.50/1.1694
+   (0.75,0.30)   45.65/0.1712   43.01/0.0909   46.72/0.2426
+   (0.90,0.30)   47.24/0.3086   37.94/0.2127   51.25/0.4653
+   (1.20,0.30)   49.41/0.4161   32.11/0.4871   58.12/0.7126
+   (1.70,0.30)   51.52/0.4882   57.41/0.8058   65.57/1.0208
+   (2.70,0.30)   53.57/0.5421   71.01/1.3839   73.48/1.5735
+   (0.55,0.50)   45.89/0.1995   42.25/0.0559   46.95/0.3560
+   (0.70,0.50)   47.92/0.3481   35.87/0.1414   51.89/0.6614
+   (1.00,0.50)   50.41/0.4530   30.36/0.3730   58.95/0.9795
+   (1.50,0.50)   52.55/0.5168   43.32/0.8461   66.26/1.3661
+   (2.50,0.50)   54.42/0.5613   67.89/1.5541   73.86/2.0564
+   (0.35,0.70)   46.41/0.2490   40.57/0.0272   47.43/0.5558
+   (0.50,0.70)   49.21/0.4082   32.53/0.0829   52.98/0.9699
+   (0.80,0.70)   52.00/0.5019   29.09/0.2797   60.05/1.3556
+   (1.30,0.70)   53.97/0.5514   29.90/0.9101   66.93/1.8125
+   (2.30,0.70)   55.45/0.5828   63.49/1.7021   74.03/2.6314
+   (0.15,0.90)   48.45/0.3746   34.40/0.0069   49.40/1.0347
+   (0.30,0.90)   52.55/0.5168   29.07/0.0417   55.97/1.5217
+   (0.60,0.90)   54.91/0.5717   31.03/0.2149   62.19/1.9094
+   (1.10,0.90)   56.06/0.5946   32.94/0.8223   67.95/2.3963
+   (2.10,0.90)   56.74/0.6072   58.66/1.8803   74.21/3.3166
+   smallest pairwise direction gap over the 25 starts (deg): {'tent-sector': 1.92, 'tent-sweep': 0.95, 'sector-sweep': 0.35}
+   smallest pairwise |log speed ratio| over the 25 starts: {'tent-sector': 0.046, 'tent-sweep': 0.123, 'sector-sweep': 0.019}
+
+B. lone cell observed at two moments 0.25 apart (the flow world's default interval):
+   predicted end (r,h) under each drawing; smallest pairwise end-point distance; same with the time scale free
+   (0.95,0.10)  tent (0.9303,0.0801)  sector (0.9318,0.0825)  sweep (0.9293,0.0787)
+   (1.10,0.10)  tent (1.0572,0.0550)  sector (1.0520,0.0582)  sweep (1.0548,0.0475)
+   (1.40,0.10)  tent (1.3392,0.0318)  sector (1.3363,0.0117)  sweep (1.3367,0.0087)
+   (1.90,0.10)  tent (1.8282,0.0134)  sector (1.8263,0.0000)  sweep (1.8264,0.0000)
+   (2.90,0.10)  tent (2.8214,0.0008)  sector (2.8201,0.0000)  sweep (2.8201,0.0008)
+   (0.75,0.30)  tent (0.7289,0.2786)  sector (0.7362,0.2868)  sweep (0.7260,0.2752)
+   (0.90,0.30)  tent (0.8536,0.2508)  sector (0.8629,0.2699)  sweep (0.8419,0.2323)
+   (1.20,0.30)  tent (1.1355,0.2262)  sector (1.1113,0.2415)  sweep (1.1193,0.1811)
+   (1.70,0.30)  tent (1.6256,0.2080)  sector (1.6050,0.1484)  sweep (1.6091,0.1186)
+   (2.70,0.30)  tent (2.6201,0.1931)  sector (2.6060,0.0322)  sweep (2.6073,0.0202)
+   (0.55,0.50)  tent (0.5272,0.4768)  sector (0.5408,0.4915)  sweep (0.5254,0.4746)
+   (0.70,0.50)  tent (0.6489,0.4448)  sector (0.6738,0.4804)  sweep (0.6260,0.4141)
+   (1.00,0.50)  tent (0.9312,0.4189)  sector (0.9295,0.4573)  sweep (0.8964,0.3470)
+   (1.50,0.50)  tent (1.4228,0.4013)  sector (1.3608,0.3775)  sweep (1.3863,0.2701)
+   (2.50,0.50)  tent (2.4188,0.3881)  sector (2.3811,0.1994)  sweep (2.3874,0.1513)
+   (0.35,0.70)  tent (0.3255,0.6749)  sector (0.3451,0.6958)  sweep (0.3255,0.6745)
+   (0.50,0.70)  tent (0.4422,0.6358)  sector (0.4836,0.6893)  sweep (0.4106,0.5961)
+   (0.80,0.70)  tent (0.7260,0.6087)  sector (0.7457,0.6695)  sweep (0.6682,0.5055)
+   (1.30,0.70)  tent (1.2201,0.5929)  sector (1.1402,0.6101)  sweep (1.1585,0.4138)
+   (2.30,0.70)  tent (2.2177,0.5824)  sector (2.1460,0.3850)  sweep (2.1636,0.2767)
+   (0.15,0.90)  tent (0.1258,0.8742)  sector (0.1486,0.8990)  sweep (0.1260,0.8740)
+   (0.30,0.90)  tent (0.2321,0.8190)  sector (0.2913,0.8952)  sweep (0.2102,0.7898)
+   (0.60,0.90)  tent (0.5202,0.7928)  sector (0.5588,0.8757)  sweep (0.4358,0.6554)
+   (1.10,0.90)  tent (1.0177,0.7818)  sector (0.9604,0.8139)  sweep (0.9266,0.5484)
+   (2.10,0.90)  tent (2.0169,0.7757)  sector (1.8984,0.5829)  sweep (1.9364,0.3960)
+   smallest end-point distance: {'tent-sector': (0.00155, (2.9, 0.1)), 'tent-sweep': (0.0003, (0.14999999999999997, 0.9)), 'sector-sweep': (9e-05, (1.9, 0.1))}
+   smallest displacement-direction gap (deg), time scale free: {'tent-sector': (0.25, (2.9, 0.1)), 'tent-sweep': (0.47, (2.9, 0.1)), 'sector-sweep': (0.03, (1.9, 0.1))}
+
+[6.3 s]
+
+C. the same 25 starts, informative windows only (no drawing lands or reaches the floor within 0.25):
+   informative starts: 19 of 25
+   tent-sector: end-point distance min 0.0028 median 0.0640 max 0.2263; direction gap, time free: min 1.31 median 10.62 max 23.90 deg; noise at which one window errs 5% (two-way, end point only, sigma = d/3.29): min-case 0.0008, median-case 0.0194
+   tent-sweep: end-point distance min 0.0018 median 0.0908 max 0.3882; direction gap, time free: min 0.51 median 6.97 max 18.44 deg; noise at which one window errs 5% (two-way, end point only, sigma = d/3.29): min-case 0.0005, median-case 0.0276
+   sector-sweep: end-point distance min 0.0031 median 0.0818 max 0.2676; direction gap, time free: min 1.02 median 12.48 max 34.33 deg; noise at which one window errs 5% (two-way, end point only, sigma = d/3.29): min-case 0.0009, median-case 0.0249
+
+D. do the three gaps of a lone cell fix its place? smallest singular value of d(gaps)/d(r, h) at the 25 starts
+   smallest 0.0051 at (0.35000000000000003, 0.7), median 0.1250, largest 0.5094
+
+[12.5 s total]

@@ -1,0 +1,45 @@
+p: (x, y, h) = (0.25, 0.0, 0.875)
+  tilt_deg              63.43494882
+  s                     0.27950850
+  departure             0.12500000
+  interior              0.19550111
+  shadow                0.02853555
+  sector                0.00118533
+  minkowski             0.07535169
+  sector_quadrature     0.00118533
+  mc_shadow             0.02770667
+  mc_shadow_se          0.00060569
+  mc_sector             0.00112000
+  mc_sector_se          0.00012218
+q = (p+B)/2: (x, y, h) = (0.625, 0.0, 0.4375)
+  tilt_deg              48.01278750
+  s                     0.84085150
+  departure             0.06250000
+  interior              0.01869304
+  shadow                0.00624287
+  sector                0.00222029
+  minkowski             0.01016905
+  sector_quadrature     0.00222029
+  mc_shadow             0.00621333
+  mc_shadow_se          0.00028760
+  mc_sector             0.00225333
+  mc_sector_se          0.00017328
+
+sign of the change p -> q (negative = gap shrank):
+  shadow     -0.02229268  (shrinks)
+  minkowski  -0.06518265  (shrinks)
+  sector     +0.00103497  (grows)
+
+sector gap along the whole segment from p toward B (fraction lam of the way):
+  lam=0.0  s=0.2795  departure=0.1250  shadow=0.028536  sector=0.001185
+  lam=0.1  s=0.3883  departure=0.1125  shadow=0.021183  sector=0.001650
+  lam=0.2  s=0.5000  departure=0.1000  shadow=0.015918  sector=0.002030
+  lam=0.3  s=0.6130  departure=0.0875  shadow=0.011914  sector=0.002268
+  lam=0.4  s=0.7267  departure=0.0750  shadow=0.008765  sector=0.002335
+  lam=0.5  s=0.8409  departure=0.0625  shadow=0.006243  sector=0.002220
+  lam=0.6  s=0.9552  departure=0.0500  shadow=0.004215  sector=0.001931
+  lam=0.7  s=1.0698  departure=0.0375  shadow=0.002599  sector=0.001491
+  lam=0.8  s=1.1845  departure=0.0250  shadow=0.001349  sector=0.000948
+  lam=0.9  s=1.2993  departure=0.0125  shadow=0.000457  sector=0.000386
+
+external report's four volumes reproduced to 1e-8: True

@@ -1,0 +1,41 @@
+(1) V_point = 0.0299712505712; shadow_gap_one_cell(0.3, 0.9/0.7) = 0.0299712505712
+    identical: (r sin a - h a)/3 with a = arccos(h/r) is t (sqrt(R^2-1) - arccos(1/R))/3, R = r/t
+(2) displayed R formula gives 0.023030; the numbers quoted (R = 0.173030, T = 1.126970) solve R+T = s^2, R^2+T^2 = s^2,
+    i.e. R = (s^2 - s sqrt(2 - s^2))/2 = 0.173030: typo ('1' for 's^2') in the displayed formula; numbers consistent.
+    below-floor piece recomputed: 0.160572 (paste: 0.160572). Irrelevant to the repo: it lies below the floor, inside the cone directions.
+(3) fraction of sampled Sec(p) points (outside K) that lie outside the tent conv(K ∪ {p}):
+        s   tilt  beta(s)   regime  outside
+     0.50     50    114.3        1    0.000
+     0.50     60    114.3        1    0.000
+     0.50     70    114.3        1    0.000
+     0.50     80    114.3        1    0.000
+     0.50     88    114.3        1    0.000
+     0.90     50     95.5        1    0.000
+     0.90     60     95.5        1    0.000
+     0.90     70     95.5        1    0.000
+     0.90     80     95.5        1    0.000
+     0.90     88     95.5        1    0.004
+     1.14     50     81.3        1    0.000
+     1.14     60     81.3        1    0.000
+     1.14     70     81.3        1    0.000
+     1.14     80     81.3        1    0.008
+     1.14     88     81.3        2    0.022
+     1.30     50     68.2        1    0.000
+     1.30     60     68.2        1    0.001
+     1.30     70     68.2        2    0.018
+     1.30     80     68.2        2    0.054
+     1.30     88     68.2        2    0.083
+     1.40     50     53.1        1    0.002
+     1.40     60     53.1        2    0.025
+     1.40     70     53.1        2    0.063
+     1.40     80     53.1        2    0.121
+     1.40     88     53.1        2    0.170
+(3b) max over fan directions of (s - tent reach)/s, i.e. how far the sector pokes out of the tent:
+    s=0.90 tilt=88: max relative excess 0.0938 at (tilt 65.5, az 24.8)
+    s=1.14 tilt=80: max relative excess 0.1114 at (tilt 63.7, az 19.4)
+    s=1.14 tilt=88: max relative excess 0.1171 at (tilt 63.9, az -25.6)
+    s=1.30 tilt=60: max relative excess 0.0287 at (tilt 50.7, az -19.6)
+    s=1.30 tilt=70: max relative excess 0.0558 at (tilt 52.8, az -26.8)
+    s=1.40 tilt=50: max relative excess 0.0116 at (tilt 45.6, az 21.1)
+    so for the floor-clipped sector the 'sector inside the tent' region is smaller than theta <= beta(s);
+    the beta(s) boundary belongs to the unclipped hull with its below-floor cap.

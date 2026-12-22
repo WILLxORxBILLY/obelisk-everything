@@ -1,0 +1,77 @@
+law of motion: a declared synthetic law under test (not ruled by Will; not a truth about systems)
+drawings: tent, sector, sweep (tent = default selection for testing; not a ruling)
+
+A. One cell: exact sections vs closed forms (tent, sweep); error estimate
+  (0.8, 0.8): tent 0.1703244850 (closed 0.1703244850, diff -8.3e-17);  sweep 0.4155917433 (closed 0.4155917433, diff +5.6e-17)
+  (2.0, 0.6): tent 0.4706054773 (closed 0.4706054773, diff -5.6e-16);  sweep 0.9223867355 (closed 0.9223867355, diff -1.2e-15)
+  (3.0, 0.9): tent 0.9481957295 (closed 0.9481957295, diff -2.1e-15);  sweep 2.5696104268 (closed 2.5696104268, diff -3.1e-15)
+  (1.6, 0.6): tent 0.3406489699 (closed 0.3406489699, diff -2.8e-16);  sweep 0.6676719811 (closed 0.6676719811, diff -2.2e-16)
+  (3.0, 0.0): tent 0.5324892358 (closed 0.5324892358, diff +1.1e-16);  sweep 0.5324892358 (closed 0.5324892358, diff +1.1e-16)
+  (0.25, 0.875): tent 0.0285355523 (closed 0.0285355523, diff -3.5e-18);  sweep 0.0753516929 (closed 0.0753516929, diff +1.4e-17)
+  [section A: 0 s]
+
+B. #17 examples (packet: sections 240-gon/800 slices; quadrature for the sector)
+  {o}      tent 0.94820 (+-8.0e-15)  sector 2.09580 (+-1.3e-15)  sweep 2.56961 (+-4.9e-15)
+  {o,p}    tent 0.94820 (+-8.0e-15)  sector 2.09580 (+-1.3e-15)  sweep 2.56961 (+-4.9e-15)
+  {o,p'}   tent 0.97452 (+-1.1e-05)  sector 2.09580 (+-1.3e-15)  sweep 2.56961 (+-4.9e-15)
+  {o2}     tent 0.48002 (+-0.0e+00)  sector 0.76942 (+-2.2e-16)  sweep 0.93242 (+-2.2e-15)
+  {o2,p'}  tent 0.52546 (+-2.8e-06)  sector 0.77447 (+-2.7e-10)  sweep 0.93242 (+-2.2e-15)
+  packet: tent {o} 0.9481, {o,p} 0.9481, {o,p'} 0.9744, {o2} 0.4799, {o2,p'} 0.5253; sector 2.0958 x3, 0.7694 -> 0.7745; sweep unchanged
+  tent rise 0.02632 (packet sections 0.0263, targeted MC 0.0262 +- 0.0007)
+  polygon check (64-gon, 40 slices): tent {o,p'} 0.97411, sweep 2.56833
+  doubling distance from A, (0.8,0,0.8) -> (1.6,0,0.6): tent x2.0000  sector x7.1534  sweep x1.6066   (packet 2.000, 7.153, 1.607)
+  [section B: 4 s]
+
+D. Two cells at (2, 0.6), by angle: union gap (rising = attraction)
+  angle       tent     sector      sweep
+    10    0.59142   0.94028   1.19282
+    30    0.74868   1.21101   1.54650
+    60    0.86795   1.40898   1.75044
+    90    0.91911   1.47767   1.81913
+   120    0.93761   1.49943   1.84089
+   150    0.94119   1.50329   1.84475
+   157    0.94121   1.50331   1.84477
+   180    0.94121   1.50331   1.84477
+  sum of the two alone: 0.94121   1.50331   1.84477;  wedges separate at 2 arccos(1/5) = 156.93 deg
+  packet (48-gon tent; quadrature sector): tent 0.5882 0.7448 0.8639 0.9149 0.9333 0.9368 0.9368; sector 0.9403 1.2110 1.4090 1.4777 1.4994 1.5033 1.5033
+  [section D: 1 s]
+
+E. Lone cell: start direction, off 'toward the surface' / off 'toward the apex' (packet values in brackets)
+  tent   (0.25,0.875) 5.4/77.0 [5.4/77.0]  (0.8,0.8) 8.7/67.7 [8.7/67.7]  (2.0,0.6) 9.4/65.7 [9.4/65.7]  (0.9,0.3) 2.2/85.1 [2.2/85.1]  (3.0,0.5) 9.9/64.4 [9.9/64.4]
+  sector (0.25,0.875) 14.6/56.9 [14.6/56.9]  (0.8,0.8) 15.4/43.7 [15.4/43.7]  (2.0,0.6) 14.1/70.4 [14.1/70.4]  (0.9,0.3) 7.1/75.8 [7.1/75.8]  (3.0,0.5) 27.2/81.6 [27.2/81.6]
+  sweep  (0.25,0.875) 7.7/79.3 [7.7/79.3]  (0.8,0.8) 17.5/76.6 [17.5/76.6]  (2.0,0.6) 26.7/83.0 [26.7/83.0]  (0.9,0.3) 6.3/89.1 [6.3/89.1]  (3.0,0.5) 31.1/85.6 [31.1/85.6]
+  inward-and-down on a grid of 112 starts (h 0.02-0.92, departure 0.01-3): violations tent 0, sector 0, sweep 0
+  [section E: 0 s]
+
+H. Tucked cell (#20 W4): o = (3,0,0.9) covers p = (2,0,0.6)
+  tent   gradient on o (0.3331, 0.0000, 0.5125);  on p (0.0, 0.0, 0.0)
+  sector gradient on o (0.9357, 0.0000, 2.5540);  on p (0.0, 0.0, 0.0)
+  sweep  gradient on o (0.9028, 0.0000, 4.0438);  on p (0.0, 0.0, 0.0)
+  packet: tent o (0.3333, 0, 0.5222) at difference step 0.02, p (0,0,0); sector o (0.9357, 0, 2.554), p (0,0,0)
+  [section H: 0 s]
+
+I. Attraction around the axis: azimuthal velocity of cell 2 toward cell 1 (negative = toward)
+  tent   60 deg -0.07326 (full (-0.0902, -0.3027, -0.3935));  120 deg -0.00839 (full (0.1697, -0.2771, -0.4481))
+  sector 60 deg -0.10619 (full (-0.2359, -0.621, -1.0214));  120 deg -0.00929 (full (0.3458, -0.5804, -1.1203))
+  sweep  60 deg -0.10619 (full (-0.2173, -0.5887, -1.8217));  120 deg -0.00929 (full (0.3272, -0.5481, -1.9206))
+  packet: tent -0.0690, -0.0076; sector -0.1062, -0.0093
+
+I2. Sign of the azimuthal pull on a grid: h in {0.3, 0.6, 0.85}, r in {1.2, 2, 3}, angle in {30, 60, 90, 120}
+  tent   toward 35, away 0 (largest 0.00e+00), none 1 (wedges apart)
+  sector toward 35, away 0 (largest 0.00e+00), none 1 (wedges apart)
+  sweep  toward 35, away 0 (largest 0.00e+00), none 1 (wedges apart)
+  [section I: 55 s]
+
+K. A planted world driven by the flow (tent), three cells, read end to end under all three drawings
+  generated in 201 s; law: a declared synthetic law under test (not ruled by Will; not a truth about systems); scale 0.46182 (tent gap at the first record)
+  t=0.00: c1 h 0.645 d 0.615 az 350.6; c2 h 0.429 d 0.050 az 124.5; c3 h 0.505 d 1.101 az 231.3
+  t=0.20: c1 h 0.570 d 0.480 az 350.5; c2 h 0.410 d 0.011 az 124.5; c3 h 0.424 d 0.958 az 231.4
+  t=0.40: c1 h 0.502 d 0.356 az 350.5; c2 h 0.404 d 0.000 az 124.5; c3 h 0.348 d 0.820 az 231.4
+  t=0.60: c1 h 0.444 d 0.246 az 350.5; c2 h 0.404 d 0.000 az 124.5; c3 h 0.276 d 0.690 az 231.4
+  t=0.80: c1 h 0.395 d 0.153 az 350.5; c2 h 0.404 d 0.000 az 124.5; c3 h 0.210 d 0.568 az 231.4
+  landed: {'c1': None, 'c2': 0.369271383326589, 'c3': None}
+  window 0 (L2 0.389, planted sign tent 1): tent gap 0.4618->0.3591 L3 +0.1820 V +0.0708 [reading];  sector gap 0.5012->0.3801 L3 +0.2077 V +0.0808 [reading];  sweep gap 0.8608->0.6089 L3 +0.3530 V +0.1372 [reading]
+  window 1 (L2 0.283, planted sign tent 1): tent gap 0.3591->0.2721 L3 +0.1586 V +0.0448 [reading];  sector gap 0.3801->0.2837 L3 +0.1727 V +0.0488 [reading];  sweep gap 0.6089->0.4207 L3 +0.2895 V +0.0818 [reading]
+  window 2 (L2 0.517, planted sign tent 1): tent gap 0.2721->0.1990 L3 +0.1365 V +0.0706 [reading];  sector gap 0.2837->0.2070 L3 +0.1425 V +0.0736 [reading];  sweep gap 0.4207->0.2817 L3 +0.2313 V +0.1195 [reading]
+  window 3 (L2 0.324, planted sign tent 1): tent gap 0.1990->0.1400 L3 +0.1134 V +0.0367 [reading];  sector gap 0.2070->0.1466 L3 +0.1157 V +0.0375 [reading];  sweep gap 0.2817->0.1821 L3 +0.1775 V +0.0575 [reading]
+  [section K: 202 s]

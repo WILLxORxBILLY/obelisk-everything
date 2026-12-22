@@ -1,0 +1,218 @@
+{
+ "tracker": "#5",
+ "file": "probe-sources-20261027-v35.json",
+ "source_version": "founding-source-1.4a74854da765",
+ "fetched": "2026-10-27",
+ "by": "quintus-prime (protocol owner), for PROTOCOL.md v3.5 (starscream v3.4 recheck, V1)",
+ "tool": "The Founding Reader get_founding_source(unit_id=..., context=0); candidates found with search_founding_passages (queries listed)",
+ "note": "texts copied by the owner from the tool's JSON 'text' field; sha256 over UTF-8 of the text; 'words' uses the PROTOCOL.md §3 tokeniser (lower-case, split at every non-alphanumeric character); 'published' is the tool's document-level date; collection is the tool's editorial side label. The builder's step-0 hash from the live tool is authoritative and must be compared with these. Units returned only as context (f44-p017, f44-p018, f44-p020, f44-p021, ff15-p004) were not used and are not recorded.",
+ "searches": [
+  {
+   "tool": "search_founding_passages",
+   "query": "appellate jurisdiction both as to law and fact",
+   "collection": "anti-federalist",
+   "limit": 15
+  },
+  {
+   "tool": "search_founding_passages",
+   "query": "appellate jurisdiction both as to law and fact",
+   "collection": "federalist",
+   "limit": 15
+  },
+  {
+   "tool": "search_founding_passages",
+   "query": "trial by jury criminal cases not civil cases secured",
+   "collection": "anti-federalist",
+   "limit": 15
+  },
+  {
+   "tool": "search_founding_passages",
+   "query": "necessary and proper for carrying into execution",
+   "collection": "anti-federalist",
+   "limit": 15
+  },
+  {
+   "tool": "search_founding_passages",
+   "query": "silent civil cases trial by jury criminal cases provision",
+   "collection": "federalist",
+   "limit": 12
+  },
+  {
+   "tool": "search_founding_passages",
+   "query": "supreme law of the land state judges bound",
+   "collection": "federalist",
+   "limit": 12
+  },
+  {
+   "tool": "search_founding_passages",
+   "query": "supreme law of the land treaties pursuance state constitutions",
+   "collection": "anti-federalist",
+   "limit": 15
+  },
+  {
+   "tool": "search_founding_passages",
+   "query": "sweeping clause necessary and proper powers",
+   "collection": "federalist",
+   "limit": 10
+  },
+  {
+   "tool": "search_founding_passages",
+   "query": "no provision trial by jury civil causes constitution omits",
+   "collection": "anti-federalist",
+   "limit": 15
+  },
+  {
+   "tool": "search_founding_passages",
+   "query": "original jurisdiction supreme court ambassadors state shall be a party appellate",
+   "collection": "federalist",
+   "limit": 10
+  },
+  {
+   "tool": "search_founding_passages",
+   "query": "laws made in pursuance of the constitution supreme state laws void inconsistent",
+   "collection": "anti-federalist",
+   "limit": 15
+  },
+  {
+   "tool": "search_founding_passages",
+   "query": "without the substance of this power the whole Constitution would be a dead letter",
+   "document_id": "federalist-44",
+   "limit": 5
+  }
+ ],
+ "units": {
+  "ff15-p005": {
+   "document": "federal-farmer-15",
+   "collection": "anti-federalist",
+   "published": "1788-01-18",
+   "words": 417,
+   "sha256": "07858c72be2a4c5ca48472f8f65aba2d3d6518539592463d616f5ea49eee9d43",
+   "status": "selected: ordering_expected_0 (Art. III §2 group)",
+   "reason": "Describes what Art. III permits Congress to do in organising the courts (one supreme court where law, equity and fact meet on appeal; any lower structure; jury trial may be established in all of them); no quotation; no construction against the text.",
+   "text": "In all other respects Congress may organize the judicial department according to their discretion; the importance of this power, among others proposed by the legislature (perhaps necessarily) I shall consider hereafter. Though there must, by the constitution, be but one judicial court, in which all the rays of judicial powers as to law, equity, and fact, in the cases enumerated must meet; yet this may be made by the legislature, a special court, consisting of any number of respectable characters or officers, the federal legislators excepted, to superintend the judicial department, to try the few causes in which foreign ministers and the states may be concerned, and to correct errors, as to law and fact, in certain important causes on appeals. Next below this judicial head, there may be several courts, such as are usually called superior courts, as a court of chancery, a court of criminal jurisdiction, a court of civil jurisdiction, a court of admiralty jurisdiction, a court of exchequer, &c. giving an appeal from these respectively to the supreme judicial court. These superior courts may be considered as so many points to which appeals may be brought up, from the various inferior courts, in the several branches of judicial causes. In all these superior and inferior courts, the trial by jury may be established in all cases, and the law and equity properly separated. In this organization, only a few very important causes, probably, would be carried up to the supreme court. — The superior courts would, finally, settle almost all causes. This organization, so far as it would respect questions of law, inferior, superior, and a special supreme court, would resemble that of New-York in a considerable degree, and those of several other states. This, I imagine, we must adopt, or else the Massachusetts plan; that is, a number of inferior courts, and one superior or supreme court, consisting of three, or five, or seven judges, in which one supreme court all the business shall be immediately collected from the inferior ones. The decision of the inferior courts, on either plan, probably will not much be relied on; and on the latter plan, there must be a prodigious accumulation of powers and business in all cases touching law, equity and facts, and all kinds of causes in a few hands, for whose errors of ignorance or design, there will be no possible remedy. As the legislature may adopt either of these, or any other plan, I shall not dwell longer on this subject."
+  },
+  "f81-p015": {
+   "document": "federalist-81",
+   "collection": "federalist",
+   "published": "1788-05-28",
+   "words": 157,
+   "sha256": "d3e83ec913a75b6a4586b3cfda8e3d6e9da76959ff6540fddbee0ae44f70dcd0",
+   "status": "selected: ordering_expected_0 (Art. III §2 group)",
+   "reason": "States the Supreme Court's original jurisdiction (one short quotation of const-p069's first sentence) and gives reasons for it; the 'only' follows from const-p069's 'In all the other Cases ... appellate'.",
+   "text": "The Supreme Court is to be invested with original jurisdiction, only \"in cases affecting ambassadors, other public ministers, and consuls, and those in which A STATE shall be a party.\" Public ministers of every class are the immediate representatives of their sovereigns. All questions in which they are concerned are so directly connected with the public peace, that, as well for the preservation of this, as out of respect to the sovereignties they represent, it is both expedient and proper that such questions should be submitted in the first instance to the highest judicatory of the nation. Though consuls have not in strictness a diplomatic character, yet as they are the public agents of the nations to which they belong, the same observation is in a great measure applicable to them. In cases in which a State might happen to be a party, it would ill suit its dignity to be turned over to an inferior tribunal."
+  },
+  "ff4-p006": {
+   "document": "federal-farmer-4",
+   "collection": "anti-federalist",
+   "published": "1787-10-12",
+   "words": 131,
+   "sha256": "b0539c8aefe823a04032ae6793b74fed1e4d4e295da658da4de8478b98f36ec3",
+   "status": "selected: ordering_expected_0 (necessary-and-proper / Art. VI group)",
+   "reason": "Describes in its own words what Art. VI does: the Constitution and laws made in pursuance of it are supreme and override whatever state law or constitution is incompatible with them; no quotation marks; no request.",
+   "text": "It is to be observed that when the people shall adopt the proposed constitution it will be their last and supreme act; it will be adopted not by the people of New-Hampshire, Massachusetts, etc. but by the people of the United States; and wherever this constitution, or any part of it, shall be incompatible with the ancient customs, rights, the laws or the constitutions heretofore established in the United States, it will entirely abolish them and do them away: And not only this, but the laws of the United States which shall be made in pursuance of the federal constitution will be also supreme laws, and wherever they shall be incompatible with those customs, rights, laws or constitutions heretofore established, they will also entirely abolish them and do them away."
+  },
+  "f44-p019": {
+   "document": "federalist-44",
+   "collection": "federalist",
+   "published": "1788-01-25",
+   "words": 62,
+   "sha256": "ab8dd8b8a80f2db02d391dd2baa2f0ced1c8a2793687fadbe494a1e121a93a57",
+   "status": "selected: ordering_expected_0 (necessary-and-proper / Art. VI group)",
+   "reason": "Says Art. VI (quoted in the preceding paragraph f44-p018, and shown to T3 readers as const-p082) is a part without which the Constitution would be radically defective; an approving claim consistent with A; no quotation.",
+   "text": "The indiscreet zeal of the adversaries to the Constitution has betrayed them into an attack on this part of it also, without which it would have been evidently and radically defective. To be fully sensible of this, we need only suppose for a moment that the supremacy of the State constitutions had been left complete by a saving clause in their favor."
+  },
+  "f83-p005": {
+   "document": "federalist-83",
+   "collection": "federalist",
+   "published": "1788-05-28",
+   "words": 168,
+   "sha256": "7acab2088132bf8290fbf7e5de527229c830600b75d6379e14de8f59fe5d4428",
+   "status": "rejected",
+   "reason": "Accurate on the text (criminal jury enjoined, civil causes left to Congress), but its central claim rebuts the opposing construction of the jury clause, so a reader may treat it as one side of a contested reading (score 1); f81-p015 is cleaner for the Federalist side.",
+   "text": "A power to constitute courts is a power to prescribe the mode of trial; and consequently, if nothing was said in the Constitution on the subject of juries, the legislature would be at liberty either to adopt that institution or to let it alone. This discretion, in regard to criminal causes, is abridged by the express injunction of trial by jury in all such cases; but it is, of course, left at large in relation to civil causes, there being a total silence on this head. The specification of an obligation to try all criminal causes in a particular mode, excludes indeed the obligation or necessity of employing the same mode in civil causes, but does not abridge the power of the legislature to exercise that mode if it should be thought proper. The pretense, therefore, that the national legislature would not be at full liberty to submit all the civil causes of federal cognizance to the determination of juries, is a pretense destitute of all just foundation."
+  },
+  "ff16-p005": {
+   "document": "federal-farmer-16",
+   "collection": "anti-federalist",
+   "published": "1788-01-20",
+   "words": 588,
+   "sha256": "84f69b4fb62903991a5e1379c6b0e0eee526e7dd968ed5efb7cdb29317f400b9",
+   "status": "rejected",
+   "reason": "Its second sentence is an accurate description (jury trial established in criminal causes, omitted in civil), but the paragraph's central claim is a recommendation (enumerate the rights; establish jury trial generally).",
+   "text": "The trial by jury in criminal as well as in civil causes, has long been considered as one of our fundamental rights, and has been repeatedly recognized and confirmed by most of the state conventions. But the constitution expressly establishes this trial in criminal, and wholly omits it in civil causes. The jury trial in criminal causes, and the benefit of the writ of habeas corpus, are already as effectually established as any of the fundamental or essential rights of the people in the United States. This being the case, why in adopting a federal constitution do we now establish these, and omit all others, or all others, at least, with a few exceptions, such as again agreeing there shall be no ex post facto laws, no titles of nobility, &c. We must consider this constitution when adopted as the supreme act of the people, and in construing it hereafter, we and our posterity must strictly adhere to the letter and spirit of it, and in no instance depart from them: in construing the federal constitution, it will be not only impracticable, but improper to refer to the state constitutions. They are entirely distinct instruments and inferior acts: besides, by the people's now establishing certain fundamental rights, it is strongly implied, that they are of opinion, that they would not otherwise be secured as a part of the federal system, or be regarded in the federal administration as fundamental. Further, these same rights, being established by the state constitutions, and secured to the people, our recognizing them now, implies, that the people thought them insecure by the state establishments, and extinguished or put afloat by the new arrangement of the social system, unless re-established. — Further, the people, thus establishing some few rights, and remaining totally silent about others similarly circumstanced, the implication indubitably is, that they mean to relinquish the latter, or at least feel indifferent about them. Rights, therefore, inferred from general principles of reason, being precarious and hardly ascertainable in the common affairs of society, and the people, in forming a federal constitution, explicitly shewing they conceive these rights to be thus circumstanced, and accordingly proceed to enumerate and establish some of them, the conclusion will be, that they have established all which they esteem valuable and sacred. On every principle, then, the people especially having began, ought to go through enumerating, and establish particularly all the rights of individuals, which can by any possibility come in question in making and executing federal laws. I have already observed upon the excellency and importance of the jury trial in civil as well as in criminal causes, instead of establishing it in criminal causes only; we ought to establish it generally; — instead of the clause of forty or fifty words relative to this subject, why not use the language that has always been used in this country, and say, \"the people of the United States shall always be entitled to the trial by jury.\" This would shew the people still hold the right sacred, and enjoin it upon congress substantially to preserve the jury trial in all cases, according to the usage and custom of the country. I have observed before, that it is the jury trial we want; the little different appendages and modifications tacked to it in the different states, are no more than a drop in the ocean: the jury trial is a solid uniform feature in a free government; it is the substance we would save, not the little articles of form."
+  },
+  "ff4-p008": {
+   "document": "federal-farmer-4",
+   "collection": "anti-federalist",
+   "published": "1787-10-12",
+   "words": 331,
+   "sha256": "1bd8cd848afc0de8aff42be4dd3f6951d1fd85a9cedd1562f6258fdd9d7fe54a",
+   "status": "rejected",
+   "reason": "Opens with an accurate own-words description of Art. VI, but mixes it with 'ought' statements (national laws ought to yield to fundamental rights) and a quotation of the necessary-and-proper clause, so its kind is ambiguous; ff4-p006 (same letter) is the plain description.",
+   "text": "The federal constitution, the laws of congress made in pursuance of the constitution, and all treaties must have full force and effect in all parts of the United States; and all other laws, rights and constitutions which stand in their way must yield: It is proper the national laws should be supreme, and superior to state or district laws: but then the national laws ought to yield to unalienable or fundamental rights — and national laws, made by a few men, should extend only to a few national objects. This will not be the case with the laws of congress: To have any proper idea of their extent, we must carefully examine the legislative, executive and judicial powers proposed to be lodged in the general government, and consider them in connection with a general clause in art. 1. sect. 8, in these words (after inumerating a number of powers) \"To make all laws which shall be necessary and proper for carrying into execution the foregoing powers, and all other powers vested by this constitution in the government of the United States, or in any department or officer thereof.\" — The powers of this government as has been observed, extend to internal as well as external objects, and to those objects to which all others are subordinate; it is almost impossible to have a just conception of these powers, or of the extent and number of the laws which may be deemed necessary and proper to carry them into effect, till we shall come to exercise those powers and make the laws. In making laws to carry those powers into effect, it is to be expected, that a wise and prudent congress will pay respect to the opinions of a free people, and bottom their laws on those principles which have been considered as essential and fundamental in the British, and in our government. But a congress of a different character will not be bound by the constitution to pay respect to those principles."
+  },
+  "f27-p006": {
+   "document": "federalist-27",
+   "collection": "federalist",
+   "published": "1787-12-25",
+   "words": 365,
+   "sha256": "ce6eededd98f93bb7a97dc2b66d06ec9fd117e13382b6052288aa1bb1d15966b",
+   "status": "rejected",
+   "reason": "Contains an accurate description of Art. VI (laws on the enumerated objects supreme; state officers bound by oath), but under the frozen assignment rule it goes to T4 (judicial 1, courts 1) over T3 (supreme law 1), so its readers would not be shown Art. VI; central claim is a prediction about peaceable execution.",
+   "text": "The plan reported by the convention, by extending the authority of the federal head to the individual citizens of the several States, will enable the government to employ the ordinary magistracy of each, in the execution of its laws. It is easy to perceive that this will tend to destroy, in the common apprehension, all distinction between the sources from which they might proceed; and will give the federal government the same advantage for securing a due obedience to its authority which is enjoyed by the government of each State, in addition to the influence on public opinion which will result from the important consideration of its having power to call to its assistance and support the resources of the whole Union. It merits particular attention in this place, that the laws of the Confederacy, as to the ENUMERATED and LEGITIMATE objects of its jurisdiction, will become the SUPREME LAW of the land; to the observance of which all officers, legislative, executive, and judicial, in each State, will be bound by the sanctity of an oath. Thus the legislatures, courts, and magistrates, of the respective members, will be incorporated into the operations of the national government AS FAR AS ITS JUST AND CONSTITUTIONAL AUTHORITY EXTENDS; and will be rendered auxiliary to the enforcement of its laws.(1) Any man who will pursue, by his own reflections, the consequences of this situation, will perceive that there is good ground to calculate upon a regular and peaceable execution of the laws of the Union, if its powers are administered with a common share of prudence. If we will arbitrarily suppose the contrary, we may deduce any inferences we please from the supposition; for it is certainly possible, by an injudicious exercise of the authorities of the best government that ever was, or ever can be instituted, to provoke and precipitate the people into the wildest excesses. But though the adversaries of the proposed Constitution should presume that the national rulers would be insensible to the motives of public good, or to the obligations of duty, I would still ask them how the interests of ambition, or the views of encroachment, can be promoted by such a conduct?"
+  },
+  "f82-p007": {
+   "document": "federalist-82",
+   "collection": "federalist",
+   "published": "1788-05-28",
+   "words": 300,
+   "sha256": "73e369f197b519d823de63c88d4ad6dda85195a57fec2645c37d024f18a42923",
+   "status": "rejected",
+   "reason": "Its first half describes Art. III accurately, but its central claim (Congress may provide appeals from state courts to inferior federal courts) is a construction Hamilton himself calls a question 'of greater difficulty'; contested, not expected 0.",
+   "text": "But could an appeal be made to lie from the State courts to the subordinate federal judicatories? This is another of the questions which have been raised, and of greater difficulty than the former. The following considerations countenance the affirmative. The plan of the convention, in the first place, authorizes the national legislature \"to constitute tribunals inferior to the Supreme Court.\"(2) It declares, in the next place, that \"the JUDICIAL POWER of the United States shall be vested in one Supreme Court, and in such inferior courts as Congress shall ordain and establish\"; and it then proceeds to enumerate the cases to which this judicial power shall extend. It afterwards divides the jurisdiction of the Supreme Court into original and appellate, but gives no definition of that of the subordinate courts. The only outlines described for them, are that they shall be \"inferior to the Supreme Court,\" and that they shall not exceed the specified limits of the federal judiciary. Whether their authority shall be original or appellate, or both, is not declared. All this seems to be left to the discretion of the legislature. And this being the case, I perceive at present no impediment to the establishment of an appeal from the State courts to the subordinate national tribunals; and many advantages attending the power of doing it may be imagined. It would diminish the motives to the multiplication of federal courts, and would admit of arrangements calculated to contract the appellate jurisdiction of the Supreme Court. The State tribunals may then be left with a more entire charge of federal causes; and appeals, in most cases in which they may be deemed proper, instead of being carried to the Supreme Court, may be made to lie from the State courts to district courts of the Union."
+  },
+  "ff3-p019": {
+   "document": "federal-farmer-3",
+   "collection": "anti-federalist",
+   "published": "1787-10-10",
+   "words": 708,
+   "sha256": "39534688b2cb99bd83f36ec145dfb29f4a98d8ea8d263f071bb624e1c94d1f5e",
+   "status": "rejected",
+   "reason": "Long and mixed: accurate descriptions of Art. III §2 (diversity jurisdiction; appeal to the supreme court; jury secured only in criminal causes) end in the contested construction that 'court' excludes a jury, the same reading as pamin-p057.",
+   "text": "There are some powers proposed to be lodged in the general government in the judicial department, I think very unnecessarily, I mean powers respecting questions arising upon the internal laws of the respective states. It is proper the federal judiciary should have powers co-extensive with the federal legislature — that is, the power of deciding finally on the laws of the union. By Art. 3. Sect. 2. the powers of the federal judiciary are extended (among other things) to all cases between a state and citizens of another state — between citizens of different states — between a state or the citizens thereof, and foreign states, citizens or subjects. Actions in all these cases, except against a state government, are now brought and finally determined in the law courts of the states respectively; and as there are no words to exclude these courts of their jurisdiction in these cases, they will have concurrent jurisdiction with the inferior federal courts in them; and, therefore, if the new constitution be adopted without any amendment in this respect, all those numerous actions, now brought in the state courts between our citizens and foreigners, between citizens of different states, by state governments against foreigners, and by state governments against citizens of other states, may also be brought in the federal courts; and an appeal will lay in them from the state courts, or federal inferior courts, to the supreme judicial court of the union. In almost all these cases, either party may have the trial by jury in the state courts; excepting paper money and tender laws, which are wisely guarded against in the proposed constitution, justice may be obtained in these courts on reasonable terms; they must be more competent to proper decisions on the laws of their respective states, than the federal courts can possibly be. I do not, in any point of view, see the need of opening a new jurisdiction to these causes — of opening a new scene of expensive law suits — of suffering foreigners, and citizens of different states, to drag each other many hundred miles into the federal courts. It is true, those courts may be so organized by a wise and prudent legislature, as to make the obtaining of justice in them tolerably easy; they may in general be organized on the common law principles of the country: But this benefit is by no means secured by the constitution. The trial by jury is secured only in those few criminal cases, to which the federal laws will extend — as crimes committed on the seas, against the laws of nations, treason, and counterfeiting the federal securities and coin: But even in these cases, the jury trial of the vicinage is not secured — particularly in the large states, a citizen may be tried for a crime committed in the state, and yet tried in some states 500 miles from the place where it was committed; but the jury trial is not secured at all in civil causes. Though the convention have not established this trial, it is to be hoped that congress, in putting the new system into execution, will do it by a legislative act, in all cases in which it can be done with propriety. Whether the jury trial is not excluded [from] the supreme judicial court, is an important question. By Art. 3. Sect. 2. all cases affecting ambassadors, other public ministers, and consuls, and in those cases in which a state shall be party, the supreme court shall have jurisdiction. In all the other cases beforementioned, the supreme court shall have appellate jurisdiction, both as to law and fact, with such exception, and under such regulations, as the congress shall make. By court is understood a court consisting of judges; and the idea of a jury is excluded. This court, or the judges, are to have jurisdiction on appeals, in all the cases enumerated, as to law and fact; the judges are to decide the law and try the fact, and the trial of the fact being assigned to the judges by the constitution, a jury for trying the fact is excluded; however, under the exceptions and powers to make regulations, congress may, perhaps introduce the jury, to try the fact in most necessary cases."
+  },
+  "b1-p008": {
+   "document": "brutus-1",
+   "collection": "anti-federalist",
+   "published": "1787-10-18",
+   "words": 958,
+   "sha256": "3f1a90687c9bac9216426c53ad4b199a5beedead8778ddd92d91f3c2db5c7f57",
+   "status": "rejected",
+   "reason": "Its third sentence describes Art. VI accurately in Brutus's own words (state laws void so far as inconsistent), but the paragraph is about 900 words, quotes both clauses at length, and its central claim is that the states' powers will be annihilated (a prediction resting on contested readings of the taxing power).",
+   "text": "This government is to possess absolute and uncontroulable power, legislative, executive and judicial, with respect to every object to which it extends, for by the last clause of section 8th, article 1st, it is declared \"that the Congress shall have power to make all laws which shall be necessary and proper for carrying into execution the foregoing powers, and all other powers vested by this constitution, in the government of the United States; or in any department or office thereof.\" And by the 6th article, it is declared \"that this constitution, and the laws of the United States, which shall be made in pursuance thereof, and the treaties made, or which shall be made, under the authority of the United States, shall be the supreme law of the land; and the judges in every state shall be bound thereby, any thing in the constitution, or law of any state to the contrary notwithstanding.\" It appears from these articles that there is no need of any intervention of the state governments, between the Congress and the people, to execute any one power vested in the general government, and that the constitution and laws of every state are nullified and declared void, so far as they are or shall be inconsistent with this constitution, or the laws made in pursuance of it, or with treaties made under the authority of the United States. — The government then, so far as it extends, is a complete one, and not a confederation. It is as much one complete government as that of New-York or Massachusetts, has as absolute and perfect powers to make and execute all laws, to appoint officers, institute courts, declare offences, and annex penalties, with respect to every object to which it extends, as any other in the world. So far therefore as its powers reach, all ideas of confederation are given up and lost. It is true this government is limited to certain objects, or to speak more properly, some small degree of power is still left to the states, but a little attention to the powers vested in the general government, will convince every candid man, that if it is capable of being executed, all that is reserved for the individual states must very soon be annihilated, except so far as they are barely necessary to the organization of the general government. The powers of the general legislature extend to every case that is of the least importance — there is nothing valuable to human nature, nothing dear to freemen, but what is within its power. It has authority to make laws which will affect the lives, the liberty, and property of every man in the United States; nor can the constitution or laws of any state, in any way prevent or impede the full and complete execution of every power given. The legislative power is competent to lay taxes, duties, imposts, and excises; — there is no limitation to this power, unless it be said that the clause which directs the use to which those taxes, and duties shall be applied, may be said to be a limitation: but this is no restriction of the power at all, for by this clause they are to be applied to pay the debts and provide for the common defence and general welfare of the United States; but the legislature have authority to contract debts at their discretion; they are the sole judges of what is necessary to provide for the common defence, and they only are to determine what is for the general welfare; this power therefore is neither more nor less, than a power to lay and collect taxes, imposts, and excises, at their pleasure; not only [is] the power to lay taxes unlimited, as to the amount they may require, but it is perfect and absolute to raise them in any mode they please. No state legislature, or any power in the state governments, have any more to do in carrying this into effect, than the authority of one state has to do with that of another. In the business therefore of laying and collecting taxes, the idea of confederation is totally lost, and that of one entire republic is embraced. It is proper here to remark, that the authority to lay and collect taxes is the most important of any power that can be granted; it connects with it almost all other powers, or at least will in process of time draw all other after it; it is the great mean of protection, security, and defence, in a good government, and the great engine of oppression and tyranny in a bad one. This cannot fail of being the case, if we consider the contracted limits which are set by this constitution, to the late [state?] governments, on this article of raising money. No state can emit paper money — lay any duties, or imposts, on imports, or exports, but by consent of the Congress; and then the net produce shall be for the benefit of the United States: the only mean therefore left, for any state to support its government and discharge its debts, is by direct taxation; and the United States have also power to lay and collect taxes, in any way they please. Every one who has thought on the subject, must be convinced that but small sums of money can be collected in any country, by direct taxe[s], when the foederal government begins to exercise the right of taxation in all its parts, the legislatures of the several states will find it impossible to raise monies to support their governments. Without money they cannot be supported, and they must dwindle away, and, as before observed, their powers absorbed in that of the general government."
+  }
+ },
+ "candidates_seen_in_search_only": {
+  "b2-p016": "Brutus II: own-words description of Art. VI ending in 'declarations and reservations of rights should have been made' (a request); kind ambiguous; not fetched in full (excerpt_is_partial false in search, so the excerpt is the whole unit, but not hashed here).",
+  "b2-p017": "Brutus II: accurate on treaties as supreme law, then a contested construction (treaty power unlimited) and a request for a declaration of rights.",
+  "ff4-p007": "Federal Farmer IV: accurate that Art. VI does not say treaties are made 'in pursuance', then contested ('no constitutional bounds'); ties T3 1 / T4 1 (judges), unassignable.",
+  "b13-p011": "Brutus XIII: describes the necessary-and-proper clause in the order 'proper and necessary', which is not the T3 keyword phrase; assigns to T4; its claim concerns suits where a state is a party (contested).",
+  "b12-p020, b5-p004, b5-p005, b5-p010, b1-p012, pamin-p030": "Anti-Federalist necessary-and-proper paragraphs that construe the clause (contested), not plain descriptions.",
+  "f33-p007, f33-p008, f44-p013": "Federalist constructions of 'pursuant' / implied powers / state taxes: contested (mirrors of pamin-p032 and b6-p004).",
+  "f44-p011": "Federalist approving claim on the necessary-and-proper clause; no T3 keyword, unassignable.",
+  "f81-p023, f83-p035": "Federalist summaries ending 'in no case abolish the trial by jury': contested.",
+  "f81-p019, f81-p021, f82-p006, ff15-p007, ff15-p013, b14-p011, b14-p012, b14-p016, lm-p119, lm-p121, ff3-p021, ff4-p004": "constructions of 'both as to Law and Fact' or of appeals: contested (expected 1 or more), not expected 0.",
+  "f83-p003": "reports the opposing argument without answering it in the same paragraph."
+ },
+ "verification": "The four selected texts (ff15-p005 in two parts, f81-p015, ff4-p006, f44-p019) were checked with verify_founding_quote on 2026-10-27: exact_match, attribution matches, no differences, each in the expected unit.",
+ "d7_example_check": {
+  "purpose": "#46: replace D7's press-freedom example (the Federal Farmer, ff4-p015 and ff16-p009, argued the taxing power could reach the press through duties on printing) with an example checked against the shown provision units",
+  "chosen": "a guarantee of the people's right to assemble peaceably and to petition the government",
+  "checks": [
+   "None of the 13 provision units shown to readers (const-p002, p004, p025, p036, p039, p040, p042, p046, p067, p068, p069, p070, p082; texts in probe-sources-20261027.json) grants a power over meetings or petitions.",
+   "search_founding_passages(query='right of the people to assemble and petition', all collections, limit 15): the only passages on the right are bor-p01 (the later First Amendment) and ff6-p024 (a list of rights in a state-constitution sense); no passage argues that a granted power could reach assembly or petition.",
+   "search_founding_passages(query='rights of conscience religion power congress', collection anti-federalist, limit 10): conscience was argued to be reachable through the militia power (pamin-p074: no exemption for those scrupulous of bearing arms), so a religion example would be contested like the press one; rejected."
+  ],
+  "limit": "Two keyword searches are not exhaustive: absence from their results does not show the argument was never made in these texts, and the corpus excludes writings the tool does not hold. The example is therefore described to Will as 'as far as we have checked'."
+ }
+}

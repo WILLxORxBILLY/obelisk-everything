@@ -1,0 +1,27 @@
+tent {'overlap_uncovered': 32, 'covered': 4, 'apart': 0}
+sector {'overlap_uncovered': 32, 'covered': 4, 'apart': 0}
+sweep {'overlap_uncovered': 30, 'covered': 6, 'apart': 0}
+FlowSetting fields: ['drawing', 'speed_law', 'activation', 'max_step', 'fd_step', 'land_tol', 'surface_fraction', 'h_max', 'section_settings', 'sector_settings']
+defaults: FlowSetting(drawing='tent', speed_law='gradient', activation='ignored', max_step=0.005, fd_step=None, land_tol=1e-09, surface_fraction=0.1, h_max=0.999, section_settings={}, sector_settings={})
+SPEED_LAWS ('gradient', 'gradient_x_departure') ACTIVATION_MODES ('ignored', 'speed_factor') H_MAX 0.999 LAND_TOL 1e-09
+regions Z_SUB/Z_ORDER/PROBES 6 8 32 DRAWINGS ('tent', 'sector', 'sweep') DEFAULT tent
+ADMISSIBLE ['signed_unit_fraction', 'signed_tanh']
+generate_flow_world (seed: 'int' = 0, n_cells: 'int' = 3, n_records: 'int' = 6, interval: 'float' = 0.25, setting: 'FlowSetting' = FlowSetting(drawing='tent', speed_law='gradient', activation='ignored', max_step=0.005, fd_step=None, land_tol=1e-09, surface_fraction=0.1, h_max=0.999, section_settings={}, sector_settings={}), start: 'Configuration | None' = None, height_range: 'tuple[float, float]' = (0.4, 0.85), r_range: 'tuple[float, float]' = (0.6, 1.6), activation_range: 'tuple[float, float]' = (0.5, 1.0), l2: 'list[float | None] | None' = None, inoperative_windows: 'tuple[int, ...]' = (), scale: 'float | None' = None, axiom_name: 'str' = 'A-W1f (toy axiom fixed by construction; flow-driven world)') -> 'FlowWorld'
+window_split (before: 'list[Place]', after: 'list[Place]', drawing: 'str' = 'tent', n_tilt: 'int' = 90, n_az: 'int' = 90, keep_profile: 'bool' = False) -> 'WindowSplit'
+run (start: 'list[FlowCell] | Configuration', setting: 'FlowSetting' = FlowSetting(drawing='tent', speed_law='gradient', activation='ignored', max_step=0.005, fd_step=None, land_tol=1e-09, surface_fraction=0.1, h_max=0.999, section_settings={}, sector_settings={}), max_time: 'float' = inf, max_steps: 'int' = 20000) -> 'FlowRun'
+101 groups [[0, 1, 2]] | c1 h 0.488 r 1.565 d 1.053 az 3 hw 71; c2 h 0.699 r 0.815 d 0.513 az 119 hw 68; c3 h 0.712 r 0.812 d 0.524 az -128 hw 69
+102 groups [[0, 1, 2]] | c1 h 0.677 r 0.770 d 0.447 az -13 hw 65; c2 h 0.573 r 1.217 d 0.790 az 124 hw 69; c3 h 0.639 r 1.220 d 0.858 az -136 hw 73
+103 groups [[0, 1, 2]] | c1 h 0.605 r 1.319 d 0.924 az 17 hw 73; c2 h 0.435 r 1.203 d 0.638 az 110 hw 62; c3 h 0.800 r 1.472 d 1.273 az -124 hw 82
+104 groups [[0, 1, 2]] | c1 h 0.792 r 1.332 d 1.124 az 17 hw 81; c2 h 0.721 r 1.407 d 1.128 az 114 hw 79; c3 h 0.803 r 0.718 d 0.521 az -132 hw 74
+105 groups [[0, 1, 2]] | c1 h 0.557 r 1.391 d 0.948 az 14 hw 71; c2 h 0.746 r 0.935 d 0.680 az 113 hw 74; c3 h 0.738 r 0.748 d 0.486 az -125 hw 69
+106 groups [[0, 1, 2]] | c1 h 0.805 r 0.617 d 0.422 az 8 hw 72; c2 h 0.426 r 1.406 d 0.832 az 132 hw 66; c3 h 0.837 r 0.964 d 0.801 az -131 hw 80
+107 groups [[0, 1, 2]] | c1 h 0.662 r 1.572 d 1.234 az -9 hw 78; c2 h 0.539 r 0.738 d 0.277 az 119 hw 51; c3 h 0.513 r 1.194 d 0.707 az -111 hw 66
+108 groups [[0, 2], [1]] | c1 h 0.767 r 1.480 d 1.247 az -13 hw 81; c2 h 0.488 r 0.681 d 0.169 az 112 hw 41; c3 h 0.784 r 0.791 d 0.575 az -131 hw 74
+109 groups [[0, 1, 2]] | c1 h 0.607 r 1.147 d 0.754 az -8 hw 70; c2 h 0.830 r 1.163 d 0.993 az 120 hw 82; c3 h 0.603 r 0.875 d 0.478 az -110 hw 63
+110 groups [[0, 1], [2]] | c1 h 0.575 r 1.422 d 0.996 az 16 hw 73; c2 h 0.523 r 1.142 d 0.665 az 119 hw 65; c3 h 0.542 r 0.640 d 0.182 az -123 hw 44
+tent: gap 0.54941 (0.30 s); gradient (5.36 s) [(0.3131, 0.0128, 0.4076), (-0.1461, 0.2659, 0.3811), (-0.1831, -0.2479, 0.3931)]
+sector: gap 0.48693 (0.01 s); gradient (0.13 s) [(0.5946, 0.0295, 0.6416), (-0.1218, 0.2215, 0.1378), (-0.1557, -0.2049, 0.1417)]
+sweep: gap 1.07762 (0.29 s); gradient (4.83 s) [(0.5411, 0.0238, 1.2625), (-0.3225, 0.5873, 1.1669), (-0.4132, -0.549, 1.2137)]
+velocity equal with activations ignored: True
+window_split 10x10 tent 3 cells identical configs: gained 0.0 lost 0.0 (0.8 s)
+interior share (0.7939786391432326, 8.721697212221713e-07) (0.0 s)

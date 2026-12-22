@@ -1,0 +1,24 @@
+N1  reach from A of one cell's region (sampled maximum), against the cell's own distance s
+    cell                 s      shadow   minkowski   sector    rim of the cone is at sqrt2 = 1.414
+    (0.25,0,0.875)   0.280   1.197    1.429       0.221     exact: shadow 1.414, minkowski >= 1.031 (point straight below on the floor), sector 0.280
+    (0.80,0,0.800)   0.825   1.342    1.829       0.824     exact: shadow 1.414, minkowski >= 1.281 (point straight below on the floor), sector 0.825
+    (1.50,0,0.500)   1.581   1.473    2.175       1.572     exact: shadow 1.581, minkowski >= 1.803 (point straight below on the floor), sector 1.581
+    (3.00,0,0.500)   3.041   2.691    3.512       3.040     exact: shadow 3.041, minkowski >= 3.162 (point straight below on the floor), sector 3.041
+
+N2  floor patch: area on the floor outside the cone covered by one cell's region
+    cell (0.25,0,0.875), s = 0.280: shadow MC 0.0000 +- 0.0000 (exact 0 for a cell above the floor); minkowski closed 0.1605, MC 0.1960 +- 0.0253; sector polygon 0.0000, MC 0.0000 +- 0.0000
+    cell (3.0,0,0.5), s = 3.041: shadow MC 0.0000 +- 0.0000 (exact 0 for a cell above the floor); minkowski closed 3.3845, MC 3.2895 +- 0.1028; sector polygon 2.8411, MC 2.9498 +- 0.0974
+
+N3  the near-apex cell p = (0.25, 0, 0.875) of tracker #10, s = 0.280, tilt R = 2
+    shadow 0.02854 (MC 0.0288 +- 0.0008)   sector 0.00119 (MC 0.00114 +- 0.00015)   minkowski 0.07535
+    shadow / sector = 24.1;  closed-form ratio t*E / (s^3 Omega) with s = t*sqrt(1+R^2): grows like 1/t^2 as the cell nears the apex's level
+      t = 0.20: shadow 0.04566  sector 0.004855  ratio 9
+      t = 0.10: shadow 0.02283  sector 0.000607  ratio 38
+      t = 0.05: shadow 0.01141  sector 0.000076  ratio 150
+      t = 0.02: shadow 0.00457  sector 0.000005  ratio 940
+
+N4  outside agrees with inside: a covered point never carves more of the interior than its coverer
+    shadow    : 364/364 covered points pass both tests
+    minkowski : 719/719 covered points pass both tests
+    sector    : 551/551 covered points pass both tests
+

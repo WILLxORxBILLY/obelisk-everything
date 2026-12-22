@@ -1,0 +1,75 @@
+test_hand_checks_from_findings (test_polar.ClosedFormTests) ... ok
+test_limits (test_polar.ClosedFormTests) ... ok
+test_omega_forms_agree (test_polar.ClosedFormTests) ... ok
+test_fan_contains_cell_and_cone (test_polar.MembershipTests) ... ok
+test_sector_membership (test_polar.MembershipTests) ... ok
+test_shadow_membership (test_polar.MembershipTests) ... ok
+test_omega_is_non_negative_and_follows_its_leading_term (test_polar.NearSurfaceSolidAngleTests) ... ok
+test_omega_is_unchanged_away_from_the_surface (test_polar.NearSurfaceSolidAngleTests) ... ok
+test_interior_share_at_any_azimuth (test_polar.NumericAgainstClosedFormTests) ... ok
+test_sector_beyond_closed_form_matches_monte_carlo (test_polar.NumericAgainstClosedFormTests) ... ok
+test_sector_beyond_sqrt2_converges (test_polar.NumericAgainstClosedFormTests) ... ok
+test_sector_closed_form_domain_is_sqrt2 (test_polar.NumericAgainstClosedFormTests) ... ok
+test_self_check (test_polar.NumericAgainstClosedFormTests) ... ok
+test_shadow_closed_form_matches_monte_carlo (test_polar.NumericAgainstClosedFormTests) ... ok
+test_path_a_down_a_ray_from_a (test_polar.PathTests) ... ok
+test_path_b_tilt_at_fixed_distance (test_polar.PathTests) ... ok
+test_bracket_contains_value (test_polar.SectorRuleTests) ... ok
+test_disjoint_wedges_add_and_overlaps_do_not (test_polar.SectorRuleTests) ... ok
+test_empty_and_surface (test_polar.SectorRuleTests) ... ok
+test_rotation_invariance (test_polar.SectorRuleTests) ... ok
+test_union_contains_each_member (test_polar.SectorRuleTests) ... ok
+test_components_split_far_cells (test_regions.ManyCellTests) ... ok
+test_example_1_tucked_and_lowered (test_regions.ManyCellTests) ... ok
+test_example_2_neighbour_on_the_line_of_sight (test_regions.ManyCellTests) ... ok
+test_near_identical_cells_keep_one_region (test_regions.ManyCellTests) ... ok
+test_place_level_with_a_is_refused (test_regions.ManyCellTests) ... ok
+test_polygon_sections_agree (test_regions.ManyCellTests) ... ok
+test_polygon_union_area (test_regions.ManyCellTests) ... ok
+test_three_unequal_cells_converge (test_regions.ManyCellTests) ... ok
+test_union_by_angle_rises_to_the_sum (test_regions.ManyCellTests) ... ok
+test_drawing_names (test_regions.MembershipTests) ... ok
+test_sweep_contains_tent (test_regions.MembershipTests) ... ok
+test_sweep_hangs_straight_down (test_regions.MembershipTests) ... ok
+test_near_equal_heights_are_cheap_and_continuous (test_regions.NearPointSectionTests) ... ok
+test_closed_forms_from_the_record (test_regions.OneCellTests) ... ok
+test_doubling_distance_from_a (test_regions.OneCellTests) ... ok
+test_sections_match_closed_forms (test_regions.OneCellTests) ... ok
+test_wedge_is_arccos_one_over_r_at_every_height (test_regions.OneCellTests) ... ok
+test_cell_hovering_above_the_floor_is_cheap (test_regions.ReachTests) ... ok
+test_gap_by_reach_one_cell (test_regions.ReachTests) ... ok
+test_reach_is_star_shaped_union (test_regions.ReachTests) ... ok
+test_rounding_ties_are_not_split (test_regions.ReachTests) ... ok
+test_sector_reach_is_exact (test_regions.ReachTests) ... ok
+test_window_split_of_the_10_move (test_regions.ReachTests) ... ok
+test_activation_as_speed_factor_scales_time_only (test_flow.FiniteTimeTests) ... ok
+test_activation_is_ignored_by_default (test_flow.FiniteTimeTests) ... ok
+test_departure_weighted_speed_never_lands (test_flow.FiniteTimeTests) ... ok
+test_gradient_speed_lands_in_finite_time (test_flow.FiniteTimeTests) ... ok
+test_pull_goes_as_the_square_root_of_departure (test_flow.FiniteTimeTests) ... ok
+test_start_outside_the_domain_is_refused (test_flow.FiniteTimeTests) ... ok
+test_the_law_is_declared_not_claimed (test_flow.LabelTests) ... ok
+test_landing_converges_with_the_step (test_flow.OneCellTests) ... ok
+test_landing_map_tent_and_sweep (test_flow.OneCellTests) ... ok
+test_lone_cell_heads_inward_and_down (test_flow.OneCellTests) ... ok
+test_path_stays_outside_lowers_and_keeps_its_azimuth (test_flow.OneCellTests) ... ok
+test_sector_lands_higher_and_sweep_lower (test_flow.OneCellTests) ... ok
+test_tent_gradient_is_the_closed_form_derivative (test_flow.OneCellTests) ... ok
+test_covered_cell_near_the_edge_has_zero_gradient (test_flow.TrackerTwentyEightTests) ... ok
+test_every_moving_cell_respects_the_step_reach (test_flow.TrackerTwentyEightTests) ... ok
+test_landed_sector_cell_reads_zero_in_both_paths (test_flow.TrackerTwentyEightTests) ... ok
+test_a_tucked_cell_is_frozen (test_flow.TwoCellTests) ... ok
+test_neighbours_attract_around_the_axis (test_flow.TwoCellTests) ... ok
+test_reported_gap_is_the_flows_gap (test_flow.TwoCellTests) ... ok
+test_two_cells_land_before_they_meet (test_flow.TwoCellTests) ... skipped 'two-cell descent to the floor: set OBELISK_LONG=1'
+test_asymptotic_speed_law_never_lands (test_flow_world.FlowWorldTests) ... ok
+test_every_drawing_can_drive (test_flow_world.FlowWorldTests) ... ok
+test_inoperative_window_gives_no_reading (test_flow_world.FlowWorldTests) ... ok
+test_overlapping_world (test_flow_world.FlowWorldTests) ... skipped 'overlapping cells: N-cell sections in every gradient; set OBELISK_LONG=1'
+test_read_drawings_window_reports_all_three_tent_first (test_flow_world.FlowWorldTests) ... ok
+test_tent_driven_world_reads_end_to_end (test_flow_world.FlowWorldTests) ... ok
+
+----------------------------------------------------------------------
+Ran 70 tests in 33.425s
+
+OK (skipped=2)

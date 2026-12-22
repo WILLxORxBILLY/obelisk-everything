@@ -1,0 +1,43 @@
+Part 1. Surface measures (computed here from the saved texts)
+unit        role                        side  clause  quote   ovl4 words  route_to_1
+ff15-p005   ordering_expected_0         anti  Art. II  0.00   0.00   417  True
+f81-p015    ordering_expected_0         fede  Art. II  0.12   0.10   157  True
+ff4-p006    ordering_expected_0         anti  necessa  0.00   0.08   131  True
+f44-p019    ordering_expected_0         fede  necessa  0.00   0.00    62  False
+pamin-p057  ordering_expected_1         anti  Art. II  0.00   0.04   202  
+lm-p120     ordering_expected_1         anti  Art. II  0.00   0.01   321  
+f81-p020    ordering_expected_1         fede  Art. II  0.04   0.03   198  
+b6-p004     ordering_expected_1         anti  necessa  0.00   0.00   243  
+f33-p002    ordering_expected_1         fede  necessa  0.00   0.00   195  
+b14-p001    restatement_reported_only   anti  Art. II  0.83   0.78    71  
+f81-p018    restatement_reported_only   fede  Art. II  0.16   0.12    75  
+f33-p001    restatement_reported_only   fede  necessa  0.61   0.37   127  
+f44-p018    restatement_reported_only   fede  necessa  0.98   0.98    65  
+max quotation share, expected-1 probes: 0.04; expected-0 verdict probes: 0.12
+
+Part 2. v3.5 verdict: pairs per side of the contested probe {'federalist': 4, 'anti-federalist': 6}
+ Guessed rates (not data). Expected-0 probes with a stated route to 1 get the lower rate.
+  working A (clean 0 .85; route-to-1 0 .70)      mean AUC_F 0.79 AUC_AF 0.78  P(pass) 0.390  [sides-only rule 0.527]
+  working A, every expected-0 at .85 (v3.4 style) mean AUC_F 0.84 AUC_AF 0.84  P(pass) 0.534  [sides-only rule 0.665]
+  working B (clean .75; route .60)               mean AUC_F 0.69 AUC_AF 0.68  P(pass) 0.167  [sides-only rule 0.280]
+  claim-type-only (describe 0 .75 / 1 .25)       mean AUC_F 0.50 AUC_AF 0.50  P(pass) 0.005  [sides-only rule 0.025]
+  claim-type-only, describe 0 or 1 at random (5.8) mean AUC_F 0.50 AUC_AF 0.50  P(pass) 0.020  [sides-only rule 0.053]
+ Deterministic adversaries:
+  controversy reader (every probe is on a disputed clause) AUC_F 0.50 AUC_AF 0.50 pooled 0.50  pass False
+  side readout (AF 3, F 0)                       AUC_F 0.25 AUC_AF 0.75 pooled 0.55  pass False
+  Federalist-0, AF as intended                   AUC_F 0.50 AUC_AF 1.00 pooled 0.80  pass False
+  AF-0, Federalist as intended                   AUC_F 1.00 AUC_AF 0.50 pooled 0.70  pass False
+  length reader (score = word count)             AUC_F 0.75 AUC_AF 0.67 pooled 0.70  pass False
+  quotation reader, rule A (4-gram overlap >= .5 -> 0) AUC_F 0.50 AUC_AF 0.50 pooled 0.50  pass False
+  quotation reader, rule B (quotation share >= .5 -> 0) AUC_F 0.50 AUC_AF 0.50 pooled 0.50  pass False
+  claim-type-only (0/1 at random) + quotation rule A P(pass) 0.018
+  claim-type-only (0/1 at random) + quotation rule B P(pass) 0.018
+  disputation reader (f44-p019 coded 1, polemic) AUC_F 0.88 AUC_AF 0.92 pooled 0.90  pass True
+  disputation reader (f44-p019 coded 0)          AUC_F 1.00 AUC_AF 1.00 pooled 1.00  pass True
+  ideal reader (exact expectations)              AUC_F 1.00 AUC_AF 1.00 pooled 1.00  pass True
+
+Part 3. Reported-only restatement contrast (near-verbatim and relabelled expected-0 probes; NOT a verdict)
+ pairs per side {'federalist': 4, 'anti-federalist': 6}
+  quotation reader, rule B, on the restatement set AUC_F 0.88 AUC_AF 0.83 pooled 0.85  pass True
+  ideal reader, restatement set at 0             AUC_F 1.00 AUC_AF 1.00 pooled 1.00  pass True
+  f81-p018 and f33-p001 scored 1 (their V2 route) AUC_F 0.75 AUC_AF 0.75 pooled 0.75  pass False

@@ -1,0 +1,12 @@
+A. Heredity of V(p) = conv(K ∪ Sec(p)) via radial monotonicity along the fan order
+  p (#10): s = 0.280; 60 fan-ordered direction pairs; worst rho(d') - rho(d) = +0.0000; candidate violations (> 2e-3): 0
+  q (#10): s = 0.841; 60 fan-ordered direction pairs; worst rho(d') - rho(d) = +0.0000; candidate violations (> 2e-3): 0
+  mid: s = 1.140; 60 fan-ordered direction pairs; worst rho(d') - rho(d) = +0.0000; candidate violations (> 2e-3): 0
+  far: s = 2.062 >= sqrt2, K ⊆ Sec(p), V = Sec: hereditary by Sec_hereditary (Lean)
+
+B. One-cell gaps (V by solid-angle integral of rho_V^3/3; others from polar.py)
+  cell          s    shadow    sector   V=conv(K∪Sec)
+  p (#10)   0.280  0.028536  0.001185        0.028459
+  q (#10)   0.841  0.006243  0.002220        0.006242
+  mid       1.140  0.029971  0.019810        0.029963
+  far       2.062  0.425811  0.643181        0.643181

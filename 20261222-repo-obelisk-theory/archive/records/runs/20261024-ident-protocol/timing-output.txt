@@ -1,0 +1,44 @@
+Timing and validation for the identifiability protocol (tracker #27)
+python 3.9.6; cache fine dq=dh=0.005 (381x198 nodes), coarse dq=dh=0.01
+
+A. sector gradient, cache vs package quadrature, 600 random points needing quadrature
+   fine  : |grad error| median 7.71e-10, 99% 4.15e-06, max 5.81e-03 at (r,h)=(1.415,0.992) dep=1.4071; relative max 3.65e-03; 7 us/call vs package 6.57 ms/call
+   coarse: |grad error| median 1.70e-09, 99% 2.80e-04, max 6.80e-03 at (r,h)=(1.415,0.992) dep=1.4071; relative max 4.28e-03; 7 us/call vs package 6.57 ms/call
+
+B. lik.flow with package gradients (no cache) vs package run, one window dt = 0.25
+   tent  : 40 starts, max end-place difference 3.52e-12
+   sector: 12 starts, max end-place difference 2.11e-11
+   sweep : 40 starts, max end-place difference 4.82e-12
+
+C. lik with the sector cache vs package run, sector only (tent and sweep never use the cache)
+   one window, default starts + blur 0.01: package sector 0.088 s/window mean, 0.67 max; fine max 1.37e-05, 99% 1.37e-05; coarse max 5.16e-05, 99% 5.16e-05
+   one window, default starts + blur 0.1: package sector 0.098 s/window mean, 0.84 max; fine max 1.84e-05, 99% 1.84e-05; coarse max 3.77e-05, 99% 3.77e-05
+   one window, 25-start grid + blur 0.01: package sector 0.250 s/window mean; fine max 2.12e-05
+   to landing, 15 default starts + blur 0.01: package sector 0.06 s/run mean (0.75 max), cache 1.8 ms; fine max landing-place difference 7.86e-06
+   (quadrature calls outside the cache so far: 0)
+
+D. likelihood-side cost per forward run (fine cache), 300 noisy default starts per cell
+   blur 0.001: tent clock 0.17 / route 0.22 / dep-speed 0.08 / landing 1.0 ms; sector clock 0.24 / route 0.31 / dep-speed 0.21 / landing 1.3 ms; sweep clock 0.24 / route 0.37 / dep-speed 0.18 / landing 1.1 ms
+   blur 0.01: tent clock 0.10 / route 0.20 / dep-speed 0.08 / landing 0.9 ms; sector clock 0.23 / route 0.35 / dep-speed 0.20 / landing 1.3 ms; sweep clock 0.24 / route 0.45 / dep-speed 0.18 / landing 1.0 ms
+   blur 0.1: tent clock 0.10 / route 0.77 / dep-speed 0.07 / landing 0.9 ms; sector clock 0.24 / route 1.19 / dep-speed 0.21 / landing 1.4 ms; sweep clock 0.25 / route 1.03 / dep-speed 0.18 / landing 1.1 ms
+   (quadrature calls outside the cache: 0)
+
+E. generating side (package): lone-cell worlds, 6 records, interval 0.25; and runs to landing
+   tent  : world 0.002 s mean, 0.00 max; to landing 0.00 s mean, 0.01 max
+   sector: world 0.085 s mean, 0.71 max; to landing 0.01 s mean, 0.03 max
+   sweep : world 0.003 s mean, 0.00 max; to landing 0.00 s mean, 0.01 max
+   sector to landing, 25-start grid: 44.7 s total, 10.6 max
+
+F. planning-formula prediction (SCOPE §2.2), development seeds 0-199, window 0, package ends
+   (25.8 s)
+   tent-sector: smallest 0.0258, median 0.0632
+   tent-sweep: smallest 0.0118, median 0.1379
+   sector-sweep: smallest 0.0376, median 0.1635
+   blur 0.001: three-way one-window error 0.000%  tent-sector 0.000%  tent-sweep 0.000%  sector-sweep 0.000%
+   blur 0.003: three-way one-window error 0.050%  tent-sector 0.001%  tent-sweep 0.073%  sector-sweep 0.000%
+   blur  0.01: three-way one-window error 2.598%  tent-sector 2.687%  tent-sweep 1.090%  sector-sweep 0.121%
+   blur  0.03: three-way one-window error 24.143%  tent-sector 21.920%  tent-sweep 9.076%  sector-sweep 5.392%
+   blur  0.05: three-way one-window error 42.275%  tent-sector 31.559%  tent-sweep 18.365%  sector-sweep 14.483%
+   blur   0.1: three-way one-window error 62.088%  tent-sector 40.369%  tent-sweep 31.567%  sector-sweep 28.989%
+
+[101.7 s]

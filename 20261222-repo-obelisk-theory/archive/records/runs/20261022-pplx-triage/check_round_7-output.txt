@@ -1,0 +1,6 @@
+p outside K: True ; |p-A| = 1.0
+combination = (0.0, 0.0, -1.0) (claimed (0,0,-1)); tilt(d2) = 48.4 deg, tilt(c) = 45 deg
+q = (B+p)/2 = (0.9, 0, 0.2) ; |q-A| = 1.204159 = sqrt145/10 = 1.204159 ; q-A parallel to d2: True
+reach along the axis = 1 (floor); so reach(d) < reach(d2): the counterexample as posed is correct.
+Relevance: along any direction of tilt <= 45 deg every slab point A + rho d has r = rho sin t <= rho cos t = 1 - z, so it lies in K.
+Sec(q) in those directions is therefore inside K ⊆ V(p) for every q; heredity of V needs the claim only for directions outside K.

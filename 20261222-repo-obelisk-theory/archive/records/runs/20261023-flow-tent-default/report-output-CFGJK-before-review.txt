@@ -1,0 +1,72 @@
+law of motion: a declared synthetic law under test (not ruled by Will; not a truth about systems)
+drawings: tent, sector, sweep (tent = default selection for testing; not a ruling)
+
+C. Reach from A (#19 R1, R2): grid n x n over tilts 45-90 degrees
+  n=90: one cell (0.8,0,0.8) tent 0.17025/0.17032  sector 0.06641/0.06651  sweep 0.41529/0.41559   (16 s)
+  n=180: one cell (0.8,0,0.8) tent 0.17030/0.17032  sector 0.06648/0.06651  sweep 0.41565/0.41559   (65 s)
+  two cells {o, p'} n=90: tent 0.96728 (sections 0.97433); sector 2.08457 (quadrature 2.09580)
+  #10 move, n=90, tent  : gained +0.00000, lost -0.02200, net -0.02200   closed-form net -0.02229
+  #10 move, n=90, sector: gained +0.00217, lost -0.00110, net +0.00107   closed-form net +0.00103
+  #10 move, n=90, sweep : gained +0.00000, lost -0.06548, net -0.06548   closed-form net -0.06518
+  #10 move, n=180, tent  : gained +0.00000, lost -0.02226, net -0.02226   closed-form net -0.02229
+  #10 move, n=180, sector: gained +0.00209, lost -0.00111, net +0.00098   closed-form net +0.00103
+  #10 move, n=180, sweep : gained +0.00000, lost -0.06514, net -0.06514   closed-form net -0.06518
+  packet (90x90 whole hemisphere): tent gained 0, lost 0.02100; sector gained 0.00234, lost 0.00107, net +0.00127
+  [section C: 261 s]
+
+F. Landing map (height on the surface; rim = the floor's rim), max_step 0.005, RK2; packet Euler 0.02 in brackets
+  tent (columns r = [0.3, 0.6, 1.0, 1.5, 2.0, 3.0]; 0 s)
+    h=0.9: 0.793 0.627 0.403 0.124  rim   rim    [0.779 0.622 0.389 0.121 0 0]   landing times  0.47  1.04  1.78  2.71  4.86  8.39
+    h=0.7:   in  0.543 0.324 0.047  rim   rim    [- 0.537 0.321 0.041 0 0]   landing times   -    0.84  1.61  2.55  4.99  8.43
+    h=0.5:   in  0.449 0.238  rim   rim   rim    [- 0.442 0.233 0 0 0]   landing times   -    0.51  1.40  2.93  5.09  8.45
+    h=0.3:   in    in  0.146  rim   rim   rim    [- - 0.140 0 0 0]   landing times   -     -    1.11  3.23  5.16  8.47
+    h=0.1:   in    in  0.050  rim   rim   rim    [- - 0.043 0 0 0]   landing times   -     -    0.66  3.34  5.19  8.48
+  sector (columns r = [0.3, 0.6, 1.0, 1.5, 2.0, 3.0]; 86 s)
+    h=0.9: 0.820 0.706 0.552 0.353  rim   rim    [0.811 0.696 0.549 0.351 0 0]   landing times 11.30  7.75  5.25  3.69  4.07  8.09
+    h=0.7:   in  0.573 0.422 0.222  rim   rim    [- 0.572 0.416 0.214 0 0]   landing times   -    4.04  3.61  2.87  4.60  8.24
+    h=0.5:   in  0.452 0.288 0.056  rim   rim    [- 0.447 0.290 0.051 0 0]   landing times   -    1.67  2.42  2.17  4.91  8.36
+    h=0.3:   in    in  0.163  rim   rim   rim    [- - 0.160 0 0 0]   landing times   -     -    1.52  3.10  5.10  8.44
+    h=0.1:   in    in  0.051  rim   rim   rim    [- - 0.045 0 0 0]   landing times   -     -    0.73  3.33  5.18  8.48
+  sweep (columns r = [0.3, 0.6, 1.0, 1.5, 2.0, 3.0]; 0 s)
+    h=0.9: 0.790 0.608 0.348 0.001  rim   rim    [0.776 0.606 0.343 0 0 0]   landing times  0.19  0.45  0.93  1.86  4.70  8.20
+    h=0.7:   in  0.535 0.287  rim   rim   rim    [- 0.529 0.274 0 0 0]   landing times   -    0.42  0.95  2.59  4.86  8.30
+    h=0.5:   in  0.448 0.217  rim   rim   rim    [- 0.441 0.214 0 0 0]   landing times   -    0.30  0.95  2.94  5.00  8.38
+    h=0.3:   in    in  0.138  rim   rim   rim    [- - 0.132 0 0 0]   landing times   -     -    0.88  3.18  5.11  8.44
+    h=0.1:   in    in  0.049  rim   rim   rim    [- - 0.042 0 0 0]   landing times   -     -    0.61  3.33  5.18  8.48
+  [section F: 86 s]
+
+G. Finite time (#20 W2): pull size at departure d, h = 0.5; ratio per tenfold of d
+  tent   0.26845  0.09320  0.02978  0.00943  0.00298   ratios 2.880, 3.130, 3.159, 3.163
+  sector 0.08482  0.02382  0.00746  0.00236  0.00075   ratios 3.562, 3.192, 3.165, 3.164
+  sweep  0.48893  0.16373  0.05213  0.01650  0.00522   ratios 2.986, 3.140, 3.160, 3.163
+  tent asymptote (2/3) sqrt(d/t) at d=1e-3, 1e-5: 0.02981, 0.002981
+  landing time from (0.8, 0.8) under gradient speed, by max_step:
+    tent   1.32628  1.32613  1.32600
+    sector 4.97514  4.97131  4.97030
+    sweep  0.67120  0.67093  0.67081
+  gradient x departure from (0.8, 0.8), tent: landed None; departure at t = 1, 10, 100, 399: 3.01e-01, 1.67e-02, 2.18e-04, 1.49e-05
+  [section G: 0 s]
+
+J. Two cells from (2,0,0.6) and 60 degrees round, until both land; max_step 0.01, RK2
+  tent   status landed, 285 steps, 423 s; separation 60.0, 56.4, 54.0, 53.6, 53.6, 53.6, 53.6, end 53.60
+         a: r 1.0000, h 0.0000, landed at t 5.221; b: r 1.0000, h 0.0000, landed at t 5.221
+  sector status landed, 291 steps, 16 s; separation 60.0, 57.8, 55.8, 55.3, 55.3, 55.3, 55.3, end 55.34
+         a: r 1.0000, h 0.0000, landed at t 4.889; b: r 1.0000, h 0.0000, landed at t 4.889
+  sweep  status landed, 350 steps, 198 s; separation 60.0, 58.2, 56.5, 55.7, 55.7, 55.7, 55.7, end 55.70
+         a: r 1.0000, h 0.0000, landed at t 5.071; b: r 1.0000, h 0.0000, landed at t 5.071
+  packet: tent 60 -> 56.8 -> 54.5 -> 53.4 -> 53.4; sector 60 -> 58.1 -> 56.6 -> 55.3 -> 55.2; both on the floor's rim
+  [section J: 637 s]
+
+K. A planted world driven by the flow (tent), three cells, read end to end under all three drawings
+  generated in 93 s; law: a declared synthetic law under test (not ruled by Will; not a truth about systems); scale 0.46182 (tent gap at the first record)
+  t=0.00: c1 h 0.645 d 0.615 az 350.6; c2 h 0.429 d 0.050 az 124.5; c3 h 0.505 d 1.101 az 231.3
+  t=0.20: c1 h 0.584 d 0.506 az 350.5; c2 h 0.411 d 0.013 az 124.5; c3 h 0.445 d 0.995 az 231.3
+  t=0.40: c1 h 0.528 d 0.403 az 350.5; c2 h 0.404 d 0.000 az 124.5; c3 h 0.388 d 0.892 az 231.4
+  t=0.60: c1 h 0.477 d 0.309 az 350.5; c2 h 0.404 d 0.000 az 124.5; c3 h 0.333 d 0.793 az 231.4
+  t=0.80: c1 h 0.433 d 0.225 az 350.5; c2 h 0.404 d 0.000 az 124.5; c3 h 0.280 d 0.698 az 231.4
+  landed: {'c1': None, 'c2': 0.4019494064402078, 'c3': None}
+  window 0 (L2 0.389, planted sign tent 1): tent gap 0.4618->0.3813 L3 +0.1485 V +0.0577 [reading];  sector gap 0.5012->0.4074 L3 +0.1688 V +0.0656 [reading];  sweep gap 0.8608->0.6610 L3 +0.3020 V +0.1174 [reading]
+  window 1 (L2 0.283, planted sign tent 1): tent gap 0.3813->0.3112 L3 +0.1318 V +0.0372 [reading];  sector gap 0.4074->0.3290 L3 +0.1452 V +0.0410 [reading];  sweep gap 0.6610->0.5023 L3 +0.2557 V +0.0722 [reading]
+  window 2 (L2 0.517, planted sign tent 1): tent gap 0.3112->0.2495 L3 +0.1178 V +0.0609 [reading];  sector gap 0.3290->0.2630 L3 +0.1250 V +0.0646 [reading];  sweep gap 0.5023->0.3760 L3 +0.2148 V +0.1110 [reading]
+  window 3 (L2 0.324, planted sign tent 1): tent gap 0.2495->0.1962 L3 +0.1035 V +0.0335 [reading];  sector gap 0.2630->0.2076 L3 +0.1070 V +0.0347 [reading];  sweep gap 0.3760->0.2767 L3 +0.1770 V +0.0573 [reading]
+  [section K: 94 s]

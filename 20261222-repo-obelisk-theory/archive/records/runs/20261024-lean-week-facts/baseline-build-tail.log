@@ -1,0 +1,31 @@
+warning: Obelisk/Interior.lean:1721:14: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1722:9: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1730:21: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Obelisk/Interior.lean:1789:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Obelisk/Interior.lean:1798:24: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1862:20: `Set.diff_self` has been deprecated: Use `Set.sdiff_self` instead
+warning: Obelisk/Interior.lean:1887:34: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+✔ [8931/8932] Built Obelisk (52s)
+Build completed successfully (8932 jobs).
+exit 0 secs 266

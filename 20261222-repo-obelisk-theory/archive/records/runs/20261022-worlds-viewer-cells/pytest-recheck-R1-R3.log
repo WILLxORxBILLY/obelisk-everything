@@ -1,0 +1,319 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.8, pytest-9.1.1, pluggy-1.7.0 -- /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/status-check-406531/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/status-check-406531/package
+configfile: pyproject.toml
+collecting ... collected 134 items
+
+package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_frozen_package_identity_and_candidate_blinding FAILED [  0%]
+package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_exact_bytes_spans_and_object_referential_integrity FAILED [  1%]
+package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_actual_adapter_and_scorer_path_catches_defects FAILED [  2%]
+package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_independent_oracles_and_minimum_family_coverage FAILED [  2%]
+package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_named_abstention_states_and_unknown_geometry_remain_non_numeric FAILED [  3%]
+package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_recorded_evaluation_is_exactly_reproducible FAILED [  4%]
+package/tests/test_cells.py::ConversionTests::test_activation_is_carried_not_used PASSED [  5%]
+package/tests/test_cells.py::ConversionTests::test_domain 
+package/tests/test_cells.py::ConversionTests::test_domain PASSED         [  5%]
+package/tests/test_cells.py::ConversionTests::test_findings_identities PASSED [  6%]
+package/tests/test_cells.py::ConversionTests::test_from_a_and_pairing_convention PASSED [  7%]
+package/tests/test_cells.py::ConversionTests::test_place_polar_round_trip PASSED [  8%]
+package/tests/test_cells.py::ConversionTests::test_surface_cell_is_45_degrees PASSED [  8%]
+package/tests/test_cells.py::ConversionTests::test_worked_example_points PASSED [  9%]
+package/tests/test_cells.py::ConfigurationTests::test_from_places_keeps_old_api PASSED [ 10%]
+package/tests/test_cells.py::ConfigurationTests::test_labels_order_and_duplicates PASSED [ 11%]
+package/tests/test_cells.py::ConfigurationTests::test_labels_with_numbers_keep_numeric_order PASSED [ 11%]
+package/tests/test_cells.py::ConfigurationTests::test_presence_gate_is_explicit_and_off_by_default PASSED [ 12%]
+package/tests/test_cells.py::RouteBookkeepingTests::test_a_dominance PASSED [ 13%]
+package/tests/test_cells.py::RouteBookkeepingTests::test_appear_and_cease PASSED [ 14%]
+package/tests/test_cells.py::RouteBookkeepingTests::test_departure_out_at_fixed_height PASSED [ 14%]
+package/tests/test_cells.py::RouteBookkeepingTests::test_motion_along_a_ray_changes_departure_not_tilt PASSED [ 15%]
+package/tests/test_cells.py::RouteBookkeepingTests::test_rise_at_fixed_axis_distance PASSED [ 16%]
+package/tests/test_cells.py::RouteBookkeepingTests::test_senses_can_disagree PASSED [ 17%]
+package/tests/test_cells.py::RouteBookkeepingTests::test_turn_across_zero_is_small PASSED [ 17%]
+package/tests/test_cells.py::RouteBookkeepingTests::test_turn_keeps_identity PASSED [ 18%]
+package/tests/test_cli.py::WindowCommandTests::test_contradictory_input_writes_no_verdict PASSED [ 19%]
+package/tests/test_cli.py::WindowCommandTests::test_fixture_file_writes_a_reading PASSED [ 20%]
+package/tests/test_cli.py::WindowCommandTests::test_help_states_that_the_command_does_not_measure_text PASSED [ 20%]
+package/tests/test_cli.py::WindowCommandTests::test_invalid_input_exits_without_a_result_file PASSED [ 21%]
+package/tests/test_cli.py::WindowCommandTests::test_no_arguments_still_show_help PASSED [ 22%]
+package/tests/test_cli.py::WindowCommandTests::test_prose_input_is_rejected_without_a_result_file PASSED [ 23%]
+package/tests/test_cli.py::WindowCommandTests::test_unknown_command_is_still_rejected PASSED [ 23%]
+package/tests/test_drawing.py::DrawingRuleTests::test_agrees_with_independent_monte_carlo PASSED [ 24%]
+package/tests/test_drawing.py::DrawingRuleTests::test_all_rules_labels_the_hull_as_reference PASSED [ 25%]
+package/tests/test_drawing.py::DrawingRuleTests::test_bracket_contains_value PASSED [ 26%]
+package/tests/test_drawing.py::DrawingRuleTests::test_empty_state_gives_zero_gap_under_both_rules PASSED [ 26%]
+package/tests/test_drawing.py::DrawingRuleTests::test_findings_move_under_all_rules PASSED [ 27%]
+package/tests/test_drawing.py::DrawingRuleTests::test_moving_inward_shrinks_both_rules PASSED [ 28%]
+package/tests/test_drawing.py::DrawingRuleTests::test_rejects_non_expression_places PASSED [ 29%]
+package/tests/test_drawing.py::DrawingRuleTests::test_rotation_about_the_axis_keeps_volumes PASSED [ 29%]
+package/tests/test_drawing.py::DrawingRuleTests::test_sector_agrees_with_independent_monte_carlo PASSED [ 30%]
+package/tests/test_drawing.py::DrawingRuleTests::test_self_check_against_one_cell_closed_forms PASSED [ 31%]
+package/tests/test_drawing.py::DrawingRuleTests::test_shadow_never_exceeds_hull PASSED [ 32%]
+package/tests/test_drawing.py::DrawingRuleTests::test_single_expression_hull_equals_shadow PASSED [ 32%]
+package/tests/test_drawing.py::DrawingRuleTests::test_surface_place_from_polar_coordinates_is_accepted PASSED [ 33%]
+package/tests/test_drawing.py::DrawingRuleTests::test_zero_departure_gives_zero_gap PASSED [ 34%]
+package/tests/test_geometry.py::GeometryTests::test_cone_volume_is_one_third_pi PASSED [ 35%]
+package/tests/test_geometry.py::GeometryTests::test_departure_on_and_off_the_surface PASSED [ 35%]
+package/tests/test_geometry.py::GeometryTests::test_expression_positions_exclude_the_apex_and_the_interior PASSED [ 36%]
+package/tests/test_geometry.py::GeometryTests::test_exterior_gap_subtracts_the_cone_volume PASSED [ 37%]
+package/tests/test_geometry.py::GeometryTests::test_invalid_geometry_is_rejected 
+package/tests/test_geometry.py::GeometryTests::test_invalid_geometry_is_rejected PASSED [ 38%]
+package/tests/test_geometry.py::GeometryTests::test_module_does_not_offer_a_point_volume PASSED [ 38%]
+package/tests/test_geometry.py::GeometryTests::test_opposition_requires_a_cone_point_and_an_expression PASSED [ 39%]
+package/tests/test_geometry.py::GeometryTests::test_pairing_and_opposition PASSED [ 40%]
+package/tests/test_installed.py::InstalledPackageTests::test_console_and_module_versions_match_metadata 
+package/tests/test_installed.py::InstalledPackageTests::test_console_and_module_versions_match_metadata PASSED [ 41%]
+package/tests/test_installed.py::InstalledPackageTests::test_module_help_explains_current_scope PASSED [ 41%]
+package/tests/test_installed.py::InstalledPackageTests::test_no_arguments_shows_help PASSED [ 42%]
+package/tests/test_installed.py::InstalledPackageTests::test_package_has_no_runtime_dependencies PASSED [ 43%]
+package/tests/test_installed.py::InstalledPackageTests::test_python_interface_reports_version_and_help PASSED [ 44%]
+package/tests/test_installed.py::InstalledPackageTests::test_unknown_application_is_rejected 
+package/tests/test_installed.py::InstalledPackageTests::test_unknown_application_is_rejected PASSED [ 44%]
+package/tests/test_installed.py::InstalledWindowTests::test_console_example_writes_a_synthetic_reading FAILED [ 45%]
+package/tests/test_installed.py::InstalledWindowTests::test_contradictory_input_writes_no_verdict PASSED [ 46%]
+package/tests/test_installed.py::InstalledWindowTests::test_invalid_input_exits_without_a_result PASSED [ 47%]
+package/tests/test_installed.py::InstalledWindowTests::test_python_interface_calculates_a_supplied_window PASSED [ 47%]
+package/tests/test_planted_cells.py::PlantedCellWorldTests::test_every_move_kind_is_exercised PASSED [ 48%]
+package/tests/test_planted_cells.py::PlantedCellWorldTests::test_l2_is_a_supplied_scalar_per_window PASSED [ 49%]
+package/tests/test_planted_cells.py::PlantedCellWorldTests::test_one_move_can_be_out_for_the_interior_and_in_for_a_gap PASSED [ 50%]
+package/tests/test_planted_cells.py::PlantedCellWorldTests::test_planted_changes_recovered_by_sector_rule_and_interior_share PASSED [ 50%]
+package/tests/test_planted_cells.py::PlantedCellWorldTests::test_planted_changes_recovered_by_shadow_and_hull PASSED [ 51%]
+package/tests/test_planted_cells.py::PlantedCellWorldTests::test_ray_moves_hold_the_interior_and_move_the_gaps PASSED [ 52%]
+package/tests/test_planted_cells.py::PlantedCellWorldTests::test_rigid_turn_holds_everything PASSED [ 52%]
+package/tests/test_polar.py::ClosedFormTests::test_hand_checks_from_findings PASSED [ 53%]
+package/tests/test_polar.py::ClosedFormTests::test_limits PASSED         [ 54%]
+package/tests/test_polar.py::ClosedFormTests::test_omega_forms_agree PASSED [ 55%]
+package/tests/test_polar.py::NumericAgainstClosedFormTests::test_interior_share_at_any_azimuth PASSED [ 55%]
+package/tests/test_polar.py::NumericAgainstClosedFormTests::test_sector_beyond_closed_form_matches_monte_carlo PASSED [ 56%]
+package/tests/test_polar.py::NumericAgainstClosedFormTests::test_sector_beyond_sqrt2_converges PASSED [ 57%]
+package/tests/test_polar.py::NumericAgainstClosedFormTests::test_sector_closed_form_domain_is_sqrt2 PASSED [ 58%]
+package/tests/test_polar.py::NumericAgainstClosedFormTests::test_self_check PASSED [ 58%]
+package/tests/test_polar.py::NumericAgainstClosedFormTests::test_shadow_closed_form_matches_monte_carlo PASSED [ 59%]
+package/tests/test_polar.py::SectorRuleTests::test_bracket_contains_value PASSED [ 60%]
+package/tests/test_polar.py::SectorRuleTests::test_disjoint_wedges_add_and_overlaps_do_not PASSED [ 61%]
+package/tests/test_polar.py::SectorRuleTests::test_empty_and_surface PASSED [ 61%]
+package/tests/test_polar.py::SectorRuleTests::test_rotation_invariance PASSED [ 62%]
+package/tests/test_polar.py::SectorRuleTests::test_union_contains_each_member PASSED [ 63%]
+package/tests/test_polar.py::PathTests::test_path_a_down_a_ray_from_a PASSED [ 64%]
+package/tests/test_polar.py::PathTests::test_path_b_tilt_at_fixed_distance PASSED [ 64%]
+package/tests/test_polar.py::MembershipTests::test_fan_contains_cell_and_cone PASSED [ 65%]
+package/tests/test_polar.py::MembershipTests::test_sector_membership PASSED [ 66%]
+package/tests/test_polar.py::MembershipTests::test_shadow_membership PASSED [ 67%]
+package/tests/test_window.py::WindowAssessmentTests::test_absent_allows_missing_activation PASSED [ 67%]
+package/tests/test_window.py::WindowAssessmentTests::test_absent_does_not_use_positive_activation_as_a_reading PASSED [ 68%]
+package/tests/test_window.py::WindowAssessmentTests::test_absent_when_no_axiom_is_fixed PASSED [ 69%]
+package/tests/test_window.py::WindowAssessmentTests::test_disagreement_between_gap_and_state_volume_is_invalid PASSED [ 70%]
+package/tests/test_window.py::WindowAssessmentTests::test_documented_synthetic_fixture_is_a_positive_reading PASSED [ 70%]
+package/tests/test_window.py::WindowAssessmentTests::test_inoperative_when_activation_is_missing PASSED [ 71%]
+package/tests/test_window.py::WindowAssessmentTests::test_inoperative_with_positive_activation_has_no_verdict PASSED [ 72%]
+package/tests/test_window.py::WindowAssessmentTests::test_known_activation_may_be_one PASSED [ 73%]
+package/tests/test_window.py::WindowAssessmentTests::test_known_zero_activation_with_inoperative_axiom_is_not_a_numeric_zero PASSED [ 73%]
+package/tests/test_window.py::WindowAssessmentTests::test_l1_without_an_axiom_is_invalid PASSED [ 74%]
+package/tests/test_window.py::WindowAssessmentTests::test_missing_gap_stays_missing PASSED [ 75%]
+package/tests/test_window.py::WindowAssessmentTests::test_missing_l1_is_not_zero PASSED [ 76%]
+package/tests/test_window.py::WindowAssessmentTests::test_multiple_structural_errors_are_reported_together PASSED [ 76%]
+package/tests/test_window.py::WindowAssessmentTests::test_nonfinite_and_out_of_range_values_are_invalid 
+package/tests/test_window.py::WindowAssessmentTests::test_nonfinite_and_out_of_range_values_are_invalid PASSED [ 77%]
+package/tests/test_window.py::WindowAssessmentTests::test_normalization_text_must_be_declared_by_the_caller PASSED [ 78%]
+package/tests/test_window.py::WindowAssessmentTests::test_numeric_zero_is_a_reading PASSED [ 79%]
+package/tests/test_window.py::WindowAssessmentTests::test_omitted_gap_is_not_coerced_to_zero PASSED [ 79%]
+package/tests/test_window.py::WindowAssessmentTests::test_operative_with_known_zero_activation_has_no_verdict PASSED [ 80%]
+package/tests/test_window.py::WindowAssessmentTests::test_point_coordinates_are_not_a_window_input PASSED [ 81%]
+package/tests/test_window.py::WindowAssessmentTests::test_prose_and_corpus_fields_are_not_window_inputs PASSED [ 82%]
+package/tests/test_window.py::WindowAssessmentTests::test_reading_quantities_stay_distinct PASSED [ 82%]
+package/tests/test_window.py::WindowAssessmentTests::test_reading_without_normalization_is_invalid PASSED [ 83%]
+package/tests/test_window.py::WindowAssessmentTests::test_result_records_assumptions_and_does_not_name_a_drawing_rule PASSED [ 84%]
+package/tests/test_window.py::WindowAssessmentTests::test_scale_changes_l3_and_stays_inside_bounds PASSED [ 85%]
+package/tests/test_window.py::WindowAssessmentTests::test_state_volume_uses_the_cone_formula PASSED [ 85%]
+package/tests/test_window.py::WindowAssessmentTests::test_supplied_zero_gap_is_evidence PASSED [ 86%]
+package/tests/test_window.py::WindowAssessmentTests::test_unknown_normalization_is_not_replaced PASSED [ 87%]
+package/tests/test_window.py::WindowAssessmentTests::test_unsigned_when_activation_evidence_is_missing PASSED [ 88%]
+package/tests/test_worlds.py::NormalizationFamilyTests::test_both_maps_are_admissible PASSED [ 88%]
+package/tests/test_worlds.py::NormalizationFamilyTests::test_window_accepts_second_map PASSED [ 89%]
+package/tests/test_worlds.py::MegTests::test_grid_matches_direct_search PASSED [ 90%]
+package/tests/test_worlds.py::MegTests::test_optimal_and_anti_optimal_decisions PASSED [ 91%]
+package/tests/test_worlds.py::MegTests::test_reproduces_the_paper_example PASSED [ 91%]
+package/tests/test_worlds.py::PlantedWorldTests::test_planted_signs_are_recovered_by_both_rules PASSED [ 92%]
+package/tests/test_worlds.py::PlantedWorldTests::test_state_law_statuses_follow_planted_flags PASSED [ 93%]
+package/tests/test_worlds.py::SortingWorldTests::test_elements_are_labelled_cells_under_a_declared_mapping PASSED [ 94%]
+package/tests/test_worlds.py::SortingWorldTests::test_immovable_cell_blocks_swaps_but_cells_still_try PASSED [ 94%]
+package/tests/test_worlds.py::SortingWorldTests::test_intact_bubble_sorts PASSED [ 95%]
+package/tests/test_worlds.py::SortingWorldTests::test_sorted_array_wants_nothing PASSED [ 96%]
+package/tests/test_worlds.py::SortingWorldTests::test_wrong_axiom_reads_zero_activation PASSED [ 97%]
+package/tests/test_worlds.py::CellReadingTests::test_read_cells_window_lists_cells_the_presence_gate_removed PASSED [ 97%]
+package/tests/test_worlds.py::CellReadingTests::test_read_cells_window_reports_rules_interior_and_routes PASSED [ 98%]
+package/tests/test_worlds.py::CellReadingTests::test_routes_stay_ungated_while_geometry_is_gated PASSED [ 99%]
+package/tests/test_worlds.py::PlantedAgentTests::test_planted_policy_is_a_distribution_and_noise_flattens_it PASSED [100%]
+
+=================================== FAILURES ===================================
+_____________ test_frozen_package_identity_and_candidate_blinding ______________
+
+    def test_frozen_package_identity_and_candidate_blinding() -> None:
+>       module = _load_harness()
+                 ^^^^^^^^^^^^^^^
+
+package/tests/repository/test_obelisk_coordinate_reader_harness.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+package/tests/repository/test_obelisk_coordinate_reader_harness.py:27: in _load_harness
+    spec.loader.exec_module(module)
+<frozen importlib._bootstrap_external>:759: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:896: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10b7ef0b0>
+path = '/Users/agent/Documents/obelisk/obelisk-repo/.claude/oversight/experiments/runs/canonicle/obelisk-coordinate-reader-harness/harness-v2.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/oversight/experiments/runs/canonicle/obelisk-coordinate-reader-harness/harness-v2.py'
+
+<frozen importlib._bootstrap_external>:954: FileNotFoundError
+___________ test_exact_bytes_spans_and_object_referential_integrity ____________
+
+    def test_exact_bytes_spans_and_object_referential_integrity() -> None:
+>       inputs = _load_harness().materialized_inputs(HARNESS)
+                 ^^^^^^^^^^^^^^^
+
+package/tests/repository/test_obelisk_coordinate_reader_harness.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+package/tests/repository/test_obelisk_coordinate_reader_harness.py:27: in _load_harness
+    spec.loader.exec_module(module)
+<frozen importlib._bootstrap_external>:759: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:896: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10beeb6b0>
+path = '/Users/agent/Documents/obelisk/obelisk-repo/.claude/oversight/experiments/runs/canonicle/obelisk-coordinate-reader-harness/harness-v2.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/oversight/experiments/runs/canonicle/obelisk-coordinate-reader-harness/harness-v2.py'
+
+<frozen importlib._bootstrap_external>:954: FileNotFoundError
+_____________ test_actual_adapter_and_scorer_path_catches_defects ______________
+
+    def test_actual_adapter_and_scorer_path_catches_defects() -> None:
+>       module = _load_harness()
+                 ^^^^^^^^^^^^^^^
+
+package/tests/repository/test_obelisk_coordinate_reader_harness.py:111: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+package/tests/repository/test_obelisk_coordinate_reader_harness.py:27: in _load_harness
+    spec.loader.exec_module(module)
+<frozen importlib._bootstrap_external>:759: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:896: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10b1dd910>
+path = '/Users/agent/Documents/obelisk/obelisk-repo/.claude/oversight/experiments/runs/canonicle/obelisk-coordinate-reader-harness/harness-v2.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/oversight/experiments/runs/canonicle/obelisk-coordinate-reader-harness/harness-v2.py'
+
+<frozen importlib._bootstrap_external>:954: FileNotFoundError
+_____________ test_independent_oracles_and_minimum_family_coverage _____________
+
+    def test_independent_oracles_and_minimum_family_coverage() -> None:
+>       module = _load_harness()
+                 ^^^^^^^^^^^^^^^
+
+package/tests/repository/test_obelisk_coordinate_reader_harness.py:161: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+package/tests/repository/test_obelisk_coordinate_reader_harness.py:27: in _load_harness
+    spec.loader.exec_module(module)
+<frozen importlib._bootstrap_external>:759: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:896: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10beeb7d0>
+path = '/Users/agent/Documents/obelisk/obelisk-repo/.claude/oversight/experiments/runs/canonicle/obelisk-coordinate-reader-harness/harness-v2.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/oversight/experiments/runs/canonicle/obelisk-coordinate-reader-harness/harness-v2.py'
+
+<frozen importlib._bootstrap_external>:954: FileNotFoundError
+_____ test_named_abstention_states_and_unknown_geometry_remain_non_numeric _____
+
+    def test_named_abstention_states_and_unknown_geometry_remain_non_numeric() -> None:
+>       module = _load_harness()
+                 ^^^^^^^^^^^^^^^
+
+package/tests/repository/test_obelisk_coordinate_reader_harness.py:189: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+package/tests/repository/test_obelisk_coordinate_reader_harness.py:27: in _load_harness
+    spec.loader.exec_module(module)
+<frozen importlib._bootstrap_external>:759: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:896: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x10bee82f0>
+path = '/Users/agent/Documents/obelisk/obelisk-repo/.claude/oversight/experiments/runs/canonicle/obelisk-coordinate-reader-harness/harness-v2.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/Users/agent/Documents/obelisk/obelisk-repo/.claude/oversight/experiments/runs/canonicle/obelisk-coordinate-reader-harness/harness-v2.py'
+
+<frozen importlib._bootstrap_external>:954: FileNotFoundError
+_______________ test_recorded_evaluation_is_exactly_reproducible _______________
+
+tmp_path = PosixPath('/private/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/pytest-of-agent/pytest-15/test_recorded_evaluation_is_ex0')
+
+    def test_recorded_evaluation_is_exactly_reproducible(tmp_path: Path) -> None:
+        output = tmp_path / "evaluation.json"
+        completed = subprocess.run(
+            [
+                sys.executable,
+                str(HARNESS / "harness-v2.py"),
+                "--root",
+                str(HARNESS),
+                "--output",
+                str(output),
+            ],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+>       assert completed.returncode == 0, completed.stderr
+E       AssertionError: /opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/agent/Documents/obelisk/obelisk-repo/.claude/oversight/experiments/runs/canonicle/obelisk-coordinate-reader-harness/harness-v2.py': [Errno 2] No such file or directory
+E         
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/Users/agent/Documents/obelisk/obelisk-repo/.claude/worktrees/status-check-406531/.venv/bin/python', '/Users/agent/Documents/obelisk/obelisk-repo/.claude/oversight/experiments/runs/canonicle/obelisk-coordinate-reader-harness/harness-v2.py', '--root', '/Users/agent/Documents/obelisk/obelisk-repo/.claude/oversight/experiments/runs/canonicle/obelisk-coordinate-reader-harness', '--output', '/private/var/folders/n_/jyffj61n7nnfv6zzx3rd8b8w0000gq/T/pytest-of-agent/pytest-15/test_recorded_evaluation_is_ex0/evaluation.json'], returncode=2, stdout='', stderr="/opt/homebrew/Cellar/python@3.14/3.14.8/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/agent/Documents/obelisk/obelisk-repo/.claude/oversight/experiments/runs/canonicle/obelisk-coordinate-reader-harness/harness-v2.py': [Errno 2] No such file or directory\n").returncode
+
+package/tests/repository/test_obelisk_coordinate_reader_harness.py:225: AssertionError
+_____ InstalledWindowTests.test_console_example_writes_a_synthetic_reading _____
+
+self = <test_installed.InstalledWindowTests testMethod=test_console_example_writes_a_synthetic_reading>
+
+    def test_console_example_writes_a_synthetic_reading(self):
+        executable = Path(sys.executable).parent / ("obelisk.exe" if os.name == "nt" else "obelisk")
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "result.json"
+            result = subprocess.run(
+                [str(executable), "window", "--example", "--output", str(destination)],
+                cwd=directory, capture_output=True, text=True, check=False,
+            )
+>           self.assertEqual(result.returncode, 0, result.stderr)
+E           AssertionError: 1 != 0 : {
+E             "status": "invalid",
+E             "errors": [
+E               "Cannot read or write the window file: No such file or directory"
+E             ]
+E           }
+
+package/tests/test_installed.py:112: AssertionError
+=========================== short test summary info ============================
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_frozen_package_identity_and_candidate_blinding
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_exact_bytes_spans_and_object_referential_integrity
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_actual_adapter_and_scorer_path_catches_defects
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_independent_oracles_and_minimum_family_coverage
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_named_abstention_states_and_unknown_geometry_remain_non_numeric
+FAILED package/tests/repository/test_obelisk_coordinate_reader_harness.py::test_recorded_evaluation_is_exactly_reproducible
+FAILED package/tests/test_installed.py::InstalledWindowTests::test_console_example_writes_a_synthetic_reading
+============== 7 failed, 127 passed, 38 subtests passed in 19.44s ==============

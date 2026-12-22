@@ -1,0 +1,55 @@
+name: Proof checks
+
+# tracker #236 (2026-11-14): this workflow runs only when the proofs, their checker or this file change. Before
+# that day it ran on every push and compiled Mathlib from source, which takes hours: it had not finished once
+# in two days, and ten runs were compiling at once.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "theory/proofs/**"
+      - ".github/scripts/check_proofs.py"
+      - ".github/scripts/lean_roots.py"
+      - ".github/workflows/proofs.yml"
+  push:
+    branches: [main]
+    paths:
+      - "theory/proofs/**"
+      - ".github/scripts/check_proofs.py"
+      - ".github/scripts/lean_roots.py"
+      - ".github/workflows/proofs.yml"
+  workflow_dispatch:
+
+# tracker #236 (2026-11-14): a newer push to the same branch cancels the run of an older one, so runs cannot
+# pile up (ten proof runs were compiling at once that day), and every job has a time limit.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  proofs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check preserved sources and the claim map
+        run: python3 .github/scripts/check_proofs.py
+      - name: Install the Lean toolchain named by theory/proofs/lean/lean-toolchain
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Provision the pinned packages and Mathlib's prebuilt files (GitHub runner only)
+        # reproduce.sh runs no download command and stops if a package pinned in lake-manifest.json is
+        # missing (tracker #222). A fresh runner has none, so this step provisions them: `lake exe cache get`
+        # makes Lake fetch the pinned packages at the revisions of lake-manifest.json and download Mathlib's
+        # prebuilt files for that revision, in place of compiling Mathlib from source for hours. This is the
+        # runner's provisioning, like installing the toolchain above; nothing here runs on a developer's machine.
+        working-directory: theory/proofs/lean
+        run: lake exe cache get
+      - name: Reproduce the Lean build
+        run: sh theory/proofs/reproduce.sh

@@ -1,0 +1,20 @@
+p = (2.0, 0.0, 0.5): tilt = 76.0 deg, s = 2.0616, depth t = 0.5
+
+Claim 'sweep region is not always convex':
+  algebra: [A,p] is convex, C is a convex cone, Minkowski sum of convex sets is convex,
+           intersection with the convex slab is convex. So M(p) is convex for every p.
+  midpoint test at p: 0 of 2000 midpoints of M(p)-point pairs fell outside M(p)
+  midpoint test at p2 = (0.25, 0.0, 0.875): 0 of 2000 outside
+  hull containment: 0 of 2000 random points of conv(K ∪ {p}) lie outside M(p)
+
+Base-plane (z = 0) sections:
+  shadow conv(K ∪ {p}): exactly the base disc, radius 1 (p lies above the base plane)
+  Minkowski M(p): hull of the base disc and the disc radius 0.5 centred (2.0, 0.0); reaches radius 2.500
+  sector Sec(p): in p's azimuth, base-plane radii from 1 up to 1.803 (distance from A <= s)
+
+One-cell gaps at p (closed forms; MC = monte_carlo_gap, 200k samples):
+  shadow     0.425811
+  minkowski  0.745170  (evidence file 4.4; not in polar.py)
+  sector     0.643181  (sector_rule quadrature (s > sqrt 2, closed form does not apply))
+  MC shadow   0.428880 ± 0.005778
+  MC sector   0.647360 ± 0.007049

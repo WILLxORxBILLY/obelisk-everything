@@ -1,0 +1,14 @@
+o2 = (2.040, 0, 0.592), distance from A 2.080;  p 2.040;  p' 2.119
+  p in o2's tent True, sector True, sweep True;  p' in o2's tent False, sector False, sweep True
+  section of o2's tent at z = 0.3: end disc centre 1.034, radius 0.493, outer edge 1.527 < 2.000
+  rule        config     Monte Carlo (+- 1 sigma)   hits     second method
+  shadow      {o2}       0.4650 +- 0.0155           897   sections 0.4799
+  shadow      {o2,p}     0.4650 +- 0.0155           897   sections 0.4799
+  shadow      {o2,p'}    0.5101 +- 0.0162           984   sections 0.5253
+  minkowski   {o2}       0.9321 +- 0.0218          1798   equal to {o2} by proof
+  minkowski   {o2,p}     0.9321 +- 0.0218          1798   equal to {o2} by proof
+  minkowski   {o2,p'}    0.9321 +- 0.0218          1798   equal to {o2} by proof
+  sector      {o2}       0.7703 +- 0.0198          1486   quadrature 0.7694
+  sector      {o2,p}     0.7703 +- 0.0198          1486   quadrature 0.7694
+  sector      {o2,p'}    0.7771 +- 0.0199          1499   quadrature 0.7745
+  shadow rise by sections: 0.0454;  sector rise by quadrature: 0.0050

@@ -1,0 +1,9 @@
+(1) |p-A| = 2.061553 = sqrt17/2 = 2.061553
+    d as combination of d2 and c: (0.832050294, 0.0, -0.554700196) vs d (0.832050294, 0.0, -0.554700196)
+    b - A = (1.5, 0.0, -1.0) = 3/4 (p-A) + 5/8 c = (1.5, 0.0, -1.0) ; |b-A| = 1.802776 = sqrt13/2 = 1.802776
+    floor distance along d = 1/|d_z| = 1.802776 ; reach(d2) = |p-A| = 2.061553 -> reach(d) < reach(d2): counterexample to the claim AS POSED is correct
+    note s_p = 2.062 > sqrt2: here V(p) = Sec(p) (K ⊆ Sec(p)); heredity is Sec_hereditary (Lean)
+(2) for s_p < sqrt2: H(p) ⊆ ball(sqrt2) about A; a ray at tilt t > 45° meets the floor at distance 1/cos t > sqrt2.
+    so reach(d) <= sqrt2 < floor distance for every direction outside the cone: the floor never clips H(p).
+    hence the claim's failure needs s_p >= sqrt2, where V = Sec and heredity is already proved.
+(3) at p = (2.0, 0.0, 0.5): 0 of 3000 sampled (q in Sec(p), y in Sec(q)) pairs have y outside Sec(p) = V(p)

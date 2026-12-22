@@ -1,0 +1,381 @@
+2026-10-25T12:46:10-0500 C10 second clause scored: iiprime
+2026-10-25T12:46:10-0500 CHECK pinned blobs and interpreter OK: {"regions.py": "6fff659ebe70", "flow.py": "694ee7f4f492", "polar.py": "18dc8c661cb8", "window.py": "7b034de22895", "normalize.py": "df955819509d", "cells.py": "d38ca69ad3b9", "geometry.py": "bfa15e79a747", "worlds/flow_world.py": "cb0d33e1a421", "worlds/reading.py": "47b0e0d817c6"} python 3.9.6 /Library/Developer/CommandLineTools/usr/bin/python3
+2026-10-25T12:46:10-0500 RUN start: 151 jobs, 5 workers, caps cpu 72000 s, wall 28800 s; driver blob fbbb6fd41eac04afad59b1b1d7e604543b60e64b; MINI=0 seeds [101, 102, 103, 104, 105, 106, 107, 109] records 31 C2 20x5 C7 9x6 C8 24
+2026-10-25T12:46:10-0500 START C0 pid 76710
+2026-10-25T12:46:10-0500 START C11-tent pid 76711
+2026-10-25T12:46:10-0500 START C11-sector pid 76714
+2026-10-25T12:46:10-0500 START world-101-tent pid 76715
+2026-10-25T12:46:10-0500 START world-101-sector pid 76716
+2026-10-25T12:46:10-0500 STATUS cpu 0 s wall 0 s running C0,C11-tent,C11-sector,world-101-tent,world-101-sector
+2026-10-25T12:46:14-0500 END C11-sector DONE wall 4.0 s cpu 3.1 s
+2026-10-25T12:46:14-0500 START world-101-sweep pid 76733
+2026-10-25T12:46:22-0500 END world-101-sector DONE wall 12.1 s cpu 11.7 s
+2026-10-25T12:46:22-0500 START read-101-sector pid 76786
+2026-10-25T12:46:40-0500 STATUS cpu 148 s wall 30 s running C0,C11-tent,world-101-tent,world-101-sweep,read-101-sector
+2026-10-25T12:47:11-0500 STATUS cpu 298 s wall 61 s running C0,C11-tent,world-101-tent,world-101-sweep,read-101-sector
+2026-10-25T12:47:21-0500 END C11-tent DONE wall 70.6 s cpu 69.9 s
+2026-10-25T12:47:21-0500 START world-102-tent pid 77086
+2026-10-25T12:47:41-0500 STATUS cpu 449 s wall 91 s running C0,world-101-tent,world-101-sweep,read-101-sector,world-102-tent
+2026-10-25T12:48:11-0500 STATUS cpu 600 s wall 121 s running C0,world-101-tent,world-101-sweep,read-101-sector,world-102-tent
+2026-10-25T12:48:31-0500 END read-101-sector DONE wall 129.2 s cpu 128.3 s
+2026-10-25T12:48:31-0500 START world-102-sector pid 77396
+2026-10-25T12:48:35-0500 END world-101-sweep DONE wall 141.3 s cpu 139.7 s
+2026-10-25T12:48:35-0500 START read-101-sweep pid 77440
+2026-10-25T12:48:39-0500 END world-102-sector DONE wall 8.1 s cpu 6.0 s
+2026-10-25T12:48:40-0500 START read-102-sector pid 77455
+2026-10-25T12:48:42-0500 STATUS cpu 748 s wall 151 s running C0,world-101-tent,world-102-tent,read-101-sweep,read-102-sector
+2026-10-25T12:48:48-0500 END world-101-tent DONE wall 157.5 s cpu 155.5 s
+2026-10-25T12:48:48-0500 START read-101-tent pid 77476
+2026-10-25T12:48:54-0500 END C0 DONE wall 163.5 s cpu 161.5 s
+2026-10-25T12:48:54-0500 START world-102-sweep pid 77491
+2026-10-25T12:49:12-0500 STATUS cpu 897 s wall 182 s running world-102-tent,read-101-sweep,read-102-sector,read-101-tent,world-102-sweep
+2026-10-25T12:49:42-0500 STATUS cpu 1047 s wall 212 s running world-102-tent,read-101-sweep,read-102-sector,read-101-tent,world-102-sweep
+2026-10-25T12:49:44-0500 END world-102-tent DONE wall 143.4 s cpu 142.1 s
+2026-10-25T12:49:44-0500 START read-102-tent pid 77839
+2026-10-25T12:50:12-0500 STATUS cpu 1196 s wall 242 s running read-101-sweep,read-102-sector,read-101-tent,world-102-sweep,read-102-tent
+2026-10-25T12:50:43-0500 STATUS cpu 1347 s wall 273 s running read-101-sweep,read-102-sector,read-101-tent,world-102-sweep,read-102-tent
+2026-10-25T12:50:45-0500 END read-102-sector DONE wall 125.2 s cpu 123.8 s
+2026-10-25T12:50:45-0500 START world-103-tent pid 78124
+2026-10-25T12:51:13-0500 END world-102-sweep DONE wall 139.3 s cpu 137.2 s
+2026-10-25T12:51:13-0500 START read-102-sweep pid 78244
+2026-10-25T12:51:13-0500 STATUS cpu 1496 s wall 303 s running read-101-sweep,read-101-tent,read-102-tent,world-103-tent,read-102-sweep
+2026-10-25T12:51:43-0500 STATUS cpu 1646 s wall 333 s running read-101-sweep,read-101-tent,read-102-tent,world-103-tent,read-102-sweep
+2026-10-25T12:52:14-0500 STATUS cpu 1797 s wall 363 s running read-101-sweep,read-101-tent,read-102-tent,world-103-tent,read-102-sweep
+2026-10-25T12:52:38-0500 END read-101-tent DONE wall 230.2 s cpu 226.6 s
+2026-10-25T12:52:38-0500 START world-103-sector pid 78611
+2026-10-25T12:52:44-0500 STATUS cpu 1945 s wall 394 s running read-101-sweep,read-102-tent,world-103-tent,read-102-sweep,world-103-sector
+2026-10-25T12:52:46-0500 END read-101-sweep DONE wall 250.4 s cpu 246.6 s
+2026-10-25T12:52:46-0500 START world-103-sweep pid 78632
+2026-10-25T12:52:50-0500 END world-103-sector DONE wall 12.1 s cpu 10.1 s
+2026-10-25T12:52:50-0500 START read-103-sector pid 78642
+2026-10-25T12:53:14-0500 STATUS cpu 1884 s wall 424 s running read-102-tent,world-103-tent,read-102-sweep,world-103-sweep,read-103-sector
+2026-10-25T12:53:16-0500 END read-102-tent DONE wall 212.0 s cpu 208.6 s
+2026-10-25T12:53:16-0500 START world-104-tent pid 78780
+2026-10-25T12:53:44-0500 STATUS cpu 2241 s wall 454 s running world-103-tent,read-102-sweep,world-103-sweep,read-103-sector,world-104-tent
+2026-10-25T12:54:15-0500 STATUS cpu 2391 s wall 485 s running world-103-tent,read-102-sweep,world-103-sweep,read-103-sector,world-104-tent
+2026-10-25T12:54:45-0500 STATUS cpu 2542 s wall 515 s running world-103-tent,read-102-sweep,world-103-sweep,read-103-sector,world-104-tent
+2026-10-25T12:54:55-0500 END read-103-sector DONE wall 125.2 s cpu 123.7 s
+2026-10-25T12:54:55-0500 START world-104-sector pid 79161
+2026-10-25T12:54:57-0500 END read-102-sweep DONE wall 224.1 s cpu 222.5 s
+2026-10-25T12:54:57-0500 START world-104-sweep pid 79167
+2026-10-25T12:55:05-0500 END world-103-tent DONE wall 260.5 s cpu 258.1 s
+2026-10-25T12:55:05-0500 START read-103-tent pid 79218
+2026-10-25T12:55:09-0500 END world-104-sector DONE wall 14.1 s cpu 13.3 s
+2026-10-25T12:55:09-0500 START read-104-sector pid 79227
+2026-10-25T12:55:15-0500 STATUS cpu 2690 s wall 545 s running world-103-sweep,world-104-tent,world-104-sweep,read-103-tent,read-104-sector
+2026-10-25T12:55:46-0500 STATUS cpu 2840 s wall 575 s running world-103-sweep,world-104-tent,world-104-sweep,read-103-tent,read-104-sector
+2026-10-25T12:56:16-0500 STATUS cpu 2991 s wall 606 s running world-103-sweep,world-104-tent,world-104-sweep,read-103-tent,read-104-sector
+2026-10-25T12:56:46-0500 STATUS cpu 3141 s wall 636 s running world-103-sweep,world-104-tent,world-104-sweep,read-103-tent,read-104-sector
+2026-10-25T12:57:16-0500 STATUS cpu 3292 s wall 666 s running world-103-sweep,world-104-tent,world-104-sweep,read-103-tent,read-104-sector
+2026-10-25T12:57:25-0500 END read-104-sector DONE wall 135.3 s cpu 133.2 s
+2026-10-25T12:57:25-0500 START world-105-tent pid 79848
+2026-10-25T12:57:47-0500 STATUS cpu 3441 s wall 697 s running world-103-sweep,world-104-tent,world-104-sweep,read-103-tent,world-105-tent
+2026-10-25T12:58:01-0500 END world-103-sweep DONE wall 315.0 s cpu 311.9 s
+2026-10-25T12:58:01-0500 START read-103-sweep pid 79970
+2026-10-25T12:58:17-0500 STATUS cpu 3590 s wall 727 s running world-104-tent,world-104-sweep,read-103-tent,world-105-tent,read-103-sweep
+2026-10-25T12:58:47-0500 STATUS cpu 3741 s wall 757 s running world-104-tent,world-104-sweep,read-103-tent,world-105-tent,read-103-sweep
+2026-10-25T12:59:16-0500 END read-103-tent DONE wall 250.4 s cpu 247.9 s
+2026-10-25T12:59:16-0500 START world-105-sector pid 80321
+2026-10-25T12:59:18-0500 STATUS cpu 3891 s wall 788 s running world-104-tent,world-104-sweep,world-105-tent,read-103-sweep,world-105-sector
+2026-10-25T12:59:26-0500 END world-105-sector DONE wall 10.1 s cpu 9.8 s
+2026-10-25T12:59:26-0500 START read-105-sector pid 80349
+2026-10-25T12:59:48-0500 STATUS cpu 4041 s wall 818 s running world-104-tent,world-104-sweep,world-105-tent,read-103-sweep,read-105-sector
+2026-10-25T13:00:08-0500 END world-105-tent DONE wall 163.6 s cpu 162.1 s
+2026-10-25T13:00:08-0500 START read-105-tent pid 80518
+2026-10-25T13:00:18-0500 STATUS cpu 4191 s wall 848 s running world-104-tent,world-104-sweep,read-103-sweep,read-105-sector,read-105-tent
+2026-10-25T13:00:40-0500 END world-104-sweep DONE wall 343.4 s cpu 340.7 s
+2026-10-25T13:00:40-0500 START read-104-sweep pid 80799
+2026-10-25T13:00:49-0500 STATUS cpu 4340 s wall 878 s running world-104-tent,read-103-sweep,read-105-sector,read-105-tent,read-104-sweep
+2026-10-25T13:01:19-0500 STATUS cpu 4491 s wall 909 s running world-104-tent,read-103-sweep,read-105-sector,read-105-tent,read-104-sweep
+2026-10-25T13:01:37-0500 END read-105-sector DONE wall 131.3 s cpu 129.5 s
+2026-10-25T13:01:37-0500 START world-105-sweep pid 81042
+2026-10-25T13:01:49-0500 STATUS cpu 4641 s wall 939 s running world-104-tent,read-103-sweep,read-105-tent,read-104-sweep,world-105-sweep
+2026-10-25T13:02:07-0500 END world-104-tent DONE wall 531.2 s cpu 526.3 s
+2026-10-25T13:02:07-0500 START read-104-tent pid 81203
+2026-10-25T13:02:19-0500 STATUS cpu 4790 s wall 969 s running read-103-sweep,read-105-tent,read-104-sweep,world-105-sweep,read-104-tent
+2026-10-25T13:02:50-0500 STATUS cpu 4940 s wall 1000 s running read-103-sweep,read-105-tent,read-104-sweep,world-105-sweep,read-104-tent
+2026-10-25T13:03:20-0500 STATUS cpu 5091 s wall 1030 s running read-103-sweep,read-105-tent,read-104-sweep,world-105-sweep,read-104-tent
+2026-10-25T13:03:36-0500 END read-105-tent DONE wall 208.0 s cpu 204.8 s
+2026-10-25T13:03:36-0500 START world-106-tent pid 81619
+2026-10-25T13:03:50-0500 STATUS cpu 5239 s wall 1060 s running read-103-sweep,read-104-sweep,world-105-sweep,read-104-tent,world-106-tent
+2026-10-25T13:04:21-0500 STATUS cpu 5390 s wall 1090 s running read-103-sweep,read-104-sweep,world-105-sweep,read-104-tent,world-106-tent
+2026-10-25T13:04:23-0500 END world-105-sweep DONE wall 165.6 s cpu 163.8 s
+2026-10-25T13:04:23-0500 START read-105-sweep pid 81798
+2026-10-25T13:04:27-0500 END read-103-sweep DONE wall 385.7 s cpu 381.9 s
+2026-10-25T13:04:27-0500 START world-106-sector pid 81815
+2026-10-25T13:04:37-0500 END world-106-sector DONE wall 10.1 s cpu 8.5 s
+2026-10-25T13:04:37-0500 START read-106-sector pid 81869
+2026-10-25T13:04:51-0500 STATUS cpu 5537 s wall 1121 s running read-104-sweep,read-104-tent,world-106-tent,read-105-sweep,read-106-sector
+2026-10-25T13:05:21-0500 STATUS cpu 5687 s wall 1151 s running read-104-sweep,read-104-tent,world-106-tent,read-105-sweep,read-106-sector
+2026-10-25T13:05:51-0500 STATUS cpu 5838 s wall 1181 s running read-104-sweep,read-104-tent,world-106-tent,read-105-sweep,read-106-sector
+2026-10-25T13:05:55-0500 END read-104-tent DONE wall 228.1 s cpu 226.7 s
+2026-10-25T13:05:55-0500 START world-106-sweep pid 82186
+2026-10-25T13:06:22-0500 END world-106-tent DONE wall 165.6 s cpu 163.2 s
+2026-10-25T13:06:22-0500 START read-106-tent pid 82342
+2026-10-25T13:06:22-0500 STATUS cpu 5987 s wall 1212 s running read-104-sweep,read-105-sweep,read-106-sector,world-106-sweep,read-106-tent
+2026-10-25T13:06:46-0500 END read-106-sector DONE wall 129.2 s cpu 126.9 s
+2026-10-25T13:06:46-0500 START world-107-tent pid 82452
+2026-10-25T13:06:52-0500 STATUS cpu 6136 s wall 1242 s running read-104-sweep,read-105-sweep,world-106-sweep,read-106-tent,world-107-tent
+2026-10-25T13:06:54-0500 END read-104-sweep DONE wall 373.6 s cpu 370.4 s
+2026-10-25T13:06:54-0500 START world-107-sector pid 82472
+2026-10-25T13:07:02-0500 END world-107-sector DONE wall 8.1 s cpu 6.1 s
+2026-10-25T13:07:02-0500 START read-107-sector pid 82493
+2026-10-25T13:07:22-0500 STATUS cpu 6284 s wall 1272 s running read-105-sweep,world-106-sweep,read-106-tent,world-107-tent,read-107-sector
+2026-10-25T13:07:53-0500 STATUS cpu 6435 s wall 1303 s running read-105-sweep,world-106-sweep,read-106-tent,world-107-tent,read-107-sector
+2026-10-25T13:08:23-0500 STATUS cpu 6585 s wall 1333 s running read-105-sweep,world-106-sweep,read-106-tent,world-107-tent,read-107-sector
+2026-10-25T13:08:35-0500 END world-107-tent DONE wall 109.0 s cpu 107.9 s
+2026-10-25T13:08:35-0500 START read-107-tent pid 82909
+2026-10-25T13:08:37-0500 END read-105-sweep DONE wall 254.4 s cpu 252.8 s
+2026-10-25T13:08:37-0500 START world-107-sweep pid 82916
+2026-10-25T13:08:53-0500 STATUS cpu 6735 s wall 1363 s running world-106-sweep,read-106-tent,read-107-sector,read-107-tent,world-107-sweep
+2026-10-25T13:08:59-0500 END world-106-sweep DONE wall 183.8 s cpu 181.6 s
+2026-10-25T13:08:59-0500 START read-106-sweep pid 83011
+2026-10-25T13:09:03-0500 END read-107-sector DONE wall 121.1 s cpu 118.6 s
+2026-10-25T13:09:03-0500 START world-109-tent pid 83024
+2026-10-25T13:09:24-0500 STATUS cpu 6883 s wall 1393 s running read-106-tent,read-107-tent,world-107-sweep,read-106-sweep,world-109-tent
+2026-10-25T13:09:54-0500 STATUS cpu 7033 s wall 1424 s running read-106-tent,read-107-tent,world-107-sweep,read-106-sweep,world-109-tent
+2026-10-25T13:10:02-0500 END read-106-tent DONE wall 220.1 s cpu 218.5 s
+2026-10-25T13:10:02-0500 START world-109-sector pid 83292
+2026-10-25T13:10:10-0500 END world-109-sector DONE wall 8.1 s cpu 7.8 s
+2026-10-25T13:10:10-0500 START read-109-sector pid 83346
+2026-10-25T13:10:20-0500 END world-107-sweep DONE wall 103.0 s cpu 102.1 s
+2026-10-25T13:10:20-0500 START read-107-sweep pid 83374
+2026-10-25T13:10:24-0500 STATUS cpu 7183 s wall 1454 s running read-107-tent,read-106-sweep,world-109-tent,read-109-sector,read-107-sweep
+2026-10-25T13:10:54-0500 STATUS cpu 7334 s wall 1484 s running read-107-tent,read-106-sweep,world-109-tent,read-109-sector,read-107-sweep
+2026-10-25T13:11:00-0500 END read-107-tent DONE wall 145.4 s cpu 143.6 s
+2026-10-25T13:11:00-0500 START world-109-sweep pid 83538
+2026-10-25T13:11:25-0500 STATUS cpu 7483 s wall 1515 s running read-106-sweep,world-109-tent,read-109-sector,read-107-sweep,world-109-sweep
+2026-10-25T13:11:55-0500 STATUS cpu 7634 s wall 1545 s running read-106-sweep,world-109-tent,read-109-sector,read-107-sweep,world-109-sweep
+2026-10-25T13:12:19-0500 END read-109-sector DONE wall 129.3 s cpu 127.5 s
+2026-10-25T13:12:19-0500 START C2-tent pid 83919
+2026-10-25T13:12:21-0500 END C2-tent DONE wall 2.0 s cpu 0.1 s
+2026-10-25T13:12:21-0500 START C2-sector pid 83927
+2026-10-25T13:12:23-0500 END C2-sector DONE wall 2.0 s cpu 0.4 s
+2026-10-25T13:12:23-0500 START C2-sweep pid 83932
+2026-10-25T13:12:25-0500 END C2-sweep DONE wall 2.0 s cpu 0.1 s
+2026-10-25T13:12:25-0500 START C5-tent pid 83940
+2026-10-25T13:12:25-0500 STATUS cpu 7778 s wall 1575 s running read-106-sweep,world-109-tent,read-107-sweep,world-109-sweep,C5-tent
+2026-10-25T13:12:27-0500 END C5-tent DONE wall 2.0 s cpu 0.1 s
+2026-10-25T13:12:27-0500 START C5-sector pid 83947
+2026-10-25T13:12:29-0500 END C5-sector DONE wall 2.0 s cpu 0.1 s
+2026-10-25T13:12:29-0500 START C5-sweep pid 83955
+2026-10-25T13:12:31-0500 END C5-sweep DONE wall 2.0 s cpu 0.1 s
+2026-10-25T13:12:31-0500 START lone-tent-0.005-0.15 pid 83961
+2026-10-25T13:12:33-0500 END lone-tent-0.005-0.15 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:12:33-0500 START lone-tent-0.005-0.25 pid 83966
+2026-10-25T13:12:35-0500 END lone-tent-0.005-0.25 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:12:35-0500 START lone-tent-0.005-0.35 pid 83976
+2026-10-25T13:12:37-0500 END lone-tent-0.005-0.35 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:12:37-0500 START lone-tent-0.005-0.45 pid 83982
+2026-10-25T13:12:39-0500 END lone-tent-0.005-0.45 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:12:39-0500 START lone-tent-0.005-0.55 pid 83988
+2026-10-25T13:12:41-0500 END lone-tent-0.005-0.55 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:12:41-0500 START lone-tent-0.005-0.65 pid 84002
+2026-10-25T13:12:43-0500 END lone-tent-0.005-0.65 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:12:43-0500 START lone-tent-0.005-0.75 pid 84007
+2026-10-25T13:12:45-0500 END lone-tent-0.005-0.75 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:12:45-0500 START lone-tent-0.005-0.85 pid 84015
+2026-10-25T13:12:47-0500 END lone-tent-0.005-0.85 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:12:47-0500 START lone-tent-0.005-0.95 pid 84048
+2026-10-25T13:12:50-0500 END lone-tent-0.005-0.95 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:12:50-0500 START lone-tent-0.0025-0.15 pid 84058
+2026-10-25T13:12:52-0500 END world-109-tent DONE wall 228.2 s cpu 225.4 s
+2026-10-25T13:12:52-0500 END lone-tent-0.0025-0.15 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:12:52-0500 START read-109-tent pid 84065
+2026-10-25T13:12:52-0500 START lone-tent-0.0025-0.25 pid 84066
+2026-10-25T13:12:54-0500 END lone-tent-0.0025-0.25 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:12:54-0500 START lone-tent-0.0025-0.35 pid 84071
+2026-10-25T13:12:56-0500 END lone-tent-0.0025-0.35 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:12:56-0500 START lone-tent-0.0025-0.45 pid 84080
+2026-10-25T13:12:56-0500 STATUS cpu 7900 s wall 1605 s running read-106-sweep,read-107-sweep,world-109-sweep,read-109-tent,lone-tent-0.0025-0.45
+2026-10-25T13:12:58-0500 END lone-tent-0.0025-0.45 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:12:58-0500 START lone-tent-0.0025-0.55 pid 84086
+2026-10-25T13:13:00-0500 END lone-tent-0.0025-0.55 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:13:00-0500 START lone-tent-0.0025-0.65 pid 84093
+2026-10-25T13:13:02-0500 END lone-tent-0.0025-0.65 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:13:02-0500 START lone-tent-0.0025-0.75 pid 84098
+2026-10-25T13:13:04-0500 END read-107-sweep DONE wall 163.6 s cpu 162.3 s
+2026-10-25T13:13:04-0500 END lone-tent-0.0025-0.75 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:13:04-0500 START lone-tent-0.0025-0.85 pid 84103
+2026-10-25T13:13:04-0500 START lone-tent-0.0025-0.95 pid 84104
+2026-10-25T13:13:06-0500 END lone-tent-0.0025-0.85 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:13:06-0500 END lone-tent-0.0025-0.95 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:13:06-0500 START lone-sector-0.005-0.15 pid 84112
+2026-10-25T13:13:06-0500 START lone-sector-0.005-0.25 pid 84113
+2026-10-25T13:13:08-0500 END read-106-sweep DONE wall 248.4 s cpu 246.7 s
+2026-10-25T13:13:08-0500 START lone-sector-0.005-0.35 pid 84118
+2026-10-25T13:13:26-0500 STATUS cpu 8039 s wall 1636 s running world-109-sweep,read-109-tent,lone-sector-0.005-0.15,lone-sector-0.005-0.25,lone-sector-0.005-0.35
+2026-10-25T13:13:32-0500 END lone-sector-0.005-0.35 DONE wall 24.2 s cpu 23.0 s
+2026-10-25T13:13:32-0500 START lone-sector-0.005-0.45 pid 84251
+2026-10-25T13:13:34-0500 END lone-sector-0.005-0.25 DONE wall 28.3 s cpu 26.6 s
+2026-10-25T13:13:34-0500 START lone-sector-0.005-0.55 pid 84258
+2026-10-25T13:13:36-0500 END lone-sector-0.005-0.15 DONE wall 30.3 s cpu 28.5 s
+2026-10-25T13:13:36-0500 START lone-sector-0.005-0.65 pid 84263
+2026-10-25T13:13:48-0500 END lone-sector-0.005-0.45 DONE wall 16.2 s cpu 14.7 s
+2026-10-25T13:13:48-0500 START lone-sector-0.005-0.75 pid 84325
+2026-10-25T13:13:54-0500 END lone-sector-0.005-0.55 DONE wall 20.2 s cpu 19.0 s
+2026-10-25T13:13:54-0500 END lone-sector-0.005-0.65 DONE wall 18.2 s cpu 17.0 s
+2026-10-25T13:13:54-0500 START lone-sector-0.005-0.85 pid 84344
+2026-10-25T13:13:54-0500 START lone-sector-0.005-0.95 pid 84345
+2026-10-25T13:13:56-0500 STATUS cpu 8182 s wall 1666 s running world-109-sweep,read-109-tent,lone-sector-0.005-0.75,lone-sector-0.005-0.85,lone-sector-0.005-0.95
+2026-10-25T13:13:58-0500 END lone-sector-0.005-0.75 DONE wall 10.1 s cpu 9.2 s
+2026-10-25T13:13:58-0500 START lone-sector-0.0025-0.15 pid 84365
+2026-10-25T13:14:02-0500 END lone-sector-0.005-0.95 DONE wall 8.1 s cpu 7.4 s
+2026-10-25T13:14:02-0500 START lone-sector-0.0025-0.25 pid 84377
+2026-10-25T13:14:06-0500 END lone-sector-0.005-0.85 DONE wall 12.1 s cpu 11.5 s
+2026-10-25T13:14:06-0500 START lone-sector-0.0025-0.35 pid 84389
+2026-10-25T13:14:27-0500 STATUS cpu 8331 s wall 1696 s running world-109-sweep,read-109-tent,lone-sector-0.0025-0.15,lone-sector-0.0025-0.25,lone-sector-0.0025-0.35
+2026-10-25T13:14:39-0500 END lone-sector-0.0025-0.15 DONE wall 40.4 s cpu 39.6 s
+2026-10-25T13:14:39-0500 START lone-sector-0.0025-0.45 pid 84505
+2026-10-25T13:14:47-0500 END lone-sector-0.0025-0.35 DONE wall 40.4 s cpu 39.9 s
+2026-10-25T13:14:47-0500 START lone-sector-0.0025-0.55 pid 84595
+2026-10-25T13:14:57-0500 END lone-sector-0.0025-0.25 DONE wall 54.5 s cpu 53.7 s
+2026-10-25T13:14:57-0500 START lone-sector-0.0025-0.65 pid 84626
+2026-10-25T13:14:57-0500 STATUS cpu 8480 s wall 1727 s running world-109-sweep,read-109-tent,lone-sector-0.0025-0.45,lone-sector-0.0025-0.55,lone-sector-0.0025-0.65
+2026-10-25T13:15:05-0500 END lone-sector-0.0025-0.45 DONE wall 26.2 s cpu 25.2 s
+2026-10-25T13:15:05-0500 START lone-sector-0.0025-0.75 pid 84647
+2026-10-25T13:15:07-0500 END world-109-sweep DONE wall 246.4 s cpu 244.0 s
+2026-10-25T13:15:07-0500 START read-109-sweep pid 84656
+2026-10-25T13:15:09-0500 END lone-sector-0.0025-0.55 DONE wall 22.2 s cpu 20.7 s
+2026-10-25T13:15:09-0500 START lone-sector-0.0025-0.85 pid 84661
+2026-10-25T13:15:17-0500 END lone-sector-0.0025-0.65 DONE wall 20.2 s cpu 19.3 s
+2026-10-25T13:15:17-0500 START lone-sector-0.0025-0.95 pid 84747
+2026-10-25T13:15:23-0500 END lone-sector-0.0025-0.75 DONE wall 18.1 s cpu 16.8 s
+2026-10-25T13:15:23-0500 START lone-sweep-0.005-0.15 pid 84760
+2026-10-25T13:15:25-0500 END lone-sector-0.0025-0.85 DONE wall 16.1 s cpu 14.3 s
+2026-10-25T13:15:25-0500 END lone-sweep-0.005-0.15 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:15:25-0500 START lone-sweep-0.005-0.25 pid 84768
+2026-10-25T13:15:25-0500 START lone-sweep-0.005-0.35 pid 84769
+2026-10-25T13:15:27-0500 END lone-sweep-0.005-0.25 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:15:27-0500 END lone-sweep-0.005-0.35 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:15:27-0500 START lone-sweep-0.005-0.45 pid 84777
+2026-10-25T13:15:27-0500 START lone-sweep-0.005-0.55 pid 84779
+2026-10-25T13:15:27-0500 STATUS cpu 8618 s wall 1757 s running read-109-tent,read-109-sweep,lone-sector-0.0025-0.95,lone-sweep-0.005-0.45,lone-sweep-0.005-0.55
+2026-10-25T13:15:29-0500 END lone-sweep-0.005-0.45 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:15:29-0500 END lone-sweep-0.005-0.55 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:15:29-0500 START lone-sweep-0.005-0.65 pid 84785
+2026-10-25T13:15:29-0500 START lone-sweep-0.005-0.75 pid 84786
+2026-10-25T13:15:31-0500 END lone-sector-0.0025-0.95 DONE wall 14.1 s cpu 12.5 s
+2026-10-25T13:15:31-0500 END lone-sweep-0.005-0.65 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:15:31-0500 END lone-sweep-0.005-0.75 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:15:31-0500 START lone-sweep-0.005-0.85 pid 84793
+2026-10-25T13:15:31-0500 START lone-sweep-0.005-0.95 pid 84794
+2026-10-25T13:15:31-0500 START lone-sweep-0.0025-0.15 pid 84795
+2026-10-25T13:15:33-0500 END lone-sweep-0.005-0.85 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:15:33-0500 END lone-sweep-0.005-0.95 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:15:33-0500 END lone-sweep-0.0025-0.15 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:15:33-0500 START lone-sweep-0.0025-0.25 pid 84800
+2026-10-25T13:15:33-0500 START lone-sweep-0.0025-0.35 pid 84801
+2026-10-25T13:15:33-0500 START lone-sweep-0.0025-0.45 pid 84802
+2026-10-25T13:15:35-0500 END lone-sweep-0.0025-0.25 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:15:35-0500 END lone-sweep-0.0025-0.35 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:15:35-0500 END lone-sweep-0.0025-0.45 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:15:35-0500 START lone-sweep-0.0025-0.55 pid 84809
+2026-10-25T13:15:35-0500 START lone-sweep-0.0025-0.65 pid 84810
+2026-10-25T13:15:35-0500 START lone-sweep-0.0025-0.75 pid 84811
+2026-10-25T13:15:37-0500 END lone-sweep-0.0025-0.55 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:15:37-0500 END lone-sweep-0.0025-0.65 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:15:37-0500 END lone-sweep-0.0025-0.75 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:15:37-0500 START lone-sweep-0.0025-0.85 pid 84817
+2026-10-25T13:15:37-0500 START lone-sweep-0.0025-0.95 pid 84818
+2026-10-25T13:15:37-0500 START C8-tent pid 84819
+2026-10-25T13:15:39-0500 END lone-sweep-0.0025-0.85 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:15:39-0500 END lone-sweep-0.0025-0.95 DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:15:39-0500 END C8-tent DONE wall 2.0 s cpu 0.4 s
+2026-10-25T13:15:39-0500 START C8-sector pid 84823
+2026-10-25T13:15:39-0500 START C8-sweep pid 84824
+2026-10-25T13:15:39-0500 START C9-tent pid 84825
+2026-10-25T13:15:41-0500 END C8-sweep DONE wall 2.0 s cpu 0.4 s
+2026-10-25T13:15:41-0500 END C9-tent DONE wall 2.0 s cpu 0.1 s
+2026-10-25T13:15:41-0500 START C9-sector pid 84831
+2026-10-25T13:15:41-0500 START C9-sweep pid 84832
+2026-10-25T13:15:43-0500 END C9-sweep DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:15:43-0500 START C10-tent pid 84837
+2026-10-25T13:15:51-0500 END C9-sector DONE wall 10.1 s cpu 9.8 s
+2026-10-25T13:15:51-0500 START C10-sector pid 84889
+2026-10-25T13:15:57-0500 STATUS cpu 8733 s wall 1787 s running read-109-tent,read-109-sweep,C8-sector,C10-tent,C10-sector
+2026-10-25T13:16:03-0500 END C10-tent DONE wall 20.2 s cpu 18.8 s
+2026-10-25T13:16:03-0500 START C10-sweep pid 84969
+2026-10-25T13:16:14-0500 END C10-sector DONE wall 22.2 s cpu 21.4 s
+2026-10-25T13:16:14-0500 START C11-sweep pid 85009
+2026-10-25T13:16:28-0500 STATUS cpu 8882 s wall 1818 s running read-109-tent,read-109-sweep,C8-sector,C10-sweep,C11-sweep
+2026-10-25T13:16:56-0500 END read-109-tent DONE wall 244.4 s cpu 242.2 s
+2026-10-25T13:16:56-0500 START C12-1-tent pid 85191
+2026-10-25T13:16:58-0500 STATUS cpu 9032 s wall 1848 s running read-109-sweep,C8-sector,C10-sweep,C11-sweep,C12-1-tent
+2026-10-25T13:17:18-0500 END C8-sector DONE wall 99.0 s cpu 97.1 s
+2026-10-25T13:17:18-0500 START C12-1-sector pid 85285
+2026-10-25T13:17:20-0500 END C11-sweep DONE wall 66.6 s cpu 65.5 s
+2026-10-25T13:17:20-0500 START C12-1-sweep pid 85291
+2026-10-25T13:17:28-0500 END C12-1-sector DONE wall 10.1 s cpu 8.4 s
+2026-10-25T13:17:28-0500 START C12-2-tent pid 85319
+2026-10-25T13:17:28-0500 STATUS cpu 9179 s wall 1878 s running read-109-sweep,C10-sweep,C12-1-tent,C12-1-sweep,C12-2-tent
+2026-10-25T13:17:59-0500 STATUS cpu 9329 s wall 1908 s running read-109-sweep,C10-sweep,C12-1-tent,C12-1-sweep,C12-2-tent
+2026-10-25T13:18:29-0500 STATUS cpu 9479 s wall 1939 s running read-109-sweep,C10-sweep,C12-1-tent,C12-1-sweep,C12-2-tent
+2026-10-25T13:18:57-0500 END C12-2-tent DONE wall 88.8 s cpu 86.5 s
+2026-10-25T13:18:57-0500 START C12-2-sector pid 85816
+2026-10-25T13:18:59-0500 STATUS cpu 9628 s wall 1969 s running read-109-sweep,C10-sweep,C12-1-tent,C12-1-sweep,C12-2-sector
+2026-10-25T13:19:03-0500 END C12-2-sector DONE wall 6.0 s cpu 4.4 s
+2026-10-25T13:19:03-0500 START C12-2-sweep pid 85840
+2026-10-25T13:19:29-0500 STATUS cpu 9777 s wall 1999 s running read-109-sweep,C10-sweep,C12-1-tent,C12-1-sweep,C12-2-sweep
+2026-10-25T13:19:35-0500 END C12-1-tent DONE wall 159.5 s cpu 158.3 s
+2026-10-25T13:19:36-0500 START C12-3-tent pid 85988
+2026-10-25T13:20:00-0500 STATUS cpu 9927 s wall 2030 s running read-109-sweep,C10-sweep,C12-1-sweep,C12-2-sweep,C12-3-tent
+2026-10-25T13:20:14-0500 END C12-1-sweep DONE wall 173.7 s cpu 171.3 s
+2026-10-25T13:20:14-0500 START C12-3-sector pid 86142
+2026-10-25T13:20:20-0500 END C10-sweep DONE wall 256.5 s cpu 253.9 s
+2026-10-25T13:20:20-0500 START C12-3-sweep pid 86187
+2026-10-25T13:20:22-0500 END C12-3-sector DONE wall 8.1 s cpu 7.8 s
+2026-10-25T13:20:22-0500 START C12-4-tent pid 86193
+2026-10-25T13:20:26-0500 END C12-2-sweep DONE wall 82.8 s cpu 80.9 s
+2026-10-25T13:20:26-0500 START C12-4-sector pid 86204
+2026-10-25T13:20:30-0500 END C12-4-sector DONE wall 4.0 s cpu 3.3 s
+2026-10-25T13:20:30-0500 START C12-4-sweep pid 86217
+2026-10-25T13:20:30-0500 STATUS cpu 10073 s wall 2060 s running read-109-sweep,C12-3-tent,C12-3-sweep,C12-4-tent,C12-4-sweep
+2026-10-25T13:21:00-0500 STATUS cpu 10224 s wall 2090 s running read-109-sweep,C12-3-tent,C12-3-sweep,C12-4-tent,C12-4-sweep
+2026-10-25T13:21:08-0500 END read-109-sweep DONE wall 361.5 s cpu 357.4 s
+2026-10-25T13:21:08-0500 START step-world101-tent pid 86392
+2026-10-25T13:21:18-0500 END step-world101-tent DONE wall 10.1 s cpu 9.9 s
+2026-10-25T13:21:18-0500 START step-world101-sector pid 86450
+2026-10-25T13:21:20-0500 END step-world101-sector DONE wall 2.0 s cpu 0.7 s
+2026-10-25T13:21:21-0500 START step-world101-sweep pid 86455
+2026-10-25T13:21:31-0500 END step-world101-sweep DONE wall 10.1 s cpu 8.7 s
+2026-10-25T13:21:31-0500 START step-C12-1-tent pid 86494
+2026-10-25T13:21:31-0500 STATUS cpu 10370 s wall 2121 s running C12-3-tent,C12-3-sweep,C12-4-tent,C12-4-sweep,step-C12-1-tent
+2026-10-25T13:21:47-0500 END step-C12-1-tent DONE wall 16.1 s cpu 14.4 s
+2026-10-25T13:21:47-0500 START step-C12-1-sector pid 86576
+2026-10-25T13:21:49-0500 END step-C12-1-sector DONE wall 2.0 s cpu 0.4 s
+2026-10-25T13:21:49-0500 START step-C12-1-sweep pid 86581
+2026-10-25T13:21:53-0500 END C12-4-sweep DONE wall 82.8 s cpu 81.2 s
+2026-10-25T13:21:53-0500 START step-C12-2-tent pid 86591
+2026-10-25T13:21:55-0500 END C12-4-tent DONE wall 92.9 s cpu 90.8 s
+2026-10-25T13:21:55-0500 START step-C12-2-sector pid 86600
+2026-10-25T13:21:57-0500 END step-C12-2-sector DONE wall 2.0 s cpu 0.3 s
+2026-10-25T13:21:57-0500 START step-C12-2-sweep pid 86606
+2026-10-25T13:22:01-0500 END step-C12-2-tent DONE wall 8.1 s cpu 7.8 s
+2026-10-25T13:22:01-0500 START step-C12-3-sector pid 86619
+2026-10-25T13:22:01-0500 STATUS cpu 10513 s wall 2151 s running C12-3-tent,C12-3-sweep,step-C12-1-sweep,step-C12-2-sweep,step-C12-3-sector
+2026-10-25T13:22:03-0500 END step-C12-3-sector DONE wall 2.0 s cpu 0.5 s
+2026-10-25T13:22:03-0500 START step-C12-4-tent pid 86625
+2026-10-25T13:22:05-0500 END step-C12-1-sweep DONE wall 16.2 s cpu 15.9 s
+2026-10-25T13:22:05-0500 END step-C12-2-sweep DONE wall 8.1 s cpu 7.1 s
+2026-10-25T13:22:05-0500 START step-C12-4-sector pid 86644
+2026-10-25T13:22:05-0500 START step-C12-4-sweep pid 86645
+2026-10-25T13:22:07-0500 END step-C12-4-sector DONE wall 2.0 s cpu 0.2 s
+2026-10-25T13:22:07-0500 START step-C10-tent pid 86650
+2026-10-25T13:22:09-0500 END step-C10-tent DONE wall 2.0 s cpu 0.5 s
+2026-10-25T13:22:09-0500 START step-C10-sector pid 86655
+2026-10-25T13:22:11-0500 END step-C12-4-tent DONE wall 8.1 s cpu 8.0 s
+2026-10-25T13:22:11-0500 END step-C10-sector DONE wall 2.0 s cpu 0.6 s
+2026-10-25T13:22:11-0500 START step-C10-sweep pid 86660
+2026-10-25T13:22:13-0500 END step-C12-4-sweep DONE wall 8.1 s cpu 7.2 s
+2026-10-25T13:22:21-0500 END C12-3-tent DONE wall 165.6 s cpu 164.2 s
+2026-10-25T13:22:21-0500 START step-C12-3-tent pid 86714
+2026-10-25T13:22:25-0500 END step-C10-sweep DONE wall 14.1 s cpu 12.2 s
+2026-10-25T13:22:31-0500 STATUS cpu 10609 s wall 2181 s running C12-3-sweep,step-C12-3-tent
+2026-10-25T13:22:35-0500 END step-C12-3-tent DONE wall 14.1 s cpu 13.1 s
+2026-10-25T13:23:01-0500 STATUS cpu 10642 s wall 2211 s running C12-3-sweep
+2026-10-25T13:23:05-0500 END C12-3-sweep DONE wall 165.5 s cpu 163.7 s
+2026-10-25T13:23:05-0500 START step-C12-3-sweep pid 86909
+2026-10-25T13:23:19-0500 END step-C12-3-sweep DONE wall 14.1 s cpu 13.5 s
+2026-10-25T13:23:19-0500 RUN end: wall 2229 s, cpu 10658 s, capped None
+2026-10-25T13:23:20-0500 EVALUATED: overall yes

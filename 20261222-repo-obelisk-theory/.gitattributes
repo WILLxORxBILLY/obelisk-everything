@@ -1,0 +1,26 @@
+# Paths follow the oversight restructure (Will #hermes 1560230370564120599).
+# Byte-pinned copies (SHA-256 in theory/proofs/upstream/SOURCE-MANIFEST.json). Their bytes,
+# including a final blank line, must stay identical to the source revision, so
+# `git diff --check` does not report whitespace in them. The check still runs on
+# every other path.
+theory/proofs/upstream/ONTOLOGY.md -whitespace
+theory/proofs/upstream/RULES.md -whitespace
+theory/proofs/upstream/SIGNATURE.md -whitespace
+
+# Verbatim founder texts from the #114 ledger and the earlier editorial theory text
+# (Will #hermes 1560188249614319697, placement map MISSING rows). Their bytes keep
+# the original trailing spaces.
+*/SOURCES-114-LEDGER.md -whitespace
+*/*/SOURCES-114-LEDGER.md -whitespace
+*/*/*/SOURCES-114-LEDGER.md -whitespace
+theory/changes/TC-008-sources/** -whitespace
+
+# Run folders, held sources and history files hold verbatim evidence: logs, transcripts, tool output and
+# passages moved word for word. Their bytes, trailing spaces included, are kept as they were produced, so
+# `git diff --check` does not report whitespace in them (tracker #236, 2026-11-14: logs with trailing spaces
+# in run folders failed the workflow's whitespace step on nine pushes that day; the workflow's own comment
+# already calls this corpus "preserved verbatim evidence"). The check still runs on every other path.
+records/runs/** -whitespace
+research/handoffs/** -whitespace
+theory/history/** -whitespace
+archive/** -whitespace

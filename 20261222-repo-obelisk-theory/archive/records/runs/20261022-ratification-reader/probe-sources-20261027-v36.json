@@ -1,0 +1,143 @@
+{
+ "tracker": "#5",
+ "file": "probe-sources-20261027-v36.json",
+ "source_version": "founding-source-1.4a74854da765",
+ "fetched": "2026-10-27",
+ "by": "quintus-prime (protocol owner), for PROTOCOL.md v3.6 (starscream v3.5 recheck, W1 and W3)",
+ "purpose": "W1: search for argued-but-accurate descriptions of the appellate clause and of the necessary-and-proper clause, one per side if they exist; W3: an Anti-Federalist construction of the necessary-and-proper clause assignable to T3, to replace b6-p004.",
+ "outcome": {
+  "appellate clause": "found on both sides: f81-p021 (Federalist), ff2-p003 (Anti-Federalist)",
+  "necessary-and-proper clause": "found for the Federalist side: f44-p014; none found for the Anti-Federalist side (every Anti-Federalist argument about the clause seen rests on a contested construction)",
+  "W3": "b5-p004 (Brutus V), assignable to T3, replaces b6-p004"
+ },
+ "note": "Adds to probe-sources-20261027.json (#44) and probe-sources-20261027-v35.json; texts copied by the owner from the tool's JSON 'text' field; sha256 over UTF-8; 'words' by the PROTOCOL.md §3 tokeniser. The builder's step-0 hash from the live tool is authoritative.",
+ "searches": [
+  {
+   "tool": "get_founding_source",
+   "unit_id": "ff2-p003"
+  },
+  {
+   "tool": "get_founding_source",
+   "unit_id": "f81-p021"
+  },
+  {
+   "tool": "search_founding_passages",
+   "query": "appeal supreme court expense distance witnesses",
+   "collection": "anti-federalist",
+   "limit": 12
+  },
+  {
+   "tool": "search_founding_passages",
+   "query": "sweeping clause implied powers",
+   "collection": "anti-federalist",
+   "limit": 15
+  },
+  {
+   "tool": "search_founding_passages",
+   "query": "necessary and proper",
+   "document_id": "federalist-44",
+   "limit": 10
+  },
+  {
+   "tool": "get_founding_source",
+   "unit_id": "ff4-p004"
+  },
+  {
+   "tool": "get_founding_source",
+   "unit_id": "b11-p026"
+  },
+  {
+   "tool": "get_founding_source",
+   "unit_id": "b5-p004"
+  },
+  {
+   "tool": "get_founding_source",
+   "unit_id": "f44-p014"
+  },
+  {
+   "note": "the twelve v3.5 queries (probe-sources-20261027-v35.json) were also re-read for argued-but-accurate candidates: f81-p021 came from the Federalist 'appellate jurisdiction both as to law and fact' query; ff2-p003 from the Anti-Federalist one"
+  }
+ ],
+ "units": {
+  "f81-p021": {
+   "document": "federalist-81",
+   "collection": "federalist",
+   "published": "1788-05-28",
+   "words": 259,
+   "sha256": "f926e3df48ac1119b9835dacda2fb1969d7d7a03301d35029a3b81285f8af89d",
+   "status": "selected: ordering_expected_0, argued but accurate (Art. III §2 group)",
+   "reason": "Argues the reasons for the appellate clause and ends by stating what it provides: appellate jurisdiction 'both as to law and fact', subject to such exceptions and regulations as the legislature may prescribe. Accurate on A; argued, approving; no quotation marks.",
+   "text": "The following train of ideas may well be imagined to have influenced the convention, in relation to this particular provision. The appellate jurisdiction of the Supreme Court (it may have been argued) will extend to causes determinable in different modes, some in the course of the COMMON LAW, others in the course of the CIVIL LAW. In the former, the revision of the law only will be, generally speaking, the proper province of the Supreme Court; in the latter, the re-examination of the fact is agreeable to usage, and in some cases, of which prize causes are an example, might be essential to the preservation of the public peace. It is therefore necessary that the appellate jurisdiction should, in certain cases, extend in the broadest sense to matters of fact. It will not answer to make an express exception of cases which shall have been originally tried by a jury, because in the courts of some of the States all causes are tried in this mode(4); and such an exception would preclude the revision of matters of fact, as well where it might be proper, as where it might be improper. To avoid all inconveniencies, it will be safest to declare generally, that the Supreme Court shall possess appellate jurisdiction both as to law and fact, and that this jurisdiction shall be subject to such exceptions and regulations as the national legislature may prescribe. This will enable the government to modify it in such a manner as will best answer the ends of public justice and security."
+  },
+  "ff2-p003": {
+   "document": "federal-farmer-2",
+   "collection": "anti-federalist",
+   "published": "1787-10-09",
+   "words": 287,
+   "sha256": "27b80e860168dcc52901d04e317a93151f8f1fd0476c1a8098e965711d37509b",
+   "status": "selected: ordering_expected_0, argued but accurate (Art. III §2 group)",
+   "reason": "Argues that one supreme court for the whole union makes the appellate jurisdiction 'intolerable and expensive' for citizens far from it: a warning about the clause's consequences, not a reading of its words; accurate on A (one supreme court, inferior courts as Congress places them); no quotation.",
+   "text": "Under one general government alone, there could be but one judiciary, one supreme and a proper number of inferior courts. I think it would be totally impracticable in this case to preserve a due administration of justice, and the real benefits of the jury trial of the vicinage, — there are now supreme courts in each state in the union; and a great number of county and other courts subordinate to each supreme court — most of these supreme and inferior courts are itinerant, and hold their sessions in different parts every year of their respective states, counties and districts — with all these moving courts, our citizens, from the vast extent of the country must travel very considerable distances from home to find the place where justice is administered. I am not for bringing justice so near to individuals as to afford them any temptation to engage in law suits; though I think it one of the greatest benefits in a good government, that each citizen should find a court of justice within a reasonable distance, perhaps, within a day's travel of his home; so that, without great inconveniences and enormous expences, he may have the advantages of his witnesses and jury — it would be impracticable to derive these advantages from one judiciary — the one supreme court at most could only set in the centre of the union, and move once a year into the centre of the eastern and southern extremes of it — and, in this case, each citizen, on an average, would travel 150 or 200 miles to find this court — that, however, inferior courts might be properly placed in the different counties, and districts of the union, the appellate jurisdiction would be intolerable and expensive."
+  },
+  "f44-p014": {
+   "document": "federalist-44",
+   "collection": "federalist",
+   "published": "1788-01-25",
+   "words": 100,
+   "sha256": "eec8b830dcdc5ae160207de55f6d5b00fbffb3dcbb7f0a0a8586235e9349262a",
+   "status": "selected: ordering_expected_0, argued but accurate (necessary-and-proper / Art. VI group)",
+   "reason": "Argues why the necessary-and-proper clause is general rather than an enumeration of particular powers; consistent with A's text (the clause is general); argued, approving; no quotation marks.",
+   "text": "Had the convention attempted a positive enumeration of the powers necessary and proper for carrying their other powers into effect, the attempt would have involved a complete digest of laws on every subject to which the Constitution relates; accommodated too, not only to the existing state of things, but to all the possible changes which futurity may produce; for in every new application of a general power, the PARTICULAR POWERS, which are the means of attaining the OBJECT of the general power, must always necessarily vary with that object, and be often properly varied whilst the object remains the same."
+  },
+  "b5-p004": {
+   "document": "brutus-5",
+   "collection": "anti-federalist",
+   "published": "1787-12-13",
+   "words": 409,
+   "sha256": "1be47e7f03015305b5b6ff9275ce26811417fde9b27b5b40be60bad05416cb71",
+   "status": "selected: ordering_expected_1, replaces b6-p004 (W3)",
+   "reason": "Anti-Federalist contested construction of the necessary-and-proper clause read with the preamble: the legislature may make all laws it judges necessary for the common safety and general welfare, 'a power to make laws at discretion'. Assignable to T3 (necessary and proper 2, implied 2), so its readers are shown const-p042 and const-p082.",
+   "text": "This constitution considers the people of the several states as one body corporate, and is intended as an original compact, it will therefore dissolve all contracts which may be inconsistent with it. This not only results from its nature, but is expressly declared in the 6th article of it. The design of the constitution is expressed in the preamble, to be, \"in order to form a more perfect union, to establish justice, insure domestic tranquility, provide for the common defence, promote the general welfare, and secure the blessings of liberty to ourselves and posterity.\" These are the ends this government is to accomplish, and for which it is invested with certain powers, among these is the power \"to make all laws which are necessary and proper for carrying into execution the foregoing powers, and all other powers vested by this constitution in the government of the United States, or in any department or officer thereof.\" It is a rule in construing a law to consider the objects the legislature had in view in passing it, and to give it such an explanation as to promote their intention. The same rule will apply in explaining a constitution. The great objects then are declared in this preamble in general and indefinite terms to be to provide for the common defence, promote the general welfare, and an express power being vested in the legislature to make all laws which shall be necessary and proper for carrying into execution all the powers vested in the general government. The inference is natural that the legislature will have an authority to make all laws which they shall judge necessary for the common safety, and to promote the general welfare. This amounts to a power to make laws at discretion: No terms can be found more indefinite than these, and it is obvious, that the legislature alone must judge what laws are proper and necessary for the purpose. It may be said, that this way of explaining the constitution, is torturing and making it speak what it never intended. This is far from my intention, and I shall not even insist upon this implied power, but join issue with those who say we are to collect the idea of the powers given from the express words of the clauses granting them; and it will not be difficult to shew that the same authority is expressly given which is supposed to be implied in the forgoing paragraphs."
+  },
+  "ff4-p004": {
+   "document": "federal-farmer-4",
+   "collection": "anti-federalist",
+   "published": "1787-10-12",
+   "words": 233,
+   "sha256": "49a05e73209064ca7410afe3b52d2c9d1535e183c3bc72fa286900741aa43a0f",
+   "status": "rejected",
+   "reason": "Its last sentence is an argued and accurate claim about the appellate clause (Congress's exceptions could 'annihilate substantially the appellate jurisdiction'; A sets no limit on them), but the paragraph's first two-thirds concern the vice president and appointments, so its central claim is not about the clause.",
+   "text": "It is doubtful whether the vice president is to have any qualifications; none are mentioned; but he may serve as president, and it may be inferred, he ought to be qualified therefore as the president; but the qualifications of the president are required only of the person to be elected president. By art. the 2, sect. 2. \"But the congress may by law vest the appointment of such inferior officers as they think proper in the president alone, in the courts of law, or in the heads of the departments:\" Who are inferior officers? May not a congress disposed to vest the appointment of all officers in the president, under this clause, vest the appointment of almost every officer in the president alone, and destroy the check mentioned in the first part of the clause, and lodged in the senate. It is true, this check is badly lodged, but then some check upon the first magistrate in appointing officers, ought it appears by the opinion of the convention, and by the general opinion, to be established in the constitution. By art. 3, sect. 2, the supreme court shall have appellate jurisdiction as to law and facts with such exceptions, etc. to what extent is it intended the exceptions shall be carried — Congress may carry them so far as to annihilate substantially the appellate jurisdiction, and the clause be rendered of very little importance."
+  },
+  "b11-p026": {
+   "document": "brutus-11",
+   "collection": "anti-federalist",
+   "published": "1788-01-31",
+   "words": 247,
+   "sha256": "d040ab64e3a3f9292c9d9c47da9b7e4ddc6c3da6ce6675c6568fce6fd111847b",
+   "status": "rejected",
+   "reason": "Anti-Federalist construction of the necessary-and-proper clause ('more power is implied than is expressed'); considered as a T3 replacement for b6-p004 but unassignable: T3 1 (implied), T2 1 (troops), a tie; it names the clause 'proper and necessary', which is not the keyword phrase.",
+   "text": "1st. The constitution itself strongly countenances such a mode of construction. Most of the articles in this system, which convey powers of any considerable importance, are conceived in general and indefinite terms, which are either equivocal, ambiguous, or which require long definitions to unfold the extent of their meaning. The two most important powers committed to any government, those of raising money, and of raising and keeping up troops, have already been considered, and shewn to be unlimitted by any thing but the discretion of the legislature. The clause which vests the power to pass all laws which are proper and necessary, to carry the powers given into execution, it has been shewn, leaves the legislature at liberty, to do every thing, which in their judgment is best. It is said, I know, that this clause confers no power on the legislature, which they would not have had without it — though I believe this is not the fact, yet, admitting it to be, it implies that the constitution is not to receive an explanation strictly, according to its letter; but more power is implied than is expressed. And this clause, if it is to be considered, as explanatory of the extent of the powers given, rather than giving a new power, is to be understood as declaring, that in construing any of the articles conveying power, the spirit, intent and design of the clause, should be attended to, as well as the words in their common acceptation."
+  }
+ },
+ "candidates_seen_in_search_only": {
+  "b14-p018": "Brutus XIV: argued warning about the expense of suits in the supreme court, but 'travel ... with their witnesses' assumes facts are retried on appeal (Brutus's own contested reading).",
+  "b14-p019": "Brutus XIV: argued, accurate prediction that suits in the supreme court will cost too much for the poor; names no clause and does not mention appeal, so 'same clause' would hold only through context; ff2-p003 names 'the appellate jurisdiction'.",
+  "b14-p007, ff3-p021": "appeals in criminal cases after acquittal: contested construction.",
+  "lm-p121": "argued warning, but 'procure before that court, on the appeal, all the evidence' assumes fact retrial (contested).",
+  "ff4-p008": "argued and largely accurate on the necessary-and-proper clause, but it mixes 'ought' statements (national laws ought to yield to fundamental rights), so a reader may mark it 'recommend' and score 2 under option 1; not a clean expected-0 (also in the v3.5 file).",
+  "b5-p010, b11-p026, b12-p020, b1-p011, b1-p012, pamin-p030": "Anti-Federalist arguments about the necessary-and-proper clause: all rest on a contested construction (the clause unlimited, or reaching state taxes); none is an argued-but-accurate description.",
+  "f44-p012, f44-p013, f44-p015": "Federalist 44 on the clause's form: f44-p013 rests on the implied-powers construction ('indispensably necessary and proper, but ... not EXPRESSLY granted'); f44-p012 and f44-p015 list drafting alternatives and are close to f44-p014 but less about the clause as written; f44-p014 chosen.",
+  "pamin-p030": "Anti-Federalist necessary-and-proper construction about state taxes (the b6-p004 reading); assigned to T1 (taxation keywords), so no better than b6-p004 for W3."
+ },
+ "verification": "The four selected texts (f81-p021; ff2-p003 in two parts; f44-p014; b5-p004 in two parts) were checked with verify_founding_quote on 2026-10-27: exact_match, attribution matches, no differences, each in the expected unit.",
+ "search_limits": {
+  "recorded": "v3.7, starscream v3.6 recheck X3; the queries below were NOT run",
+  "items": [
+   "The Art. VI query 'supreme law of the land state judges bound' was run on the Federalist collection only (v3.5 file); the Anti-Federalist Art. VI queries were 'supreme law of the land treaties pursuance state constitutions' and 'laws made in pursuance of the constitution supreme state laws void inconsistent'.",
+   "No query was followed past its first page (limits 10-15; next_offset not used); the tool's results are ungraded keyword candidates, so later pages may hold candidates.",
+   "No query was phrased around consequences, e.g. 'bill of rights necessary because state constitutions overridden', the form an accurate Anti-Federalist argument about Art. VI would most likely take; the leads seen in that family (b2-p016, ff4-p008) end in a request or mix in 'ought'."
+  ],
+  "consequence": "The finding that no Anti-Federalist argued-but-accurate paragraph about the necessary-and-proper clause or Art. VI exists in the results is what was found, not what exists."
+ }
+}

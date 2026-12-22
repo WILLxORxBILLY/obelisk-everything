@@ -1,0 +1,12 @@
+1. shadow: hull points within 2e-3 of the base plane stick out of the disc by at most 0.0146 (-> 0 with the height; the exact z = 0 section is the disc, by the paste's convexity argument)
+2. sweep: witness q = p + (h e, -h) lies in M(p) and outside the base disc in 2000 of 2000 random admissible cells
+3. p = (2, 0, 1/2): sweep z = 0 section vs conv(D(0,1) ∪ D(2,1/2)): 0 of 20000 plane points disagree; rightmost sampled sweep point x = 2.499 (claimed 2.5)
+4. extension (owner, not from the paste):
+   sector at p = (2.0, 0.0, 0.5): s = 2.062; base-plane reach in p's azimuth 1.803 (outside the disc); in_sector_of((1.02, 0, 0)) = True
+   sector at p = (0.25, 0.0, 0.875): s = 0.280; base-plane reach in p's azimuth 0.000 (none outside the disc); in_sector_of((1.02, 0, 0)) = False
+   sector at p = (1.2, 0.0, 0.5): s = 1.300; base-plane reach in p's azimuth 0.831 (none outside the disc); in_sector_of((1.02, 0, 0)) = False
+   sector at p = (0.9, 0.0, 0.3): s = 1.140; base-plane reach in p's azimuth 0.548 (none outside the disc); in_sector_of((1.02, 0, 0)) = False
+   depth-capped fin (evidence 4.6, c(t) = t): every point has depth <= t_p < 1, so it never reaches z = 0: footprint property holds.
+   ball-capped fin (evidence 4.6): capped at distance s_p from A, like the sector: fails exactly when s_p > sqrt 2.
+
+footprint areas at p = (2, 0, 1/2): shadow 3.1416 (disc); sweep 5.0577 (two-disc hull)

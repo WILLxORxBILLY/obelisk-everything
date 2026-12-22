@@ -1,0 +1,21 @@
+# tracker #104 (step 0 of the organization exercise): files git should never offer to commit.
+# arkenOS's own folders (.arkenos/, .optimus/) are deliberately NOT listed here;
+# they stay in .git/info/exclude on this machine, which is arkenOS's business.
+.claude/worktrees/
+.claude/launch.json
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+node_modules/
+dist/
+records/runs/*/work/
+# one run folder committed its work/ files on purpose (scores.json.gz); keep it visible to git:
+!archive/records/runs/20261027-rule-floor/work/
+sector_cache.json
+# Will's personal notes vault (W-076): never committed, never pushed to any code host.
+.arkenos/obelisk-notes/
+
+# tracker #211 (2026-11-13): viewer production builds kept beside run records are build output, not records
+records/runs/*/viewer-dist/

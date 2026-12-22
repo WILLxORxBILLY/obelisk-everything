@@ -1,0 +1,47 @@
+A. One cell: which way it starts moving, and where it lands (fixed azimuth; one cell has no turn)
+  tent:
+    start (0.25, h=0.875), s=0.28: velocity   5.4 deg off 'toward surface',  77.0 deg off 'toward apex';  lands: surface at (r=0.183, h=0.801) after path length 0.10
+    start (0.80, h=0.800), s=0.82: velocity   8.7 deg off 'toward surface',  67.7 deg off 'toward apex';  lands: surface at (r=0.516, h=0.465) after path length 0.44
+    start (2.00, h=0.600), s=2.04: velocity   9.4 deg off 'toward surface',  65.7 deg off 'toward apex';  lands: surface at (r=0.987, h=0.000) after path length 1.38
+    start (0.90, h=0.300), s=1.14: velocity   2.2 deg off 'toward surface',  85.1 deg off 'toward apex';  lands: surface at (r=0.789, h=0.185) after path length 0.16
+    start (3.00, h=0.500), s=3.04: velocity   9.9 deg off 'toward surface',  64.4 deg off 'toward apex';  lands: surface at (r=0.997, h=0.000) after path length 2.52
+  sector:
+    start (0.25, h=0.875), s=0.28: velocity  14.6 deg off 'toward surface',  56.9 deg off 'toward apex';  lands: surface at (r=0.169, h=0.817) after path length 0.10
+    start (0.80, h=0.800), s=0.82: velocity  15.4 deg off 'toward surface',  43.7 deg off 'toward apex';  lands: surface at (r=0.430, h=0.564) after path length 0.44
+    start (2.00, h=0.600), s=2.04: velocity  14.1 deg off 'toward surface',  70.4 deg off 'toward apex';  lands: surface at (r=0.984, h=0.000) after path length 1.50
+    start (0.90, h=0.300), s=1.14: velocity   7.1 deg off 'toward surface',  75.8 deg off 'toward apex';  lands: surface at (r=0.780, h=0.194) after path length 0.16
+    start (3.00, h=0.500), s=3.04: velocity  27.2 deg off 'toward surface',  81.6 deg off 'toward apex';  lands: surface at (r=0.992, h=0.000) after path length 3.12
+  sweep:
+    start (0.25, h=0.875), s=0.28: velocity   7.7 deg off 'toward surface',  79.3 deg off 'toward apex';  lands: surface at (r=0.185, h=0.799) after path length 0.10
+    start (0.80, h=0.800), s=0.82: velocity  17.5 deg off 'toward surface',  76.6 deg off 'toward apex';  lands: surface at (r=0.549, h=0.441) after path length 0.44
+    start (2.00, h=0.600), s=2.04: velocity  26.7 deg off 'toward surface',  83.0 deg off 'toward apex';  lands: surface at (r=0.987, h=0.000) after path length 1.58
+    start (0.90, h=0.300), s=1.14: velocity   6.3 deg off 'toward surface',  89.1 deg off 'toward apex';  lands: surface at (r=0.793, h=0.181) after path length 0.16
+    start (3.00, h=0.500), s=3.04: velocity  31.1 deg off 'toward surface',  85.6 deg off 'toward apex';  lands: surface at (r=0.999, h=0.000) after path length 3.14
+  gradient check, closed form vs deterministic sections (tent) / quadrature at the same points
+    tent at (0.8, 0.8): closed-form grad (r, h) = (+0.3227, +0.4394);  sections grad = (+0.3220, +0.4351)
+    sector at (0.8, 0.8): closed-form grad (r, h) = (+0.2908, +0.1655);  quadrature grad = (+0.2908, +0.1655)
+    tent at (2.0, 0.6): closed-form grad (r, h) = (+0.3266, +0.4565);  sections grad = (+0.3220, +0.4471)
+
+B. Two cells, same height 0.6 and distance out 2.0, separated by an angle: union volume vs angle
+   (rising with angle = the two cells attract: coming together shrinks the region)
+   angle   tent union    sector union    | sum of the two alone: tent, sector
+     10    0.5882        0.9403        | 0.9339, 1.5033
+     30    0.7448        1.2110        | 0.9339, 1.5033
+     60    0.8639        1.4090        | 0.9339, 1.5033
+     90    0.9149        1.4777        | 0.9339, 1.5033
+    120    0.9333        1.4994        | 0.9339, 1.5033
+    150    0.9368        1.5033        | 0.9339, 1.5033
+    180    0.9368        1.5033        | 0.9339, 1.5033
+   azimuthal velocity of cell 2 (positive = away from cell 1) at 60 and 120 degrees:
+      60 deg, tent  : azimuthal velocity -0.0690   (full velocity (-0.0929, -0.2989, -0.387))
+      60 deg, sector: azimuthal velocity -0.1062   (full velocity (-0.2359, -0.621, -1.0214))
+     120 deg, tent  : azimuthal velocity -0.0076   (full velocity (0.1684, -0.2765, -0.4397))
+     120 deg, sector: azimuthal velocity -0.0093   (full velocity (0.3458, -0.5804, -1.1203))
+
+C. A cell tucked under another's region (#17 Example 1): o = (3,0,0.9), p = (2,0,0.6) inside o's tent
+   tent  : gradient on o (0.3333, 0.0, 0.5222);  gradient on p (0.0, 0.0, 0.0)
+   sector: gradient on o (0.9357, -0.0, 2.554);  gradient on p (0.0, 0.0, 0.0)
+
+D. Two cells started at (2,0,0.6) and 60 degrees round at the same height and distance; 120 steps of 0.01
+   tent  : end positions (r, h, azimuth): (1.136, 0.000, 3.3 deg); (1.136, 0.000, 56.7 deg);  separation 60.0 -> 53.5 deg;  departures 0.136, 0.136
+   sector: end positions (r, h, azimuth): (1.238, 0.000, 2.3 deg); (1.238, 0.000, 57.7 deg);  separation 60.0 -> 55.4 deg;  departures 0.238, 0.238

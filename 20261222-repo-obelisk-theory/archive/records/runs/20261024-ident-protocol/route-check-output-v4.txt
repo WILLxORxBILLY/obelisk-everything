@@ -1,0 +1,47 @@
+1. noise-free records of the stopped run (sigma = 0)
+   3375 world-windows x 3 hypotheses x 2 route arms (10.4 s)
+   route: largest true-drawing route distance 1.81e-03 at ('D-111', 'sweep', 3); windows over F1(i)'s 2e-3: 0
+   route_dep: largest true-drawing route distance 1.72e-03 at ('G-8', 'tent', 3); windows over F1(i)'s 2e-3: 0
+   F1(ii) route arms: 0 errors in 3368 informative windows with every wrong distance > 1e-2
+   statistics changed (|v4 - v3| > 1e-12): true drawing 10, wrong drawings 24
+      true  route     G-4   sector window 0: v3 1.22e-02 -> v4 8.44e-04
+      true  route_dep G-4   sector window 0: v3 1.23e-02 -> v4 1.00e-03
+      true  route     G-4   sweep  window 0: v3 1.40e-02 -> v4 8.67e-19
+      true  route_dep G-4   sweep  window 0: v3 1.25e-02 -> v4 1.61e-04
+      true  route     G-9   sector window 1: v3 4.64e-03 -> v4 0.00e+00
+      true  route_dep G-9   sector window 1: v3 4.76e-03 -> v4 0.00e+00
+      true  route     G-14  sweep  window 1: v3 6.27e-05 -> v4 0.00e+00
+      true  route_dep G-14  sweep  window 1: v3 2.47e-04 -> v4 0.00e+00
+      true  route     G-19  sweep  window 2: v3 6.14e-03 -> v4 8.67e-19
+      true  route_dep G-19  sweep  window 2: v3 6.35e-03 -> v4 1.64e-04
+      wrong route     G-3   truth tent   window 0 hyp sector: v3 1.6269e-02 -> v4 1.3383e-02
+      wrong route     G-3   truth tent   window 0 hyp sweep : v3 1.6667e-02 -> v4 1.3383e-02
+      wrong route_dep G-3   truth tent   window 0 hyp sector: v3 1.6400e-02 -> v4 1.3383e-02
+      wrong route_dep G-3   truth tent   window 0 hyp sweep : v3 1.6803e-02 -> v4 1.3383e-02
+      wrong route     G-4   truth tent   window 0 hyp sector: v3 1.2467e-02 -> v4 4.7677e-05
+      wrong route     G-4   truth tent   window 0 hyp sweep : v3 1.2703e-02 -> v4 2.2014e-05
+      wrong route_dep G-4   truth tent   window 0 hyp sector: v3 1.2569e-02 -> v4 2.0878e-04
+      wrong route_dep G-4   truth tent   window 0 hyp sweep : v3 1.2804e-02 -> v4 1.8292e-04
+      wrong route     G-4   truth sector window 0 hyp sweep : v3 1.2404e-02 -> v4 8.1791e-04
+      wrong route_dep G-4   truth sector window 0 hyp sweep : v3 1.2517e-02 -> v4 9.7882e-04
+      wrong route     G-4   truth sweep  window 0 hyp sector: v3 1.3780e-02 -> v4 2.5663e-05
+      wrong route_dep G-4   truth sweep  window 0 hyp sector: v3 1.2223e-02 -> v4 1.8677e-04
+      wrong route     G-9   truth tent   window 2 hyp sector: v3 8.2363e-03 -> v4 2.1049e-03
+      wrong route     G-9   truth tent   window 2 hyp sweep : v3 8.4632e-03 -> v4 2.0651e-03
+      wrong route_dep G-9   truth tent   window 2 hyp sector: v3 8.4397e-03 -> v4 2.2850e-03
+      wrong route_dep G-9   truth tent   window 2 hyp sweep : v3 8.6639e-03 -> v4 2.2450e-03
+      wrong route     G-9   truth sector window 1 hyp sweep : v3 4.6558e-03 -> v4 0.0000e+00
+      wrong route_dep G-9   truth sector window 1 hyp sweep : v3 4.7765e-03 -> v4 0.0000e+00
+      wrong route     G-14  truth tent   window 4 hyp sector: v3 2.8088e-03 -> v4 0.0000e+00
+      wrong route     G-14  truth tent   window 4 hyp sweep : v3 3.0729e-03 -> v4 0.0000e+00
+      wrong route_dep G-14  truth tent   window 4 hyp sector: v3 2.9893e-03 -> v4 0.0000e+00
+      wrong route_dep G-14  truth tent   window 4 hyp sweep : v3 3.2532e-03 -> v4 0.0000e+00
+      wrong route     G-19  truth sweep  window 2 hyp sector: v3 6.0378e-03 -> v4 1.9451e-05
+      wrong route_dep G-19  truth sweep  window 2 hyp sector: v3 6.2493e-03 -> v4 1.8312e-04
+
+2. synthetic blurred windows, seeds 5000-5199 (not the run's), 5 windows, 3 truths
+   blur 0.001: route statistics changed 0 of 18000 (0.00%), largest decrease 0.00e+00; single-window decisions changed 0 of 6000 (12.4 s)
+   blur 0.01: route statistics changed 0 of 18000 (0.00%), largest decrease 0.00e+00; single-window decisions changed 0 of 6000 (20.7 s)
+   blur 0.1: route statistics changed 0 of 18000 (0.00%), largest decrease 0.00e+00; single-window decisions changed 0 of 6000 (59.1 s)
+
+[124.4 s]
