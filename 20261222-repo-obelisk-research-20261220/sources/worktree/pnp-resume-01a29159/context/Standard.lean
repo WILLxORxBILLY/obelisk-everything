@@ -1,0 +1,4 @@
+import StandardComplexity
+open ObeliskStandardComplexity
+#check ClassP_ne_ClassNP_iff_orthogonal_sequence
+#print axioms ClassP_ne_ClassNP_iff_orthogonal_sequence

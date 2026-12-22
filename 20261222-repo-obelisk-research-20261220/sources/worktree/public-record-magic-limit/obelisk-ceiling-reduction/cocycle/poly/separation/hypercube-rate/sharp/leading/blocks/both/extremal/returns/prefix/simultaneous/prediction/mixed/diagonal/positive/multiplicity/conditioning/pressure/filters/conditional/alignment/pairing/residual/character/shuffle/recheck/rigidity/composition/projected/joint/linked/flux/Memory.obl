@@ -1,0 +1,11 @@
+model Memory { case [t0,t1,t2,t3] }
+read a = [0, 1, 0, 1]
+read b = [0, 0, 1, 1]
+read back = [0, 1, 0, 1]
+read flat = [0, 0, 0, 0]
+read d = other(a,b)
+read same = other(a,back)
+prove force(flat,0,same,0)
+refute covers(b,back)
+prove covers([b,d],back)
+prove derive([b,d],back)

@@ -1,0 +1,17 @@
+import Orbit
+import Mathlib.LinearAlgebra.Basis.VectorSpace
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Data.Fintype.BigOperators
+#check VectorSpace.card_fintype
+#check Fintype.card_congr
+#check Fintype.card_subtype_compl
+#check Fintype.card_sigma
+#check Equiv.sigmaFiberEquiv
+#check Fintype.card_lt_of_injective_not_surjective
+#check Fintype.card_le_of_injective
+#check Nat.Prime.dvd_of_dvd_pow
+#check Nat.prime_three
+#check ZMod.card
+#check Fintype.bijective_iff_injective_and_card
+#check Finite.surjective_of_injective
+#check Equiv.subtypeEquiv

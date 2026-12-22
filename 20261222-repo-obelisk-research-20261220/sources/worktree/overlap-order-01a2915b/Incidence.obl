@@ -1,0 +1,13 @@
+# Port (u,10) represents the direction at depth u/10. Auxiliary Q witnesses incidence only.
+model Incidence {
+ port [A = [1,10], B = [5,10], C = [9,10], Q = [10,10]]
+ compare([[A,B],[B,C]])
+}
+line ab = line(A,B)
+line bc = line(B,C)
+line bq = line(B,Q)
+line ac = line(A,C)
+prove witness(bq,ab,bc)
+prove witness(bq,bc,ab)
+refute witness(ac,ab,bc)
+prove compose(ab,bc)

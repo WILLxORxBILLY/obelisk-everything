@@ -1,0 +1,63 @@
+model Encoding {
+ case [u0,u1,u2,u3,u4,u5,u6,u7,u8]
+}
+read unit = [1,1,1,1,1,1,1,1,1]
+read at = [0,0,0,1,1,1,0,0,0]
+read as = [0,0,0,0,0,0,1,1,1]
+read bt = [0,1,0,0,1,0,0,1,0]
+read bs = [0,0,1,0,0,1,0,0,1]
+read mcross = other(change(at,bs),change(as,bt))
+read mt = other(other(at,bt),other(change(at,bt),mcross))
+read ms = other(other(as,bs),other(change(as,bs),mcross))
+read ncross = other(change(at,bt),change(as,bs))
+read nt = other(other(at,bs),other(change(at,bs),ncross))
+read ns = other(other(as,bt),other(change(as,bt),ncross))
+# Two steps act on the encoded pair
+# Current pair only. With y active, either attach y, reflect y, or clear x.
+read dzero = other(unit,other(mt,ms))
+read deq = other(change(mt,nt),change(ms,ns))
+read dkeep = other(deq,other(unit,other(nt,ns)))
+read dt = other(change(dkeep,mt),change(dzero,nt))
+read et = other(nt,deq)
+read ds = other(change(dkeep,ms),change(dzero,ns))
+read es = other(ns,deq)
+# Current pair only. With y active, either attach y, reflect y, or clear x.
+read fzero = other(unit,other(dt,ds))
+read feq = other(change(dt,et),change(ds,es))
+read fkeep = other(feq,other(unit,other(et,es)))
+read ft = other(change(fkeep,dt),change(fzero,et))
+read gt = other(et,feq)
+read fs = other(change(fkeep,ds),change(fzero,es))
+read gs = other(es,feq)
+read xt = [0,0,1,0,1,1,0,0,0]
+read xs = [0,1,0,0,0,0,0,1,1]
+read yt = [0,0,1,0,0,0,1,1,0]
+read ys = [0,1,0,1,0,1,0,0,0]
+# D in ternary indices has flags (t,s). Decoded d=n for nonzero m, J(n) otherwise.
+read initflip = change(dzero,other(nt,ns))
+read initT = other(nt,initflip)
+read initS = other(ns,initflip)
+read midflip = change(fzero,other(et,es))
+read midT = other(et,midflip)
+read midS = other(es,midflip)
+read rawt = [0,0,1,1,0,0,0,1,0]
+read raws = [0,1,0,0,0,1,1,0,0]
+read errorft = other(ft,xt)
+prove force(unit,1,errorft,0)
+read errorfs = other(fs,xs)
+prove force(unit,1,errorfs,0)
+read errorgt = other(gt,yt)
+prove force(unit,1,errorgt,0)
+read errorgs = other(gs,ys)
+prove force(unit,1,errorgs,0)
+read errorinitT = other(initT,rawt)
+prove force(unit,1,errorinitT,0)
+read errorinitS = other(initS,raws)
+prove force(unit,1,errorinitS,0)
+read errormidT = other(midT,raws)
+prove force(unit,1,errormidT,0)
+read errormidS = other(midS,rawt)
+prove force(unit,1,errormidS,0)
+read flips = other(initT,midT)
+prove force(unit,1,flips,"free")
+prove covers([mt,ms,nt,ns],[at,as,bt,bs])

@@ -1,0 +1,13 @@
+model Channel { case [c0,c1,c2,c3] }
+read secret = [0,1,0,1]
+read report = [0,0,1,1]
+read nil = [0,0,0,0]
+read pair = [0,1,2,3]
+read error = other(secret,report)
+refute force(report,0,secret)
+refute force(report,1,secret)
+prove force(report,2,secret,"infeasible")
+refute covers(report,secret)
+prove covers(pair,secret)
+prove derive([report,error],secret)
+prove build([report,error],[secret],0)

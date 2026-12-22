@@ -1,0 +1,61 @@
+model Clock {
+ case [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14]
+}
+read wire0 = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0]
+read wire1 = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read wire2 = [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1]
+read wire3 = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0]
+read wire4 = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read wire5 = [1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0]
+read wire6 = [0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0]
+read wire7 = [0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0]
+read wire8 = [0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1]
+read wire9 = [1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1]
+read wire10 = [0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0]
+read wire11 = [0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0]
+read wire12 = [0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0]
+read wire13 = [0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1]
+read left0 = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0]
+read stayleft0 = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0]
+prove covers(left0,stayleft0)
+read nextleft0 = [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read left1 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1]
+read stayleft1 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1]
+prove covers(left1,stayleft1)
+read nextleft1 = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0]
+prove derive([left0,left1],nextleft0)
+prove derive([nextleft0,nextleft1],left0)
+prove derive([left0,left1],nextleft1)
+prove derive([nextleft0,nextleft1],left1)
+read right0 = [0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0]
+read stayright0 = [0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0]
+prove covers(right0,stayright0)
+read nextright0 = [1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0]
+read right1 = [0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0]
+read stayright1 = [0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0]
+prove covers(right1,stayright1)
+read nextright1 = [0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0]
+read right2 = [0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+read stayright2 = [0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+prove covers(right2,stayright2)
+read nextright2 = [0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0]
+prove derive([right0,right1,right2],nextright0)
+prove derive([nextright0,nextright1,nextright2],right0)
+prove derive([right0,right1,right2],nextright1)
+prove derive([nextright0,nextright1,nextright2],right1)
+prove derive([right0,right1,right2],nextright2)
+prove derive([nextright0,nextright1,nextright2],right2)
+prove derive([left0,left1,right0,right1,right2],wire0)
+prove derive([left0,left1,right0,right1,right2],wire1)
+prove derive([left0,left1,right0,right1,right2],wire2)
+prove derive([left0,left1,right0,right1,right2],wire3)
+prove derive([left0,left1,right0,right1,right2],wire4)
+prove derive([left0,left1,right0,right1,right2],wire5)
+prove derive([left0,left1,right0,right1,right2],wire6)
+prove derive([left0,left1,right0,right1,right2],wire7)
+prove derive([left0,left1,right0,right1,right2],wire8)
+prove derive([left0,left1,right0,right1,right2],wire9)
+prove derive([left0,left1,right0,right1,right2],wire10)
+prove derive([left0,left1,right0,right1,right2],wire11)
+prove derive([left0,left1,right0,right1,right2],wire12)
+prove derive([left0,left1,right0,right1,right2],wire13)

@@ -1,0 +1,25 @@
+# u rules out zero, v rules out C76. s selects forward. b means hit.
+model Update {
+ case [c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15]
+}
+read u = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read v = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read s = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read b = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read pos = change(s,b)
+read neg = other(b,pos)
+read nextU = other(other(u,pos),change(u,pos))
+read nextV = other(other(v,neg),change(v,neg))
+# The cube sums pick out two independent cubic coefficients.
+read us = change(u,s)
+read ub = change(u,b)
+read vs = change(v,s)
+read vb = change(v,b)
+read uv = change(u,v)
+read mix = other(nextU,nextV)
+prove cancel([u,v,s,b,us,ub,vs,vb,uv,pos],[0,1,2,3,8,9,10,11])
+prove cancel([u,v,s,b,us,ub,vs,vb,uv,pos],[0,1,2,3,4,5,6,7])
+refute cancel([nextU],[0,1,2,3,8,9,10,11])
+prove cancel([nextU],[0,1,2,3,4,5,6,7])
+prove cancel([nextV],[0,1,2,3,8,9,10,11])
+refute cancel([nextV],[0,1,2,3,4,5,6,7])

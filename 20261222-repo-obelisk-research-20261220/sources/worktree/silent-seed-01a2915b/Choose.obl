@@ -1,0 +1,84 @@
+# A complete inductive domain. Sorted by current state, never by time.
+# X Y Z Q are physical sites. Names a and b denote the two profile generators.
+# c records membership of each present occupant in the original YQ spoke.
+model Choose {
+ port [a,b]
+ compare([[a,b]])
+}
+o = other(a,a)
+d = other(a,b)
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read zero = other(one,one)
+case siteX = [o,o,o,o,o,o,o,o,b,b,b,b,b,b,b,b]
+read Xa = compare(a,siteX)
+read Xb = compare(b,siteX)
+read cX = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+case siteY = [o,o,a,b,b,b,b,d,o,o,o,o,o,o,a,d]
+read Ya = compare(a,siteY)
+read Yb = compare(b,siteY)
+read cY = [1,1,0,1,1,1,1,0,0,1,0,1,0,0,0,0]
+case siteZ = [a,d,o,o,o,a,d,o,o,o,o,o,a,d,o,o]
+read Za = compare(a,siteZ)
+read Zb = compare(b,siteZ)
+read cZ = [0,0,1,1,1,0,0,1,1,0,1,0,0,0,0,0]
+case siteQ = [b,b,b,a,d,o,o,b,a,a,d,d,o,o,o,o]
+read Qa = compare(a,siteQ)
+read Qb = compare(b,siteQ)
+read cQ = [1,1,1,0,0,1,1,1,0,0,0,0,1,1,1,1]
+read XY = [compare(o,o),compare(o,o),compare(o,a),compare(o,b),compare(o,b),compare(o,b),compare(o,b),compare(o,d),compare(b,o),compare(b,o),compare(b,o),compare(b,o),compare(b,o),compare(b,o),compare(b,a),compare(b,d)]
+read XZ = [compare(o,a),compare(o,d),compare(o,o),compare(o,o),compare(o,o),compare(o,a),compare(o,d),compare(o,o),compare(b,o),compare(b,o),compare(b,o),compare(b,o),compare(b,a),compare(b,d),compare(b,o),compare(b,o)]
+read XQ = [compare(o,b),compare(o,b),compare(o,b),compare(o,a),compare(o,d),compare(o,o),compare(o,o),compare(o,b),compare(b,a),compare(b,a),compare(b,d),compare(b,d),compare(b,o),compare(b,o),compare(b,o),compare(b,o)]
+read YZ = [compare(o,a),compare(o,d),compare(a,o),compare(b,o),compare(b,o),compare(b,a),compare(b,d),compare(d,o),compare(o,o),compare(o,o),compare(o,o),compare(o,o),compare(o,a),compare(o,d),compare(a,o),compare(d,o)]
+read YQ = [compare(o,b),compare(o,b),compare(a,b),compare(b,a),compare(b,d),compare(b,o),compare(b,o),compare(d,b),compare(o,a),compare(o,a),compare(o,d),compare(o,d),compare(o,o),compare(o,o),compare(a,o),compare(d,o)]
+read ZQ = [compare(a,b),compare(d,b),compare(o,b),compare(o,a),compare(o,d),compare(a,o),compare(d,o),compare(o,b),compare(o,a),compare(o,a),compare(o,d),compare(o,d),compare(a,o),compare(d,o),compare(o,o),compare(o,o)]
+# Decision logic. The gate fires exactly on a terminal transfer.
+read h = change(cY,YQ)
+read p = other(h,other(cY,other(ZQ,YZ)))
+read affinecheck = other(p,change(cY,XQ))
+prove force(one,1,affinecheck,0)
+read release = other(YQ,h)
+read toZ = other(XZ,other(p,release))
+read toQ = other(XY,h)
+read toX = other(XQ,p)
+refute covers([XY,XZ,XQ,YZ,YQ,ZQ],[ZQ,YZ,toZ,toQ,toX])
+refute covers([Xa,Xb,Ya,Yb,Za,Zb,Qa,Qb],[ZQ,YZ,toZ,toQ,toX])
+prove covers([XY,XZ,XQ,YZ,YQ,ZQ,cY],[ZQ,YZ,toZ,toQ,toX])
+prove build([XY,XZ,XQ,YZ,YQ,ZQ,cY],[toX,toQ,toZ,release],1)
+refute build([XY,XZ,XQ,YZ,YQ,ZQ,cY],[toX,toQ,toZ,release],0)
+read newXa = branch(toX,Ya,branch(YZ,other(Ya,change(XY,Xa)),Xa))
+read diffXa = other(newXa,[0,0,0,0,0,1,1,0,0,1,0,1,1,1,1,1])
+prove force(one,1,diffXa,0)
+read newXb = branch(toX,Yb,branch(YZ,other(Yb,change(XY,Xb)),Xb))
+read diffXb = other(newXb,[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0])
+prove force(one,1,diffXb,0)
+read newYa = branch(toX,other(Xa,change(XY,Ya)),branch(toQ,other(Qa,change(YQ,Ya)),branch(toZ,other(Za,change(YZ,Ya)),branch(YZ,Xa,branch(ZQ,Qa,Ya)))))
+read diffYa = other(newYa,[1,1,0,1,0,0,0,0,1,0,1,0,0,1,0,0])
+prove force(one,1,diffYa,0)
+read newYb = branch(toX,other(Xb,change(XY,Yb)),branch(toQ,other(Qb,change(YQ,Yb)),branch(toZ,other(Zb,change(YZ,Yb)),branch(YZ,Xb,branch(ZQ,Qb,Yb)))))
+read diffYb = other(newYb,[0,0,0,1,1,0,0,0,0,0,0,0,1,1,0,0])
+prove force(one,1,diffYb,0)
+read newZa = branch(toZ,Ya,Za)
+read diffZa = other(newZa,[0,1,0,0,0,0,1,1,0,0,0,0,0,0,0,0])
+prove force(one,1,diffZa,0)
+read newZb = branch(toZ,Yb,Zb)
+read diffZb = other(newZb,[1,1,1,0,0,1,1,1,0,0,0,0,0,0,0,0])
+prove force(one,1,diffZb,0)
+read newQa = branch(toQ,Ya,branch(ZQ,other(Ya,change(YQ,Qa)),Qa))
+read diffQa = other(newQa,[0,0,1,1,1,0,0,1,0,0,1,1,0,0,0,1])
+prove force(one,1,diffQa,0)
+read newQb = branch(toQ,Yb,branch(ZQ,other(Yb,change(YQ,Qb)),Qb))
+read diffQb = other(newQb,[0,0,0,0,0,0,0,0,1,1,1,1,0,0,1,1])
+prove force(one,1,diffQb,0)
+read newcX = branch(toX,cY,branch(YZ,cY,cX))
+read diffcX = other(newcX,[0,0,0,0,0,1,1,0,0,1,0,1,1,1,1,1])
+prove force(one,1,diffcX,0)
+read newcY = branch(toX,cX,branch(toQ,cQ,branch(toZ,cZ,branch(YZ,cX,branch(ZQ,cQ,cY)))))
+read diffcY = other(newcY,[1,1,1,0,0,0,0,1,1,0,1,0,0,0,1,1])
+prove force(one,1,diffcY,0)
+read newcZ = branch(toZ,cY,cZ)
+read diffcZ = other(newcZ,[0,0,0,1,1,0,0,0,1,1,1,1,0,0,0,0])
+prove force(one,1,diffcZ,0)
+read newcQ = branch(toQ,cY,branch(ZQ,cY,cQ))
+read diffcQ = other(newcQ,[1,1,1,1,1,1,1,1,0,0,0,0,1,1,0,0])
+prove force(one,1,diffcQ,0)
+prove covers([newXa,newXb,newYa,newYb,newZa,newZb,newQa,newQb,newcX,newcY,newcZ,newcQ],[Xa,Xb,Ya,Yb,Za,Zb,Qa,Qb,cX,cY,cZ,cQ])

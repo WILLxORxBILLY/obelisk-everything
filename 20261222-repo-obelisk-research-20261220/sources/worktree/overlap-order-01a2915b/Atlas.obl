@@ -1,0 +1,37 @@
+model Atlas {
+ case [u0,u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12,u13,u14,u15,u16,u17,u18,u19,u20,u21,u22,u23]
+}
+read first = [0,1,0,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,0,1,0]
+read second = [1,0,0,0,0,1,0,0,0,0,1,1,0,0,1,0,1,0,0,0,1,1,0,0]
+read both = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0]
+read one = [1,1,0,1,0,1,0,0,1,1,1,1,0,0,1,1,1,0,0,0,1,1,1,0]
+read common = [0,0,1,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,1,1,0,0]
+read constant = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read reversal = [0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,1,0,1,0,0,0]
+read leftlocal = [0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,1,0,1,0,0,0]
+read rightlocal = [0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,1,0,1,0,0,0]
+read uniform = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read lbraid = [13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13]
+read rbraid = [10,19,4,19,4,10,14,23,1,19,1,10,4,23,1,19,1,4,4,14,1,10,1,4]
+read shear = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0]
+read opposed = [0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,1,0,1,0,0,0]
+# Force on the table population. A local flip of a lead must be recoverable from that lead.
+read compatible = change(one,change(leftlocal,rightlocal))
+read test = other(compatible,both)
+read mismatch = other(shear,both)
+read law = change(compatible,common)
+prove force(constant,1,both,"free")
+prove force(second,1,both,"free")
+prove force(reversal,1,both,"free")
+prove force(compatible,1,both,1)
+prove force(compatible,0,both,0)
+prove force(constant,1,test,0)
+prove force(constant,1,mismatch,0)
+prove force(constant,1,uniform,0)
+prove force(uniform,1,both,"infeasible")
+prove force(law,1,opposed,1)
+prove force(law,1,shear,1)
+refute covers(second,both)
+prove covers([one,leftlocal,rightlocal],both)
+prove derive([one,leftlocal,rightlocal],both)
+refute covers(lbraid,rbraid)

@@ -1,0 +1,20 @@
+# Derived from h and k of each current triple. All sixteen ordered pairs.
+model Relative {
+  case [r0101, r0111, r0110, r0100, r1101, r1111, r1110, r1100, r1001, r1011, r1010, r1000, r0001, r0011, r0010, r0000]
+}
+read ha = [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0]
+read ka = [1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+read hb = [0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0]
+read kb = [1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0]
+read dh = other(ha,hb)
+read dk = other(ka,kb)
+read low = other(dh,dk)
+read high = other(dh,change(other(ha,ka),low))
+read relative = [low,high]
+read first = [ha,ka]
+read both = [ha,ka,hb,kb]
+read stored = [ha,ka,low,high]
+prove covers(both,stored)
+prove covers(stored,both)
+refute covers(first,relative)
+refute covers(low,high)

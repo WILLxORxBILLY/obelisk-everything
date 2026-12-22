@@ -1,0 +1,19 @@
+# Conformance controls only. The 32-word distribution's parity DTM uses [2,1].
+# Even parity detects the complementary balanced cases 00 and 11 on this slice.
+model Machine {
+ case [equalZero,rightOnly,leftOnly,equalOne]
+}
+read lft = [0,0,1,1]
+read rgt = [0,1,0,1]
+read ones = [1,1,1,1]
+read balancedPair = other(ones,other(lft,rgt))
+read known = [1,0,0,1]
+read offBy = other(known,balancedPair)
+prove force(ones,1,offBy,0)
+# Rules from fundamental-9d56c052/examples/05_shared_cost_and_cancellation.obl.
+parityRules = [[0,0,1,2],[1,1,1,2],[1,2,2,2],[2,1,2,2],[2,2,1,2]]
+prove decide(3,[0,1,0],parityRules,[2,1],[["00",1],["01",0],["10",0],["11",1],["10101",0]])
+prove perp_inf(3,[0,1,0],parityRules,[2,1],[["00","11"],["01","10"]],0)
+# One forced-off flag, one free flag. A check of the dictionary semantics only.
+prove switch(1,[[1,1,1],[-1,-1,-1]])
+refute switch(1,[[1,1,1]])

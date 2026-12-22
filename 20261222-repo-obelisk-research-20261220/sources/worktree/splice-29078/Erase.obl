@@ -1,0 +1,9 @@
+model Clock {
+ case [c0, c1, c2, c3]
+}
+read l = [0, 0, 1, 1]
+read r = [0, 1, 0, 1]
+read post = [0,0,0,0]
+read saved = other(l,post)
+refute derive([post,r],l)
+prove derive([post,r,saved],l)

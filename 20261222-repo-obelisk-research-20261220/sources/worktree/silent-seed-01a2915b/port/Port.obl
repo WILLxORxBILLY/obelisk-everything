@@ -1,0 +1,362 @@
+# Physical sites and current charge payloads are different types.
+# The three lines remain the same throughout each trace.
+model SilentStar {
+ port [PX=[3,10], PY=[4,10], PZ=[9,10], PQ=[10,10], PN=[5,10], PP=[6,10]]
+ compare([[PZ,PQ],[PN,PP]])
+}
+line xy = line(PX,PY)
+line yz = line(PY,PZ)
+line qy = line(PQ,PY)
+line yq = line(PY,PQ)
+line zy = line(PZ,PY)
+line yx = line(PY,PX)
+line outside = compose(xy,yz)
+line reflected = compose(zy,yx)
+prove witness(yq,xy,yz)
+prove witness(qy,zy,yx)
+refute witness(outside,xy,yz)
+refute witness(reflected,zy,yx)
+prove compose(qy,yz)
+prove compose(zy,yq)
+prove compose(xy,yq)
+prove compose(qy,yx)
+
+s = PZ
+q = PQ
+n = PN
+o = other(s,s)
+sq = other(s,q)
+basisPZ = other(s,o)
+basisPQ = other(q,o)
+basisPN = other(n,o)
+read valid = [compare(q,s)]
+read zero = other(valid,valid)
+read immediate = [compare(q,o)]
+read equallySilent = [compare(q,n)]
+read nDetect = [compare(PP,n)]
+prove force(valid,1,immediate,0)
+prove force(valid,1,equallySilent,0)
+prove force(valid,1,nDetect,1)
+# Read-only geometric witnessing leaves Y unchanged.
+read witnessOnly = [compare(s,o)]
+prove force(valid,1,witnessOnly,0)
+# The two active factors compare positively while the middle is zero.
+# A stationary turn of Q at Y is idle. A silent F19 crossing still moves Q.
+stays = turn(q,o)
+openQY = braid(q,o)
+read stay = [compare(s,stays)]
+read arrives = [compare(s,q)]
+read emptyQ = [compare(s,stays)]
+prove force(valid,1,stay,0)
+prove force(valid,1,arrives,1)
+prove force(valid,1,emptyQ,0)
+# Independently verify the three-contact mixed route when the stationary F18 write is allowed.
+mixed = turn(q,s)
+closedQY = braid(q,stays)
+read restoresMixed = [compare(s,other(mixed,sq)), compare(q,other(mixed,sq))]
+prove force(restoresMixed,1,restoresMixed,"infeasible")
+# A closed reversible Q visit has the same whole state as idle.
+# Its first cut reads a different Y.
+read probePath = [compare(q,turn(q,turn(o,turn(s,s))))]
+read probeTarget = [compare(q,turn(q,turn(o,turn(sq,s))))]
+prove force(valid,1,probePath,1)
+prove force(valid,1,probeTarget,0)
+
+
+# Execute each directed star contact and check all four output profiles at each cut.
+blank1contact = braid(q,o)
+blank1Q = turn(q,o)
+blank1Y = q
+read blank1err = [compare(s,other(o,o)),compare(s,other(blank1Y,q)),compare(s,other(s,s)),compare(s,other(blank1Q,o)),compare(q,other(o,o)),compare(q,other(blank1Y,q)),compare(q,other(s,s)),compare(q,other(blank1Q,o)),compare(PN,other(o,o)),compare(PN,other(blank1Y,q)),compare(PN,other(s,s)),compare(PN,other(blank1Q,o)),compare(PP,other(o,o)),compare(PP,other(blank1Y,q)),compare(PP,other(s,s)),compare(PP,other(blank1Q,o))]
+prove force(blank1err,1,blank1err,"infeasible")
+blank2contact = braid(o,blank1Y)
+blank2X = turn(o,blank1Y)
+blank2Y = o
+read blank2err = [compare(s,other(blank2X,q)),compare(s,other(blank2Y,o)),compare(s,other(s,s)),compare(s,other(blank1Q,o)),compare(q,other(blank2X,q)),compare(q,other(blank2Y,o)),compare(q,other(s,s)),compare(q,other(blank1Q,o)),compare(PN,other(blank2X,q)),compare(PN,other(blank2Y,o)),compare(PN,other(s,s)),compare(PN,other(blank1Q,o)),compare(PP,other(blank2X,q)),compare(PP,other(blank2Y,o)),compare(PP,other(s,s)),compare(PP,other(blank1Q,o))]
+prove force(blank2err,1,blank2err,"infeasible")
+blank3contact = braid(blank2Y,s)
+blank3Y = turn(blank2Y,s)
+blank3Z = blank2Y
+read blank3err = [compare(s,other(blank2X,q)),compare(s,other(blank3Y,s)),compare(s,other(blank3Z,o)),compare(s,other(blank1Q,o)),compare(q,other(blank2X,q)),compare(q,other(blank3Y,s)),compare(q,other(blank3Z,o)),compare(q,other(blank1Q,o)),compare(PN,other(blank2X,q)),compare(PN,other(blank3Y,s)),compare(PN,other(blank3Z,o)),compare(PN,other(blank1Q,o)),compare(PP,other(blank2X,q)),compare(PP,other(blank3Y,s)),compare(PP,other(blank3Z,o)),compare(PP,other(blank1Q,o))]
+prove force(blank3err,1,blank3err,"infeasible")
+blank4contact = braid(blank3Y,blank1Q)
+blank4Y = turn(blank3Y,blank1Q)
+blank4Q = blank3Y
+read blank4err = [compare(s,other(blank2X,q)),compare(s,other(blank4Y,o)),compare(s,other(blank3Z,o)),compare(s,other(blank4Q,s)),compare(q,other(blank2X,q)),compare(q,other(blank4Y,o)),compare(q,other(blank3Z,o)),compare(q,other(blank4Q,s)),compare(PN,other(blank2X,q)),compare(PN,other(blank4Y,o)),compare(PN,other(blank3Z,o)),compare(PN,other(blank4Q,s)),compare(PP,other(blank2X,q)),compare(PP,other(blank4Y,o)),compare(PP,other(blank3Z,o)),compare(PP,other(blank4Q,s))]
+prove force(blank4err,1,blank4err,"infeasible")
+blank5contact = braid(blank4Y,blank3Z)
+blank5Y = turn(blank4Y,blank3Z)
+blank5Z = blank4Y
+read blank5err = [compare(s,other(blank2X,q)),compare(s,other(blank5Y,o)),compare(s,other(blank5Z,o)),compare(s,other(blank4Q,s)),compare(q,other(blank2X,q)),compare(q,other(blank5Y,o)),compare(q,other(blank5Z,o)),compare(q,other(blank4Q,s)),compare(PN,other(blank2X,q)),compare(PN,other(blank5Y,o)),compare(PN,other(blank5Z,o)),compare(PN,other(blank4Q,s)),compare(PP,other(blank2X,q)),compare(PP,other(blank5Y,o)),compare(PP,other(blank5Z,o)),compare(PP,other(blank4Q,s))]
+prove force(blank5err,1,blank5err,"infeasible")
+blank6contact = braid(blank5Y,blank2X)
+blank6Y = turn(blank5Y,blank2X)
+blank6X = blank5Y
+read blank6err = [compare(s,other(blank6X,o)),compare(s,other(blank6Y,q)),compare(s,other(blank5Z,o)),compare(s,other(blank4Q,s)),compare(q,other(blank6X,o)),compare(q,other(blank6Y,q)),compare(q,other(blank5Z,o)),compare(q,other(blank4Q,s)),compare(PN,other(blank6X,o)),compare(PN,other(blank6Y,q)),compare(PN,other(blank5Z,o)),compare(PN,other(blank4Q,s)),compare(PP,other(blank6X,o)),compare(PP,other(blank6Y,q)),compare(PP,other(blank5Z,o)),compare(PP,other(blank4Q,s))]
+prove force(blank6err,1,blank6err,"infeasible")
+blank7contact = braid(blank6Y,blank4Q)
+blank7Y = turn(blank6Y,blank4Q)
+blank7Q = blank6Y
+read blank7err = [compare(s,other(blank6X,o)),compare(s,other(blank7Y,sq)),compare(s,other(blank5Z,o)),compare(s,other(blank7Q,q)),compare(q,other(blank6X,o)),compare(q,other(blank7Y,sq)),compare(q,other(blank5Z,o)),compare(q,other(blank7Q,q)),compare(PN,other(blank6X,o)),compare(PN,other(blank7Y,sq)),compare(PN,other(blank5Z,o)),compare(PN,other(blank7Q,q)),compare(PP,other(blank6X,o)),compare(PP,other(blank7Y,sq)),compare(PP,other(blank5Z,o)),compare(PP,other(blank7Q,q))]
+prove force(blank7err,1,blank7err,"infeasible")
+blank8contact = braid(blank7Y,blank5Z)
+blank8Y = turn(blank7Y,blank5Z)
+blank8Z = blank7Y
+read blank8err = [compare(s,other(blank6X,o)),compare(s,other(blank8Y,o)),compare(s,other(blank8Z,sq)),compare(s,other(blank7Q,q)),compare(q,other(blank6X,o)),compare(q,other(blank8Y,o)),compare(q,other(blank8Z,sq)),compare(q,other(blank7Q,q)),compare(PN,other(blank6X,o)),compare(PN,other(blank8Y,o)),compare(PN,other(blank8Z,sq)),compare(PN,other(blank7Q,q)),compare(PP,other(blank6X,o)),compare(PP,other(blank8Y,o)),compare(PP,other(blank8Z,sq)),compare(PP,other(blank7Q,q))]
+prove force(blank8err,1,blank8err,"infeasible")
+blankrival1contact = braid(q,o)
+blankrival1Q = turn(q,o)
+blankrival1Y = q
+read blankrival1err = [compare(s,other(o,o)),compare(s,other(blankrival1Y,q)),compare(s,other(s,s)),compare(s,other(blankrival1Q,o)),compare(q,other(o,o)),compare(q,other(blankrival1Y,q)),compare(q,other(s,s)),compare(q,other(blankrival1Q,o)),compare(PN,other(o,o)),compare(PN,other(blankrival1Y,q)),compare(PN,other(s,s)),compare(PN,other(blankrival1Q,o)),compare(PP,other(o,o)),compare(PP,other(blankrival1Y,q)),compare(PP,other(s,s)),compare(PP,other(blankrival1Q,o))]
+prove force(blankrival1err,1,blankrival1err,"infeasible")
+blankrival2contact = braid(o,blankrival1Y)
+blankrival2X = turn(o,blankrival1Y)
+blankrival2Y = o
+read blankrival2err = [compare(s,other(blankrival2X,q)),compare(s,other(blankrival2Y,o)),compare(s,other(s,s)),compare(s,other(blankrival1Q,o)),compare(q,other(blankrival2X,q)),compare(q,other(blankrival2Y,o)),compare(q,other(s,s)),compare(q,other(blankrival1Q,o)),compare(PN,other(blankrival2X,q)),compare(PN,other(blankrival2Y,o)),compare(PN,other(s,s)),compare(PN,other(blankrival1Q,o)),compare(PP,other(blankrival2X,q)),compare(PP,other(blankrival2Y,o)),compare(PP,other(s,s)),compare(PP,other(blankrival1Q,o))]
+prove force(blankrival2err,1,blankrival2err,"infeasible")
+blankrival3contact = braid(blankrival2Y,blankrival2X)
+blankrival3Y = turn(blankrival2Y,blankrival2X)
+blankrival3X = blankrival2Y
+read blankrival3err = [compare(s,other(blankrival3X,o)),compare(s,other(blankrival3Y,q)),compare(s,other(s,s)),compare(s,other(blankrival1Q,o)),compare(q,other(blankrival3X,o)),compare(q,other(blankrival3Y,q)),compare(q,other(s,s)),compare(q,other(blankrival1Q,o)),compare(PN,other(blankrival3X,o)),compare(PN,other(blankrival3Y,q)),compare(PN,other(s,s)),compare(PN,other(blankrival1Q,o)),compare(PP,other(blankrival3X,o)),compare(PP,other(blankrival3Y,q)),compare(PP,other(s,s)),compare(PP,other(blankrival1Q,o))]
+prove force(blankrival3err,1,blankrival3err,"infeasible")
+blankrival4contact = braid(blankrival3Y,s)
+blankrival4Y = turn(blankrival3Y,s)
+blankrival4Z = blankrival3Y
+read blankrival4err = [compare(s,other(blankrival3X,o)),compare(s,other(blankrival4Y,sq)),compare(s,other(blankrival4Z,q)),compare(s,other(blankrival1Q,o)),compare(q,other(blankrival3X,o)),compare(q,other(blankrival4Y,sq)),compare(q,other(blankrival4Z,q)),compare(q,other(blankrival1Q,o)),compare(PN,other(blankrival3X,o)),compare(PN,other(blankrival4Y,sq)),compare(PN,other(blankrival4Z,q)),compare(PN,other(blankrival1Q,o)),compare(PP,other(blankrival3X,o)),compare(PP,other(blankrival4Y,sq)),compare(PP,other(blankrival4Z,q)),compare(PP,other(blankrival1Q,o))]
+prove force(blankrival4err,1,blankrival4err,"infeasible")
+blankrival5contact = braid(blankrival4Y,blankrival1Q)
+blankrival5Y = turn(blankrival4Y,blankrival1Q)
+blankrival5Q = blankrival4Y
+read blankrival5err = [compare(s,other(blankrival3X,o)),compare(s,other(blankrival5Y,o)),compare(s,other(blankrival4Z,q)),compare(s,other(blankrival5Q,sq)),compare(q,other(blankrival3X,o)),compare(q,other(blankrival5Y,o)),compare(q,other(blankrival4Z,q)),compare(q,other(blankrival5Q,sq)),compare(PN,other(blankrival3X,o)),compare(PN,other(blankrival5Y,o)),compare(PN,other(blankrival4Z,q)),compare(PN,other(blankrival5Q,sq)),compare(PP,other(blankrival3X,o)),compare(PP,other(blankrival5Y,o)),compare(PP,other(blankrival4Z,q)),compare(PP,other(blankrival5Q,sq))]
+prove force(blankrival5err,1,blankrival5err,"infeasible")
+blankrival6contact = braid(blankrival5Y,blankrival4Z)
+blankrival6Y = turn(blankrival5Y,blankrival4Z)
+blankrival6Z = blankrival5Y
+read blankrival6err = [compare(s,other(blankrival3X,o)),compare(s,other(blankrival6Y,q)),compare(s,other(blankrival6Z,o)),compare(s,other(blankrival5Q,sq)),compare(q,other(blankrival3X,o)),compare(q,other(blankrival6Y,q)),compare(q,other(blankrival6Z,o)),compare(q,other(blankrival5Q,sq)),compare(PN,other(blankrival3X,o)),compare(PN,other(blankrival6Y,q)),compare(PN,other(blankrival6Z,o)),compare(PN,other(blankrival5Q,sq)),compare(PP,other(blankrival3X,o)),compare(PP,other(blankrival6Y,q)),compare(PP,other(blankrival6Z,o)),compare(PP,other(blankrival5Q,sq))]
+prove force(blankrival6err,1,blankrival6err,"infeasible")
+blankrival7contact = braid(blankrival6Y,blankrival5Q)
+blankrival7Y = turn(blankrival6Y,blankrival5Q)
+blankrival7Q = blankrival6Y
+read blankrival7err = [compare(s,other(blankrival3X,o)),compare(s,other(blankrival7Y,s)),compare(s,other(blankrival6Z,o)),compare(s,other(blankrival7Q,q)),compare(q,other(blankrival3X,o)),compare(q,other(blankrival7Y,s)),compare(q,other(blankrival6Z,o)),compare(q,other(blankrival7Q,q)),compare(PN,other(blankrival3X,o)),compare(PN,other(blankrival7Y,s)),compare(PN,other(blankrival6Z,o)),compare(PN,other(blankrival7Q,q)),compare(PP,other(blankrival3X,o)),compare(PP,other(blankrival7Y,s)),compare(PP,other(blankrival6Z,o)),compare(PP,other(blankrival7Q,q))]
+prove force(blankrival7err,1,blankrival7err,"infeasible")
+blankrival8contact = braid(blankrival7Y,blankrival6Z)
+blankrival8Y = turn(blankrival7Y,blankrival6Z)
+blankrival8Z = blankrival7Y
+read blankrival8err = [compare(s,other(blankrival3X,o)),compare(s,other(blankrival8Y,o)),compare(s,other(blankrival8Z,s)),compare(s,other(blankrival7Q,q)),compare(q,other(blankrival3X,o)),compare(q,other(blankrival8Y,o)),compare(q,other(blankrival8Z,s)),compare(q,other(blankrival7Q,q)),compare(PN,other(blankrival3X,o)),compare(PN,other(blankrival8Y,o)),compare(PN,other(blankrival8Z,s)),compare(PN,other(blankrival7Q,q)),compare(PP,other(blankrival3X,o)),compare(PP,other(blankrival8Y,o)),compare(PP,other(blankrival8Z,s)),compare(PP,other(blankrival7Q,q))]
+prove force(blankrival8err,1,blankrival8err,"infeasible")
+read blankcontrolerr = [compare(s,other(blankrival3X,o)),compare(s,other(blankrival8Y,o)),compare(s,other(blankrival8Z,s)),compare(s,other(blankrival7Q,q)),compare(q,other(blankrival3X,o)),compare(q,other(blankrival8Y,o)),compare(q,other(blankrival8Z,s)),compare(q,other(blankrival7Q,q)),compare(PN,other(blankrival3X,o)),compare(PN,other(blankrival8Y,o)),compare(PN,other(blankrival8Z,s)),compare(PN,other(blankrival7Q,q)),compare(PP,other(blankrival3X,o)),compare(PP,other(blankrival8Y,o)),compare(PP,other(blankrival8Z,s)),compare(PP,other(blankrival7Q,q))]
+prove force(blankcontrolerr,1,blankcontrolerr,"infeasible")
+read blanktargeterr = [compare(s,other(blank6X,o)),compare(s,other(blank8Y,o)),compare(s,other(blank8Z,sq)),compare(s,other(blank7Q,q)),compare(q,other(blank6X,o)),compare(q,other(blank8Y,o)),compare(q,other(blank8Z,sq)),compare(q,other(blank7Q,q)),compare(PN,other(blank6X,o)),compare(PN,other(blank8Y,o)),compare(PN,other(blank8Z,sq)),compare(PN,other(blank7Q,q)),compare(PP,other(blank6X,o)),compare(PP,other(blank8Y,o)),compare(PP,other(blank8Z,sq)),compare(PP,other(blank7Q,q))]
+prove force(blanktargeterr,1,blanktargeterr,"infeasible")
+blankback1contact = braid(sq,o)
+blankback1Z = turn(sq,o)
+blankback1Y = sq
+read blankback1err = [compare(s,other(o,o)),compare(s,other(blankback1Y,sq)),compare(s,other(blankback1Z,o)),compare(s,other(q,q)),compare(q,other(o,o)),compare(q,other(blankback1Y,sq)),compare(q,other(blankback1Z,o)),compare(q,other(q,q)),compare(PN,other(o,o)),compare(PN,other(blankback1Y,sq)),compare(PN,other(blankback1Z,o)),compare(PN,other(q,q)),compare(PP,other(o,o)),compare(PP,other(blankback1Y,sq)),compare(PP,other(blankback1Z,o)),compare(PP,other(q,q))]
+prove force(blankback1err,1,blankback1err,"infeasible")
+blankback2contact = braid(q,blankback1Y)
+blankback2Q = turn(q,blankback1Y)
+blankback2Y = q
+read blankback2err = [compare(s,other(o,o)),compare(s,other(blankback2Y,q)),compare(s,other(blankback1Z,o)),compare(s,other(blankback2Q,s)),compare(q,other(o,o)),compare(q,other(blankback2Y,q)),compare(q,other(blankback1Z,o)),compare(q,other(blankback2Q,s)),compare(PN,other(o,o)),compare(PN,other(blankback2Y,q)),compare(PN,other(blankback1Z,o)),compare(PN,other(blankback2Q,s)),compare(PP,other(o,o)),compare(PP,other(blankback2Y,q)),compare(PP,other(blankback1Z,o)),compare(PP,other(blankback2Q,s))]
+prove force(blankback2err,1,blankback2err,"infeasible")
+blankback3contact = braid(o,blankback2Y)
+blankback3X = turn(o,blankback2Y)
+blankback3Y = o
+read blankback3err = [compare(s,other(blankback3X,q)),compare(s,other(blankback3Y,o)),compare(s,other(blankback1Z,o)),compare(s,other(blankback2Q,s)),compare(q,other(blankback3X,q)),compare(q,other(blankback3Y,o)),compare(q,other(blankback1Z,o)),compare(q,other(blankback2Q,s)),compare(PN,other(blankback3X,q)),compare(PN,other(blankback3Y,o)),compare(PN,other(blankback1Z,o)),compare(PN,other(blankback2Q,s)),compare(PP,other(blankback3X,q)),compare(PP,other(blankback3Y,o)),compare(PP,other(blankback1Z,o)),compare(PP,other(blankback2Q,s))]
+prove force(blankback3err,1,blankback3err,"infeasible")
+blankback4contact = braid(blankback1Z,blankback3Y)
+blankback4Z = turn(blankback1Z,blankback3Y)
+blankback4Y = blankback1Z
+read blankback4err = [compare(s,other(blankback3X,q)),compare(s,other(blankback4Y,o)),compare(s,other(blankback4Z,o)),compare(s,other(blankback2Q,s)),compare(q,other(blankback3X,q)),compare(q,other(blankback4Y,o)),compare(q,other(blankback4Z,o)),compare(q,other(blankback2Q,s)),compare(PN,other(blankback3X,q)),compare(PN,other(blankback4Y,o)),compare(PN,other(blankback4Z,o)),compare(PN,other(blankback2Q,s)),compare(PP,other(blankback3X,q)),compare(PP,other(blankback4Y,o)),compare(PP,other(blankback4Z,o)),compare(PP,other(blankback2Q,s))]
+prove force(blankback4err,1,blankback4err,"infeasible")
+blankback5contact = braid(blankback2Q,blankback4Y)
+blankback5Q = turn(blankback2Q,blankback4Y)
+blankback5Y = blankback2Q
+read blankback5err = [compare(s,other(blankback3X,q)),compare(s,other(blankback5Y,s)),compare(s,other(blankback4Z,o)),compare(s,other(blankback5Q,o)),compare(q,other(blankback3X,q)),compare(q,other(blankback5Y,s)),compare(q,other(blankback4Z,o)),compare(q,other(blankback5Q,o)),compare(PN,other(blankback3X,q)),compare(PN,other(blankback5Y,s)),compare(PN,other(blankback4Z,o)),compare(PN,other(blankback5Q,o)),compare(PP,other(blankback3X,q)),compare(PP,other(blankback5Y,s)),compare(PP,other(blankback4Z,o)),compare(PP,other(blankback5Q,o))]
+prove force(blankback5err,1,blankback5err,"infeasible")
+blankback6contact = braid(blankback4Z,blankback5Y)
+blankback6Z = turn(blankback4Z,blankback5Y)
+blankback6Y = blankback4Z
+read blankback6err = [compare(s,other(blankback3X,q)),compare(s,other(blankback6Y,o)),compare(s,other(blankback6Z,s)),compare(s,other(blankback5Q,o)),compare(q,other(blankback3X,q)),compare(q,other(blankback6Y,o)),compare(q,other(blankback6Z,s)),compare(q,other(blankback5Q,o)),compare(PN,other(blankback3X,q)),compare(PN,other(blankback6Y,o)),compare(PN,other(blankback6Z,s)),compare(PN,other(blankback5Q,o)),compare(PP,other(blankback3X,q)),compare(PP,other(blankback6Y,o)),compare(PP,other(blankback6Z,s)),compare(PP,other(blankback5Q,o))]
+prove force(blankback6err,1,blankback6err,"infeasible")
+blankback7contact = braid(blankback6Y,blankback3X)
+blankback7Y = turn(blankback6Y,blankback3X)
+blankback7X = blankback6Y
+read blankback7err = [compare(s,other(blankback7X,o)),compare(s,other(blankback7Y,q)),compare(s,other(blankback6Z,s)),compare(s,other(blankback5Q,o)),compare(q,other(blankback7X,o)),compare(q,other(blankback7Y,q)),compare(q,other(blankback6Z,s)),compare(q,other(blankback5Q,o)),compare(PN,other(blankback7X,o)),compare(PN,other(blankback7Y,q)),compare(PN,other(blankback6Z,s)),compare(PN,other(blankback5Q,o)),compare(PP,other(blankback7X,o)),compare(PP,other(blankback7Y,q)),compare(PP,other(blankback6Z,s)),compare(PP,other(blankback5Q,o))]
+prove force(blankback7err,1,blankback7err,"infeasible")
+blankback8contact = braid(blankback7Y,blankback5Q)
+blankback8Y = turn(blankback7Y,blankback5Q)
+blankback8Q = blankback7Y
+read blankback8err = [compare(s,other(blankback7X,o)),compare(s,other(blankback8Y,o)),compare(s,other(blankback6Z,s)),compare(s,other(blankback8Q,q)),compare(q,other(blankback7X,o)),compare(q,other(blankback8Y,o)),compare(q,other(blankback6Z,s)),compare(q,other(blankback8Q,q)),compare(PN,other(blankback7X,o)),compare(PN,other(blankback8Y,o)),compare(PN,other(blankback6Z,s)),compare(PN,other(blankback8Q,q)),compare(PP,other(blankback7X,o)),compare(PP,other(blankback8Y,o)),compare(PP,other(blankback6Z,s)),compare(PP,other(blankback8Q,q))]
+prove force(blankback8err,1,blankback8err,"infeasible")
+read blankrestoreerr = [compare(s,other(blankback7X,o)),compare(s,other(blankback8Y,o)),compare(s,other(blankback6Z,s)),compare(s,other(blankback8Q,q)),compare(q,other(blankback7X,o)),compare(q,other(blankback8Y,o)),compare(q,other(blankback6Z,s)),compare(q,other(blankback8Q,q)),compare(PN,other(blankback7X,o)),compare(PN,other(blankback8Y,o)),compare(PN,other(blankback6Z,s)),compare(PN,other(blankback8Q,q)),compare(PP,other(blankback7X,o)),compare(PP,other(blankback8Y,o)),compare(PP,other(blankback6Z,s)),compare(PP,other(blankback8Q,q))]
+prove force(blankrestoreerr,1,blankrestoreerr,"infeasible")
+
+# Execute each directed star contact and check all four output profiles at each cut.
+live1contact = braid(q,o)
+live1Q = turn(q,o)
+live1Y = q
+read live1err = [compare(s,other(s,s)),compare(s,other(live1Y,q)),compare(s,other(s,s)),compare(s,other(live1Q,o)),compare(q,other(s,s)),compare(q,other(live1Y,q)),compare(q,other(s,s)),compare(q,other(live1Q,o)),compare(PN,other(s,s)),compare(PN,other(live1Y,q)),compare(PN,other(s,s)),compare(PN,other(live1Q,o)),compare(PP,other(s,s)),compare(PP,other(live1Y,q)),compare(PP,other(s,s)),compare(PP,other(live1Q,o))]
+prove force(live1err,1,live1err,"infeasible")
+live2contact = braid(s,live1Y)
+live2X = turn(s,live1Y)
+live2Y = s
+read live2err = [compare(s,other(live2X,sq)),compare(s,other(live2Y,s)),compare(s,other(s,s)),compare(s,other(live1Q,o)),compare(q,other(live2X,sq)),compare(q,other(live2Y,s)),compare(q,other(s,s)),compare(q,other(live1Q,o)),compare(PN,other(live2X,sq)),compare(PN,other(live2Y,s)),compare(PN,other(s,s)),compare(PN,other(live1Q,o)),compare(PP,other(live2X,sq)),compare(PP,other(live2Y,s)),compare(PP,other(s,s)),compare(PP,other(live1Q,o))]
+prove force(live2err,1,live2err,"infeasible")
+live3contact = braid(live2Y,s)
+live3Y = turn(live2Y,s)
+live3Z = live2Y
+read live3err = [compare(s,other(live2X,sq)),compare(s,other(live3Y,s)),compare(s,other(live3Z,s)),compare(s,other(live1Q,o)),compare(q,other(live2X,sq)),compare(q,other(live3Y,s)),compare(q,other(live3Z,s)),compare(q,other(live1Q,o)),compare(PN,other(live2X,sq)),compare(PN,other(live3Y,s)),compare(PN,other(live3Z,s)),compare(PN,other(live1Q,o)),compare(PP,other(live2X,sq)),compare(PP,other(live3Y,s)),compare(PP,other(live3Z,s)),compare(PP,other(live1Q,o))]
+prove force(live3err,1,live3err,"infeasible")
+live4contact = braid(live3Y,live1Q)
+live4Y = turn(live3Y,live1Q)
+live4Q = live3Y
+read live4err = [compare(s,other(live2X,sq)),compare(s,other(live4Y,o)),compare(s,other(live3Z,s)),compare(s,other(live4Q,s)),compare(q,other(live2X,sq)),compare(q,other(live4Y,o)),compare(q,other(live3Z,s)),compare(q,other(live4Q,s)),compare(PN,other(live2X,sq)),compare(PN,other(live4Y,o)),compare(PN,other(live3Z,s)),compare(PN,other(live4Q,s)),compare(PP,other(live2X,sq)),compare(PP,other(live4Y,o)),compare(PP,other(live3Z,s)),compare(PP,other(live4Q,s))]
+prove force(live4err,1,live4err,"infeasible")
+live5contact = braid(live4Y,live3Z)
+live5Y = turn(live4Y,live3Z)
+live5Z = live4Y
+read live5err = [compare(s,other(live2X,sq)),compare(s,other(live5Y,s)),compare(s,other(live5Z,o)),compare(s,other(live4Q,s)),compare(q,other(live2X,sq)),compare(q,other(live5Y,s)),compare(q,other(live5Z,o)),compare(q,other(live4Q,s)),compare(PN,other(live2X,sq)),compare(PN,other(live5Y,s)),compare(PN,other(live5Z,o)),compare(PN,other(live4Q,s)),compare(PP,other(live2X,sq)),compare(PP,other(live5Y,s)),compare(PP,other(live5Z,o)),compare(PP,other(live4Q,s))]
+prove force(live5err,1,live5err,"infeasible")
+live6contact = braid(live5Y,live2X)
+live6Y = turn(live5Y,live2X)
+live6X = live5Y
+read live6err = [compare(s,other(live6X,s)),compare(s,other(live6Y,q)),compare(s,other(live5Z,o)),compare(s,other(live4Q,s)),compare(q,other(live6X,s)),compare(q,other(live6Y,q)),compare(q,other(live5Z,o)),compare(q,other(live4Q,s)),compare(PN,other(live6X,s)),compare(PN,other(live6Y,q)),compare(PN,other(live5Z,o)),compare(PN,other(live4Q,s)),compare(PP,other(live6X,s)),compare(PP,other(live6Y,q)),compare(PP,other(live5Z,o)),compare(PP,other(live4Q,s))]
+prove force(live6err,1,live6err,"infeasible")
+live7contact = braid(live6Y,live4Q)
+live7Y = turn(live6Y,live4Q)
+live7Q = live6Y
+read live7err = [compare(s,other(live6X,s)),compare(s,other(live7Y,sq)),compare(s,other(live5Z,o)),compare(s,other(live7Q,q)),compare(q,other(live6X,s)),compare(q,other(live7Y,sq)),compare(q,other(live5Z,o)),compare(q,other(live7Q,q)),compare(PN,other(live6X,s)),compare(PN,other(live7Y,sq)),compare(PN,other(live5Z,o)),compare(PN,other(live7Q,q)),compare(PP,other(live6X,s)),compare(PP,other(live7Y,sq)),compare(PP,other(live5Z,o)),compare(PP,other(live7Q,q))]
+prove force(live7err,1,live7err,"infeasible")
+live8contact = braid(live7Y,live5Z)
+live8Y = turn(live7Y,live5Z)
+live8Z = live7Y
+read live8err = [compare(s,other(live6X,s)),compare(s,other(live8Y,o)),compare(s,other(live8Z,sq)),compare(s,other(live7Q,q)),compare(q,other(live6X,s)),compare(q,other(live8Y,o)),compare(q,other(live8Z,sq)),compare(q,other(live7Q,q)),compare(PN,other(live6X,s)),compare(PN,other(live8Y,o)),compare(PN,other(live8Z,sq)),compare(PN,other(live7Q,q)),compare(PP,other(live6X,s)),compare(PP,other(live8Y,o)),compare(PP,other(live8Z,sq)),compare(PP,other(live7Q,q))]
+prove force(live8err,1,live8err,"infeasible")
+liverival1contact = braid(q,o)
+liverival1Q = turn(q,o)
+liverival1Y = q
+read liverival1err = [compare(s,other(s,s)),compare(s,other(liverival1Y,q)),compare(s,other(s,s)),compare(s,other(liverival1Q,o)),compare(q,other(s,s)),compare(q,other(liverival1Y,q)),compare(q,other(s,s)),compare(q,other(liverival1Q,o)),compare(PN,other(s,s)),compare(PN,other(liverival1Y,q)),compare(PN,other(s,s)),compare(PN,other(liverival1Q,o)),compare(PP,other(s,s)),compare(PP,other(liverival1Y,q)),compare(PP,other(s,s)),compare(PP,other(liverival1Q,o))]
+prove force(liverival1err,1,liverival1err,"infeasible")
+liverival2contact = braid(s,liverival1Y)
+liverival2X = turn(s,liverival1Y)
+liverival2Y = s
+read liverival2err = [compare(s,other(liverival2X,sq)),compare(s,other(liverival2Y,s)),compare(s,other(s,s)),compare(s,other(liverival1Q,o)),compare(q,other(liverival2X,sq)),compare(q,other(liverival2Y,s)),compare(q,other(s,s)),compare(q,other(liverival1Q,o)),compare(PN,other(liverival2X,sq)),compare(PN,other(liverival2Y,s)),compare(PN,other(s,s)),compare(PN,other(liverival1Q,o)),compare(PP,other(liverival2X,sq)),compare(PP,other(liverival2Y,s)),compare(PP,other(s,s)),compare(PP,other(liverival1Q,o))]
+prove force(liverival2err,1,liverival2err,"infeasible")
+liverival3contact = braid(liverival2Y,liverival2X)
+liverival3Y = turn(liverival2Y,liverival2X)
+liverival3X = liverival2Y
+read liverival3err = [compare(s,other(liverival3X,s)),compare(s,other(liverival3Y,q)),compare(s,other(s,s)),compare(s,other(liverival1Q,o)),compare(q,other(liverival3X,s)),compare(q,other(liverival3Y,q)),compare(q,other(s,s)),compare(q,other(liverival1Q,o)),compare(PN,other(liverival3X,s)),compare(PN,other(liverival3Y,q)),compare(PN,other(s,s)),compare(PN,other(liverival1Q,o)),compare(PP,other(liverival3X,s)),compare(PP,other(liverival3Y,q)),compare(PP,other(s,s)),compare(PP,other(liverival1Q,o))]
+prove force(liverival3err,1,liverival3err,"infeasible")
+liverival4contact = braid(liverival3Y,s)
+liverival4Y = turn(liverival3Y,s)
+liverival4Z = liverival3Y
+read liverival4err = [compare(s,other(liverival3X,s)),compare(s,other(liverival4Y,sq)),compare(s,other(liverival4Z,q)),compare(s,other(liverival1Q,o)),compare(q,other(liverival3X,s)),compare(q,other(liverival4Y,sq)),compare(q,other(liverival4Z,q)),compare(q,other(liverival1Q,o)),compare(PN,other(liverival3X,s)),compare(PN,other(liverival4Y,sq)),compare(PN,other(liverival4Z,q)),compare(PN,other(liverival1Q,o)),compare(PP,other(liverival3X,s)),compare(PP,other(liverival4Y,sq)),compare(PP,other(liverival4Z,q)),compare(PP,other(liverival1Q,o))]
+prove force(liverival4err,1,liverival4err,"infeasible")
+liverival5contact = braid(liverival4Y,liverival1Q)
+liverival5Y = turn(liverival4Y,liverival1Q)
+liverival5Q = liverival4Y
+read liverival5err = [compare(s,other(liverival3X,s)),compare(s,other(liverival5Y,o)),compare(s,other(liverival4Z,q)),compare(s,other(liverival5Q,sq)),compare(q,other(liverival3X,s)),compare(q,other(liverival5Y,o)),compare(q,other(liverival4Z,q)),compare(q,other(liverival5Q,sq)),compare(PN,other(liverival3X,s)),compare(PN,other(liverival5Y,o)),compare(PN,other(liverival4Z,q)),compare(PN,other(liverival5Q,sq)),compare(PP,other(liverival3X,s)),compare(PP,other(liverival5Y,o)),compare(PP,other(liverival4Z,q)),compare(PP,other(liverival5Q,sq))]
+prove force(liverival5err,1,liverival5err,"infeasible")
+liverival6contact = braid(liverival5Y,liverival4Z)
+liverival6Y = turn(liverival5Y,liverival4Z)
+liverival6Z = liverival5Y
+read liverival6err = [compare(s,other(liverival3X,s)),compare(s,other(liverival6Y,q)),compare(s,other(liverival6Z,o)),compare(s,other(liverival5Q,sq)),compare(q,other(liverival3X,s)),compare(q,other(liverival6Y,q)),compare(q,other(liverival6Z,o)),compare(q,other(liverival5Q,sq)),compare(PN,other(liverival3X,s)),compare(PN,other(liverival6Y,q)),compare(PN,other(liverival6Z,o)),compare(PN,other(liverival5Q,sq)),compare(PP,other(liverival3X,s)),compare(PP,other(liverival6Y,q)),compare(PP,other(liverival6Z,o)),compare(PP,other(liverival5Q,sq))]
+prove force(liverival6err,1,liverival6err,"infeasible")
+liverival7contact = braid(liverival6Y,liverival5Q)
+liverival7Y = turn(liverival6Y,liverival5Q)
+liverival7Q = liverival6Y
+read liverival7err = [compare(s,other(liverival3X,s)),compare(s,other(liverival7Y,s)),compare(s,other(liverival6Z,o)),compare(s,other(liverival7Q,q)),compare(q,other(liverival3X,s)),compare(q,other(liverival7Y,s)),compare(q,other(liverival6Z,o)),compare(q,other(liverival7Q,q)),compare(PN,other(liverival3X,s)),compare(PN,other(liverival7Y,s)),compare(PN,other(liverival6Z,o)),compare(PN,other(liverival7Q,q)),compare(PP,other(liverival3X,s)),compare(PP,other(liverival7Y,s)),compare(PP,other(liverival6Z,o)),compare(PP,other(liverival7Q,q))]
+prove force(liverival7err,1,liverival7err,"infeasible")
+liverival8contact = braid(liverival7Y,liverival6Z)
+liverival8Y = turn(liverival7Y,liverival6Z)
+liverival8Z = liverival7Y
+read liverival8err = [compare(s,other(liverival3X,s)),compare(s,other(liverival8Y,o)),compare(s,other(liverival8Z,s)),compare(s,other(liverival7Q,q)),compare(q,other(liverival3X,s)),compare(q,other(liverival8Y,o)),compare(q,other(liverival8Z,s)),compare(q,other(liverival7Q,q)),compare(PN,other(liverival3X,s)),compare(PN,other(liverival8Y,o)),compare(PN,other(liverival8Z,s)),compare(PN,other(liverival7Q,q)),compare(PP,other(liverival3X,s)),compare(PP,other(liverival8Y,o)),compare(PP,other(liverival8Z,s)),compare(PP,other(liverival7Q,q))]
+prove force(liverival8err,1,liverival8err,"infeasible")
+read livecontrolerr = [compare(s,other(liverival3X,s)),compare(s,other(liverival8Y,o)),compare(s,other(liverival8Z,s)),compare(s,other(liverival7Q,q)),compare(q,other(liverival3X,s)),compare(q,other(liverival8Y,o)),compare(q,other(liverival8Z,s)),compare(q,other(liverival7Q,q)),compare(PN,other(liverival3X,s)),compare(PN,other(liverival8Y,o)),compare(PN,other(liverival8Z,s)),compare(PN,other(liverival7Q,q)),compare(PP,other(liverival3X,s)),compare(PP,other(liverival8Y,o)),compare(PP,other(liverival8Z,s)),compare(PP,other(liverival7Q,q))]
+prove force(livecontrolerr,1,livecontrolerr,"infeasible")
+read livetargeterr = [compare(s,other(live6X,s)),compare(s,other(live8Y,o)),compare(s,other(live8Z,sq)),compare(s,other(live7Q,q)),compare(q,other(live6X,s)),compare(q,other(live8Y,o)),compare(q,other(live8Z,sq)),compare(q,other(live7Q,q)),compare(PN,other(live6X,s)),compare(PN,other(live8Y,o)),compare(PN,other(live8Z,sq)),compare(PN,other(live7Q,q)),compare(PP,other(live6X,s)),compare(PP,other(live8Y,o)),compare(PP,other(live8Z,sq)),compare(PP,other(live7Q,q))]
+prove force(livetargeterr,1,livetargeterr,"infeasible")
+liveback1contact = braid(sq,o)
+liveback1Z = turn(sq,o)
+liveback1Y = sq
+read liveback1err = [compare(s,other(s,s)),compare(s,other(liveback1Y,sq)),compare(s,other(liveback1Z,o)),compare(s,other(q,q)),compare(q,other(s,s)),compare(q,other(liveback1Y,sq)),compare(q,other(liveback1Z,o)),compare(q,other(q,q)),compare(PN,other(s,s)),compare(PN,other(liveback1Y,sq)),compare(PN,other(liveback1Z,o)),compare(PN,other(q,q)),compare(PP,other(s,s)),compare(PP,other(liveback1Y,sq)),compare(PP,other(liveback1Z,o)),compare(PP,other(q,q))]
+prove force(liveback1err,1,liveback1err,"infeasible")
+liveback2contact = braid(q,liveback1Y)
+liveback2Q = turn(q,liveback1Y)
+liveback2Y = q
+read liveback2err = [compare(s,other(s,s)),compare(s,other(liveback2Y,q)),compare(s,other(liveback1Z,o)),compare(s,other(liveback2Q,s)),compare(q,other(s,s)),compare(q,other(liveback2Y,q)),compare(q,other(liveback1Z,o)),compare(q,other(liveback2Q,s)),compare(PN,other(s,s)),compare(PN,other(liveback2Y,q)),compare(PN,other(liveback1Z,o)),compare(PN,other(liveback2Q,s)),compare(PP,other(s,s)),compare(PP,other(liveback2Y,q)),compare(PP,other(liveback1Z,o)),compare(PP,other(liveback2Q,s))]
+prove force(liveback2err,1,liveback2err,"infeasible")
+liveback3contact = braid(s,liveback2Y)
+liveback3X = turn(s,liveback2Y)
+liveback3Y = s
+read liveback3err = [compare(s,other(liveback3X,sq)),compare(s,other(liveback3Y,s)),compare(s,other(liveback1Z,o)),compare(s,other(liveback2Q,s)),compare(q,other(liveback3X,sq)),compare(q,other(liveback3Y,s)),compare(q,other(liveback1Z,o)),compare(q,other(liveback2Q,s)),compare(PN,other(liveback3X,sq)),compare(PN,other(liveback3Y,s)),compare(PN,other(liveback1Z,o)),compare(PN,other(liveback2Q,s)),compare(PP,other(liveback3X,sq)),compare(PP,other(liveback3Y,s)),compare(PP,other(liveback1Z,o)),compare(PP,other(liveback2Q,s))]
+prove force(liveback3err,1,liveback3err,"infeasible")
+liveback4contact = braid(liveback1Z,liveback3Y)
+liveback4Z = turn(liveback1Z,liveback3Y)
+liveback4Y = liveback1Z
+read liveback4err = [compare(s,other(liveback3X,sq)),compare(s,other(liveback4Y,o)),compare(s,other(liveback4Z,s)),compare(s,other(liveback2Q,s)),compare(q,other(liveback3X,sq)),compare(q,other(liveback4Y,o)),compare(q,other(liveback4Z,s)),compare(q,other(liveback2Q,s)),compare(PN,other(liveback3X,sq)),compare(PN,other(liveback4Y,o)),compare(PN,other(liveback4Z,s)),compare(PN,other(liveback2Q,s)),compare(PP,other(liveback3X,sq)),compare(PP,other(liveback4Y,o)),compare(PP,other(liveback4Z,s)),compare(PP,other(liveback2Q,s))]
+prove force(liveback4err,1,liveback4err,"infeasible")
+liveback5contact = braid(liveback2Q,liveback4Y)
+liveback5Q = turn(liveback2Q,liveback4Y)
+liveback5Y = liveback2Q
+read liveback5err = [compare(s,other(liveback3X,sq)),compare(s,other(liveback5Y,s)),compare(s,other(liveback4Z,s)),compare(s,other(liveback5Q,o)),compare(q,other(liveback3X,sq)),compare(q,other(liveback5Y,s)),compare(q,other(liveback4Z,s)),compare(q,other(liveback5Q,o)),compare(PN,other(liveback3X,sq)),compare(PN,other(liveback5Y,s)),compare(PN,other(liveback4Z,s)),compare(PN,other(liveback5Q,o)),compare(PP,other(liveback3X,sq)),compare(PP,other(liveback5Y,s)),compare(PP,other(liveback4Z,s)),compare(PP,other(liveback5Q,o))]
+prove force(liveback5err,1,liveback5err,"infeasible")
+liveback6contact = braid(liveback4Z,liveback5Y)
+liveback6Z = turn(liveback4Z,liveback5Y)
+liveback6Y = liveback4Z
+read liveback6err = [compare(s,other(liveback3X,sq)),compare(s,other(liveback6Y,s)),compare(s,other(liveback6Z,s)),compare(s,other(liveback5Q,o)),compare(q,other(liveback3X,sq)),compare(q,other(liveback6Y,s)),compare(q,other(liveback6Z,s)),compare(q,other(liveback5Q,o)),compare(PN,other(liveback3X,sq)),compare(PN,other(liveback6Y,s)),compare(PN,other(liveback6Z,s)),compare(PN,other(liveback5Q,o)),compare(PP,other(liveback3X,sq)),compare(PP,other(liveback6Y,s)),compare(PP,other(liveback6Z,s)),compare(PP,other(liveback5Q,o))]
+prove force(liveback6err,1,liveback6err,"infeasible")
+liveback7contact = braid(liveback6Y,liveback3X)
+liveback7Y = turn(liveback6Y,liveback3X)
+liveback7X = liveback6Y
+read liveback7err = [compare(s,other(liveback7X,s)),compare(s,other(liveback7Y,q)),compare(s,other(liveback6Z,s)),compare(s,other(liveback5Q,o)),compare(q,other(liveback7X,s)),compare(q,other(liveback7Y,q)),compare(q,other(liveback6Z,s)),compare(q,other(liveback5Q,o)),compare(PN,other(liveback7X,s)),compare(PN,other(liveback7Y,q)),compare(PN,other(liveback6Z,s)),compare(PN,other(liveback5Q,o)),compare(PP,other(liveback7X,s)),compare(PP,other(liveback7Y,q)),compare(PP,other(liveback6Z,s)),compare(PP,other(liveback5Q,o))]
+prove force(liveback7err,1,liveback7err,"infeasible")
+liveback8contact = braid(liveback7Y,liveback5Q)
+liveback8Y = turn(liveback7Y,liveback5Q)
+liveback8Q = liveback7Y
+read liveback8err = [compare(s,other(liveback7X,s)),compare(s,other(liveback8Y,o)),compare(s,other(liveback6Z,s)),compare(s,other(liveback8Q,q)),compare(q,other(liveback7X,s)),compare(q,other(liveback8Y,o)),compare(q,other(liveback6Z,s)),compare(q,other(liveback8Q,q)),compare(PN,other(liveback7X,s)),compare(PN,other(liveback8Y,o)),compare(PN,other(liveback6Z,s)),compare(PN,other(liveback8Q,q)),compare(PP,other(liveback7X,s)),compare(PP,other(liveback8Y,o)),compare(PP,other(liveback6Z,s)),compare(PP,other(liveback8Q,q))]
+prove force(liveback8err,1,liveback8err,"infeasible")
+read liverestoreerr = [compare(s,other(liveback7X,s)),compare(s,other(liveback8Y,o)),compare(s,other(liveback6Z,s)),compare(s,other(liveback8Q,q)),compare(q,other(liveback7X,s)),compare(q,other(liveback8Y,o)),compare(q,other(liveback6Z,s)),compare(q,other(liveback8Q,q)),compare(PN,other(liveback7X,s)),compare(PN,other(liveback8Y,o)),compare(PN,other(liveback6Z,s)),compare(PN,other(liveback8Q,q)),compare(PP,other(liveback7X,s)),compare(PP,other(liveback8Y,o)),compare(PP,other(liveback6Z,s)),compare(PP,other(liveback8Q,q))]
+prove force(liverestoreerr,1,liverestoreerr,"infeasible")
+
+# Execute each directed star contact and check all four output profiles at each cut.
+silent1contact = braid(q,n)
+silent1Q = turn(q,n)
+silent1Y = q
+read silent1err = [compare(s,other(s,s)),compare(s,other(silent1Y,q)),compare(s,other(s,s)),compare(s,other(silent1Q,n)),compare(q,other(s,s)),compare(q,other(silent1Y,q)),compare(q,other(s,s)),compare(q,other(silent1Q,n)),compare(PN,other(s,s)),compare(PN,other(silent1Y,q)),compare(PN,other(s,s)),compare(PN,other(silent1Q,n)),compare(PP,other(s,s)),compare(PP,other(silent1Y,q)),compare(PP,other(s,s)),compare(PP,other(silent1Q,n))]
+prove force(silent1err,1,silent1err,"infeasible")
+silent2contact = braid(s,silent1Y)
+silent2X = turn(s,silent1Y)
+silent2Y = s
+read silent2err = [compare(s,other(silent2X,sq)),compare(s,other(silent2Y,s)),compare(s,other(s,s)),compare(s,other(silent1Q,n)),compare(q,other(silent2X,sq)),compare(q,other(silent2Y,s)),compare(q,other(s,s)),compare(q,other(silent1Q,n)),compare(PN,other(silent2X,sq)),compare(PN,other(silent2Y,s)),compare(PN,other(s,s)),compare(PN,other(silent1Q,n)),compare(PP,other(silent2X,sq)),compare(PP,other(silent2Y,s)),compare(PP,other(s,s)),compare(PP,other(silent1Q,n))]
+prove force(silent2err,1,silent2err,"infeasible")
+silent3contact = braid(silent2Y,s)
+silent3Y = turn(silent2Y,s)
+silent3Z = silent2Y
+read silent3err = [compare(s,other(silent2X,sq)),compare(s,other(silent3Y,s)),compare(s,other(silent3Z,s)),compare(s,other(silent1Q,n)),compare(q,other(silent2X,sq)),compare(q,other(silent3Y,s)),compare(q,other(silent3Z,s)),compare(q,other(silent1Q,n)),compare(PN,other(silent2X,sq)),compare(PN,other(silent3Y,s)),compare(PN,other(silent3Z,s)),compare(PN,other(silent1Q,n)),compare(PP,other(silent2X,sq)),compare(PP,other(silent3Y,s)),compare(PP,other(silent3Z,s)),compare(PP,other(silent1Q,n))]
+prove force(silent3err,1,silent3err,"infeasible")
+silent4contact = braid(silent3Y,silent1Q)
+silent4Y = turn(silent3Y,silent1Q)
+silent4Q = silent3Y
+read silent4err = [compare(s,other(silent2X,sq)),compare(s,other(silent4Y,n)),compare(s,other(silent3Z,s)),compare(s,other(silent4Q,s)),compare(q,other(silent2X,sq)),compare(q,other(silent4Y,n)),compare(q,other(silent3Z,s)),compare(q,other(silent4Q,s)),compare(PN,other(silent2X,sq)),compare(PN,other(silent4Y,n)),compare(PN,other(silent3Z,s)),compare(PN,other(silent4Q,s)),compare(PP,other(silent2X,sq)),compare(PP,other(silent4Y,n)),compare(PP,other(silent3Z,s)),compare(PP,other(silent4Q,s))]
+prove force(silent4err,1,silent4err,"infeasible")
+silent5contact = braid(silent4Y,silent3Z)
+silent5Y = turn(silent4Y,silent3Z)
+silent5Z = silent4Y
+read silent5err = [compare(s,other(silent2X,sq)),compare(s,other(silent5Y,s)),compare(s,other(silent5Z,n)),compare(s,other(silent4Q,s)),compare(q,other(silent2X,sq)),compare(q,other(silent5Y,s)),compare(q,other(silent5Z,n)),compare(q,other(silent4Q,s)),compare(PN,other(silent2X,sq)),compare(PN,other(silent5Y,s)),compare(PN,other(silent5Z,n)),compare(PN,other(silent4Q,s)),compare(PP,other(silent2X,sq)),compare(PP,other(silent5Y,s)),compare(PP,other(silent5Z,n)),compare(PP,other(silent4Q,s))]
+prove force(silent5err,1,silent5err,"infeasible")
+silent6contact = braid(silent5Y,silent2X)
+silent6Y = turn(silent5Y,silent2X)
+silent6X = silent5Y
+read silent6err = [compare(s,other(silent6X,s)),compare(s,other(silent6Y,q)),compare(s,other(silent5Z,n)),compare(s,other(silent4Q,s)),compare(q,other(silent6X,s)),compare(q,other(silent6Y,q)),compare(q,other(silent5Z,n)),compare(q,other(silent4Q,s)),compare(PN,other(silent6X,s)),compare(PN,other(silent6Y,q)),compare(PN,other(silent5Z,n)),compare(PN,other(silent4Q,s)),compare(PP,other(silent6X,s)),compare(PP,other(silent6Y,q)),compare(PP,other(silent5Z,n)),compare(PP,other(silent4Q,s))]
+prove force(silent6err,1,silent6err,"infeasible")
+silent7contact = braid(silent6Y,silent4Q)
+silent7Y = turn(silent6Y,silent4Q)
+silent7Q = silent6Y
+read silent7err = [compare(s,other(silent6X,s)),compare(s,other(silent7Y,sq)),compare(s,other(silent5Z,n)),compare(s,other(silent7Q,q)),compare(q,other(silent6X,s)),compare(q,other(silent7Y,sq)),compare(q,other(silent5Z,n)),compare(q,other(silent7Q,q)),compare(PN,other(silent6X,s)),compare(PN,other(silent7Y,sq)),compare(PN,other(silent5Z,n)),compare(PN,other(silent7Q,q)),compare(PP,other(silent6X,s)),compare(PP,other(silent7Y,sq)),compare(PP,other(silent5Z,n)),compare(PP,other(silent7Q,q))]
+prove force(silent7err,1,silent7err,"infeasible")
+silent8contact = braid(silent7Y,silent5Z)
+silent8Y = turn(silent7Y,silent5Z)
+silent8Z = silent7Y
+read silent8err = [compare(s,other(silent6X,s)),compare(s,other(silent8Y,n)),compare(s,other(silent8Z,sq)),compare(s,other(silent7Q,q)),compare(q,other(silent6X,s)),compare(q,other(silent8Y,n)),compare(q,other(silent8Z,sq)),compare(q,other(silent7Q,q)),compare(PN,other(silent6X,s)),compare(PN,other(silent8Y,n)),compare(PN,other(silent8Z,sq)),compare(PN,other(silent7Q,q)),compare(PP,other(silent6X,s)),compare(PP,other(silent8Y,n)),compare(PP,other(silent8Z,sq)),compare(PP,other(silent7Q,q))]
+prove force(silent8err,1,silent8err,"infeasible")

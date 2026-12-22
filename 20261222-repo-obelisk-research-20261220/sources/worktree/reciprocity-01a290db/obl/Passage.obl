@@ -1,0 +1,57 @@
+# Crossings are F19, 0 means first pair, 1 means second pair.
+# The only shared action invoked is turn(middle,right) when the first
+# comparison is silent. Inputs represent the three possible configurations
+# up to a linear change of frame. First pair positive, second silent.
+model Passage {
+  port [X,Y,U,V]
+  compare([[X,Y],[U,V]])
+}
+zero = other(X,X)
+linked = other(Y,U)
+h = other(X,Y)
+# z = zero. The five-crossing implementation.
+fastIn = [X,Y,zero]
+fastPre = braid(fastIn,[0,1,0])
+fastMid = [zero,h,turn(h,X)]
+fastOut = braid(fastMid,[0,1])
+want0 = [turn(Y,X),Y,zero]
+# Test the independent orthogonal case too.
+flatPre = braid([X,Y,U],[0,1,0])
+flatOut = braid([U,h,turn(h,X)],[0,1])
+want1 = [turn(Y,X),Y,U]
+# The same short expression fails for a nonzero outer comparison.
+coupled = [X,Y,linked]
+badPre = braid(coupled,[0,1,0])
+badMid = [turn(X,linked),h,turn(h,X)]
+badOut = braid(badMid,[0,1])
+want2 = [turn(Y,X),Y,linked]
+# Universal unbranched word. The middle block is the inverse of one
+# crossing, expressed as five forward crossings. No raw transition table.
+pre0 = braid(fastIn,[0,0,1,1,1,1,1,0])
+pre1 = braid([X,Y,U],[0,0,1,1,1,1,1,0])
+pre2 = braid(coupled,[0,0,1,1,1,1,1,0])
+r0 = turn(zero,h)
+r1 = turn(U,h)
+r2 = turn(linked,h)
+a0 = compare(zero,Y)
+a1 = compare(U,Y)
+a2 = compare(linked,Y)
+b0 = compare(Y,r0)
+b1 = compare(Y,r1)
+b2 = compare(Y,r2)
+read leftTest = [a0,a1,a2]
+read rightTest = [b0,b1,b2]
+prove force(leftTest,0,rightTest,1)
+prove force(rightTest,1,leftTest,0)
+mid0 = [zero,Y,turn(Y,r0)]
+mid1 = [U,Y,turn(Y,r1)]
+mid2 = [linked,Y,turn(Y,r2)]
+out0 = braid(mid0,[0,1,0])
+out1 = braid(mid1,[0,1,0])
+out2 = braid(mid2,[0,1,0])
+# Symplectic noncommutation witnesses impossibility with braids alone.
+xy = turn(X,turn(Y,X))
+yx = turn(Y,turn(X,X))
+before = compare(Y,xy)
+after = compare(Y,yx)
+different = other(before,after)

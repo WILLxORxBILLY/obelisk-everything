@@ -1,0 +1,11 @@
+model Receiver {
+ case [q0,q1,q2,q3]
+}
+read de = [0,0,1,1]
+read df = [0,1,0,1]
+read target = [0, 0, 1, 0]
+prove derive([de,df],target)
+refute derive([de],target)
+refute derive([df],target)
+refute build([de,df],[target],0)
+prove build([de,df],[target],1)

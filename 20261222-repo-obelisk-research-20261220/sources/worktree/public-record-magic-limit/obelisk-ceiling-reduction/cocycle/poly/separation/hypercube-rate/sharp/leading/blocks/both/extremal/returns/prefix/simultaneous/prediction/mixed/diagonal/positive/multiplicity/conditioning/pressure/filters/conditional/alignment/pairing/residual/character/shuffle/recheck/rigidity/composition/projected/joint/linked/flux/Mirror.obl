@@ -1,0 +1,13 @@
+model Mirror { case [t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12,t13,t14,t15] }
+read x0 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read x1 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read x2 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read x3 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read nil = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read defect = other(x1,other(x2,x3))
+read lifted = other(x0,defect)
+read gap = other(x0,lifted)
+prove covers(defect,gap)
+refute covers(x0,lifted)
+prove build([x0,x1,x2,x3],[lifted],0)
+prove force(defect,0,gap,0)

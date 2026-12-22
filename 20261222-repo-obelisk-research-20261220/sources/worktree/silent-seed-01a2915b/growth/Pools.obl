@@ -1,0 +1,22 @@
+model Pools { case [Age19,Age20,Age21,Age22,Age23,Age24,Age25,Age26,Age27,Age28,Age29,Age30] }
+read unit = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read future1 = [0,0,0,0,0,0,0,0,0,0,0,1]
+read future2 = [0,0,0,0,0,0,0,0,0,0,1,0]
+read future3 = [0,0,0,0,0,0,0,0,0,1,0,0]
+read future4 = [0,0,0,0,0,0,0,0,1,0,0,0]
+read future5 = [0,0,0,0,0,0,0,1,0,0,0,0]
+read future6 = [0,0,0,0,0,0,1,0,0,0,0,0]
+read future7 = [0,0,0,0,0,1,0,0,0,0,0,0]
+read future8 = [0,0,0,0,1,0,0,0,0,0,0,0]
+read future9 = [0,0,0,1,0,0,0,0,0,0,0,0]
+read future10 = [0,0,1,0,0,0,0,0,0,0,0,0]
+read future11 = [0,1,0,0,0,0,0,0,0,0,0,0]
+read future12 = [1,0,0,0,0,0,0,0,0,0,0,0]
+read code0 = other(other(other(other(other(future11,future9),future7),future5),future3),future1)
+prove force(unit,1,other(code0,[0,1,0,1,0,1,0,1,0,1,0,1]),0)
+read code1 = other(other(other(other(other(future11,future10),future7),future6),future3),future2)
+prove force(unit,1,other(code1,[0,1,1,0,0,1,1,0,0,1,1,0]),0)
+read code2 = other(other(other(other(future12,future7),future6),future5),future4)
+prove force(unit,1,other(code2,[1,0,0,0,0,1,1,1,1,0,0,0]),0)
+read code3 = other(other(other(other(future12,future11),future10),future9),future8)
+prove force(unit,1,other(code3,[1,1,1,1,1,0,0,0,0,0,0,0]),0)

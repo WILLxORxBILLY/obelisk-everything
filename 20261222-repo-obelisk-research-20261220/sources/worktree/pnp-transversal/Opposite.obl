@@ -1,0 +1,19 @@
+model Opposite { case [c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15] }
+read u0 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read u1 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read u2 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read u3 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read u4 = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read u5 = other(u0,u4)
+read u6 = change(u0,u2)
+read u7 = change(u5,u2)
+read u8 = other(u6,u7)
+read u9 = other(u8,u3)
+read u10 = other(u9,u4)
+read u11 = other(u1,u4)
+read u12 = change(u1,u2)
+read u13 = change(u11,u2)
+read u14 = other(u12,u13)
+read u15 = other(u14,u3)
+read u16 = change(u10,u15)
+prove covers(other(u0,u0),other(u16,[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]))

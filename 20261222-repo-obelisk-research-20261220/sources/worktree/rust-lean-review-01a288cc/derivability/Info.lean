@@ -1,0 +1,15 @@
+import Lean
+open Lean
+#check readModuleDataParts
+#check ConstantInfo.getUsedConstantsAsSet
+#check ConstantInfo.getUsedConstants
+#check Expr.getUsedConstants
+#check Lean.collectAxioms
+#check Lean.Kernel.Environment.replay
+#check Lean.Kernel.Environment.find?
+#check Lean.Environment.ofKernelEnv
+#check Lean.ModuleData.imports
+#check Lean.importModules
+#check Lean.findOLean
+#check Lean.Core.CoreM.toIO
+#check Lean.CoreM.toIO

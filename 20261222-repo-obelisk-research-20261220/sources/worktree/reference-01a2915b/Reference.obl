@@ -1,0 +1,60 @@
+# Inputs are a witnessed positive pair. Labels have no numeric phases.
+model ReturnTriple {
+  port [a,b]
+  compare = [[0,1],[1,0]]
+}
+c = other(a,b)
+x0 = a
+y0 = b
+z0 = c
+
+u0 = turn(other(x0,y0),other(y0,z0))
+x1 = turn(x0,other(z0,u0))
+y1 = other(y0,other(u0,x1))
+z1 = y0
+
+u1 = turn(other(x1,y1),other(y1,z1))
+x2 = turn(x1,other(z1,u1))
+y2 = other(y1,other(u1,x2))
+z2 = y1
+
+u2 = turn(other(x2,y2),other(y2,z2))
+x3 = turn(x2,other(z2,u2))
+y3 = other(y2,other(u2,x3))
+z3 = y2
+
+u3 = turn(other(x3,y3),other(y3,z3))
+x4 = turn(x3,other(z3,u3))
+y4 = other(y3,other(u3,x4))
+z4 = y3
+
+h0 = compare(other(x0,y0),z0)
+k0 = compare(x0,other(y0,z0))
+h1 = compare(other(x1,y1),z1)
+k1 = compare(x1,other(y1,z1))
+h2 = compare(other(x2,y2),z2)
+k2 = compare(x2,other(y2,z2))
+h3 = compare(other(x3,y3),z3)
+k3 = compare(x3,other(y3,z3))
+read h = [h0,h1,h2,h3]
+read k = [k0,k1,k2,k3]
+read after_h = [h1,h2,h3,h0]
+read after_k = [k1,k2,k3,k0]
+read same = other(h,h)
+read different = other(h,after_k)
+read same_again = other(k,after_h)
+read before = [h,k]
+read after = [after_h,after_k]
+refute covers(h,k)
+refute covers(k,h)
+prove covers(before,after)
+prove covers(after,before)
+prove covers(same,same_again)
+prove covers(same,different)
+read blank = other(a,a)
+read dx = other(x4,x0)
+read dy = other(y4,y0)
+read dz = other(z4,z0)
+prove covers(blank,dx)
+prove covers(blank,dy)
+prove covers(blank,dz)

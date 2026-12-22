@@ -1,0 +1,16 @@
+model Restoration {
+ case [u0,u1,u2,u3]
+}
+# Literal returned value, hidden workspace and future response. A visible echo is insufficient.
+read initial = [0,0,1,1]
+read visible = [0,0,1,1]
+read flipped = [0,1,0,1]
+read after = other(initial,flipped)
+read completed = other(initial,after)
+read joint = [visible,after]
+refute covers(visible,after)
+refute covers(visible,completed)
+prove covers(joint,after)
+prove covers(joint,completed)
+prove force(visible,0,completed,"free")
+prove build([visible,after],[completed],0)

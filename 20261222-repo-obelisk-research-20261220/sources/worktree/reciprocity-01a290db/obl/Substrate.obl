@@ -1,0 +1,49 @@
+# A fixed M actor, Z spectator and either possible positive partner.
+# 120 and 123 have the same incident bits. Turn by M exchanges the targets.
+model Substrate {
+ port [E,M]
+ compare = [[0,1],[1,0]]
+}
+Z = other(E,E)
+F = other(E,M)
+case live = [E,F]
+read incident = compare(M,live)
+read distinguishE = compare(E,live)
+read zeroRead = other(incident,incident)
+a = turn(M,E)
+b = turn(M,F)
+afterE = compare(E,a)
+afterF = compare(E,b)
+read success = [afterE,afterF]
+read flipped = other(incident,distinguishE)
+read err = other(success,flipped)
+hidden = compile(live,incident,[turn(M)])
+visible = compile(live,distinguishE,[turn(M)])
+prove force(zeroRead,0,err,0)
+prove compile(live,incident,[turn(M)],1)
+prove compile(live,distinguishE,[turn(M)],2)
+prove reuse(live,incident,[turn(M)])
+prove reversible(live,hidden,incident,[turn(M)])
+prove reversible(live,visible,distinguishE,[turn(M)])
+refute covers(hidden,distinguishE)
+prove covers(visible,success)
+prove force(incident,1,success,"free")
+prove force(incident,0,success,"infeasible")
+prove derive([distinguishE,incident],success)
+refute derive([incident],success)
+prove build([distinguishE,incident],[success],0)
+# The same factor update on the four charges has a dissipative rival.
+case whole = [Z,E,M,F]
+read atM = compare(M,whole)
+read atE = compare(E,whole)
+read joint = change(atM,atE)
+turnFuture = compile(whole,joint,[turn(M)])
+lossFuture = compile(whole,atM,[produce(M)])
+prove compile(whole,joint,[turn(M)],3)
+refute reuse(whole,joint,[turn(M)])
+prove reuse(whole,turnFuture,[turn(M)])
+prove reversible(whole,lossFuture,atM,[produce(M)])
+prove perp([atM,atE])
+refute perp([atM])
+fullLoss = compile(whole,atE,[produce(M)])
+refute reversible(whole,fullLoss,atE,[produce(M)])

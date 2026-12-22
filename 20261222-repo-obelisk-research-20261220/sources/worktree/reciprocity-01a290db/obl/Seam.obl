@@ -1,0 +1,25 @@
+# Six joint classes from concordance-01a290db/Join.md, with one minority location.
+model Seam {
+ case [l0,l1,c0,c1,r0,r1]
+}
+read leftLink = [1,1,1,1,0,0]
+read rightLink = [0,0,1,1,1,1]
+read agreement = [0,1,0,1,0,1]
+read after = [0,1,1,0,0,1]
+read center = change(leftLink,rightLink)
+read err = other(center,other(agreement,after))
+read blank = other(agreement,agreement)
+prove force(blank,0,err,0)
+refute covers([agreement,after],leftLink)
+refute covers([leftLink,rightLink],agreement)
+prove covers([agreement,leftLink,rightLink],after)
+prove build([leftLink,rightLink,agreement],[after],1)
+# On the one-minority domain the two link readings never both vanish.
+# The compiler supplies constant 1 here. The AND reduces to 1 XOR left XOR right.
+prove build([leftLink,rightLink,agreement],[after],0)
+# The two visits to 211 on the detour from 110. The next triple is 101 or 110.
+read same = [0,0]
+read seam = [0,1]
+read goesTo110 = [0,1]
+refute covers(same,goesTo110)
+prove covers([same,seam],goesTo110)

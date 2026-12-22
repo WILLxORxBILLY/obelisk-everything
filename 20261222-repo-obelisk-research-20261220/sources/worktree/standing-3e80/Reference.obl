@@ -1,0 +1,9 @@
+model Reference {
+ case [a,b,c,d,e,f]
+}
+read odd = [1, 0, 0, 0, 1, 0]
+read left = [0, 0, 1, 0, 0, 1]
+read near = [1, 0, 0, 0, 0, 1]
+read mark = other(odd,change(left,near))
+refute build([odd,left,near],[mark],0)
+prove build([odd,left,near],[mark],1)

@@ -1,0 +1,10 @@
+model Direct {
+ case [s0]
+}
+read eg = [1]
+read be = [0]
+read bg = [0]
+read zero = [0]
+read one = [1]
+read go = other(be, change(eg, other(zero, be)))
+read extra = change(go,bg)

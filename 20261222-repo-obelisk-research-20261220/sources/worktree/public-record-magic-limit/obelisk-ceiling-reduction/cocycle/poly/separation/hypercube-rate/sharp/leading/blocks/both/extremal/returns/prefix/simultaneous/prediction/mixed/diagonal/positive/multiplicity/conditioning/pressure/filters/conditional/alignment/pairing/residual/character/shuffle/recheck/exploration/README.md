@@ -1,0 +1,1 @@
+Exploratory coefficient searches and rejected variants. These scripts were run from the parent directory and refer to its data. The searches used floating point approximations. In particular testcert.py shows why the naive signed loss alone can have the wrong sign. Proof.md accounts for the finite-size slack. No output in this directory is used as a proof certificate.

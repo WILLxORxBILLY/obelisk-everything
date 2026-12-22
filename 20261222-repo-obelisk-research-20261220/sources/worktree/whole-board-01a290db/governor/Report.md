@@ -1,0 +1,37 @@
+# Governor · When a comparison can pay for another
+
+The strongest unification here is operational. A relation can be invisible in either participant alone. An encounter can turn it into a readable difference. A controller can then change the conditions under which the next encounter happens. **The same mathematical test appears at both ends of this loop.** It asks whether changing one participant changes the effect of changing the other. The two ends can fail independently.
+
+## How the question changed
+
+In [December 18’s crossed histories](/Users/will/ArkenOS/obelisk-v7-ship/palomar/.work/dec18-synthesis/Cross.inc), two runs share an initial preparation. Equality of their crossed replies reveals whether the lengths have equal parity. Mix those replies once more and pairing a run with itself returns its last label. That single extra use changes what each record must preserve. Even the last label can be insufficient for reversible operation. ABABA and ACACA end at the same regular endpoint with the same last letter. Undo their common A and the predecessor menus differ. With that endpoint retained, no clock and a permutation per input, [the counting argument](/Users/will/ArkenOS/obelisk-v7-ship/palomar/.work/dec18-synthesis/Memory.md) gives exactly max(0, n−3) binary side bits through horizon n.
+
+The [five-synthesis proof](/Users/will/ArkenOS/obelisk-v7-ship/palomar/.work/five-syntheses/FutureRecord.lean) makes the all-horizon condition precise. Group preparations by their answers after every command sequence. Each command must act injectively on these groups for a finite reversible device to exist on a finite source. Even a hidden register cannot evade this. Repeat its permutation through a full period and a supposedly erased difference must reappear. Conversely, injective shifts of the finite answer profiles themselves give the permutations. [Signed rivals](/Users/will/ArkenOS/obelisk-v7-ship/palomar/.work/five-syntheses/Observers.lean) agree on every unsigned future yet differ on whether the next participant transmits order.
+
+[Paired readout](/Users/will/ArkenOS/obelisk-v7-ship/palomar/.work/paired-readout/Tags.lean) supplies an actual collision. The vectors (1,0,1,0) and (0,1,0,1) share all four original totals. Exchange T moves their intensity to opposite ports. Three settings recover all ten symmetric moments of pooled events in this chart. For two independently controlled arms, [compiled words restore borrowed ports](/Users/will/ArkenOS/obelisk-v7-ship/palomar/.work/paired-readout/Ports.lean) and a supplied relative sign meter suffices to recover sixteen cross moments across settings. The meter and reproducible joint preparations are substantive assumptions.
+
+## Joining detector to actuator
+
+Here is my deduction combining the [binary meter criterion](/Users/will/ArkenOS/obelisk-v7-ship/palomar/.work/paired-readout/README.md) and [balanced payoff theorem](/Users/will/ArkenOS/obelisk-v7-ship/palomar/.work/renewal-frontier/Interaction.lean). For any two-by-two table write Δ for the diagonal sum minus the off-diagonal sum. Let two independent fair marks have product S. Let D give click probabilities by mark pair. Conditional on S, the two compatible pairs are equiprobable. The click probabilities therefore differ by ΔD/2.
+
+Give the controller two actions, with reward U(action,S) averaging zero over fair S for each action. For transcript laws P₊ and P₋ conditional on S, the best expected net return under a fixed sensing policy is
+
+**|ΔU| × TV(P₊, P₋) / 4 − expected sensing cost.**
+
+Indeed, the better action depends on the sign of the posterior mean of S. Its absolute mean averaged over transcripts equals total variation, since the mixture weights cancel the posterior denominator. The common action slope averages to zero. For one click this gives **|ΔU ΔD| / 8 − cost**. A perfectly readable relation can earn nothing. A large reward cannot rescue a blind detector. For six signs at 10% error, the [sharp price](/Users/will/ArkenOS/obelisk-v7-ship/palomar/.work/renewal-frontier/Six.lean) for symmetric rewards ±R and unit reads is R = 15(41/40)⁵. Only above it can average return be positive. A permanent finite reserve cap still implies eventual failure.
+
+## A worked loop
+
+[Noisy feedback](/Users/will/ArkenOS/obelisk-v7-ship/palomar/.work/alpha-pass-20261219/FEEDBACK.md) first beats fixed scheduling at d+3 reads of d ≥ 2 persistent independent fair signs for their product. At three signs and 10% error, repeat the first after reading all three. Break a tie there, otherwise spend two calls on the second. Success rises from 80.208% to 84.816%. [Transfer](/Users/will/ArkenOS/obelisk-v7-ship/palomar/.work/alpha-pass-20261219/Transfer.lean) turns that into probability of answering every future correctly together when the bit exactly classifies the future and commands cancel.
+
+[Encounter yield](/Users/will/ArkenOS/obelisk-v7-ship/palomar/.work/encounter-yield/Proof.md) goes further. A faulty 16-switch path with one protected transmitter gives fair fresh settlements because toggling a random link between unequal switches reverses the answer. Retain the same masked preparation and flip neighboring inputs. XOR of the two inferred labels cancels the background and convention, leaving exactly the switches’ disagreement. Toggle the right switch by that bit. [Induction from the anchor](/Users/will/ArkenOS/obelisk-v7-ship/palomar/.work/encounter-yield/Chain.lean) repairs the path in fifteen pairs.
+
+At 640 starting units, [fresh search](/Users/will/ArkenOS/obelisk-v7-ship/palomar/.work/encounter-yield/Trade.lean) gives survival at most 640/32768 under uniform wiring. Fifteen paid returns give [over 99.97579% for every wiring](/Users/will/ArkenOS/obelisk-v7-ship/palomar/.work/encounter-yield/check.log). A known edge guarantees the second win, yielding mean +16 after three units of costs with a random first direction. The comparison changes physical access. [Restoration and settlement](/Users/will/ArkenOS/obelisk-v7-ship/palomar/.work/encounter-yield/Rails.lean) conserve the transfer. Infinite operation assumes an open payer, uncapped reserve and free controller memory.
+
+## Practical boundary and scope
+
+The [whiteboard](/Users/will/ArkenOS/obelisk-v7-ship/palomar/.work/whiteboard-20261219/WHITEBOARD.md) asks for a matched-cost workload. On reported simulation aggregates, eight-step detailed monitoring caught 221 changes versus 213.09 expected under the best listed simple mixture. Its [break-even overhead](/Users/will/ArkenOS/obelisk-v7-ship/palomar/.work/alpha-pass-20261219/budget.py) is only 0.101 update-equivalents per monitored step. A practical test would fork identical simulator checkpoints, charge for retention, then compare against fresh starts and a learned trigger on unseen lineages.
+
+How stable must the retained preparation be? [Echo-law’s finite bound](/Users/will/ArkenOS/obelisk-v7-ship/palomar/.work/echo-law/Budget.lean) depends on the collision probability of the full disturbance law. [Affine and independent disturbances](/Users/will/ArkenOS/obelisk-v7-ship/palomar/.work/echo-law/verify.py) match on every triple yet differ on a four-link parity.
+
+I read the linked arguments, selected Lean proofs and arithmetic. This was a source review without builds or replay. Infinite survival uses written probability arguments beyond the finite formal checks. No physical implementation or measured workload advantage follows.

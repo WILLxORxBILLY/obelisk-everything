@@ -1,0 +1,31 @@
+model ReturnProfiles {
+ port [Is, IsNot]
+ compare = [[0,1],[1,0]]
+}
+both = other(Is,IsNot)
+neutral = other(both,both)
+u = turn(both,Is)
+v = turn(both,IsNot)
+w = turn(both,both)
+x = turn(Is,IsNot)
+y = turn(IsNot,Is)
+j = other(Is,IsNot)
+k = other(both,both)
+zero = compare(neutral,Is)
+one = compare(Is,IsNot)
+a = compare(IsNot,u)
+b = compare(IsNot,v)
+c = compare(IsNot,Is)
+d = compare(IsNot,IsNot)
+e = compare(IsNot,x)
+f = compare(Is,y)
+g = compare(both,j)
+h = compare(Is,k)
+read left = [a,b]
+read right = [c,d]
+read silent = [g,h]
+read positive = [e,f]
+refute covers(silent,right)
+refute covers(positive,right)
+prove covers(left,right)
+prove covers(right,left)

@@ -1,0 +1,24 @@
+model BoundaryEnds {
+ port [A = [1, 0], B = [0, 1], C = [1, 1]]
+ compare([[A, B]])
+}
+line ab = line(A, B)
+line bc = line(B, C)
+line ca = line(C, A)
+line ac = line(A, C)
+line cb = line(C, B)
+line ba = line(B, A)
+case lines = [ab, bc, ca, ac, cb, ba]
+read at_b = compare(B, lines)
+prove compose(ab, bc)
+refute compose(bc, ab)
+refute compose(ab, ba)
+refute compose(ba, ab)
+refute reuse(lines, at_b, [compose(bc)])
+read blank = other(at_b, at_b)
+# Visibility of the refusal. Only ab can precede bc here without collapse.
+read permits = [1,0,0,0,0,0]
+read named = [0,1,2,3,4,5]
+refute covers(at_b,permits)
+prove reuse(lines,permits,[compose(bc)])
+prove reuse(lines,named,[compose(ab),compose(bc),compose(ca),compose(ac),compose(cb),compose(ba)])

@@ -1,0 +1,14 @@
+model Clock {
+ case [c0, c1]
+}
+read u0 = [0, 0]
+read u1 = [0, 0]
+read u2 = [0, 0]
+read v0 = [0, 0]
+read v1 = [0, 0]
+read v2 = [0, 0]
+read v3 = [0, 0]
+read v4 = [0, 0]
+read h = [0, 1]
+read needed = [0, 1]
+prove derive([h],needed)

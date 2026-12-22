@@ -1,0 +1,37 @@
+model Sweep {
+ case [u0,u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12,u13,u14,u15,u16,u17,u18,u19,u20,u21,u22,u23,u24,u25,u26]
+}
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read at = [0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0]
+read as = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1]
+read bt = [0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0]
+read bs = [0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1]
+read ct = [0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0]
+read cs = [0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1]
+read dt = other(bt,change(at,other(unit,bs)))
+read ds = other(bs,change(as,other(unit,bt)))
+read xflip = change(other(dt,ds),other(at,as))
+read xt = other(at,xflip)
+read xs = other(as,xflip)
+read zt = other(ct,change(dt,other(unit,cs)))
+read zs = other(cs,change(ds,other(unit,ct)))
+read yflip = change(other(zt,zs),other(dt,ds))
+read yt = other(dt,yflip)
+read ys = other(ds,yflip)
+# a b c -> x d c -> x y z. 0 retains the input, 1 takes the final output.
+# 000
+prove covers([at,as,bt,bs,ct,cs],[at,as,bt,bs,ct,cs])
+# 001
+prove covers([at,as,bt,bs,zt,zs],[at,as,bt,bs,ct,cs])
+# 010
+refute covers([at,as,yt,ys,ct,cs],[at,as,bt,bs,ct,cs])
+# 011
+prove covers([at,as,yt,ys,zt,zs],[at,as,bt,bs,ct,cs])
+# 100
+refute covers([xt,xs,bt,bs,ct,cs],[at,as,bt,bs,ct,cs])
+# 101
+refute covers([xt,xs,bt,bs,zt,zs],[at,as,bt,bs,ct,cs])
+# 110
+refute covers([xt,xs,yt,ys,ct,cs],[at,as,bt,bs,ct,cs])
+# 111
+prove covers([xt,xs,yt,ys,zt,zs],[at,as,bt,bs,ct,cs])

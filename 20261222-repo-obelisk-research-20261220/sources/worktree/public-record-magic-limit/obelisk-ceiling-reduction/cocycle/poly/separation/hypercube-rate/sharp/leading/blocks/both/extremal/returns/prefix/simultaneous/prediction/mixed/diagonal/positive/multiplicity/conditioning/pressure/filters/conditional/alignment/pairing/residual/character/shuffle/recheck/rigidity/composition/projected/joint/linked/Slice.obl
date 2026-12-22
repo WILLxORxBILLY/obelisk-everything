@@ -1,0 +1,17 @@
+model Slice { case [c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15] }
+read b0 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read b1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read b2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read b3 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read zero = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read match = other(one,other(b0,b1))
+read survive = other(one,b2)
+read active = change(match,survive)
+read hit = change(active,b3)
+refute covers(active,hit)
+prove force(active,0,hit,0)
+refute force(active,1,hit)
+prove derive([active,b3],hit)
+refute build([active,b3],[hit],0)
+prove build([active,b3],[hit],1)

@@ -1,0 +1,16 @@
+# Two channels with identical supports, 3/4 agreement vs 1/2.
+model Weights { case [a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p] }
+read modelBit = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read hidden = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read result = [0,0,0,1,1,1,1,0,0,0,1,1,1,1,0,0]
+read published = [0,0,0,1,1,1,1,0,2,2,3,3,3,3,2,2]
+read noise = other(result,hidden)
+read support = other(hidden,hidden)
+read majority = [1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0]
+refute force(published,0,hidden)
+refute force(published,1,hidden)
+refute force(published,2,hidden)
+refute force(published,3,hidden)
+refute covers(support,majority)
+prove covers(modelBit,majority)
+prove derive([result,noise],hidden)

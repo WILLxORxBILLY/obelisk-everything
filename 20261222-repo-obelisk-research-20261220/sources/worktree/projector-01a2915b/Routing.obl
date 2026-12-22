@@ -1,0 +1,20 @@
+# Rows in j,s,t order. j names the antipodal pair. s,t report disagreement.
+model Routing {
+ case [aaa,aab,aba,abb,baa,bab,bba,bbb]
+}
+read j = [0,0,0,0,1,1,1,1]
+read s = [0,0,1,1,0,0,1,1]
+read t = [0,1,0,1,0,1,0,1]
+read retry = other(t,change(s,t))
+read ready = other(s,retry)
+read nextpair = other(j,retry)
+read old = [j,s,t]
+read retained = [ready,nextpair,s]
+read paircheck = other(nextpair,[0,1,0,0,1,0,1,1])
+read flagcheck = other(ready,[0,1,1,1,0,1,1,1])
+read blank = other(j,j)
+prove covers(blank,paircheck)
+prove covers(blank,flagcheck)
+prove covers(old,retained)
+refute covers(retained,old)
+refute covers(j,ready)

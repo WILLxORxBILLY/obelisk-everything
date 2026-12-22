@@ -1,0 +1,11 @@
+model Survive {
+ case [a,b,c,d]
+}
+read eg = [0,0,1,1]
+read be = [0,1,0,1]
+read target = [0, 1, 0, 0]
+prove derive([eg,be],target)
+refute derive([eg],target)
+refute derive([be],target)
+refute build([eg,be],[target],0)
+prove build([eg,be],[target],1)

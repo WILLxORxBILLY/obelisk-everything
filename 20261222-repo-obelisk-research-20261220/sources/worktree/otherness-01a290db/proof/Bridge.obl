@@ -1,0 +1,30 @@
+model Boundary {
+ port [A, B, C, D]
+ compare = [[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,0]]
+}
+plane = other(A,B)
+seed = other(A,A)
+z = other(seed,A)
+g0 = turn(plane,seed)
+g1 = turn(plane,z)
+u = turn(plane,other(g0,A))
+sq = turn(A,u)
+endpt = turn(A,turn(plane,other(turn(plane,sq),A)))
+gap = other(endpt,z)
+obs0 = compare(A,seed)
+obs1 = compare(A,z)
+obs2 = compare(A,g0)
+obs3 = compare(A,g1)
+obs4 = compare(A,u)
+obs5 = compare(A,gap)
+obs6 = compare(B,gap)
+obs7 = compare(C,gap)
+obs8 = compare(D,gap)
+read pre = [obs0,obs1]
+read post = [obs2,obs3]
+read goal = [obs0,obs4]
+read check = [obs5,obs6,obs7,obs8]
+read zeros = other(check,check)
+refute covers(pre,goal)
+prove covers(post,goal)
+prove covers(zeros,check)

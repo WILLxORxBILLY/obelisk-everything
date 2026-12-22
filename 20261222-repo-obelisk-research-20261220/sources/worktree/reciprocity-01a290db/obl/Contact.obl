@@ -1,0 +1,38 @@
+# Complete one-sided domain on both sides. Each row is a distinct triple.
+# Groups H,K=H and G are checked by membership in the companion proof.
+model Contact {
+ port [E,M]
+ compare = [[0,1],[1,0]]
+}
+Z = other(E,E)
+F = other(E,M)
+case x = [E,E,E,E,E,E,Z,Z,Z,Z,Z,Z,M,M,M,M,M,M,F,F,F,F,F,F]
+case y = [Z,Z,M,M,F,F,E,E,M,M,F,F,E,E,Z,Z,F,F,E,E,Z,Z,M,M]
+case z = [M,F,Z,F,Z,M,M,F,E,F,E,M,Z,F,E,F,E,Z,Z,M,E,M,E,Z]
+read px = compare(F,x)
+read sx = compare(E,x)
+read py = compare(F,y)
+read sy = compare(E,y)
+read pz = compare(F,z)
+read sz = compare(E,z)
+read leftB = other(change(py,sx),change(sy,px))
+read rightB = other(change(py,sz),change(sy,pz))
+read odd = other(leftB,rightB)
+read onlyR = other(rightB,change(leftB,rightB))
+read first = other(px,other(py,pz))
+read second = other(sx,other(other(py,sy),sz))
+read sigma = [first,second]
+refute covers(odd,onlyR)
+prove covers([leftB,rightB],onlyR)
+w021 = [turn(M,E),M,turn(M,Z)]
+w031 = [turn(F,E),F,turn(F,Z)]
+w102 = [turn(E,Z),E,turn(E,M)]
+w103 = [turn(E,Z),E,turn(E,F)]
+w120 = [turn(M,Z),M,turn(M,E)]
+w123 = [turn(M,Z),M,turn(M,F)]
+w130 = [turn(F,Z),F,turn(F,E)]
+w132 = [turn(F,Z),F,turn(F,M)]
+w201 = [turn(E,M),E,turn(E,Z)]
+w231 = [turn(F,M),F,turn(F,Z)]
+w301 = [turn(E,F),E,turn(E,Z)]
+w321 = [turn(M,F),M,turn(M,Z)]

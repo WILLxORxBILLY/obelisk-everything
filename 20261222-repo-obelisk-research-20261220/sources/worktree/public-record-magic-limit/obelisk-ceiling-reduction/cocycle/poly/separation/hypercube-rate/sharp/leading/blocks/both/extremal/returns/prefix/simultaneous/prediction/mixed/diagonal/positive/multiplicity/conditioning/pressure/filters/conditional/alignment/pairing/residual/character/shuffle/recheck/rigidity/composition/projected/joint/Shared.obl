@@ -1,0 +1,12 @@
+# Supplied attachment of one to three named agents at a fixed port.
+model Shared { case [ab,ac,bc,abc,aonly] }
+read a = [1,1,0,1,1]
+read b = [1,0,1,1,0]
+read c = [0,1,1,1,0]
+read pairAB = change(a,b)
+read triple = change(pairAB,c)
+refute covers(pairAB,triple)
+prove force(pairAB,0,triple,0)
+refute force(pairAB,1,triple)
+prove derive([pairAB,c],triple)
+refute build([pairAB,c],[triple],0)

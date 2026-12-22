@@ -1,0 +1,1 @@
+These are early exploratory runs. The monomial search and randomized phase search stopped before completion. They give no exclusions and no conclusions depend on them. To reproduce a search from the saturated directory, add that directory to PYTHONPATH when running the chosen script. The final checks use only the files described in the parent README.

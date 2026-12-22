@@ -1,0 +1,253 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lean -j1 -DwarningAsError=true
+
+77060330599757de08eb2a27059fff976c00352a797acd0ecadaabe2e508e4fd  trial19/ChainProof.lean
+'Resolution.flipKeep' depends on axioms: [propext, Quot.sound]
+'Resolution.prepare' depends on axioms: [propext, Quot.sound]
+
+cbe0d52b227f1a5105297b5c46dcb6e0776d6fd52bd135f0c3fcdbd6f46b7b6f  trial19/PackedProof.lean
+'Resolution.packedDone' depends on axioms: [propext, Quot.sound]
+
+4751d928d0460fc3061a63529dc508f1734805a69e0aa5b01dca75a4c0567972  trial19/ChaseBase.lean
+'Obelisk.recovery_iff_constant_on_fibres' depends on axioms: [Classical.choice]
+'Strip.Bridge.startSpread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.itinerary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.chaseExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Chase.bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Chase.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Chase.cold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Chase.take' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Chase.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Chase.go' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Chase.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+efdff683940aa5d12dedfe9122f25cc4655a00f4258c88ef0d21c7cefcafda8a  trial19/ChaseRich.lean
+'Obelisk.recovery_iff_constant_on_fibres' depends on axioms: [Classical.choice]
+'Strip.Bridge.faceCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.extraCells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Chase.faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Chase.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Chase.richTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Chase.richThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Chase.twoOnFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Chase.richIntro' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+0285fc1903c50a2341aef19682bcb766e12683338e99a4606cb1d9ce64704c17  trial19/ChaseWalk.lean
+'Obelisk.recovery_iff_constant_on_fibres' depends on axioms: [Classical.choice]
+'Strip.Bridge.Chase.seedExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Chase.stepExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Chase.seedAny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Chase.stepAny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Chase.stepNow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Chase.stepMiss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Chase.stepForward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Chase.stepBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Chase.viaEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Chase.viaPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+10bfd3985782041ad0f482c6efaad8e590ba3ce29febf2d640f43924508ecda0  trial19/ChaseWriter.lean
+
+
+fa40399848364c2d566cb2824f736faf8f754deb15d5e34adebd25d64019544c  trial19/ChaseLink195.lean
+chase195: 29881 grounded clauses over 6300 variables
+'chase195' depends on axioms: [propext, Classical.choice, Quot.sound]
+acc590dc07a0f620078f6457b7149871c31b89b4db01b204766e57663fa3e759  trial19/p195.cnf
+0f2ffc931050bfb913d28d4cd8efb0931fbab9205ccb762992cff6a770351080  trial19/p195.plan
+
+49b6c80be9afdfddb385aa3f8834bed3da545692880fc356ba0367ffbcf88760  trial19/ChaseLink196.lean
+chase196: 29362 grounded clauses over 6204 variables
+'chase196' depends on axioms: [propext, Classical.choice, Quot.sound]
+488f2ca7a8e394d83e84efe3dfa5feb7a1764e4639c9edc26c8c0bdfad5eac87  trial19/p196.cnf
+6a03da9053e95c7a8cb39f75d05bc3d39bc9204cec6c64a3bc151b4f680d8133  trial19/p196.plan
+
+ad8599ae30f65f1690d3079d24ee3fb5b62c4972102bc0e5caf91d1a6d4b0046  trial19/ChaseClose.lean
+'Obelisk.recovery_iff_constant_on_fibres' depends on axioms: [Classical.choice]
+'Strip.Bridge.route19Closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.reduced19' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+46c59c40e02f4d23035f2ae45a1e7adb922d15e6c7cdb947208809b605304992  trial19/ExactJump.lean
+'Obelisk.recovery_iff_constant_on_fibres' depends on axioms: [Classical.choice]
+'Strip.Bridge.compressFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.budgetFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.breachIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.late18Iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+a7666f603617c8144245587173a3d200df96d324541b03a99ccf8fd776718143  trial19/FixedTree.lean
+
+
+b2d63ad4a2342fb1e80a439eab0c15248b6e261e1f30a7c5cbc489c93fef6200  trial19/Goal195.lean
+
+
+00f94a00799d262695ed708d589445bc8098742ce498b0d514286bb31cc93dea  trial19/Goal196.lean
+
+
+fb7f5f0c7c797c07acba9c770a13d7338dc22a3c78b79712510331be63390d64  trial19/Proof195.lean
+routeRef195: 29881 clauses, 108726200 resolutions, 885160 cuts
+'routeRef195' depends on axioms: [propext, Quot.sound]
+'exact195' depends on axioms: [propext, Quot.sound]
+94a887b33a9da50371d7195ccaba976c8e2a36c0ab998705286472f3fd4009fd  trial19/p195.pack
+
+844f597f61bd81268dd061e592b2f81771482afa8d9c6bd5e3f1c7d9460d8d6a  trial19/Proof196.lean
+routeRef196: 29362 clauses, 15288638 resolutions, 178241 cuts
+'routeRef196' depends on axioms: [propext, Quot.sound]
+'exact196' depends on axioms: [propext, Quot.sound]
+94bc38fcee227220694b47a5decb699ddad3b04ebf81660b7b969861bb7488a2  trial19/p196.pack
+
+9d570f406fa42b5b8f67a21d1bca2db3402869a1dc3065041a043ab8f9964607  trial19/Nineteen.lean
+'Obelisk.recovery_iff_constant_on_fibres' depends on axioms: [Classical.choice]
+'Strip.Bridge.exclude195' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.exclude196' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.triangleJoint19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.triangleRepair19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.triangleWindow19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.joint18Criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+f5ab268a4d5aaf1544def5ec050df96ef162e44f8c94d0c07a2f2bff576184e2  trial19/TrailBase.lean
+'Obelisk.recovery_iff_constant_on_fibres' depends on axioms: [Classical.choice]
+'Strip.Bridge.funnel18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.trailExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.cold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.take' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.go' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+e15a2f7cb7541c5b032597b47226e72b719b3f96d163f9f479f8f51219d5d677  trial19/TrailWalk.lean
+'Obelisk.recovery_iff_constant_on_fibres' depends on axioms: [Classical.choice]
+'Strip.Bridge.Trail.seedExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.stepExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.seedAny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.stepAny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.stepNow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.stepMiss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.stepForward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.stepBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.viaEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.viaPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+f991f61674b898aadf13a1805a11861150db3dfdbb9afa1059b32a480b8f2bb6  trial19/TrailRich.lean
+'Obelisk.recovery_iff_constant_on_fibres' depends on axioms: [Classical.choice]
+'Strip.Bridge.manyCells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.allFaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.richFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.richTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.richThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.twoOnFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.richIntro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.allIntro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.allMark' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+7a2559d0b36454381860da18b55bdd6e7263614a72df5e8a044345629c12a08d  trial19/TrailWin.lean
+'Obelisk.recovery_iff_constant_on_fibres' depends on axioms: [Classical.choice]
+'Strip.Bridge.sevenImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.omitReply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.allReply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.relBreach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.winAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.need5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.need4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.cut4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.cap01234' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.cap01235' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.cap01245' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.cap01345' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.cap02345' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.cap12345' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.Trail.cap012345' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+e73d1947514ab31d08e872e9da4b9d0a364b973b405aef1ac9e9d0b41660778c  trial19/TrailWriter.lean
+
+
+1bb63e9dfc409789b8e2c757615a949cafb51c526d1d5fa8139d42d15c15f046  trial19/SharpReduction.lean
+'Obelisk.recovery_iff_constant_on_fibres' depends on axioms: [Classical.choice]
+'Strip.Bridge.reduce18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.sharpOfExclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+39c98d8f6fcdc04ad058ac364bbfce8266ffff36b482c395c2690c935afc60e8  trial19/Goal1860.lean
+
+
+e28396f28fb9d4aa1884fbb4ed1517e1ce635af8d2990cac7ed3bfd3d1ba7d65  trial19/Goal1844.lean
+
+
+4b8c527e85021a4176a085ab281046017f617ca4e06a8093ccb6e950e22014f5  trial19/Goal1845.lean
+
+
+6c208fe2e3184d1d00424b42a028ce961237d0980f47bd49206da76504771faa  trial19/Goal1854.lean
+
+
+8b20f41904a9c6f3c9bce19e7e562a7e9ba212bee09250f01825b6ef31a59e6e  trial19/Goal1855.lean
+
+
+5bae1b40e54765caf46986706480ceb04ac7a195109d0e07a280678a6d711c5c  trial19/TrailLink1860.lean
+trail1860: 28100 grounded clauses over 5868 variables
+'trail1860' depends on axioms: [propext, Classical.choice, Quot.sound]
+052dfa66df87716ad5111954a6a49751beafaba8edeb6a8f0e91a917f5b40c3f  trial19/p1860.cnf
+f5f97786e57cfd556bca6b963d1d3323740cf1d6e2452f6dea069efb53a89ebe  trial19/p1860.plan
+
+6193ae24f78426db59bae52df2e9eafee0ca9a3097b8d899baf280c9a325a81a  trial19/TrailLink1844.lean
+trail1844: 36234 grounded clauses over 9132 variables
+'trail1844' depends on axioms: [propext, Classical.choice, Quot.sound]
+f8359525890fcf4de4641849d290ec38923545f327c4c6d092f779be70ece9ab  trial19/p1844.cnf
+921c465ba842a694d675a1c7783f567eea0ebb16873cd750dc810117afb85327  trial19/p1844.plan
+
+1740c6e0d2e4898c8583c07426dae9e0b74a224e648a71f21cd92d9013c15f04  trial19/TrailLink1845.lean
+trail1845: 35754 grounded clauses over 9052 variables
+'trail1845' depends on axioms: [propext, Classical.choice, Quot.sound]
+12e070b02784ee67eac3a510a4f1e229ccbba15926567c6893918a15d78b747f  trial19/p1845.cnf
+54f573374ddb9b96229232df334d32b5dcbf51afd037c7a89f1a737d12fced3d  trial19/p1845.plan
+
+1899d4dcdd27baaec7c311eb3bc7d470309b7b05d999db3db3a152c527689d6a  trial19/TrailLink1854.lean
+trail1854: 35283 grounded clauses over 8844 variables
+'trail1854' depends on axioms: [propext, Classical.choice, Quot.sound]
+29900b8a2520a77dc2939631a8f43eb0cd84f7bf38c889161e68ac0203413470  trial19/p1854.cnf
+96ca8332d1e90c2c84f29418a71bef15a8d2244e5f7d190ce36597091ddcb270  trial19/p1854.plan
+
+793f7dcbbc114dc7291544a861621aa72b3e615a1071329cfae5d08d73459e9d  trial19/TrailLink1855.lean
+trail1855: 34803 grounded clauses over 8764 variables
+'trail1855' depends on axioms: [propext, Classical.choice, Quot.sound]
+e8b3bde25df14e517de91cc5cc6cbb9ca062e997cc9e0ec0d7dfac5170aefcc1  trial19/p1855.cnf
+27a7064ddf4a0e8d844244c5c8312025c0e58e022be4ca4bf4c26aaf46a1ae9f  trial19/p1855.plan
+
+016c7c91e66af69d13d95ff4825519ddcc3010dc1cc3b5a2c9400e1086a60d7d  trial19/TrailClose.lean
+'Obelisk.recovery_iff_constant_on_fibres' depends on axioms: [Classical.choice]
+'Strip.Bridge.sharpOfTapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.triangleJoint18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.triangleRepair18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.fibreTest18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.Bridge.firstFiveSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+cdd54ddd4360f75ce68b1b720e4827182d3b693f01222c81d96cea30017e9b62  trial19/Proof1860.lean
+routeRef1860: 28100 clauses, 16305690 resolutions, 177093 cuts
+'routeRef1860' depends on axioms: [propext, Quot.sound]
+'exact1860' depends on axioms: [propext, Quot.sound]
+0b8533134afad424699d3c533bd56e4c5c2c1b3e2211dfd7611d13200f17b8c7  trial19/p1860.pack
+
+bbfa81762d5a8b43435e66a4b757f4a26056dc8aafca24f9481fc0b8ff2465e2  trial19/Proof1844.lean
+routeRef1844: 36234 clauses, 136344907 resolutions, 979443 cuts
+'routeRef1844' depends on axioms: [propext, Quot.sound]
+'exact1844' depends on axioms: [propext, Quot.sound]
+6492f14de7c7b5aa4836382f931e01a1781eaeedfdab34d2467d8df5eb929c55  trial19/p1844.pack
+
+fdfc866261f1c64f64a0308c825e4af9664a67d723974f0108dfd1d1390688ee  trial19/Proof1845.lean
+routeRef1845: 35754 clauses, 193206982 resolutions, 1347648 cuts
+'routeRef1845' depends on axioms: [propext, Quot.sound]
+'exact1845' depends on axioms: [propext, Quot.sound]
+7eb5dd51566ab838a6bf867f9c06a5674e19f09ab7a03977fb4e2386665e3701  trial19/p1845.pack
+
+8083ae6a41b48a2146a3d605e274c2c6dd133e531cf0961d5344dd77f8a53c9c  trial19/Proof1854.lean
+routeRef1854: 35283 clauses, 89753690 resolutions, 688165 cuts
+'routeRef1854' depends on axioms: [propext, Quot.sound]
+'exact1854' depends on axioms: [propext, Quot.sound]
+2ef8bb0016029dd4a79f57e02969ae34cc595eb9322e6de0e1e6a9f17c72d6e4  trial19/p1854.pack
+
+1eb2bd90e01b9774a6e1aff2fe83e9b5e2160caff2d3d27c3af57dcbeeacefc2  trial19/Proof1855.lean
+routeRef1855: 34803 clauses, 140453622 resolutions, 1102975 cuts
+'routeRef1855' depends on axioms: [propext, Quot.sound]
+'exact1855' depends on axioms: [propext, Quot.sound]
+339b2fd2fcc1402defb9cd6cd6f8996cf8520875af854af5ae4047090448cb63  trial19/p1855.pack
+
+38 modules, 116 theorems, 128 axiom reports, 229417 grounded clauses, 700079729 resolutions

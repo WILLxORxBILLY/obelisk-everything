@@ -1,0 +1,34 @@
+model Compile {
+ case [a,b,c,d,e,f,g]
+}
+read rEG = [1, 0, 1, 0, 0, 0, 0]
+read rBC = [1, 0, 0, 1, 0, 1, 0]
+read rDG = [1, 1, 1, 1, 0, 1, 0]
+read tBC = [1, 0, 1, 1, 1, 1, 1]
+read tBD = [1, 0, 1, 1, 0, 1, 0]
+read tBE = [0, 0, 1, 1, 1, 1, 1]
+read tBF = [1, 0, 0, 0, 0, 0, 0]
+read tBG = [1, 0, 0, 0, 0, 0, 0]
+read tCD = [0, 0, 0, 1, 0, 1, 0]
+read tCE = [0, 0, 1, 1, 1, 1, 1]
+read tCF = [1, 0, 0, 0, 0, 0, 0]
+read tCG = [1, 0, 0, 0, 0, 0, 0]
+read tDE = [0, 0, 0, 0, 1, 0, 1]
+read tDF = [0, 1, 1, 0, 1, 0, 1]
+read tDG = [0, 0, 0, 1, 1, 1, 1]
+read tEG = [1, 1, 1, 0, 0, 0, 0]
+read tFG = [1, 0, 0, 0, 0, 0, 0]
+prove derive([rEG,rBC,rDG],tBC)
+prove derive([rEG,rBC,rDG],tBD)
+prove derive([rEG,rBC,rDG],tBE)
+prove derive([rEG,rBC,rDG],tBF)
+prove derive([rEG,rBC,rDG],tBG)
+prove derive([rEG,rBC,rDG],tCD)
+prove derive([rEG,rBC,rDG],tCE)
+prove derive([rEG,rBC,rDG],tCF)
+prove derive([rEG,rBC,rDG],tCG)
+prove derive([rEG,rBC,rDG],tDE)
+prove derive([rEG,rBC,rDG],tDF)
+prove derive([rEG,rBC,rDG],tDG)
+prove derive([rEG,rBC,rDG],tEG)
+prove derive([rEG,rBC,rDG],tFG)

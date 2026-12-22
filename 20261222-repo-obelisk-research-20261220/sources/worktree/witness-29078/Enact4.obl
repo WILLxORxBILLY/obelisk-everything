@@ -1,0 +1,22 @@
+model Enact {
+ case [now]
+}
+read zero = [0]
+read one = [1]
+read rEG = [0]
+read rBC = [1]
+read rDG = [1]
+read tBC = other(other(other(one, rDG), change(rBC, other(rDG, other(one, rDG)))), change(rEG, other(rDG, other(other(one, rDG), change(rBC, other(rDG, other(one, rDG)))))))
+read tBD = other(other(zero, change(rBC, other(rDG, zero))), change(rEG, other(rDG, other(zero, change(rBC, other(rDG, zero))))))
+read tBE = other(other(other(one, rDG), change(rBC, other(rDG, other(one, rDG)))), change(rEG, other(other(rDG, change(rBC, other(zero, rDG))), other(other(one, rDG), change(rBC, other(rDG, other(one, rDG)))))))
+read tBF = other(zero, change(rEG, other(other(zero, change(rBC, other(rDG, zero))), zero)))
+read tBG = other(zero, change(rEG, other(other(zero, change(rBC, other(rDG, zero))), zero)))
+read tCD = other(other(zero, change(rBC, other(rDG, zero))), change(rEG, other(zero, other(zero, change(rBC, other(rDG, zero))))))
+read tCE = other(other(other(one, rDG), change(rBC, other(rDG, other(one, rDG)))), change(rEG, other(other(rDG, change(rBC, other(zero, rDG))), other(other(one, rDG), change(rBC, other(rDG, other(one, rDG)))))))
+read tCF = other(zero, change(rEG, other(other(zero, change(rBC, other(rDG, zero))), zero)))
+read tCG = other(zero, change(rEG, other(other(zero, change(rBC, other(rDG, zero))), zero)))
+read tDE = other(other(other(one, rDG), change(rBC, other(zero, other(one, rDG)))), change(rEG, other(zero, other(other(one, rDG), change(rBC, other(zero, other(one, rDG)))))))
+read tDF = other(other(one, rBC), change(rEG, other(other(rDG, change(rBC, other(zero, rDG))), other(one, rBC))))
+read tDG = other(other(other(one, rDG), change(rBC, other(rDG, other(one, rDG)))), change(rEG, other(zero, other(other(one, rDG), change(rBC, other(rDG, other(one, rDG)))))))
+read tEG = other(other(rDG, change(rBC, other(zero, rDG))), change(rEG, other(rDG, other(rDG, change(rBC, other(zero, rDG))))))
+read tFG = other(zero, change(rEG, other(other(zero, change(rBC, other(rDG, zero))), zero)))

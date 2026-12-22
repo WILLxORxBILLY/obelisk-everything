@@ -1,0 +1,17 @@
+model Clock {
+ case [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15]
+}
+read a = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read b = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read c = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read d = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read preserves = [0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0]
+read diagonal = other(a,d)
+read offdiag = other(b,c)
+read relative = other(diagonal,offdiag)
+prove derive([a,b,c,d],preserves)
+prove covers(relative,preserves)
+refute derive([b,c,d],preserves)
+refute derive([a,c,d],preserves)
+refute derive([a,b,d],preserves)
+refute derive([a,b,c],preserves)

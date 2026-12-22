@@ -1,0 +1,20 @@
+model Future { port [a,b] compare = [[0,1],[1,0]] }
+word unitW = word("I")
+word xw = word("X")
+word zw = word("Z")
+word j = word("X","Z")
+word neg = word("X","Z","X","Z")
+word nx = enact(neg,xw)
+word nz = enact(neg,zw)
+word nj = enact(neg,j)
+case states = [unitW,xw,zw,j,neg,nx,nz,nj]
+read positive = [1,0,0,0,0,0,0,0]
+read empty = [1,0,0,0,1,0,0,0]
+read parity = [0,1,2,3,0,1,2,3]
+read peak = [0,1,2,3,4,5,6,7]
+refute covers(parity,positive)
+prove compile(states,positive,[enact(xw),enact(zw)],8)
+prove compile(states,empty,[enact(xw),enact(zw)],4)
+refute reuse(states,positive,[enact(xw),enact(zw)])
+prove reuse(states,peak,[enact(xw),enact(zw)])
+prove reversible(states,peak,positive,[enact(xw),enact(zw)])

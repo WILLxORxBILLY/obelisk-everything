@@ -1,0 +1,16 @@
+model Clock {
+ case [c0, c1, c2, c3]
+}
+read old = [0,0,0,0]
+read edge0 = [1, 0, 0, 0]
+read offer0 = [1, 0, 0, 0]
+prove covers(edge0,offer0)
+refute derive([old],offer0)
+read edge1 = [0, 1, 0, 0]
+read offer1 = [0, 1, 0, 0]
+prove covers(edge1,offer1)
+refute derive([old],offer1)
+read edge2 = [0, 0, 1, 0]
+read offer2 = [0, 0, 1, 0]
+prove covers(edge2,offer2)
+refute derive([old],offer2)

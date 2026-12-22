@@ -1,0 +1,12 @@
+model Commute { case [c0,c1,c2,c3,c4,c5,c6,c7] }
+read x0 = [0,1,0,1,0,1,0,1]
+read x1 = [0,0,1,1,0,0,1,1]
+read x2 = [0,0,0,0,1,1,1,1]
+read oddCount = [0,1,1,0,1,0,0,1]
+read nil = [0,0,0,0,0,0,0,0]
+read hit = other(x0,other(x1,x2))
+read err = other(hit,oddCount)
+prove force(nil,0,err,0)
+refute covers([x0,x1],oddCount)
+prove derive([x0,x1,x2],oddCount)
+prove build([x0,x1,x2],[oddCount],0)

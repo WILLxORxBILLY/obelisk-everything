@@ -1,0 +1,43 @@
+model Autonomous {
+ case [u0,u1,u2,u3,u4,u5,u6,u7,u8]
+}
+read unit = [1,1,1,1,1,1,1,1,1]
+read at = [0,0,0,1,1,1,0,0,0]
+read as = [0,0,0,0,0,0,1,1,1]
+read bt = [0,1,0,0,1,0,0,1,0]
+read bs = [0,0,1,0,0,1,0,0,1]
+# Current pair only. With y active, either attach y, reflect y, or clear x.
+read dzero = other(unit,other(at,as))
+read deq = other(change(at,bt),change(as,bs))
+read dkeep = other(deq,other(unit,other(bt,bs)))
+read dt = other(change(dkeep,at),change(dzero,bt))
+read et = other(bt,deq)
+read ds = other(change(dkeep,as),change(dzero,bs))
+read es = other(bs,deq)
+# Current pair only. With y active, either attach y, reflect y, or clear x.
+read fzero = other(unit,other(dt,ds))
+read feq = other(change(dt,et),change(ds,es))
+read fkeep = other(feq,other(unit,other(et,es)))
+read ft = other(change(fkeep,dt),change(fzero,et))
+read gt = other(et,feq)
+read fs = other(change(fkeep,ds),change(fzero,es))
+read gs = other(es,feq)
+read xt = [0,1,0,1,0,0,0,1,0]
+read xs = [0,0,1,0,0,1,1,0,0]
+read yt = [0,0,1,0,0,0,0,1,1]
+read ys = [0,1,0,0,1,1,0,0,0]
+read mismatchft = other(ft,xt)
+prove force(unit,1,mismatchft,0)
+read mismatchfs = other(fs,xs)
+prove force(unit,1,mismatchfs,0)
+read mismatchgt = other(gt,yt)
+prove force(unit,1,mismatchgt,0)
+read mismatchgs = other(gs,ys)
+prove force(unit,1,mismatchgs,0)
+# x y is the independently encoded crossing. Test both single-write orders.
+prove covers([dt,ds,et,es],[at,as,bt,bs])
+refute covers([xt,xs,bt,bs],[at,as,bt,bs])
+refute covers([at,as,yt,ys],[at,as,bt,bs])
+read bzero = other(unit,other(bt,bs))
+prove covers([xt,xs,bt,bs,dzero],[at,as,bt,bs])
+prove covers([at,as,yt,ys,bt],[at,as,bt,bs])

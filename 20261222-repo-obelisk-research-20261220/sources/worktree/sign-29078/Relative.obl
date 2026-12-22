@@ -1,0 +1,19 @@
+model Clock {
+ case [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13, c14, c15]
+}
+read a = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read b = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read c = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read d = [1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0]
+read z = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read uvFinalV = other(other(z,a),other(c,d))
+read vuFinalV = other(other(z,c),other(b,c))
+read uvFinalU = other(other(z,a),other(c,b))
+read vuFinalU = other(other(z,c),other(b,a))
+read relV = other(uvFinalV,vuFinalV)
+read relU = other(uvFinalU,vuFinalU)
+read nothing = other(a,a)
+prove covers(nothing,relV)
+prove covers(nothing,relU)
+refute covers(nothing,uvFinalV)
+refute covers(nothing,vuFinalV)

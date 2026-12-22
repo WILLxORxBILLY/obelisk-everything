@@ -1,0 +1,31 @@
+model NativeControls {
+ port [A,B]
+ compare = [[0,1],[1,0]]
+}
+z = other(A,A)
+a = other(A,z)
+b = other(B,z)
+c = other(A,B)
+case triangle = [a,b,c]
+read base = compare(b,triangle)
+plain = compile(triangle,base,[turn(a),turn(b),turn(c)])
+prove compile(triangle,base,[turn(a),turn(b),turn(c)],3)
+prove reversible(triangle,plain,base,[turn(a),turn(b),turn(c)])
+case plane = [z,a,b,c]
+read raw = compare(b,plane)
+read axis = compare(a,plane)
+read nextProbe = other(raw,axis)
+refute reuse(plane,raw,[turn(a)])
+prove reuse(plane,[raw,nextProbe],[turn(a)])
+prove compile(plane,raw,[turn(a)],4)
+prove reversible(plane,[raw,nextProbe],raw,[turn(a)])
+refute reversible(plane,[raw,nextProbe],raw,[produce(a)])
+f = branch(0,bit(0),read(1))
+factors = braid([a,b],[0])
+word xop = word("X")
+word zop = word("Z")
+word xz = enact(xop,zop)
+word zx = enact(zop,xop)
+read phase = [enact(xz,"sign"),enact(zx,"sign")]
+read hidden = [0,0]
+refute covers(hidden,phase)

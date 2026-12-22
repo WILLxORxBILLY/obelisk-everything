@@ -1,0 +1,11 @@
+# Same query, no singleton. On this three-point support AND equals XNOR.
+model Restricted { case [ab,ac,bc,abc] }
+read a = [1,1,0,1]
+read b = [1,0,1,1]
+read c = [0,1,1,1]
+read ab = change(a,b)
+read triple = change(ab,c)
+read unit = [1,1,1,1]
+read err = other(triple,other(unit,other(ab,c)))
+prove force(unit,1,err,0)
+prove build([ab,c],[triple],0)

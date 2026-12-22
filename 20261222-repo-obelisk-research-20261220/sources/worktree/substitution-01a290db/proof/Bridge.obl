@@ -1,0 +1,34 @@
+model Ports {
+ port [Is, IsNot]
+ compare = [[0,1],[1,0]]
+}
+both = other(Is,IsNot)
+neutral = other(both,both)
+leftE = turn(Is,neutral)
+leftM = turn(IsNot,neutral)
+rightE = turn(Is,IsNot)
+rightM = turn(IsNot,Is)
+gainE = other(IsNot,rightE)
+gainM = other(Is,rightM)
+a = compare(Is,leftE)
+b = compare(IsNot,leftE)
+c = compare(Is,leftM)
+d = compare(IsNot,leftM)
+e = compare(Is,gainE)
+f = compare(IsNot,gainE)
+g = compare(Is,gainM)
+h = compare(IsNot,gainM)
+i = compare(Is,rightE)
+j = compare(IsNot,rightE)
+k = compare(Is,rightM)
+l = compare(IsNot,rightM)
+read silent = [a,b,c,d]
+read changed = [i,j,k,l]
+read axisE = [a,e,g,i]
+read axisM = [b,f,h,j]
+read parity = other(axisE,axisM)
+refute covers(silent,axisE)
+refute covers(changed,axisM)
+refute covers(axisE,axisM)
+refute covers(axisM,axisE)
+refute covers(parity,axisE)

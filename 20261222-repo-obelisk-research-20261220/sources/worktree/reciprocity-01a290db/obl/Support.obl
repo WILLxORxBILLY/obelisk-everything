@@ -1,0 +1,30 @@
+# The four possible supports of reversible transfers after closure by F19.
+# Each bit asks whether some admitted A-to-B edge has that sector.
+# Reachability to a requested sector is exactly its support indicator.
+model Support {
+ case [empty, secondOnly, firstOnly, complete]
+}
+read a = [0,0,1,1]
+read b = [0,1,0,1]
+read zero = other(a,a)
+read both = change(a,b)
+read single = other(a,b)
+read active = other(single,both)
+read either = [a,b]
+refute force(active,1,both)
+prove force(active,0,both,0)
+prove force(single,1,both,0)
+prove force(both,1,single,0)
+prove force([active,single],2,both,1)
+prove covers([active,single],both)
+refute covers([active,single],a)
+prove covers([active,single,a],b)
+prove cancel([a,b,single],[0,1,2,3])
+refute cancel([a,b,both],[0,1,2,3])
+refute build([a,b],[both],0)
+prove build([a,b],[both,active,single],1)
+prove build([active,single],[both],0)
+# Complete support with no implication of selection.
+read constant = [1,1]
+read chosen = [0,1]
+refute force(constant,1,chosen)

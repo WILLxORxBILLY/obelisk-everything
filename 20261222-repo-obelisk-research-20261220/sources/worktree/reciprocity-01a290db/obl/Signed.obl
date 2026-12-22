@@ -1,0 +1,27 @@
+# Charge-plane turn order versus the central sign of the signed lift.
+# Separate signed word type. No identification of a bit with a particle.
+model SignedLift {
+ port [E,M]
+ compare = [[0,1],[1,0]]
+}
+word wx = word("X")
+word wz = word("Z")
+word jxz = enact(wx,wz)
+word jzx = enact(wz,wx)
+word squareJ = enact(jxz,jxz)
+word cancelJ = enact(jxz,enact(jxz,"inv"))
+word separated = enact(word("XI"),word("IZ"))
+p = enact(jxz,"sign")
+q = enact(jzx,"sign")
+u = enact(squareJ,"sign")
+v = enact(cancelJ,"sign")
+w = enact(separated,"sign")
+read retained = [v,v]
+read phaseRead = [p,q]
+read powerRead = [v,u]
+refute covers(retained,phaseRead)
+prove force(retained,0,phaseRead,"free")
+prove force(phaseRead,1,powerRead,1)
+prove force(phaseRead,0,powerRead,0)
+# Branch on l. Zero if l is positive. Otherwise read r.
+rightFormula = branch(0,bit(0),read(1))

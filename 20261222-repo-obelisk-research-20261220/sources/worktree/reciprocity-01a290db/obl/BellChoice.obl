@@ -1,0 +1,21 @@
+# Input truth tables for all 16 side rules g on two Bell signs.
+# Equation from frontier-01a290db/Cycle.md. Test injectivity on each challenge.
+model BellChoice {
+ case [r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15]
+}
+read g0 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read g1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read g2 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read g3 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read bijectiveRule = [1,0,0,1,0,0,0,0,0,0,0,0,1,0,0,1]
+read fourStep = [0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0]
+read zeroRead = other(g0,g0)
+read v0 = other(g0,g1)
+read v1 = other(g2,g3)
+read loses = other(other(v0,v1),change(v0,v1))
+read dependsU = other(g0,g2)
+read residual = other(fourStep,change(bijectiveRule,dependsU))
+prove force(loses,0,bijectiveRule,1)
+prove force(loses,1,bijectiveRule,0)
+prove force(zeroRead,0,residual,0)
+refute force(bijectiveRule,1,fourStep)

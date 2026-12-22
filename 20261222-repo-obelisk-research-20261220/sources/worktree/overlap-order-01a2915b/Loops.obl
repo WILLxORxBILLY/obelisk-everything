@@ -1,0 +1,19 @@
+model Loops {
+ case [u0,u1,u2,u3]
+}
+# empty, F squared, L = commutator C F, nested commutator C L.
+read winding = [0,2,0,0]
+read wholeSign = [0,1,1,0]
+read deletedSign = [0,1,0,0]
+read quotient = [0,1,1,0]
+read t = [0,0,1,0]
+read v = [0,0,1,1]
+read traceCode = [1,0,0,2]
+read marked = [quotient,t]
+refute covers(winding,wholeSign)
+refute covers([quotient,wholeSign],deletedSign)
+prove covers(marked,deletedSign)
+refute covers(marked,traceCode)
+prove covers([marked,v],traceCode)
+prove force(wholeSign,0,v,"free")
+prove force(quotient,1,t,"free")

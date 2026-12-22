@@ -1,0 +1,43 @@
+# Four DISTINCT directions. Their comparison profiles are E, M, F, Z.
+# Line endpoints are PortId values. The silent row is still a direction.
+model Ordered {
+  port [E = [1,0], M = [0,1], F = [1,1], Z = [1,-1]]
+  compare([[E,M],[M,F],[F,E]])
+}
+line za = line(Z,E)
+line az = line(E,Z)
+line am = line(E,M)
+line ma = line(M,E)
+line zm = compose(za,am)
+line mz = compose(ma,az)
+line mf = line(M,F)
+line fm = line(F,M)
+line zf = compose(zm,mf)
+line fz = compose(fm,mz)
+line ef = line(E,F)
+line fe = line(F,E)
+prove compose(za,am)
+prove compose(ma,az)
+refute compose(za,ma)
+refute compose(za,az)
+prove witness(ef,za,am)
+prove witness(ef,ma,az)
+refute witness(zm,za,am)
+refute witness(mz,ma,az)
+# Both orientations have the same unordered endpoints and incidence.
+# A continuation beginning at M accepts zm, refuses mz.
+prove compose(zm,mf)
+refute compose(mz,mf)
+case boundary = [zm,mz,zf]
+read atZ = compare(Z,boundary)
+read atM = compare(M,boundary)
+read atF = compare(F,boundary)
+read unordered = [atZ,atM,atF]
+refute reuse(boundary,unordered,[compose(mf)])
+# One extra formed column. Source endpoints of zm,mz,zf are Z,M,Z.
+case sourceEnds = [Z,M,Z]
+read direction = compare(E,sourceEnds)
+read ordered = [atZ,atM,atF,direction]
+prove reuse(boundary,ordered,[compose(mf)])
+refute covers(unordered,direction)
+prove covers(ordered,direction)

@@ -1,0 +1,16 @@
+# Conditioning on the fixed outside-D network and the persistent leaf at D.
+model Witness {
+ case [neitherLink, onlyJ, onlyH, bothLinks]
+}
+read hd = [0, 0, 1, 1]
+read jd = [0, 1, 0, 1]
+read qualifies = change(hd, jd)
+read flipE = qualifies
+read flipF = qualifies
+read flipG = qualifies
+read flipJ = qualifies
+read jd_after = other(jd, flipJ)
+refute covers(hd, qualifies)
+refute covers(jd, qualifies)
+refute build([hd, jd], [qualifies], 0)
+prove build([hd, jd], [qualifies], 1)

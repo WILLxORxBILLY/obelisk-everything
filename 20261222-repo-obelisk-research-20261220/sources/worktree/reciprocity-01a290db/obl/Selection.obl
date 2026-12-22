@@ -1,0 +1,13 @@
+# Tomography, context 141. The two stored seven-loss rows in conflict.log.
+# Within this pair the two unique minimizers are M1 and M5. No draw ID supplied.
+model Tomography {
+ case [drawOne,drawFour]
+}
+read code = [0,0]
+read chooseFive = [0,1]
+read zeroLossM1 = [1,0]
+read zeroLossM5 = [0,1]
+refute force(code,0,chooseFive)
+refute covers(code,chooseFive)
+prove covers([code,zeroLossM1],chooseFive)
+prove covers([code,zeroLossM5],chooseFive)

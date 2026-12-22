@@ -1,0 +1,149 @@
+model Endpoint {
+ case [u0,u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12,u13,u14,u15,u16,u17,u18,u19,u20,u21,u22,u23]
+}
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read zero = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read azt = [0,0,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0]
+read azs = [1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,1,0,0]
+read atz = [0,0,1,1,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1]
+read asz = [0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,0,0,0]
+read bzt = [0,0,0,0,0,0,0,0,1,0,1,0,0,0,1,0,1,0,0,0,1,0,1,0]
+read bzs = [0,0,1,0,1,0,0,0,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,1]
+read btz = [1,0,0,0,0,1,1,0,0,0,0,1,0,0,0,0,0,0,0,1,0,1,0,0]
+read bsz = [0,1,0,1,0,0,0,1,0,1,0,0,0,1,0,1,0,0,0,0,0,0,0,0]
+# Table of closed encounters from the two cycles, in unary comparison flags
+read pzz0z = unit
+read pzz0t = zero
+read pzz0s = zero
+read pzz1z = unit
+read pzz1t = zero
+read pzz1s = zero
+read pzt0z = other(other(change(other(unit,other(azt,bzt)),unit),change(azt,zero)),change(bzt,zero))
+read pzt0t = other(other(change(other(unit,other(azt,bzt)),zero),change(azt,unit)),change(bzt,zero))
+read pzt0s = other(other(change(other(unit,other(azt,bzt)),zero),change(azt,zero)),change(bzt,unit))
+read pzt1z = other(other(change(other(unit,other(azt,bzt)),zero),change(azt,zero)),change(bzt,zero))
+read pzt1t = other(other(change(other(unit,other(azt,bzt)),unit),change(azt,zero)),change(bzt,unit))
+read pzt1s = other(other(change(other(unit,other(azt,bzt)),zero),change(azt,unit)),change(bzt,zero))
+read pzs0z = other(other(change(other(unit,other(azs,bzs)),unit),change(azs,zero)),change(bzs,zero))
+read pzs0t = other(other(change(other(unit,other(azs,bzs)),zero),change(azs,unit)),change(bzs,zero))
+read pzs0s = other(other(change(other(unit,other(azs,bzs)),zero),change(azs,zero)),change(bzs,unit))
+read pzs1z = other(other(change(other(unit,other(azs,bzs)),zero),change(azs,zero)),change(bzs,zero))
+read pzs1t = other(other(change(other(unit,other(azs,bzs)),zero),change(azs,zero)),change(bzs,unit))
+read pzs1s = other(other(change(other(unit,other(azs,bzs)),unit),change(azs,unit)),change(bzs,zero))
+read ptz0z = other(other(change(other(unit,other(atz,btz)),zero),change(atz,zero)),change(btz,zero))
+read ptz0t = other(other(change(other(unit,other(atz,btz)),unit),change(atz,unit)),change(btz,zero))
+read ptz0s = other(other(change(other(unit,other(atz,btz)),zero),change(atz,zero)),change(btz,unit))
+read ptz1z = other(other(change(other(unit,other(atz,btz)),unit),change(atz,zero)),change(btz,zero))
+read ptz1t = other(other(change(other(unit,other(atz,btz)),zero),change(atz,zero)),change(btz,unit))
+read ptz1s = other(other(change(other(unit,other(atz,btz)),zero),change(atz,unit)),change(btz,zero))
+read ptt0z = other(bzt,bzs)
+read ptt0t = btz
+read ptt0s = bsz
+read ptt1z = other(btz,bsz)
+read ptt1t = bzt
+read ptt1s = bzs
+read pts0z = zero
+read pts0t = zero
+read pts0s = unit
+read pts1z = zero
+read pts1t = zero
+read pts1s = unit
+read psz0z = other(other(change(other(unit,other(asz,bsz)),zero),change(asz,zero)),change(bsz,zero))
+read psz0t = other(other(change(other(unit,other(asz,bsz)),zero),change(asz,unit)),change(bsz,zero))
+read psz0s = other(other(change(other(unit,other(asz,bsz)),unit),change(asz,zero)),change(bsz,unit))
+read psz1z = other(other(change(other(unit,other(asz,bsz)),unit),change(asz,zero)),change(bsz,zero))
+read psz1t = other(other(change(other(unit,other(asz,bsz)),zero),change(asz,zero)),change(bsz,unit))
+read psz1s = other(other(change(other(unit,other(asz,bsz)),zero),change(asz,unit)),change(bsz,zero))
+read pst0z = zero
+read pst0t = unit
+read pst0s = zero
+read pst1z = zero
+read pst1t = unit
+read pst1s = zero
+read pss0z = other(azt,azs)
+read pss0t = atz
+read pss0s = asz
+read pss1z = other(atz,asz)
+read pss1t = azt
+read pss1s = azs
+# Two independent F15 tests. Fixed untouched slot, compare all three choices of old value.
+read apart0zztz = other(unit,other(other(change(pzz0z,ptz0z),change(pzz0t,ptz0t)),change(pzz0s,ptz0s)))
+read apart0zzsz = other(unit,other(other(change(pzz0z,psz0z),change(pzz0t,psz0t)),change(pzz0s,psz0s)))
+read apart0zttt = other(unit,other(other(change(pzt0z,ptt0z),change(pzt0t,ptt0t)),change(pzt0s,ptt0s)))
+read apart0ztst = other(unit,other(other(change(pzt0z,pst0z),change(pzt0t,pst0t)),change(pzt0s,pst0s)))
+read apart0zsts = other(unit,other(other(change(pzs0z,pts0z),change(pzs0t,pts0t)),change(pzs0s,pts0s)))
+read apart0zsss = other(unit,other(other(change(pzs0z,pss0z),change(pzs0t,pss0t)),change(pzs0s,pss0s)))
+read apart0tzsz = other(unit,other(other(change(ptz0z,psz0z),change(ptz0t,psz0t)),change(ptz0s,psz0s)))
+read apart0ttst = other(unit,other(other(change(ptt0z,pst0z),change(ptt0t,pst0t)),change(ptt0s,pst0s)))
+read apart0tsss = other(unit,other(other(change(pts0z,pss0z),change(pts0t,pss0t)),change(pts0s,pss0s)))
+read first = change(change(change(change(change(change(change(change(apart0zztz,apart0zzsz),apart0zttt),apart0ztst),apart0zsts),apart0zsss),apart0tzsz),apart0ttst),apart0tsss)
+read apart1zzzt = other(unit,other(other(change(pzz1z,pzt1z),change(pzz1t,pzt1t)),change(pzz1s,pzt1s)))
+read apart1zzzs = other(unit,other(other(change(pzz1z,pzs1z),change(pzz1t,pzs1t)),change(pzz1s,pzs1s)))
+read apart1ztzs = other(unit,other(other(change(pzt1z,pzs1z),change(pzt1t,pzs1t)),change(pzt1s,pzs1s)))
+read apart1tztt = other(unit,other(other(change(ptz1z,ptt1z),change(ptz1t,ptt1t)),change(ptz1s,ptt1s)))
+read apart1tzts = other(unit,other(other(change(ptz1z,pts1z),change(ptz1t,pts1t)),change(ptz1s,pts1s)))
+read apart1ttts = other(unit,other(other(change(ptt1z,pts1z),change(ptt1t,pts1t)),change(ptt1s,pts1s)))
+read apart1szst = other(unit,other(other(change(psz1z,pst1z),change(psz1t,pst1t)),change(psz1s,pst1s)))
+read apart1szss = other(unit,other(other(change(psz1z,pss1z),change(psz1t,pss1t)),change(psz1s,pss1s)))
+read apart1stss = other(unit,other(other(change(pst1z,pss1z),change(pst1t,pss1t)),change(pst1s,pss1s)))
+read second = change(change(change(change(change(change(change(change(apart1zzzt,apart1zzzs),apart1ztzs),apart1tztt),apart1tzts),apart1ttts),apart1szst),apart1szss),apart1stss)
+read both = change(first,second)
+# Input t 0 s. R then L. Only test first site for zero.
+read right0z = other(other(other(other(other(other(other(other(change(change(unit,zero),pzz0z),change(change(unit,zero),pzt0z)),change(change(unit,unit),pzs0z)),change(change(zero,zero),ptz0z)),change(change(zero,zero),ptt0z)),change(change(zero,unit),pts0z)),change(change(zero,zero),psz0z)),change(change(zero,zero),pst0z)),change(change(zero,unit),pss0z))
+read right0t = other(other(other(other(other(other(other(other(change(change(unit,zero),pzz0t),change(change(unit,zero),pzt0t)),change(change(unit,unit),pzs0t)),change(change(zero,zero),ptz0t)),change(change(zero,zero),ptt0t)),change(change(zero,unit),pts0t)),change(change(zero,zero),psz0t)),change(change(zero,zero),pst0t)),change(change(zero,unit),pss0t))
+read right0s = other(other(other(other(other(other(other(other(change(change(unit,zero),pzz0s),change(change(unit,zero),pzt0s)),change(change(unit,unit),pzs0s)),change(change(zero,zero),ptz0s)),change(change(zero,zero),ptt0s)),change(change(zero,unit),pts0s)),change(change(zero,zero),psz0s)),change(change(zero,zero),pst0s)),change(change(zero,unit),pss0s))
+read right1z = other(other(other(other(other(other(other(other(change(change(unit,zero),pzz1z),change(change(unit,zero),pzt1z)),change(change(unit,unit),pzs1z)),change(change(zero,zero),ptz1z)),change(change(zero,zero),ptt1z)),change(change(zero,unit),pts1z)),change(change(zero,zero),psz1z)),change(change(zero,zero),pst1z)),change(change(zero,unit),pss1z))
+read right1t = other(other(other(other(other(other(other(other(change(change(unit,zero),pzz1t),change(change(unit,zero),pzt1t)),change(change(unit,unit),pzs1t)),change(change(zero,zero),ptz1t)),change(change(zero,zero),ptt1t)),change(change(zero,unit),pts1t)),change(change(zero,zero),psz1t)),change(change(zero,zero),pst1t)),change(change(zero,unit),pss1t))
+read right1s = other(other(other(other(other(other(other(other(change(change(unit,zero),pzz1s),change(change(unit,zero),pzt1s)),change(change(unit,unit),pzs1s)),change(change(zero,zero),ptz1s)),change(change(zero,zero),ptt1s)),change(change(zero,unit),pts1s)),change(change(zero,zero),psz1s)),change(change(zero,zero),pst1s)),change(change(zero,unit),pss1s))
+read left0z = other(other(other(other(other(other(other(other(change(change(zero,right0z),pzz0z),change(change(zero,right0t),pzt0z)),change(change(zero,right0s),pzs0z)),change(change(unit,right0z),ptz0z)),change(change(unit,right0t),ptt0z)),change(change(unit,right0s),pts0z)),change(change(zero,right0z),psz0z)),change(change(zero,right0t),pst0z)),change(change(zero,right0s),pss0z))
+read left0t = other(other(other(other(other(other(other(other(change(change(zero,right0z),pzz0t),change(change(zero,right0t),pzt0t)),change(change(zero,right0s),pzs0t)),change(change(unit,right0z),ptz0t)),change(change(unit,right0t),ptt0t)),change(change(unit,right0s),pts0t)),change(change(zero,right0z),psz0t)),change(change(zero,right0t),pst0t)),change(change(zero,right0s),pss0t))
+read left0s = other(other(other(other(other(other(other(other(change(change(zero,right0z),pzz0s),change(change(zero,right0t),pzt0s)),change(change(zero,right0s),pzs0s)),change(change(unit,right0z),ptz0s)),change(change(unit,right0t),ptt0s)),change(change(unit,right0s),pts0s)),change(change(zero,right0z),psz0s)),change(change(zero,right0t),pst0s)),change(change(zero,right0s),pss0s))
+read left1z = other(other(other(other(other(other(other(other(change(change(zero,right0z),pzz1z),change(change(zero,right0t),pzt1z)),change(change(zero,right0s),pzs1z)),change(change(unit,right0z),ptz1z)),change(change(unit,right0t),ptt1z)),change(change(unit,right0s),pts1z)),change(change(zero,right0z),psz1z)),change(change(zero,right0t),pst1z)),change(change(zero,right0s),pss1z))
+read left1t = other(other(other(other(other(other(other(other(change(change(zero,right0z),pzz1t),change(change(zero,right0t),pzt1t)),change(change(zero,right0s),pzs1t)),change(change(unit,right0z),ptz1t)),change(change(unit,right0t),ptt1t)),change(change(unit,right0s),pts1t)),change(change(zero,right0z),psz1t)),change(change(zero,right0t),pst1t)),change(change(zero,right0s),pss1t))
+read left1s = other(other(other(other(other(other(other(other(change(change(zero,right0z),pzz1s),change(change(zero,right0t),pzt1s)),change(change(zero,right0s),pzs1s)),change(change(unit,right0z),ptz1s)),change(change(unit,right0t),ptt1s)),change(change(unit,right0s),pts1s)),change(change(zero,right0z),psz1s)),change(change(zero,right0t),pst1s)),change(change(zero,right0s),pss1s))
+read dark = left0z
+# Uniform input t t t. L then R then R then L. Only test first site for t.
+read one0z = other(other(other(other(other(other(other(other(change(change(zero,zero),pzz0z),change(change(zero,unit),pzt0z)),change(change(zero,zero),pzs0z)),change(change(unit,zero),ptz0z)),change(change(unit,unit),ptt0z)),change(change(unit,zero),pts0z)),change(change(zero,zero),psz0z)),change(change(zero,unit),pst0z)),change(change(zero,zero),pss0z))
+read one0t = other(other(other(other(other(other(other(other(change(change(zero,zero),pzz0t),change(change(zero,unit),pzt0t)),change(change(zero,zero),pzs0t)),change(change(unit,zero),ptz0t)),change(change(unit,unit),ptt0t)),change(change(unit,zero),pts0t)),change(change(zero,zero),psz0t)),change(change(zero,unit),pst0t)),change(change(zero,zero),pss0t))
+read one0s = other(other(other(other(other(other(other(other(change(change(zero,zero),pzz0s),change(change(zero,unit),pzt0s)),change(change(zero,zero),pzs0s)),change(change(unit,zero),ptz0s)),change(change(unit,unit),ptt0s)),change(change(unit,zero),pts0s)),change(change(zero,zero),psz0s)),change(change(zero,unit),pst0s)),change(change(zero,zero),pss0s))
+read one1z = other(other(other(other(other(other(other(other(change(change(zero,zero),pzz1z),change(change(zero,unit),pzt1z)),change(change(zero,zero),pzs1z)),change(change(unit,zero),ptz1z)),change(change(unit,unit),ptt1z)),change(change(unit,zero),pts1z)),change(change(zero,zero),psz1z)),change(change(zero,unit),pst1z)),change(change(zero,zero),pss1z))
+read one1t = other(other(other(other(other(other(other(other(change(change(zero,zero),pzz1t),change(change(zero,unit),pzt1t)),change(change(zero,zero),pzs1t)),change(change(unit,zero),ptz1t)),change(change(unit,unit),ptt1t)),change(change(unit,zero),pts1t)),change(change(zero,zero),psz1t)),change(change(zero,unit),pst1t)),change(change(zero,zero),pss1t))
+read one1s = other(other(other(other(other(other(other(other(change(change(zero,zero),pzz1s),change(change(zero,unit),pzt1s)),change(change(zero,zero),pzs1s)),change(change(unit,zero),ptz1s)),change(change(unit,unit),ptt1s)),change(change(unit,zero),pts1s)),change(change(zero,zero),psz1s)),change(change(zero,unit),pst1s)),change(change(zero,zero),pss1s))
+read two0z = other(other(other(other(other(other(other(other(change(change(one1z,zero),pzz0z),change(change(one1z,unit),pzt0z)),change(change(one1z,zero),pzs0z)),change(change(one1t,zero),ptz0z)),change(change(one1t,unit),ptt0z)),change(change(one1t,zero),pts0z)),change(change(one1s,zero),psz0z)),change(change(one1s,unit),pst0z)),change(change(one1s,zero),pss0z))
+read two0t = other(other(other(other(other(other(other(other(change(change(one1z,zero),pzz0t),change(change(one1z,unit),pzt0t)),change(change(one1z,zero),pzs0t)),change(change(one1t,zero),ptz0t)),change(change(one1t,unit),ptt0t)),change(change(one1t,zero),pts0t)),change(change(one1s,zero),psz0t)),change(change(one1s,unit),pst0t)),change(change(one1s,zero),pss0t))
+read two0s = other(other(other(other(other(other(other(other(change(change(one1z,zero),pzz0s),change(change(one1z,unit),pzt0s)),change(change(one1z,zero),pzs0s)),change(change(one1t,zero),ptz0s)),change(change(one1t,unit),ptt0s)),change(change(one1t,zero),pts0s)),change(change(one1s,zero),psz0s)),change(change(one1s,unit),pst0s)),change(change(one1s,zero),pss0s))
+read two1z = other(other(other(other(other(other(other(other(change(change(one1z,zero),pzz1z),change(change(one1z,unit),pzt1z)),change(change(one1z,zero),pzs1z)),change(change(one1t,zero),ptz1z)),change(change(one1t,unit),ptt1z)),change(change(one1t,zero),pts1z)),change(change(one1s,zero),psz1z)),change(change(one1s,unit),pst1z)),change(change(one1s,zero),pss1z))
+read two1t = other(other(other(other(other(other(other(other(change(change(one1z,zero),pzz1t),change(change(one1z,unit),pzt1t)),change(change(one1z,zero),pzs1t)),change(change(one1t,zero),ptz1t)),change(change(one1t,unit),ptt1t)),change(change(one1t,zero),pts1t)),change(change(one1s,zero),psz1t)),change(change(one1s,unit),pst1t)),change(change(one1s,zero),pss1t))
+read two1s = other(other(other(other(other(other(other(other(change(change(one1z,zero),pzz1s),change(change(one1z,unit),pzt1s)),change(change(one1z,zero),pzs1s)),change(change(one1t,zero),ptz1s)),change(change(one1t,unit),ptt1s)),change(change(one1t,zero),pts1s)),change(change(one1s,zero),psz1s)),change(change(one1s,unit),pst1s)),change(change(one1s,zero),pss1s))
+read three0z = other(other(other(other(other(other(other(other(change(change(two0z,two1z),pzz0z),change(change(two0z,two1t),pzt0z)),change(change(two0z,two1s),pzs0z)),change(change(two0t,two1z),ptz0z)),change(change(two0t,two1t),ptt0z)),change(change(two0t,two1s),pts0z)),change(change(two0s,two1z),psz0z)),change(change(two0s,two1t),pst0z)),change(change(two0s,two1s),pss0z))
+read three0t = other(other(other(other(other(other(other(other(change(change(two0z,two1z),pzz0t),change(change(two0z,two1t),pzt0t)),change(change(two0z,two1s),pzs0t)),change(change(two0t,two1z),ptz0t)),change(change(two0t,two1t),ptt0t)),change(change(two0t,two1s),pts0t)),change(change(two0s,two1z),psz0t)),change(change(two0s,two1t),pst0t)),change(change(two0s,two1s),pss0t))
+read three0s = other(other(other(other(other(other(other(other(change(change(two0z,two1z),pzz0s),change(change(two0z,two1t),pzt0s)),change(change(two0z,two1s),pzs0s)),change(change(two0t,two1z),ptz0s)),change(change(two0t,two1t),ptt0s)),change(change(two0t,two1s),pts0s)),change(change(two0s,two1z),psz0s)),change(change(two0s,two1t),pst0s)),change(change(two0s,two1s),pss0s))
+read three1z = other(other(other(other(other(other(other(other(change(change(two0z,two1z),pzz1z),change(change(two0z,two1t),pzt1z)),change(change(two0z,two1s),pzs1z)),change(change(two0t,two1z),ptz1z)),change(change(two0t,two1t),ptt1z)),change(change(two0t,two1s),pts1z)),change(change(two0s,two1z),psz1z)),change(change(two0s,two1t),pst1z)),change(change(two0s,two1s),pss1z))
+read three1t = other(other(other(other(other(other(other(other(change(change(two0z,two1z),pzz1t),change(change(two0z,two1t),pzt1t)),change(change(two0z,two1s),pzs1t)),change(change(two0t,two1z),ptz1t)),change(change(two0t,two1t),ptt1t)),change(change(two0t,two1s),pts1t)),change(change(two0s,two1z),psz1t)),change(change(two0s,two1t),pst1t)),change(change(two0s,two1s),pss1t))
+read three1s = other(other(other(other(other(other(other(other(change(change(two0z,two1z),pzz1s),change(change(two0z,two1t),pzt1s)),change(change(two0z,two1s),pzs1s)),change(change(two0t,two1z),ptz1s)),change(change(two0t,two1t),ptt1s)),change(change(two0t,two1s),pts1s)),change(change(two0s,two1z),psz1s)),change(change(two0s,two1t),pst1s)),change(change(two0s,two1s),pss1s))
+read four0z = other(other(other(other(other(other(other(other(change(change(one0z,three0z),pzz0z),change(change(one0z,three0t),pzt0z)),change(change(one0z,three0s),pzs0z)),change(change(one0t,three0z),ptz0z)),change(change(one0t,three0t),ptt0z)),change(change(one0t,three0s),pts0z)),change(change(one0s,three0z),psz0z)),change(change(one0s,three0t),pst0z)),change(change(one0s,three0s),pss0z))
+read four0t = other(other(other(other(other(other(other(other(change(change(one0z,three0z),pzz0t),change(change(one0z,three0t),pzt0t)),change(change(one0z,three0s),pzs0t)),change(change(one0t,three0z),ptz0t)),change(change(one0t,three0t),ptt0t)),change(change(one0t,three0s),pts0t)),change(change(one0s,three0z),psz0t)),change(change(one0s,three0t),pst0t)),change(change(one0s,three0s),pss0t))
+read four0s = other(other(other(other(other(other(other(other(change(change(one0z,three0z),pzz0s),change(change(one0z,three0t),pzt0s)),change(change(one0z,three0s),pzs0s)),change(change(one0t,three0z),ptz0s)),change(change(one0t,three0t),ptt0s)),change(change(one0t,three0s),pts0s)),change(change(one0s,three0z),psz0s)),change(change(one0s,three0t),pst0s)),change(change(one0s,three0s),pss0s))
+read four1z = other(other(other(other(other(other(other(other(change(change(one0z,three0z),pzz1z),change(change(one0z,three0t),pzt1z)),change(change(one0z,three0s),pzs1z)),change(change(one0t,three0z),ptz1z)),change(change(one0t,three0t),ptt1z)),change(change(one0t,three0s),pts1z)),change(change(one0s,three0z),psz1z)),change(change(one0s,three0t),pst1z)),change(change(one0s,three0s),pss1z))
+read four1t = other(other(other(other(other(other(other(other(change(change(one0z,three0z),pzz1t),change(change(one0z,three0t),pzt1t)),change(change(one0z,three0s),pzs1t)),change(change(one0t,three0z),ptz1t)),change(change(one0t,three0t),ptt1t)),change(change(one0t,three0s),pts1t)),change(change(one0s,three0z),psz1t)),change(change(one0s,three0t),pst1t)),change(change(one0s,three0s),pss1t))
+read four1s = other(other(other(other(other(other(other(other(change(change(one0z,three0z),pzz1s),change(change(one0z,three0t),pzt1s)),change(change(one0z,three0s),pzs1s)),change(change(one0t,three0z),ptz1s)),change(change(one0t,three0t),ptt1s)),change(change(one0t,three0s),pts1s)),change(change(one0s,three0z),psz1s)),change(change(one0s,three0t),pst1s)),change(change(one0s,three0s),pss1s))
+read mark = four0t
+read joint = change(azs,bzt)
+read errordark = other(both,dark)
+prove force(unit,1,errordark,0)
+read errormark = other(both,mark)
+prove force(unit,1,errormark,0)
+read errorjoint = other(both,joint)
+prove force(unit,1,errorjoint,0)
+prove force(unit,1,both,"free")
+prove force(dark,1,both,1)
+prove force(dark,0,both,0)
+prove force(dark,2,both,"infeasible")
+prove covers(dark,both)
+prove derive([dark],both)
+refute covers(azs,both)
+refute covers(bzt,both)
+prove derive([azs,bzt],both)
+refute build([azs,bzt],[both],0)
+prove build([azs,bzt],[both],1)
+prove build([dark],[both],0)

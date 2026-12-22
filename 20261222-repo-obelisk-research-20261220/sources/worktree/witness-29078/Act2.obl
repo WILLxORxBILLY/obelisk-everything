@@ -1,0 +1,24 @@
+model Act {
+ case [now]
+}
+read zero = [0]
+read one = [1]
+read de = [0]
+read df = [0]
+read go = other(zero, change(de, other(other(one, df), zero)))
+read edge0 = [0]
+read action0 = change(go,edge0)
+read edge1 = [0]
+read action1 = change(go,edge1)
+read edge2 = [0]
+read action2 = change(go,edge2)
+read edge4 = [1]
+read action4 = change(go,edge4)
+read edge5 = [1]
+read action5 = change(go,edge5)
+read edge6 = [1]
+read action6 = change(go,edge6)
+read edge8 = [0]
+read action8 = change(go,edge8)
+read edge9 = [1]
+read action9 = change(go,edge9)

@@ -1,0 +1,13 @@
+model Clock {
+ case [c0, c1, c2, c3, c4, c5, c6, c7]
+}
+read a = [0,0,0,0,1,1,1,1]
+read b = [0,0,1,1,0,0,1,1]
+read c = [0,1,0,1,0,1,0,1]
+read x = other(a,c)
+read y = other(b,c)
+refute derive([x,y],a)
+refute derive([x,y],b)
+refute derive([x,y],c)
+prove derive([x,y,c],a)
+prove derive([x,y,c],b)

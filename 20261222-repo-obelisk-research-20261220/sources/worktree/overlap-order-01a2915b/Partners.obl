@@ -1,0 +1,26 @@
+model Partners {
+ case [u0,u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12,u13,u14,u15]
+}
+read aLeft = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read bLeft = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read aRight = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read bRight = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read seen = [0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1]
+read returned = [0,0,0,0,0,0,0,0,0,1,0,1,0,1,0,1]
+read goal = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]
+read test = change(bLeft,aRight)
+read mirror = change(bRight,aLeft)
+read both = change(seen,returned)
+read mismatch = other(test,seen)
+read reverseError = other(mirror,returned)
+read failure = other(both,goal)
+read unit = other(seen,seen)
+prove force(unit,0,mismatch,0)
+prove force(unit,0,reverseError,0)
+prove force(unit,0,failure,0)
+prove force(seen,1,goal,"free")
+prove force(seen,0,goal,0)
+refute covers(seen,goal)
+prove covers([seen,returned],goal)
+refute build([seen,returned],[goal],0)
+prove build([seen,returned],[goal],1)

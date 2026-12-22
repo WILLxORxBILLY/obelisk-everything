@@ -1,0 +1,22 @@
+model Shared {
+ case [a,b,c,d,e,f,g]
+}
+read one = [1, 1, 1, 1, 1, 1, 1]
+read EG = [1, 0, 1, 0, 0, 0, 0]
+read BC = [1, 0, 0, 1, 0, 1, 0]
+read DG = [1, 1, 1, 1, 0, 1, 0]
+read joint = change(EG,BC)
+read tBC = other(one,other(EG,other(BC,other(DG,joint))))
+read tBD = other(EG,other(BC,joint))
+read tBE = other(one,other(EG,other(BC,DG)))
+read tBF = joint
+read tBG = joint
+read tCD = other(BC,joint)
+read tCE = other(one,other(EG,other(BC,DG)))
+read tCF = joint
+read tCG = joint
+read tDE = other(one,DG)
+read tDF = other(one,BC)
+read tDG = other(one,other(BC,other(DG,joint)))
+read tEG = other(BC,other(DG,joint))
+read tFG = joint

@@ -1,0 +1,9 @@
+model Clock {
+ case [c0, c1, c2, c3, c4, c5, c6, c7, c8]
+}
+read eq0 = [1, 0, 0, 0, 1, 0, 0, 0, 1]
+read eq1 = [0, 1, 0, 0, 0, 1, 1, 0, 0]
+read bit0 = [0, 1, 0, 0, 0, 1, 1, 0, 0]
+prove derive([eq0,eq1],bit0)
+read bit1 = [0, 0, 1, 1, 0, 0, 0, 1, 0]
+prove derive([eq0,eq1],bit1)

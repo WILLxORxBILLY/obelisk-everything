@@ -1,0 +1,40 @@
+# The digit order E,Z,M,F means is, neither, is not, both.
+# All 64 triples. The chart bits are p=compare(F,x), s=compare(E,x).
+model Reversal {
+ port [E,M]
+ compare = [[0,1],[1,0]]
+}
+Z = other(E,E)
+F = other(E,M)
+case rowx = [E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,E,Z,Z,Z,Z,Z,Z,Z,Z,Z,Z,Z,Z,Z,Z,Z,Z,M,M,M,M,M,M,M,M,M,M,M,M,M,M,M,M,F,F,F,F,F,F,F,F,F,F,F,F,F,F,F,F]
+read px = compare(F,rowx)
+read sx = compare(E,rowx)
+case rowy = [E,E,E,E,Z,Z,Z,Z,M,M,M,M,F,F,F,F,E,E,E,E,Z,Z,Z,Z,M,M,M,M,F,F,F,F,E,E,E,E,Z,Z,Z,Z,M,M,M,M,F,F,F,F,E,E,E,E,Z,Z,Z,Z,M,M,M,M,F,F,F,F]
+read py = compare(F,rowy)
+read sy = compare(E,rowy)
+case rowz = [E,Z,M,F,E,Z,M,F,E,Z,M,F,E,Z,M,F,E,Z,M,F,E,Z,M,F,E,Z,M,F,E,Z,M,F,E,Z,M,F,E,Z,M,F,E,Z,M,F,E,Z,M,F,E,Z,M,F,E,Z,M,F,E,Z,M,F,E,Z,M,F]
+read pz = compare(F,rowz)
+read sz = compare(E,rowz)
+read firstB = other(sy,other(px,py))
+read secondB = other(sx,other(py,px))
+read middleB = other(sz,other(px,pz))
+read endB = other(middleB,other(py,pz))
+read zeroRead = other(px,px)
+read mirror00 = other(px,other(px,pz))
+read err00 = other(mirror00,pz)
+prove force(zeroRead,0,err00,0)
+read mirror01 = other(sx,other(secondB,endB))
+read err01 = other(mirror01,sz)
+prove force(zeroRead,0,err01,0)
+read mirror10 = other(py,other(py,py))
+read err10 = other(mirror10,py)
+prove force(zeroRead,0,err10,0)
+read mirror11 = other(sy,other(firstB,firstB))
+read err11 = other(mirror11,sy)
+prove force(zeroRead,0,err11,0)
+read mirror20 = other(pz,other(pz,px))
+read err20 = other(mirror20,px)
+prove force(zeroRead,0,err20,0)
+read mirror21 = other(sz,other(sz,sx))
+read err21 = other(mirror21,sx)
+prove force(zeroRead,0,err21,0)

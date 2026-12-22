@@ -1,0 +1,32 @@
+model Ports {
+ port [Is, IsNot]
+ compare = [[0,1],[1,0]]
+}
+both = other(Is,IsNot)
+neutral = other(both,both)
+first = turn(Is,both)
+second = turn(IsNot,both)
+one = other(first,neutral)
+two = other(second,neutral)
+e0 = compare(Is,neutral)
+e1 = compare(Is,one)
+e2 = compare(Is,two)
+e3 = compare(Is,both)
+m0 = compare(IsNot,neutral)
+m1 = compare(IsNot,one)
+m2 = compare(IsNot,two)
+m3 = compare(IsNot,both)
+y0 = compare(one,two)
+y1 = compare(two,one)
+read a = [e0,e1,e2,e3]
+read b = [m0,m1,m2,m3]
+read c = [e0,e1,m1,m3]
+read xors = other(a,b)
+refute covers(a,b)
+refute covers(b,a)
+refute covers(xors,a)
+prove covers(c,a)
+read raw = [e0,m0]
+read positive = [y0,y1]
+read contrast = [e0,e1]
+refute covers(positive,contrast)

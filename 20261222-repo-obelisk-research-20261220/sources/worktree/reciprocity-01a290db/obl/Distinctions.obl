@@ -1,0 +1,29 @@
+# Separation of target, decoder, next action and silent obligation.
+# z is a current feature, x a different current feature on the other side.
+# Eligible alone does not specify which action or unique successor was selected.
+model Distinctions {
+ case [zz,zo,oz,oo]
+}
+read x = [0,0,1,1]
+read z = [0,1,0,1]
+read unit = [1,1,1,1]
+read empty = other(x,x)
+read joint = other(x,z)
+read complementary = other(joint,unit)
+read mismatch = other(joint,complementary)
+prove covers(joint,complementary)
+prove force(empty,0,mismatch,1)
+refute covers(x,joint)
+refute covers(z,joint)
+prove covers([x,z],joint)
+refute force(unit,1,x)
+prove force(unit,0,x,"infeasible")
+read allQuestions = [x,z]
+refute covers(joint,allQuestions)
+prove covers([joint,x],allQuestions)
+read filter = change(x,z)
+prove force(filter,1,z,1)
+refute force(x,1,z)
+refute covers(x,filter)
+prove build([x,z],[joint,complementary],0)
+prove build([x,z],[joint,complementary,filter],1)

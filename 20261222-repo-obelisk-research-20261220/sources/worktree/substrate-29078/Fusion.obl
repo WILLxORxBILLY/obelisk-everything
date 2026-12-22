@@ -1,0 +1,41 @@
+model Fusion {
+ case [short0,shortB,shortA,shortC,long0,longB,longA,longC]
+}
+read u = [0,0,1,1,0,0,1,1]
+read v = [0,1,0,1,0,1,0,1]
+read route = [0,0,0,0,1,1,1,1]
+read unit = [1,1,1,1,1,1,1,1]
+read direct = other(u,v)
+read shortU = other(u,direct)
+read shortV = other(v,direct)
+read afterB = other(v,u)
+read afterA = other(u,afterB)
+read finalB = other(afterB,afterA)
+read errU = other(shortU,afterA)
+read errV = other(shortV,finalB)
+prove force(unit,1,errU,0)
+prove force(unit,1,errV,0)
+read firstTwo = other(other(u,afterB),change(u,afterB))
+read longMark = other(other(firstTwo,afterA),change(firstTwo,afterA))
+read gap = other(direct,longMark)
+read product = change(u,v)
+read errGap = other(gap,product)
+prove force(unit,1,errGap,0)
+read actual = other(direct,change(route,gap))
+read localRecord = [shortU,shortV]
+refute covers(localRecord,actual)
+refute force(product,1,actual)
+prove force(product,1,actual,"free")
+prove force(product,2,actual,"infeasible")
+prove derive([u,v,route],actual)
+refute derive([u,v],actual)
+read repair = change(route,product)
+read decoded = other(other(shortU,shortV),repair)
+read errDecode = other(decoded,actual)
+prove force(unit,1,errDecode,0)
+prove covers([shortU,shortV,repair],actual)
+refute covers([shortU,shortV,repair],route)
+prove cancel([u,v,route],[0,1,2,3,4,5,6,7])
+refute cancel([u,v,route,actual],[0,1,2,3,4,5,6,7])
+refute build([u,v,route],[actual],1)
+prove build([u,v,route],[actual],2)

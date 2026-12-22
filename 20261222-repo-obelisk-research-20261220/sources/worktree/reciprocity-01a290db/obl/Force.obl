@@ -1,0 +1,55 @@
+# The two probes are F8 incidence readings. Each combination is attained with
+# three distinct profiles. In order: E Z M, Z E M, M E Z, M E F.
+model Admission {
+  port [E,M]
+  case [quiet, rightOnly, leftOnly, double]
+  compare = [[0,1],[1,0]]
+}
+Z = other(E,E)
+F = other(E,M)
+s = compare(Z,E)
+t = compare(Z,M)
+u = compare(E,Z)
+v = compare(E,M)
+w = compare(E,F)
+read l = [s,u,v,v]
+read r = [t,v,u,w]
+read anySide = other(l,r)
+read joint = change(l,r)
+read onlyR = other(r,joint)
+read onlyL = other(l,joint)
+read old = [l,r]
+# F15,16,17: silence of the pair, exact decision, free fibre, empty fibre.
+prove force(anySide,0,onlyR,0)
+prove force(onlyR,1,anySide,1)
+refute force(anySide,1,onlyR)
+prove force(anySide,2,onlyR,"infeasible")
+refute covers(anySide,onlyR)
+prove covers(old,onlyR)
+refute derive([anySide],onlyR)
+prove derive([anySide,l],onlyR)
+# The full square witnesses the affine obstruction.
+prove cancel([l,r,anySide],[0,1,2,3])
+refute cancel([l,r,onlyR],[0,1,2,3])
+prove build([l,r],[anySide],0)
+refute build([l,r],[onlyR],0)
+prove build([l,r],[onlyR,onlyL,anySide],1)
+# Zero paid build obstruction is already certified above. See audit/Force.original.obl.
+prove encode([l,r],onlyR,1,1)
+prove encode([l,r],onlyR,2,0)
+# Cost drops on the promised domain.
+read pl = [u,v]
+read pr = [v,u]
+read pOdd = other(pl,pr)
+read pOnlyR = other(pr,change(pl,pr))
+prove build([pl,pr],[pOnlyR],0)
+refute covers(pOdd,pOnlyR)
+# Truth tables satisfying reject(00), reject(11), accept(01).
+# Both completions, with the unknown value at 10 in order 0,1.
+read at10 = [s,v]
+read observed = [u,u]
+refute force(observed,0,at10)
+# On the full square the fourth value is forced by vanishing XOR.
+read defect = other(at10,[v,v])
+prove force(defect,0,at10,1)
+prove force(defect,1,at10,0)

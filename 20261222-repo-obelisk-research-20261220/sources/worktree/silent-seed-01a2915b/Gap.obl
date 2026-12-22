@@ -1,0 +1,38 @@
+model Gap { case [c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11] }
+read quiet = [0,0,0,0,0,0,0,0,0,0,0,0]
+read idcase = [0,1,2,3,4,5,6,7,8,9,10,11]
+read q0 = [1,0,0,0,0,0,0,0,0,0,0,0]
+read q1 = [0,1,0,0,0,0,0,0,0,0,0,0]
+read q2 = [0,0,1,0,0,0,0,0,0,0,0,0]
+read q3 = [0,0,0,1,0,0,0,0,0,0,0,0]
+read q4 = [0,0,0,0,1,0,0,0,0,0,0,0]
+read q5 = [0,0,0,0,0,1,0,0,0,0,0,0]
+read q6 = [0,0,0,0,0,0,1,0,0,0,0,0]
+read q7 = [0,0,0,0,0,0,0,1,0,0,0,0]
+read q8 = [0,0,0,0,0,0,0,0,1,0,0,0]
+read q9 = [0,0,0,0,0,0,0,0,0,1,0,0]
+read q10 = [0,0,0,0,0,0,0,0,0,0,1,0]
+read q11 = [0,0,0,0,0,0,0,0,0,0,0,1]
+read c0 = other(other(other(other(other(other(quiet,q1),q3),q5),q7),q9),q11)
+read c1 = other(other(other(other(other(other(quiet,q2),q3),q6),q7),q10),q11)
+read c2 = other(other(other(other(quiet,q4),q5),q6),q7)
+read c3 = other(other(other(other(quiet,q8),q9),q10),q11)
+refute covers(quiet,idcase)
+prove covers([c0,c1,c2,c3],idcase)
+prove perp([c0,c1,c2,c3])
+refute covers([c1,c2,c3],idcase)
+refute covers([c0,c2,c3],idcase)
+refute covers([c0,c1,c3],idcase)
+refute covers([c0,c1,c2],idcase)
+prove force(quiet,0,q0,"free")
+prove force(quiet,0,q1,"free")
+prove force(quiet,0,q2,"free")
+prove force(quiet,0,q3,"free")
+prove force(quiet,0,q4,"free")
+prove force(quiet,0,q5,"free")
+prove force(quiet,0,q6,"free")
+prove force(quiet,0,q7,"free")
+prove force(quiet,0,q8,"free")
+prove force(quiet,0,q9,"free")
+prove force(quiet,0,q10,"free")
+prove force(quiet,0,q11,"free")

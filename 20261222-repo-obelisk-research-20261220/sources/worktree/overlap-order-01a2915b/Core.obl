@@ -1,0 +1,67 @@
+# Four profiles, three factors and a two-ended incidence. A single compiler scope.
+model Concord {
+ port [A = [1,0], B = [0,1], C = [1,1], S = [1,-1]]
+ compare([[A,B]])
+}
+neutral = other(A,A)
+bothAB = other(A,B)
+case profiles = [neutral,A,B,bothAB]
+read x = compare(A,profiles)
+read y = compare(B,profiles)
+read hit = change(x,y)
+choice = branch(0,read(1),bit(0))
+prove perp([x,y])
+refute perp([x])
+refute covers(x,hit)
+prove covers([x,y],hit)
+prove force(x,0,hit,0)
+prove force(x,1,hit,"free")
+prove force(x,2,hit,"infeasible")
+prove force(hit,1,hit,1)
+refute derive([x],hit)
+prove derive([x,y],hit)
+prove cancel([x,y],[0,1,2,3])
+refute cancel([x,y,hit],[0,1,2,3])
+refute build([x,y],[hit],0)
+prove build([x,y],[hit],1)
+prove encode([x,y],hit,1,1)
+# Continuation changes the record required even with deterministic reversible motion.
+fwd = compile(profiles,hit,[turn(A)])
+backtest = compile(profiles,y,[produce(A)])
+prove compile(profiles,hit,[turn(A)],3)
+refute reuse(profiles,hit,[turn(A)])
+prove reuse(profiles,fwd,[turn(A)])
+prove reversible(profiles,fwd,hit,[turn(A)])
+refute reversible(profiles,backtest,y,[produce(A)])
+# One shared end and one possible refusal.
+line ac = line(A,C)
+line cb = line(C,B)
+line cs = line(C,S)
+line ca = line(C,A)
+line ab = line(A,B)
+prove witness(cs,ac,cb)
+refute witness(ab,ac,cb)
+prove compose(ac,cb)
+refute compose(ac,ca)
+# A raw braid and a sign realization, with a separately tested read.
+before = [A,A,B]
+after = braid(before,[0,1,1,0,1,1])
+word j = word("X","Z")
+word twice = enact(j,j)
+minus = enact(twice,"sign")
+quiet = compare(A,before)
+shown = compare(A,after)
+read tag = [quiet,shown]
+read target = [0,minus]
+read miss = other(tag,target)
+read same = [0,0]
+prove force(same,0,miss,0)
+refute covers(same,target)
+prove covers(tag,target)
+# False fallback and satisfiable rival. These are finite switch tests.
+prove switch(1,[[1,1,1],[-1,-1,-1]])
+refute switch(1,[[1,1,1]])
+# Uniform order check. The two equal-length masks below disagree on the need for a supplement.
+rules = [[0,0,1,2],[1,1,1,2],[1,2,2,2],[2,1,3,2],[2,2,2,2],[3,1,3,2],[3,2,3,2]]
+prove decide(4,[0,1,1,0],rules,[2,1],[["01",1],["10",0]])
+refute perp_inf(4,[0,1,1,0],rules,[2,1],[["01","10"],["001","010"]],1)

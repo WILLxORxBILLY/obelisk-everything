@@ -1,0 +1,469 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=8.3in,paperheight=11.45in,left=.85in,right=.85in,top=.91in,bottom=.96in,headheight=15pt,headsep=18pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,xcolor,graphicx,hyperref}
+\definecolor{ink}{HTML}{112E40}\definecolor{teal}{HTML}{007368}\definecolor{rust}{HTML}{B74827}\definecolor{gray}{HTML}{476572}\definecolor{paper}{HTML}{EFF6F3}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Obelisk | From two exchanges to a wave},pdfauthor={Obelisk session synthesis}}
+\font\hero="Helvetica Neue Bold" at 32pt
+\font\titleface="Helvetica Neue Bold" at 22pt
+\font\subface="Helvetica Neue Bold" at 13pt
+\font\smallface="Helvetica Neue Bold" at 9pt
+\font\bodyface="Helvetica Neue" at 10.5pt
+\font\kicker="Helvetica Neue" at 9pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{{\smallface\color{teal}OBELISK\quad / \quad FOUNDATIONS}}
+\fancyhead[R]{{\kicker\color{gray}SESSION SYNTHESIS\quad 18 DEC 2026}}
+\fancyfoot[L]{{\kicker\color{gray}EXCHANGE\quad / \quad MEMORY\quad / \quad WAVE FUNCTION}}
+\fancyfoot[R]{{\smallface\color{ink}\thepage}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{.3pt}
+\setlength\parindent{0pt}\setlength\parskip{6pt}\linespread{1.09}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\renewcommand{\arraystretch}{1.16}\raggedbottom\emergencystretch=1.8em
+\newcommand{\sect}[3]{\newpage\pdfbookmark[1]{#3}{sec#1}{\smallface\color{rust}#1\qquad #2}\par\vspace{2pt}{\titleface\color{ink}#3\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\smallskip{\subface\color{teal}#1\par}\nopagebreak}
+\newcommand{\note}[1]{\par\medskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{paper}{\parbox{\dimexpr\linewidth-20pt\relax}{\color{ink}#1}}\endgroup\par}
+\newcommand{\source}[1]{\par\vfill{\small\color{gray}\textit{#1}\par}}
+\newcommand{\fig}[1]{\par\smallskip\includegraphics[width=\linewidth]{tmp/pdfs/#1.pdf}\par}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\dd}{\mathrm d}
+\begin{document}\color{ink}
+\pdfbookmark[1]{From two exchanges to a wave}{title}
+{\smallface\color{rust}THE RETURN EXPERIMENT\qquad A MATHEMATICAL SYNTHESIS}\par\vspace{4pt}
+{\hero From two exchanges to a wave\par}
+\vspace{6pt}
+{\large\itshape ``Two fields meet at a boundary. The dualities emerge.''\par}
+\vspace{4pt}
+The opening question asked what would count as proof of a wave function. The last attack asked whether two exchanges could force a particular balance to survive when their order was forgotten. The questions meet in one calculation.
+\[
+\boxed{\quad U=BA,\qquad U^{-1}=AB,\qquad
+                  \frac{U+U^{-1}}2=\frac13 I.\quad}
+\]
+The actual order of the encounters rotates a state. Forgetting the order, with equal weights, contracts its mean. Both operations come from the same two matrices.
+\fig{cover}
+{\small\color{gray}Left, the first steps on the invariant ellipse after rescaling the vertical coordinate. Right, exact orbit readings plotted by step number. The orange point gives the first contrast $1/3$, or return probability $2/3$.}\par
+\sub{The conclusion and its boundary}
+A marked triple under the stronger port law produces a unique third. A signed representation of two exchanges then produces the identity above. To observe the same relation, a detector must respect certain equalities of pooled states. On this orbit four signed entries per side suffice, and three leave the detector undetermined.
+\par
+The static boundary leaves those experimental choices open. A two-state wave function gives a faithful realization of the resulting predictions. No claim about all physical systems follows from this example.
+\source{Five completed investigations, six user requests and 35 progress messages. The companion record preserves the conversation separately from this reconstruction.}
+
+\sect{01}{THE LOGIC OF THE SESSION}{What must survive a comparison?}
+Call a preparation $w$, the record retained from it $R(w)$ and the answer wanted after continuation $g$ by $F_g(w)$. A single criterion organizes all five investigations.
+\[
+\boxed{\ R(w)=R(w')\ \Longrightarrow\ F_g(w)=F_g(w')\quad
+\text{for every allowed }g.\ }
+\]
+It is necessary for a decoder, since equal inputs give equal outputs. It is sufficient on attained records, since choosing any representative gives the same answers. A pair violating the implication is a \emph{collision}. What repairs a collision depends on which future operations the experiment permits.
+\fig{map}
+The three routes meet at a common prediction with different domains. A gives an algebraic identity at a pair of inputs. B fixes a continuous curve on the real line. C produces a discrete orbit. Passing between these domains requires explicit calibration or extension.
+\sub{How to read the argument}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}p{.76\linewidth}@{}}
+\toprule
+\textbf{Pages}&\textbf{Question}\\ \midrule
+3--5 &What can three ports generate? Where does the denominator come from?\\
+6--8 &What information must a detector preserve? How does the two-state representation encode it?\\
+9--11 &Which observations force agreement? Can a distinction reverse without disappearing?\\
+12--13 &Can one recurring equality replace a whole family of tests? How robust is the inference?\\
+14--15 &What does the result say about a wave function, its evolution and the size of its state space?\\
+16--18 &What generates every tie? What was checked?\\ \bottomrule
+\end{tabular*}
+\source{The underlying decoder criterion is Obelisk.recovery\_iff\_constant\_on\_fibres. The three paths are alternatives. Reading them as one unconditional implication would erase their hypotheses.}
+
+\sect{02}{THE BOUNDARY AND THE PORTS}{The third before arithmetic}
+The stipulated geometry has interior and exterior fields separated by $r=1-h$. The two projections are $(1-h,h)$ and $(r,1-r)$. Requiring both to lie in the closed cone bounds the two coordinates in $[0,1]$. An exterior cell has additional conditions. This geometry supplies neither a detector nor a table telling three ports how to interact.
+\sub{The stronger starting point}
+Take a set of ports with a marked triple $i,o,e$. Write $S(a,b)x$ for the answer at $x$ to the exchange with anchors $a,b$. The stronger Obelisk port sentence derives the following behavior on distinct anchors. An exchange is an involution symmetric in its anchors, fixes just those anchors, and carries other exchanges into exchanges of their images. In symbols, for any common exchange $g$,
+\[
+g(S(a,b)x)=S(ga,gb)gx .
+\]
+The sentence also separates the two answers $S(i,o)e$ and $S(i,e)o$. This separation matters. In the weaker exchange system it can fail.
+\sub{A sharp existence condition}
+On ports other than $i$, set $R_a x=S(i,a)x$ and $\bar x=R_o x$. The theorem checked in the final investigation is
+\[
+\boxed{\ \exists!\,r\ne i\ \text{with } R_r\bar r=e
+          \quad\Longleftrightarrow\quad S(i,o)e\ne S(i,e)o.\ }
+\]
+When the answers separate, the solution takes two calls,
+\[
+u=S(i,o)e,\qquad r=S(o,e)u .
+\]
+To see the mechanism, let $N_3x=R_x\bar x$ denote three applications of the translation constructed from reflections. Inversion $V_e$ about $e,\bar e$ has
+$N_3 V_e N_3 x=V_e x$ for nonzero $x,N_3x$. The guarded scaling result needs only absence of positive returns at counts one and two here. Thus $V_eN_3e$ is the root when $N_3e\ne o$. Any root $y$ must satisfy $N_3e=V_e y$, forcing uniqueness. Carry identifies the result with the two calls above.
+\sub{What the two calls cost}
+Set $(i,o,e)=(\infty,0,1)$ on the rational projective line. Now $R_a x=2a-x$. The relation reads $2r=1+\bar r$ with $\bar r=-r$. One call starting from the triple can produce only the original labels or $-1,1/2,2$. The second gives $1/3$. Over the field of three elements $-1=2$ and no root exists. Over the field of five elements the root is 2. Both are models of the weaker exchange laws.
+\source{Turn 5. Third.exact\_gate, Third.canonical and Third.transport. Every common exchange word carries the entire relation, including its frame. A fixed detector need not follow that frame.}
+
+\sect{03}{SIGNED REPRESENTATION}{Two orders of one encounter}
+The same triple produces two new answers $m=S(o,e)i=1/2$ and $u=S(i,o)e=-1$. Choose the original exchange $A=S(o,i)$ and the exchange $B=S(m,u)$ on these two answers.
+\sub{Where the coefficient enters}
+Represent each finite port $z$ by the line through $(1,z)$ and infinity by the vertical line. For an ordered anchor pair, take the linear map that fixes vectors on the first line and negates those on the second. This is the signed lift. The two eigenlines span the plane, so their specified actions determine the map.
+\[
+ A=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ B\binom21=\binom21,\qquad B\binom1{-1}=-\binom1{-1}.
+\]
+The two columns for $B$ have determinant $-3$. Solving gives
+\[
+ B=\frac13\begin{pmatrix}1&4\\2&-1\end{pmatrix},\qquad
+ U=BA=\frac13\begin{pmatrix}1&-4\\2&1\end{pmatrix},\qquad
+ AB=U^{-1}=\frac13\begin{pmatrix}1&4\\-2&1\end{pmatrix}.
+\]
+Both off-diagonal entries cancel under equal weighting. For $v_0=(1,0)^T$ and $v_k=U^kv_0$, the average and the unaveraged motion satisfy
+\[
+\frac{U+U^{-1}}2=\frac13 I,\qquad
+3(v_{k-1}+v_{k+1})=2v_k,\qquad
+\left(\frac{U+U^{-1}}2\right)^n=3^{-n}I .
+\]
+This operator statement is exact before a sensor is attached. Forgetting order means taking a mean only when the two branches have equal weight. With unequal weights a residual off-diagonal term remains.
+\sub{Three meanings that must stay separate}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ll@{}}
+\toprule
+\textbf{Object}&\textbf{Value}&\textbf{How it is obtained}\\ \midrule
+Port $r$ & $1/3$ & Two exchange calls in the chart\\
+First state $v_1$ & $(1/3,2/3)$ & Its slope is 2 and its first coordinate is $1/3$\\
+Phase increment $\theta$ & $\arccos(1/3)$ & Rotation after changing coordinates\\
+\bottomrule
+\end{tabular*}
+\note{The number $1/3$ is a port coordinate and a contrast in two different constructions. The measured probability is $2/3$. Neither number is a displacement in radians.}
+\source{Turn 5. Signed.axes, Signed.uniqueMatrix, Signed.reverse and Signed.sum. Reversing the order assigned to one pair of anchors negates the lift while leaving the projective action unchanged.}
+
+\sect{04}{THE MODEL SEARCH}{Why one third survived the search}
+After one round of exchange calls there are six ports
+\[
+\left\{\infty,0,1,-1,\frac12,2\right\}.
+\]
+They form 15 unordered anchor pairs. Each gives an involution up to sign. The native search considered all $\binom{15}{2}=105$ products of distinct involutions. Changing the product order gives its inverse.
+\sub{A complete check within a specified menu}
+For any such product $G$, $\det G=1$. Direct inversion gives
+\[
+G+G^{-1}=2kI,\qquad k=\tfrac12\Tr G .
+\]
+For an arbitrary scalar representative, $(\Tr G)^2/(4\det G)$ is invariant under rescaling and conjugacy. The projective data determine $|k|$. The sign needs the lift convention.
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+$|k|$&\textbf{Pairs}&\textbf{Motion in both directions}\\ \midrule
+$0$&6&$G^2=-I$\\
+$\mathbf{1/3}$&\textbf{6}&\textbf{Bounded, never periodic on nonzero vectors}\\
+$1/2$&3&$G^3=\pm I$\\
+$1$&60&Periodic or unbounded\\
+$>1$&30&Unbounded on any nonzero two-sided orbit\\ \bottomrule
+\end{tabular}
+\end{center}
+The characteristic polynomial is $z^2-2kz+1$. Outside the unit range the real roots have reciprocal magnitudes. At the endpoints a nontrivial Jordan part grows linearly. Inside the range the roots are distinct conjugates of unit magnitude. This leaves a question of period.
+\sub{The denominator excludes a return}
+At $k=1/3$, let $a_j=\Tr(G^j)/2$ and $b_j=3^j a_j$. Then $b_0=b_1=1$ and
+\[
+ b_{j+2}=2b_{j+1}-9b_j .
+\]
+The integers $b_j$ never vanish modulo three. Each $a_j$ has reduced denominator $3^j$. A return is impossible. For the negative lift replace $G$ by $-G$. The selected $U$ preserves $x^2+2y^2$. In coordinates $(x,\sqrt2\,y)$ the sine and cosine of the rotation are $2\sqrt2/3$ and $1/3$.
+\note{If bounded nonperiodic motion and this particular one-round menu are required, the magnitude is forced. The two selection criteria remain inputs. With more anchors, other magnitudes occur.}
+\source{Turn 5. The 105 cases are exact native computations. The classification by characteristic polynomial and the denominator argument are written proofs.}
+
+\sect{05}{THE OBSERVATION PROBLEM}{When is a pooled state sufficient?}
+The final question of the session was whether a subsequent encounter can distinguish two ways of assembling the same state. It can, if a sensor acts on the members before the readings are averaged. This is a question about the record supplied to the sensor.
+\sub{Four signed entries per side are sufficient}
+Keep the states $\pm v_k$ for $k\in\Z$. Let $f$ be a real detector with $|f|\le1$, $f(v_0)=1$ and $f(-v)=-f(v)$. This last reversal swaps the sign of a reading. It is distinct from changing $k$ to $-k$. Require equal vector sums to give equal sums of readings for lists of the same length up to four, with repetitions allowed.
+\[
+\underbrace{v_{k-1}+v_{k-1}+v_{k-1}-v_k}_{\text{four entries}}
+=
+\underbrace{-v_{k+1}-v_{k+1}-v_{k+1}+v_k}_{\text{four entries}}.
+\]
+The identity on page 4 supplies these equalities for all $k$. Hence the readings $f_k=f(v_k)$ satisfy $3(f_{k-1}+f_{k+1})=2f_k$. Both coordinates of $v_k=(x_k,y_k)$ obey the same recurrence. The two initial vectors are independent, so $f_k=x_k+b y_k$.
+\par
+The rotation has irrational angle in turns by page 5. Its multiples are dense. Indeed, divide a circle into $N$ equal arcs. Two of the first $N+1$ multiples share an arc. Their difference, with suitable sign, gives a positive step of less than one arc. Its multiples approximate every point at that precision. Therefore the supremum of $x_k+b y_k$ is $\sqrt{1+b^2/2}$. Boundedness forces $b=0$. Initial symmetry $f_1=f_{-1}$ would also suffice.
+\sub{Why no smaller batch can do this}
+After subtracting the lists and cancelling opposite entries, any nontrivial relation of cost at most three per side has the form $\sum_{j=l}^h n_jv_j=0$ with nonzero endpoint coefficients and $\sum |n_j|\le6$. Translate by $U^{-l}$ and take first coordinates. Clearing $3^{h-l}$ shows $3\mid n_h$ since only the last numerator survives modulo three. Translating by $U^{-h}$ shows $3\mid n_l$ as well. For $h>l$ this leaves two terms of magnitude three and would require $v_l=\pm v_h$, impossible. A single term cannot vanish.
+\par
+Every odd detector therefore passes the smaller tests. For $-4\le k\le4$ the finite enumeration found 0, 0, 0 and 130 classes having distinct net-count representations at sizes 1, 2, 3 and 4. The proof above handles arbitrary integer indices.
+\source{Turn 5. This minimum concerns signed vectors before averaging. The two-per-side experiment on page 9 compares scalar readings under different rules.}
+
+\sect{06}{SYNTHESIS THEOREM}{How many independent futures?}
+For the same bounded, odd, calibrated detector on the signed orbit define a row of predictions $R_j(k)=f_{j+k}$ and let $d$ be the dimension over $\R$ of the span of all such rows. This is a linear dimension. It does not count bits or the dimension of a complex Hilbert space.
+\sub{One equivalence connecting the investigations}
+The following statements are equivalent on this orbit.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item Equal signed vector totals give equal readings through size four per side.
+\item $f_k=x_k=\cos(k\theta)$ for every integer $k$, where $\theta=\arccos(1/3)$.
+\item The signed vector total determines every future total for every finite batch under all common shifts and their equal mixtures.
+\item $f_{-k}=f_k$, $f_1=1/3$, $d\le2$ and $f_2\ne1$.
+\end{enumerate}
+Page 6 proves $1\Rightarrow2$. The future reading under shift $j$ is the first coordinate of $U^j$ applied to the total. This proves $2\Rightarrow3$, and the zero shift gives $3\Rightarrow1$. Angle addition gives $2\Rightarrow4$.
+\par
+For $4\Rightarrow2$, reflect the row variable $k$ to $-k$. The row $R_0$ is even and $R_1-R_{-1}$ is odd and nonzero since $f_2\ne1$. They span the row space. Its even part has dimension one. Thus $R_1+R_{-1}$ is a multiple of $R_0$. Evaluating at zero gives the multiplier $2/3$. This is the same recurrence again. Initial values fix the solution.
+\sub{A counterexample and a diagnostic}
+The alternating sequence $1,1/3,1,1/3,\ldots$ is even and has dimension two. It extends oddly to the signed orbit because no two orbit points are antipodes. It fails the first shifted tie. The condition $f_2\ne1$ excludes this exception.
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Detector on $x_k$}&\textbf{First value}&\textbf{First shifted tie}&$d$\\ \midrule
+$x$ & $1/3$ & Preserved &2\\
+$x^3$ & $1/27$ & Initial tie absent &4\\
+$(300x+5T_3(x)+9T_5(x))/314$ & $1/3$ & Broken &6\\
+Alternating exception & $1/3$ & Broken &2\\ \bottomrule
+\end{tabular}
+\end{center}
+Here $T_j(\cos t)=\cos jt$. In the polynomial detectors, each distinct positive frequency contributes two independent translates. The complex exponentials have distinct bases because $\theta/\pi$ is irrational. Their finite Vandermonde determinant is nonzero.
+\source{New written synthesis. Exact rational minors for these examples are recorded in verification.txt. The two-cycle is a detector on the discrete orbit, with no continuity premise.}
+
+\sect{07}{THE QUANTUM CONNECTION}{From the signed ellipse to a qubit}
+Here is a direct bridge between the last exchange computation and the first return experiment. For a vector $v=(x,y)$ with $x^2+2y^2\le1$, define
+\[
+ \rho(v)=\frac12\begin{pmatrix}1+x&-i\sqrt2\,y\\ i\sqrt2\,y&1-x\end{pmatrix}.
+\]
+The trace is one. Its determinant is $(1-x^2-2y^2)/4$. The matrix is positive semidefinite, pure precisely on the ellipse, and has return probability $(1+x)/2$ in the first basis state. This is an affine injective map into a plane of qubit states.
+\sub{What the pooled equality means here}
+For lists of the same size, equality of vector totals is exactly equality of their averaged density matrices. A measurement whose expected result depends linearly on that matrix must respect those equalities. A detector that applies $x^3$ to each constituent before pooling may use information about the preparation that the matrix has discarded.
+\par
+Write $X=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and choose
+\[
+ Q=e^{i\theta X/2}=\frac{\sqrt2 I+iX}{\sqrt3}.
+\]
+Direct multiplication gives the two commuting descriptions
+\[
+ \rho(Uv)=Q\rho(v)Q^\dagger,\qquad
+ \frac{Q\rho(v)Q^\dagger+Q^\dagger\rho(v)Q}{2}=\rho(v/3).
+\]
+One signed step is reversible. Forgetting which step occurred, with equal weights, contracts this plane. On the whole qubit space the same channel leaves the $X$ direction unchanged. The factor $1/3$ applies to the specified plane.
+\sub{The first encounter in numbers}
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{State}&$(x,y)$&\textbf{Return probability}&$\Tr(\rho^2)$\\ \midrule
+Reference & $(1,0)$ & $1$ & $1$\\
+Forward & $(1/3,2/3)$ & $2/3$ & $1$\\
+Reverse & $(1/3,-2/3)$ & $2/3$ & $1$\\
+Equal mixture & $(1/3,0)$ & $2/3$ & $5/9$\\ \bottomrule
+\end{tabular}
+\end{center}
+Apply one common forward step. The last three return probabilities become $1/9$, $1$, and $5/9$. This is the original memory problem, now computed entirely from the exchange matrices. The mixed state requires a density operator if the preparation label is unavailable.
+\source{New written identification. Choosing the qubit representation is an additional model. Its density matrix implements exactly the pooled-vector equivalence on this plane.}
+
+\sect{08}{THE TWO SETPOINTS}{Multiplication from a shared history}
+Return to a scalar experiment. A signed contrast is $c=2p-1$, where $p$ is a return probability. A displacement $h$ can go forward or backward, with the two signs given equal weight. Write
+\[
+ M_hc(t)=\tfrac12[c(t+h)+c(t-h)],\qquad
+ u=c(t),\quad v=M_hc(t),\quad k=c(h).
+\]
+Agreement means $v=uk$. In the supplied chart $r=(1+v)/2$ and height $(1-u)/2$, two-setpoint admissibility is exactly $|u|,|v|\le1$. The chart need not be an exterior cell. For $|k|\le1$ ask whether one shared sign $b=\pm1$ at each stage can keep both coordinates admissible under
+\[
+ (u,v)\longmapsto(2u-b,\ 2v-bk).
+\]
+\sub{The discrepancy is an exact witness}
+Both branches double $D=v-uk$. Surviving $N$ steps implies $2^N|D|\le2$. Arbitrarily long survival forces $D=0$ over the reals. Conversely if $v=uk$, choosing the sign that keeps $2u-b$ in range keeps the second coordinate in range. This proves an equivalence. It does not derive the common choice from static admissibility.
+\par
+For necessity any unbounded cumulative expansion works with the corresponding rescaled endpoint subtraction. A single expansion factor above two may leave some first coordinates with no legal branch. The converse then needs a coverage condition. Independent choices fail already at $(u,v,k)=(1,-1,1)$.
+\sub{An analytic rival exposes the missing premise}
+Let $g(t)=(184\cos t+5\cos3t)/189$. This is a positive mixture of two cosine kernels. For $a=\cos t,b=\cos z,w=\cos h$, the difference after one common hidden shift is
+\[
+ M_hg(t)-M_hg(z)=
+ \frac{(a-b)w}{189}\big[184+5\{4(a^2+ab+b^2)-3\}(4w^2-3)\big].
+\]
+The bracket is at least 49. All those rankings, including ties, match the cosine. Yet at $t=h=\pi/3$ the defect is $17/63-841/3969=230/3969$. The forced shared choices exit the chart at the fourth step, when $v=23/21$.
+\par
+A two-per-side scalar test is available if each required remainder $z$ can be prepared. Preserve $2c(t)=b+c(z)$ under the common hidden shift with the signed reference transported to $bk$. The new remainder gives exactly the next bounded pair above. The rival breaks one such tie by $23/630$ in mean return probability.
+\source{Turn 2. The remainder is a preparation in the operational version and an abstract coordinate in the algebraic version. No fixed finite subdivision depth certifies exact agreement for all smooth rivals.}
+
+\sect{09}{THE THRESHOLD THEOREM}{How a sign test removes a frequency}
+On the real displacement line normalize $c(0)=1$. Fix $a>0$. Require endpoint ties $M_hc(\pm a)=0$ for every $h$ and the one-shift inequality $M_hc(t)\ge0$ for $|t|,|h|\le a$. These are the base conditions for this route. Add just the following family of signs, for every odd prime $q$:
+\[
+ M_{2a/q}^{\,2n}c(t)\ge0\quad (|t|\le a,\ n=0,1,\ldots).
+\]
+\sub{Reflections, then exact cancellation}
+The endpoint ties imply $c(\pm2a-t)=-c(t)$, hence period $4a$. At $h=a$ the means at $t$ and $-t$ are negatives and both nonnegative on the interval. Extending by reflection gives half-turn negation and evenness. Substituting $t=a+(u-v)/2$ and $h=a-(u+v)/2$ shows $c(u)\ge c(v)$ for $0\le u\le v\le a$. These facts give boundedness and piecewise monotonicity.
+\par
+Set $d=4a/q$. Two hidden shifts average neighboring values on a $q$-point cycle with weights $(1,2,1)/4$. Repetition approaches the cycle mean because every nonconstant discrete mode has multiplier $\cos^2(\pi j/q)<1$ for $1\le j<q$. Every cycle meets the tested interval, so its mean is nonnegative. The reflected cycle has opposite mean. Therefore
+\[
+ \sum_{j=0}^{q-1}c(t+jd)=0\quad\text{for every }t .
+\]
+The saved formal proof uses finite differences. This gives the same conclusion independently.
+\sub{From cycles to a pointwise law}
+Rescale the period to $2\pi$. Half-turn negation kills even Fourier modes. Each cycle sum kills all multiples of its prime. Only frequencies $\pm1$ remain. Evenness removes sine. Finite positive averaging kernels recover the curve at continuity points, and monotonicity squeezes every interior point between them. The three-point sum at zero fixes the remaining scale even if the reference were isolated. Thus $c(t)=\cos(\pi t/(2a))$ in original units.
+\par
+Omit prime $p$ and a sufficiently small component $\epsilon\cos(px)$ survives in $(1-\epsilon)\cos x+\epsilon\cos(px)$. At every other odd prime $q$, $|\cos(p\pi/q)|\le\cos(\pi/q)$. At $x=h=\pi/p$ the response tends to $-\epsilon$ along even depths. Each prime matters in this menu.
+\source{Turn 3. The full continuum argument, omitted-prime proof and cutoff countermodels are in the threshold study. These signs are exact expectations, not single binary observations.}
+
+\sect{10}{IDENTITY AND ORIENTATION}{A distinction can survive a reversal}
+The analytic rival on page 9 survives every sign comparison through depth three. At $t=h=\arccos(1/4)$ depth four is decisive. The ratio of the rival to the cosine, where defined, is $[184+5(4\cos^2t-3)(4\cos^2h-3)^n]/189$. Through depth three a negative product has magnitude at most 27. At zeros, both responses vanish.
+\fig{test}
+\sub{Even an entire equality record can miss the winner}
+Choose a countable sequence of positive rational cuts $q_j$ with every cut recurring infinitely often. For detector A start with $q_1=1/4$, for B use $3/4$. Use the same tail. Define
+\[
+ H(s)=\sum_{j\ge1}2^{-j^2}\mathbf 1_{q_j<s},\qquad
+ F(u)=\operatorname{sgn}(u)H(|u|)/H(1),\qquad c_F(t)=F(\cos t).
+\]
+Both calibrations are odd and strictly increasing. Their positive values at distinct arguments are rationally independent. In a putative finite integer relation, multiply by $H(1)2^{N^2}$. The prefix is integral and the bounded-digit tail eventually has magnitude less than one. Successive prefixes must vanish, so all late digits vanish. Recurring cuts separate successive arguments, forcing all coefficients to be zero.
+\par
+Thus rationally weighted sums tie exactly when the net signed multiplicities cancel at every absolute amplitude. This criterion survives expansion into the leaves of any common finite string of hidden shifts. The two detectors agree on all these equalities. In particular a tie on a single word forces a cosine tie. Conversely a zero cosine factor pairs opposite branches, preserving a tie under either odd calibration.
+\par
+Yet at $t=h=\pi/3$ two shifts produce $(3F(1/2)-1)/4$. The saved choices give $+0.416937$ and $-0.247405$. Both started positive and remained positive after one shift. A jump can cross zero without landing on it.
+\source{Turns 3 and 4. No fixed finite depth works across all detectors. At cutoff $N$, an admixture of the third harmonic below $1/(1+3^{N+1})$ preserves the signs through that cutoff.}
+
+\sect{11}{THE RECURRING EQUALITY}{One tie can determine a curve}
+Assume an even $2\pi$-periodic contrast with $c(0)=1$, $c(\pi)\ge-1$ and weak decrease on $[0,\pi]$. For one unknown $\delta\in(0,\pi)$ put $C_n(t)=M_\delta^n c(t)$. At each depth compare two copies of the shifted preparation against the reference and its reversed reading.
+\[
+ 2C_n(\delta)=C_n(0)-C_n(\delta)\qquad(n\ge0).
+\]
+This single family of ties forces $c(t)=\cos t$ and $\delta=\arccos(1/3)$.
+\sub{Recover the unobserved columns}
+Evenness gives $C_{n+1}(0)=C_n(\delta)=C_n(0)/3$. Two columns are now known for all depths. The averaging equation gives the rest,
+\[
+ C_n((k+2)\delta)=2C_{n+1}((k+1)\delta)-C_n(k\delta).
+\]
+With $\theta=\arccos(1/3)$, substitution and induction yield $C_n(k\delta)=3^{-n}\cos(k\theta)$. The integer orbit from page 4 has reappeared without assuming a vector space.
+\sub{Recover the unknown scale}
+The reduced denominators $3^k$ exclude repetitions for nonnegative $k$. Hence both $\delta/\pi$ and $\theta/\pi$ are irrational. For step $u\in(0,\pi)$ the signs of successive cosine increments are the signs of $-\sin((k+1/2)u)$. From increment zero through increment $K$ the number of changes is $\lfloor(K+1/2)u/\pi\rfloor$ for either irrational angle. Every step crosses at most one multiple of $\pi$.
+\par
+The ordering of the response agrees with the cosine ordering on this orbit because the readings are distinct. The counts for $\delta$ and $\theta$ coincide at every $K$. Division by $K$ gives $\delta=\theta$. Density and monotonicity now determine the curve between orbit points. Calibration fixes zero and the lower bound fixes the opposite endpoint.
+\sub{Two important failures}
+The value $1/2$ gives a repeating orbit. The strictly decreasing half-turn curve $(100\cos t+\cos5t)/101$ also preserves the half-value tie at $\pi/3$. For the third, any finite cutoff misses some interval between observed points. Replacing cosine there by its chord and reflecting the edit preserves the finite checks while changing the curve.
+\par
+A linear identification of phase with contrast would put the third at $h=2a/3$. The endpoint tie then gives $c(2h)=-c(h)$. If $c(h)=1/3$ and $c$ is even, $M_h c(h)=1/3$, whereas persistence requires $1/9$. The two coordinates cannot be substituted for one another.
+\source{Turns 4 and 5. Identity.one\_pair\_orbit checks the reconstruction of the columns. Angle counting, density and extension use the written assumptions above.}
+
+\sect{12}{REGULARITY AND ERROR}{What a finite comparison can certify}
+Add the premise that $c(s-t)$ is the inner product of unit vectors $w_s,w_t$. This concerns contrast. Positivity of another kernel does not suffice. Put
+\[
+D=11+9c(2\delta)-12c(\delta)
+ =\tfrac12\|3w_\delta+3w_{-\delta}-2w_0\|^2.
+\]
+If $D=0$ the vector vanishes. Taking inner products with every $w_t$ gives $3[c(t+\delta)+c(t-\delta)]=2c(t)$. This forces both the initial tie and every continuation. Conversely the initial and first shifted ties give $c(\delta)=1/3$ and $c(2\delta)=-7/9$. Thus under the shape assumptions on page 12 and this overlap premise, one exact scalar test suffices.
+\par
+The vector expression is the defect in the four-entry comparison on page 6. A weaker sufficient condition tests just the two signed lists $m(3e_\delta+3e_{-\delta}-2e_0)\pm e_t$ for arbitrarily large integers $m$. Their quadratic sums are $2m^2D+1\pm 2m[3(c(t+\delta)+c(t-\delta))-2c(t)]$. At $D=0$ both signs force the bracket to vanish.
+\sub{At finite precision}
+Cauchy--Schwarz bounds each recurrence error by $\sqrt{2D}/3$. Summing the sine solution of that recurrence gives $|c(k\delta)-\cos(k\theta)|\le k\sqrt D/2$. If the sign counts certify an interval for $\delta$ and $\theta$ of width $\Delta$ in radians, and $G_K$ is the largest gap between sorted values $-1,\cos(j\theta)$ for $0\le j\le K$, then monotonicity gives
+\[
+ \sup_t|c(t)-\cos t|\le G_K+K(\Delta+\sqrt D/2).
+\]
+For example, at assumed $D\le10^{-12}$ the saved rational calculation with 1,025 increments and $K=415$ gives an upper bound of $0.012948$. This is a hypothetical bound on contrast, with no measurement data.
+\sub{Another route from survival}
+If $M_h^n c(t)\ne0$ throughout $|t|,|h|<a$ and $c$ is continuous, varying the experiment along $(st,sh)$ from $s=0$ to 1 carries its initial positive sign throughout. Under the base conditions on page 10, dense attainable scores already exclude monotone jumps. The fourth study also derives continuity using restricted signed-list positivity and a path that would erase an interior distinction if the reference jumped.
+\source{Turn 4. The explicit cluster limit, endpoint path and error calculations are in the orientation study. Without an additional regularity or overlap premise, the finite and infinite tests differ.}
+
+\sect{13}{THE OPENING QUESTION}{One prediction in several formulations}
+Let $H$ be a time-independent self-adjoint Hamiltonian, $V(t)=e^{-iHt/\hbar}$ its unitary evolution, $P$ the measured projector and $\psi_0$ a unit initial state. Within this model the following calculations give one probability.
+\[
+ \boxed{\ p(t)=\langle V(t)\psi_0|P|V(t)\psi_0\rangle
+ =\Tr(P\rho(t))=\langle\psi_0|V(t)^\dagger P V(t)|\psi_0\rangle .\ }
+\]
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}p{.67\linewidth}@{}}
+\toprule
+\textbf{Description}&\textbf{Object carried through time or composition}\\ \midrule
+Schrödinger & $i\hbar\partial_t\psi=H\psi$ on the generator domain.\\
+Dirac & $\ket{\psi(t)}=V(t)\ket{\psi_0}$, independent of the coordinate basis.\\
+Position & $\psi(x,t)=\langle x|\psi(t)\rangle$ for a particle on the line.\\
+Momentum & $\widetilde\psi(q,t)=(2\pi\hbar)^{-1/2}\int e^{-iqx/\hbar}\psi(x,t)\,\dd x$.\\
+Heisenberg & $P(t)=V^\dagger P V$ keeps the initial state fixed.\\
+Density operator & $\rho(t)=V\rho_0V^\dagger$, so $i\hbar\dot\rho=[H,\rho]$.\\
+Propagator & $K(x,y;t)=\langle x|V(t)|y\rangle$. Integrate over $y$ against the initial wave function.\\
+Intermediate paths & $A_{fi}=\sum_j\langle f|V_2|j\rangle\langle j|V_1|i\rangle$ by inserting a complete basis.\\
+Born reading & $\Tr(P\rho)$ assigns the probability in the assumed measurement model.\\ \bottomrule
+\end{tabular*}
+\sub{Two different kinds of forgetting}
+For the realization $Q(t)=\exp(iXt/2)$, a known sequence of two rotations gives return amplitude
+\[
+ \cos(t/2)\cos(h/2)-\sin(t/2)\sin(h/2).
+\]
+Square after adding the two coherent alternatives. A classical random choice of the sign of $h$ instead gives an average of probabilities. These operations have different cross terms. The equal hidden shift in this session is the latter experiment.
+\sub{Separate systems require another premise}
+For independent systems one conventionally uses $\mathcal H_A\otimes\mathcal H_B$. A product state has amplitudes $a_i b_j$. The vector $(\ket{00}+\ket{11})/\sqrt2$ has a rank-two coefficient matrix and cannot factor that way. Single-orbit agreement establishes no tensor composition law or interactions.
+\source{Turn 1. These standard identities organize what the initial question asked to compile. Equivalence within a model does not prove that the model is physically necessary.}
+
+\sect{14}{THE MINIMUM RECORD}{From a return curve to Schrödinger}
+Set $p(0)=1$, $p(a)=1/2$ and $c=2p-1$. The operational law
+\[
+ \frac{p(t+h)+p(t-h)}2=p(t)p(h)+(1-p(t))(1-p(h))
+\]
+is precisely $M_hc(t)=c(t)c(h)$. The right side counts agreement for independent binary trials. The algebra itself needs only the scalar equality.
+\sub{The missing sign}
+Set $s(t)=c(t-a)$. Shifting the law by $a$ gives $c(t+2a)=-c(t)$. Applying it at $(t-a,h-a)$ and $(t,h)$ gives $c(t+h)=c(t)c(h)-s(t)s(h)$. A further shift yields $s(t+h)=s(t)c(h)+c(t)s(h)$. Thus $z=c+is$ multiplies under addition and $|z|=1$. The exact present probability gives $c$, leaving the sign of $s$ when $|c|<1$.
+\fig{twins}
+{\small\color{gray}The preparations $(1,\pm i)^T/\sqrt2$ give equal present probabilities. A common positive quarter rotation gives opposite certain outcomes. The eight-step check has five current readings and eight distinct future profiles. One additional bit is necessary and sufficient given the calibrated real curve.}
+\sub{Half the angle and the generator}
+On the real line put $\psi(t)=(c(t/2),\,i s(t/2))^T$. The double-angle identity gives $|\psi_1(t)|^2=(1+c(t))/2$. If $z$ is differentiable at zero, write $z'(0)=i\omega$. Then $z'=i\omega z$ by composition, and
+\[
+  i\hbar\dot\psi=-\frac{\hbar\omega}2X\psi .
+\]
+Conjugating the convention changes $+i$ to $-i$ and the sign of this Hamiltonian. Under the threshold theorem $\omega=\pi/(2a)$. A discrete step alone leaves frequency aliases and an unknown duration.
+\sub{When the plane is necessary}
+If unit vectors in any complex Hilbert space obey $|\langle w(t),w(u)\rangle|^2=p(u-t)$, the vectors at $0,2a$ are orthogonal. Their squared overlaps with $w(t)$ sum to $p(t)+p(t-2a)=1$. The orthogonal residual is zero. This forces the observed span to have complex dimension two under this pure-state transition rule.
+\source{Turns 1 and 3. The signed record, the complex plane and the three-dimensional space of general qubit density coordinates answer different questions. The full Born rule is not inferred.}
+
+\sect{15}{THE IRREDUCIBLE RELATION}{One equation generates every tie}
+The exchange matrix, the recurring scalar tie and the smallest nontrivial signed comparison all contain the same polynomial. This gives a compact description of what information a pooled state retains.
+\[
+ \boxed{\quad P(T)=3T^2-2T+3,\qquad P(U)=0.\quad}
+\]
+Record any finite collection of signed visits by $F(T)=\sum n_kT^k$, with $n_k\in\Z$. Negative exponents mean earlier times. Negative coefficients mean reversed entries. To compare two batches, subtract their records. The pooled vector difference is $F(U)v_0$.
+\sub{The exact equivalence}
+\[
+ F(U)v_0=0
+ \quad\Longleftrightarrow\quad
+ F(T)=P(T)H(T)\quad\text{for some }H\in\Z[T,T^{-1}].
+\]
+One direction follows from the operator equation. For the converse, shift the earliest index to zero. If the largest index is $m\ge2$, taking first coordinates and multiplying by $3^m$ forces the leading coefficient $n_m$ to be divisible by three, exactly as on page 6. Subtract
+\[
+ \frac{n_m}{3}\,T^{m-2}P(T).
+\]
+This keeps integer coefficients, removes the top term and preserves the vector relation. Repeat. The last two vectors $v_0$ and $v_1$ are independent, so the remainder is zero. Undo the shift. No assumption about the detector entered this reduction.
+\sub{What the quotient remembers}
+Thus finite signed histories with the same pooled state form the quotient
+\[
+ \Z[T,T^{-1}]/(3T^2-2T+3)
+ \ \simeq\  \Z[1/3]+2\sqrt{-2}\,\Z[1/3].
+\]
+Identify $(x,y)$ with $x+y\sqrt{-2}$ and $T$ with $(1+2\sqrt{-2})/3$. Forward and backward steps multiply by this number and its inverse. The image contains $1/3=1-(T+T^{-1})$ and $2\sqrt{-2}=3T-1$, which proves the displayed description. The quotient has infinitely many states. Its rational linear span has dimension two.
+\note{A detector respects every signed vector tie precisely when the sum of its readings depends only on this quotient. It suffices to respect the single four-entry relation at every translate. If it fails, the discarded preparation history can still affect the answer.}
+\source{New written synthesis. The polynomial is minimal over the rationals up to scaling, since its discriminant is negative. This result concerns the generated signed orbit, not all possible Obelisk models.}
+\sect{16}{REMOVING SIGNED PREPARATIONS}{What if only ordinary visits are available?}
+Drop the ability to prepare $-v_k$ and drop oddness of the detector. Keep visits $v_k$ for $k\in\Z$, repeats, and comparisons between equally long lists with equal vector sums. Let $|f_k|\le1$ and calibrate $f_0=1$, $f_1=1/3$. In this experiment the sharp batch size for forcing the cosine is \textbf{eight per side}.
+\sub{Why the polynomial changes}
+A difference of lists is now an integer Laurent polynomial $F$ whose positive and negative coefficients count the visits on opposite sides after cancellation. Equal length means $F(1)=0$. Equal state means $F=PH$ by page 16. Since $P(1)=4$, we have $H(1)=0$. Removing powers of $T$ and dividing by the monic factor $T-1$ shows that all such differences are multiples of
+\[
+ L(T)=(T-1)P(T)=3T^3-5T^2+5T-3 .
+\]
+Its translates compare two ordinary eight-entry lists,
+\[
+ 3v_{k+3}+5v_{k+1}=5v_{k+2}+3v_k .
+\]
+\sub{Why eight suffice}
+Write $T$ for the shift of a sequence. If the detector respects these comparisons then $L(T)f=0$, so $P(T)f$ is constant. Subtracting a constant $a$ from $f$ removes this constant because $P(1)=4$. The remaining recurrence has the independent solutions $x_k,y_k$. Hence
+\[
+ f_k=a+b x_k+d y_k,\qquad a+b=1.
+\]
+By density the maximum over the closed ellipse is $a+\sqrt{b^2+d^2/2}\le1$. Therefore $d=0$, $b\ge0$. The second calibration gives $a+b/3=1/3$, forcing $a=0$ and $b=1$. Without it even the constant detector $1$ respects every equal-length comparison.
+\sub{Why seven always miss a rival}
+At $T=-1$ every list difference is a multiple of $L(-1)=-16$. With at most seven entries per side its absolute value is at most fourteen. It must vanish. The alternating detector
+\[
+ f_k=\frac23+\frac13(-1)^k
+\]
+therefore passes every such comparison at every translate. Its first two values agree with the cosine, but $f_2=1$ instead of $-7/9$. The first eight-entry comparison separates them.
+\note{This is exactly the exceptional two-cycle on page 7. Equality of short ordinary batches leaves parity visible to the detector. A comparison of size eight removes that freedom.}
+\source{New written theorem. The cost counts visits per side, with all translates available. The signed experiment requires a reversal operation. The ordinary experiment instead supplies the first contrast as calibration.}
+\sect{17}{EVIDENCE AND LIMITS}{What survived the five attacks}
+\begin{tabular*}{\linewidth}{@{}p{.25\linewidth}@{\extracolsep{\fill}}p{.67\linewidth}@{}}
+\toprule
+\textbf{Input or choice}&\textbf{Deduction and its limit}\\ \midrule
+Static fields & Two admissible projections. They leave the exchange and sensor unspecified.\\
+\raggedright Port sentence and marked triple & Separation, a unique abstract third and its transported relation.\\
+\raggedright Ordered lift and two chosen encounters & A signed step, a quadratic invariant and an equal-order average of $I/3$. A projective output alone loses the lift sign.\\
+\raggedright Pooling through four signed entries & The detector reads the cosine on the orbit. Without pooling, the same signed evolution admits nonlinear detectors.\\
+\raggedright Real displacements and additional observations & Prime signs or one persistent tie with the specified order determine the continuum curve.\\
+\raggedright Pure-state transition model and clock & A two-state realization and an observed plane. The clock and generator outside the observed experiment are not uniquely determined.\\ \bottomrule
+\end{tabular*}
+\sub{Evidence by investigation}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rl@{}}
+\toprule
+\textbf{Saved study}&\textbf{Axiom reports}&\textbf{Representative checks}\\ \midrule
+1. Wave function &31&Sign repair, derivatives, plane\\
+2. Agreement &50&Continuation and ranking collision\\
+3. Threshold &79&Reflection, order, finite cycle sums\\
+4. Orientation &95&Hidden paths, recurrence, collision\\
+5. Third &28&Port criterion, signed evolution\\ \bottomrule
+\end{tabular*}
+\par\smallskip The reports overlap. They contain 133 distinct declaration names, including imported results. They are not a count of independent discoveries. The synthesis checked 115 manifest entries and inspected the saved axiom logs. The earlier native calculations include 13 verified requests in the fifth study. No new kernel build or native replay was needed to compare these records.
+\par
+Pages 7, 8, 16 and 17 connect the studies by written proofs and explicit calculations. The exact minor checks are finite controls. The spectral, density, general batch lower bound and selection arguments remain written mathematics. No physical measurement was made.
+\note{\textbf{The standard of proof.} Specify the observations and allowed futures. Exhibit equal records with unequal consequences. Prove the least repair in that menu. Identify the extra rule that lets a state stand in for its whole preparation history.}
+\source{The companion index links the five original studies, the verbatim transcript, saved receipts and the new checks. It distinguishes what was asked, what was assumed, what failed and what was proved.}
+\end{document}

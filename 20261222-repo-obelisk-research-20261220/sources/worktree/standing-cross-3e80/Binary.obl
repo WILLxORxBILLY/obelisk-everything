@@ -1,0 +1,10 @@
+model BinaryPorts {
+ case [k0, k1, k2, k3, k4]
+}
+read cross = [1, 0, 0, 0, 1]
+read fuse = [0, 0, 1, 0, 1]
+read retain = [1, 1, 1, 0, 0]
+read both = [0, 0, 0, 0, 1]
+prove force(both,1,retain,0)
+refute force(cross,1,retain)
+refute force(cross,1,fuse)

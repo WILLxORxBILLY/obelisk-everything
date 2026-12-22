@@ -1,0 +1,12 @@
+model Both {
+ case [aa,ab,ba,bb]
+}
+read a = [0,0,1,1]
+read b = [0,1,0,1]
+read i = change(a,b)
+read d = other(a,b)
+read u = other(d,i)
+refute build([a,b],[u,i],0)
+prove build([a,b],[u,i],1)
+prove build([u,d],[i],0)
+refute covers([u],i)

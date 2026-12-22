@@ -1,0 +1,6 @@
+model Tiny { case [a,b,c,d] }
+word w = word("X","Z","X","Z")
+s = enact(w,"sign")
+read x = [0,1,0,s]
+read id = [0,1,2,3]
+prove covers(id,x)

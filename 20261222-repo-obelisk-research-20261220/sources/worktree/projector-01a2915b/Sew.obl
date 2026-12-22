@@ -1,0 +1,27 @@
+# j pair, b sorted position, f and q store one of three branch labels.
+model Sew {
+  case [u0000, u0001, u0010, u0011, u0100, u0101, u0110, u0111, u1000, u1001, u1010, u1011, u1100, u1101, u1110, u1111]
+}
+read j = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read b = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read f = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read q = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+# edge is the witnessed positive comparison in Fusion.obl
+read edge = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read y = other(f,other(b,edge))
+read z = other(q,change(y,j))
+read i = other(j,y)
+read c = other(b,y)
+read backb = other(c,y)
+read backj = other(i,y)
+read backq = other(z,change(y,backj))
+read backf = other(y,other(backb,edge))
+read before = [j,b,f,q]
+read after = [i,c,y,z]
+read returned = [backj,backb,backf,backq]
+prove covers(before,after)
+prove covers(after,before)
+prove covers(returned,before)
+prove covers(before,returned)
+read branches = [y,z]
+refute covers(y,branches)
