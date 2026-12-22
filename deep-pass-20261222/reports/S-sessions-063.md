@@ -1,16 +1,16 @@
 # S-sessions-063
 
 ## What this pack is
-Five history files from the observatory folder, which is background only and in many ways not the right interpretation. They were described to me as Codex sessions. Only `add1` is clearly a Codex transcript. `C105` is an advisory session reading Codex and Claude work. `C111` is a research chat. `E1` and `E2` are Claude Code sessions. Dates: C111 and E1 are about Nov 11-13 (before Thanksgiving, so heavy salt). C105 is Dec 4-5. E2 is Dec 5. add1 is Dec 20.
+Five history files from the observatory folder. It is background only. My task called them Codex sessions. Only `add1` is clearly a Codex transcript. `C105` is an advisory session reading Codex and Claude work. `C111` is a research chat. `E1` and `E2` are Claude Code sessions. Dates: C111 and E1 are about Nov 11-13 (before Thanksgiving, so heavy salt). C105 is Dec 4-5. E2 is Dec 5. add1 is Dec 20.
 
 ## The algorithm
-No session in this pack states the Obelisk algorithm as a named procedure or runs it as one. What follows is what "Obelisk" was taken to be in each, and what was done with it. The nearest things to procedures are in add1 (047-049).
+No session here states or runs a named Obelisk algorithm. Below is what each worked on. The nearest things to procedures are in add1 (047-049).
 
 ## Session by session
 
 **C105 (Dec 4-5): the v5 cone geometry and its Codex/Claude lanes.**
-- Applied to: two fields (inside and outside a 45 degree cone), endpoint pairings I and II, heat laws, contacts at the cone surface, and lattice "arena" hosts (014, 015). Method: Lean proofs, finite simulations, rival hosts, forecasts fixed in advance.
-- Found: the pairing is invisible to endpoint totals and recovered by internal bands, but a plain table does the same (009). Apex exponent 2 inside only at 45 degrees under a sealed law (011). A block-chain proof means finite port readings cannot certify the cone against any linear rival (016). The first open question then rests on which rivals count (017). The pairing has not been shown to identify the slope (018). The memory search loses to a ledger (020).
+- Applied to: two fields (inside and outside a 45 degree cone), endpoint pairings I and II, heat laws, contacts at the cone surface,, and lattice "arena" hosts. The stated open question is in 015. Method: Lean proofs, finite simulations, rival hosts, forecasts fixed in advance.
+- Found: shape results are blind to the pairing and pairing results blind to the cone (014). The pairing is invisible to endpoint totals and recovered by internal bands, but a plain table does the same (009). Apex exponent 2 inside only at 45 degrees under a sealed law (011). A block-chain proof means finite port readings cannot certify the cone against any linear rival (016). The first open question then rests on which rivals count (017). The pairing has not been shown to identify the slope (018). The memory search loses to a ledger (020).
 - Supplied from outside: the field law, the coupling, what a cell records (001, 002), the contact law, the metric ("Euclidean", 013), and the rival class.
 - Corrections: fact/expression wording was Billy's after all (005). The "sealed cylinder" rival was the cone itself (008). "Any exchange hides A" was false (010). The exponents had been computed in v1 on Nov 14 (012). Holonomy needs a metric reading as well (022).
 
@@ -35,7 +35,7 @@ No session in this pack states the Obelisk algorithm as a named procedure or run
 - Applied to: records, comparisons, inquiry tasks, memory storage, `.obl` programs.
 - Found: a consequence is recoverable only if equal records give equal consequences (046). A comparison quotient (047). Under a symmetry condition the only operations are identity or one transvection (048). A backward inquiry search (049). It reports depths 2, 3, 6 and widths 98, 100, 102.
 - Supplied: the comparison and XOR assumptions, the task banks, host search and orchestration (051). Whether an interaction is invoked is not forced (048).
-- It admits incomplete reading; Billy's answer was to finish the job (053).
+- Reading was incomplete; Billy said finish the job (053).
 
 ## What changes or corrects, and latest
 The latest item is add1 (Dec 20). It frames the matter as record, participation and `.obl` (045, 050), with the self-generation of the obligation to continue still open (052). On cone physics the latest is E2 (Dec 5).
@@ -43,8 +43,8 @@ The latest item is add1 (Dec 20). It frames the matter as record, participation 
 ## Contradictions
 - Contact law: first "any exchange hides A", then "bounded contacts are welded" (010), then E2: bounded conductance flows to sealed (042).
 - C105 treats sealed versus welded as a choice; E2 calls it a crossover length (042).
-- C105 first calls a weighted table the ring result's exact rival, then says a table given the cone's weights has been given the cone, then lists it as an identity.
+- C105 calls a weighted table the ring result's exact rival, then withdraws that: the table has been handed the cone.
 - The C111 ruling that migration drives the cycle is contradicted by its own runs (028, 029).
 
 ## Not read or not settled
-I read all 7181 lines. Many tool blocks show only "not supported on your current device", so their content is absent. Files, PRs and repos named in the sessions were not opened or checked. All results are as the AI reported them. Much human-turn text in C105 is pasted agent output.
+I read all 7181 lines. Many tool blocks show only "not supported on your current device", so their content is absent. Files, PRs and repos named in the sessions were not opened or checked. Results are AI reports. Much human-turn text in C105 is pasted agent output.

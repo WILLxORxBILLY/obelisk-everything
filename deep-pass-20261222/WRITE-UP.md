@@ -69,7 +69,7 @@ The notebook page has the same move in its simplest form. Under "Model Calls" it
 - **The 32-word test:** most likely the demand to list the 32 words with their definitions (Q31). It is in 16 of the 150 saved session files. The full list is in `reports/A-obl-000.md`.
 - **The Dec 8 message:** found in the original print of that conversation (Q14).
 - **`CANON.md` and `obelisk-core`:** both are the algorithm. Core runs the test, and `CANON.md` is the loop around it. They are not its origin, because the test was already proved in v5.
-- **"v6 has no running version":** v6 holds the proof. A search of its program files found only two game scripts that look for such pairs in their own cases (`engine/games/check.py`, `response_game.py`). The general program is `obelisk-core`, in another folder.
+- **"v6 has no running version":** v6 holds the proof. A word search of its program files for "collision" found only two game scripts (`engine/games/check.py`, `response_game.py`), and neither is a general program for the test. The general program is `obelisk-core`, in another folder. The v6 documents are being read now.
 
 ## The Codex recovery count
 
