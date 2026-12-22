@@ -1,0 +1,24 @@
+# Specialization to the eight preparations in Support.obl. Read in order 000,...,111.
+# x is D(6,10), y is D(7,10), z is D(9,10).
+model Reduced {
+ case [s000,s001,s010,s011,s100,s101,s110,s111]
+}
+read x = [0,0,0,0,1,1,1,1]
+read y = [0,0,1,1,0,0,1,1]
+read z = [0,1,0,1,0,1,0,1]
+read blank = other(x,x)
+read writer = other(x,y)
+read release = change(writer,z)
+read restore = other(writer,release)
+read nextZifWriterTaken = other(z,writer)
+# Equality is tested separately against the full guard calculation.
+refute covers(blank,z)
+prove covers(z,z)
+prove force(blank,0,z,"free")
+prove force(writer,1,restore,"free")
+prove force(restore,1,nextZifWriterTaken,1)
+prove force(release,1,nextZifWriterTaken,0)
+prove force(blank,1,z,"infeasible")
+prove build([x,y,z],[writer,z],0)
+refute build([x,y,z],[restore,release],0)
+prove build([x,y,z],[restore,release],1)

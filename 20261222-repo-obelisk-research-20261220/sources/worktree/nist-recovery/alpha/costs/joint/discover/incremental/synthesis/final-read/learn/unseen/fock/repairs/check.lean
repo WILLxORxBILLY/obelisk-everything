@@ -1,0 +1,15 @@
+import Obelisk
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.LinearAlgebra.Dimension.Constructions
+#check LinearMap.finrank_le_finrank_of_injective
+#check LinearMap.finrank_range_add_finrank_ker
+#check Module.finrank_pi
+#check Module.finrank_fintype_fun_eq_card
+#check LinearMap.domRestrict
+#check LinearMap.ker
+#check LinearMap.mem_ker
+#check LinearMap.ker_subtype
+#check LinearMap.ker_eq_bot
+#check LinearMap.prod
+#check LinearMap.finrank_range_le
+#check Module.finrank_prod

@@ -1,0 +1,60 @@
+model Cuts {
+ case [c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c26]
+}
+read b3 = [0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1]
+read b4 = [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1]
+read b5 = [0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+read b6 = [0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1]
+read w7 = other(b3,b4)
+read w8 = other(b3,b4)
+read w9 = change(b3,b4)
+read w10 = other(w8,w9)
+read w11 = other(w7,b5)
+read w12 = other(w10,b5)
+read w13 = change(w10,b5)
+read w14 = other(w12,w13)
+read w15 = other(w11,b6)
+read w16 = other(w14,b6)
+read w17 = change(w14,b6)
+read w18 = other(w16,w17)
+read retain1 = w18
+read cancel1 = w15
+read b21 = [0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1]
+read b22 = [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1]
+read b23 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read b24 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read w25 = other(b21,b22)
+read w26 = other(b21,b22)
+read w27 = change(b21,b22)
+read w28 = other(w26,w27)
+read w29 = other(w25,b23)
+read w30 = other(w28,b23)
+read w31 = change(w28,b23)
+read w32 = other(w30,w31)
+read w33 = other(w29,b24)
+read w34 = other(w32,b24)
+read w35 = change(w32,b24)
+read w36 = other(w34,w35)
+read retain2 = w36
+read cancel2 = w33
+read b39 = [0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+read b40 = [0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1]
+read b41 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read b42 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read w43 = other(b39,b40)
+read w44 = other(b39,b40)
+read w45 = change(b39,b40)
+read w46 = other(w44,w45)
+read w47 = other(w43,b41)
+read w48 = other(w46,b41)
+read w49 = change(w46,b41)
+read w50 = other(w48,w49)
+read w51 = other(w47,b42)
+read w52 = other(w50,b42)
+read w53 = change(w50,b42)
+read w54 = other(w52,w53)
+read retain4 = w54
+read cancel4 = w51
+refute covers([retain1,retain2,retain4],cancel1)
+refute covers([cancel1,cancel2,cancel4],retain1)
+prove covers([cancel1,cancel2],cancel4)

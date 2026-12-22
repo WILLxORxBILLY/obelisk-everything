@@ -1,0 +1,240 @@
+@ What survives an exchange?|OBELISK   /   FOUNDATIONS|P01–26    F01–05    P53–55|Extension.lean · Synthesis.lean · four-cell-transfer/Canonical.lean · frontier/Profiles.lean
+!The decisive question is whether two histories that look the same now can ever be told apart later. Once the permitted continuations are fixed, this question determines the least information worth keeping.
+A four-letter experiment makes the issue concrete. Compare “is” with two occurrences of “isn’t” and one of “both”. The five-symbol table returns two signed totals. They tell us that the experiment is active. Why should it carry a weight of nine?
+*intro
+The answer comes from asking which further histories can return to their starting class. In the signed model there are exactly nine distinguishable classes for this experiment and one for its complement. Counting each class once gives the normalized response 9/10. A different law of continuation can give the same static comparisons and a different count.
+#What this study adds
+The Four-Cell Theorem determines the alphabet table. A new one-row criterion determines when the very same silence decoder remains correct at every length. A second proof composes that result with the return count and the detector theorem. In this construction the signed detector equation becomes a conclusion.
+#What remains a choice
+The port axiom supplies a nonreturning exchange orbit in a nondegenerate frame. Linking a particular row of the decoder to that orbit is an extra condition. The signed history model, the allowed continuations and the decision to count their returning classes all matter.
+@ The question behind the reductions|01   /   RECOVERY|P01–13    P23–24|forcing/README.md · Cohen.lean · RecoveryForcing.lean · v6 core/Obelisk/Recovery.lean
+The first question asked how many types six axioms need. One may suffice. Four named objects in one type give six pairwise inequalities. Each can fail independently. But one type can conceal the information in four constants, and one sentence can conceal an entire conjunction.
+#The exclusions change the problem
+The early proposals tried a unique opposite, a distinction lost on repetition and a triangle-free orientation. They respectively encode a two-element carrier, a collapse and an order. Each answers a different question. The instruction to remove numbers, words, shapes, predicates, ordering, coordinates, angles and ratios rules them out as silent additions to the starting data.
+In this paper a symbol is notation in the proof. A named record, a choice of representative or an observable is always introduced at a stated level. The two named exchanges are targets to recover. A permutation that writes both swaps into its definition merely records the requested answer.
+#The recovery theorem
+Let R retain part of a history and let T be a target. A function of R can recover T on the observed range precisely when
+>R(x) = R(y)    ⇒    T(x) = T(y).
+If T differs, the pair is a complete obstruction. Otherwise assign each observed value its unique target. For a family of continuations C, the coarsest sufficient record is the profile of all answers.
+>x ≡ y    ⇔    every c in C gives the same answer on x and y.
+This is the sense in which a distinction can be irreducible. It is relative to a specified class of questions. A finer record preserves unnecessary detail. A coarser record merges an explicit witness.
+#Two meanings of forcing
+Logical necessity asks what holds in every allowed model. The Cohen construction takes a collision on a single trial, grants independent copies, and projects finite partial assignments onto patterns of agreement and disagreement. It can meet prescribed countably many dense requirements. Independence is an input to the amplification. The original collision already proves failure of recovery.
+@ How charge can emerge|02   /   OTHERNESS|P10–14    P28–44|second/Changes.lean · second/Realization.lean · ChargeRefinements.lean · Lift.lean
+!There are two entry points. One starts from the repository’s charge table. The other constructs a copy of that table by comparing distinctions. The assumptions differ.
+#Starting with comparisons
+Treat a distinction as an unordered pair of different endpoints. Allow disjoint pairs. Relative to one pair, all others fall into three classes under arbitrary renaming that preserves the reference pair. They are identical, overlapping or disjoint. Call these I, O and D. This classifies pairs relative to a pair without selecting a four-point universe.
+The classes themselves cannot be multiplied to recover endpoints. An overlap followed by an overlap can end at the original pair, an overlapping pair or a disjoint pair. Instead retain the change between classes. A change records which class memberships differ. Impose the requirement that a chain report exactly its endpoint change.
+>Δ(i,j) + Δ(j,k) = Δ(i,k)
+*charge
+Every two nonempty changes share a possible middle class. Hence every product occurs in a chain, so the requirement fixes the entire operation. In set notation it is symmetric difference. The three nonempty changes and the empty change form the Klein group. The even-parity encoding uses three places with two independent bits.
+#Starting with charge
+In the v6 table, two charges are other precisely when distinct and both active. The neutral one has no other. Its table rows separate all charges. The row of a fusion is the pointwise disagreement of its parents’ rows. One mark picks a square-sign refinement. Moving every active charge by some allowed symmetry singles out the quaternion choice. Other markings admit dihedral choices.
+The four charges, the four names and the four representatives of signed pairs occupy different roles. Equal cardinality provides no preferred identification. A three-bit count for reversible substitutions never established a minimum for the whole theory.
+@ The single port sentence|03   /   ONE TYPE AND ONE OPERATOR|P17–20|axiom/One.lean · axiom/Axiom.lean · axiom/Derive.lean · axiom/Unbounded.lean
+Take one sort of ports and one ternary operation. Write S(a,b,x) as S_ab x. Coincident anchors skip the operation. Equality belongs to the underlying logic. With the following abbreviations the session’s candidate sentence is
+>F(S_xy(G(L_p z))) = S_(Fx,Fy)(R_q z)    ⇔    b = c  or  z = a.
+#The complete scope of the sentence
+Choose b and c each different from a. Let F and G be the exchanges anchored at a,b and a,c respectively. Allow either order independently in those two abbreviations. Choose p and q independently from b and the responses S_(t,Ft)(Gb) with t different from a and b and the response different from a.
+Write M_p = S_(a,S_bp a). For p different from b, let L_p = S_ab M_p and R_p = M_p S_ab. If p equals b both are the identity. Apply the same convention to q. Composition acts right to left. Quantify over all such choices and all x,y,z. The table and equality suffice to expand every abbreviation.
+#Why one sentence does so much
+When the other anchors coincide the equality enforces consistency. When they differ, disagreement away from the common anchor excludes certain returns. From the law and three distinct ports one obtains involution, symmetry of anchors, their exact fixed set, reciprocity and transport.
+>S_ab(S_cd x) = S_(S_ab c,S_ab d)(S_ab x)
+In particular a fourth answer d = S_ab c trades the role of probe with c. The reciprocal exchange S_cd sends a to b. The exclusion in the longer sentence rules out a finite first return by a prime-cycle argument. A transport identity alone would leave finite alternatives.
+!Three distinct ports are required. A singleton satisfies the sentence vacuously. An identity table works on a pair. No result here establishes absolute syntactic minimality or derives this sentence from bare otherness.
+@ Two responses called neither|04   /   INCIDENCE AND MEMORY|P14–20|consequences/Partner.lean · consequences/Readout.lean · consequences/Countermodel.md · incidence/README.md
+Take i, o and e distinct. Put d = S_io e and name o, i, e, d temporarily is, isn’t, both and neither. The exchange S_io fixes o,i and trades e,d. Its reciprocal S_ed fixes e,d and trades o,i. Their composition J reverses both pairs and has no fixed port anywhere in the model.
+>J² = id            J S_xy = S_xy J    ⇔    Jx = y     (x ≠ y)
+This expresses incidence through commutation. It also separates a simultaneous reversal from the two individual exchanges. Iterating a single double swap yields only that swap and identity.
+#The four-charge answer can hide a history
+For comparison, a charged completion rule can give the same fourth label to three different responses. In the rational chart i, o, e are infinity, zero, one. The fourth responses have coordinates −1, 2 and 1/2. The full port sentence excludes their collapse. The chart represents answers already distinguished by the operation.
+Three exchanges of the initial frame generate histories. Cancel adjacent repetitions. The two probes starting at −1 and 2 distinguish every reduced history on the generated rational line. No single rational probe works for all histories. The two outputs retain equal charge to one another. Even a final charge table for every rational input misses the translation by six. Two ports can store far more than two bits.
+#Which geometry follows?
+In the real harmonic model the boundary ports represent boundary rays. An interior ray is recovered from its entire partner action. Distinct constructions with the same action represent the same ray. This gives an incidence description before a distance is chosen.
+The broader axiom admits a countermodel where two different interior maps share two endpoint pairings. Rational generation also leaves real completion open. Positive Hermitian forms give a Lorentz cone in a later representation. Negative curvature of a chosen projective metric and a curved spacetime are separate claims. Neither follows from the four names.
+!The distinction between equal charge and equal port is the first instance of the recovery theorem. Replacing one by the other loses exactly the evidence that the history experiment uses.
+@ Where a sign first matters|05   /   SIGNED HISTORIES|P14    P20–24    F02|bridges/Partners.lean · consequences/Quarter.lean · bridges/Collections.lean · bridges/Minimum.lean
+Start with a symmetric, irreflexive encounter. Keep both viewpoints (x,y) and (y,x). Reversal is exchange of viewpoints. Any reversible record with a displayed endpoint maps to the encounter of its displayed endpoint and that of its reverse. This map is unique if it must preserve the display and reversal. A preferred partner for each isolated point is unnecessary.
+#One construction of the four names
+Give each of two slots the choices here, there and whole. Omit the all-whole record. Reverse here and there simultaneously, leaving whole fixed. The eight surviving records form four opposite pairs. Choose representatives a, b, s, t in the following order.
+~Name|First slot|Second slot|Representative
+~is|here|whole|a
+~isn’t|whole|here|b
+~both|here|here|s
+~neither|here|there|t
+Swapping slots gives X. Reversing the second gives Z. On names they are the two commuting swaps. On records the two orders differ by joint reversal C. Thus XZ = CZX and (XZ)² = C. Representing reversal by additive negation gives XZ = −ZX. The sign remembers something the names forgot.
+#Where addition enters
+Now permit commutative combination and make reversal the additive inverse. The free signed collection has four generators. The coordinates below count their signed occurrences. They supply no distance on ports. Fill a whole slot both ways or erase a filled slot in turn and reverse the sum.
+>H(a,b,s,t) = (−s−t, t−s, a+b, a−b)            H² = −2I
+In this display letters stand for multiplicities. On generators H sends a to s+t and b to s−t. Among additive maps commuting with the two specified actions, least support plus two visibility requirements on a real detector at a+s select H up to overall reversal. A floor at the baseline lets one test suffice. Both selection arguments have hypotheses beyond bare exchange.
+@ Why agreement can fail to compose|06   /   THE THREE-BLOCK TEST|P52–53    F03–04|grouping/Threshold.lean · transfer/Commutator.lean · three-port-test/Witness.lean · four-cell-transfer/Mismatch.lean
+Suppose two experiments give the same three replies, one block at a time. Must their joined replies go silent together? In the general grouping theorem the hypotheses are reversible blocks, silent diagonal and empty comparisons, plus a reference that realizes every individual reply.
+#The cancellation profile
+Retain for each reply exactly the continuations that silence it. Transfer of silent triples from either slot into the reference is necessary and sufficient for an exact silence-detecting recoding with one join law. To see the mechanism, append a closer to a joined pair. Transfer that silent triple. The joined representatives and the representative of the join now share a closer. The resulting minimal code carries a unique abelian operation. Reversing the comparison takes the inverse.
+#Three different failure tests
+~Experiment|What it preserves|What can fail
+~Whole-history adjustment|Atomic readings and all zeros|Equal partial replies can have different totals
+~One-register commutator|Every operation is reversible|Two matched replies need not cancel
+~Three-port switch|All pair tests and copying|The first mismatch can occur at three
+For the commutator XPX⁻¹P⁻¹ with full reference coverage, transfer reduces to centrality of the replies. A chain of two reversible register operations realizes a central determinant shift. This constructs an admissible implementation. Other programs on the very same port table fail.
+#The correction that changes the answer
+The three-output program compares −t, −a, a+t at s with −b, s, −b+s at a. Individual replies match. The first join is silent and the second is active. Yet at a alone its single letters produce seven replies. It also declares a against s+t active. The atlas requires silence on that two-cell test.
+!This is a counterexample in the class of exchange programs. It cannot be a counterexample in the five-symbol atlas model. Restricting what a decoder sees changes the theorem.
+@ The rectangle that fixes the sign|07   /   FOUR CELLS|P53    F04|transfer/FiveReplies.lean · transfer/Rigidity.lean · transfer/rigidity.py · four-cell-transfer/Canonical.lean
+Emit one of five symbols per ordered pair of signed letters. For two words, list the rectangular array in row order. A common decoder receives only that list. Give it no row breaks, dimensions or probe identity. Require correct atlas silence on every rectangle of at most four cells.
+*grid
+#The last entry
+The reference row a can print every symbol. The samples a, b, −b, s, −s have distinct single-letter cancellers. This both forces at least five symbols and calibrates the alphabet when exactly five are allowed. Diagonal zeros, row and column cancellation, and comparison of a two-letter word with itself determine the signs except for one orientation.
+Use A for the emission at (a,b) and B for that at (a,s). Compare the rectangle (a,s) against (b,t) with the single row a against b,t,s,−b.
+>as × bt     A    −B    B     ?              a × bts(−b)     A    −B    B    −A
+If the missing cell were −A both lists would be identical. But the first experiment is active and the second silent. Therefore (s,t) emits A. A single global renaming is the only freedom in the 64 signed entries. Reversing the s,t orientation survives every test of at most three cells. The repository’s finite audit records 128 failures among 4,096 two-by-two cases.
+#Three conclusions with different scopes
+The table admits an all-length decoder. Its two signed totals transfer silence. If replies themselves use a common flat decoder and equality at the reference survives continuation of signed bags, just the two-cell reference cancellations already give transfer. In contrast, a yes/no decoder can pass all four-cell tests and reject every longer list. The next theorem resolves this last ambiguity under one-row conditions.
+@ One row controls every length|08   /   NEW THEOREM|F04–05    NEW|Extension.lean · base, kernel_in, row_exact, extension    /    four-cell-transfer/Mismatch.lean
+!Keep the Four-Cell Theorem’s hypotheses. Suppose the original decoder’s silent words at a depend only on the signed bag and form an additive subgroup K closed under H. Then the same decoder works for all words if and only if no nonzero multiple of b is in K.
+#Proof
+For a signed bag x write u = x_b and v = x_s − x_t. Its reference profile is (u,v). Four-cell correctness places a and s+t in K. Their signed combinations are exactly the bags of zero profile. Thus every such bag is silent at the reference.
+Suppose instead that x in K has nonzero profile. Filling and reversed erasure act on the profile by (u,v) ↦ (−v,2u). The subgroup therefore contains the combination on the left below.
+>2u x − v Hx      has profile      (2u² + v², 0).
+Subtract the bag of that profile supported on b. What remains has zero profile and already belongs to K. So (2u²+v²)b lies in K. Its coefficient is positive, contradicting the stipulated nonreturn. The converse follows by applying the all-length atlas test to n copies of b with sign.
+#Why a single row is enough
+The Four-Cell Theorem identifies a global relabeling of the emission table. Print any rectangle’s flattened output as an a-row by replacing each symbol with its reference sample. The decoder receives exactly the same list. Zero profile of that row is equivalent to atlas silence of the rectangle. The argument works for every length, including empty words.
+#Where the number two first reappears
+The coefficient in the eliminating combination comes directly from H² = −2I. It appears again as a count on the next page. Here it certifies that an extra silent profile would create a period. No numerical readout was supplied to the decoder.
+The nonreturn condition has real content. Reduce the two signed totals modulo five and accept when both residues vanish. Every test through four cells passes because each total has magnitude at most four. The reference kernel is H-stable, yet five copies of b go silent. This last witness is a direct written calculation.
+@ Why the count is nine|09   /   RETURNING PROFILES|P54    F02–05|frontier/Recover.lean · frontier/Returns.lean · frontier/Profiles.lean · Synthesis.lean
+Let D record silence on the signed group. A move fixes the empty bag and keeps each difference silent against its image difference. From z and v retain all sums F(z)+G(v) over two such moves. Record, for each x, which continuations w land x+w in that set. Histories with the same answers share a profile.
+#Counting each returning profile once
+A profile returns if every continuation has some positive repetition that restores the profile. The repetition may depend on the continuation. In the atlas model the reachable subgroup is generated by z, Hz, v, Hv. Profiles are exactly its cosets. At finite index all profiles return. At infinite index some continuation has infinite order, so none returns.
+>α = (Jz) · v       β = H(Jz) · v       N(z,v) = 2α² + β²
+Here J denotes the signed complement (−b,a,−t,s) on multiplicities, distinct from the port involution. The dot is a signed coefficient match used in the proof. The index calculation evaluates the count of profiles. Replacing two by three would still recognize every zero, but would give the wrong cardinalities.
+#Work the example in the quotient
+Take z = a and v = 2b+s. Set each generator of the reachable subgroup to zero. The first two give a = 0 and t = −s. The third gives s = −2b. The fourth, Hv = −a−b+2s−2t, gives −b+4s = 0. Eliminating a, t and s leaves precisely 9b = 0.
+*nine
+The complementary input is −2a+t. Its reachable subgroup has index one. The two counts give 9/(9+1). This also explains why “nine” here counts distinguishable continuation classes. It carries no claim about the nine questions of a different recursion.
+@ Two routes to the same detector|10   /   THE SYNTHESIS|P21–24    P53–54    F02–05|Synthesis.lean · frontier/Descent.lean · reduction/Count.lean · atomic-exchange/Bridge.lean
+The screenshot’s exchange once looked like a second axiom. The return construction supplies a particular detector satisfying that equation. The equation then classifies all real readings in its class. Existence by construction and classification by an identity have different logical directions.
+#Route I   /   Finite calibration
+Grant the signed words and four-cell test. Give the reference the subgroup and H-closure of page 9. For three distinct ports let T = S_ie S_io. Add just this implication about the relation between the two experiments.
+>n b silent at a    ⇒    Tⁿ(o) = o
+The port orbit is injective in n. Its only return is zero. The one-row criterion now makes the original decoder correct at all lengths. This link compares observations across two models. It is a genuine premise and in this setting has the force of the nonreturn condition.
+#Route II   /   Silence directly
+Start on signed bags with H. Require self-silence, symmetry and detectability of every nonempty label. If x, y and w are silent at z, require the following to be silent there too.
+>x − y + H(x − w)
+The closure gives subtraction and H-stability. The repository’s descent theorem proves that these conditions determine exactly the atlas silence relation. This route omits the alphabet and its test rectangles. It requires a universal closure rule instead.
+#Where the routes meet
+Both determine the same relation D on the same group. Count its distinct returning profiles once each. Their number N obeys the full signed exchange for all labels, and hence the reduced exchange. For nonzero label and input the complementary denominator is nonzero. The response is a squared complex overlap.
+!The proof has no independent real detector law among its premises. Neither route derives its starting conditions or the choice of observable from bare otherness.
+@ One arbitrary input remains|11   /   QUANTUM RECONSTRUCTION|P21–24    F02|atomic-exchange/Atomic.lean · atomic-exchange/SharpProbe.lean · reduction/Key.lean · reconstruction/Sectors.lean
+For a fixed label z let [x] denote a real reading. Its inside sum joins signed inputs. Its outside sum adds readings. The all-pairs law and its restriction below have exactly the same real solutions.
+>[x+y] + [x−y] = [z+Hx] + [z+Hy]
+>[x+e] + [x−e] = [Hx] + [z+He]        e in {0, a, b, s, t}
+#Why the five probes work
+The empty probe gives [z] = [0]. Put Q(x) = [x] − [0]. Then Q(Hx) = 2Q(x) and Q(−2x) = 4Q(x). Each letter forces a constant second difference along that letter. Mixed second differences become separately affine and invariant under negative doubling. Taking another difference removes an active direction and divides its scaling factor by −2. Induction forces the mixed differences to be constant.
+This gives quadratic pooling and removes the extra label shift. Four fixed probes chosen independently of the label always admit a rival real reading for some nonzero label. Independent probes admit an alternating sign construction. Dependent probes miss a quadratic cross term. The minimum concerns this test scheme. The first input is still arbitrary.
+#What is reconstructed
+For z nonzero, the centered reading is a real multiple of the squared amplitude of the complementary direction. The detector labeled z is silent on z. Its responding direction is the antipode of z. In normalized notation, for the profile count and v nonzero,
+>N(z,v) / (N(z,v) + N(z,Jv)) = |⟨antipode(unit z), unit v⟩|².
+The same formula holds for any active real solution after baseline subtraction. The common scale cancels. Constants do not give a normalized prediction. A capped count min(N,2) preserves the entire 4-by-4 integer table but fails the empty probe by 4 versus 2. Matching the names alone is insufficient.
+The earlier linear reconstruction singled out Hermitian observables under a stated comparison rule. Mixing gives the Bloch ball in that representation. Interpreting this normalized number as an experimental probability requires a physical measurement model.
+@ Three ways to copy|12   /   INFORMATION AND TORSION|P25–26    F01–02|copy/Batches.lean · refinement/Whole.lean · refinement/Optimal.lean · signed-batch/README.md
+!Keep three actions distinct. Repeating a formal difference adds it to itself. Fusing copies scales each input and its label. Making an independently accessible copy preserves access to the original.
+At label both, the inputs is and is+both can carry the other charges Z and X. Doubling the label and contents fuses them to neutral. Every fixed fused size greater than one loses some distinction in the raw signed quotient. An arbitrary number of identical reports cannot distinguish a collision.
+#Two ways to recover the raw distinction
+For positive batch sizes, retaining the separate comparisons at the correspondingly copied labels is faithful exactly when the greatest common divisor is one. Two consecutive sizes suffice. At a fixed original label, signed combinations allow a different test.
+>R[x] = [2x] + [2x] − [3x] = 2[0] − [x]           R² = id
+The centered contributions have weights 4+4−9 = −1. A fixed-label signed recipe preserves every comparison uniformly exactly when its signed coefficient sum is nonzero and its signed square sum is a unit. With sizes at least two, three terms and seven input occurrences per argument are minimal. This is why one equality and two batches can both be sharp.
+#Stable observation deliberately forgets
+Let R_z denote the subgroup of signed exchange relations. Let L_n copy inside brackets. The following two tests agree.
+>Some n > 0 has L_n D in R_(nz)    ⇔    some k > 0 has kD in R_z.
+Stable equality kills finite-order differences. If k repetitions vanish, k internal copies suffice uniformly when k is odd or divisible by eight. Otherwise the sharp uniform guarantee is 2k. At each fixed label a least successful copy size works simultaneously for every stable comparison. Its positive multiples are exactly the successful sizes. Across all labels no finite menu suffices.
+Real readings already discard torsion. The proof about five probes classifies real solutions. It does not identify the unsaturated integral presentations. A faithful reversal and a stable quotient solve different information problems.
+@ What a crossing can reveal|13   /   OBSERVATION AND CONTROL|P11–16    P21    P45–47|RecoveryForcing.lean · Context.lean · Quantum.lean · dynamics/Derivation.lean · bisection/Bit.lean
+The initial charge reading can agree on two preparations that give opposite certain outcomes after a common crossing. For that pair, knowing every relative crossed answer leaves exactly simultaneous reversal. Fix one absolute answer to remove this ambiguity. This is the simplest example of the value of a common reference.
+#The complementary direction
+In the calibrated complex four-endpoint model, the initial reading gives the two diagonal entries. Two signed contexts recover the sum and difference of the off-diagonal entries. Thus three complete charge responses recover every entry of the two-by-two matrix. Deleting any one admits the opposite eigenstates for its missing direction.
+~Retained responses|Lost distinction
+~X and Z|Opposite Y eigenstates
+~Y and Z|Opposite X eigenstates
+~X and Y|Opposite Z eigenstates
+The states (1,i)/√2 and (1,−i)/√2 agree on component magnitudes. Their Y answers are opposite. Full tomography here concerns alternative experiments on identically prepared states. It does not reconstruct a matrix from one trial.
+#Dynamics needs a clock
+Choose the signed quaternion lift and a differentiable real motion preserving the cyclic products. The differentiated constraints leave three rates, expressed by a unique pure quaternion generator K with derivative Kx−xK. The exchange algebra constrains a permitted motion. A time parameter and differentiability were separately admitted.
+In the stated rotation subgroup, restrict to finite-order actions commuting with an exchange F. A square root of F exists just when every binary homomorphism on that subgroup kills F. Indefinite subdivision removes the nontrivial binary obstruction entirely. Dense approximation need not realize exact roots.
+#The related port identity
+With partner J on ports, set M_x = S_(x,Jx), E(x) = M_x o and T_x = M_x M_o. Transport gives T_x² = T_(E(x)). Squaring is compulsory here. An available half-step requires an appropriate preimage or another implementation. This distinction returns in computation.
+@ Expression, execution and memory|14   /   OPERATIONS|P28–31    P45–52|computation/Fan.lean · composition/Collapse.lean · execution/Residual.lean · reversibility/Balanced.lean
+The opening attachment compared very small formal systems and categorical quantum mechanics. The useful question was what each system silently grants. In a categorical presentation, sequential and parallel composition, adjoints, compact structure and a basis-dependent copying operation have separate jobs. A short list of symbols does not supply those jobs for free.
+#Three active charges
+Finite networks of otherness constraints with shared ports, reference roles and hidden witnesses can implement every finite Boolean truth table. Two active charges preserve parity and cannot implement NAND. The result concerns representation in a constraint language. The network supplies persistence by using a port again. The parent’s prior-art discussion also removed any basis for claiming novelty for Boolean universality here.
+#The operation that breaks a pooled equivalence
+The signed possibility model balances is-or-isn’t against both-or-neither. But the expressible squaring reply sends o,i to o and e,d to i. Requiring the balance after this reply and every fixed exchange collapses informative yes/no detectors. In the register model a reversible copier exists. Demanding preservation of the pooled tests restricts execution. Quantum no-cloning concerns another specification of evolution.
+#A whole network can forget
+Sequential updates are undone in reverse order when the controls survive. For simultaneous substitution, the three-register map applying each other pair to its remaining target is an involution. Four registers can instead send two different complete inputs to the same answer.
+>F(a,b,c,d) = (S_cd a, S_cd b, S_ab c, S_ab d)
+For this feedback example one retained port suffices and no finite-valued supplement suffices on the whole domain. For arbitrary locally reversible updates, saving a set of registers guarantees recovery for every permitted rule exactly when it intersects every directed control cycle.
+Finally a total evaluator U that executes every unary expression would have to execute x ↦ J(U(x,x)). At its own code that contradicts the fixed-point-free partner. Expressibility, uniform evaluation, physical execution and reversible cleanup demand different evidence.
+@ A silence table cannot choose a join|15   /   CONTINUATION|P54–58    F03–05|continuation/Shear.lean · continuation/Probe.lean · continuation/Transport.lean · recursive-probe/Separation.lean
+The number nine depended on adding histories in a particular way. The continuation study varied that operation on the same underlying points. It preserved the original charge and fusion readings, static silence, uniform copying, reversal, H as a point map, sums of silent pairs and all combinations in the b,s plane.
+#One experiment, unbounded answers
+For even k the family gives the following count on the same named experiment, a against bbs. The parameter belongs to the proof of the rival models.
+>N_k = 1 + 2(2+k)²
+~Choice of k|−2|0|2|4
+~Returning classes|1|9|33|73
+The two-cell question “Is a silent against s followed by t?” selects k = 0 within this family. That is the very comparison that excluded the three-output switch. One test exposes different hidden assumptions in two different models. It does not classify every possible join.
+#Static agreement and displacement
+A static table tells whether two already identified histories are silent. A word test first constructs a history using a join and then asks a question about it. The instruction to evaluate s followed by t supplies information about composition. H as a point map can stay fixed while the expression s+t changes meaning.
+In the recursive comparison model [x,y] asks whether two answers differ at a probe. Relative agreement at every such probe is well defined. But [s,t] has answers 0,0,1 against a,b,s in the indicated live convention. No ordinary signed history realizes that row. Completing the space of questions can create a question that no history represents.
+#The distinction that survives synthesis
+A fixed four-cell experiment includes the rule for composing its words. The same values on preexisting objects do not supply that rule. This is why the finite calibration route and the unbounded family coexist without contradiction.
+@ Two different nines|16   /   RECURSIVE OTHERNESS|P56–73|self-reference/README.md · minimum-nine/README.md · unique-partners/README.md · extension-test/README.md
+One model permits arbitrary signed repetitions. In another, a question is its pattern of binary answers. Comparing questions pointwise by disagreement is addition modulo two. Comparing twice with the same question erases it. This is true even when questions can become probes.
+>[b,[b,x]] = x               a + b = c    ⇔    b + c = a    ⇔    c + a = b
+A finite additive quotient of pure disagreement has size a power of two. It cannot be the nine-class quotient of the signed example. A permutation of nine questions can nevertheless have a nine-step orbit. An orbit length and a quotient cardinality are different invariants.
+#How a nine-cycle enters
+A live production consists of x, y and their disagreement, with a positive comparison between x and y. Beyond a single triple the minimum-nine search required connectedness, distinct rows, equal live degree and live generation of every point. Its minimum has nine questions, unique up to renaming in that class. A stronger unique-partner condition recovers these tests. Other models let several pairs yield the same child or force every eligible production through a hub.
+#What survives a round trip
+In the binary model a comparison with a production supplies a local representative. The round trip between productions is identity or zero. Survival of one nonzero distinction detects compatibility. Global distinguishability need not imply local survival. With compatible families fixed, possibility and necessity can be tested across maximal alternatives. Retention by an update is an additional prescription.
+~Nine extended by one production|Placements|Transport
+~No mutually silent triple|18|Cyclic
+~A mutually silent triple exists|54|Includes a swap
+The 72 placements refer to a specified completion. Matching silent partners around triples can permute the starting production. In later studies a single derived nine leaves a fourfold ambiguity. Paired readings can recover a source restriction that either loses. This is another instance of testing recovery by common fibres.
+@ An answer need not carry its origin|17   /   CONTEXT AND AVAILABILITY|P68–94    P49–52|extension-test/roles/ · retention/README.md · roundtrip/README.md · Reader.html, parent continuation P74–94
+The remainder of the parent thread pursued the same issue at another level. It asked when a distinction carries evidence of the process that produced it. These results refer to the finite recursive models developed there. The numbering in the examples identifies rows in those models.
+#Production
+The relation a+b=c is symmetric between its participants under binary disagreement. Designating c as a later product is extra structure. A parent-exchanging symmetry can fix the child. No repeated interrogation of that child distinguishes the parents. One can ask whether a result lies in a generated family while still being unable to identify which event produced it.
+In the positive production model a successful finite branching expression can be rearranged into a single chain with the same occurrences and result. The existence of a derivation therefore need not force two independently realized branches to encounter one another. Positive-only production, rules for unanimous returns and local renewal were studied as extra consistency conditions.
+#Participation
+A comparison may affect a result differently in different contexts. In the eighteen-context study, the same question 127 yielded the same changed result 45 in four contexts. Keeping the input and output together still leaves ambiguity. Another interaction can record the missing distinction in relationships among existing questions. The comparison data need not compel that interaction to take place.
+#Availability
+The late work distinguishes a possible connection, a recognizable completion, a surviving report and a compulsory encounter. A symmetric availability rule can leave both all and none possible. A third question constructed from two questions need not be independent. Repeated indistinguishable reports cannot provide a new distinction unless their sources can still be compared.
+!The parent’s last correction withdrew consumption as a primitive. Discarding an operand, retaining it, copying it and scheduling a next event are operational choices. The symmetric relation among the participants can be stated before making any of those choices.
+@ What is irreducible here?|18   /   MINIMA AND LIMITS|P01–26    F01–05    P27–94|The code and source map accompany this paper. P denotes parent messages. F denotes messages in this fork.
+There is no single ranking of axiomatic costs across all possible languages in this record. The results below are minima for specified experiments. Their lower bounds use different rival models.
+~Target|Minimum or obstruction|Scope
+~Port language|One ternary table suffices|A nondegenerate frame is extra
+~Four-charge identity|Two binary answers|Calibrated probes on that table
+~Reduced history|Two rational probes|Three frame exchanges
+~Boolean universality|Three active charges|Shared constraint networks
+~Tomography|Three complete responses|Subsets of the signed contexts
+~Exact aggregation|Three matched blocks|General reversible model
+~Transfer with stable row|Two cells suffice|Matched replies share a flat decoder
+~Identify signed table|Four cells, five symbols|Flat atlas silence tests
+~Real exchange|Five fixed probes|Label-independent scheme
+~Faithful signed batch|Three terms, seven copies|No singleton, fixed original label
+#The strongest conditional chain
+Otherness can present a charge algebra. Exchange can carry a signed distinction. Signed words with the calibrated table can recover silence at arbitrary length under the one-row condition. Counting returning profiles turns that silence into the specific quadratic detector. Complementary normalization yields its qubit overlap.
+#The precise gap
+The original charge observations do not specify the continuation law or an observation protocol. Within the model the port orbit supplies a witness against periodicity. Why should silence of b-repetitions imply a return of that same orbit? This is a sharply stated question about a relationship between observations. The new implication makes the dependency explicit.
+The positive conclusion is substantial. Once that link and the remaining stated inputs are supplied, the calculation no longer requires a separately postulated signed detector equation, numerical weight or amplitude formula. Recovering every theorem of Obelisk from one primitive remains open.
+@ Finite memory or the full atlas|19   /   CONSEQUENCE OF THE SYNTHESIS|F01–05    WRITTEN PROOF|Extension.lean, theorem extension · frontier/Returns.lean, theorem continuation · audit.cjs
+!Under the four-cell and reference subgroup hypotheses of page 9, the original decoder is correct at every length exactly when the reference has infinitely many distinguishable continuation profiles.
+#The argument
+For a bag x take its answers to “Is x+w silent at a?” over all w. Two bags have identical profiles exactly when their difference belongs to K. Subgroup closure proves one implication. For the other, use the continuation that undoes one of the two bags. Thus the profiles are the cosets of K.
+If no nonzero multiple of b lies in K, the multiples of b all have distinct profiles. Page 9 then gives the full atlas. Conversely suppose n b is silent for some positive n. In the quotient by K the four-cell tests kill a and identify t with −s. Only b and s remain. Closure under H gives
+>0 = H(n b) = n(s−t) = 2n s      in the quotient.
+Every coset therefore has a representative with fewer than n copies of b and fewer than 2n copies of s. At most 2n² profiles remain. This proves the alternative. The infinite set here concerns the reference across all words. The finite count N(z,v) concerns a different quotient for each fixed pair.
+#Why each qualification matters
+Allowing a periodic kernel preserves every small test. The modulo-five example has only 25 profiles. Without H-closure a decoder can accept precisely when 5α+β vanishes. A list of at most four symbols can satisfy that equation only when both totals vanish. All b multiples remain distinct. Yet b followed by five reversed s letters is falsely silent at a. Its transformed profile (5,2) exposes failure of H-closure.
+#What has actually been reduced
+The original nonreturn condition can be stated without naming b. No finite classification of the reference histories suffices for every continuation. This statement still quantifies over a chosen family of continuations. An infinite port carrier by itself does not guarantee that an observer retains even one of its distinctions.

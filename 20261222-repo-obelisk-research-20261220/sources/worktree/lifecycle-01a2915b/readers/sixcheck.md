@@ -1,0 +1,38 @@
+# The same two positions repair the square and the permutation
+
+A written deduction in the chosen one-minority network. [Independent raw crossing checks](sixcheck.py) · [Output](sixcheck.log). No native certificate or claim that the network, word or choice of refinement was forced.
+
+## Which data survive?
+
+Use [FourStates.Bq](../../../obelisk-v7/core/ObeliskV6/Bridges/FourStates.lean#L123), a permanent pivot per edge and mixed-parity permission. [Cycle](../../context-1220/Cycle.md#L39) proves that the advancing frame-free four-phase requires odd order and a potential changing by ±1 per step. Thus every closed vacancy walk has even length. On the fixed vacancy and even majority parity slice of seven sites the labels are
+
+    V = E₆ / ⟨1₆⟩,   Eₙ = even binary vectors of length n.
+
+The fifteen nonzero points have unique two-site representatives. This same quotient was already obtained by [six-site cuts](../../session-01a267da/Synthesis.md#L221), with different operations. Intersection parity B descends and is nondegenerate since the radical on E₆ consists of constants. The raw half-weight square fails on complements at size six, as [Local](../../local-01a289f0/README.md#L32) explicitly warned. At eight it descends.
+
+**Classification.** In V₈ take the subspace with last two bits equal and forget those two. Its linear sections over V are exactly
+
+    s_A[x] = [(x,y,y)],   y = A·x,   |A| odd,   A taken modulo complement.
+    s_A* q₈ = q_A[x] = |x|/2 + A·x   mod 2.
+
+Indeed, fixing the raw first six bits leaves a unique representative above x, and total even parity forces the last two to agree. Addition forces y linear on E₆. Complement covariance requires y(1₆)=1. Two functionals agree precisely when their masks differ by a constant. Conversely each such rule descends. Polarizing the half-weight gives B. Since any two refinements differ by a linear functional, these sixteen distinct sections give every refinement. Equivalently apply each section in a frame chosen by A·x=0, with both ancillary values zero. Appending literal 00 to *arbitrary* representatives is ill-defined.
+
+For a pair ij, q_A=1 precisely on same-side pairs. Ten unordered 3+3 cuts give six negative squares. Six 1+5 cuts give ten. The 3+3 choice is additional structure. For A=123 the pairs 14,25,16,35 in that order give the split basis a₁,a₂,b₁,b₂ of [v7](../../../obelisk-v7/core/ObeliskV6/Bridges/Games/LagrangianSquare.lean#L5). All four are null, and only the two indicated dual pairs meet oddly. The nine bosons are the cross edges of K₃,₃. A bosonic Lagrangian is exactly a perfect matching because independent orthogonal pair classes must be disjoint and the sum is the complementary pair. The six matchings, indexed by S₃, intersect in one edge exactly across opposite permutation parities. These are the two families of three lines. Each within-side transposition exchanges the families. That identifies the incidence geometry. To recover the v7 product signs one also needs its multiplication convention.
+
+## What can execute a turn?
+
+For r=ij, x+B(x,r)r exchanges bits i,j. Every fixed legal return word is an affine permutation of majority bits by [transport](../../descent-3e80-ports/Proof.md#L33). Each step exchanges a token with the vacancy. Every closed walk in the phase-compatible graph therefore gives an even permutation on tokens. An affine map equal to a transvection on the entire slice fixes zero there, so its offset vanishes modulo complement. The S₆ action on V is faithful since it acts faithfully on pair supports. Thus **no one word performs even a single such transvection** on the full seven-site slice. Returning to the same phase also requires length divisible by four. Intermediate phase changes are allowed.
+
+Use K₂,₇ with hubs 0,1 always pivots and starting vacancy 0. The potential is 1 on hubs, 0 on leaves. Four-step circuits 0,i,1,j,0 generate all three-cycles containing 1, hence the alternating group on the eight tokens. Undo the known offsets by walking to a target's predecessor, squaring its crossing, and reversing the approach by triple crossings. That toggles just the targeted majority bit and the minority. Total high-bit parity is unchanged on even length walks, so after all majority corrections the minority also returns. For each π∈S₆ execute π on data and (78) to the power parity(π) on the extra positions. This is an even permutation. It sends s_A[x] to s_{πA}[πx]. The equal spectator **values** return, although their formal token names can switch. Within-side transpositions preserve the chosen section and cross-side ones transport it to another section.
+
+For example the vacancy walk 0217081707080 implements (12)(78). The [check](sixcheck.log) gives all fifteen words and verifies each on 512 raw starts, both minority values with majority even labels. It enumerates 360 and 20,160 loop permutations respectively. These are existence witnesses. The order-nine minimum applies to adding positions to this fixed six-slot encoding under the all-start frame-free phase requirement. It does not classify arbitrary encodings.
+
+## Why this is a word obstruction
+
+* Allowing extra equality information and conditional control changes the problem. On K₂,₅ with sensor edge 1–2, compare its tokens. If unequal toggle both by two targeted squares, otherwise do nothing. This realizes that transposition on values. By conjugating with even loops any pair is accessible. A selector using only named permissions and the common phase cannot distinguish the slice.
+* Even without this sensor, under the complex linear span of all slice-preserving return permutations on K₂,₅ the obstruction disappears. Even translations are available, so Fourier averaging gives each character projector. Via B the nonzero characters are the fifteen pairs, a single A₆ orbit. Sandwich returns by those projectors to obtain every matrix unit within the orbit, using [Descent §4](../../descent-3e80-ports/Proof.md#L112). Thus the algebra is ℂ ⊕ M₁₅(ℂ) and contains each odd permutation operator. Membership supplies neither an individual word nor a physical coherent controller.
+* A basis permutation of these 16 records supplies neither a signed multiplication on labels nor a choice among the [64 coherent mod-four reflection assignments](../../whole-board-01a290db/Derivation.md#L39). The latter have four frame orbits. Their number is unrelated by this argument to the cardinality of V₈. The full quadratic module [CodePair](../../../obelisk-v7/core/ObeliskV6/Forms/CodePair.lean) and [RamondSign](../../../obelisk-v7/core/ObeliskV6/Forms/RamondSign.lean) also carry subgroup and sign data unavailable from pair incidence alone.
+
+## Provenance and limits
+
+Read Cycle and Derivation, the model, transport, projection and coherent results of Descent, and selected source definitions and statements in the four linked frozen Lean files. Screened 1,278 user and assistant messages across four primary rollouts, inspecting relevant passages including [01a266e7, 31614 and 31781](codex://threads/01a266e7-3e80-7882-aeef-aa69f9fac4bc), [01a290db, 5513 and 7010](codex://threads/01a290db-219f-7a70-8ab0-31f8737c689f), [01a289f0, 404 and 873](codex://threads/01a289f0-00d6-74c3-a43b-8905d026f5dc), and [01a267da, 19680](codex://threads/01a267da-5bd6-7c51-bf2e-f64102058b6e). Searched local Markdown for six-bit complements, spectator swaps and K₂,₇ variants. The quotient, failed raw square, return permutations and Fourier argument have direct predecessors. I found no exact predecessor for their joint section and word calculation in this screen. This was targeted reading and a message screen, not a full transcript or priority review.

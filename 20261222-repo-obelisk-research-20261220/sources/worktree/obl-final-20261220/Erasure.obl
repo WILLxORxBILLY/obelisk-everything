@@ -1,0 +1,33 @@
+model Erasure { case [r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15] }
+read XY = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1]
+read XZ = [0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0]
+read XQ = [0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0]
+read YZ = [0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0]
+read YQ = [0,0,1,1,1,0,0,1,0,0,0,0,0,0,0,0]
+read ZQ = [1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read cY = [1,1,0,1,1,1,1,0,0,1,0,1,0,0,0,0]
+read h = change(cY,YQ)
+read p = other(h,other(cY,other(ZQ,YZ)))
+read released = other(YQ,h)
+read toZ = other(XZ,other(p,released))
+read toQ = other(XY,h)
+read toX = other(XQ,p)
+read q = [ZQ,YZ,toZ,toQ,toX]
+read small = [0,0,0,1,1,0,0,0,0,1,0,1,0,0,0,0]
+read large = [0,0,1,2,2,3,3,1,4,1,4,1,1,1,2,2]
+prove covers([XZ,XQ,YZ,YQ,ZQ,small],q)
+prove covers([XZ,XQ,YZ,YQ,ZQ,q],small)
+prove covers([XY,XQ,YZ,YQ,ZQ,small],q)
+prove covers([XY,XQ,YZ,YQ,ZQ,q],small)
+prove covers([XY,XZ,YZ,YQ,ZQ,small],q)
+prove covers([XY,XZ,YZ,YQ,ZQ,q],small)
+prove covers([XY,XZ,XQ,YQ,ZQ,small],q)
+prove covers([XY,XZ,XQ,YQ,ZQ,q],small)
+prove covers([XY,XZ,XQ,YZ,ZQ,small],q)
+prove covers([XY,XZ,XQ,YZ,ZQ,q],small)
+prove covers([XY,XZ,XQ,YZ,YQ,small],q)
+prove covers([XY,XZ,XQ,YZ,YQ,q],small)
+prove covers(large,q)
+prove covers(q,large)
+refute covers(small,q)
+refute covers(q,small)

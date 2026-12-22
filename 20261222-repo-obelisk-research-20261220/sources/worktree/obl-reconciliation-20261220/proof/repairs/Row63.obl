@@ -1,0 +1,7 @@
+model Repair63 { case [w0,w1,w2,w3] }
+read differ = [0,0,1,1]
+read direct = [0,1,0,1]
+read unit = [1,1,1,1]
+read indirect = change(differ,other(unit,direct))
+read errindirect = other(indirect,[0,0,1,0])
+prove force(unit,1,errindirect,0)

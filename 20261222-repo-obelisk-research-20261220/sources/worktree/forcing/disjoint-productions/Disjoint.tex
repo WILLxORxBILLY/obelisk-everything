@@ -1,0 +1,128 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.98in,bottom=0.96in,headsep=17pt,headheight=18pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,hyperref}
+\definecolor{ink}{HTML}{102C43}
+\definecolor{sea}{HTML}{006559}
+\definecolor{mint}{HTML}{008473}
+\definecolor{copper}{HTML}{AB4822}
+\definecolor{flame}{HTML}{CE5823}
+\definecolor{muted}{HTML}{435C70}
+\definecolor{grid}{HTML}{CAD9DF}
+\definecolor{pale}{HTML}{E8F5F1}
+\definecolor{cream}{HTML}{FBF2E7}
+\definecolor{blue}{HTML}{226ACC}
+\definecolor{plum}{HTML}{784CAA}
+\definecolor{rose}{HTML}{B42E64}
+\hypersetup{pdftitle={Obelisk | Can recursion force disjoint productions?},pdfsubject={A single rule for comparison and return},pdfpagemode=UseOutlines,colorlinks=true,linkcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.8pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.19}\renewcommand{\baselinestretch}{1.025}
+\makeatletter
+\def\ps@folio{\def\@oddhead{\vbox{\hbox to\textwidth{\color{sea}\sffamily\bfseries\small OBELISK\quad\color{muted}\mdseries PRODUCTIONS\hfill\hyperlink{one}{Hub}\quad/\quad\hyperlink{two}{Rank}\quad/\quad\hyperlink{three}{Switch}\quad/\quad\hyperlink{four}{Count}}\vskip6pt\color{sea}\hrule height .7pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\vbox{\color{muted}\hrule height .35pt\vskip 6pt\hbox to\textwidth{\sffamily\small Research note\quad/\quad 17 December 2026\hfill\color{ink}\bfseries\thepage\quad/\quad4}}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{folio}
+\newcommand{\head}[4]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#2. #3}{b#1}{\sffamily\small\bfseries\color{copper}#2\quad /\quad\MakeUppercase{#4}\par}\vspace{3pt}{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\raggedright #3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\panel}[2]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#2}\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\law}[1]{\panel{pale}{\centering$\displaystyle #1$\par}}
+\newcommand{\trail}[1]{\par\vfill{\color{sea}\hrule height .5pt}\vspace{3pt}{\raggedright\small\color{muted}\textsf{\textbf{Proof record}}\enspace #1\par}}
+\newcommand{\captiontext}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\kpair}[2]{[#1,#2]}
+\begin{document}\color{ink}
+\newcommand{\D}{\mathrel{\sim}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\oR}{\mathcal O}
+\newcommand{\cl}{\mathcal L}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Span}{\operatorname{span}_{\Z}}
+\newcommand{\op}{\mathbin{\oplus_k}}
+\head{one}{01}{The Unavoidable Hub Theorem}{Fixed probes, unrestricted recursion}
+\textbf{No amount of recursion forces two eligible productions to share nothing.} This remains true in arbitrarily large examples even if all three members of each production may be composite.
+
+\sub{What counts as a production}
+Grant the recursive comparison rule $B([a,b],p)=B(a,p)\oplus B(b,p)$ with symmetric comparison and silent diagonal. Identify questions that answer alike everywhere. The designated questions $S$ serve as probes. The terms they generate form a space $W$ of response profiles. Write $+$ for disagreement.
+
+A production consists of two parents and their output. It is eligible if the parents never both answer silently on a probe in $S$. Equivalently, exactly one of the three answers is silent at each probe. A designated production uses members of $S$ throughout. Coverage means each designated question occurs in such a triple. Disjointness concerns profiles, even when expressions differ.
+
+\sub{Why arbitrary new parents cannot escape}
+Suppose a covered system contains $h$ live with every other designated question. Every designated triple contains $h$, since the probe $h$ needs one silent member. Thus every $u\ne h$ in $S$ has a mate $v=u+h$ in $S$.
+
+Now take \emph{any} eligible triple of terms. At $h$ let $y$ answer silently and $x$ answer live. For every mate pair,
+\law{B(x,u)\oplus B(x,v)=1,\qquad B(y,u)\oplus B(y,v)=0.}
+Where $x$ is silent, $y$ must be live. Its two readings coincide, so it is live on both. Thus $y$ agrees with $h$ on every original probe and hence every recursive probe. Every eligible production contains the same profile $h$.
+
+\panel{cream}{A single mutually live pair already generates a counterexample. The two parents and their disagreement form three mutually live profiles. Only zero remains, and the only eligible triple of distinct profiles uses all three.}
+\trail{Lean checks \code{Obelisk.Disjoint.unavoidable} for unbounded terms. It uses the mate property derived above. Even repeated or inactive terms cannot evade the shared profile.}
+
+\head{two}{02}{The Six Dimension Theorem}{What a change of probes can recover}
+\textbf{A finite completed space admits a covered choice of probes with disjoint designated productions exactly when its binary dimension is at least six.} Here we allow selecting a subsystem. Its probes need only span that subsystem.
+
+Comparison extends bilinearly and is alternating by symmetry and the silent diagonal. It is nondegenerate because a profile silent on every generator is zero. These facts follow from the response rule.
+
+\sub{Why four dimensions cannot suffice}
+Each eligible designated triple is the nonzero part of a two-dimensional plane. Its members are mutually live by testing on themselves. Two disjoint triples span four dimensions since their planes meet only at zero. Across triples, each member is silent with exactly one member of the other. Label matched members $a_i,b_i$.
+
+Each matched pair answers identically on all six members. Thus $a_i+b_i$ is silent on their entire span. Two of these sums are independent, since the planes have zero intersection. The orthogonal complement of the four-dimensional span therefore has dimension at least two. Nondegeneracy gives the lower bound six.
+
+\sub{How to construct the witness}
+Label nine questions modulo nine. Make each silent with itself and its two neighbors, live everywhere else. The three residue classes modulo three are disjoint eligible triples. The nine rows are distinct. A dependence with coefficients $c_i$ requires
+\law{c_{i-1}+c_i+c_{i+1}=\sum_j c_j\quad\text{for every }i.}
+Subtracting adjacent equations gives $c_{i-1}=c_{i+2}$. Every period-three pattern works. The kernel has dimension three, so the rows span six dimensions.
+
+In any nondegenerate alternating space choose a nonzero vector and a live partner. Their plane is nondegenerate. Split off its orthogonal complement and repeat. Matching three such pairs embeds the nine-question example into any space of dimension at least six. One can start with any prescribed live pair and its output.
+
+\trail{Written proof. Dimension counts independent answer profiles. It is derived from the table. The construction chooses probes and does not force that choice.}
+
+\head{three}{03}{The Seven Shared Questions Theorem}{Two uses of the same recursive space}
+In any nonzero finite completion choose $h\ne0$. Designate
+\law{H=\{h\}\cup\{u:B(h,u)=1\}.}
+These probes span the space. Any vector silent with $h$ is the sum of two vectors live with $h$, by adding a fixed live vector twice. Every pair $u,u+h$ of live vectors forms an eligible triple with $h$. By page one these are all eligible triples, since the other two members must be live at $h$. In dimension $d$ there are $2^{d-2}$ such triples. Even adjoining every available live partner leaves the hub compulsory.
+
+\sub{The switch at dimension six}
+Use the nine-cycle from page two and set $h=0$ in the cycle labels, where label $0$ means a nonzero profile. Seven questions already belong to $H$. Recover both missing ones in one layer, $1=[4,7]$ and $8=[2,5]$.
+
+\begin{center}
+\begin{tikzpicture}[x={(2.35cm,0cm)},y={(0.85cm,1.22cm)},z={(0cm,0.75cm)},font=\sffamily\bfseries]
+\foreach \a/\b/\c/\d in {0/0/0/0,1/0/1/0,2/0/2/0,3/1/0/-0.35,4/1/1/-0.35,5/1/2/-0.35,6/2/0/0,7/2/1/0,8/2/2/0}{
+\coordinate (p\a) at (\b,\c,\d);}
+\foreach \a/\b in {0/1,1/2,2/3,3/4,4/5,5/6,6/7,7/8}
+\draw[muted,densely dashed,thick] (p\a) -- (p\b);
+\draw[muted,densely dashed,thick,rounded corners=8pt] (p8) -- (3,2,0) -- (3,0,-1.2) -- (0,0,-1.2) -- (p0);
+\foreach \a/\b/\c/\col in {0/3/6/sea,1/4/7/plum,2/5/8/blue}{
+\draw[\col,line width=2pt] (p\a)--(p\b)--(p\c);
+\draw[\col,thick] (p\a) .. controls +(0,0,1) and +(0,0,1) .. (p\c);}
+\foreach \a in {0,...,8}\node[circle,fill=ink,text=white,minimum size=19pt] at (p\a){\a};
+\foreach \a in {1,8}\node[circle,fill=copper,text=white,minimum size=19pt] at (p\a){\a};
+\end{tikzpicture}
+\end{center}
+\captiontext{Colored rows give the three productions. Dashed links join silent neighbors. Dark labels are retained probes, orange labels are generated. Each arch closes one triple.}
+
+\textbf{Seven is optimal.} Each designated triple sums to zero, so at most two of its members are live with any given $h$. The three triples together contribute at most six live members and possibly $h$ itself. This bound applies to a nine-cycle against any such $H$.
+
+\trail{The switch retains seven, sets aside 26 of the 33 hub probes and introduces two. Keeping every old probe would retain the obstruction. The display has no geometric role in the proof.}
+
+\head{four}{04}{The Thirty Six Productions Theorem}{Counting all recursive candidates}
+\textbf{Exactly 36 unordered triples of completed profiles pass the nine-cycle probes. Only three consist entirely of designated questions.}
+
+\sub{Where the freedom comes from}
+Name the members of a proposed production $x,y,z$. At each probe the only allowed answer columns are
+\law{(0,1,1),\qquad(1,0,1),\qquad(1,1,0).}
+Each designated triple of probes sums to zero. Its three columns must therefore sum to zero. That happens exactly when it uses each column once.
+
+Conversely, choose any permutation of the three columns on each of the three designated triples. Each answer row is realizable. Indeed, the three triple sums are the complete list of independent linear constraints by page two. The allowed rows form a six-dimensional space and all six dimensions are attained by recursive profiles. The three rows are distinct and sum to zero, so each is the disagreement of the other two.
+
+\law{\frac{(3!)^3}{3!}=36}
+The denominator forgets which member was called $x$, $y$ or $z$. A designated triple must partition the cycle into three consecutive silent neighborhoods of length three. Only the three residue classes do so.
+
+\sub{What has been decided}
+\panel{pale}{For covered systems of distinct profiles the fixed-probe obstruction is exact. A hub blocks every pair of disjoint eligible recursive productions. Without a hub, the Disjoint Frames Theorem already supplies two designated productions. Allowing arbitrary recursive parents never changes this verdict.}
+
+If eligibility is dropped, two disjoint mutually live triples already exist in dimension four by taking two orthogonal live planes. Each is silent throughout on the other plane, which explains why this simpler construction fails the probe test.
+
+\trail{The count and threshold are written proofs. \code{audit.py} enumerates candidate triples in dimensions two through eight in even steps, compares both probe choices in dimension six, and checks all 63 choices of hub against the nine-cycle.}
+\end{document}

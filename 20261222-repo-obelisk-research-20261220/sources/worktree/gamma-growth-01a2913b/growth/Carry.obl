@@ -1,0 +1,18 @@
+model CarryCell {
+  port [A, B, C]
+  compare([[A, B], [A, C]])
+  case 4
+}
+read stored = [0, 1, 0, 1]
+read incoming = [0, 0, 1, 1]
+read local = [stored, incoming]
+read next_bit = other(stored, incoming)
+read next_carry = change(stored, incoming)
+prove force(local, 0, next_bit, 0)
+prove force(local, 1, next_bit, 1)
+prove force(local, 2, next_bit, 1)
+prove force(local, 3, next_bit, 0)
+prove force(local, 0, next_carry, 0)
+prove force(local, 1, next_carry, 0)
+prove force(local, 2, next_carry, 0)
+prove force(local, 3, next_carry, 1)

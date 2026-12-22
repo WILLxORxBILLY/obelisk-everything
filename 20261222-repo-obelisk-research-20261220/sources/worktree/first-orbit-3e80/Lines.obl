@@ -1,0 +1,29 @@
+# 03: Metric-free shared-port commutator witnessing, quadratic Borel escape, star multiplicity & sovereign enactment
+model StarAndSharedPorts {
+  port [A = [1, 0], B = [0, 1], C = [1, 1]]
+  compare([[A, C], [B, C]])
+}
+
+# Fourth boundary port S attached at C to form a 3-star junction witness without altering the 3-node AC/BC star
+port S = port(1, -1)
+
+# Active 2-end lines on metric-free integer direction ports (CommRing Z, zero Euclidean inner product)
+line e_ac = line(A, C)
+line e_cb = line(C, B)
+line e_ca = line(C, A)
+line e_cs = line(C, S)
+line e_ba = line(B, A)
+
+# Witnessing junction [e_ac, e_cb] at shared port C:
+# - Common-port 3-star witness e_cs attaches to C -> omega = 0, sq = 0
+# - Off-port 3-triangle witness e_ba bridges {B, A} -> omega != 0, sq = omega^2 > 0
+w_star = witness(e_cs, e_ac, e_cb)
+w_tri  = witness(e_ba, e_ac, e_cb)
+
+# Paid quadratic compilation eliminates shared port C to form 2-end line {A, B} (cost = 1)
+line e_ab = compose(e_ac, e_cb)
+
+prove witness(e_cs, e_ac, e_cb)
+refute witness(e_ba, e_ac, e_cb)
+prove compose(e_ac, e_cb)
+refute compose(e_ac, e_ca)

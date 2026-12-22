@@ -1,0 +1,30 @@
+# The six legal ordered unequal pairs, in cycle order.
+model Handed { case [s01,s02,s12,s10,s20,s21] }
+word ax = word("iX")
+word ay = word("iZ")
+word cz = word("-J")
+word dx = word("X")
+word dy = word("Z")
+word dz = word("J")
+word ia = enact(ax,"inv")
+word ib = enact(ay,"inv")
+word ic = enact(cz,"inv")
+word ix = enact(dx,"inv")
+word iy = enact(dy,"inv")
+word iz = enact(dz,"inv")
+read rotor = [
+ enact(enact(ax,ay,ic),"sign"),enact(enact(ax,cz,ib),"sign"),
+ enact(enact(ay,cz,ia),"sign"),enact(enact(ay,ax,ic),"sign"),
+ enact(enact(cz,ax,ib),"sign"),enact(enact(cz,ay,ia),"sign")]
+read square = [
+ enact(enact(dx,dy,iz),"sign"),enact(enact(dx,dz,iy),"sign"),
+ enact(enact(dy,dz,ix),"sign"),enact(enact(dy,dx,iz),"sign"),
+ enact(enact(dz,dx,iy),"sign"),enact(enact(dz,dy,ix),"sign")]
+read mover = [0,1,0,1,0,1]
+read zero = [0,0,0,0,0,0]
+read discrepancy = other(rotor,mover)
+prove force(zero,0,discrepancy,0)
+prove covers(rotor,mover)
+refute covers(square,mover)
+prove force(square,0,mover,"free")
+prove force(square,1,mover,"free")

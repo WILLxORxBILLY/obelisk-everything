@@ -1,0 +1,66 @@
+model Decision {
+ case [c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20,c21,c22,c23,c24,c25,c26,c27,c28,c29,c30,c31,c32,c33,c34,c35,c36,c37,c38,c39,c40,c41,c42,c43,c44,c45,c46,c47,c48,c49,c50,c51,c52,c53,c54,c55,c56,c57,c58,c59,c60,c61,c62,c63,c64,c65,c66,c67,c68,c69,c70,c71]
+}
+read unit = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read target = [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1]
+read x0 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1]
+read x1 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read x2 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read x3 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0]
+read x4 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1]
+read x5 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+read x6 = [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+read x7 = [0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]
+read x8 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0]
+read zero = other(unit,unit)
+read q15 = other(unit,change(x8,other(unit,zero)))
+read q16 = other(zero,change(x4,other(zero,q15)))
+read q17 = other(unit,change(x6,other(unit,zero)))
+read q18 = other(unit,change(x5,other(unit,zero)))
+read q19 = other(q18,change(x4,other(q18,q17)))
+read q20 = other(q19,change(x3,other(q19,q16)))
+read q21 = other(unit,change(x5,other(unit,zero)))
+read q22 = other(q21,change(x8,other(q21,zero)))
+read q23 = other(zero,change(x3,other(zero,q22)))
+read q24 = other(q23,change(x2,other(q23,q20)))
+read q25 = other(unit,change(x7,other(unit,zero)))
+read q26 = other(zero,change(x4,other(zero,q25)))
+read q27 = other(unit,change(x6,other(unit,zero)))
+read q28 = other(unit,change(x5,other(unit,zero)))
+read q29 = other(q28,change(x4,other(q28,q27)))
+read q30 = other(q29,change(x3,other(q29,q26)))
+read q31 = other(unit,change(x7,other(unit,zero)))
+read q32 = other(q31,change(x5,other(q31,zero)))
+read q33 = other(q32,change(x4,other(q32,zero)))
+read q34 = other(zero,change(x3,other(zero,q33)))
+read q35 = other(q34,change(x2,other(q34,q30)))
+read q36 = other(q35,change(x1,other(q35,q24)))
+read q37 = other(zero,change(x5,other(zero,unit)))
+read q38 = other(q37,change(x4,other(q37,unit)))
+read q39 = other(unit,change(x3,other(unit,q38)))
+read q40 = other(unit,change(x5,other(unit,zero)))
+read q41 = other(unit,change(x7,other(unit,q40)))
+read q42 = other(zero,change(x5,other(zero,unit)))
+read q43 = other(q42,change(x4,other(q42,zero)))
+read q44 = other(q43,change(x3,other(q43,q41)))
+read q45 = other(q44,change(x2,other(q44,q39)))
+read q46 = other(unit,change(x7,other(unit,zero)))
+read q47 = other(unit,change(x5,other(unit,zero)))
+read q48 = other(q47,change(x4,other(q47,q46)))
+read q49 = other(unit,change(x6,other(unit,zero)))
+read q50 = other(unit,change(x5,other(unit,zero)))
+read q51 = other(q50,change(x4,other(q50,q49)))
+read q52 = other(q51,change(x3,other(q51,q48)))
+read q53 = other(zero,change(x7,other(zero,unit)))
+read q54 = other(q53,change(x5,other(q53,zero)))
+read q55 = other(q54,change(x4,other(q54,zero)))
+read q56 = other(unit,change(x6,other(unit,zero)))
+read q57 = other(zero,change(x4,other(zero,q56)))
+read q58 = other(q57,change(x3,other(q57,q55)))
+read q59 = other(q58,change(x2,other(q58,q52)))
+read q60 = other(q59,change(x1,other(q59,q45)))
+read q61 = other(q60,change(x0,other(q60,q36)))
+read prediction = q61
+read error = other(prediction,target)
+prove force(unit,1,error,0)
+prove derive([x0,x1,x2,x3,x4,x5,x6,x7,x8],target)

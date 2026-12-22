@@ -1,0 +1,52 @@
+model Check { case [w0,w1,w2,w3,w4,w5,w6,w7] }
+read n0 = [1, 1, 1, 1, 1, 1, 1, 1]
+read n1 = [1, 1, 1, 1, 1, 1, 1, 1]
+read n2 = [1, 1, 1, 1, 1, 1, 1, 1]
+read n3 = [1, 1, 1, 1, 1, 1, 1, 1]
+read k0 = [0, 1, 0, 1, 0, 1, 0, 1]
+read k1 = [0, 0, 1, 1, 0, 0, 1, 1]
+read k2 = [0, 0, 0, 0, 1, 1, 1, 1]
+read k3 = [1, 1, 1, 1, 1, 1, 1, 1]
+read unit = [1, 1, 1, 1, 1, 1, 1, 1]
+read g0 = other(k0,unit)
+read g1 = other(k0,unit)
+read g2 = change(g1,unit)
+read g3 = other(k1,g2)
+read g4 = other(k1,unit)
+read g5 = change(g4,g2)
+read g6 = other(k2,g5)
+read g7 = other(k2,unit)
+read g8 = change(g7,g5)
+read g9 = other(k3,g8)
+read g10 = other(k3,unit)
+read g11 = change(g10,g8)
+read g12 = other(n0,g11)
+read g13 = change(n0,g11)
+read g14 = other(n1,g13)
+read g15 = change(n1,g13)
+read g16 = other(n2,g15)
+read g17 = change(n2,g15)
+read g18 = other(n3,g17)
+read g19 = change(n3,g17)
+read g20 = other(g0,g12)
+read g21 = change(g11,g20)
+read g22 = other(g0,g21)
+read g23 = other(g3,g14)
+read g24 = change(g11,g23)
+read g25 = other(g3,g24)
+read g26 = other(g6,g16)
+read g27 = change(g11,g26)
+read g28 = other(g6,g27)
+read g29 = other(g9,g18)
+read g30 = change(g11,g29)
+read g31 = other(g9,g30)
+prove force(unit,1,other(g11,[0, 0, 0, 0, 0, 0, 0, 0]),0)
+prove force(unit,1,other(g12,[1, 1, 1, 1, 1, 1, 1, 1]),0)
+prove force(unit,1,other(g14,[1, 1, 1, 1, 1, 1, 1, 1]),0)
+prove force(unit,1,other(g16,[1, 1, 1, 1, 1, 1, 1, 1]),0)
+prove force(unit,1,other(g18,[1, 1, 1, 1, 1, 1, 1, 1]),0)
+prove force(unit,1,other(g22,[1, 0, 1, 0, 1, 0, 1, 0]),0)
+prove force(unit,1,other(g25,[1, 0, 0, 1, 1, 0, 0, 1]),0)
+prove force(unit,1,other(g28,[1, 0, 0, 0, 0, 1, 1, 1]),0)
+prove force(unit,1,other(g31,[0, 1, 1, 1, 1, 1, 1, 1]),0)
+prove force(unit,1,other(g19,[0, 0, 0, 0, 0, 0, 0, 0]),0)

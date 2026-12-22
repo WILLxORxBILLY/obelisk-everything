@@ -1,0 +1,15 @@
+model Repair69 { case [w0,w1,w2,w3] }
+read x = [0,0,1,1]
+read y = [0,1,0,1]
+read unit = [1,1,1,1]
+read zeroBit = other(unit,unit)
+read aLeft = change(unit,x)
+read aRight = change(zeroBit,x)
+read bLeft = change(zeroBit,y)
+read bRight = change(unit,y)
+read edge = other(change(aLeft,bRight),change(aRight,bLeft))
+read joined = other(other(x,y),edge)
+read erredge = other(edge,[0,0,0,1])
+prove force(unit,1,erredge,0)
+read errjoined = other(joined,[0,1,1,1])
+prove force(unit,1,errjoined,0)

@@ -1,0 +1,38 @@
+model CompassMatched { case [q0,q1,q2,q3,q4,q5,q6,q7] }
+read q0 = [0,0,0,0,0,0,0,0]
+read q1 = [0,0,0,0,0,0,0,0]
+read q2 = [0,0,0,0,0,0,0,0]
+read q3 = [0,0,0,0,0,0,0,0]
+read q4 = [0,0,0,0,0,0,0,0]
+read q5 = [0,0,0,0,0,0,0,0]
+read q6 = [0,0,0,0,0,0,0,0]
+read q7 = [0,0,0,0,0,0,0,0]
+read q8 = [0,0,0,0,0,0,0,0]
+read q9 = [0,0,0,0,0,0,0,0]
+read q10 = [0,0,0,0,0,0,0,0]
+read q11 = [0,0,0,0,0,0,0,0]
+read q12 = [0,0,0,0,0,0,0,0]
+read q13 = [0,0,0,0,0,0,0,0]
+read q14 = [0,0,0,0,0,0,0,0]
+read q15 = [0,0,0,0,0,0,0,0]
+read q16 = [0,0,0,0,0,0,0,0]
+read q17 = [0,0,0,0,1,1,1,1]
+read q18 = [0,0,1,1,0,0,1,1]
+read q19 = [0,1,0,1,0,1,0,1]
+read first = [0,0,0,0,1,1,1,1]
+read second = [0,0,1,1,0,0,1,1]
+read scalar = [0,1,0,1,0,1,0,1]
+read one = [1,1,1,1,1,1,1,1]
+refute covers([q0,q1,q2,q3,q4,q5,q6,q7,q8,q9,q10,q11,q12,q13,q14,q15,q16],first)
+refute covers([q0,q1,q2,q3,q4,q5,q6,q7,q8,q9,q10,q11,q12,q13,q14,q15,q16],second)
+refute covers([q0,q1,q2,q3,q4,q5,q6,q7,q8,q9,q10,q11,q12,q13,q14,q15,q16],scalar)
+prove covers([q0,q1,q2,q3,q4,q5,q6,q7,q8,q9,q10,q11,q12,q13,q14,q15,q16,q17,q18],first)
+prove covers([q0,q1,q2,q3,q4,q5,q6,q7,q8,q9,q10,q11,q12,q13,q14,q15,q16,q17,q18],second)
+refute covers([q0,q1,q2,q3,q4,q5,q6,q7,q8,q9,q10,q11,q12,q13,q14,q15,q16,q17,q18],scalar)
+prove covers([q0,q1,q2,q3,q4,q5,q6,q7,q8,q9,q10,q11,q12,q13,q14,q15,q16,q17,q18,q19],scalar)
+read firstError = other(q17,first)
+read secondError = other(q18,second)
+read scalarError = other(q19,scalar)
+prove force(one,1,firstError,0)
+prove force(one,1,secondError,0)
+prove force(one,1,scalarError,0)

@@ -1,0 +1,14 @@
+model Choice { case [first,second,third] }
+read same = [0,0,0]
+read preferA = [1,1,0]
+read preferB = [1,0,1]
+read preferC = [0,1,1]
+read available = [1,1,1]
+read local = [0,0,1]
+prove force(same,0,preferA,"free")
+prove force(same,0,preferB,"free")
+prove force(same,0,preferC,"free")
+prove force(same,0,available,1)
+prove force(local,0,preferA,1)
+prove force(local,1,preferC,1)
+refute covers(local,preferB)

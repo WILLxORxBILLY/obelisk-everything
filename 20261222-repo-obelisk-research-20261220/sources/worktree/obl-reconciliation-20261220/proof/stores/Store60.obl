@@ -1,0 +1,24 @@
+model Encoder60 { case [w0,w1,w2,w3] }
+read unit = [1,1,1,1]
+read nilBit = other(unit,unit)
+read in0b0 = [0,1,0,1]
+read in1b0 = [0,0,1,1]
+read n0 = other(nilBit,change(in0b0,other(nilBit,in1b0)))
+read store0 = n0
+read out0b0 = store0
+read view0 = [0,0,1,1]
+read ans0 = [0,0,0,1]
+prove covers([view0,out0b0],ans0)
+prove covers([view0,ans0],[out0b0])
+read view1 = [0,0,1,1]
+read ans1 = [0,0,0,1]
+prove covers([view1,out0b0],ans1)
+prove covers([view1,ans1],[out0b0])
+read view2 = [0,1,0,1]
+read ans2 = [0,0,0,1]
+prove covers([view2,out0b0],ans2)
+prove covers([view2,ans2],[out0b0])
+read diffstore0 = other(store0,[0,0,0,1])
+prove force(unit,1,diffstore0,0)
+read diffout0b0 = other(out0b0,[0,0,0,1])
+prove force(unit,1,diffout0b0,0)

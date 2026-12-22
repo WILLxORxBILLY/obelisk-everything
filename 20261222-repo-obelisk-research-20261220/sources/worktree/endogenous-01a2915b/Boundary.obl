@@ -1,0 +1,216 @@
+# F12. This is a finite falsification and a conditional constructive theorem.
+# X = all 18 actual placements (two active last types times three times three).
+# S = the comparison values of the participating profiles and their current attachments.
+# T = prepare opposite / silent / original from three matching active profiles,
+#     enact R then L there, and recover the entire placement with reciprocal action.
+# A = one of L or R at a contact. Its map on the ordered pair is P in Junction.obl.
+#     P is F19 in chart 21 for that pair. It is not the raw simultaneous braid.
+#     F20 admits no inference from the existence of that rewrite to its firing.
+# C = one shared change for the choice from the three available Boolean reads.
+#     That price excludes the actual contact, forming the outside line and the two candidate maps.
+#
+# Proof chain in this directory, using obelisk-lang run on each named .obl file
+#   Seed       one direction is closed. One attached positive partner removes that obstruction.
+#   Junction   two-end incidence, reflected lines, Q spoke, chart identity, L/R tables and inverse.
+#   Rivals     same carrier and current reads, equal decision cost, incompatible reciprocal orbits.
+#   Exhaust    all 512 choices from the current state. Reversal iff bijection iff three free bits.
+#   Blocks     the same five universal identities in smaller blocks for kernel evaluation.
+#   Admission  the eight surviving choices. No R on a silent nonproductive junction
+#              together with some R forces exactly the preparation law.
+#   Boundary   obtain that restriction from the narrower charge access specified here.
+#   Blind      run the same grant across all 24 charts. A whole transition can be a false positive.
+#
+# Chart coordinate o is the generated zero profile. Physical port Ao is distinct from Bo and Co.
+# For Z=s the current states, followed by grant and successor, are
+# sss L oss   oss L tss   tss R tos   tos R tts   tts L ots   ots L sts   sts R sss
+# oos and sos are fixed. Exchange t and s for the other polarity.
+# The target tos occurs after three contacts. No step count, case index or expected state is read.
+# Reversal is J acting on the middle profile by turn(Q). For instance J(tos)=tos.
+# Reversal of the profile action is separate from physically exchanging the two fields.
+# Cases are aligned hypotheses, not simultaneous material copies of a bank.
+#
+# Endogenous preparation, selection and reciprocal enactment
+# Both polarities. No source choice except current X,Y,Z and the fixed incident spoke Q.
+# The charge available from Q is limited here to the product with Y.
+# This limitation is an extra admission premise. Rivals.obl removes it.
+# Every suffix on a binding indexes a possible input, never a step of a schedule.
+# Same incidence model, calibration and two-field placement as Junction.obl.
+model Boundary {
+ port [Ao = [1,10], At = [2,10], As = [3,10], Bo = [4,10], Bt = [5,10], Bs = [6,10], Co = [7,10], Ct = [8,10], Cs = [9,10], Q = [10,10]]
+ compare([[At,As],[At,Bs],[At,Cs],[Bt,As],[Bt,Bs],[Bt,Cs],[Ct,As],[Ct,Bs],[Ct,Cs],[Q,At],[Q,As],[Q,Bt],[Q,Bs],[Q,Ct],[Q,Cs]])
+}
+o = other(At,At)
+r = Q
+t = At
+s = As
+line probeo = line(Bo,Q)
+line loo = line(Ao,Bo)
+line backloo = line(Bo,Ao)
+line lto = line(At,Bo)
+line backlto = line(Bo,At)
+line lso = line(As,Bo)
+line backlso = line(Bo,As)
+line gos = line(Bo,Cs)
+line backgos = line(Cs,Bo)
+line got = line(Bo,Ct)
+line backgot = line(Ct,Bo)
+line probet = line(Bt,Q)
+line lot = line(Ao,Bt)
+line backlot = line(Bt,Ao)
+line ltt = line(At,Bt)
+line backltt = line(Bt,At)
+line lst = line(As,Bt)
+line backlst = line(Bt,As)
+line gts = line(Bt,Cs)
+line backgts = line(Cs,Bt)
+line gtt = line(Bt,Ct)
+line backgtt = line(Ct,Bt)
+line probes = line(Bs,Q)
+line los = line(Ao,Bs)
+line backlos = line(Bs,Ao)
+line lts = line(At,Bs)
+line backlts = line(Bs,At)
+line lss = line(As,Bs)
+line backlss = line(Bs,As)
+line gss = line(Bs,Cs)
+line backgss = line(Cs,Bs)
+line gst = line(Bs,Ct)
+line backgst = line(Ct,Bs)
+
+# Derive the outside line through the current junction.
+line outersss = compose(lss,gss)
+prove witness(probes,lss,gss)
+line outeross = compose(los,gss)
+prove witness(probes,los,gss)
+line outertss = compose(lts,gss)
+prove witness(probes,lts,gss)
+line outertos = compose(lto,gos)
+prove witness(probeo,lto,gos)
+line outertts = compose(ltt,gts)
+prove witness(probet,ltt,gts)
+line outerots = compose(lot,gts)
+prove witness(probet,lot,gts)
+line outersts = compose(lst,gts)
+prove witness(probet,lst,gts)
+line outeroos = compose(loo,gos)
+prove witness(probeo,loo,gos)
+line outersos = compose(lso,gos)
+prove witness(probeo,lso,gos)
+line outerttt = compose(ltt,gtt)
+prove witness(probet,ltt,gtt)
+line outerott = compose(lot,gtt)
+prove witness(probet,lot,gtt)
+line outerstt = compose(lst,gtt)
+prove witness(probet,lst,gtt)
+line outersot = compose(lso,got)
+prove witness(probeo,lso,got)
+line outersst = compose(lss,gst)
+prove witness(probes,lss,gst)
+line outerost = compose(los,gst)
+prove witness(probes,los,gst)
+line outertst = compose(lts,gst)
+prove witness(probes,lts,gst)
+line outeroot = compose(loo,got)
+prove witness(probeo,loo,got)
+line outertot = compose(lto,got)
+prove witness(probeo,lto,got)
+# Make the two possible charges available by productive contacts only.
+# When Y is active, Y + produce(Q,Y) recovers Q. With Y silent this is zero.
+# For Y silent the new Y required by R is J(Z). It is X exactly on positive outside comparison.
+# The left window retains X when Y is silent. All other window updates use the recovered charge.
+qo = other(Bo,produce(Q,Bo))
+qt = other(Bt,produce(Q,Bt))
+qs = other(Bs,produce(Q,Bs))
+moveoo = other(qo,turn(qo,turn(other(Ao,qo),other(qo,turn(qo,Bo)))))
+moveot = other(qt,turn(qt,turn(other(Ao,qt),other(qt,turn(qt,Bt)))))
+moveos = other(qs,turn(qs,turn(other(Ao,qs),other(qs,turn(qs,Bs)))))
+moveto = other(qo,turn(qo,turn(other(At,qo),other(qo,turn(qo,Bo)))))
+movett = other(qt,turn(qt,turn(other(At,qt),other(qt,turn(qt,Bt)))))
+movets = other(qs,turn(qs,turn(other(At,qs),other(qs,turn(qs,Bs)))))
+moveso = other(qo,turn(qo,turn(other(As,qo),other(qo,turn(qo,Bo)))))
+movest = other(qt,turn(qt,turn(other(As,qt),other(qt,turn(qt,Bt)))))
+movess = other(qs,turn(qs,turn(other(As,qs),other(qs,turn(qs,Bs)))))
+shiftot = other(qo,turn(qo,turn(other(Bo,qo),other(qo,turn(qo,Ct)))))
+shiftos = other(qo,turn(qo,turn(other(Bo,qo),other(qo,turn(qo,Cs)))))
+shifttt = other(qt,turn(qt,turn(other(Bt,qt),other(qt,turn(qt,Ct)))))
+shiftts = other(qt,turn(qt,turn(other(Bt,qt),other(qt,turn(qt,Cs)))))
+shiftst = other(qs,turn(qs,turn(other(Bs,qs),other(qs,turn(qs,Ct)))))
+shiftss = other(qs,turn(qs,turn(other(Bs,qs),other(qs,turn(qs,Cs)))))
+read active = [compare(Q,Bs),compare(Q,Bs),compare(Q,Bs),compare(Q,Bo),compare(Q,Bt),compare(Q,Bt),compare(Q,Bt),compare(Q,Bo),compare(Q,Bo),compare(Q,Bt),compare(Q,Bt),compare(Q,Bt),compare(Q,Bo),compare(Q,Bs),compare(Q,Bs),compare(Q,Bs),compare(Q,Bo),compare(Q,Bo)]
+read across = [compare(Cs,produce(As,Cs)),compare(Cs,produce(Ao,Cs)),compare(Cs,produce(At,Cs)),compare(Cs,produce(At,Cs)),compare(Cs,produce(At,Cs)),compare(Cs,produce(Ao,Cs)),compare(Cs,produce(As,Cs)),compare(Cs,produce(Ao,Cs)),compare(Cs,produce(As,Cs)),compare(Ct,produce(At,Ct)),compare(Ct,produce(Ao,Ct)),compare(Ct,produce(As,Ct)),compare(Ct,produce(As,Ct)),compare(Ct,produce(As,Ct)),compare(Ct,produce(Ao,Ct)),compare(Ct,produce(At,Ct)),compare(Ct,produce(Ao,Ct)),compare(Ct,produce(At,Ct))]
+read near = [compare(Bs,produce(As,Bs)),compare(Bs,produce(Ao,Bs)),compare(Bs,produce(At,Bs)),compare(Bo,produce(At,Bo)),compare(Bt,produce(At,Bt)),compare(Bt,produce(Ao,Bt)),compare(Bt,produce(As,Bt)),compare(Bo,produce(Ao,Bo)),compare(Bo,produce(As,Bo)),compare(Bt,produce(At,Bt)),compare(Bt,produce(Ao,Bt)),compare(Bt,produce(As,Bt)),compare(Bo,produce(As,Bo)),compare(Bs,produce(As,Bs)),compare(Bs,produce(Ao,Bs)),compare(Bs,produce(At,Bs)),compare(Bo,produce(Ao,Bo)),compare(Bo,produce(At,Bo))]
+read grantR = branch(active,near,across)
+case inX = [As,Ao,At,At,At,Ao,As,Ao,As,At,Ao,As,As,As,Ao,At,Ao,At]
+case inY = [Bs,Bs,Bs,Bo,Bt,Bt,Bt,Bo,Bo,Bt,Bt,Bt,Bo,Bs,Bs,Bs,Bo,Bo]
+case inZ = [Cs,Cs,Cs,Cs,Cs,Cs,Cs,Cs,Cs,Ct,Ct,Ct,Ct,Ct,Ct,Ct,Ct,Ct]
+case candidatesL = [movess,moveos,movets,moveto,movett,moveot,movest,moveoo,moveso,movett,moveot,movest,moveso,movess,moveos,movets,moveoo,moveto]
+case candidatesR = [shiftss,shiftss,shiftss,shiftos,shiftts,shiftts,shiftts,shiftos,shiftos,shifttt,shifttt,shifttt,shiftot,shiftst,shiftst,shiftst,shiftot,shiftot]
+read unit = compare(Q,inZ) # Audit column only. Never used by either grant.
+read leftacts = other(active,change(active,grantR))
+# From sss the successor is oss. The rest of the proposed cycle is checked pointwise.
+# Seven moving triples and two fixed triples for each choice of Z.
+case outX = [o,t,t,t,o,s,s,o,s,o,s,s,s,o,t,t,o,t]
+case outY = [s,s,o,t,t,t,s,o,o,t,t,o,s,s,s,t,o,o]
+case outZ = [s,s,s,s,s,s,s,s,s,t,t,t,t,t,t,t,t,t]
+# Output comparisons that follow are audit queries. Neither probe chooses a partner.
+read xt = compare(t,inX)
+read yt = compare(t,inY)
+read zt = compare(t,inZ)
+read updatedXt = branch(leftacts,compare(t,candidatesL),xt)
+read writet = branch(active,compare(t,candidatesR),xt)
+read updatedYt = branch(grantR,writet,yt)
+read xerrt = other(updatedXt,compare(t,outX))
+read yerrt = other(updatedYt,compare(t,outY))
+read zerrt = other(zt,compare(t,outZ))
+prove force(unit,1,xerrt,0)
+prove force(unit,1,yerrt,0)
+prove force(unit,1,zerrt,0)
+read xs = compare(s,inX)
+read ys = compare(s,inY)
+read zs = compare(s,inZ)
+read updatedXs = branch(leftacts,compare(s,candidatesL),xs)
+read writes = branch(active,compare(s,candidatesR),xs)
+read updatedYs = branch(grantR,writes,ys)
+read xerrs = other(updatedXs,compare(s,outX))
+read yerrs = other(updatedYs,compare(s,outY))
+read zerrs = other(zs,compare(s,outZ))
+prove force(unit,1,xerrs,0)
+prove force(unit,1,yerrs,0)
+prove force(unit,1,zerrs,0)
+prove covers([updatedXt,updatedXs,updatedYt,updatedYs,zt,zs],[xt,xs,yt,ys,zt,zs])
+# Strip direct Q. At a silent middle, the granted input profiles are X, Y, Z
+# and produce(Q,Y)=0. If B(X,Z)=0, every one compares silently with Z.
+# Closure under fusion, produce and turn on {o,Z} is checked on all ordered pairs below.
+# Branch only chooses, crossing is turn and permutation. Thus all generated profiles stay silent to Z.
+# Yet the right update would have to compare positively with Z.
+read silent = other(unit,active)
+read noescape = change(silent,other(unit,across))
+read escaped = [compare(Cs,As),compare(Cs,Ao),compare(Cs,At),compare(Cs,At),compare(Cs,At),compare(Cs,Ao),compare(Cs,As),compare(Cs,Ao),compare(Cs,As),compare(Ct,At),compare(Ct,Ao),compare(Ct,As),compare(Ct,As),compare(Ct,As),compare(Ct,Ao),compare(Ct,At),compare(Ct,Ao),compare(Ct,At)]
+read charge = [compare(Cs,produce(Q,Bs)),compare(Cs,produce(Q,Bs)),compare(Cs,produce(Q,Bs)),compare(Cs,produce(Q,Bo)),compare(Cs,produce(Q,Bt)),compare(Cs,produce(Q,Bt)),compare(Cs,produce(Q,Bt)),compare(Cs,produce(Q,Bo)),compare(Cs,produce(Q,Bo)),compare(Ct,produce(Q,Bt)),compare(Ct,produce(Q,Bt)),compare(Ct,produce(Q,Bt)),compare(Ct,produce(Q,Bo)),compare(Ct,produce(Q,Bs)),compare(Ct,produce(Q,Bs)),compare(Ct,produce(Q,Bs)),compare(Ct,produce(Q,Bo)),compare(Ct,produce(Q,Bo))]
+read needed = [compare(Cs,turn(Q,Cs)),compare(Cs,turn(Q,Cs)),compare(Cs,turn(Q,Cs)),compare(Cs,turn(Q,Cs)),compare(Cs,turn(Q,Cs)),compare(Cs,turn(Q,Cs)),compare(Cs,turn(Q,Cs)),compare(Cs,turn(Q,Cs)),compare(Cs,turn(Q,Cs)),compare(Ct,turn(Q,Ct)),compare(Ct,turn(Q,Ct)),compare(Ct,turn(Q,Ct)),compare(Ct,turn(Q,Ct)),compare(Ct,turn(Q,Ct)),compare(Ct,turn(Q,Ct)),compare(Ct,turn(Q,Ct)),compare(Ct,turn(Q,Ct)),compare(Ct,turn(Q,Ct))]
+prove force(noescape,1,escaped,0)
+prove force(noescape,1,charge,0)
+prove force(noescape,1,needed,1)
+prove force(noescape,1,grantR,0)
+# Positive outside comparison supplies the exact missing value through X.
+read supply = change(silent,across)
+case wanted = [turn(Q,Cs),turn(Q,Cs),turn(Q,Cs),turn(Q,Cs),turn(Q,Cs),turn(Q,Cs),turn(Q,Cs),turn(Q,Cs),turn(Q,Cs),turn(Q,Ct),turn(Q,Ct),turn(Q,Ct),turn(Q,Ct),turn(Q,Ct),turn(Q,Ct),turn(Q,Ct),turn(Q,Ct),turn(Q,Ct)]
+read mt = other(xt,compare(t,wanted))
+read ms = other(xs,compare(s,wanted))
+prove force(supply,1,mt,0)
+prove force(supply,1,ms,0)
+case closedt = [other(o,o),turn(o,o),produce(o,o),other(o,t),turn(o,t),produce(o,t),other(t,o),turn(t,o),produce(t,o),other(t,t),turn(t,t),produce(t,t)]
+read leakt = compare(t,closedt)
+prove force(leakt,1,leakt,"infeasible")
+case closeds = [other(o,o),turn(o,o),produce(o,o),other(o,s),turn(o,s),produce(o,s),other(s,o),turn(s,o),produce(s,o),other(s,s),turn(s,s),produce(s,s)]
+read leaks = compare(s,closeds)
+prove force(leaks,1,leaks,"infeasible")
+# If Q can be read directly through a silent attachment this bound disappears.
+read directQ = compare(Q,inZ)
+prove force(noescape,1,directQ,1)
+# Independent counting and recovery of the selected action.
+refute covers([yt,ys,zt,zs],grantR)
+prove covers([near,across,active],grantR)
+prove build([near,across,active],[grantR],1)
+refute build([near,across,active],[grantR],0)
+

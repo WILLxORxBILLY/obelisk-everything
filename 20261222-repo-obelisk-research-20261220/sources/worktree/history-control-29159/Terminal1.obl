@@ -1,0 +1,13 @@
+model Check { case [w0,w1,w2,w3,w4,w5,w6,w7] }
+read x = [0, 0, 0, 0, 1, 1, 1, 1]
+read y = [0, 0, 1, 1, 0, 0, 1, 1]
+read s0 = [0, 1, 0, 1, 0, 1, 0, 1]
+read unit = [1, 1, 1, 1, 1, 1, 1, 1]
+read g0 = other(x,unit)
+read g1 = change(x,y)
+read g2 = other(x,g1)
+read g3 = other(unit,g2)
+read g4 = change(s0,g3)
+read g5 = other(g0,g4)
+prove force(unit,1,other(g0,[1, 1, 1, 1, 0, 0, 0, 0]),0)
+prove force(unit,1,other(g5,[1, 0, 1, 0, 0, 0, 0, 1]),0)

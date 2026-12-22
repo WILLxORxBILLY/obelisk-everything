@@ -1,0 +1,6 @@
+model Recursive {
+  port [A, B, C]
+  compare([[A, B], [B, C]])
+}
+line bc = line(B, C)
+line stepx = compose(stepx, bc)

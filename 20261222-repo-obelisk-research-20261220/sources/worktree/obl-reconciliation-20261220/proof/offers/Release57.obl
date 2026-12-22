@@ -1,0 +1,19 @@
+model Release57 { case [w0,w1,w2,w3,w4,w5,w6,w7,w8] }
+read label0 = [0,1,0,0,1,0,0,1,0]
+read label1 = [0,1,0,1,0,1,1,0,1]
+read view0 = [0,0,0,1,0,1,1,1,0]
+read answer0 = [0,1,0,0,1,0,0,1,0]
+prove covers([view0,label0],answer0)
+prove covers([view0,answer0],label0)
+read view1 = [0,1,1,2,0,3,2,3,0]
+read answer1 = [0,1,0,0,1,0,0,1,0]
+prove covers([view1,label0],answer1)
+prove covers([view1,answer1],label0)
+read view2 = [0,1,2,0,1,2,0,1,2]
+read answer2 = [0,0,0,1,1,1,1,1,1]
+prove covers([view2,label1],answer2)
+prove covers([view2,answer2],label1)
+read view3 = [0,0,0,1,1,1,2,2,2]
+read answer3 = [0,1,0,0,1,0,0,1,0]
+prove covers([view3,label1],answer3)
+prove covers([view3,answer3],label1)

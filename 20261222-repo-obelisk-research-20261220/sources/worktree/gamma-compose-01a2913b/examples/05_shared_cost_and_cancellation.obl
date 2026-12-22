@@ -1,0 +1,50 @@
+# 05: Cancellation dual D(W), shared crossing cost build/encode, 3-CNF switch, and uniform DTM complexity
+model SharedCostAndComplexity {
+  case [c0, c1, c2, c3, c4, c5, c6, c7]
+}
+
+# 4-case cancellation dual D(W) obstruction on x AND y, resolved by 1 paid crossing
+read x2  = [0, 0, 1, 1]
+read y2  = [0, 1, 0, 1]
+read xy2 = [0, 0, 0, 1]
+
+prove cancel([x2, y2], [0, 1, 2, 3])
+refute cancel([x2, y2, xy2], [0, 1, 2, 3])
+refute build([x2, y2], [xy2], 0)
+prove build([x2, y2], [xy2], 1)
+
+# 8-case shared crossing bank: xy and xz each cost 1 crossing alone, but 2 crossings jointly!
+read bx   = [0, 0, 0, 0, 1, 1, 1, 1]
+read by_w = [0, 0, 1, 1, 0, 0, 1, 1]
+read bz   = [0, 1, 0, 1, 0, 1, 0, 1]
+read bxy  = [0, 0, 0, 0, 0, 0, 1, 1]
+read bxz  = [0, 0, 0, 0, 0, 1, 0, 1]
+read xyz  = [0, 0, 0, 0, 0, 0, 0, 1]
+
+prove build([bx, by_w, bz], [bxy], 1)
+prove build([bx, by_w, bz], [bxz], 1)
+refute build([bx, by_w, bz], [bxy, bxz], 1)
+prove build([bx, by_w, bz], [bxy, bxz], 2)
+
+# Width-w formation cost J_w(x*y*z): J_3 = 0, while J_1 = c_and = 2 (budget 1 refuted, budget 2 proved)
+prove encode([bx, by_w, bz], xyz, 3, 0)
+refute encode([bx, by_w, bz], xyz, 1, 1)
+prove encode([bx, by_w, bz], xyz, 1, 2)
+
+# 3-CNF Force-Switch: UNSAT forces switch to false; SAT leaves switch free with canonical least mask
+prove switch(1, [[1, 1, 1], [-1, -1, -1]])
+refute switch(2, [[1, 2, 2], [-1, 2, 2]])
+
+# Uniform linear-time DTM deciding even parity of 1s on {0, 1}* (certified in StandardComplexity.lean)
+# Compact 0-work-tape rules: [q, in_sym, q_next, in_move] (0=start, 1='0', 2='1'; move 2=right)
+parity_rules = [
+  [0, 0, 1, 2],
+  [1, 1, 1, 2],
+  [1, 2, 2, 2],
+  [2, 1, 2, 2],
+  [2, 2, 1, 2]
+]
+
+prove decide(3, [0, 1, 0], parity_rules, [2, 1], [["", 1], ["1", 0], ["11", 1], ["101", 1], ["111", 0]])
+prove perp_inf(3, [0, 1, 0], parity_rules, [2, 1], [["1", "0"], ["00", "11"], ["101", "011"]], 1)
+refute perp_inf("nonuniform_zero_gate", [[3, [0, 1, 0], parity_rules, [2, 1]]])

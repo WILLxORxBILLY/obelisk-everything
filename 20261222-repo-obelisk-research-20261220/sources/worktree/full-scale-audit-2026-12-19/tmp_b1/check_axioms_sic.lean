@@ -1,0 +1,32 @@
+import SporadicSICs
+
+#print axioms SporadicSICs.invariant_factorization_iff
+#print axioms SporadicSICs.coarse_record_collision_hidden_vs_sporadic
+#print axioms SporadicSICs.no_single_probe_repairs
+#print axioms SporadicSICs.two_probe_repair_exact
+#print axioms SporadicSICs.regular_sic_projectors_linIndep
+#print axioms SporadicSICs.regular_sic_sum_eq_d_one
+#print axioms SporadicSICs.ProjectiveRegularSIC.commutant_trivial
+#print axioms SporadicSICs.ProjectiveRegularSIC.schur_twirl_identity
+#print axioms SporadicSICs.ProjectiveRegularSIC.unitary_trace_zero
+#print axioms SporadicSICs.ProjectiveRegularSIC.unitaries_trace_orthogonal
+#print axioms SporadicSICs.ProjectiveRegularSIC.centralizer_commutator_sum_zero
+#print axioms SporadicSICs.ProjectiveRegularSIC.centralizer_nontrivial_multiplier
+#print axioms SporadicSICs.ProjectiveRegularSIC.cyclic_centralizer_obstruction
+#print axioms SporadicSICs.qubit_bloch_purity
+#print axioms SporadicSICs.no_z2_cubed_involution_sic_dim4
+#print axioms SporadicSICs.no_non_wh_central_type_sic_dim4
+#print axioms SporadicSICs.no_parity_heisenberg_sic_dim6
+#print axioms SporadicSICs.doilyOddSum_odd
+#print axioms SporadicSICs.doily_trace_identities
+#print axioms SporadicSICs.doily_char_poly
+#print axioms SporadicSICs.pauli2_subsystem_sic_forces_square
+#print axioms SporadicSICs.no_pauli2_subsystem_sic_dim4
+#print axioms SporadicSICs.no_heisenberg_Z2_Z6_sic_dim12
+#print axioms SporadicSICs.zaunerZ6_cubed_and_inhabited
+#print axioms SporadicSICs.a4z3Basis_projectively_nonabelian
+#print axioms SporadicSICs.hidden_wh_A4_Z3_ray_equivalence
+#print axioms SporadicSICs.hoggarRegularSIC
+#print axioms SporadicSICs.hoggar_bargmann_fourth_power_one
+#print axioms SporadicSICs.clockZ8_conj_shiftX8
+#print axioms SporadicSICs.hoggar_not_eu8_equivalent_to_wh8

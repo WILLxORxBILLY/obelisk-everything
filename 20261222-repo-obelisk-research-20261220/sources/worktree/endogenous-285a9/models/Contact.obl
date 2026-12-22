@@ -1,0 +1,16 @@
+model Contact { case [s0,s1,s2,s3] }
+read l = [0, 0, 1, 1]
+read r = [0, 1, 0, 1]
+read out = other(l,r)
+read hit = change(l,r)
+read anyHit = other(out,hit)
+prove build([l,r],[out],0)
+refute build([l,r],[hit],0)
+prove build([l,r],[out,hit,anyHit],1)
+refute covers(out,hit)
+prove force(out,0,hit,"free")
+prove force(out,1,hit,0)
+prove force(anyHit,0,hit,0)
+prove force(anyHit,2,hit,"infeasible")
+prove cancel([l,r,out],[0,1,2,3])
+refute cancel([l,r,out,hit],[0,1,2,3])

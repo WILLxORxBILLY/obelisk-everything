@@ -1,0 +1,6 @@
+model Phases2 { case [s0,s1,s2] }
+read now = [0, 0, 1]
+read c0 = [0, 0, 1]
+read c1 = [0, 1, 0]
+refute perp([c0])
+prove perp([c0,c1])

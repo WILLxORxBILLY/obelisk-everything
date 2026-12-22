@@ -1,0 +1,11 @@
+model Trace { case [a,b,c,d,e,f,g,h] }
+read x3 = [0, 0, 2, 0, 4, 4, 6, 7]
+read x84 = [0, 1, 2, 1, 4, 5, 6, 7]
+read x104 = [0, 1, 2, 3, 4, 5, 6, 7]
+read trace = [0, 0, 2, 0, 4, 4, 6, 7]
+read history = [0, 1, 2, 3, 4, 5, 6, 7]
+prove covers([x3],trace)
+prove covers([trace],x3)
+refute covers([trace],x84)
+refute covers([x84],history)
+prove covers([x104],history)

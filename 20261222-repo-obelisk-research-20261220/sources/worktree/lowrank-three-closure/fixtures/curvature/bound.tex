@@ -1,0 +1,78 @@
+\input{style.tex}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\lm}{\operatorname{LM}}
+\head{The Local Coherence Penalty Theorem}
+Write $H=\sum_{i=1}^n(A_i^\dagger B_i+B_i^\dagger A_i)$ and $\E=nI-H$. For a total-parity invariant density $\rho$ put $A=\rho_A$, $B=\rho_B$. Use natural logs and $c=(\ln2)C_{\rm occ}=0.7472585281\ldots$. Set
+\[
+ F=S(A)-S(B)-c\Tr(\rho\E).
+\]
+The occupation optimizer has single-mode probabilities $a\simeq0.53555819$ on signal and $b\simeq0.01946846$ on reservoir. Write $\tau_z$ for $n$ independent modes with occupation $z$.
+
+\panel{For every fixed $n$, there is a neighborhood of the orbit of $\tau_b$ under quadratic fermion rotations in which every joint state satisfies $F\le0$. Only the reservoir marginal must be in the neighborhood. For three pairs the bound strengthens to
+\[
+ F\le-\frac1{16}\|Y\|_{\tau_b}^2
+ \le-\frac{b^3}{256}\|[B,J\overline B J^\dagger]\|_{\hs}^2 .
+\]
+Here $Y$ is the transverse log perturbation on page 6 and $J=x_1x_2x_3$ with $x_i=B_i+B_i^\dagger$.}
+The estimate includes noncommuting perturbations, mixtures, and arbitrary signal changes. It covers the fully active product. No radius uniform in $n$ is claimed. Pages 7--8 extend the penalty to all products with perfect spectators. Remote marginals remain a separate issue. Neither the global three-pair inequality nor the unrestricted coefficient is proved.
+
+\sub{Mechanism}
+The eight-dimensional equality space for three pairs carries an invertible signal compression. This gives an exact local optimization in the reservoir log variable. Normal-ordered words diagonalize its Hessian. The surviving zero directions are precisely rotations and scalar shifts. The archive includes the earlier occupation certificate [1], the parity rank note [2] and the v7 mixed-three comparison [3].
+
+\newpage
+\head{The Equality Space Theorem}
+At the interior occupation optimum [1, p. 11], stationarity and equality give
+\[
+ \ln\frac a{1-a}=c\sqrt{b/a},\quad
+ \ell=\ln\frac{1-b}b=c\sqrt{a/b},\quad
+ \ln\frac{1-a}{1-b}=-c .
+\]
+The third identity follows by inserting the first two into $h(a)-h(b)=c(1-2\sqrt{ab})$ in nats. Write $s=a+b$, $r=b/a$, $d=(1+r)\ell$. For even Hermitian variables $G,X$ on the individual systems define
+\[
+ L(G,X)=G\otimes I-I\otimes X+c\E,\quad
+ G_0=\ln\tau_a,\quad X_0=\ln\tau_b .
+\]
+Introduce canonical modes
+\[
+ u_i=(\sqrt a A_i+\sqrt b B_i)/\sqrt s,\qquad
+ v_i=(-\sqrt b A_i+\sqrt a B_i)/\sqrt s .
+\]
+By expanding the quadratic terms, $L_0=L(G_0,X_0)=d\sum v_i^\dagger v_i$. Let $P$ project onto the $v$ vacuum, $Q=I-P$. The state $\omega$ with independent occupation $s$ on the $u$ modes and vacuum on $v$ is positive definite on $P$, has marginals $\tau_a,\tau_b$, and gives equality. This follows also by expanding its independent pair factors into vacuum and the vector $\sqrt a|10\rangle+\sqrt b|01\rangle$.
+
+\sub{Compression}
+For $I,J$ subsets of sites use normally ordered monomials, creators from $I$ in increasing order and annihilators from $J$ in reverse order. Center each common site by replacing its local number operator by $n_i-z$, retaining the reordering sign. Call the result $M_{IJ}(z)$. These are a basis by triangularity. On $P$ the signal compression sends this basis at $a$ to $(a/s)^{(|I|+|J|)/2}M_{IJ}(s)$ on $u$ modes. The reservoir uses $b$ instead of $a$. Indeed normal ordering removes all terms containing $v$ on compression and the subtractions scale identically. Thus the signal map $\Phi$ is invertible, also on even Hermitian matrices.
+
+\newpage
+\head{The Exact Local Dual Theorem}
+Near $X_0$ solve for $G(X)$ near $G_0$ by setting
+\[
+ PLP-PLQ(QLQ)^{-1}QLP=0
+\]
+on $P$, with the inverse on $Q$. The derivative in $G$ at the base is $\Phi$. The finite-dimensional implicit function theorem gives an analytic solution with $QLQ>0$, $L\succeq0$ and kernel dimension $2^n$. Write
+\[
+ f(X)=\ln\Tr e^{G(X)}-\ln\Tr e^X .
+\]
+For any joint density with $B=e^X/\Tr e^X$, the entropy variational inequality on the signal and $L\succeq0$ give $F\le f(X)$. More generally
+\[
+ F-D(B\Vert e^X/\Tr e^X)\le f(X).
+\]
+Here $D$ denotes quantum relative entropy. Equality in the latter inequality is attained locally. In fact the map taking a supported even Hermitian matrix on $\ker L$ to its signal marginal is invertible at the base as the adjoint of $\Phi$, hence remains invertible in an analytic orthonormal frame nearby. The preimage of $e^G/\Tr e^G$ is positive definite on the kernel by continuity from $\omega$. Thus $f$ exactly maximizes the penalized functional. No equality is assumed for fixed $B$.
+
+\sub{Curvature}
+Write $X=X_0+tY$, $G=G_0+tZ+t^2V+O(t^3)$ and $D_1=I\otimes Y-Z\otimes I$. Compression gives $Z$ by multiplying the centered reservoir basis coefficients by $r^{(|I|+|J|)/2}$ and using the signal basis. The second order term gives
+\[
+ \Phi(V)=P D_1 L_0^+ D_1 P .
+\]
+With $\|Y\|_\tau^2=\int_0^1\Tr(\tau^t Y^\dagger\tau^{1-t}Y)\,dt$,
+\[
+ f'(0)=0,\quad f''(0)=\|Z\|_{\tau_a}^2-\|Y\|_{\tau_b}^2
+       +2\Tr\omega D_1 L_0^+ D_1 .
+\]
+Indeed the means of $Y,Z$ agree by compression, so the squared means cancel in the log partition Hessians. The last term uses $\Tr\tau_a V=\Tr\omega\Phi(V)$ with the natural identification on $P$.
+
+\input{modes.tex}
+\input{spectator.tex}
+\input{global.tex}

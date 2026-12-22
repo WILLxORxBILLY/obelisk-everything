@@ -1,0 +1,27 @@
+# The only three new profiles admitting exactly one action that opens a repeatable pair.
+model Compact {
+ case [w1856,w1859,w1984]
+}
+read unit = [1,1,1]
+read blank = other(unit,unit)
+read b0 = [0,1,0]
+read b7 = [0,0,1]
+read back = [1,0,0]
+read exclusive = [0,1,0]
+read third = [0,0,1]
+read one = other(unit,other(b0,b7))
+read backErr = other(one,back)
+read onlyErr = other(b0,exclusive)
+read thirdErr = other(b7,third)
+prove force(blank,0,backErr,0)
+prove force(blank,0,onlyErr,0)
+prove force(blank,0,thirdErr,0)
+prove force(blank,0,back,"free")
+prove force(blank,0,exclusive,"free")
+prove force(back,1,exclusive,0)
+prove force(exclusive,1,back,0)
+prove force(change(back,exclusive),1,third,"infeasible")
+refute covers(b0,[back,exclusive])
+refute covers(b7,[back,exclusive])
+prove covers([b0,b7],[back,exclusive,third])
+prove build([unit,b0,b7],[back,exclusive,third],0)

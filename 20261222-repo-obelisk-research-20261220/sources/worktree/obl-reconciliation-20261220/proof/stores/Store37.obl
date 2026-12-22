@@ -1,0 +1,25 @@
+model Encoder37 { case [w0,w1,w2,w3,w4,w5,w6,w7] }
+read unit = [1,1,1,1,1,1,1,1]
+read nilBit = other(unit,unit)
+read in0b0 = [0,0,0,0,1,1,0,0]
+read in4b0 = [0,1,0,1,0,1,0,1]
+read store0 = in4b0
+read store1 = in0b0
+read out0b0 = store1
+read out1b0 = store0
+read view0 = [0,0,1,1,0,0,0,0]
+read ans0 = [0,0,1,1,1,1,0,0]
+prove covers([view0,out0b0],ans0)
+prove covers([view0,ans0],[out0b0])
+read view1 = [0,0,1,1,2,2,3,3]
+read ans1 = [0,1,0,1,0,1,0,1]
+prove covers([view1,out1b0],ans1)
+prove covers([view1,ans1],[out1b0])
+read diffstore0 = other(store0,[0,1,0,1,0,1,0,1])
+prove force(unit,1,diffstore0,0)
+read diffstore1 = other(store1,[0,0,0,0,1,1,0,0])
+prove force(unit,1,diffstore1,0)
+read diffout0b0 = other(out0b0,[0,0,0,0,1,1,0,0])
+prove force(unit,1,diffout0b0,0)
+read diffout1b0 = other(out1b0,[0,1,0,1,0,1,0,1])
+prove force(unit,1,diffout1b0,0)

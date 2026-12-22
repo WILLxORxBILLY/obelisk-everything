@@ -1,0 +1,29 @@
+model Field {
+ port [B, C, E, F, G, H, I, J]
+ compare = [[0, 0, 1, 1, 0, 0, 1, 0], [0, 0, 1, 0, 1, 0, 1, 0], [1, 1, 0, 1, 1, 1, 0, 0], [1, 0, 1, 0, 1, 1, 0, 1], [0, 1, 1, 1, 0, 1, 1, 0], [0, 0, 1, 1, 1, 0, 0, 1], [1, 1, 0, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 1, 1, 0]]
+}
+p = other(other(C,E),other(F,other(I,J)))
+r = other(other(C,E),other(H,other(I,J)))
+first = other(other(C,F),other(I,J))
+entered = other(other(C,E),other(G,other(I,J)))
+ph = turn(H,p)
+pb = turn(B,p)
+rf = turn(F,r)
+eg = other(E,G)
+case menu = [B,C,E,F,G,H,I,J,eg]
+read possibleP = compare(p,menu)
+read possibleR = compare(r,menu)
+read tested = [compare(G,ph),compare(G,pb)]
+read origin = [compare(G,rf),compare(G,rf)]
+read delta = other(tested,origin)
+read chooseB = [0,1]
+read noTest = [0,0]
+refute force(noTest,0,chooseB)
+prove force(delta,1,chooseB,1)
+prove force(delta,0,chooseB,0)
+prove covers(delta,chooseB)
+firstC = turn(C,first)
+firstF = turn(F,first)
+firstG = turn(G,first)
+nextH = turn(H,entered)
+nextI = turn(I,entered)

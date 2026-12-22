@@ -1,0 +1,33 @@
+model ToContact { case [s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11] }
+read x = [0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0]
+read y = [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1]
+read u = [1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1]
+read v = [0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0]
+read h = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+read o = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read f0 = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1]
+read f1 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0]
+read f2 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]
+read f3 = [1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0]
+read f4 = [0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1]
+read y0 = other(other(o,other(x,y)),change(h,other(o,x)))
+read y1 = other(x,change(h,other(o,y)))
+read y2 = other(o,other(x,y0))
+read y3 = other(o,other(y,y1))
+read y4 = other(other(x,v),change(y,u))
+read bad0 = other(y0,f0)
+prove force(o,1,bad0,0)
+read bad1 = other(y1,f1)
+prove force(o,1,bad1,0)
+read bad2 = other(y2,f2)
+prove force(o,1,bad2,0)
+read bad3 = other(y3,f3)
+prove force(o,1,bad3,0)
+read bad4 = other(y4,f4)
+prove force(o,1,bad4,0)
+prove cancel([x,y,u,v,h,o,f1,f4],[0, 2, 6, 8])
+refute cancel([x,y,u,v,h,o,f1,f4,f0],[0, 2, 6, 8])
+prove cancel([x,y,u,v,h,o,f0,f4],[0, 4, 6, 10])
+refute cancel([x,y,u,v,h,o,f0,f4,f1],[0, 4, 6, 10])
+prove cancel([x,y,u,v,h,o,f0,f1],[0, 1, 2, 3, 4, 5])
+refute cancel([x,y,u,v,h,o,f0,f1,f4],[0, 1, 2, 3, 4, 5])

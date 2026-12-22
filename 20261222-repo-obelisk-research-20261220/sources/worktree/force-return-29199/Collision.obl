@@ -1,0 +1,14 @@
+model Collision {
+ case [c0,c1]
+}
+read unit = [1, 1]
+read shape = [3296, 3296]
+read must = [0, 1]
+read banned = [1, 0]
+read third = [0, 1]
+read grant = [0, 1]
+prove force(shape,3296,must,"free")
+refute covers(shape,must)
+prove covers([shape,third],must)
+prove force(third,0,banned,1)
+prove force(third,1,must,1)

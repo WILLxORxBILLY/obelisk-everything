@@ -1,0 +1,10 @@
+model Adaptive { case [aa,ab,ba,bb] }
+read first = [0,0,1,1]
+read left = [0,1,0,0]
+read right = [0,0,0,1]
+read desired = [0,1,0,1]
+read chosen = branch(first,right,left)
+refute covers([first,left],desired)
+refute covers([first,right],desired)
+prove covers(chosen,desired)
+prove derive([first,left,right],desired)

@@ -1,0 +1,153 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.98in,bottom=0.96in,headsep=17pt,headheight=18pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,hyperref}
+\definecolor{ink}{HTML}{102C43}
+\definecolor{sea}{HTML}{006559}
+\definecolor{mint}{HTML}{008473}
+\definecolor{copper}{HTML}{AB4822}
+\definecolor{flame}{HTML}{CE5823}
+\definecolor{muted}{HTML}{435C70}
+\definecolor{grid}{HTML}{CAD9DF}
+\definecolor{pale}{HTML}{E8F5F1}
+\definecolor{cream}{HTML}{FBF2E7}
+\definecolor{blue}{HTML}{226ACC}
+\definecolor{plum}{HTML}{784CAA}
+\definecolor{rose}{HTML}{B42E64}
+\hypersetup{pdftitle={Obelisk | Which questions survive?},pdfsubject={A single rule for comparison and return},pdfpagemode=UseOutlines,colorlinks=true,linkcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.8pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.19}\renewcommand{\baselinestretch}{1.025}
+\makeatletter
+\def\ps@folio{\def\@oddhead{\vbox{\hbox to\textwidth{\color{sea}\sffamily\bfseries\small OBELISK\quad\color{muted}\mdseries RETENTION\hfill\hyperlink{one}{Choice}\quad/\quad\hyperlink{two}{Return}\quad/\quad\hyperlink{three}{Nine}\quad/\quad\hyperlink{four}{Cost}\quad/\quad\hyperlink{five}{First}}\vskip6pt\color{sea}\hrule height .7pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\vbox{\color{muted}\hrule height .35pt\vskip 6pt\hbox to\textwidth{\sffamily\small Research note\quad/\quad 17 December 2026\hfill\color{ink}\bfseries\thepage\quad/\quad5}}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{folio}
+\newcommand{\head}[4]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#2. #3}{b#1}{\sffamily\small\bfseries\color{copper}#2\quad /\quad\MakeUppercase{#4}\par}\vspace{3pt}{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\raggedright #3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\panel}[2]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#2}\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\law}[1]{\panel{pale}{\centering$\displaystyle #1$\par}}
+\newcommand{\trail}[1]{\par\vfill{\color{sea}\hrule height .5pt}\vspace{3pt}{\raggedright\small\color{muted}\textsf{\textbf{Proof record}}\enspace #1\par}}
+\newcommand{\captiontext}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\kpair}[2]{[#1,#2]}
+\begin{document}\color{ink}
+\newcommand{\D}{\mathrel{\sim}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\oR}{\mathcal O}
+\newcommand{\cl}{\mathcal L}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Span}{\operatorname{span}_{\Z}}
+\newcommand{\op}{\mathbin{\oplus_k}}
+\head{one}{01}{The Undetermined Selection Theorem}{Which questions survive?}
+\textbf{A completed comparison table cannot single out a proper nonempty subset of its active questions. Yet a specified set of nine can be recovered exactly from the 27 questions its productions admit.}
+
+\sub{What information remains}
+Grant the repository's recursive comparison rule. A question is identified by its answers, and $x+y$ answers by disagreement. The symmetric comparison $B$ is silent on the diagonal. The profiles form a binary vector space $W$ with a nondegenerate alternating pairing. All proofs concern these profiles after forgetting names, histories and the initial probes.
+
+An intrinsic choice must survive every relabeling that preserves the operations. For each $v$, the relabeling
+\law{R_v(x)=x+B(x,v)v}
+preserves addition and comparison and is its own inverse. When $B(x,y)=1$, $R_{x+y}$ exchanges $x$ and $y$. Any two active questions have a common live probe. Pick one detecting each, and if neither detects both, their sum does. Two exchanges therefore suffice to move any active question to any other.
+
+So once one active question is kept, all must be kept. Zero can be recognized separately. This is the earlier Origin result applied to retention.
+
+\sub{Why retaining all active questions fails coverage}
+A production is a triple of distinct active profiles $x,y,x+y$. It passes a set of probes if its parents never both answer silently there. Equivalently exactly two members answer live at each probe. Coverage asks that each retained probe participate in a passing triple entirely within the retained set.
+
+In finite dimension greater than two, the two parents have a nonzero common silent probe, since their two linear tests leave a kernel of dimension at least $d-2$. Hence no production passes all active probes. Adding zero only makes the test stricter.
+
+\panel{cream}{Even requiring the retained questions to generate the whole space and cover one another cannot make a unique intrinsic choice in dimension six. The same space admits both a covered nine-cycle and a covered 33-question hub.}
+\trail{\code{Origin.lean} proves transitivity and \code{Retain.lean} applies it to a retention policy. This is an obstruction for unmarked profiles. A record of the construction changes the input.}
+
+\head{two}{02}{The Two Step Return Theorem}{A proposed rule using the existing test}
+\textbf{Retain every participant in every production that passes the current probes.} Call this operation $F$. All candidates always come from the same completed space. Membership is recomputed from scratch. This is a proposed update rule, separate from the operation of disagreement.
+
+\sub{The reversal}
+Adding a probe can invalidate a production. Removing a probe cannot invalidate one. Thus $S\subseteq T$ implies $F(T)\subseteq F(S)$.
+
+Call any triple $x,y,x+y$ of distinct active profiles a line. A line need not pass its own probes. Every output of $F$ is a union of lines, as is every covered set.
+
+\sub{Why two applications restore every old member}
+Suppose $S$ is a union of lines. Fix one such line $L$ in $S$ and take any $q\in F(S)$. It participates in a line passing $S$. If $q$ were silent throughout $L$, its partner would have to be live everywhere on $L$. That is impossible. Two live answers give a silent answer on their disagreement.
+
+By symmetry $L$ passes $q$. This holds for every $q\in F(S)$, so all the members of $L$ occur in $F^2(S)$. Consequently
+\law{S\subseteq F^2(S),\qquad F^3(S)\subseteq F(S).}
+Apply the first inclusion again to $F(S)$ itself to get the reverse inclusion. Therefore
+\law{F^3(S)=F(S)\quad\text{for any union of lines.}}
+For an arbitrary starting set, $F(S)$ is already a union of lines. Hence $F^4(S)=F^2(S)$ without any restriction on the start. Every trajectory settles into a fixed set or an alternating pair by the second update.
+
+\panel{pale}{On unions of lines, two updates give a closure operation. They can add questions, preserve inclusion and give the same result if repeated. The starting set is recovered exactly when it is already closed under those two updates.}
+\trail{Lean proves \code{double}, \code{period} and \code{eventual} without a finite-size assumption. The order of updates is introduced by the experiment. No physical time is assumed.}
+
+\head{three}{03}{The Nine Question Return Theorem}{Recovering the original members}
+Let $S$ be the nine-cycle. Each label is silent with itself and its two neighbors modulo nine. Its three productions are $A=(0,3,6)$, $B=(1,4,7)$ and $C=(2,5,8)$. Each spans a plane. Together they span six dimensions, so their planes form a direct sum. The rank calculation appears in the accompanying Disjoint note.
+
+\begin{center}
+\begin{tikzpicture}[x={(2.5cm,0cm)},y={(0.86cm,0.52cm)},z={(0cm,1.57cm)},font=\sffamily\bfseries]
+\foreach \i in {0,1,2}\foreach \j in {0,1,2}{
+\draw[blue!42] (0,\i,\j)--(2,\i,\j);
+\draw[plum!55] (\i,0,\j)--(\i,2,\j);
+\draw[sea!55] (\i,\j,0)--(\i,\j,2);
+}
+\foreach \i in {0,1,2}\foreach \j in {0,1,2}\foreach \k in {0,1,2}
+\fill[muted] (\i,\j,\k) circle (3pt);
+\foreach \a/\b/\c/\labelx/\col in {0/0/2/0/blue,0/0/0/1/plum,1/0/0/2/sea,1/1/0/3/blue,1/1/1/4/plum,2/1/1/5/sea,2/2/1/6/blue,2/2/2/7/plum,0/2/2/8/sea}
+\node[circle,fill=\col,text=white,minimum size=16pt,inner sep=1pt] at (\a,\b,\c) {\labelx};
+\node[blue] at (2.3,0,0){$A$};
+\node[plum] at (2,2.62,0){$B$};
+\node[sea] at (0,0,2.32){$C$};
+\end{tikzpicture}
+\end{center}
+\captiontext{All 27 dots survive the first update. Each direction records which member of one triple is silent. The nine labeled dots survive the second update. Label 0 is an active profile. The display coordinates are only a way to read the answers.}
+
+\sub{Nine to 27}
+A participant must answer live twice on each old triple. Conversely every choice of one silent position per triple occurs. The three planes are independent, and nondegeneracy realizes every linear reading. Complete each choice to a production by assigning the other two positions to its partners on each triple. This gives $3^3=27$ participants and $(3!)^3/3!=36$ unordered productions.
+
+\sub{The same nine return}
+For candidate parents $u,v$, the two answers on a probe are the sum of contributions from the three planes of $u,v$. In each plane the probe reading varies independently through the three nonzero linear functionals. Dependent components of $u,v$ allow a zero contribution. Independent components allow any nonzero pair of bits.
+
+With no independent plane we can obtain zero throughout. With two or three independent planes choose nonzero contributions summing to zero. With one independent plane and another nontrivial contribution, cancel the latter using the former. Only a single independent plane with all other components absent passes. Its three members are exactly one old triple.
+\trail{The audit recomputes both sets from all 651 candidate lines. Even requiring mutually live parents gives the same return, with 24 eligible triples on the first step.}
+
+\head{four}{04}{The Minimum Retention Theorem}{Which structure costs least?}
+\textbf{In dimension six, if retained probes must generate the whole space and cover one another, the smallest possible presentation is the nine-cycle up to relabeling.} Neither a silent-other condition nor a disjointness requirement is needed here.
+
+\sub{The bound}
+Take any covered set of $n$ probes spanning dimension $d$. Build its union by adding passing triples containing a new probe until all probes occur. A triple adding three new members contributes at most two dimensions. One adding two contributes at most one because the other member is already known. One adding a single member contributes no dimension.
+\law{d\leq \tfrac23 n}
+At equality the selected triples are disjoint and their planes independent. In dimension six at least nine probes are necessary. The cycle attains nine.
+
+\sub{Why equality gives one cycle}
+At equality each probe is silent with exactly one member of each of the three triples. One is itself. Joining distinct silent neighbors therefore gives degree two everywhere. Each triple partitions the cycles into runs of three consecutive members, because each vertex has exactly one silent reading on that triple. A three-cycle would give identical profiles on a spanning set. Thus only a nine-cycle remains.
+
+\sub{How many choices remain}
+Every isomorphism of spanning comparison tables extends uniquely to the whole space. A relation among generators is detected by testing its sum against every generator. Preserving those readings preserves all relations.
+
+Count comparison-preserving relabelings by choosing successive pairs of a symplectic basis. At each step choose a nonzero vector and a live partner in the remaining orthogonal complement. Each nine-cycle admits nine rotations and nine reflections. Thus the number of distinct minimum sets in a fixed space is
+\law{\frac{(63\cdot32)(15\cdot8)(3\cdot2)}{18}=80{,}640.}
+Each active profile occurs equally often, in $80{,}640\cdot9/63=11{,}520$ sets.
+
+\panel{pale}{Minimization selects a unique pattern here. It supplies no preference among its realizations. Both the rank-six setting and the decision to minimize are additional inputs.}
+\trail{Written proofs for the bound, equality and counts. The audit independently traverses the orbit under all 63 nonzero exchanges and counts the occurrences of each profile.}
+\head{five}{05}{The First Alternation Theorem}{Removing the rank assumption}
+\textbf{Among nonempty covered sets of active questions generating their own completion, the smallest genuine two-step return is the nine-cycle. It is unique up to relabeling.}
+
+Here a genuine return means $F^2(S)=S$ and $F(S)\ne S$. This criterion is a proposed way to distinguish a change that preserves the starting questions. It is not an axiom of otherness.
+
+\sub{A hub can only stabilize}
+Suppose $h$ is live with every other member of $S$. Each covering triple contains $h$. Thus every other member $u$ has a mate $u+h$ in $S$. In any passing production, including composite terms, take the participant $y$ silent at $h$ and another $x$ live at $h$. On every mate pair $x$ gives opposite answers and $y$ gives equal answers. Since $y$ must be live wherever $x$ is silent, it agrees with $h$ on all of $S$. Spanning gives $y=h$.
+
+Conversely every pair $w,w+h$ with $B(h,w)=1$ makes a passing production with $h$. At $h$ both are live. At any other probe the pair disagrees. Thus
+\law{F(S)=\{h\}\cup\{w:B(h,w)=1\}=H,\qquad F(H)=H.}
+A hub rules out genuine alternation in every dimension.
+
+\sub{Without a hub, nine is necessary}
+Write $N(x)$ for the probes silent with $x$, including itself. With no hub each such set has at least two members. If $N(x)=\{x,y\}$, every covering triple meets this pair exactly once. Any other question belongs to a triple, and $y$ is silent with the chosen member of the pair. It must therefore be live with that other question. This makes $N(y)=N(x)$, impossible for distinct profiles on a spanning set.
+
+So all silent sets have size at least three. Those of any covering triple partition $S$, giving at least nine. At equality every question has exactly three silent readings by coverage. The cycle argument on page four gives the nine-cycle. Page three proves its genuine return.
+
+\panel{pale}{The rank and the number of questions now follow from minimizing a covered genuine return. Choosing to seek a genuine return remains extra. Starting from all active questions instead gives the empty set and then all active questions in dimension six. Neither starting set is covered.}
+\trail{Written proof using the Unavoidable Hub Theorem. The audit checks every spanning marked hub below nine in dimensions two and four. A hub below nine has at most three mate pairs, so its span has dimension at most four.}
+\end{document}

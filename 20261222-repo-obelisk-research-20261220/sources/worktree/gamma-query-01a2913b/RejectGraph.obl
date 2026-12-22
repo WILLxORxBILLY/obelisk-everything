@@ -1,0 +1,10 @@
+model Original {
+ port [B,C,E,F,G,H,I,J,D,A]
+ compare([[B,E],[B,F],[B,I],[C,E],[C,G],[C,I],[E,F],[E,G],[E,H],[F,G],[F,H],[F,J],[G,H],[G,I],[H,J],[I,J],[D,A],[D,C],[D,F],[D,G]])
+}
+candidate = other(G,H)
+positive = produce(G,H)
+actual = produce(G,D)
+nonzero = compare(candidate,D)
+moved = turn(candidate,D)
+physical = turn(candidate,D,compare)

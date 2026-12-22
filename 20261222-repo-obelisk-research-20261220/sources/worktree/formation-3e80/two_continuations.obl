@@ -1,0 +1,35 @@
+model TwoContinuations { case [xpThenxp,xpThenxm,xpThenyp,xpThenym,xpThenzp,xpThenzm,xmThenxp,xmThenxm,xmThenyp,xmThenym,xmThenzp,xmThenzm,ypThenxp,ypThenxm,ypThenyp,ypThenym,ypThenzp,ypThenzm,ymThenxp,ymThenxm,ymThenyp,ymThenym,ymThenzp,ymThenzm,zpThenxp,zpThenxm,zpThenyp,zpThenym,zpThenzp,zpThenzm,zmThenxp,zmThenxm,zmThenyp,zmThenym,zmThenzp,zmThenzm] }
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read firstxp = [1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read secondxp = [1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0]
+read firstxm = [0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read secondxm = [0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0]
+read firstyp = [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read secondyp = [0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0]
+read firstym = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0]
+read secondym = [0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0]
+read firstzp = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0]
+read secondzp = [0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0]
+read firstzm = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1]
+read secondzm = [0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1]
+read backx = other(change(firstxp,secondxm),change(firstxm,secondxp))
+read straightxp = change(firstxp,secondxp)
+read straightxm = change(firstxm,secondxm)
+read oddx = other(other(firstxp,firstxm),other(secondxp,secondxm))
+read backy = other(change(firstyp,secondym),change(firstym,secondyp))
+read straightyp = change(firstyp,secondyp)
+read straightym = change(firstym,secondym)
+read oddy = other(other(firstyp,firstym),other(secondyp,secondym))
+read backz = other(change(firstzp,secondzm),change(firstzm,secondzp))
+read straightzp = change(firstzp,secondzp)
+read straightzm = change(firstzm,secondzm)
+read oddz = other(other(firstzp,firstzm),other(secondzp,secondzm))
+read origin = other(other(backx,backy),backz)
+read axial = other(other(other(straightxp,straightxm),other(straightyp,straightym)),other(straightzp,straightzm))
+read diagonal = other(other(change(oddx,oddy),change(oddx,oddz)),change(oddy,oddz))
+read pointXPYP = other(change(firstxp,secondyp),change(firstyp,secondxp))
+prove force(unit,1,other(other(origin,axial),diagonal),1)
+prove force(axial,1,diagonal,0)
+prove force(diagonal,1,origin,0)
+prove force(origin,1,axial,0)
+prove force(pointXPYP,1,diagonal,1)

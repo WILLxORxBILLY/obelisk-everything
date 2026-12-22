@@ -1,0 +1,22 @@
+model Twin {
+ port [A,B,R,S]
+ compare([[A,B],[R,S]])
+}
+C = other(A,B)
+D = other(C,R)
+AR = other(A,R)
+BR = other(B,R)
+case live = [A,B,AR,BR]
+read x = compare(A,live)
+read y = compare(B,live)
+read h = compare(S,live)
+read inside = [x,y]
+read extended = [x,y,h]
+refute covers(inside,h)
+refute perp(inside)
+prove perp(extended)
+prove compile(live,inside,[turn(C),turn(D)],2)
+prove compile(live,extended,[turn(C),turn(D)],4)
+prove reuse(live,inside,[turn(C),turn(D)])
+prove reversible(live,inside,inside,[turn(C),turn(D)])
+prove reversible(live,extended,extended,[turn(C),turn(D)])

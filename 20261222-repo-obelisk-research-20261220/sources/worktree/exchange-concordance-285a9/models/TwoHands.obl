@@ -1,0 +1,39 @@
+model TwoHands { case [s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11] }
+read x = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1]
+read y = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0]
+read u = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]
+read v = [1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0]
+read h = [0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1]
+read one = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read newX = [1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1]
+read newY = [0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0]
+read newU = [0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0]
+read newV = [0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1]
+read moves = [0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0]
+read calc0 = other(v,change(h,other(one,u)))
+read error0 = other(newX,calc0)
+prove force(one,1,error0,0)
+read calc1 = other(other(one,other(u,v)),change(h,other(one,v)))
+read error1 = other(newY,calc1)
+prove force(one,1,error1,0)
+read calc2 = other(y,change(h,other(one,x)))
+read error2 = other(newU,calc2)
+prove force(one,1,error2,0)
+read calc3 = other(other(one,other(x,y)),change(h,other(one,y)))
+read error3 = other(newV,calc3)
+prove force(one,1,error3,0)
+read calc4 = other(h,other(other(x,v),change(y,u)))
+read error4 = other(moves,calc4)
+prove force(one,1,error4,0)
+prove cancel([x,y,u,v,h,one,newY,newU,newV,moves],[2, 3, 6, 7])
+refute cancel([x,y,u,v,h,one,newY,newU,newV,moves,newX],[2, 3, 6, 7])
+prove cancel([x,y,u,v,h,one,newX,newU,newV,moves],[2, 3, 4, 5, 6, 7, 8, 9])
+refute cancel([x,y,u,v,h,one,newX,newU,newV,moves,newY],[2, 3, 4, 5, 6, 7, 8, 9])
+prove cancel([x,y,u,v,h,one,newX,newY,newV,moves],[0, 1, 8, 9])
+refute cancel([x,y,u,v,h,one,newX,newY,newV,moves,newU],[0, 1, 8, 9])
+prove cancel([x,y,u,v,h,one,newX,newY,newU,moves],[4, 5, 6, 7])
+refute cancel([x,y,u,v,h,one,newX,newY,newU,moves,newV],[4, 5, 6, 7])
+prove cancel([x,y,u,v,h,one,newX,newY,newU,newV],[0, 3, 4, 6, 9, 10])
+refute cancel([x,y,u,v,h,one,newX,newY,newU,newV,moves],[0, 3, 4, 6, 9, 10])
+refute covers([x,y,u,v],moves)
+prove derive([x,y,u,v,h],moves)

@@ -1,0 +1,36 @@
+model Margins {
+ case [c0,c1,c2,c3,c4,c5,c6,c7]
+}
+read unit = [1, 1, 1, 1, 1, 1, 1, 1]
+read a = [0, 0, 0, 0, 1, 1, 1, 1]
+read b = [0, 0, 1, 1, 0, 0, 1, 1]
+read c = [0, 1, 0, 1, 0, 1, 0, 1]
+read odd = other(other(a,b),c)
+read allThree = change(change(a,b),c)
+refute covers([a,b],odd)
+read ab00 = change(other(unit,a),other(unit,b))
+prove force(ab00,1,odd,"free")
+read ab01 = change(other(unit,a),b)
+prove force(ab01,1,odd,"free")
+read ab10 = change(a,other(unit,b))
+prove force(ab10,1,odd,"free")
+read ab11 = change(a,b)
+prove force(ab11,1,odd,"free")
+refute covers([a,c],odd)
+read ac00 = change(other(unit,a),other(unit,c))
+prove force(ac00,1,odd,"free")
+read ac01 = change(other(unit,a),c)
+prove force(ac01,1,odd,"free")
+read ac10 = change(a,other(unit,c))
+prove force(ac10,1,odd,"free")
+read ac11 = change(a,c)
+prove force(ac11,1,odd,"free")
+refute covers([b,c],odd)
+read bc00 = change(other(unit,b),other(unit,c))
+prove force(bc00,1,odd,"free")
+read bc01 = change(other(unit,b),c)
+prove force(bc01,1,odd,"free")
+read bc10 = change(b,other(unit,c))
+prove force(bc10,1,odd,"free")
+read bc11 = change(b,c)
+prove force(bc11,1,odd,"free")

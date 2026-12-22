@@ -1,0 +1,68 @@
+# A cold start with one charge direction, even though the two physical lines are distinct.
+# A, B, C agree as comparison profiles. D is the unexposed direction in the ambient model.
+# The supplied partners are AB and BC. The exposure test then adds the incident spoke BD.
+model Seed {
+ port [A = [3,10], B = [6,10], C = [9,10], D = [10,10]]
+ compare([[A,D],[B,D],[C,D]])
+}
+line ab = line(A,B)
+line bc = line(B,C)
+line ac = compose(ab,bc)
+line ba = line(B,A)
+line cb = line(C,B)
+line ca = compose(cb,ba)
+line bd = line(B,D)
+prove witness(bd,ab,bc)
+prove witness(bd,cb,ba)
+refute witness(ac,ab,bc)
+refute witness(ca,cb,ba)
+o = other(A,A)
+# D detects whether a profile equals o or A. A detects escape from their span.
+# Neither is used as an ungranted actor in the closed two-line calculation.
+case initial = [A,B,C]
+read cross = compare(A,initial)
+read same = compare(D,initial)
+prove force(same,1,cross,0)
+prove force(cross,0,same,1)
+case domain = [o,A,D,other(A,D)]
+read escapes = compare(A,domain)
+read parity = compare(D,domain)
+prove perp([escapes,parity])
+# All generators agree with A. Closure of the generated subspace on its four ordered pairs.
+case targets = [o,A,o,A]
+case fusions = [other(o,o),other(o,A),other(A,o),other(A,A)]
+case turns = [turn(o,o),turn(o,A),turn(A,o),turn(A,A)]
+case products = [produce(o,o),produce(o,A),produce(A,o),produce(A,A)]
+read baseline = compare(A,targets)
+read escapesF = compare(A,fusions)
+read escapesT = compare(A,turns)
+read escapesP = compare(A,products)
+prove force(baseline,0,escapesF,0)
+prove force(baseline,0,escapesT,0)
+prove force(baseline,0,escapesP,0)
+read permuted = compare(D,targets)
+read identity = other(permuted,compare(D,turns))
+prove force(baseline,0,identity,0)
+# Crossing retains one actor and turns the other. Reordering cannot create a direction.
+# Construction of the missing direction when D really is attached.
+new = turn(D,A)
+case step = [new,o,C]
+read moved = compare(A,step)
+read stays = compare(D,step)
+read shouldmove = [1,0,0]
+read shouldstay = [1,0,1]
+read errmove = other(moved,shouldmove)
+read errstay = other(stays,shouldstay)
+prove force(errmove,1,errmove,"infeasible")
+prove force(errstay,1,errstay,"infeasible")
+# The attached spoke has no changing control input. It fixes the two opposite readings.
+case flip = [turn(D,new),turn(D,A)]
+case expected = [A,new]
+read mismatch = other(compare(A,flip),compare(A,expected))
+prove force(mismatch,1,mismatch,"infeasible")
+# Turning either member of a positive pair produces the same third profile.
+case choices = [turn(D,A),turn(A,D)]
+read aa = compare(A,choices)
+read dd = compare(D,choices)
+prove force(aa,1,dd,1)
+

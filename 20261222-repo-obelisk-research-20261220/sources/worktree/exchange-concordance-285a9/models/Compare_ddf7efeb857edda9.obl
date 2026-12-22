@@ -1,0 +1,12 @@
+model Compare { case [s0,s1,s2,s3,s4,s5] }
+read b0 = [0, 0, 1, 1, 0, 0]
+read b1 = [0, 0, 0, 0, 1, 1]
+read b2 = [1, 0, 0, 0, 0, 1]
+read b3 = [0, 1, 1, 0, 0, 0]
+read opens = [0, 1, 0, 1, 0, 1]
+prove cancel([b0,b1,b2,b3],[0,1,2,3,4,5])
+refute cancel([b0,b1,b2,b3,opens],[0,1,2,3,4,5])
+refute build([b0,b1,b2,b3],[opens],0)
+prove build([b0,b1,b2,b3],[opens],1)
+prove switch(3,[[1, 2, 2], [-1, -2, -2], [2, 3, 3], [-2, -3, -3], [3, 1, 1], [-3, -1, -1]])
+refute switch(3,[[1, 2, 2], [-1, -2, -2], [2, 3, 3], [-2, -3, -3]])

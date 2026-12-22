@@ -1,0 +1,11 @@
+model Trace { case [w0,w1,w2,w3] }
+read x = [0, 0, 1, 1]
+read y = [0, 1, 0, 1]
+read unit = [1, 1, 1, 1]
+read v0 = change(x,y)
+read u0 = other(x,v0)
+read a0 = other(u0,v0)
+read b0 = other(unit,a0)
+prove force(unit,1,other(u0,[0, 0, 1, 0]),0)
+prove force(unit,1,other(v0,[0, 0, 0, 1]),0)
+prove force(unit,1,other(b0,[1, 1, 0, 0]),0)

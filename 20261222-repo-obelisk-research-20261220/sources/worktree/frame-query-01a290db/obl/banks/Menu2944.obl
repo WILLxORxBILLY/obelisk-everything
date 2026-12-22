@@ -1,0 +1,201 @@
+# Ages and trajectories are not inputs. Slots are D from the four-charge study.
+model Crossing {
+ port [E,M]
+ compare = [[0,1],[1,0]]
+}
+Z = other(E,E)
+F = other(E,M)
+case triples = [[E,Z,M],[E,Z,F],[E,M,Z],[E,F,Z],[Z,E,M],[Z,E,F],[Z,M,E],[Z,M,F],[Z,F,E],[Z,F,M],[M,E,Z],[M,Z,E],[M,Z,F],[M,F,Z],[F,E,Z],[F,Z,E],[F,Z,M],[F,M,Z]]
+read chiBit = [1,0,1,0,1,0,0,1,1,0,0,0,1,1,1,1,0,0]
+read g2944 = [0,0,0,0,0,0,0,0,0,1,1,0,0,1,0,0,0,1]
+q2944 = compile(triples,g2944,[braid([0]),braid([1])])
+prove covers(q2944,chiBit)
+read g2945 = [0,0,1,0,0,0,0,0,0,1,1,0,0,1,0,0,0,1]
+q2945 = compile(triples,g2945,[braid([0]),braid([1])])
+prove covers(q2945,chiBit)
+read g2946 = [0,0,0,1,0,0,0,0,0,1,1,0,0,1,0,0,0,1]
+q2946 = compile(triples,g2946,[braid([0]),braid([1])])
+prove covers(q2946,chiBit)
+read g2947 = [0,0,1,1,0,0,0,0,0,1,1,0,0,1,0,0,0,1]
+q2947 = compile(triples,g2947,[braid([0]),braid([1])])
+prove covers(q2947,chiBit)
+read g2948 = [0,0,0,0,1,0,0,0,0,1,1,0,0,1,0,0,0,1]
+q2948 = compile(triples,g2948,[braid([0]),braid([1])])
+prove covers(q2948,chiBit)
+read g2949 = [0,0,1,0,1,0,0,0,0,1,1,0,0,1,0,0,0,1]
+q2949 = compile(triples,g2949,[braid([0]),braid([1])])
+refute covers(q2949,chiBit)
+read g2950 = [0,0,0,1,1,0,0,0,0,1,1,0,0,1,0,0,0,1]
+q2950 = compile(triples,g2950,[braid([0]),braid([1])])
+prove covers(q2950,chiBit)
+read g2951 = [0,0,1,1,1,0,0,0,0,1,1,0,0,1,0,0,0,1]
+q2951 = compile(triples,g2951,[braid([0]),braid([1])])
+prove covers(q2951,chiBit)
+read g2952 = [0,0,0,0,0,1,0,0,0,1,1,0,0,1,0,0,0,1]
+q2952 = compile(triples,g2952,[braid([0]),braid([1])])
+prove covers(q2952,chiBit)
+read g2953 = [0,0,1,0,0,1,0,0,0,1,1,0,0,1,0,0,0,1]
+q2953 = compile(triples,g2953,[braid([0]),braid([1])])
+prove covers(q2953,chiBit)
+read g2954 = [0,0,0,1,0,1,0,0,0,1,1,0,0,1,0,0,0,1]
+q2954 = compile(triples,g2954,[braid([0]),braid([1])])
+prove covers(q2954,chiBit)
+read g2955 = [0,0,1,1,0,1,0,0,0,1,1,0,0,1,0,0,0,1]
+q2955 = compile(triples,g2955,[braid([0]),braid([1])])
+prove covers(q2955,chiBit)
+read g2956 = [0,0,0,0,1,1,0,0,0,1,1,0,0,1,0,0,0,1]
+q2956 = compile(triples,g2956,[braid([0]),braid([1])])
+prove covers(q2956,chiBit)
+read g2957 = [0,0,1,0,1,1,0,0,0,1,1,0,0,1,0,0,0,1]
+q2957 = compile(triples,g2957,[braid([0]),braid([1])])
+prove covers(q2957,chiBit)
+read g2958 = [0,0,0,1,1,1,0,0,0,1,1,0,0,1,0,0,0,1]
+q2958 = compile(triples,g2958,[braid([0]),braid([1])])
+prove covers(q2958,chiBit)
+read g2959 = [0,0,1,1,1,1,0,0,0,1,1,0,0,1,0,0,0,1]
+q2959 = compile(triples,g2959,[braid([0]),braid([1])])
+prove covers(q2959,chiBit)
+read g2960 = [0,0,0,0,0,0,1,0,0,1,1,0,0,1,0,0,0,1]
+q2960 = compile(triples,g2960,[braid([0]),braid([1])])
+prove covers(q2960,chiBit)
+read g2961 = [0,0,1,0,0,0,1,0,0,1,1,0,0,1,0,0,0,1]
+q2961 = compile(triples,g2961,[braid([0]),braid([1])])
+prove covers(q2961,chiBit)
+read g2962 = [0,0,0,1,0,0,1,0,0,1,1,0,0,1,0,0,0,1]
+q2962 = compile(triples,g2962,[braid([0]),braid([1])])
+prove covers(q2962,chiBit)
+read g2963 = [0,0,1,1,0,0,1,0,0,1,1,0,0,1,0,0,0,1]
+q2963 = compile(triples,g2963,[braid([0]),braid([1])])
+prove covers(q2963,chiBit)
+read g2964 = [0,0,0,0,1,0,1,0,0,1,1,0,0,1,0,0,0,1]
+q2964 = compile(triples,g2964,[braid([0]),braid([1])])
+prove covers(q2964,chiBit)
+read g2965 = [0,0,1,0,1,0,1,0,0,1,1,0,0,1,0,0,0,1]
+q2965 = compile(triples,g2965,[braid([0]),braid([1])])
+prove covers(q2965,chiBit)
+read g2966 = [0,0,0,1,1,0,1,0,0,1,1,0,0,1,0,0,0,1]
+q2966 = compile(triples,g2966,[braid([0]),braid([1])])
+prove covers(q2966,chiBit)
+read g2967 = [0,0,1,1,1,0,1,0,0,1,1,0,0,1,0,0,0,1]
+q2967 = compile(triples,g2967,[braid([0]),braid([1])])
+prove covers(q2967,chiBit)
+read g2968 = [0,0,0,0,0,1,1,0,0,1,1,0,0,1,0,0,0,1]
+q2968 = compile(triples,g2968,[braid([0]),braid([1])])
+prove covers(q2968,chiBit)
+read g2969 = [0,0,1,0,0,1,1,0,0,1,1,0,0,1,0,0,0,1]
+q2969 = compile(triples,g2969,[braid([0]),braid([1])])
+prove covers(q2969,chiBit)
+read g2970 = [0,0,0,1,0,1,1,0,0,1,1,0,0,1,0,0,0,1]
+q2970 = compile(triples,g2970,[braid([0]),braid([1])])
+prove covers(q2970,chiBit)
+read g2971 = [0,0,1,1,0,1,1,0,0,1,1,0,0,1,0,0,0,1]
+q2971 = compile(triples,g2971,[braid([0]),braid([1])])
+prove covers(q2971,chiBit)
+read g2972 = [0,0,0,0,1,1,1,0,0,1,1,0,0,1,0,0,0,1]
+q2972 = compile(triples,g2972,[braid([0]),braid([1])])
+prove covers(q2972,chiBit)
+read g2973 = [0,0,1,0,1,1,1,0,0,1,1,0,0,1,0,0,0,1]
+q2973 = compile(triples,g2973,[braid([0]),braid([1])])
+prove covers(q2973,chiBit)
+read g2974 = [0,0,0,1,1,1,1,0,0,1,1,0,0,1,0,0,0,1]
+q2974 = compile(triples,g2974,[braid([0]),braid([1])])
+prove covers(q2974,chiBit)
+read g2975 = [0,0,1,1,1,1,1,0,0,1,1,0,0,1,0,0,0,1]
+q2975 = compile(triples,g2975,[braid([0]),braid([1])])
+prove covers(q2975,chiBit)
+read g2976 = [0,0,0,0,0,0,0,1,0,1,1,0,0,1,0,0,0,1]
+q2976 = compile(triples,g2976,[braid([0]),braid([1])])
+prove covers(q2976,chiBit)
+read g2977 = [0,0,1,0,0,0,0,1,0,1,1,0,0,1,0,0,0,1]
+q2977 = compile(triples,g2977,[braid([0]),braid([1])])
+prove covers(q2977,chiBit)
+read g2978 = [0,0,0,1,0,0,0,1,0,1,1,0,0,1,0,0,0,1]
+q2978 = compile(triples,g2978,[braid([0]),braid([1])])
+prove covers(q2978,chiBit)
+read g2979 = [0,0,1,1,0,0,0,1,0,1,1,0,0,1,0,0,0,1]
+q2979 = compile(triples,g2979,[braid([0]),braid([1])])
+prove covers(q2979,chiBit)
+read g2980 = [0,0,0,0,1,0,0,1,0,1,1,0,0,1,0,0,0,1]
+q2980 = compile(triples,g2980,[braid([0]),braid([1])])
+prove covers(q2980,chiBit)
+read g2981 = [0,0,1,0,1,0,0,1,0,1,1,0,0,1,0,0,0,1]
+q2981 = compile(triples,g2981,[braid([0]),braid([1])])
+prove covers(q2981,chiBit)
+read g2982 = [0,0,0,1,1,0,0,1,0,1,1,0,0,1,0,0,0,1]
+q2982 = compile(triples,g2982,[braid([0]),braid([1])])
+prove covers(q2982,chiBit)
+read g2983 = [0,0,1,1,1,0,0,1,0,1,1,0,0,1,0,0,0,1]
+q2983 = compile(triples,g2983,[braid([0]),braid([1])])
+prove covers(q2983,chiBit)
+read g2984 = [0,0,0,0,0,1,0,1,0,1,1,0,0,1,0,0,0,1]
+q2984 = compile(triples,g2984,[braid([0]),braid([1])])
+prove covers(q2984,chiBit)
+read g2985 = [0,0,1,0,0,1,0,1,0,1,1,0,0,1,0,0,0,1]
+q2985 = compile(triples,g2985,[braid([0]),braid([1])])
+prove covers(q2985,chiBit)
+read g2986 = [0,0,0,1,0,1,0,1,0,1,1,0,0,1,0,0,0,1]
+q2986 = compile(triples,g2986,[braid([0]),braid([1])])
+prove covers(q2986,chiBit)
+read g2987 = [0,0,1,1,0,1,0,1,0,1,1,0,0,1,0,0,0,1]
+q2987 = compile(triples,g2987,[braid([0]),braid([1])])
+prove covers(q2987,chiBit)
+read g2988 = [0,0,0,0,1,1,0,1,0,1,1,0,0,1,0,0,0,1]
+q2988 = compile(triples,g2988,[braid([0]),braid([1])])
+prove covers(q2988,chiBit)
+read g2989 = [0,0,1,0,1,1,0,1,0,1,1,0,0,1,0,0,0,1]
+q2989 = compile(triples,g2989,[braid([0]),braid([1])])
+prove covers(q2989,chiBit)
+read g2990 = [0,0,0,1,1,1,0,1,0,1,1,0,0,1,0,0,0,1]
+q2990 = compile(triples,g2990,[braid([0]),braid([1])])
+prove covers(q2990,chiBit)
+read g2991 = [0,0,1,1,1,1,0,1,0,1,1,0,0,1,0,0,0,1]
+q2991 = compile(triples,g2991,[braid([0]),braid([1])])
+prove covers(q2991,chiBit)
+read g2992 = [0,0,0,0,0,0,1,1,0,1,1,0,0,1,0,0,0,1]
+q2992 = compile(triples,g2992,[braid([0]),braid([1])])
+prove covers(q2992,chiBit)
+read g2993 = [0,0,1,0,0,0,1,1,0,1,1,0,0,1,0,0,0,1]
+q2993 = compile(triples,g2993,[braid([0]),braid([1])])
+prove covers(q2993,chiBit)
+read g2994 = [0,0,0,1,0,0,1,1,0,1,1,0,0,1,0,0,0,1]
+q2994 = compile(triples,g2994,[braid([0]),braid([1])])
+prove covers(q2994,chiBit)
+read g2995 = [0,0,1,1,0,0,1,1,0,1,1,0,0,1,0,0,0,1]
+q2995 = compile(triples,g2995,[braid([0]),braid([1])])
+prove covers(q2995,chiBit)
+read g2996 = [0,0,0,0,1,0,1,1,0,1,1,0,0,1,0,0,0,1]
+q2996 = compile(triples,g2996,[braid([0]),braid([1])])
+prove covers(q2996,chiBit)
+read g2997 = [0,0,1,0,1,0,1,1,0,1,1,0,0,1,0,0,0,1]
+q2997 = compile(triples,g2997,[braid([0]),braid([1])])
+refute covers(q2997,chiBit)
+read g2998 = [0,0,0,1,1,0,1,1,0,1,1,0,0,1,0,0,0,1]
+q2998 = compile(triples,g2998,[braid([0]),braid([1])])
+prove covers(q2998,chiBit)
+read g2999 = [0,0,1,1,1,0,1,1,0,1,1,0,0,1,0,0,0,1]
+q2999 = compile(triples,g2999,[braid([0]),braid([1])])
+prove covers(q2999,chiBit)
+read g3000 = [0,0,0,0,0,1,1,1,0,1,1,0,0,1,0,0,0,1]
+q3000 = compile(triples,g3000,[braid([0]),braid([1])])
+prove covers(q3000,chiBit)
+read g3001 = [0,0,1,0,0,1,1,1,0,1,1,0,0,1,0,0,0,1]
+q3001 = compile(triples,g3001,[braid([0]),braid([1])])
+prove covers(q3001,chiBit)
+read g3002 = [0,0,0,1,0,1,1,1,0,1,1,0,0,1,0,0,0,1]
+q3002 = compile(triples,g3002,[braid([0]),braid([1])])
+prove covers(q3002,chiBit)
+read g3003 = [0,0,1,1,0,1,1,1,0,1,1,0,0,1,0,0,0,1]
+q3003 = compile(triples,g3003,[braid([0]),braid([1])])
+prove covers(q3003,chiBit)
+read g3004 = [0,0,0,0,1,1,1,1,0,1,1,0,0,1,0,0,0,1]
+q3004 = compile(triples,g3004,[braid([0]),braid([1])])
+prove covers(q3004,chiBit)
+read g3005 = [0,0,1,0,1,1,1,1,0,1,1,0,0,1,0,0,0,1]
+q3005 = compile(triples,g3005,[braid([0]),braid([1])])
+prove covers(q3005,chiBit)
+read g3006 = [0,0,0,1,1,1,1,1,0,1,1,0,0,1,0,0,0,1]
+q3006 = compile(triples,g3006,[braid([0]),braid([1])])
+prove covers(q3006,chiBit)
+read g3007 = [0,0,1,1,1,1,1,1,0,1,1,0,0,1,0,0,0,1]
+q3007 = compile(triples,g3007,[braid([0]),braid([1])])
+prove covers(q3007,chiBit)

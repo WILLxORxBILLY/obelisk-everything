@@ -1,0 +1,10 @@
+model All3 { case [s0,s1,s2,s3,s4,s5,s6,s7] }
+read w0 = [0, 1, 0, 1, 0, 1, 0, 1]
+read w1 = [0, 0, 1, 1, 0, 0, 1, 1]
+read w2 = [0, 0, 0, 0, 1, 1, 1, 1]
+read result = [0, 0, 0, 0, 0, 0, 0, 1]
+read complete = change(change(w0,w1),w2)
+prove covers([w0,w1,w2],result)
+refute covers([w1,w2],result)
+refute covers([w0,w2],result)
+refute covers([w0,w1],result)

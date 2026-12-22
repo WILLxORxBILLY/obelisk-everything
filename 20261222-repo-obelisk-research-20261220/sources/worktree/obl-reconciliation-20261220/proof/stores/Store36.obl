@@ -1,0 +1,33 @@
+model Encoder36 { case [w0,w1,w2,w3,w4,w5] }
+read unit = [1,1,1,1,1,1]
+read nilBit = other(unit,unit)
+read in1b0 = [0,0,1,0,1,0]
+read in1b1 = [0,0,0,1,1,0]
+read in1b2 = [0,0,0,0,0,1]
+read in2b0 = [0,1,0,0,0,0]
+read n0 = other(in2b0,change(in1b2,other(in2b0,nilBit)))
+read n1 = other(n0,change(in1b1,other(n0,nilBit)))
+read n2 = other(n1,change(in1b0,other(n1,nilBit)))
+read store0 = n2
+read n3 = other(in1b2,change(in1b1,other(in1b2,unit)))
+read n4 = other(n3,change(in1b0,other(n3,unit)))
+read store1 = n4
+read out0b0 = store1
+read n5 = other(store0,change(store1,other(store0,nilBit)))
+read out1b0 = n5
+read view0 = [0,0,0,0,0,0]
+read ans0 = [0,0,1,1,1,1]
+prove covers([view0,out0b0],ans0)
+prove covers([view0,ans0],[out0b0])
+read view1 = [0,0,1,2,3,4]
+read ans1 = [0,1,0,0,0,0]
+prove covers([view1,out1b0],ans1)
+prove covers([view1,ans1],[out1b0])
+read diffstore0 = other(store0,[0,1,0,0,0,0])
+prove force(unit,1,diffstore0,0)
+read diffstore1 = other(store1,[0,0,1,1,1,1])
+prove force(unit,1,diffstore1,0)
+read diffout0b0 = other(out0b0,[0,0,1,1,1,1])
+prove force(unit,1,diffout0b0,0)
+read diffout1b0 = other(out1b0,[0,1,0,0,0,0])
+prove force(unit,1,diffout1b0,0)

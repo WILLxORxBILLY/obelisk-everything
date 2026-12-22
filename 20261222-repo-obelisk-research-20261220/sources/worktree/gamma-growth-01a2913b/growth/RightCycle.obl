@@ -1,0 +1,25 @@
+model RightCycle {
+  port [A = [1, 0], B = [0, 1], C = [1, 1], D = [1, 2]]
+  compare([[A, B], [A, C], [A, D]])
+}
+line seed = line(A, B)
+line bc = line(B, C)
+line cd = line(C, D)
+line db = line(D, B)
+line t1 = compose(seed, bc)
+line t2 = compose(t1, cd)
+line t3 = compose(t2, db)
+line t4 = compose(t3, bc)
+case live = [seed, t1, t2]
+read nonmoving = compare(A, live)
+read at_b = compare(B, live)
+read at_c = compare(C, live)
+read at_d = compare(D, live)
+read monitor = [at_b, at_c, at_d]
+prove reuse(live, monitor, [compose(bc), compose(cd), compose(db)])
+refute reuse(live, nonmoving, [compose(bc), compose(cd), compose(db)])
+prove compose(seed, bc)
+refute compose(t1, bc)
+refute reuse(live, at_b, [compose(bc), compose(cd), compose(db)])
+refute reuse(live, at_c, [compose(bc), compose(cd), compose(db)])
+refute reuse(live, at_d, [compose(bc), compose(cd), compose(db)])

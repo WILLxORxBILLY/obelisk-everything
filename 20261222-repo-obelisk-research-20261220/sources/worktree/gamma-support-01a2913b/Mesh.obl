@@ -1,0 +1,104 @@
+model Mesh {
+ port [p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10]
+ compare = [[0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 1], [1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1], [0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0], [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]]
+}
+# All admitted outgoing turns from compare
+from0by1to0 = turn(p1,p0,compare)
+from0by0to1 = turn(p0,p1,compare)
+from0by6to5 = turn(p6,p5,compare)
+from0by5to6 = turn(p5,p6,compare)
+# All admitted outgoing turns from from0by1to0
+from1by1to0 = turn(p1,p0,from0by1to0)
+from1by0to1 = turn(p0,p1,from0by1to0)
+from1by6to5 = turn(p6,p5,from0by1to0)
+from1by5to6 = turn(p5,p6,from0by1to0)
+# All admitted outgoing turns from from0by0to1
+from2by6to5 = turn(p6,p5,from0by0to1)
+from2by5to6 = turn(p5,p6,from0by0to1)
+# All admitted outgoing turns from from0by6to5
+from3by1to0 = turn(p1,p0,from0by6to5)
+from3by0to1 = turn(p0,p1,from0by6to5)
+from3by6to5 = turn(p6,p5,from0by6to5)
+from3by5to6 = turn(p5,p6,from0by6to5)
+# All admitted outgoing turns from from0by5to6
+from4by1to0 = turn(p1,p0,from0by5to6)
+from4by0to1 = turn(p0,p1,from0by5to6)
+# All admitted outgoing turns from from1by0to1
+from5by6to5 = turn(p6,p5,from1by0to1)
+from5by5to6 = turn(p5,p6,from1by0to1)
+# All admitted outgoing turns from from1by6to5
+from6by1to0 = turn(p1,p0,from1by6to5)
+from6by0to1 = turn(p0,p1,from1by6to5)
+from6by6to5 = turn(p6,p5,from1by6to5)
+from6by5to6 = turn(p5,p6,from1by6to5)
+# All admitted outgoing turns from from1by5to6
+from7by1to0 = turn(p1,p0,from1by5to6)
+from7by0to1 = turn(p0,p1,from1by5to6)
+# All admitted outgoing turns from from2by6to5
+from8by6to5 = turn(p6,p5,from2by6to5)
+from8by5to6 = turn(p5,p6,from2by6to5)
+# All admitted outgoing turns from from2by5to6
+from9by1to0 = turn(p1,p0,from2by5to6)
+from9by0to1 = turn(p0,p1,from2by5to6)
+from9by6to5 = turn(p6,p5,from2by5to6)
+from9by5to6 = turn(p5,p6,from2by5to6)
+# All admitted outgoing turns from from3by5to6
+from10by1to0 = turn(p1,p0,from3by5to6)
+from10by0to1 = turn(p0,p1,from3by5to6)
+# All admitted outgoing turns from from5by6to5
+from11by6to5 = turn(p6,p5,from5by6to5)
+from11by5to6 = turn(p5,p6,from5by6to5)
+# All admitted outgoing turns from from5by5to6
+from12by1to0 = turn(p1,p0,from5by5to6)
+from12by0to1 = turn(p0,p1,from5by5to6)
+from12by6to5 = turn(p6,p5,from5by5to6)
+from12by5to6 = turn(p5,p6,from5by5to6)
+# All admitted outgoing turns from from6by5to6
+from13by1to0 = turn(p1,p0,from6by5to6)
+from13by0to1 = turn(p0,p1,from6by5to6)
+# All admitted outgoing turns from from8by5to6
+from14by1to0 = turn(p1,p0,from8by5to6)
+from14by0to1 = turn(p0,p1,from8by5to6)
+from14by6to5 = turn(p6,p5,from8by5to6)
+from14by5to6 = turn(p5,p6,from8by5to6)
+# All admitted outgoing turns from from9by1to0
+from15by1to0 = turn(p1,p0,from9by1to0)
+from15by0to1 = turn(p0,p1,from9by1to0)
+# All admitted outgoing turns from from9by6to5
+from16by6to5 = turn(p6,p5,from9by6to5)
+from16by5to6 = turn(p5,p6,from9by6to5)
+# All admitted outgoing turns from from11by5to6
+from17by1to0 = turn(p1,p0,from11by5to6)
+from17by0to1 = turn(p0,p1,from11by5to6)
+from17by6to5 = turn(p6,p5,from11by5to6)
+from17by5to6 = turn(p5,p6,from11by5to6)
+# All admitted outgoing turns from from12by1to0
+from18by1to0 = turn(p1,p0,from12by1to0)
+from18by0to1 = turn(p0,p1,from12by1to0)
+# All admitted outgoing turns from from12by6to5
+from19by6to5 = turn(p6,p5,from12by6to5)
+from19by5to6 = turn(p5,p6,from12by6to5)
+# All admitted outgoing turns from from14by1to0
+from20by1to0 = turn(p1,p0,from14by1to0)
+from20by0to1 = turn(p0,p1,from14by1to0)
+# All admitted outgoing turns from from14by6to5
+from21by6to5 = turn(p6,p5,from14by6to5)
+from21by5to6 = turn(p5,p6,from14by6to5)
+# All admitted outgoing turns from from17by1to0
+from22by1to0 = turn(p1,p0,from17by1to0)
+from22by0to1 = turn(p0,p1,from17by1to0)
+# All admitted outgoing turns from from17by6to5
+from23by6to5 = turn(p6,p5,from17by6to5)
+from23by5to6 = turn(p5,p6,from17by6to5)
+# Counterfactual second turn denied. Check the algebra only.
+lr05 = turn(p5,p6,from9by0to1)
+rl05 = turn(p0,p1,from9by5to6)
+# Counterfactual second turn denied. Check the algebra only.
+lr06 = turn(p6,p5,from9by0to1)
+rl06 = turn(p0,p1,from9by6to5)
+# Counterfactual second turn denied. Check the algebra only.
+lr15 = turn(p5,p6,from9by1to0)
+rl15 = turn(p1,p0,from9by5to6)
+# Counterfactual second turn denied. Check the algebra only.
+lr16 = turn(p6,p5,from9by1to0)
+rl16 = turn(p1,p0,from9by6to5)

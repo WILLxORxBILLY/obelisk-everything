@@ -1,0 +1,30 @@
+model Receive { case [s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12] }
+read own = [0, 0, 0, 0, 0, 5, 6, 7, 0, 0, 0, 5, 6]
+read nextOwn = [0, 0, 0, 0, 5, 6, 7, 0, 0, 0, 5, 6, 0]
+read lip = [0, 0, 0, 0, 0, 5, 6, 7, 0, 0, 0, 5, 6]
+read incoming = [3, 3, 3, 3, 2, 3, 2, 3, 3, 3, 2, 3, 3]
+read answer = [3, 3, 3, 3, 2, 0, 0, 3, 3, 3, 2, 0, 3]
+refute covers([own],nextOwn)
+prove covers([own,incoming],nextOwn)
+refute covers([lip],answer)
+prove covers([lip,incoming],answer)
+read isColor0 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+refute covers([lip,isColor0],answer)
+read isColor1 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+refute covers([lip,isColor1],answer)
+read isColor2 = [0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0]
+prove covers([lip,isColor2],answer)
+read isColor3 = [1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1]
+prove covers([lip,isColor3],answer)
+read past1 = [0, 0, 0, 0, 0, 5, 6, 7, 0, 0, 0, 5, 6]
+refute covers([past1],nextOwn)
+read past2 = [0, 1, 1, 1, 1, 5, 6, 7, 8, 1, 1, 5, 6]
+refute covers([past2],nextOwn)
+read past3 = [0, 1, 2, 2, 2, 5, 6, 7, 8, 9, 2, 5, 6]
+refute covers([past3],nextOwn)
+read past4 = [0, 1, 2, 3, 3, 5, 6, 7, 8, 9, 10, 5, 6]
+refute covers([past4],nextOwn)
+read past5 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 6]
+refute covers([past5],nextOwn)
+read past6 = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+prove covers([past6],nextOwn)

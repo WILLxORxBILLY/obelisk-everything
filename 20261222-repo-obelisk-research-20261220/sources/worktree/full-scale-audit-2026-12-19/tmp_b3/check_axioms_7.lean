@@ -1,0 +1,42 @@
+import p1_Probe
+import c_p3_Probe
+import p4_ZestedGCrossed
+import p4_ZestedGCrossedExtensions
+import p4_ZestedGCrossedFrontier
+import c_p6_GeneralDimensionReduction
+import c_p6_MinOneReduction
+
+#print axioms DualPolarProof.Oct.optimal_iff_local_doily
+#print axioms DualPolarProof.Oct.contextuality_degree_eq_315
+#print axioms DualPolarProof.Oct.all_240_satisfy_local_doily
+#print axioms DualPolarProof.Oct.d0_min_18_and_ruling
+
+#print axioms QuadraticECC.quadratic_easy_coefficients_theorem
+#print axioms QuadraticECC.quadratic_ecc_equation_6
+#print axioms QuadraticECC.weight_satisfies_charpoly_recurrence
+#print axioms QuadraticECC.unique_backward_extension
+#print axioms QuadraticECC.corrected_appendix_E2_E3_identity
+#print axioms QuadraticECC.no_collision_for_large_n
+
+#print axioms ZestedGCrossed.pointed_gcrossed_equiv_zesting
+#print axioms ZestedGCrossed.zesting_equiv_of_cohomologous
+#print axioms ZestedGCrossed.zesting_cohomologous_of_equiv
+#print axioms ZestedGCrossed.z4_d0_not_gcrossed_equiv_pasym_psym_d1
+
+#print axioms ZestedGCrossedExt.pointed_braided_equiv_zesting
+#print axioms ZestedGCrossedExt.M_P_braided_invariant
+#print axioms ZestedGCrossedExt.z2_drinfeld_braided_zesting_impossible
+
+#print axioms ZestedGCrossedFrontier.gauged_spin_invariant
+#print axioms ZestedGCrossedFrontier.enhancedZesting_explicit
+#print axioms ZestedGCrossedFrontier.chi_strict_Bz_invariant
+#print axioms ZestedGCrossedFrontier.su24_zested_fusion_assoc_and_non_self_dual
+
+#print axioms FermionicGeneralDimensionReduction.general_variational_loewner_bound
+#print axioms FermionicGeneralDimensionReduction.actual_schur_complement_eq
+#print axioms FermionicGeneralDimensionReduction.equivalent_block_exact_invariance
+#print axioms FermionicGeneralDimensionReduction.block_hermitian_psd_of_schur
+
+#print axioms FermionicMinOneReduction.variational_Q_lower_bound
+#print axioms FermionicMinOneReduction.solve_2x2_system
+#print axioms FermionicMinOneReduction.schur_psd_implies_4x4_contraction

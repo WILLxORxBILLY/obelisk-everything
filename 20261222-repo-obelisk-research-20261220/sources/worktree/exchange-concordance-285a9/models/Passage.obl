@@ -1,0 +1,35 @@
+# Slots are missing color, preceding missing color, then two passive
+# markers for which of the two orderings of the visible pair is present.
+# A and B pair positively. R and S pair to zero.
+model Passage {
+ port [A,B,R,S,U,V]
+ compare([[A,B],[R,U],[S,V]])
+}
+C = other(A,B)
+case histories = [[A,B,R,S],[A,C,R,S],[B,A,R,S],[B,C,R,S],[C,A,R,S],[C,B,R,S],
+ [A,B,S,R],[A,C,S,R],[B,A,S,R],[B,C,S,R],[C,A,S,R],[C,B,S,R]]
+read missing = [0,0,1,1,2,2,0,0,1,1,2,2]
+read before = [1,2,0,2,0,1,1,2,0,2,0,1]
+read hand = [0,1,1,0,0,1,0,1,1,0,0,1]
+read orderBit = [0,0,0,0,0,0,1,1,1,1,1,1]
+read mover = other(hand,orderBit)
+read named = [missing,orderBit]
+read lastTwo = [missing,before]
+read full = [missing,orderBit,hand]
+anonQ = compile(histories,missing,[braid([0,2])])
+namedQ = compile(histories,named,[braid([0,2])])
+prove compile(histories,missing,[braid([0,2])],6)
+prove compile(histories,named,[braid([0,2])],12)
+prove compile(histories,mover,[braid([0,2])],2)
+refute reuse(histories,missing,[braid([0,2])])
+refute reuse(histories,named,[braid([0,2])])
+prove reuse(histories,lastTwo,[braid([0,2])])
+prove reuse(histories,full,[braid([0,2])])
+prove covers(anonQ,hand)
+refute covers(anonQ,orderBit)
+prove covers(namedQ,mover)
+refute covers(named,mover)
+prove covers([missing,hand],before)
+prove covers(lastTwo,hand)
+prove reversible(histories,anonQ,missing,[braid([0,2])])
+prove reversible(histories,namedQ,named,[braid([0,2])])

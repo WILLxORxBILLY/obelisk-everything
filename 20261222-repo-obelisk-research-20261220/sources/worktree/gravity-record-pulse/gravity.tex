@@ -1,0 +1,364 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.91in,right=.91in,top=.96in,bottom=.96in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{152E48}
+\definecolor{pine}{HTML}{006753}
+\definecolor{wash}{HTML}{EAF5EF}
+\hypersetup{colorlinks=true,urlcolor=pine,linkcolor=pine}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.7pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\head}[1]{\par{\color{ink}\sffamily\bfseries\fontsize{18}{22}\selectfont #1\par}\vspace{1pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\color{pine}\sffamily\bfseries\large #1\par}}
+\newcommand{\lead}[1]{\textcolor{pine}{\textbf{#1}}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}#1\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+{\color{ink}\sffamily\bfseries\fontsize{24}{28}\selectfont Can a pulse of records gravitate?\par}
+{\color{pine}\sffamily\large An exact test for Obelisk in spherical symmetry\par}
+\medskip
+Send a finite inward pulse across concentric shells. Read the local Bloch vector of each
+crossing cell. After the pulse, measure the rate of a circular orbit and the bending
+of a ray that stayed in the final exterior. Can the pulse predict both measurements
+with the same mass, before fitting either one?
+
+\panel{\lead{Conditional result.} If the local area response of an initially parallel light
+beam equals the normalized entropy response of a fresh cut, a spherically symmetric
+inward signal with the properties on page 3 forces
+\[
+ ds^2=-\left(1-\frac{2m(v)}r\right)dv^2+2\,dv\,dr+r^2d\Omega^2,\qquad
+ \frac{dm}{dv}=\frac{r^2 b(v,r)^2}{2\ln 2}.
+\]
+Here $b$ is the magnitude of the one-cell Bloch-vector slope per unit advanced
+time. The observable $r^2 b^2$ must agree on all shells at fixed $v$.}
+
+Use $c=1$, signature $(-+++)$ and natural logarithms. The radius $r$ comes from
+the area $4\pi r^2$ of a sphere. Advanced time $v$ labels the incoming null
+hypersurfaces and is normalized at infinity. The mass parameter has dimensions
+of length. Initial mass is boundary data.
+
+\sub{What this establishes}
+There is an exact finite criterion for a cut's entropy loss to be additive
+over its patches. Joint records supply a counterexample to unconditional
+additivity. In the additive sector, a concrete pair interaction gives the
+required scaling without fitting a gravitational potential. The conditional
+geometry is the classical ingoing Vaidya solution and its final Schwarzschild
+exterior. Page 5 gives a separate obstruction to the current two-port connection.
+
+\sub{What enters as a hypothesis}
+We supply a smooth four-dimensional geometry with a metric-compatible,
+torsion-free connection, free propagation by geodesics, spherical symmetry,
+and asymptotic flatness. The equality of two independently measurable second
+variations on page 3 is a new physical law to test. It supplies the focusing
+dynamics. The finite memory results alone do not imply it.
+
+The calculation leaves open the emergence of spacetime, the physical selection
+of the pulse interaction, universal coupling to matter, the value of Newton's
+constant, and the interior at $r=0$. It gives no claim of unification.
+
+\newpage
+\head{1. When does entropy behave like area?}
+Take $N$ Bell pairs across a cut, with one qubit per pair on either side. On
+the observed side the initial state is $\one/2^N$. For a nonempty patch $J$
+of $n$ qubits let $\rho_J(s)$ be its reduced state after a smooth perturbation.
+Write $S_J=-\tr\rho_J\ln\rho_J$. For a nonidentity Pauli string $P$, define
+\[
+ c_P=\left.\frac{d}{ds}\langle P\rangle\right|_{s=0}.
+\]
+The support of $P$ consists of its nonidentity sites. A dot here denotes the
+derivative at launch.
+
+\panel{\lead{Finite theorem.} For every patch,
+\[
+ -S_J''(0)=2^n\tr(\dot\rho_J^2)
+          =\sum_{\varnothing\ne\supp P\subseteq J}c_P^2.
+\]
+The losses add over arbitrary disjoint patches if and only if every
+$c_P$ on two or more sites vanishes. Identical loss per cell additionally
+requires equal squared one-site Bloch speeds.}
+
+\lead{Proof.} Expand entropy about $\one/d$ with $d=2^n$.
+For a traceless increment $D$ the expansion starts with
+$\ln d-(d/2)\tr(D^2)+O(\|D\|^3)$. This follows by diagonalizing $D$
+and expanding the scalar logarithm. Thus $S_J'(0)=0$ and the second
+derivative has the stated form. In the Pauli expansion of $\dot\rho_J$,
+partial trace retains precisely the terms supported on $J$ and divides
+the sum by $d$. Orthogonality gives the sum of squares. Subtract the sum
+of the single-site losses from the full loss. The remainder is exactly the
+sum of the squared multisite slopes. This proves both directions.
+
+\sub{A joint record that violates the rule}
+Put $\Phi^\pm=(|00\rangle\pm|11\rangle)/\sqrt2$ and use two crossing pairs.
+The state $\cos s\,\Phi^+\otimes\Phi^+ +\sin s\,\Phi^-\otimes\Phi^-$ has
+one-side reduced law
+\[
+ \rho_{12}(s)=\tfrac14\big(\one+\sin(2s)Z_1 Z_2\big).
+\]
+Each single qubit is exactly flat. Their entropy losses are zero, while the joint
+loss is four. An area measure on these two disjoint patches cannot have all three
+second variations. Even if the entropy at launch is exactly one bit per cell,
+the response law needs a dynamical restriction.
+
+\sub{The operational check}
+For a given partition it suffices to exclude strings crossing its boundaries.
+The stronger single-site conclusion uses all refinements down to cells.
+In a continuum limit it is the excess per unit area that must vanish.
+A boundary correction can be negligible at large scale. The exact finite
+criterion concerns strict additivity at the chosen resolution.
+
+\newpage
+\head{2. The proposed law and its source}
+Launch a fresh infinitesimal pencil in direction $k$ at each event, with affine
+parameter $s$. Its two-dimensional transverse separation matrix $J$ satisfies
+$J(0)=I$, $J'(0)=0$ and $J''=-\mathcal T J$, with
+$\mathcal T_{AB}=R_{AkBk}$ in a parallel screen basis. The normalized area
+$\det J$ has second derivative $-\tr\mathcal T=-\Ric(k,k)$ at launch.
+
+\panel{\lead{Proposed correspondence.} For each such pencil with area $\mathcal A$ and
+a freshly prepared patch of $n$ crossing pairs, require
+\[
+ \left.\frac{\mathcal A''}{\mathcal A}\right|_0
+       =\frac{S_J''(0)}{n\ln2}.
+\]
+This identifies the initial fractional focusing with the loss of entropy per
+available bit. The area on the left must be measured independently.}
+
+This postulate concerns second derivatives only. A round sphere in motion generally
+has nonzero expansion and is not itself this pencil. The observable on the right
+uses a cut prepared for the specified direction, not one evolving state required
+to be maximally entangled at every point of its history.
+
+\sub{An inward signal}
+Assume additive response and identical one-site speeds. Assume the one-site
+Bloch-vector change is linear in $k$, has no angular component in its covector
+index and vanishes on rays travelling with the incoming pulse. In coordinates
+$(v,r,\theta,\phi)$ the last condition kills its $dr$ coefficient since the
+incoming radial generators are along $\partial_r$. Write the slope as
+$\mathbf b(v,r)k^v$ and $b=|\mathbf b|$. The finite theorem now gives
+\[
+ \Ric(k,k)=\frac{b(v,r)^2}{\ln 2}(k^v)^2 \qquad \text{for every null }k. \tag{1}
+\]
+This is a positive, single-direction source. It cannot represent arbitrary matter.
+
+\sub{One explicit family}
+Act across each pair by $\exp(i\theta X\otimes Y)$ on $\Phi^+$, yielding
+$\cos\theta\,\Phi^++\sin\theta\,\Phi^-$. Its measured mean is
+$\langle Z\rangle=\sin(2\theta)$ and its entropy curvature at $\theta=0$
+is $-4$. For a common angle rate $\theta'=\alpha(v)k^v/\sqrt N$ the
+normalized one-excitation tangent has total squared norm $\alpha^2(k^v)^2$.
+The tensor product has zero multisite slopes. Thus $b=2|\alpha|/\sqrt N$.
+An imaginary relative amplitude instead keeps the single-pair marginal
+flat. A rule selecting the real response is physically consequential.
+
+For crossings of area $u$ and continuum density $N=4\pi r^2/u$, the source
+predicts $r^2 b^2=u\alpha^2/\pi$. Conservation of the total tangent norm
+across shells is an input to this example. The next page derives the same
+radial scaling as a necessary condition without assuming this construction.
+
+\newpage
+\head{3. Solving the spherical equations}
+On a regular ingoing null chart with nonconstant areal radius write the
+general spherical metric as
+\[
+ ds^2=-e^{2\psi(v,r)}F(v,r)\,dv^2+2e^{\psi(v,r)}\,dv\,dr+r^2d\Omega^2.
+\]
+No staticity, inverse-square force or choice of $F$ has been assumed.
+Use $R^a{}_{bcd}=\partial_c\Gamma^a_{db}-\partial_d\Gamma^a_{cb}
++\Gamma^a_{ce}\Gamma^e_{db}-\Gamma^a_{de}\Gamma^e_{cb}$.
+
+\sub{First probe, along the incoming pulse}
+Taking $k$ proportional to $\partial_r$ in (1) gives
+$R_{rr}=2\psi_r/r=0$. Absorb $\psi(v)$ by $dV=e^\psi dv$.
+From now on $v$ denotes this normalized $V$. The measured slope $b$ transforms
+with the inverse factor, so that $b\,dv$ is unchanged.
+
+\sub{Second and third probes, radial and oblique}
+With $D=F_{rr}/2+F_r/r$ and $Q=1-F-rF_r$, direct contraction gives
+\[
+ R_{vv}=FD-F_v/r,\qquad R_{vr}=-D,\qquad
+ R_{\theta\theta}=Q,\qquad R_{\phi\phi}=Q\sin^2\theta .
+\]
+Write $L^2=r^2[(k^\theta)^2+\sin^2\theta(k^\phi)^2]$. The null relation
+$2k^v k^r=F(k^v)^2-L^2$ gives
+\[
+ \Ric(k,k)=-\frac{F_v}r(k^v)^2+
+   \left(\frac{F_{rr}}2+\frac{1-F}{r^2}\right)L^2 .
+\]
+Use $k^v=1$ with $L=0$ and then $L\ne0$. The angular coefficient must vanish.
+The independent radial modes for $F-1$ are $1/r$ and $r^2$, with Wronskian
+three. Asymptotic flatness removes the latter mode. Consequently
+\[
+ \boxed{F=1-\frac{2m(v)}r,\qquad
+   m'(v)=\frac{r^2 b(v,r)^2}{2\ln2}.} \tag{2}
+\]
+Conversely, if $r^2 b^2$ depends on $v$ alone, integrating (2) with an initial
+mass solves all null projections. In this class existence is equivalent to
+that shell test and uniqueness is up to initial mass and time origin.
+
+\sub{A quantitative boundary}
+For the product example $m'=u\alpha^2/(2\pi\ln2)$. At fixed $\alpha$ this
+vanishes under a formal $u\to0$ refinement. A finite nonzero limit requires
+$u\alpha^2$ fixed. The individual rotation rate then stays finite.
+At a fixed cell size $N$ is integral, and the smooth relation uses a density
+or a sequence of refined shells. The passage from a physical grid to this
+continuum remains to be proved.
+
+\newpage
+\head{4. Which loops can carry this geometry?}
+After the pulse, $m=M$ is constant. In the static exterior $r>2M$, let
+$q=M/r^3$ and use the orthonormal time, radial and transverse axes $0,1,2,3$.
+The independent nonzero entries of the Riemann tensor are
+\[
+ (R_{0101},R_{0202},R_{0303},R_{1212},R_{1313},R_{2323})
+      =q\,(-2,1,1,-1,-1,2).
+\]
+These are also calculated directly in the symbolic checker. Define
+$K_i=E_{0i}+E_{i0}$, with $E$ the matrix units. Raising the first index gives
+\[
+ R_{01}=2qK_1,\qquad R_{02}=-qK_2,\qquad
+ [R_{01},R_{02}]=-2q^2(E_{12}-E_{21}) .
+\]
+Two small loops therefore have an order effect whenever $M\ne0$.
+
+\sub{An obstruction for the existing rule}
+In Obelisk's two-port transport the even loops based at one cell are all
+diagonal in the same two port directions. They commute on spinors and hence
+on Hermitian forms. The odd swap has trace zero and square $-I$ on spinors.
+It cannot approach the identity, even up to the spin sign.
+For two shrinking even loops with holonomies $H,K$ and nonzero areas $a,b$,
+\[
+ \left[\frac{H-I}{a},\frac{K-I}{b}\right]=0 .
+\]
+This holds after any common frame change. Taking limits would force the
+two curvature operators above to commute. Thus the original loops cannot
+converge directly to the full Schwarzschild connection in a common frame.
+A projected radial record alone would miss the failure.
+
+A pair of repeated principal null directions describes an algebraic property of
+the Weyl tensor. It does not imply that every parallel transport around a loop
+preserves those two lines. This distinction limits the type D interpretation
+of the two-port theorem in the repository.
+
+\sub{One additional freedom}
+For a shared port $s$ and determinant bracket $[v,s]$, follow the original
+transport by $U_s(t)v=v+t[v,s]s$. It fixes $s$, preserves the bracket, and
+allows the unshared port to move off its prescribed line. Each shear is
+invertible with inverse $U_s(-t)$. A three-link loop sharing $s$ has the
+sum of its three shear parameters. For loops with axes $e_1,e_2$, the
+first component of the difference between the two orders acting on $e_1$
+is $-tu$. This gives an exact finite mechanism for order dependence.
+
+In fact, allow independent weights on distinct stars at the same base, using
+complex port coordinates. The two axes give the upper and lower unit
+shears $U(x)=I+xE_{12}$ and $L(y)=I+yE_{21}$. For any determinant-one
+matrix $g$ with entries $a,b,c,d$ in row order and $c\ne0$,
+\[
+ g=U((a-1)/c)\,L(c)\,U((d-1)/c).
+\]
+For $c=0$, apply the formula to $L(1)g$ and undo the extra shear with
+$L(-1)$. Hence four independently weighted stars suffice to realize any
+one spin matrix. This local factorization leaves joint lattice consistency open.
+
+\panel{\texttt{GravityPorts.lean} verifies the original commutation law and the
+modified loops. Choosing the shears from the cells and proving convergence
+to the required connection remain open.}
+
+\newpage
+\head{5. Checks that could rule out the proposal}
+\sub{Predict mass before measuring an orbit}
+Take zero initial mass. Choose the shell amplitude so
+$\sqrt{u/(2\pi\ln2)}\,\alpha(v)=x(1-x)$ for $x=v/30$ between zero and one
+and zero otherwise. Then $M=30\int_0^1x^2(1-x)^2dx=1$ in the chosen length
+unit. With $F=1-2M/r$ the metric outside the pulse is
+$-Fdt^2+dr^2/F+r^2d\Omega^2$, by $dv=dt+dr/F$. At $r=10$,
+$F=4/5$ and a circular timelike geodesic obeys
+$\Omega^2=-\Gamma^r_{tt}/\Gamma^r_{\phi\phi}=M/r^3=1/1000$
+on the equator. The slow, weak-field radial acceleration is $-M/r^2$.
+
+A light ray in this exterior with impact parameter $B\gg M$ has inverse
+radius $y$ obeying $y''+y=3My^2$ in azimuth. The incoming solution through
+first order is $\sin\phi/B+M(1-\cos\phi)^2/B^2$. Its second zero is
+$\pi+4M/B+O((M/B)^2)$. Both measurements use the mass fixed by the pulse.
+
+\sub{The area response has a built-in limit}
+For a vacuum ray at angle $\chi$ to the radial direction with launch frequency
+$\omega$ in the static frame, the two screen tidal eigenvalues are
+$\pm K$, $K=3\omega^2 M\sin^2\chi/r^3$. In a parallel screen frame,
+\[
+ J=I-\tfrac12\mathcal T s^2-\tfrac16\mathcal T' s^3+
+           \tfrac1{24}(\mathcal T^2-\mathcal T'')s^4+O(s^5).
+\]
+Since the tidal trace vanishes along the vacuum ray, the area is
+\[
+ \det J=1-\tfrac1{12}\tr(\mathcal T^2)s^4+O(s^5)
+       =1-\frac{3\omega^4 M^2\sin^4\chi}{2r^6}s^4+O(s^5).
+\]
+For the example at $r=10$, a transverse unit-frequency launch loses
+$3s^4/2000000$ at leading order. The inactive product pulse has constant
+entropy in the final vacuum. Equating that entropy to the entire area history
+would already fail. The second-order rule alone is blind to vacuum tides.
+
+\sub{The independent energy measurement}
+With $c=1$, identification with ingoing null dust in Einstein gravity requires
+$8\pi G T_{vv}=b^2/\ln2$. Compare a separately measured $T_{vv}$ against
+the slopes for different sources. Defining energy from the slopes would make
+this test circular. The area unit and the conversion from signal to stress
+are independent missing physical inputs.
+
+\newpage
+\head{6. Evidence and scope}
+\sub{What can be checked directly}
+The companion files are standalone and leave the Obelisk repository unchanged.
+\texttt{joint.py} checks every nonempty reduced patch in deterministic
+examples with two, three and four cells. It constructs density tangents
+and checks the Pauli sum independently. The two-cell control is a direct
+counterexample to universal patch additivity.
+
+\texttt{verify.py} starts from the metric, computes Christoffel symbols and
+Ricci components, checks the radial equation and both integration modes,
+and computes all 256 tetrad curvature components of the final exterior.
+It also checks the entropy derivatives, the finite shell tangents, the
+weak light-bending coefficient, the optical series and the example.
+Python requires SymPy. Run from the extracted directory with assertions enabled.
+
+\begin{verbatim}
+python3 -B joint.py
+python3 -B verify.py
+\end{verbatim}
+
+The finite transport proof imports the repository's
+\texttt{ObeliskV6.Bridges.AbelianStokes}. The entropy proof treats one pair.
+They have separate logs. Use a built checkout of Obelisk v6 for the Lean
+commands listed in the accompanying README. The continuum argument in this
+note is a conditional paper proof with symbolic checks.
+
+\sub{Where the physical inputs enter}
+Obelisk's \texttt{CutBits} constructs Bell-pair cuts with a free area unit. \texttt{NonlinearEquilibrium} uses a pointwise Clausius hypothesis
+in a conformally flat sector. Page 3 proposes a different local correspondence
+and permits nonzero Weyl curvature. No step deduces that correspondence from
+the known memory thresholds. For the thermodynamic precedent and its distinct
+hypotheses see \link{https://arxiv.org/abs/gr-qc/9504004}{Jacobson, Thermodynamics of Spacetime}.
+
+The spherical geometry on page 4 is the
+\link{https://arxiv.org/pdf/gr-qc/0308013\#page=3}{ingoing Vaidya solution, equation (2.5)}.
+See also \link{https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S6.html}{Tong, General Relativity, section 6.1.1}
+for the spherical vacuum result. The explicit curvature entries can be compared
+with \link{https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S3.html}{Tong, section 3.4.3}.
+The transverse tidal magnitude agrees with
+\link{https://arxiv.org/pdf/1302.5308\#page=10}{Fleury, Dupuy and Uzan, equations (4.35)--(4.36)}.
+
+\panel{\lead{Next decisive test.} Evolve one specified microscopic vacuum and pulse
+with links fixed independently of the target metric. Predict the readout slopes,
+the commutator of two loops and the signed transverse distortion. Compare all
+three at the same radius and clock normalization. The present construction
+gives the targets and exposes the missing dynamics.}
+\end{document}

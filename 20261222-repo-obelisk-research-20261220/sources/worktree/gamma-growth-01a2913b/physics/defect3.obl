@@ -1,0 +1,35 @@
+model Defect3 { case [pair0,pair1,pair2,pair3,pair4,pair5,pair6,pair7,pair8,pair9,pair10,pair11,pair12,pair13,pair14,pair15,pair16,pair17,pair18,pair19,pair20,pair21,pair22,pair23,pair24,pair25,pair26,pair27,pair28,pair29,pair30,pair31,pair32,pair33,pair34,pair35,pair36,pair37,pair38,pair39,pair40,pair41,pair42,pair43,pair44,pair45,pair46,pair47,pair48,pair49,pair50,pair51,pair52,pair53,pair54,pair55,pair56,pair57,pair58,pair59,pair60,pair61,pair62,pair63] }
+read one = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read zero = other(one,one)
+read x0 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read y0 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read delta0 = other(x0,y0)
+read agree0 = other(one,delta0)
+read x1 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read y1 = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read delta1 = other(x1,y1)
+read agree1 = other(one,delta1)
+read x2 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read y2 = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read delta2 = other(x2,y2)
+read agree2 = other(one,delta2)
+read left0 = other(x0,x1)
+read right0 = other(y0,y1)
+read left1 = other(x1,x2)
+read right1 = other(y1,y2)
+read left2 = other(x2,x0)
+read right2 = other(y2,y0)
+read same = change(change(change(one,agree0),agree1),agree2)
+read complement = change(change(change(one,delta0),delta1),delta2)
+read restoredAgreement = other(same,complement)
+refute covers(zero,restoredAgreement)
+prove covers([left0,left1,left2,right0,right1,right2],restoredAgreement)
+read difference0 = other(left0,right0)
+read sameSyndrome0 = other(one,difference0)
+read difference1 = other(left1,right1)
+read sameSyndrome1 = other(one,difference1)
+read difference2 = other(left2,right2)
+read sameSyndrome2 = other(one,difference2)
+read syndromeAgreement = change(change(change(one,sameSyndrome0),sameSyndrome1),sameSyndrome2)
+prove force(syndromeAgreement,1,restoredAgreement,1)
+prove force(syndromeAgreement,0,restoredAgreement,0)

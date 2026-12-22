@@ -1,0 +1,228 @@
+# Actual setpoint banks from LiveOverlap.banks, scaled by ten.
+# Port identity, comparison profile and position are different.
+# Opposite active types compare. The selected type assignment is a hypothesis.
+model Rivals {
+ port [Ao = [1,10], At = [2,10], As = [3,10], Bo = [4,10], Bt = [5,10], Bs = [6,10], Co = [7,10], Ct = [8,10], Cs = [9,10], Q = [10,10]]
+ compare([[At,As],[At,Bs],[At,Cs],[Bt,As],[Bt,Bs],[Bt,Cs],[Ct,As],[Ct,Bs],[Ct,Cs],[Q,At],[Q,As],[Q,Bt],[Q,Bs],[Q,Ct],[Q,Cs]])
+}
+o = other(At,At)
+r = Q
+t = At
+s = As
+# Use exactly the three positions and the witness of Junction. Their profiles are read at the active banks.
+# These expressions are port comparisons. The enumeration is only a proof domain.
+read ax = [compare(Q,As),compare(Q,Ao),compare(Q,At),compare(Q,At),compare(Q,At),compare(Q,Ao),compare(Q,As),compare(Q,Ao),compare(Q,As),compare(Q,At),compare(Q,Ao),compare(Q,As),compare(Q,As),compare(Q,As),compare(Q,Ao),compare(Q,At),compare(Q,Ao),compare(Q,At)]
+read ay = [compare(Q,Bs),compare(Q,Bs),compare(Q,Bs),compare(Q,Bo),compare(Q,Bt),compare(Q,Bt),compare(Q,Bt),compare(Q,Bo),compare(Q,Bo),compare(Q,Bt),compare(Q,Bt),compare(Q,Bt),compare(Q,Bo),compare(Q,Bs),compare(Q,Bs),compare(Q,Bs),compare(Q,Bo),compare(Q,Bo)]
+read unit = [compare(Q,Cs),compare(Q,Cs),compare(Q,Cs),compare(Q,Cs),compare(Q,Cs),compare(Q,Cs),compare(Q,Cs),compare(Q,Cs),compare(Q,Cs),compare(Q,Ct),compare(Q,Ct),compare(Q,Ct),compare(Q,Ct),compare(Q,Ct),compare(Q,Ct),compare(Q,Ct),compare(Q,Ct),compare(Q,Ct)]
+read xy = [compare(As,Bs),compare(Ao,Bs),compare(At,Bs),compare(At,Bo),compare(At,Bt),compare(Ao,Bt),compare(As,Bt),compare(Ao,Bo),compare(As,Bo),compare(At,Bt),compare(Ao,Bt),compare(As,Bt),compare(As,Bo),compare(As,Bs),compare(Ao,Bs),compare(At,Bs),compare(Ao,Bo),compare(At,Bo)]
+read xz = [compare(As,Cs),compare(Ao,Cs),compare(At,Cs),compare(At,Cs),compare(At,Cs),compare(Ao,Cs),compare(As,Cs),compare(Ao,Cs),compare(As,Cs),compare(At,Ct),compare(Ao,Ct),compare(As,Ct),compare(As,Ct),compare(As,Ct),compare(Ao,Ct),compare(At,Ct),compare(Ao,Ct),compare(At,Ct)]
+read yz = [compare(Bs,Cs),compare(Bs,Cs),compare(Bs,Cs),compare(Bo,Cs),compare(Bt,Cs),compare(Bt,Cs),compare(Bt,Cs),compare(Bo,Cs),compare(Bo,Cs),compare(Bt,Ct),compare(Bt,Ct),compare(Bt,Ct),compare(Bo,Ct),compare(Bs,Ct),compare(Bs,Ct),compare(Bs,Ct),compare(Bo,Ct),compare(Bo,Ct)]
+read emptyx = other(unit,ax)
+read emptyy = other(unit,ay)
+read G = branch(ay,xy,xz)
+read H = branch(yz,xz,emptyx)
+read cold = change(change(ax,ay),change(other(unit,xy),other(unit,xz)))
+read split = change(change(emptyx,ay),other(unit,yz))
+read ready = change(emptyy,xz)
+read diff = other(G,H)
+prove force(cold,1,G,0)
+prove force(cold,1,H,0)
+prove force(split,1,G,0)
+prove force(split,1,H,1)
+prove force(ready,1,G,1)
+prove force(ready,1,H,0)
+prove force(unit,1,diff,"free")
+# Both use one nonlinear product on the identical bank of all pair comparisons.
+refute build([ax,ay,xy,xz,yz,unit],[G],0)
+prove build([ax,ay,xy,xz,yz,unit],[G],1)
+refute build([ax,ay,xy,xz,yz,unit],[H],0)
+prove build([ax,ay,xy,xz,yz,unit],[H],1)
+# Candidate single-pair map E(T_(x+r) E(y)), y. The same expression on both sides.
+poo = other(r,turn(r,turn(other(o,r),other(r,turn(r,o)))))
+pot = other(r,turn(r,turn(other(o,r),other(r,turn(r,t)))))
+pos = other(r,turn(r,turn(other(o,r),other(r,turn(r,s)))))
+pto = other(r,turn(r,turn(other(t,r),other(r,turn(r,o)))))
+ptt = other(r,turn(r,turn(other(t,r),other(r,turn(r,t)))))
+pts = other(r,turn(r,turn(other(t,r),other(r,turn(r,s)))))
+pso = other(r,turn(r,turn(other(s,r),other(r,turn(r,o)))))
+pst = other(r,turn(r,turn(other(s,r),other(r,turn(r,t)))))
+pss = other(r,turn(r,turn(other(s,r),other(r,turn(r,s)))))
+case leftresults = [pss,pos,pts,pto,ptt,pot,pst,poo,pso,ptt,pot,pst,pso,pss,pos,pts,poo,pto]
+read leftt = compare(s,leftresults)
+read leftsout = compare(t,leftresults)
+case rightresults = [pss,pss,pss,pos,pts,pts,pts,pos,pos,ptt,ptt,ptt,pot,pst,pst,pst,pot,pot]
+read rightt = compare(s,rightresults)
+read rightsout = compare(t,rightresults)
+# Check the claimed successor, bijection and reversal for G on every input.
+case allxG = [s,o,t,t,t,o,s,o,s,t,o,s,s,s,o,t,o,t]
+case allyG = [s,s,s,o,t,t,t,o,o,t,t,t,o,s,s,s,o,o]
+case nxtxG = [o,t,t,t,o,s,s,o,s,o,s,s,s,o,t,t,o,t]
+read xGt = compare(s,allxG)
+read nxGt = branch(G,xGt,leftt)
+read mismatchxGt = other(nxGt,compare(s,nxtxG))
+prove force(unit,1,mismatchxGt,0)
+read xGs = compare(t,allxG)
+read nxGs = branch(G,xGs,leftsout)
+read mismatchxGs = other(nxGs,compare(t,nxtxG))
+prove force(unit,1,mismatchxGs,0)
+case nxtyG = [s,s,o,t,t,t,s,o,o,t,t,o,s,s,s,t,o,o]
+read yGt = compare(s,allyG)
+read nyGt = branch(G,rightt,yGt)
+read mismatchyGt = other(nyGt,compare(s,nxtyG))
+prove force(unit,1,mismatchyGt,0)
+read yGs = compare(t,allyG)
+read nyGs = branch(G,rightsout,yGs)
+read mismatchyGs = other(nyGs,compare(t,nxtyG))
+prove force(unit,1,mismatchyGs,0)
+read ztG = [compare(As,Cs),compare(As,Cs),compare(As,Cs),compare(As,Cs),compare(As,Cs),compare(As,Cs),compare(As,Cs),compare(As,Cs),compare(As,Cs),compare(As,Ct),compare(As,Ct),compare(As,Ct),compare(As,Ct),compare(As,Ct),compare(As,Ct),compare(As,Ct),compare(As,Ct),compare(As,Ct)]
+prove covers([nxGt,nxGs,nyGt,nyGs,ztG],[xGt,xGs,yGt,yGs,ztG])
+# Apply the identical grant at the reflected successor. J is turn(Q) on the middle.
+vGx0 = o
+vGx1 = t
+vGx2 = t
+vGx3 = t
+vGx4 = o
+vGx5 = s
+vGx6 = s
+vGx7 = o
+vGx8 = s
+vGx9 = o
+vGx10 = s
+vGx11 = s
+vGx12 = s
+vGx13 = o
+vGx14 = t
+vGx15 = t
+vGx16 = o
+vGx17 = t
+vGy0 = turn(Q,s)
+vGy1 = turn(Q,s)
+vGy2 = turn(Q,o)
+vGy3 = turn(Q,t)
+vGy4 = turn(Q,t)
+vGy5 = turn(Q,t)
+vGy6 = turn(Q,s)
+vGy7 = turn(Q,o)
+vGy8 = turn(Q,o)
+vGy9 = turn(Q,t)
+vGy10 = turn(Q,t)
+vGy11 = turn(Q,o)
+vGy12 = turn(Q,s)
+vGy13 = turn(Q,s)
+vGy14 = turn(Q,s)
+vGy15 = turn(Q,t)
+vGy16 = turn(Q,o)
+vGy17 = turn(Q,o)
+vGz0 = s
+vGz1 = s
+vGz2 = s
+vGz3 = s
+vGz4 = s
+vGz5 = s
+vGz6 = s
+vGz7 = s
+vGz8 = s
+vGz9 = t
+vGz10 = t
+vGz11 = t
+vGz12 = t
+vGz13 = t
+vGz14 = t
+vGz15 = t
+vGz16 = t
+vGz17 = t
+read againaxG = [compare(Q,vGx0),compare(Q,vGx1),compare(Q,vGx2),compare(Q,vGx3),compare(Q,vGx4),compare(Q,vGx5),compare(Q,vGx6),compare(Q,vGx7),compare(Q,vGx8),compare(Q,vGx9),compare(Q,vGx10),compare(Q,vGx11),compare(Q,vGx12),compare(Q,vGx13),compare(Q,vGx14),compare(Q,vGx15),compare(Q,vGx16),compare(Q,vGx17)]
+read againayG = [compare(Q,vGy0),compare(Q,vGy1),compare(Q,vGy2),compare(Q,vGy3),compare(Q,vGy4),compare(Q,vGy5),compare(Q,vGy6),compare(Q,vGy7),compare(Q,vGy8),compare(Q,vGy9),compare(Q,vGy10),compare(Q,vGy11),compare(Q,vGy12),compare(Q,vGy13),compare(Q,vGy14),compare(Q,vGy15),compare(Q,vGy16),compare(Q,vGy17)]
+read againxyG = [compare(vGx0,vGy0),compare(vGx1,vGy1),compare(vGx2,vGy2),compare(vGx3,vGy3),compare(vGx4,vGy4),compare(vGx5,vGy5),compare(vGx6,vGy6),compare(vGx7,vGy7),compare(vGx8,vGy8),compare(vGx9,vGy9),compare(vGx10,vGy10),compare(vGx11,vGy11),compare(vGx12,vGy12),compare(vGx13,vGy13),compare(vGx14,vGy14),compare(vGx15,vGy15),compare(vGx16,vGy16),compare(vGx17,vGy17)]
+read againxzG = [compare(vGx0,vGz0),compare(vGx1,vGz1),compare(vGx2,vGz2),compare(vGx3,vGz3),compare(vGx4,vGz4),compare(vGx5,vGz5),compare(vGx6,vGz6),compare(vGx7,vGz7),compare(vGx8,vGz8),compare(vGx9,vGz9),compare(vGx10,vGz10),compare(vGx11,vGz11),compare(vGx12,vGz12),compare(vGx13,vGz13),compare(vGx14,vGz14),compare(vGx15,vGz15),compare(vGx16,vGz16),compare(vGx17,vGz17)]
+read againyzG = [compare(vGy0,vGz0),compare(vGy1,vGz1),compare(vGy2,vGz2),compare(vGy3,vGz3),compare(vGy4,vGz4),compare(vGy5,vGz5),compare(vGy6,vGz6),compare(vGy7,vGz7),compare(vGy8,vGz8),compare(vGy9,vGz9),compare(vGy10,vGz10),compare(vGy11,vGz11),compare(vGy12,vGz12),compare(vGy13,vGz13),compare(vGy14,vGz14),compare(vGy15,vGz15),compare(vGy16,vGz16),compare(vGy17,vGz17)]
+read againG = branch(againayG,againxyG,againxzG)
+read retraceG = other(G,againG)
+prove force(unit,1,retraceG,0)
+# Check the claimed successor, bijection and reversal for H on every input.
+case allxH = [s,o,t,t,t,o,s,o,s,t,o,s,s,s,o,t,o,t]
+case allyH = [s,s,s,o,t,t,t,o,o,t,t,t,o,s,s,s,o,o]
+case nxtxH = [o,o,s,t,t,s,t,o,s,o,o,t,s,s,t,s,o,t]
+read xHt = compare(s,allxH)
+read nxHt = branch(H,xHt,leftt)
+read mismatchxHt = other(nxHt,compare(s,nxtxH))
+prove force(unit,1,mismatchxHt,0)
+read xHs = compare(t,allxH)
+read nxHs = branch(H,xHs,leftsout)
+read mismatchxHs = other(nxHs,compare(t,nxtxH))
+prove force(unit,1,mismatchxHs,0)
+case nxtyH = [s,o,s,o,s,t,t,t,o,t,o,t,o,t,s,s,s,o]
+read yHt = compare(s,allyH)
+read nyHt = branch(H,rightt,yHt)
+read mismatchyHt = other(nyHt,compare(s,nxtyH))
+prove force(unit,1,mismatchyHt,0)
+read yHs = compare(t,allyH)
+read nyHs = branch(H,rightsout,yHs)
+read mismatchyHs = other(nyHs,compare(t,nxtyH))
+prove force(unit,1,mismatchyHs,0)
+read ztH = [compare(As,Cs),compare(As,Cs),compare(As,Cs),compare(As,Cs),compare(As,Cs),compare(As,Cs),compare(As,Cs),compare(As,Cs),compare(As,Cs),compare(As,Ct),compare(As,Ct),compare(As,Ct),compare(As,Ct),compare(As,Ct),compare(As,Ct),compare(As,Ct),compare(As,Ct),compare(As,Ct)]
+prove covers([nxHt,nxHs,nyHt,nyHs,ztH],[xHt,xHs,yHt,yHs,ztH])
+# Apply the identical grant at the reflected successor. J is turn(Q) on the middle.
+vHx0 = o
+vHx1 = o
+vHx2 = s
+vHx3 = t
+vHx4 = t
+vHx5 = s
+vHx6 = t
+vHx7 = o
+vHx8 = s
+vHx9 = o
+vHx10 = o
+vHx11 = t
+vHx12 = s
+vHx13 = s
+vHx14 = t
+vHx15 = s
+vHx16 = o
+vHx17 = t
+vHy0 = turn(Q,s)
+vHy1 = turn(Q,o)
+vHy2 = turn(Q,s)
+vHy3 = turn(Q,o)
+vHy4 = turn(Q,s)
+vHy5 = turn(Q,t)
+vHy6 = turn(Q,t)
+vHy7 = turn(Q,t)
+vHy8 = turn(Q,o)
+vHy9 = turn(Q,t)
+vHy10 = turn(Q,o)
+vHy11 = turn(Q,t)
+vHy12 = turn(Q,o)
+vHy13 = turn(Q,t)
+vHy14 = turn(Q,s)
+vHy15 = turn(Q,s)
+vHy16 = turn(Q,s)
+vHy17 = turn(Q,o)
+vHz0 = s
+vHz1 = s
+vHz2 = s
+vHz3 = s
+vHz4 = s
+vHz5 = s
+vHz6 = s
+vHz7 = s
+vHz8 = s
+vHz9 = t
+vHz10 = t
+vHz11 = t
+vHz12 = t
+vHz13 = t
+vHz14 = t
+vHz15 = t
+vHz16 = t
+vHz17 = t
+read againaxH = [compare(Q,vHx0),compare(Q,vHx1),compare(Q,vHx2),compare(Q,vHx3),compare(Q,vHx4),compare(Q,vHx5),compare(Q,vHx6),compare(Q,vHx7),compare(Q,vHx8),compare(Q,vHx9),compare(Q,vHx10),compare(Q,vHx11),compare(Q,vHx12),compare(Q,vHx13),compare(Q,vHx14),compare(Q,vHx15),compare(Q,vHx16),compare(Q,vHx17)]
+read againayH = [compare(Q,vHy0),compare(Q,vHy1),compare(Q,vHy2),compare(Q,vHy3),compare(Q,vHy4),compare(Q,vHy5),compare(Q,vHy6),compare(Q,vHy7),compare(Q,vHy8),compare(Q,vHy9),compare(Q,vHy10),compare(Q,vHy11),compare(Q,vHy12),compare(Q,vHy13),compare(Q,vHy14),compare(Q,vHy15),compare(Q,vHy16),compare(Q,vHy17)]
+read againxyH = [compare(vHx0,vHy0),compare(vHx1,vHy1),compare(vHx2,vHy2),compare(vHx3,vHy3),compare(vHx4,vHy4),compare(vHx5,vHy5),compare(vHx6,vHy6),compare(vHx7,vHy7),compare(vHx8,vHy8),compare(vHx9,vHy9),compare(vHx10,vHy10),compare(vHx11,vHy11),compare(vHx12,vHy12),compare(vHx13,vHy13),compare(vHx14,vHy14),compare(vHx15,vHy15),compare(vHx16,vHy16),compare(vHx17,vHy17)]
+read againxzH = [compare(vHx0,vHz0),compare(vHx1,vHz1),compare(vHx2,vHz2),compare(vHx3,vHz3),compare(vHx4,vHz4),compare(vHx5,vHz5),compare(vHx6,vHz6),compare(vHx7,vHz7),compare(vHx8,vHz8),compare(vHx9,vHz9),compare(vHx10,vHz10),compare(vHx11,vHz11),compare(vHx12,vHz12),compare(vHx13,vHz13),compare(vHx14,vHz14),compare(vHx15,vHz15),compare(vHx16,vHz16),compare(vHx17,vHz17)]
+read againyzH = [compare(vHy0,vHz0),compare(vHy1,vHz1),compare(vHy2,vHz2),compare(vHy3,vHz3),compare(vHy4,vHz4),compare(vHy5,vHz5),compare(vHy6,vHz6),compare(vHy7,vHz7),compare(vHy8,vHz8),compare(vHy9,vHz9),compare(vHy10,vHz10),compare(vHy11,vHz11),compare(vHy12,vHz12),compare(vHy13,vHz13),compare(vHy14,vHz14),compare(vHy15,vHz15),compare(vHy16,vHz16),compare(vHy17,vHz17)]
+read againH = branch(againyzH,againxzH,other(unit,againaxH))
+read retraceH = other(H,againH)
+prove force(unit,1,retraceH,0)
+

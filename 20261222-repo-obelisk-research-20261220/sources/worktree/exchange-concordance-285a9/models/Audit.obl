@@ -1,0 +1,8 @@
+model Audit { case [evaluator,certificate,counterexample] }
+read runs = [1,1,1]
+read passed = [1,1,0]
+read checked = [0,1,0]
+read endorse = change(passed,checked)
+refute covers(runs,passed)
+refute covers(passed,endorse)
+prove covers([passed,checked],endorse)

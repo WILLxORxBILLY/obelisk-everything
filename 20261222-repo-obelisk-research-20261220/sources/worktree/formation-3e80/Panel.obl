@@ -1,0 +1,32 @@
+model SingleProfile {
+ port [A,B]
+ compare = [[0,1],[1,0]]
+}
+z = other(A,A)
+a = other(A,z)
+b = other(B,z)
+c = turn(b,a)
+case plane = [z,a,b,c]
+read x = compare(b,plane)
+read y = compare(a,plane)
+read dx = [compare(b,other(turn(z,a),other(turn(a,z),z))),compare(b,other(turn(a,a),other(turn(a,a),a))),compare(b,other(turn(b,a),other(turn(a,b),b))),compare(b,other(turn(c,a),other(turn(a,c),c)))]
+read unit = [1,1,1,1]
+read parity = other(x,y)
+read hit = change(x,y)
+read seen = other(parity,hit)
+read origin = other(unit,seen)
+read observed = other(x,origin)
+read error = other(dx,observed)
+prove force(unit,1,error,0)
+refute covers([dx,y],x)
+prove force(dx,1,x,"free")
+prove force(dx,0,x,0)
+prove force(dx,2,x,"infeasible")
+refute build([x,y],[dx],0)
+prove build([x,y],[dx,origin],1)
+prove encode([x,y],dx,2,0)
+prove encode([x,y],dx,1,1)
+prove derive([dx,y,origin],x)
+prove perp([x,y])
+prove cancel([x,y],[0,1,2,3])
+refute cancel([x,y,dx],[0,1,2,3])

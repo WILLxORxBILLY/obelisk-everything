@@ -1,0 +1,28 @@
+model Derived {
+ port [A,B,C,D,E,F,G,H]
+ compare = [[0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 0, 1, 1, 0, 1], [0, 0, 0, 1, 1, 0, 1, 1], [1, 0, 1, 0, 0, 1, 1, 1], [0, 1, 1, 0, 0, 1, 1, 1], [0, 1, 0, 1, 1, 0, 1, 1], [0, 0, 1, 1, 1, 1, 0, 1], [0, 1, 1, 1, 1, 1, 1, 0]]
+}
+delta = other(G, other(E,F))
+derived = other(A,delta)
+case roster = [A,B,C,D,E,F,G,H,derived]
+read silent = compare(other(A,A),roster)
+read rowA = compare(A,roster)
+prove covers(silent,other(rowA,[0, 0, 0, 1, 0, 0, 0, 0, 0]))
+read rowB = compare(B,roster)
+prove covers(silent,other(rowB,[0, 0, 0, 0, 1, 1, 0, 1, 0]))
+read rowC = compare(C,roster)
+prove covers(silent,other(rowC,[0, 0, 0, 1, 1, 0, 1, 1, 0]))
+read rowD = compare(D,roster)
+prove covers(silent,other(rowD,[1, 0, 1, 0, 0, 1, 1, 1, 1]))
+read rowE = compare(E,roster)
+prove covers(silent,other(rowE,[0, 1, 1, 0, 0, 1, 1, 1, 0]))
+read rowF = compare(F,roster)
+prove covers(silent,other(rowF,[0, 1, 0, 1, 1, 0, 1, 1, 0]))
+read rowG = compare(G,roster)
+prove covers(silent,other(rowG,[0, 0, 1, 1, 1, 1, 0, 1, 0]))
+read rowH = compare(H,roster)
+prove covers(silent,other(rowH,[0, 1, 1, 1, 1, 1, 1, 0, 1]))
+read rowderived = compare(derived,roster)
+prove covers(silent,other(rowderived,[0, 0, 0, 1, 0, 0, 0, 1, 0]))
+read lapRead = compare(delta,roster)
+refute covers(silent,lapRead)

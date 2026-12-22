@@ -1,0 +1,14 @@
+model Third {
+ case [c0,c1,c2,c3,c4,c5,c6,c7]
+}
+read unit = [1, 1, 1, 1, 1, 1, 1, 1]
+read x = [0, 0, 0, 0, 1, 1, 1, 1]
+read y = [0, 0, 1, 1, 0, 0, 1, 1]
+read z = [0, 1, 0, 1, 0, 1, 0, 1]
+read triple = change(change(x,y),z)
+read quadratic = other(change(x,y),other(change(x,z),change(y,z)))
+prove cancel([x,y,z,quadratic],[0,1,2,3,4,5,6,7])
+refute cancel([x,y,z,quadratic,triple],[0,1,2,3,4,5,6,7])
+prove derive([x,y,z],triple)
+refute build([x,y,z],[triple],1)
+prove build([x,y,z],[triple],2)

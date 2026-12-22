@@ -1,0 +1,9 @@
+model Test { case [a,b,c,d] }
+read ux = [0,1,0,1]
+read uy = [0,0,1,1]
+read q = change(ux,uy)
+read z = other(ux,ux)
+read t = [0,0,0,1]
+prove covers(z, other(q,t))
+refute covers(ux,t)
+prove build([ux,uy],[q],1)

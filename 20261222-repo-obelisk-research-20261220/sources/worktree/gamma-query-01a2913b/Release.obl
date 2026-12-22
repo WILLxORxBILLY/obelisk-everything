@@ -1,0 +1,40 @@
+model Release {
+ port [p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11]
+ compare = [[0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 0, 0], [1, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0], [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1], [1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0]]
+}
+# 11 to 9, permission verified separately from the graph turn
+forward1 = turn(p11,p9,compare)
+# 0 to 1, permission verified separately from the graph turn
+forward2 = turn(p0,p1,forward1)
+# 1 to 0, permission verified separately from the graph turn
+forward3 = turn(p1,p0,forward2)
+# 0 to 1, permission verified separately from the graph turn
+forward4 = turn(p0,p1,forward3)
+# 1 to 0, permission verified separately from the graph turn
+forward5 = turn(p1,p0,forward4)
+# 0 to 1, permission verified separately from the graph turn
+forward6 = turn(p0,p1,forward5)
+# 1 to 0, permission verified separately from the graph turn
+forward7 = turn(p1,p0,forward6)
+# 11 to 9, permission verified separately from the graph turn
+forward8 = turn(p11,p9,forward7)
+# 11 to 9, permission verified separately from the graph turn
+reverse1 = turn(p11,p9,compare)
+# 1 to 0, permission verified separately from the graph turn
+reverse2 = turn(p1,p0,reverse1)
+# 0 to 1, permission verified separately from the graph turn
+reverse3 = turn(p0,p1,reverse2)
+# 1 to 0, permission verified separately from the graph turn
+reverse4 = turn(p1,p0,reverse3)
+# 0 to 1, permission verified separately from the graph turn
+reverse5 = turn(p0,p1,reverse4)
+# 1 to 0, permission verified separately from the graph turn
+reverse6 = turn(p1,p0,reverse5)
+# 0 to 1, permission verified separately from the graph turn
+reverse7 = turn(p0,p1,reverse6)
+# 11 to 9, permission verified separately from the graph turn
+reverse8 = turn(p11,p9,reverse7)
+pairAB = [p0,p1]
+pairBA = [p1,p0]
+orbitAB = braid(pairAB,[0,0,0])
+orbitBA = braid(pairBA,[0,0,0])

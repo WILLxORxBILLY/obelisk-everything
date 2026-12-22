@@ -1,0 +1,7 @@
+model Encounter { case [w0,w1,w2,w3] }
+read unit = [1,1,1,1]
+read keyX = [0,1,0,1]
+read keyY = [0,0,1,1]
+read state0 = unit
+qx0 = force(state0,1,keyX)
+qy0 = force(state0,1,keyY)

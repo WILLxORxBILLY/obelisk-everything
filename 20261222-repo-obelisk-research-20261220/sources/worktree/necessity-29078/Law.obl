@@ -1,0 +1,65 @@
+model Law {
+ port [A,B]
+ compare = [[0,1],[1,0]]
+}
+c = turn(B,A)
+z = other(B,B)
+m0 = turn(c,c)
+s0x0 = turn(c,c)
+s0x0r = other(turn(c,c),produce(c,c))
+s0x1 = turn(m0,s0x0)
+s0x1r = other(turn(m0,s0x0r),produce(m0,s0x0r))
+s0x2 = turn(c,s0x1)
+s0x2r = other(turn(c,s0x1r),produce(c,s0x1r))
+y0 = compare(B,s0x2r)
+w0x0 = turn(s0x2r,A)
+n0x0 = turn(B,turn(w0x0,s0x2))
+pos0x0 = compare(w0x0,s0x2)
+d0x0 = compare(c,n0x0)
+out0x0 = compare(B,n0x0)
+first0x0 = compare(B,w0x0)
+w0x1 = turn(s0x2r,B)
+n0x1 = turn(B,turn(w0x1,s0x2))
+pos0x1 = compare(w0x1,s0x2)
+d0x1 = compare(c,n0x1)
+out0x1 = compare(B,n0x1)
+first0x1 = compare(B,w0x1)
+m1 = turn(B,c)
+s1x0 = turn(B,c)
+s1x0r = other(turn(B,c),produce(B,c))
+s1x1 = turn(m1,s1x0)
+s1x1r = other(turn(m1,s1x0r),produce(m1,s1x0r))
+s1x2 = turn(B,s1x1)
+s1x2r = other(turn(B,s1x1r),produce(B,s1x1r))
+y1 = compare(B,s1x2r)
+w1x0 = turn(s1x2r,A)
+n1x0 = turn(B,turn(w1x0,s1x2))
+pos1x0 = compare(w1x0,s1x2)
+d1x0 = compare(B,n1x0)
+out1x0 = compare(B,n1x0)
+first1x0 = compare(B,w1x0)
+w1x1 = turn(s1x2r,B)
+n1x1 = turn(B,turn(w1x1,s1x2))
+pos1x1 = compare(w1x1,s1x2)
+d1x1 = compare(B,n1x1)
+out1x1 = compare(B,n1x1)
+first1x1 = compare(B,w1x1)
+read one = [1,1,1,1]
+read pos0 = [pos0x0,pos0x0,pos0x1,pos0x1]
+read pos1 = [pos1x0,pos1x1,pos1x0,pos1x1]
+read d0 = [d0x0,d0x0,d0x1,d0x1]
+read d1 = [d1x0,d1x1,d1x0,d1x1]
+read out0 = [out0x0,out0x0,out0x1,out0x1]
+read out1 = [out1x0,out1x1,out1x0,out1x1]
+read first0 = [first0x0,first0x0,first0x1,first0x1]
+read first1 = [first1x0,first1x1,first1x0,first1x1]
+read separated = other(out0,out1)
+read contact = change(pos0,pos1)
+read valid = change(contact,separated)
+read direct = change(valid,change(d0,d1))
+prove force(one,1,contact,1)
+prove force(valid,1,first0,"free")
+prove force(valid,1,d0,"free")
+prove force(direct,1,d0,1)
+prove force(direct,1,first0,1)
+refute covers(valid,first0)

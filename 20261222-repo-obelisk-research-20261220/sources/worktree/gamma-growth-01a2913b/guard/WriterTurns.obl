@@ -1,0 +1,25 @@
+model WriterTurns {
+ port [p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11]
+ compare = [[0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 0, 1], [1, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1], [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1], [1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], [1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0]]
+}
+forward1 = turn(p11,p9,compare)
+forward2 = turn(p0,p1,forward1)
+forward3 = turn(p1,p0,forward2)
+forward4 = turn(p0,p1,forward3)
+forward5 = turn(p1,p0,forward4)
+forward6 = turn(p0,p1,forward5)
+forward7 = turn(p1,p0,forward6)
+reverse1 = turn(p11,p9,compare)
+reverse2 = turn(p1,p0,reverse1)
+reverse3 = turn(p0,p1,reverse2)
+reverse4 = turn(p1,p0,reverse3)
+reverse5 = turn(p0,p1,reverse4)
+reverse6 = turn(p1,p0,reverse5)
+reverse7 = turn(p0,p1,reverse6)
+stop1 = turn(p11,p9,compare)
+stop2 = turn(p1,p0,stop1)
+stop3 = turn(p11,p8,stop2)
+stop4 = turn(p1,p0,stop3)
+stop5 = turn(p11,p9,stop4)
+stop6 = turn(p9,p8,stop5)
+stop7 = turn(p9,p0,stop6)

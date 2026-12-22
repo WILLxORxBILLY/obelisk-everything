@@ -1,0 +1,23 @@
+model Fibres {
+ case [f,t,left,right]
+}
+read low = [0,1,0,0]
+read high = [0,0,1,1]
+read consequence = [0,1,0,1]
+read visible = [low,high]
+read label = [0,1,2,2]
+read extra = [0,0,0,1]
+read restored = other(low,extra)
+read error = other(restored,consequence)
+read unit = [1,1,1,1]
+prove force(label,0,consequence,0)
+prove force(label,1,consequence,1)
+prove force(label,2,consequence,"free")
+prove force(label,3,consequence,"infeasible")
+refute force(label,2,consequence)
+refute force(label,3,consequence)
+refute covers(visible,consequence)
+refute derive([low,high],consequence)
+prove derive([low,high,extra],consequence)
+prove covers([low,high,extra],consequence)
+prove force(unit,1,error,0)

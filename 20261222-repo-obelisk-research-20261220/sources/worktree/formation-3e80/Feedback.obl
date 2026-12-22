@@ -1,0 +1,30 @@
+model InternalFork {
+ port [A,B]
+ compare = [[0,1],[1,0]]
+}
+z = other(A,A)
+a = other(A,z)
+b = other(B,z)
+c = turn(b,a)
+# E(t) = other(turn(t,a),other(turn(a,t),t))
+ez = other(turn(z,a),other(turn(a,z),z))
+ea = other(turn(a,a),other(turn(a,a),a))
+p = turn(b,ez)
+q = turn(b,ea)
+dz = other(z,p)
+da = other(a,q)
+left = turn(dz,p)
+right = turn(da,q)
+read sameBegin = other(ez,ea)
+read sameNext = other(p,q)
+read differs = other(left,right)
+read newActor = [compare(b,dz),compare(b,da)]
+read answer = [compare(a,left),compare(a,right)]
+read old = [compare(b,ez),compare(b,ea)]
+read flat = other(old,old)
+read error = other(newActor,answer)
+prove force(flat,0,error,0)
+prove force(old,1,answer,"free")
+refute covers(old,answer)
+prove covers(newActor,answer)
+prove derive([newActor],answer)

@@ -1,0 +1,7 @@
+# S₄ • late clause experiment
+
+Open Force.html locally. The tabs use embedded data and require no server. Read LATE.md for the 29-gate proof, REPORT.md for the exact split classification and GATES.md for the five-layer experiment.
+
+The reproducible study lives in multi-cut-complexity/hc4-mod16-and-hc5/s4-compose/force17. The scripts use frozen inputs from the enclosing study, including ../../s4-top-four/target.json, and the project's Lean cache. Run bash late.sh for the projection checks and browser preview, or bash run.sh for the full calculation (regenerates a large scratch table). Do not enable NDEBUG. The archive includes a portable copy of the witness cover in projections.json under cover. To replay just the nine-face proof outside this checkout, put this JSON at ../../s4-top-four/target.json relative to an isolated copy of the scripts and run python3.12 restrictions.py and python3.12 verifyfaces.py. The preview is a local browser rendering of the data. No historical chats are included.
+
+The finite assertion for the nine-face test is that the nine unrestricted parity vectors equal the listed masks, all 49 products are nonzero, and each of 168 possible maps fails at least one of seven planes. The same rows are computed by an ANF expansion and directly by inclusion-exclusion. These calculations and the human-readable argument are separate from the limited kernel checks in Plane.lean and Probe.lean. No claim of a general circuit separation.

@@ -1,0 +1,22 @@
+model Nine {
+ port [A, B, C, D, E, F, G, H, I]
+ compare = [[0, 0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 1, 0, 1, 0], [0, 0, 0, 1, 1, 0, 1, 1, 0], [1, 0, 1, 0, 0, 1, 1, 1, 1], [0, 1, 1, 0, 0, 1, 1, 1, 0], [0, 1, 0, 1, 1, 0, 1, 1, 0], [0, 0, 1, 1, 1, 1, 0, 1, 0], [0, 1, 1, 1, 1, 1, 1, 0, 1], [0, 0, 0, 1, 0, 0, 0, 1, 0]]
+}
+delta = other(other(G, E), F)
+first = turn(G, D)
+second = turn(E, first)
+third = turn(F, second)
+back = turn(F, turn(E, turn(G, third)))
+read initial = D
+read finish = third
+read restored = back
+read difference = delta
+read anchor = I
+against = compare(delta,H)
+read silent = other(D,D)
+read gap = other(third,D)
+read fail = other(gap,delta)
+read twice = other(back,D)
+prove covers(silent,fail)
+prove covers(silent,twice)
+refute covers(silent,gap)

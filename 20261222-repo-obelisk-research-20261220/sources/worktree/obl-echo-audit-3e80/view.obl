@@ -1,0 +1,44 @@
+# 04: Endogenous substrate quotients (reversible symplectic turn vs dissipative produce & Borel compose refusal) + Force Logic derive
+model SovereignQuotients {
+  port [A = [1, 0], B = [0, 1], C = [1, 1], S = [1, -1]]
+  compare([[A, B]])
+}
+
+# Active generated profile configurations on the 4-charge plane of {A, B}
+q0   = other(A, A)
+q_ab = other(A, B)
+case profiles = [q0, A, B, q_ab]
+
+# Endogenous comparison readings across active profile configurations
+read r_a    = compare(A, profiles)
+read r_b    = compare(B, profiles)
+read v_both = change(r_a, r_b)
+
+# Symplectic turn(A) synthesizes a 3-class reversible quotient, while dissipative produce(A) has a backward collision (q0, A -> q0)
+q_turn_a = compile(profiles, v_both, [turn(A)])
+q_prod_a = compile(profiles, r_b, [produce(A)])
+
+prove covers(r_a, r_a)
+prove compile(profiles, v_both, [turn(A)], 3)
+refute reuse(profiles, v_both, [turn(A)])
+prove reuse(profiles, q_turn_a, [turn(A)])
+
+# Qubit / reversible lattice lowering requires two-sided congruence E <= W <= F (zero_record_reversible_iff)
+refute reversible(profiles, q_prod_a, r_b, [produce(A)])
+prove reversible(profiles, q_turn_a, v_both, [turn(A)])
+
+prove covers(q_turn_a, r_a)
+refute covers(q_turn_a, r_b)
+prove covers(q_turn_a, v_both)
+read full = [r_a, r_b]
+prove reversible(profiles, full, full, [turn(A)])
+refute reversible(profiles, q_turn_a, full, [turn(A)])
+refute reuse(profiles, q_turn_a, [turn(B)])
+prove compile(profiles, v_both, [turn(A), turn(B)], 4)
+read complement = compare(q_ab, profiles)
+prove covers(complement, complement)
+refute reuse(profiles, complement, [turn(A)])
+refute reuse(profiles, complement, [turn(B)])
+prove compile(profiles, complement, [turn(A), turn(B)], 4)
+prove compile(profiles, complement, [turn(A)], 4)
+prove compile(profiles, complement, [turn(B)], 4)

@@ -1,0 +1,24 @@
+model Seed {
+ port [T,L,S0,S1,S2,B0,B1,pad0,pad1,pad2,pad3,pad4,pad5,pad6,pad7,pad8,pad9,pad10,pad11,pad12,K000,K001,K010,K011,K020,K021,K100,K101,K110,K111,K120,K121,K200,K201,K210,K211,K220,K221,V0,V1,V2,V3,V4,R00,R01,R02,R10,R11,R12,R20,R21,R22,A,B,u,v,w,z,C,D,uc,vd,wc]
+ compare([[T,L],[T,S0],[T,S1],[T,S2],[T,B0],[T,B1],[T,pad0],[T,pad1],[T,pad2],[T,pad3],[T,pad4],[T,pad5],[T,pad6],[T,pad7],[T,pad8],[T,pad9],[T,pad10],[T,pad11],[T,pad12],[T,K000],[T,K010],[T,K020],[T,K100],[T,K110],[T,K120],[T,K200],[T,K210],[T,K220],[S0,K000],[S0,K001],[S0,K010],[S0,K011],[S0,K020],[S0,K021],[S0,R00],[S0,R01],[S0,R10],[S0,R11],[S0,R20],[S0,R21],[S1,K100],[S1,K101],[S1,K110],[S1,K111],[S1,K120],[S1,K121],[S1,R00],[S1,R01],[S1,R10],[S1,R11],[S1,R20],[S1,R21],[S2,K200],[S2,K201],[S2,K210],[S2,K211],[S2,K220],[S2,K221],[S2,R00],[S2,R01],[S2,R10],[S2,R11],[S2,R20],[S2,R21],[B0,R00],[B0,R01],[B0,R02],[B0,R10],[B0,R11],[B0,R12],[B0,R20],[B0,R21],[B0,R22],[B1,R00],[B1,R01],[B1,R02],[B1,R10],[B1,R11],[B1,R12],[B1,R20],[B1,R21],[B1,R22],[pad0,K000],[pad0,K010],[pad0,K020],[pad0,K100],[pad0,K111],[pad0,K121],[pad0,K210],[pad0,K220],[pad1,K000],[pad1,K010],[pad1,K020],[pad1,K101],[pad1,K111],[pad1,K200],[pad1,K210],[pad1,K220],[pad2,K000],[pad2,K010],[pad2,K021],[pad2,K101],[pad2,K111],[pad2,K200],[pad2,K210],[pad2,K220],[pad3,K000],[pad3,K011],[pad3,K021],[pad3,K101],[pad3,K111],[pad3,K200],[pad3,K210],[pad3,K220],[pad4,K000],[pad4,K011],[pad4,K021],[pad4,K101],[pad4,K120],[pad4,K200],[pad4,K210],[pad4,K220],[pad5,K001],[pad5,K011],[pad5,K021],[pad5,K101],[pad5,K120],[pad5,K200],[pad5,K210],[pad5,K221],[pad6,K001],[pad6,K011],[pad6,K021],[pad6,K101],[pad6,K120],[pad6,K200],[pad6,K211],[pad6,K221],[pad7,K001],[pad7,K011],[pad7,K021],[pad7,K110],[pad7,K120],[pad7,K201],[pad7,K211],[pad7,K221],[pad8,K001],[pad8,K011],[pad8,K100],[pad8,K110],[pad8,K120],[pad8,K201],[pad8,K211],[pad8,K221],[pad9,K001],[pad9,K020],[pad9,K100],[pad9,K110],[pad9,K121],[pad9,K201],[pad9,K211],[pad9,K221],[pad10,K010],[pad10,K020],[pad10,K100],[pad10,K110],[pad10,K121],[pad10,K201],[pad10,K211],[pad10,K221],[pad11,K010],[pad11,K020],[pad11,K100],[pad11,K110],[pad11,K121],[pad11,K201],[pad11,K211],[pad12,K010],[pad12,K020],[pad12,K100],[pad12,K111],[pad12,K121],[pad12,K201],[pad12,K220],[K000,R00],[K000,R01],[K000,R02],[K000,R10],[K000,R11],[K001,R00],[K001,R01],[K001,R02],[K001,R10],[K001,R11],[K010,R00],[K010,R01],[K010,R20],[K010,R21],[K010,R22],[K011,R00],[K011,R01],[K011,R20],[K011,R21],[K011,R22],[K020,R00],[K020,R01],[K020,R20],[K020,R21],[K020,R22],[K021,R00],[K021,R01],[K021,R20],[K021,R21],[K021,R22],[K100,R10],[K100,R11],[K100,R12],[K100,R20],[K100,R21],[K101,R10],[K101,R11],[K101,R12],[K101,R20],[K101,R21],[K110,R00],[K110,R01],[K110,R02],[K110,R10],[K110,R11],[K111,R00],[K111,R01],[K111,R02],[K111,R10],[K111,R11],[K120,R00],[K120,R01],[K120,R02],[K120,R10],[K120,R11],[K121,R00],[K121,R01],[K121,R02],[K121,R10],[K121,R11],[K200,R00],[K200,R01],[K200,R20],[K200,R21],[K200,R22],[K201,R00],[K201,R01],[K201,R20],[K201,R21],[K201,R22],[K210,R10],[K210,R11],[K210,R12],[K210,R20],[K210,R21],[K211,R10],[K211,R11],[K211,R12],[K211,R20],[K211,R21],[K220,R10],[K220,R11],[K220,R12],[K220,R20],[K220,R21],[K221,R10],[K221,R11],[K221,R12],[K221,R20],[K221,R21],[V0,R00],[V0,R01],[V0,R02],[V0,R10],[V0,R11],[V0,R12],[V0,R20],[V0,R21],[V0,R22],[V0,A],[V1,V4],[V1,R00],[V1,R01],[V1,R02],[V1,R10],[V1,R11],[V1,R12],[V1,R20],[V1,R21],[V1,R22],[V1,A],[V1,C],[V2,R00],[V2,R01],[V2,R02],[V2,R10],[V2,R11],[V2,R12],[V2,R20],[V2,R21],[V2,R22],[V2,A],[V3,R00],[V3,R01],[V3,R02],[V3,R10],[V3,R11],[V3,R12],[V3,R20],[V3,R21],[V3,R22],[V3,A],[V4,R00],[V4,R01],[V4,R02],[V4,R10],[V4,R11],[V4,R12],[V4,R20],[V4,R21],[V4,R22],[R00,z],[R01,z],[R02,z],[R10,z],[R11,z],[A,B],[A,u],[A,w],[A,z],[B,v],[B,w],[B,z],[C,D],[C,uc],[C,wc],[D,vd],[D,wc]])
+}
+first = turn(S0,T,compare)
+cycle0 = turn(C,D,compare)
+cycle1 = turn(D,C,cycle0)
+cycle2 = turn(C,D,cycle1)
+cycle3 = turn(D,C,cycle2)
+cycle4 = turn(C,D,cycle3)
+cycle5 = turn(D,C,cycle4)
+pair = [C,D]
+swap = braid(pair,[0,0,0])
+emit43 = produce(S0,produce(S0,R00))
+emit44 = produce(S0,produce(S0,R01))
+emit45 = produce(V0,produce(V0,R02))
+emit46 = produce(S0,produce(S0,R10))
+emit47 = produce(S0,produce(S0,R11))
+emit48 = produce(V0,produce(V0,R12))
+emit49 = produce(S0,produce(S0,R20))
+emit50 = produce(S0,produce(S0,R21))
+emit51 = produce(V0,produce(V0,R22))
+emit38 = produce(R00,produce(R00,V0))
+emit42 = produce(R00,produce(R00,V4))

@@ -1,0 +1,12 @@
+model Allowed {
+ case [c0, c1, c2, c3, c4, c5]
+}
+read startHT = [0, 1, 1, 1, 1, 1]
+read endHT = [1, 1, 1, 1, 1, 1]
+read atFork = [0, 0, 0, 0, 1, 1]
+read writer14 = [0, 0, 0, 0, 1, 0]
+read receiverD = [0, 1, 1, 1, 1, 1]
+prove force(atFork,1,receiverD,1)
+refute force(atFork,1,writer14)
+prove force(atFork,1,endHT,1)
+refute covers(startHT,writer14)

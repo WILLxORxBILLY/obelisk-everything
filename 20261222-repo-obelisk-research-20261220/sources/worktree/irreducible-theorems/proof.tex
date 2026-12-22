@@ -1,0 +1,297 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=.96in,bottom=.98in,left=.96in,right=.96in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{192B42}
+\definecolor{sea}{HTML}{00685D}
+\definecolor{tint}{HTML}{E9F5F1}
+\definecolor{rust}{HTML}{994526}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={When local states and channels extend}}
+\pagestyle{empty}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.7pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\head}[1]{{\sffamily\bfseries\fontsize{20}{23}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}\fontsize{13}{16}\selectfont #1\par}}
+\newcommand{\lead}[1]{{\bfseries\color{sea}#1}}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\setlength{\parskip}{4pt}#1\end{minipage}}\par\endgroup}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\dd}{\mathsf D}
+\newcommand{\cc}{\mathsf C}
+\newcommand{\ssg}{\mathsf S}
+\newcommand{\nn}{\mathsf N}
+\newcommand{\done}{\hfill$\square$}
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont
+What local observation leaves out\par}
+{\large Two theorems on physical memory and composition\par}
+\vspace{3pt}
+
+Each interface can test some sharp observables. Someone must store a state before learning which test will be requested. Separately, someone must decide whether different local descriptions that agree on overlaps can describe one physical system. These two tasks place different demands on the same set of observables.
+
+\panel{\lead{Combined theorem.} For a finite family of faithful binary word algebras, the following guarantees hold together exactly when one declared interface contains the entire generated word algebra.
+
+\textbf{Exact erasure.} A single physical encoder gives identical outputs on all states agreeing on the visible tests, and every visible test can still be answered exactly.
+
+\textbf{Universal extension.} Every family of local states agreeing on overlaps has a joint state. Equivalently, every family of agreeing native channels has a joint channel.}
+
+\sub{The proof in two cases}
+Assume every declared interface is proper. Use $X$ for the union of visible word labels, $V$ for their binary span, and $\tau$ for the normalized coefficient trace. The full definitions follow on page 2.
+
+\lead{A product is hidden.} If $m\in V\setminus X$, the two states
+\[
+            \rho_\pm(a)=\tau\big((I\pm W_m)a\big)
+\]
+agree on every local algebra. Yet every encoder that preserves all visible sharp tests must keep these states perfectly distinguishable. Their hidden sign is a product of visible words, up to phase. Theorem 2 shows why exact recovery of the factors forces recovery of that sign. Exact erasure fails.
+
+\lead{Every product is visible somewhere.} If $X=V$, step 1 on page 3 constructs agreeing local states with no global state, using a rank-one projection in a matrix block. Each interface misses part of its expansion. The local restrictions of a signed functional can all be physical even though the full list assigns that projection a negative probability. Universal extension fails.
+
+Conversely, if one interface is full, it supplies the extension, and storing the state restricted to the generated algebra gives exact erasure. \done
+
+\lead{One qubit demonstrates both cases.} With separate Pauli $X$ and $Z$ tests the two $Y$ eigenstates agree visibly. Add the $Y$ test as a third separate interface and every product is covered. The $+1$ states of $X$ and $Z$ on the first two lines, together with the uniform state on the third, agree on scalars. No qubit has both means equal to one.
+
+\sub{How to read the result}
+The two failures can coexist. Pages 2--7 classify extension alone, including arrangements with cycles. Pages 8--9 give the memory theorem and connect it to the boundary. Page 10 separates the fixed-channel and multitime questions. The two theorems concern finite complex systems, with unrestricted input states and exact tests in the memory problem.
+
+\newpage
+\head{When local states and channels extend}
+
+Imagine giving each interface its own physical operation. The operations agree on every observable they share. When does that guarantee a single operation on the whole system?
+
+\panel{\lead{Theorem 1.} For any finite family in the model below, the following three statements are equivalent.
+
+\textbf{N}\quad Every compatible family of native channels has a global channel.
+
+\textbf{S}\quad Every compatible family of local states has a global state.
+
+\textbf{D and C}\quad Both of the following tests pass.
+
+\textbf{D}\quad Every compatible family of probability laws on the binary duals $S_i^*$ is the family of restrictions of a probability law on $V^*$.
+
+\textbf{C}\quad For any two distinct maximal interfaces, every word of one commutes with every word of the other.}
+
+Thus any failure of the universal channel guarantee has a witness using \emph{only state preparations}. The witness can differ from the originally proposed channels. For a particular assignment one must test its own extension.
+
+\sub{The model and its quantifiers}
+Let $V=\sum_i S_i$ be a finite binary vector space, with a nonempty finite family of subspaces. A finite-dimensional complex $C^*$-algebra $\A_V$ has a linearly independent basis of Hermitian unitaries $W_v$, one per label, satisfying
+\[
+ W_0=I,\qquad W_uW_v=\alpha(u,v)W_{u+v},\qquad
+ W_uW_v=(-1)^{\omega(u,v)}W_vW_u .
+\]
+Here $|\alpha|=1$ and $\omega$ is an alternating binary form, possibly degenerate. Write $\A_S=\spn_{\C}\{W_s:s\in S\}$ and $X=\bigcup_i S_i$. Independence gives $\A_S\cap\A_T=\A_{S\cap T}$. A native channel in the Heisenberg picture is a unital completely positive (UCP) map $\Phi_i:\A_{S_i}\to\A_{S_i}$. The requested extension is UCP on $\A_V$. Compatibility means equality on each intersection, with both images viewed in $\A_V$. In D it means equality of the corresponding marginal laws. A maximal interface is one contained in no strictly larger declared interface. The dual $S^*$ consists of the binary linear functionals on $S$.
+
+\sub{Which results follow}
+For two interfaces, D always holds by conditioning on their intersection. This recovers nesting or cross-commutation. For any number, D is a finite positive-circuit test (page 4). The hard step is the separator lemma on pages 5--6. It allows an entire noncommutative interface to be removed and glued back. Page 8 gives a separate exact memory theorem. Neither theorem assumes a particular geometry, time evolution or fusion interpretation.
+
+\newpage
+\head{Why state preparations suffice as witnesses}
+\lead{First implication.} Given local states $\varphi_i$, the maps $a\mapsto\varphi_i(a)I$ are native UCP maps. Compose an extension with any global state. This proves $\nn\Rightarrow\ssg$. In this section assume $\ssg$.
+
+The coefficient of $I$ in $ab$ is the symmetric bilinear pairing of coefficients of $a,b$. Thus it defines a trace $\tau$, faithful since $\tau(a^*a)$ is the sum of squared coefficient moduli. The expectation $E_S$ keeps exactly the labels in $S$. It is the average of the sign automorphisms $W_v\mapsto(-1)^{y(v)}W_v$ over $y$ trivial on $S$. It preserves $\tau$ and is the orthogonal projection for that trace.
+
+\sub{An equivalent single test}
+For $L_X=\spn_{\R}\{W_v:v\in X\}$, S is exactly the equality
+\[
+   \A_V^+\cap L_X=\sum_i\A_{S_i}^+ .
+\]
+Trace bounds the positive summands of any convergent sum, so the right cone is closed. If equality fails, separation gives a functional positive locally but negative on a global positive element. Its value on $I$ is positive, since otherwise it vanishes on each local span. Normalize to get local states that agree but have no joint state. Conversely, equality makes every agreeing family positive on the visible span. If it had no state extension, separating its moments from the compact convex set of global state moments would give a visible Hermitian element with mean below its minimum eigenvalue, contradicting positivity.
+
+\sub{1 \quad A fully observed subspace must fit inside one interface}
+Suppose $U\le V$ lies in $X$ and no $S_i$ contains it. Choose a minimal projection $p$ in one simple matrix block of $\A_U$ with $\tau(pW_u)\ne0$ for every $u\in U$. Indeed each word restricts to a Hermitian unitary on that block. The unit vectors with zero expectation of any one such matrix form a proper quadratic zero set. Finitely many cannot cover the sphere. Thus $p$ lies in no $\A_{S_i}$.
+
+Now $E_{S_i}p$ is a positive contraction in $\A_{U\cap S_i}$ with norm strictly below one. Otherwise its spectral projection $q$ for 1 would satisfy $\tau(q(I-p)q)=0$, so $0\ne q\le p$. Minimality in $\A_U$ gives $q=p$, a contradiction. For $\lambda>1$ close enough to one, $D_0=I-\lambda p$ has positive trace and positive local expectations. The functional $\tau(D_0\,\cdot)/\tau(D_0)$ therefore defines consistent local states. Every extension would have to agree on $p$, a linear combination of observed words, yet its value there is negative. This proves the assertion.
+
+\sub{2 \quad Two small obstructions force commutation}
+If observed $a,b$ anticommute, then $a+b\in X$. Otherwise assign expectation $3/4$ to both words and zero to every other nonidentity word. Each interface sees at most one, so its trace density is positive. Globally the sum has norm $\sqrt2<3/2$.
+
+Suppose distinct observed $a,b$ commute and both anticommute with observed $x$. If $a+b$ were missing, $x+a+b$ would still be observed since $x+a$ anticommutes with $b$. Put $A=W_a$, $B=W_b$, $U=W_x$. Prescribe means $(r,r,r,-r)$ for $(A,B,U,UAB)$, with $r=2/3$, using the displayed products to fix signs. Set all other nonidentity means to zero. Each interface contains at most one from each pair $(A,B)$ and $(U,UAB)$. Two selected words anticommute, so the local density is $I$ plus a term of norm at most $\sqrt2r<1$. But
+\[
+ L=A+B+U-UAB=A(I+AB)+U(I-AB),\qquad L^2=4I,\qquad
+ \langle L\rangle=8/3 .
+\]
+Consequently $a+b$ must also be observed. Both arguments use ordinary state positivity.
+
+\newpage
+\head{The two independent tests}
+\sub{3 \quad Maximal interfaces}
+Fix a maximal $S$ and an observed $x$ anticommuting with $s\in S$. For $a\in S$ anticommuting with $x$, the first rule gives $a+x\in X$. Otherwise $s+a$ anticommutes with $x$, so $s+a+x$ is seen. Both $s+a+x$ and $s$ anticommute with $x$. Their sum $a+x$ is therefore seen by one of the two rules on page 3. Hence $S+\langle x\rangle\subseteq X$. By step 1 and maximality, $x\in S$.
+
+If $x\in T$ for another maximal $T$, then for each $b\in T$ at least one of $b,b+x$ anticommutes with $s$. Thus $b\in S$ and $T=S$. This proves C.
+
+\sub{4 \quad The classical data that remain}
+For state and classical extension one may discard contained contexts, since agreeing restrictions restore them. For channel sufficiency it also suffices to extend the given maximal maps. Under C let $R=\rad V$ and $Z_i=S_i\cap R$ on the maxima. Then $\rad S_i=Z_i$, and with any linear complements $S_i=Z_i\oplus P_i$,
+\[
+ V=R\oplus\bigoplus_i P_i,\qquad R=\sum_i Z_i .
+\]
+Indeed each $P_i$ is nondegenerate and orthogonal to all other maximal contexts. Pairing a relation with $P_i$ kills its $i$th private component. Use products of central basis generators to rephase the central words once on $R$ so they multiply without signs. The spectrum of $\A_R$ is then $R^*$.
+
+Given compatible laws on $S_i^*$, use their $Z_i^*$ marginals as local states after $E_{Z_i}$. They agree since intersections are central. By S their extension yields a law on $R^*$. Sample from it, and conditionally sample each private $P_i^*$ coordinate independently using its local law given $Z_i^*$. This proves D. It also shows that under C checking D on the centers alone suffices.
+
+\sub{5 \quad A finite test for D}
+Write $\chi_y(v)=(-1)^{y(v)}$. Let $M=V\setminus X$. Form the cone of $f:V^*\to\R_{\ge0}$ with $\sum_y f(y)\chi_y(m)=0$ for all $m\in M$. Then D holds exactly when each minimal nonempty support in this cone is a restriction fiber $\{y:y|_{S_i}=a\}$.
+
+Indeed the known moments determine a signed law by setting missing Fourier coefficients to zero. Finite-dimensional separation says a nonnegative completion exists iff its pairing with every such $f$ is nonnegative. Minimal supports generate the cone by repeated subtraction, and the vector on each is unique up to scale by the same argument. Local fiber indicators belong to the cone. Conversely, for a minimal support that is no fiber, give it weight $-1/|V^*|$ per point and its complement weight $+1$, then normalize. Each fiber contains a point outside that support, yet pairing with its positive vector is negative.
+
+\lead{Why this is the diagonal channel test.} A law gives a mixture of sign automorphisms. Conversely average any putative extension of diagonal local maps under conjugation by those automorphisms. The result is diagonal, $W_v\mapsto c_vW_v$, with the prescribed entries. Its positive word Gram matrix, conjugated by $\operatorname{diag}(W_v)$, becomes $[c_{u+v} I]$. The Fourier eigenvalues divided by $|V|$ are the required probabilities since $c_0=1$.
+
+\newpage
+\head{The step from pairs to many interfaces}
+\lead{Separator lemma.} Assume D. Keep the distinct maximal subspaces. Fix one of them, $A$. Project every other maximal $B$ to $V/A$. Make one column for each nonzero vector of each projected space, keeping repeated columns from different spaces. Split the column list into its connected vector matroid components.
+
+Here connected means that the list cannot be partitioned into two nonempty lists with independent spans. One obtains components by splitting recursively until connected. All columns from each $B$ lie together. Two distinct nonzero projected vectors and their sum are dependent with every proper sublist independent. Parallel copies are dependent in pairs. Thus each component defines a family $\mathcal B$ of whole interfaces, called a branch below. Different branch spans are independent modulo $A$.
+
+\panel{For each branch, let $K=\sum_{B\in\mathcal B}B$ and $H=A\cap K$. Then
+\[
+                  \boxed{\quad H=\bigcup_{B\in\mathcal B}(A\cap B).\quad}
+\]
+Every label that the branch can generate inside $A$ is already visible at an individual overlap in that branch. Different labels may use different overlaps.}
+
+\sub{First get the span}
+D holds for $A$ together with this branch. Extend the given law on $A^*$ arbitrarily to $V^*$ and use its restrictions on all the omitted branches. Their intersections with the retained branch are in $A$, so these laws are compatible. Apply D.
+
+Hence $H=\sum_{B\in\mathcal B}(A\cap B)$. Otherwise take a linear functional on $A$ vanishing on that sum but nonzero at some $h\in H$, and zero functionals on all branch interfaces. These deterministic local data have no global extension.
+
+\sub{Then test individual labels}
+Assume $h\in H$ lies in none of the overlaps. For any real linear combination $g(z)$ of characters $\chi_z(v)$ with $v$ in the union of the branch interfaces, put
+\[
+             F_g(y)=\max_{z\in V^*,\ z|_A=y}g(z),\qquad y\in A^* .
+\]
+We claim $\E_y\,\chi_y(h)F_g(y)=0$ for uniform $y$. Take a maximizing extension for each $y$ and retain its resulting branch marginals, mixing uniformly over $y$. Vary the uniform law of $y$ by densities $1\pm\chi_y(h)$, leaving the branch marginals unchanged. Both have the same restrictions on every overlap because $h\notin A\cap B$. By D, each admits a joint law with those marginals. Its mean of $g$ stays $\E_y F_g(y)$, bounded above by the new mean of $F_g$. The two signs force equality and prove the claim.
+
+\newpage
+\head{How a missing overlap becomes visible}
+Number the branch columns $q_1,\ldots,q_n$. Choose a lift $v_e\in B_e$ of each column in its source interface. By the span statement write $h=\sum_e h_e$ with $h_e\in A\cap B_e$. One column per interface can carry its summand, with zero on the other columns. Take independent uniform signs $\sigma_e,\eta_e$ and $w_e=2^{n-e}$. For $y=z|_A$ use
+\[
+  g_{\sigma,\eta}(z)=\sum_{e=1}^n w_e\sigma_e\chi_z(v_e)
+                          \one\{\chi_y(h_e)=\eta_e\}.
+\]
+Since $\one\{\chi_y(h_e)=\eta_e\}=(1+\eta_e\chi_y(h_e))/2$, each summand uses only the branch characters at $v_e$ and $v_e+h_e$. Thus each conditional maximum has zero Fourier coefficient at $h$ by page 5.
+
+\sub{Compute the same coefficient directly}
+At fixed $y,\eta$ let $J$ be the active columns and $r_e(J)$ the rank of the active columns through $e$, with $r_0=0$. Varying the extension of $y$ varies an arbitrary functional on $V/A$. Every weight exceeds the sum of all later weights, so one must maximize each active sign in order. An independent column can always be satisfied. On a dependent one, the character is already fixed by earlier choices and its fresh sign has mean zero. Consequently
+\[
+ \E_\sigma F_{g_{\sigma,\eta}}(y)
+       =\sum_e w_e\big(r_e(J)-r_{e-1}(J)\big).
+\]
+The active subset is uniform as $\eta$ varies, even with repeated labels or $h_e=0$. Also $\prod_e\eta_e=(-1)^{n-|J|}\chi_y(h)$. Multiplying by this product and averaging cancels every prefix rank except the last. With $r(J)=r_n(J)$ and $d=r([n])$ this gives
+\[
+ \E_{\sigma,\eta}\!\left[(\textstyle\prod_e\eta_e)F_{g_{\sigma,\eta}}(y)\right]
+   =2^{-n}(-1)^{n+d}w_n\,\beta\,\chi_y(h),\qquad
+ \beta=(-1)^d\sum_{J\subseteq[n]}(-1)^{|J|}r(J).
+\]
+The branch is connected and loopless, so $\beta>0$. This contradicts the zero coefficient and proves the separator lemma. \done
+
+\sub{Why the alternating sum is nonzero}
+This is Crapo's beta invariant. A singleton nonloop gives 1, a loop gives 0 and a direct sum of two nonempty lists gives 0 by cancellation. For a connected list of size at least two, splitting the sum according to one column gives the sum of the betas of deletion and contraction. If deletion disconnects, the removed column has a nonzero part in every direct summand of the deletion. Quotienting by that column preserves each summand injectively, and a minimal expansion of that column gives a circuit joining them all in the quotient. So contraction is connected and loopless. Otherwise deletion is connected and loopless. Induction proves positivity.
+
+\newpage
+\head{Constructing the joint channel}
+Assume D and C. We prove N by induction on the number of noncommutative maximal interfaces. If this is zero, the entire algebra is classical. For each global character $y$, evaluate the local maps at $y|_{S_i}$. This gives compatible probability laws. Choose a joint law by D, independently for each $y$. The rows define a stochastic map and hence a UCP extension.
+
+\sub{Remove one noncommutative maximum}
+Choose such an $A$ and use the branches from page 5. For a branch with span $K$ and separator $H=A\cap K$, we have $[\,\A_A,\A_K\,]=0$. Hence $\A_H$ is central in both. Every $h\in H$ is in an $A\cap B$ for some branch member $B$. Thus
+\[
+       \Phi_A(W_h)=\Phi_B(W_h)\in\A_{A\cap B}\subseteq\A_H .
+\]
+The restriction of $\Phi_A$ therefore defines a UCP endomorphism of $\A_H$. This is where the union in the separator lemma matters. A general channel need not preserve products of the labels on which its action is known.
+
+The smaller family consisting of $H$ and this branch inherits D. Extend any given $H^*$ law to $A^*$, use the branch argument on page 5, and restrict the resulting law to $K^*$. Condition C is inherited because $H$ commutes with the branch. There is at least one fewer noncommutative maximum. Induction yields a UCP map on $\A_K$ with the specified restriction on $\A_H$.
+
+\sub{Glue one branch at a time}
+Let $P$ be the span already assembled, starting with $A$. The next $K$ commutes crosswise with $P$ and meets it exactly in $H$ by independence modulo $A$. The existing map and branch map agree on $\A_H$ because the original action on $\A_A$ has been retained. Write $p_y$ for the minimal central labels of $\A_H$ (minimal projections in $\A_H$). Multiplication gives
+\[
+          \A_{P+K}\simeq\bigoplus_y (p_y\A_P)\otimes (p_y\A_K).
+\]
+Indeed $p_y W_u$ for coset representatives modulo $H$ are a basis on each side. Their products have disjoint coset supports in $P+K$ and span the sector.
+
+Compress each map from summand $z$ into summand $y$, giving CP maps $L_{yz},R_{yz}$. They take their units to $t_{yz}p_y$ with the same $t_{yz}\ge0$ and $\sum_z t_{yz}=1$. If $t_{yz}=0$, both vanish. Otherwise use
+\[
+                t_{yz}\,(L_{yz}/t_{yz})\otimes(R_{yz}/t_{yz})
+\]
+as the joint block. Summing over $z$ gives a UCP row with exactly the prescribed two restrictions. Repeat for every branch. A sole maximum already supplies the channel. This proves Theorem 1. \done
+
+\newpage
+\head{What one physical memory must retain}
+Theorem 1 asks whether local laws coexist. A different question starts with \emph{one} underlying state. An encoder acts before the observer chooses a sharp test. Can it identify all inputs with the same list of visible expectations?
+
+\panel{\lead{Theorem 2.} For arbitrary states of a finite-dimensional complex system, let $L$ be the complex linear span of $I$ and the allowed sharp projections. A single quantum encoder can send all states agreeing on $L$ to identical outputs and still answer every test exactly if and only if $L$ is a $*$-algebra. In general, exact answers force retention of the generated algebra $C^*(L)$, even with different readouts for different tests.}
+
+\sub{The proof and the minimum dimension}
+Write $\Psi$ for the encoder's UCP adjoint and let a memory effect $0\le F\le I$ read out the projection $P$, so $\Psi(F)=P$. The operator Schwarz inequality gives
+\[
+         P=\Psi(F)^2\ \le\ \Psi(F^2)\ \le\ \Psi(F)=P .
+\]
+For any $B$, the covariance matrix of $(F,B)$ with entries $\Psi(U^*V)-\Psi(U)^*\Psi(V)$ is positive by complete positivity applied to the Gram matrix of $(I,F,B)$ and taking the Schur complement. Its first diagonal entry vanishes, so its first row vanishes. Hence $\Psi(FB)=P\Psi(B)$ and likewise on the right. By iteration $\Psi$ is a $*$-homomorphism on the algebra of chosen lifts, onto $C^*(L)$.
+
+If the encoded state depends only on $L$, then $\ran\Psi\subseteq L$. Indeed perturb the maximally mixed input in either direction along any Hermitian matrix orthogonal to $L$. The two outputs coincide, forcing every adjoint image orthogonal to that perturbation. Thus $C^*(L)=L$. Conversely, for an algebra, storing the restricted state works.
+
+More precisely, if $C^*(L)\simeq\bigoplus_j M_{d_j}$, an unassisted memory needs exactly $\sum_j d_j$ dimensions, counting classical flags. The surjection above selects full simple summands in a subalgebra of the memory, which therefore contains $\sum_j d_j$ nonzero orthogonal projections. Conversely dephase between the algebra's blocks, trace out each representation multiplicity, and store the remaining subnormalized blocks in direct sum. For binary labels spanning $V$ with $\operatorname{rank}\omega=2r$ and $\dim\rad V=c$, pairing a symplectic basis gives $r$ Pauli pairs that commute across pairs, and $c$ independent central signs. The minimum is $2^{r+c}$.
+
+\lead{The missing sign on page 1.} Use lifts $2F-I$ for the visible binary words. Each is a contraction in the algebra of lifts. Multiply them and adjust the phase to lift $W_m$. Its Hermitian part $B$ still has norm at most one and maps to $W_m$. The memory effect $(I+B)/2$ therefore distinguishes $\rho_+$ from $\rho_-$ with certainty. The ability to perform this extra readout depends on the allowed operations.
+
+\sub{A sharp distinction}
+Independent commuting signs on two bits always pass Theorem 1, yet their span with $I$ omits their product. Conversely all three Pauli lines on one qubit already span $M_2$ with $I$, but each pair meets only on scalars. Asking for mean $+1$ on both $X$ and $Z$ defeats state extension. Neither property implies the other.
+
+\newpage
+\head{What the boundary measures}
+\sub{Where the disk comes from}
+Take two sharp binary observables $X,Z$ on a nonzero finite-dimensional complex Hilbert space. Fair $Z$ outcomes on every state in either $X$ eigenspace mean both diagonal blocks of $Z$ vanish in that splitting, by polarization. This is exactly $XZ=-ZX$. Then $Z$ exchanges the $X$ eigenspaces unitarily, giving the Pauli pair up to basis and a common multiplicity. In particular the two axes alone cannot fix the carrier dimension.
+
+The joint expectation set $(x,z)$ is exactly the unit disk. Indeed $(aX+bZ)^2=(a^2+b^2)I$ gives the bound and $(I+xX+zZ)/\dim\mathcal H$ realizes every point. Conversely disk containment forces $z=0$ at $x=\pm1$ and hence anticommutation.
+
+In the two-dimensional visible real slice, choose the comparison state $I/2$ and subtract its weight $h\in[0,1]$. The eigenvalues of the remainder are
+\[
+    \lambda_\pm\!\left(\tfrac12((1-h)I+xX+zZ)\right)
+        =\tfrac12(1-h\pm\sqrt{x^2+z^2}).
+\]
+Thus the largest removable weight is $1-\sqrt{x^2+z^2}$. This identifies the chart in which the declared boundary is a positivity boundary. The reference and linear comparison are choices. In the locked primitives $r=1-h$ already defines the lateral interface below the apex. The calculation gives that equation an operational meaning for the chosen record.
+
+\panel{\lead{One qubit.} Set $Y=iXZ$. The states $I/2,(I+Y)/2,(I-Y)/2$ give identical planar data. Their actual maximal removable weights against $I/2$ are $1,0,0$. Planar projective measurements with Lüders updates cannot distinguish them, even adaptively. The first outcome probabilities agree and each rank-one outcome fixes the next state. Yet any single encoder allowing exact later $X$ and $Z$ tests must retain $Y$ by Theorem 2.}
+
+\lead{A common readout.} If a quarter-turn about $X$ is allowed, take $U=(I-iX)/\sqrt2$. Then $U^* Z U=Y$. Applying $U$ or $U^*$ to the positive $Z$ state writes opposite signs of $Y$, both with visible record $(0,0)$. A common subsequent $U$ and a $Z$ measurement separate those histories perfectly. This uses an explicit extra operation. With only the planar measurements above the sign remains inaccessible.
+
+\sub{Testing a particular proposed operation}
+Given consistent images $B_v$ on $X$ with $B_0=I$, the static extension question is whether one can choose the missing Hermitian images in $\A_V$ so that
+\[
+            [\,\alpha(u,v) B_{u+v}\,]_{u,v\in V}\succeq0 .
+\]
+Necessity follows by applying the channel to the word Gram matrix. Conversely every positive matrix over the algebra is $D^*D$. Expanding each entry of $D$ in words expresses its image as a sum of compressions of that kernel, proving complete positivity at every size. This handles a single assignment even if the diagram fails Theorem 1.
+
+\newpage
+\head{What the classification settles}
+\sub{Both tests are indispensable}
+\lead{C without D.} In a classical two-bit algebra take the three lines for $a,b,a+b$. Give them deterministic signs $+,+,-$. They agree on the identity. Their product relation rules out a global law.
+
+\lead{D without C.} Take the two Pauli lines for $X$ and $Z$. The dual laws extend by a product, yet no state can make both means $+1$. The identity maps still extend, illustrating why the universal quantifier matters.
+
+\lead{The four-plane case.} In binary dimension three let $t$ be a nonzero central label and let $a,b$ anticommute. Take all four planes avoiding $t$. Only $t$ is missing. The minimal balanced supports on page 4 are pairs of functionals with opposite values on $t$. Each pair is a fiber for one of these planes. Thus D holds. The only pairs with missing sum have sum $t$ and commute. Page 3's four-term witness applies to $a,a+t,b,b+t$ and detects the failure.
+
+\sub{What has a different quantifier}
+In a tensor split over a shared matrix factor with two private outputs each capable of a binary record, one may instead fix a common channel $\Gamma$ on that factor. Every pair of private refinements then glues iff $\operatorname{rank}J_\Gamma=1$. In brief, whiten the shared Choi factor on its support using $J_\Gamma^{-1/2}$. The residual channels have a common input of dimension $\operatorname{rank}J_\Gamma$. In dimension one they tensor. In higher dimension they can separately measure two noncommuting projections. A joint measurement would have positive joint effects below each sharp marginal, making the projections commute. Fixing $\Gamma$, fixing the overlap pointwise, and allowing all overlap actions are different tasks.
+
+Static existence also leaves open the memory required across time with coherent transitions and specified future interventions. Exact unrestricted sharp recovery on page 8 supplies one benchmark, without deciding that process problem.
+
+\sub{Evidence and sources}
+{\small
+\lead{Status.} Mathematical derivation with a separate adversarial review. The many-interface equivalence and the separator lemma extend the supplied pair argument. Neither was checked in Lean here. No literature priority claim is made.
+
+\lead{Local record.} \texttt{AUDIT\_GEOMETRY\_COMP\_BRANCH/record/transcript\_verbatim.md}, lines 6254--6398, 7605--7716, 8262--8368, 9283--9455 and 10550--10603. Obelisk v6 at \texttt{0a19c8a}, \texttt{FormBoundary.lean} 96--102, 161, 232, \texttt{CliffordSharpProtocol.lean} 120--170 and \texttt{QuantumMemoryCutCoherence.lean} 78--222 give related, separately scoped results.
+
+\lead{External identity.} H. Crapo (1967), \href{https://www.sciencedirect.com/science/article/pii/S0021980067800516}{\emph{A higher invariant for matroids}}. The convention and connectivity criterion match \href{https://www.math.lsu.edu/~oxley/Crapos-beta-invariant.pdf}{J. Oxley (1982), equations (1.1)--(1.7)}. Page 6 includes the argument.
+
+\lead{Finite controls.} Run \texttt{python3 check.py} with Python 3.10 or later. Of 416 spanning antichains in $\F^3$, 85 passed D. Across their 680 form choices, 120 passed C, 553 had a missing anticommuting sum and 7 required the four-term test. All 294 separator checks and 791 projected column multiset checks passed. The checks cover discrete implications only. The runner validated the manifest and input hashes.}
+\end{document}

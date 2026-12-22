@@ -1,0 +1,200 @@
+# Exhaust proves losslessness iff r0=r5=r8, r1=r4=r7, r2=r3=r6.
+# Supply the three independent bits of every surviving policy, including the two constant ones.
+model Admission {
+ case [none,G,H,GH,K,KG,KH,allthree]
+}
+read u = [0,0,0,0,1,1,1,1]
+read v = [0,0,1,1,0,0,1,1]
+read w = [0,1,0,1,0,1,0,1]
+read one = [1,1,1,1,1,1,1,1]
+read zero = other(u,u)
+read r0 = u
+read r1 = v
+read r2 = w
+read r3 = w
+read r4 = v
+read r5 = u
+read r6 = w
+read r7 = v
+read r8 = u
+# Independent collision criterion. Every destination has exactly two possible incoming edges,
+# one L and one R. Exactly one source must choose it.
+read incoming0 = other(other(one,r2),r6)
+read return0 = branch(r0,r8,other(one,r5))
+read incoming1 = other(other(one,r0),r5)
+read return1 = branch(r1,r7,other(one,r4))
+read incoming2 = other(other(one,r1),r4)
+read return2 = branch(r2,r3,other(one,r6))
+read incoming3 = other(other(one,r3),r2)
+read return3 = branch(r3,r2,other(one,r3))
+read incoming4 = other(other(one,r6),r3)
+read return4 = branch(r4,r4,other(one,r1))
+read incoming5 = other(other(one,r4),r7)
+read return5 = branch(r5,r5,other(one,r0))
+read incoming6 = other(other(one,r5),r8)
+read return6 = branch(r6,r6,other(one,r2))
+read incoming7 = other(other(one,r7),r1)
+read return7 = branch(r7,r1,other(one,r7))
+read incoming8 = other(other(one,r8),r0)
+read return8 = branch(r8,r0,other(one,r8))
+read lossless = change(change(change(change(change(change(change(change(incoming0,incoming1),incoming2),incoming3),incoming4),incoming5),incoming6),incoming7),incoming8)
+read reversed = change(change(change(change(change(change(change(change(return0,return1),return2),return3),return4),return5),return6),return7),return8)
+read mask = change(change(change(change(change(other(one,other(r0,r5)),other(one,other(r0,r8))),other(one,other(r1,r4))),other(one,other(r1,r7))),other(one,other(r2,r3))),other(one,other(r2,r6)))
+read errmask = other(lossless,mask)
+prove force(one,1,errmask,0)
+read errreciprocal = other(lossless,reversed)
+prove force(one,1,errreciprocal,0)
+
+# Partner-local grants at the right side depend on Y,Z only.
+read rightonly = change(change(change(change(change(other(one,other(r0,r1)),other(one,other(r0,r2))),other(one,other(r3,r7))),other(one,other(r3,r8))),other(one,other(r4,r5))),other(one,other(r4,r6)))
+read constant = change(change(change(change(change(change(change(other(one,other(r0,r1)),other(one,other(r0,r2))),other(one,other(r0,r3))),other(one,other(r0,r4))),other(one,other(r0,r5))),other(one,other(r0,r6))),other(one,other(r0,r7))),other(one,other(r0,r8)))
+read isolated = change(lossless,rightonly)
+read errisolated = other(isolated,constant)
+prove force(one,1,errisolated,0)
+
+# Backward closure from the required preparation. h(k,i) means node i reaches to in at most k actions.
+# All equations use the same policy inputs at every depth. Nine nodes suffice for a simple path.
+read h0n0 = zero
+read h0n1 = zero
+read h0n2 = zero
+read h0n3 = one
+read h0n4 = zero
+read h0n5 = zero
+read h0n6 = zero
+read h0n7 = zero
+read h0n8 = zero
+read h1n0 = branch(r0,h0n8,h0n1)
+read h1n1 = branch(r1,h0n7,h0n2)
+read h1n2 = branch(r2,h0n3,h0n0)
+read h1n3 = one
+read h1n4 = branch(r4,h0n2,h0n5)
+read h1n5 = branch(r5,h0n1,h0n6)
+read h1n6 = branch(r6,h0n0,h0n4)
+read h1n7 = branch(r7,h0n5,h0n7)
+read h1n8 = branch(r8,h0n6,h0n8)
+read h2n0 = branch(r0,h1n8,h1n1)
+read h2n1 = branch(r1,h1n7,h1n2)
+read h2n2 = branch(r2,h1n3,h1n0)
+read h2n3 = one
+read h2n4 = branch(r4,h1n2,h1n5)
+read h2n5 = branch(r5,h1n1,h1n6)
+read h2n6 = branch(r6,h1n0,h1n4)
+read h2n7 = branch(r7,h1n5,h1n7)
+read h2n8 = branch(r8,h1n6,h1n8)
+read h3n0 = branch(r0,h2n8,h2n1)
+read h3n1 = branch(r1,h2n7,h2n2)
+read h3n2 = branch(r2,h2n3,h2n0)
+read h3n3 = one
+read h3n4 = branch(r4,h2n2,h2n5)
+read h3n5 = branch(r5,h2n1,h2n6)
+read h3n6 = branch(r6,h2n0,h2n4)
+read h3n7 = branch(r7,h2n5,h2n7)
+read h3n8 = branch(r8,h2n6,h2n8)
+read h4n0 = branch(r0,h3n8,h3n1)
+read h4n1 = branch(r1,h3n7,h3n2)
+read h4n2 = branch(r2,h3n3,h3n0)
+read h4n3 = one
+read h4n4 = branch(r4,h3n2,h3n5)
+read h4n5 = branch(r5,h3n1,h3n6)
+read h4n6 = branch(r6,h3n0,h3n4)
+read h4n7 = branch(r7,h3n5,h3n7)
+read h4n8 = branch(r8,h3n6,h3n8)
+read h5n0 = branch(r0,h4n8,h4n1)
+read h5n1 = branch(r1,h4n7,h4n2)
+read h5n2 = branch(r2,h4n3,h4n0)
+read h5n3 = one
+read h5n4 = branch(r4,h4n2,h4n5)
+read h5n5 = branch(r5,h4n1,h4n6)
+read h5n6 = branch(r6,h4n0,h4n4)
+read h5n7 = branch(r7,h4n5,h4n7)
+read h5n8 = branch(r8,h4n6,h4n8)
+read h6n0 = branch(r0,h5n8,h5n1)
+read h6n1 = branch(r1,h5n7,h5n2)
+read h6n2 = branch(r2,h5n3,h5n0)
+read h6n3 = one
+read h6n4 = branch(r4,h5n2,h5n5)
+read h6n5 = branch(r5,h5n1,h5n6)
+read h6n6 = branch(r6,h5n0,h5n4)
+read h6n7 = branch(r7,h5n5,h5n7)
+read h6n8 = branch(r8,h5n6,h5n8)
+read h7n0 = branch(r0,h6n8,h6n1)
+read h7n1 = branch(r1,h6n7,h6n2)
+read h7n2 = branch(r2,h6n3,h6n0)
+read h7n3 = one
+read h7n4 = branch(r4,h6n2,h6n5)
+read h7n5 = branch(r5,h6n1,h6n6)
+read h7n6 = branch(r6,h6n0,h6n4)
+read h7n7 = branch(r7,h6n5,h6n7)
+read h7n8 = branch(r8,h6n6,h6n8)
+read h8n0 = branch(r0,h7n8,h7n1)
+read h8n1 = branch(r1,h7n7,h7n2)
+read h8n2 = branch(r2,h7n3,h7n0)
+read h8n3 = one
+read h8n4 = branch(r4,h7n2,h7n5)
+read h8n5 = branch(r5,h7n1,h7n6)
+read h8n6 = branch(r6,h7n0,h7n4)
+read h8n7 = branch(r7,h7n5,h7n7)
+read h8n8 = branch(r8,h7n6,h7n8)
+read h9n0 = branch(r0,h8n8,h8n1)
+read h9n1 = branch(r1,h8n7,h8n2)
+read h9n2 = branch(r2,h8n3,h8n0)
+read h9n3 = one
+read h9n4 = branch(r4,h8n2,h8n5)
+read h9n5 = branch(r5,h8n1,h8n6)
+read h9n6 = branch(r6,h8n0,h8n4)
+read h9n7 = branch(r7,h8n5,h8n7)
+read h9n8 = branch(r8,h8n6,h8n8)
+read stable = change(change(change(change(change(change(change(change(other(one,other(h9n0,h8n0)),other(one,other(h9n1,h8n1))),other(one,other(h9n2,h8n2))),other(one,other(h9n3,h8n3))),other(one,other(h9n4,h8n4))),other(one,other(h9n5,h8n5))),other(one,other(h9n6,h8n6))),other(one,other(h9n7,h8n7))),other(one,other(h9n8,h8n8)))
+prove force(one,1,stable,1)
+read canprepare = h8n0
+read solves = change(lossless,canprepare)
+read chosen = change(change(change(change(change(change(change(change(other(one,r0),other(one,r1)),r2),r3),other(one,r4)),other(one,r5)),r6),other(one,r7)),other(one,r8))
+read errunique = other(solves,chosen)
+prove force(one,1,errunique,0)
+
+prove force(lossless,1,canprepare,"free")
+prove force(reversed,1,canprepare,"free")
+prove force(isolated,1,canprepare,0)
+prove force(solves,1,h2n0,0)
+prove force(solves,1,h3n0,1)
+prove force(solves,1,r3,1)
+prove force(solves,1,r4,0)
+prove force(solves,1,r0,0)
+prove force(solves,1,r6,1)
+prove force(solves,1,lossless,1)
+# At the silent junction Y=o, L has no effect. R would move the middle.
+# Cells 7 and 8 have (X,Z)=(o,s) and (s,s). Cell 3 has (t,s).
+# Only cell 3 has positive comparison on the composed line.
+read nozero = other(one,r7)
+read noequal = other(one,r8)
+read needscomparison = change(nozero,noequal)
+read rightused = branch(branch(branch(branch(branch(branch(branch(branch(r0,one,r1),one,r2),one,r3),one,r4),one,r5),one,r6),one,r7),one,r8)
+read leftused = branch(branch(branch(branch(branch(other(one,r0),one,other(one,r1)),one,other(one,r2)),one,other(one,r4)),one,other(one,r5)),one,other(one,r6))
+read twosided = change(rightused,leftused)
+read viable = change(rightused,needscomparison)
+read erradmission = other(viable,solves)
+prove force(one,1,erradmission,0)
+
+prove force(viable,1,canprepare,1)
+prove force(viable,1,twosided,1)
+prove force(viable,1,r2,1)
+prove force(viable,1,r3,1)
+prove force(viable,1,r6,1)
+prove force(needscomparison,1,canprepare,"free")
+read withoutfirst = change(twosided,noequal)
+read withoutsecond = change(twosided,nozero)
+prove force(withoutfirst,1,canprepare,"free")
+prove force(withoutsecond,1,canprepare,"free")
+prove force(twosided,1,canprepare,"free")
+# Requiring a positive composed comparison as the ONLY binary read at Y=o leaves polarity free.
+read factor = other(one,other(r7,r8))
+read local = change(twosided,factor)
+prove force(local,1,canprepare,"free")
+read direct = other(one,r7)
+read faildirect = other(direct,canprepare)
+prove force(local,1,faildirect,0)
+# All nonconstant rules agreeing on first L still leave preparation free.
+read firstleft = change(twosided,other(one,r0))
+prove force(firstleft,1,canprepare,"free")
+refute covers([twosided,r0],canprepare)
+

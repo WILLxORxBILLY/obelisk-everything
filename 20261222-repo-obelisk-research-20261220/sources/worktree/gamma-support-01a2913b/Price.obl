@@ -1,0 +1,10 @@
+# Inputs are double contact on each side, independently attainable.
+model Price {
+ case [ss,sd,ds,dd]
+}
+read dl = [0,0,1,1]
+read dr = [0,1,0,1]
+read left = [1,1,0,1]
+read right = [1,0,1,1]
+refute build([dl,dr],[left,right],0)
+prove build([dl,dr],[left,right],1)

@@ -1,0 +1,328 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.98in,bottom=0.96in,headsep=17pt,headheight=18pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,hyperref}
+\definecolor{ink}{HTML}{102C43}
+\definecolor{sea}{HTML}{006559}
+\definecolor{mint}{HTML}{008473}
+\definecolor{copper}{HTML}{AB4822}
+\definecolor{flame}{HTML}{CE5823}
+\definecolor{muted}{HTML}{435C70}
+\definecolor{grid}{HTML}{CAD9DF}
+\definecolor{pale}{HTML}{E8F5F1}
+\definecolor{cream}{HTML}{FBF2E7}
+\definecolor{blue}{HTML}{226ACC}
+\definecolor{plum}{HTML}{784CAA}
+\definecolor{rose}{HTML}{B42E64}
+\hypersetup{pdftitle={Obelisk | When does silence compose?},pdfsubject={Exchange programs, commutators and signed counts},pdfpagemode=UseOutlines,colorlinks=true,linkcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.8pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.19}\renewcommand{\baselinestretch}{1.025}
+\makeatletter
+\def\ps@folio{\def\@oddhead{\vbox{\hbox to\textwidth{\color{sea}\sffamily\bfseries\small OBELISK\quad\color{muted}\mdseries EXCHANGE AND RECONSTRUCTION\hfill\hyperlink{probe}{Criterion}\quad/\quad\hyperlink{loop}{Loop}\quad/\quad\hyperlink{count}{Count}\quad/\quad\hyperlink{rigid}{Rigidity}}\vskip6pt\color{sea}\hrule height .7pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\vbox{\color{muted}\hrule height .35pt\vskip 6pt\hbox to\textwidth{\sffamily\small Research note\quad/\quad 12 December 2026\hfill\color{ink}\bfseries\thepage\quad/\quad9}}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{folio}
+\newcommand{\head}[4]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#2. #3}{b#1}{\sffamily\small\bfseries\color{copper}#2\quad /\quad\MakeUppercase{#4}\par}\vspace{3pt}{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\raggedright #3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\panel}[2]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#2}\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\law}[1]{\panel{pale}{\centering$\displaystyle #1$\par}}
+\newcommand{\trail}[1]{\par\vfill{\color{sea}\hrule height .5pt}\vspace{3pt}{\raggedright\small\color{muted}\textsf{\textbf{Verified in Lean}}\enspace #1\par}}
+\newcommand{\captiontext}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\kpair}[2]{[#1,#2]}
+\begin{document}\color{ink}
+\head{pair}{01}{The Silent Pair Theorem}{When does silence compose?}
+A comparison can be built entirely from two reversible histories. Compare their two orders by running one against the inverse of the other,
+\[
+ K(X,P)=(XP)(PX)^{-1}=XPX^{-1}P^{-1}.
+\]
+Silence means this operation does nothing. It is equivalent to \(XP=PX\). Products act right to left. Taking this commutator as the observation is a choice. It needs no external assignment of labels to outputs.
+
+\sub{An obstruction inside every nondegenerate exchange model}
+Take three distinct ports \(i,o,e\) in any model of the proposed one-operator exchange sentence. Write \(F=S_{io}\), \(G=S_{ie}\), \(T=GF\). Both exchanges undo themselves. At the same probe \(F\), the two records below have identical nonzero replies.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \x/\t in {1.1/Ordered pieces,5.55/Separate replies,10.2/Whole reply}{\node[muted] at (\x,0) {\t};}
+\foreach \y/\a/\b/\c/\col in {-.74/G/G/\id/mint,-1.72/GF/G/T^4/flame}{
+\node at (.48,\y) {$\a$};\node at (1.74,\y) {$\b$};
+\draw[->,muted] (2.43,\y)--(4.14,\y);
+\foreach \x in {4.94,6.16}{\fill[blue!9] (\x-.45,\y-.33) rectangle (\x+.45,\y+.33);\node[blue] at (\x,\y) {$T^2$};}
+\draw[->,muted] (6.99,\y)--(8.75,\y);
+\fill[\col!10] (9.09,\y-.36) rectangle (11.31,\y+.36);\node[\col] at (10.2,\y) {$\c$};}
+\end{tikzpicture}
+\end{center}
+Indeed \(K(G,F)=K(GF,F)=T^2\), yet \(GG=\id\) and \(K(GFG,F)=(GF)^4\). The discrepancy persists if one pads the two trials with any identical empty block. No function of the individual replies alone can even predict silence.
+
+\sub{The Anchor Orbit Theorem}
+Every port \(x\ne i\) distinguishes all integer powers \(T^n x\). In the exchange construction, naming \(i\) as the removed port and \(o\) as the base identifies \(T\) with the displacement from \(o\) to \(Go\ne o\). The nonreturn theorem for the generated progression distinguishes the powers at the base. Uniqueness of displacement from its value at \(x\) transfers that fact to every such \(x\). Shifting both exponents by a common amount includes negative powers.
+\panel{cream}{\textbf{Scope.} These statements use the repository's candidate exchange sentence and a genuine triple. The much weaker premise that there is otherness does not specify this sentence. Even granting the sentence, uniform transfer for all exchange histories fails.}
+\trail{\code{Anchors.lean} and \code{Dihedral.lean}. The obstruction can also be proved directly from fixed points and transport, without appealing to the infinite orbit.}
+
+\head{probe}{02}{The Conjugate Probe Theorem}{An exact test}
+Let \(G\) be a group of histories. Suppose one reference \(r\) realizes every possible commutator reply. In symbols, for every \(x,p\) there is some \(u\) with \(K(x,p)=K(u,r)\). This coverage requirement concerns the replies attainable in the experiment.
+
+\panel{pale}{\textbf{The local question.} Does every probe commute with each of its conjugates?
+\[
+              \boxed{K(xpx^{-1},p)=\id\quad\text{for all }x,p.}
+\]
+This uses one silence test per pair. It compares no nonzero labels across probes.}
+
+\sub{Four equivalent statements under coverage}
+\begin{enumerate}
+\setlength\itemsep{1pt}
+\item The local question always has the answer yes.
+\item All replies commute with every history. In group language they are central.
+\item The commutator splits over products in both arguments.
+\item Whenever individual replies of three blocks at one probe match those of three blocks at \(r\), silence of the original triple implies silence of the matched triple.
+\end{enumerate}
+For commutators, even transporting just inverse pairs suffices. The general three-block lower bound in the earlier note allowed arbitrary observations.
+
+\sub{Why a local test reaches every history}
+The local test says \(K(x,p)\) commutes with \(p\), since \(xpx^{-1}=K(x,p)p\). Coverage makes every reply commute with \(r\). For arbitrary \(u,p\), expand
+\[
+ K(u,rp)=K(u,r)\,rK(u,p)r^{-1}=K(u,r)K(u,p).
+\]
+The left side and the last factor commute with \(rp\). Thus \(K(u,r)\) commutes with \(rp\) and with \(r\), hence with \(p\). Coverage now gives centrality. Expanding products then proves both split laws and transfer.
+
+Conversely, pad inverse pairs with the empty block. At \(r\), if \(y\) commutes with \(r\), the blocks \(x\) and \(xy\) agree there. Transfer of \(x,x^{-1}\) shows \(xyx^{-1}\) commutes with \(r\). Thus the centralizer of \(r\) is normal. Two lifts closed by the same right factor must have equal replies. Lift the inverse pairs for \(x\) and \(px\) at \(p\). Their inverses have identical replies since \(K(x^{-1}p^{-1},p)=K(x^{-1},p)\). Using the same closer gives \(K(px,p)=K(x,p)\), the local test.
+\trail{\code{Commutator.lean} and \code{Conjugate.lean}. The equivalence between both split laws and centrality alone needs no coverage assumption.}
+
+\head{chain}{03}{The Unique Chain Theorem}{Selecting a two-register program}
+Keep \(i,o,e\) fixed. In the following family every instruction uses the same two exchanges on a target \(z\), with source \(p\).
+\law{D_p(z)= S_{i p}\big(S_{i o}(z)\big)}
+Allow two mutable ports \(x,y\). For each target the source is either \(e\) or the other register. This gives four instructions. We ask which two generate a nontrivial commutator that commutes with both instructions.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \k/\lab/\col in {0/Independent/muted,1/One-way chain/mint,2/Feedback/flame}{
+\begin{scope}[shift={({4.48*\k},0)}]
+\foreach \x/\y/\t in {0/0/e,-1.28/-1.22/x,1.28/-1.22/y}{
+\fill[\col!12] (\x,\y) circle (.345);\node[ink] at (\x,\y) {$\t$};}
+\ifnum\k=0
+\draw[\col,very thick,->] (-.28,-.28)--(-1,-.95);
+\draw[\col,very thick,->] (.28,-.28)--(1,-.95);
+\fi
+\ifnum\k=1
+\draw[\col,very thick,->] (-.28,-.28)--(-1,-.95);
+\draw[\col,very thick,->] (-.88,-1.22)--(.88,-1.22);
+\fi
+\ifnum\k=2
+\draw[\col,very thick,->] (-.92,-1.11) to[bend left=18] (.92,-1.11);
+\draw[\col,very thick,->] (.92,-1.33) to[bend left=18] (-.92,-1.33);
+\fi
+\node[\col] at (0,-2.03) {\lab};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\captiontext{Each arrow goes from the source of the two exchanges to their target. The diagrams show one representative of each outcome.}
+
+\sub{Exhausting the four instructions}
+On a port \(T^m o\), using source \(T^n o\) advances its index by \(2n\). Indeed, transport gives
+\[
+ S_{i,T^n o}=T^n F T^{-n},\qquad FTF=T^{-1},
+ \qquad D_{T^n o}=T^{2n}.
+\]
+Thus the instructions are unit advances of either index, or additions of twice one index to the other. Of the six distinct unordered pairs, three commute. The two opposite controlled additions fail centrality already at \((1,0)\). The two remaining pairs are the same chain after exchanging \(x,y\). Their commutators shift the final target by two steps, independently of both inputs.
+
+\sub{The One-Register Obstruction Theorem}
+In the single-register group generated by \(F,G\), every word is \(T^m\) or \(T^mF\). Every reply is \(T^{2k}\), attained at \(F\) using \(T^k\). A nonidentity shift cannot commute with a reflection since conjugation inverts it. Two shifts already commute. Thus a commutator commuting with its two inputs must be trivial.
+\trail{\code{Dihedral.lean}, \code{FourGates.lean}, \code{OrbitProgram.lean} and \code{PortLetters.lean}. The selection is exhaustive within the declared gate family. Other instruction sets are outside this lower bound.}
+
+\head{loop}{04}{The Exchange Loop Theorem}{Reading the third coordinate}
+Choose the chain \(e\to x\to y\) and start at \((o,o)\). The reachable states are precisely \((T^n o,T^{2t}o)\). In these indices an advance \(V\) and a controlled displacement \(U\) act by
+\[
+ V(n,t)=(n+1,t),\qquad U(n,t)=(n,t+n).
+\]
+The factor of two in the second orbit is exactly what the exchange program generates. Every program on this orbit has a unique form
+\[
+ S(a,b,c)(n,t)=(n+b,t+an+c),\quad
+ S(a,b,c)S(d,e,f)=S(a+d,b+e,c+f+ae).
+\]
+Consequently the comparison is a translation independent of both starting registers.
+\law{K\big(S(a,b,c),S(d,e,f)\big)=S(0,0,ae-db)}
+\begin{center}
+\begin{tikzpicture}[x={(1.35cm,.46cm)},y={(-1.18cm,.62cm)},z={(0cm,.43cm)},font=\sffamily\small]
+\foreach \x in {0,1,2,3}{\draw[grid] (\x,0,0)--(\x,2,0);}
+\foreach \y in {0,1,2}{\draw[grid] (0,\y,0)--(3,\y,0);}
+\foreach \x in {0,3}\foreach \y in {0,2}\foreach \z in {-6,-5,...,6}\fill[grid] (\x,\y,\z) circle (1pt);
+\draw[muted] (0,0,-6)--(0,0,6);
+\draw[blue,line width=1.85pt] (0,0,0)--(3,0,0)--(3,2,6)--(0,2,6)--(0,0,6);
+\draw[flame,line width=1.85pt] (0,0,0)--(0,2,0)--(3,2,0)--(3,0,-6)--(0,0,-6);
+\foreach \x in {0,1,2,3}{
+\fill[blue] (\x,0,0) circle (2.5pt);\fill[blue] (\x,2,6) circle (2.5pt);
+\fill[flame] (\x,2,0) circle (2.5pt);\fill[flame] (\x,0,-6) circle (2.5pt);}
+\foreach \y in {0,1,2}{
+\fill[blue] (3,\y,{3*\y}) circle (2.5pt);\fill[blue] (0,\y,6) circle (2.5pt);
+\fill[flame] (0,\y,0) circle (2.5pt);\fill[flame] (3,\y,{3*\y-6}) circle (2.5pt);}
+\fill[ink] (0,0,0) circle (3pt) node[below left] {Start};
+\node[blue,above right,inner sep=2.4pt] at (0,0,6) {Shift $+6$};
+\node[flame,left] at (0,0,-6) {Shift $-6$};
+\node[muted,left] at (0,2,0) {Advance 2};
+\node[muted,right] at (3,0,0) {Shear 3};
+\node[blue,above] at (3,2,6) {$U^3V^2$};
+\end{tikzpicture}
+\end{center}
+\captiontext{The dots are prefix products of the two written words \(U^3V^2U^{-3}V^{-2}\) and \(V^2U^3V^{-2}U^{-3}\). Height is \(c\), the residual shift. The other coordinates return to zero. The drawing uses a separate vertical scale.}
+
+\sub{The Reachable Orbit Theorem}
+The operations at \((0,0)\) and \((1,0)\) distinguish all three coefficients. Conversely \(V^b U^a K(U^c,V)\) realizes every form. In particular, arbitrary \(b,c\) reach every stated pair from the origin. These are coordinates of programs. The machine itself stores two ports.
+\trail{\code{Shears.lean}, \code{OrbitProgram.lean}, \code{Machine.lean}. The three-parameter group is an integer Heisenberg group. The projection is a representation of the operations.}
+
+\head{records}{05}{The Four-Record Theorem}{What comparison remembers}
+Use the two-slot frame already constructed in Obelisk. A single filled slot advances its own channel. When both slots are filled, each controls a shear in its channel. Reversing a mark inverts its command. This is the chosen link between the records and programs.
+\[
+\begin{array}{c|c|c|cc}
+ &\text{reading}&\text{slot marks}&\text{first program}&\text{second program}\\\hline
+ a &\text{is}& (+,\cdot)& V&\id\\
+ b &\text{isn't}&(\cdot,+)&\id&V\\
+ s &\text{both}&(+,+)&U&U\\
+ t &\text{neither}&(+,-)&U&U^{-1}
+\end{array}
+\]
+Here a dot marks an unfilled slot. Start with an ordered word of these letters and their opposites. Concatenate commands in the recorded order. Compare each channel with its counterpart in the other word, and execute the two comparison loops on the same pair of ports.
+
+\sub{Exactly four signed counts survive}
+Let \(x=(x_a,x_b,x_s,x_t)\) denote the net multiplicities in the first word. The two programs have coefficient pairs \((x_s+x_t,x_a)\) and \((x_s-x_t,x_b)\). Their third coefficients may depend on order. By page 4 the comparison drops both third coefficients. For a second word with counts \(y\), the resulting shift is
+\law{x^{\mathsf T}Hy,\qquad H=\begin{pmatrix}0&0&-1&-1\\0&0&-1&1\\1&1&0&0\\1&-1&0&0\end{pmatrix}.}
+The four one-letter probes give \(x_s+x_t,\ x_s-x_t,\ -x_a-x_b,\ -x_a+x_b\). Equality of the four replies determines \(x\). Every \(x\) occurs. Thus equality against all probes is exactly equality of signed counts. For example \(sa\) and \(as\) differ as programs and agree under every comparison.
+
+\sub{The Two-Channel Theorem}
+One loop cannot recover a nonzero multiple of \(H\), even if it assigns different programs to left and right letters. With one loop the table is the difference of two outer products and has rank at most two over the rationals. But \(H^2=-2I\) gives rank four. Two loops suffice by the construction above. The bound counts loops of this form, without any additional nonlinear decoding.
+\trail{\code{Words.lean}, \code{PortLetters.lean}, \code{Channels.lean} and \code{Matching.lean}. The formal lower bound uses two determinant identities. The recorded program never has to sort the input letters.}
+
+\head{count}{06}{The Five-Entry Theorem}{A finite program for the quadratic count}
+For reference word \(p\) and input word \(w\), visit each pair of occurrences in row order. For each pair append one of five possible outputs to two initially empty command lists. Equal record orientations use the table below. Opposite orientations use its transpose.
+\[
+\begin{array}{c|rrrr}
+  &a&b&s&t\\\hline
+ a&0&A&B&-B\\
+ b&-A&0&-B&-B\\
+ s&-B&B&0&A\\
+ t&B&B&-A&0
+\end{array}
+\qquad
+\begin{array}{c|cc}
+\text{entry}&\text{first list}&\text{second list}\\\hline
+0&\text{empty}&\text{empty}\\
+A&U&VV\\
+-A&U^{-1}&V^{-1}V^{-1}\\
+B&V&U^{-1}\\
+-B&V^{-1}&U
+\end{array}
+\]
+Call the completed lists \(L,R\). Execute \(LRL^{-1}R^{-1}\). The first port returns unchanged. The second advances by the integer count in the formula atlas, in units of \(T^2\).
+
+\sub{How the square appears}
+Write \(z,v\) for the signed counts of \(p,w\), \(\Pi z=(-z_b,z_a,-z_t,z_s)\) and \(D(x,y)=\sum_j x_jy_j\). Set \(\alpha=D(\Pi z,v)\), \(\beta=D(H\Pi z,v)\). Checking the letter pairs and then concatenating gives the two projected columns \((\alpha,\beta)\), \((-\beta,2\alpha)\). The Exchange Loop Theorem gives
+\law{N_z(v)=\det\begin{pmatrix}\alpha&-\beta\\ \beta&2\alpha\end{pmatrix}=2\alpha^2+\beta^2.}
+For \(p=a\) and \(w=bbs\), the entries are \(A,A,B\). Thus \(L=UUV\), \(R=VVVVU^{-1}\), and the shift is nine. Equality of the final ports at a common reachable start detects equality of counts exactly.
+
+\sub{The Shortest Emission Theorem}
+An individual letter pair with count zero, one or two needs respectively zero, two or three forward commands across both lists. A nonzero commutator needs two nonempty lists. If both lists have length one, their determinant has absolute value at most one. The five entries above attain every bound. Undoing both lists doubles the lengths. This counts emitted lists before simplification and excludes the cancelling pair used to represent an empty list in the port code.
+
+\panel{cream}{The table embeds the atlas orientation and weights. It is a verified way to execute the proposed count. The choice of physical measurement, its normalization and the selection of this table by bare otherness remain separate questions.}
+\trail{\code{ColumnWords.lean}, \code{PortCount.lean} and \code{Cost.lean}. Each command comprises two original table exchanges. Pairs of occurrences can be visited without building a full product array.}
+
+\head{five}{07}{The Five-Reply Theorem}{An information lower bound}
+Fix reference \(a\). Suppose each input letter is replaced independently with a symbol. Let a decoder inspect the whole resulting list. Even if it only decides whether the answer is zero, it needs at least five different symbols.
+
+The continuation behavior of a history \(w\) is determined by the pair
+\[
+  R(w)=(w_b,w_s-w_t),\qquad N_a(w)=2w_b^2+(w_s-w_t)^2 .
+\]
+Equal pairs stay equal after every common continuation. For unequal pairs, append a word cancelling the second pair. Only the second history becomes silent. Therefore two histories are interchangeable for \emph{all future silence tests} exactly when their pairs agree.
+
+\begin{center}
+\begin{tikzpicture}[x={(2.92cm,.57cm)},y={(-1.93cm,.88cm)},z={(0cm,.86cm)},font=\sffamily\small]
+\foreach \x in {-1,0,1}{
+\draw[grid] (\x,-2,0)--(\x,1,0);}
+\foreach \y in {-2,-1,0,1}{\draw[grid] (-1,\y,0)--(1,\y,0);}
+\draw[muted,->] (-1,1,0)--(-1,1,4.8) node[above] {Count};
+\foreach \n in {0,2,4}\fill[muted] (-1,1,\n) circle (1.45pt) node[left] {\n};
+\foreach \x/\y/\z/\col/\name in {0/-1/1/plum/a,1/-1/3/blue/b,-1/-1/3/flame/{-b},0/0/0/mint/s,0/-2/4/rose/t}{
+\draw[\col,thick] (\x,\y,0)--(\x,\y,\z);
+\fill[\col!30] (\x,\y,0) circle (2.5pt);
+\fill[\col] (\x,\y,\z) circle (4pt);
+}
+\node[above right] at (1,-1,3) {$b\ \mapsto\ 3$};
+\node[above left,yshift=2pt] at (-1,-1,3) {$-b\ \mapsto\ 3$};
+\node[above left] at (0,-2,4) {$t\ \mapsto\ 4$};
+\node[below right, yshift=-1pt] at (0,0,0) {$s\ \mapsto\ 0$};
+\node[below right, xshift=1pt] at (0,-1,1) {$a\ \mapsto\ 1$};
+\node[muted,above, yshift=3pt] at (1,.6,0) {$w_b$};
+\node[muted,below] at (0,-2,0) {$w_s-w_t$};
+\end{tikzpicture}
+\end{center}
+\captiontext{Five starting replies after the same continuation \(t\). Each colored point shows the final response pair with the count as height. Before appending \(t\), the individual counts for \(s\) and \(t\) were both one. Now \(st\) is silent and \(tt\) gives four.}
+
+\sub{Why exactly five}
+The single letters \(a,b,-b,s,t\) give \((0,0),(1,0),(-1,0),(0,1),(0,-1)\). Every one can be isolated by a continuation that cancels it alone. Two sharing a symbol would make the corresponding extended lists identical, contradicting the decoder. The table on page 6 attains five distinct outputs even across all 64 signed pairs.
+
+\panel{pale}{This counts the alphabet of a fixed letter substitution. It does not bound arbitrary variable-length encodings or the total number of states in a running machine. The set of pairs reached by unbounded histories is infinite.}
+\trail{\code{FiveReplies.lean} proves the equivalence for all continuations, the lower bound for every list decoder and the global five-entry upper bound.}
+
+\head{limit}{08}{The Fixed Circuit Theorem}{Where the computation changes}
+The construction on page 6 sees each individual input letter. Could we instead retain only the already executed program of each input and combine those programs a fixed number of times?
+
+\panel{cream}{\textbf{No, in the specified circuit model.} Even a fixed expression with arbitrary constant programs, multiplication and inversion, supplied with any finite collection of \(n\)-th powers of fixed programs, fails for joint copies of any pair with nonzero base count.}
+
+\sub{A four-size certificate}
+Write \(S(a,b,c)\) as on page 4. Its \(n\)-th power has coordinates
+\[
+ \left(na,nb,nc+\frac{n(n-1)}2\,ab\right).
+\]
+Multiplication adds the first two coordinates and adds just one product of them to the third. Inversion gives \((-a,-b,ab-c)\). Thus the first two coordinates remain affine and the third has degree at most two. Its third finite difference must vanish.
+\[
+\begin{array}{r|rrrr}
+ \text{Joint copies } n&1&2&3&4\\\hline
+ \text{Count for reference }a\text{ and input }s&1&16&81&256\\
+ \text{First differences}&&15&65&175\\
+ \text{Second differences}&&&50&110\\
+ \text{Third difference}&&&&60
+\end{array}
+\]
+More generally, copying both arguments multiplies a count \(q\) by \(n^4\). The third difference is \(60q\). Four positive copy sizes therefore rule out every fixed circuit of this kind for \(q\ne0\). Taking a commutator of two previously computed central shifts fails even sooner, since it is always silent.
+
+\sub{The Signed Match Theorem}
+The match \(D(z,v)\) itself can be produced by two loops. For the first two coordinates compare \((z_a,z_b)\) with \((-v_b,v_a)\), then use the analogous pair for \(s,t\). Their determinants sum to \(D(z,v)\). To generate the quadratic count, the five-entry program retains two active columns until the final loop. The number of comparisons of letter occurrences varies with the inputs.
+
+\sub{Verification and limits}
+The clean replay builds 40 Lean modules, including 18 from this note, with warnings treated as errors. The independent bounded check runs actual exchanges in the integer chart and tests 5,329 pairs through the direct letter compiler. The named theorems concern the specified models. They assert no priority claim or experimental interpretation.
+\trail{\code{Feedback.lean} and \code{Matching.lean}. See \code{README.md} for the theorem index and \code{check.txt} for the full replay transcript.}
+
+\head{rigid}{09}{The Four-Cell Theorem}{When silence determines the table}
+Give each ordered pair of signed letters one of five symbols. For words \(p,w\), emit the symbols of their rectangle in row order. A common decoder sees only this flat list, with no row breaks, dimensions or reference label. Ask it just whether the atlas count is zero.
+
+\panel{pale}{\textbf{Rigidity.} Correct answers on all rectangles of at most four cells force the entire signed table on page 6 up to a single renaming of its five symbols. The resulting table admits a decoder that recovers the full count at every size.}
+
+\sub{Why four cells suffice}
+In row \(a\), the letters \(a,b,-b,s,-s\) need distinct symbols. Each can be cancelled by a single letter that leaves the other four active. Name their symbols \(0,A,-A,B,-B\). Row \(a\) alone can now print \emph{any} list. Up to length four the decoder must therefore accept exactly those lists whose two signed totals vanish.
+
+Single cells fix the diagonal. Cancellation along a row or column forces sign reversal on either input. Comparing the word \(ij\) to itself leaves two diagonal zeros and forces the two remaining cells to be opposites. In row \(a\), \(s,t\) cancel. In row \(s\), \(a,b\) cancel. In row \(b\), \(-s,t\) cancel. These tests determine every unsigned entry except \(st,ts\), which are opposite. The \(st\) entry cannot be zero or either sign of \(B\), by testing row \(s\) on \(t,at,bt\).
+
+\sub{The decisive encounter}
+Compare \(as\) with \(bt\). Its count is eight. The first three symbols are \(A,-B,B\). Choosing \(-A\) last would give exactly the same list as row \(a\) on \(b,t,s,-b\), whose count is zero. Thus \(st\) must emit \(A\).
+\begin{center}
+\begin{tikzpicture}[x={(2.07cm,.06cm)},y={(-.87cm,.70cm)},z={(0cm,1.14cm)},font=\sffamily\small]
+\foreach \x in {0,...,4}{\draw[grid] (\x,0,0)--(\x,-1,0);\draw[grid] (\x,0,0)--(\x,0,2);}
+\foreach \z in {0,1,2}{\draw[grid] (0,0,\z)--(4,0,\z);}
+\draw[grid] (0,-1,0)--(4,-1,0);
+\draw[grid] (2,-1,0)--(2,-1,1);
+\draw[ink,very thick] (0,0,0)--(1,0,1)--(2,-1,1)--(3,0,1);
+\draw[blue,line width=1.9pt] (3,0,1)--(4,0,2);
+\draw[flame,line width=1.9pt] (3,0,1)--(4,0,0);
+\foreach \x/\y/\z/\txt in {0/0/0/Start,1/0/1/$A$,2/-1/1/$-B$,3/0/1/$B$}{
+\fill[ink] (\x,\y,\z) circle (2.8pt) node[above left] {\txt};}
+\fill[blue] (4,0,2) circle (3pt) node[right] {$+A$ \quad Count 8};
+\fill[flame] (4,0,0) circle (3pt) node[right] {$-A$ \quad Count 0};
+\end{tikzpicture}
+\end{center}
+\captiontext{The horizontal coordinate counts emitted symbols. Depth tracks the signed \(B\) total and height tracks the signed \(A\) total. Both paths have identical first three steps.}
+
+\textbf{Sharpness.} Flip the signs of the \(st,ts\) entries and their signed variants. The altered table passes all 9,280 nonempty ordered tests of up to three cells using the same zero test. It fails 128 of the 4,096 two-by-two cases. The identical lists above defeat every common decoder for that table.
+\textbf{What remains free.} The partition into five classes is forced in this model. Its numerical weights remain free. For example, \(3\alpha^2+\beta^2\) has the same zeros as \(2\alpha^2+\beta^2\).
+\trail{\code{Rigidity.lean} proves rigidity and full recovery. \code{rigidity.py} separately exhausts the finite sharpness check. The theorem assumes the zero set of the count and the stated information available to the decoder.}
+\end{document}

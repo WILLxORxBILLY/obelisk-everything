@@ -1,0 +1,15 @@
+model Clock {
+ case [c0, c1, c2, c3]
+}
+read oldx = [0, 0, 1, 1]
+read oldy = [0, 1, 0, 1]
+read newx = [0, 1, 1, 0]
+read newy = [1, 0, 1, 0]
+prove derive([newx,newy],oldx)
+prove derive([newx,newy],oldy)
+refute derive([newx],oldx)
+read initial = [0, 1, 0, 1]
+read exactbit = [0, 1, 0, 1]
+read threshold = [0, 0, 0, 0]
+prove derive([exactbit],initial)
+refute derive([threshold],initial)

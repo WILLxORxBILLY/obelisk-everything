@@ -1,0 +1,18 @@
+model Order { case [s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15] }
+read a = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read b = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read c = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read d = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read first = other(a,c)
+read second = other(b,d)
+read lr = other(first,d)
+read rl = other(a,second)
+read kLeft = other(first,rl)
+read kRight = other(lr,second)
+read same = other(kLeft,other(b,other(c,d)))
+read same2 = other(kRight,other(a,other(b,c)))
+read z = other(a,a)
+prove force(z,0,same,0)
+prove force(z,0,same2,0)
+refute covers([first,second],kLeft)
+prove build([a,b,c,d],[kLeft,kRight],0)

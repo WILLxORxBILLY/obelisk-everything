@@ -1,0 +1,28 @@
+# Multi-cut Boolean complexity
+
+Start with the [proof and falsification ledger](REPORT.md) and the [source map](SOURCES.md).
+
+Run `sh run.sh` here with Python 3.12. All paths, temporary files and the optional local python-sat installation are rooted here. No Lean tools or Git commands are needed. The replay regenerates the example JSONs and checks the stored proofs. [replay.log](replay.log) records the run. Assertions must stay enabled. The upstream PDFs and Lean files are reference copies, with hashes in [sources.sha256](sources.sha256). The .txt files are extracted search aids and may flatten formulas.
+
+## Exact solver
+
+[solver.py](solver.py) uses one Python integer per truth table. Bit i is assignment i, input zero is its low bit. A circuit object holds pairs of masks in gates and a final mask out. In each mask, bit zero selects 1, bits 1 through n select inputs and the next bits select earlier products. Selected values are XORed. A pair multiplies its two values. Example at n=6, [[2,4],[168,208]] with output 256 first forms ab, then multiplies ab⊕c⊕e by ab⊕d⊕f. Repeated references are unrestricted. Hashes are SHA-256 of the little-endian truth table.
+
+- evaluate checks all rows at once. mobius computes the Boolean ANF. minimum(n,table,upper=None,proof=None) synthesizes an optimum. An optional verified upper DAG skips search at its own size. If degree ≤2, symplectic elimination removes a pair of polar rows per gate and corrects the affine residual. For higher degrees search begins at degree minus one. These are mathematical lower certificates, independent of SAT.
+- fixed(n,table,k,proof=None) encodes arbitrary k-slot DAGs by selector bits for both operands and the output. Free constant corrections allow homogeneous operands as proved in REPORT.md. Dummy zero gates make a fixed budget include all smaller sizes. A Tseitin circuit evaluates selected XORs and ANDs on individual assignments. Counterexample-guided synthesis adds disagreeing assignments until the candidate is correct everywhere or a subset is UNSAT. No heuristically pruned topology. The procedure is finite, with no practical guarantee on arbitrary 18-input targets.
+- [proofcheck.py](proofcheck.py) rebuilds the CNF from the saved assignments and target and checks additions by reverse unit propagation using MiniSat22, ignoring deletions. Glucose4 produced the proofs. A conflicting propagation under the negated clause is required through the empty clause. [hc_sat.py](hc_sat.py) regenerates the four HC proofs if run separately with PYTHONPATH=.deps. The unconstrained HC exclusion was stopped in favor of these complete symmetry cases.
+
+## Why four HC cases suffice
+
+The six off-diagonal input bits form two disjoint triples. The target is the XOR of their all-ones indicators. Invertible linear changes on each triple with the compensating translation fixing 111 preserve its indicator. Swapping the triples preserves the function. Invertible binary row operations on the two operands of the first product preserve its value up to a free affine correction, since the determinant is one and squares reduce. Translation constants propagate by the same affine correction rule.
+
+The two homogeneous operand rows can be assumed independent, since a dependent product costs zero and the smaller circuit can be padded at the end. The target is nonaffine. Each 2×3 half has a column space in the binary plane. Invertible operations within a triple classify that half by this space. Together the spaces span the plane. Up to swapping and a common row basis change the cases are plane/zero, two distinct lines, plane/line and plane/plane. In input masks without the constant bit, representatives are (1,2), (1,8), (9,2), (9,18). Each [proof](certs/) fixes only the first two operand masks and excludes every unrestricted completion through three gates. The [four-gate witness](certs/hc3.json) attains the bound.
+
+For the 256 three-input cores XORed with a second triple conjunction, a cubic on three bits is a translated conjunction plus an affine function. Translation sets the three quadratic coefficients independently. A nonaffine quadratic is a product of independent affine forms plus an affine function. Therefore the minima follow independently of the new lemma from HC symmetry, the [mixed exclusion](certs/mixed.unsat.json) or degree. The extra sixth linear bit in the mixed target is free.
+
+## Test inventory
+
+- [stress.py](stress.py) checks Q₈ word and loop tables, A₅ commutator truth values using actual permutations, conjunctions through 18 bits, dense parity products, a majority factorization in the style of Boyar–Peralta, Dickson elimination, a Karatsuba middle coefficient and internal reuse. The factorization cases are controls, not claims of exhaustive algorithm coverage.
+- [positive.py](positive.py) checks all four HC proof files, all 256 ternary cores, 312 seeded equivalent rewrites, and nonconstant exceptional terms. The sum examples beyond the small independent tests use the proved lemma for optimality. [eliminate.py](eliminate.py) implements the DAG rewrites. The rewriter keeps the original input indices until the last compression.
+- [cutcheck.py](cutcheck.py) tests all 4096 ordered parity products across all 62 nontrivial oriented cuts at n=6 and directly sums four-copy products for six quadratic tables. [projection.py](projection.py) tests three network tensors. [family.py](family.py) defines the counting example.
+- SAT is used for the nontrivial exclusions, not for every large circuit. Exact rank or degree witnesses avoid impractical general searches. The width sweep in solver.py uses extra affine inputs for the mixed test. The matching, parity products and conjunctions also exercise large nonlinear supports.

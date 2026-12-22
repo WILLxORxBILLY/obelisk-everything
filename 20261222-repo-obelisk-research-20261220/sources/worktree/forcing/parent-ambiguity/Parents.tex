@@ -1,0 +1,128 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.98in,bottom=0.96in,headsep=17pt,headheight=18pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,hyperref}
+\definecolor{ink}{HTML}{102C43}
+\definecolor{sea}{HTML}{006559}
+\definecolor{mint}{HTML}{008473}
+\definecolor{copper}{HTML}{AB4822}
+\definecolor{flame}{HTML}{CE5823}
+\definecolor{muted}{HTML}{435C70}
+\definecolor{grid}{HTML}{CAD9DF}
+\definecolor{pale}{HTML}{E8F5F1}
+\definecolor{cream}{HTML}{FBF2E7}
+\definecolor{blue}{HTML}{226ACC}
+\definecolor{plum}{HTML}{784CAA}
+\definecolor{rose}{HTML}{B42E64}
+\hypersetup{pdftitle={Obelisk | Which pair produced the answer?},pdfsubject={A single rule for comparison and return},pdfpagemode=UseOutlines,colorlinks=true,linkcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.8pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.19}\renewcommand{\baselinestretch}{1.025}
+\makeatletter
+\def\ps@folio{\def\@oddhead{\vbox{\hbox to\textwidth{\color{sea}\sffamily\bfseries\small OBELISK\quad\color{muted}\mdseries PARENT PAIRS\hfill\hyperlink{one}{Collision}\quad/\quad\hyperlink{two}{Minimum}\quad/\quad\hyperlink{three}{Tests}\quad/\quad\hyperlink{four}{Limits}}\vskip6pt\color{sea}\hrule height .7pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\vbox{\color{muted}\hrule height .35pt\vskip 6pt\hbox to\textwidth{\sffamily\small Research note\quad/\quad 17 December 2026\hfill\color{ink}\bfseries\thepage\quad/\quad4}}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{folio}
+\newcommand{\head}[4]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#2. #3}{b#1}{\sffamily\small\bfseries\color{copper}#2\quad /\quad\MakeUppercase{#4}\par}\vspace{3pt}{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\raggedright #3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\panel}[2]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#2}\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\law}[1]{\panel{pale}{\centering$\displaystyle #1$\par}}
+\newcommand{\trail}[1]{\par\vfill{\color{sea}\hrule height .5pt}\vspace{3pt}{\raggedright\small\color{muted}\textsf{\textbf{Proof record}}\enspace #1\par}}
+\newcommand{\captiontext}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\kpair}[2]{[#1,#2]}
+\begin{document}\color{ink}
+\newcommand{\D}{\mathrel{\sim}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\oR}{\mathcal O}
+\newcommand{\cl}{\mathcal L}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Span}{\operatorname{span}_{\Z}}
+\newcommand{\op}{\mathbin{\oplus_k}}
+\head{one}{01}{The Seven Question Theorem}{The smallest collision under coverage}
+\textbf{The same question can have several genuinely different parent pairs.} The first example beyond a single live triple has seven designated questions, assuming distinct response rows and the existence of eligible parents for every question.
+
+Keep the repository's symmetric comparison with silent diagonal. Take questions to be identified by answers. Write $S_x$ for the probes silent with $x$. A pair $y,z$ is eligible for $x$ when it disagrees precisely where $x$ is live and never falls silent together on the designated probes. Equivalently,
+\law{S_x\ \sqcup\ S_y\ \sqcup\ S_z=X.}
+The condition is symmetric in the three questions. It gives a live triple, since at each member the other two must answer yes. Call the requirement that every question occur in some such triple \emph{coverage}. We have removed the earlier requirement of uniqueness.
+
+\sub{Build the collision}
+Use a question $h$ silent only with itself. Arrange six others in cyclic order and make each silent only with itself and its two neighbors. Make all remaining comparisons live. These labels only specify a finite table.
+\begin{center}
+\begin{tabular}{c|cc}
+Parents of $h$ & Silent probes of first & Silent probes of second\\ \hline
+$0,3$ & $5,0,1$ & $2,3,4$\\
+$1,4$ & $0,1,2$ & $3,4,5$\\
+$2,5$ & $1,2,3$ & $4,5,0$
+\end{tabular}
+\end{center}
+Each row partitions all probes except $h$. All seven response profiles differ. Coverage holds. Rotating the six labels fixes $h$ and cycles its three parent pairs, so even an intrinsic choice of one of the pairs is impossible here.
+
+\panel{pale}{If a question is identified by its answers, all three outputs are the same question. The parents remain distinct questions in the same table. The gap does not require adding a hidden variable.}
+\trail{The minimum proof is on page 2. The Lean theorem \code{same\_output} checks equality at every recursive probe using the original term calculus.}
+
+\head{two}{02}{The Silent Counterpart Theorem}{Uniqueness at the minimum}
+\textbf{Keep coverage. Require every question to be silent with some other question.} Among nonempty systems of distinct profiles, the least possible size is then nine. The minimum is unique up to renaming and every question has a unique eligible pair.
+
+\sub{Why silence cannot stop at two}
+Every silent set meets every eligible triple exactly once by symmetry. Suppose $S_x=\{x,y\}$. Every triple contains $x$ or $y$. Any third point $z$ belongs to such a triple. Since $y$ is silent with both $x$ and itself, it must be live with $z$. Thus $S_y=\{x,y\}$ too, contradicting distinct profiles. This proves that every silent set has at least three members under the new condition.
+
+\sub{The count}
+Any eligible triple partitions the probes into three silent sets. Each has at least three members. At equality all silent sets have size three by coverage. The graph joining distinct silent neighbors therefore has degree two everywhere and consists of cycles. A chosen eligible triple partitions these cycles into consecutive runs of three, so every cycle length is divisible by three. A three-cycle gives identical rows. Only one nine-cycle remains.
+
+On the nine-cycle each silent set consists of a question and its two neighbors. Once this run of three is fixed, the remaining path of six admits exactly one partition into two runs of three. This gives existence and uniqueness. The earlier nine-step result now applies without a uniqueness axiom.
+
+\sub{Why seven was minimal without the new condition}
+Below nine there must be a question $h$ with $S_h=\{h\}$. Every triple contains $h$. The other members come in pairs with complementary silent sets on the remaining probes, so distinct rows give a unique mate to each. With two pairs, each member is silent with itself and exactly one member of the other pair. This gives a forbidden silent set of size two. One pair is the single triple. Three pairs give seven questions.
+
+At seven, each noncentral silent set has size three. Among the six noncentral points the distinct silent pairs form cycles. A triangle repeats rows, leaving only the six-cycle on page 1.
+\trail{The no-two argument is checked as \code{no\_leaf}. The counting and cycle classifications are written proofs independently tested by finite enumeration.}
+
+\head{three}{03}{The Two Probe Theorem}{Exactly what distinguishes the pairs}
+Suppose $\{a,b\}$ and $\{u,v\}$ both produce $x$. In the original recursion, the answer of $[a,b]$ against a probe $t$ is the disagreement of $a$ and $b$ against $t$. The outputs agree at every designated probe. Recursing in the probe slot preserves equality at every depth. No test on the output alone can distinguish the productions.
+
+\sub{Read the parents separately}
+For any designated probe, the unordered answers are always $11$ when $x$ is silent and $01$ when $x$ is live. One such probe can never discriminate. But two probes $p,q$ admit a test that respects the unordered pair. Ask whether \emph{both} parents are silent against the composite probe $[p,q]$.
+\law{J_{a,b}(p,q)=[B(a,p)=B(a,q)]\ \land\ [B(b,p)=B(b,q)].}
+Here brackets denote truth values. This is a test of two retained replies. The conjunction is a readout condition. The only operation used to construct the probe is recursive disagreement.
+
+Take $p=a$. At this probe the first pair answers $01$. Name the second pair so it also answers $01$ in that order. When $x$ is silent, both ordered pairs answer $11$. When $x$ is live, the value of $J(a,q)$ tells whether the ordered pair at $q$ is $01$ or $10$. Thus equality of these tests for all $q$ implies equality of both parent rows. Distinct profiles then force equality up to exchange. For each two rival pairs, some $q$ must separate them.
+
+\sub{The seven-question experiment}
+\begin{center}
+\begin{tabular}{c|ccc|c}
+Probe & $J_{0,3}$ & $J_{1,4}$ & $J_{2,5}$ & Output of each pair\\ \hline
+$[0,1]$ & 1 & 1 & 0 & 0\\
+$[0,2]$ & 0 & 1 & 0 & 0\\
+$[0,3]$ & 0 & 0 & 0 & 0\\
+$[0,4]$ & 0 & 0 & 1 & 0\\
+$[0,5]$ & 1 & 0 & 1 & 0
+\end{tabular}
+\end{center}
+The first two rows together distinguish all three possible productions. No extra parent information is present in the last column.
+\trail{Lean checks the single-probe obstruction and identifiability in \code{single} and \code{identify}. The probe may depend on the competing pairs.}
+
+\head{four}{04}{The Ten Question Theorem}{Where uniqueness fails again}
+Retain coverage, distinct profiles and a silent counterpart for every question. At ten, one more question than the minimum, the following symmetric table admits rival pairs. Each digit denotes one silent probe. All other comparisons are live.
+\begin{center}
+\begin{tabular}{c|ccccc}
+Question & 0 & 1 & 2 & 3 & 4\\
+Silent set & 056 & 1378 & 249 & 1379 & 248\\ \hline
+Question & 5 & 6 & 7 & 8 & 9\\
+Silent set & 058 & 067 & 1367 & 1458 & 239
+\end{tabular}
+\end{center}
+The eligible triples are $012,034,257,689$. In particular $0$ has both $1,2$ and $3,4$ as parents. This makes nine an exact minimum phenomenon.
+
+\sub{The Completion Obstruction Theorem}
+There is a tempting stronger rule. Require that the two parents never fall silent together against \emph{any nonzero recursively generated profile}. It eliminates the nine-question model.
+
+Indeed the completed profiles form a binary vector space with a separating alternating comparison $B$. A live pair $a,b$ spans a two-dimensional subspace. For any $w$ outside it form
+\law{q=w+B(w,b)a+B(w,a)b.}
+The correction lies in the span, so $q$ is nonzero. Both $B(q,a)$ and $B(q,b)$ vanish by expansion. Conversely, inside the two-dimensional span only zero is silent with both parents. Hence a live pair satisfies the stronger rule exactly when the entire completion is two-dimensional. The nine-cycle has six independent rows, as established in the previous Minimum Nine proof.
+
+\panel{cream}{The choice of probes matters. Coverage here quantifies over the designated questions. Allowing composite probes for diagnosis is useful. Requiring parents to pass the original coverage condition on that larger domain changes the theory.}
+\trail{The ten-point construction and the seven-point readings are verified by \code{witnesses.py}. The completion argument is a written proof.}
+\end{document}

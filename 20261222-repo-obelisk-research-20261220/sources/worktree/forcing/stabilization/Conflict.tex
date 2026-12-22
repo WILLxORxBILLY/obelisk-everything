@@ -1,0 +1,149 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.98in,bottom=0.96in,headsep=17pt,headheight=18pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,hyperref}
+\definecolor{ink}{HTML}{102C43}
+\definecolor{sea}{HTML}{006559}
+\definecolor{mint}{HTML}{008473}
+\definecolor{copper}{HTML}{AB4822}
+\definecolor{flame}{HTML}{CE5823}
+\definecolor{muted}{HTML}{435C70}
+\definecolor{grid}{HTML}{CAD9DF}
+\definecolor{pale}{HTML}{E8F5F1}
+\definecolor{cream}{HTML}{FBF2E7}
+\definecolor{blue}{HTML}{226ACC}
+\definecolor{plum}{HTML}{784CAA}
+\definecolor{rose}{HTML}{B42E64}
+\hypersetup{pdftitle={Obelisk | Can otherness exclude stabilization?},pdfsubject={A single rule for comparison and return},pdfpagemode=UseOutlines,colorlinks=true,linkcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.8pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.19}\renewcommand{\baselinestretch}{1.025}
+\makeatletter
+\def\ps@folio{\def\@oddhead{\vbox{\hbox to\textwidth{\color{sea}\sffamily\bfseries\small OBELISK\quad\color{muted}\mdseries STABILITY\hfill\hyperlink{one}{Conflict}\quad/\quad\hyperlink{two}{Witness}\quad/\quad\hyperlink{three}{Choice}\quad/\quad\hyperlink{four}{Audit}}\vskip6pt\color{sea}\hrule height .7pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\vbox{\color{muted}\hrule height .35pt\vskip 6pt\hbox to\textwidth{\sffamily\small Research note\quad/\quad 17 December 2026\hfill\color{ink}\bfseries\thepage\quad/\quad4}}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{folio}
+\newcommand{\head}[4]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#2. #3}{b#1}{\sffamily\small\bfseries\color{copper}#2\quad /\quad\MakeUppercase{#4}\par}\vspace{3pt}{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\raggedright #3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\panel}[2]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#2}\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\law}[1]{\panel{pale}{\centering$\displaystyle #1$\par}}
+\newcommand{\trail}[1]{\par\vfill{\color{sea}\hrule height .5pt}\vspace{3pt}{\raggedright\small\color{muted}\textsf{\textbf{Proof record}}\enspace #1\par}}
+\newcommand{\captiontext}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\kpair}[2]{[#1,#2]}
+\begin{document}\color{ink}
+\newcommand{\D}{\mathrel{\sim}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\oR}{\mathcal O}
+\newcommand{\cl}{\mathcal L}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Span}{\operatorname{span}_{\Z}}
+\newcommand{\op}{\mathbin{\oplus_k}}
+\head{one}{01}{The Conflict Theorem}{A static test for persistent alternation}
+\textbf{Otherness alone permits stability. Two successful productions that fail each other's tests force persistent alternation under the proposed retention rule.}
+
+Grant the recursive comparison model. Distinct questions have distinct answer profiles. Write $B$ for symmetric comparison with silent diagonal and $x+y$ for disagreement. All candidates lie in the fixed completed space. A production is a triple $x,y,x+y$ of distinct active profiles. To pass a probe it needs at least one live reading, hence exactly two by disagreement.
+
+A covered set $S$ gives every member a production inside $S$ passing all of $S$. Write $F(S)$ for the participants in all productions passing $S$, allowing arbitrary composite profiles. This update is an additional proposal.
+
+\sub{The obstruction to forcing change}
+Take two live questions and their disagreement. All three are mutually live and their only other generated profile is zero. The triple passes every active probe. Applying $F$ returns the same three. Even in dimension six there are stable sets without a hub, as page three shows.
+
+\sub{A condition with no reference to time}
+Look for a production $P$ passing $S$ and a member $q$ of another passing production such that $q$ is silent on all of $P$. Allow the productions to coincide. Call this a conflict.
+\law{\text{A conflict exists}\quad\Longleftrightarrow\quad F(S)\ne F^2(S)\quad\text{for covered } S.}
+Indeed $q$ belongs to $F(S)$. If it survived the second pass, one partner would have to be live at all three members of $P$, since they all belong to $F(S)$. That is impossible. Two live readings force silence at their disagreement.
+
+Conversely, without conflict every passing production passes every new participant. This gives $F(S)\subseteq F^2(S)$. Coverage gives $S\subseteq F(S)$, so reversal gives the opposite inclusion.
+
+\panel{pale}{The earlier identity $F^3(S)=F(S)$ now gives a precise dichotomy. Conflict forces an alternating pair. Otherwise the first output stays fixed. The initial set need not be one of the two recurring sets.}
+\trail{Lean checks \code{obstruction} and \code{static\_test} for arbitrary dimension. The period identity is imported from \code{Retain.lean}.}
+
+\head{two}{02}{The Four Question Theorem}{How the nine-cycle rules out stability}
+\textbf{Two live pairs passing the probes suffice if every member of either pair is live with both members of the other.} Each pair produces an output silent with the entire opposite production. This follows by taking the disagreement of two equal readings.
+
+On the nine-cycle each label is silent with itself and its two neighbors modulo nine. Take
+\law{P=\{0,4,[0,4]\},\qquad Q=\{2,6,[2,6]\}.}
+The labels are questions, with $0$ an active question. The silent neighborhoods of $0$ and $4$ are disjoint, as are those of $2$ and $6$. Thus each pair passes all nine. The four cross comparisons are live, so
+\law{B([2,6],0)=B([2,6],4)=B([2,6],[0,4])=0.}
+Both outputs are admitted, and each blocks the other production. No order of evaluation is required to witness the conflict.
+
+\sub{Why even the smallest change is insufficient}
+Start instead with a covered set having a hub $h$ live with every other member. The hub argument in the accompanying Retention note gives
+\law{F(S)=H=\{h\}\cup\{x:B(x,h)=1\},\qquad F(H)=H.}
+The seven-question example expands once to a nine-question hub and stops. A first distinction from its own application therefore does not imply persistent change.
+
+\sub{The minimum can be stated without an update}
+Minimize a nonempty covered generating set admitting a conflict. A hub is impossible. Each question then has at least three silent readings including itself. Indeed, if only $x,y$ were silent with $x$, every covering triple would contain one of them. On that triple $y$ must be live at every other member. Thus $x,y$ agree on the generating set, a contradiction.
+
+The silent sets of a covering triple partition all questions, giving at least nine. At equality the distinct silent neighbors form cycles, each tiled by runs of three by any covering triple. Triangles repeat profiles, leaving the nine-cycle. The witness above attains the bound.
+\trail{This is a conditional minimum. The existence of a conflict is an extra structural condition equivalent to persistent alternation under this update.}
+
+\head{three}{03}{The Forty Five Extensions Theorem}{What the same nine leave undecided}
+\textbf{Exactly 45 stable sets in the six-dimensional completion contain the same designated nine-cycle.} A stable set $M$ means $F(M)=M$. Among the 45, eighteen have size 14, eighteen have size 15 and nine have size 18. Every one retains the three original productions.
+
+\begin{center}
+\begin{tikzpicture}[x={(2.4cm,0cm)},y={(0.88cm,0.52cm)},z={(0cm,1.55cm)},font=\sffamily\bfseries]
+\foreach \i in {0,1,2}\foreach \j in {0,1,2}{
+\draw[grid] (0,\i,\j)--(2,\i,\j);
+\draw[grid] (\i,0,\j)--(\i,2,\j);
+\draw[grid] (\i,\j,0)--(\i,\j,2);}
+\node[circle,fill=sea,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (2,2,2){45};
+\node[circle,fill=plum,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (1,2,2){15};
+\node[circle,fill=sea,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (0,2,2){45};
+\node[circle,fill=copper,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (2,1,2){16};
+\node[circle,fill=copper,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (2,0,2){16};
+\node[circle,fill=plum,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (1,1,2){15};
+\node[circle,fill=plum,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (0,1,2){15};
+\node[circle,fill=copper,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (1,0,2){16};
+\node[circle,fill=sea,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (0,0,2){45};
+\node[circle,fill=sea,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (2,2,1){45};
+\node[circle,fill=plum,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (2,2,0){15};
+\node[circle,fill=copper,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (1,2,1){16};
+\node[circle,fill=copper,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (0,2,1){16};
+\node[circle,fill=plum,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (1,2,0){15};
+\node[circle,fill=copper,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (0,2,0){16};
+\node[circle,fill=sea,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (2,1,1){45};
+\node[circle,fill=plum,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (2,0,1){15};
+\node[circle,fill=copper,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (2,1,0){16};
+\node[circle,fill=plum,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (2,0,0){15};
+\node[circle,fill=sea,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (1,1,1){45};
+\node[circle,fill=plum,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (0,1,1){15};
+\node[circle,fill=copper,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (1,0,1){16};
+\node[circle,fill=plum,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (0,0,1){15};
+\node[circle,fill=sea,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (1,1,0){45};
+\node[circle,fill=copper,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (0,1,0){16};
+\node[circle,fill=sea,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (1,0,0){45};
+\node[circle,fill=sea,text=white,minimum size=17pt,inner sep=1pt,font=\sffamily\scriptsize\bfseries] at (0,0,0){45};
+\end{tikzpicture}
+\end{center}
+\captiontext{Each dot represents one participant in the first output. Its three display positions record the silent member in each original triple. Each number counts stable sets containing that participant. Nine green profiles occur in all 45. The other 36 active profiles outside the diagram occur in none.}
+
+\sub{Two exact readings of the return}
+For the family $\mathcal M$ of these 45 stable sets, the finite check gives
+\law{F(S)=\bigcup_{M\in\mathcal M} M\quad (27),\qquad
+F^2(S)=\bigcap_{M\in\mathcal M} M\quad (9).}
+The first pass collects all questions possible in at least one stable extension. The second pass recovers exactly what every extension retains. This explains the nine-to-27 return without choosing any extension.
+
+\panel{cream}{Even excluding a hub leaves stable sets. A hub in a covered extension containing the cycle would have to belong to all three disjoint original triples, which is impossible.}
+\trail{Finite computational proof. The same union and intersection identities hold across the full six-dimensional covered spanning case by the audit on page four. No higher-dimensional claim is assumed.}
+
+\head{four}{04}{The Stable Extension Theorem}{Exhaustive check in dimension six}
+For a covered spanning set $S$ of active profiles in binary dimension six, let $\mathcal M(S)$ be all stable supersets in that same space. Then
+\law{F(S)=\bigcup\mathcal M(S),\qquad F^2(S)=\bigcap\mathcal M(S).}
+Consequently persistent alternation here is equivalent to having more than one stable extension. In any dimension, $S\subseteq M=F(M)$ gives $F^2(S)\subseteq M\subseteq F(S)$ by reversal. The reverse bounds are the computational part.
+
+\sub{How the check exhausts the cases}
+For a hub the bounds coincide by page two. Otherwise the Disjoint Frames Theorem supplies two disjoint covering triples. To recall why, if all triples meet and none is common at one point, take two meeting at $x$ and a third missing $x$. They have the form $\{x,a,x+a\},\{x,b,x+b\},\{a,b,a+b\}$. Every triple meets their union in at least two members, giving rank at most three.
+
+All such disjoint pairs are equivalent. Their planes meet at zero and the cross readings give a silent matching. A matched pair of bases can thus be sent to any other. For an explicit extension, split off the first live plane. The sums of matched questions span a totally silent plane in its four-dimensional complement. Give its two basis vectors dual partners by nondegeneracy. Add the first basis vector to the second partner if necessary to silence the partners with each other. This completes matching bases of the ambient spaces.
+
+\sub{Finite enumeration}
+Fix that pair. Of 651 candidate triples, 96 pass the pair and 56 also pass themselves. Join two of the 56 when they pass each other. A covered set containing the pair as productions is the union of a clique containing them. Every clique extends to a maximal clique. In a stable superset all original passing triples inside $S$ still pass, because every new participant passes them by the argument on page one.
+
+The audit enumerates maximal cliques, checks each union against all 651 triples, and finds each stable. Every stable superset occurs since nested stable sets coincide by reversal. Among the maximal unions, 456 span. Taking subfamilies containing the pair gives 15,360 distinct spanning sets after deduplication and rank filtering. Direct computation verifies both identities for each.
+
+\trail{7,104 cases stabilize and 8,256 alternate. The four-question test detects 7,840 of the latter and misses 416. These counts fix one pair and are not counts up to symmetry.}
+\end{document}

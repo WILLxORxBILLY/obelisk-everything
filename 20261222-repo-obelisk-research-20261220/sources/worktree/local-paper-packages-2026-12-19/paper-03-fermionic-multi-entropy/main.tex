@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Non-Vanishing of the $n=2$ Tripartite Genuine R\'enyi Multi-Entropy for Pure Fermionic Gaussian States}
+\author{Obelisk Formal Verification Project}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve in the negative the open question raised in Section~6 of Camargo and Nishida~\cite{camargo2026fermionic} asking whether the $n=2$ tripartite genuine R\'enyi multi-entropy $\mathrm{GM}_2^{(3)}(A:B:C)$ vanishes identically for pure fermionic Gaussian states. Whereas pure bosonic Gaussian states satisfy $\mathrm{GM}_2^{(3)}=0$ identically~\cite{camargo2026collapse}, fermionic anti-commutation lifts the commuting $\mathbb{Z}_2\times\mathbb{Z}_2$ replica symmetry to an anti-commuting real Clifford pair ($S_A S_B = -S_B S_A$) carrying a Neveu--Schwarz plaquette spin structure. We derive an exact closed-form Majorana covariance determinant formula for $Z_2^{(3)}(A:B:C)$ and its Schur-complement ratio, construct explicit rational counterexamples for both Bogoliubov and $U(1)$-conserving Slater states, and prove that the single-particle Slater W-state already attains the sharp $(1,1,1)$ maximum $\frac{1}{2}\log(125/81)$. We establish the sharp two-sided bound $0\le\mathrm{GM}_2^{(3)}\le\frac{1}{2}\log(125/81)$ for every mode partition with $\min(M_A,M_B,M_C)=1$, prove non-vanishing for every $(M_A,M_B,M_C)\ge(1,1,1)$ in both parity sectors, exhibit a parity-superselected fermionic state with $\mathrm{GM}_2^{(3)}<0$ as a non-Gaussianity witness, and prove that $\mathrm{GM}_3^{(3)}$ has indefinite sign while $\mathrm{GM}_2^{(3)}$ cannot decode it. All core theorems are machine-checked in Lean~4.36.0 and verified by exact rational three-way checks.
+\end{abstract}
+
+\section{Introduction}
+For a tripartite pure state $\rho = |\psi\rangle\langle\psi|$ on $A \cup B \cup C$, Camargo and Nishida~\cite{camargo2026fermionic} define the $n=2$ tripartite genuine R\'enyi multi-entropy by
+\[
+  \mathrm{GM}_2^{(3)}(A:B:C) := S_2^{(3)}(A:B:C) - \frac{1}{2}\Big(S_2^{(2)}(BC:A) + S_2^{(2)}(CA:B) + S_2^{(2)}(AB:C)\Big) = -\frac{1}{2}\log\frac{Z_2^{(3)}(A:B:C)}{\mathcal{E}_A\mathcal{E}_B\mathcal{E}_C},
+\]
+where $\mathcal{E}_X = \mathrm{Tr}(\rho_X^2)$ are the subsystem purities and
+\[
+  Z_2^{(3)} = \rho_{\alpha_1\beta_1\gamma_1}^{\alpha_2\beta_3\gamma_1}\,\rho_{\alpha_2\beta_2\gamma_2}^{\alpha_1\beta_4\gamma_2}\,\rho_{\alpha_3\beta_3\gamma_3}^{\alpha_4\beta_1\gamma_3}\,\rho_{\alpha_4\beta_4\gamma_4}^{\alpha_3\beta_2\gamma_4}
+\]
+is the $q=3$, $n=2$ replica contraction over $n^{q-1}=4$ replicas.
+
+For pure bosonic Gaussian states, Camargo, Iizuka, and Nishida~\cite{camargo2026collapse} proved that $\mathrm{GM}_2^{(3)}=0$ identically for arbitrary finite mode numbers, and identified the fermionic extension as the open question because reduced states of disconnected regions carry Jordan--Wigner strings (their Section~10). We resolve this in the negative: fermionic Gaussian states generically have $\mathrm{GM}_2^{(3)}>0$, in every mode partition and both parity sectors, including number-conserving Slater states.
+
+\section{Main Results}
+
+\begin{theorem}[Majorana Covariance Determinant Formula]
+\label{thm:det}
+Let $|\psi\rangle$ be any tripartite pure fermionic Gaussian state on $M = M_A + M_B + M_C$ modes with real skew-orthogonal Majorana covariance matrix $\Gamma \in O(2M) \cap \mathfrak{so}(2M)$ ($\Gamma^T=-\Gamma$, $\Gamma^2=-I_{2M}$) and reduced $AB$ block $\Gamma_{AB}=\begin{pmatrix}\Gamma_{AA}&\Gamma_{AB}\\-\Gamma_{AB}^T&\Gamma_{BB}\end{pmatrix}$ of size $N = 2(M_A + M_B)$. Let $\Pi_A = \mathrm{diag}(I_{2M_A}, 0)$ and $\Pi_B = \mathrm{diag}(0, I_{2M_B})$. Then
+\[
+  Z_2^{(3)}(A:B:C) = 2^{-2(M_A+M_B)} \det \begin{pmatrix} I_N - \Pi_A \Gamma_{AB} & -\Pi_B \Gamma_{AB} \\ -\Pi_B \Gamma_{AB} & I_N + \Pi_A \Gamma_{AB} \end{pmatrix},
+\]
+and eliminating $A$ via the Schur complement $K := \Gamma_{AB}^T (I_{2M_A} + \Gamma_{AA})^{-1} \Gamma_{AB}$ yields
+\[
+  \frac{Z_2^{(3)}(A:B:C)}{\mathcal{E}_A\mathcal{E}_B\mathcal{E}_C} = \frac{\det \begin{pmatrix} I_{2M_B} & -\Gamma_{BB} - K \\ -\Gamma_{BB} + K^T & I_{2M_B} \end{pmatrix}}{\det(I_{2M_B} + \Gamma_{BB})\,\det(I_{2M_B} + \Gamma_{BB} + K)}.
+\]
+\end{theorem}
+
+\begin{theorem}[Rational Counterexamples and Arbitrary-Mode Non-Vanishing]
+\label{thm:counterexamples}
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{Bogoliubov witness on $(1,1,1)$:} There exists an explicit pure fermionic Gaussian state $|\psi_{\mathrm{Bog}}\rangle=\frac{1}{\sqrt{3}}(-|000\rangle+|011\rangle+|110\rangle)$ with $Z_2^{(3)} = 1/9$ and $\mathcal{E}_A = \mathcal{E}_B = \mathcal{E}_C = 5/9$, giving ratio $Z_2^{(3)}/(\mathcal{E}_A\mathcal{E}_B\mathcal{E}_C) = 81/125 \neq 1$ and $\mathrm{GM}_2^{(3)} = \frac{1}{2}\log(125/81) > 0$.
+  \item \textbf{$U(1)$-conserving Slater witness attaining the global maximum:} The single-particle number-conserving Slater W-state $|W\rangle=\frac{1}{\sqrt{3}}(|100\rangle+|010\rangle+|001\rangle)$ attains the exact global $(1,1,1)$ fermionic-Gaussian maximum $Z_2^{(3)}/(\mathcal{E}_A\mathcal{E}_B\mathcal{E}_C)=81/125$, with $\mathrm{GM}_2^{(3)}=\frac{1}{2}\log(125/81)\approx0.21693$. A second explicit 2-fermion Slater state gives $Z_2^{(3)}=121/729$ and $(\mathcal{E}_A,\mathcal{E}_B,\mathcal{E}_C)=(65/81,41/81,41/81)$, ratio $88209/109265\neq1$.
+  \item \textbf{All mode dimensions:} By vacuum block padding, $\mathrm{GM}_2^{(3)}(A:B:C) > 0$ is realized for every $(M_A, M_B, M_C) \ge (1,1,1)$ in both fermion-parity sectors ($\mathrm{Pf}(\Gamma) = \pm 1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sharp $(1,1,1)$ Characterization]
+\label{thm:111}
+For any $(1,1,1)$ pure fermionic Gaussian state with local parity expectations $(a,b,c) = (\Gamma_{01},\Gamma_{23},\Gamma_{45}) \in [-1,1]^3$ and $\varepsilon = \mathrm{Pf}(\Gamma) \in \{+1,-1\}$,
+\[
+  Z_2^{(3)} = \frac{1 + a^4 + b^4 + c^4 + 4\varepsilon\,abc}{8}, \qquad \mathcal{E}_A = \frac{1+a^2}{2},\quad \mathcal{E}_B = \frac{1+b^2}{2},\quad \mathcal{E}_C = \frac{1+c^2}{2}.
+\]
+Hence $0 \le \mathrm{GM}_2^{(3)}(A:B:C) \le \frac{1}{2}\log(125/81)$, with $\mathrm{GM}_2^{(3)} = 0$ if and only if the state is fully separable, biseparable, or an equal-weight Majorana triangle dimer state. Moreover, $\mathrm{GM}_2^{(3)}$ cannot be decoded from the bipartite purities $(\mathcal{E}_A,\mathcal{E}_B,\mathcal{E}_C)$ alone.
+\end{theorem}
+
+\begin{theorem}[Arbitrary-Dimension Loewner Reduction and Sharp $\min=1$ Bounds]
+\label{thm:reduction}
+For every tripartite pure fermionic Gaussian state, the exact Hermitian Loewner reduction $(M_A,M_B,M_C)\to(M_B,M_B,2M_B)$ preserves the Schur block $Y=\Gamma_{BB}+\Gamma_{AB}^T(I+\Gamma_{AA})^{-1}\Gamma_{AB}$ and hence the genuine multi-entropy ratio identically. Consequently, for every mode partition with $\min(M_A,M_B,M_C)=1$,
+\[
+  0 \le \mathrm{GM}_2^{(3)}(A:B:C) \le \frac{1}{2}\log\frac{125}{81}.
+\]
+\end{theorem}
+
+\begin{theorem}[Non-Gaussianity Witness and Replica-Index Sign Indefiniteness]
+\label{thm:nongaussian}
+\begin{enumerate}[label=(\alph*)]
+  \item The four-term even-parity pure fermionic state $|\psi_{\mathrm{nG}}\rangle=(2|00,0,0\rangle+|01,1,0\rangle+|10,0,1\rangle-|11,1,1\rangle)/\sqrt{7}$ on $(2,1,1)$ has $Z_2^{(3)}=1/7$, purities $(\mathcal{E}_A,\mathcal{E}_B,\mathcal{E}_C)=(19/49,29/49,29/49)$, and ratio $16807/15979>1$, so $\mathrm{GM}_2^{(3)}<0$. Since every Gaussian state with $\min(M_A,M_B,M_C)=1$ has $\mathrm{GM}_2^{(3)}\ge0$, a negative $\mathrm{GM}_2^{(3)}$ is a parity-superselected fermionic non-Gaussianity witness.
+  \item The $n=3$ genuine multi-entropy $\mathrm{GM}_3^{(3)}$ takes both signs on pure fermionic Gaussian states ($-\frac16\log2<0$ and $+\frac1{12}\log\frac{2187}{196}>0$), and $\mathrm{GM}_3^{(3)}$ is not decodable from $\mathrm{GM}_2^{(3)}$.
+\end{enumerate}
+\end{theorem}
+
+\section{Method: Intrinsic $\mathbb{Z}_2$-Graded Replica Contraction}
+
+\subsection{$\mathbb{Z}_2$-graded Fock contraction and $S_3$ party-ordering invariance}
+Let $M = M_A + M_B + M_C$ complex fermionic modes $c_1,\dots,c_M$ ($\{c_j,c_k^\dagger\}=\delta_{jk}$) be represented by $2M$ Hermitian Majorana operators $\gamma_{2j-1}=c_j+c_j^\dagger$, $\gamma_{2j}=-i(c_j-c_j^\dagger)$ with $\{\gamma_\mu,\gamma_\nu\}=2\delta_{\mu\nu}I$. Expanding a definite-parity pure state in the mode-grouped Fock basis, the contraction across four replicas with permutations $g_A=(12)(34)$, $g_B=(13)(24)$, $g_C=e$ gives the contraction in the introduction.
+
+Swapping the Fock ordering of parties $A\leftrightarrow B$ or $B\leftrightarrow C$ multiplies the amplitudes by Koszul grading signs. Writing $a_r=|\alpha_r|,b_r=|\beta_r|,c_r=|\gamma_r|\in\mathbb{F}_2$, definite parity forces
+\[
+a_1+a_2=a_3+a_4=b_1+b_3=b_2+b_4=:\delta,\qquad \sum_r c_r\equiv0\pmod2,
+\]
+so the accumulated Koszul phases satisfy $\Phi_{AB}\equiv\Phi_{BC}\equiv0\pmod2$. Thus $Z_2^{(3)}$ is canonically well-defined on the $\mathbb{Z}_2$-graded Fock space: strictly invariant under all $3!=6$ party permutations and the local Bogoliubov group $O(2M_A)\times O(2M_B)\times O(2M_C)$.
+
+\subsection{Intrinsic Clifford twist operators and the Neveu--Schwarz plaquette spin structure}
+\label{sec:spin}
+Expanding the reduced Gaussian state $\rho_{AB}=\mathrm{Tr}_C(|\psi\rangle\langle\psi|)$ in ordered Majorana monomials and evaluating the Clifford trace gives the basis-independent Pfaffian expansion
+\[
+Z_2^{(3)}=\frac{1}{2^{2(M_A+M_B)}}\sum_{\pi\in\{0,1\}}\sum_{\substack{U_1,U_2\subseteq A\\|U_1|\equiv|U_2|\equiv\pi}}\sum_{\substack{T_1,T_2\subseteq B\\|T_1|\equiv|T_2|\equiv\pi}}\mathrm{Pf}(\Gamma_{U_1\sqcup T_1})\mathrm{Pf}(\Gamma_{U_1\sqcup T_2})\mathrm{Pf}(\Gamma_{U_2\sqcup T_1})\mathrm{Pf}(\Gamma_{U_2\sqcup T_2}).
+\]
+Reordering the four Grassmann blocks into the paired replica cycles produces three crossings $(-1)^{3\pi}=(-1)^{\pi}$ on the odd sector, where an odd-parity fermion correlation traverses the single closed plaquette loop $1\xrightarrow{A}2\xrightarrow{B}4\xrightarrow{A}3\xrightarrow{B}1$. A uniform sign choice $s_{12}=s_{34}=s_{13}=s_{24}=+1$ imposes periodic (Ramond) holonomy and computes $(\text{even})-(\text{odd})$, vanishing identically even on a biseparable Bell state. Imposing \emph{anti-periodic} (Neveu--Schwarz) plaquette holonomy $s_{12}s_{34}s_{13}s_{24}=-1$ cancels $(-1)^{3\pi}$ and expresses $Z_2^{(3)}$ as a single Grassmann Pfaffian,
+\[
+Z_2^{(3)}=2^{-2(M_A+M_B)}\frac{\mathrm{Pf}(M_0+i(I_4\otimes\Gamma_{AB}))}{\mathrm{Pf}(M_0)}.
+\]
+This discrete spin-structure obstruction explains from first principles the asymmetric sign flip required in the $(n,q)=(2,3)$ free-fermion CFT construction of Harper, Takayanagi, and Tsuda~\cite{harper2024}. Conjugating by $\mathrm{diag}(1,i,i,1)\otimes I_N$ makes the matrix real, with replica pairing involutions
+\[
+S_A=\begin{pmatrix}0&1&0&0\\1&0&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix},\qquad
+S_B=\begin{pmatrix}0&0&-1&0\\0&0&0&1\\-1&0&0&0\\0&1&0&0\end{pmatrix},\qquad
+S_A^2=S_B^2=I_4,\qquad S_AS_B=-S_BS_A.
+\]
+
+\subsection{Bosons vs.\ fermions: $\mathbb{Z}_2\times\mathbb{Z}_2$ vs.\ $\mathrm{Cl}_{2,0}(\mathbb{R})$}
+\label{sec:bosonfermion}
+This is the exact algebraic difference. \emph{Bosons} carry a commuting $\mathbb{Z}_2\times\mathbb{Z}_2$ representation ($[P_A,P_B]=0$), so the replica matrix block-diagonalizes into four $1\times1$ characters whose determinants factorize $Z_2^{(3)}=\mathcal{E}_A\mathcal{E}_B\mathcal{E}_C$, forcing $\mathrm{GM}_2^{(3)}=0$. \emph{Fermions} instead have $S_A,S_B$ generating the non-commutative real Clifford algebra $\mathrm{Cl}_{2,0}(\mathbb{R})\cong\mathrm{Mat}_2(\mathbb{R})$, decomposing $\mathbb{R}^4$ into two irreducible $2\times2$ blocks. Taking the square root of the duplicated determinant yields the $2N\times2N$ real determinant formula of Theorem~\ref{thm:det}.
+
+Whenever $\Gamma_{AA}=\Gamma_{BB}=0$, we have $K=\Gamma_{AB}^T\Gamma_{AB}\ge0$ symmetric with eigenvalues $\sigma_j^2\in[0,1]$ (Pauli exclusion), and
+\[
+\frac{Z_2^{(3)}}{\mathcal{E}_A\mathcal{E}_B\mathcal{E}_C}=\frac{\det(I+K^2)}{\det(I+K)}=\prod_{j}\frac{1+\sigma_j^4}{1+\sigma_j^2}<1
+\]
+whenever any $\sigma_j\in(0,1)$, so $\mathrm{GM}_2^{(3)}>0$. This aligns with the $(1+1)$d CFT result $\kappa_2^{(3)}=\frac c4\log2>0$ for the $c=1/2$ Majorana / critical Ising chain~\cite{harper2024,harper2025dihedral}, contrasting with $\mathrm{GM}_2^{(3)}=0$ for bosons.
+
+\subsection{CAR vs.\ Jordan--Wigner on disconnected intervals}
+The replica contraction in Section~\ref{sec:spin} is computed intrinsically on the $\mathbb{Z}_2$-graded CAR algebra, without choosing a Jordan--Wigner ordering, so the Neveu--Schwarz holonomy is a property of the fermionic replica loop itself rather than of any one qubit ordering. On contiguous mode partitions there is no Jordan--Wigner string discrepancy at all, yet the collapse already fails for both Bogoliubov and Slater witnesses (Theorem~\ref{thm:counterexamples}), so the non-vanishing is not an artifact of a string convention. This distinguishes the two distinct obstructions: the bosonic collapse is destroyed by the non-commutativity of the replica pairing involutions (Section~\ref{sec:bosonfermion}), while the ordinary qubit spin partial trace of a disconnected interval differs from the CAR reduced state only through the additional Jordan--Wigner string factors that our intrinsic treatment sidesteps.
+
+\section{Sharp Bounds and Dimension Reduction}
+
+For $(1,1,1)$, writing $p_0,p_1,p_2,p_3\ge0$ ($\sum p_i=1$) for the four parity-allowed Fock probabilities, symbolic computation gives $Z_2^{(3)}=(p_0^2+p_1^2+p_2^2+p_3^2)^2+16p_0p_1p_2p_3$ and the positive decomposition
+\[
+3(\mathcal{E}_A\mathcal{E}_B\mathcal{E}_C-Z_2^{(3)})=12T_1+12T_2+8T_3+16T_4\ge0,
+\]
+with $T_1=\sum p_i^2p_jp_k(p_i-p_l)^2$, $T_2=\sum p_ip_j^2p_k(p_i-p_l)^2$, $T_3=\sum p_i^2p_j^2(p_k-p_l)^2$, $T_4=p_0p_1p_2p_3\sum_{a<b}(p_a-p_b)^2$. Together with the ordered-simplex decomposition of $125Z_2^{(3)}-81\mathcal{E}_A\mathcal{E}_B\mathcal{E}_C\ge0$, attained at permutations of $(1/3,1/3,1/3,0)$, this proves both sharp bounds and the zero locus.
+
+The arbitrary-dimension Hermitian Loewner reduction $(M_A,M_B,M_C)\to(M_B,M_B,2M_B)$ of Theorem~\ref{thm:reduction} reduces every state to a $2m\times2m$ real skew contraction $H_{\mathrm{eq}}$ with $1+iH_{\mathrm{eq}}\succeq0$ preserving $Y$ and $\mathrm{GM}_2^{(3)}$ identically. The $(M_A,1,M_C)\to(1,1,M_C')$ reduction then produces the $2\times2$ Hermitian Loewner bound $Q\succeq(1-a_{\mathrm{eq}}^2)^{-1}(S+iJ)$ and hence the sharp two-sided bound for $\min(M_A,M_B,M_C)=1$.
+
+\section{Lean 4 Formalization and Verification}
+
+Six Lean 4.36.0 modules (83 declarations, zero \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}, standard axioms \texttt{[propext, Classical.choice, Quot.sound]} or empty) formalize the full result:
+\begin{itemize}[leftmargin=2em]
+  \item \texttt{lean/Probe.lean} (\texttt{FermionicMultiEntropy}): Koszul parity-swap invariance, Cayley pure-Gaussian construction, both rational counterexamples, arbitrary-mode non-vanishing, sharp $(1,1,1)$ bounds, zero locus, and bipartite-purity non-decodability.
+  \item \texttt{NonGaussianWitness.lean}: the Slater W-state global maximum $81/125$ and the $(2,1,1)$ even-parity $\mathrm{GM}_2^{(3)}<0$ witness.
+  \item \texttt{GeneralBounds.lean}: general Schur collapse, skew-contraction PSD, and the sharp $(1,1,1)$ two-sided bounds $0\le\mathrm{GM}_2^{(3)}\le\frac12\log(125/81)$ for all $4\times4$ contractions.
+  \item \texttt{MinOneReduction.lean}: the exact $(M_A,1,M_C)\to(1,1,M_C')$ $2\times2$ Hermitian Loewner reduction.
+  \item \texttt{GeneralDimensionReduction.lean}: the exact $(M_A,M_B,M_C)\to(M_B,M_B,2M_B)$ Loewner reduction preserving $\mathrm{GM}_2^{(3)}$ identically.
+  \item \texttt{ObeliskFibreObstructions.lean}: $n=3$ sign indefiniteness and fibre non-decodability of $\mathrm{GM}_3^{(3)}$ from $\mathrm{GM}_2^{(3)}$ via \texttt{Obelisk.recovery\_iff\_constant\_on\_fibres}.
+\end{itemize}
+Exact rational three-way checks (Fock contraction with $S_3$ Koszul invariance, anti-periodic Grassmann Pfaffian vs.\ Ramond zero mode, and real Majorana covariance determinant + Schur complement) are verified in \texttt{scripts/reproduce\_finding.py} (zero external dependencies) across $(1,1,1)$--$(2,2,2)$, and 4-way numerical checks plus a 4,000-state random survey are verified in \texttt{scripts/verify\_all\_claims.py}.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,12 @@
+model All4 { case [s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15] }
+read w0 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+read w1 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1]
+read w2 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
+read w3 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1]
+read result = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+read complete = change(change(change(w0,w1),w2),w3)
+prove covers([w0,w1,w2,w3],result)
+refute covers([w1,w2,w3],result)
+refute covers([w0,w2,w3],result)
+refute covers([w0,w1,w3],result)
+refute covers([w0,w1,w2],result)

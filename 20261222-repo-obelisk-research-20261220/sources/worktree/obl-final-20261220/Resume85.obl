@@ -1,0 +1,221 @@
+model Resume { case [r0,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15,r16,r17,r18,r19,r20,r21,r22,r23,r24,r25,r26,r27,r28,r29,r30,r31] }
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read nilBit = other(unit,unit)
+read answer = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read label0 = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read label1 = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read request0 = [1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0]
+read request1 = [0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0]
+read request2 = [0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0]
+read request3 = [0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,1]
+read t10 = other(answer,unit)
+read t11 = change(unit,t10)
+read t12 = other(label0,unit)
+read t13 = change(t11,t12)
+read t14 = other(label1,unit)
+read t15 = change(t13,t14)
+read t16 = other(answer,unit)
+read t17 = change(unit,t16)
+read t18 = other(label0,unit)
+read t19 = change(t17,t18)
+read t20 = change(t19,label1)
+read t21 = other(answer,unit)
+read t22 = change(unit,t21)
+read t23 = change(t22,label0)
+read t24 = other(label1,unit)
+read t25 = change(t23,t24)
+read t26 = other(answer,unit)
+read t27 = change(unit,t26)
+read t28 = change(t27,label0)
+read t29 = change(t28,label1)
+read t30 = change(unit,answer)
+read t31 = other(label0,unit)
+read t32 = change(t30,t31)
+read t33 = other(label1,unit)
+read t34 = change(t32,t33)
+read t35 = change(unit,answer)
+read t36 = other(label0,unit)
+read t37 = change(t35,t36)
+read t38 = change(t37,label1)
+read t39 = change(unit,answer)
+read t40 = change(t39,label0)
+read t41 = other(label1,unit)
+read t42 = change(t40,t41)
+read t43 = change(unit,answer)
+read t44 = change(t43,label0)
+read t45 = change(t44,label1)
+read t46 = other(t15,nilBit)
+read t47 = other(t20,t46)
+read t48 = other(t34,t47)
+read t49 = other(t45,t48)
+read edge0 = t49
+read edge1 = nilBit
+read t52 = other(t34,nilBit)
+read t53 = other(t38,t52)
+read t54 = other(t42,t53)
+read t55 = other(t45,t54)
+read edge2 = t55
+read t57 = other(t15,nilBit)
+read t58 = other(t25,t57)
+read t59 = other(t29,t58)
+read t60 = other(t42,t59)
+read t61 = other(t45,t60)
+read edge3 = t61
+read t63 = other(t15,nilBit)
+read t64 = other(t20,t63)
+read t65 = other(t25,t64)
+read t66 = other(t29,t65)
+read t67 = other(t34,t66)
+read t68 = other(t38,t67)
+read t69 = other(t42,t68)
+read t70 = other(t45,t69)
+read edge4 = t70
+read t72 = other(t15,nilBit)
+read t73 = other(t20,t72)
+read t74 = other(t25,t73)
+read t75 = other(t29,t74)
+read t76 = other(t34,t75)
+read t77 = other(t38,t76)
+read t78 = other(t42,t77)
+read t79 = other(t45,t78)
+read edge5 = t79
+read t81 = other(t20,nilBit)
+read t82 = other(t25,t81)
+read t83 = other(t34,t82)
+read t84 = other(t38,t83)
+read t85 = other(t42,t84)
+read t86 = other(t45,t85)
+read edge6 = t86
+read t88 = other(t15,nilBit)
+read t89 = other(t20,t88)
+read t90 = other(t25,t89)
+read t91 = other(t29,t90)
+read edge7 = t91
+read t93 = other(t20,nilBit)
+read t94 = other(t34,t93)
+read t95 = other(t45,t94)
+read edge8 = t95
+read t97 = other(t15,nilBit)
+read t98 = other(t25,t97)
+read t99 = other(t29,t98)
+read t100 = other(t34,t99)
+read t101 = other(t38,t100)
+read t102 = other(t42,t101)
+read t103 = other(t45,t102)
+read edge9 = t103
+read t105 = change(request0,edge0)
+read t106 = other(nilBit,t105)
+read t107 = change(t105,edge4)
+read t108 = other(edge1,t107)
+read t109 = other(edge1,edge4)
+read t110 = change(t105,t109)
+read t111 = other(edge4,t110)
+read t112 = change(t105,edge5)
+read t113 = other(edge2,t112)
+read t114 = other(edge2,edge5)
+read t115 = change(t105,t114)
+read t116 = other(edge5,t115)
+read t117 = change(t105,edge6)
+read t118 = other(edge3,t117)
+read t119 = other(edge3,edge6)
+read t120 = change(t105,t119)
+read t121 = other(edge6,t120)
+read t122 = change(request1,edge4)
+read t123 = other(t106,t122)
+read t124 = change(t122,edge1)
+read t125 = other(edge0,t124)
+read t126 = other(edge0,edge1)
+read t127 = change(t122,t126)
+read t128 = other(t108,t127)
+read t129 = change(t122,edge7)
+read t130 = other(t116,t129)
+read t131 = other(edge5,edge7)
+read t132 = change(t122,t131)
+read t133 = other(edge7,t132)
+read t134 = change(t122,edge8)
+read t135 = other(t121,t134)
+read t136 = other(edge6,edge8)
+read t137 = change(t122,t136)
+read t138 = other(edge8,t137)
+read t139 = change(request2,edge7)
+read t140 = other(t123,t139)
+read t141 = change(t139,edge2)
+read t142 = other(t128,t141)
+read t143 = other(edge1,edge2)
+read t144 = change(t139,t143)
+read t145 = other(t113,t144)
+read t146 = change(t139,edge5)
+read t147 = other(t111,t146)
+read t148 = other(edge4,edge5)
+read t149 = change(t139,t148)
+read t150 = other(t130,t149)
+read t151 = change(t139,edge9)
+read t152 = other(t138,t151)
+read t153 = other(edge8,edge9)
+read t154 = change(t139,t153)
+read t155 = other(edge9,t154)
+read t156 = change(request3,edge9)
+read t157 = other(t140,t156)
+read t158 = change(t156,edge3)
+read t159 = other(t145,t158)
+read t160 = other(edge2,edge3)
+read t161 = change(t156,t160)
+read t162 = other(t118,t161)
+read t163 = change(t156,edge6)
+read t164 = other(t150,t163)
+read t165 = other(edge5,edge6)
+read t166 = change(t156,t165)
+read t167 = other(t135,t166)
+read t168 = change(t156,edge8)
+read t169 = other(t133,t168)
+read t170 = other(edge7,edge8)
+read t171 = change(t156,t170)
+read t172 = other(t152,t171)
+read received = t157
+read current = [edge0,edge1,edge2,edge3,edge4,edge5,edge6,edge7,edge8,edge9]
+read successor = [t125,t142,t159,t162,t147,t164,t167,t169,t172,t155]
+read expectedReply = [1,1,1,1,1,1,1,0,0,1,1,1,0,1,1,1,1,1,0,1,0,1,0,1,0,1,0,1,1,1,0,1]
+prove force(unit,1,other(received,expectedReply),0)
+read before0 = [1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1]
+prove force(unit,1,other(edge0,before0),0)
+read after0 = [1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1]
+prove force(unit,1,other(t125,after0),0)
+read before1 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(unit,1,other(edge1,before1),0)
+read after1 = [1,1,0,0,1,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0]
+prove force(unit,1,other(t142,after1),0)
+read before2 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+prove force(unit,1,other(edge2,before2),0)
+read after2 = [1,0,0,1,1,0,0,0,0,0,0,1,0,0,0,1,0,1,1,1,1,1,1,1,1,1,1,0,0,1,1,0]
+prove force(unit,1,other(t159,after2),0)
+read before3 = [1,1,1,1,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+prove force(unit,1,other(edge3,before3),0)
+read after3 = [1,1,1,0,1,0,0,0,1,1,1,0,1,1,1,0,1,0,0,1,0,0,0,1,1,1,1,1,0,1,1,1]
+prove force(unit,1,other(t162,after3),0)
+read before4 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+prove force(unit,1,other(edge4,before4),0)
+read after4 = [0,1,0,1,0,1,0,1,1,1,0,1,1,1,0,1,0,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1]
+prove force(unit,1,other(t147,after4),0)
+read before5 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+prove force(unit,1,other(edge5,before5),0)
+read after5 = [0,0,1,1,0,0,1,1,1,0,1,0,1,0,1,1,1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0]
+prove force(unit,1,other(t164,after5),0)
+read before6 = [0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+prove force(unit,1,other(edge6,before6),0)
+read after6 = [1,0,0,1,0,0,1,1,1,1,1,1,0,0,0,1,0,0,1,1,1,1,1,1,1,1,1,1,1,0,1,1]
+prove force(unit,1,other(t167,after6),0)
+read before7 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+prove force(unit,1,other(edge7,before7),0)
+read after7 = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,0,1,0,1,0,0,0,1,0,0,0,1,0,1]
+prove force(unit,1,other(t169,after7),0)
+read before8 = [0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1]
+prove force(unit,1,other(edge8,before8),0)
+read after8 = [0,0,1,1,1,1,1,1,0,1,1,1,0,0,1,1,1,1,1,0,0,1,0,0,0,1,0,0,1,1,1,0]
+prove force(unit,1,other(t172,after8),0)
+read before9 = [1,1,1,1,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+prove force(unit,1,other(edge9,before9),0)
+read after9 = [1,1,0,1,0,0,1,0,1,1,0,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+prove force(unit,1,other(t155,after9),0)
+prove covers([answer,label0,label1],current)
+refute covers(answer,current)
+prove covers([answer,label0,label1,request0,request1,request2,request3],[received,successor])

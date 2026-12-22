@@ -1,0 +1,127 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.98in,bottom=0.96in,headsep=17pt,headheight=18pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,hyperref}
+\definecolor{ink}{HTML}{102C43}
+\definecolor{sea}{HTML}{006559}
+\definecolor{mint}{HTML}{008473}
+\definecolor{copper}{HTML}{AB4822}
+\definecolor{flame}{HTML}{CE5823}
+\definecolor{muted}{HTML}{435C70}
+\definecolor{grid}{HTML}{CAD9DF}
+\definecolor{pale}{HTML}{E8F5F1}
+\definecolor{cream}{HTML}{FBF2E7}
+\definecolor{blue}{HTML}{226ACC}
+\definecolor{plum}{HTML}{784CAA}
+\definecolor{rose}{HTML}{B42E64}
+\hypersetup{pdftitle={Obelisk | Possibility and necessity before retention},pdfsubject={A single rule for comparison and return},pdfpagemode=UseOutlines,colorlinks=true,linkcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.8pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.19}\renewcommand{\baselinestretch}{1.025}
+\makeatletter
+\def\ps@folio{\def\@oddhead{\vbox{\hbox to\textwidth{\color{sea}\sffamily\bfseries\small OBELISK\quad\color{muted}\mdseries MODALITY\hfill\hyperlink{one}{Test}\quad/\quad\hyperlink{two}{Nine}\quad/\quad\hyperlink{three}{Possible}\quad/\quad\hyperlink{four}{Necessary}}\vskip6pt\color{sea}\hrule height .7pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\vbox{\color{muted}\hrule height .35pt\vskip 6pt\hbox to\textwidth{\sffamily\small Research note\quad/\quad 17 December 2026\hfill\color{ink}\bfseries\thepage\quad/\quad4}}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{folio}
+\newcommand{\head}[4]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#2. #3}{b#1}{\sffamily\small\bfseries\color{copper}#2\quad /\quad\MakeUppercase{#4}\par}\vspace{3pt}{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\raggedright #3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\panel}[2]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#2}\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\law}[1]{\panel{pale}{\centering$\displaystyle #1$\par}}
+\newcommand{\trail}[1]{\par\vfill{\color{sea}\hrule height .5pt}\vspace{3pt}{\raggedright\small\color{muted}\textsf{\textbf{Proof record}}\enspace #1\par}}
+\newcommand{\captiontext}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\kpair}[2]{[#1,#2]}
+\begin{document}\color{ink}
+\newcommand{\D}{\mathrel{\sim}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\oR}{\mathcal O}
+\newcommand{\cl}{\mathcal L}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Span}{\operatorname{span}_{\Z}}
+\newcommand{\op}{\mathbin{\oplus_k}}
+\head{one}{01}{The Compatible Blockers Theorem}{A static definition before any update}
+\textbf{Possibility needs one explanation. Necessity means that no mutually compatible collection of objections can rule out every explanation.}
+
+Grant the finite completed comparison space, a covered set $S$ of probes spanning it, and the previous production test. A triple $x,y,x+y$ of distinct active questions passes a probe when exactly two answers are live. Here $+$ is disagreement. Coverage means every probe belongs to a triple inside $S$ passing all of $S$.
+
+\sub{Construct the alternatives}
+Take as candidates the triples that pass $S$ and their own members. The latter condition says $B(x,y)=1$. Two candidates are compatible if each passes the members of the other. This uses only the comparison table. In fact either direction suffices. If a member were silent on a whole opposite triple, its partner would need to be live on all three, impossible by disagreement.
+
+Call a maximal mutually compatible family a world. Maximal means no candidate can be added. Every old covering triple occurs in every world by the same symmetry. The questions of a world are the members of its triples. They form a covered extension. Conversely any covered extension supplies a compatible family and can be extended to a world.
+
+\sub{Eliminate the search over worlds}
+For question $q$ let $E_q$ contain the candidates that include it. A blocker of a candidate is an incompatible candidate.
+\panel{pale}{\textbf{Possible.} $E_q$ is nonempty.\par
+\textbf{Necessary.} No compatible family contains a blocker for each member of $E_q$.}
+A single candidate extends to a world by adding compatible candidates until no more fit. A compatible family blocking every explanation likewise extends to a world omitting $q$. Conversely, if a world omits $q$, maximality supplies a blocker for every explanation. This proves the equivalences with membership in some and all worlds.
+
+\trail{Lean verifies the finite extension and both equivalences for any reflexive symmetric compatibility relation. The interpretation of worlds is an explicit choice of semantics. Bare disagreement supplies neither a distinguished probe set nor a requirement to consider all maximal families.}
+
+\head{two}{02}{The Nine Question Modal Theorem}{Possibility and necessity without retention}
+The nine-cycle is silent on each question and its two neighbors modulo nine. Each residue class modulo three is a covering triple. Generate the space by disagreement and evaluate the compatibility test on page one.
+
+\law{24\text{ candidates}\quad\longrightarrow\quad45\text{ maximal families}}
+Eighteen families contain 14 distinct questions, eighteen contain 15 and nine contain 18. Their union contains 27 questions. Their intersection is precisely the original nine. These counts come directly from the compatibility graph before the old update is evaluated.
+
+\sub{Why this is the minimum}
+If a covered set has a hub $h$ live with all other probes, every old covering triple contains it. Thus probes other than $h$ occur in pairs $u,u+h$. For any passing triple the member silent at $h$ answers alike on each pair, while a partner answers oppositely. It must therefore be live on both members of every pair. Spanning identifies it with $h$. All candidates then have the form $h,w,w+h$ with $w$ live at $h$, so they are mutually compatible. Only one world exists.
+
+Without a hub, every probe has at least three silent readings including itself. If $x$ were silent only with $x,y$, every covering triple would meet this pair exactly once. Then $y$ would be live with all remaining probes, duplicating $x$. Each covering triple partitions the probes by their unique silent member. Hence there are at least nine probes. At equality the silent neighbors form cycles tiled by triples of consecutive vertices. Triangles duplicate profiles, leaving only the nine-cycle.
+
+\sub{An explicit distinction}
+Both $(0,4,[0,4])$ and $(2,6,[2,6])$ pass the cycle and themselves. Their four cross comparisons between parents are live. Thus $[0,4]$ is silent on the entire second triple. A world containing the first triple includes $[0,4]$. A world containing the second cannot include it under any explanation.
+
+\panel{cream}{Among covered spanning presentations with some possible question absent from some world, the minimum is nine and the cycle is unique up to relabeling. The live triangle has just one world, so the distinction need not be strict.}
+\trail{The minimum argument is written. The 45 families are enumerated in \code{audit.py}. No update or stability condition enters the construction.}
+
+\head{three}{03}{The Inadmissible Participant Theorem}{Why the first update can overcount}
+The earlier operation $F(S)$ collects participants in triples passing $S$. A triple may pass $S$ even when it fails at its own members. In eight binary dimensions this can admit a question with no compatible explanation.
+
+\sub{A direct test from disagreement}
+For an active $q$, let $Z$ be the probes of $S$ silent with $q$. A parent $y$ for a candidate containing $q$ must be live with everything in $Z$ and with $q$. Thus
+\law{q\text{ is possible}\iff \text{no odd subset of }Z\cup\{q\}\text{ sums to zero}.}
+Indeed assigning one to each listed vector extends linearly exactly when every relation has even weight. Extend to a basis. Nondegeneracy realizes the resulting functional by comparison with some $y$. Then $q,y,q+y$ passes $S$ and itself. The previous update tests only the constraints from $Z$.
+
+\sub{A certificate with fourteen original probes}
+For both examples the decimal labels encode eight bits. Comparison pairs adjacent bits, $B(x,y)=\bigoplus_{i=0}^3(x_{2i}y_{2i+1}\oplus x_{2i+1}y_{2i})$. Addition is bitwise disagreement. The following triples cover the first set.
+\begin{center}\small
+$(121,162,219)\quad(12,87,91)\quad(35,201,234)$\\
+$(66,152,218)\quad(12,119,123)$
+\end{center}
+Take $q=89$. The triple $(89,1,88)$ passes all fourteen. Yet
+\law{89=35+123+218+219.}
+All four summands are silent with 89. Every prospective partner must be live with all four, making it silent with their sum. So 89 cannot occur in any covered extension.
+
+\panel{cream}{The first update returns 68 participants. Only 66 are possible. Both 89 and 133 are excluded even from the union of the 597 stable supersets.}
+\trail{The audit finds 598 maximal families. One is not stable under the old update. Every stable superset occurs among these families, since any candidate compatible with all its questions already belongs by the fixed set equation.}
+
+\head{four}{04}{The Changing Parents Theorem}{Why the second update can undercount}
+\textbf{A question can be necessary even when none of its explanations is necessary.} Here is a second spanning set in the same eight-dimensional space.
+\begin{center}\small
+$(12,165,169)\quad(58,152,162)\quad(89,165,252)\quad(91,134,221)$\\
+$(48,151,167)\quad(68,151,211)\quad(68,150,210)\quad(74,152,210)$
+\end{center}
+The 19 probes give 21 candidates and exactly three maximal families. All three are stable. Question 110 has just two explanations,
+\law{A=(110,152,246),\qquad B=(110,167,201).}
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\small]
+\foreach \x/\n in {0/24,4/25,8/28}{
+\node[text=muted] at (\x,2.35) {\n\ questions};
+\node[circle,fill=sea,text=white,font=\sffamily\bfseries] (q\n) at (\x,1.5) {110};}
+\foreach \a/\x/\lbl/\col in {24/0/{167, 201}/plum,25/2.85/{167, 201}/plum,25/5.15/{152, 246}/blue,28/8/{152, 246}/blue}{
+\node[fill=\col,text=white,inner sep=5pt,rounded corners=3pt] (pair) at (\x,0){\lbl};
+\draw[\col,thick] (q\a)--(pair);}
+\end{tikzpicture}
+\end{center}
+\captiontext{Each column is a maximal family. The colored pairs produce the same question. No pair works in all three columns.}
+\sub{The quantifier distinction}
+The sole blocker of $A$ is $(89,144,201)$. It conflicts with all five blockers of $B$. No compatible family can exclude both explanations. Thus 110 is necessary.
+\law{\underbrace{\forall M\ \exists P\in M:\ 110\in P}_{\text{true}}\qquad
+\underbrace{\exists P\ \forall M:\ P\in M\ \land\ 110\in P}_{\text{false}}}
+The first update here equals the union of the three worlds. A production passing that union passes every world. Because those worlds are stable, its members belong to each one, and the production itself belongs by maximality. Hence the second update in this example requires a common explanation.
+
+\panel{pale}{There are 31 possible questions and 21 necessary ones. The second update returns 20, missing only 110. Both directions of the earlier modal interpretation therefore fail in general, for different reasons.}
+\trail{Finite examples are checked by exact enumeration. The earlier rank-six conclusions survive. No claim of a universal retention law follows.}
+\end{document}

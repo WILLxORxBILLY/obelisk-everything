@@ -1,0 +1,248 @@
+# Ages and trajectories are not inputs. Slots are D from the four-charge study.
+model Depth {
+ port [E,M]
+ compare = [[0,1],[1,0]]
+}
+Z = other(E,E)
+F = other(E,M)
+case triples = [[E,Z,M],[E,Z,F],[E,M,Z],[E,F,Z],[Z,E,M],[Z,E,F],[Z,M,E],[Z,M,F],[Z,F,E],[Z,F,M],[M,E,Z],[M,Z,E],[M,Z,F],[M,F,Z],[F,E,Z],[F,Z,E],[F,Z,M],[F,M,Z]]
+p012 = turn(E,turn(Z,turn(M,E)))
+c012 = compare(F,p012)
+l012 = compare(Z,E)
+r012 = compare(Z,M)
+p013 = turn(E,turn(Z,turn(F,E)))
+c013 = compare(F,p013)
+l013 = compare(Z,E)
+r013 = compare(Z,F)
+p021 = turn(E,turn(M,turn(Z,E)))
+c021 = compare(F,p021)
+l021 = compare(M,E)
+r021 = compare(M,Z)
+p031 = turn(E,turn(F,turn(Z,E)))
+c031 = compare(F,p031)
+l031 = compare(F,E)
+r031 = compare(F,Z)
+p102 = turn(Z,turn(E,turn(M,E)))
+c102 = compare(F,p102)
+l102 = compare(E,Z)
+r102 = compare(E,M)
+p103 = turn(Z,turn(E,turn(F,E)))
+c103 = compare(F,p103)
+l103 = compare(E,Z)
+r103 = compare(E,F)
+p120 = turn(Z,turn(M,turn(E,E)))
+c120 = compare(F,p120)
+l120 = compare(M,Z)
+r120 = compare(M,E)
+p123 = turn(Z,turn(M,turn(F,E)))
+c123 = compare(F,p123)
+l123 = compare(M,Z)
+r123 = compare(M,F)
+p130 = turn(Z,turn(F,turn(E,E)))
+c130 = compare(F,p130)
+l130 = compare(F,Z)
+r130 = compare(F,E)
+p132 = turn(Z,turn(F,turn(M,E)))
+c132 = compare(F,p132)
+l132 = compare(F,Z)
+r132 = compare(F,M)
+p201 = turn(M,turn(E,turn(Z,E)))
+c201 = compare(F,p201)
+l201 = compare(E,M)
+r201 = compare(E,Z)
+p210 = turn(M,turn(Z,turn(E,E)))
+c210 = compare(F,p210)
+l210 = compare(Z,M)
+r210 = compare(Z,E)
+p213 = turn(M,turn(Z,turn(F,E)))
+c213 = compare(F,p213)
+l213 = compare(Z,M)
+r213 = compare(Z,F)
+p231 = turn(M,turn(F,turn(Z,E)))
+c231 = compare(F,p231)
+l231 = compare(F,M)
+r231 = compare(F,Z)
+p301 = turn(F,turn(E,turn(Z,E)))
+c301 = compare(F,p301)
+l301 = compare(E,F)
+r301 = compare(E,Z)
+p310 = turn(F,turn(Z,turn(E,E)))
+c310 = compare(F,p310)
+l310 = compare(Z,F)
+r310 = compare(Z,E)
+p312 = turn(F,turn(Z,turn(M,E)))
+c312 = compare(F,p312)
+l312 = compare(Z,F)
+r312 = compare(Z,M)
+p321 = turn(F,turn(M,turn(Z,E)))
+c321 = compare(F,p321)
+l321 = compare(M,F)
+r321 = compare(M,Z)
+read orientation = [c012,c013,c021,c031,c102,c103,c120,c123,c130,c132,c201,c210,c213,c231,c301,c310,c312,c321]
+read leftBit = [l012,l013,l021,l031,l102,l103,l120,l123,l130,l132,l201,l210,l213,l231,l301,l310,l312,l321]
+read rightBit = [r012,r013,r021,r031,r102,r103,r120,r123,r130,r132,r201,r210,r213,r231,r301,r310,r312,r321]
+case slotE0 = [E,E,E,E,Z,Z,Z,Z,Z,Z,M,M,M,M,F,F,F,F]
+read hE0 = compare(E,slotE0)
+case slotE1 = [Z,Z,M,F,E,E,M,M,F,F,E,Z,Z,F,E,Z,Z,M]
+read hE1 = compare(E,slotE1)
+case slotE2 = [M,F,Z,Z,M,F,E,F,E,M,Z,E,F,Z,Z,E,M,Z]
+read hE2 = compare(E,slotE2)
+case slotM0 = [E,E,E,E,Z,Z,Z,Z,Z,Z,M,M,M,M,F,F,F,F]
+read hM0 = compare(M,slotM0)
+case slotM1 = [Z,Z,M,F,E,E,M,M,F,F,E,Z,Z,F,E,Z,Z,M]
+read hM1 = compare(M,slotM1)
+case slotM2 = [M,F,Z,Z,M,F,E,F,E,M,Z,E,F,Z,Z,E,M,Z]
+read hM2 = compare(M,slotM2)
+read relational = [leftBit,rightBit]
+read oneAxis = [leftBit,rightBit,hE0,hE1,hE2]
+read axes = [hE0,hE1,hE2,hM0,hM1,hM2]
+# Coordinate X is compare(M,-), Y is compare(E,-).
+read ones = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read offer = other(change(change(other(ones,hE0),hM0),change(change(hE1,hM1),change(other(ones,hE2),other(ones,hM2)))),change(change(other(ones,hE0),other(ones,hM0)),change(change(other(ones,hE1),hM1),change(hE2,other(ones,hM2)))))
+two = compile(triples,offer,[braid([0]),braid([1])])
+prove compile(triples,offer,[braid([0]),braid([1])],18)
+refute covers(offer,orientation)
+prove covers(two,orientation)
+inputA = [Z,F,M]
+inputB = [M,F,Z]
+outputA = braid(inputA,[0,0,0,1,0])
+outputB = braid(inputB,[0,0,0,1,0])
+# read columns below are computed by evaluating offer after each indicated word
+# empty
+read obs0k0 = [0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read through0 = [obs0k0]
+refute covers(through0,orientation)
+# 0
+read obs1k0 = [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]
+# 1
+read obs1k1 = [0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0]
+read through1 = [obs0k0,obs1k0,obs1k1]
+refute covers(through1,orientation)
+# 00
+read obs2k0 = [0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0]
+# 01
+read obs2k1 = [0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0]
+# 10
+read obs2k2 = [0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0]
+# 11
+read obs2k3 = [0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0]
+read through2 = [obs0k0,obs1k0,obs1k1,obs2k0,obs2k1,obs2k2,obs2k3]
+refute covers(through2,orientation)
+# 000
+read obs3k0 = [1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+# 001
+read obs3k1 = [0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0]
+# 010
+read obs3k2 = [0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0]
+# 011
+read obs3k3 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1]
+# 100
+read obs3k4 = [0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0]
+# 101
+read obs3k5 = [0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0]
+# 110
+read obs3k6 = [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]
+# 111
+read obs3k7 = [0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0]
+read through3 = [obs0k0,obs1k0,obs1k1,obs2k0,obs2k1,obs2k2,obs2k3,obs3k0,obs3k1,obs3k2,obs3k3,obs3k4,obs3k5,obs3k6,obs3k7]
+refute covers(through3,orientation)
+# 0000
+read obs4k0 = [0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1]
+# 0001
+read obs4k1 = [0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0]
+# 0010
+read obs4k2 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0]
+# 0011
+read obs4k3 = [0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0]
+# 0100
+read obs4k4 = [0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0]
+# 0101
+read obs4k5 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0]
+# 0110
+read obs4k6 = [0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0]
+# 0111
+read obs4k7 = [1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0]
+# 1000
+read obs4k8 = [0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+# 1001
+read obs4k9 = [0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0]
+# 1010
+read obs4k10 = [0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0]
+# 1011
+read obs4k11 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0]
+# 1100
+read obs4k12 = [0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0]
+# 1101
+read obs4k13 = [0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0]
+# 1110
+read obs4k14 = [0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0]
+# 1111
+read obs4k15 = [0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0]
+read through4 = [obs0k0,obs1k0,obs1k1,obs2k0,obs2k1,obs2k2,obs2k3,obs3k0,obs3k1,obs3k2,obs3k3,obs3k4,obs3k5,obs3k6,obs3k7,obs4k0,obs4k1,obs4k2,obs4k3,obs4k4,obs4k5,obs4k6,obs4k7,obs4k8,obs4k9,obs4k10,obs4k11,obs4k12,obs4k13,obs4k14,obs4k15]
+refute covers(through4,orientation)
+# 00000
+read obs5k0 = [1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0]
+# 00001
+read obs5k1 = [0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0]
+# 00010
+read obs5k2 = [0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0]
+# 00011
+read obs5k3 = [0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0]
+# 00100
+read obs5k4 = [0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0]
+# 00101
+read obs5k5 = [0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0]
+# 00110
+read obs5k6 = [1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+# 00111
+read obs5k7 = [0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0]
+# 01000
+read obs5k8 = [0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0]
+# 01001
+read obs5k9 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1]
+# 01010
+read obs5k10 = [0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0]
+# 01011
+read obs5k11 = [0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0]
+# 01100
+read obs5k12 = [0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0]
+# 01101
+read obs5k13 = [0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0]
+# 01110
+read obs5k14 = [0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0]
+# 01111
+read obs5k15 = [0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1]
+# 10000
+read obs5k16 = [0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0]
+# 10001
+read obs5k17 = [0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0]
+# 10010
+read obs5k18 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1]
+# 10011
+read obs5k19 = [0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0]
+# 10100
+read obs5k20 = [0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0]
+# 10101
+read obs5k21 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1]
+# 10110
+read obs5k22 = [0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0]
+# 10111
+read obs5k23 = [0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0]
+# 11000
+read obs5k24 = [1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+# 11001
+read obs5k25 = [0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0]
+# 11010
+read obs5k26 = [0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0]
+# 11011
+read obs5k27 = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1]
+# 11100
+read obs5k28 = [0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0]
+# 11101
+read obs5k29 = [0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0]
+# 11110
+read obs5k30 = [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]
+# 11111
+read obs5k31 = [0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0]
+read through5 = [obs0k0,obs1k0,obs1k1,obs2k0,obs2k1,obs2k2,obs2k3,obs3k0,obs3k1,obs3k2,obs3k3,obs3k4,obs3k5,obs3k6,obs3k7,obs4k0,obs4k1,obs4k2,obs4k3,obs4k4,obs4k5,obs4k6,obs4k7,obs4k8,obs4k9,obs4k10,obs4k11,obs4k12,obs4k13,obs4k14,obs4k15,obs5k0,obs5k1,obs5k2,obs5k3,obs5k4,obs5k5,obs5k6,obs5k7,obs5k8,obs5k9,obs5k10,obs5k11,obs5k12,obs5k13,obs5k14,obs5k15,obs5k16,obs5k17,obs5k18,obs5k19,obs5k20,obs5k21,obs5k22,obs5k23,obs5k24,obs5k25,obs5k26,obs5k27,obs5k28,obs5k29,obs5k30,obs5k31]
+prove covers(through5,orientation)

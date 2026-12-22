@@ -1,0 +1,26 @@
+model Quarter {
+ case [c0,c1,c2,c3]
+}
+read unit = [1, 1, 1, 1]
+read axis = [0, 0, 1, 1]
+read negative = [0, 1, 0, 1]
+read axis1 = other(unit,axis)
+read sign1 = other(axis,negative)
+read axis2 = other(unit,axis1)
+read sign2 = other(axis1,sign1)
+read axis3 = other(unit,axis2)
+read sign3 = other(axis2,sign2)
+read axis4 = other(unit,axis3)
+read sign4 = other(axis3,sign3)
+read opposite = other(unit,negative)
+read err15 = other(axis2,axis)
+prove force(unit,1,err15,0)
+read err17 = other(sign2,opposite)
+prove force(unit,1,err17,0)
+read err19 = other(axis4,axis)
+prove force(unit,1,err19,0)
+read err21 = other(sign4,negative)
+prove force(unit,1,err21,0)
+refute covers(axis,sign1)
+prove covers([axis,negative],[axis1,sign1])
+prove covers([axis1,sign1],[axis,negative])

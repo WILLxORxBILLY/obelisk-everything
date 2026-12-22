@@ -1,0 +1,8 @@
+model Phases3 { case [s0,s1,s2,s3,s4,s5] }
+read now = [0, 0, 1, 0, 1, 1]
+read c0 = [0, 0, 1, 0, 1, 1]
+read c1 = [0, 1, 0, 1, 1, 0]
+read c2 = [0, 0, 1, 1, 0, 1]
+read c3 = [0, 1, 0, 0, 1, 1]
+refute perp([c0,c1,c2])
+prove perp([c0,c1,c2,c3])

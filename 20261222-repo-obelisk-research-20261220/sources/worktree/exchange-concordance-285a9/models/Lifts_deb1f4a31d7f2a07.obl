@@ -1,0 +1,15 @@
+model Lifts { case [s0,s1,s2,s3] }
+read negA = [0, 0, 1, 1]
+read negB = [0, 1, 0, 1]
+read ab = [0, 0, 0, 0]
+read bc = [1, 0, 1, 0]
+read ca = [1, 1, 0, 0]
+read uniform = [0, 0, 0, 1]
+read bothNegative = change(negA,negB)
+read err = other(bothNegative,uniform)
+read unit = [1,1,1,1]
+prove force(unit,1,err,0)
+prove force(uniform,1,negA,1)
+prove force(uniform,1,negB,1)
+refute build([negA,negB],[uniform],0)
+prove build([negA,negB],[uniform],1)

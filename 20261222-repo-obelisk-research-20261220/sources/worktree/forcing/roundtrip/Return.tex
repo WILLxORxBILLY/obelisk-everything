@@ -1,0 +1,124 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.98in,bottom=0.96in,headsep=17pt,headheight=18pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,hyperref}
+\definecolor{ink}{HTML}{102C43}
+\definecolor{sea}{HTML}{006559}
+\definecolor{mint}{HTML}{008473}
+\definecolor{copper}{HTML}{AB4822}
+\definecolor{flame}{HTML}{CE5823}
+\definecolor{muted}{HTML}{435C70}
+\definecolor{grid}{HTML}{CAD9DF}
+\definecolor{pale}{HTML}{E8F5F1}
+\definecolor{cream}{HTML}{FBF2E7}
+\definecolor{blue}{HTML}{226ACC}
+\definecolor{plum}{HTML}{784CAA}
+\definecolor{rose}{HTML}{B42E64}
+\hypersetup{pdftitle={Obelisk | When does a distinction survive?},pdfsubject={A single rule for comparison and return},pdfpagemode=UseOutlines,colorlinks=true,linkcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.8pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.19}\renewcommand{\baselinestretch}{1.025}
+\makeatletter
+\def\ps@folio{\def\@oddhead{\vbox{\hbox to\textwidth{\color{sea}\sffamily\bfseries\small OBELISK\quad\color{muted}\mdseries RETURN\hfill\hyperlink{one}{Read}\quad/\quad\hyperlink{two}{Erase}\quad/\quad\hyperlink{three}{Loop}\quad/\quad\hyperlink{four}{Swaps}}\vskip6pt\color{sea}\hrule height .7pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\vbox{\color{muted}\hrule height .35pt\vskip 6pt\hbox to\textwidth{\sffamily\small Research note\quad/\quad 17 December 2026\hfill\color{ink}\bfseries\thepage\quad/\quad4}}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{folio}
+\newcommand{\head}[4]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#2. #3}{b#1}{\sffamily\small\bfseries\color{copper}#2\quad /\quad\MakeUppercase{#4}\par}\vspace{3pt}{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\raggedright #3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\panel}[2]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#2}\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\law}[1]{\panel{pale}{\centering$\displaystyle #1$\par}}
+\newcommand{\trail}[1]{\par\vfill{\color{sea}\hrule height .5pt}\vspace{3pt}{\raggedright\small\color{muted}\textsf{\textbf{Proof record}}\enspace #1\par}}
+\newcommand{\captiontext}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\kpair}[2]{[#1,#2]}
+\begin{document}\color{ink}
+\newcommand{\D}{\mathrel{\sim}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\oR}{\mathcal O}
+\newcommand{\cl}{\mathcal L}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Span}{\operatorname{span}_{\Z}}
+\newcommand{\op}{\mathbin{\oplus_k}}
+\head{one}{01}{The Round Trip Theorem}{One surviving distinction suffices}
+\textbf{Compatibility can be recognized by a single comparison experiment.} Take any active member of one production. Represent its answers inside a second production, then represent the result back in the first. There are only two possible outcomes for the whole map. It fixes everything or sends everything to zero.
+
+\sub{What is forced by the answers}
+Grant the recursive model of answer profiles. Comparison $B$ is symmetric, silent on the diagonal and additive under disagreement $+$. Zero is the everywhere silent profile. A live production $Q$ consists of $c,d,c+d$ with $B(c,d)=1$. Include zero when representing readings.
+
+For any question $x$, ask which local profile gives exactly the same answers as $x$ on $Q$. There is a unique solution,
+\law{r_Q(x)=B(x,d)c+B(x,c)d.}
+Indeed the two coefficients are determined by testing against $d$ and $c$. The third reading follows by disagreement. The formula requires no choice of order or preferred pair in the triple. If $x$ is silent throughout $Q$, the answer is zero. Otherwise the answer is the unique member of $Q$ silent with $x$.
+
+\sub{Why a partial return is impossible}
+Write $P=\{a,b,a+b\}$ with $B(a,b)=1$. Abbreviate the readings $B(a,c),B(a,d),B(b,c),B(b,d)$ by $u,v,w,z$. Substitution gives
+\law{r_P(r_Q(x))=(uz+vw)x\qquad (x\in P\cup\{0\}).}
+The coefficient is binary. It is one exactly when the cross readings form an invertible table, equivalently when no member on either side is silent throughout the other. This recovers the earlier compatibility test.
+\panel{pale}{Thus if a single active member returns nonzero, every member returns unchanged. Equivalently the second production distinguishes every pair of members of the first. Failure in one direction implies failure in the other.}
+\trail{Lean checks uniqueness of the local reading, reciprocity, the round trip, compatibility, survival and separation on all sixteen possible cross tables. The reduction to two binary readings is given above.}
+
+\head{two}{02}{The Joint Separation Theorem}{What erasure means}
+\textbf{Global distinguishability does not imply local compatibility.} A counterexample already occurs inside the nine-cycle. Take $P=\{0,4,[0,4]\}$ and $Q=\{2,6,[2,6]\}$, where the label 0 denotes an active question. Both productions pass all original probes. All four comparisons between their parents are live.
+
+On $Q$, labels 0 and 4 therefore have identical readings. Their disagreement reads as zero. In the other direction the same happens to 2 and 6. Yet 0 and 4 still differ on the original probe 0. No information was removed from the full comparison table.
+
+\sub{A stronger reversal}
+Let two live triples be disjoint as profiles. If they are compatible, their silent matches have identical answers on the union. Each member is silent with itself and its match, live with all four others. The six members give just three distinct rows on their union.
+
+If they are incompatible, all six rows on the union are distinct. Within each triple, its own readings separate its members. If $x\in P$ and $y\in Q$ had equal rows on the union, uniqueness would give $r_Q(x)=y$ and $r_P(y)=x$. That nonzero return would force compatibility.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\textbf{One-way images incl. zero}&\textbf{Return}&\textbf{Joint rows}&\textbf{Pairs}\\[2pt]\hline
+1 & zero & 6 & 3,360\\
+2 & zero & 6 & 30,240\\
+4 & identity & 3 & 15,120
+\end{tabular}
+\end{center}
+\captiontext{All unordered disjoint pairs among the 336 live productions in the six-dimensional completion. Joint rows use just the six participants as probes.}
+
+\panel{cream}{The missing choice is local. Must a production be able to recover a distinction using only the answers supplied by its partner? If yes, compatibility is forced. If all probes remain available, incompatible productions can coexist as distinct expressions.}
+\trail{General written proof and exact finite count in \code{audit.py}. The local identification rule is determined by the readings. Requiring every pair to preserve information locally is additional.}
+
+\head{three}{03}{The Third Production Theorem}{Where the missing distinction lives}
+For compatible $P,Q$, let $x\in P$ and $y=r_Q(x)$. Their joint readings coincide. Suppose the productions belong to a pairwise compatible family whose probes separate the profiles. Then
+\law{x\ne y\iff \exists R\text{ in the family},\quad r_P r_R r_Q(x)\ne x.}
+Indeed $r_R(y)$ differs from $r_R(x)$ exactly when $R$ detects the difference. The return from $R$ to $P$ is inverse to the outward reading. Thus a third production witnesses a distinction invisible to the first two together.
+
+\sub{When the triangle forces nine}
+Travel through $P,Q,R,P$. The return permutes the three active members. If two triples share a member, that question returns fixed when starting at either of those triples. Starting elsewhere conjugates the permutation by a bijection, preserving the number of fixed points. Thus a return with no fixed member requires three disjoint triples.
+
+The silent matchings between them then join all nine members in one cycle. A fixed-point-free permutation on three members is a three-cycle. Following its three successive circuits visits each member once. Conversely the three residue classes of the nine-cycle give exactly this permutation.
+\begin{center}
+\begin{tikzpicture}[x={(3cm,0cm)},y={(0.72cm,0.44cm)},z={(0cm,1.35cm)},font=\sffamily\bfseries]
+\foreach \s/\name in {0/P,1/Q,2/R,3/P}{
+\node[muted] at (\s,0,2.52) {$\name$};
+\draw[grid,thick] (\s,-0.65,0)--(\s,0.65,0)--(\s,0,1.55)--cycle;}
+\foreach \a/\b/\c/\d/\y/\z/\colorx in {0/1/2/3/-0.65/0/sea,3/4/5/6/0.65/0/plum,6/7/8/0/0/1.55/copper}{
+\draw[\colorx,line width=1.4pt,->] (0,\y,\z)--(3,\y,\z);
+\foreach \i/\lab in {0/\a,1/\b,2/\c,3/\d}{
+\node[circle,fill=\colorx,inner sep=3pt,text=white] at (\i,\y,\z) {\lab};}}
+\end{tikzpicture}
+\end{center}
+\captiontext{Each colored track follows silent matches, with the last copy of $P$ arranged by arrival. The numbers are profile labels. Read the ends to obtain $0\mapsto3\mapsto6\mapsto0$. The diagram adds no geometric axiom.}
+\trail{The triangle is a sequence of local readings, distinct from iterating the retention rule. No choice of a privileged starting label is needed to determine the cycle type.}
+
+\head{four}{04}{The Six Permutations Theorem}{Extending the nine-cycle}
+\textbf{The three original productions yield three cyclic returns. Every maximal compatible family containing them yields all six permutations.} This is a finite result inside their six-dimensional completion.
+
+\sub{How to repeat the experiment}
+Take labels 0 through 5 as independent binary generators in the audit. The remaining labels are $6=0+3$, $7=1+4$, $8=2+5$ in label notation. Extend the cycle comparisons by disagreement. The program checks separation on all 64 profiles and verifies the original nine rows.
+
+Enumerate the live triples. Retain candidates whose two-leg returns survive against each of the three original triples. Between candidates use the same survival test, with no further compatibility data. Enumerate every maximal family of mutually surviving triples. The result is 24 candidates, 45 maximal families, 27 possible questions and nine necessary ones.
+
+\sub{Where the swaps enter}
+Fix the first original triple $P$. For each candidate $Q$ and original triple $R$, inspect the return around $P,Q,R,P$. Among the 21 extra candidates, 18 give a transposition for some original $R$. The three others have the following members in the audit's binary encoding, where the label $i$ for $0\le i<6$ has code $2^i$.
+\law{\{11,17,26\}\quad\{13,33,44\}\quad\{22,34,52\}}
+These three are pairwise incompatible. Direct enumeration verifies that every maximal family contains at least one of the 18 candidates giving a transposition. The existing three-cycle together with any transposition generates all six permutations.
+
+The audit also computes the group directly by closing all triangular returns based at $P$ under composition. This suffices for any loop. Insert a trip to $P$ and back at intermediate stops, which changes nothing by the Round Trip Theorem.
+
+\panel{pale}{Pairwise return preserves each question. A longer loop can change which question represents it. Full separation in a family of compatible productions can therefore require a nontrivial loop.}
+\trail{\code{Return.lean} proves the binary local result. The loop arguments are written proofs. \code{audit.py} checks the six-dimensional counts, all 45 groups and the third-production equivalence in each family.}
+\end{document}

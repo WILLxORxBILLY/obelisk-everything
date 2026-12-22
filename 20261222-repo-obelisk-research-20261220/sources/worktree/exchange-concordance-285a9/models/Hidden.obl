@@ -1,0 +1,10 @@
+model Hidden { case [first,second,third,fourth] }
+read ordinary = [0,0,1,1]
+read contextBit = [0,1,0,1]
+read recovery = other(ordinary,contextBit)
+refute covers(ordinary,recovery)
+refute covers(contextBit,recovery)
+prove derive([ordinary,contextBit],recovery)
+prove force(ordinary,0,recovery,"free")
+prove force(ordinary,2,recovery,"infeasible")
+prove build([ordinary,contextBit],[recovery],0)

@@ -1,0 +1,30 @@
+model Receiver {
+ case [r979, r949, r995, r947, r997, r981, r419, r453, r403, r451, r405, r421, r899, r901, r887, r499, r501, r807]
+}
+read b = [1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1]
+read f = [0, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+read h = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0]
+read j = [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1]
+read aligned = other(f,other(h,j))
+read odd = other(b,aligned)
+read both = change(b,aligned)
+read phase = change(h,j)
+read lo = change(h,odd)
+read hi = change(h,both)
+read sendH = phase
+read sendI = other(h,phase)
+read sendF = other(sendI,change(sendI,other(lo,hi)))
+read nextLoI = lo
+read nextHiI = other(h,other(lo,hi))
+read blank = other(h,h)
+read allowedH = [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0]
+read missH = other(allowedH,sendH)
+prove covers(blank,missH)
+read allowedI = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0]
+read missI = other(allowedI,sendI)
+prove covers(blank,missI)
+read allowedF = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0]
+read missF = other(allowedF,sendF)
+prove covers(blank,missF)
+refute build([b, aligned], [odd, both], 0)
+prove build([b, aligned], [odd, both], 1)

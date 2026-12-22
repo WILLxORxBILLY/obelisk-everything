@@ -1,0 +1,12 @@
+model Choice {
+ case [at48,at56,at164,at172]
+}
+read record = [0, 0, 1, 1]
+read permitsF = [0, 1, 0, 0]
+read permitsG = [1, 1, 0, 0]
+read uniformG = [1, 1, 0, 0]
+read mayLose = [0, 1, 1, 0]
+prove force(record,0,permitsG,1)
+refute force(record,0,permitsF)
+prove force(record,0,uniformG,1)
+refute force(record,1,mayLose)

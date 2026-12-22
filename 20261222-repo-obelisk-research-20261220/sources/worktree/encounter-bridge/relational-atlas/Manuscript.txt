@@ -1,0 +1,178 @@
+@FOUNDATIONS|What survives a comparison?|01–41
+!The session began by trying to remove memory without changing any permitted answer. It ended by trying to remove a supposed difference between charges without changing any permitted encounter. These are the same mathematical question once the experiments are fixed. Choosing the experiments is the physical problem.
+#The two-world test
+Imagine two worlds that give exactly the same retained record. Ask one question on which they disagree. That pair refutes every decoder of that record, however sophisticated. Now reverse the exercise. If no such pair exists, label each attained record by the common answer of its worlds. That label is a decoder.
+=Rec(r,q)   ⇔   r(x) = r(y)  implies  q(x) = q(y)  for every x,y.
+This is Obelisk.recovery_iff_constant_on_fibres. The set of worlds with a given reading is its fibre. Throughout this book every exact collision and minimum-classical-repair claim uses this theorem with the stated record and target. It gives logical determination. A physical implementation also needs a permitted way to read and act.
+#Three objects that must stay separate
+A charge is a position in the weakest model. Otherness is a binary relation D on positions. Symmetry, D(x,x)=0 and at least one positive pair are the working interpretation. An experiment adds a set of available probes. A position, its row of answers, and the ability to address it separately need not coincide.
+A record is a map from admissible worlds to answers. A question can itself be a vector of answers. Which questions count decides which differences can be forgotten. Asking about every future experiment can make the needed record larger than asking about the present.
+An encounter adds a rule for possible changes. A deterministic operation, a set of allowed outcomes and the actual occurrence of one outcome are distinct commitments. A sequence of operations already supplies composition. The bare comparison supplies no clock, apparatus, geometry, ensemble or choice of successor.
+>Reading key   •   A proof within a model establishes an implication. A counterexample eliminates a proposed necessity. A physical law needs independent reason to adopt its premises.
+@SYNTHESIS|The least record that can keep answering|02 · 04 · 28–31 · 38–40
+!Suppose a device must answer q now. After any permitted action it must update itself and answer again. Which distinctions is every exact device forced to keep?
+#The Least Closed Record Theorem
+Let X be the possible states and D_i the allowed deterministic actions. A word w is a finite sequence of actions, including the empty sequence. Define the response profile by collecting answers after every common word.
+=P(x)(w) = q(D_w x)             r is closed if Rec(r, r ∘ D_i) for each i.
+P answers q at the empty word. To update P after i, read its entries for words beginning with i. Thus P is closed. Conversely, if r is closed and answers q, equality of r survives each letter by induction. Every word gives the same answer. The two-world test proves Rec(r,P).
+This proves minimality in information order. Every adequate deterministic record determines P. Collapsing states with equal profiles attains the bound. No assumption about a probability distribution, alphabet size or external time appears. Realizing an infinite table as hardware is a different question.
+#The Exact Continuation Repair Theorem
+If q is free at decoding, an added mark z succeeds precisely when it separates each pair that agrees now and disagrees after some common word. For finite profiles the least number of extra symbols is
+=M = max over attained a of  |{P(x)  such that  q(x)=a}|.
+Within one fibre those profiles need distinct labels. Number them independently in each fibre and reuse the labels. The pair (q,label) now identifies P and can be updated. Without the free q, count the distinct profiles globally. Approximate quantum encoding obeys a different price.
+#The Reverse Action Theorem
+If v undoes u and q can be updated through v, then q after u determines the earlier q. If both directions are available and q is closed under both, neither direction strictly refines the other. A strict archive therefore singles out an asymmetry of access, preparation or dynamics.
+>New Lean bridge   •   Synthesis.least, repair and inverseClosure. The finite numbering argument is written. The fourth result, hidden, appears in the discussion of possible futures.
+@QUANTUM MEMORY|Why discarding whole modes loses|01–03
+!On eight endpoints, all pair means can miss a bit that a product of two pairs reads perfectly. The family of future questions changes the required memory even when the source is fixed.
+#The Joint Record Theorem
+With 2m Majorana endpoints in one parity sector, the input dimension is 2^(m−1). One encoder and one decoder must approximate every even monomial of degree at most 2t within ε in operator norm. This controls expectations uniformly over inputs. Every selector and measurement flag crosses the same cut. At zero error the sharp pair generators already force the full matrix algebra.
+At positive error, retaining a random subset of endpoints saves a fraction a_t = 1−(1−ε)^(1/2t). The proposed sharp law predicted this leading coefficient. The reply constructed a way to leave some amplitude in many modes at low storage cost. Bias occupations by a measurement, retain the outcome, damp selected modes, and compress their low-occupation sector. Spread the treatment by sampled placements. The written proof handles parity, normalization and uniform truncation error.
+=β = 2√((1−p)q)       s = h₂(p)−h₂(q)       multiplier = s / (1−β)
+Here h₂ is binary entropy in bits. Treating fraction f saves fs to leading order while the endpoint attenuation is f(1−β). Near p = 0.464442 and q = 0.0194685 the multiplier exceeds 1.07806617. That is about 7.81% more leading savings than discard. It is a relative change in the savings. The actual code also invalidates the proposed folded Bell-degree concentration below the deficit.
+#The Shared Cut Theorem
+The first pasted brief supplied a different obstruction. Its translated diagonal filter has small individual Kraus ranks but fixes every occupation word. A decoder must still distinguish them all. In the note, for any fixed translation, summing Bell weights over phase labels gives at most k/D. Encoder diagonal blocks are states and decoder diagonal blocks sum to the memory identity. Both trace conditions matter.
+>Written research proofs   •   The explicit construction refutes discard optimality on its stated assumptions. A fourth-moment detail at t = 1 was repaired in the audit. These analytical proofs have no Lean certificate here.
+@CLASSIFICATION|How much memory is enough?|02–05
+#The Entropy Ratio Theorem
+The shared-cut note optimizes over states ρ on two n-mode Fock spaces supported on matching parity, allowing coherence between matching sectors. T averages γ(j)^T ⊗ γ(j) over the 2n endpoints. Set δ = 1−tr(ρT) and s = [S(ρ_R)−S(ρ_B)]/n. Write g(a) for the supremum of s at δ ≤ a over finite n.
+=1−R_t(ε) = g(a_t)         C_Q = sup s/δ over 0 < δ ≤ 1
+=lim t(1−R_t(ε)) = C_Q [−ln(1−ε)]/2       1.078066172756 < C_Q < 1.91227328896
+Take m large first at fixed t and 0 < ε < 1/2. The note argues the converse from the common cut and constructs a code back from a state. The lower family is sharp for the specified occupation-diagonal decoder branches. Whether coherent branches improve the ratio remains open here. A numerical enclosure for one family cannot settle that question.
+#The Four-State Theorem
+The second brief asks about a classical stochastic realization. For two damped reflections with 60° product and preparation contrast 1/2, four hidden states suffice exactly when 3a² ≤ 2. The seven-word reduction checks finite observable data even for singular preparations. In the planar formulation supporting normals constrain every candidate polygon. Multiplying the reflection inequalities yields 1 ≥ 9a⁴/4. A rotated square attains the cutoff.
+#The Six-State Theorem
+For six responses spanning ten preparations ±c e_i in five coordinates, the final threshold is 3−4√3/3 ≈ 0.690599. The later exact enumeration of 53,130 sign patterns supersedes the earlier interval. It reports uniqueness up to the specified symmetries. The construction has Lean evidence. The unrestricted upper bound uses a computer-assisted proof.
+>The shared requirement is a single realization for every test. Classical response profiles count deterministic states. Stochastic maps must respect positivity. Quantum maps must also preserve the requested coherences through a physical cut.
+@SIGNED CHARGE|From two answers to a qubit|08–09 · 13 · 20
+!The charge question became sharper when the same states were read in different ways. The missing datum could be a relative sign, a rotation path or a phase reference.
+#The Cohen Recovery Theorem
+The supplied seven-module package starts from two realizations sharing a record. A disagreement lifts to independent binary choices across copies given the stated extension and dense-set hypotheses. That construction describes abundance of compatible alternatives. It supplies no physical random source. In the original witness, crossed charge readings recover a relative coherence up to simultaneous reversal. Signed exchanges give a separating set of readings for the four-endpoint state.
+#The Signed Exchange Theorem
+In the four candidate multiplication tables with the fixed commutator pairing, calibrated maps preserving multiplication satisfy FZ = ±Y, F²Z = −Z and GZ = ±X. These conditions force the quaternion row. The word (GFG)³G² realizes the other signed exchange. The reported search found length eleven necessary for a universal word across the sixteen admissible gate pairs. This finite calibration is additional structure.
+#The One-Charge Theorem
+A separate reconstruction starts from a finite-dimensional compact convex preparation set, a reversible motion and two opposite reference states. A fair mixture of identity and an allowed operation must reproduce measuring the charge and preparing its reference for every subsequent test. The disagreement probabilities 1/6, 1/2 and 2/3 after successive repetitions constrain the rank of the return Gram matrix. Under the paper's hypotheses the observable quotient is the Bloch ball and the closure of the controls contains all proper rotations. Keeping paths up to homotopy supplies the signed lift. These are constructed probabilities. The full geometry argument is written.
+#The Charge Reversal Theorem
+In the two-component complex linear group with determinant of modulus one, the nontrivial continuous automorphism U ↦ U / det U preserves all Hermitian readings and reverses the alternating-pair phase. State tomography can leave transport unresolved. Real phase comparisons retain simultaneous conjugation ambiguity. A signed nonreal reference resolves it.
+>A sign convention, an observed relative sign and an absolute orientation are different resources. The same distinction returns when two disconnected frames first meet.
+@GEOMETRY|Where the Einstein equation enters|06–12
+!A tiny ball and an energy reading can be asked of the same observer. Why should equality of one kind of difference compel equality of the other? That question is the physical content of the gravitational proposal.
+#The Spherical Pulse Model
+The early calculation assumes a relation between entropy response and focusing. In its units dm/dv = r²b²/(2 ln 2) and the metric factor is 1−2m(v)/r. A charged extension adds κQ²/(2r²). This realizes a consistent response under the assumed exposure and source laws. Commuting small transport loops obstruct the full required curvature. Enlarging the transport group restores noncommuting loops but leaves the physical transport choice open.
+#The Five-Circle Theorem
+Grant a connected smooth four-dimensional Lorentzian geometry, its Levi-Civita connection and a conserved stress tensor. For a unit timelike u, compare energy T(u,u) with the leading spatial ball deficit. The small-ball expansion and Gauss equation give
+=D(u) = 15 lim [1−V_u(r)/(4πr³/3)] / r² = G(u,u)      as r → 0.
+On allowed trials take r to be ΔE and q the common response ρ to ΔD at a fixed scale. The proposed law is Rec(r,q) across events. Four tetrahedrally arranged midpoint velocities and five ideal circular scans recover nine independent tensor directions. The remaining direction is proportional to the metric. Conservation makes its coefficient constant and gives G + Λg = κT.
+The response version uses continuity at zero and discrimination of every nonzero value from its opposite. A hard threshold needs a sufficient accumulation range. The twelve directed comparisons have 128 minimal rank-nine selections among 4,096 subsets. The reported detector calculations are prospective, with no experiment performed.
+#The Equal-Energy Obstruction Theorem
+Flat two-dimensional spacetime times a round sphere with positive conserved dust admits equal energy differences and unequal geometric responses. Thus even those smoothness and conservation assumptions allow a collision. The field equation remains conditional. Neither the value of Newton's constant nor the gravitational boundary data follow.
+>What the scan establishes is identifiability under a law. The law itself must survive the two-world test.
+@MATTER|Which differences can gravity ignore?|12–16
+#The Fusion Theorem
+For two independent packet momenta p,q meeting in a regular contact, the proposed flux matching gives ap + bq = c(p+q). Independence forces a = b = c. Connected families of such contacts propagate a common weight. Nontrivial neutral sectors require additional access to spectators or equivalent restrictions. Without them neutral response can remain free.
+#The Two-Leg Memory Theorem
+Net charge zero permits different route patterns and the relative phases of their superpositions. In the stated n-register construction one-leg invariant readings can need only one memory state. Through two-leg tests the logical algebra requires dimension 2ⁿ at zero error. Here neutrality hides a large set of questions. A half-turn and independent contacts with two banks can constrain the source in the restricted model.
+#The Outlet Theorem
+On a definite input |s,−s〉 suppose the survivor is |−s〉 and the outlet state is e(s). The survivor's coefficient between s and t contains the overlap 〈e(t)|e(s)〉. Exact removal on all superpositions requires distinct outlet states to be orthogonal. Correct answers on definite inputs do not ensure that. A balanced reversal can preserve the sum and relative signs. More limited source tests may lose sensitivity to coherences even when marginal preservation fails.
+#The Four-Label Theorem
+With XOR completion and identification of equal reports the comparison gives an alternating binary form B. A nonzero four-label Pfaffian witnesses two independent pairs. The specified turns can transfer a whole state through a five-charge chain. If every nonzero direction is controllable, any two active labels are connected in at most two turns. Independent registers alone do not explain extended distance.
+>There are two different missing mechanisms. A physical contact must respect a particular flux law. A physical release must export a distinguishable record. Neither follows from conservation of a charge label alone.
+@CONTROL|What has to be paid for?|15–20
+!A long expression can describe a cheap act. A simple comparison can require a costly physical control. Cost first becomes meaningful when the apparatus and its budget are fixed.
+#The Composition Price Theorem
+With the completed binary pairing, a turn is Tq(x) = x + B(x,q)q. Unrestricted symmetry makes every nonzero direction equally expensive under an invariant price. In the specified elementary pulse model a coherent quarter-turn of shortest elementary label weight w needs at least 2w−1 pulses, with an attaining family. The bounded-drive inequality JT ≥ w/2 uses a separate strength budget. Changing which rotations are directly installed changes the price.
+#The Stationary Charge Theorem
+Take discrete active charges, draw a controller independently with positive mass at every active label and require that the random turn preserve the input law. A largest atom can retain its weight in this average only if its predecessors have that same weight. Connectivity spreads it everywhere. A positive uniform atom forces a finite active set. An energy bound by itself permits infinite repertoires in the examples.
+#The Moving Reference Theorem
+Repeated independent redrawing mixes the finite repertoire and can disperse the largest atom on an infinite one. Retaining the controller permits an echo. A shared turn U preserves B(Ux,Uz)=B(x,z), so the identity of a relation may persist while the probability of each fixed name vanishes. An invariant law with positive mass p(x) bounds the corresponding orbit by 1/p(x) when every relevant motion preserves that law.
+#The Internal Observer Theorem
+An observer made of equivariant operations and co-moving references obtains the same transcript after a common transformation, even when later questions depend on earlier answers. A fixed reference changes the experiment. Its sensitivity to a turn is B(x,q)B(q,z). One must specify what stays behind before asking what moved.
+>Three distinct choices entered the reasoning. The control set sets a price, the preparation law can force finitude, and the reference determines which changes are visible.
+@HISTORY|Can an encounter remember itself?|21–26
+#The Internal History Theorem
+For visible translations on the binary plane, A+B=C. A direct C and a word AB have the same visible effect. Assume a direct C is installed, histories compose reversibly, and all three active names are interchangeable. If ab=c holds as a history, symmetry forces all ordered products of distinct letters to give the third. Cancellation makes each square the identity. The entire history quotient then reduces to the visible four translations.
+Thus any surviving distinction between equal-endpoint histories separates C and AB in this model. A word-length parity bit is invisible to equal-length loop tests. Eight marked states and a sixteen-element group answer different reconstruction tasks. Installing the third control and choosing the history symmetry are consequential.
+#The Compulsory Memory Theorem
+For a legal pair B(x,y)=1, let each participant's output depend essentially on both arguments. Under the specified comparison symmetry relating encountered outputs to clean preparations, the joint output cannot be a clean legal pair. A record exists at that cut. The reversible update ((x,r),(y,s)) ↦ ((x,r+y),(y,s+x)) squares to the identity. The very interaction that produced a record can remove it.
+#The Third Charge Theorem
+Once an outside comparison has changed and the participants' allowed turns all preserve it, those turns cannot restore the whole world. In the responsive sector the protected readings also give a converse with full access to the given control space. A third participant by itself gives no guarantee of protection.
+#The Consequence Growth Theorem
+Transporting one impulse keeps the rank of its effect at one. Repeated coupling along an independent orbit can raise it to n and require n corrective turns. A returning orbit defeats that growth. The rank comparison is symmetric on reversal. Reversible erasure of internal distinctions requires distinguishable external outcomes in each retained fibre. A clean read followed by its inverse can leave no export.
+>Three questions must be kept apart. Did a record form? Who can still reach it? Is any permitted operation able to erase all its consequences?
+@OBSERVERS|The difference between identity and an archive|26–31
+#The Shared Identity Theorem
+Compare multiple reports on the same possible histories. Join any two histories that agree on at least one report and take chains of those identifications. The resulting classes give the finest answer recoverable from every report. Indeed every common answer is constant along every chain. In the linear model the common questions are the intersection of row spaces.
+This is the dual of asking for all future answers. To remember everything, intersect equality relations and retain every split. To retain an identity common to every stage, close their union under chains and permit forgetting. A person or device can keep a common distinction while losing nearly every earlier detail.
+#The Internal Archive Theorem
+Let E(r) be the pairs a report confuses. A new report retains the old and learns something genuinely new exactly when E(new) is strictly contained in E(old), using all binary tests. A swap can replace an old reading by a new one while keeping the report alphabet fully occupied. For a finite accumulating archive the number of attained reports must increase. Doubling per step requires an independent binary split in every old class.
+#The Future Encounter Theorem
+With a fixed available probe, finite reversible linear motion cannot hide a previously nonzero signal forever. For repeated unitary motion in dimension d, the signal is a sum of at most d²−d+1 distinct frequencies. That many consecutive zeros would force all coefficients to vanish by the Vandermonde equations. An infinite translation or unavailable probe escapes the argument.
+#The Public Prediction Theorem
+More distinct deterministic futures than predictor states force a missed distinction. A separate obstruction uses a public binary announcement p and a permitted responder that produces 1−p. Truthful prediction would require p=1−p. The response is perfectly recoverable from the prediction. The failure lies in demanding a correct public fixed point. The interaction can remain reversible.
+>Recoverability, forecastability and the irreversible growth of an archive have different quantifiers. Only the last requires refusing every compensating loss.
+@STRUCTURE|Order without a clock|32–36
+#The Necessary Carrier Theorem
+Suppose two encounters x,y can coexist exactly when some common state z passes the tests L(x,z) and R(y,z). At fixed z every allowed left event combines with every allowed right event. If a crossed combination is forbidden, its two parent combinations cannot share that z. When legal pairs satisfy d(y)=d(x)⊕k, the carrier must determine the relevant distinction. Sharing a participant alone imposes no such constraint.
+#The End-Independent Order Theorem
+Give each participant two ends and require unique completion from every selection of one end each, with free assignments. A group is closed when its selected ends determine both ends of its members. Splicing two compatible worlds shows closure is independent of which ends were selected. Define A ≤ B if every closed group containing B contains A. This yields a preorder, and an order after identifying mutual dependence.
+A single XOR triple treats all variables symmetrically. The paired law A=(a,a), B=(b,b), C=(c,c⊕a⊕b) instead requires A and B to recover C's two ends. This asymmetry survives exchanging ends. It orders requirements. It supplies no duration.
+#The Conditional Order Theorem
+A switch can be consistent once and fail when two copies exchange readings. With independent copies, unrestricted specified selectors and universal recovery, each nonempty set of sites needs a member whose comparison is determined by the side record and marks outside the set. Repeated removal gives a decoding order. The stronger assertion about acyclic influence uses its own unrestricted composition assumptions.
+#The Conserved Repair Theorem
+Put a=A⊕D, b=B⊕D, s=C⊕D. In the switch Δa=sb and Δb=(1⊕s)a. H=Δa⊕Δb is the selected control and is invariant across the original cuts. Joint access to the changes supplies H. Every universal repair invariant under common reversal and exchange of the control roles determines H. On just one cut, XOR alone cannot realize the controlled choice a⊕s(a⊕b). One AND suffices. A protected reading can restore recovery while the possible dependency cycle remains.
+>Universal composability, a particular successful repair and physical acyclicity are distinct demands. A decoder can have an order even when the interaction graph has a cycle.
+@FEEDBACK|The arrow that returns|35–38
+!The earlier control can be changed by the comparison it helps produce. This is the cleanest place in the session to watch a genuine orientation coexist with recurrence.
+#The Unique Response Theorem
+Set a′=a⊕sb and b′=b⊕(1⊕s)a. Allow s′=s⊕f(a,b,s). For any fixed resulting pair a′,b′ there are two prior states with opposite selectors. Exact endpoint recovery requires the same flip decision on those two states. Thus f is a table on a′,b′. Exchange symmetry makes its two off-diagonal entries agree. Silence on agreement and a nonzero response force
+=s′ = s ⊕ a′ ⊕ b′.
+Recover s from these same three output bits, then undo the first switch. No prepared blank is needed. Each of the conditions selecting the table is an additional requirement.
+#The Five Cuts Theorem
+A mask chooses unprimed or primed values independently in order a,b,s. The complete masks are 000, 010, 100, 110 and 111. Each remaining mask needs one supplementary bit, attained by s. Among opposite masks only 000 and 111 both work. The former has two complete neighbors and the latter one. Along a shortest complete path from 000 to 111, the selector changes last.
+#The Three-Encounter Return Theorem
+For the same rule the moving states are the two cycles below. The other two states are fixed. Every nondecreasing state function into a partial order is constant along each cycle. The recovery pattern distinguishes two ends across the family of realizations. It cannot make one traverse the cycle in a physically preferred direction.
+=010 → 011 → 111 → 010          100 → 110 → 101 → 100
+>In the Feedback plate the same three-bit strings play two roles. On the left they select readings. On the right they describe states. A path in one diagram is not a trajectory in the other.
+@ACQUISITION|Where a new distinction comes from|38–39
+#The Two-Bit Return Theorem
+Add arbitrary infinite comparison strings P and Q. An observer sees the switch and P. Each time the resulting marks disagree, move the first bit of Q, compared with the new selector, onto the front of P. The final marks identify whether a transfer occurred. Removing that entry restores the old visible reading. The full inverse also restores Q.
+After three encounters the switch returns. On every moving branch two hidden coordinates have crossed. The final view determines the initial view and exactly those two bits. Holding the visible origin and remaining tail fixed gives four alternatives. By the fibre theorem applied to the old view plus a supplement targeting the final view, four symbols suffice and fewer cannot. A fixed branch transfers nothing.
+#The Permanent Separation Theorem
+If each new view recovers its predecessor, a pair once separated can never merge under subsequent steps with that property. Pulling a split pair back through a surjective map supplies strict refinement at every depth, potentially for different pairs. Finite readout range cannot support this indefinitely. Here a directed transfer and unbounded accessible capacity are explicit resources.
+#The Unwritten Bridge Theorem
+For two isolated pairs keep p=A⊕B and q=C⊕D. A new bridge r=B⊕C changes under reversal of just the second pair, while p,q stay fixed. Before the join the readings classify raw assignments up to two independent reversals. After the join only common reversal remains.
+If a shared frame already exists, r was fixed in that frame. If the prior relational classes exhaust the world, r is a choice of extension. Requiring the nonempty set of admissible answers to be invariant under flipping r forces both answers. The encounter symmetry is additional and assigns no probabilities.
+>Revealing a hidden bit and adding a new possible extension can produce exactly the same visible split. The next question asks whether observing the entire history resolves their origin.
+@POSSIBILITY|What even a complete history cannot decide|30–31 · 38–40
+#The Hidden Future Theorem
+Let x be the infinite string of comparison readings, most recent first. The branching law permits either 0x or 1x. Both successors recover x by deleting the first symbol. Every point has one predecessor and two successors, which precludes an injective relabeling reversing this directed relation. The law has already distinguished the two roles. It even admits constant paths.
+Now add an unobserved stream t. Write bt for a stream with head b. There is a deterministic bijection on the larger space.
+=U(x,bt) = (bx,t)                       U⁻¹(bx,t) = (x,bt)
+Every trajectory of U projects to an allowed visible history. Conversely read the new heads of any allowed history to construct its unique tape over its visible origin. This equivalence concerns the set of allowed histories. It says nothing about probabilities, interventions or extra probes.
+#The Price of Predetermination Theorem
+For each fixed visible origin, the 2ⁿ possible next words of length n require at least 2ⁿ distinct hidden alternatives in any deterministic account realizing them all. The first n tape bits attain the bound. For all infinite continuations the earlier proof embeds the entire set of infinite bit strings into the states over that origin.
+#The Hidden Record Theorem
+The new bridge sharpens this for the tape model. Suppose a record r answers the current visible string and can be updated deterministically after each shift. By the Least Closed Record Theorem it answers the whole visible future. The head after step n+1 is the n-th tape bit. Therefore r recovers the complete pair (x,t). Conversely that pair works. No requirement to predict a selected bit was inserted into the target.
+>The past reading determines every prior visible answer and still fails the one-step closure test. The conceptual mistake would be to infer completeness for future experiments from completeness for past questions.
+@IDENTITY|Two charges that agree everywhere|33–34 · 39–40
+#The Collapse Theorem
+For a symmetric silent-diagonal comparison table D, two rows agree exactly when a map can identify the positions while preserving every entry. Replace y by x everywhere. Equal rows preserve the first argument, and symmetry handles the second. Conversely if a comparison-preserving map identifies x and y, every probe answers equally. Mathematical positions can still be distinct.
+#The First Split Theorem
+Take the three-position star with AC and BC. A and B answer identically. Grant the existing turn rule. C acts on one recipient by toggling that recipient's links to the other neighbors of C. Either choice adds AB. In general an equal-row pair splits in one legal turn exactly when one receives the action. Otherwise both rows change in the same way.
+This exposes a premise. The rule can already address one member separately. Merging the two positions would erase the option of forming their mutual link. A symmetry under renaming is weaker than a right to merge indistinguishable positions.
+#The Fourth Witness Theorem
+The triangle recovers the old profile for the fixed preparation. It cannot tell which recipient was chosen. For a known initial table and actor, the full resulting table on tracked positions determines the recipient precisely when the actor has another neighbor D. Then AD or BD changes. Without D one extra bit is necessary and sufficient. Without tracked names the two four-position outcomes are isomorphic.
+#The Common Continuation Theorem
+If two charges agree after every permitted common sequence, no such finite experiment distinguishes them. Identifying them operationally is exact for that menu. Different hidden tapes, by contrast, disagree after some finite number of shifts. They survive the quotient by all possible tests. A distinction never expressed so far can still have a consequence.
+>“Never yet” and “never possible” produce different quotients. This is the decisive qualification to the categorical answer at turn 40.
+@CONCLUSION|Where the reduction stops|01–41
+!The most economical starting question is which substitutions preserve all the answers. The next question is whether those same substitutions remain invisible when the world acts.
+#The common structure
+In state compression we identify preparations subject to a test family. In identity we identify positions subject to common probes. In a history we identify routes subject to later experiments. In the gravitational proposal we identify trials with equal energy gaps and ask whether their geometric answers agree. The last identification is a physical hypothesis. The first three require their own admissible operations and exactness conditions.
+#What is irreducible here
+The formal minimum is a domain of alternatives, a relation of agreement for the available questions and a choice of what has to survive. For a working observer add access to probes and an update rule. For branching add a set of possible consequences. For a physical arrow add an asymmetric restriction on what can be recovered or which changes are permitted. For gravity add geometry, matter, comparison sensitivity and a law connecting them. The session found no proof that one binary relation entails this entire list.
+#The decisive fork
+If agreement on all already expressed relations must persist under every deterministic operation, the least closed record is already present. A deterministic operation cannot create a first separation from those data. If agreement need not persist, the witness to failure is a specific pair and a specific experiment. A hidden state, a distinguishable intervention, or a multivalued transition can account for it. The passive histories in the tape model cannot adjudicate among explanations.
+#The next experiment
+Give two positions equal profiles. Require the apparatus that selects the participant, every reference it retains and its final report to be part of the model. Compare two choices with the same initial apparatus. Permit only readouts invariant under simultaneous relabeling. If the choices are related by a symmetry of the whole preparation, any invariant final test agrees under equivariant dynamics. A proposed witness must identify precisely what breaks that symmetry. Then test whether the witness itself can be reset and whether the full preparation can recur.
+>The target is now specific. Exhibit an internally available distinction that both survives relabeling and rules out the reverse encounter under the same permitted operations. The three-cycle and reversible tape remain mandatory counterexamples to any universal claim based only on their visible records.

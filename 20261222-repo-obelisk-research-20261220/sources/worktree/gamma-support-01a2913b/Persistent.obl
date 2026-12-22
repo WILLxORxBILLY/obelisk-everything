@@ -1,0 +1,47 @@
+# Algebraic closure only. The guard must be applied before an action is taken.
+model Persistent {
+ port [A,B,C,D,M,N]
+ compare([[A,B],[C,D],[M,N]])
+}
+L = other(A,B)
+R = other(C,D)
+aa = other(B,D)
+ab = other(B,C)
+ad = other(B,R)
+ba = other(A,D)
+bb = other(A,C)
+bd = other(A,R)
+da = other(L,D)
+db = other(L,C)
+dd = other(L,R)
+maa = other(M,aa)
+mab = other(M,ab)
+mad = other(M,ad)
+mba = other(M,ba)
+mbb = other(M,bb)
+mbd = other(M,bd)
+mda = other(M,da)
+mdb = other(M,db)
+mdd = other(M,dd)
+case profiles = [aa,ab,ad,ba,bb,bd,da,db,dd,maa,mab,mad,mba,mbb,mbd,mda,mdb,mdd]
+read l0 = compare(A,profiles)
+read l1 = compare(B,profiles)
+read r0 = compare(C,profiles)
+read r1 = compare(D,profiles)
+read parL = other(l0,l1)
+read parR = other(r0,r1)
+
+read mode = compare(N,profiles)
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read u = other(unit,parR)
+read v = other(unit,parL)
+read requested = other(other(u,v),change(mode,change(u,v)))
+read visible = [u,v,requested]
+read nowBoth = change(u,v)
+read compressed = [u,v,nowBoth]
+read fullRecord = [l0,l1,r0,r1,mode]
+refute covers(visible,mode)
+q = compile(profiles,visible,[turn(A),turn(B),turn(C),turn(D)])
+prove compile(profiles,visible,[turn(A),turn(B),turn(C),turn(D)],18)
+prove covers(q,mode)
+prove reuse(profiles,q,[turn(A),turn(B),turn(C),turn(D)])

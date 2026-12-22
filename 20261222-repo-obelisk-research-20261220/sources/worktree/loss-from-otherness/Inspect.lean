@@ -1,0 +1,15 @@
+import Mathlib.Data.Set.Finite.Basic
+import Mathlib.Basic.Denumerable
+import Mathlib.Logic.Equiv.Sum
+#check Equiv.sumCompl
+#check Equiv.sumCompl_apply_inl
+#check Equiv.sumCompl_symm_apply_of_pos
+#check Set.infinite_coe_iff
+#check Set.Infinite.mono
+#check Set.Finite.induction_on
+#check Set.Finite.subset
+#check Set.finite_singleton
+#check Set.infinite_univ
+#check Set.Infinite.nonempty
+#check Set.infinite_range_of_injective
+#check nonempty_equiv_of_countable

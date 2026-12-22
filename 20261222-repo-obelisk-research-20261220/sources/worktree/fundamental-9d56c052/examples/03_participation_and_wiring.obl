@@ -1,0 +1,46 @@
+# 03: Metric-free shared-port commutator witnessing, quadratic Borel escape, star multiplicity & sovereign enactment
+model StarAndSharedPorts {
+  port [A = [1, 0], B = [0, 1], C = [1, 1]]
+  compare([[A, C], [B, C]])
+}
+
+# Fourth boundary port S attached at C to form a 3-star junction witness without altering the 3-node AC/BC star
+port S = port(1, -1)
+
+# Active 2-end lines on metric-free integer direction ports (CommRing Z, zero Euclidean inner product)
+line e_ac = line(A, C)
+line e_cb = line(C, B)
+line e_ca = line(C, A)
+line e_cs = line(C, S)
+line e_ba = line(B, A)
+
+# Witnessing junction [e_ac, e_cb] at shared port C:
+# - Common-port 3-star witness e_cs attaches to C -> omega = 0, sq = 0
+# - Off-port 3-triangle witness e_ba bridges {B, A} -> omega != 0, sq = omega^2 > 0
+w_star = witness(e_cs, e_ac, e_cb)
+w_tri  = witness(e_ba, e_ac, e_cb)
+
+# Paid quadratic compilation eliminates shared port C to form 2-end line {A, B} (cost = 1)
+line e_ab = compose(e_ac, e_cb)
+
+prove witness(e_cs, e_ac, e_cb)
+refute witness(e_ba, e_ac, e_cb)
+prove compose(e_ac, e_cb)
+refute compose(e_ac, e_ca)
+
+# A and B are distinct ports with identical comparison rows toward C; both graph turns produce the same 3-role triangle
+ab_diff_profile = other(A, B)
+g_left          = turn(C, A, compare)
+g_right         = turn(C, B, compare)
+
+# Sovereign 2-cell signed-word enactment ("two stay two" across independent cells, zero global wire table)
+word w_left    = word("XI")
+word w_mid     = word("ZX")
+word w_right   = word("IZ")
+word w_enacted = enact(w_left, w_mid, w_right)
+enacted_sign   = enact(w_enacted, "sign")
+
+# Anonymous terminal triangle cannot recover which outer leaf (A=0 vs B=1) participated
+read terminal_graph = [0, 0]
+read chosen_leaf    = [0, 1]
+refute covers(terminal_graph, chosen_leaf)

@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Complete Resolution of the Conditional Sibson $\alpha$-Mutual Information Chain-Rule Problem}
+\author{Obelisk Formal Verification Project}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We completely resolve the conditional Sibson $\alpha$-mutual information chain-rule problem posed in Section~6 of Esposito, Gastpar, and Issa~\cite{esposito2024sibson}: does any conditional variant $I_\alpha^\bullet(X,Y\mid Z)$ satisfy $I_\alpha(X,(Y,Z)) \le I_\alpha(X,Z) + I_\alpha^\bullet(X,Y\mid Z)$? For every finite $\alpha \in (0,1)\cup(1,\infty)$, the chain rule fails strictly—with unbounded multiplicative violation ratio—for all nine Section~6 divergence-minimization variants, the unminimized Markov R\'enyi divergence $D_\alpha(P_{XYZ}\|M_{XYZ})$, the difference $I_\alpha((X,Z),Y)-I_\alpha(Z,Y)$, $\mathbb{E}_{P_Z}[I_\alpha(X,Y\mid Z=z)]$, and even $\max_z I_\alpha(X,Y\mid Z=z)$. At $\alpha = \infty$, we establish a complete classification: $I_\infty^{Y\mid Z}$ (conditional maximal leakage) and $D_\infty(P_{XYZ}\|M_{XYZ})$ hold universally; an exact set of five variants $\{I_\infty^{YZ}, I_\infty^Z, I_\infty^{Z\mid Y}, I_\infty^Y, I_\infty^{Z\mid X}\}$ satisfies a sharp binary-$|X|$ dichotomy (holding for $|X|=2$ and failing for $|X|\ge 3$); and the remaining variants fail already at $|X|=2$. Under $X \perp Z$, $I_\alpha(X,(Y,Z)) \le I_\alpha(X,Z) + I_\alpha^{Y\mid Z}(X,Y\mid Z)$ holds for all $\alpha \in (0,1)\cup(1,\infty)\cup\{\infty\}$. All $29$ headline theorems are machine-checked in Lean~4.36.0 and verified in exact rational arithmetic.
+\end{abstract}
+
+\section{Introduction}
+Let $M_{XYZ}(x,y,z) := P_{X\mid Z}(x\mid z)P_{Y\mid Z}(y\mid z)P_Z(z)$ denote the Markov-chain distribution for $X - Z - Y$. Section~6 of~\cite{esposito2024sibson} introduces nine divergence-minimization candidates $I_\alpha^\bullet(X,Y\mid Z)$—namely $I_\alpha^{Y\mid Z}, I_\alpha^{X\mid Z}, I_\alpha^{Z}, I_\alpha^{Z\mid X}, I_\alpha^{X}, I_\alpha^{Z\mid Y}, I_\alpha^{Y}, I_\alpha^{YZ}, I_\alpha^{XZ}$—and asks whether any satisfies
+\begin{equation}
+\label{eq:chain}
+  I_\alpha(X,(Y,Z)) \le I_\alpha(X,Z) + I_\alpha^\bullet(X,Y\mid Z).
+\end{equation}
+(Note that~\cite{esposito2024sibson} v1 contained a typographical slip $I_\alpha(X,Y)$ in place of $I_\alpha(X,Z)$, corrected in v3; our witnesses refute both forms.)
+
+\section{Main Results}
+
+\begin{theorem}[Complete Refutation for Finite $\alpha \in (0,1)\cup(1,\infty)$]
+\label{thm:finite_alpha}
+For every $\alpha \in (0,1)\cup(1,\infty)$, inequality~\eqref{eq:chain} fails strictly on explicit $2\times 2\times 2$ discrete distributions for all nine divergence-minimization variants, the unminimized Markov R\'enyi divergence $D_\alpha(P_{XYZ}\|M_{XYZ})$, $I_\alpha((X,Z),Y)-I_\alpha(Z,Y)$, and $\mathbb{E}_{P_Z}[I_\alpha(X,Y\mid Z=z)]$. Furthermore, $\max_{z: P_Z(z)>0} I_\alpha(X,Y\mid Z=z)$ fails strictly for every $\alpha \in (0,1)$ on $2\times 2\times 2$ and for every $\alpha \in (1,\infty)$ on $3\times 2\times 2$, and the multiplicative ratio $(I_\alpha(X,(Y,Z)) - I_\alpha(X,Z))/D_\alpha(P_{XYZ}\|M_{XYZ})$ is unbounded above for every $\alpha \in (0,1)\cup(1,\infty)$.
+\end{theorem}
+
+\begin{theorem}[Exact Classification at $\alpha = \infty$]
+\label{thm:alpha_inf}
+At $\alpha = \infty$ on finite alphabets $(X,Y,Z)$:
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{Universal validity:} $I_\infty^{Y\mid Z}(X,Y\mid Z) = \max_{z:P_Z(z)>0} I_\infty(X,Y\mid Z=z)$ and $D_\infty(P_{XYZ}\|M_{XYZ})$ satisfy~\eqref{eq:chain} for all finite $(X,Y,Z)$.
+  \item \textbf{Sharp binary-$|X|$ dichotomy:} The exact five-variant set $\{I_\infty^{YZ}, I_\infty^{Z}, I_\infty^{Z\mid Y}, I_\infty^{Y}, I_\infty^{Z\mid X}\}$ satisfies~\eqref{eq:chain} for all $|X|=2$ and arbitrary finite $(Y,Z)$, and fails for all $|X|\ge 3$.
+  \item \textbf{Failure at $|X|=2$:} $I_\infty^{X\mid Z}$, $I_\infty^{X}$, $I_\infty^{XZ}$, $\mathbb{E}_{P_Z}[I_\infty(X,Y\mid Z=z)]$, and $I_\infty((X,Z),Y)-I_\infty(Z,Y)$ all fail~\eqref{eq:chain} already at $|X|=2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Independence Regime $X \perp Z$]
+\label{thm:indep}
+Whenever $P_{XZ} = P_X P_Z$, we have $I_\alpha(X,Z) = 0$ and $I_\alpha(X,(Y,Z)) \le I_\alpha(X,Z) + I_\alpha^{Y\mid Z}(X,Y\mid Z)$ for all $\alpha \in (0,1)\cup(1,\infty)\cup\{\infty\}$.
+\end{theorem}
+
+\section{Lean 4 Formalization and Exact Verification}
+
+All $29$ headline theorems are formalized in \texttt{lean/SibsonChainRule.lean} and compile cleanly under Lean~4.36.0 (\texttt{-j1 -M 8192 -DwarningAsError=true}) using exclusively \texttt{[propext, Classical.choice, Quot.sound]}:
+\begin{itemize}[leftmargin=2em]
+  \item Variational dominance bounds: \texttt{condYGivenZ\_le\_renyiDiv} and \texttt{cond*\_le\_markovDiv};
+  \item Finite-$\alpha$ refutations: \texttt{refute\_all\_alpha\_lt\_one}, \texttt{refute\_all\_variants\_alpha\_lt\_one}, \texttt{refute\_maxCond\_alpha\_lt\_one}, \texttt{witness\_alpha\_half}, \texttt{witness\_alpha\_two}, \texttt{witness\_alpha\_three}, \texttt{refute\_all\_alpha\_gt\_one}, \texttt{witness\_maxCond\_alpha\_two}, \texttt{refute\_maxCond\_all\_alpha\_gt\_one};
+  \item $\alpha = \infty$ classification and independence: \texttt{chain\_rule\_alpha\_inf\_Y\_given\_Z}, \texttt{chain\_rule\_alpha\_inf\_markovDiv}, \texttt{chain\_rule\_alpha\_inf\_binary\_X}, \texttt{refute\_alpha\_inf\_*}, \texttt{chain\_rule\_indep\_XZ}.
+\end{itemize}
+(The $\alpha=\infty$ theorems formalize the standard maximal-leakage expressions on finite alphabets directly.) Exact rational verification is provided in \texttt{scripts/reproduce\_finding.py} and \texttt{scripts/verify\_all\_exact.py}.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

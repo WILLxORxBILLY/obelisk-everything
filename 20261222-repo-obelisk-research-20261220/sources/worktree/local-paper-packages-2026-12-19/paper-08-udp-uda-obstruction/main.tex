@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Structural Obstruction Theorems Narrowing UDP/UDA Separations for $n$-Qubit Pauli Measurement Schemes}
+\author{Obelisk Formal Verification Project}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove four structural obstruction theorems narrowing any possible separation between universal unique determinedness among pure states (UDP) and among all states (UDA) for $n$-qubit Pauli measurement schemes with omitted support $T \subseteq V_n \setminus \{0\}$~\cite{quartic2026pauli}. First, via an exact quartic sum-of-squares (SOS) identity, every support with $|T| \le 2^{n-1}-1$ ($n \ge 3$) is universally UDA, and at the sharp boundary $|T| = 2^{n-1}$ every noncommuting support is strictly UDA while $e_4(A)=0$ holds if and only if $T$ is a pairwise-commuting affine $(n-1)$-dimensional isotropic coset; hence $\mathrm{UDP}\iff\mathrm{UDA}$ for all $|T| \le 2^{n-1}$ (closing $|T| \le 8$ at $n=4$). Second, $\mathrm{UDP}\iff\mathrm{UDA}$ holds for every (generally noncommuting) subset $T \subseteq \mathcal{C}(\mathcal{H})\setminus\{I\}$ of the centralizer $\mathcal{C}(\mathcal{H}) \cong M_2(\mathbb{C})^{\oplus 2^{n-1}}$ of any rank-$(n-1)$ stabilizer subgroup (size up to $2^{n+1}-1 = 31$ at $n=4$). Third, any separation requires an odd-size zero-sum subset in $T$ and a non-stabilizer pure witness. Fourth, $\mathrm{UDP}\iff\mathrm{UDA}$ holds exhaustively across all $32{,}768$ two-qubit supports. All algebraic cores are formalized in standalone Lean~4.36.0 and verified two independent ways.
+\end{abstract}
+
+\section{Introduction}
+For an $n$-qubit system ($d = 2^n$), a Pauli measurement scheme omitting $T \subseteq V_n \setminus \{0\}$ is universally UDP (resp.\ UDA) if every pure state $|\psi\rangle$ is uniquely determined among pure states (resp.\ among all quantum states) by the expectations $\operatorname{Tr}(P_u|\psi\rangle\langle\psi|)$ for $u \notin T$. Equivalently, failure of UDA corresponds to a nonzero Hermitian traceless operator $A \in \mathcal{V}_T = \mathrm{span}\{P_u : u \in T\}$ with $|\psi\rangle + A \ge 0$ (or $e_4(A) = 0$ in the quartic certificate framework of~\cite{quartic2026pauli}).
+
+\section{Main Results}
+
+\begin{theorem}[Sharp Size-Threshold Universal UDA]
+\label{thm:size}
+Let $n \ge 3$ and $d = 2^n$.
+\begin{enumerate}[label=(\alph*)]
+  \item Every omitted support $T$ with $|T| \le 2^{n-1}-1$ satisfies
+  \[
+    e_4(A) \ge \frac{d(d-2)}{8}\sum_{u\in T} a_u^4 + \frac{d}{2}\sum_{u<v,\,\omega(u,v)=0} a_u^2 a_v^2 > 0
+  \]
+  for all nonzero $A \in \mathcal{V}_T$, hence is universally UDA.
+  \item At $|T| = 2^{n-1}$, $e_4(A) \ge 0$ always, and $e_4(A) = 0$ for nonzero $A \in \mathcal{V}_T$ if and only if $T$ is a pairwise-commuting affine $(n-1)$-dimensional isotropic coset (which fails both UDP and UDA). Thus $\mathrm{UDP}\iff\mathrm{UDA}$ for all $|T| \le 2^{n-1}$.
+  \item More generally, universal UDA holds whenever every $u \in T$ lies in at most $m_1 = \frac{(d-2)(d-4)}{24}$ commuting zero-sum $4$-sets, every commuting pair lies in at most $m_2 = \frac{d-4}{4}$ commuting $4$-sets, and $T$ contains no commuting $2^{n-1}$-coset.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Noncommuting Centralizer Equivalence]
+\label{thm:centralizer}
+For every $n \ge 1$ and every rank-$(n-1)$ abelian stabilizer subgroup $\mathcal{H} \subset \mathcal{P}_n$, $\mathrm{UDP}\iff\mathrm{UDA}$ holds for every (commuting or noncommuting) omitted support $T \subseteq \mathcal{C}(\mathcal{H})\setminus\{I\}$ (up to size $2^{n+1}-1$).
+\end{theorem}
+
+\begin{theorem}[Parity Obstruction, Stabilizer Rigidity, and $n=2$ Dichotomy]
+\label{thm:parity}
+\begin{enumerate}[label=(\alph*)]
+  \item If $T$ contains no odd-size zero-sum subset over $\mathbb{F}_2^{2n}$, there exists $v \in V_n$ with $P_v A P_v = -A$ for all $A \in \mathcal{V}_T$, forcing $n_+(A) = n_-(A)$ and hence $\mathrm{UDP}\iff\mathrm{UDA}$.
+  \item For every stabilizer pure state $|\psi\rangle$, failure of UDA under $T$ implies failure of UDP under $T$.
+  \item Exhaustively across all $32{,}767$ nonempty two-qubit supports, $\mathrm{UDP}\iff\mathrm{UDA}$ ($191$ pairwise-anticommuting supports pass; $32{,}576$ fail).
+\end{enumerate}
+\end{theorem}
+
+\section{Lean 4 Formalization and Two-Way Verification}
+
+The algebraic and combinatorial cores are formalized in standalone \texttt{lean/P10\_UdpUdaObstruction.lean} (zero external imports) and compile cleanly under Lean~4.36.0 (\texttt{-DwarningAsError=true}) using only standard axioms:
+\begin{itemize}[leftmargin=2em]
+  \item \texttt{quartic\_fourset\_sos\_identity}, \texttt{quartic\_fourset\_sos\_nonneg}, \texttt{quartic\_fourset\_sos\_eq\_zero\_imp}, \texttt{quartic\_budget\_conservation}, \texttt{pair\_only\_fourset\_bound}, \texttt{n4\_size\_le7\_budget\_slack}, \texttt{n4\_boundary\_sos\_identity};
+  \item \texttt{walsh\_l1\_strict\_dominance}, \texttt{minkowski\_r3\_list}, \texttt{centralizer\_uda\_contradiction};
+  \item \texttt{parity\_symmetry\_udp\_iff\_uda}, \texttt{n2\_anticommuting\_e4\_positive}, \texttt{n2\_commuting\_pair\_e4\_zero}.
+\end{itemize}
+(The Pauli trace expansion and block-diagonalization of $\mathcal{C}(\mathcal{H}) \cong M_2(\mathbb{C})^{\oplus 2^{n-1}}$ are proved analytically and verified in \texttt{scripts/verify\_p10\_two\_way.py}.)
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

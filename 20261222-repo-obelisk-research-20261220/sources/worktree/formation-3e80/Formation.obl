@@ -1,0 +1,34 @@
+model Formation {
+ port [A,B]
+ compare = [[0,1],[1,0]]
+}
+z = other(A,A)
+a = other(A,z)
+b = other(B,z)
+c = turn(b,a)
+case all = [z,a,b,c]
+read raw = compare(b,all)
+read y = compare(a,all)
+read afterA = other(raw,y)
+read gap = other(raw,afterA)
+prove force(gap,0,y,0)
+prove force(gap,1,y,1)
+prove compile(all,raw,[turn(a)],4)
+prove reuse(all,[raw,afterA],[turn(a)])
+refute covers(raw,afterA)
+read bare = [compare(b,z),compare(b,a)]
+read silent = [compare(b,turn(a,z)),compare(b,turn(a,a))]
+read activeB = [compare(b,turn(b,a)),compare(b,turn(b,a))]
+read activeC = [compare(b,turn(c,a)),compare(b,turn(c,a))]
+read fixed = other(bare,bare)
+prove force(fixed,0,bare,"free")
+prove force(fixed,0,other(bare,silent),0)
+refute covers(activeB,bare)
+refute covers(activeC,bare)
+prove derive([silent],bare)
+read before = [compare(b,a),compare(b,b)]
+read middle = [compare(b,turn(a,a)),compare(b,turn(a,b))]
+read later = [compare(b,turn(a,turn(a,a))),compare(b,turn(a,turn(a,b)))]
+prove force(middle,1,later,"free")
+refute covers(middle,later)
+prove covers(before,later)

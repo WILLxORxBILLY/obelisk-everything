@@ -1,0 +1,26 @@
+model TwoFutures { case [r0,r1,r2,r3,r4,r5,r6,r7] }
+read unit = [1,1,1,1,1,1,1,1]
+read e01 = [0,0,0,0,0,0,0,0]
+read e02 = [1,1,0,0,1,0,0,1]
+read e03 = [1,0,0,1,0,0,1,1]
+read e04 = [0,1,1,1,0,1,0,1]
+read e12 = [1,1,1,1,1,1,1,1]
+read e13 = [0,1,1,0,1,1,0,0]
+read e14 = [1,1,1,0,0,1,0,1]
+read e23 = [1,1,1,1,1,1,1,1]
+read e24 = [0,1,0,1,1,1,1,0]
+read e34 = [1,1,1,1,1,1,1,1]
+read responseLR = e13
+read responseRL = other(e12,e13)
+read preservedLeftLR = other(e12,change(responseLR,other(e13,e23)))
+read preservedRightRL = other(e23,change(responseRL,other(e23,e12)))
+read preservedRightLR = responseLR
+read preservedLeftRL = responseRL
+prove force(unit,1,e12,1)
+prove force(unit,1,e23,1)
+prove force(unit,1,other(responseLR,e03),1)
+prove force(unit,1,other(responseRL,e03),0)
+prove force(unit,1,preservedLeftLR,1)
+prove force(unit,1,preservedRightLR,"free")
+prove force(unit,1,preservedLeftRL,"free")
+prove force(unit,1,preservedRightRL,1)

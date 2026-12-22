@@ -1,0 +1,28 @@
+model DelayedTurns {
+ port [p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11]
+ compare = [[0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 0, 1], [1, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1], [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1], [1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], [1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], [1, 1, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0]]
+}
+forward1 = turn(p11,p0,compare)
+forward2 = turn(p11,p1,forward1)
+forward3 = turn(p7,p0,forward2)
+forward4 = turn(p7,p1,forward3)
+forward5 = turn(p11,p6,forward4)
+forward6 = turn(p5,p6,forward5)
+forward7 = turn(p0,p1,forward6)
+forward8 = turn(p1,p0,forward7)
+forward9 = turn(p0,p1,forward8)
+forward10 = turn(p1,p0,forward9)
+forward11 = turn(p0,p1,forward10)
+forward12 = turn(p1,p0,forward11)
+reverse1 = turn(p11,p0,compare)
+reverse2 = turn(p11,p1,reverse1)
+reverse3 = turn(p7,p0,reverse2)
+reverse4 = turn(p7,p1,reverse3)
+reverse5 = turn(p11,p6,reverse4)
+reverse6 = turn(p5,p6,reverse5)
+reverse7 = turn(p1,p0,reverse6)
+reverse8 = turn(p0,p1,reverse7)
+reverse9 = turn(p1,p0,reverse8)
+reverse10 = turn(p0,p1,reverse9)
+reverse11 = turn(p1,p0,reverse10)
+reverse12 = turn(p0,p1,reverse11)

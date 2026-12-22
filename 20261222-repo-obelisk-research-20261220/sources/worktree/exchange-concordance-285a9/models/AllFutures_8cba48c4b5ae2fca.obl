@@ -1,0 +1,129 @@
+model AllFutures { case [s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11] }
+read x = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1]
+read y = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0]
+read u = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]
+read v = [1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0]
+read h = [0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1]
+read o = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read dx = change(h,other(o,x))
+read dy = change(h,other(o,y))
+read du = change(h,other(o,u))
+read dv = change(h,other(o,v))
+read moving = other(h,other(other(x,v),change(y,u)))
+read xt0 = x
+read xt1 = y
+read xt2 = other(y,dx)
+read xt3 = other(other(o,other(x,y)),dy)
+read xt4 = other(other(o,other(x,y)),dx)
+read xt5 = other(x,dy)
+read ut0 = u
+read ut1 = v
+read ut2 = other(v,du)
+read ut3 = other(other(o,other(u,v)),dv)
+read ut4 = other(other(o,other(u,v)),du)
+read ut5 = other(u,dv)
+read f0k0 = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1]
+read wf0k0 = other(f0k0,xt0)
+prove force(o,1,wf0k0,0)
+read f0k1 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0]
+read wf0k1 = other(f0k1,xt1)
+prove force(o,1,wf0k1,0)
+read f0k2 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]
+read wf0k2 = other(f0k2,ut0)
+prove force(o,1,wf0k2,0)
+read f0k3 = [1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0]
+read wf0k3 = other(f0k3,ut1)
+prove force(o,1,wf0k3,0)
+read f0k4 = [0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0]
+read wf0k4 = other(f0k4,moving)
+prove force(o,1,wf0k4,0)
+read f1k0 = [1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1]
+read wf1k0 = other(f1k0,ut2)
+prove force(o,1,wf1k0,0)
+read f1k1 = [0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0]
+read wf1k1 = other(f1k1,ut3)
+prove force(o,1,wf1k1,0)
+read f1k2 = [0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0]
+read wf1k2 = other(f1k2,xt2)
+prove force(o,1,wf1k2,0)
+read f1k3 = [0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1]
+read wf1k3 = other(f1k3,xt3)
+prove force(o,1,wf1k3,0)
+read f1k4 = [1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1]
+read wf1k4 = other(f1k4,other(o,moving))
+prove force(o,1,wf1k4,0)
+read f2k0 = [0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0]
+read wf2k0 = other(f2k0,xt4)
+prove force(o,1,wf2k0,0)
+read f2k1 = [1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0]
+read wf2k1 = other(f2k1,xt5)
+prove force(o,1,wf2k1,0)
+read f2k2 = [0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0]
+read wf2k2 = other(f2k2,ut4)
+prove force(o,1,wf2k2,0)
+read f2k3 = [0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1]
+read wf2k3 = other(f2k3,ut5)
+prove force(o,1,wf2k3,0)
+read f2k4 = [0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0]
+read wf2k4 = other(f2k4,moving)
+prove force(o,1,wf2k4,0)
+read f3k0 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]
+read wf3k0 = other(f3k0,ut0)
+prove force(o,1,wf3k0,0)
+read f3k1 = [1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0]
+read wf3k1 = other(f3k1,ut1)
+prove force(o,1,wf3k1,0)
+read f3k2 = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1]
+read wf3k2 = other(f3k2,xt0)
+prove force(o,1,wf3k2,0)
+read f3k3 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0]
+read wf3k3 = other(f3k3,xt1)
+prove force(o,1,wf3k3,0)
+read f3k4 = [1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1]
+read wf3k4 = other(f3k4,other(o,moving))
+prove force(o,1,wf3k4,0)
+read f4k0 = [0, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0]
+read wf4k0 = other(f4k0,xt2)
+prove force(o,1,wf4k0,0)
+read f4k1 = [0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1]
+read wf4k1 = other(f4k1,xt3)
+prove force(o,1,wf4k1,0)
+read f4k2 = [1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1]
+read wf4k2 = other(f4k2,ut2)
+prove force(o,1,wf4k2,0)
+read f4k3 = [0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0]
+read wf4k3 = other(f4k3,ut3)
+prove force(o,1,wf4k3,0)
+read f4k4 = [0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0]
+read wf4k4 = other(f4k4,moving)
+prove force(o,1,wf4k4,0)
+read f5k0 = [0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0]
+read wf5k0 = other(f5k0,ut4)
+prove force(o,1,wf5k0,0)
+read f5k1 = [0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1]
+read wf5k1 = other(f5k1,ut5)
+prove force(o,1,wf5k1,0)
+read f5k2 = [0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0]
+read wf5k2 = other(f5k2,xt4)
+prove force(o,1,wf5k2,0)
+read f5k3 = [1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0]
+read wf5k3 = other(f5k3,xt5)
+prove force(o,1,wf5k3,0)
+read f5k4 = [1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1]
+read wf5k4 = other(f5k4,other(o,moving))
+prove force(o,1,wf5k4,0)
+read f6k0 = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1]
+read wf6k0 = other(f6k0,xt0)
+prove force(o,1,wf6k0,0)
+read f6k1 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0]
+read wf6k1 = other(f6k1,xt1)
+prove force(o,1,wf6k1,0)
+read f6k2 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0]
+read wf6k2 = other(f6k2,ut0)
+prove force(o,1,wf6k2,0)
+read f6k3 = [1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0]
+read wf6k3 = other(f6k3,ut1)
+prove force(o,1,wf6k3,0)
+read f6k4 = [0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0]
+read wf6k4 = other(f6k4,moving)
+prove force(o,1,wf6k4,0)

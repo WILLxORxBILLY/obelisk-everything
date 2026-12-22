@@ -1,0 +1,16 @@
+# m is the proposition that some action merges reachable states.
+# The switch asks if an extension with m true can exist.
+model Tests { case [plain,raised] }
+read merge = [0,1]
+read emptyView = other(merge,merge)
+prove force(emptyView,0,merge,"free")
+prove force(merge,1,merge,1)
+prove force(merge,0,merge,0)
+prove force(merge,2,merge,"infeasible")
+# SAT for m, UNSAT for m AND (NOT m)
+refute switch(1,[[1,1,1]])
+prove switch(1,[[1,1,1],[-1,-1,-1]])
+# binary schedule 0=a, 1=b. Accept iff b occurred.
+rules = [[0,0,1,2],[1,1,1,2],[1,2,2,2],[2,1,2,2],[2,2,2,2]]
+prove decide(3,[0,0,1],rules,[2,1],[["",0],["0",0],["1",1],["11",1],["010",1],["000",0]])
+prove perp_inf(3,[0,0,1],rules,[2,1],[["","11"],["1","11"],["10","0110"]],1)

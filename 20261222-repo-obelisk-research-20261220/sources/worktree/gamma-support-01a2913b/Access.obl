@@ -1,0 +1,38 @@
+model Access {
+ case [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17]
+}
+read l0 = [1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1]
+read l1 = [0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+read r0 = [1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1]
+read r1 = [0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1]
+read mode = [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read requested = [0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+read unit = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+read blank = other(unit,unit)
+read dl = other(unit,other(l0,l1))
+read dr = other(unit,other(r0,r1))
+read doL = other(unit,dl)
+read doR = other(unit,dr)
+read chooseL0 = change(doL,l0)
+read chooseL1 = change(doL,l1)
+read chooseR0 = change(doR,r0)
+read chooseR1 = change(doR,r1)
+read leftForbidden = change(dl,other(unit,dr))
+read badL = change(doL,leftForbidden)
+read afterL0 = other(l0,chooseL1)
+read afterL1 = other(l1,chooseL0)
+read dL2 = change(afterL0,afterL1)
+read rightForbidden = change(dr,other(unit,dL2))
+read badR = change(doR,rightForbidden)
+read afterR0 = other(r0,chooseR1)
+read afterR1 = other(r1,chooseR0)
+read dR2 = change(afterR0,afterR1)
+read after = other(other(dL2,dR2),change(mode,change(dL2,dR2)))
+read err = other(after,mode)
+prove force(blank,0,badL,0)
+prove force(blank,0,badR,0)
+prove force(blank,0,dL2,1)
+prove force(blank,0,dR2,1)
+prove force(blank,0,err,0)
+refute covers(requested,mode)
+prove covers(after,mode)

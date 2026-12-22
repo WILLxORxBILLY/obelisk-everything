@@ -1,0 +1,6 @@
+model Check { case [w0,w1,w2,w3] }
+read x = [0, 0, 1, 1]
+read y = [0, 1, 0, 1]
+read unit = [1, 1, 1, 1]
+read g0 = other(x,unit)
+prove force(unit,1,other(g0,[1, 1, 0, 0]),0)

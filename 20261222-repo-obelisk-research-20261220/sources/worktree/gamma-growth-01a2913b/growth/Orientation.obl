@@ -1,0 +1,16 @@
+model Orientation {
+  port [A = [1, 0], B = [0, 1], C = [1, 1]]
+  compare([[A, B], [B, C]])
+}
+line ab = line(A, B)
+line ba = line(B, A)
+line bc = line(B, C)
+line ac = compose(ab, bc)
+case live = [ab, ba, ac]
+read at_a = compare(A, live)
+read at_b = compare(B, live)
+read at_c = compare(C, live)
+read both = [at_a, at_b, at_c]
+refute reuse(live, both, [compose(bc)])
+prove compose(ab, bc)
+refute compose(ba, bc)

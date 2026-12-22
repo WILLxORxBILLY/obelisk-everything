@@ -1,0 +1,23 @@
+model Clockless { case [s0,s1,s2,s3,s4,s5] }
+read own = [0, 0, 1, 1, 2, 2]
+read signal = [1, 2, 2, 0, 0, 1]
+read after = [0, 1, 1, 2, 2, 0]
+read peerAfter = [2, 2, 0, 0, 1, 1]
+read leftMoves = [0, 1, 0, 1, 0, 1]
+read rightMoves = [1, 0, 1, 0, 1, 0]
+read unlabelled = [2, 1, 0, 2, 1, 0]
+read exactlyOne = other(leftMoves,rightMoves)
+read bothMove = change(leftMoves,rightMoves)
+prove force(exactlyOne,1,bothMove,0)
+refute covers([own],after)
+refute covers([signal],peerAfter)
+prove covers([own,signal],after)
+prove covers([signal,own],peerAfter)
+read code0 = [0, 0, 0, 0, 0, 0]
+refute covers([own,code0],after)
+read code1 = [0, 0, 0, 1, 1, 0]
+refute covers([own,code1],after)
+read code2 = [1, 0, 0, 0, 0, 1]
+refute covers([own,code2],after)
+read code3 = [1, 0, 0, 1, 1, 1]
+refute covers([own,code3],after)

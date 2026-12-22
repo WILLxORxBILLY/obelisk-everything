@@ -1,0 +1,128 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.97in,right=0.97in,top=0.98in,bottom=0.96in,headsep=17pt,headheight=18pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,tikz,hyperref}
+\definecolor{ink}{HTML}{102C43}
+\definecolor{sea}{HTML}{006559}
+\definecolor{mint}{HTML}{008473}
+\definecolor{copper}{HTML}{AB4822}
+\definecolor{flame}{HTML}{CE5823}
+\definecolor{muted}{HTML}{435C70}
+\definecolor{grid}{HTML}{CAD9DF}
+\definecolor{pale}{HTML}{E8F5F1}
+\definecolor{cream}{HTML}{FBF2E7}
+\definecolor{blue}{HTML}{226ACC}
+\definecolor{plum}{HTML}{784CAA}
+\definecolor{rose}{HTML}{B42E64}
+\hypersetup{pdftitle={Obelisk | Can recursion force a silent other?},pdfsubject={A single rule for comparison and return},pdfpagemode=UseOutlines,colorlinks=true,linkcolor=sea}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.8pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.19}\renewcommand{\baselinestretch}{1.025}
+\makeatletter
+\def\ps@folio{\def\@oddhead{\vbox{\hbox to\textwidth{\color{sea}\sffamily\bfseries\small OBELISK\quad\color{muted}\mdseries SILENT OTHERS\hfill\hyperlink{one}{Generation}\quad/\quad\hyperlink{two}{Admission}\quad/\quad\hyperlink{three}{Seven}\quad/\quad\hyperlink{four}{Nine}}\vskip6pt\color{sea}\hrule height .7pt}}\let\@evenhead\@oddhead
+\def\@oddfoot{\vbox{\color{muted}\hrule height .35pt\vskip 6pt\hbox to\textwidth{\sffamily\small Research note\quad/\quad 17 December 2026\hfill\color{ink}\bfseries\thepage\quad/\quad4}}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{folio}
+\newcommand{\head}[4]{\clearpage\hypertarget{#1}{}\pdfbookmark[1]{#2. #3}{b#1}{\sffamily\small\bfseries\color{copper}#2\quad /\quad\MakeUppercase{#4}\par}\vspace{3pt}{\sffamily\bfseries\color{ink}\fontsize{21}{25}\selectfont\raggedright #3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\panel}[2]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#2}\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\law}[1]{\panel{pale}{\centering$\displaystyle #1$\par}}
+\newcommand{\trail}[1]{\par\vfill{\color{sea}\hrule height .5pt}\vspace{3pt}{\raggedright\small\color{muted}\textsf{\textbf{Proof record}}\enspace #1\par}}
+\newcommand{\captiontext}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\kpair}[2]{[#1,#2]}
+\begin{document}\color{ink}
+\newcommand{\D}{\mathrel{\sim}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\oR}{\mathcal O}
+\newcommand{\cl}{\mathcal L}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Span}{\operatorname{span}_{\Z}}
+\newcommand{\op}{\mathbin{\oplus_k}}
+\head{one}{01}{The One Layer Theorem}{What recursion generates}
+\textbf{A question can acquire a silent other in a single operation and still be unable to admit it as a probe.} The distinction matters because each new probe changes the tests that a parent pair must pass.
+
+\sub{What we grant}
+Take the repository's recursive rule. The comparison $B$ is symmetric and silent on the diagonal. A composite answers by disagreement,
+\law{B([a,b],p)=B(a,p)\oplus B(b,p).}
+This grants a particular reading of recursive otherness. No metric enters. Identify terms that agree on all original questions. By induction on probes they agree on every term. Call a profile active if it answers live somewhere. A silent other of $x$ is an active profile different from $x$ that answers silently against $x$.
+
+\sub{The obstruction survives arbitrary depth}
+Start with two mutually live questions $a,b$. The only profiles are zero and $a,b,[a,b]$. The three active profiles are pairwise live. Taking all three as original questions even gives each a parent pair. No further disagreement produces a silent other.
+
+\sub{Why four active profiles suffice}
+Choose any four distinct active original profiles. Test any target $x$, even a composite, against them. If two readings are silent, at least one of those originals differs from $x$. Otherwise three originals $a,b,c$ answer live. Then
+\law{B(x,[a,b])=B(x,[a,c])=0.}
+The two composites are active because their inputs differ. They differ from each other because $b$ and $c$ differ. At most one equals $x$. This proves the bound. Four pairwise live originals show that one layer can be necessary.
+
+\panel{cream}{In a finite completion of dimension $d$, every active question has $2^{d-1}-2$ silent others. Profiles form a binary vector space under disagreement. Pairing with an active target is a nonzero linear functional. Its kernel contains both zero and the target, which we exclude.}
+\trail{Lean checks \code{one\_layer} and the imported \code{Recursive.complete}. The finite count and sharp examples are written arguments. The bits describe responses. They add no spatial structure to the axiom.}
+
+\head{two}{02}{The Hub Theorem}{What can become a probe}
+\textbf{Once a covered system has a question live with every other question, every covered extension inside its completion keeps that property at the same question.} All parent pairs may be chosen again.
+
+\sub{The eligibility test}
+A frame is a triple in which exactly one member is silent at each designated probe. Equivalently each member is the disagreement of its two parents and those parents never fall silent together on a designated probe. Coverage means every designated question belongs to a frame. Assume nonempty, distinct designated profiles.
+
+Let $h$ be live with every other original. Every original frame contains $h$ because the probe $h$ requires a silent member. Thus each original $u\ne h$ has a mate $v=h+u$, writing $+$ for disagreement. The equality holds on every composite probe.
+
+\sub{Why changing parents fails}
+Fix an old $x\ne h$. Consider any proposed frame $x,y,z$ passing all old tests, allowing arbitrary recursive terms for $y,z$. At $h$, exactly one parent, say $y$, is silent. For every old pair $u,v$,
+\law{B(x,u)\oplus B(x,v)=1,\qquad B(y,u)\oplus B(y,v)=0.}
+Where $x$ is silent, $y$ must be live. Hence $y$ is live on both members of every pair. It agrees with $h$ everywhere. This forces the other parent to be $x+h$.
+
+Now admit $q$ silent with $h$. Unless $q=h$, some original $x\ne h$ is silent with $q$. So is $x+h$. Their only possible frame is silent in all three positions at $q$. Both questions lose coverage, regardless of any other additions.
+
+\sub{All possible extensions}
+\panel{pale}{Keep $h$ and the old pairs. Adjoin any collection of complete pairs $w,w+h$ with $B(h,w)=1$. These are exactly the fully covered extensions.}
+Necessity follows because $h$ stays the hub. Conversely each such triple passes at $h$ and every probe live with $h$, since its two nonhub readings then differ.
+\trail{Lean checks \code{rigid} and \code{hub\_lock}. The latter requires only the old nonhub questions to retain coverage on the old tests and the proposed probe. The classification follows in the text.}
+
+\head{three}{03}{The Two Extensions Theorem}{An exhaustive example}
+Take six questions $0,\ldots,5$ silent with themselves and their neighbors modulo six. Add $h$ live with all six. The frames are $h$ with the pairs $(0,3),(1,4),(2,5)$. A probe silent with $h$ reads both members of each pair alike. Record one reading per pair, in that order.
+
+\begin{center}
+\begin{tikzpicture}[x={(5.4cm,0cm)},y={(2.1cm,1.58cm)},z={(0cm,3.1cm)},font=\sffamily\bfseries]
+\foreach \i in {0,1}\foreach \j in {0,1}{
+\draw[blue,line width=1pt] (0,\i,\j)--(1,\i,\j);
+\draw[plum,line width=1pt] (\i,0,\j)--(\i,1,\j);
+\draw[sea,line width=1pt] (\i,\j,0)--(\i,\j,1);}
+\foreach \x/\y/\z/\c in {0/0/0/muted,1/1/1/ink,0/0/1/rose,0/1/0/rose,1/0/0/rose,0/1/1/copper,1/0/1/copper,1/1/0/copper}{
+\node[fill=\c,text=white,rounded corners=4pt,inner sep=5pt] at (\x,\y,\z) {\x\y\z};}
+\node[right=13pt] at (1,1,1) {hub};
+\node[left=13pt,muted] at (0,0,0) {zero};
+\end{tikzpicture}
+
+{\sffamily\small\color{blue} First bit $(0,3)$\qquad\color{plum} Second bit $(1,4)$\qquad\color{sea} Third bit $(2,5)$}
+
+{\sffamily\small\bfseries\color{copper} Two questions lose coverage\qquad\color{rose} Four questions lose coverage}
+\end{center}
+\captiontext{The three display directions encode independent changes of answers. Every code occurs. A zero bit identifies a pair whose only possible frame fails. For example, $101$ removes coverage of $1$ and $4$.}
+
+\sub{Why the larger extension still has a hub}
+There are sixteen profiles. The four generators $h,0,1,2$ suffice by the mate rule and are independent by testing on $h,0,1,2$ (among the last three only $0,2$ are live together). Eight profiles are live with $h$. Six already occur. The two remaining form one pair. We can add both or neither.
+
+\panel{cream}{The search tested all $2^9=512$ subsets of the remaining profiles, including zero. Four preserve coverage of the original seven. The two eight-question systems leave the newcomer uncovered. Only the original seven and the full nine with a hub cover everyone.}
+\trail{\code{audit.py} constructs the entire response space, recomputes frames for each extension, and separately tests all possible recursive parent pairs for the six silent others.}
+
+\head{four}{04}{The Disjoint Frames Theorem}{When nine is forced}
+\textbf{In a nonempty covered system of distinct profiles, every designated question has a designated silent other exactly when two frames share no member.}
+
+\sub{From generation to silence}
+Every question lies outside at least one of two disjoint frames. Its reading on that frame singles out exactly one silent member. This supplies a different active question.
+
+\sub{From silence to generation}
+Assume every question has a silent other. No question can occur in every frame. Indeed, a frame covering its silent other could not contain both. Suppose all frames meet pairwise. Two distinct frames share at most one member since any two members determine the third. Choose two meeting at $x$, and a third missing $x$. They must have the form
+\law{\{x,a,x+a\},\quad\{x,b,x+b\},\quad\{a,b,a+b\}.}
+Every frame meets all three, so it contains at least two points of their union, as the three have no common point. Its third point is their sum. By coverage all profiles lie in the span of $x,a,b$. But $x+a$ and $b$ agree on all three generators since $x,a,b$ are pairwise live. They therefore agree everywhere, contradicting the distinctness of the first two frames.
+
+\sub{Why the minimum is nine}
+If the only questions silent with $x$ were $x,y$, every frame would contain one of them. Any other $z$ belongs to a frame, where $y$ is silent with the chosen one and thus live with $z$. This makes $x,y$ identical. So each silent set has size at least three. The three silent sets of any frame partition all questions.
+
+At nine, coverage makes every silent set have size three. Joining distinct silent neighbors gives cycles. A frame tiles each cycle by consecutive triples, so lengths are multiples of three. A triangle repeats profiles. Only the nine-cycle survives. Conversely centers spaced three apart on that cycle give the required disjoint frames.
+
+\panel{pale}{The extra input can now be stated entirely in terms of production. Two parent pairs with their outputs share no question. Recursion alone leaves the hub systems possible.}
+\trail{Written proof. The minimum argument continues the Silent Counterpart Theorem in \code{parent-ambiguity/Parents.pdf}. The audit checks the examples. No claim of a forced physical interpretation is required.}
+\end{document}

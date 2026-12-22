@@ -1,0 +1,51 @@
+model Silent {
+ case [c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16,c17,c18,c19,c20]
+}
+read a0 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]
+read b0 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]
+read w5 = other(a0,b0)
+read w6 = change(a0,b0)
+read w7 = other(w5,w6)
+read s0 = w7
+read a1 = [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0]
+read b1 = [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0]
+read w11 = other(a1,b1)
+read w12 = change(a1,b1)
+read w13 = other(w11,w12)
+read s1 = w13
+read a2 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1]
+read b2 = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0]
+read w17 = other(a2,b2)
+read w18 = change(a2,b2)
+read w19 = other(w17,w18)
+read s2 = w19
+read a3 = [0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+read b3 = [0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+read w23 = other(a3,b3)
+read w24 = change(a3,b3)
+read w25 = other(w23,w24)
+read s3 = w25
+read a4 = [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0]
+read b4 = [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1]
+read w29 = other(a4,b4)
+read w30 = change(a4,b4)
+read w31 = other(w29,w30)
+read s4 = w31
+read a5 = [0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0]
+read b5 = [0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0]
+read w35 = other(a5,b5)
+read w36 = change(a5,b5)
+read w37 = other(w35,w36)
+read s5 = w37
+read a6 = [0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0]
+read b6 = [0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0]
+read w41 = other(a6,b6)
+read w42 = change(a6,b6)
+read w43 = other(w41,w42)
+read s6 = w43
+read orbit = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 15, 17, 16, 17]
+read orientation = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1]
+read ordered = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+prove covers([s0,s1,s2,s3,s4,s5,s6],orbit)
+refute covers([s0,s1,s2,s3,s4,s5,s6],ordered)
+prove covers([s0,s1,s2,s3,s4,s5,s6,orientation],ordered)

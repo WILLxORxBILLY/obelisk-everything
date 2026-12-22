@@ -1,0 +1,31 @@
+model Color { case [s0,s1,s2,s3,s4,s5,s6,s7,s8,s9] }
+read lip = [0, 1, 2, 3, 0, 5, 6, 7, 0, 0]
+read arrive = [3, 3, 0, 0, 0, 0, 0, 1, 1, 0]
+read answer = [3, 0, 2, 2, 2, 3, 0, 2, 2, 2]
+read encoded = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+prove covers([lip,encoded],answer)
+refute covers([lip],answer)
+read out0 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+read out1 = [1, 0, 1, 1, 1, 1, 0, 1, 1, 1]
+read p0 = [0, 1, 0, 1, 0, 1, 0, 1, 0, 0]
+read p1 = [0, 0, 1, 1, 0, 0, 1, 1, 0, 0]
+read p2 = [0, 0, 0, 0, 0, 1, 1, 1, 0, 0]
+read v0 = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+prove derive([p0,p1,p2,v0],out0)
+prove derive([p0,p1,p2,v0],out1)
+read code0 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+refute covers([lip,code0],answer)
+read code1 = [0, 0, 0, 0, 0, 0, 0, 1, 1, 0]
+refute covers([lip,code1],answer)
+read code2 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+refute covers([lip,code2],answer)
+read code3 = [0, 0, 0, 0, 0, 0, 0, 1, 1, 0]
+refute covers([lip,code3],answer)
+read code4 = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+prove covers([lip,code4],answer)
+read code5 = [1, 1, 0, 0, 0, 0, 0, 1, 1, 0]
+refute covers([lip,code5],answer)
+read code6 = [1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+prove covers([lip,code6],answer)
+read code7 = [1, 1, 0, 0, 0, 0, 0, 1, 1, 0]
+refute covers([lip,code7],answer)

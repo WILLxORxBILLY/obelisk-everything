@@ -1,0 +1,7 @@
+model Repair70 { case [w0,w1,w2,w3] }
+read x = [0,0,1,1]
+read z = [0,1,0,1]
+read unit = [1,1,1,1]
+read high = other(unit,change(x,z))
+read errhigh = other(high,[1,1,1,0])
+prove force(unit,1,errhigh,0)

@@ -1,0 +1,36 @@
+model Tile {
+ port [A,B]
+ compare([[A,B]])
+}
+Z = other(A,A)
+C = other(A,B)
+case profiles = [Z,A,B,C]
+t1n0 = turn(B,turn(A,Z))
+t2n0 = turn(B,turn(A,t1n0))
+t3n0 = turn(B,turn(A,t2n0))
+t1n1 = turn(B,turn(A,A))
+t2n1 = turn(B,turn(A,t1n1))
+t3n1 = turn(B,turn(A,t2n1))
+t1n2 = turn(B,turn(A,B))
+t2n2 = turn(B,turn(A,t1n2))
+t3n2 = turn(B,turn(A,t2n2))
+t1n3 = turn(B,turn(A,C))
+t2n3 = turn(B,turn(A,t1n3))
+t3n3 = turn(B,turn(A,t2n3))
+read first = [compare(B,t1n0),compare(B,t1n1),compare(B,t1n2),compare(B,t1n3)]
+read second = [compare(A,t1n0),compare(A,t1n1),compare(A,t1n2),compare(A,t1n3)]
+read x = [compare(B,t3n0),compare(B,t3n1),compare(B,t3n2),compare(B,t3n3)]
+read y = [compare(A,t3n0),compare(A,t3n1),compare(A,t3n2),compare(A,t3n3)]
+read a = compare(B,profiles)
+read b = compare(A,profiles)
+read const = [1,1,1,1]
+read test = other(first,other(a,b))
+read test2 = other(second,a)
+read test3 = other(x,a)
+read test4 = other(y,b)
+prove force(const,1,test,0)
+prove force(const,1,test2,0)
+prove force(const,1,test3,0)
+prove force(const,1,test4,0)
+prove perp([first,second])
+prove build([a,b],[first,second],0)

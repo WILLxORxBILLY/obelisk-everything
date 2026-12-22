@@ -1,0 +1,14 @@
+model Support { case [sameZero,sameOne,mixedA,mixedB] }
+read group = [0,0,1,1]
+read a = [0,1,0,1]
+read b = [0,1,1,0]
+read parity = other(a,b)
+prove force(group,0,a,"free")
+prove force(group,0,b,"free")
+prove force(group,1,a,"free")
+prove force(group,1,b,"free")
+prove force(group,0,parity,0)
+prove force(group,1,parity,1)
+prove covers(group,parity)
+refute covers(a,parity)
+refute covers(b,parity)

@@ -1,0 +1,12 @@
+import QMinusSOS
+
+#print axioms P10QMinusSOS.idempotent_sos_identity
+#print axioms P10QMinusSOS.idempotent_sos_nonneg
+#print axioms P10QMinusSOS.qminus_srg_from_gauss_sum
+#print axioms P10QMinusSOS.qminus_pred_bose_mesner_idempotent
+#print axioms P10QMinusSOS.qminus_q0_exact_decomposition
+#print axioms P10QMinusSOS.qminus_all_255_block_sizes
+#print axioms P10QMinusSOS.qminus_H27_exact_idempotent
+#print axioms P10QMinusSOS.qminus_H28_exact_idempotent
+#print axioms P10QMinusSOS.general_n_qminus_algebra
+#print axioms P10QMinusSOS.n4_qminus_exact_margin_116_17

@@ -1,0 +1,19 @@
+model Trace {
+ case [c0,c1,c2,c3,c4,c5,c6,c7,c8]
+}
+read unit = [1, 1, 1, 1, 1, 1, 1, 1, 1]
+read ao = [0, 0, 0, 1, 1, 1, 1, 1, 1]
+read ap = [0, 0, 0, 1, 1, 1, 0, 0, 0]
+read bo = [0, 1, 1, 0, 1, 1, 0, 1, 1]
+read bp = [0, 1, 0, 0, 1, 0, 0, 1, 0]
+read resultO = other(other(ao,bo),change(ao,bo))
+read resultP = other(ap,bp)
+read expectedO = [0, 1, 1, 1, 1, 1, 1, 1, 1]
+read expectedP = [0, 1, 0, 1, 0, 1, 0, 1, 0]
+read err12 = other(resultO,expectedO)
+prove force(unit,1,err12,0)
+read err14 = other(resultP,expectedP)
+prove force(unit,1,err14,0)
+refute covers(resultP,resultO)
+refute covers(resultO,resultP)
+prove covers([ao,ap,bo,bp],[resultO,resultP])
