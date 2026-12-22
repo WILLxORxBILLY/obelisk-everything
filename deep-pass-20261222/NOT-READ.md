@@ -196,109 +196,109 @@ Other things that were not read are listed at the end of `WRITE-UP.md`.
 | `H-older-docs-002` | yes |  |
 | `H-older-docs-003` | yes | All 3947 pack lines read. Deduplicated paragraphs (notably CANON.md's theory table and Will's quoted words) are not in the pack. No Lean rerun. |
 | `H-older-docs-004` | yes |  |
-| `H-older-docs-005` | not read yet |  |
+| `H-older-docs-005` | yes |  |
 | `H-older-docs-006` | yes |  |
-| `H-older-docs-007` | not read yet |  |
-| `H-older-docs-008` | not read yet |  |
-| `H-older-docs-009` | not read yet |  |
-| `H-older-docs-010` | not read yet |  |
-| `H-older-docs-011` | not read yet |  |
-| `H-older-docs-012` | not read yet |  |
-| `H-older-docs-013` | not read yet |  |
-| `H-older-docs-014` | not read yet |  |
-| `H-older-docs-015` | not read yet |  |
-| `H-older-docs-016` | not read yet |  |
-| `H-older-docs-017` | not read yet |  |
-| `H-older-docs-018` | not read yet |  |
-| `H-older-docs-019` | not read yet |  |
-| `H-older-docs-020` | not read yet |  |
-| `H-older-docs-021` | not read yet |  |
-| `H-older-docs-022` | not read yet |  |
-| `H-older-docs-023` | not read yet |  |
-| `H-older-docs-024` | not read yet |  |
-| `H-older-docs-025` | not read yet |  |
-| `H-older-docs-026` | not read yet |  |
-| `H-older-docs-027` | not read yet |  |
-| `H-older-docs-028` | not read yet |  |
-| `H-older-docs-029` | not read yet |  |
-| `H-older-docs-030` | not read yet |  |
-| `H-older-docs-031` | not read yet |  |
-| `H-older-docs-032` | not read yet |  |
-| `H-older-docs-033` | not read yet |  |
-| `H-older-docs-034` | not read yet |  |
-| `H-older-docs-035` | not read yet |  |
-| `H-older-docs-036` | not read yet |  |
-| `H-older-docs-037` | not read yet |  |
-| `H-older-docs-038` | not read yet |  |
-| `H-older-docs-039` | not read yet |  |
-| `H-older-docs-040` | not read yet |  |
-| `H-older-docs-041` | not read yet |  |
-| `H-older-docs-042` | not read yet |  |
-| `I-older-rest-000` | not read yet |  |
-| `I-older-rest-001` | not read yet |  |
-| `I-older-rest-002` | not read yet |  |
-| `I-older-rest-003` | not read yet |  |
-| `I-older-rest-004` | not read yet |  |
-| `I-older-rest-005` | not read yet |  |
-| `I-older-rest-006` | not read yet |  |
-| `I-older-rest-007` | not read yet |  |
-| `I-older-rest-008` | not read yet |  |
-| `I-older-rest-009` | not read yet |  |
-| `I-older-rest-010` | not read yet |  |
-| `I-older-rest-011` | not read yet |  |
-| `I-older-rest-012` | not read yet |  |
-| `I-older-rest-013` | not read yet |  |
-| `I-older-rest-014` | not read yet |  |
-| `I-older-rest-015` | not read yet |  |
-| `I-older-rest-016` | not read yet |  |
-| `I-older-rest-017` | not read yet |  |
-| `I-older-rest-018` | not read yet |  |
-| `I-older-rest-019` | not read yet |  |
-| `I-older-rest-020` | not read yet |  |
-| `I-older-rest-021` | not read yet |  |
-| `I-older-rest-022` | not read yet |  |
-| `I-older-rest-023` | not read yet |  |
-| `I-older-rest-024` | not read yet |  |
-| `I-older-rest-025` | not read yet |  |
-| `I-older-rest-026` | not read yet |  |
-| `I-older-rest-027` | not read yet |  |
-| `I-older-rest-028` | not read yet |  |
-| `I-older-rest-029` | not read yet |  |
-| `I-older-rest-030` | not read yet |  |
-| `I-older-rest-031` | not read yet |  |
-| `I-older-rest-032` | not read yet |  |
-| `I-older-rest-033` | not read yet |  |
-| `I-older-rest-034` | not read yet |  |
-| `I-older-rest-035` | not read yet |  |
-| `I-older-rest-036` | not read yet |  |
-| `I-older-rest-037` | not read yet |  |
-| `I-older-rest-038` | not read yet |  |
-| `I-older-rest-039` | not read yet |  |
-| `I-older-rest-040` | not read yet |  |
-| `I-older-rest-041` | not read yet |  |
-| `I-older-rest-042` | not read yet |  |
-| `I-older-rest-043` | not read yet |  |
-| `I-older-rest-044` | not read yet |  |
-| `I-older-rest-045` | not read yet |  |
-| `I-older-rest-046` | not read yet |  |
-| `I-older-rest-047` | not read yet |  |
-| `I-older-rest-048` | not read yet |  |
-| `I-older-rest-049` | not read yet |  |
-| `I-older-rest-050` | not read yet |  |
-| `I-older-rest-051` | not read yet |  |
-| `I-older-rest-052` | not read yet |  |
-| `I-older-rest-053` | not read yet |  |
-| `I-older-rest-054` | not read yet |  |
-| `I-older-rest-055` | not read yet |  |
-| `I-older-rest-056` | not read yet |  |
-| `I-older-rest-057` | not read yet |  |
-| `I-older-rest-058` | not read yet |  |
-| `I-older-rest-059` | not read yet |  |
-| `I-older-rest-060` | not read yet |  |
-| `I-older-rest-061` | not read yet |  |
-| `I-older-rest-062` | not read yet |  |
-| `I-older-rest-063` | not read yet |  |
-| `I-older-rest-064` | not read yet |  |
+| `H-older-docs-007` | yes | All 5,303 lines read. Pasted equations are badly flattened. Files the pack points to (advisor and ChatGPT transcripts, fold-study source, Lean files, screenshots) are not in it. |
+| `H-older-docs-008` | yes |  |
+| `H-older-docs-009` | yes | Whole pack read. Referenced files outside the pack (C-040, C-045, C-049, Lean proof, scripts) not opened. |
+| `H-older-docs-010` | yes |  |
+| `H-older-docs-011` | yes | All pack lines were displayed; repetitive Python tracebacks yielded no claims. Chat turn files, v3 theory and rulings are not in the pack. |
+| `H-older-docs-012` | yes | Nothing in the pack skipped. The pack itself removes repeated paragraphs; proofs and scores were not re-run. |
+| `H-older-docs-013` | yes | All pack lines read. The ledger itself truncates most messages; part 2 is in another pack. |
+| `H-older-docs-014` | yes | All pack lines read. Ledger replies are truncated at source and ledger part 1/2 is not in this pack. No proofs or tests were rerun. |
+| `H-older-docs-015` | yes |  |
+| `H-older-docs-016` | yes |  |
+| `H-older-docs-017` | yes |  |
+| `H-older-docs-018` | yes |  |
+| `H-older-docs-019` | yes |  |
+| `H-older-docs-020` | yes | All 5461 pack lines read. Sources the ledgers cite (capsules, turn records, message archive, v4 README and TAGS.md) are outside the pack and were not opened. |
+| `H-older-docs-021` | yes | Every pack line read. Ledger quote headers missing from pack; v3-relation.md source partly checked for dates. Cited external literature and Billy's archive not verified. |
+| `H-older-docs-022` | yes | All 5,721 pack lines read. Cited outside papers were not checked. |
+| `H-older-docs-023` | yes | Whole pack read. Cited papers not opened. Note A and BRIEF-3 (outside pack) only partly opened, to date quotes. |
+| `H-older-docs-024` | yes |  |
+| `H-older-docs-025` | yes |  |
+| `H-older-docs-026` | yes |  |
+| `H-older-docs-027` | yes |  |
+| `H-older-docs-028` | yes | All 2,898 pack lines read. Linked files outside the pack were not opened; no code run or proof re-checked. All claims labelled ai; Will's words appear only as quotes inside AI documents. |
+| `H-older-docs-029` | yes |  |
+| `H-older-docs-030` | yes | Nothing skipped. Long Lean, Rust and reference blocks were read but not verified line by line. No pack code was run. |
+| `H-older-docs-031` | yes | Every pack line read. The pack itself omits repeated paragraphs and many formulas; nothing was run or rechecked. |
+| `H-older-docs-032` | yes |  |
+| `H-older-docs-033` | yes | Nothing skipped. No code run or proofs rechecked. |
+| `H-older-docs-034` | yes |  |
+| `H-older-docs-035` | yes | All pack lines read. Not opened: source paragraphs the pack removed as repeats, and files it only points to (FORMAL-MODEL, THE-SPACE, DECISIONS, pass 4 reports). No citations or proofs rechecked. |
+| `H-older-docs-036` | yes | All pack lines read. Cited papers, code and files pointed to outside the pack were not checked. |
+| `H-older-docs-037` | yes |  |
+| `H-older-docs-038` | yes | Nothing skipped. Files the pack points to (THE-SPACE, PROOF-DYNAMICS, DECISIONS, the obelisk-theory zip) are not in it. |
+| `H-older-docs-039` | yes |  |
+| `H-older-docs-040` | yes | All 3,226 pack lines read. No code run; numbers and citations not rechecked. Report and claims: /home/user/obelisk-everything/deep-pass-20261222/reports/H-older-docs-040.md, /home/user/obelisk-everything/deep-pass-20261222/claims/H-older-docs-040.jsonl |
+| `H-older-docs-041` | yes | Every pack line was read. The pack omits repeated paragraphs and many approval-row verbatim blocks, so those were not assessed. |
+| `H-older-docs-042` | yes | All pack lines read. The pack itself shows only headings for most APPROVALS verbatim blocks; named model files and conjecture bodies are not in it. |
+| `I-older-rest-000` | no | The TOML v1.1.0 specification (pack lines 2381-3238, an outside document) was only keyword-searched. Everything else was read. |
+| `I-older-rest-001` | yes | Whole pack read. The pack itself omits repeated paragraphs (some quoted Billy lines in seal files), and cited sources (WILL-WORDS, SYSTEM-BOUNDARY, MODEL.md, PROOF) are not in it. |
+| `I-older-rest-002` | yes | Nothing skipped; every pack line was read. The pack itself had repeated paragraphs removed. Nothing was taken from alpha.md (personal essay). No proofs or numbers rechecked. |
+| `I-older-rest-003` | yes | All lines read; long runs of near-identical Lean axiom-check rows were skimmed, not checked one by one. |
+| `I-older-rest-004` | yes | Every pack line was read; no scripts run or mathematics checked. |
+| `I-older-rest-005` | no | All 4710 lines paged; skimmed unit-test ok lists, repeated tracebacks, criteria and timing/landing tables, node test log. Note: reader 004 shares scratchpad folder "w"; our mk.py files collided and I ran theirs once, so check I-older-rest-004.jsonl. |
+| `I-older-rest-006` | yes | All pack lines were read, but long runs of test 'ok' lines and numeric tables (landing maps, scan and timing outputs) were only skimmed. No numbers, proofs or Lean builds were rerun. Files written: /home/user/obelisk-everything/deep-pass-20261222/claims/I-older-rest-006.jsonl and reports/I-older-rest-006.md. |
+| `I-older-rest-007` | no | All lines were paged through in order, but long runs of output rows (axiom reports, simulation JSON, blob hashes, timings, closed-form tables) were only skimmed. |
+| `I-older-rest-008` | yes | All lines were displayed; long numeric tables, repeated test and build logs, tracebacks and near-identical JSON rows were skimmed. |
+| `I-older-rest-009` | no | Read lines 1-450 verbatim. The rest was read with repeated rows removed (after masking paths, times, hashes) and very long rows cut at about 900 characters, mostly checker error lists and git status entries. |
+| `I-older-rest-010` | no | All lines displayed, but long repeated runs were only skimmed: test-pass listings, hash and token-index lists, repeated tracebacks, and the corpus count's stand tables (count-output files, rerun output). |
+| `I-older-rest-011` | no | All lines paged through, but skimmed: corpus-count per-stand rows, register fingerprint hash lists, repeated unittest tracebacks, long embedded check output in test logs, Lean axiom name lists. |
+| `I-older-rest-012` | no | All lines were displayed, but long repeated test tracebacks, hash lists and large numeric tables (population runs, neighbour-map height tables, own-target settings, timing rows) were skimmed, not checked row by row. |
+| `I-older-rest-013` | yes | All lines read; long numeric tables (planning targets, probe and simulation outputs, Fisher table, syntax-tree diff) skimmed without row checks. Several RESULTS files are absent or header-only in the pack. Nothing was run. |
+| `I-older-rest-014` | no | Went through all lines in order, but skimmed long repetitive output: pilot plan tables, mixed and drift probe rows, timescale output, test listings, hash fingerprints, repeated register diff/refusal dumps, and the long assertion dump in register-guard output 30. |
+| `I-older-rest-015` | no | Test logs (pack lines 301-2330) reduced to unique lines, repeats skimmed; repeated register-check dumps and tracebacks (about lines 2870-3385) and rule-floor result tables and progress rows (about 3650-4182) skimmed. |
+| `I-older-rest-016` | yes | All lines read in order; long runs of numeric output rows (run outputs, tally tables, smoke-test and detection-arm rows) were skimmed. |
+| `I-older-rest-017` | no | All 5522 lines were loaded, but long number tables were skimmed, not checked row by row: squeeze output, #82 and #87 calibration, score and tally dumps, and about 900 rows of #87 planning output. |
+| `I-older-rest-018` | no | All 5011 lines were paged through, but long output-row tables (about lines 906-2204), long one-line JSON rows, test-pass listings, repeated verdict boilerplate and per-stand score tables were skimmed, not read row by row. |
+| `I-older-rest-019` | no | All lines were loaded in order; long run tables, call-costing output and simulation scripts (runs85-output.txt, predictions93.md appendix code and tables) were skimmed, not checked. |
+| `I-older-rest-020` | no | Read in order to the end, but skimmed the long numeric tables in the rate-measurability run, review-rerun, wiring and score outputs, and the look-counting rule86 script output. |
+| `I-older-rest-021` | no | Skipped repeated per-stand and step-0 rows of synthetic dry-run output between pack lines 3800 and 4500; read the headline verdict lines there. Everything else read. |
+| `I-older-rest-022` | no | Test, checker and statement-check logs (outputs/01 to 56, about pack lines 1133-3970) were skimmed through a de-duplicated view: hash lines, most traceback lines and repeats dropped, long lines cut. Some raw portions were never opened. Prose documents and old theory text were read. |
+| `I-older-rest-023` | no | Test logs and tracebacks skimmed; pack lines about 2226-2720 only partly viewed (truncated); axiom listings (about 2935-3759) scanned by name; Lean proof bodies in the nine-results record skimmed. |
+| `I-older-rest-024` | no | Read the whole pack in order, but skimmed the list of 291 script paths (ratchet-import-check/scripts.txt) and the repeated path lines and long test trace in ratchet-verify/scripts.txt. |
+| `I-older-rest-025` | no | Whole pack paged through in order, but skimmed: repeated test tracebacks, start-key number lists in the two pins files, test-log output and repeated dry-run report cells. Quotes checked against pack text only, not repo files. |
+| `I-older-rest-026` | yes | Whole pack read. Files it cites were not opened. |
+| `I-older-rest-027` | yes | All lines read; the 102-source list and Lean check tables (repetitive rows) were skimmed. Many Billy message-log entries have headers but no text in this pack; I did not check the source files for it. |
+| `I-older-rest-028` | yes | No pack lines skipped. Lean sources and primary records behind the quoted words were not opened. |
+| `I-older-rest-029` | yes | Every line read; Lean proof bodies in TentVolume.partial.lean.txt skimmed, not checked. Billy quotes not verified against original transcripts or ledger. |
+| `I-older-rest-030` | yes |  |
+| `I-older-rest-031` | yes | All pack lines read, including hash lists. Part 2 of the source file is not in this pack. No mathematics rerun or checked. |
+| `I-older-rest-032` | yes |  |
+| `I-older-rest-033` | yes | All lines were read; long numeric output tables and source lists were read quickly. Cited scripts and Lean files are not in the pack; nothing was rerun or checked against literature. Claim quotes were extracted from the source files by script. |
+| `I-older-rest-034` | no | All lines were loaded, but I skimmed the Schrödinger book OCR (about pack lines 2831-5933) and long numeric output rows (p12 outputs, p13 and p16 tables). No scripts run, no proofs rechecked. |
+| `I-older-rest-035` | yes | All lines read. Long verification tables and Lean result rows were only lightly mined. Cited outside files and Lean sources are not in the pack and were not checked. |
+| `I-older-rest-036` | no | All 914 pack lines loaded; only the repetitive 105-error list in check_proofs-before.txt was skimmed. Files the pack points to (HANDOFF, AGENDA, decisions ledger, approvals, off-repo notes) were not opened. |
+| `I-older-rest-037` | no | The 574 lint warnings and their help text were counted by type, not read one by one. Standard-axiom report rows were read as compacted lists of names. Part 2 of the log is not in this pack. |
+| `I-older-rest-038` | no | Pack lines 1-613 (repeated Lean axiom-check rows and build warnings) were skimmed, not checked row by row. Everything after that was read. |
+| `I-older-rest-039` | yes |  |
+| `I-older-rest-040` | yes | All 4031 lines read. Verdict tables, hash and theorem-name lists were not turned into claims. Cited files outside the pack not opened; no scripts or proofs run. |
+| `I-older-rest-041` | yes |  |
+| `I-older-rest-042` | yes | Skimmed: numeric log outputs, the claims-register row diff, file hashes and build receipts. |
+| `I-older-rest-043` | yes | All lines read; long hash tables, axiom lists and register row dumps were passed over quickly. No code, Lean or numbers were run or checked. |
+| `I-older-rest-044` | yes | Every line was read; long repetitive test-log rows were read only for their pattern. Many source lines are themselves cut with '...'. |
+| `I-older-rest-045` | no | Skimmed the long run of near-identical baseline findings rows (findings-a07f-9df29e18.txt, pack lines about 1224-1689); did not check each row. No scripts run, no mathematics verified. |
+| `I-older-rest-046` | no | Checker outputs (pack lines 3-1030): first 250 lines read in full; the rest only through scripted ruling counts, non-repeating lines and a diff of the two files. Lines 1031-2005 read fully. No linked files opened, no checks rerun. |
+| `I-older-rest-047` | no | All of the pack was paged through in order, but the long drift-check rows (drift-before.txt), register-compare rows and numeric tables were skimmed, not checked row by row. |
+| `I-older-rest-048` | no | Every line was displayed in order, but the long repetitive rows in the two drift-before logs and the apply-log were skimmed, not read word for word. |
+| `I-older-rest-049` | yes | All 2689 lines were displayed; long script-output logs and review-log tables were skimmed. Scripts were not run. Files: /home/user/obelisk-everything/deep-pass-20261222/claims/I-older-rest-049.jsonl and /home/user/obelisk-everything/deep-pass-20261222/reports/I-older-rest-049.md |
+| `I-older-rest-050` | no | Every line of the pack was displayed, but long runs of sweep and check-output rows (mainly in the 05 and 06 documents) were skimmed, not checked. No scripts run. Some Billy quotes are second-hand, inside AI files. |
+| `I-older-rest-051` | no | Long numeric rows were only skimmed: interior-field A/*.txt, B/s_*.txt, d3_*.txt, earr_sharp_*.txt and W/ band lines. Two rows in W/c3_48.txt are truncated in the pack. |
+| `I-older-rest-052` | no | Over 1,000 similar sweep rows summarised by script and sampled, not read line by line; the four m_*.txt state grids and ser_.txt series checked only for ranges and end values. |
+| `I-older-rest-053` | no | Rows not read one by one: about 250 lines, both older-format files and one short file read; all 30 files then parsed by script into status runs. Values inside long runs were not inspected. Claims and report are in /home/user/obelisk-everything/deep-pass-20261222/claims/I-older-rest-053.jsonl and reports/I-older-rest-053.md. |
+| `I-older-rest-054` | no | All read in order, but long runs of similar rows were only skimmed: gain-sweep numbers, module audit, usage, classification and import tables, formula-checker plant rows. No proofs or numbers rechecked. |
+| `I-older-rest-055` | no | Read through the whole pack, but only skimmed long repetitive checker-output rows (pass lines, dimension tables, eigenvalue and Lean axiom lines). |
+| `I-older-rest-056` | no | Skimmed repeated hash/cmp output rows in experiment-path-provenance.md. The pack's final file, compiler-contract.md, ends mid-sentence. |
+| `I-older-rest-057` | yes | All lines read; long numeric tables (GEOMETRY.md, brand, board and Minneapolis moment tables) and repeated story text were skimmed. No numbers checked. Files: claims/I-older-rest-057.jsonl and reports/I-older-rest-057.md under /home/user/obelisk-everything/deep-pass-20261222/. |
+| `I-older-rest-058` | yes | All lines read; web-page menu and news-sidebar lines only skimmed. Referenced THEORY.md, CURRENT-POSITION.md, APPROVALS.jsonl, MAP.json files and scripts are not in the pack. |
+| `I-older-rest-059` | yes | All lines read. Skimmed: fetched FBI/Senate web pages (no Obelisk content, no claims; themselves truncated copies) and long path tables in the inventory. No files outside the pack opened; no proofs checked. |
+| `I-older-rest-060` | yes | All lines were displayed. Skimmed, not checked row by row: register and locator tables, signature and ontology inventories, path lists, reading-path table, reference list, hash tables. CURRENT-POSITION.md and APPROVALS.jsonl are not in the pack. |
+| `I-older-rest-061` | yes | All 2583 pack lines read. The pack omits repeated text: TC-032/033/035/036/038 are mostly headers, and TC-049's added section 2a and adopted-results list are largely absent. |
+| `I-older-rest-062` | yes |  |
+| `I-older-rest-063` | no | Whole pack displayed in order, but long repetitive runs were skimmed: Kant COVERAGE.md tables and per-message rows, CONNECTED-ACCOUNT.md URL list, the Sep 21 RECONCILIATION per-finding index, and readouts.py.txt code. |
+| `I-older-rest-064` | yes | Nothing skipped; stray math-symbol runs in the Google PDF text were only skimmed. Files the pack points to (ideate originals, MODEL.md, PROOF.md, checks) are not in it and were not opened. |
 | `J-extra-000` | no | Pack lines 14838-27485 (Foundations phone PDF middle: inquiry, handoff, trace, review and file-index pages) were skimmed through a filtered view that dropped repeated table tokens, numbers and boilerplate. All other lines were read. No code or proofs were run. |
 | `J-extra-001` | yes | All lines were displayed, but the URL bibliography (p.81-90) was only skimmed, and garbled PDF formula fragments were passed over quickly. Code and files the dossier cites are not in the pack. Claims: /home/user/obelisk-everything/deep-pass-20261222/claims/J-extra-001.jsonl; report: /home/user/obelisk-everything/deep-pass-20261222/reports/J-extra-001.md |
 | `J-extra-002` | no | Every line was opened, but I skimmed the long runs of similar gap-ledger rows (sprint30g rows 91-883, sprint30i/30j rows 16-889) and took one claim per theme. I read the Lean comment files only at comment level. I did not mine the Braulov paper's proofs or the gap-audit PDF table. No Lean, .obl or numeric result was checked. |
@@ -364,59 +364,71 @@ Other things that were not read are listed at the end of `WRITE-UP.md`.
 | `J-extra-062` | yes | All lines read. Long proofs, formulas and lemma lists in the outside papers and Lean comments were read quickly, not checked; garbled diagrams unreadable. |
 | `J-extra-063` | yes | Read to the end. Skimmed: long Lean signature lists, turn-table rows, Lean file headers, and dense math in the phantom paper and Observatory reader. No proof rechecked, nothing run. |
 | `J-extra-064` | yes | All pack lines read. Underlying files described by the rows were not opened, apart from a name search. |
-| `K-older-extra-000` | not read yet |  |
-| `K-older-extra-001` | not read yet |  |
-| `K-older-extra-002` | not read yet |  |
-| `K-older-extra-003` | not read yet |  |
-| `K-older-extra-004` | not read yet |  |
-| `K-older-extra-005` | not read yet |  |
-| `K-older-extra-006` | not read yet |  |
-| `K-older-extra-007` | not read yet |  |
-| `K-older-extra-008` | not read yet |  |
-| `K-older-extra-009` | not read yet |  |
-| `K-older-extra-010` | not read yet |  |
-| `K-older-extra-011` | not read yet |  |
-| `K-older-extra-012` | not read yet |  |
-| `K-older-extra-013` | not read yet |  |
-| `K-older-extra-014` | not read yet |  |
-| `K-older-extra-015` | not read yet |  |
-| `K-older-extra-016` | not read yet |  |
-| `K-older-extra-017` | not read yet |  |
-| `K-older-extra-018` | not read yet |  |
-| `K-older-extra-019` | not read yet |  |
-| `K-older-extra-020` | not read yet |  |
-| `K-older-extra-021` | not read yet |  |
-| `K-older-extra-022` | not read yet |  |
-| `K-older-extra-023` | not read yet |  |
-| `K-older-extra-024` | not read yet |  |
-| `K-older-extra-025` | not read yet |  |
-| `K-older-extra-026` | not read yet |  |
-| `K-older-extra-027` | not read yet |  |
-| `K-older-extra-028` | not read yet |  |
-| `K-older-extra-029` | not read yet |  |
-| `K-older-extra-030` | not read yet |  |
-| `K-older-extra-031` | not read yet |  |
-| `K-older-extra-032` | not read yet |  |
-| `K-older-extra-033` | not read yet |  |
-| `K-older-extra-034` | not read yet |  |
-| `K-older-extra-035` | not read yet |  |
-| `K-older-extra-036` | not read yet |  |
-| `K-older-extra-037` | not read yet |  |
-| `K-older-extra-038` | not read yet |  |
-| `K-older-extra-039` | not read yet |  |
-| `K-older-extra-040` | not read yet |  |
-| `K-older-extra-041` | not read yet |  |
-| `K-older-extra-042` | not read yet |  |
-| `K-older-extra-043` | not read yet |  |
-| `K-older-extra-044` | not read yet |  |
-| `K-older-extra-045` | not read yet |  |
-| `K-older-extra-046` | not read yet |  |
-| `K-older-extra-047` | not read yet |  |
+| `K-older-extra-000` | no | All lines were displayed, but long repetitive stretches were only skimmed: test-file line lists and search hits, host directory and skill listings, the repeated Meridian ruling JSON, and the founding-era quotations at the end. Files merely named in the text were not opened. |
+| `K-older-extra-001` | no | Went through the whole pack in order, but skimmed the long 18th-century paragraphs and provisions, literature source lists, and repeated score rows and probe notes; no claims from them. Referenced run folders and theory files are not in the pack. |
+| `K-older-extra-002` | no | Skimmed the long passed-check lists in verification-final/allocation.json and density.json (names and end notes only). The rest was read in order. |
+| `K-older-extra-003` | yes | Every line was gone through, but long witness, example and table rows were skimmed and their numbers not checked. The pack's Lean output is cut off mid-word, so later theorem results are missing. |
+| `K-older-extra-004` | yes | All lines read; repeated compaction summaries, CI check tables and anchor lists were skimmed. Source file parts 2 and 3 are not in this pack. Files: /home/user/obelisk-everything/deep-pass-20261222/claims/K-older-extra-004.jsonl and reports/K-older-extra-004.md. |
+| `K-older-extra-005` | yes | All lines loaded; repeated compaction summaries, file lists, hashes and tool-action lists were skimmed. Pack ends mid-word. Seal texts, MODEL.md and audit reports are not in it. |
+| `K-older-extra-006` | yes | All 4759 lines read. Repeated status summaries in the session log restate the same facts. The source itself has truncated passages; cited model, proof and dialogue files are not in the pack. |
+| `K-older-extra-007` | yes | The two test-name lists (pack lines 4439-4443) were skimmed. Files the pack only refers to (registers, inventories, results pages) are not in it. |
+| `K-older-extra-008` | yes | All lines read in order; long repetitive lists (test names, Fed rating rationales, per-cell rationale lines) got only light attention. |
+| `K-older-extra-009` | yes | All 8715 lines read; repeated answers and chart markup read quickly. Links and cited papers not opened. Claims in /home/user/obelisk-everything/deep-pass-20261222/claims/K-older-extra-009.jsonl, report in /home/user/obelisk-everything/deep-pass-20261222/reports/K-older-extra-009.md. |
+| `K-older-extra-010` | yes | All lines read; API docs, Stack Exchange comments and the paper-title list were only skimmed (nothing on Obelisk). Math not checked. Files in /home/user/obelisk-everything/deep-pass-20261222/claims/K-older-extra-010.jsonl and reports/K-older-extra-010.md. |
+| `K-older-extra-011` | yes | All lines read. The em_problems list (unrelated paper summaries) yielded only one claim. The reviewer transcript stops mid-work, so its final review is not in the pack. |
+| `K-older-extra-012` | no | Went through in order, but skimmed long search-result lists, reference lists, formulas and third-party paper texts. Source part 2/2 (final SRC-1.md notes, if there) is not in this pack. All claims are labelled ai. |
+| `K-older-extra-013` | yes | All pack lines read; long search-result lists and reference lists skimmed. Not opened (outside pack): transcript part 1/2 and the SRC-1.md copies in the collection. |
+| `K-older-extra-014` | yes | All lines read. Pasted paper texts were not checked against the publications. Some extracts were already truncated inside the source log. |
+| `K-older-extra-015` | yes | All lines read; long numeric tables, equation debris and web markup in pasted papers and API pages were skimmed, not checked. |
+| `K-older-extra-016` | yes | Read to the end. Long search-result lists, raw tool output, paper metadata and pasted code were skimmed, not checked row by row. |
+| `K-older-extra-017` | yes | Every line was read; the long lists of paper-search hits, abstracts and API pages in the markets transcript were only skimmed. No code was run. |
+| `K-older-extra-018` | no | Skimmed: published paper full texts (pack lines ~1121-7018, openings and a few conclusions only), much of the search-result lists (~600-664, 685-1106), and long JSON result lines. Claims and report are in deep-pass-20261222/claims and /reports under /home/user/obelisk-everything, named K-older-extra-018. |
+| `K-older-extra-019` | yes | All 6117 lines were read; paper pages, reference lists, tables and number matrices were read quickly and not checked against originals. PLACE.md copies in the repo were found by name, not opened. |
+| `K-older-extra-020` | no | All 1393 lines were opened in order. Skimmed: long paper-search result lists, PubMed query expansions and fetched paper full texts. No code rerun, no paper checked at source. Files in /home/user/obelisk-everything/deep-pass-20261222/claims/ and /reports/. |
+| `K-older-extra-021` | no | Long search-result lists skimmed. Bodies of the published physics papers (most of the pack) not read beyond their openings and Gnesotto's first two pages. Last search result (L167): title only. Part 2 of this log is not in the pack. |
+| `K-older-extra-022` | yes | Every line was read (from line 4200 with short lines joined). Reference lists, figure-axis debris, equation fragments and search-link lists were only skimmed. |
+| `K-older-extra-023` | no | All lines were displayed, but skimmed: search-result and link lists; embedded full texts of the entropy-production, localization, attention, detailed-balance, constitution-compliance, attitude-strength, norm-game and moral-judgment papers; their references and appendices. |
+| `K-older-extra-024` | no | Went through the whole pack in order, but skimmed the long arXiv search-result lists and long pasted paper and search-tool text (Yasseri, Visser-Bizer-Krosnick, Wlezien, Mohammad and others). Code listings were read, not run. |
+| `K-older-extra-025` | yes | All lines read in order; long search-result lists and pasted abstracts were skimmed, code listings read but not run. Scout briefs, earlier code review and several final reports are not in the pack. |
+| `K-older-extra-026` | no | All pack lines were opened, but long lists of paper titles, abstracts and web links (mostly pack lines 70-1045, and later search results) were skimmed. No outside sources checked. Referenced notes files exist elsewhere in the repo and were not opened. |
+| `K-older-extra-027` | yes | All 1490 lines were read. Long search-result and link lists, the paper-search JSON, file-size tables and Lean proof bodies were only skimmed. No proofs were checked. |
+| `K-older-extra-028` | yes | All lines were opened. Skimmed: paper-title lists, references, web links, coefficient tables, formula fragments and figure-dot pages. |
+| `K-older-extra-029` | no | Whole pack paged through in order. Skimmed: search-result link lists, paper-search tables, pasted database schema and migration FAQ, web page summaries, and the Twitter paper's figures and references. Outside facts not checked. |
+| `K-older-extra-030` | yes | All lines were loaded; reference lists, numeric tables, PDF figure debris, the subreddit name list and experiment instruction forms were only skimmed. The source PDFs are partial (only some pages appear). |
+| `K-older-extra-031` | yes | All lines were read in order, but tables, figure debris and reference lists were only skimmed. Figures and supplements are not in the pack. Papers were not checked against originals. |
+| `K-older-extra-032` | yes | Every line was read; reference lists and number tables were only skimmed as rows. PDF figures are absent from the text extraction. |
+| `K-older-extra-033` | no | All 5686 lines loaded in order, but skimmed: search-result lists (about L270-L308, L958, L1170), pasted external papers (Wikipedia norm network, detailed balance, two stablecoin papers), memory recall blocks and tool descriptions. Referenced reports and theory files are not in this pack. |
+| `K-older-extra-034` | yes | All lines gone through in order, but skimmed: long outside-paper summaries, literature and web search result lists, git log and file lists, simulation code (not run or checked). Claims: /home/user/obelisk-everything/deep-pass-20261222/claims/K-older-extra-034.jsonl; report: /home/user/obelisk-everything/deep-pass-20261222/reports/K-older-extra-034.md |
+| `K-older-extra-035` | no | All lines were displayed, but I only skimmed the repeated WikiWho/MediaWiki web documentation (about L3236-L3244), the code listings and the long probe output. |
+| `K-older-extra-036` | yes | All lines read in order. Paper-search lists, search abstracts, robustness tables, tool code and near-identical ledger rows were skimmed. Quoted proofs and numbers were not checked. |
+| `K-older-extra-037` | no | All lines were displayed in order, but the agent session-log section (first ~950 lines), catalogue bookkeeping notes and the long Lean theorem-name lists in CLAIMS.jsonl were skimmed, not studied. |
+| `K-older-extra-038` | yes | All 3972 lines read; repeated tool logs, paths and URL lists were passed over quickly. Many tool outputs in the source are truncated, so reported checks are unverified. |
+| `K-older-extra-039` | no | All lines were displayed, but the Pluto Wikipedia and label data, the coding-benchmark task lists and long tool-command blocks in the transcript were only skimmed. |
+| `K-older-extra-040` | no | All 2454 lines were gone through, but long wikitext tables, citation templates, markup and language-link lists were skimmed. Compressed originals were not opened. |
+| `K-older-extra-041` | yes | All 1,610 lines read; the Wikipedia article and talk-page text (about 1,450 lines) was read quickly and yields no claims. Referenced code, README, protocol and review files are not in the pack. Nothing was run. |
+| `K-older-extra-042` | yes | All 4,865 lines read, none skipped. Repetitive lists got one claim each. This is part 1 of 3 of the source; parts 2 and 3 are not in this pack. Quotes checked against the pack only, not original transcripts. |
+| `K-older-extra-043` | yes | All lines of this pack read. It is part 2 of 3; parts 1 and 3 are not in it. Billy quotes are agent-relayed and unchecked against transcripts. |
+| `K-older-extra-044` | yes | Every line was read. Long near-identical lists (literature "no source found" rows, fix-log lines) were skimmed. The pack holds only part 3 of the workflow output. |
+| `K-older-extra-045` | no | Trigger rows were read truncated (about 200 then 110 characters per line). Source-link, Wikipedia-coverage and page-date rows in the chronology files were mostly filtered out. The MPV police-killings spreadsheet was only sampled: column names and about one line in 40. |
+| `K-older-extra-046` | no | News chronology rows (most of the pack) were displayed but skimmed, not read word for word; no news facts or links checked. Referenced files (FORMAL-MODEL.md, THE-SPACE.md, proofs, code) were not read. Quotes match the pack; some differ from raw HTML because tags were stripped. |
+| `K-older-extra-047` | yes | All lines read; the two event chronologies (lgbtq.csv, womens_rights.csv) were skimmed as long lists of similar rows. From the source rulings.csv, outside the pack, only the header and nine rows were checked. |
 | `L-withheld-000` | yes | Pack read fully. Linked files not opened and nothing run. |
 | `L-withheld-001` | yes | Every line of the pack was read. I did not open the linked Lean, .obl or Python files, so "passed" and "kernel checked" claims are unchecked. The withheld request texts are not in the pack. |
 | `L-withheld-002` | yes | Nothing skipped. Pack ends mid-sentence (part 1/2); part 2 is absent. No code, Lean or receipts were run or checked, so all maths is unverified. |
 | `L-withheld-003` | yes | Nothing in the pack was skipped. I could not check the math, Lean files, receipts or linked files outside the pack. The first answer is cut off at the start, so claim 002 has no message key. |
 | `L-withheld-004` | yes | All pack lines read. Linked files (proofs, logs, reports, attachments) were not opened, so nothing claimed is checked. |
+| `M-gap-000` | yes | Every pack line was read. No proofs, scripts or numbers were checked, and referenced files were not opened. |
+| `N-notes-000` | yes | All lines read. Routine "I will check" notes made no claims; long physics and C76 runs are summarised thinly. No proofs, .obl files or referenced sessions were opened or rerun. |
+| `N-notes-001` | yes | All lines read; routine notes got no claims. Lean/.obl results not verified. Note: scratchpad/nn/mk.py was shared with another reader (N-notes-000); I briefly injected lines into it, then removed them; it compiles again. |
+| `N-notes-002` | yes | All lines read. Routine plan notes ("I will now check", progress counters) were skipped for claims; many minor experimental findings have no claim of their own. Results were not rechecked. |
+| `N-notes-003` | yes | Every line was read. I skipped routine notes ("I will check", "gate running", "replays passed"). I did not verify any Lean, hash or count claim. LaTeX-heavy notes were not quoted. |
+| `N-notes-004` | yes | Every line was read. I skipped routine notes ("I'll check the latest thread", "I'll keep this read-only", packaging and hash notes) and did not turn them into claims. No claim was checked against Lean or the files the AI cites. |
+| `N-notes-005` | yes | All lines read. Most routine notes (I will check, packaging, replay, viewer, layout) were skipped as claims; gravity, repair and survey threads are only sampled. Files: /home/user/obelisk-everything/deep-pass-20261222/claims/N-notes-005.jsonl and .../reports/N-notes-005.md |
+| `N-notes-006` | yes | Read every line. I skipped as routine the "I'll check/start by" notes and most packaging, replay, checksum and visual-reader notes, and made no claims from them. Lean and numeric results were not verified. |
+| `N-notes-007` | yes | All lines read. Skipped routine plan notes; many graph, GHZ and exchange-model findings not claimed individually. Nothing verified. |
+| `N-notes-008` | yes | All lines read. No claims made from routine "I will now check" notes; only a few from gravity, quantum-memory, knot, consciousness and graph-turnover side threads. Cited study folders and results were not rechecked. |
+| `N-notes-009` | yes | All lines read. Routine "I will now check" notes were skipped for claims; long pure-math and product/outreach runs got few claims. Pack is all from the non-authoritative observatory folder; most notes are undated. |
+| `N-notes-010` | yes | All lines read. No claims taken from routine "I will check" or file-handling notes, side topics (agent routing, literature surveys, skills setup, drug pricing, datasets), or most individual relay batches. |
 | `S-sessions-000` | yes | Every pack line read. Five messages are marked [withheld] in the source; P17 is a garbled PDF fragment. Linked files not opened. |
 | `S-sessions-001` | yes | Whole pack read. Linked /Users/will files are absent and unopened; math not checked. |
 | `S-sessions-002` | yes | Pack read in full. Linked study files, attachments and images were not opened; progress notes are not in the pack. Files are in /home/user/obelisk-everything/deep-pass-20261222/claims/S-sessions-002.jsonl and reports/S-sessions-002.md. |
