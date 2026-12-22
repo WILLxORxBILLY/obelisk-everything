@@ -1,0 +1,53 @@
+{
+  "status": "PASS_FOCUSED_QUALITY",
+  "runs": [
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "check",
+        "docs/research/obelisk-three-layer-reproof/build.py",
+        "docs/research/obelisk-three-layer-reproof/manuscript.py",
+        "docs/research/obelisk-three-layer-reproof/verify.py",
+        "docs/research/obelisk-three-layer-reproof/checks/check_render_math.py",
+        "docs/research/obelisk-three-layer-reproof/checks/render_browser.py",
+        "docs/research/obelisk-three-layer-reproof/checks/check_incorporation.py",
+        "docs/research/obelisk-three-layer-reproof/checks/reference_cases.py"
+      ],
+      "exit": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "docs/research/obelisk-three-layer-reproof/build.py",
+        "docs/research/obelisk-three-layer-reproof/manuscript.py",
+        "docs/research/obelisk-three-layer-reproof/verify.py",
+        "docs/research/obelisk-three-layer-reproof/checks/check_render_math.py",
+        "docs/research/obelisk-three-layer-reproof/checks/render_browser.py",
+        "docs/research/obelisk-three-layer-reproof/checks/check_incorporation.py",
+        "docs/research/obelisk-three-layer-reproof/checks/reference_cases.py"
+      ],
+      "exit": 0,
+      "stdout": "7 files already formatted\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        ".venv/bin/mypy",
+        "docs/research/obelisk-three-layer-reproof/build.py",
+        "docs/research/obelisk-three-layer-reproof/manuscript.py",
+        "docs/research/obelisk-three-layer-reproof/verify.py",
+        "docs/research/obelisk-three-layer-reproof/checks/check_render_math.py",
+        "docs/research/obelisk-three-layer-reproof/checks/render_browser.py",
+        "docs/research/obelisk-three-layer-reproof/checks/check_incorporation.py",
+        "docs/research/obelisk-three-layer-reproof/checks/reference_cases.py"
+      ],
+      "exit": 0,
+      "stdout": "Success: no issues found in 7 source files\n",
+      "stderr": ""
+    }
+  ]
+}

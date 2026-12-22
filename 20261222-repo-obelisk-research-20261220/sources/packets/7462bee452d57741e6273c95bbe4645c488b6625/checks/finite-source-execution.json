@@ -1,0 +1,74 @@
+{
+  "reviewer": "independent source reviewer /root/manuscript_source_review",
+  "checked_at_utc": "2026-09-21T17:26:43.183139+00:00",
+  "source_counts": {
+    "dialogue_rows": 288,
+    "source_commitments": 110,
+    "clarification_tool_records": 1
+  },
+  "obligation_status_counts": {
+    "historical": 24,
+    "excluded_with_reason": 10,
+    "counterexample": 7,
+    "empirical_hypothesis": 21,
+    "conditional_theorem": 22,
+    "definition": 59,
+    "research_scope": 7,
+    "unresolved_mathematical_hypothesis": 3,
+    "application_parameter": 3,
+    "authorial_interpretation": 1
+  },
+  "obligations": 157,
+  "atomic_facets": 47,
+  "proof_families": 13,
+  "changed_from_prior_review": [
+    "MANUSCRIPT.md",
+    "MODEL.md",
+    "OBLIGATIONS.json",
+    "README.md",
+    "REPORT.html",
+    "REVISION_LEDGER.md",
+    "SOURCE_CONTRACT.md",
+    "build.py",
+    "checks/render_browser.py",
+    "checks/spec.json",
+    "manuscript.py",
+    "sources/INDEX.json",
+    "sources/commitments.json",
+    "verify.py"
+  ],
+  "proof_source_changes": [],
+  "canonical_dialogue_preserved": true,
+  "semantic_mutations": {
+    "remove_L1": "rejected: missing or substituted core variable",
+    "replace_L2_by_gap": "rejected: L2 is adoption, not gap",
+    "collapse_undefined_into_zero": "rejected: undefined/zero or inherited chain changed",
+    "replace_nonrejection_by_entailment": "rejected: auxiliary semantics substituted",
+    "restore_unidentified_T3": "rejected: L3 law/readout conflated",
+    "permit_persistent_L3_zero": "rejected: L3 law/readout conflated",
+    "require_all_zeros_isolated": "rejected: L3 law/readout conflated",
+    "substitute_window_mean_for_L3": "rejected: L3 law/readout conflated",
+    "confuse_ideal_with_cone": "rejected: auxiliary semantics substituted",
+    "confuse_representation_with_cone": "rejected: auxiliary semantics substituted",
+    "replace_general_finite_by_examples": "rejected: approved finite-stage scope altered",
+    "replace_continuous_time_by_grid": "rejected: approved finite-stage scope altered",
+    "claim_infinite_collection_completion": "rejected: approved finite-stage scope altered"
+  },
+  "render": {
+    "status": "PASS_RENDER_SOURCE_AGREEMENT",
+    "chapters": [
+      "MODEL.md",
+      "PROOF.md",
+      "proofs/general.md",
+      "proofs/temporal.md",
+      "proofs/axiom-allowance.md",
+      "proofs/joined.md",
+      "proofs/coupling.md"
+    ],
+    "anchors": 200,
+    "internal_links": 90,
+    "html_bytes": 385578,
+    "sha256": "02f3e4f71513a8afb494908d30ee49f40053f6d5d9cd113ed84aa0c96322e9ad",
+    "semantic_limit": "Structural/render agreement is not proof correctness; independent reviewers read the full argument."
+  }
+}

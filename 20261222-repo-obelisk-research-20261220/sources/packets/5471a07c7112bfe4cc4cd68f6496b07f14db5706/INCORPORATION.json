@@ -1,0 +1,2293 @@
+{
+  "edition": "1.7",
+  "scope": "Issue #441 L3 source reconciliation and affected mathematics; earlier reconciliation remains historical at its original source cutoff.",
+  "interfaces": [
+    {
+      "id": "core",
+      "parent_status": "compatible_core",
+      "destinations": [
+        "CONJECTURE.md#q1",
+        "MODEL.md#m17",
+        "proofs/Core.lean",
+        "MODEL.md#m1",
+        "MODEL.md#m2",
+        "MODEL.md#m3",
+        "MODEL.md#m4"
+      ],
+      "model_context": "M1–M4",
+      "proofs": [
+        "P1"
+      ],
+      "current_disposition": "Original chain, full associations and gate preserved; conditional bounded product.",
+      "reviewer_evidence": [
+        "reviews/source-fidelity.md",
+        "reviews/mathematics.md"
+      ],
+      "parent_member_findings": [
+        "applications:APP-01",
+        "cone:C18",
+        "logic:LA-001"
+      ]
+    },
+    {
+      "id": "cone",
+      "parent_status": "ordinary_open_hypothesis",
+      "destinations": [
+        "CONJECTURE.md#q2",
+        "MODEL.md#m17",
+        "proofs/applications.md",
+        "MODEL.md#m15",
+        "MODEL.md#m16"
+      ],
+      "model_context": "M15–M17",
+      "proofs": [
+        "P15"
+      ],
+      "current_disposition": "Fixed shape stipulated; significance, necessity and objective-independent optimality remain unproved. H4 is non-identification, not a refutation of a specified optimum.",
+      "reviewer_evidence": [
+        "reviews/source-fidelity.md",
+        "reviews/mathematics.md"
+      ],
+      "parent_member_findings": [
+        "applications:APP-04",
+        "applications:APP-05",
+        "cone:C09",
+        "logic:LA-016"
+      ]
+    },
+    {
+      "id": "apex",
+      "parent_status": "settled_correction",
+      "destinations": [
+        "CONJECTURE.md#q2",
+        "MODEL.md#m17",
+        "proofs/surface.md",
+        "MODEL.md#m15",
+        "MODEL.md#m16"
+      ],
+      "model_context": "M15–M17",
+      "proofs": [
+        "P14"
+      ],
+      "current_disposition": "Inapplicable falsifiability; no universal membership ban or arithmetic identity. IA2349 settles examples; display choices remain optional.",
+      "reviewer_evidence": [
+        "reviews/source-fidelity.md",
+        "reviews/mathematics.md"
+      ],
+      "parent_member_findings": [
+        "applications:APP-14",
+        "cone:C03",
+        "cone:C04",
+        "logic:LA-003",
+        "logic:LA-014",
+        "math:MA-05"
+      ]
+    },
+    {
+      "id": "surface",
+      "parent_status": "optional_construction_choice",
+      "destinations": [
+        "CONJECTURE.md#q2",
+        "MODEL.md#m17",
+        "proofs/height-composition.md",
+        "MODEL.md#m15",
+        "MODEL.md#m16"
+      ],
+      "model_context": "M15–M17",
+      "proofs": [
+        "P16"
+      ],
+      "current_disposition": "H1–H7 compose actual expressions/falsifiers, both optional height policies, merged contacts and continuous dynamics. H3/H7 state exact obstruction; S1 all-height occupancy is not fixed intrinsic height.",
+      "reviewer_evidence": [
+        "reviews/source-fidelity.md",
+        "reviews/mathematics.md"
+      ],
+      "parent_member_findings": [
+        "applications:APP-13",
+        "cone:C07",
+        "cone:C08",
+        "cone:C24",
+        "logic:LA-004",
+        "math:MA-01",
+        "math:MA-02",
+        "math:MA-04"
+      ]
+    },
+    {
+      "id": "dimensions",
+      "parent_status": "settled_scope_correction",
+      "destinations": [
+        "CONJECTURE.md#q2",
+        "MODEL.md#m17",
+        "proofs/height-composition.md"
+      ],
+      "model_context": "M17",
+      "proofs": [
+        "P16"
+      ],
+      "current_disposition": "Two positional degrees of freedom; full falsifier relation retained. H1 proves weak rank and exact scalar-reflection obstruction; H4 separates semantic and physical height.",
+      "reviewer_evidence": [
+        "reviews/source-fidelity.md",
+        "reviews/mathematics.md"
+      ],
+      "parent_member_findings": [
+        "cone:C10",
+        "cone:C11",
+        "logic:LA-005",
+        "math:MA-03"
+      ]
+    },
+    {
+      "id": "adoption",
+      "parent_status": "ordinary_open_hypothesis",
+      "destinations": [
+        "CONJECTURE.md#q3",
+        "MODEL.md#m17",
+        "proofs/applications.md",
+        "MODEL.md#m16"
+      ],
+      "model_context": "M16",
+      "proofs": [
+        "P15"
+      ],
+      "current_disposition": "Exact-half and distribution-sensitive work hypotheses retained; conditional objectives/calibration/covariance do not establish universal midpoint causality.",
+      "reviewer_evidence": [
+        "reviews/source-fidelity.md",
+        "reviews/mathematics.md"
+      ],
+      "parent_member_findings": [
+        "applications:APP-02",
+        "applications:APP-03",
+        "cone:C19",
+        "logic:LA-006",
+        "math:MA-13",
+        "bridge:BR-11"
+      ]
+    },
+    {
+      "id": "grounding",
+      "parent_status": "compatible_core",
+      "destinations": [
+        "CONJECTURE.md#q4",
+        "MODEL.md#m17",
+        "proofs/height-composition.md",
+        "MODEL.md#m16"
+      ],
+      "model_context": "M16–M17",
+      "proofs": [
+        "P16"
+      ],
+      "current_disposition": "Latent grounding distinct from moving scaffold/input density; same-state contact/height construction H4–H6 carries positive gap without ground-seating the whole enclosure.",
+      "reviewer_evidence": [
+        "reviews/source-fidelity.md",
+        "reviews/mathematics.md"
+      ],
+      "parent_member_findings": [
+        "cone:C12",
+        "logic:LA-002",
+        "math:MA-08",
+        "bridge:BR-01",
+        "bridge:BR-02"
+      ]
+    },
+    {
+      "id": "warp",
+      "parent_status": "settled_correction",
+      "destinations": [
+        "CONJECTURE.md#q4",
+        "MODEL.md#m17",
+        "proofs/applications.md",
+        "MODEL.md#m16"
+      ],
+      "model_context": "M16",
+      "proofs": [
+        "P15"
+      ],
+      "current_disposition": "IC2261 decrease direction and IA708/709 relative physical height settled. A5 geometry proved under fixed sphere; specificity bridge remains proposed.",
+      "reviewer_evidence": [
+        "reviews/source-fidelity.md",
+        "reviews/mathematics.md"
+      ],
+      "parent_member_findings": [
+        "applications:APP-06",
+        "cone:C14",
+        "logic:LA-010",
+        "math:MA-10",
+        "math:MA-11",
+        "bridge:BR-03"
+      ]
+    },
+    {
+      "id": "residual",
+      "parent_status": "unsafe_claim_promotion",
+      "destinations": [
+        "CONJECTURE.md#q4",
+        "MODEL.md#m17",
+        "proofs/applications.md",
+        "MODEL.md#m16"
+      ],
+      "model_context": "M16–M17",
+      "proofs": [
+        "P15"
+      ],
+      "current_disposition": "A9 proves pointwise positivity with zero infimum and conditional aggregation implication; neither refutes nor proves universal total residual.",
+      "reviewer_evidence": [
+        "reviews/source-fidelity.md",
+        "reviews/mathematics.md"
+      ],
+      "parent_member_findings": [
+        "applications:APP-08",
+        "applications:APP-09",
+        "cone:C15",
+        "logic:LA-008",
+        "math:MA-12",
+        "bridge:BR-10"
+      ]
+    },
+    {
+      "id": "blackhole",
+      "parent_status": "unsafe_claim_promotion",
+      "destinations": [
+        "CONJECTURE.md#q5",
+        "MODEL.md#m17",
+        "proofs/applications.md",
+        "MODEL.md#m16"
+      ],
+      "model_context": "M16",
+      "proofs": [
+        "P15"
+      ],
+      "current_disposition": "A6 preserves closest/asymptotic correction and horizon/cone distinction; no Obelisk radiation/gap law proved.",
+      "reviewer_evidence": [
+        "reviews/source-fidelity.md",
+        "reviews/mathematics.md"
+      ],
+      "parent_member_findings": [
+        "applications:APP-10",
+        "applications:APP-11",
+        "logic:LA-009",
+        "bridge:BR-08"
+      ]
+    },
+    {
+      "id": "energy",
+      "parent_status": "unsafe_claim_promotion",
+      "destinations": [
+        "CONJECTURE.md#q5",
+        "MODEL.md#m17",
+        "proofs/applications.md",
+        "MODEL.md#m16"
+      ],
+      "model_context": "M16",
+      "proofs": [
+        "P15"
+      ],
+      "current_disposition": "A8 uncoupled-label non-identification; energy/inference/exhaust distinct, physical/EM reconciliation explicitly open.",
+      "reviewer_evidence": [
+        "reviews/source-fidelity.md",
+        "reviews/mathematics.md"
+      ],
+      "parent_member_findings": [
+        "cone:C16",
+        "logic:LA-011",
+        "logic:LA-012",
+        "bridge:BR-04",
+        "bridge:BR-05",
+        "bridge:BR-06",
+        "bridge:BR-07"
+      ]
+    },
+    {
+      "id": "time",
+      "parent_status": "ordinary_open_hypothesis",
+      "destinations": [
+        "CONJECTURE.md#q5",
+        "MODEL.md#m17",
+        "proofs/applications.md",
+        "MODEL.md#m16"
+      ],
+      "model_context": "M16",
+      "proofs": [],
+      "current_disposition": "Light/time/perpetual-motion universals retained as founder conjectures; no physical equivalence derived.",
+      "reviewer_evidence": [
+        "reviews/source-fidelity.md",
+        "reviews/mathematics.md"
+      ],
+      "parent_member_findings": [
+        "bridge:BR-09"
+      ]
+    },
+    {
+      "id": "roles",
+      "parent_status": "application_parameter",
+      "destinations": [
+        "CONJECTURE.md#q1",
+        "MODEL.md#m17",
+        "proofs/height-composition.md",
+        "MODEL.md#m1",
+        "MODEL.md#m2",
+        "MODEL.md#m3",
+        "MODEL.md#m4"
+      ],
+      "model_context": "M1–M4/M17",
+      "proofs": [
+        "P16"
+      ],
+      "current_disposition": "H5/H6 use one explicitly disclosed population/tenet bridge in same states; no universal conflation with subject or receptor.",
+      "reviewer_evidence": [
+        "reviews/source-fidelity.md",
+        "reviews/mathematics.md"
+      ],
+      "parent_member_findings": [
+        "cone:C05",
+        "cone:C23",
+        "logic:LA-007",
+        "bridge:BR-12"
+      ]
+    },
+    {
+      "id": "falsifiability",
+      "parent_status": "compatible_core",
+      "destinations": [
+        "CONJECTURE.md#q2",
+        "MODEL.md#m17",
+        "proofs/height-composition.md",
+        "MODEL.md#m15",
+        "MODEL.md#m16"
+      ],
+      "model_context": "M15–M17",
+      "proofs": [
+        "P16"
+      ],
+      "current_disposition": "H1 retains actual falsifiers and inapplicable apex; framework causal predictions require independent evidence, not apex falsification.",
+      "reviewer_evidence": [
+        "reviews/source-fidelity.md",
+        "reviews/mathematics.md"
+      ],
+      "parent_member_findings": [
+        "cone:C06",
+        "bridge:BR-13"
+      ]
+    },
+    {
+      "id": "higher",
+      "parent_status": "ordinary_open_hypothesis",
+      "destinations": [
+        "CONJECTURE.md#q3",
+        "MODEL.md#m17",
+        "proofs/axiom-allowance.md",
+        "MODEL.md#m16"
+      ],
+      "model_context": "M16",
+      "proofs": [],
+      "current_disposition": "Always higher-axiom recovery remains conjectural; conditional finite allowance realization does not discover a unique intended axiom.",
+      "reviewer_evidence": [
+        "reviews/source-fidelity.md",
+        "reviews/mathematics.md"
+      ],
+      "parent_member_findings": [
+        "cone:C21",
+        "logic:LA-015"
+      ]
+    },
+    {
+      "id": "temporal",
+      "parent_status": "compatible_core",
+      "destinations": [
+        "CONJECTURE.md#q1",
+        "MODEL.md#m17",
+        "proofs/height-composition.md",
+        "MODEL.md#m13"
+      ],
+      "model_context": "M13/M17",
+      "proofs": [
+        "P16"
+      ],
+      "current_disposition": "L2R2872 withdraws NZ; persistent zero is allowed. T3/H6 explicitly extend to zero controls and null channels at positive activation. Inverse at a=0 stays undefined at the inoperative boundary; old NZ results remain restricted mathematics.",
+      "reviewer_evidence": [
+        "reviews/source-fidelity.md",
+        "reviews/mathematics.md",
+        "reviews/l2-439/DISPOSITION.md (author only)"
+      ],
+      "parent_member_findings": [
+        "cone:C20",
+        "math:MA-06",
+        "math:MA-07"
+      ],
+      "prior_edition_disposition": "H6 explicit continuous general realization; H7 no-driver/zero-adoption obstruction; pointwise NZ and finite gap from P12, not sampled assertions."
+    },
+    {
+      "id": "empirical",
+      "parent_status": "application_parameter",
+      "destinations": [
+        "CONJECTURE.md#q3",
+        "MODEL.md#m17",
+        "proofs/applications.md",
+        "MODEL.md#m16"
+      ],
+      "model_context": "M16",
+      "proofs": [],
+      "current_disposition": "Theory-first applications remain proposals; forecasts/outcomes independently instrumented, no empirical validation or expert endorsement.",
+      "reviewer_evidence": [
+        "reviews/source-fidelity.md",
+        "reviews/mathematics.md"
+      ],
+      "parent_member_findings": [
+        "applications:APP-12",
+        "cone:C17",
+        "logic:LA-013",
+        "math:MA-14",
+        "bridge:BR-14"
+      ]
+    },
+    {
+      "id": "proof",
+      "parent_status": "mathematical_scope_correction",
+      "destinations": [
+        "CONJECTURE.md#q2",
+        "MODEL.md#m17",
+        "proofs/height-composition.md"
+      ],
+      "model_context": "M17",
+      "proofs": [
+        "P16"
+      ],
+      "current_disposition": "General written H1–H7 plus matching kernel core; parent two-token/10-check evidence remains diagnostic, not universal or final-head acceptance.",
+      "reviewer_evidence": [
+        "reviews/source-fidelity.md",
+        "reviews/mathematics.md"
+      ],
+      "parent_member_findings": [
+        "cone:C22",
+        "cone:C25",
+        "logic:LA-019"
+      ]
+    },
+    {
+      "id": "groundseat",
+      "parent_status": "optional_construction_choice",
+      "destinations": [
+        "CONJECTURE.md#q4",
+        "MODEL.md#m17",
+        "proofs/height-composition.md"
+      ],
+      "model_context": "M17",
+      "proofs": [
+        "P16"
+      ],
+      "current_disposition": "H4 exact transported height and lower-cap calculation; above-ground selected contact differs from ground-seated whole scaffold.",
+      "reviewer_evidence": [
+        "reviews/source-fidelity.md",
+        "reviews/mathematics.md"
+      ],
+      "parent_member_findings": [
+        "math:MA-09"
+      ]
+    },
+    {
+      "id": "provenance",
+      "parent_status": "draft_authorship_correction",
+      "destinations": [
+        "CONJECTURE.md#q5",
+        "MODEL.md#m17",
+        "sources/reconciliation/coverage-verification.json",
+        "checks/check_incorporation.py"
+      ],
+      "model_context": "M17",
+      "proofs": [],
+      "current_disposition": "Direct H24863/H34516 govern mixed995 handoff. Closing drafts not blanket approval; P16 is editor construction, not parent/author universal law.",
+      "reviewer_evidence": [
+        "reviews/source-fidelity.md",
+        "reviews/mathematics.md"
+      ],
+      "parent_member_findings": [
+        "cone:C01",
+        "bridge:BR-15"
+      ]
+    },
+    {
+      "id": "metadata",
+      "parent_status": "reviewer_mistake",
+      "destinations": [
+        "CONJECTURE.md#q5",
+        "MODEL.md#m17",
+        "sources/reconciliation/coverage-verification.json",
+        "checks/check_incorporation.py"
+      ],
+      "model_context": "M17",
+      "proofs": [],
+      "current_disposition": "202 source records reconstructed and classified; 33/31 and50/46 source counts not commitment counts. APP15/C02 allegations rejected per parent.",
+      "reviewer_evidence": [
+        "reviews/source-fidelity.md",
+        "reviews/mathematics.md"
+      ],
+      "parent_member_findings": [
+        "applications:APP-15",
+        "cone:C02"
+      ]
+    },
+    {
+      "id": "assistant",
+      "parent_status": "provenance_warning",
+      "destinations": [
+        "CONJECTURE.md#q3",
+        "MODEL.md#m17",
+        "proofs/applications.md",
+        "MODEL.md#m16"
+      ],
+      "model_context": "M16–M17",
+      "proofs": [],
+      "current_disposition": "IA696 no-coasting and IC1296 loyalty mechanisms explicitly assistant interpretations; false-founder-quote allegation not established.",
+      "reviewer_evidence": [
+        "reviews/source-fidelity.md",
+        "reviews/mathematics.md"
+      ],
+      "parent_member_findings": [
+        "logic:LA-017",
+        "logic:LA-018"
+      ]
+    },
+    {
+      "id": "base_roles",
+      "parent_status": "scoped_coexistence",
+      "destinations": [
+        "CONJECTURE.md#q4",
+        "MODEL.md#m17",
+        "proofs/applications.md",
+        "MODEL.md#m16"
+      ],
+      "model_context": "M16",
+      "proofs": [
+        "P15"
+      ],
+      "current_disposition": "Logical/formalization imagery and material base-ground relation coexist without a numerical identity or common residual law.",
+      "reviewer_evidence": [
+        "reviews/source-fidelity.md",
+        "reviews/mathematics.md"
+      ],
+      "parent_member_findings": [
+        "applications:APP-07",
+        "cone:C13"
+      ]
+    }
+  ],
+  "original_findings": [
+    {
+      "id": "applications:APP-01",
+      "parent_disposition": "compatible_core",
+      "interfaces": [
+        "core"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Carry the typed core unchanged; declare application readouts without converting them into universal primitives."
+    },
+    {
+      "id": "applications:APP-02",
+      "parent_disposition": "ordinary_open_hypothesis",
+      "interfaces": [
+        "adoption"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Preserve both hypotheses. A particular application may freeze its own readout, objective, population and horizon; no universal scorer is required."
+    },
+    {
+      "id": "applications:APP-03",
+      "parent_disposition": "ordinary_open_hypothesis",
+      "interfaces": [
+        "adoption"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Preserve both hypotheses. A particular application may freeze its own readout, objective, population and horizon; no universal scorer is required."
+    },
+    {
+      "id": "applications:APP-04",
+      "parent_disposition": "settled_correction",
+      "interfaces": [
+        "cone"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Treat shape as stipulated and significance/optimality/universal necessity as open comparative hypotheses."
+    },
+    {
+      "id": "applications:APP-05",
+      "parent_disposition": "ordinary_open_hypothesis",
+      "interfaces": [
+        "cone"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Treat shape as stipulated and significance/optimality/universal necessity as open comparative hypotheses."
+    },
+    {
+      "id": "applications:APP-06",
+      "parent_disposition": "reviewer_mistake",
+      "interfaces": [
+        "warp"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Reject the alleged unresolved height ambiguity. Read the Earth passage as normalized/relative concavity; keep absolute sphere departure independent of height."
+    },
+    {
+      "id": "applications:APP-07",
+      "parent_disposition": "scoped_coexistence",
+      "interfaces": [
+        "base_roles"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Retain them as distinct scoped relations/analogies unless a future bridge is explicitly proposed."
+    },
+    {
+      "id": "applications:APP-08",
+      "parent_disposition": "settled_correction",
+      "interfaces": [
+        "residual"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Preserve the broad claim as a conjecture. Do not identify or aggregate typed residuals without a stated domain, units and rule."
+    },
+    {
+      "id": "applications:APP-09",
+      "parent_disposition": "unsafe_claim_promotion",
+      "interfaces": [
+        "residual"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Preserve the broad claim as a conjecture. Do not identify or aggregate typed residuals without a stated domain, units and rule."
+    },
+    {
+      "id": "applications:APP-10",
+      "parent_disposition": "settled_correction",
+      "interfaces": [
+        "blackhole"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Retain the black hole as an analogy/future hypothesis, with horizon, singularity, whole system and observables explicitly distinguished if tested."
+    },
+    {
+      "id": "applications:APP-11",
+      "parent_disposition": "unsafe_claim_promotion",
+      "interfaces": [
+        "blackhole"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Retain the black hole as an analogy/future hypothesis, with horizon, singularity, whole system and observables explicitly distinguished if tested."
+    },
+    {
+      "id": "applications:APP-12",
+      "parent_disposition": "application_parameter",
+      "interfaces": [
+        "empirical"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Leave instruments domain-specific; freeze them only when testing a named application. Conditional proofs and simulations remain non-empirical."
+    },
+    {
+      "id": "applications:APP-13",
+      "parent_disposition": "compatible_core",
+      "interfaces": [
+        "surface"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Keep nonrejection upstream and surface placement explicit. Conditional constructions may vary; no unique universal mapping is required for compatibility."
+    },
+    {
+      "id": "applications:APP-14",
+      "parent_disposition": "settled_correction",
+      "interfaces": [
+        "apex"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Apply the later corrections; do not demand a founder choice among auxiliary apex displays."
+    },
+    {
+      "id": "applications:APP-15",
+      "parent_disposition": "reviewer_mistake",
+      "interfaces": [
+        "metadata"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Reject APP-15. Preserve the draft count; retain the classification ledger if the denominator needs explanation."
+    },
+    {
+      "id": "cone:C01",
+      "parent_disposition": "draft_authorship_correction",
+      "interfaces": [
+        "provenance"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Use direct founder rows and corrections as authority. Publication approval is a later editorial gate, not a semantic-consistency question."
+    },
+    {
+      "id": "cone:C02",
+      "parent_disposition": "reviewer_mistake",
+      "interfaces": [
+        "metadata"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Reject C02. Preserve the draft count; do not equate database role rows with direct founder authorship."
+    },
+    {
+      "id": "cone:C03",
+      "parent_disposition": "reviewer_overblocking",
+      "interfaces": [
+        "apex"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Apply the later corrections; do not demand a founder choice among auxiliary apex displays."
+    },
+    {
+      "id": "cone:C04",
+      "parent_disposition": "reviewer_overblocking",
+      "interfaces": [
+        "apex"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Apply the later corrections; do not demand a founder choice among auxiliary apex displays."
+    },
+    {
+      "id": "cone:C05",
+      "parent_disposition": "reviewer_overblocking",
+      "interfaces": [
+        "roles"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "For each application record the roles and bridges. This is ordinary domain typing, not a missing universal receptor instrument."
+    },
+    {
+      "id": "cone:C06",
+      "parent_disposition": "compatible_core",
+      "interfaces": [
+        "falsifiability"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Keep definitions, mathematical counterexamples and frozen application rejection criteria separate."
+    },
+    {
+      "id": "cone:C07",
+      "parent_disposition": "reviewer_overblocking",
+      "interfaces": [
+        "surface"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Keep nonrejection upstream and surface placement explicit. Conditional constructions may vary; no unique universal mapping is required for compatibility."
+    },
+    {
+      "id": "cone:C08",
+      "parent_disposition": "optional_construction_choice",
+      "interfaces": [
+        "surface"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Keep nonrejection upstream and surface placement explicit. Conditional constructions may vary; no unique universal mapping is required for compatibility."
+    },
+    {
+      "id": "cone:C09",
+      "parent_disposition": "reviewer_overblocking",
+      "interfaces": [
+        "cone"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Treat shape as stipulated and significance/optimality/universal necessity as open comparative hypotheses."
+    },
+    {
+      "id": "cone:C10",
+      "parent_disposition": "reviewer_overblocking",
+      "interfaces": [
+        "dimensions"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Use height plus angular position geometrically; keep richer labels as annotations/provisional orientations, not independent coordinates."
+    },
+    {
+      "id": "cone:C11",
+      "parent_disposition": "settled_scope_correction",
+      "interfaces": [
+        "dimensions"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Use height plus angular position geometrically; keep richer labels as annotations/provisional orientations, not independent coordinates."
+    },
+    {
+      "id": "cone:C12",
+      "parent_disposition": "reviewer_overblocking",
+      "interfaces": [
+        "grounding"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Keep ideal, substrate, grounding observable and scaffold gap separately typed; permit application-specific coupling later."
+    },
+    {
+      "id": "cone:C13",
+      "parent_disposition": "scoped_coexistence",
+      "interfaces": [
+        "base_roles"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Retain them as distinct scoped relations/analogies unless a future bridge is explicitly proposed."
+    },
+    {
+      "id": "cone:C14",
+      "parent_disposition": "reviewer_overblocking",
+      "interfaces": [
+        "warp"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Use the corrected sign. Keep specificity→footprint and any height→grounding coupling as hypotheses/measurement choices."
+    },
+    {
+      "id": "cone:C15",
+      "parent_disposition": "unsafe_claim_promotion",
+      "interfaces": [
+        "residual"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Preserve the broad claim as a conjecture. Do not identify or aggregate typed residuals without a stated domain, units and rule."
+    },
+    {
+      "id": "cone:C16",
+      "parent_disposition": "unsafe_claim_promotion",
+      "interfaces": [
+        "energy"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Keep material enactment and heat-exhaust distinctions, but leave all physical coupling laws open and independently measurable."
+    },
+    {
+      "id": "cone:C17",
+      "parent_disposition": "reviewer_overblocking",
+      "interfaces": [
+        "empirical"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Leave instruments domain-specific; freeze them only when testing a named application. Conditional proofs and simulations remain non-empirical."
+    },
+    {
+      "id": "cone:C18",
+      "parent_disposition": "reviewer_overblocking",
+      "interfaces": [
+        "core"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Carry the typed core unchanged; declare application readouts without converting them into universal primitives."
+    },
+    {
+      "id": "cone:C19",
+      "parent_disposition": "ordinary_open_hypothesis",
+      "interfaces": [
+        "adoption"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Preserve both hypotheses. A particular application may freeze its own readout, objective, population and horizon; no universal scorer is required."
+    },
+    {
+      "id": "cone:C20",
+      "parent_disposition": "reviewer_overblocking",
+      "interfaces": [
+        "temporal"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Retain the current typed temporal condition and keep older static/discrete results in their actual component scope."
+    },
+    {
+      "id": "cone:C21",
+      "parent_disposition": "ordinary_open_hypothesis",
+      "interfaces": [
+        "higher"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Retain as a conjectural explanation; require reasons in cases that invoke it, not a universal algorithm or a founder ruling now."
+    },
+    {
+      "id": "cone:C22",
+      "parent_disposition": "mathematical_scope_correction",
+      "interfaces": [
+        "proof"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Preserve valid mathematics under named hypotheses; do not treat existence witnesses, checks or old acceptance as whole-theory/current-head proof."
+    },
+    {
+      "id": "cone:C23",
+      "parent_disposition": "reviewer_overblocking",
+      "interfaces": [
+        "roles"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "For each application record the roles and bridges. This is ordinary domain typing, not a missing universal receptor instrument."
+    },
+    {
+      "id": "cone:C24",
+      "parent_disposition": "optional_construction_choice",
+      "interfaces": [
+        "surface"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Keep nonrejection upstream and surface placement explicit. Conditional constructions may vary; no unique universal mapping is required for compatibility."
+    },
+    {
+      "id": "cone:C25",
+      "parent_disposition": "reviewer_overblocking",
+      "interfaces": [
+        "proof"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Preserve valid mathematics under named hypotheses; do not treat existence witnesses, checks or old acceptance as whole-theory/current-head proof."
+    },
+    {
+      "id": "logic:LA-001",
+      "parent_disposition": "compatible_core",
+      "interfaces": [
+        "core"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Carry the typed core unchanged; declare application readouts without converting them into universal primitives."
+    },
+    {
+      "id": "logic:LA-002",
+      "parent_disposition": "compatible_core",
+      "interfaces": [
+        "grounding"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Keep ideal, substrate, grounding observable and scaffold gap separately typed; permit application-specific coupling later."
+    },
+    {
+      "id": "logic:LA-003",
+      "parent_disposition": "settled_correction",
+      "interfaces": [
+        "apex"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Apply the later corrections; do not demand a founder choice among auxiliary apex displays."
+    },
+    {
+      "id": "logic:LA-004",
+      "parent_disposition": "optional_construction_choice",
+      "interfaces": [
+        "surface"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Keep nonrejection upstream and surface placement explicit. Conditional constructions may vary; no unique universal mapping is required for compatibility."
+    },
+    {
+      "id": "logic:LA-005",
+      "parent_disposition": "reviewer_overblocking",
+      "interfaces": [
+        "dimensions"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Use height plus angular position geometrically; keep richer labels as annotations/provisional orientations, not independent coordinates."
+    },
+    {
+      "id": "logic:LA-006",
+      "parent_disposition": "reviewer_overblocking",
+      "interfaces": [
+        "adoption"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Preserve both hypotheses. A particular application may freeze its own readout, objective, population and horizon; no universal scorer is required."
+    },
+    {
+      "id": "logic:LA-007",
+      "parent_disposition": "reviewer_overblocking",
+      "interfaces": [
+        "roles"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "For each application record the roles and bridges. This is ordinary domain typing, not a missing universal receptor instrument."
+    },
+    {
+      "id": "logic:LA-008",
+      "parent_disposition": "unsafe_claim_promotion",
+      "interfaces": [
+        "residual"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Preserve the broad claim as a conjecture. Do not identify or aggregate typed residuals without a stated domain, units and rule."
+    },
+    {
+      "id": "logic:LA-009",
+      "parent_disposition": "settled_correction",
+      "interfaces": [
+        "blackhole"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Retain the black hole as an analogy/future hypothesis, with horizon, singularity, whole system and observables explicitly distinguished if tested."
+    },
+    {
+      "id": "logic:LA-010",
+      "parent_disposition": "settled_correction",
+      "interfaces": [
+        "warp"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Use the corrected sign. Keep specificity→footprint and any height→grounding coupling as hypotheses/measurement choices."
+    },
+    {
+      "id": "logic:LA-011",
+      "parent_disposition": "settled_correction",
+      "interfaces": [
+        "energy"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Keep material enactment and heat-exhaust distinctions, but leave all physical coupling laws open and independently measurable."
+    },
+    {
+      "id": "logic:LA-012",
+      "parent_disposition": "unsafe_claim_promotion",
+      "interfaces": [
+        "energy"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Keep material enactment and heat-exhaust distinctions, but leave all physical coupling laws open and independently measurable."
+    },
+    {
+      "id": "logic:LA-013",
+      "parent_disposition": "application_parameter",
+      "interfaces": [
+        "empirical"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Leave instruments domain-specific; freeze them only when testing a named application. Conditional proofs and simulations remain non-empirical."
+    },
+    {
+      "id": "logic:LA-014",
+      "parent_disposition": "settled_correction",
+      "interfaces": [
+        "apex"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Apply the later corrections; do not demand a founder choice among auxiliary apex displays."
+    },
+    {
+      "id": "logic:LA-015",
+      "parent_disposition": "reviewer_overblocking",
+      "interfaces": [
+        "higher"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Retain as a conjectural explanation; require reasons in cases that invoke it, not a universal algorithm or a founder ruling now."
+    },
+    {
+      "id": "logic:LA-016",
+      "parent_disposition": "ordinary_open_hypothesis",
+      "interfaces": [
+        "cone"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Treat shape as stipulated and significance/optimality/universal necessity as open comparative hypotheses."
+    },
+    {
+      "id": "logic:LA-017",
+      "parent_disposition": "draft_authorship_correction",
+      "interfaces": [
+        "assistant"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Attribute these mechanisms to the assistant or omit them; no founder decision is required for joint consistency."
+    },
+    {
+      "id": "logic:LA-018",
+      "parent_disposition": "draft_authorship_correction",
+      "interfaces": [
+        "assistant"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Attribute these mechanisms to the assistant or omit them; no founder decision is required for joint consistency."
+    },
+    {
+      "id": "logic:LA-019",
+      "parent_disposition": "compatible_core",
+      "interfaces": [
+        "proof"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Preserve valid mathematics under named hypotheses; do not treat existence witnesses, checks or old acceptance as whole-theory/current-head proof."
+    },
+    {
+      "id": "math:MA-01",
+      "parent_disposition": "settled_correction",
+      "interfaces": [
+        "surface"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Keep nonrejection upstream and surface placement explicit. Conditional constructions may vary; no unique universal mapping is required for compatibility."
+    },
+    {
+      "id": "math:MA-02",
+      "parent_disposition": "optional_construction_choice",
+      "interfaces": [
+        "surface"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Keep nonrejection upstream and surface placement explicit. Conditional constructions may vary; no unique universal mapping is required for compatibility."
+    },
+    {
+      "id": "math:MA-03",
+      "parent_disposition": "settled_scope_correction",
+      "interfaces": [
+        "dimensions"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Use height plus angular position geometrically; keep richer labels as annotations/provisional orientations, not independent coordinates."
+    },
+    {
+      "id": "math:MA-04",
+      "parent_disposition": "compatible_core",
+      "interfaces": [
+        "surface"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Keep nonrejection upstream and surface placement explicit. Conditional constructions may vary; no unique universal mapping is required for compatibility."
+    },
+    {
+      "id": "math:MA-05",
+      "parent_disposition": "settled_correction",
+      "interfaces": [
+        "apex"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Apply the later corrections; do not demand a founder choice among auxiliary apex displays."
+    },
+    {
+      "id": "math:MA-06",
+      "parent_disposition": "compatible_core",
+      "interfaces": [
+        "temporal"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Retain the current typed temporal condition and keep older static/discrete results in their actual component scope."
+    },
+    {
+      "id": "math:MA-07",
+      "parent_disposition": "compatible_core",
+      "interfaces": [
+        "temporal"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Retain the current typed temporal condition and keep older static/discrete results in their actual component scope."
+    },
+    {
+      "id": "math:MA-08",
+      "parent_disposition": "compatible_core",
+      "interfaces": [
+        "grounding"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Keep ideal, substrate, grounding observable and scaffold gap separately typed; permit application-specific coupling later."
+    },
+    {
+      "id": "math:MA-09",
+      "parent_disposition": "optional_construction_choice",
+      "interfaces": [
+        "groundseat"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Keep P5/S2 as auxiliary enclosure/contact geometry; a grounded application may choose another occupancy/footprint construction."
+    },
+    {
+      "id": "math:MA-10",
+      "parent_disposition": "settled_correction",
+      "interfaces": [
+        "warp"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Use the corrected sign. Keep specificity→footprint and any height→grounding coupling as hypotheses/measurement choices."
+    },
+    {
+      "id": "math:MA-11",
+      "parent_disposition": "reviewer_mistake",
+      "interfaces": [
+        "warp"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Reject the alleged unresolved height ambiguity. Read the Earth passage as normalized/relative concavity; keep absolute sphere departure independent of height."
+    },
+    {
+      "id": "math:MA-12",
+      "parent_disposition": "unsafe_claim_promotion",
+      "interfaces": [
+        "residual"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Preserve the broad claim as a conjecture. Do not identify or aggregate typed residuals without a stated domain, units and rule."
+    },
+    {
+      "id": "math:MA-13",
+      "parent_disposition": "ordinary_open_hypothesis",
+      "interfaces": [
+        "adoption"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Preserve both hypotheses. A particular application may freeze its own readout, objective, population and horizon; no universal scorer is required."
+    },
+    {
+      "id": "math:MA-14",
+      "parent_disposition": "application_parameter",
+      "interfaces": [
+        "empirical"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Leave instruments domain-specific; freeze them only when testing a named application. Conditional proofs and simulations remain non-empirical."
+    },
+    {
+      "id": "bridge:BR-01",
+      "parent_disposition": "compatible_core",
+      "interfaces": [
+        "grounding"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Keep ideal, substrate, grounding observable and scaffold gap separately typed; permit application-specific coupling later."
+    },
+    {
+      "id": "bridge:BR-02",
+      "parent_disposition": "unsafe_claim_promotion",
+      "interfaces": [
+        "grounding"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Keep ideal, substrate, grounding observable and scaffold gap separately typed; permit application-specific coupling later."
+    },
+    {
+      "id": "bridge:BR-03",
+      "parent_disposition": "settled_correction",
+      "interfaces": [
+        "warp"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Use the corrected sign. Keep specificity→footprint and any height→grounding coupling as hypotheses/measurement choices."
+    },
+    {
+      "id": "bridge:BR-04",
+      "parent_disposition": "unsafe_claim_promotion",
+      "interfaces": [
+        "energy"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Keep material enactment and heat-exhaust distinctions, but leave all physical coupling laws open and independently measurable."
+    },
+    {
+      "id": "bridge:BR-05",
+      "parent_disposition": "settled_correction",
+      "interfaces": [
+        "energy"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Keep material enactment and heat-exhaust distinctions, but leave all physical coupling laws open and independently measurable."
+    },
+    {
+      "id": "bridge:BR-06",
+      "parent_disposition": "unsafe_claim_promotion",
+      "interfaces": [
+        "energy"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Keep material enactment and heat-exhaust distinctions, but leave all physical coupling laws open and independently measurable."
+    },
+    {
+      "id": "bridge:BR-07",
+      "parent_disposition": "unsafe_claim_promotion",
+      "interfaces": [
+        "energy"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Keep material enactment and heat-exhaust distinctions, but leave all physical coupling laws open and independently measurable."
+    },
+    {
+      "id": "bridge:BR-08",
+      "parent_disposition": "unsafe_claim_promotion",
+      "interfaces": [
+        "blackhole"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Retain the black hole as an analogy/future hypothesis, with horizon, singularity, whole system and observables explicitly distinguished if tested."
+    },
+    {
+      "id": "bridge:BR-09",
+      "parent_disposition": "ordinary_open_hypothesis",
+      "interfaces": [
+        "time"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Preserve as imagery unless a later scoped claim defines temporal continuation, the no-zero-interval rule, or literal work; no decision is needed now."
+    },
+    {
+      "id": "bridge:BR-10",
+      "parent_disposition": "unsafe_claim_promotion",
+      "interfaces": [
+        "residual"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Preserve the broad claim as a conjecture. Do not identify or aggregate typed residuals without a stated domain, units and rule."
+    },
+    {
+      "id": "bridge:BR-11",
+      "parent_disposition": "ordinary_open_hypothesis",
+      "interfaces": [
+        "adoption"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Preserve both hypotheses. A particular application may freeze its own readout, objective, population and horizon; no universal scorer is required."
+    },
+    {
+      "id": "bridge:BR-12",
+      "parent_disposition": "reviewer_overblocking",
+      "interfaces": [
+        "roles"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "For each application record the roles and bridges. This is ordinary domain typing, not a missing universal receptor instrument."
+    },
+    {
+      "id": "bridge:BR-13",
+      "parent_disposition": "reviewer_overblocking",
+      "interfaces": [
+        "falsifiability"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Keep definitions, mathematical counterexamples and frozen application rejection criteria separate."
+    },
+    {
+      "id": "bridge:BR-14",
+      "parent_disposition": "reviewer_overblocking",
+      "interfaces": [
+        "empirical"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Leave instruments domain-specific; freeze them only when testing a named application. Conditional proofs and simulations remain non-empirical."
+    },
+    {
+      "id": "bridge:BR-15",
+      "parent_disposition": "reviewer_overblocking",
+      "interfaces": [
+        "provenance"
+      ],
+      "parent_record": "sources/reconciliation/FINAL-ADJUDICATIONS.json",
+      "qualification": "Use direct founder rows and corrections as authority. Publication approval is a later editorial gate, not a semantic-consistency question."
+    }
+  ],
+  "followups": [
+    {
+      "id": "CM-01",
+      "interfaces": [
+        "surface",
+        "dimensions",
+        "proof"
+      ],
+      "resolution": "Qualify the advertised witness as a surface/dynamics witness unless a representative-height completion is stated. If fixed height is required for every p occurrence, discard the S1 all-height occupancy for that token and use S7's allowed-height construction subject to its joint/contact criterion.",
+      "parent_qualification": "Representative-height data are explicit in parent-witness; restricted-height branch is also shown. Neither is founder-selected."
+    },
+    {
+      "id": "CM-02",
+      "interfaces": [
+        "groundseat"
+      ],
+      "resolution": "Do not identify the whole homothetic enclosure with a physically seated object. Keep the latent footprint map separate. If an application adds no-below-ground occupancy for the whole scaffold, it needs a new construction; if it only requires an accessible lateral contact, specify an above-ground contact such as h=1/2.",
+      "parent_qualification": ""
+    },
+    {
+      "id": "CM-03",
+      "interfaces": [
+        "warp"
+      ],
+      "resolution": "Treat A5's normalized d/H statement as source-faithful to applications 708-709. Retain only the open choice of a calibrated physical measure; do not request another author decision between absolute and relative departure.",
+      "parent_qualification": ""
+    },
+    {
+      "id": "CM-04",
+      "interfaces": [
+        "temporal",
+        "provenance"
+      ],
+      "resolution": "Retain the temporal witness and the P12 written argument under their hypotheses. Describe the executable result as a bounded diagnostic, not independent execution of the universal theorem.",
+      "parent_qualification": "995 handoff attribution corrected by original H34516; see parent-primary-clarification.json."
+    },
+    {
+      "id": "CM-05",
+      "interfaces": [
+        "residual"
+      ],
+      "resolution": "Separate three claims: fixed positive footprint gives d>0; varying positive footprints can have infimum zero; universal nonzero total residual is unproved because domain and aggregation are unspecified. Do not replace the third with a stronger uniform-epsilon requirement and then refute that stronger requirement.",
+      "parent_qualification": ""
+    },
+    {
+      "id": "CM-06",
+      "interfaces": [
+        "proof"
+      ],
+      "resolution": "Preserve 10/10 as reproduction evidence for the displayed diagnostics. Judge closure, universal surface realization, global positivity/NZ, and quantifier scope from the written arguments separately.",
+      "parent_qualification": ""
+    },
+    {
+      "id": "PV-001",
+      "interfaces": [
+        "metadata"
+      ],
+      "resolution": "Retain 33 only as an explicitly defined filtered-row total: 33 records / 31 distinct founder texts. Do not call every user-role row founder-authored or count replays as additional assent.",
+      "parent_qualification": ""
+    },
+    {
+      "id": "PV-002",
+      "interfaces": [
+        "metadata"
+      ],
+      "resolution": "Report 50 [Billy]-prefixed source records through closure / 46 distinct founder utterances, with the four replay IDs explicit. Withdraw C02’s claim that 50/46 is irreproducible.",
+      "parent_qualification": ""
+    },
+    {
+      "id": "PV-003",
+      "interfaces": [
+        "provenance",
+        "surface",
+        "temporal"
+      ],
+      "resolution": "Parse 995 by its ## User / ## Assistant delimiters. Attribute assistant passages to the assistant; label the initial handoff as supplied summary unless independently tied to an original founder row. Use the direct row 1036 for the founder surface claim and other original rows for T3/L3/zero where available.",
+      "parent_qualification": ""
+    },
+    {
+      "id": "PV-004",
+      "interfaces": [
+        "metadata",
+        "provenance"
+      ],
+      "resolution": "Use coverage-verification.json as the canonical source-ID partition. Preserve each audit’s declared scope and do not translate screened or separated into substantively audited. Correct the noted classification labels before aggregation.",
+      "parent_qualification": ""
+    },
+    {
+      "id": "PV-005",
+      "interfaces": [
+        "assistant"
+      ],
+      "resolution": "Downgrade both to provenance warnings unless a publication draft explicitly attributes the mechanisms to the founder. Label the no-coasting and loyalty mechanisms as assistant interpretations; retain the founder’s broader hypotheses separately.",
+      "parent_qualification": ""
+    },
+    {
+      "id": "PV-006",
+      "interfaces": [
+        "proof",
+        "provenance"
+      ],
+      "resolution": "The three sealed-review quotations used by applications findings are supported as historical diagnostic claims. Continue to mark the report as non-founder, non-empirical, and superseded where later direct corrections apply.",
+      "parent_qualification": ""
+    },
+    {
+      "id": "PV-007",
+      "interfaces": [
+        "empirical",
+        "assistant"
+      ],
+      "resolution": "Carry these themes into any full closing synthesis, while keeping expert peer review distinct from the 16-agent sealed diagnostic review. No new blocking contradiction follows.",
+      "parent_qualification": ""
+    }
+  ],
+  "prior_scope": "Exact accounting, not proof or source assent. Parent-qualified findings supersede unqualified allegations; their original full records are retained.",
+  "l2_closure": [
+    {
+      "id": "context",
+      "source_rows": [
+        2468,
+        2499,
+        2501,
+        2510,
+        2527,
+        2558,
+        2578,
+        2604,
+        2607,
+        2613,
+        2614,
+        2615,
+        2616,
+        2617
+      ],
+      "disposition": "Theoretical scope; research and measurement recommendations are assistant background, not a selected instrument or empirical validation. The supplied mixed-speaker attachment remains background; independent reasoning does not define genuine commitment.",
+      "destinations": [
+        "MODEL.md#m2",
+        "CONJECTURE.md#q3"
+      ]
+    },
+    {
+      "id": "intermediation",
+      "source_rows": [
+        2511,
+        2512,
+        2513,
+        2514,
+        2515,
+        2516,
+        2517,
+        2518,
+        2519,
+        2522,
+        2523,
+        2526
+      ],
+      "disposition": "Retain holding/expression/reception differences and context/path/environment-dependent persuasion and feedback; scalar, starting geometry, history and movement law have distinct jobs. No fixed persuasion coefficient or V-as-volume identity.",
+      "destinations": [
+        "MODEL.md#m2",
+        "MODEL.md#m3",
+        "CONJECTURE.md#q3"
+      ]
+    },
+    {
+      "id": "referents",
+      "source_rows": [
+        2605,
+        2606,
+        2618,
+        2619,
+        2620,
+        2623,
+        2624,
+        2627,
+        2628,
+        2629,
+        2630,
+        2633,
+        2634,
+        2635
+      ],
+      "disposition": "2620/2624 correct axiom/apex, mapped applied ideal, perfect surface and imperfect observed scaffold. 2630 accepts commitment/accuracy separation; 2634 withdraws breadth/depth as cone axes.",
+      "destinations": [
+        "MODEL.md#m5",
+        "CONJECTURE.md#q2"
+      ]
+    },
+    {
+      "id": "activation-history",
+      "source_rows": [
+        2636,
+        2642,
+        2643,
+        2644,
+        2645,
+        2646,
+        2647,
+        2648,
+        2649,
+        2650,
+        2664,
+        2665,
+        2666,
+        2672
+      ],
+      "disposition": "Collective buy-in and provisional breadth/depth retained. Governing-priority proposal withdrawn. 2664/2665 temporarily made activation an input using attention/relevance sense; 2824 supersedes that default with activation OF commitment. No breadth-times-depth formula.",
+      "destinations": [
+        "MODEL.md#m2",
+        "CONJECTURE.md#q1"
+      ]
+    },
+    {
+      "id": "proximity",
+      "source_rows": [
+        2651,
+        2652,
+        2653,
+        2654,
+        2655,
+        2663
+      ],
+      "disposition": "Literal geography and anticipated material contact are one optional input hypothesis, not privileged, sufficient, a cone coordinate or universally monotone. Literature claims remain reported assistant research.",
+      "destinations": [
+        "MODEL.md#m7",
+        "CONJECTURE.md#q3"
+      ]
+    },
+    {
+      "id": "naming-and-history",
+      "source_rows": [
+        2682,
+        2683,
+        2686,
+        2687,
+        2795
+      ],
+      "disposition": "Instantiation/materialization sidebar unadopted. 2687 requests all historical hypotheses, corrects invented geographic priority. 2795 is assistant inventory, checked against earlier primary sources; its adoption/zero claims are superseded by 2824/2872.",
+      "destinations": [
+        "MODEL.md#m9",
+        "CONJECTURE.md#q3"
+      ]
+    },
+    {
+      "id": "spatial-cost",
+      "source_rows": [
+        2796,
+        2799,
+        2800,
+        2803,
+        2804,
+        2807,
+        2808,
+        2809
+      ],
+      "disposition": "Shared apex, competing coalition work images and spatial interactions are exploratory hypotheses; 2804 rejects automatic belief-update/gap-change identity; 2808 puts cost/benefit in L3. No consensus average, fidelity score or universal density law.",
+      "destinations": [
+        "MODEL.md#m2",
+        "MODEL.md#m7",
+        "proofs/applications.md#a10"
+      ]
+    },
+    {
+      "id": "orientation",
+      "source_rows": [
+        2810,
+        2817,
+        2818,
+        2819
+      ],
+      "disposition": "Founder likes working part/whole and preservation/transformation orientation; no universal exhaustive independent axes.",
+      "destinations": [
+        "MODEL.md#m5",
+        "CONJECTURE.md#q2"
+      ]
+    },
+    {
+      "id": "activation-current",
+      "source_rows": [
+        2820,
+        2823,
+        2824,
+        2827
+      ],
+      "disposition": "2824 replaces adoption with epistemic activation of commitment. Attention, correctness, expenditure and reasoning quality remain distinct. L1 tenet relation is Boolean, not unanimous maximum intensity.",
+      "destinations": [
+        "MODEL.md#m1",
+        "MODEL.md#m2",
+        "CONJECTURE.md#q1"
+      ]
+    },
+    {
+      "id": "maintenance",
+      "source_rows": [
+        2828,
+        2829,
+        2830,
+        2859
+      ],
+      "disposition": "Maintenance and avoided deterioration retained as hypotheses, not universal perpetual expenditure. 2830 authorizes session consistency audit, not acceptance of assistant objections. 2859 audit is assistant-only; subsequent numbered replies govern its objections.",
+      "destinations": [
+        "MODEL.md#m7",
+        "CONJECTURE.md#q3",
+        "proofs/applications.md#a10"
+      ]
+    },
+    {
+      "id": "zero-corrections",
+      "source_rows": [
+        2872,
+        2881
+      ],
+      "disposition": "2872(1) withdraws nonzero/no-persistent-zero L3; 2881 corrects calculus: zero derivative is defined, missing observations differ. 2872(2-3) requires operative 0<L2<=1, zero is inoperative boundary, no universal epsilon or participantwise positivity. Zero-L2 operating objections withdrawn.",
+      "destinations": [
+        "MODEL.md#m2",
+        "MODEL.md#m4",
+        "MODEL.md#m6",
+        "proofs/temporal.md#t7",
+        "MODEL.md#m12",
+        "proofs/surface.md#s3",
+        "proofs/joined.md#j1"
+      ]
+    },
+    {
+      "id": "cost-midpoint-closure",
+      "source_rows": [
+        2882,
+        2883,
+        2884,
+        2885,
+        2886,
+        2889,
+        2890,
+        2922
+      ],
+      "disposition": "2882 reaffirms maintenance hypothesis and cost qualification, preserves exact midpoint unproved; 2884 rejects universal cancellation and one-dimensional reading. Assistant objections withdrawn. 2890 approves preparation of synthesis; 2922 stays assistant draft for approval. Incorporation authority is issue #439, not the closing draft.",
+      "destinations": [
+        "CONJECTURE.md#q3",
+        "MODEL.md#m7",
+        "proofs/applications.md#a10"
+      ]
+    }
+  ],
+  "l2_record_classification": "sources/l2-closure/classification.json",
+  "l3_closure": [
+    {
+      "id": "context",
+      "source_rows": [
+        2923,
+        2959,
+        2961,
+        2966
+      ],
+      "disposition": "Historical starting point; 2959 unassigned interior is superseded by 3291. V never computes geometry by multiplication alone.",
+      "destinations": [
+        "MODEL.md#m3"
+      ],
+      "proofs": [
+        "P1"
+      ],
+      "coverage_status": "represented/formalized; conditional results and remaining interfaces separately recorded",
+      "reviewer_evidence": "Author reconciliation; exact-edition independent review pending"
+    },
+    {
+      "id": "regional",
+      "source_rows": [
+        2967,
+        2972,
+        2973,
+        2978,
+        2979,
+        2984,
+        2985,
+        2990,
+        2991,
+        2996,
+        2997
+      ],
+      "disposition": "Signed process effectiveness endorsed at 2973; heterogeneous size, cost and rates are retained. 2985 opportunity direction is not a denominator. 2996 effort quotient is withdrawn in 3061.",
+      "destinations": [
+        "MODEL.md#m18"
+      ],
+      "proofs": [
+        "P15"
+      ],
+      "coverage_status": "represented/formalized; conditional results and remaining interfaces separately recorded",
+      "reviewer_evidence": "Author reconciliation; exact-edition independent review pending"
+    },
+    {
+      "id": "provisional",
+      "source_rows": [
+        3061,
+        3062
+      ],
+      "disposition": "3061 regional net accounting and feasible-path opportunity comparison are assistant recommendations with only provisional at-least-for-now assent in 3062. No universal L3 normalization. The interior statement in 3061 is superseded.",
+      "destinations": [
+        "MODEL.md#m18"
+      ],
+      "proofs": [
+        "P15"
+      ],
+      "coverage_status": "represented/formalized; conditional results and remaining interfaces separately recorded",
+      "reviewer_evidence": "Author reconciliation; exact-edition independent review pending"
+    },
+    {
+      "id": "bound",
+      "source_rows": [
+        3066,
+        3067,
+        3068,
+        3069,
+        3070,
+        3071,
+        3074,
+        3075,
+        3078,
+        3079,
+        3080
+      ],
+      "disposition": "Cylinder is the proposed outer bound, never required scaffold shape. Bottom rim has no outward allowance. 3070 withdraws truth/testability objection; 3074 restores settled height and apex type; 3080 withdraws curved alternative because it changed same-referent traces.",
+      "destinations": [
+        "MODEL.md#m19"
+      ],
+      "proofs": [
+        "P14"
+      ],
+      "coverage_status": "represented/formalized; conditional results and remaining interfaces separately recorded",
+      "reviewer_evidence": "Author reconciliation; exact-edition independent review pending"
+    },
+    {
+      "id": "endpoints",
+      "source_rows": [
+        3081,
+        3092,
+        3093,
+        3094,
+        3095,
+        3096,
+        3097,
+        3098,
+        3099,
+        3102,
+        3103,
+        3104,
+        3105,
+        3106,
+        3107,
+        3108,
+        3109,
+        3110,
+        3111,
+        3112
+      ],
+      "disposition": "Base center denotes perfect realization, not mutation of A. 3093 revises identity sentence to token occurrence; repeated maximally-falsifiable wording at 3099/3103/3105 supersedes isolated opposite wording. 3098/3104/3106 withdraw changed-object objections. Universal orthogonality and necessity remain unproved; terminology disputes are not contradictions.",
+      "destinations": [
+        "CONJECTURE.md#q6"
+      ],
+      "proofs": [
+        "P14"
+      ],
+      "coverage_status": "represented/formalized; conditional results and remaining interfaces separately recorded",
+      "reviewer_evidence": "Author reconciliation; exact-edition independent review pending"
+    },
+    {
+      "id": "traces",
+      "source_rows": [
+        3113,
+        3124,
+        3125,
+        3126,
+        3127,
+        3133,
+        3134,
+        3135,
+        3136,
+        3139
+      ],
+      "disposition": "Axiom supplies allowance; personal-liberty example maps theoretical boundaries, not contemporary America or one worldview. 3136 rejects a mandatory starting surface. Endpoints/fractions are conditional interfaces, not a semantic oracle; coincident endpoints and collapsed apex retain trace identity.",
+      "destinations": [
+        "proofs/height-composition.md#h9"
+      ],
+      "proofs": [
+        "P16"
+      ],
+      "coverage_status": "represented/formalized; conditional results and remaining interfaces separately recorded",
+      "reviewer_evidence": "Author reconciliation; exact-edition independent review pending"
+    },
+    {
+      "id": "anchors",
+      "source_rows": [
+        3140,
+        3141,
+        3142,
+        3143,
+        3144,
+        3234,
+        3247
+      ],
+      "disposition": "Reference cuts and adaptive anchors are proposals. Named cake-layer hierarchy is assistant construction withdrawn by 3234; equivalent descriptions must not shift by taxonomy. Literature assessments remain reported source evidence, not newly verified papers or universal algorithm.",
+      "destinations": [
+        "proofs/height-composition.md#h9"
+      ],
+      "proofs": [
+        "P16"
+      ],
+      "coverage_status": "represented/formalized; conditional results and remaining interfaces separately recorded",
+      "reviewer_evidence": "Author reconciliation; exact-edition independent review pending"
+    },
+    {
+      "id": "axes",
+      "source_rows": [
+        3253,
+        3254,
+        3286
+      ],
+      "disposition": "Base contrasts are working orientations; maximal independence, sufficient distinctions and a distance scale are unproved. Shape-induced crowding is distinct from actual concentration. Earlier assistant interior prohibition is superseded.",
+      "destinations": [
+        "proofs/surface.md#s10"
+      ],
+      "proofs": [
+        "P14"
+      ],
+      "coverage_status": "represented/formalized; conditional results and remaining interfaces separately recorded",
+      "reviewer_evidence": "Author reconciliation; exact-edition independent review pending"
+    },
+    {
+      "id": "shared",
+      "source_rows": [
+        3287,
+        3290
+      ],
+      "disposition": "One shared finite approximation for user and relevant publishers; retain genuine concentration and empty regions. No per-author rescaling or finite-extrema universal boundary. Normalize shape effects separately from selection of semantic measure.",
+      "destinations": [
+        "proofs/applications.md#a12"
+      ],
+      "proofs": [
+        "P15"
+      ],
+      "coverage_status": "represented/formalized; conditional results and remaining interfaces separately recorded",
+      "reviewer_evidence": "Author reconciliation; exact-edition independent review pending"
+    },
+    {
+      "id": "interior",
+      "source_rows": [
+        3291,
+        3302
+      ],
+      "disposition": "New inward comprehensive context, frontier, outward loss hypothesis supersedes unassigned interior. Discovery sequence is proposed, not mandatory. Information is not word count, corpus concentration or work-input density.",
+      "destinations": [
+        "MODEL.md#m20"
+      ],
+      "proofs": [
+        "P14"
+      ],
+      "coverage_status": "represented/formalized; conditional results and remaining interfaces separately recorded",
+      "reviewer_evidence": "Author reconciliation; exact-edition independent review pending"
+    },
+    {
+      "id": "gdp",
+      "source_rows": [
+        3303,
+        3306,
+        3307,
+        3310,
+        3311,
+        3314
+      ],
+      "disposition": "Illustrative unverified GDP ranking; 3310 accepted by 3311 replaces nominal GDP with ranks somewhere in GDP per capita. Information loss is not logical equivalence or equal exact falsifiability. Efficient frontier/diminishing returns remain hypotheses.",
+      "destinations": [
+        "proofs/applications.md#a11"
+      ],
+      "proofs": [
+        "P15"
+      ],
+      "coverage_status": "represented/formalized; conditional results and remaining interfaces separately recorded",
+      "reviewer_evidence": "Author reconciliation; exact-edition independent review pending"
+    },
+    {
+      "id": "objectives",
+      "source_rows": [
+        3315,
+        3318,
+        3319,
+        3326,
+        3327,
+        3330
+      ],
+      "disposition": "3319 supplies author effort, salience and reader clarity subject to axiomatic alignment; assistant shortest-adequate-expression replacement withdrawn in 3326. Relative iterative comparison is proposed; remaining calculation is not missing founder foundations.",
+      "destinations": [
+        "MODEL.md#m20"
+      ],
+      "proofs": [
+        "P14"
+      ],
+      "coverage_status": "represented/formalized; conditional results and remaining interfaces separately recorded",
+      "reviewer_evidence": "Author reconciliation; exact-edition independent review pending"
+    },
+    {
+      "id": "deferred",
+      "source_rows": [
+        3331,
+        3334
+      ],
+      "disposition": "Implication reach and change of semantic economy matter; difference-of-difference instrument deliberately deferred. Relative order before distances; LLM confidence only possible auxiliary. No numerical metric, weighting or stopping guarantee ratified.",
+      "destinations": [
+        "proofs/height-composition.md#h9"
+      ],
+      "proofs": [
+        "P16"
+      ],
+      "coverage_status": "represented/formalized; conditional results and remaining interfaces separately recorded",
+      "reviewer_evidence": "Author reconciliation; exact-edition independent review pending"
+    },
+    {
+      "id": "center",
+      "source_rows": [
+        3335,
+        3338
+      ],
+      "disposition": "Center means comprehensive part/whole and preservation/transformation relationships, not neutrality or cancellation. Required distinctions must survive in attached semantic records.",
+      "destinations": [
+        "proofs/surface.md#s10"
+      ],
+      "proofs": [
+        "P14"
+      ],
+      "coverage_status": "represented/formalized; conditional results and remaining interfaces separately recorded",
+      "reviewer_evidence": "Author reconciliation; exact-edition independent review pending"
+    },
+    {
+      "id": "congruence",
+      "source_rows": [
+        3339,
+        3346,
+        3347,
+        3350,
+        3351,
+        3354
+      ],
+      "disposition": "Height distinct from economy. Even-envelope optimality retained as unquantified hypothesis; normalized-departure suggestion is assistant only. 3347/3350 settle same-apex same-height full congruence as flush coincidence. Coincident-surface objection withdrawn.",
+      "destinations": [
+        "proofs/surface.md#s9"
+      ],
+      "proofs": [
+        "P14"
+      ],
+      "coverage_status": "represented/formalized; conditional results and remaining interfaces separately recorded",
+      "reviewer_evidence": "Author reconciliation; exact-edition independent review pending"
+    },
+    {
+      "id": "seal",
+      "source_rows": [
+        3355,
+        3428,
+        3429,
+        3430,
+        3431,
+        3451
+      ],
+      "disposition": "3428 is full assistant synthesis. 3430 distinguishes sealing from formula/hypothesis approval; 3431 approves publication, 3451 is receipt. Separate operator order 1552114729579843585 authorizes #441.",
+      "destinations": [
+        "CONJECTURE.md#q6"
+      ],
+      "proofs": [
+        "P14"
+      ],
+      "coverage_status": "represented/formalized; conditional results and remaining interfaces separately recorded",
+      "reviewer_evidence": "Author reconciliation; exact-edition independent review pending"
+    }
+  ],
+  "l3_record_classification": "sources/l3-closure/classification.json",
+  "l3_claims": [
+    {
+      "id": "regional-state",
+      "sources": "L3R2967/2973/3061/3062",
+      "represented_formalized": "Regional size/cost/rate and governing state in M18",
+      "proved_under_assumptions": "C6 finite-additive balance, conditional on an additive regional measure and integrable rates",
+      "retained_hypothesis": "Net-dynamics recommendation provisionally assented, not a universal law",
+      "unresolved_interface": "Intended semantic discrepancy and domain-specific normalization remain unselected",
+      "destinations": [
+        "MODEL.md#m18",
+        "proofs/coupling.md#c6"
+      ],
+      "proofs": [
+        "P15"
+      ]
+    },
+    {
+      "id": "opportunity-maintenance",
+      "sources": "L3R2985/3061/3062",
+      "represented_formalized": "Feasible paths, innovation/shocks and avoided reopening retained",
+      "proved_under_assumptions": "C6 shortfall nonnegative when actual is feasible; actual shrinkage and avoided loss distinguished",
+      "retained_hypothesis": "Maintenance work/cost and opportunity-based allocation remain explanatory hypotheses",
+      "unresolved_interface": "Feasible family/objective/units/calibration are application interfaces, not universal defaults",
+      "destinations": [
+        "proofs/coupling.md#c6"
+      ],
+      "proofs": [
+        "P15"
+      ]
+    },
+    {
+      "id": "activation-motion",
+      "sources": "L3R2972/3061",
+      "represented_formalized": "V=a n and no double counting retained with L2 positivity",
+      "proved_under_assumptions": "H10 derives Gdot=-tau A_total V from its specified activation-dependent law",
+      "retained_hypothesis": "No universal movement law asserted",
+      "unresolved_interface": "Application-wide semantic-to-dynamics bridge remains open",
+      "destinations": [
+        "proofs/height-composition.md#h10"
+      ],
+      "proofs": [
+        "P16"
+      ]
+    },
+    {
+      "id": "cylinder",
+      "sources": "L3R3062/3069/3079",
+      "represented_formalized": "Outer bound, same-referent rationale, zero outward rim allowance",
+      "proved_under_assumptions": "S9 proves containment/contact/volume for continuous radial profiles; Lean bounds only",
+      "retained_hypothesis": "Cylinder necessity as a semantic consequence unproved",
+      "unresolved_interface": "General nongraph scaffold contact/volume and semantic-to-profile derivation not covered",
+      "destinations": [
+        "MODEL.md#m19",
+        "proofs/surface.md#s9"
+      ],
+      "proofs": [
+        "P14"
+      ]
+    },
+    {
+      "id": "homothety-transfer",
+      "sources": "L3R3428; supplied witness",
+      "represented_formalized": "Historical construction explicitly separated in definitions and all affected arguments",
+      "proved_under_assumptions": "For every q>0 apex and rim violate revised bounds; S9/H10 is a replacement family",
+      "retained_hypothesis": "None needed for incompatibility theorem",
+      "unresolved_interface": "Historical q observer/contact/volume cannot certify new family",
+      "destinations": [
+        "proofs/surface.md#s9",
+        "proofs/height-composition.md#h10"
+      ],
+      "proofs": [
+        "P14",
+        "P16"
+      ]
+    },
+    {
+      "id": "endpoint-meaning",
+      "sources": "L3R3081/3093/3099/3103/3105",
+      "represented_formalized": "Minimal occurrence, later maximal falsifiability, apex inapplicability and fixed axiom preserved",
+      "proved_under_assumptions": "S9 endpoint geometry; no theorem of maximal semantic orthogonality",
+      "retained_hypothesis": "Base-center perfect realization and universal minimal-unit orthogonality retained unproved",
+      "unresolved_interface": "Derivation from intended endpoint meaning to unique placement not supplied; no changed-object objection reinstated",
+      "destinations": [
+        "CONJECTURE.md#q6",
+        "proofs/applications.md#a11"
+      ],
+      "proofs": [
+        "P14",
+        "P15"
+      ]
+    },
+    {
+      "id": "traces",
+      "sources": "L3R3134/3136/3139",
+      "represented_formalized": "Corresponding endpoints, fraction sets, equivalence classes and trace IDs",
+      "proved_under_assumptions": "H9 necessary/sufficient finite consistency, distinct-representative criterion, reversal and degenerate endpoints",
+      "retained_hypothesis": "No universal starting surface or hierarchy asserted",
+      "unresolved_interface": "Meaning-to-correspondence/fraction rule and semantic faithfulness remain missing ordinary interfaces",
+      "destinations": [
+        "proofs/height-composition.md#h9"
+      ],
+      "proofs": [
+        "P16"
+      ]
+    },
+    {
+      "id": "height",
+      "sources": "L3R3074/3303/3310/3339",
+      "represented_formalized": "Falsifiability below apex, economy independent as a named objective; full falsifier sets retained",
+      "proved_under_assumptions": "H1/S7 partial-order result retained; A11 distinguishes all finite ranking contexts N>=2",
+      "retained_hypothesis": "Maximal joint semantic independence of axes remains unproved",
+      "unresolved_interface": "Radial-versus-vertical placement of arbitrary semantic transformations remains open",
+      "destinations": [
+        "proofs/height-composition.md#h1",
+        "proofs/applications.md#a11"
+      ],
+      "proofs": [
+        "P15",
+        "P16"
+      ]
+    },
+    {
+      "id": "shared-map",
+      "sources": "L3R3287/3291",
+      "represented_formalized": "One finite approximation, user/publisher comparisons and empty regions",
+      "proved_under_assumptions": "A12 common-map/transported-measure normalization identities",
+      "retained_hypothesis": "No claim that finite extrema exhaust theoretical discourse",
+      "unresolved_interface": "Reference measure/calibration and faithful estimated boundaries remain missing; no corpus processing",
+      "destinations": [
+        "proofs/applications.md#a12"
+      ],
+      "proofs": [
+        "P15"
+      ]
+    },
+    {
+      "id": "interior",
+      "sources": "L3R3291/3335",
+      "represented_formalized": "Finite structured expression records now populate interior; comprehensive relationships distinct from neither",
+      "proved_under_assumptions": "S10 necessary/sufficient finite labeling extension; loss/refinement composition conditional on supplied interpretations",
+      "retained_hypothesis": "Comprehensive inward interpretation and cone frontier retained as proposal",
+      "unresolved_interface": "No canonical radius from combined contrasts, complete symbolic semantics or full embedding proof",
+      "destinations": [
+        "MODEL.md#m20",
+        "proofs/surface.md#s10"
+      ],
+      "proofs": [
+        "P14"
+      ]
+    },
+    {
+      "id": "frontier",
+      "sources": "L3R3311/3319/3331",
+      "represented_formalized": "Author effort, salience, clarity and axiomatic alignment; no arbitrary weights",
+      "proved_under_assumptions": "S10 finite nondominated-candidate existence with stated objective order",
+      "retained_hypothesis": "Cone-surface efficiency and diminishing returns retained unproved",
+      "unresolved_interface": "Objective comparisons, ties and mapping nondominated expressions to the fixed cone remain open",
+      "destinations": [
+        "proofs/surface.md#s10"
+      ],
+      "proofs": [
+        "P14"
+      ]
+    },
+    {
+      "id": "gdp",
+      "sources": "L3R3303/3307/3310/3311",
+      "represented_formalized": "Accepted ranks-somewhere per-capita statement replaces nominal GDP",
+      "proved_under_assumptions": "A11 truth/falsifier sets for arbitrary finite N>=2; no exact-height/equivalence inference",
+      "retained_hypothesis": "Illustrative optimal statement is not established frontier or verified GDP fact",
+      "unresolved_interface": "No real-world ranking, continuous placement or equality of semantic heights established",
+      "destinations": [
+        "proofs/applications.md#a11"
+      ],
+      "proofs": [
+        "P15"
+      ]
+    },
+    {
+      "id": "iteration",
+      "sources": "L3R3319/3331/3334",
+      "represented_formalized": "Relative ordering first; difference-of-difference deferred; confidence auxiliary",
+      "proved_under_assumptions": "H9 finite-anchor/order underdetermination and stable-incorrect-iteration counterexample",
+      "retained_hypothesis": "Iterative comparison is a proposed method, not convergence guarantee",
+      "unresolved_interface": "Comparison rule, inconsistent comparisons and stopping correctness remain unproved ordinary interfaces",
+      "destinations": [
+        "proofs/height-composition.md#h9"
+      ],
+      "proofs": [
+        "P16"
+      ]
+    },
+    {
+      "id": "congruence",
+      "sources": "L3R3339/3347/3350",
+      "represented_formalized": "Same-apex/height registered comparison is flush at full congruence",
+      "proved_under_assumptions": "S9 zero volume iff flush under continuous exterior profile assumptions; zero local separation with positive aggregate gap",
+      "retained_hypothesis": "Even-envelope optimum and universal material nonattainment remain unproved",
+      "unresolved_interface": "Evenness has no ratified measure; positive total residual across all kinds lacks a unifying functional",
+      "destinations": [
+        "proofs/surface.md#s9",
+        "proofs/applications.md#a9"
+      ],
+      "proofs": [
+        "P14",
+        "P15"
+      ]
+    },
+    {
+      "id": "connected-composition",
+      "sources": "L3R3428; issue441 transfer requirement",
+      "represented_formalized": "Same geometry, semantic records, contacts, holdings, tenet, activation and observer in H10",
+      "proved_under_assumptions": "H10 constructs arbitrary finite-channel continuous family; T8 endpoint criterion; Lean scalar components",
+      "retained_hypothesis": "No universal radial profile or constitutive dynamics claimed",
+      "unresolved_interface": "Evolving interior material-scaffold interpretation and its physical law remain unestablished",
+      "destinations": [
+        "proofs/height-composition.md#h10",
+        "proofs/temporal.md#t8"
+      ],
+      "proofs": [
+        "P16",
+        "P12"
+      ]
+    },
+    {
+      "id": "interior-l3-discrepancy",
+      "sources": "L3R3291/3428",
+      "represented_formalized": "Interior distinctions retained in X, not silently merged into exterior volume",
+      "proved_under_assumptions": "H9 factorization iff fiber constancy proves obstruction to exterior-only accounting",
+      "retained_hypothesis": "No invented signed loss or universal physical bridge",
+      "unresolved_interface": "Remaining ordinary integration gap: justified discrepancy/additivity/transition covering inward elaboration and outward loss together",
+      "destinations": [
+        "MODEL.md#m20",
+        "proofs/height-composition.md#h9"
+      ],
+      "proofs": [
+        "P16"
+      ]
+    },
+    {
+      "id": "authority-review",
+      "sources": "L3R3428/3430/3431/3451; issue441",
+      "represented_formalized": "Sealing, incorporation order, historical certificates and current development distinguished",
+      "proved_under_assumptions": "Exact hashes/source cutoff and executable checks are accounting evidence only",
+      "retained_hypothesis": "Whole-theory/empirical acceptance not claimed",
+      "unresolved_interface": "Exact-edition independent source/mathematics review is pending post-publication",
+      "destinations": [
+        "sources/l3-closure/RECONCILIATION.md",
+        "reviews/l3-441/DISPOSITION.md"
+      ],
+      "proofs": [
+        "P14"
+      ]
+    }
+  ]
+}

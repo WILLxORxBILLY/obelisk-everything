@@ -1,0 +1,37 @@
+{
+  "diagnostic": "Pre-fix narrow-layout overflow from long source chronology token in disclosure summary. Actual full browser check exited1 on mobile width assertion; no accepted rendering claimed for that attempt.",
+  "html_sha256": "db1ac2881ef4151a15fa92f1822c0b75ac1759203f3dfda42fe2f1dc620f75b7",
+  "command": [
+    ".venv/bin/python",
+    "/tmp/obelisk425-finite-layout.py"
+  ],
+  "diagnostic_source": "import json\nfrom pathlib import Path\nfrom playwright.sync_api import sync_playwright\nwith sync_playwright() as p:\n b=p.chromium.launch(executable_path='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless=True)\n page=b.new_page(viewport={'width':390,'height':844});page.goto(Path('docs/research/obelisk-three-layer-reproof/REPORT.html').resolve().as_uri())\n print(json.dumps(page.evaluate('''() => ({width:innerWidth,scroll:document.documentElement.scrollWidth,wide:[...document.querySelectorAll('main *,nav *,header *')].filter(e=>e.scrollWidth>e.clientWidth+2 && !e.closest('.table-scroll')).map(e=>({tag:e.tagName,cls:e.className,id:e.id,text:e.textContent.slice(0,250),right:e.getBoundingClientRect().right})).slice(0,20)})'''),indent=2))\n b.close()\n",
+  "actual_output": {
+    "width": 390,
+    "scroll": 473,
+    "wide": [
+      {
+        "tag": "P",
+        "cls": "",
+        "id": "",
+        "text": "Semantic pole role scope: the chosen role map labels all four cardinals, while the actual p/n contacting beliefs realize the \u00b1x poles and r's allowed cell reaches the +y pole. The \u2212y pole is assigned to the empty package, representing absence of asse",
+        "right": 370.8125
+      },
+      {
+        "tag": "DETAILS",
+        "cls": "",
+        "id": "C-FINITE-STAGE-QUESTION",
+        "text": "C-FINITE-STAGE-QUESTION \u00b7 FINITE-STAGE[155:485] \u00b7 Hermes \u00b7 assistant_question_accepted_by_subsequent_explicit_responseMay the next accepted proof milestone cover arbitrary finite collections of beliefs and participants satisfying your stated constrai",
+        "right": 370.8125
+      },
+      {
+        "tag": "SUMMARY",
+        "cls": "",
+        "id": "",
+        "text": "C-FINITE-STAGE-QUESTION \u00b7 FINITE-STAGE[155:485] \u00b7 Hermes \u00b7 assistant_question_accepted_by_subsequent_explicit_response",
+        "right": 358.625
+      }
+    ]
+  },
+  "resolution": "Allow disclosure summary text to wrap anywhere; preserve full source status and quote bytes. Final browser check retained separately."
+}

@@ -1,0 +1,43 @@
+# Obelisk three-layer mathematical treatment — edition 2.0 draft
+
+Issue #465 reconciles six later ideate lanes into this edition. The map is the primary object. Height is inverse falsifiability, and H1's formulas are unchanged. Q9, M30 and I7 are the connected addition. Independent exact-edition acceptance of that delta is pending.
+
+[REPORT.html](REPORT.html) is the complete offline treatment. Edition2.0 is the loop-selected product/450 take. It keeps edition1.9's C-F443 correction and September23 seals, then connects the later adopted axes, activation/input interface, reference pyramid, withdrawn bottom pin, centroid family and flawed-study disposition. Groves commits; the dispatcher publishes, Doriot reviews, and Will alone merges. Independent exact-edition acceptance is pending and is not claimed by a development run.
+
+Will's governing correction is recorded verbatim in [the current source](sources/founder-correction-443.md) and MODEL M21: “We have no need to model the interior of the cone. It’s all theoretical an imaginary”. It supersedes the operator's interior-state/dynamics assignment. The explanatory comprehensive interior and proposed semantic-economy frontier remain theoretical reference content. Their absence as a modeled subsystem is not an integration defect.
+
+The modeled scaffold retains the proposed cylinder bound, common apex/rim and flush limit. S9/H10 joins this conditional geometry to finite heights, actual contacts, participant associations, positive operative L2 and continuous L3, including sustained zero. T8/C7/A11/A12 supplies endpoint, regional cost/maintenance, GDP and shared-frame arguments. Static S11/A13/C8 adds finite comparison consistency, explicit frontier-hypothesis consequences and shared measure/information-loss limits. No universal metric, mapper, scalarized objective or interior evolution law is selected. Historical homothety and auxiliary certificates retain their actual premises.
+
+[The corrected author disposition](reviews/correction-443/DISPOSITION.md) classifies parameters, retained hypotheses and the withdrawn operator requirement. It records preservation of the interrupted work and its execution evidence. The original source and historical independent reviews retain their bindings. Edition1.8 was subsequently accepted and sealed at 88bd925; reviews/seal-d4dd35e8 preserves that evidence. The source and mathematics readers accepted b688d11f at its bounded scope; their unchanged reports are in reviews/acceptance-b688d11f. The semantic continuation changes tested evidence and summaries and therefore requires affected-delta acceptance before sealing.
+
+## Sources and authority
+
+[sources/l3-closure/RECONCILIATION.md](sources/l3-closure/RECONCILIATION.md) accounts for all115 retained records through3451, including summaries/notices/replays;100 distinct visible dialogue records receive source commitments. The full substantive assistant closure is3428, publication approval3431 and receipt3451. The published seal SHA256 is44dff16677243fa6afc08b0bf6527b6ddaece891817e4f2007e76e8fb0788049. The retained draft label is historical. A separate incorporation order is [#hermes message1552114729579843585](https://discord.com/channels/1544765860248555600/1544765940355567696/1552114729579843585), carried in issue441 and retained WORK-ORDER.md. The named session was rechecked read-only; reviews/l3-441/source-cutoff.json records the cutoff. The September23 edition additionally includes exactly the three named seals at oversight4b6b1a9: base axes, the narrow single-essay treatment, and corrected corpus-warranted local axiom. The rest of the single-essay session is discarded.
+
+Historical source snapshots, successful unaffected certificates and independent review reports retain their actual bindings. reviews/history-49150e0 preserves the prior rendered report and development verification. No previous review is retargeted to this edition. The full authorizing order is also included in the dispatcher PR body.
+
+## Actual language testing
+
+[Semantic-v1](research/sealed-20260923/semantic-v1/RESULTS.md) and [Semantic-v2](research/sealed-20260923/semantic-v2/RESULTS.md) preserve the original model experiments, independent case/key contexts, raw predictions and grades. The current [source-semantic erratum](research/sealed-20260923/semantic-source-erratum/ERRATUM.md) reports both accounting views. The frozen key yields 6/8 in both arms; independent source review yields 6/8 baseline and 7/8 candidate because K76 is a reference-scope error. This is one additional complete case on a tiny synthetic panel, not evidence of general robustness, statistical significance, a causal policy effect or population accuracy. Independent standalone extraction is 6/8 versus 8/8; faithful comparisons are 7/8 in both arms. V2 fresh results stay 2/2 and 15/15 each, with no measured difference on that narrow panel; the exposed K42 retest is separate. These are not human gold or a production rollout. The deterministic model_calls=0 experiment remains unchanged historical evidence.
+
+## Verification and reproduction
+
+verification.json records author development execution, never independent acceptance. Default strict verification still requires current independent review and should reject stale review bindings. Explicit --development runs all executable diagnostics, source/render regressions and six pinned Lean files. The retained Lean lemmas certify only profile/trace/observer algebra; Euclidean integration, finite representation and continuous existence are written proofs. Current desktop/mobile inspection and focused quality results are in reviews/edition-1.9/; reviews/acceptance-correction-443/ retains the earlier panel; checks/correction-443/ and reviews/l3-441/ retain earlier execution. The actual cffab352 source/mathematics audits are preserved in reviews/acceptance-cffab352/: the source reader rejected B1, the math reader accepted conditional written mathematics, and that baseline was later corrected and accepted at d4dd35e8/88bd925. The three new seals require a fresh review. Cold archive reproduction remains separately labeled review pending.
+
+Use the existing Python3.13.1, Lean4.34.0 commit293d5d0c0c3f3dded4688b3ccd6a33939ac5102b and Mathlib5ed2965256430c3649e86755f9576b54eca72435. checks/dependencies.json records paths; OBELISK_LEAN/OBELISK_MATHLIB can name matching existing installations. No installation is needed.
+
+```bash
+.venv/bin/python -B docs/research/obelisk-three-layer-reproof/build.py --render
+.venv/bin/python -B docs/research/obelisk-three-layer-reproof/verify.py --development --output /tmp/obelisk450-checks.json
+.venv/bin/python -B docs/research/obelisk-three-layer-reproof/build.py --quotes /tmp/obelisk443-verbatim.md
+.venv/bin/python -B docs/research/obelisk-three-layer-reproof/build.py --archive
+.venv/bin/python -B docs/research/obelisk-three-layer-reproof/checks/reproduce.py --development --output /tmp/obelisk443-cold.json
+```
+
+Preserve the extraction directory basename obelisk-three-layer-reproof. MANIFEST binds payload files; source.tar.gz contains them and the manifest, excluding itself and checks/delivery.json to avoid circular hashes. checks/delivery.json binds the reproduced archive. The historical evidence archive is unchanged. --require-whole-model still rejects unsupported whole-theory claims. Development reproduction does not replace exact-edition independent source/mathematics review, CI, Doriot or founder merge.
+
+## September23 edition and measured limits
+
+M22/M23, S12, A14 and QL1–QL3 connect the new axes, distinct center roles, theoretical boundary alternatives, contextual preservation, whole-essay meaning and fixed-axiom membership to the retained scaffold/L2/L3 treatment. [Ruling accounting](sources/sealed-20260923/SUBSTANTIVE.json) and [audit adjudication](reviews/preintegration-20260923/AUTHOR-ADJUDICATION.json) distinguish adopted meanings, research proposals and hypotheses. Historical source/review bytes are preserved.
+
+[The research protocol](research/sealed-20260923/PROTOCOL.md) freezes twelve synthetic essays and eight separately interpreted membership cases. [Results](research/sealed-20260923/RESULTS.md) distinguish actual selector packet availability from extractive source retention, including a failed multi-sentence quotation case and its fix. General model extraction/comparison quality and human survey validity are not established; no model transport, human validation, held #412 material or production change is claimed. Existing six Lean components retain their scope. Current strict review correctly rejects stale historical signoffs until Hermes supplies actual new-edition acceptance.

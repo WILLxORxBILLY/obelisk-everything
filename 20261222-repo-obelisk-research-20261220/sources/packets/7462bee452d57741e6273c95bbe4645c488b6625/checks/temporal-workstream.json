@@ -1,0 +1,153 @@
+{
+  "owner": "l3_temporal_math",
+  "task": "H34516 bounded independent mathematical construction workstream",
+  "requested_target_seconds": 900,
+  "requested_diagnostic_cutoff_seconds": 600,
+  "budget_scope": "Subtask planning budget, not mission cap; no token counts inferred.",
+  "first_recorded_clock_utc": "2026-09-21T16:49:44Z",
+  "completed_utc": "2026-09-21T16:53:56.694177+00:00",
+  "timing_limit": "First recorded clock is later than dispatch; not presented as complete workstream start. Parent dispatch telemetry supplies start if retained.",
+  "checks": [
+    {
+      "command": [
+        ".venv/bin/python",
+        "/tmp/obelisk425-h34516-math/temporal_cases.py"
+      ],
+      "cwd": "/Users/founder/Developer/canonicle-build-product",
+      "started_utc": "2026-09-21T16:53:56.569232+00:00",
+      "wall_seconds": 0.039145041000000005,
+      "exit": 0,
+      "stdout": "{\n  \"status\": \"PASS_EXACT_TEMPORAL_DIAGNOSTICS\",\n  \"scope\": \"Exact declared piecewise-affine functions and rational algebra; universal proofs are written T1-T6.\",\n  \"profiles\": {\n    \"isolated_zero\": true,\n    \"positive_nonzero\": true,\n    \"negative_nonzero\": true,\n    \"persistent_zero\": false,\n    \"initial_zero_plateau\": false,\n    \"zero_endpoints_only\": true\n  },\n  \"cancelling_nonzero_channels_rejected\": true,\n  \"zero_window_integral_without_zero_interval\": true,\n  \"varying_adoption_primitive\": [\n    \"0\",\n    \"0\",\n    \"1/4\",\n    \"1/12\"\n  ],\n  \"old_general_steps_under_explicit_sample_hold_assumption\": {\n    \"numeric_admitted\": 72,\n    \"numeric_excluded\": 108,\n    \"inverse_unsigned\": 90\n  },\n  \"arbitrary_function_sampling_claim\": false\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "check",
+        "/tmp/obelisk425-h34516-math/temporal_cases.py"
+      ],
+      "cwd": "/Users/founder/Developer/canonicle-build-product",
+      "started_utc": "2026-09-21T16:53:56.608437+00:00",
+      "wall_seconds": 0.015678458000000006,
+      "exit": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "/tmp/obelisk425-h34516-math/temporal_cases.py"
+      ],
+      "cwd": "/Users/founder/Developer/canonicle-build-product",
+      "started_utc": "2026-09-21T16:53:56.624127+00:00",
+      "wall_seconds": 0.015455708999999998,
+      "exit": 0,
+      "stdout": "1 file already formatted\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        ".venv/bin/mypy",
+        "/tmp/obelisk425-h34516-math/temporal_cases.py"
+      ],
+      "cwd": "/Users/founder/Developer/canonicle-build-product",
+      "started_utc": "2026-09-21T16:53:56.639596+00:00",
+      "wall_seconds": 0.05456341599999999,
+      "exit": 0,
+      "stdout": "Success: no issues found in 1 source file\n",
+      "stderr": ""
+    }
+  ],
+  "hashes": {
+    "axiom-allowance.md": "78f172bec107033a92450195429eeff9be5e08830e907d252ac626544050ef57",
+    "temporal.md": "1c0c91a193747b103978a9e05303a1d55f93c3932cbbee0d7df9118e9ff51a80",
+    "temporal_cases.py": "9d81e755bb993d4f8ba549db01a7b69a35e467ef8b13d36d1306b7f7d44cbb82"
+  },
+  "post_check_prose_refinement": "T6 explicitly distinguishes endpoint completion from preserving an obstructed all-noncontact schedule; code/checks unchanged.",
+  "integration": {
+    "completed_utc": "2026-09-21T17:01:55.546180+00:00",
+    "scope": "Parent-authorized integration into PROOF/general/joined/coupling and new temporal/allowance/check files; no source/model/manifest/verifier changes by this worker.",
+    "checks": [
+      {
+        "command": [
+          ".venv/bin/python",
+          "docs/research/obelisk-three-layer-reproof/checks/temporal_cases.py"
+        ],
+        "cwd": "/Users/founder/Developer/canonicle-build-product",
+        "started_utc": "2026-09-21T17:01:55.294601+00:00",
+        "wall_seconds": 0.022435708000000002,
+        "exit": 0,
+        "stdout": "{\n  \"status\": \"PASS_EXACT_TEMPORAL_DIAGNOSTICS\",\n  \"scope\": \"Exact declared piecewise-affine functions and rational algebra; universal proofs are written T1-T6.\",\n  \"profiles\": {\n    \"isolated_zero\": true,\n    \"positive_nonzero\": true,\n    \"negative_nonzero\": true,\n    \"persistent_zero\": false,\n    \"initial_zero_plateau\": false,\n    \"zero_endpoints_only\": true\n  },\n  \"cancelling_nonzero_channels_rejected\": true,\n  \"zero_window_integral_without_zero_interval\": true,\n  \"operative_median_zero_with_independent_nonzero_l3\": true,\n  \"varying_adoption_primitive\": [\n    \"0\",\n    \"0\",\n    \"1/4\",\n    \"1/12\"\n  ],\n  \"old_general_steps_under_explicit_sample_hold_assumption\": {\n    \"numeric_admitted\": 72,\n    \"numeric_excluded\": 108,\n    \"inverse_unsigned\": 90\n  },\n  \"arbitrary_function_sampling_claim\": false\n}\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          ".venv/bin/ruff",
+          "check",
+          "docs/research/obelisk-three-layer-reproof/checks/temporal_cases.py"
+        ],
+        "cwd": "/Users/founder/Developer/canonicle-build-product",
+        "started_utc": "2026-09-21T17:01:55.317122+00:00",
+        "wall_seconds": 0.064598375,
+        "exit": 0,
+        "stdout": "All checks passed!\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          ".venv/bin/ruff",
+          "format",
+          "--check",
+          "docs/research/obelisk-three-layer-reproof/checks/temporal_cases.py"
+        ],
+        "cwd": "/Users/founder/Developer/canonicle-build-product",
+        "started_utc": "2026-09-21T17:01:55.381753+00:00",
+        "wall_seconds": 0.024083042,
+        "exit": 0,
+        "stdout": "1 file already formatted\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          ".venv/bin/mypy",
+          "docs/research/obelisk-three-layer-reproof/checks/temporal_cases.py"
+        ],
+        "cwd": "/Users/founder/Developer/canonicle-build-product",
+        "started_utc": "2026-09-21T17:01:55.405857+00:00",
+        "wall_seconds": 0.12632291700000003,
+        "exit": 0,
+        "stdout": "Success: no issues found in 1 source file\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "git",
+          "diff",
+          "--check",
+          "--",
+          "docs/research/obelisk-three-layer-reproof/PROOF.md",
+          "docs/research/obelisk-three-layer-reproof/proofs/general.md",
+          "docs/research/obelisk-three-layer-reproof/proofs/joined.md",
+          "docs/research/obelisk-three-layer-reproof/proofs/coupling.md"
+        ],
+        "cwd": "/Users/founder/Developer/canonicle-build-product",
+        "started_utc": "2026-09-21T17:01:55.532205+00:00",
+        "wall_seconds": 0.013958167000000021,
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ],
+    "hashes": {
+      "PROOF.md": "5500dcbcef4ad7620e2ab9090b62af95ab3c0497cf5fafba423abb4666aeebec",
+      "proofs/general.md": "6bd75e30d373c3bd95719622b2a8ae8a9f3ace81340aa7c53068aa03e07fe31e",
+      "proofs/joined.md": "7adda7e639a440737c604348525e3c5a6f16f82ab944aadd9170195c1e1ca1a1",
+      "proofs/coupling.md": "0c33f07262ace3cfe8d54c5edde7a820fd92bc8ebf0b51a94468ecea1a0db1eb",
+      "proofs/temporal.md": "782b46e47c574dd715a81095b10d2a1b0358aba5288f16d4b625353514343105",
+      "proofs/axiom-allowance.md": "b8166de0e1b5b205591d95ef06dd1a6830dfabd2a5704876b02e7b6ecbe39409",
+      "checks/temporal_cases.py": "d7c14c52243c99e11d1af71b26a55af51aafcab91150a4659531f71293b23de5"
+    }
+  }
+}

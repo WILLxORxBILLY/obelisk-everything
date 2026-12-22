@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "case": "Quoted diff-header text must not create a section",
+  "fixture": "diff --git a/a.py b/a.py\n+sample = \"diff --git not a header\"\ndiff --git a/b.py b/b.py\n+x=1\n",
+  "old_sections": 3,
+  "correct_sections": 2,
+  "actual_head": "149565a5743a95e4b07a2ad18e75bf159a212cd6",
+  "actual_base": "df502d93dcf3f7dc0f546c6e73873c23730b5872",
+  "actual_diff_sha256": "00edf4898ed4460ce1b62cde63b43dc04320c8ae4f2b1736b0de2ba74648b175",
+  "actual_sections": 59,
+  "actual_git_paths": 59,
+  "section_bytes_sum": 4904948,
+  "command": [
+    "git",
+    "diff",
+    "--binary",
+    "df502d93dcf3f7dc0f546c6e73873c23730b5872...149565a5743a95e4b07a2ad18e75bf159a212cd6"
+  ],
+  "diagnosis": "Only section inventory was affected; overall byte count/framed prompt/packet blocker unchanged."
+}

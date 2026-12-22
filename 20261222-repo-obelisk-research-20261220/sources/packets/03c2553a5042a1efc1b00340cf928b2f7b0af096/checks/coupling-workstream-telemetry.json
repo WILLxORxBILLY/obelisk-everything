@@ -1,0 +1,24 @@
+{
+  "worker": "coupling_math",
+  "ownership": "independent conditional coupling, countermodels, and simultaneous realization mathematics",
+  "input_model_sha256": "016f331f4b2c20fe40840e36fa4e6dcb810b21af09c10274ca0837a677dc258c",
+  "started_utc": "2026-09-20 23:45:05 UTC",
+  "completed_utc": "2026-09-20 23:50:53 UTC",
+  "elapsed_wall_seconds": 348,
+  "target_budget_seconds": 1080,
+  "diagnostic_cutoff_seconds": 840,
+  "diagnostic_cutoff_reached": false,
+  "soft_token_target": 8000,
+  "actual_token_count": null,
+  "actual_token_count_reason": "No token usage counter available to this worker; soft target is not telemetry",
+  "prior_five_hour_budget_reused": false,
+  "environment": "Python 3.9.6; stdlib fractions,json; no new dependencies",
+  "commands": [
+    {"command": "python3 /tmp/obelisk425-coupling/coupling_examples.py > /tmp/obelisk425-coupling/coupling-output.json", "exit_code": 0},
+    {"command": "python3 -V", "exit_code": 0, "stdout": "Python 3.9.6"},
+    {"description": "stdlib ast.parse of coupling_examples.py and assert-node count", "exit_code": 0, "result": {"assert_statements": 28, "syntax_parse": "passed"}}
+  ],
+  "universal_proof_status": "written proofs C1-C6; requires separate adversarial mathematical review",
+  "finite_computation_status": "exact rational examples passed; not observed data or continuum proof",
+  "source_fidelity_status": "uses Gate1 reviewed MODEL; final independent source audit remains parent responsibility"
+}

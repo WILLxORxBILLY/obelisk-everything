@@ -1,0 +1,79 @@
+{
+  "reviewer": "independent source reviewer /root/manuscript_source_review",
+  "checked_at_utc": "2026-09-21T17:08:32.756812+00:00",
+  "source_counts": {
+    "dialogue_rows": 288,
+    "source_commitments": 108
+  },
+  "obligation_status_counts": {
+    "historical": 24,
+    "excluded_with_reason": 10,
+    "counterexample": 7,
+    "empirical_hypothesis": 21,
+    "conditional_theorem": 22,
+    "definition": 59,
+    "research_scope": 4,
+    "unresolved_mathematical_hypothesis": 3,
+    "application_parameter": 3,
+    "authorial_interpretation": 1
+  },
+  "obligations": 154,
+  "atomic_facets": 46,
+  "proof_families": 13,
+  "original_database_readback": {
+    "rows": 288,
+    "databases": [
+      "/Users/founder/.hermes/profiles/ideate/state.db",
+      "/Users/founder/.hermes/state.db"
+    ],
+    "mode": "ro; PRAGMA query_only=ON",
+    "fields": [
+      "session_id",
+      "role",
+      "content",
+      "timestamp",
+      "platform_message_id"
+    ],
+    "discrepancies": []
+  },
+  "semantic_mutations": {
+    "remove_L1": "rejected: missing or substituted core variable",
+    "replace_L2_by_gap": "rejected: L2 is adoption, not gap",
+    "collapse_undefined_into_zero": "rejected: undefined/zero or inherited chain changed",
+    "replace_nonrejection_by_entailment": "rejected: auxiliary semantics substituted",
+    "restore_unidentified_T3": "rejected: L3 law/readout conflated",
+    "permit_persistent_L3_zero": "rejected: L3 law/readout conflated",
+    "require_all_zeros_isolated": "rejected: L3 law/readout conflated",
+    "substitute_window_mean_for_L3": "rejected: L3 law/readout conflated",
+    "confuse_ideal_with_cone": "rejected: auxiliary semantics substituted",
+    "confuse_representation_with_cone": "rejected: auxiliary semantics substituted"
+  },
+  "source_gate_hashes_current": true,
+  "render": {
+    "status": "PASS_RENDER_SOURCE_AGREEMENT",
+    "chapters": [
+      "MODEL.md",
+      "PROOF.md",
+      "proofs/general.md",
+      "proofs/temporal.md",
+      "proofs/axiom-allowance.md",
+      "proofs/joined.md",
+      "proofs/coupling.md"
+    ],
+    "anchors": 196,
+    "internal_links": 88,
+    "html_bytes": 377552,
+    "sha256": "4458879ba893cf407a686578524858135f996c1b07d352ebb37ea4fb473171a0",
+    "semantic_limit": "Structural/render agreement is not proof correctness; independent reviewers read the full argument."
+  },
+  "executed_temporal_check": {
+    "command": [
+      "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+      "-B",
+      "/Users/founder/Developer/canonicle-build-product/docs/research/obelisk-three-layer-reproof/checks/temporal_cases.py"
+    ],
+    "exit": 0,
+    "stdout": "{\n  \"status\": \"PASS_EXACT_TEMPORAL_DIAGNOSTICS\",\n  \"scope\": \"Exact declared piecewise-affine functions and rational algebra; universal proofs are written T1-T6.\",\n  \"profiles\": {\n    \"isolated_zero\": true,\n    \"positive_nonzero\": true,\n    \"negative_nonzero\": true,\n    \"persistent_zero\": false,\n    \"initial_zero_plateau\": false,\n    \"zero_endpoints_only\": true\n  },\n  \"cancelling_nonzero_channels_rejected\": true,\n  \"zero_window_integral_without_zero_interval\": true,\n  \"operative_median_zero_with_independent_nonzero_l3\": true,\n  \"varying_adoption_primitive\": [\n    \"0\",\n    \"0\",\n    \"1/4\",\n    \"1/12\"\n  ],\n  \"old_general_steps_under_explicit_sample_hold_assumption\": {\n    \"numeric_admitted\": 72,\n    \"numeric_excluded\": 108,\n    \"inverse_unsigned\": 90\n  },\n  \"arbitrary_function_sampling_claim\": false\n}\n",
+    "stderr": ""
+  }
+}

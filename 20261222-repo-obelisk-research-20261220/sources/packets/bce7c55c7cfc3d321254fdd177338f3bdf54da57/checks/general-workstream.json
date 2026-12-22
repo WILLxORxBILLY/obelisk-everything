@@ -1,0 +1,33 @@
+{
+  "general_author": {
+    "owner": "general_realization independent mathematics workstream",
+    "target_budget_seconds": 1200,
+    "diagnostic_cutoff_seconds": 900,
+    "tracked_drafting_interval_start": "2026-09-21T15:01:47+00:00",
+    "draft_completed_at": "2026-09-21T15:08:56.683401+00:00",
+    "tracked_drafting_elapsed_seconds": 429.683401,
+    "preliminary_source_reading": "Performed before tracked interval; exact duration not recorded and not fabricated",
+    "diagnostic_cutoff_reached": false,
+    "scope": "G1-G9 family-level written proofs and exact finite diagnostics; not a kernel certificate",
+    "tokens": "not measured",
+    "files": {
+      "general-realization.md": "30bca3e503cdce603335a117b9a41e7fc289bcbc7257ae32db48052adf1fa523",
+      "general_cases.py": "9da19eca826f6555b77b8537cc8b13a6eea53f21901272d3852edb52fe864e58"
+    },
+    "independent_review": "Math/source reviewer findings incorporated; parent integrates and seals final hashes",
+    "last_source_review_refinement_at": "2026-09-21T15:09:17.912911+00:00"
+  },
+  "draft_execution": {
+    "command": [
+      ".venv/bin/python",
+      "-B",
+      "/tmp/obelisk425-manuscript-math/general_cases.py"
+    ],
+    "exit": 0,
+    "elapsed_seconds": 0.09690170898102224,
+    "stdout": "{\n  \"status\": \"PASS_EXACT_FINITE_DIAGNOSTICS\",\n  \"scope\": \"B sizes 0 through 4; finite checks are not universal proof\",\n  \"admissible_families\": 194,\n  \"families_by_belief_count\": {\n    \"0\": 1,\n    \"1\": 2,\n    \"2\": 5,\n    \"3\": 19,\n    \"4\": 167\n  },\n  \"package_intersection_cases\": 2849,\n  \"positive_negative_contact_cases\": 44057,\n  \"transition_observation_cases\": 270\n}\n",
+    "stderr": ""
+  },
+  "integration": "Groves integrated general draft, clarified center placement, nonempty states versus available transitions, operative continuous branch, two-or-more-cell obstruction, and contact-enriched-state quantifier under independent reviews. Current accepted hashes belong to final reviews/manifest; draft hashes above identify drafting telemetry only. General diagnostics were formatted and executed again by the final verifier.",
+  "mission_budget": "No inherited five-hour ceiling or token budget renewed; root total elapsed/token telemetry not measured and not invented."
+}

@@ -1,0 +1,33 @@
+{
+  "started_recorded_utc": "2026-09-22T01:51:45.823360+00:00",
+  "assignment": "Focused independent mathematical construction for two-lane integration",
+  "budget": "No new fixed duration or token budget was assigned. Diagnostic cutoff: finite n<=3 families only; universal results proved in prose.",
+  "inputs": [
+    "proofs/general.md",
+    "proofs/temporal.md",
+    "axiomatic-cone-source.json",
+    "applications-review-sealed.md"
+  ],
+  "ownership": "surface_math independent workstream; package changes remain root-owned",
+  "ended_utc": "2026-09-22T01:55:43.328958+00:00",
+  "recorded_interval_seconds": 237.505598,
+  "timing_limit": "Start timestamp was recorded after initial reading; this interval is not total turn runtime.",
+  "input_sha256": {
+    "docs/research/obelisk-three-layer-reproof/proofs/general.md": "70e286356ccdf088e2c7c841e27f6edeb7cb6d8bbf893320d026f39cb17c824a",
+    "docs/research/obelisk-three-layer-reproof/proofs/joined.md": "7adda7e639a440737c604348525e3c5a6f16f82ab944aadd9170195c1e1ca1a1",
+    "docs/research/obelisk-three-layer-reproof/proofs/temporal.md": "782b46e47c574dd715a81095b10d2a1b0358aba5288f16d4b625353514343105",
+    "/Users/founder/.hermes/tmp/obelisk-two-lane-integration/axiomatic-cone-source.json": "61e6d67fcce697e66f3043b31894f64230ac2a4cbfa788aa4d551768e57e59aa",
+    "/Users/founder/.hermes/tmp/obelisk-two-lane-integration/applications-review-sealed.md": "650ba7fbd7871b273834c303f6bfde8532691df51f913efbeb40d7825533dc78"
+  },
+  "diagnostic": {
+    "command": [
+      "python3",
+      "/tmp/obelisk425-surface-math/diagnostic.py"
+    ],
+    "exit": 0,
+    "elapsed_seconds": 0.060066917,
+    "stdout": "{\n  \"status\": \"PASS_FINITE_SURFACE_DIAGNOSTICS\",\n  \"counts\": {\n    \"families\": 27,\n    \"contacts\": 1305,\n    \"coincident_contacts\": 79137,\n    \"apex\": 177,\n    \"height\": 177,\n    \"geometry\": 45\n  },\n  \"scope\": \"Exact finite cases n<=3 and rational geometry only; universal claims are written S1-S7.\"\n}\n",
+    "stderr": ""
+  },
+  "written_proof_sha256": "32ded9282863bf7e052e301bc51c479816274240b1e8c9547a0841c423537a39"
+}

@@ -1,0 +1,236 @@
+{
+  "reviewer": "/root/manuscript_math_review",
+  "command": [
+    "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+    "/tmp/obelisk425-oa-math/check_delta.py"
+  ],
+  "started_utc": "2026-09-21T15:40:11.420837+00:00",
+  "changed_previously_reviewed_files": [
+    "OBLIGATIONS.json",
+    "README.md",
+    "REPORT.html"
+  ],
+  "all_mathematical_proofs_and_check_code_unchanged": true,
+  "prior_compile_evidence_reused": "checks/math-review-execution.json",
+  "baseline_inventory_matches": [
+    {
+      "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/obelisk-three-layer-reproof/MODEL.md",
+      "sha256": "dabf24afe3c3ee6d6324e08148d6156c0f5525ee4aaca73d1d9640f505014d0d",
+      "matches": true
+    },
+    {
+      "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/obelisk-three-layer-reproof/PROOF.md",
+      "sha256": "77554452b7f22499f613970f5d262a186a113badc6815ddcc17bd543125fcefe",
+      "matches": true
+    },
+    {
+      "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/obelisk-three-layer-reproof/proofs/joined.md",
+      "sha256": "03b3d6fe4fa35a02fd21a394876779b67c7ce9443ee529e5656a3fc2e74d4b1c",
+      "matches": true
+    },
+    {
+      "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/obelisk-three-layer-reproof/proofs/Joined.lean",
+      "sha256": "ab5e0acee45d6a1b780eb63409b6a3c7c3f80f50cc9937b339bdaa33eb764c1b",
+      "matches": true
+    },
+    {
+      "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/obelisk-three-layer-reproof/proofs/Semantics.lean",
+      "sha256": "b4bacf57ee48c7a901fa4ec2119a23468e4c7997f0b67890afb66d55ab43e897",
+      "matches": true
+    },
+    {
+      "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/obelisk-three-layer-reproof/SOURCE_CONTRACT.md",
+      "sha256": "b87a3a9917e45701cca0b4f1a3b33974972ac8787ec93d5ad720a904ffb01736",
+      "matches": true
+    },
+    {
+      "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/obelisk-three-layer-reproof/OBLIGATIONS.json",
+      "sha256": "6d7870ac95c28dd1f9f3e1586ae2a5bc09f5117c2fb6d6e1903d774bb29a4859",
+      "matches": true
+    },
+    {
+      "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/obelisk-three-layer-reproof/REPORT.html",
+      "sha256": "ff42032ae4a7926b5a63060539222f042494a817f23c48d1daffdcf6146de4d7",
+      "matches": true
+    },
+    {
+      "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/obelisk-three-layer-reproof/sources/dialogue.json",
+      "sha256": "38816126af1145d41a0644819f526fe9a79d860b814bd8f5f38f3bdd927fcea4",
+      "matches": true
+    },
+    {
+      "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/obelisk-three-layer-reproof/sources/commitments.json",
+      "sha256": "47c369583bbae5b36ed8c46dafec54bb6a5f5f903a5f2ac5195364756061ee3a",
+      "matches": true
+    },
+    {
+      "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/obelisk-three-layer-reproof/sources/INDEX.json",
+      "sha256": "58edb04f685b5fec55f8f9d307100bfeec3b9169edfd3144bc701b6d3d6d2f30",
+      "matches": true
+    },
+    {
+      "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/independent-audit/REPORT.md",
+      "sha256": "c0903c648adf07500c58dfcd4e254c0dfdc72229ee7c1a05dc78dd679a534f0b",
+      "matches": true
+    },
+    {
+      "path": "/Users/founder/exports/obelisk-reviewed-cd51aacb/delivery-verification/DELIVERY-RESULT.json",
+      "sha256": "4a59e9d2a4961a1478b4e233732ee22352e2bb408f5428685fb2e8d751e7a8d5",
+      "matches": true
+    },
+    {
+      "path": "/Users/founder/.hermes/tmp/obelisk-425-finish-research-steer.md",
+      "sha256": "9f360bd2d8557ce30bbb2289b3ebdecb606266a9a40a427e03776b198fb36254",
+      "matches": true
+    },
+    {
+      "path": "/Users/founder/.hermes/tmp/obelisk-425-original-target-audit/issue-425.capture.json",
+      "sha256": "e48a05eb04586e91123c5003cc1fc76e5e7826d07f6b561e08de47a69962b13a",
+      "matches": true
+    },
+    {
+      "path": "/Users/founder/.hermes/tmp/obelisk-425-original-target-audit/pr-426.capture.json",
+      "sha256": "6c8f5e8a6a72b1fb2ebca35a28187df0f8d358de9a32421207f489504ed8f60c",
+      "matches": true
+    }
+  ],
+  "canonical_audit_copies_match": true,
+  "reviewed_metric_row": {
+    "id": "metric-poles-choice",
+    "sources": [
+      "C-H24903"
+    ],
+    "formal_location": "MODEL.md#m12",
+    "foundational": true,
+    "status": "application_parameter",
+    "disposition": "Qualitative pole roles are source constraints; metric, placement, material-contact domain and reciprocal-distance potency remain application parameters. J4 and G5 prove the conditional rim-pole realization and full-frontier obstruction under those choices.",
+    "assumptions": [
+      "proofs/joined.md J4 and proofs/general.md G5: fixed cone, q>0, rotated L1 metric, available material contacts restricted to the scaffold base rim, and potency defined as reciprocal positive distance; reference paths are not attained material trajectories."
+    ],
+    "proofs": [
+      "P10",
+      "P11"
+    ],
+    "executed_checks": [
+      "checks/joined.py: q=1 exact rational cardinal and (3/5,4/5) rim distances, plus scaffold-apex full-frontier counterexample"
+    ],
+    "exclusion_reason": null,
+    "proof_relationship": "Actual written conditional metric/pole theorem and full-frontier obstruction: P10/J4 and P11/G5. The finite rational diagnostic checks selected parameters, not the universal angular minimization proof. The application choice itself is neither canonical nor empirically validated."
+  },
+  "source_counts": {
+    "dialogue_rows": 286,
+    "source_commitments": 105
+  },
+  "obligation_counts": {
+    "historical": 24,
+    "excluded_with_reason": 10,
+    "counterexample": 7,
+    "empirical_hypothesis": 21,
+    "conditional_theorem": 20,
+    "definition": 54,
+    "research_scope": 3,
+    "authorial_interpretation": 3,
+    "unresolved_mathematical_hypothesis": 3,
+    "application_parameter": 3
+  },
+  "mutations": {
+    "remove_L1": "rejected: missing or substituted core variable",
+    "replace_L2_by_gap": "rejected: L2 is adoption, not gap",
+    "collapse_undefined_into_zero": "rejected: undefined/zero or inherited chain changed",
+    "replace_nonrejection_by_entailment": "rejected: auxiliary semantics substituted"
+  },
+  "render": {
+    "status": "PASS_RENDER_SOURCE_AGREEMENT",
+    "chapters": [
+      "MODEL.md",
+      "PROOF.md",
+      "proofs/general.md",
+      "proofs/joined.md",
+      "proofs/coupling.md"
+    ],
+    "anchors": 178,
+    "internal_links": 73,
+    "html_bytes": 330154,
+    "sha256": "77daa5c7d06d4631f7397b0452a4d35f6d449407da9048750eaad4cea28416ef",
+    "semantic_limit": "Structural/render agreement is not proof correctness; independent reviewers read the full argument."
+  },
+  "joined_run": {
+    "command": [
+      "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+      "-B",
+      "/Users/founder/Developer/canonicle-build-product/docs/research/obelisk-three-layer-reproof/checks/joined.py"
+    ],
+    "exit": 0,
+    "stdout": "{\n  \"status\": \"PASS_EXACT_CONSTRUCTED_EXAMPLES\",\n  \"worlds\": 12,\n  \"cases\": 24,\n  \"examples\": [\n    {\n      \"active\": true,\n      \"belief\": \"n\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"19/16\",\n      \"observed\": \"-1/2\",\n      \"V\": \"-3/8\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"n\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"n\",\n      \"control\": \"1/2\",\n      \"q_next\": \"13/16\",\n      \"observed\": \"1/2\",\n      \"V\": \"3/8\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"p\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"19/16\",\n      \"observed\": \"-1/2\",\n      \"V\": \"-3/8\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"p\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"p\",\n      \"control\": \"1/2\",\n      \"q_next\": \"13/16\",\n      \"observed\": \"1/2\",\n      \"V\": \"3/8\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"r\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"r\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"r\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"s\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"s\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"s\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": false,\n      \"belief\": \"n\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"n\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"n\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"p\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"p\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"p\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"r\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"r\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"r\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"s\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"s\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"s\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    }\n  ],\n  \"scope\": \"Finite diagnostics; full cells, boundary, metric and work proofs are written J1-J8; central joins also Lean.\"\n}\n",
+    "stderr": ""
+  },
+  "status": "PASS_ORIGINAL_TARGET_DELTA_CHECKS",
+  "exit": 0,
+  "elapsed_seconds": 0.0574964169645682,
+  "telemetry": {
+    "started_utc": "2026-09-21T15:37:38.055531+00:00",
+    "target_seconds": 600,
+    "diagnostic_cutoff_seconds": 480,
+    "role": "independent mathematical acceptance-audit followup",
+    "scope": "Original-target audit OA01-OA03 compared with accepted d89daaa, map-only correction plus final hash refresh",
+    "note": "No new mission ceiling or token count asserted.",
+    "finished_utc": "2026-09-21T15:41:24.008883+00:00",
+    "elapsed_seconds": 225.953401,
+    "status": "review_complete"
+  },
+  "browser_evidence_inspected": {
+    "command": [
+      "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+      "docs/research/obelisk-three-layer-reproof/checks/render_browser.py",
+      "--output-directory",
+      "/tmp/obelisk425-oa-render"
+    ],
+    "playwright_version": "1.61.0",
+    "started_unix": 1790005185.4663959,
+    "html_sha256": "77daa5c7d06d4631f7397b0452a4d35f6d449407da9048750eaad4cea28416ef",
+    "inspections": [
+      {
+        "name": "opening",
+        "selector": "h1",
+        "screenshot": "/tmp/obelisk425-oa-render/opening.png",
+        "sha256": "8b6736f6590abb979d5328f57fd424f5871bf6aae2b935b0b037c894883d9275",
+        "visible_text": "Obelisk: three layers, conditional realizations and limits"
+      },
+      {
+        "name": "general-proof",
+        "selector": "#general-g2-full-cone-occupancy-with-arbitrary-finite-prescribed-contacts",
+        "screenshot": "/tmp/obelisk425-oa-render/general-proof.png",
+        "sha256": "15370e52d3e033ce3e54b04d7968cf001bf3bd7811bd6b8473bc677395021e8a",
+        "visible_text": "G2. Full cone occupancy with arbitrary finite prescribed contacts"
+      },
+      {
+        "name": "work-proof",
+        "selector": "#proof-p8",
+        "screenshot": "/tmp/obelisk425-oa-render/work-proof.png",
+        "sha256": "4ad99a855f76fa33a448e2f95543993c52952e7b7252c8a246bea2030067fc2e",
+        "visible_text": "P8"
+      }
+    ],
+    "browser": "153.0.8010.52",
+    "desktop": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "mathCount": 1,
+      "mainWords": 24107,
+      "headings": 72,
+      "paragraphs": 360,
+      "tableRows": 163,
+      "details": 105
+    },
+    "mobile": {
+      "width": 390,
+      "scrollWidth": 390
+    },
+    "page_errors": [],
+    "remote_requests": [],
+    "elapsed_seconds": 3.6443891525268555,
+    "status": "PASS_BROWSER_RENDER_CHECKS"
+  },
+  "executed_diagnostic_source": "from pathlib import Path\nimport datetime,hashlib,json,subprocess,sys,time\nroot=Path('/Users/founder/Developer/canonicle-build-product/docs/research/obelisk-three-layer-reproof');out=Path('/tmp/obelisk425-oa-math');sys.path.insert(0,str(root))\nimport verify,manuscript\nstart=time.monotonic();old=json.loads((root/'reviews/mathematics.json').read_text())\nhashfile=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\nchanged={n for n,h in old['file_hashes'].items() if hashfile(root/n)!=h}\nassert changed=={'README.md','OBLIGATIONS.json','REPORT.html'},changed\ninventory=json.loads((root/'reviews/original-target/source-hashes.json').read_text());checks=[]\nfor row in inventory['files']:\n actual=hashfile(Path(row['path']));assert actual==row['sha256'];checks.append({'path':row['path'],'sha256':actual,'matches':True})\nfor name in ['REPORT.md','findings.json','source-hashes.json']:\n assert (root/'reviews/original-target'/name).read_bytes()==(Path('/Users/founder/.hermes/tmp/obelisk-425-original-target-audit')/name).read_bytes()\nrow=next(r for r in json.loads((root/'OBLIGATIONS.json').read_text())['obligations'] if r['id']=='metric-poles-choice')\nassert row['status']=='application_parameter' and row['exclusion_reason'] is None and row['executed_checks'] and set(row['proofs'])=={'P10','P11'}\nresult={'reviewer':'/root/manuscript_math_review','command':[sys.executable,str(out/'check_delta.py')],'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'changed_previously_reviewed_files':sorted(changed),'all_mathematical_proofs_and_check_code_unchanged':True,'prior_compile_evidence_reused':'checks/math-review-execution.json','baseline_inventory_matches':checks,'canonical_audit_copies_match':True,'reviewed_metric_row':row,'source_counts':verify.validate_sources(root),'obligation_counts':verify.validate_obligations(root),'mutations':verify.mutation_checks(root),'render':manuscript.validate(root)}\ncmd=[sys.executable,'-B',str(root/'checks/joined.py')];p=subprocess.run(cmd,capture_output=True,text=True);assert p.returncode==0\nresult['joined_run']={'command':cmd,'exit':p.returncode,'stdout':p.stdout,'stderr':p.stderr};result['status']='PASS_ORIGINAL_TARGET_DELTA_CHECKS';result['exit']=0;result['elapsed_seconds']=time.monotonic()-start\n(out/'delta-execution.json').write_text(json.dumps(result,indent=2)+'\\n');print(json.dumps({k:v for k,v in result.items() if k not in ['baseline_inventory_matches','joined_run','reviewed_metric_row']},indent=2))\n",
+  "new_kernel_compilation_claimed": false
+}

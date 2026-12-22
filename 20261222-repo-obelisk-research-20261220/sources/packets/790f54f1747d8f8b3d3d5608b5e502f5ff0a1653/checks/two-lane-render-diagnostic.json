@@ -1,0 +1,8 @@
+{
+  "status": "REJECTED_INITIAL_CAPTURE",
+  "command": ".venv/bin/python -B docs/research/obelisk-three-layer-reproof/checks/render_browser.py --output-directory /tmp/obelisk425-two-lane-render",
+  "exit": 1,
+  "failure": "T6 target viewport-position assertion at 0 <= y < 40; screenshots not accepted as completed browser verification",
+  "correction": "Allow at most one CSS pixel of fractional scroll rounding and print actual bounds on any further failure; retain explicit target scroll and actual image inspection.",
+  "stderr": "AssertionError at render_browser.py:65: assert bounds is not None and 0 <= bounds[\"y\"] < 40"
+}

@@ -1,0 +1,258 @@
+{
+  "reviewer": "/root/manuscript_math_review",
+  "status": "PASS_FINITE_MILESTONE_ACCEPTANCE_FOLLOWUP",
+  "telemetry": {
+    "started_utc": "2026-09-21T17:20:01.250472+00:00",
+    "target_seconds": 600,
+    "diagnostic_cutoff_seconds": 450,
+    "scope": "Independent acceptance audit of explicit general-finite milestone ruling against existing G1-G9/P12/P13; final hash review pending freeze",
+    "note": "Actual elapsed includes author freeze/browser waits. Target and cutoff were planning diagnostics, not a mission cap. No token count asserted.",
+    "finished_utc": "2026-09-21T17:26:46.326911+00:00",
+    "elapsed_wall_seconds": 405.076439
+  },
+  "current_input_and_executable_checks": {
+    "started_unix": 1790011549.496372,
+    "command": [
+      "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+      "/tmp/obelisk425-finite-adversarial/check_final.py"
+    ],
+    "scope": "Independent current primary/spec/obligation/render and executable checks; not full archive verification",
+    "sources": {
+      "dialogue_rows": 288,
+      "source_commitments": 110,
+      "clarification_tool_records": 1
+    },
+    "obligations": {
+      "historical": 24,
+      "excluded_with_reason": 10,
+      "counterexample": 7,
+      "empirical_hypothesis": 21,
+      "conditional_theorem": 22,
+      "definition": 59,
+      "research_scope": 7,
+      "unresolved_mathematical_hypothesis": 3,
+      "application_parameter": 3,
+      "authorial_interpretation": 1
+    },
+    "mutations": {
+      "remove_L1": "rejected: missing or substituted core variable",
+      "replace_L2_by_gap": "rejected: L2 is adoption, not gap",
+      "collapse_undefined_into_zero": "rejected: undefined/zero or inherited chain changed",
+      "replace_nonrejection_by_entailment": "rejected: auxiliary semantics substituted",
+      "restore_unidentified_T3": "rejected: L3 law/readout conflated",
+      "permit_persistent_L3_zero": "rejected: L3 law/readout conflated",
+      "require_all_zeros_isolated": "rejected: L3 law/readout conflated",
+      "substitute_window_mean_for_L3": "rejected: L3 law/readout conflated",
+      "confuse_ideal_with_cone": "rejected: auxiliary semantics substituted",
+      "confuse_representation_with_cone": "rejected: auxiliary semantics substituted",
+      "replace_general_finite_by_examples": "rejected: approved finite-stage scope altered",
+      "replace_continuous_time_by_grid": "rejected: approved finite-stage scope altered",
+      "claim_infinite_collection_completion": "rejected: approved finite-stage scope altered"
+    },
+    "render": {
+      "status": "PASS_RENDER_SOURCE_AGREEMENT",
+      "chapters": [
+        "MODEL.md",
+        "PROOF.md",
+        "proofs/general.md",
+        "proofs/temporal.md",
+        "proofs/axiom-allowance.md",
+        "proofs/joined.md",
+        "proofs/coupling.md"
+      ],
+      "anchors": 200,
+      "internal_links": 90,
+      "html_bytes": 385578,
+      "sha256": "02f3e4f71513a8afb494908d30ee49f40053f6d5d9cd113ed84aa0c96322e9ad",
+      "semantic_limit": "Structural/render agreement is not proof correctness; independent reviewers read the full argument."
+    },
+    "runs": [
+      {
+        "command": [
+          "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+          "-B",
+          "/Users/founder/Developer/canonicle-build-product/docs/research/obelisk-three-layer-reproof/checks/test_model.py"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "test_all_receptor_bridge_zero_obstruction (__main__.ThreeLayerChecks.test_all_receptor_bridge_zero_obstruction) ... ok\ntest_exact_chain_bounds_and_signs (__main__.ThreeLayerChecks.test_exact_chain_bounds_and_signs) ... ok\ntest_joint_and_network_information (__main__.ThreeLayerChecks.test_joint_and_network_information) ... ok\ntest_mean_loses_distribution (__main__.ThreeLayerChecks.test_mean_loses_distribution) ... ok\ntest_missing_is_not_zero (__main__.ThreeLayerChecks.test_missing_is_not_zero) ... ok\ntest_nonrejection_not_entailment_or_joint (__main__.ThreeLayerChecks.test_nonrejection_not_entailment_or_joint) ... ok\ntest_normalized_gap_is_auxiliary_bridge (__main__.ThreeLayerChecks.test_normalized_gap_is_auxiliary_bridge) ... ok\ntest_scalar_family_is_not_one_selected_mean (__main__.ThreeLayerChecks.test_scalar_family_is_not_one_selected_mean) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.001s\n\nOK\n",
+        "elapsed_seconds": 0.0317838191986084
+      },
+      {
+        "command": [
+          "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+          "-B",
+          "/Users/founder/Developer/canonicle-build-product/docs/research/obelisk-three-layer-reproof/checks/coupling.py"
+        ],
+        "exit": 0,
+        "stdout": "{\n  \"status\": \"passed\",\n  \"scope\": \"exact constructed examples; universal claims require accompanying written proofs\",\n  \"instruments\": {\n    \"L2\": \"witness-only weighted mean\",\n    \"L3\": \"r/(1+abs(r)), declared rate unit\"\n  },\n  \"simultaneous_witnesses\": [\n    {\n      \"name\": \"high-adoption growth\",\n      \"state\": \"Measured\",\n      \"A\": \"fixed-A\",\n      \"L1\": 1,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"3/4\",\n          \"1\",\n          \"1/2\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      },\n      \"q\": \"1\",\n      \"q_dot\": \"-1/4\",\n      \"L2_witness_mean\": \"3/4\",\n      \"L3_witness_normalization\": \"1/5\",\n      \"V\": \"3/20\"\n    },\n    {\n      \"name\": \"high-adoption decay\",\n      \"state\": \"Measured\",\n      \"A\": \"fixed-A\",\n      \"L1\": 1,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"3/4\",\n          \"1\",\n          \"1/2\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      },\n      \"q\": \"1\",\n      \"q_dot\": \"1/4\",\n      \"L2_witness_mean\": \"3/4\",\n      \"L3_witness_normalization\": \"-1/5\",\n      \"V\": \"-3/20\"\n    },\n    {\n      \"name\": \"moderate adoption equal geometric decay\",\n      \"state\": \"Measured\",\n      \"A\": \"fixed-A\",\n      \"L1\": 1,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"1/2\",\n          \"3/4\",\n          \"1/4\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      },\n      \"q\": \"1\",\n      \"q_dot\": \"1/4\",\n      \"L2_witness_mean\": \"1/2\",\n      \"L3_witness_normalization\": \"-1/5\",\n      \"V\": \"-1/10\"\n    },\n    {\n      \"name\": \"low adoption faster decay\",\n      \"state\": \"Measured\",\n      \"A\": \"fixed-A\",\n      \"L1\": 1,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"1/4\",\n          \"1/2\",\n          \"0\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      },\n      \"q\": \"1\",\n      \"q_dot\": \"1/2\",\n      \"L2_witness_mean\": \"1/4\",\n      \"L3_witness_normalization\": \"-1/3\",\n      \"V\": \"-1/12\"\n    },\n    {\n      \"name\": \"inoperative theoretical A\",\n      \"state\": \"Inoperative\",\n      \"A\": \"fixed-A\",\n      \"L1\": 0,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"0\",\n          \"0\",\n          \"0\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      }\n    }\n  ],\n  \"fixed_cone_samples\": [\n    {\n      \"q\": \"3/4\",\n      \"normalized_volume_gap\": \"279/64\"\n    },\n    {\n      \"q\": \"1\",\n      \"normalized_volume_gap\": \"7\"\n    },\n    {\n      \"q\": \"5/4\",\n      \"normalized_volume_gap\": \"665/64\"\n    }\n  ],\n  \"stationary_scalar\": [\n    {\n      \"name\": \"stationary scalar / changing state\",\n      \"state\": \"Measured\",\n      \"A\": \"fixed-A\",\n      \"L1\": 1,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"1/2\",\n          \"3/4\",\n          \"1/4\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      },\n      \"q\": \"1\",\n      \"q_dot\": \"1/4\",\n      \"L2_witness_mean\": \"1/2\",\n      \"L3_witness_normalization\": \"-1/5\",\n      \"V\": \"-1/10\"\n    },\n    {\n      \"name\": \"stationary scalar / changing state\",\n      \"state\": \"Measured\",\n      \"A\": \"fixed-A\",\n      \"L1\": 1,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"5/8\",\n          \"5/8\",\n          \"1/4\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      },\n      \"q\": \"5/4\",\n      \"q_dot\": \"1/4\",\n      \"L2_witness_mean\": \"1/2\",\n      \"L3_witness_normalization\": \"-1/5\",\n      \"V\": \"-1/10\"\n    }\n  ],\n  \"no_new_signal_countermodels\": [\n    {\n      \"new_signals\": 0,\n      \"q_start\": \"1\",\n      \"q_end\": \"3/4\",\n      \"q_dot\": \"-1/4\"\n    },\n    {\n      \"new_signals\": 0,\n      \"q_start\": \"1\",\n      \"q_end\": \"5/4\",\n      \"q_dot\": \"1/4\"\n    },\n    {\n      \"new_signals\": 0,\n      \"q_start\": \"1\",\n      \"q_end\": \"1\",\n      \"q_dot\": \"0\"\n    }\n  ],\n  \"isolated_zero\": [\n    {\n      \"name\": \"isolated zero\",\n      \"state\": \"Measured\",\n      \"A\": \"fixed-A\",\n      \"L1\": 1,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"3/4\",\n          \"1\",\n          \"1/2\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      },\n      \"q\": \"5/4\",\n      \"q_dot\": \"-1\",\n      \"L2_witness_mean\": \"3/4\",\n      \"L3_witness_normalization\": \"1/2\",\n      \"V\": \"3/8\"\n    },\n    {\n      \"name\": \"isolated zero\",\n      \"state\": \"Measured\",\n      \"A\": \"fixed-A\",\n      \"L1\": 1,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"3/4\",\n          \"1\",\n          \"1/2\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      },\n      \"q\": \"17/16\",\n      \"q_dot\": \"-1/2\",\n      \"L2_witness_mean\": \"3/4\",\n      \"L3_witness_normalization\": \"1/3\",\n      \"V\": \"1/4\"\n    },\n    {\n      \"name\": \"isolated zero\",\n      \"state\": \"Measured\",\n      \"A\": \"fixed-A\",\n      \"L1\": 1,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"3/4\",\n          \"1\",\n          \"1/2\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      },\n      \"q\": \"1\",\n      \"q_dot\": \"0\",\n      \"L2_witness_mean\": \"3/4\",\n      \"L3_witness_normalization\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"name\": \"isolated zero\",\n      \"state\": \"Measured\",\n      \"A\": \"fixed-A\",\n      \"L1\": 1,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"3/4\",\n          \"1\",\n          \"1/2\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      },\n      \"q\": \"17/16\",\n      \"q_dot\": \"1/2\",\n      \"L2_witness_mean\": \"3/4\",\n      \"L3_witness_normalization\": \"-1/3\",\n      \"V\": \"-1/4\"\n    },\n    {\n      \"name\": \"isolated zero\",\n      \"state\": \"Measured\",\n      \"A\": \"fixed-A\",\n      \"L1\": 1,\n      \"data\": {\n        \"participant_ids\": [\n          \"p1\",\n          \"p2\",\n          \"p3\"\n        ],\n        \"measured\": [\n          true,\n          true,\n          true\n        ],\n        \"weights\": [\n          \"1/3\",\n          \"1/3\",\n          \"1/3\"\n        ],\n        \"adoption\": [\n          \"3/4\",\n          \"1\",\n          \"1/2\"\n        ],\n        \"coadoption\": [\n          [\n            \"alpha\"\n          ],\n          [\n            \"beta\"\n          ],\n          [\n            \"alpha\",\n            \"beta\"\n          ]\n        ],\n        \"network_edges\": [\n          [\n            \"p1\",\n            \"p2\"\n          ],\n          [\n            \"p2\",\n            \"p3\"\n          ]\n        ],\n        \"evidence_kind\": \"constructed mathematical witness\"\n      },\n      \"q\": \"5/4\",\n      \"q_dot\": \"1\",\n      \"L2_witness_mean\": \"3/4\",\n      \"L3_witness_normalization\": \"-1/2\",\n      \"V\": \"-3/8\"\n    }\n  ],\n  \"limiting_gap_examples\": [\n    {\n      \"t\": \"0\",\n      \"positive_limit_q\": \"2\",\n      \"zero_limit_q\": \"1\",\n      \"L3\": \"1/2\"\n    },\n    {\n      \"t\": \"1\",\n      \"positive_limit_q\": \"3/2\",\n      \"zero_limit_q\": \"1/2\",\n      \"L3\": \"1/5\"\n    },\n    {\n      \"t\": \"3\",\n      \"positive_limit_q\": \"5/4\",\n      \"zero_limit_q\": \"1/4\",\n      \"L3\": \"1/17\"\n    },\n    {\n      \"t\": \"9\",\n      \"positive_limit_q\": \"11/10\",\n      \"zero_limit_q\": \"1/10\",\n      \"L3\": \"1/101\"\n    }\n  ],\n  \"association_countermodel\": {\n    \"first\": \"7/16\",\n    \"second\": \"13/16\"\n  },\n  \"coupling\": {\n    \"low_rate\": \"59/192\",\n    \"high_rate\": \"17/32\",\n    \"slope\": \"43/48\",\n    \"exhausted_low_rate\": \"1/2\",\n    \"exhausted_high_rate\": \"5/8\"\n  },\n  \"diverging_density_finite_arrival_diagnostic\": [\n    {\n      \"t\": \"0\",\n      \"q\": \"1\"\n    },\n    {\n      \"t\": \"1\",\n      \"q\": \"1/4\"\n    },\n    {\n      \"t\": \"2\",\n      \"q\": \"0\"\n    }\n  ]\n}\n",
+        "stderr": "",
+        "elapsed_seconds": 0.018429994583129883
+      },
+      {
+        "command": [
+          "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+          "-B",
+          "/Users/founder/Developer/canonicle-build-product/docs/research/obelisk-three-layer-reproof/checks/joined.py"
+        ],
+        "exit": 0,
+        "stdout": "{\n  \"status\": \"PASS_EXACT_CONSTRUCTED_EXAMPLES\",\n  \"worlds\": 12,\n  \"cases\": 24,\n  \"examples\": [\n    {\n      \"active\": true,\n      \"belief\": \"n\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"19/16\",\n      \"observed\": \"-1/2\",\n      \"V\": \"-3/8\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"n\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"n\",\n      \"control\": \"1/2\",\n      \"q_next\": \"13/16\",\n      \"observed\": \"1/2\",\n      \"V\": \"3/8\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"p\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"19/16\",\n      \"observed\": \"-1/2\",\n      \"V\": \"-3/8\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"p\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"p\",\n      \"control\": \"1/2\",\n      \"q_next\": \"13/16\",\n      \"observed\": \"1/2\",\n      \"V\": \"3/8\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"r\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"r\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"r\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"s\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"s\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": true,\n      \"belief\": \"s\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": \"0\",\n      \"V\": \"0\"\n    },\n    {\n      \"active\": false,\n      \"belief\": \"n\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"n\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"n\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"p\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"p\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"p\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"r\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"r\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"r\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"s\",\n      \"control\": \"-1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"s\",\n      \"control\": \"0\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    },\n    {\n      \"active\": false,\n      \"belief\": \"s\",\n      \"control\": \"1/2\",\n      \"q_next\": \"1\",\n      \"observed\": null,\n      \"V\": null\n    }\n  ],\n  \"scope\": \"Finite diagnostics; full cells, boundary, metric and work proofs are written J1-J8; central joins also Lean.\"\n}\n",
+        "stderr": "",
+        "elapsed_seconds": 0.016598939895629883
+      },
+      {
+        "command": [
+          "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+          "-B",
+          "/Users/founder/Developer/canonicle-build-product/docs/research/obelisk-three-layer-reproof/checks/general_cases.py"
+        ],
+        "exit": 0,
+        "stdout": "{\n  \"status\": \"PASS_EXACT_FINITE_DIAGNOSTICS\",\n  \"scope\": \"B sizes 0 through 4; finite checks are not universal proof\",\n  \"admissible_families\": 194,\n  \"families_by_belief_count\": {\n    \"0\": 1,\n    \"1\": 2,\n    \"2\": 5,\n    \"3\": 19,\n    \"4\": 167\n  },\n  \"package_intersection_cases\": 2849,\n  \"positive_negative_contact_cases\": 44057,\n  \"transition_observation_cases\": 270\n}\n",
+        "stderr": "",
+        "elapsed_seconds": 0.09798979759216309
+      },
+      {
+        "command": [
+          "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+          "-B",
+          "/Users/founder/Developer/canonicle-build-product/docs/research/obelisk-three-layer-reproof/checks/temporal_cases.py"
+        ],
+        "exit": 0,
+        "stdout": "{\n  \"status\": \"PASS_EXACT_TEMPORAL_DIAGNOSTICS\",\n  \"scope\": \"Exact declared piecewise-affine functions and rational algebra; universal proofs are written T1-T6.\",\n  \"profiles\": {\n    \"isolated_zero\": true,\n    \"positive_nonzero\": true,\n    \"negative_nonzero\": true,\n    \"persistent_zero\": false,\n    \"initial_zero_plateau\": false,\n    \"zero_endpoints_only\": true\n  },\n  \"cancelling_nonzero_channels_rejected\": true,\n  \"zero_window_integral_without_zero_interval\": true,\n  \"operative_median_zero_with_independent_nonzero_l3\": true,\n  \"varying_adoption_primitive\": [\n    \"0\",\n    \"0\",\n    \"1/4\",\n    \"1/12\"\n  ],\n  \"old_general_steps_under_explicit_sample_hold_assumption\": {\n    \"numeric_admitted\": 72,\n    \"numeric_excluded\": 108,\n    \"inverse_unsigned\": 90\n  },\n  \"arbitrary_function_sampling_claim\": false\n}\n",
+        "stderr": "",
+        "elapsed_seconds": 0.017979145050048828
+      },
+      {
+        "command": [
+          "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+          "-B",
+          "/tmp/obelisk425-finite-adversarial/independent_temporal_checks.py"
+        ],
+        "exit": 0,
+        "stdout": "{\n  \"status\": \"PASS_EXACT_TEMPORAL_DIAGNOSTICS\",\n  \"counts\": {\n    \"interpolated_lists\": 775,\n    \"original_plateau_lists\": 75,\n    \"endpoint_log_ratio_cases\": 40,\n    \"zero_mean_witnesses\": 8\n  },\n  \"elapsed_seconds\": 0.005203709006309509,\n  \"scope\": \"Finite piecewise-affine class checked exactly through endpoint coefficients; no certification of arbitrary functions by finite sampling; exponential endpoint values represented by exact log ratios.\"\n}\n",
+        "stderr": ""
+      }
+    ],
+    "elapsed_seconds": 0.24259495735168457,
+    "status": "PASS_FINAL_INPUT_AND_EXECUTABLE_CHECKS"
+  },
+  "browser_execution_by_root_independently_inspected": {
+    "command": [
+      "/Users/founder/Developer/canonicle-build-product/.venv/bin/python",
+      "docs/research/obelisk-three-layer-reproof/checks/render_browser.py",
+      "--output-directory",
+      "/tmp/obelisk425-finite-render-final"
+    ],
+    "playwright_version": "1.61.0",
+    "started_unix": 1790011531.381505,
+    "html_sha256": "02f3e4f71513a8afb494908d30ee49f40053f6d5d9cd113ed84aa0c96322e9ad",
+    "inspections": [
+      {
+        "name": "opening",
+        "selector": "h1",
+        "screenshot": "/tmp/obelisk425-finite-render-final/opening.png",
+        "sha256": "834168327bc5e56e362cbb35a8ba172dba8c28293848a332fd5aca31859a2288",
+        "visible_text": "Obelisk: three layers, conditional realizations and limits"
+      },
+      {
+        "name": "general-proof",
+        "selector": "#general-g2-full-cone-occupancy-with-arbitrary-finite-prescribed-contacts",
+        "screenshot": "/tmp/obelisk425-finite-render-final/general-proof.png",
+        "sha256": "2e24524f24f3069fa65ea1e270a1a8e5b3236e9e0e1350e89cbed9c8457fa14c",
+        "visible_text": "G2. Full cone occupancy with arbitrary finite prescribed contacts"
+      },
+      {
+        "name": "work-proof",
+        "selector": "#proof-p8",
+        "screenshot": "/tmp/obelisk425-finite-render-final/work-proof.png",
+        "sha256": "3ee0e87ad9fd0b7e20625b708ed6f902d510db6e323ad209f65a0161921f3f2c",
+        "visible_text": "P8"
+      },
+      {
+        "name": "finite-stage",
+        "selector": "#model-m14",
+        "screenshot": "/tmp/obelisk425-finite-render-final/finite-stage.png",
+        "sha256": "5fbf795c3b2fe9e6f659e83439dee60c1510c7aca9a62d506060ec3595bce717",
+        "visible_text": "M14"
+      },
+      {
+        "name": "temporal-proof",
+        "selector": "#temporal-t3-uniform-current-temporal-realization-in-the-general-finite-family",
+        "screenshot": "/tmp/obelisk425-finite-render-final/temporal-proof.png",
+        "sha256": "ea4fc4843f748a0f4098067ab9d0a85a29c04cec98eb0d43df0fd3b7bb430416",
+        "visible_text": "T3. Uniform current temporal realization in the general finite family"
+      },
+      {
+        "name": "axiom-allowance-proof",
+        "selector": "#axiom-allowance",
+        "screenshot": "/tmp/obelisk425-finite-render-final/axiom-allowance-proof.png",
+        "sha256": "4a53a562c2cfbcbc9d4a9667a12482d520c27ac9a61651e2e7d9d1e1af206025",
+        "visible_text": "A finite logical candidate connecting local axiom and allowance"
+      }
+    ],
+    "browser": "153.0.8010.52",
+    "desktop": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "mathCount": 1,
+      "mainWords": 30164,
+      "headings": 89,
+      "paragraphs": 424,
+      "tableRows": 184,
+      "details": 110
+    },
+    "mobile": {
+      "width": 390,
+      "scrollWidth": 390
+    },
+    "page_errors": [],
+    "remote_requests": [],
+    "elapsed_seconds": 3.441951036453247,
+    "status": "PASS_BROWSER_RENDER_CHECKS"
+  },
+  "proof_continuity": {
+    "proofs/general.md": {
+      "sha256": "df2d7f343b84841e3c1dfc9ed23c5617fd41ffd0a5f7a8f38f6dfe6406222f66",
+      "matches_preceding_review": true
+    },
+    "proofs/temporal.md": {
+      "sha256": "782b46e47c574dd715a81095b10d2a1b0358aba5288f16d4b625353514343105",
+      "matches_preceding_review": true
+    },
+    "proofs/axiom-allowance.md": {
+      "sha256": "b8166de0e1b5b205591d95ef06dd1a6830dfabd2a5704876b02e7b6ecbe39409",
+      "matches_preceding_review": true
+    },
+    "proofs/Core.lean": {
+      "sha256": "ea9055c8ebf2a285fa35694e57dd6803dfccfd64a8b4e9f9ab40170df43eaddd",
+      "matches_preceding_review": true
+    },
+    "proofs/Cone.lean": {
+      "sha256": "cf7e1318c6068ff0c70014ae43dbba02abbe0445791a325fb059b5f36d6a9372",
+      "matches_preceding_review": true
+    },
+    "proofs/Semantics.lean": {
+      "sha256": "b4bacf57ee48c7a901fa4ec2119a23468e4c7997f0b67890afb66d55ab43e897",
+      "matches_preceding_review": true
+    },
+    "proofs/Dynamics.lean": {
+      "sha256": "8601cc66295e78c6ae39cc482e12402d5d419252f6106d891e11e9a95d74a474",
+      "matches_preceding_review": true
+    },
+    "proofs/Joined.lean": {
+      "sha256": "ab5e0acee45d6a1b780eb63409b6a3c7c3f80f50cc9937b339bdaa33eb764c1b",
+      "matches_preceding_review": true
+    }
+  },
+  "new_lean_compilation": false,
+  "prior_actual_lean_execution": "checks/h34516-math-execution.json",
+  "continuity_scope": "The exact five Lean sources and G1-G9/P12/P13 proof bodies match the preceding accepted review; prior actual compilation evidence is reused with explicit interface match. No new proof is implied by scope approval.",
+  "ruling_sha256": "19577dd31ffc66524ff70ffbfaa15f963742243a5da73f7ebeb203617eb17f38",
+  "ruling_exact_original_byte_match": true,
+  "ruling": {
+    "provenance": "Direct human response through functions.clarify in controlling CLI session 20260919_183854_9760c6; not inferred assent",
+    "question": "May the next accepted proof milestone cover arbitrary finite collections of beliefs and participants satisfying your stated constraints, with infinite collections explicitly left for a later stage? The three-dimensional geometry and time would remain continuous; this is not a grid approximation or completion of the whole theory.",
+    "user_response": "Yes\u2014general finite case first; the whole theory stays open."
+  },
+  "acceptance_limit": "Root final verifier/cold reproduction occur after seals; ordinary transport and full-theory acceptance remain separate."
+}

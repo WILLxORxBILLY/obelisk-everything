@@ -1,0 +1,123 @@
+{
+  "reviewer": "independent source reviewer /root/manuscript_source_review",
+  "checked_at_utc": "2026-09-21T18:41:53.180532+00:00",
+  "source_counts": {
+    "dialogue_rows": 288,
+    "source_commitments": 110,
+    "clarification_tool_records": 1
+  },
+  "obligation_status_counts": {
+    "historical": 24,
+    "excluded_with_reason": 10,
+    "counterexample": 7,
+    "empirical_hypothesis": 21,
+    "conditional_theorem": 22,
+    "definition": 59,
+    "research_scope": 7,
+    "unresolved_mathematical_hypothesis": 3,
+    "application_parameter": 3,
+    "authorial_interpretation": 1
+  },
+  "semantic_mutations": {
+    "remove_L1": "rejected: missing or substituted core variable",
+    "replace_L2_by_gap": "rejected: L2 is adoption, not gap",
+    "collapse_undefined_into_zero": "rejected: undefined/zero or inherited chain changed",
+    "replace_nonrejection_by_entailment": "rejected: auxiliary semantics substituted",
+    "restore_unidentified_T3": "rejected: L3 law/readout conflated",
+    "permit_persistent_L3_zero": "rejected: L3 law/readout conflated",
+    "require_all_zeros_isolated": "rejected: L3 law/readout conflated",
+    "substitute_window_mean_for_L3": "rejected: L3 law/readout conflated",
+    "confuse_ideal_with_cone": "rejected: auxiliary semantics substituted",
+    "confuse_representation_with_cone": "rejected: auxiliary semantics substituted",
+    "replace_general_finite_by_examples": "rejected: approved finite-stage scope altered",
+    "replace_continuous_time_by_grid": "rejected: approved finite-stage scope altered",
+    "claim_infinite_collection_completion": "rejected: approved finite-stage scope altered"
+  },
+  "render": {
+    "status": "PASS_RENDER_SOURCE_AGREEMENT",
+    "chapters": [
+      "MODEL.md",
+      "PROOF.md",
+      "proofs/general.md",
+      "proofs/temporal.md",
+      "proofs/axiom-allowance.md",
+      "proofs/joined.md",
+      "proofs/coupling.md"
+    ],
+    "anchors": 200,
+    "internal_links": 90,
+    "html_bytes": 385648,
+    "sha256": "1827b8c66c1a9c63e4711e9ec6f92e515e66864fb5839cdaaa95ffbe64479989",
+    "semantic_limit": "Structural/render agreement is not proof correctness; independent reviewers read the full argument."
+  },
+  "independent_plain_text_fixtures": [
+    {
+      "source": "|log(q1/q0)|\u2264\u03c4a\u0394.",
+      "rendered_text": "|log(q1/q0)|\u2264\u03c4a\u0394.",
+      "tables": 0
+    },
+    {
+      "source": "||x||\u22650.",
+      "rendered_text": "||x||\u22650.",
+      "tables": 0
+    },
+    {
+      "source": "\u2200t\u2208[\u22121,1], |u(t)|\u22641 and q(t)>0.",
+      "rendered_text": "\u2200t\u2208[\u22121,1], |u(t)|\u22641 and q(t)>0.",
+      "tables": 0
+    },
+    {
+      "source": "\u2212log(1\u2212\u03c4a)>\u03c4a when 0<\u03c4a<1.",
+      "rendered_text": "\u2212log(1\u2212\u03c4a)>\u03c4a when 0<\u03c4a<1.",
+      "tables": 0
+    },
+    {
+      "source": "a\u2208[0,1], n\u2208[\u22121,1], V=a n; n<0 and a>0 imply V<0.",
+      "rendered_text": "a\u2208[0,1], n\u2208[\u22121,1], V=a n; n<0 and a>0 imply V<0.",
+      "tables": 0
+    }
+  ],
+  "real_table_fixture": {
+    "tables": 1,
+    "decoded_text": "OneTwoab"
+  },
+  "actual_T6": {
+    "absolute_value_statement_retained": true,
+    "tables": 0,
+    "section_text": "id=\"temporal-t6-exact-endpoint-realization-and-its-surviving-limitation\">T6. Exact endpoint realization and its surviving limitation\nTheorem T6. Fix duration \u0394>0, constant a>0, \u03c4>0 with \u03c4\u0394 dimensionless, and positive endpoints q0,q1. A continuously controlled path qdot=\u2212\u03c4a u q with |u|\u22641 and instantaneous n=u satisfying (NZ) joins these endpoints if and only if\n|log(q1/q0)|\u2264\u03c4a\u0394.\nProof. Integrate qdot/q to obtain log(q1/q0)=\u2212\u03c4a\u222b_0^\u0394 u(t)dt; the bound on u proves necessity. For sufficiency put m=\u2212log(q1/q0)/(\u03c4a\u0394). If m\u22600 use constant u=m, which is bounded and never zero. If m=0 use u(t)=t/\u0394\u22121/2, whose integral is0, range[-1/2,1/2] and unique zero \u0394/2. Define q by the exponential formula; it has the correct endpoints, positive gap and the claimed derivative/observation. \u220e\nFor any G2-feasible contacting finite family with positive fixed readout, the same reconstruction joins all semantic/population/contact interfaces along these paths. In particular a stationary endpoint step has a nonstationary current-compatible completion, provided \u201cstationary\u201d meant only equal endpoints. The theorem does not repair a requirement that geometry remain constant at all intermediate times. Nor does it preserve an old prescribed all-noncontact/control schedule: its completion uses the declared contacting driver. An I\u22610 sole-channel interval remains obstructed under the same law even when its endpoints agree.\nNot every old Euler step q1=q0(1\u2212\u03c4a u) embeds in this duration1 bounded-rate family with the same \u03c4,a. At u=1 and0<\u03c4a<1, \u2212log(1\u2212\u03c4a)>\u03c4a: indeed e^{-x}>1\u2212x for x>0, by strict convexity of the exponential, then take logarithms. The endpoint criterion fails. Thus discrete and continuous witnesses remain separate declared application rules; one cannot call an arbitrary finite-step law the sampled solution of the continuous law without checking this sharp condition. This is a mathematical normalization/interface obstruction, not a requested new founder instrument.\n"
+  },
+  "counterexample": {
+    "log_ratio": -2,
+    "threshold": 1,
+    "displayed_one_sided_condition": true,
+    "correct_absolute_value_condition": false
+  },
+  "unchanged_primary_sources": {
+    "sources/ARCH.md": true,
+    "sources/IDEATE1.md": true,
+    "sources/IDEATE2.md": true,
+    "sources/INDEX.json": true,
+    "sources/commitments.json": true,
+    "sources/dialogue.json": true,
+    "sources/finite-milestone-ruling.json": true,
+    "sources/prior-file-hashes.json": true,
+    "sources/supplied-godel.md": true,
+    "sources/supplied-google.pdf": true,
+    "sources/supplied-google.txt": true
+  },
+  "T6_source_byte_unchanged": true,
+  "changed_review_inputs": [
+    "DELIVERY.md",
+    "OBLIGATIONS.json",
+    "README.md",
+    "REPORT.html",
+    "checks/claims.json",
+    "checks/render_browser.py",
+    "checks/reproduce.py",
+    "manuscript.py",
+    "proofs/general.md",
+    "verify.py"
+  ],
+  "executed_checker_source": "import datetime,hashlib,html.parser,json,pathlib,sys\nsys.dont_write_bytecode=True\nr=pathlib.Path('/Users/founder/Developer/canonicle-build-product/docs/research/obelisk-three-layer-reproof');o=pathlib.Path('/tmp/obelisk425-oa42604-source');sys.path.insert(0,str(r));import manuscript,verify\nsha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\nclass Text(html.parser.HTMLParser):\n def __init__(self):super().__init__();self.words=[];self.tables=0\n def handle_data(self,d):self.words.append(d)\n def handle_starttag(self,t,a):self.tables+=t=='table'\n def value(self):return ''.join(self.words)\nfixtures=['|log(q1/q0)|\u2264\u03c4a\u0394.','||x||\u22650.','\u2200t\u2208[\u22121,1], |u(t)|\u22641 and q(t)>0.','\u2212log(1\u2212\u03c4a)>\u03c4a when 0<\u03c4a<1.','a\u2208[0,1], n\u2208[\u22121,1], V=a n; n<0 and a>0 imply V<0.']\nresults=[]\nfor source in fixtures:\n rendered=manuscript.markdown(source,'source-audit')[0];parser=Text();parser.feed(rendered);assert parser.value()==source,(source,parser.value());assert parser.tables==0\n results.append({'source':source,'rendered_text':parser.value(),'tables':parser.tables})\ntable=manuscript.markdown('| One | Two |\\n|---|---|\\n| a | b |','source-audit')[0];p=Text();p.feed(table);assert p.tables==1 and p.value()=='OneTwoab'\nfull=(r/'REPORT.html').read_text();start=full.index('id=\"temporal-t6-exact-endpoint-realization-and-its-surviving-limitation\"');end=full.index('id=\"temporal-t7-scope-classification\"',start);t6=full[start:end];p=Text();p.feed(t6);assert '|log(q1/q0)|\u2264\u03c4a\u0394.' in p.value();assert p.tables==0\nbase=json.loads((o/'baseline-review.json').read_text());changed=[n for n,h in base['file_hashes'].items() if sha(r/n)!=h];unchanged_sources={n:sha(r/n)==h for n,h in base['file_hashes'].items() if n.startswith('sources/')};assert all(unchanged_sources.values())\nassert sha(r/'proofs/temporal.md')==base['file_hashes']['proofs/temporal.md']\nresult={'reviewer':'independent source reviewer /root/manuscript_source_review','checked_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_counts':verify.validate_sources(r),'obligation_status_counts':verify.validate_obligations(r),'semantic_mutations':verify.mutation_checks(r),'render':manuscript.validate(r),'independent_plain_text_fixtures':results,'real_table_fixture':{'tables':1,'decoded_text':'OneTwoab'},'actual_T6':{'absolute_value_statement_retained':True,'tables':0,'section_text':p.value()},'counterexample':{'log_ratio':-2,'threshold':1,'displayed_one_sided_condition':-2<=1,'correct_absolute_value_condition':abs(-2)<=1},'unchanged_primary_sources':unchanged_sources,'T6_source_byte_unchanged':True,'changed_review_inputs':changed}\nprint(json.dumps(result,indent=2))\n",
+  "executed_checker_sha256": "db65c2a9d80d0baf1b995b089c278553dc3d11911282d94b4cf6b5c20bf1679b"
+}

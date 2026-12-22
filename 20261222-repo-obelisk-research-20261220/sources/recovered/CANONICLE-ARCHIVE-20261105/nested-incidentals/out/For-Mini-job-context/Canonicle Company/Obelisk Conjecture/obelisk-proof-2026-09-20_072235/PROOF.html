@@ -1,0 +1,700 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Obelisk proof</title><style>body{max-width:1000px;margin:40px auto;padding:0 24px;font:18px/1.58 Georgia,serif;color:#17202a;background:#fafaf8}h1,h2,h3,nav,.status,.source{font-family:system-ui,sans-serif}h1{line-height:1.18}nav{position:sticky;top:0;background:#fafaf8;padding:12px 0;border-bottom:1px solid #ccc;font-size:14px}a{color:#145c9c}article{padding-top:36px;margin-top:36px;border-top:2px solid #ccd4db}pre,code{font-family:ui-monospace,monospace;font-size:.88em}pre{padding:16px;background:#edf1f4;overflow:auto}table{border-collapse:collapse;font-size:.88em}th,td{border:1px solid #cbd0d6;padding:8px;vertical-align:top}.status{padding:18px;background:#e7f2ed;border-left:5px solid #267348}.source{font-size:13px;color:#555}.math{overflow-x:auto;padding:10px 0}math{font-size:1.06em}img{width:100%;height:auto}@media print{nav{position:static}body{max-width:none;margin:0;font-size:11pt}article{break-before:page}}</style></head><body><h1>Obelisk: proof, realization, and limits</h1><div class="status">23 independently assigned workstreams. Final verification: 27 execution jobs passed. This is a proved conditional formalization with the kernel scopes documented below—not empirical validation or a claim that every historical sentence is settled.</div><p><a href="READ_ME.txt">Start/readme</a> · <a href="verification.json">Actual verification</a> · <a href="TELEMETRY.json">Budgets and telemetry</a></p><nav><a href="#core">Core proof</a> · <a href="#extensions">Distribution and limit extensions</a> · <a href="#unified">Coupled three-dimensional realization</a> · <a href="#coverage">Certificate coverage</a> · <a href="#audit">Audit resolution</a></nav><figure><img src="integrated_trajectory.svg" alt="Synthetic mathematical witness: positive gap decreases and then increases"/><figcaption>The executed core witness; this is generated model output, not social data.</figcaption></figure><article id="core"><p class="source">Source: <a href="PROOF.md">PROOF.md</a></p><h1 id="the-obelisk-framework-representation-geometry-limits-and-conditional-dynamics">The obelisk framework: representation, geometry, limits, and conditional dynamics</h1>
+<h2 id="verdict-and-proof-target">Verdict and proof target</h2>
+<p>The structural fragment formalized below has a non-vacuous mathematical realization. Discrete, individually nonrejected but sometimes jointly incompatible beliefs; declared semantic-resolution levels; rotating and inactive contact markers; an outer three-dimensional scaffold; a positive, unattained ideal gap; and both gap contraction and expansion can coexist in one model. Theorems below establish the representation and measurement results and give fully specified examples of the proposed mechanisms.</p>
+<p>This does <strong>not</strong> mean that the framework's unspecified application parameters determine a universal social trajectory. They do not. A countertheorem below proves that distinction. Nor does choosing a sigmoid, a density, or a maintenance law turn that choice into one of Will's original claims.</p>
+<p>The authorial specification is frozen in <a href="SOURCE_CONTRACT.md">SOURCE_CONTRACT.md</a>. Here:</p>
+<ul>
+<li><strong>Author commitment</strong> names the intended role or qualitative relation.</li>
+<li><strong>Definition</strong> introduces a mathematical object, not a discovered empirical law.</li>
+<li><strong>Construction/assumption</strong> is an explicitly selected implementation supplied in this proof.</li>
+<li><strong>Theorem</strong> is a consequence proved from the displayed assumptions.</li>
+<li><strong>Empirical hypothesis</strong> is not claimed proved by mathematics.</li>
+</ul>
+<p>The written arguments are mathematical proofs, not just simulations. Separate Lean certificates check signed updates, compatibility, continuous analysis, Bayesian odds, measurement ordering, dynamical restrictions, productive-work accounting and actual three-dimensional cone geometry within their documented scopes. Numerical and symbolic checks are supplementary. CERTIFICATE_MAP.md and the final verification index identify those scopes; they are not machine certification of every page.</p>
+<h2 id="1-the-authorial-boundary">1. The authorial boundary</h2>
+<p>The referent is schools of thought interacting with the ideals they espouse, not institutions by definition. Growth means shrinking the selected separation between worked scaffolding and ideal; decay means its expansion. Money, membership, morale, and organizational capacity may influence a chosen application but do not replace that dependent variable.</p>
+<p>Beliefs are discrete. Their compatibility is not the same as deduction, truth, adoption, or contact. Their movements and interactions need not determine school boundaries first. Measurement and the law connecting interactions to movement are parameters of an application; this proof does not require one universal interaction law.</p>
+<p>The ideal is unattained in finite modeled time but can be approached. This is not an assertion that every decaying trajectory must eventually converge to it. Receptivity is the adopted term; its origins are bracketed. Bayesian updating is a candidate implementation. Perceived comparative progress and allocation may vary across people and locales. Continued endorsement is distinct from continued effort.</p>
+<p>Required density means input required per unit selected residual region removed. It is not stored energy, emitted energy, probability, or literal matter density. A physical-energy interpretation requires an application to supply units and accounting; no Gödel-to-thermodynamic bridge is used here.</p>
+<h2 id="2-exact-nonrejection-and-an-honest-lossy-representation">2. Exact nonrejection and an honest lossy representation</h2>
+<h3 id="definitions">Definitions</h3>
+<p>The compatibility complex, compatibility worlds, sector layout, quotient/direct-image rule, and rejection-preserving apex convention in this section are editor-added representations, not uniquely author-ratified semantics. Let B be finite or countable. Let C be a nonempty, downward-closed family of finite subsets of B. Thus empty belongs to C, and if A belongs to C and F is a subset of A, then F belongs to C. A finite package F is jointly nonrejected exactly when F belongs to C. A token b is individually nonrejected exactly when {b} belongs to C.</p>
+<p>This is a compatibility interface. If a logical theory T is supplied, one possible instance is the family of finite packages consistent with T. The abstract construction neither supplies a truth valuation nor identifies nonrejection with derivability.</p>
+<p>Set X=C. Its elements are compatibility worlds, not necessarily complete theories. For each b define</p>
+<pre><code>E_b = {A in C : b in A}.
+</code></pre>
+<p>For a finite F define E_F={A in C : F is a subset of A}.</p>
+<h3 id="theorem-1-exact-finite-joint-nonrejection">Theorem 1 — exact finite joint nonrejection</h3>
+<p>For every finite F,</p>
+<pre><code>E_F = intersection of E_b over b in F,
+F belongs to C  iff  E_F is nonempty.
+</code></pre>
+<p>Proof. Membership in the intersection says that one A in C contains every b in F, which is exactly F subset A. If F belongs to C, F itself witnesses nonemptiness. Conversely, a witness A in C containing F implies F in C by downward closure. The empty intersection is X, which is nonempty. QED.</p>
+<p>This handles higher-order incompatibility, not just pairwise checks. For instance, C may contain every proper subset of {a,b,c} but exclude the triple. All pairs then have overlapping regions but the triple intersection is empty.</p>
+<h3 id="exact-geometric-display">Exact geometric display</h3>
+<p>Partition a radius-R disk into nonempty disjoint Borel sectors P_A indexed by X. For finite X use equal half-open angular intervals; for countably infinite X use interval widths 2 pi / 2^(i+1), assigning the origin to one sector. Set S_b to be the union of sectors for A in E_b.</p>
+<p>The map U -&gt; union of P_A for A in U preserves unions, intersections and complements: each point belongs to one unique sector. Every sector is nonempty. For R,H&gt;0, the cone</p>
+<pre><code>K = {(x,y,z) : 0&lt;=z&lt;=H, x^2+y^2&lt;=R^2(1-z/H)^2}
+</code></pre>
+<p>is genuinely three-dimensional. For z&lt;H the map</p>
+<pre><code>Phi_z(u,v)=((1-z/H)u,(1-z/H)v,z)
+</code></pre>
+<p>is a bijection from the disk onto the corresponding slice. It therefore preserves the exact region theorem. At the apex it identifies all nonempty regions, and no longer preserves conjunction in general. Preserving empty versus nonempty is this proof's chosen convention. A more destructive total apex collapse could also lose rejection status, requiring rejection to be checked outside that display. Neither option was selected by the author merely because a construction is possible. The cone is a construction, not a uniquely derived semantic geometry.</p>
+<h3 id="theorem-2-precisely-what-survives-loss">Theorem 2 — precisely what survives loss</h3>
+<p>Let pi:X-&gt;Y be a surjective quotient specifying a semantic-resolution level. Direct image D(U)=pi[U] preserves emptiness/nonemptiness, arbitrary unions, and inclusions. It satisfies</p>
+<pre><code>D(intersection U_i) subset intersection D(U_i),
+</code></pre>
+<p>but equality, complements, and differences need not survive. They do survive for sets that are unions of complete pi-fibers.</p>
+<p>Proof. An image has an element exactly when its source does. A point in the image of a union has a preimage in one member. A preimage in every U_i gives a point in every image; the converse can use different preimages in one fiber and fail. If membership is constant on each fiber, all the Boolean operations are instead computed cellwise. QED.</p>
+<p>Consequently a joint compatibility query can safely propagate D(E_F), computed as an image of the fine joint region. It cannot in general be recovered from intersection of separately coarsened unary regions. For incompatible p,n whose two nonempty regions collapse into one quotient cell, the unary images overlap while D(E_p intersect E_n) stays empty.</p>
+<p>Height may label declared quotient levels. The algebraic factorization between quotient maps establishes refinement, not Euclidean height itself. Neither numerical height differences nor the direction of increasing resolution is asserted canonical. A hierarchy resolves every distinction only with an additional point-separation condition. These restrictions preserve resolution without smuggling in correctness, confidence, or an unratified metric.</p>
+<p>Full countable constructions and proofs: <a href="workstreams/11-semantic-composition/REPORT.md">semantic composition report</a>, SC1–SC3.</p>
+<h2 id="3-a-scaffold-around-the-same-three-dimensional-ideal">3. A scaffold around the same three-dimensional ideal</h2>
+<p>Let K be the compact solid reference/semantic carrier above, choose o in its interior, and set I=boundary K as this construction's target ideal surface. K and I are mathematical references, not materially occupied ideal objects. Semantic regions displayed in K do not assert material occupancy. W below is an enclosing-body representation; the modeled worked surface is its boundary, not an assertion that its entire interior is realized material. For lambda&gt;1 put</p>
+<pre><code>W_lambda=o+lambda(K-o),
+Sigma_lambda=boundary W_lambda,
+Omega_lambda=W_lambda minus K.
+</code></pre>
+<h3 id="theorem-3-strict-enclosing-scaffold-and-geometric-gap">Theorem 3 — strict enclosing scaffold and geometric gap</h3>
+<p>K is contained in the interior of W_lambda, the outer surface is disjoint from K, and</p>
+<pre><code>volume(Omega_lambda)=volume(K)(lambda^3-1)&gt;0.
+</code></pre>
+<p>Moreover lambda_1&lt;lambda_2 gives Omega_lambda1 subset Omega_lambda2, with positive difference volume.</p>
+<p>Proof. Translate o to zero and choose a small ball around zero inside K. For each x in K, x/lambda is a convex combination of x and the interior point zero, so lies in the interior of K. Hence x is interior to lambda K. Homotheties preserve boundaries. Change of variables has determinant lambda^3, so volume(lambda K)=lambda^3 volume(K); subtract K. Convexity and zero in K give nesting; the displayed volume difference is strictly positive. QED.</p>
+<p>After choosing reference units so volume(K)=1, set lambda(q)=(1+q)^(1/3). Then the residual volume is exactly q&gt;0. This is a selected, explicitly volume-valued coordinate, not an identification of every application with volume.</p>
+<h3 id="content-and-contact-are-different-typed-maps">Content and contact are different typed maps</h3>
+<p>A content region for b lies in the reference carrier K. A contact marker for b can lie on the worked surface Sigma_lambda, disjoint from both K and I, through</p>
+<pre><code>m_b(t,q)=o+lambda(q)(a_b(t)-o),
+</code></pre>
+<p>where a_b(t) lies on boundary K. Base-rim anchors</p>
+<pre><code>a_b(t)=(R cos(t+phi_b),R sin(t+phi_b),0)
+</code></pre>
+<p>rotate around the cone axis. The homothety places their markers on the outer scaffold. Contact gates and signed interaction coefficients are separate data and may be zero.</p>
+<p>The pair (content region, contact marker) is well typed even though its two values inhabit disjoint geometric locations. They share a belief label, not one spatial value. This two-map implementation is an editorial construction, not a claim that Will uniquely intended it. It supplies a simultaneous realization rather than silently identifying inside-semantic membership with outside physical contact.</p>
+<p>School labels can be omitted, overlapping, or attached later. None of these local constructions uses a school partition.</p>
+<h2 id="4-what-growth-means-when-measurement-depends-on-the-application">4. What growth means when measurement depends on the application</h2>
+<p>For fixed measurable residual regions A,B of finite measure mu and a fixed bounded measurable strictly positive weight w, let</p>
+<pre><code>G_w(A)=integral_A w dmu.
+</code></pre>
+<p>A change A-&gt;B is measured growth if G_w(B)&lt;G_w(A), decay if the inequality reverses, and neutral for equality. These labels are definitions. The following comparison is a theorem.</p>
+<h3 id="theorem-4-exactly-when-the-direction-is-measurement-robust">Theorem 4 — exactly when the direction is measurement-robust</h3>
+<pre><code>G_w(B)&lt;=G_w(A) for every bounded measurable strictly positive w
+iff mu(B minus A)=0.
+</code></pre>
+<p>If the inclusion is strict on positive measure, every such positive weight gives a strict decrease. If both A minus B and B minus A have positive measure, some positive weights report growth and others report decay.</p>
+<p>Proof. Almost-everywhere inclusion immediately gives the integral inequality. Conversely choose C=B minus A. If mu(C)&gt;0, weights w=1_C+epsilon are strictly positive and bounded. Their difference is mu(C)+epsilon(mu(B)-mu(A)), which is positive for sufficiently small epsilon, contradiction. For incomparable regions, put a sufficiently large positive weight on either of the two disjoint changed pieces in turn. Their exact differences have opposite signs. QED.</p>
+<p>Thus an application need not inherit one universal metric. It must declare its comparison. Nested removal yields a common sign for all positive weights; mixed local changes need not. A strictly increasing re-expression of one fixed gap preserves the interval comparison. Time-changing weights introduce measurement drift and should not be mistaken for surface movement.</p>
+<p>For a smooth moving outer boundary with fixed inner ideal and fixed w, transport gives</p>
+<pre><code>dG_w/dt=integral_on_outer_boundary w v_n dA,
+</code></pre>
+<p>under the usual differentiability and integrable-domination assumptions. Outward normal velocity has the gap-expanding sign. Simultaneous inward and outward patches can have opposite readings under different weights. The full moving-boundary and parallel-body proofs and their regularity conditions are in the <a href="workstreams/02-geometry/REPORT.md">geometry report</a>.</p>
+<h2 id="5-nonattainment-and-expensive-last-mile-work-are-different-assertions">5. Nonattainment and expensive last-mile work are different assertions</h2>
+<h3 id="theorem-5-finite-time-positivity-barrier">Theorem 5 — finite-time positivity barrier</h3>
+<p>Let q be an absolutely continuous trajectory on [0,T), initially positive, and suppose</p>
+<pre><code>q'(t)&gt;=-k(t)q(t)
+</code></pre>
+<p>almost everywhere, with nonnegative k locally integrable. Then</p>
+<pre><code>q(t)&gt;=q(0) exp(-integral_0^t k(s)ds)&gt;0
+</code></pre>
+<p>at every finite time in its interval of existence.</p>
+<p>Proof. Multiply by exp(integral_0^t k). Its absolutely continuous derivative is nonnegative almost everywhere. Integration gives the bound. QED.</p>
+<p>Existence and uniqueness require their own regularity hypotheses on a proposed vector field; the inequality alone does not supply them. The explicit trajectory q=q0 exp(-ct), q0,c&gt;0, stays positive and approaches zero. In contrast q'=-sqrt(q) can reach zero in finite time. Restricting to positive states in a definition is not, by itself, a derivation that every proposed evolution stays there.</p>
+<h3 id="required-density-and-a-shell-jacobian">Required density and a shell Jacobian</h3>
+<p>Let s&gt;0 denote a gap-depth coordinate, V(s) its residual volume, J(s)=V'(s)&gt;0 its shell-volume Jacobian, and rho(s)&gt;0 required input per unit removed volume. For static additive one-pass removal,</p>
+<pre><code>W(s1,s0)=integral_s1^s0 rho(s)J(s)ds.
+</code></pre>
+<p>It is rho J, not rho alone, that decides total work. If gross productive power P acts on pure removal, then</p>
+<pre><code>-rho(s)J(s) s'=P.
+</code></pre>
+<p>This equality is a constitutive accounting law for that selected application, not a result of the cone's appearance.</p>
+<h3 id="theorem-6-last-mile-classification">Theorem 6 — last-mile classification</h3>
+<p>Suppose near zero rho(s) is bounded above and below by positive multiples of s^(-alpha), and J(s) by positive multiples of s^beta, with beta&gt;-1 for a finite residual volume vanishing at the ideal. Then total work to the ideal is finite exactly when</p>
+<pre><code>alpha&lt;beta+1.
+</code></pre>
+<p>It is infinite at equality and above. With pure removal and power bounded between two positive constants, the same threshold determines finite versus infinite arrival time. With merely a finite upper bound on power, infinite required work excludes finite arrival, but finite required work does not force arrival. Without a power bound, even infinite work can be compressed into a finite time only by allowing an infinite delivered budget at that endpoint.</p>
+<p>Proof. Compare the work integral to integral_0^epsilon s^(beta-alpha)ds. This is finite iff its exponent exceeds -1; at -1 it diverges logarithmically. Under positive upper and lower power bounds, dt=rho J ds/P is bounded by positive constant multiples of the same integral. The one-sided statements use the corresponding one-sided comparison. QED.</p>
+<p>For a nondegenerate thin outer shell around a fixed solid ideal, J tends to a positive surface-area constant, so beta=0. Divergent density 1/sqrt(s) then still has finite one-pass work; density 1/s does not. A candidate pure-removal law that reaches zero violates the author's nonattainment condition and needs a different power or kinetic restriction; it is a counterexample to deriving nonattainment from density alone, not an accepted zero-gap embodiment. The detailed density report gives explicit trajectories demonstrating these distinctions, including approaches with finite total work and infinite elapsed time.</p>
+<p>If a new coordinate h(s) is used, the Jacobian transforms too. Density per fixed volume remains dE/dV. Marginal cost per a different progress score is a different quantity and need not have the same divergence. For example changing score from V to sqrt(V) changes marginal cost 1/sqrt(V) into the constant 2. This is not a contradiction: the denominator changed.</p>
+<h3 id="remaining-work-need-not-be-a-gap-score">Remaining work need not be a gap score</h3>
+<p>For rho=1/s, remaining work integral_0^q rho ds is infinite at every positive q, not a finite scalar vanishing at the ideal. With static integrable density on nested residual sets whose indicators shrink to zero, dominated convergence instead gives a finite remaining-work score tending to zero; positivity on every residual shell gives strict orientation. A changing capability field can reduce assessed work while the geometric surface does not move. No such reduction is automatically growth in the geometric sense.</p>
+<h2 id="6-receptivity-bayes-and-selection-of-resistant-holdouts">6. Receptivity, Bayes, and selection of resistant holdouts</h2>
+<p>For an individual with prior pi in (0,1), a valid evidence model with Bayes factor L gives</p>
+<pre><code>posterior odds = prior odds times L.
+</code></pre>
+<p>If the selected evidence path has log L(e)=r e with r&gt;0, and adoption is a separate threshold tau in (0,1), the least effort on that path is</p>
+<pre><code>c=max(0,(logit(tau)-logit(pi))/r).
+</code></pre>
+<p>This is conditional on the specified likelihood channel and realized evidence path. It is not guaranteed persuasion under random evidence, and agreement is not the definition of receptivity. A proper channel exists, for example Pr(E_e|H)=1/2 and Pr(E_e|not H)=exp(-r e)/2 for e&gt;=0; observing E_e gives the stated Bayes factor. Different r may describe different evidence channels or subjective likelihood models, not arbitrary damping of one shared Bayesian posterior.</p>
+<h3 id="theorem-7-selection-raises-marginal-difficulty-under-explicit-conditions">Theorem 7 — selection raises marginal difficulty under explicit conditions</h3>
+<p>Take finitely many cases N with fixed nonnegative costs c_i, equal measured contributions, additive costs, no spillovers, and an allocator choosing the least-cost cases first. Order them c_(1)&lt;=...&lt;=c_(N). For integer 0&lt;=m&lt;=N, the least cost of selecting m cases and ensuring their thresholds is</p>
+<pre><code>C(m)=sum_(i=1)^m c_(i),
+</code></pre>
+<p>and, for m&lt;N, the next marginal cost c_(m+1) is nondecreasing in m.</p>
+<p>Proof. If a selected set contains a larger-cost case while a smaller-cost case is omitted, exchange them. Repeat until the first m ordered costs are selected. Its prefix differences are the ordered costs. QED.</p>
+<p>For new conversions, restrict to initially unadopted cases. If already-adopted cases have zero cost, the unrestricted theorem concerns selected threshold-satisfied cases or at least m total adopters, not m new conversions.</p>
+<p>In an atomless population with cost quantile Q_C(u), least-cost selection gives, for x in [0,1] and with the endpoint integral permitted to be infinite,</p>
+<pre><code>C(x)=integral_0^x Q_C(u)du.
+</code></pre>
+<p>Marginal cost is the quantile at its continuity points, and diverges at full coverage only if the upper cost tail is unbounded. Finite populations, bounded costs, heterogeneous progress contributions, spillovers, credibility changes, or a different adoption order can remove the asserted divergence or monotonicity.</p>
+<p>As one candidate generating construction, let individual u in (0,1) have threshold odds 1, r=1, and prior odds exp(-1/(1-u)). Then its conditional threshold cost is 1/(1-u). Selecting lowest costs first gives residual fraction q=1-x and marginal cost 1/q. The heavy-tailed prior/cost profile and identification of selected adoption fraction with this application's progress measure are explicit assumptions. This does not derive 1/q as the universal density of every geometric gap.</p>
+<p>The full <a href="workstreams/04-receptivity/REPORT.md">receptivity report</a> proves the discrete and continuous selection results and shows counterexamples. Genetics is not needed.</p>
+<h2 id="7-an-actual-growth-to-decay-theorem-with-heterogeneous-allocation">7. An actual growth-to-decay theorem with heterogeneous allocation</h2>
+<p>The following model is a chosen application, not a universal primitive. Work in fixed normalized effort, volume and time units. Use the three-dimensional volume coordinate q of Section 3. Let a,k,Q&gt;0, 0&lt;q0&lt;Q, and required density rho(q)=1/q. Add an explicit gross opening process</p>
+<pre><code>D(q)=a q(1-q/Q).
+</code></pre>
+<p>This is a maintenance-loss/reopening assumption. Lower productivity alone does not imply D&gt;0.</p>
+<p>There are finitely many types j with weights w_j&gt;=0 summing to 1, finite real sensitivities beta_j&gt;=0, positive finite local valuations v_j, finite real biases b_j, and subjective alternative returns A_j:[0,infinity)-&gt;R. For each type, choose x in [0,1] to maximize</p>
+<pre><code>x[beta_j(v_j q-A_j(t))+b_j] - x log x - (1-x)log(1-x).
+</code></pre>
+<p>Its unique maximizer is s_j=sigma(beta_j(v_j q-A_j)+b_j), where sigma(z)=1/(1+exp(-z)). Strict concavity proves uniqueness: the second derivative is -1/x-1/(1-x)&lt;0, and the first derivative crosses zero exactly at that sigmoid. This is an explicit entropy-regularized choice model, not a claim that people perfectly maximize raw progress.</p>
+<p>Put S=sum w_j s_j and productive input P=kS. Gross removal is P/rho=kS q. Therefore</p>
+<pre><code>q'=q F(q,t),
+F(q,t)=a(1-q/Q)-k S(q,t).
+</code></pre>
+<p>Assume every positive-sensitivity, positive-weight type has C1 alternatives with A_j'(t)&gt;0 and A_j(t)-&gt;infinity. At least one such type exists. Zero-sensitivity types remain allowed. Define</p>
+<pre><code>S_infinity=sum_(beta_j=0) w_j sigma(b_j),
+r=a-k S_infinity.
+</code></pre>
+<h3 id="theorem-8-positivity-limit-and-a-unique-genuine-reversal">Theorem 8 — positivity, limit, and a unique genuine reversal</h3>
+<ol>
+<li>A unique global solution exists, with 0&lt;q(t)&lt;Q at every finite time.</li>
+<li>If r&lt;=0, q decreases to zero without attaining it in finite time.</li>
+<li>If r&gt;0, q tends to q_star=Q r/a&gt;0.</li>
+<li>In case 3, if q0&lt;q_star and F(q0,0)&lt;0, exactly one finite turning point occurs. Before it q decreases; after it q increases. At the turn q''&gt;0. This is growth followed by decay under the author's geometric definition, without zero-gap completion.</li>
+</ol>
+<p>Proof. The vector field is continuous in time and locally Lipschitz in q. At Q it points inward, and q'&gt;=-kq on (0,Q), so the positivity barrier and upper boundary prevent finite escape. Boundedness gives global continuation.</p>
+<p>For positive-sensitivity types the sigmoid arguments tend uniformly to minus infinity on q in [0,Q], so S(q,t) tends uniformly to S_infinity. Also S&gt;=S_infinity. If r&gt;0, comparison with logistic equations traps the limit between Q(r-k epsilon)/a and Qr/a for every sufficiently small epsilon, giving q_star. If r&lt;=0, q'&lt;=-(a/Q)q^2 and hence q(t)&lt;=1/(1/q0+(a/Q)t), while finite-time positivity remains valid.</p>
+<p>Under item 4 the initial derivative is negative but the eventual limit exceeds q0, so a finite derivative zero must exist. At every such zero,</p>
+<pre><code>q''=q F_t,
+F_t=-k S_t&gt;0.
+</code></pre>
+<p>Thus each zero is a strict negative-to-positive derivative crossing. Two such crossings cannot occur without an intervening crossing of the opposite direction. There is exactly one. QED.</p>
+<p>The complete regularity and comparison argument is in <a href="PARENT_ALLOCATION_THEOREM.md">PARENT_ALLOCATION_THEOREM.md</a>, independently reviewed in <a href="workstreams/09-parent-review/REPORT.md">workstream 09</a>.</p>
+<p>The executed four-type example includes a zero-sensitivity type. Its full parameters, convergence checks, turning bracket and step-halving comparison are in <a href="parent_verification.json">parent_verification.json</a>. The numerical path supports the implementation; the proof is the preceding argument.</p>
+<h3 id="exact-productive-work-identity">Exact productive-work identity</h3>
+<p>Cumulative productive work is not net displacement when reopening occurs. The exact identity is</p>
+<pre><code>W(T)=integral_0^T kS dt
+    =log(q0/q(T)) + integral_0^T a(1-q(t)/Q)dt.
+</code></pre>
+<p>It follows by dividing the differential equation by q and integrating. The second term pays for productive removal offset by concurrent reopening. The logarithm alone is the one-pass removal cost without reopening. Work can remain positive while the net gap expands. An independent reviewer found and corrected an earlier sentence that blurred these two quantities.</p>
+<h3 id="theorem-9-the-memoryless-scalar-obstruction">Theorem 9 — the memoryless scalar obstruction</h3>
+<p>For an autonomous locally Lipschitz law q'=f(q), a nonstationary scalar solution cannot reverse direction by crossing an equilibrium in finite time.</p>
+<p>Proof. Every derivative zero is an equilibrium f(q_e)=0. The constant solution through q_e is unique, so a nonconstant solution cannot reach and pass it. Continuity prevents a derivative sign change without such a zero. QED.</p>
+<p>This is an important constraint on a proposed mechanism: falling returns and instantaneous reallocation in an otherwise fixed scalar model can yield stagnation at a positive gap, not a turn into decay. A changing opportunity set, lag, additional dynamic state, or another nonautonomous mechanism removes that particular obstruction. These are application choices, not new universal primitives demanded of the framework.</p>
+<h2 id="8-a-joint-witness-including-discrete-belief-contact-and-selection">8. A joint witness including discrete belief contact and selection</h2>
+<p>The preceding results fit together; they are not merely incompatible isolated examples. Here is one explicit finite-horizon construction, with every added bridge declared.</p>
+<p>Take compatibility complex</p>
+<pre><code>C={empty,{p},{n},{r},{p,r},{n,r}}.
+</code></pre>
+<p>The exact semantic regions of p and n are individually nonempty but disjoint; r is compatible with either. Represent all three by the content map of Section 2 and by rotating outer-scaffold markers of Section 3. Choose antipodal phases for the two productive markers so contact weights (1+cos t)/2 and (1-cos t)/2 sum to one. Give r a zero interaction coefficient. This realizes movement, interaction, and noninteraction under the selected marker and kernel maps, without requiring all token contents to be jointly endorsed by one person.</p>
+<p>For the optional updating layer, use individuals with log prior odds -2, threshold posterior odds 1, and valid likelihood channels with gains r_j in {2,1,1/2,1/4}. Their conditional threshold indices are 1,2,4,8. As easier types clear their thresholds, a selected next-tranche multiplier rises from 1 to 2. The observation index is an external input, not automatically the productive work budget.</p>
+<p>Now explicitly choose the application bridge rho(u)=kappa/u, where u is the shell-volume coordinate and kappa is that tranche multiplier. This proportionality is a constitutive bridge, not a Bayesian identity. Endorsement remains a distinct variable during later surface reopening.</p>
+<p>Use two equally weighted locale sensitivities 1 and 4. The alternative's return is 2/5. Desired A share at perceived marginal return R is</p>
+<pre><code>F(R)=[sigma(R-2/5)+sigma(4(R-2/5))]/2.
+</code></pre>
+<p>The following are editor-added local mechanism assumptions: on epoch [3n,3(n+1)), review once and hold a_n=F(q(3n)/kappa_n) fixed; set kappa_0=1 and kappa_n=2 for every n&gt;=1; and use the constitutive surface law q'=q(3/10-a_n/kappa_n). Its productive part comes from input a_n and density kappa_n/q; its gross opening term is D(q)=(3/10)q. Let q0=1 and a0=F(1). The first exact solution is</p>
+<pre><code>q(t)=exp[(3/10-a0)t], 0&lt;=t&lt;=3.
+</code></pre>
+<p>At review time set q1=q(3), kappa1=2 and a1=F(q1/2). Then</p>
+<pre><code>q(3+s)=q1 exp[(3/10-a1/2)s], 0&lt;=s&lt;=3.
+</code></pre>
+<h3 id="theorem-10-full-witness-contraction-followed-by-expansion">Theorem 10 — full-witness contraction followed by expansion</h3>
+<p>Under the explicit review/hold, one-way density-multiplier switch, and surface-law assumptions just stated, the first epoch contracts, allocation to A falls at the review, the second epoch expands, and every finite-time gap remains positive. Continued endorsement need not be reversed.</p>
+<p>Proof. Both arguments defining F(1) are positive, so a0&gt;1/2&gt;3/10, proving first-epoch contraction. It also gives q1&lt;exp(-3/5)&lt;4/5: the latter inequality follows from exp(3/5)&gt;1+3/5&gt;5/4. Thus q1/2&lt;2/5. Both sigmoid arguments defining a1 are negative, hence a1&lt;1/2 and 3/10-a1/2&gt;1/20&gt;0. Therefore the second epoch expands. F is strictly increasing and q1/2&lt;1, so a1&lt;a0. Both exact exponential solutions are positive. The same recurrence extends through all later review epochs: each positive endpoint times a positive exponential gives the next positive endpoint. Reviews do not accumulate in finite time, and q'/q is bounded between 3/10-1 and 3/10, so every finite-time gap remains positive and finite. No backward Bayesian update is required: q measures this application's residual realization, not its endorsement count. QED.</p>
+<p>This is an existence witness, not a claim that an unmeasured world must take these parameter values. Removing the opening process removes expansion. Removing the timing/composition change restores the memoryless obstruction. Removing the density bridge leaves Bayesian selection intact but no longer derives the geometric return q/kappa.</p>
+<p>The matching executable is <a href="integrated_witness.py">integrated_witness.py</a>, with <a href="integrated_witness.json">actual output</a>, a separate <a href="test_integrated_witness.py">acceptance test</a>, and <a href="integrated_trajectory.svg">trajectory plot</a>. It uses exactly the three tokens, four likelihood gains and allocation sensitivities 1 and 4 written here. The older <a href="workstreams/08-composition/REPORT.md">workstream 08</a> contains a neighboring five-token, five-gain, 2-and-8-sensitivity witness, not the execution of this theorem's parameters. Its earlier 'tempered likelihood' labels are superseded by the proper type-specific channels here and audit F09. Evidence collection is not free work if an application claims to charge it to the same budget.</p>
+<h2 id="9-why-no-universal-social-trajectory-has-been-smuggled-into-the-proof">9. Why no universal social trajectory has been smuggled into the proof</h2>
+<h3 id="theorem-11-an-unrestricted-framework-cannot-identify-its-dynamics">Theorem 11 — an unrestricted framework cannot identify its dynamics</h3>
+<p>For this theorem, consider a dynamics class that permits every time-forced scalar linear law q'=c(t)q with c continuous and locally bounded; this is an explicitly broad class, not a claim that every application must permit it. Let gamma:[0,infinity)-&gt;(0,infinity) be any C1 path. The law in that class</p>
+<pre><code>q'=[gamma'(t)/gamma(t)]q,  q(0)=gamma(0),
+</code></pre>
+<p>has the exact solution q(t)=gamma(t). Its coefficient is locally bounded; all positive initial conditions remain positive by the exponential solution formula. Lifting q through the homothetic cone produces the corresponding positive-gap scaffold.</p>
+<p>Proof. Differentiate gamma and substitute; uniqueness of the linear scalar equation identifies the solution. Positive initial conditions give q(t)=q(0) gamma(t)/gamma(0)&gt;0. QED.</p>
+<p>Thus unrestricted application laws admit growth, decay, stasis, or reversals. Geometry, rotating markers, and nonrejection alone cannot select among them. This is a rigorous limit on prediction, not a demand to fill in one universal interaction rule. The conditional laws in Sections 7–8 are informative precisely because their additional assumptions restrict that freedom.</p>
+<p>Similarly, a diverging density does not alone imply infinite work or geometric decay; reduced effort without an opening mechanism cannot itself expand a gap; priors and likelihoods cannot be separately identified from posterior changes alone without extra observations; and matching a trajectory by selecting a law after the fact is not empirical confirmation. Detailed countermodels are in <a href="workstreams/06-adversary/REPORT.md">workstream 06</a>.</p>
+<h2 id="10-machine-verification-diagnostics-and-scope">10. Machine verification, diagnostics, and scope</h2>
+<p>The initial Lean interface accidentally required one belief to strictly remove residual space from <em>every</em> state, including an already-empty residual. Its activity predicate did not depend on state. The parent proved in Lean that this makes every active premise impossible. Passing those original conditional proofs did not certify active interaction.</p>
+<p>The repaired certificate instead uses admissible residual states, state-indexed inward/outward/inactive effects, and an explicit inhabited rational interval model. Its concrete maps are q-&gt;q/2, q-&gt;q+1, and q-&gt;q, with proofs of proper inclusion, the three scalar signs, and positivity after every finite action list. Its compiled trace is</p>
+<pre><code>4 -&gt; 2 -&gt; 3 -&gt; 3.
+</code></pre>
+<p>It is not assuming an unspecified mechanism exists. The code constructs one and discharges its obligations. The separate general update-invariant statements are definition consequences; the instantiated rational inequalities and concrete trajectory checks do not depend on the impossible original active premise. The generic Nat-valued strict-measure lemmas are not being confused with ordinary Lebesgue volume on all subsets of R^3.</p>
+<p>The accepted certificate is <a href="workstreams/10-formal-repair/ObeliskRepair.lean">ObeliskRepair.lean</a>, with a separate import/API smoke test. The parent reran the compiler successfully. Every declared theorem has an axiom report; no project axiom, sorry, admit, or native-decision soundness axiom is used. Standard Lean foundations are reported explicitly. The original failed-interface proof is retained as diagnostic history, not counted as positive evidence for active dynamics.</p>
+<p>The verification package also includes exact symbolic counterexamples to an overbroad lagged-allocation 'iff' claim, the <a href="CORRECTED_LAG_THEOREM.md">repaired equilibrium-anchored theorem</a>, finite compatibility and measurement enumeration, symbolic work identities, and independent checks of the cumulative-work correction. These are distinguished from general proofs and from numerical samples.</p>
+<h2 id="11-what-is-now-established">11. What is now established</h2>
+<ol>
+<li>The clarified structural primitives admit a joint nontrivial realization, with three-dimensional geometry, exact finite joint compatibility, honest lossy resolution, rotating contact markers and optional interaction.</li>
+<li>Measurement-dependent growth has a precise ordering criterion universal within the stated fixed positive measurable weighted-integral class: almost-everywhere nested removal is exactly what makes its direction robust across all positive fixed weights.</li>
+<li>Unattained approach, increasing required density, total work and elapsed time are mathematically distinct, with explicit necessary/sufficient thresholds under stated assumptions.</li>
+<li>Under fixed threshold costs and least-cost selection, selected cases can leave a weakly harder remainder; the Bayesian prior/likelihood/threshold model is one candidate generator. No numerical receptivity scale has been author-ratified. Infinite last-mile difficulty requires further tail assumptions and is not implied by a finite population.</li>
+<li>A heterogeneous allocation model can generate a genuine positive-gap growth-to-decay transition. Its opening process, timing/opportunity structure and measurement bridge are visible hypotheses, not concealed conclusions.</li>
+<li>A universal trajectory or empirical law does not follow from the abstract framework alone. The countermodels prove why.</li>
+</ol>
+<p>The remaining unproved empirical claims are whether particular schools, populations, measures, likelihood channels, densities, allocation responses and opening processes actually match these hypotheses. Their calibration is application work. The two-map display and other representational choices remain proposed implementations, not retrospectively attributed author decisions.</p>
+<p>The accompanying <a href="EXTENSIONS.md">EXTENSIONS.md</a> retains L2 as an adoption distribution, proves precise limits on mean-based summaries, and gives conditional axes/pole realizations and countermodels. The <a href="workstreams/22-unified-realization/REPORT.md">unified realization</a> connects a typed adoption/frontier state, exposure, allocation and an anisotropic three-dimensional scaffold through an invertible exact volume polynomial. Its controller does not pretend that an unlabelled adoption histogram determines the persuasion frontier.</p>
+<p>T3 remains an unconfirmed historical token, not silently identified with L3, q or q'. A canonical metric, semantic potency, arbitrary-content placement and empirical rates are not established by these constructions. Those boundaries do not create a requirement for one universal belief–surface law. Domain measurements and dynamics remain explicit application parameters.</p>
+<p>This closes the displayed parametric fragment and its stated conditional theorems. It does not mislabel mathematical coherence, a selected dynamical example, or a partial machine certificate as proof that every real school must behave that way.</p></article><article id="extensions"><p class="source">Source: <a href="EXTENSIONS.md">EXTENSIONS.md</a></p><h1 id="distributional-axes-and-limiting-state-extensions">Distributional, axes, and limiting-state extensions</h1>
+<p>This supplement closes additional mathematical interfaces from the author's earlier dialogue. It supplements PROOF.md; it does not select an empirical adoption instrument, a canonical semantic metric, or an interpretation of <code>T3</code>.</p>
+<p>The original turns and their modality are itemized in <a href="workstreams/19-adoption-distribution/REPORT.md">workstream 19</a> and <a href="workstreams/20-axes-poles-limits/REPORT.md">workstream 20</a>. The author's preference for a distribution is retained. The earlier assistant's preferred mean is not promoted to the modeled object.</p>
+<h2 id="d1-adoption-is-a-law-on-joint-patterns-not-a-compulsory-mean">D1. Adoption is a law on joint patterns, not a compulsory mean</h2>
+<p>Fix a finite observed belief panel F in the discrete belief set B. For each b in F choose a measurable adoption-state space A_b and a measurable active/inactive map alpha_b. These are application inputs: they may describe categories, graded states, binary adoption, or explicitly encoded missingness. No numerical adoption scale is imposed.</p>
+<p>Let Z be the measurable set of joint patterns whose active belief package belongs to the compatibility family C. Assume Z is inhabited. Measurability follows because the finite panel induces finitely many Boolean activity patterns. An inactive option for each belief is a sufficient inhabitation condition, since the empty package belongs to C.</p>
+<p>If an application observes people professing incompatible beliefs, it can instead measure the full product of the A_b and retain compatibility as a separate predicate. Requiring every observed participant to be internally compatible is a selected restriction, not an assertion about all humans.</p>
+<p>For a population probability space (I,pi) and measurable observation A_t:I-&gt;Z, retain</p>
+<pre><code>P_t=(A_t)_# pi.
+</code></pre>
+<p>One-belief marginals, the full joint pattern law, and social clustering are different objects. With a nonnegative measurable network weight W on I×I having finite positive total weight, define the edge-pair law by pushing forward the normalized weighted pair measure under (i,j)-&gt;(A_t(i),A_t(j)). A histogram alone does not specify this relational law.</p>
+<p>Gap, effort, sentiment and adoption remain separate state coordinates. A score, variance or mode requires its own scale/order/category convention. A mean does not presume a normal distribution; treating it as sufficient may nonetheless discard information.</p>
+<h3 id="proposition-d1-existence-and-the-nondegeneracy-boundary">Proposition D1 — existence and the nondegeneracy boundary</h3>
+<p>Every probability law P on Z has a population realization: choose I=Z, pi=P and A the identity. A finitely supported rational law has a finite equally weighted realization by repeating each pattern according to a common denominator.</p>
+<p>On a finite discrete, inhabited Z, a non-point-mass law exists if and only if Z has at least two points. If Z is a singleton, its only probability law is its point mass. If z≠z' exist, half the mass at each is not a point mass. Thus a nonempty compatibility family alone does not imply nondegenerate adoption; C={empty package} with one available pattern is a counterexample.</p>
+<p>A nondegenerate joint witness for the established three-token compatibility complex is a four-person population with packages {p,r}, {p}, {n,r}, {n}. Every package is admitted, each unary marginal is 1/2, and p and n never occur together within a participant. It can coexist with any positive scaffold state without coercing adoption into distance. A causal effect on the scaffold still requires a declared interaction law.</p>
+<h2 id="d2-exactly-when-a-summary-is-sufficient">D2. Exactly when a summary is sufficient</h2>
+<h3 id="proposition-d2-functional-fiber-criterion">Proposition D2 — functional fiber criterion</h3>
+<p>For a state class P, a summary S:P-&gt;R and a selected law L:P-&gt;Y, there is a function ell on S(P) with L=ell∘S if and only if</p>
+<pre><code>S(P1)=S(P2) implies L(P1)=L(P2).
+</code></pre>
+<p>The forward implication is substitution. Conversely, define ell(s)=L(P) for any state having summary s; the fiber condition makes the value independent of the chosen representative. This is functional sufficiency for the specified law, not a claim of statistical sufficiency for an unknown parameter.</p>
+<h3 id="proposition-d3-sharp-affine-criterion-for-a-mean">Proposition D3 — sharp affine criterion for a mean</h3>
+<p>Let Z be finite and nonempty. Select real-valued score s and individual response h on Z. Over all probability laws P on Z, the mean M(P)=E_P[s] determines the linear population response L(P)=E_P[h] if and only if</p>
+<pre><code>h(z)=a+b s(z)
+</code></pre>
+<p>for constants a,b and every z in Z.</p>
+<p>The reverse implication follows by linearity. For necessity, if all scores coincide, Dirac laws force h to be constant. Otherwise let u and v be the attained minimum and maximum scores. The endpoint mixture with the same mean as any Dirac law at z must give the same response. Hence h(z) lies on the affine line between the two endpoint responses. This proves the criterion without assuming normality or regularity of an unspecified interpolation.</p>
+<p>For nonlinear or pair/network responses, apply Proposition D2 to that actual law. A mean is neither automatically sufficient nor automatically insufficient for every possible law.</p>
+<h3 id="exact-counterexamples-and-the-binary-exception">Exact counterexamples and the binary exception</h3>
+<ul>
+<li>On a selected graded scale {0,1/2,1}, the point mass at 1/2 and the equal mixture at 0 and 1 have the same mean. Their variances are respectively 0 and 1/4.</li>
+<li>For two jointly permitted binary beliefs, the equal mixture of patterns (0,0),(1,1) and the equal mixture of (1,0),(0,1) have identical unary marginals. Their joint-adoption probability is respectively 1/2 and 0, and their covariance is respectively 1/4 and -1/4.</li>
+<li>On the same four-cycle network, placements (1,1,0,0) and (1,0,1,0) have the same adopter fraction and pattern frequencies. The fractions of equal-state edges are respectively 1/2 and 0.</li>
+</ul>
+<p>These rational values were independently rerun in workstream 19's <code>exact_checks.py</code>.</p>
+<p>For one genuinely binary belief, however, the mean does determine its one-belief distribution: P(X=1)=E[X], P(X=0)=1-E[X]. It does not determine multi-belief dependence or placement on a network. Claiming otherwise would be a false counterexample.</p>
+<h3 id="proposition-d4-distribution-does-not-fix-the-geometric-sign">Proposition D4 — distribution does not fix the geometric sign</h3>
+<p>Hold the adoption law, network placement, effort, sentiment and positive initial gap fixed. For any chosen nonnegative adoption functional R(P), put c=1+R(P). Both</p>
+<pre><code>q'=cq,    q'=-cq
+</code></pre>
+<p>preserve a positive gap at every finite time, with respective solutions q0 exp(ct) and q0 exp(-ct). They have opposite geometric directions. Their only difference is the added sign of the constitutive coupling.</p>
+<p>Under a separately supplied law q'=q F(q,E,H,R,t), monotonicity of F in R yields the corresponding instantaneous matched-state comparison. It does not by itself compare entire evolving trajectories, or supply an order on arbitrary adoption distributions. No mandatory exhaustion or zero-gap phase is introduced.</p>
+<h2 id="a1-axes-and-poles-can-coexist-with-positive-separation">A1. Axes and poles can coexist with positive separation</h2>
+<p>The source supplies the names <code>isn't</code>–<code>is</code> and <code>ought not</code>–<code>ought</code>, the top-down circular picture, and proposed center/perimeter roles. It does not select numerical intermediate coordinates, a potency scale, an arbitrary-utterance placement rule, or a shortest-path metric.</p>
+<p>For a conditional realization, keep the right circular carrier K of radius R and height H. At a fixed height z in (0,H), put R_z=R(1-z/H), and label angular directions 0,pi,pi/2,3pi/2 by is,isn't,ought,ought not respectively. This is a declared orientation of the labels, not a discovered universal coordinate system.</p>
+<p>Choose positive d0,d1,epsilon and an angular gap</p>
+<pre><code>g_P(theta)=d0+d1 sin²(2theta).
+</code></pre>
+<p>Use an enclosing body's radius R+g_P below z=0, R_z+g_P within the cone's height, and g_P above its apex, with vertical extent [-epsilon,H+epsilon]. The positive radial margin and vertical buffers put K strictly inside this body. In each core slice the residual area is</p>
+<pre><code>R_z ∫g_P + (1/2)∫g_P² &gt;0.
+</code></pre>
+<p>Integrating over a nonzero height interval proves genuinely positive three-dimensional residual volume. This is an anisotropic worked scaffold around a circular ideal carrier, not an assertion that the ideal itself loses rotational symmetry.</p>
+<h3 id="proposition-a1-pole-minimal-approach-in-the-declared-slice">Proposition A1 — pole-minimal approach in the declared slice</h3>
+<p>Constrain paths to the chosen horizontal plane and use Euclidean length. For the worked point with radius R_z+g_P(theta), its distance to the closed ideal disk of radius R_z is exactly g_P(theta): radial projection attains the bound, and the reverse triangle inequality excludes a shorter path.</p>
+<p>Therefore the four labeled poles, and only those angular directions modulo a full turn, minimize this distance, with value d0. The proof is the nonnegativity and zero set of sin²(2theta).</p>
+<p>This is a conditional realization, not a derivation from qualitative labels alone. It explicitly supplies the endpoint set, plane, path class, Euclidean metric, shape law, and alignment between poles and gap minima. It is NOT a theorem that the same radial segment is the shortest unrestricted three-dimensional path to the sloped cone.</p>
+<h3 id="proposition-a2-labels-alone-do-not-entail-closest-approach">Proposition A2 — labels alone do not entail closest approach</h3>
+<p>Keep all labels and the slice metric, but choose an isotropic gap g=d0. Every direction is equally short. Alternatively choose</p>
+<pre><code>g_D(theta)=d0+d1 cos²(2theta).
+</code></pre>
+<p>Now diagonal directions are strictly closer than the four poles. Both models preserve strictly positive scaffold separation and the same named axes. Thus the labels do not entail the shortest-path property without additional geometric or metric structure.</p>
+<p>If both shape and metric are fully invariant under rotations, distance is constant around each orbit; four uniquely minimal directions require some symmetry-breaking structure. A fourfold anisotropic scaffold can supply it while the ideal carrier remains circular.</p>
+<p>“Most potent semantic truths” remains the author's qualitative phrase. A distance formula does not supply a potency order or a truth valuation. Likewise, placing selected standalone uses of <code>the</code> and <code>a</code> at the center is possible without proving a universal classification rule for arbitrary utterances in context.</p>
+<h2 id="t-positive-gap-instantaneous-zero-and-zero-average-are-not-the-same">T. Positive gap, instantaneous zero and zero average are not the same</h2>
+<p>The source token is exactly <code>T3</code>. The source says that it cannot actually be zero and also calls it instantaneous and not measurable by time. The earlier assistant's reading as an instantaneous signed-rate crossing was not confirmed. This supplement does not silently rename T3 as L3, q, q', an apex, or a limit operation.</p>
+<p>The following alternatives have rigorously different consequences:</p>
+<ol>
+<li>If T3 is identified with a strictly positive gap q, finite-time zero is excluded. A limit q(t)-&gt;0 is still possible. A positive integrable gap has positive average over every interval of positive length.</li>
+<li>If T3 is identified with q', a zero means zero instantaneous rate, not completion. A positive gap can have isolated turning points and approach zero asymptotically.</li>
+<li>An isolated zero need not change sign: a square has an isolated zero without crossing. A continuous sign crossing must include a zero by the intermediate value theorem.</li>
+<li>A zero plateau has positive interval duration. No zero plateau, a measure-zero zero set, and isolated zeros are different properties.</li>
+<li>A signed signal may average to zero by cancellation. For absolutely continuous q, the average of q' is its endpoint change divided by the interval length; equal endpoint gaps do not mean the path was static or the ideal was reached.</li>
+</ol>
+<p>For point 1, positivity of the integral follows, for example, by considering the sets where q≥1/n. Their countable union covers the interval, so at least one has positive measure and gives a positive integral lower bound. Integrability is required for a finite-valued average.</p>
+<p>For point 2, the explicit curve</p>
+<pre><code>q(t)=exp(-t)(1+(9/10)sin t), t≥0,
+</code></pre>
+<p>satisfies q(t)≥(1/10)exp(-t)&gt;0 and tends to zero. Its derivative is</p>
+<pre><code>exp(-t)[(9/10)cos t-1-(9/10)sin t].
+</code></pre>
+<p>The bracket is negative at zero and positive at 7pi/4; the checked squared comparison is 31/50&gt;0. Thus a rate zero occurs between them. The nonzero analytic bracket has isolated zeros. These facts coexist with an everywhere positive gap, but do not establish that the author's T3 is this rate.</p>
+<p>For point 5, q(t)=2+sin(2pi t) on [0,1] stays positive and moves, while its average signed rate is zero because the endpoints agree. It is only an averaging counterexample, not a trajectory claimed to approach the ideal.</p>
+<p>A singleton event is mathematically measurable and has zero time measure. The source's phrase “not measurable by time” has not been assigned that technical meaning. Mathematical analysis of the alternatives is complete enough to separate them; choosing which object T3 denotes is still an author-level interpretation decision, not something a proof engine can decide.</p>
+<h2 id="extension-verdict">Extension verdict</h2>
+<p>Distributional adoption, joint compatibility, relational clustering, geometric separation and named axis displays can be represented together without reducing one to another. The displayed sufficiency, existence, closest-path and non-entailment results have explicit hypotheses and exact witnesses.</p>
+<p>These results add meaningful mathematical content. They do not convert candidate measurement/dynamics choices into author-ratified definitions, resolve T3 by renaming it, or establish a universal adoption-to-decay law. The separate unified-realization construction links the distributions and cost-frontier inputs to a volume-exact anisotropic scaffold under a declared coupling; its scope is listed in the final certificate map.</p></article><article id="unified"><p class="source">Source: <a href="workstreams/22-unified-realization/REPORT.md">workstreams/22-unified-realization/REPORT.md</a></p><h1 id="unified-l2axesscalar-realization">Unified L2/axes/scalar realization</h1>
+<h2 id="result-and-status-boundary">Result and status boundary</h2>
+<p>This report supplies one <strong>editor-proposed conditional realization</strong> in which the restored L2 distribution, Bayesian gain types, axes/poles, anisotropic three-dimensional scaffold, moving contact markers, and Theorem 10 scalar law are connected end to end. The connection is not a Cartesian-product existence proof disguised as causation: the reviewed adoption frontier explicitly sets <code>kappa</code>, and <code>kappa</code> enters the already-proved review/hold allocation and gap law. This bridge is a declared constitutive choice, not a consequence of Bayes, geometry, or the author's imagery.</p>
+<p>The geometry and lifting theorem are exact. The finite witness was executed in <code>check_unified.py</code>; 425 checks passed. All numerical parameters, profiles, metrics, token-to-type assignments, exposure schedule, contact kernels, and transition bridges below are editor-proposed synthetic choices. They are neither author ratifications nor empirical observations. No meaning is assigned to <code>T3</code>.</p>
+<h2 id="1-types-and-assumptions">1. Types and assumptions</h2>
+<h3 id="author-stated-roles-retained">Author-stated roles retained</h3>
+<ul>
+<li>The gap between ideal carrier and worked scaffold may shrink (growth) or expand (decay), while remaining positive.</li>
+<li>L2 retains an adoption distribution rather than only a mean.</li>
+<li>Discrete beliefs may interact with the scaffold or not; nonrejection/content and contact are different roles.</li>
+<li>The top-down display has the named <code>isn't</code>–<code>is</code> and <code>ought not</code>–<code>ought</code> axes and four poles.</li>
+<li>Evidence updating may be represented through Bayesian priors and likelihoods; effort allocation may respond heterogeneously to perceived comparative return.</li>
+<li>Measurement and dynamics depend on the application. No universal causal law follows from combining these layers.</li>
+</ul>
+<h3 id="editor-proposed-implementation-choices">Editor-proposed implementation choices</h3>
+<p>The choices are: a right circular cone with parameters <code>R,H</code>; the profile <code>f</code>; Euclidean distance restricted to horizontal slices; three tokens and the displayed compatibility complex; four equally weighted Bayesian types; the exposure values 2 and 4; target-token and fixed-<code>r</code> assignments; a normalized frontier multiplier; two positive contact kernels and one zero channel; Theorem 10's review period and constitutive density/allocation law; and all numeric values used by the executable.</p>
+<h3 id="empirical-claims-not-made">Empirical claims not made</h3>
+<p>Nothing here validates an adoption instrument, likelihood model, social population, semantic placement rule, effort unit, physical-energy interpretation, truth valuation, potency scale, causal coefficient, or real school trajectory. Evidence exposure is an external input and is not charged to the productive-work budget.</p>
+<h2 id="2-exact-anisotropic-outer-body">2. Exact anisotropic outer body</h2>
+<p>Let <code>R,H,eta&gt;0</code> and</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>&#x003B7;</mi><msup><mi>sin</mi><mn>2</mn></msup><mo stretchy="false">&#x00028;</mo><mn>2</mn><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p>Let the fixed ideal solid be</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>K</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x0007B;</mo><mo stretchy="false">&#x00028;</mo><mi>r</mi><mo>&#x0002C;</mo><mi>&#x003B8;</mi><mo>&#x0002C;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mi>:</mi><mn>0</mn><mo>&#x02264;</mo><mi>z</mi><mo>&#x02264;</mo><mi>H</mi><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><mn>0</mn><mo>&#x02264;</mo><mi>r</mi><mo>&#x02264;</mo><mi>R</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>z</mi><mo>&#x0002F;</mo><mi>H</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x0007D;</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p>For <code>d&gt;0</code>, define <code>W_d</code> over <code>-d&lt;=z&lt;=H+d</code> by <code>0&lt;=r&lt;=s_d(theta,z)</code>, where</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>s</mi><mi>d</mi></msub><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo>&#x0002C;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x0007B;</mo><mtable><mtr><mtd columnalign="left"><mi>R</mi><mo>&#x0002B;</mo><mi>d</mi><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo></mtd><mtd columnalign="left"><mo>&#x02212;</mo><mi>d</mi><mo>&#x02264;</mo><mi>z</mi><mo>&#x02264;</mo><mn>0</mn><mo>&#x0002C;</mo></mtd></mtr><mtr><mtd columnalign="left"><mi>R</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>z</mi><mo>&#x0002F;</mo><mi>H</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>d</mi><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo></mtd><mtd columnalign="left"><mn>0</mn><mo>&#x02264;</mo><mi>z</mi><mo>&#x02264;</mo><mi>H</mi><mo>&#x0002C;</mo></mtd></mtr><mtr><mtd columnalign="left"><mi>d</mi><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo></mtd><mtd columnalign="left"><mi>H</mi><mo>&#x02264;</mo><mi>z</mi><mo>&#x02264;</mo><mi>H</mi><mo>&#x0002B;</mo><mi>d</mi><mo>&#x0002E;</mo></mtd></mtr></mtable></mrow></mrow></math></div>
+<p>The formulas agree at <code>z=0,H</code>, so <code>W_d</code> is a compact star-shaped body with continuous boundary profile. Put <code>Omega_d=W_d\setminus K</code> and let volume mean ordinary three-dimensional Lebesgue volume.</p>
+<p>The angular moments are</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>I</mi><mn>1</mn></msub><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></msubsup><mi>f</mi><mspace width="0.167em" /><mi>d</mi><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mi>&#x003C0;</mi><mo stretchy="false">&#x00028;</mo><mn>2</mn><mo>&#x0002B;</mo><mi>&#x003B7;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo></mrow></math></div>
+<p>because the average of <code>sin^2(2theta)</code> is <code>1/2</code>, and</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>I</mi><mn>2</mn></msub><mo>&#x0003D;</mo><msubsup><mo>&#x0222B;</mo><mn>0</mn><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></msubsup><msup><mi>f</mi><mn>2</mn></msup><mspace width="0.167em" /><mi>d</mi><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mi>&#x003C0;</mi><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mn>2</mn><mo>&#x0002B;</mo><mn>2</mn><mi>&#x003B7;</mi><mo>&#x0002B;</mo><mfrac><mrow><mn>3</mn><msup><mi>&#x003B7;</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn></mrow></mfrac><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo></mrow></math></div>
+<p>because the averages of <code>sin^2(2theta)</code> and <code>sin^4(2theta)</code> are <code>1/2</code> and <code>3/8</code>.</p>
+<h3 id="theorem-u1-volume-strict-enclosure-nesting-and-ideal-approach">Theorem U1 — volume, strict enclosure, nesting, and ideal approach</h3>
+<p>For every <code>d&gt;0</code>, <code>K</code> is contained in the interior of <code>W_d</code>. If <code>0&lt;d_1&lt;d_2</code>, then</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>W</mi><mrow><msub><mi>d</mi><mn>1</mn></msub></mrow></msub><mo>&#x02282;</mo><mo>int</mo><msub><mi>W</mi><mrow><msub><mi>d</mi><mn>2</mn></msub></mrow></msub><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>&#x003A9;</mi><mrow><msub><mi>d</mi><mn>1</mn></msub></mrow></msub><mo>&#x02282;</mo><msub><mi>&#x003A9;</mi><mrow><msub><mi>d</mi><mn>2</mn></msub></mrow></msub><mo>&#x0002C;</mo></mrow></math></div>
+<p>and the second inclusion has positive-volume difference. Moreover</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><menclose notation="box"><mrow><mi>G</mi><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo><mi>:</mi><mo>&#x0003D;</mo><mo>vol</mo><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003A9;</mi><mi>d</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>R</mi><mi>H</mi><msub><mi>I</mi><mn>1</mn></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002B;</mo><mi>&#x003C0;</mi><msup><mi>R</mi><mn>2</mn></msup><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mi>d</mi><mo>&#x0002B;</mo><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>H</mi><msub><mi>I</mi><mn>2</mn></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002B;</mo><mi>R</mi><msub><mi>I</mi><mn>1</mn></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><msup><mi>d</mi><mn>2</mn></msup><mo>&#x0002B;</mo><msub><mi>I</mi><mn>2</mn></msub><msup><mi>d</mi><mn>3</mn></msup><mo>&#x0002E;</mo></mrow></menclose></mrow></math></div>
+<p><code>G'(d)&gt;0</code> for all <code>d&gt;=0</code>, <code>G:(0,infinity)-&gt;(0,infinity)</code> is a bijection, and <code>W_d</code> approaches <code>K</code> in Hausdorff distance while <code>vol(Omega_d)-&gt;0</code> as <code>d-&gt;0+</code>.</p>
+<p><strong>Proof.</strong> In every interior cone slice, the outer radius exceeds the ideal radius by <code>d f(theta)&gt;=d</code>. The lower and upper buffers put the ideal base and apex strictly inside in the vertical direction as well. The continuous boundary profile and compactness then give <code>K subset int(W_d)</code>. More explicitly, every ideal lateral point has positive radial clearance, every base point has positive clearance into <code>z&lt;0</code>, and the apex has both positive upper clearance and positive radius there.</p>
+<p>Increasing <code>d</code> expands both vertical interval endpoints. On every common slice its radial profile increases by <code>(d_2-d_1)f(theta)&gt;0</code>; the old top and bottom are also interior to the new vertical interval. Thus <code>W_{d_1} subset int(W_{d_2})</code>. Removing the same <code>K</code> preserves residual inclusion. Strict positive difference will also follow from the strictly increasing volume formula.</p>
+<p>For a polar slice, area is one half the integral of squared radius. The lower buffer contributes</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mi>d</mi><mn>2</mn></mfrac><msubsup><mo>&#x0222B;</mo><mn>0</mn><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><mi>R</mi><mo>&#x0002B;</mo><mi>d</mi><mi>f</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mi>d</mi><mi>&#x003B8;</mi><mo>&#x0003D;</mo><mi>&#x003C0;</mi><msup><mi>R</mi><mn>2</mn></msup><mi>d</mi><mo>&#x0002B;</mo><mi>R</mi><msub><mi>I</mi><mn>1</mn></msub><msup><mi>d</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mfrac><mrow><msub><mi>I</mi><mn>2</mn></msub></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>d</mi><mn>3</mn></msup><mo>&#x0002E;</mo></mrow></math></div>
+<p>Writing <code>R_z=R(1-z/H)</code>, the middle shell contributes</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msubsup><mo>&#x0222B;</mo><mn>0</mn><mi>H</mi></msubsup><mfrac><mn>1</mn><mn>2</mn></mfrac><msubsup><mo>&#x0222B;</mo><mn>0</mn><mrow><mn>2</mn><mi>&#x003C0;</mi></mrow></msubsup><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>z</mi></msub><mo>&#x0002B;</mo><mi>d</mi><mi>f</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo>&#x02212;</mo><msubsup><mi>R</mi><mi>z</mi><mn>2</mn></msubsup><mo stretchy="false">]</mo><mi>d</mi><mi>&#x003B8;</mi><mi>d</mi><mi>z</mi><mo>&#x0003D;</mo><mfrac><mrow><mi>R</mi><mi>H</mi><msub><mi>I</mi><mn>1</mn></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mi>d</mi><mo>&#x0002B;</mo><mfrac><mrow><mi>H</mi><msub><mi>I</mi><mn>2</mn></msub></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mi>d</mi><mn>2</mn></msup><mo>&#x0002C;</mo></mrow></math></div>
+<p>since <code>integral_0^H R_z dz=RH/2</code>. The upper buffer contributes <code>I_2d^3/2</code>. Summing proves the boxed expression.</p>
+<p>All three polynomial coefficients are strictly positive, so</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>G</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>R</mi><mi>H</mi><msub><mi>I</mi><mn>1</mn></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002B;</mo><mi>&#x003C0;</mi><msup><mi>R</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mn>2</mn><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><mi>H</mi><msub><mi>I</mi><mn>2</mn></msub></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002B;</mo><mi>R</mi><msub><mi>I</mi><mn>1</mn></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mi>d</mi><mo>&#x0002B;</mo><mn>3</mn><msub><mi>I</mi><mn>2</mn></msub><msup><mi>d</mi><mn>2</mn></msup><mo>&#x0003E;</mo><mn>0</mn><mo>&#x0002E;</mo></mrow></math></div>
+<p>Hence <code>G</code> is continuous and strictly increasing, with <code>G(d)-&gt;0</code> at zero and <code>G(d)-&gt;infinity</code> at infinity. The intermediate-value theorem gives the stated bijection. It also gives positive volume <code>G(d_2)-G(d_1)</code> for the nested difference.</p>
+<p>Finally, every point in the middle shell is at horizontal distance at most <code>d(1+eta)</code> from <code>K</code>. In either buffer it is within Euclidean distance at most</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>d</mi><msqrt><mrow><mn>1</mn><mo>&#x0002B;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mi>&#x003B7;</mi><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup></mrow></msqrt></mrow></math></div>
+<p>of the base disk or apex, respectively. Since <code>K subset W_d</code>, this bounds the Hausdorff distance and sends it to zero. The polynomial gives volume convergence. QED.</p>
+<p>This is strict enclosure of the <strong>solid carrier</strong>, not occupation of its ideal boundary by a marker or semantic content.</p>
+<h2 id="3-exact-lifting-of-any-positive-scalar-trajectory">3. Exact lifting of any positive scalar trajectory</h2>
+<h3 id="theorem-u2-residual-volume-lift">Theorem U2 — residual-volume lift</h3>
+<p>Let <code>J</code> be any time interval and let <code>q:J-&gt;(0,infinity)</code> be any positive trajectory. Define</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>d</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msup><mi>G</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mi>W</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>W</mi><mrow><mi>d</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></msub><mo>&#x0002C;</mo><mspace width="2em" /><mi>&#x003A9;</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>&#x003A9;</mi><mrow><mi>d</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow></msub><mo>&#x0002E;</mo></mrow></math></div>
+<p>Then, for every <code>t</code>,</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo>vol</mo><mo stretchy="false">&#x00028;</mo><mi>&#x003A9;</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>q</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003E;</mo><mn>0</mn><mo>&#x0002E;</mo></mrow></math></div>
+<p>The lift preserves all order comparisons: <code>q(t_2)&lt;q(t_1)</code> iff <code>d(t_2)&lt;d(t_1)</code>, and similarly for equality and increase. Thus scalar growth/decay signs transfer to nested geometric contraction/expansion. If <code>q</code> is absolutely continuous, so is <code>d</code>, and almost everywhere</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mi>d</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><msup><mi>q</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo></mrow><mrow><msup><mi>G</mi><mi>&#x02032;</mi></msup><mo stretchy="false">&#x00028;</mo><mi>d</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></mfrac><mo>&#x0002E;</mo></mrow></math></div>
+<p>Consequently <code>sign(d')=sign(q')</code> whenever the derivative exists. If <code>q(t)-&gt;0</code>, then <code>d(t)-&gt;0</code>, the residual volume tends to zero, and <code>W(t)</code> approaches <code>K</code>; positivity at every finite modeled time still prevents attainment.</p>
+<p><strong>Proof.</strong> U1 makes <code>G^{-1}</code> well-defined and strictly increasing, which proves exact volume and order preservation. Since <code>G'&gt;=G'(0)&gt;0</code>, the inverse is continuously differentiable with derivative <code>1/G'(G^{-1}(q))</code> and is globally Lipschitz. The chain rule for absolutely continuous functions gives the derivative formula. The limit claims follow from continuity of the inverse at zero and U1. QED.</p>
+<p>This theorem lifts a supplied scalar law; it does not derive that law from geometry.</p>
+<h2 id="4-four-pole-minimal-horizontal-approaches">4. Four pole-minimal horizontal approaches</h2>
+<p>Orient the top-down frame by <code>theta=0</code> (<code>is</code>), <code>pi</code> (<code>isn't</code>), <code>pi/2</code> (<code>ought</code>), and <code>3pi/2</code> (<code>ought not</code>). Fix <code>z in (0,H)</code> and put <code>R_z=R(1-z/H)</code>. The outer horizontal scaffold point at angle <code>theta</code> is</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>p</mi><mrow><mi>d</mi><mo>&#x0002C;</mo><mi>z</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>z</mi></msub><mo>&#x0002B;</mo><mi>d</mi><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mi>cos</mi><mi>&#x003B8;</mi><mo>&#x0002C;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>R</mi><mi>z</mi></msub><mo>&#x0002B;</mo><mi>d</mi><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mi>sin</mi><mi>&#x003B8;</mi><mo>&#x0002C;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></div>
+<h3 id="theorem-u3-exact-pole-minimizers-for-the-declared-profile-and-metric">Theorem U3 — exact pole minimizers for the declared profile and metric</h3>
+<p>Measure ordinary Euclidean path length <strong>within this horizontal slice</strong>, with destination the closed ideal cross-sectional disk <code>D_z={r&lt;=R_z}</code>. Then</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mo>dist</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">e</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>p</mi><mrow><mi>d</mi><mo>&#x0002C;</mo><mi>z</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><msub><mi>D</mi><mi>z</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>d</mi><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B8;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p>Its global minimum is <code>d</code>, attained exactly at the four named pole angles.</p>
+<p><strong>Proof.</strong> The Euclidean distance from a point of radius <code>rho&gt;=R_z</code> to the centered closed disk is <code>rho-R_z</code>: radial projection attains it, while the reverse triangle inequality is the lower bound. Substitution gives <code>df(theta)</code>. Since <code>eta,d&gt;0</code>, this equals <code>d</code> exactly when <code>sin(2theta)=0</code>, namely at <code>theta=k*pi/2</code>. QED.</p>
+<p>The theorem does <strong>not</strong> address unrestricted three-dimensional shortest paths to a sloped cone, and it derives neither semantic truth nor potency. The axis embedding, horizontal path class, Euclidean metric, endpoints, and alignment of profile minima with labels are all declared implementation choices. An isotropic profile or a <code>cos^2(2theta)</code> profile supplies immediate countermodels to uniqueness or pole minimality under the same qualitative labels.</p>
+<h2 id="5-typed-content-adoption-and-contact-maps">5. Typed content, adoption, and contact maps</h2>
+<p>Use the existing compatibility complex</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi mathvariant="script">C</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x0007B;</mo><mo>&#x02205;</mo><mo>&#x0002C;</mo><mo stretchy="false">&#x0007B;</mo><mi>p</mi><mo stretchy="false">&#x0007D;</mo><mo>&#x0002C;</mo><mo stretchy="false">&#x0007B;</mo><mi>n</mi><mo stretchy="false">&#x0007D;</mo><mo>&#x0002C;</mo><mo stretchy="false">&#x0007B;</mo><mi>r</mi><mo stretchy="false">&#x0007D;</mo><mo>&#x0002C;</mo><mo stretchy="false">&#x0007B;</mo><mi>p</mi><mo>&#x0002C;</mo><mi>r</mi><mo stretchy="false">&#x0007D;</mo><mo>&#x0002C;</mo><mo stretchy="false">&#x0007B;</mo><mi>n</mi><mo>&#x0002C;</mo><mi>r</mi><mo stretchy="false">&#x0007D;</mo><mo stretchy="false">&#x0007D;</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p>These three maps remain distinct:</p>
+<ol>
+<li><strong>Content/nonrejection map:</strong> <code>E_b={A in C:b in A}</code> is a subset of compatibility worlds. In particular <code>E_p</code> and <code>E_n</code> are nonempty but disjoint.</li>
+<li><strong>L2 adoption map:</strong> a sampled type is sent to an admissible package in <code>C</code>; its pushforward is a probability law on packages.</li>
+<li><strong>Contact map:</strong> a token is sent to a point of the outer scaffold plus a separately typed interaction coefficient.</li>
+</ol>
+<p>Sharing the token label does not identify these codomains. Nonrejection is not adoption, and adoption is not contact.</p>
+<h3 id="explicit-joint-l2bayesian-law">Explicit joint L2/Bayesian law</h3>
+<p>There are four equally weighted gain types</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>r</mi><mi>j</mi></msub><mo>&#x02208;</mo><mo stretchy="false">&#x0007B;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>4</mn><mo stretchy="false">&#x0007D;</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p>Each begins with log prior odds <code>-2</code>; at externally supplied evidence exposure <code>e</code>, its selected proper likelihood channel has Bayes factor <code>exp(r_j e)</code>, so posterior log odds are <code>-2+r_j e</code>. Adoption of its target token occurs at posterior odds at least one, producing thresholds</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>c</mi><mi>j</mi></msub><mo>&#x0003D;</mo><mn>2</mn><mo>&#x0002F;</mo><msub><mi>r</mi><mi>j</mi></msub><mo>&#x02208;</mo><mo stretchy="false">&#x0007B;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>4</mn><mo>&#x0002C;</mo><mn>8</mn><mo stretchy="false">&#x0007D;</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p>As in Theorem 10, proper channels can be realized by <code>Pr(E_e|H)=1/2</code> and <code>Pr(E_e|not H)=exp(-r_j e)/2</code>. The target tokens are <code>(p,n,p,n)</code>. Types 1 and 3 also carry fixed <code>r</code>; types 2 and 4 do not. Thus at the two reviews:</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>P</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003B4;</mi><mrow><mo stretchy="false">&#x0007B;</mo><mi>p</mi><mo>&#x0002C;</mo><mi>r</mi><mo stretchy="false">&#x0007D;</mo></mrow></msub><mo>&#x0002B;</mo><msub><mi>&#x003B4;</mi><mrow><mo stretchy="false">&#x0007B;</mo><mi>n</mi><mo stretchy="false">&#x0007D;</mo></mrow></msub><mo>&#x0002B;</mo><msub><mi>&#x003B4;</mi><mrow><mo stretchy="false">&#x0007B;</mo><mi>r</mi><mo stretchy="false">&#x0007D;</mo></mrow></msub><mo>&#x0002B;</mo><msub><mi>&#x003B4;</mi><mo>&#x02205;</mo></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo></mrow></math></div>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>P</mi><mn>4</mn></msub><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mi>&#x003B4;</mi><mrow><mo stretchy="false">&#x0007B;</mo><mi>p</mi><mo>&#x0002C;</mo><mi>r</mi><mo stretchy="false">&#x0007D;</mo></mrow></msub><mo>&#x0002B;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><msub><mi>&#x003B4;</mi><mrow><mo stretchy="false">&#x0007B;</mo><mi>n</mi><mo stretchy="false">&#x0007D;</mo></mrow></msub><mo>&#x0002B;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><msub><mi>&#x003B4;</mi><mo>&#x02205;</mo></msub><mo>&#x0002E;</mo></mrow></math></div>
+<p>Every package is in <code>C</code>. Both laws are non-point-masses and retain complete joint co-adoption information; for example <code>P_2(p and r)=1/4</code>, <code>P_4(p and r)=1/2</code>, and <code>P_e(p and n)=0</code>. The witness does not rely on the false general claim that every compatibility complex admits a non-point-mass law: a singleton admissible pattern space does not. Nondegeneracy here follows from the explicitly displayed multiple admissible patterns.</p>
+<h2 id="6-the-declared-coupling-to-theorem-10">6. The declared coupling to Theorem 10</h2>
+<p>At exposure 2, thresholds 1 and 2 have cleared; the next threshold is 4, so the next-frontier increment is <code>4-2=2</code>. At exposure 4, the next threshold is 8, so the next-frontier increment is <code>8-4=4</code>. Normalize the first increment to <code>kappa_0=1</code>; the reviewed ratio sets <code>kappa_1=4/2=2</code>.</p>
+<p>The controller retains the richer typed review law <code>nu_e = sum_j (1/4) delta_(j,c_j,target_j,rFixed_j,package_j(e))</code> and the external exposure <code>e</code>. The displayed <code>P_e</code> is only its package marginal. It is not a sufficient controller state: <code>P_2=P_3</code> for this example, yet the remaining increment is 2 at exposure 2 and 1 at exposure 3. Nor would an unpaired multiset of costs restore their association with adoption states.</p>
+<p>Define <code>Delta(e,nu_e)=min{c_j-e : target_j is not yet in package_j(e)}</code>. On this declared deterministic threshold domain, not adopted is equivalent to <code>c_j&gt;e</code>. Both reviewed states have a remaining target. Normalize by <code>Delta(2,nu_2)</code> to obtain the displayed kappa values. The corrected coupling, now consumed by the executable rather than just checked against hardcoded kappa values, is:</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003BD;</mi><mn>2</mn></msub><mo>&#x0002C;</mo><mi>e</mi><mo>&#x0003D;</mo><mn>2</mn><mi>;</mi><msub><mi>&#x003BD;</mi><mn>4</mn></msub><mo>&#x0002C;</mo><mi>e</mi><mo>&#x0003D;</mo><mn>4</mn><mo stretchy="false">&#x00029;</mo><mi>&#x027F6;</mi><mtext>reviewed&#x000A0;typed&#x000A0;frontier</mtext><mi>&#x027F6;</mi><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003BA;</mi><mn>0</mn></msub><mo>&#x0002C;</mo><msub><mi>&#x003BA;</mi><mn>1</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mi>&#x027F6;</mi><mi>&#x003C1;</mi><mo stretchy="false">&#x00028;</mo><mi>u</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>&#x003BA;</mi><mo>&#x0002F;</mo><mi>u</mi><mi>&#x027F6;</mi><mtext>allocation/gap&#x000A0;law</mtext><mi>&#x027F6;</mi><mi>d</mi><mo>&#x0003D;</mo><msup><mi>G</mi><mrow><mo>&#x02212;</mo><mn>1</mn></mrow></msup><mo stretchy="false">&#x00028;</mo><mi>q</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p>Parent correction B1: <code>test_typed_frontier.py</code> first failed for the omitted retained-state interface, then passed after the code and this statement were corrected. The marginal insufficiency counterexample is retained.</p>
+<p>The arrow from frontier to density is a declared constitutive bridge. It is not a Bayesian identity or a geometric theorem. Exposure <code>e=2,4</code> is an exogenous observation/evidence input. No exposure cost is subtracted from the productive input below; an application wishing to do so needs a separate budget and law.</p>
+<p>Reuse exactly the Theorem 10 allocation function with sensitivities 1 and 4,</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>R</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mi>&#x003C3;</mi><mo stretchy="false">&#x00028;</mo><mi>R</mi><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002F;</mo><mn>5</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>&#x003C3;</mi><mo stretchy="false">&#x00028;</mo><mn>4</mn><mo stretchy="false">&#x00028;</mo><mi>R</mi><mo>&#x02212;</mo><mn>2</mn><mo>&#x0002F;</mo><mn>5</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow><mrow><mn>2</mn></mrow></mfrac><mo>&#x0002C;</mo></mrow></math></div>
+<p>review interval <code>tau=3</code>, opening coefficient <code>delta=3/10</code>, <code>q_0=1</code>, and review/hold rule</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>&#x0003D;</mo><mi>F</mi><mo stretchy="false">&#x00028;</mo><msub><mi>q</mi><mi>n</mi></msub><mo>&#x0002F;</mo><msub><mi>&#x003BA;</mi><mi>n</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><msup><mi>q</mi><mi>&#x02032;</mi></msup><mo>&#x0003D;</mo><mi>q</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B4;</mi><mo>&#x02212;</mo><msub><mi>a</mi><mi>n</mi></msub><mo>&#x0002F;</mo><msub><mi>&#x003BA;</mi><mi>n</mi></msub><mo stretchy="false">&#x00029;</mo></mrow></math></div>
+<p>on each epoch. This is the already-proved allocation law with the L2-reviewed <code>kappa</code> fed into it, not a separately sampled independent field.</p>
+<p>The exact epoch solutions are</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>q</mi><mn>1</mn></msub><mo>&#x0003D;</mo><msub><mi>q</mi><mn>0</mn></msub><mi>exp</mi><mo stretchy="false">[</mo><mn>3</mn><mo stretchy="false">&#x00028;</mo><mi>&#x003B4;</mi><mo>&#x02212;</mo><msub><mi>a</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>q</mi><mn>2</mn></msub><mo>&#x0003D;</mo><msub><mi>q</mi><mn>1</mn></msub><mi>exp</mi><mo stretchy="false">[</mo><mn>3</mn><mo stretchy="false">&#x00028;</mo><mi>&#x003B4;</mi><mo>&#x02212;</mo><msub><mi>a</mi><mn>1</mn></msub><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p>The executed values were</p>
+<table>
+<thead>
+<tr>
+<th>quantity</th>
+<th style="text-align: right;">value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a0</code></td>
+<td style="text-align: right;">0.7812418048659365</td>
+</tr>
+<tr>
+<td>first log rate</td>
+<td style="text-align: right;">-0.48124180486593654</td>
+</tr>
+<tr>
+<td><code>q1</code></td>
+<td style="text-align: right;">0.23604674663780906</td>
+</tr>
+<tr>
+<td><code>a1</code></td>
+<td style="text-align: right;">0.337258450514821</td>
+</tr>
+<tr>
+<td>second log rate</td>
+<td style="text-align: right;">0.13137077474258949</td>
+</tr>
+<tr>
+<td><code>q2</code></td>
+<td style="text-align: right;">0.35007316959222734</td>
+</tr>
+</tbody>
+</table>
+<p>Thus the first epoch geometrically contracts and the second expands, while both stay positive. For the executed geometry <code>R=2,H=3,eta=3/5</code>, inversion gave</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>d</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>0.026357444006103112</mn><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>d</mi><mn>1</mn></msub><mo>&#x0003D;</mo><mn>0.0063320294752113</mn><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>d</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>0.009365779327366253</mn><mo>&#x0002C;</mo></mrow></math></div>
+<p>and the checker found <code>G(d_i)=q_i</code> to displayed floating precision. This is the exact mathematical lift evaluated numerically, not an approximate definition of volume.</p>
+<h3 id="productive-work-identities">Productive-work identities</h3>
+<p>Since <code>rho(q)=kappa/q</code>, productive input <code>a</code> removes volume at gross rate <code>a/rho=aq/kappa</code>; opening adds <code>delta q</code>. On a held epoch,</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>a</mi><mi>&#x003C4;</mi><mo>&#x0003D;</mo><mi>&#x003BA;</mi><mi>log</mi><mo stretchy="false">&#x00028;</mo><msub><mi>q</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>&#x0002F;</mo><msub><mi>q</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>&#x003BA;</mi><mi>&#x003B4;</mi><mi>&#x003C4;</mi><mo>&#x0002E;</mo></mrow></math></div>
+<p>The executed phase values were</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">phase</th>
+<th style="text-align: right;">positive productive input</th>
+<th style="text-align: right;">displacement term</th>
+<th style="text-align: right;">opening offset</th>
+<th style="text-align: right;">error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2.3437254145978095</td>
+<td style="text-align: right;">1.4437254145978096</td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.011775351544463</td>
+<td style="text-align: right;">-0.7882246484555369</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+</tbody>
+</table>
+<p>The negative displacement term in phase 1 is not negative productive work; positive input is more than offset by opening. U2 makes these identities coexist with exact geometric volume at every sampled time.</p>
+<h2 id="7-moving-markers-without-a-false-rigid-orbit-claim">7. Moving markers without a false rigid-orbit claim</h2>
+<p>Use the interior slice <code>z=H/2</code>. Let</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>&#x003B8;</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>t</mi><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>&#x003B8;</mi><mi>n</mi></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>t</mi><mo>&#x0002B;</mo><mi>&#x003C0;</mi><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>&#x003B8;</mi><mi>r</mi></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>t</mi><mo>&#x0002B;</mo><mi>&#x003C0;</mi><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0002C;</mo></mrow></math></div>
+<p>and map token <code>b</code> to the outer point</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>m</mi><mi>b</mi></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mo stretchy="false">&#x00028;</mo><mi>R</mi><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0002B;</mo><mi>d</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003B8;</mi><mi>b</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mi>cos</mi><msub><mi>&#x003B8;</mi><mi>b</mi></msub><mo>&#x0002C;</mo><mo stretchy="false">&#x00028;</mo><mi>R</mi><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0002B;</mo><mi>d</mi><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><msub><mi>&#x003B8;</mi><mi>b</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mi>sin</mi><msub><mi>&#x003B8;</mi><mi>b</mi></msub><mo>&#x0002C;</mo><mi>H</mi><mo>&#x0002F;</mo><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></div>
+<p>Choose positive active-channel weights</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>w</mi><mi>p</mi></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>cos</mi><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>w</mi><mi>n</mi></msub><mo stretchy="false">&#x00028;</mo><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>cos</mi><mi>t</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo></mrow></math></div>
+<p>so both lie in <code>[1/4,3/4]</code> and sum to one. Give <code>r</code> interaction coefficient zero. Thus the realization contains two active moving contact channels and one moving but inactive marker; marker movement does not imply interaction.</p>
+<p>This is angular motion <strong>along a fixed-orientation anisotropic profile</strong>, not a rigid <code>SO(2)</code> orbit of the whole surface. At fixed <code>d</code>, rigidly rotating the <code>theta=0</code> point preserves radius <code>R/2+d</code>, whereas the actual boundary point at angle <code>theta</code> has radius <code>R/2+d f(theta)</code>, generally different. In addition, <code>d(t)</code> changes with the scalar trajectory. The ideal cone remains circular, but the worked scaffold has only the profile's fourfold geometric symmetry.</p>
+<p>The contact weights are not used to manufacture <code>kappa</code>; the explicit L2 frontier is the coupling used in this witness. Conversely, the L2 law does not turn contact geometry into a causal law.</p>
+<h2 id="8-execution-and-scope">8. Execution and scope</h2>
+<p><code>check_unified.py</code> is dependency-free. It independently samples both angular moments, integrates the three volume pieces, checks the cubic at three depths, checks positivity and nesting, executes the exact Theorem 10 formulas, inverts <code>G</code> at 121 time samples, verifies derivative signs and exact volumes, verifies both positive-work identities, constructs and checks both complete joint adoption laws, checks the frontier-to-<code>kappa</code> ratio, checks four pole minima, and checks moving on-surface markers with two positive channels and inactive <code>r</code>.</p>
+<p>Actual run:</p>
+<pre><code class="language-text">python3 check_unified.py &gt; check_stdout.txt
+exit 0
+status: passed
+check_count: 425
+</code></pre>
+<p>Machine-readable details are in <code>CHECK_OUTPUT.json</code>; concise stdout is in <code>check_stdout.txt</code>.</p>
+<h3 id="strongest-conclusion">Strongest conclusion</h3>
+<p>A single declared parametric model can simultaneously realize the restored L2 distribution/co-adoption layer, Bayesian gain frontier, axes and exact horizontal pole minima, anisotropic enclosing scaffold, moving typed contacts, Theorem 10 contraction-to-expansion law, exact residual volume, and positive productive work. Its nontrivial causal connection is the explicitly declared L2-frontier -&gt; <code>kappa</code> -&gt; review/hold-law bridge. None of the representation alone selects that bridge.</p>
+<h3 id="unresolved-obligations-not-faked-closed">Unresolved obligations (not faked closed)</h3>
+<ul>
+<li><code>T3</code> remains undefined and unmapped; this report assigns it no relation to <code>q</code>, <code>q'</code>, <code>d</code>, L2, or any axis.</li>
+<li>Arbitrary semantic contents still lack an author-ratified placement map, metric, numerical axis scale, truth valuation, and potency order.</li>
+<li>Pole minimality is proved only for the declared horizontal Euclidean problem, not unrestricted three-dimensional paths.</li>
+<li>The Bayesian channels, population weights, external exposure process, frontier normalization, density bridge, contact kernels, opening process, and allocation response remain uncalibrated implementation hypotheses.</li>
+<li>The theorem establishes conditional mathematical coherence and an executed witness, not empirical truth or a universal law for schools of thought.</li>
+</ul></article><article id="coverage"><p class="source">Source: <a href="CERTIFICATE_MAP.md">CERTIFICATE_MAP.md</a></p><h1 id="proof-and-certificate-coverage">Proof and certificate coverage</h1>
+<p>The source hashes, commands, exit codes, pin checks and compiler diagnostics for the final run are recorded in <a href="verification.json">verification.json</a> and <code>verification-final/</code>. The runner fails on missing required inputs, a nonzero exit, project proof escapes, an unexpected printed axiom, or mismatched dependency revisions. Stylistic Lean warnings are retained, not concealed.</p>
+<h2 id="accepted-kernel-checked-components">Accepted kernel-checked components</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Accepted source</th>
+<th>Exact scope</th>
+<th>Not thereby proved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Signed interactions</td>
+<td><code>workstreams/10-formal-repair/ObeliskRepair.lean</code></td>
+<td>State-indexed inward/outward/inactive updates, non-vacuous positive-rational interval instances, positivity for finite action sequences</td>
+<td>Real 3D volume or empirical belief effects</td>
+</tr>
+<tr>
+<td>Continuous analysis and Bayes</td>
+<td><code>workstreams/12-real-analysis-certificate/Certificate.lean</code></td>
+<td>Exponential positivity/derivative/limit, inverse-gap identities, specified time-integrability examples, Bayes odds/threshold algebra, localized-measure test for a.e. inclusion</td>
+<td>Total productive work from an unweighted density-time integral; all threshold-cost distributions</td>
+</tr>
+<tr>
+<td>Generic 3D geometry</td>
+<td><code>workstreams/15-geometry-certificate/Certificate.lean</code></td>
+<td>Homothetic enclosure, boundary disjointness, residual nesting, cubic volume for compact convex bodies satisfying stated hypotheses</td>
+<td>Automatic discharge of hypotheses for every proposed ideal</td>
+</tr>
+<tr>
+<td>Compatibility and resolution</td>
+<td><code>workstreams/16-semantics-certificate/Certificate.lean</code></td>
+<td>Compatibility-world representation, direct-image preservation and losses, non-vacuous incompatible-pair/coarsening examples</td>
+<td>A unique placement of human utterances in semantic space</td>
+</tr>
+<tr>
+<td>Dynamics restriction</td>
+<td><code>workstreams/17-dynamics-certificate/DynamicsCertificate.lean</code></td>
+<td>Exponential positivity barrier; no reversal for the stated differentiable/global-Lipschitz autonomous scalar setting</td>
+<td>The full heterogeneous nonautonomous allocation theorem, which has a separate written proof</td>
+</tr>
+<tr>
+<td>Productive-work accounting</td>
+<td><code>workstreams/18-work-certificate/Certificate.lean</code></td>
+<td>Local and interval-integral log balance under displayed regularity; explicit expanding-gap/positive-work witness</td>
+<td>Thermodynamic conservation or a universal physical-energy interpretation</td>
+</tr>
+<tr>
+<td>Actual circular cone</td>
+<td><code>workstreams/21-cone-certificate/ConeCertificate.lean</code></td>
+<td>For the literal solid right circular unit cone: compactness, convexity, explicit interior point, positive volume, strict homothetic enclosure, disjoint boundary, nesting and cubic residual volume</td>
+<td>A kernel proof of the general pi R^2 H/3 formula or the anisotropic body's volume formula</td>
+</tr>
+</tbody>
+</table>
+<p>The unit ball in the cone proof is an interior subset used to prove positive cone volume. It is not a replacement for the cone.</p>
+<p>The accepted axiom reports use only Lean's standard <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>, or no axioms. This is relative to the pinned Lean/Mathlib foundations, not a claim of metaphysical axiom-freedom. Printed reports are counted per source; copied generic lemmas are not claimed as independent new discoveries.</p>
+<h2 id="diagnostic-only-certification">Diagnostic-only certification</h2>
+<p><code>workstreams/07-formal/src/ObeliskCore.lean</code> is retained as the original interface. <code>diagnostics/VacuityDiagnosis.lean</code> proves that its state-independent activity predicate can never hold. Its successful compilation was not a nontrivial activity model. The repaired source above replaces that interface. The final run recompiles both to preserve the diagnosed failure and its resolution.</p>
+<h2 id="written-proofs-and-executed-supporting-checks">Written proofs and executed supporting checks</h2>
+<p>The following are rigorous written conditional arguments, not claims that every statement has been translated into Lean:</p>
+<ul>
+<li>PROOF.md: the displayed parametric framework, compatibility/geometric constructions, weighted measurement theorem, density/arrival classification, conditional selection, heterogeneous allocation reversal and nonidentification.</li>
+<li>PARENT_ALLOCATION_THEOREM.md and CORRECTED_LAG_THEOREM.md: complete stated dynamical hypotheses and proofs, with independent reviews and counterexamples for omitted hypotheses.</li>
+<li>EXTENSIONS.md: distributional state and functional summary sufficiency; axes/pole realizations and countermodels; distinct zero/limit notions.</li>
+<li>workstreams/22-unified-realization/REPORT.md, including the parent B1 correction: exact anisotropic volume polynomial, inverse lifting, and a single coupled realization retaining typed adoption/frontier inputs.</li>
+</ul>
+<p>Python/SymPy/Fraction checks verify identities and concrete examples. Floating/Decimal samples are supplementary and labeled synthetic. Sample counts are not theorem counts, statistical evidence, or general proof certificates.</p>
+<h2 id="remaining-interpretation-and-empirical-boundaries">Remaining interpretation and empirical boundaries</h2>
+<p>The package does not identify <code>T3</code> with <code>L3</code>, q or q'. It does not derive a canonical semantic metric, a potency order, truth from proximity, or arbitrary sentence coordinates. It supplies explicit conditional pole-distance realizations and countermodels instead. Domain instruments and causal parameters remain application choices; no universal interaction law is demanded merely to make the abstract framework coherent.</p></article><article id="audit"><p class="source">Source: <a href="AUDIT_RESOLUTION.md">AUDIT_RESOLUTION.md</a></p><h1 id="final-audit-resolution">Final audit resolution</h1>
+<p>The earlier PARENT_AUDIT_FINDINGS.md and workstream review reports are chronological workpapers. This is the disposition ledger; their initial BLOCKING/awaiting labels are historical rather than current status. Source definitions and empirical interpretation boundaries are not silently repaired by choosing meanings for the author.</p>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Resolution</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F01: active-interface vacuity</td>
+<td>Closed. Original impossibility independently proved; replacement uses state-dependent signed updates and actual positive rational witnesses.</td>
+<td>vacuity-diagnosis and repaired-core final compiler logs</td>
+</tr>
+<tr>
+<td>F02: B=0 comparison outside the anchored class</td>
+<td>Closed. Corrected lag theorem fixes q_star independently and imposes A0+B q_star=d/c; unanchored counterexample retained.</td>
+<td>CORRECTED_LAG_THEOREM.md; audit-regressions</td>
+</tr>
+<tr>
+<td>F03: zero-cost existing adopters counted as new conversions</td>
+<td>Closed by selected-case/baseline convention and explicit m range.</td>
+<td>PROOF theorem 7</td>
+</tr>
+<tr>
+<td>F04: content region equated to material contact</td>
+<td>Closed by separate typed maps, explicitly editor-proposed.</td>
+<td>PROOF theorem 2; semantic-composition; semantics certificate</td>
+</tr>
+<tr>
+<td>F05/F06: volume, work, coordinate marginal cost conflated</td>
+<td>Closed by explicit measurement/Jacobian/static-field hypotheses.</td>
+<td>PROOF theorem 6; density and audit regression checks</td>
+</tr>
+<tr>
+<td>F07: trajectory countermodel not invariant for all positive initial states</td>
+<td>Strengthened with q'=(gamma'/gamma)q and a defined broad law class.</td>
+<td>PROOF theorem 11</td>
+</tr>
+<tr>
+<td>F08: discrete strict scores presented as continuum volume</td>
+<td>Closed by certificate scope separation and new real measure/actual 3D cone proofs.</td>
+<td>CERTIFICATE_MAP.md; real-analysis and cone certificates</td>
+</tr>
+<tr>
+<td>F09: informal Bayesian tempering and unbudgeted exposure</td>
+<td>Closed by proper type-specific likelihood channels; exposure is declared external, not silently included in productive power.</td>
+<td>PROOF; unified report; Bayes certificate</td>
+</tr>
+<tr>
+<td>F10: log net displacement called total productive work</td>
+<td>Closed. Reopening term is retained in local and integrated work identities.</td>
+<td>Parent P6; work certificate; outward positive-work witness</td>
+</tr>
+<tr>
+<td>F11: density's time derivative called work-power</td>
+<td>Comment and report scope corrected. It is the derivative of required marginal density, not input power.</td>
+<td>Current real-analysis source; final source SHA in verification.json</td>
+</tr>
+<tr>
+<td>F12: measurable weights, finite type domain, finite parameters, time domain and K/I typing</td>
+<td>Closed through explicit hypotheses and representation/type statements.</td>
+<td>final-review-corrections.json; PROOF and parent theorem</td>
+</tr>
+<tr>
+<td>F13: primary witness parameters differed from an older nearby example</td>
+<td>Closed by a separate executable matching theorem 10 exactly. Old worker08 is labeled a neighboring construction, not its verification.</td>
+<td>integrated_witness.py; test_integrated_witness.py; unified check</td>
+</tr>
+<tr>
+<td>F14: bootstrap variable did not reach verifier subprocess</td>
+<td>Observed relocated RED exit2; export LEAN_HOME fixed it; relocated GREEN exit0 with independent Mathlib checkout.</td>
+<td>verification-runs/bootstrap-red.json and bootstrap-green.json</td>
+</tr>
+<tr>
+<td>F15: nonempty compatibility asserted to imply a non-point-mass adoption law</td>
+<td>Closed. Singleton countermodel; corrected existence hypothesis requires two distinguishable admissible patterns for nondegeneracy.</td>
+<td>EXTENSIONS D1; corrected worker19 report; preserved prior report in diagnostics</td>
+</tr>
+<tr>
+<td>B1/F16: marginal adoption histogram treated as frontier-controller state</td>
+<td>Closed. Retain typed joint law, cost/target/adoption association and exposure; kappa now computed from that state and consumed by the dynamics. Same marginal at exposures2 and3 has different frontier increments.</td>
+<td>test_typed_frontier.py observed RED then GREEN; corrected worker22 code/report; final unified run</td>
+</tr>
+<tr>
+<td>F17: verifier recognized only nonempty axiom lists</td>
+<td>Closed. It also parses Lean's 'does not depend on any axioms' report without weakening the no-custom-axiom gate.</td>
+<td>vacuity-diagnosis passes final runner</td>
+</tr>
+<tr>
+<td>F18: verifier source paths drifted</td>
+<td>Closed using actual discovered certificate paths and a fail-fast input-existence preflight.</td>
+<td>final verification and test_delivery.py</td>
+</tr>
+</tbody>
+</table>
+<h2 id="review-dispositions">Review dispositions</h2>
+<ul>
+<li>Reviewer09's P0–P5 pass survives; its P6 accounting correction was applied and kernel-certified separately.</li>
+<li>Reviewer13's missing-hypothesis and exact-instance findings were applied. The final witness is the three-token/four-gain/sensitivities1-and4 model, not worker08's neighboring construction.</li>
+<li>Reviewer14's authorial boundaries were applied. Its suggestion that all infinite normalized type mixtures necessarily lose uniform aggregate convergence was overbroad: summable weights can control uniform tails. The displayed theorem is finite-type; no false infinite-type impossibility is claimed.</li>
+<li>Reviewer23 accepted U1/U2, the actual cone certificate, distributional extensions and zero/limit distinctions, conditional on correcting B1. The parent applied its preferred typed-state correction and exercised the new regression. This does not falsely claim the reviewer subsequently reran the changed source.</li>
+</ul>
+<h2 id="historical-artifacts">Historical artifacts</h2>
+<p>Workstream reports describe their own runs and may quote pre-correction hashes/check counts. The final verification index's hashes and logs are authoritative for the delivered sources. The original active interface and old failed attempts are retained as diagnosed history, not additional successful model certificates. Missing provider token counters remain unavailable, never fabricated.</p></article></body></html>
