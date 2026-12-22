@@ -1,0 +1,20 @@
+model Four { case [ff, ft, tf, tt] }
+read a = [0,0,1,1]
+read b = [0,1,0,1]
+read difference = other(a,b)
+read joint = change(a,b)
+prove force(difference,1,joint,0)
+prove force(difference,0,joint,"free")
+prove force(difference,9,joint,"infeasible")
+prove force(joint,1,a,1)
+prove force(difference,1,joint)
+refute force(difference,1,joint,1)
+refute force(difference,0,joint)
+refute force(difference,9,joint)
+refute covers(difference,joint)
+prove covers([difference,a],joint)
+refute derive([difference],joint)
+prove derive([difference,a],joint)
+read unit = [1,1,1,1]
+read repaired = change(a,other(unit,difference))
+prove force(unit,1,other(joint,repaired),0)

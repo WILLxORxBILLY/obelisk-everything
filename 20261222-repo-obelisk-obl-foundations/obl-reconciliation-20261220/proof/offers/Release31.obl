@@ -1,0 +1,15 @@
+model Release31 { case [w0,w1,w2,w3] }
+read label0 = [0,0,1,1]
+read label1 = [0,0,0,1]
+read view0 = [0,1,1,1]
+read answer0 = [0,0,1,1]
+prove covers([view0,label0],answer0)
+prove covers([view0,answer0],label0)
+read view1 = [0,1,0,0]
+read answer1 = [0,1,0,1]
+prove covers([view1,label1],answer1)
+prove covers([view1,answer1],label1)
+read view2 = [0,1,2,2]
+read answer2 = [0,1,0,1]
+prove covers([view2,label1],answer2)
+prove covers([view2,answer2],label1)

@@ -1,0 +1,13 @@
+ 13  Square holonomy trace without link calibration  (OPEN.md:3842)
+     Scaling a shared port vector by `μ ≠ 0` (`Bridges.TransportScale.transportMu`) cancels out of the triangle's quarter-turn curvature (`triangle_sq_mu`: `H² = −1` for all nonzero link scales `(μ, ν, ρ)`), but changes the four-cell square's trace: on the rational ports `(1, 0), (0, 1), (1, 1), (1, −1)` (consecutive brackets `1, −1, −2, 1`), scaling the first link gives `trace2 = 5/2` at `μ = 1` and `trace2 = 2` at `μ = 2` (`square_scale_moves`). Four-cell curvature requires either the vector calibration `μ = 1` of `PortTransport` or a link-scale gauge ratio.
+
+ 25  Shared ports to force projective structure  (OPEN.md:3928)
+     Shared-port incidence alone does not force the projective structure. Any bijection of directions induces a bijection of pairs that keeps which pairs share a port. Witness (`Forms.VonStaudt.incidence_not_enough`): exchanging `[2 : 1]` and `[3 : 1]` breaks the harmonic quadruple `(∞, 1; 0, 2)`; over the reals, `x ↦ x³` is a continuous witness. What holds instead: keeping harmonic quadruples forces it (`von_staudt`).
+
+ 35  Jacobi gives no associator  (OPEN.md:3987)
+     The proposal that the Jacobi identity restricted to the strata is where a 3-cocycle enters fails: Jacobi holds identically (`Bridges.Ladder.jacobi`). What is true: the Cartan 3-cocycle `tr(A[B,C])` is the degree-3 datum of three elements; it is zero on a star of shared ports and nonzero on a triangle (`star_triple_zero`, `triangle`).
+
+ 56  Shared ports gluing local round cones  (OPEN.md:4075)  [engine/emergence/check.py]
+     Contexts that are each round and share ports need not make one round cone. Witness: `U = Z ⊗ I`, `V = X ⊗ I`, `W_A = Y ⊗ Z ⊗ I`, `W_B = Y ⊗ I ⊗ Z` on `ℂ² ⊗ ℂ⁴`: each triple `(U, V, W_A)`, `(U, V, W_B)` anticommutes pairwise and is round, every edge of the context graph has an exact fair response, and there is no `W_A`–`W_B` edge; but `W_A W_B = I ⊗ Z ⊗ Z` commutes and squares to `I`, so the combined cone is `t ≥ √(x² + y² + (|z| + |w|)²)` (`engine/emergence/check.py`, `cert_shared_ports`). What holds instead is item 70 of the sweep: one bit on every pair, with the seed's two sectors, forces all pairs to anticommute (Information lane).
+
+closed: 4 of 80 closed routes hold all of: shared port

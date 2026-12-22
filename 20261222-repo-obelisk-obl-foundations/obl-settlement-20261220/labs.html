@@ -1,0 +1,47 @@
+<section id="lab">
+<div class="label">Inspection A · replay from reply bits</div>
+<h2>What can a question reveal?</h2>
+<p>Choose a task and step through a received policy. The five sites show their current comparisons. Solid green edges are active adjacent requests. Bronze arcs are comparisons the receiver cannot inspect. The diagram shows the simulator’s view.</p>
+<div class="panel">
+<div class="row"><label>Task <select id="task"></select></label><label>Preparation <select id="world"></select></label><label>Contact <select id="mode"><option value="yes">Active</option><option value="no">Passive control</option></select></label></div>
+<p id="status"></p>
+<svg id="diagram" class="diagram" viewBox="0 0 620 224" role="img" aria-label="Five current sites and their binary pairings"></svg>
+<div id="path"></div>
+<div class="row"><button id="forward">Ask next</button><button id="finish">Run to answer</button><button id="reset">Reset</button></div>
+<p class="value" id="reply"></p>
+<p class="aside" id="notes"></p><a id="native">Inspect the generated .obl file ↗</a>
+</div>
+<p>Each node displays its current vector as a sum of original slot indices over the binary field. Zero replies leave the frame intact. An inactive experiment suppresses every change. Bit i of the public mask corresponds to adjacency i,i+1.</p>
+<div class="row" id="masks"></div><p class="aside">Each button gives an adjacent mask and minimum requests for the full 64-world population. ∞ means that even unlimited contact fails. Select a mask to inspect its first sampled task.</p>
+</section>
+<section id="bank">
+<div class="label">Inspection B · exact source correspondence</div><h2>From a claim to a check</h2>
+<p>Search all 407 interpretations. A linked program can check a subclaim or several different claims. Its commands remain separate from the review of the source text. Program browsing also works independently of the selected interpretation.</p>
+<div class="panel">
+<div class="row"><input id="query" aria-label="Search claims" placeholder="Claim number, lane, source or keyword"><button id="clear">Clear</button></div>
+<div class="row"><label>Coverage<select id="filter"><option value="all">All interpretations</option><option value="open">99 residuals</option><option value="none">60 without a program</option><option value="partial">39 with partial programs</option></select></label><div id="num" class="aside"></div></div>
+<select id="result" aria-label="Matching claims"></select>
+<div id="detail"></div></div>
+<div class="panel"><div class="label">224 programs / 3,936 judgments</div>
+<select id="program" aria-label="Historical program"></select>
+<select id="command" aria-label="Ordered judgment"></select>
+<div id="verdict"></div>
+</div>
+<p>Commands above are the registered program’s finite obligations. Choosing another program will not change a historical attachment. The original role and outstanding requirements for each incomplete interpretation are in the <a href="authority/residuals.tsv">row-by-row ledger</a>.</p>
+</section>
+<section id="reference">
+<div class="label">Inspection C · quantum reference</div>
+<h2>Which phase can a receiver see?</h2>
+<p>The control qubit begins in |+⟩. One arm applies the selected operation, the other provides the phase reference. Turn the model to inspect the Bloch vector. Measurements use the physical axes, independently of the viewing angle.</p>
+<div class="panel">
+<div class="row">
+<label>Lift<select id="lift"><option value="1">D₈ · X</option><option value="-1">Q₈ · iX</option></select></label>
+<label>Experiment<select id="experiment"><option>Controlled square</option><option>Compare AB and BA</option><option>No interaction</option></select></label>
+<label>Reference<select id="cohere"><option>Coherent</option><option>Fully dephased</option></select></label>
+<label>Measure<select id="axis"><option>X</option><option>Z</option></select></label></div>
+<svg id="bloch" viewBox="0 0 520 300" style="display:block;max-height:330px;width:100%" role="img" aria-label="Projected Bloch sphere for the reference qubit"></svg>
+<label>View rotation<input id="angle" type="range" min="0" max="360" value="28"></label>
+<p class="value" id="distribution"></p><p class="mono" id="state"></p>
+</div><p>The two square signs differ. The commutator of the positive pair gives the same sign for both lifts. Dephasing takes either equatorial state to the center. The sphere represents the single reference qubit before readout. It assumes the prescribed control is available. The binary comparison alone supplies no spatial metric.</p>
+<a href="#phase">Read the exact proof and gate sequences</a>
+</section>

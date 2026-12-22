@@ -1,0 +1,7 @@
+model Encoder11 { case [w0,w1,w2,w3] }
+read unit = [1,1,1,1]
+read nilBit = other(unit,unit)
+read in2b0 = [0,1,0,0]
+read out0b0 = in2b0
+read diffout0b0 = other(out0b0,[0,1,0,0])
+prove force(unit,1,diffout0b0,0)

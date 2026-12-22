@@ -1,0 +1,31 @@
+import json,itertools
+from pypdf import PdfReader
+from pathlib import Path
+import subprocess,re
+from PIL import Image
+p=Path('tmp/pdfs')
+plan=json.loads((p/'plan.json').read_text())
+file='output/pdf/Obelisk-Phone.pdf'
+d=plan['dest'];r=PdfReader(file)
+print(len(r.pages))
+nums={x.indirect_reference.idnum:i+1 for i,x in enumerate(r.pages)}
+pages=[];links=[]
+for i,page in enumerate(r.pages):
+ t=page.extract_text();pages.append(t)
+ for link in page.get('/Annots',[]):
+  obj=link.get_object();target=obj['/Dest'];links.append([i+1,nums[target[0].idnum]])
+  x,y,a,b=map(float,obj['/Rect']);assert 0<=x<a<=380 and 0<=y<b<=682
+assert links==[[i,d[k]]for i,k in plan['links']]
+assert not plan['flags']
+print('verified',len(links),'taps')
+(p/'book.txt').write_text('\f'.join(pages))
+print('short',[(i+1,len(t))for i,t in enumerate(pages) if len(t)<125][:18])
+print('issues',[(i+1,l[:64])for i,t in enumerate(pages)for l in t.splitlines() if re.search(r'file:|\]\(|://|Users/|�|\*\*|\x00',l)][:15])
+chosen=['home','contents','s1','s3','s8','d1','e1','labs','future2','tasks0','t63','b7','resume10','route0','r63','r405','g3','g9','a63','r94']
+for i,k in enumerate(chosen):
+ j=d[k]
+ subprocess.run(['pdftoppm','-f',str(j),'-l',str(j),'-r','77','-png','-singlefile',file,str(p/k)],check=True)
+ if i%4==0:z=Image.new('RGB',(4*322,580),'#ccc')
+ a=Image.open(p/(k+'.png'));a.thumbnail((318,576));z.paste(a,((i%4)*322,0))
+ if i%4==3:z.save(p/f'view{i//4}.png')
+

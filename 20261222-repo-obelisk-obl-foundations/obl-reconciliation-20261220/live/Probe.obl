@@ -1,0 +1,8 @@
+model Current { case [w0,w1,w2,w3] }
+read unit = [1,1,1,1]
+read localA = [0,1,0,1]
+read localB = [0,0,1,1]
+read supportA = change(unit,localA)
+f1 = force(supportA,1,localA)
+f2 = force(supportA,1,localB)
+prove force(supportA,1,localA,1)

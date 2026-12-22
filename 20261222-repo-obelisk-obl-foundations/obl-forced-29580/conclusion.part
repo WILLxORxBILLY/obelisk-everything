@@ -1,0 +1,29 @@
+-- F15 and F16 for an arbitrary collection of cases, without assuming a step function.
+-- Every record in U must occur. No default outcome is imposed on empty fibres.
+theorem exactly_one {X R T : Type} (W : X → R) (q : X → T) (U : R → Prop)
+    (within : ∀ x, U (W x)) :
+    (∀ w, U w → ∃! b, ∃ x, W x = w ∧ q x = b) ↔
+      ((∀ w, U w → ∃ x, W x = w) ∧ ObeliskFundamental.Reads W q) := by
+  constructor
+  · intro h
+    constructor
+    · intro w hw
+      obtain ⟨_,⟨x,hx,_⟩,_⟩ := h w hw
+      exact ⟨x,hx⟩
+    · apply (fibre_iff W q).mpr
+      intro x y eq
+      obtain ⟨b,_,only⟩ := h (W x) (within x)
+      exact (only _ ⟨x,rfl,rfl⟩).trans (only _ ⟨y,eq.symm,rfl⟩).symm
+  · rintro ⟨occ,read⟩ w h
+    obtain ⟨x,hx⟩ := occ w h
+    refine ⟨q x,⟨x,hx,rfl⟩,?_⟩
+    rintro b ⟨z,hz,rfl⟩
+    exact (fibre_iff W q).mp read z x (hz.trans hx.symm)
+
+-- The precise implication of a unique junction in the guarded port model.
+theorem common {P : Type} (a b : Obelisk.Games.Agent P) (h : a.ShareOne b) :
+    ∃! p, a.Has p ∧ b.Has p := by
+  obtain ⟨p,hp⟩ := h.1
+  exact ⟨p,hp,fun q hq => Obelisk.Games.Agent.shareOne_unique a b h.2 q p hq hp⟩
+#print axioms exactly_one
+#print axioms common

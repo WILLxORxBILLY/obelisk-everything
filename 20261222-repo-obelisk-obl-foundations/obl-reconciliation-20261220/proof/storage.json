@@ -1,0 +1,4355 @@
+[
+ {
+  "study": 1,
+  "file": "Store01.obl",
+  "available": [
+   "compatibility",
+   "repeatedOccurrence",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "compatibility",
+    "repeatedOccurrence"
+   ]
+  ],
+  "jointMinimum": [
+   "compatibility",
+   "repeatedOccurrence"
+  ],
+  "muxes": 2,
+  "sha256": "654ea22ec5ac40f5bb2b4b6b2fa9af4a6b6cafd0fe76101917bbd26dd92d80cd",
+  "receipt": "9291abfa52f6ad47de1354975329513b5c8d50cd3268ee5bb757f3fc857d3dda",
+  "judgments": 10,
+  "firstLine": 4,
+  "store": [
+   0,
+   1,
+   1,
+   0
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "label": [
+     0,
+     1,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 2,
+  "file": "Store02.obl",
+  "available": [
+   "firstAdjacent",
+   "firstThenSecond",
+   "secondAdjacent",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "firstThenSecond"
+   ],
+   [
+    "firstAdjacent",
+    "firstThenSecond",
+    "secondAdjacent",
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "firstAdjacent",
+   "firstThenSecond",
+   "secondAdjacent",
+   "acquired"
+  ],
+  "muxes": 5,
+  "sha256": "718cc5e093cc1d9152e0098e01b17bf86c729dc47619626e9caa7386145050e8",
+  "receipt": "2163e8c81564a3c363a89dc7c74aa76a8a5f6dbb686b4bce473af1b1c2fab9ef",
+  "judgments": 10,
+  "firstLine": 34,
+  "store": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   2,
+   1,
+   2
+  ],
+  "count": 3,
+  "release": [
+   {
+    "readers": [
+     0
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     1,
+     2
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   3
+  ],
+  "smallerRejected": [
+   [
+    [
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    0,
+    4,
+    5
+   ]
+  ]
+ },
+ {
+  "study": 3,
+  "file": "Store03.obl",
+  "available": [
+   "current",
+   "world",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "current"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "current",
+   "acquired"
+  ],
+  "muxes": 5,
+  "sha256": "e032db453b57fbffbacc7970342124fa7424b530ad9b17fced8c277b12ef9b38",
+  "receipt": "4d95fef8d887aae09cfaa0d13f27055058604028a51b04b6ffab5cb806fd9a89",
+  "judgments": 8,
+  "firstLine": 73,
+  "store": [
+   0,
+   1,
+   2,
+   0
+  ],
+  "count": 3,
+  "release": [
+   {
+    "readers": [
+     0
+    ],
+    "label": [
+     0,
+     1,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     1
+    ],
+    "label": [
+     0,
+     0,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1,
+   2
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 4,
+  "file": "Store04.obl",
+  "available": [
+   "pooled",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "acquired"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "acquired"
+  ],
+  "muxes": 2,
+  "sha256": "1cffbd05e84e277dbaf764b251da28b85e49b6c27018ab5bcd5957db4286b412",
+  "receipt": "f376b8098642006b3b4fa2ad5fb8f2430ef695f844aa2f414bb1d864cda97b34",
+  "judgments": 8,
+  "firstLine": 104,
+  "store": [
+   0,
+   0,
+   0,
+   1,
+   2
+  ],
+  "count": 3,
+  "release": [
+   {
+    "readers": [
+     0
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     1
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   3,
+   4
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 5,
+  "file": "Store05.obl",
+  "available": [
+   "atMostFour",
+   "atMostOne",
+   "atMostThree",
+   "atMostTwo",
+   "atMostZero",
+   "lowCountBit",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "atMostFour",
+    "atMostOne",
+    "atMostThree",
+    "lowCountBit"
+   ]
+  ],
+  "jointMinimum": [
+   "atMostFour",
+   "atMostOne",
+   "atMostThree",
+   "lowCountBit"
+  ],
+  "muxes": 3,
+  "sha256": "1dfc9087db599503df11825309c38d225670401f49b216404aac13ab027f1639",
+  "receipt": "01cc7bcc4d7e956b7fbff28f456322613334e3663bf43fe6db9fbe6d35fff4fc",
+  "judgments": 8,
+  "firstLine": 132,
+  "store": [
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1,
+     2
+    ],
+    "label": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   2
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 6,
+  "file": "Store06.obl",
+  "available": [
+   "incidenceAfterOne",
+   "incidenceAfterThree",
+   "incidenceAfterTwo",
+   "incidenceNow",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "ae2ed40a4a182eb3d6b04b88ce4c1191914788dacbf01a1c3d95dfda57427fa3",
+  "receipt": "7728fc1642bf74c8ecfe085fecd6e105bbf875adb9e12ae64cf1ee3bdb7af8fa",
+  "judgments": 6,
+  "firstLine": 165,
+  "store": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   0
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   3,
+   4
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 7,
+  "file": "Store07.obl",
+  "available": [
+   "XQ",
+   "XY",
+   "XZ",
+   "YQ",
+   "YZ",
+   "ZQ",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "e6019e8db7565e905490c79c9dfb11d2cdacb1c8bb1e76f14bd83de665c1e0e6",
+  "receipt": "7aa52a969cef4db680bff2d9bfd7222e37e87cc2cf4289f0f2899944dd6d8e1e",
+  "judgments": 4,
+  "firstLine": 188,
+  "store": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   2,
+   3
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 8,
+  "file": "Store08.obl",
+  "available": [
+   "contact",
+   "otherParent",
+   "restricted",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "otherParent",
+    "restricted"
+   ]
+  ],
+  "jointMinimum": [
+   "otherParent",
+   "restricted"
+  ],
+  "muxes": 1,
+  "sha256": "a583bc736e577a34f5921c4b252ea10a6bdda530c24f3279eeb974b731a116b7",
+  "receipt": "094896f0271a7384348f14de7c00f9f55ad10fc93dbd2ef55d3f8ff6cfb0f055",
+  "judgments": 6,
+  "firstLine": 207,
+  "store": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   1,
+   3
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 9,
+  "file": "Store09.obl",
+  "available": [
+   "highMismatch",
+   "leftHigh",
+   "leftLow",
+   "lowMismatch",
+   "rightHigh",
+   "rightLow",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "highMismatch",
+    "lowMismatch"
+   ]
+  ],
+  "jointMinimum": [
+   "highMismatch",
+   "lowMismatch"
+  ],
+  "muxes": 1,
+  "sha256": "966b967e7c26f512f19444b4d8fe3c5740065827387ebb7532856bed8243025a",
+  "receipt": "3defb3be73356f6d9cf709037f0ae3fd099383be8c5ff91f2b5528dc89aaae3b",
+  "judgments": 10,
+  "firstLine": 228,
+  "store": [
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "label": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 10,
+  "file": "Store10.obl",
+  "available": [
+   "support",
+   "verdicts",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "support"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "support",
+   "acquired"
+  ],
+  "muxes": 7,
+  "sha256": "3b51e82306239c6974cd7323e47927be3870192bdd43fd64bf0acb82f47bfba9",
+  "receipt": "7b3e91a34db8886c68ab98d0f856c2da6edefd962c02061decda21f9426c454b",
+  "judgments": 8,
+  "firstLine": 259,
+  "store": [
+   0,
+   0,
+   0,
+   1,
+   2,
+   1,
+   1,
+   0
+  ],
+  "count": 3,
+  "release": [
+   {
+    "readers": [
+     0
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     1
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   1,
+   3,
+   4
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 11,
+  "file": "Store11.obl",
+  "available": [
+   "nextA",
+   "nextB",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "011ce4bf89313adec6ebd5b365feab94331e23487908ac9039202bdbdffb1f17",
+  "receipt": "b1391ff6d24575e3bb5b249540727e184c6685a3961f7e49abb5817f5ba6625a",
+  "judgments": 4,
+  "firstLine": 296,
+  "store": [
+   0,
+   1,
+   0,
+   0
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0
+    ],
+    "label": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 12,
+  "file": "Store12.obl",
+  "available": [
+   "dataBit",
+   "firingRecord",
+   "press",
+   "referenceLink",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "firingRecord"
+   ],
+   [
+    "firingRecord",
+    "press"
+   ]
+  ],
+  "jointMinimum": [
+   "firingRecord",
+   "press"
+  ],
+  "muxes": 2,
+  "sha256": "e18db247b4613e50219e6151b13db6327079f71261f19b9f41cbade2a5c031cd",
+  "receipt": "c787feba37928c4389cee59639ea46bb15f1a21e1d441a0e219c2d2ed2537e3a",
+  "judgments": 10,
+  "firstLine": 312,
+  "store": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "count": 4,
+  "release": [
+   {
+    "readers": [
+     0
+    ],
+    "label": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     1,
+     2
+    ],
+    "label": [
+     0,
+     1,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 13,
+  "file": "Store13.obl",
+  "available": [
+   "centralEdge",
+   "leftArmDirection",
+   "rightArmDirection",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "leftArmDirection",
+    "rightArmDirection"
+   ]
+  ],
+  "jointMinimum": [
+   "leftArmDirection",
+   "rightArmDirection"
+  ],
+  "muxes": 2,
+  "sha256": "7a840bc4ea10a3c9f738b865d30a65363b2f4035565c45a52d00a8340e56ad59",
+  "receipt": "bbc7fd3c4fb38d6fcdf7102682be6206b2b397a0776945a28dbeae4d8a1d55d5",
+  "judgments": 8,
+  "firstLine": 344,
+  "store": [
+   0,
+   1,
+   1,
+   0
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1,
+     2
+    ],
+    "label": [
+     0,
+     1,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 14,
+  "file": "Store14.obl",
+  "available": [
+   "nextBoundary",
+   "siteZero",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "70989c6e2e3e7bd71ef99ea83930781ce16115b6614e318b92c237fe05cb03e4",
+  "receipt": "fb3912fd3f55e3240308cd3588f78c58535e9c0b3c7afe1aa7aada314f144f11",
+  "judgments": 6,
+  "firstLine": 370,
+  "store": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   3
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 15,
+  "file": "Store15.obl",
+  "available": [
+   "asymmetric",
+   "bothTurn",
+   "turnForOddA",
+   "turnForOddB",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "asymmetric",
+    "bothTurn"
+   ]
+  ],
+  "jointMinimum": [
+   "asymmetric",
+   "bothTurn"
+  ],
+  "muxes": 1,
+  "sha256": "364a26a52c2e6ec12b204c4c05b8f656986681894de295234c8950506a1b4ea1",
+  "receipt": "1891b1a7394209d702d3bc8be6dee7acff17afb60aac05faaa7825204c9f0362",
+  "judgments": 10,
+  "firstLine": 391,
+  "store": [
+   0,
+   1,
+   1,
+   1
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "label": [
+     0,
+     1,
+     1,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 16,
+  "file": "Store16.obl",
+  "available": [
+   "drawOneOptimal",
+   "legalRead",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "drawOneOptimal"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "drawOneOptimal",
+   "acquired"
+  ],
+  "muxes": 2,
+  "sha256": "55a0bd4b5ce728457df946e49ec67bf753c0350fc4a44e72622c887dd60d499b",
+  "receipt": "5a1179e97d6088c1278bb31f65ebcb0b3200d92d52ee64415a359c88246b6ab8",
+  "judgments": 8,
+  "firstLine": 420,
+  "store": [
+   0,
+   1,
+   0,
+   0,
+   0,
+   2,
+   0
+  ],
+  "count": 3,
+  "release": [
+   {
+    "readers": [
+     0
+    ],
+    "label": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     1
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1,
+   5
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 17,
+  "file": "Store17.obl",
+  "available": [
+   "tile14",
+   "tile15",
+   "tile18",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "tile14",
+    "tile18"
+   ]
+  ],
+  "jointMinimum": [
+   "tile14",
+   "tile18"
+  ],
+  "muxes": 1,
+  "sha256": "803d4b23d25535ab080b6a4d67bf367821eefd2ff52cc34d794084d76a401891",
+  "receipt": "a346555bd5e98ef54ec3e222a02aed435862fb4af1abbbe3afedf4c48ffd3478",
+  "judgments": 6,
+  "firstLine": 448,
+  "store": [
+   0,
+   1,
+   0,
+   1
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1
+    ],
+    "label": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 18,
+  "file": "Store18.obl",
+  "available": [
+   "couplingOn",
+   "laterWindow",
+   "radialDepthOne",
+   "radialDepthThree",
+   "verticalDepthFive",
+   "verticalDepthSeven",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "couplingOn",
+    "laterWindow"
+   ]
+  ],
+  "jointMinimum": [
+   "couplingOn",
+   "laterWindow"
+  ],
+  "muxes": 1,
+  "sha256": "867553c3e868860dc3c67417b5706e52f0402ce910d1f39f1cbab4556af419ff",
+  "receipt": "1c6bbffb2bee833268142c120eab43faf7ae8148e5c2e251d606f648ad605297",
+  "judgments": 8,
+  "firstLine": 471,
+  "store": [
+   0,
+   1,
+   0,
+   0
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1,
+     2
+    ],
+    "label": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 19,
+  "file": "Store19.obl",
+  "available": [
+   "aliceKnows",
+   "bobKnows",
+   "pooledKnown",
+   "pooledOne",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "aliceKnows",
+    "bobKnows"
+   ],
+   [
+    "bobKnows"
+   ]
+  ],
+  "jointMinimum": [
+   "aliceKnows",
+   "bobKnows"
+  ],
+  "muxes": 3,
+  "sha256": "aeb5705ef6fabc5a541439d86554a20b0d5ad5b562ac3277e907c14119eff8ac",
+  "receipt": "1087a0830dfb436ed61c9a40bbe320460c7fbe3c1f228d5838840ae1ce048d1b",
+  "judgments": 12,
+  "firstLine": 496,
+  "store": [
+   0,
+   0,
+   1,
+   2,
+   0,
+   1,
+   2
+  ],
+  "count": 3,
+  "release": [
+   {
+    "readers": [
+     0,
+     3
+    ],
+    "label": [
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     1,
+     2
+    ],
+    "label": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   1,
+   2,
+   3
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 20,
+  "file": "Store20.obl",
+  "available": [
+   "receiverIsBc",
+   "reversedSource",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "receiverIsBc",
+    "reversedSource"
+   ]
+  ],
+  "jointMinimum": [
+   "receiverIsBc",
+   "reversedSource"
+  ],
+  "muxes": 1,
+  "sha256": "d1294867e527361eee51b855b25923747ac4e7503d523c31a060b7616fbbc5ce",
+  "receipt": "3599c33865bc113e51f25a80e8e35e311d44e68e5c7d491be8664f50de29f210",
+  "judgments": 6,
+  "firstLine": 539,
+  "store": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   1,
+   3
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 21,
+  "file": "Store21.obl",
+  "available": [
+   "firstDetector",
+   "secondDetector",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "firstDetector",
+    "secondDetector"
+   ]
+  ],
+  "jointMinimum": [
+   "firstDetector",
+   "secondDetector"
+  ],
+  "muxes": 2,
+  "sha256": "d3af584661c6c1ccfecb2bc097dacab42095b87591ab1315bb3e88ff89d5f14a",
+  "receipt": "b054bdba1405736aeef11ef10182a850fdd8ab409a3278dc92787b7f2b67b8fa",
+  "judgments": 6,
+  "firstLine": 560,
+  "store": [
+   0,
+   1,
+   1,
+   0
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1
+    ],
+    "label": [
+     0,
+     1,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 22,
+  "file": "Store22.obl",
+  "available": [
+   "input",
+   "permutedOnce",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "input",
+    "permutedOnce"
+   ]
+  ],
+  "jointMinimum": [
+   "input",
+   "permutedOnce"
+  ],
+  "muxes": 2,
+  "sha256": "ed16a4253bc7b83ba6f5991ec100b6228544847890441243f68e9978cb526800",
+  "receipt": "1e9cd703c6b419cc21a9af8605378e67e349127e6b9b3ca0815370cb4175c064",
+  "judgments": 10,
+  "firstLine": 582,
+  "store": [
+   0,
+   1,
+   0,
+   1
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "label": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 23,
+  "file": "Store23.obl",
+  "available": [
+   "firingParity",
+   "firstDisplay",
+   "secondDisplay",
+   "thirdDisplay",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "firingParity",
+    "secondDisplay",
+    "thirdDisplay"
+   ]
+  ],
+  "jointMinimum": [
+   "firingParity",
+   "secondDisplay",
+   "thirdDisplay"
+  ],
+  "muxes": 4,
+  "sha256": "cb17b26d610595ed81e5cd724efe4dc0ceae42c54bf51ef2bfb7a0ece58f94bb",
+  "receipt": "a41135926ed262ea8bdd21b7ab6c10a9e763610f2f2c2c19da3a169f2b7ee1e7",
+  "judgments": 6,
+  "firstLine": 612,
+  "store": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   10
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 24,
+  "file": "Store24.obl",
+  "available": [
+   "nextAboveHalf",
+   "nextAboveThreeQuarters",
+   "presentNinths",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "nextAboveHalf",
+    "nextAboveThreeQuarters"
+   ]
+  ],
+  "jointMinimum": [
+   "nextAboveHalf",
+   "nextAboveThreeQuarters"
+  ],
+  "muxes": 4,
+  "sha256": "76b909e357d35b5f32d575511d38010d16791ee6c9b189a80555f8c6d7d97d34",
+  "receipt": "844bffff4140d4f51a443f715f4ae3de77804dfc5f9f07ac5760fd68222c387c",
+  "judgments": 10,
+  "firstLine": 639,
+  "store": [
+   0,
+   1,
+   2
+  ],
+  "count": 3,
+  "release": [
+   {
+    "readers": [
+     0,
+     1,
+     2
+    ],
+    "label": [
+     0,
+     1,
+     2
+    ],
+    "count": 3,
+    "bits": 2
+   }
+  ],
+  "clique": [
+   0,
+   1,
+   2
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 25,
+  "file": "Store25.obl",
+  "available": [
+   "siteDisagreement",
+   "siteFive",
+   "siteFour",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "siteDisagreement",
+    "siteFive"
+   ]
+  ],
+  "jointMinimum": [
+   "siteDisagreement",
+   "siteFive"
+  ],
+  "muxes": 1,
+  "sha256": "bf164da17685ec46f85f54059d38ce30c0775e821b666d28fee0cd07cf9ade69",
+  "receipt": "88c7edf13daa0152370c2f8ebdc7aac562959c91d7fe1f169c653b9866d95bb0",
+  "judgments": 8,
+  "firstLine": 676,
+  "store": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1,
+     2
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   3
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 26,
+  "file": "Store26.obl",
+  "available": [
+   "literalProfile",
+   "translation128",
+   "translation16",
+   "translation32",
+   "translation64",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "translation128",
+    "translation16",
+    "translation32",
+    "translation64"
+   ]
+  ],
+  "jointMinimum": [
+   "translation128",
+   "translation16",
+   "translation32",
+   "translation64"
+  ],
+  "muxes": 0,
+  "sha256": "a05cf4704d010979dc070ef9d686f9da13f4097e96e6109475adebfac77bcdef",
+  "receipt": "4455c8f16e3cbfd142de0a50b256ef9364904fa271fc40b5588ebd2821cb95e6",
+  "judgments": 18,
+  "firstLine": 701,
+  "store": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "count": 16,
+  "release": [
+   {
+    "readers": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "label": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "count": 16,
+    "bits": 4
+   }
+  ],
+  "clique": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 27,
+  "file": "Store27.obl",
+  "available": [
+   "occurrenceEnabled",
+   "sourceIsHubA",
+   "sourceIsHubB",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "sourceIsHubA",
+    "sourceIsHubB"
+   ],
+   [
+    "occurrenceEnabled",
+    "sourceIsHubA",
+    "sourceIsHubB"
+   ]
+  ],
+  "jointMinimum": [
+   "occurrenceEnabled",
+   "sourceIsHubA",
+   "sourceIsHubB"
+  ],
+  "muxes": 5,
+  "sha256": "9ecb63ef7b7aa5e7e47b4c49a6485e6eaa7c50cbb66793914a2d69be8325b6a6",
+  "receipt": "312eb20a069699a9a8d97f267bc09790e5c10fb3c78177f7ac03522e1d5f92ce",
+  "judgments": 10,
+  "firstLine": 776,
+  "store": [
+   0,
+   0,
+   1,
+   2,
+   2,
+   1
+  ],
+  "count": 3,
+  "release": [
+   {
+    "readers": [
+     0
+    ],
+    "label": [
+     0,
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     1,
+     2
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   1,
+   2,
+   4
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 28,
+  "file": "Store28.obl",
+  "available": [
+   "contractAccess",
+   "transposeAccess",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "acquired"
+   ],
+   [
+    "contractAccess",
+    "transposeAccess"
+   ]
+  ],
+  "jointMinimum": [
+   "contractAccess",
+   "transposeAccess",
+   "acquired"
+  ],
+  "muxes": 3,
+  "sha256": "5454c940dd839b9a6a28e88121e20b81cda6437fd8fd342c23705e1f2555fd6e",
+  "receipt": "1b7817148176fa4fbb7a9312f462880a7a25e78620252094d3400bbf8e1ba827",
+  "judgments": 10,
+  "firstLine": 813,
+  "store": [
+   0,
+   0,
+   0,
+   1,
+   2,
+   2,
+   2,
+   2
+  ],
+  "count": 3,
+  "release": [
+   {
+    "readers": [
+     0
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     1,
+     2
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   1,
+   3,
+   4
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 29,
+  "file": "Store29.obl",
+  "available": [
+   "countHigh",
+   "countLow",
+   "graphAndTotals",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "countLow"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "countLow",
+   "acquired"
+  ],
+  "muxes": 5,
+  "sha256": "998112f5e8bba8b3c699c9c70c9fcfc49ab6afacf46ef905027c21ba7f1ebb80",
+  "receipt": "d3a677795b1affc6ff0e2c044c3f756b1fd29afbb6ae8f65ce975e050d7211e7",
+  "judgments": 8,
+  "firstLine": 848,
+  "store": [
+   0,
+   1,
+   2,
+   0
+  ],
+  "count": 3,
+  "release": [
+   {
+    "readers": [
+     0
+    ],
+    "label": [
+     0,
+     1,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     1
+    ],
+    "label": [
+     0,
+     0,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1,
+   2
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 30,
+  "file": "Store30.obl",
+  "available": [
+   "bd",
+   "oldReturns",
+   "triangleABC",
+   "triangleACD",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "cda6404c0cc41cc944f01280d31b03803d0ca1498acb70762672535e813bc243",
+  "receipt": "572784afa03f030f26451ae526db7e3674491823494eb02ec47eee1d8532e9fb",
+  "judgments": 8,
+  "firstLine": 880,
+  "store": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1,
+     2
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   8
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 31,
+  "file": "Store31.obl",
+  "available": [
+   "againstA",
+   "againstC",
+   "differenceAC",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "againstC"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "againstC",
+   "acquired"
+  ],
+  "muxes": 5,
+  "sha256": "29d0a71cf17f8269e9e6e77387583ec9df3ea405a3d472daddd53f747fd332ce",
+  "receipt": "3dde18eaed8a0593893b9fc7781a7c72e46487bc61901f00e320a68ddef63494",
+  "judgments": 10,
+  "firstLine": 903,
+  "store": [
+   0,
+   0,
+   1,
+   2
+  ],
+  "count": 3,
+  "release": [
+   {
+    "readers": [
+     0
+    ],
+    "label": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     1,
+     2
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   1,
+   2,
+   3
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 32,
+  "file": "Store32.obl",
+  "available": [
+   "leftReceipt",
+   "rightReceipt",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "leftReceipt",
+    "rightReceipt"
+   ],
+   [
+    "leftReceipt",
+    "acquired"
+   ],
+   [
+    "leftReceipt",
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "leftReceipt",
+   "rightReceipt",
+   "acquired"
+  ],
+  "muxes": 8,
+  "sha256": "853449d19c97895435033c8c0b9079e8f61c27823b7f6819a8961d9ece76c3b5",
+  "receipt": "41bfbc0c56938d7951fa6d1ddee9b89cabc64283227cd1926386ee5fb15b90bd",
+  "judgments": 13,
+  "firstLine": 939,
+  "store": [
+   0,
+   1,
+   0,
+   2,
+   3
+  ],
+  "count": 4,
+  "release": [
+   {
+    "readers": [
+     0,
+     1
+    ],
+    "label": [
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     2
+    ],
+    "label": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     3
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1,
+   4
+  ],
+  "smallerRejected": [
+   [
+    [
+     0,
+     1,
+     0,
+     1,
+     2
+    ],
+    2,
+    0,
+    1
+   ],
+   [
+    [
+     0,
+     1,
+     1,
+     0,
+     2
+    ],
+    2,
+    0,
+    1
+   ]
+  ]
+ },
+ {
+  "study": 33,
+  "file": "Store33.obl",
+  "available": [
+   "againstA",
+   "againstB",
+   "againstC",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "690a04edb44f552eb7778a14c989f377555965f58a40bf0259bc9354473fa347",
+  "receipt": "d46b473a012146ffb9ebfdeaacdb8525592c29dd7328c5e393a9f25f2540b25f",
+  "judgments": 4,
+  "firstLine": 987,
+  "store": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   2,
+   3
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 34,
+  "file": "Store34.obl",
+  "available": [
+   "quaternionEndpoint",
+   "rivalEndpoint",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "quaternionEndpoint",
+    "rivalEndpoint"
+   ]
+  ],
+  "jointMinimum": [
+   "quaternionEndpoint",
+   "rivalEndpoint"
+  ],
+  "muxes": 4,
+  "sha256": "01de4b348083ac5466cf74d5100dd46b03900a41cdc9bdd0655202b6fb794582",
+  "receipt": "0ed8b9d2ce7d88f9fdf23401dc04d3c2018cfebc1a0ed84036d8b515d0011f46",
+  "judgments": 6,
+  "firstLine": 1003,
+  "store": [
+   0,
+   1,
+   0,
+   0,
+   1
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1
+    ],
+    "label": [
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 35,
+  "file": "Store35.obl",
+  "available": [
+   "firstComparison",
+   "forwardSecond",
+   "inverseSecond",
+   "lastComparison",
+   "nextReceiver",
+   "ordinarySecond",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "firstComparison",
+    "lastComparison"
+   ]
+  ],
+  "jointMinimum": [
+   "firstComparison",
+   "lastComparison"
+  ],
+  "muxes": 2,
+  "sha256": "5340e739ed6e5bc516dc87def5350b611e486f57b3779a4226780270c03d5453",
+  "receipt": "fa0381170f64f296403a8cebfe1aad5f09968d8eab011c830dc0a1c1dc8f1c22",
+  "judgments": 8,
+  "firstLine": 1029,
+  "store": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1,
+     2
+    ],
+    "label": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 36,
+  "file": "Store36.obl",
+  "available": [
+   "firstReturn",
+   "spanningReturns",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "spanningReturns"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "spanningReturns",
+   "acquired"
+  ],
+  "muxes": 6,
+  "sha256": "3235b3018ea5e4167770e126d25d1981bfe48a2fb74f47cff43c67e32c4d3717",
+  "receipt": "7d0300be22814cef5ae18fe8b1e08d6bd83d26ebc130591c765dbf667ea3def6",
+  "judgments": 8,
+  "firstLine": 1058,
+  "store": [
+   0,
+   1,
+   2,
+   2,
+   2,
+   2
+  ],
+  "count": 3,
+  "release": [
+   {
+    "readers": [
+     0
+    ],
+    "label": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     1
+    ],
+    "label": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1,
+   2
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 37,
+  "file": "Store37.obl",
+  "available": [
+   "afterBC",
+   "afterBD",
+   "afterCD",
+   "bProductive",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "afterBC"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "afterBC",
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "bb31bf3df9ab45bf48fbec7ff0de1440dedd22e2e594bdfbed5d7096ce2d3a41",
+  "receipt": "2446832a5c5e6976c128bc75b3f87024e8f7b0b41deed03e5f5aa90190e79c6f",
+  "judgments": 8,
+  "firstLine": 1094,
+  "store": [
+   0,
+   1,
+   0,
+   1,
+   2,
+   3,
+   0,
+   1
+  ],
+  "count": 4,
+  "release": [
+   {
+    "readers": [
+     0
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     1
+    ],
+    "label": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1,
+   4,
+   5
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 38,
+  "file": "Store38.obl",
+  "available": [
+   "cycleClass",
+   "moved",
+   "noRecord",
+   "swapABFlag",
+   "swapACFlag",
+   "swapBCFlag",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "moved"
+   ],
+   [
+    "cycleClass"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "cycleClass",
+   "moved",
+   "acquired"
+  ],
+  "muxes": 3,
+  "sha256": "92f92795ae5cb863fc1e7a0e836ac63e824526d801bba26f2c79db9ce2c1e011",
+  "receipt": "8db9e2c50ba361df3c870dac8e84414745e702bc8a71bfbd09b4eed6d4be6b6c",
+  "judgments": 11,
+  "firstLine": 1121,
+  "store": [
+   0,
+   1,
+   1,
+   1,
+   2,
+   3
+  ],
+  "count": 4,
+  "release": [
+   {
+    "readers": [
+     0
+    ],
+    "label": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     1
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     2
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1,
+   4,
+   5
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 39,
+  "file": "Store39.obl",
+  "available": [
+   "hdBefore",
+   "hyBefore",
+   "rdBefore",
+   "ryBefore",
+   "scratchRestoredA",
+   "scratchRestoredB",
+   "sustained",
+   "xd",
+   "xy",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "sustained"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "sustained",
+   "acquired"
+  ],
+  "muxes": 5,
+  "sha256": "0a923794e6475d600533661d8c368a15bea1dd162f7d0c9a34dabe13309a9f26",
+  "receipt": "d1cb679614c2ebf6a2e88760db25ef912807afd18319d3c424819b8f1d0f59d7",
+  "judgments": 10,
+  "firstLine": 1160,
+  "store": [
+   0,
+   1,
+   0,
+   2
+  ],
+  "count": 3,
+  "release": [
+   {
+    "readers": [
+     0,
+     1
+    ],
+    "label": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     2
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1,
+   3
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 40,
+  "file": "Store40.obl",
+  "available": [
+   "observedLinkACBD",
+   "retainedProbe",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "observedLinkACBD",
+    "retainedProbe"
+   ]
+  ],
+  "jointMinimum": [
+   "observedLinkACBD",
+   "retainedProbe"
+  ],
+  "muxes": 2,
+  "sha256": "92a399db8752f301fd998de985fe663e7f2b4205ebd477b972c7801f30e0b070",
+  "receipt": "f0de8329cf6e2fbdd6866ebace05f372dc46131cb439868f96ba944cadca9ebc",
+  "judgments": 8,
+  "firstLine": 1196,
+  "store": [
+   0,
+   1,
+   2,
+   2
+  ],
+  "count": 3,
+  "release": [
+   {
+    "readers": [
+     0,
+     1
+    ],
+    "label": [
+     0,
+     1,
+     2,
+     2
+    ],
+    "count": 3,
+    "bits": 2
+   }
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "smallerRejected": [
+   [
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    1,
+    0,
+    1
+   ]
+  ]
+ },
+ {
+  "study": 41,
+  "file": "Store41.obl",
+  "available": [
+   "positiveRecord",
+   "probeHigh",
+   "probeLow",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "0cb3b465f46fd2fed65c1b33dc52e7cdc2183230bf97830eb836249218ba5eb5",
+  "receipt": "700642d0e2d455923114c966a282830809326df14bcdc45c94eeb375c6110582",
+  "judgments": 6,
+  "firstLine": 1224,
+  "store": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   4
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 42,
+  "file": "Store42.obl",
+  "available": [
+   "leftDistinct",
+   "outerDistinct",
+   "returnedToSeed",
+   "rightDistinct",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "leftDistinct",
+    "returnedToSeed"
+   ]
+  ],
+  "jointMinimum": [
+   "leftDistinct",
+   "returnedToSeed"
+  ],
+  "muxes": 2,
+  "sha256": "e31a6c58eabf1d31e617c03151ad3ceff6ad528862258b4091988be325b6408c",
+  "receipt": "1d5cd52cf270bf396b6197b9b841eea532d6442a67769c20e05ead1ebbbd0e17",
+  "judgments": 8,
+  "firstLine": 1244,
+  "store": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1,
+     2
+    ],
+    "label": [
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   4
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 43,
+  "file": "Store43.obl",
+  "available": [
+   "edge02",
+   "edge09",
+   "edge29",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "edge02",
+    "edge09",
+    "edge29"
+   ],
+   [
+    "edge02",
+    "edge09",
+    "edge29"
+   ]
+  ],
+  "jointMinimum": [
+   "edge02",
+   "edge09",
+   "edge29"
+  ],
+  "muxes": 8,
+  "sha256": "8425d3941f32ad9afe05e027e60cfdbc176aceecb6454acebb7d377e4f2dde6e",
+  "receipt": "aa8175b32c4f4792ec66fb7629c4a1f343688b904fc3fbb24a4461ac6d3e6e30",
+  "judgments": 12,
+  "firstLine": 1271,
+  "store": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   2
+  ],
+  "count": 3,
+  "release": [
+   {
+    "readers": [
+     0,
+     1,
+     2
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     3
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   4
+  ],
+  "smallerRejected": [
+   [
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    3,
+    3,
+    7
+   ]
+  ]
+ },
+ {
+  "study": 44,
+  "file": "Store44.obl",
+  "available": [
+   "flipReported",
+   "next",
+   "nonResetReported",
+   "start",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "next",
+    "start"
+   ]
+  ],
+  "jointMinimum": [
+   "next",
+   "start"
+  ],
+  "muxes": 2,
+  "sha256": "6a72bb33b8c632b1429687e089c7d41f03d16ed9fdd8000df8450de29baafe1c",
+  "receipt": "17919c2050bbf32c6a0b085f075caa534eea2770d7030692e639cf92ce665342",
+  "judgments": 6,
+  "firstLine": 1318,
+  "store": [
+   0,
+   0,
+   1,
+   1,
+   0,
+   1
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1
+    ],
+    "label": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   2
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 45,
+  "file": "Store45.obl",
+  "available": [
+   "flippedSound",
+   "selectedSound",
+   "selectedU",
+   "selectedV",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "flippedSound",
+    "selectedU"
+   ],
+   [
+    "flippedSound",
+    "selectedSound"
+   ]
+  ],
+  "jointMinimum": [
+   "flippedSound",
+   "selectedU"
+  ],
+  "muxes": 5,
+  "sha256": "be64a91ddf1b85e69eeb7cafc149ff47385d63160177fb3451338a7e6cd7fe75",
+  "receipt": "7391210884b2258100495b78f10c244a97ff3483cffdccc1168970cb67774d07",
+  "judgments": 12,
+  "firstLine": 1342,
+  "store": [
+   0,
+   0,
+   1,
+   0,
+   2
+  ],
+  "count": 3,
+  "release": [
+   {
+    "readers": [
+     0
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     1,
+     2,
+     3
+    ],
+    "label": [
+     1,
+     1,
+     0,
+     1,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   2,
+   4
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 46,
+  "file": "Store46.obl",
+  "available": [
+   "firstCharge",
+   "secondCharge",
+   "successorWitness",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "acquired"
+   ],
+   [
+    "firstCharge",
+    "secondCharge"
+   ]
+  ],
+  "jointMinimum": [
+   "firstCharge",
+   "secondCharge",
+   "acquired"
+  ],
+  "muxes": 9,
+  "sha256": "ddad42f588e68e35364301db3a05388588590d2cf06a91a4d62a776e242d584a",
+  "receipt": "5c642a20a05c4663524bc84a59dbbb0f23149f1b78f6516ce27741b03f17b0a0",
+  "judgments": 8,
+  "firstLine": 1381,
+  "store": [
+   0,
+   0,
+   1,
+   2,
+   1,
+   2,
+   0,
+   0
+  ],
+  "count": 3,
+  "release": [
+   {
+    "readers": [
+     0
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     1
+    ],
+    "label": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   2,
+   3
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 47,
+  "file": "Store47.obl",
+  "available": [
+   "crossX",
+   "crossZ",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "crossX",
+    "crossZ"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "crossX",
+   "crossZ",
+   "acquired"
+  ],
+  "muxes": 3,
+  "sha256": "25eac63b0658b25f7d581268ce4025d782ddc7cc000177cb5a0bafdd8de84764",
+  "receipt": "1d28412a5a8734714017a75e5a3fc1509ef1ad18b223be1848989a2c50bb1417",
+  "judgments": 8,
+  "firstLine": 1419,
+  "store": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   2,
+   0,
+   3,
+   0,
+   0,
+   2,
+   3,
+   0,
+   2,
+   2,
+   1
+  ],
+  "count": 4,
+  "release": [
+   {
+    "readers": [
+     0
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     1
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   2,
+   3,
+   7,
+   10
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 48,
+  "file": "Store48.obl",
+  "available": [
+   "carrier_after",
+   "carrier_before",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "carrier_after",
+    "carrier_before"
+   ]
+  ],
+  "jointMinimum": [
+   "carrier_after",
+   "carrier_before"
+  ],
+  "muxes": 2,
+  "sha256": "8462c9e33268a4bee227771d2b4f22d23366db4e2de40ba10424b1aed2d4f6e5",
+  "receipt": "865dc6da735bc8850053f67d766248c29c7471087025b1ee222fadf635868228",
+  "judgments": 6,
+  "firstLine": 1450,
+  "store": [
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1
+    ],
+    "label": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   2
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 49,
+  "file": "Store49.obl",
+  "available": [
+   "rightGate",
+   "widerDifference",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "rightGate",
+    "widerDifference"
+   ]
+  ],
+  "jointMinimum": [
+   "rightGate",
+   "widerDifference"
+  ],
+  "muxes": 3,
+  "sha256": "b11b54e8f34f4509f044b6c56c1733cd71cbc133c4c57cf2d71f97cc2b3b5426",
+  "receipt": "01989ba6b1784e603fa19b7362f128a55c0c628eec850fe7f1110af4736d764c",
+  "judgments": 8,
+  "firstLine": 1472,
+  "store": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1,
+     2
+    ],
+    "label": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   3
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 50,
+  "file": "Store50.obl",
+  "available": [
+   "before_left",
+   "distinction",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "96d6916f81b3f580381e75710f6703e2a843a281e0e9c3e80e3e0736c231a129",
+  "receipt": "31eb3a41230b2bf8cd2aa8d8f1fb8ed0c67dbc1a3a21b790f052b996351fff3c",
+  "judgments": 6,
+  "firstLine": 1502,
+  "store": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   0
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1
+    ],
+    "label": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 51,
+  "file": "Store51.obl",
+  "available": [
+   "atSix",
+   "atTen",
+   "atThirty",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "atSix",
+    "atTen",
+    "atThirty"
+   ]
+  ],
+  "jointMinimum": [
+   "atSix",
+   "atTen",
+   "atThirty"
+  ],
+  "muxes": 2,
+  "sha256": "c944fb1b509763cdcda2cec8eaab88798b2f0996df9b8b4e39deb31823afc816",
+  "receipt": "fbc47b030c7bce0d283f61f42f46e5e988cbb456949f08306beef3d4cf308bad",
+  "judgments": 10,
+  "firstLine": 1522,
+  "store": [
+   0,
+   1,
+   1,
+   1
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "label": [
+     0,
+     1,
+     1,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 52,
+  "file": "Store52.obl",
+  "available": [
+   "spacingEight",
+   "spacingSeven",
+   "spacingSix",
+   "spacingThree",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "spacingEight",
+    "spacingSeven",
+    "spacingSix",
+    "spacingThree"
+   ]
+  ],
+  "jointMinimum": [
+   "spacingEight",
+   "spacingSeven",
+   "spacingSix",
+   "spacingThree"
+  ],
+  "muxes": 3,
+  "sha256": "7c6f9943533e62cb3eac3b2d7619c09d8a992d9131b4b975d6f24a68f9a5dddf",
+  "receipt": "f80dd891fa2060d1e83e097d1e4a28311509c65a763b9e747fc25c0d8c499c63",
+  "judgments": 12,
+  "firstLine": 1556,
+  "store": [
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "label": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 53,
+  "file": "Store53.obl",
+  "available": [
+   "emittedFirstIsB",
+   "emittedSecondIsB",
+   "firstIsB",
+   "pendingA",
+   "pendingB",
+   "secondIsB",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "firstIsB",
+    "secondIsB"
+   ],
+   [
+    "pendingB"
+   ]
+  ],
+  "jointMinimum": [
+   "firstIsB",
+   "pendingB",
+   "secondIsB"
+  ],
+  "muxes": 4,
+  "sha256": "836a1cfb7f3a91814fa288bd6c21b306aafbd926c15406dda154b9abed75b49e",
+  "receipt": "0e3eba3a8486c786b3842daeeceebe6a15b516663b8ebad7e51a1b594d5357a6",
+  "judgments": 12,
+  "firstLine": 1597,
+  "store": [
+   0,
+   1,
+   0,
+   1,
+   2,
+   3
+  ],
+  "count": 4,
+  "release": [
+   {
+    "readers": [
+     0,
+     2,
+     3
+    ],
+    "label": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     1
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1,
+   4,
+   5
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 54,
+  "file": "Store54.obl",
+  "available": [
+   "alternating",
+   "implementation",
+   "repeatRecord",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "alternating",
+    "implementation"
+   ]
+  ],
+  "jointMinimum": [
+   "alternating",
+   "implementation"
+  ],
+  "muxes": 2,
+  "sha256": "09a6f08b6882258e5e2370d729f97b7742d0a45f9606e54ba477b7eab0526cc9",
+  "receipt": "d027da31ac01d37479f2f8513e4fe7fc1e1ba973c3608fba157d2ad5bc37c95a",
+  "judgments": 8,
+  "firstLine": 1637,
+  "store": [
+   0,
+   0,
+   1,
+   0
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1,
+     2
+    ],
+    "label": [
+     0,
+     0,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   2
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 55,
+  "file": "Store55.obl",
+  "available": [
+   "entry",
+   "role",
+   "segment",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "role"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "role",
+   "acquired"
+  ],
+  "muxes": 5,
+  "sha256": "b14fc021dd6bba20a1125782ad11eae3186fd10fe80c5cce0c192c7199604029",
+  "receipt": "9fe46d9d6b7a61960d424aa0c29f6e7d1dd79e565d288e3383128f643db41e24",
+  "judgments": 8,
+  "firstLine": 1663,
+  "store": [
+   0,
+   1,
+   2,
+   0,
+   0
+  ],
+  "count": 3,
+  "release": [
+   {
+    "readers": [
+     0
+    ],
+    "label": [
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     1
+    ],
+    "label": [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1,
+   2
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 56,
+  "file": "Store56.obl",
+  "available": [
+   "finalAnswer",
+   "localTurn",
+   "sharedTitle",
+   "sourceSession",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "sourceSession"
+   ],
+   [
+    "finalAnswer",
+    "localTurn",
+    "sourceSession"
+   ]
+  ],
+  "jointMinimum": [
+   "finalAnswer",
+   "localTurn",
+   "sourceSession"
+  ],
+  "muxes": 4,
+  "sha256": "59b12b0e687b44e0e75ec3bb320c9122985e0894889599ac07c5581cc2709559",
+  "receipt": "52cba1c9906aad41bf6b11eeb0f774aefe8ba9b01092d5f0d69fbab8dc318a4a",
+  "judgments": 12,
+  "firstLine": 1700,
+  "store": [
+   0,
+   1,
+   1,
+   0,
+   2,
+   3,
+   3,
+   2
+  ],
+  "count": 4,
+  "release": [
+   {
+    "readers": [
+     0
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     1,
+     2,
+     3
+    ],
+    "label": [
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1,
+   4,
+   5
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 57,
+  "file": "Store57.obl",
+  "available": [
+   "afterALeftNegative",
+   "afterALeftPositive",
+   "afterBRightNegative",
+   "afterBRightPositive",
+   "nowNegative",
+   "nowPositive",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "afterALeftPositive"
+   ],
+   [
+    "afterALeftNegative",
+    "nowNegative",
+    "nowPositive"
+   ]
+  ],
+  "jointMinimum": [
+   "afterALeftPositive",
+   "afterBRightNegative",
+   "afterBRightPositive"
+  ],
+  "muxes": 3,
+  "sha256": "619b2b503983bf4526528a90637ad11e5d89eea2e6c1885d39feb9bfe56b7c7e",
+  "receipt": "2d408895db244d753fa2e58b731d9fc5859822fc9ec9dd27f447e904503e142f",
+  "judgments": 12,
+  "firstLine": 1748,
+  "store": [
+   0,
+   1,
+   0,
+   2,
+   3,
+   2,
+   2,
+   3,
+   2
+  ],
+  "count": 4,
+  "release": [
+   {
+    "readers": [
+     0,
+     1
+    ],
+    "label": [
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     2,
+     3
+    ],
+    "label": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 58,
+  "file": "Store58.obl",
+  "available": [
+   "probe12",
+   "probe15",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "probe15"
+   ],
+   [
+    "probe12",
+    "probe15"
+   ]
+  ],
+  "jointMinimum": [
+   "probe12",
+   "probe15"
+  ],
+  "muxes": 3,
+  "sha256": "6e7be44da4b88766b80619cf78d7c240287d596dfd44945e08118ec88f85d4dc",
+  "receipt": "da1a3715ca4a94d5ffbdfaaaf3cf4d0ac9e6836f0cf2455dec104c188beba308",
+  "judgments": 10,
+  "firstLine": 1789,
+  "store": [
+   0,
+   1,
+   2,
+   1
+  ],
+  "count": 3,
+  "release": [
+   {
+    "readers": [
+     0
+    ],
+    "label": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     1,
+     2
+    ],
+    "label": [
+     0,
+     0,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1
+  ],
+  "smallerRejected": [
+   [
+    [
+     0,
+     1,
+     1,
+     0
+    ],
+    1,
+    2,
+    3
+   ]
+  ]
+ },
+ {
+  "study": 59,
+  "file": "Store59.obl",
+  "available": [
+   "firstCanAnswer",
+   "pooledAnswer",
+   "secondCanAnswer",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "firstCanAnswer"
+   ],
+   [
+    "secondCanAnswer"
+   ]
+  ],
+  "jointMinimum": [
+   "firstCanAnswer",
+   "secondCanAnswer"
+  ],
+  "muxes": 2,
+  "sha256": "d45c962ebcfbdccabe753858bfad24ea732994677609f88bb413bef89fe1bd68",
+  "receipt": "3064909a8f1e4502f95b67e47784189dfe18ba5d24c89817945994db9a0a316b",
+  "judgments": 12,
+  "firstLine": 1822,
+  "store": [
+   0,
+   1,
+   2
+  ],
+  "count": 3,
+  "release": [
+   {
+    "readers": [
+     0,
+     3
+    ],
+    "label": [
+     0,
+     1,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     1,
+     2
+    ],
+    "label": [
+     0,
+     1,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   0,
+   1,
+   2
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 60,
+  "file": "Store60.obl",
+  "available": [
+   "privateFlag",
+   "publicReport",
+   "retainedQubits",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "privateFlag",
+    "publicReport"
+   ]
+  ],
+  "jointMinimum": [
+   "privateFlag",
+   "publicReport"
+  ],
+  "muxes": 1,
+  "sha256": "dffcaffb6a6aea356b0426add9a7d86a9c67f545a09bec714729715c583e691c",
+  "receipt": "2cbbc6ecf8cb764b0f763578cfe3cd896b67f5767abf8fb4fd0f80c667fd4949",
+  "judgments": 8,
+  "firstLine": 1858,
+  "store": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "count": 2,
+  "release": [
+   {
+    "readers": [
+     0,
+     1,
+     2
+    ],
+    "label": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   1,
+   3
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 61,
+  "file": "Store61.obl",
+  "available": [
+   "calibration",
+   "production",
+   "singleTurn",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "calibration",
+    "production"
+   ],
+   [
+    "calibration",
+    "singleTurn"
+   ]
+  ],
+  "jointMinimum": [
+   "calibration",
+   "production",
+   "singleTurn"
+  ],
+  "muxes": 4,
+  "sha256": "c932e3937f59533c521f84548c9bf9165b166963604d0cd1acdaf0931e9a27cd",
+  "receipt": "2bcc04b74a6fb521f6462340726ff46caea1cc9cde4b2a4c6ecf73e0982ac39b",
+  "judgments": 12,
+  "firstLine": 1883,
+  "store": [
+   0,
+   1,
+   0,
+   2
+  ],
+  "count": 3,
+  "release": [
+   {
+    "readers": [
+     0
+    ],
+    "label": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "count": 2,
+    "bits": 1
+   },
+   {
+    "readers": [
+     1,
+     2,
+     3
+    ],
+    "label": [
+     0,
+     1,
+     0,
+     1
+    ],
+    "count": 2,
+    "bits": 1
+   }
+  ],
+  "clique": [
+   1,
+   2,
+   3
+  ],
+  "smallerRejected": []
+ },
+ {
+  "study": 62,
+  "file": "Store62.obl",
+  "available": [
+   "firstEndpoint",
+   "pairedCoincidence",
+   "secondEndpoint",
+   "shuffledCoincidence",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "firstEndpoint",
+    "pairedCoincidence",
+    "secondEndpoint"
+   ]
+  ],
+  "jointMinimum": [
+   "firstEndpoint",
+   "pairedCoincidence",
+   "secondEndpoint"
+  ],
+  "muxes": 7,
+  "sha256": "134b681cfb56b020dc97cf17951867e5a21d1e225ccce52e7aa0f445cdedca47",
+  "receipt": "875511ae273218011b60ff0ad2d7c6870f48c14348171d5eac86c5544a02ea90",
+  "judgments": 10,
+  "firstLine": 1925,
+  "store": [
+   0,
+   1,
+   1,
+   0,
+   2,
+   3
+  ],
+  "count": 4,
+  "release": [
+   {
+    "readers": [
+     0,
+     1,
+     2
+    ],
+    "label": [
+     1,
+     0,
+     0,
+     1,
+     2,
+     3
+    ],
+    "count": 4,
+    "bits": 2
+   }
+  ],
+  "clique": [
+   1,
+   3,
+   4,
+   5
+  ],
+  "smallerRejected": []
+ }
+]

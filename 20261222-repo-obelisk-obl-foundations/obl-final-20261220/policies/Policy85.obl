@@ -1,0 +1,35 @@
+model Query85 { case [r0,r1,r2,r3,r4,r5,r6,r7] }
+read unit = [1,1,1,1,1,1,1,1]
+read nilBit = other(unit,unit)
+read e01 = [0,0,0,0,0,0,0,0]
+read e02 = [1,1,0,0,1,0,0,1]
+read e03 = [1,0,0,1,0,0,1,1]
+read e04 = [0,1,1,1,0,1,0,1]
+read e12 = [1,1,1,1,1,1,1,1]
+read e13 = [0,1,1,0,1,1,0,0]
+read e14 = [1,1,1,0,0,1,0,1]
+read e23 = [1,1,1,1,1,1,1,1]
+read e24 = [0,1,0,1,1,1,1,0]
+read e34 = [1,1,1,1,1,1,1,1]
+read v13 = change(e12,e02)
+read v14 = other(e01,v13)
+read v15 = other(e01,e02)
+read v16 = change(e12,v15)
+read v17 = other(e02,v16)
+read v18 = change(e12,e23)
+read v19 = other(e13,v18)
+read v20 = other(e13,e23)
+read v21 = change(e12,v20)
+read v22 = other(e23,v21)
+read v23 = change(e12,e24)
+read v24 = other(e14,v23)
+read v25 = other(e14,e24)
+read v26 = change(e12,v25)
+read v27 = other(e24,v26)
+read v28 = change(unit,v22)
+read v29 = other(unit,v22)
+read resultBit = v29
+read recorded = [unit,v28]
+prove force(unit,1,other(resultBit,e03),0)
+prove covers(recorded,e03)
+prove covers(e03,recorded)

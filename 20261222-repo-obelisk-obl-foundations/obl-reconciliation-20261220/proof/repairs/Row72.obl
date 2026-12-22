@@ -1,0 +1,20 @@
+model Repair72 { case [w0,w1,w2,w3,w4,w5,w6,w7,w8,w9,w10,w11,w12,w13,w14,w15] }
+read ax = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1]
+read xb = [0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,1]
+read ay = [0,0,1,1,0,0,1,1,0,0,1,1,0,0,1,1]
+read yb = [0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]
+read unit = [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+read zFirst = change(ax,xb)
+read zSecond = change(ay,yb)
+read existsBit = other(other(zFirst,zSecond),change(zFirst,zSecond))
+read firstWins = zFirst
+read secondWins = change(zSecond,other(unit,zFirst))
+read absent = other(unit,existsBit)
+read errexistsBit = other(existsBit,[0,0,0,1,0,0,0,1,0,0,0,1,1,1,1,1])
+prove force(unit,1,errexistsBit,0)
+read errfirstWins = other(firstWins,[0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1])
+prove force(unit,1,errfirstWins,0)
+read errsecondWins = other(secondWins,[0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0])
+prove force(unit,1,errsecondWins,0)
+read errabsent = other(absent,[1,1,1,0,1,1,1,0,1,1,1,0,0,0,0,0])
+prove force(unit,1,errabsent,0)

@@ -1,0 +1,135 @@
+# Obelisk v6 CI.
+# Two live Lake packages: the core package (core/, no `require`, Lean core only) and the root
+# package, which requires it by path and adds the Mathlib layer.
+# Four jobs:
+#   core       the core package alone: lake build in core/ with no Mathlib cache and nothing at the
+#              root built or fetched. This is the proof that the core package needs no Mathlib.
+#   build      layer order, WALL.md freshness, hash lock on the primitives, lake build at the root
+#              (every guard file of both packages), lake build in core/, source audit, checkdecls
+#   kernel     lake check at the root: export + replay through the kernel of everything the root
+#              package imports, the whole core package included; standard axioms only (needs
+#              Linux bwrap)
+#   blueprint  leanblueprint web + checkdecls; uploads the site as an artifact (no Pages deploy)
+name: v6 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      paranoid:
+        description: "Also run the external kernels bundled with Lean (lake check --paranoid)"
+        type: boolean
+        default: false
+
+concurrency:
+  # A push to main gets a group of its own, named by its head commit, so a later push never
+  # cancels or displaces its run: the head commit of every push to main gets a full kernel replay.
+  # Pull requests and manual runs keep one run per ref; there a newer run cancels the older one.
+  group: ${{ github.workflow }}-${{ github.event_name == 'push' && github.sha || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    name: Core package alone (no Mathlib)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: The core package requires nothing (lakefile, manifest, imports)
+        run: |
+          python3 scripts/layers.py
+          python3 -m tools.obelisk packages
+          if grep -n '^\[\[require\]\]' core/lakefile.toml; then echo "core/lakefile.toml has a require"; exit 1; fi
+          python3 -c "import json; p = json.load(open('core/lake-manifest.json'))['packages']; assert p == [], p"
+
+      - name: Obelisk primitives (hash lock)
+        run: bash scripts/check_primitives.sh
+
+      - name: Build the core package (no Mathlib cache; nothing at the root is built or fetched)
+        uses: leanprover/lean-action@v1.7.1
+        with:
+          lake-package-directory: core
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: false
+
+      - name: No dependency was fetched and the manifest is unchanged
+        run: |
+          test ! -e core/.lake/packages
+          test ! -e .lake/packages
+          git diff --exit-code -- core/lake-manifest.json
+
+  build:
+    name: Build, guardrails, audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Layer order (imports, core-only layers, the core package stands alone, guard coverage)
+        run: python3 scripts/layers.py
+
+      - name: WALL.md is up to date with the guard files
+        run: python3 scripts/wall.py --check
+
+      - name: Obelisk primitives (hash lock)
+        run: bash scripts/check_primitives.sh
+
+      - name: Build (Mathlib cache, lake build at the root incl. every guard file of both packages)
+        uses: leanprover/lean-action@v1.7.1
+        with:
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: true
+
+      - name: Core package default targets (its modules are already built by the step above)
+        run: cd core && lake build
+
+      - name: Source audit (axiom / sorry / escape hatches)
+        run: python3 scripts/audit.py
+
+      - name: Blueprint names exist (checkdecls)
+        run: |
+          python3 scripts/lean_decls.py
+          lake exe checkdecls blueprint/lean_decls
+
+  kernel:
+    name: Kernel replay (lake check)
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build first (lake check needs lake-manifest.json and a prior build)
+        uses: leanprover/lean-action@v1.7.1
+        with:
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: true
+
+      - name: Install bubblewrap and allow unprivileged user namespaces
+        # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor; bwrap needs them.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          bwrap --version
+
+      # The sandbox lets `lake check` write only `.lake` of the folder it runs in. Both packages
+      # build into the root's `.lake/build`, so the check is run at the root. It exports everything
+      # the root package's default targets import: `Guardrails.lean` imports every guard file of
+      # both packages, so every module of the core package is replayed here too.
+      - name: lake check (root package, the core package included)
+        run: |
+          if [ "${{ inputs.paranoid }}" = "true" ]; then
+            lake check --paranoid
+          else
+            lake check
+          fi

@@ -1,0 +1,1677 @@
+[
+ {
+  "study": 1,
+  "file": "Encode01.obl",
+  "available": [
+   "compatibility",
+   "repeatedOccurrence",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "compatibility",
+    "repeatedOccurrence"
+   ]
+  ],
+  "jointMinimum": [
+   "compatibility",
+   "repeatedOccurrence"
+  ],
+  "muxes": 2,
+  "sha256": "be1204d174a7bc28863620a7f658b84cf896b2736666c13117e14303b68d04e6",
+  "receipt": "51dcfe7d672e6752ae5a372822f2418de2d0d188712646372c13b989ca2619d9",
+  "judgments": 1,
+  "firstLine": 4
+ },
+ {
+  "study": 2,
+  "file": "Encode02.obl",
+  "available": [
+   "firstAdjacent",
+   "firstThenSecond",
+   "secondAdjacent",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "firstThenSecond"
+   ],
+   [
+    "firstAdjacent",
+    "firstThenSecond",
+    "secondAdjacent",
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "firstAdjacent",
+   "firstThenSecond",
+   "secondAdjacent",
+   "acquired"
+  ],
+  "muxes": 3,
+  "sha256": "59dac8c1d48070a9cd1b36965dcb2ae70b91938b4b51faeb9cfd90ac20b88007",
+  "receipt": "414ff1ef37fa7ea551101500c51d18aeef1e941a8a2d4d9fd4af5dcdcf6d9d47",
+  "judgments": 2,
+  "firstLine": 15
+ },
+ {
+  "study": 3,
+  "file": "Encode03.obl",
+  "available": [
+   "current",
+   "world",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "current"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "current",
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "74ccf6bd140e5836b237fbdc2b0491b258cda8543349ce030b1365c51e0fd0b9",
+  "receipt": "89f392b3329f5635c07d4bd24f0104e152ecbc22f9ac2d3e0a930a5b031eb0a4",
+  "judgments": 2,
+  "firstLine": 32
+ },
+ {
+  "study": 4,
+  "file": "Encode04.obl",
+  "available": [
+   "pooled",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "acquired"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "acquired"
+  ],
+  "muxes": 1,
+  "sha256": "bbcdbcbaa2496cf70feffe6a0693b2c62eb04e29a52ecb10d787841be77bb288",
+  "receipt": "db5c9dc70459aff3c1089aba4a17f97ac5f654542ee30248b2b3f8b58a34e833",
+  "judgments": 2,
+  "firstLine": 44
+ },
+ {
+  "study": 5,
+  "file": "Encode05.obl",
+  "available": [
+   "atMostFour",
+   "atMostOne",
+   "atMostThree",
+   "atMostTwo",
+   "atMostZero",
+   "lowCountBit",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "atMostFour",
+    "atMostOne",
+    "atMostThree",
+    "lowCountBit"
+   ]
+  ],
+  "jointMinimum": [
+   "atMostFour",
+   "atMostOne",
+   "atMostThree",
+   "lowCountBit"
+  ],
+  "muxes": 3,
+  "sha256": "eca7bb6ac4c12e9c21d63b70837319443e00e751f3d82e82affa71081cfe5f08",
+  "receipt": "e4f488afea806b4ca3b56dbce2b8eb4a89633adae16a99627cb63768df20e444",
+  "judgments": 1,
+  "firstLine": 57
+ },
+ {
+  "study": 6,
+  "file": "Encode06.obl",
+  "available": [
+   "incidenceAfterOne",
+   "incidenceAfterThree",
+   "incidenceAfterTwo",
+   "incidenceNow",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "3e853f7daf2590578ddae2f492217c39ab29f9f58a5af58f068fca9eea73d348",
+  "receipt": "be34889a2d9c23a8251b0d0a8c9fff5b3cc964fddc1fc4287ba43aa95c02c270",
+  "judgments": 1,
+  "firstLine": 71
+ },
+ {
+  "study": 7,
+  "file": "Encode07.obl",
+  "available": [
+   "XQ",
+   "XY",
+   "XZ",
+   "YQ",
+   "YZ",
+   "ZQ",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "e52813bdbf5f906d2f1ddf5e58ef03e589a3eea259037eb268ac8cbb3ab79aba",
+  "receipt": "60f144dce4c318cf50ef62c96f7c22efa91797214cce691e348647c2b7c14761",
+  "judgments": 1,
+  "firstLine": 79
+ },
+ {
+  "study": 8,
+  "file": "Encode08.obl",
+  "available": [
+   "contact",
+   "otherParent",
+   "restricted",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "otherParent",
+    "restricted"
+   ]
+  ],
+  "jointMinimum": [
+   "otherParent",
+   "restricted"
+  ],
+  "muxes": 1,
+  "sha256": "5b48f2135142ac04ac4e54e6e0c883d980c56fbd206dafba18e7338652b66994",
+  "receipt": "8a2b9d11f1bb584a33e949a064aabfb1d284f19f0c7e2ab30e5051600334b3a3",
+  "judgments": 1,
+  "firstLine": 87
+ },
+ {
+  "study": 9,
+  "file": "Encode09.obl",
+  "available": [
+   "highMismatch",
+   "leftHigh",
+   "leftLow",
+   "lowMismatch",
+   "rightHigh",
+   "rightLow",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "highMismatch",
+    "lowMismatch"
+   ]
+  ],
+  "jointMinimum": [
+   "highMismatch",
+   "lowMismatch"
+  ],
+  "muxes": 1,
+  "sha256": "cc903c711a9df35e119802927552a0733a42fa03a8f0d5254784eb70f7b7cdb6",
+  "receipt": "61c081edf038eaa03a0c00631bd7485a8a3314109a995bb90869bb883918a87d",
+  "judgments": 1,
+  "firstLine": 97
+ },
+ {
+  "study": 10,
+  "file": "Encode10.obl",
+  "available": [
+   "support",
+   "verdicts",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "support"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "support",
+   "acquired"
+  ],
+  "muxes": 1,
+  "sha256": "fb87ddb049e4f5097ccf9f219c05802b33c3cd29c8595cb6fba0e660f0bdd730",
+  "receipt": "cadcb268d749bd9c7b57b37f73508a5e7248d4b418966ebe1e4452ac0eeda998",
+  "judgments": 2,
+  "firstLine": 107
+ },
+ {
+  "study": 11,
+  "file": "Encode11.obl",
+  "available": [
+   "nextA",
+   "nextB",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "387f59ea94296351f48addddf9a5cb2997babf6c320628d78a1d4afba4331af2",
+  "receipt": "ce438c3d9a3f70ddbf1ffcdc823ce6a0d00ebeab0064dc5e856fa7571fa73790",
+  "judgments": 1,
+  "firstLine": 121
+ },
+ {
+  "study": 12,
+  "file": "Encode12.obl",
+  "available": [
+   "dataBit",
+   "firingRecord",
+   "press",
+   "referenceLink",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "firingRecord"
+   ],
+   [
+    "firingRecord",
+    "press"
+   ]
+  ],
+  "jointMinimum": [
+   "firingRecord",
+   "press"
+  ],
+  "muxes": 2,
+  "sha256": "3c375b309ebaf13df52cf84db241ccfce54060bc8c7a1bd20bc67f777cba3339",
+  "receipt": "9f81338ffb2f749775469104759704ab4e6bb175fabc0237329c60c626651baa",
+  "judgments": 2,
+  "firstLine": 129
+ },
+ {
+  "study": 13,
+  "file": "Encode13.obl",
+  "available": [
+   "centralEdge",
+   "leftArmDirection",
+   "rightArmDirection",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "leftArmDirection",
+    "rightArmDirection"
+   ]
+  ],
+  "jointMinimum": [
+   "leftArmDirection",
+   "rightArmDirection"
+  ],
+  "muxes": 2,
+  "sha256": "e158d563ba4586283259d4e4cfc07739d99229347acc9de09939932cf3d19dde",
+  "receipt": "2690e0c436c4ad22d1875cce9d474e2da03e855f6613d291e47fdb9c61ef10da",
+  "judgments": 1,
+  "firstLine": 143
+ },
+ {
+  "study": 14,
+  "file": "Encode14.obl",
+  "available": [
+   "nextBoundary",
+   "siteZero",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "d6a8457334501c9f8e4f3e7ee8ac44d666bb1baeb5fcac11ba961ff7f56a5d18",
+  "receipt": "de07db3e43cb9b3510709a32daf9b8a462a5a7dcce895bc4ba392bdb1e4d4df3",
+  "judgments": 1,
+  "firstLine": 154
+ },
+ {
+  "study": 15,
+  "file": "Encode15.obl",
+  "available": [
+   "asymmetric",
+   "bothTurn",
+   "turnForOddA",
+   "turnForOddB",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "asymmetric",
+    "bothTurn"
+   ]
+  ],
+  "jointMinimum": [
+   "asymmetric",
+   "bothTurn"
+  ],
+  "muxes": 1,
+  "sha256": "a5002bb1cac900b525c824da0e366790d05822321ef072c6d138cd644e800338",
+  "receipt": "f0c32f1f738eb3a598efd7355c301eb2ac53fb0277903a19dc2b1a0677ad848b",
+  "judgments": 1,
+  "firstLine": 162
+ },
+ {
+  "study": 16,
+  "file": "Encode16.obl",
+  "available": [
+   "drawOneOptimal",
+   "legalRead",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "drawOneOptimal"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "drawOneOptimal",
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "40e62c6a207528e952ba494a4426d469ac535f017e04eeccb1ee3f4766bb9b61",
+  "receipt": "d7b379def569b3f834197c3c096aee48f6ea826fb9baa5cc0a8ff98e30024268",
+  "judgments": 2,
+  "firstLine": 172
+ },
+ {
+  "study": 17,
+  "file": "Encode17.obl",
+  "available": [
+   "tile14",
+   "tile15",
+   "tile18",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "tile14",
+    "tile18"
+   ]
+  ],
+  "jointMinimum": [
+   "tile14",
+   "tile18"
+  ],
+  "muxes": 1,
+  "sha256": "cb46ee0f66757931f0bebb24abea36091545a95ac10a0c3343091055380ce4d5",
+  "receipt": "36cb42386b661695b995f5aa7e440b311379323669b0663ea394ac89820915a0",
+  "judgments": 1,
+  "firstLine": 184
+ },
+ {
+  "study": 18,
+  "file": "Encode18.obl",
+  "available": [
+   "couplingOn",
+   "laterWindow",
+   "radialDepthOne",
+   "radialDepthThree",
+   "verticalDepthFive",
+   "verticalDepthSeven",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "couplingOn",
+    "laterWindow"
+   ]
+  ],
+  "jointMinimum": [
+   "couplingOn",
+   "laterWindow"
+  ],
+  "muxes": 1,
+  "sha256": "ce3c211f00656ccc0093dc339abb02f966e6fbde72c8a056011da31557e51f41",
+  "receipt": "f8e19ed84b60e1982976dd642776658564f7200d88c49f4810a894f7f567e8b7",
+  "judgments": 1,
+  "firstLine": 194
+ },
+ {
+  "study": 19,
+  "file": "Encode19.obl",
+  "available": [
+   "aliceKnows",
+   "bobKnows",
+   "pooledKnown",
+   "pooledOne",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "aliceKnows",
+    "bobKnows"
+   ],
+   [
+    "bobKnows"
+   ]
+  ],
+  "jointMinimum": [
+   "aliceKnows",
+   "bobKnows"
+  ],
+  "muxes": 1,
+  "sha256": "67dd399e9db09b776d9eafe8934201a10da6ea8fc1382080f277a62d7745e1e1",
+  "receipt": "a9f763ddcc6f04bbd8d2ee08bdabe6ffcc9bcaf6580821d426d8aa4e313b2a8f",
+  "judgments": 2,
+  "firstLine": 204
+ },
+ {
+  "study": 20,
+  "file": "Encode20.obl",
+  "available": [
+   "receiverIsBc",
+   "reversedSource",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "receiverIsBc",
+    "reversedSource"
+   ]
+  ],
+  "jointMinimum": [
+   "receiverIsBc",
+   "reversedSource"
+  ],
+  "muxes": 1,
+  "sha256": "66b0288c46885f7034e4ec0bb1ddbb7e344851221c2570b9cfb3a205a8d2de3e",
+  "receipt": "584dd6d9a8742210ee9b6d73cf3d6a29801a9dc3536fea24742cc131a660fec6",
+  "judgments": 1,
+  "firstLine": 217
+ },
+ {
+  "study": 21,
+  "file": "Encode21.obl",
+  "available": [
+   "firstDetector",
+   "secondDetector",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "firstDetector",
+    "secondDetector"
+   ]
+  ],
+  "jointMinimum": [
+   "firstDetector",
+   "secondDetector"
+  ],
+  "muxes": 2,
+  "sha256": "0ee3e7c94ec8d07a1b148c4a55d98af8dd6443dc96d8c4d4035d87e8bf5b0275",
+  "receipt": "a5ac55e19722d1a5b921f89b06e84d9b7eaf836339e2823c84e12b53dc2c6f7c",
+  "judgments": 1,
+  "firstLine": 227
+ },
+ {
+  "study": 22,
+  "file": "Encode22.obl",
+  "available": [
+   "input",
+   "permutedOnce",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "input",
+    "permutedOnce"
+   ]
+  ],
+  "jointMinimum": [
+   "input",
+   "permutedOnce"
+  ],
+  "muxes": 2,
+  "sha256": "468c3cc2902c62651f61adf49dce0b9cca7b83edc9c0258d257f4584b9ee0e2f",
+  "receipt": "bc642562f4c04324c84ea23f0c6914d476fa2635ef0548af8a3b3479b45e17b9",
+  "judgments": 1,
+  "firstLine": 238
+ },
+ {
+  "study": 23,
+  "file": "Encode23.obl",
+  "available": [
+   "firingParity",
+   "firstDisplay",
+   "secondDisplay",
+   "thirdDisplay",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "firingParity",
+    "secondDisplay",
+    "thirdDisplay"
+   ]
+  ],
+  "jointMinimum": [
+   "firingParity",
+   "secondDisplay",
+   "thirdDisplay"
+  ],
+  "muxes": 4,
+  "sha256": "f1f2837d57a2cab78fe5997eb66354e988412227f912abb18958acf1acf7d6b1",
+  "receipt": "96bb1979eecbb7881a2c6d7e7ece61a25a14db08086be39a1e19b23fa64168f0",
+  "judgments": 1,
+  "firstLine": 249
+ },
+ {
+  "study": 24,
+  "file": "Encode24.obl",
+  "available": [
+   "nextAboveHalf",
+   "nextAboveThreeQuarters",
+   "presentNinths",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "nextAboveHalf",
+    "nextAboveThreeQuarters"
+   ]
+  ],
+  "jointMinimum": [
+   "nextAboveHalf",
+   "nextAboveThreeQuarters"
+  ],
+  "muxes": 3,
+  "sha256": "8ac72120a1a7e7e3a0e8088e0d27d57f401eefa65ad052f8f467b77cb96b0329",
+  "receipt": "c971551983f9892347b7c99aec46d2812be5dd7634ea84a5586af0914c35f199",
+  "judgments": 2,
+  "firstLine": 263
+ },
+ {
+  "study": 25,
+  "file": "Encode25.obl",
+  "available": [
+   "siteDisagreement",
+   "siteFive",
+   "siteFour",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "siteDisagreement",
+    "siteFive"
+   ]
+  ],
+  "jointMinimum": [
+   "siteDisagreement",
+   "siteFive"
+  ],
+  "muxes": 1,
+  "sha256": "19243a4c7d580af53e9d20364cd3c419a4d5d8324f8c25d2c09e2764241d537b",
+  "receipt": "d42ae02ef5441e761cfeecf903befaf555a4a4fe9d3413eecd035cbf332ff016",
+  "judgments": 1,
+  "firstLine": 278
+ },
+ {
+  "study": 26,
+  "file": "Encode26.obl",
+  "available": [
+   "literalProfile",
+   "translation128",
+   "translation16",
+   "translation32",
+   "translation64",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "translation128",
+    "translation16",
+    "translation32",
+    "translation64"
+   ]
+  ],
+  "jointMinimum": [
+   "translation128",
+   "translation16",
+   "translation32",
+   "translation64"
+  ],
+  "muxes": 0,
+  "sha256": "e0b12e61e69ee6fca6b2fa1366f387382df32c7c6db22e4a0805b677e5802917",
+  "receipt": "1fc8b9c6b5e9e9eac62d63ed108fe79bae43f3345b16395f7b77a8e9f5b987c3",
+  "judgments": 4,
+  "firstLine": 288
+ },
+ {
+  "study": 27,
+  "file": "Encode27.obl",
+  "available": [
+   "occurrenceEnabled",
+   "sourceIsHubA",
+   "sourceIsHubB",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "sourceIsHubA",
+    "sourceIsHubB"
+   ],
+   [
+    "occurrenceEnabled",
+    "sourceIsHubA",
+    "sourceIsHubB"
+   ]
+  ],
+  "jointMinimum": [
+   "occurrenceEnabled",
+   "sourceIsHubA",
+   "sourceIsHubB"
+  ],
+  "muxes": 4,
+  "sha256": "cf8156b187e061738b361398d8421dbafa169dc8069cb1f422b23075cc7aaf56",
+  "receipt": "723079bb78b42db3880ffb512c90db3fa7237ec45b717308b44bc035746c94f1",
+  "judgments": 2,
+  "firstLine": 308
+ },
+ {
+  "study": 28,
+  "file": "Encode28.obl",
+  "available": [
+   "contractAccess",
+   "transposeAccess",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "acquired"
+   ],
+   [
+    "contractAccess",
+    "transposeAccess"
+   ]
+  ],
+  "jointMinimum": [
+   "contractAccess",
+   "transposeAccess",
+   "acquired"
+  ],
+  "muxes": 1,
+  "sha256": "af898023435a24facba0a9563ca7f2724e25103930c8377f38e5985db9adf324",
+  "receipt": "db4034e4c275a916e7f69bd93464682bf387d4f05f2ec23a6dfdf169866a1a3d",
+  "judgments": 2,
+  "firstLine": 325
+ },
+ {
+  "study": 29,
+  "file": "Encode29.obl",
+  "available": [
+   "countHigh",
+   "countLow",
+   "graphAndTotals",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "countLow"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "countLow",
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "0b9ad4a82aed07062367c41d300ce1478648150d40bfd0324f5cd4412736d8ad",
+  "receipt": "253f271cbfb47b895086765fb1266ac7313664d27dbcb3af4376ceca6779fd38",
+  "judgments": 2,
+  "firstLine": 339
+ },
+ {
+  "study": 30,
+  "file": "Encode30.obl",
+  "available": [
+   "bd",
+   "oldReturns",
+   "triangleABC",
+   "triangleACD",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "1222fd95c6df5a34402069609811e43c273cfe752fba513174fcbc2cda3b9991",
+  "receipt": "1ef90711aeb441c8e93a943c939bb906190145d1e4390ac7ced27ed28020142b",
+  "judgments": 1,
+  "firstLine": 351
+ },
+ {
+  "study": 31,
+  "file": "Encode31.obl",
+  "available": [
+   "againstA",
+   "againstC",
+   "differenceAC",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "againstC"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "againstC",
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "40f9bf9595b5c705c64cf595b1fe73d9df0c5f5ae88f1cc0d70bee809a22984b",
+  "receipt": "8ccebcd3d34487c63d8a4f520c8b4c22265877c043b7567915c4f790f065a3c4",
+  "judgments": 2,
+  "firstLine": 359
+ },
+ {
+  "study": 32,
+  "file": "Encode32.obl",
+  "available": [
+   "leftReceipt",
+   "rightReceipt",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "leftReceipt",
+    "rightReceipt"
+   ],
+   [
+    "leftReceipt",
+    "acquired"
+   ],
+   [
+    "leftReceipt",
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "leftReceipt",
+   "rightReceipt",
+   "acquired"
+  ],
+  "muxes": 4,
+  "sha256": "9ca79761155ab1be80851face4f7fc0f0666dfb62da612ba4f655e7da8b5ed23",
+  "receipt": "21b68fd37b15e3af767b72e1941bacc8466524fdc45a8f09142b5c621b8a1881",
+  "judgments": 3,
+  "firstLine": 371
+ },
+ {
+  "study": 33,
+  "file": "Encode33.obl",
+  "available": [
+   "againstA",
+   "againstB",
+   "againstC",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "76793dcc51f8d622d6b048d320a0c8e3c6380ed71875b44bd0a7728236aa957a",
+  "receipt": "7658e7f4e6abb2e44f69bb4319966edd90af1f68f32e640aa6d5c9049cef24ca",
+  "judgments": 1,
+  "firstLine": 391
+ },
+ {
+  "study": 34,
+  "file": "Encode34.obl",
+  "available": [
+   "quaternionEndpoint",
+   "rivalEndpoint",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "quaternionEndpoint",
+    "rivalEndpoint"
+   ]
+  ],
+  "jointMinimum": [
+   "quaternionEndpoint",
+   "rivalEndpoint"
+  ],
+  "muxes": 2,
+  "sha256": "6bb5de4b1e7de1b4da094997a2d5ecd73780821403f2b8b18ea958ba45b94828",
+  "receipt": "16d1b317898f7ca0685e3254a03a56ace0c334539d76e97472b3706df9e609d2",
+  "judgments": 1,
+  "firstLine": 399
+ },
+ {
+  "study": 35,
+  "file": "Encode35.obl",
+  "available": [
+   "firstComparison",
+   "forwardSecond",
+   "inverseSecond",
+   "lastComparison",
+   "nextReceiver",
+   "ordinarySecond",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "firstComparison",
+    "lastComparison"
+   ]
+  ],
+  "jointMinimum": [
+   "firstComparison",
+   "lastComparison"
+  ],
+  "muxes": 2,
+  "sha256": "9f9bb41c36d85b677250f7f3172f3445c49955f0c56263da14c6e2babdbed9b6",
+  "receipt": "9f78e63f98fda366b3b5a335f4cc6cfa7e7326a3b1c87b9fc492507509401141",
+  "judgments": 1,
+  "firstLine": 411
+ },
+ {
+  "study": 36,
+  "file": "Encode36.obl",
+  "available": [
+   "firstReturn",
+   "spanningReturns",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "spanningReturns"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "spanningReturns",
+   "acquired"
+  ],
+  "muxes": 2,
+  "sha256": "2840cd74be3be4a1316978658c7054b40efef42b0292b1d77fe56460d854778e",
+  "receipt": "eee67e57f19e47e295294cc5f42050611dcebd42ec0a5692895ae4b7392ac1aa",
+  "judgments": 2,
+  "firstLine": 422
+ },
+ {
+  "study": 37,
+  "file": "Encode37.obl",
+  "available": [
+   "afterBC",
+   "afterBD",
+   "afterCD",
+   "bProductive",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "afterBC"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "afterBC",
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "30b9374ef79d562fbaeffd8575a8294803230bebda868e01d24d531c4b4b8337",
+  "receipt": "7d7c954be5ac62577581f182d1bccb29c80f7cdafd867d33bddfbba81a299850",
+  "judgments": 2,
+  "firstLine": 438
+ },
+ {
+  "study": 38,
+  "file": "Encode38.obl",
+  "available": [
+   "cycleClass",
+   "moved",
+   "noRecord",
+   "swapABFlag",
+   "swapACFlag",
+   "swapBCFlag",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "moved"
+   ],
+   [
+    "cycleClass"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "cycleClass",
+   "moved",
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "eddef37f16b62aac30051b89893cd6178f864117419baa9ebfa5d5de7b12ced4",
+  "receipt": "f8df7a5a771c59f3051f1a743debf68bb61c4b9744262a21d8c2992b19a90436",
+  "judgments": 3,
+  "firstLine": 450
+ },
+ {
+  "study": 39,
+  "file": "Encode39.obl",
+  "available": [
+   "hdBefore",
+   "hyBefore",
+   "rdBefore",
+   "ryBefore",
+   "scratchRestoredA",
+   "scratchRestoredB",
+   "sustained",
+   "xd",
+   "xy",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "sustained"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "sustained",
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "e95a95ea9932bba85736f6af01a7d89b2012be276ce7a1fadaf3c55db0081d4a",
+  "receipt": "78fabc52d297d2bdfb7bbd04cff764410e920f7fada13573f87a638cc9de09d9",
+  "judgments": 2,
+  "firstLine": 466
+ },
+ {
+  "study": 40,
+  "file": "Encode40.obl",
+  "available": [
+   "observedLinkACBD",
+   "retainedProbe",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "observedLinkACBD",
+    "retainedProbe"
+   ]
+  ],
+  "jointMinimum": [
+   "observedLinkACBD",
+   "retainedProbe"
+  ],
+  "muxes": 1,
+  "sha256": "7eca4eb2edeefb699a7bac8162bfe522556cdfe09bbef2a05fc5c281eef17ca3",
+  "receipt": "dff51e0587e5af3f011ae72020f1067a7d188db60c38607ca848d2a21a39bdfa",
+  "judgments": 2,
+  "firstLine": 478
+ },
+ {
+  "study": 41,
+  "file": "Encode41.obl",
+  "available": [
+   "positiveRecord",
+   "probeHigh",
+   "probeLow",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "b7d294383d7f5be269f1cb67ca571cd39984d2eb5b0e9146d4f510172f9c0166",
+  "receipt": "d2aea6def0151056b57867d2ef6176d4bbb3157ea248ab17abc9de2247577f2d",
+  "judgments": 1,
+  "firstLine": 491
+ },
+ {
+  "study": 42,
+  "file": "Encode42.obl",
+  "available": [
+   "leftDistinct",
+   "outerDistinct",
+   "returnedToSeed",
+   "rightDistinct",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "leftDistinct",
+    "returnedToSeed"
+   ]
+  ],
+  "jointMinimum": [
+   "leftDistinct",
+   "returnedToSeed"
+  ],
+  "muxes": 2,
+  "sha256": "a81ed332b266b89da08d02e841cda8eaa93f09f5c60bbff4ab3408f3546d5cca",
+  "receipt": "2e28b71f99ba5d96d8973612f80f18205f78b70eaa20b3835fdac202f7163d6b",
+  "judgments": 1,
+  "firstLine": 499
+ },
+ {
+  "study": 43,
+  "file": "Encode43.obl",
+  "available": [
+   "edge02",
+   "edge09",
+   "edge29",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "edge02",
+    "edge09",
+    "edge29"
+   ],
+   [
+    "edge02",
+    "edge09",
+    "edge29"
+   ]
+  ],
+  "jointMinimum": [
+   "edge02",
+   "edge09",
+   "edge29"
+  ],
+  "muxes": 6,
+  "sha256": "49cc1ef8ede29de77de69a3814030c16cc4c5631ac5d7a449c5225efdff16e84",
+  "receipt": "ef7306300f287127e46bf8d65da7308d76062b1cb33eeb2a92be6a285ae60423",
+  "judgments": 2,
+  "firstLine": 510
+ },
+ {
+  "study": 44,
+  "file": "Encode44.obl",
+  "available": [
+   "flipReported",
+   "next",
+   "nonResetReported",
+   "start",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "next",
+    "start"
+   ]
+  ],
+  "jointMinimum": [
+   "next",
+   "start"
+  ],
+  "muxes": 2,
+  "sha256": "1237f2d6a498415c0e2360d7d38a141139d49bdebf9a4b95c64c7a32b9748ae8",
+  "receipt": "9fbd74371cf124e7e8890f8663e750c9c21c902b5c717e80f0b16082e29a5d07",
+  "judgments": 1,
+  "firstLine": 529
+ },
+ {
+  "study": 45,
+  "file": "Encode45.obl",
+  "available": [
+   "flippedSound",
+   "selectedSound",
+   "selectedU",
+   "selectedV",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "flippedSound",
+    "selectedU"
+   ],
+   [
+    "flippedSound",
+    "selectedSound"
+   ]
+  ],
+  "jointMinimum": [
+   "flippedSound",
+   "selectedU"
+  ],
+  "muxes": 4,
+  "sha256": "49e2a0ed8ae3cb1fea457a21da7fa8b0ae57b3e770bec4501f2ab57aa4da2aa3",
+  "receipt": "4c3f0b8556c441c56a60731efa7e4c33f618f6be4eaa6d31cc9f4c1854928ad2",
+  "judgments": 2,
+  "firstLine": 540
+ },
+ {
+  "study": 46,
+  "file": "Encode46.obl",
+  "available": [
+   "firstCharge",
+   "secondCharge",
+   "successorWitness",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "acquired"
+   ],
+   [
+    "firstCharge",
+    "secondCharge"
+   ]
+  ],
+  "jointMinimum": [
+   "firstCharge",
+   "secondCharge",
+   "acquired"
+  ],
+  "muxes": 2,
+  "sha256": "146c99b8401a848665594a27d39eb54c6b2e209f5283b9c4316a0c6c48a660c1",
+  "receipt": "8bffde81ddaa9d24dd2dc80fd2336fad8e3ee2e5b3a9964a101565e09072f4e4",
+  "judgments": 2,
+  "firstLine": 557
+ },
+ {
+  "study": 47,
+  "file": "Encode47.obl",
+  "available": [
+   "crossX",
+   "crossZ",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "crossX",
+    "crossZ"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "crossX",
+   "crossZ",
+   "acquired"
+  ],
+  "muxes": 1,
+  "sha256": "39aad8389adeb28b4adb93dd34027ac8f91e4a1086bc1792e7498ba767852a0d",
+  "receipt": "d5630ad10f0b3ba7d0beb1fed3a2f77a82bcf36c2d5ab46a49aaded77b2a8ecd",
+  "judgments": 2,
+  "firstLine": 572
+ },
+ {
+  "study": 48,
+  "file": "Encode48.obl",
+  "available": [
+   "carrier_after",
+   "carrier_before",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "carrier_after",
+    "carrier_before"
+   ]
+  ],
+  "jointMinimum": [
+   "carrier_after",
+   "carrier_before"
+  ],
+  "muxes": 2,
+  "sha256": "53b5d162d07c03c50e8bbe56fd4b570e59a7d084041a01b6c82be9367be7a185",
+  "receipt": "143865ced649e3c2ffd716e9b95bf8a9a5d4c833bb7c8c74cd93ea5044519b36",
+  "judgments": 1,
+  "firstLine": 586
+ },
+ {
+  "study": 49,
+  "file": "Encode49.obl",
+  "available": [
+   "rightGate",
+   "widerDifference",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "rightGate",
+    "widerDifference"
+   ]
+  ],
+  "jointMinimum": [
+   "rightGate",
+   "widerDifference"
+  ],
+  "muxes": 1,
+  "sha256": "7bca999eb6bfdf129c434b222ddd9d22db1e0c1a2be3b7985910812783aeefd7",
+  "receipt": "731a37a9c2f4651015ca8111910cfcda026ac3a06df998e43892024d5ce6f161",
+  "judgments": 1,
+  "firstLine": 597
+ },
+ {
+  "study": 50,
+  "file": "Encode50.obl",
+  "available": [
+   "before_left",
+   "distinction",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "ceea25f2e9c345bfac05e924562e571f8ce2fe57614c420841156cd6f08d829b",
+  "receipt": "338ccae6a8269f40d38d0a3d6576306715deb4cc3f46360d04df839bbb0cf2d3",
+  "judgments": 1,
+  "firstLine": 608
+ },
+ {
+  "study": 51,
+  "file": "Encode51.obl",
+  "available": [
+   "atSix",
+   "atTen",
+   "atThirty",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "atSix",
+    "atTen",
+    "atThirty"
+   ]
+  ],
+  "jointMinimum": [
+   "atSix",
+   "atTen",
+   "atThirty"
+  ],
+  "muxes": 2,
+  "sha256": "f6f9db2e7f878c374c42a860d81ba0473506122c377ad70af5968afb820ae8f8",
+  "receipt": "062b2877fbd1f076fdb32eb1415e90b9bcb52d7fe0d95a22b9169d2314929c93",
+  "judgments": 1,
+  "firstLine": 616
+ },
+ {
+  "study": 52,
+  "file": "Encode52.obl",
+  "available": [
+   "spacingEight",
+   "spacingSeven",
+   "spacingSix",
+   "spacingThree",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "spacingEight",
+    "spacingSeven",
+    "spacingSix",
+    "spacingThree"
+   ]
+  ],
+  "jointMinimum": [
+   "spacingEight",
+   "spacingSeven",
+   "spacingSix",
+   "spacingThree"
+  ],
+  "muxes": 3,
+  "sha256": "0af5362a7ca71cc90d5a4b7a775d69b60cb915ab4c84c6411e72d39f3f07fd12",
+  "receipt": "3139c514b70135eee670422368a004d64e5a11a5d6a6cbcaba8992e4e2c926f9",
+  "judgments": 1,
+  "firstLine": 628
+ },
+ {
+  "study": 53,
+  "file": "Encode53.obl",
+  "available": [
+   "emittedFirstIsB",
+   "emittedSecondIsB",
+   "firstIsB",
+   "pendingA",
+   "pendingB",
+   "secondIsB",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "firstIsB",
+    "secondIsB"
+   ],
+   [
+    "pendingB"
+   ]
+  ],
+  "jointMinimum": [
+   "firstIsB",
+   "pendingB",
+   "secondIsB"
+  ],
+  "muxes": 1,
+  "sha256": "f0bdc16fef0d8fb0147d0342357c2ef7aa704f6df7e8d46549c465c5f709eb56",
+  "receipt": "967e9f58b96b327023ccb5a80cab7da47471daffc03c1308645bac4f99009051",
+  "judgments": 2,
+  "firstLine": 642
+ },
+ {
+  "study": 54,
+  "file": "Encode54.obl",
+  "available": [
+   "alternating",
+   "implementation",
+   "repeatRecord",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "alternating",
+    "implementation"
+   ]
+  ],
+  "jointMinimum": [
+   "alternating",
+   "implementation"
+  ],
+  "muxes": 2,
+  "sha256": "f7d3c04fabadbc79e937e2b91294d9eb601bacc60f402fd57afd3c441d30c030",
+  "receipt": "e5722d1236e25c4f088b828204e99bdf960d2e6ef32389a353f4759902d9368b",
+  "judgments": 1,
+  "firstLine": 656
+ },
+ {
+  "study": 55,
+  "file": "Encode55.obl",
+  "available": [
+   "entry",
+   "role",
+   "segment",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "role"
+   ],
+   [
+    "acquired"
+   ]
+  ],
+  "jointMinimum": [
+   "role",
+   "acquired"
+  ],
+  "muxes": 0,
+  "sha256": "ad810aa3559cfc02abdfb5a1a9389785a57206d4beadccb021f9aaef932118ba",
+  "receipt": "aa53e9c61d748333f9e6ad823162ae1b7b9d9b2bd96859f8521795c3faaa7ad7",
+  "judgments": 2,
+  "firstLine": 667
+ },
+ {
+  "study": 56,
+  "file": "Encode56.obl",
+  "available": [
+   "finalAnswer",
+   "localTurn",
+   "sharedTitle",
+   "sourceSession",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "sourceSession"
+   ],
+   [
+    "finalAnswer",
+    "localTurn",
+    "sourceSession"
+   ]
+  ],
+  "jointMinimum": [
+   "finalAnswer",
+   "localTurn",
+   "sourceSession"
+  ],
+  "muxes": 4,
+  "sha256": "ca7e1c3d7ea41f5e49ab9cea849886b06b26e0616a01e84d7d31c177f9da55b2",
+  "receipt": "b6a6d7f155291d05f1ee178aaaa7dea2b63844f8c64ce1f40d12d7663db69a68",
+  "judgments": 2,
+  "firstLine": 680
+ },
+ {
+  "study": 57,
+  "file": "Encode57.obl",
+  "available": [
+   "afterALeftNegative",
+   "afterALeftPositive",
+   "afterBRightNegative",
+   "afterBRightPositive",
+   "nowNegative",
+   "nowPositive",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "afterALeftPositive"
+   ],
+   [
+    "afterALeftNegative",
+    "nowNegative",
+    "nowPositive"
+   ]
+  ],
+  "jointMinimum": [
+   "afterALeftPositive",
+   "afterBRightNegative",
+   "afterBRightPositive"
+  ],
+  "muxes": 4,
+  "sha256": "0ac64d5584a6b54ac5fa8a2d114cc4d2d0d0d39a15f5341425bc6d4834e438c3",
+  "receipt": "ed7564d10e948cd222768a9ba0a1e6867a6c05afbc6fa8a3ce48fc469a2b4d56",
+  "judgments": 2,
+  "firstLine": 697
+ },
+ {
+  "study": 58,
+  "file": "Encode58.obl",
+  "available": [
+   "probe12",
+   "probe15",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "probe15"
+   ],
+   [
+    "probe12",
+    "probe15"
+   ]
+  ],
+  "jointMinimum": [
+   "probe12",
+   "probe15"
+  ],
+  "muxes": 2,
+  "sha256": "abb25074b30cadb39b9a3fdba6c18f4579e1d07bb9e519e9a6916de724fb1787",
+  "receipt": "382dbc729d700f195e6245f2810b2db75484f5adc4e27baaf09aec32bf38f1f6",
+  "judgments": 2,
+  "firstLine": 715
+ },
+ {
+  "study": 59,
+  "file": "Encode59.obl",
+  "available": [
+   "firstCanAnswer",
+   "pooledAnswer",
+   "secondCanAnswer",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "firstCanAnswer"
+   ],
+   [
+    "secondCanAnswer"
+   ]
+  ],
+  "jointMinimum": [
+   "firstCanAnswer",
+   "secondCanAnswer"
+  ],
+  "muxes": 0,
+  "sha256": "33f8f733e6a7320bf82b1b2c2520dd890250ded93814089be24da34de4270264",
+  "receipt": "1b8ca89793b55512186a2ba530874f32b44088edbd27021bf7ae1c6dcc5ee0e7",
+  "judgments": 2,
+  "firstLine": 729
+ },
+ {
+  "study": 60,
+  "file": "Encode60.obl",
+  "available": [
+   "privateFlag",
+   "publicReport",
+   "retainedQubits",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "privateFlag",
+    "publicReport"
+   ]
+  ],
+  "jointMinimum": [
+   "privateFlag",
+   "publicReport"
+  ],
+  "muxes": 1,
+  "sha256": "b6eef3cde6b4df0a55a4671dafdd418a24c2c35dc9f1ceaeefd739c411dd48ba",
+  "receipt": "1fe54641810cd28af19c928fcedaf5b955e6f955ad589cac5046d3533f4ca2a0",
+  "judgments": 1,
+  "firstLine": 741
+ },
+ {
+  "study": 61,
+  "file": "Encode61.obl",
+  "available": [
+   "calibration",
+   "production",
+   "singleTurn",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "production"
+   ],
+   [
+    "calibration",
+    "singleTurn"
+   ]
+  ],
+  "jointMinimum": [
+   "calibration",
+   "production",
+   "singleTurn"
+  ],
+  "muxes": 2,
+  "sha256": "80a5d4e43a5ac2fb1d1a457af6bccca3c7ac004192fdf785c9cf87a0696bd1f1",
+  "receipt": "1dfd065f49326b7e7f6c00dcdd99b4d53684d0f641970ab83fefd2e68c1710c1",
+  "judgments": 2,
+  "firstLine": 751
+ },
+ {
+  "study": 62,
+  "file": "Encode62.obl",
+  "available": [
+   "firstEndpoint",
+   "pairedCoincidence",
+   "secondEndpoint",
+   "shuffledCoincidence",
+   "acquired"
+  ],
+  "inputs": [
+   [
+    "firstEndpoint",
+    "pairedCoincidence",
+    "secondEndpoint"
+   ]
+  ],
+  "jointMinimum": [
+   "firstEndpoint",
+   "pairedCoincidence",
+   "secondEndpoint"
+  ],
+  "muxes": 5,
+  "sha256": "a0a04373c67e3cfe3f72f12b68f186024dbb95c05ce097eaecf55f02b412f102",
+  "receipt": "2482f48a357a5d67fc5e1b00a22cd41798bb3bbd1f6b02f8943d4d3ed0226781",
+  "judgments": 2,
+  "firstLine": 766
+ }
+]

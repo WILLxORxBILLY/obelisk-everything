@@ -1,0 +1,44 @@
+-- Read the support of the existing ForceVal constructors (F16).
+def occurs : ForceVal → Bool → Prop
+  | .infeasible, _ => False
+  | .forcedFalse _, b => b = false
+  | .forcedTrue _, b => b = true
+  | .free _ _, _ => True
+
+theorem observed (a : ForceVal) (i : Nat) (x b : Bool) :
+    occurs (a.observe i x) b ↔ occurs a b ∨ x = b := by
+  cases a <;> cases x <;> cases b <;> decide
+
+theorem force_support {n : Nat} {R : Type} [DecidableEq R]
+    (r : Fin n → R) (w : R) (q : Fin n → Bool) (b : Bool) :
+    occurs (evalForce r w q) b ↔ ∃ i, r i = w ∧ q i = b := by
+  let step := fun (a : ForceVal) (i : Fin n) =>
+    if r i = w then a.observe i.val (q i) else a
+  have loop : ∀ (l : List (Fin n)) (a : ForceVal),
+      occurs (l.foldl step a) b ↔ occurs a b ∨ ∃ i ∈ l, r i = w ∧ q i = b := by
+    intro l
+    induction l with
+    | nil => simp
+    | cons i l ih =>
+      intro a
+      rw [List.foldl_cons,ih]
+      have add : occurs (step a i) b ↔ occurs a b ∨ r i = w ∧ q i = b := by
+        by_cases hit : r i = w <;> simp [step,hit,observed]
+      rw [add]
+      simp only [List.mem_cons]
+      grind
+  change occurs ((List.finRange n).foldl step .infeasible) b ↔ _
+  rw [loop]
+  simp [occurs]
+
+-- The witness in Both.obl at the probe AC. The two rows are ordered BC, CB.
+def ac (i : Fin 2) := Reconstruction.turn path.edge
+    (if i.val = 0 then middle else rev middle) 0 2
+theorem concrete_force :
+    evalForce (fun _ => path.edge 1 2) true ac = .free 1 0 ∧
+    evalForce (fun i => i.val) 0 ac = .forcedTrue 0 ∧
+    evalForce (fun i => i.val) 1 ac = .forcedFalse 1 := by
+  decide +kernel
+#print axioms observed
+#print axioms force_support
+#print axioms concrete_force

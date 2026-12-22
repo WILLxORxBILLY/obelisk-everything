@@ -1,0 +1,10 @@
+model Encoder42 { case [w0,w1,w2,w3,w4,w5,w6,w7] }
+read unit = [1,1,1,1,1,1,1,1]
+read nilBit = other(unit,unit)
+read in0b0 = [0,1,1,1,0,1,1,1]
+read in2b0 = [0,1,1,1,1,1,1,1]
+read n0 = other(unit,change(in2b0,other(unit,nilBit)))
+read n1 = other(n0,change(in0b0,other(n0,unit)))
+read out0b0 = n1
+read diffout0b0 = other(out0b0,[1,1,1,1,0,1,1,1])
+prove force(unit,1,diffout0b0,0)

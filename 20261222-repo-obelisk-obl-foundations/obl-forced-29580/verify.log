@@ -1,0 +1,13 @@
+replayed 19 checked cases
+path [2, 5, 10, 4] [6, 5, 11, 4] [2, 13, 10, 6]
+path {'collision': [0, 1]} 1 52f0d195519912dc47c5c81deaff093adbc9cdab2b2754c74bb588d241bb8070
+direct 12 {'evidence': {'least_false': 1, 'least_true': 0, 'status': 'free'}, 'goal': 'force(fibre=1, domain=2)', 'head': 'force', 'index': 0, 'mode': 'prove', 'satisfied': True, 'verdict': 'proved'} {'evidence': {'answers': [1, 0], 'collision': [0, 1], 'shared_record': 0, 'status': 'collision', 'supplement_labels': 2}, 'goal': 'covers(domain=2)', 'head': 'covers', 'index': 2, 'mode': 'refute', 'satisfied': True, 'verdict': 'refuted'}
+4 ports 192 positive pairs 12 equal 180 different
+seven 0 forward 6 3 reverse 5 3
+seven 1 forward 4 3 reverse 6 3
+seven 2 forward 5 3 reverse 4 3
+seven {'collision': [0, 1]} 1 b62414c73fe3edba7194d76e0d02ca826191465211a0d2479f90d87995c26cdb
+wire realization 1 2 [{0, 1}, {1, 2}, {1, 3}, {3, 4}] [6, 5, 11, 4]
+wire realization 2 1 [{0, 1}, {1, 3}, {2, 3}, {3, 4}] [2, 13, 10, 6]
+ready [(0, 6, 3), (1, 4, 3), (2, 5, 3)]
+four programs 23 judgments

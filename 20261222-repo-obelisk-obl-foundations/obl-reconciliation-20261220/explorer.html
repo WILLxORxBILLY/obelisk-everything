@@ -1,0 +1,49 @@
+<section id="release">
+<div class="label">Experiment A · 62 models / 175 requests</div>
+<h2>What can leave the owner?</h2>
+<p>Choose a model and an authorized question. Read each row as a possible world. The amber columns show what the custodian knows, the green columns what this reader gets. Row and label numbers start at zero. The colors stand for equality classes, whose numbering need not match the original truth values.</p>
+<div class="panel">
+<div class="row"><label>Explore <select id="subset"><option value="all">All 62 models</option><option value="lack">Missing input</option><option value="split">No common message</option><option value="both">Both problems</option><option value="strict">Larger private store</option></select></label><label style="flex:1">Study<select id="study"></select></label></div>
+<div class="row"><button id="earlier">← Previous</button><button id="later">Next →</button><button id="ownerExample">Ownership</button><button id="triangleExample">Three states</button><button id="costExample">Improved code</button></div>
+<h3 id="studyname"></h3>
+<div id="counts" class="numbers"></div>
+<p id="diagnosis"></p>
+<label>Reader and request<select id="demand"></select></label>
+<div id="dep"></div><div id="pairs"></div><p class="aside" id="local"></p>
+<div class="buttons" id="prooflinks"></div>
+<details><summary>Read executable storage and release source</summary><pre id="programtext"></pre></details>
+<details><summary>Inspect the original judgments</summary><select aria-label="Study claim" id="theorem"></select><div id="theoremdata"></div></details>
+</div>
+<p><a href="#releaseproof">Why the obstruction is exact</a> · <a href="#graph">Trace the graph</a></p>
+</section>
+<section id="auction">
+<div class="label">Experiment B · selection before commitment</div>
+<h2>Can the pair decide?</h2>
+<p>The receiver has one credit. A offers the low bit for one credit. B offers the next bit. Both senders have a determined answer. The setting below changes which support the receiver starts with. Select the hidden answers to test which parts of the calculation may use them.</p>
+<div class="panel">
+<label>Receiver’s possible worlds<select id="worlds"><option value="15">0, 1, 2, 3 · both split evenly</option><option value="27">0, 1, 3, 4 · A splits evenly</option><option value="23">0, 1, 2, 4 · both split 3 to 1</option><option value="17">0, 4 · neither splits</option></select></label>
+<div class="row"><label>Rival B <select id="rival"><option value="0">Unavailable</option><option value="1">Free offer</option><option value="2">Costs one</option></select></label><label>A’s bit<select id="av"><option>1</option><option>0</option></select></label><label>B’s bit<select id="bv"><option>1</option><option>0</option></select></label></div>
+<div id="outcome" aria-live="polite"></div>
+<p class="aside">This illustration assumes the winning transfer can commit. Its arithmetic runs locally in the reader. The linked .obl programs carry the separate native evidence.</p>
+<div class="buttons"><a href="live/Pair.obl">Pair test</a><a href="live/Choice.obl">Choice circuit</a><a href="live/decision.json">Batch receipts</a></div></div>
+</section>
+<section id="grounds">
+<div class="label">Evidence · 20 recommendations</div>
+<h2>Why this decision?</h2>
+<p>Choose a recommendation to inspect its direct sources and the next layer of dependencies. An evidence link means the recommendation deserves review if its basis changes. It conveys no authority to adopt the proposal.</p>
+<div class="panel"><label>Decision<select id="decision"></select></label>
+<div id="recommendation"></div><div id="evidence"></div></div>
+<p><a href="grounds.tsv">Download the crosswalk</a> · <a href="#graph">Read the graph contract</a></p>
+</section>
+<section id="lineage">
+<div class="label">Evidence · one relay, four owners</div>
+<h2>Who depends on this event?</h2>
+<p>Choose an event to trace downstream review through the recorded revisions. A matching source fingerprint allows code reuse. An independent observation has its own evidence.</p>
+<div class="panel">
+<label>Reconsider the evidence for<select id="changed"></select></label>
+<p id="effect"></p>
+<div id="impact"></div>
+<div id="tracefile"></div>
+</div>
+<p><a href="live/history.json">Inspect event data</a> · <a href="live/restore.json">Inspect recovery results</a> · <a href="#graph">Graph rules</a></p>
+</section>

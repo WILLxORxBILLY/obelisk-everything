@@ -1,0 +1,42 @@
+model Encoder43 { case [w0,w1,w2,w3,w4,w5,w6,w7] }
+read unit = [1,1,1,1,1,1,1,1]
+read nilBit = other(unit,unit)
+read in0b0 = [0,0,1,1,0,0,1,1]
+read in1b0 = [0,1,0,1,0,1,0,1]
+read in2b0 = [0,1,1,0,1,0,0,1]
+read n0 = other(unit,change(in2b0,other(unit,nilBit)))
+read n1 = other(in2b0,change(in1b0,other(in2b0,n0)))
+read n2 = other(n0,change(in1b0,other(n0,nilBit)))
+read n3 = other(n1,change(in0b0,other(n1,n2)))
+read store0 = n3
+read n4 = other(nilBit,change(in1b0,other(nilBit,in2b0)))
+read n5 = other(nilBit,change(in0b0,other(nilBit,n4)))
+read store1 = n5
+read n6 = other(store1,change(store0,other(store1,unit)))
+read out0b0 = n6
+read n7 = other(store1,change(store0,other(store1,nilBit)))
+read out1b0 = n7
+read view0 = [0,1,2,3,0,1,2,3]
+read ans0 = [0,0,0,0,1,1,1,1]
+prove covers([view0,out0b0],ans0)
+prove covers([view0,ans0],[out0b0])
+read view1 = [0,1,2,3,1,0,3,2]
+read ans1 = [0,0,0,0,1,1,1,1]
+prove covers([view1,out0b0],ans1)
+prove covers([view1,ans1],[out0b0])
+read view2 = [0,1,2,3,2,3,0,1]
+read ans2 = [0,0,0,0,1,1,1,1]
+prove covers([view2,out0b0],ans2)
+prove covers([view2,ans2],[out0b0])
+read view3 = [0,1,2,3,0,1,2,3]
+read ans3 = [0,0,0,0,0,0,0,1]
+prove covers([view3,out1b0],ans3)
+prove covers([view3,ans3],[out1b0])
+read diffstore0 = other(store0,[0,0,0,0,1,1,1,0])
+prove force(unit,1,diffstore0,0)
+read diffstore1 = other(store1,[0,0,0,0,0,0,0,1])
+prove force(unit,1,diffstore1,0)
+read diffout0b0 = other(out0b0,[0,0,0,0,1,1,1,1])
+prove force(unit,1,diffout0b0,0)
+read diffout1b0 = other(out1b0,[0,0,0,0,0,0,0,1])
+prove force(unit,1,diffout1b0,0)

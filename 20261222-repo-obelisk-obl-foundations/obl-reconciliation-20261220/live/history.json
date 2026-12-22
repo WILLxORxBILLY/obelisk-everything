@@ -1,0 +1,332 @@
+{
+ "events": [
+  {
+   "seq": 0,
+   "actor": "A",
+   "prior": null,
+   "fromActor": null,
+   "fromDigest": null,
+   "right": null,
+   "observation": null,
+   "source": "6ae6b96e30ff4f58084016dd61351f50e44d9c102c2439dafc8d272448c6cc05",
+   "runDigest": "235f9ae4a0e52106d934f4d9c9ec3fcfd5d73cac86b95b5de789369be7c5b2ab",
+   "occupied": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "X": {
+    "least_false": 0,
+    "least_true": 1,
+    "status": "free"
+   },
+   "Y": {
+    "least_false": 0,
+    "least_true": 2,
+    "status": "free"
+   }
+  },
+  {
+   "seq": 1,
+   "actor": "B",
+   "prior": null,
+   "fromActor": null,
+   "fromDigest": null,
+   "right": null,
+   "observation": null,
+   "source": "6ae6b96e30ff4f58084016dd61351f50e44d9c102c2439dafc8d272448c6cc05",
+   "runDigest": "235f9ae4a0e52106d934f4d9c9ec3fcfd5d73cac86b95b5de789369be7c5b2ab",
+   "occupied": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "X": {
+    "least_false": 0,
+    "least_true": 1,
+    "status": "free"
+   },
+   "Y": {
+    "least_false": 0,
+    "least_true": 2,
+    "status": "free"
+   }
+  },
+  {
+   "seq": 2,
+   "actor": "C",
+   "prior": null,
+   "fromActor": null,
+   "fromDigest": null,
+   "right": null,
+   "observation": null,
+   "source": "6ae6b96e30ff4f58084016dd61351f50e44d9c102c2439dafc8d272448c6cc05",
+   "runDigest": "235f9ae4a0e52106d934f4d9c9ec3fcfd5d73cac86b95b5de789369be7c5b2ab",
+   "occupied": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "X": {
+    "least_false": 0,
+    "least_true": 1,
+    "status": "free"
+   },
+   "Y": {
+    "least_false": 0,
+    "least_true": 2,
+    "status": "free"
+   }
+  },
+  {
+   "seq": 3,
+   "actor": "D",
+   "prior": null,
+   "fromActor": null,
+   "fromDigest": null,
+   "right": null,
+   "observation": null,
+   "source": "6ae6b96e30ff4f58084016dd61351f50e44d9c102c2439dafc8d272448c6cc05",
+   "runDigest": "235f9ae4a0e52106d934f4d9c9ec3fcfd5d73cac86b95b5de789369be7c5b2ab",
+   "occupied": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "X": {
+    "least_false": 0,
+    "least_true": 1,
+    "status": "free"
+   },
+   "Y": {
+    "least_false": 0,
+    "least_true": 2,
+    "status": "free"
+   }
+  },
+  {
+   "seq": 4,
+   "actor": "A",
+   "prior": "6ae6b96e30ff4f58084016dd61351f50e44d9c102c2439dafc8d272448c6cc05",
+   "fromActor": null,
+   "fromDigest": null,
+   "right": null,
+   "observation": [
+    "X",
+    1
+   ],
+   "source": "e836cabf28031b7965353a1b215bade205c5a493e6ac1949f151b7d238405156",
+   "runDigest": "83aa5acef9a6838c381a9bf56f5ab6282116367851fc35f52bd119c069f18f4e",
+   "occupied": [
+    1,
+    3
+   ],
+   "X": {
+    "least_witness": 1,
+    "status": "forced",
+    "value": true
+   },
+   "Y": {
+    "least_false": 1,
+    "least_true": 3,
+    "status": "free"
+   }
+  },
+  {
+   "seq": 5,
+   "actor": "B",
+   "prior": "6ae6b96e30ff4f58084016dd61351f50e44d9c102c2439dafc8d272448c6cc05",
+   "fromActor": null,
+   "fromDigest": null,
+   "right": null,
+   "observation": [
+    "Y",
+    0
+   ],
+   "source": "73089bedae6ca58653b03ea0c787e048d88c60fc6aaca7066416a2ec5e797f4a",
+   "runDigest": "8a825b737393ea017cf450ec853152deb31533a8b0e9461bfa50bab5c398fdb8",
+   "occupied": [
+    0,
+    1
+   ],
+   "X": {
+    "least_false": 0,
+    "least_true": 1,
+    "status": "free"
+   },
+   "Y": {
+    "least_witness": 0,
+    "status": "forced",
+    "value": false
+   }
+  },
+  {
+   "seq": 6,
+   "actor": "B",
+   "prior": "73089bedae6ca58653b03ea0c787e048d88c60fc6aaca7066416a2ec5e797f4a",
+   "fromActor": "A",
+   "fromDigest": "e836cabf28031b7965353a1b215bade205c5a493e6ac1949f151b7d238405156",
+   "right": [
+    "A",
+    "B",
+    "X"
+   ],
+   "observation": [
+    "X",
+    1
+   ],
+   "source": "da6422de6ec8847663d2d4d326ee06d267538b4196cefa85718faf9794488fad",
+   "runDigest": "6342c0ca0502a1d471c14306c6d53c7776138e03ef20f0ccafa72b478179b6b4",
+   "occupied": [
+    1
+   ],
+   "X": {
+    "least_witness": 1,
+    "status": "forced",
+    "value": true
+   },
+   "Y": {
+    "least_witness": 1,
+    "status": "forced",
+    "value": false
+   }
+  },
+  {
+   "seq": 7,
+   "actor": "C",
+   "prior": "6ae6b96e30ff4f58084016dd61351f50e44d9c102c2439dafc8d272448c6cc05",
+   "fromActor": "B",
+   "fromDigest": "da6422de6ec8847663d2d4d326ee06d267538b4196cefa85718faf9794488fad",
+   "right": [
+    "B",
+    "C",
+    "X"
+   ],
+   "observation": [
+    "X",
+    1
+   ],
+   "source": "e836cabf28031b7965353a1b215bade205c5a493e6ac1949f151b7d238405156",
+   "runDigest": "83aa5acef9a6838c381a9bf56f5ab6282116367851fc35f52bd119c069f18f4e",
+   "occupied": [
+    1,
+    3
+   ],
+   "X": {
+    "least_witness": 1,
+    "status": "forced",
+    "value": true
+   },
+   "Y": {
+    "least_false": 1,
+    "least_true": 3,
+    "status": "free"
+   }
+  },
+  {
+   "seq": 8,
+   "actor": "D",
+   "prior": "6ae6b96e30ff4f58084016dd61351f50e44d9c102c2439dafc8d272448c6cc05",
+   "fromActor": null,
+   "fromDigest": null,
+   "right": null,
+   "observation": [
+    "X",
+    1
+   ],
+   "source": "e836cabf28031b7965353a1b215bade205c5a493e6ac1949f151b7d238405156",
+   "runDigest": "83aa5acef9a6838c381a9bf56f5ab6282116367851fc35f52bd119c069f18f4e",
+   "occupied": [
+    1,
+    3
+   ],
+   "X": {
+    "least_witness": 1,
+    "status": "forced",
+    "value": true
+   },
+   "Y": {
+    "least_false": 1,
+    "least_true": 3,
+    "status": "free"
+   }
+  },
+  {
+   "seq": 9,
+   "actor": "C",
+   "prior": "e836cabf28031b7965353a1b215bade205c5a493e6ac1949f151b7d238405156",
+   "fromActor": null,
+   "fromDigest": null,
+   "right": null,
+   "observation": [
+    "X",
+    1
+   ],
+   "source": "75b0d49bfa48c33451b2f63042fc1d76d528146dd0f623095f71d80ca21573e9",
+   "runDigest": "31cfba86ca012c61c8fe51b6ab0e15b708a505b90fae2cf0951f709ec23806f2",
+   "occupied": [
+    1,
+    3
+   ],
+   "X": {
+    "least_witness": 1,
+    "status": "forced",
+    "value": true
+   },
+   "Y": {
+    "least_false": 1,
+    "least_true": 3,
+    "status": "free"
+   }
+  },
+  {
+   "seq": 10,
+   "actor": "C",
+   "prior": "75b0d49bfa48c33451b2f63042fc1d76d528146dd0f623095f71d80ca21573e9",
+   "fromActor": null,
+   "fromDigest": null,
+   "right": null,
+   "observation": [
+    "Y",
+    1
+   ],
+   "source": "a714338e3d7dc214f4257b00049e055362719b552e9a5a7752480a358caf634c",
+   "runDigest": "8a7b3f6b630c09cefc30901a3eba1261c36c14bbf1af1d6eb0cd7a6f230e85f8",
+   "occupied": [
+    3
+   ],
+   "X": {
+    "least_witness": 3,
+    "status": "forced",
+    "value": true
+   },
+   "Y": {
+    "least_witness": 3,
+    "status": "forced",
+    "value": true
+   }
+  }
+ ],
+ "tail": "81648b2633de570df64c8164a9ee118cee66cf96e03dcb37fe527f2ac1821428",
+ "engine": "70acc6732b5438e0b0577c6497e2f5756c27b362a485778742bed04fdc35136f",
+ "equalBodiesDistinctOwners": [
+  "A",
+  "C",
+  "D"
+ ],
+ "sameSupportDifferentRevisions": [
+  "e836cabf28031b7965353a1b215bade205c5a493e6ac1949f151b7d238405156",
+  "75b0d49bfa48c33451b2f63042fc1d76d528146dd0f623095f71d80ca21573e9"
+ ],
+ "afterDisconnection": "a714338e3d7dc214f4257b00049e055362719b552e9a5a7752480a358caf634c",
+ "passed": [
+  "denied",
+  "undetermined",
+  "stale",
+  "contradiction"
+ ]
+}

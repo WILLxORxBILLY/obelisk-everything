@@ -1,0 +1,21 @@
+model Encounter { case [w0,w1,w2,w3] }
+read unit = [1,1,1,1]
+read keyX = [0,1,0,1]
+read keyY = [0,0,1,1]
+read state0 = unit
+qx0 = force(state0,1,keyX)
+qy0 = force(state0,1,keyY)
+read evidence1 = keyX
+read state1 = change(state0,evidence1)
+qx1 = force(state1,1,keyX)
+qy1 = force(state1,1,keyY)
+read evidence2 = keyX
+read state2 = change(state1,evidence2)
+qx2 = force(state2,1,keyX)
+qy2 = force(state2,1,keyY)
+read evidence3 = keyY
+read state3 = change(state2,evidence3)
+qx3 = force(state3,1,keyX)
+qy3 = force(state3,1,keyY)
+read fresh = other(keyX,keyY)
+prove force(state3,1,fresh,0)
