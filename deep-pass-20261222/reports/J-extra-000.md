@@ -32,7 +32,8 @@ No single named loop is given. The pieces are:
 - **Wiring.** Events need attached ports and passing guards (037, 056). A commutator detects a shared port, not an event (038). Parity cannot see a three-way port; a cycle kernel is missing information (039).
 - **"Is".** Older coding 10 reads 01 on the probes (007). "Is neither" has a nonzero port form (008).
 - **Scope limits.** 91 of 99 old claims still need review (030). Equivalence with all older Obelisk constructions is unproved (031). The old program bridge was not replayed (032). The candidate runtime had five failing certificate tests (033). F23 and F24 are withdrawn (020).
-- **Latest by date.** The dossiers (21 to 22 December) are later than the books. They cut `model`, giving 31 words (042, 043). They make each expression occurrence its own sealed session (044). Their code change is only proposed (051). The books' audit of the 32-word list is otherwise intact (023, 024).
+- **Latest by date.** The dossiers (21 to 22 December) are later than the books. They cut `model`, giving 31 words (042, 043). They make each expression occurrence its own sealed session (044). Their code change is only proposed (051). The books list 32 words as a candidate only (023, 024).
+- **What runs, as reported.** The blueprint admits only a finite-1 profile first (057). Rust runs, Lean checks (059). A new TwoTap circuit ran (062). The Direction study reports 19 new theorems and 29 judgments (063). The session c_0b90 dossier reports zero-sorry compiler theorems and its own falsified extrapolations (052, 053).
 - **Superseded.** A Turn 25 LLM-harness report is kept only as history (050).
 
 ## Contradictions
@@ -41,7 +42,7 @@ No single named loop is given. The pieces are:
 2. **Idle state.** The later dossier says no agent is ever idle (046). The books say idle and invoked histories agree on static premises, so a duty needs an extra rule (048). My reading: the cited Lean theorem is about a 2x2 element, not agents (047). The dossier's stretch from one to the other is not shown here.
 3. **"Expression"** has three senses: manifestation, query term, live session (041). The dossier merges the last two.
 4. **P versus NP.** The dossier lists equivalences (049). Nothing here resolves the question.
-5. **Admitted grammar.** The books say the dictionary must not be conflated with the author's grammar (024, 055).
+5. **Admitted grammar.** The books say the dictionary must not be conflated with the author's grammar (024, 057).
 
 ## Billy's words as quoted here
 
@@ -49,7 +50,7 @@ Secondhand, inside AI documents: "that was not our original axiom" (025), "it is
 
 ## Missing or not here
 
-- Local `obelisk-v6-wt` and `fundamental-9d56c052` paths, ArkenOS register, private study folders, `ledger.sqlite` (054, 057). I did not check whether other parts of the collection hold them.
+- Local `obelisk-v6-wt` and `fundamental-9d56c052` paths, ArkenOS register, private study folders, `ledger.sqlite` (054, 055). I did not check whether other parts of the collection hold them.
 - The c_0b90 verification suites and Google Doc it names.
 
 ## Not read, or not settled
