@@ -4,7 +4,8 @@ import json,csv,re,sys
 S=sys.argv[1]; O='7-background/20261222-observatory-context-NOT-AUTHORITATIVE/'
 G=(O+'Grand150/src/',O+'GrandRead/history/')
 M='1-obl-language/20261222-repo-obelisk-obl-foundations/conversation/main.md'
-mt={'7776':'2026-12-21 00:11 UTC','7783':'2026-12-21 00:27 UTC','8233':'2026-12-21 00:40 UTC'}  # main.md message times, read from that file
+import itertools
+mt={m.group(3):f'{m.group(1)} {m.group(2)} UTC' for m in re.finditer(r'\*\*(?:Request|Answer) · (\d{4}-\d\d-\d\d) (\d\d:\d\d):\d\d UTC · (\d+)\*\*',open(M,encoding='utf8').read())}  # main.md message times, read from that file
 tm={f"{r['number in Grand150']}.{r['segment']}.{r['line']}":r['time'] for r in csv.DictReader(open(S+'/message-times.tsv'),delimiter='\t')}
 p='deep-pass-20261222/claims/WRITE-UP.jsonl'; out=[]; ML=open(M,encoding='utf8').read().split('\n')
 for l in open(p):
