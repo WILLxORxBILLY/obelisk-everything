@@ -1,0 +1,13 @@
+diff --git a/ObeliskV6/Analysis/Information/MemoryBisectorEdge.lean b/ObeliskV6/Analysis/Information/MemoryBisectorEdge.lean
+index 79c2527..63bb8f0 100644
+--- a/ObeliskV6/Analysis/Information/MemoryBisectorEdge.lean
++++ b/ObeliskV6/Analysis/Information/MemoryBisectorEdge.lean
+@@ -1,7 +1,7 @@
+ import ObeliskV6.Analysis.Information.MemoryBisectorCone
+ 
+ /-!
+-# The one-edge cone for `a ≤ cos(π/m)`
++# The one-edge sign step for `a ≤ cos(π/m)`
+ 
+ `MemoryBisectorCone` reduces bisector symmetry to `EdgeCone a η`, a statement about one edge of the
+ polygon and its partner. This file proves it for `0 < a ≤ Re η`.

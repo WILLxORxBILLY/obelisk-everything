@@ -1,0 +1,20 @@
+Convex.is_const_of_fderivWithin_eq_zero.{u_1, u_3, u_4} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {𝕜 : Type u_3} {G : Type u_4} [NontriviallyNormedField 𝕜] [IsRCLikeNormedField 𝕜] [NormedSpace 𝕜 E]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G] {f : E → G} {s : Set E} {x y : E} (hs : Convex ℝ s)
+  (hf : DifferentiableOn 𝕜 f s) (hf' : ∀ x ∈ s, fderivWithin 𝕜 f s x = 0) (hx : x ∈ s) (hy : y ∈ s) : f x = f y
+inputs/drafts/change-geometry/Test.lean:5:7: error(lean.unknownIdentifier): Unknown constant `Convex.is_const_of_derivWithin_eq_zero`
+inputs/drafts/change-geometry/Test.lean:6:7: error(lean.unknownIdentifier): Unknown constant `Convex.is_const_of_derivWithin_eq_zero`
+inputs/drafts/change-geometry/Test.lean:7:7: error(lean.unknownIdentifier): Unknown constant `Convex.is_const_of_derivWithin_eq_zero`
+inputs/drafts/change-geometry/Test.lean:8:7: error(lean.unknownIdentifier): Unknown constant `Convex.is_const_of_derivWithin_eq_zero`
+inputs/drafts/change-geometry/Test.lean:9:7: error(lean.unknownIdentifier): Unknown constant `Convex.is_const_of_deriv_eq_zero`
+inputs/drafts/change-geometry/Test.lean:10:7: error(lean.unknownIdentifier): Unknown constant `Convex.is_const_of_fderiv_eq_zero`
+inputs/drafts/change-geometry/Test.lean:11:7: error(lean.unknownIdentifier): Unknown identifier `exists_hasDerivAt_eq_slope`
+exists_between.{u_2} {α : Type u_2} [LT α] [DenselyOrdered α] {a₁ a₂ : α} : a₁ < a₂ → ∃ a, a₁ < a ∧ a < a₂
+exists_rat_btwn.{u_4} {K : Type u_4} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Archimedean K] {x y : K}
+  (h : x < y) : ∃ q, x < ↑q ∧ ↑q < y
+Bool.xor_assoc (x y z : Bool) : (x ^^ y ^^ z) = (x ^^ (y ^^ z))
+Bool.xor_self (x : Bool) : (x ^^ x) = false
+HasDerivAt.div.{u, u_1} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {x : 𝕜} {𝕜' : Type u_1} [NontriviallyNormedField 𝕜']
+  [NormedAlgebra 𝕜 𝕜'] {c d : 𝕜 → 𝕜'} {c' d' : 𝕜'} (hc : HasDerivAt c c' x) (hd : HasDerivAt d d' x) (hx : d x ≠ 0) :
+  HasDerivAt (c / d) ((c' * d x - c x * d') / d x ^ 2) x
+slope_def_field.{u_1} {k : Type u_1} [Field k] (f : k → k) (a b : k) : slope f a b = (f b - f a) / (b - a)

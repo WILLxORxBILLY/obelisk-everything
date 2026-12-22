@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Otherness · What survives a choice</title>
+<style>
+:root{--ink:#112e38;--sea:#05645f;--sun:#a63d23;--dim:#52666e;--rule:#bbc9c5;--p:#fffef9;--back:#e9eee9;--night:#0e2b38}
+*{box-sizing:border-box}html{scroll-padding-top:4rem}body{margin:0;color:var(--ink);background:var(--back);font:17px/1.55 system-ui,-apple-system,sans-serif}main,nav{max-width:990px;margin:auto}main{padding-bottom:52px}nav,footer,.mast,.bar,.buttons,.split{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav{padding:14px 25px;font-size:14px}nav a{font-weight:550}nav .group,footer a{margin-right:12px}nav .group{display:flex;flex-wrap:wrap;gap:14px}a{color:var(--sea);text-decoration-thickness:.07em;text-underline-offset:.22em;overflow-wrap:anywhere}.page{background:var(--p);margin:0 auto 1.5em;padding:5.3% 7%;position:relative;box-shadow:0 4px 10px #0b263307}.mast,footer{color:var(--dim);font-size:.76em}.mast{letter-spacing:.14em;font-weight:680;text-transform:uppercase;padding-bottom:.8em;border-bottom:1px solid var(--rule)}.mast span,.red{color:var(--sun)}footer{margin-top:2.2em;padding-top:12px;border-top:1px solid var(--rule)}h1,h2,h3,.lead,.eq{font-family:'Iowan Old Style','Palatino',Georgia,serif;font-weight:normal;text-wrap:pretty}h1,h2{line-height:1.04;letter-spacing:-.036em;margin:.53em 0 .34em}h1{font-size:clamp(2.9em,7vw,4.1em)}h2{font-size:clamp(2.1em,5vw,3.05em)}h3{font-size:1.5em;margin:1em 0 .32em;line-height:1.15}p{margin:.58em 0}.lead{font-size:1.43em;line-height:1.36;margin:.7em 0 .9em;color:var(--sea)}.eq{font-size:1.45em;color:var(--sea);padding:.5em 0 .5em .8em;border-left:3px solid var(--sun);line-height:1.35;margin:.88em 0;overflow-wrap:anywhere}.note{color:var(--dim);font-size:.88em}.split{align-items:flex-start;gap:4%}.split>div{flex:1;min-width:0}b,strong{font-weight:650}em{color:var(--sea)}sup,sub{line-height:0;font-size:.68em}code{font: .9em ui-monospace,Menlo,monospace}table{border-collapse:collapse;width:100%;margin:1em 0;line-height:1.4;font-size:.94em;font-variant-numeric:tabular-nums}td,th{padding:.56em .6em;border-bottom:1px solid #cbd7d2;text-align:left;vertical-align:top}th{background:#e8f1eb;font-weight:620;color:#175952}td:first-child{font-weight:570}td:last-child,th:last-child{text-align:right}tr{break-inside:avoid}.vis{margin:1.3em 0 .75em;background:var(--night);color:white;overflow:hidden;border-radius:6px}.plot{display:block;width:100%;height:auto;touch-action:none;cursor:grab;outline-offset:-3px}.bar{background:#163a46;padding:12px 15px}.buttons{justify-content:flex-start;gap:6px}button,select{appearance:auto;font:inherit;font-size:.81rem;border:1px solid #71939a;background:#153541;color:white;border-radius:5px;min-height:34px;padding:7px 11px;cursor:pointer}button[aria-pressed=true],button:hover,select{background:#d2f3e4;color:var(--ink);border-color:transparent}input[type=range]{accent-color:#46dcc9;min-width:80px;width:148px}.status{display:flex;flex-wrap:wrap;padding:.75em 1em;gap:.5em 1.5em;background:#143542;font-size:.9em;color:#d2ece9;line-height:1.4}.status b{color:#ffb472}.bar label{font-size:.8em;display:flex;align-items:center;gap:10px}.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.onlypaper{display:none}.nums{font-variant-numeric:tabular-nums}.caption{color:#4b636c;font-size:.86em}.gold{color:#883711}.vis svg text{font-family:system-ui,sans-serif}.contents{font-size:.89em}
+@media(max-width:620px){.page{padding:6% 5%}body{font-size:15px}.split{display:block}.mast{letter-spacing:.09em}.bar{padding:10px}.actions{gap:6px}.buttons button,.bar button,.bar select{min-height:40px;padding:7px 10px}.eq{font-size:1.26em}.plot{min-height:210px}th,td{padding:.43em .32em;font-size:.89em}.capgroup{overflow-x:auto}input[type=range]{width:106px}nav{gap:6px;padding:12px 16px}.lead{font-size:1.3em}h1{font-size:2.8em}}
+@page{size:8.5in 11in;margin:0}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font-size:15.2px;line-height:1.46}.bar,nav,.screen{display:none!important}.onlypaper{display:block}main{max-width:none;width:100%;padding:0}.page{margin:0;padding:52px 65px 74px;box-shadow:none;break-after:page;width:8.5in;height:11in}.page:last-child{break-after:auto}h1{font-size:54px}h2{font-size:40px}h3{font-size:22px;margin:.8em 0 .25em}.lead{font-size:21px}.eq{font-size:21px}.vis{margin:14px 0 9px}.plot{height:auto;max-height:315px}.tall .plot{max-height:338px}footer{position:absolute;bottom:40px;left:65px;right:65px;margin-top:0}.status{font-size:13.5px;padding:.7em 1em}a{text-decoration:none}table{font-size:.92em}td,th{padding:.5em .45em}.note{font-size:.91em}.contents{font-size:.9em}}
+@media(max-width:510px){td,th{overflow-wrap:anywhere}table{table-layout:fixed}.bar label{max-width:100%;flex-wrap:wrap}.bar select{max-width:100%}.buttons,.actions{max-width:100%}.mast,footer{overflow-wrap:anywhere}}@media print{#exact .eq{padding:.32em .7em;margin:.6em 0}#inexact td,#inexact th{padding:.41em .45em}}
+</style></head><body>
+
+<nav><strong>OBELISK &nbsp; / &nbsp; VI</strong><div class="group"><a href="#base">Foundations</a><a href="#time">Memory</a><a href="#exact">Storage</a><a href="#inexact">Precision</a><a href="#cosine">Waves</a><a href="#bio">Biology</a><a href="Index.html">Find a source</a><a href="Audit.md">Audit</a><a href="output/pdf/Foundations.pdf">PDF</a></div></nav>
+<main>
+<section class="page" id="opening"><div class="mast">The Obeliskal Theory of Otherness <span>IV &nbsp; / &nbsp; 01</span></div>
+<h1>What survives a choice?</h1>
+<p class="lead">Hand someone a quantum state. Tell them to keep a record. Only after the state is gone will you choose the question. How much could they have saved?</p>
+<div class="vis"><div class="bar"><label>Endpoints<select id="sites"><option>6</option><option>8</option></select></label><label>Budget<input type="range" id="steps" min="0" max="8" value="8"></label><div class="actions"></div></div><svg class="plot" role="img" aria-label="Reachable endpoint pairs under the two control menus. Drag or use arrow keys to rotate." id="graph"></svg><div class="status" id="graphInfo" aria-live="polite"></div></div>
+<p class="caption">Each line is a possible question. Solid lines share endpoint 1. Dashed lines need the first control. The drawing places endpoints on alternating planes for legibility. Only incidence enters the calculation.</p>
+<p>At left, five questions suffice to force preservation of a whole two-qubit state. At right, ten more become possible. Exact storage still costs four coherent levels. Yet the best record consisting entirely of classical information becomes measurably worse.</p>
+<div class="eq">Best retained fraction of the mean<br>1/√5 &nbsp;→&nbsp; (3 + 2√3)/15 &nbsp;≈&nbsp; 0.430940</div>
+<p>The first loss comes at six steps, before all fifteen questions are available. Move to eight endpoints and the conclusion changes. A particular arrangement of signs lets a classical record keep the same fraction for all 28 questions as for the seven sharing one endpoint.</p>
+<p class="note onlypaper">The companion reader lets you rotate each view and vary the experiment.</p><p class="note screen">Drag each figure or use the arrow keys. Home restores the camera. Every view exports as a scalable vector. The <a href="plates/">plate set</a> also includes 8,192-pixel renders.</p>
+<footer><span>12 December 2026 · Chicago · 21:48:29 snapshot</span><span>Special Otherness · Fourth collection</span></footer></section>
+
+<section class="page" id="base"><div class="mast">I &nbsp; / &nbsp; Foundations <span>02</span></div>
+<h2>Charge and otherness</h2>
+<p class="lead">“it is just charge and otherness” &nbsp; · &nbsp; “the dualities emerge”</p>
+<p>Those are the user’s words in the <a href="history/Lineage.md">original exchange</a>. The question whether positivity alone implies them remains open. A later formulation reads “the axiom is the algebra. y = binary x sign”. The following construction asks what each choice of operation actually forces.</p>
+<h3>The test for any claimed distinction</h3>
+<p>Let <em>r</em> be what is recorded and <em>g</em> what someone hopes to learn. A decoder exists on the readings that can occur precisely when</p>
+<div class="eq">r(x) = r(y) &nbsp;⇒&nbsp; g(x) = g(y).</div>
+<p>This is the v6 recovery theorem. To disprove a recovery claim, produce two cases giving the same reading and different answers. To prove it, show that every group with the same reading has a common answer. Three choices of reading now fit together.</p>
+<table><thead><tr><th>What the reader has</th><th>What it still identifies</th><th>What disappears</th></tr></thead><tbody>
+<tr><td>Persistent binary tests</td><td>Classes modulo observation and update relations</td><td>Order of the same updates</td></tr>
+<tr><td>All comparison bits after allowed pulses</td><td>The pairing against a reachable span</td><td>Which generating menu supplied that span</td></tr>
+<tr><td>Four corners of every anchored rectangle</td><td>A table modulo separate row and column offsets</td><td>Those offsets, even if large</td></tr>
+</tbody></table>
+<h3>Where a dual description emerges</h3>
+<p>For binary differences, a test of one change against another is the XOR of four readings. Symmetry and zero diagonal make the induced bilinear form on formal changes alternating. Divide by changes that pair to zero with everything. In finite dimension each linear question on the resulting space now corresponds to exactly one change. This duality follows from the construction and nondegeneracy.</p>
+<p>There is a precise exception. Restrict both sides to a subspace H. A nonzero member of H ∩ H<sup>⊥</sup> is invisible to all internal tests, although an outside question can distinguish it. Calling that access subjective experience adds a philosophical claim.</p>
+<footer><a href="Foundations.md">Mathematical synthesis and assumptions</a><a href="history/Lineage.md">Historical evidence</a></footer></section>
+
+<section class="page" id="affine"><div class="mast">I &nbsp; / &nbsp; The comparison geometry <span>03</span></div>
+<h2>The same geometry, different answers</h2>
+<p>Draw a line when two binary labels give answer 1. Now add X to every label before asking the same questions. Four of the six answers change. Every rectangle of comparisons still gives the same result.</p>
+<div class="vis"><div class="bar"><label>Add to every label<select id="move"><option value="0">0</option><option value="1" selected>X</option><option value="2">Z</option><option value="3">Y</option></select></label><div class="actions"></div></div><svg class="plot" role="img" aria-label="The positive edges of a binary pairing before and after translation. Drag or use arrow keys to rotate." id="gauge"></svg><div class="status" id="gaugeInfo" aria-live="polite"></div></div>
+<p class="caption">The vertices keep their original names. The right panel evaluates them after translation. Amber marks labels with correction bit one. Exactly the pairs crossing between colors flip. The tetrahedron is a drawing of four labels.</p>
+<p>Write F for the comparison table and o for an anchor. Add the four corners in the binary field, allowing labels to repeat. The resulting table K has entries</p>
+<div class="eq">K(x,y) = F(x,y) ⊕ F(x,o) ⊕ F(o,y) ⊕ F(o,o).</div>
+<p>For symmetric F with zero diagonal an update preserves K precisely when the change in F(x,y) is h(x) ⊕ h(y). Requiring h(o) = 0 determines the correction uniquely. A single corrected row now suffices to reconstruct every changed answer.</p>
+<h3>What this buys</h3>
+<p>For a finite set of labels, the smallest vector space carrying this pairing has dimension rank K. Every update preserving the rectangles acts there as a translation followed by an invertible pairing-preserving map. It can still erase distinctions between names that occupied the same vector.</p>
+<p class="note">The same subtraction over the real numbers removes independent row and column effects. The binary symmetry and alternating geometry need additional assumptions.</p>
+<footer><a href="Foundations.md">Proof of the affine action</a><a href="records/gauge.log">All 16,384 four-label cases</a></footer></section>
+
+<section class="page" id="time"><div class="mast">II &nbsp; / &nbsp; Logic and persistence <span>04</span></div>
+<h2>When a difference can be erased</h2>
+<p>Ask X, Z or Y. Record only whether the answer changes between consecutive questions. Each repeated pair gives 0. Each ordering of the three names followed by its first gives 110. Two deterministic machines reproduce all nine records.</p>
+<div class="vis"><div class="bar"><label>Questions asked<input id="depth" type="range" min="0" max="4" value="4"></label><div class="actions"></div></div><svg class="plot" role="img" aria-label="Images of all starts under prefixes of the word XXZX. Drag or use arrow keys to rotate." id="reset"></svg><div class="status" id="resetInfo" aria-live="polite"></div></div>
+<p class="caption">Rings mark reachable destinations from all possible starts. Larger rings collect more starts. Amber tracks a start at 0. The right machine has an extra absorbing state E. Spatial position only identifies a state.</p>
+<p>Both machines move from 0 to the name asked. From a different name they move to the third. From a matching name one returns to 0 and the other goes to E. Their answers through three questions agree from 0. Ask <strong>XXZX</strong> and the changes split into 001 and 000. The second machine ends at E from every start.</p>
+<h3>What the nine observations force</h3>
+<p>The three single-question states and the origin must be distinct. At the minimum size of four, every word acts as a permutation. Any model merging two distinguishable futures needs at least five reachable states. The example at right attains the lower bound.</p>
+<p>A past record can remain on paper after the instrument loses all trace of its starting state. The two kinds of memory have different tests. Minimality explains why preservation appeared compulsory in the four-state reconstruction.</p>
+<footer><a href="input/Persistence/Fifth.lean">Fifth.lean · lower bound and reset</a><a href="sessions/synopsis.md">01a267af · L7546, L8312</a></footer></section>
+
+<section class="page" id="binary"><div class="mast">III &nbsp; / &nbsp; The persistent quotient <span>05</span></div>
+<h2>What a permanent bit misses</h2>
+<p>Require a readable bit D to obey D(x,z) = D(x,y) ⊕ D(y,z). Once it is 1, applying the same operation at both ends must keep it 1. These requirements force preservation of zeros as well. Pick an anchor and write D as the XOR of two bit labels.</p>
+<div class="vis"><div class="bar"><label>Stored record<select id="readout"><option value="0">Two phases</option><option value="1">Parities and total</option><option value="2">Total phase</option></select></label><div class="actions"></div></div><svg class="plot" role="img" aria-label="Two four-position phases and their surviving binary comparison classes. Drag or use arrow keys to rotate." id="phase"></svg><div class="status" id="phaseInfo" aria-live="polite"></div></div>
+<p class="caption">The digits give two phase positions from 0 to 3. Height codes their sum modulo four. Color gives the persistent class at fixed addresses. Dashed segments join pairs separated by two turns of the first phase.</p>
+<p>One turn translates the bit record. Two turns add the same bit twice. A sign change therefore survives in a four-position dial and escapes every comparison of the stipulated kind. Order also disappears because translations commute.</p>
+<h3>A divisibility law</h3>
+<p>Let d be the number of independent persistent bit coordinates on reachable states. Choose a word with the smallest finite image I. Every one of the 2<sup>d</sup> possible records occurs equally often there.</p>
+<div class="eq">|I| = 2<sup>d</sup> × the size of one class in I.</div>
+<p>To see why, surround any word by the minimizing word. On I this is a permutation by minimality. The two outer translations cancel. Reachability lets the middle word carry one class onto any other. Thus an odd minimum image rules out every nonconstant bit of this kind.</p>
+<footer><a href="input/Quotient/Quotient.md">Full quotient construction</a><a href="input/Quotient/RegisterCuts.lean">Three phase records in Lean</a></footer></section>
+<section class="page" id="exact"><div class="mast">IV &nbsp; / &nbsp; Quantum memory <span>06</span></div>
+<h2>The exact price of a future question</h2>
+<p class="lead">A control moves the probe only when their labels disagree. This gives the experiments a geometry.</p>
+<p>Label a Pauli observable by a binary vector x. Write B(x,q) = 1 if the two observables anticommute. A quarter turn about q changes x to x + B(x,q)q up to a known sign. Let R<sub>k</sub> contain the probes obtained by at most k turns from s.</p>
+<p>Start at s. Join labels when B is one and enter only permitted control axes. Write U<sub>k</sub> for the span of s and the axes reached within k edges.</p>
+<div class="eq">span R<sub>k</sub> = U<sub>k</sub></div>
+<p>Subtract the old probe from the new one to recover the axis of a successful turn. Conversely any axis pairing with the old span pairs with an actual old probe. Both inclusions follow by induction.</p>
+<h3>From a span to a storage device</h3>
+<p>Suppose the input can be any state. Later, one requested binary measurement must have exactly its original probabilities. The restricted pairing on U<sub>k</sub> has rank 2r and nullity z. Its r pairs of complementary questions require 2<sup>r</sup> coherent levels. Its z independent central signs distinguish 2<sup>z</sup> sectors. With m classical labels and d coherent levels per label, the exact condition is</p>
+<div class="eq">m ⌊d / 2<sup>r</sup>⌋ ≥ 2<sup>z</sup>.</div>
+<table><thead><tr><th>Steps</th><th>First off</th><th>First on</th><th>r , z</th><th>Flags × levels¹</th></tr></thead><tbody>
+<tr><td>0</td><td>1</td><td>1</td><td>0 , 1</td><td>2 × 1</td></tr>
+<tr><td>1</td><td>2</td><td>2</td><td>1 , 0</td><td>1 × 2</td></tr>
+<tr><td>2</td><td>3</td><td>4</td><td>1 , 1</td><td>2 × 2</td></tr>
+<tr><td>3</td><td>4</td><td>6</td><td>2 , 0</td><td>1 × 4</td></tr>
+<tr><td>4 to 8</td><td>5</td><td>9 to 15</td><td>2 , 0</td><td>1 × 4</td></tr>
+</tbody></table>
+<p class="note">¹ At minimum d. Step three requires coherence across all four levels.</p>
+<footer><a href="input/Motion/Horizon.lean">Lean · span and deterministic recovery</a><a href="domains/Horizon.md">Written quantum proof</a></footer></section>
+
+<section class="page" id="inexact"><div class="mast">V &nbsp; / &nbsp; Measurement compatibility <span>07</span></div>
+<h2>Where the two menus separate</h2>
+<p>Now only a classical measurement outcome survives. A future sign must have expected value b times its original mean for every input. Optimize b over all measurements and readers. This number measures retained contrast. A correct-sign probability on an eigenstate is (1 + b)/2.</p>
+<div class="vis"><div class="bar"><label>Steps<select id="epoch"><option>6</option><option>7</option></select></label><label>Seed 1<input id="ratio" type="range" min="0" max="1000" step="any" value="379.667"></label><button id="best">Optimal mix</button><div class="actions"></div></div><svg class="plot" role="img" aria-label="Magnitudes and signs of the two optimal skew covariances. Drag or use arrow keys to rotate." id="seeds"></svg><div class="status" id="seedsInfo" aria-live="polite"></div></div>
+<p class="caption">Each seed supplies a possible measurement. Line width shows absolute covariance. Mint is positive and dashed apricot is negative in one sign convention. Relabelings are averaged within equivalent groups of edges, called orbits. The readout lists their retained fractions.</p>
+<table><thead><tr><th>Steps</th><th>Questions</th><th>First disabled</th><th>First enabled</th></tr></thead><tbody>
+<tr><td>0 to 3</td><td>1, 2, 4, 6</td><td>1/√(k+1)</td><td>1/√(k+1)</td></tr>
+<tr><td>4, 5</td><td>9, 11</td><td>1/√5</td><td>1/√5</td></tr>
+<tr><td>6</td><td>13</td><td>1/√5</td><td>0.435381862744…</td></tr>
+<tr><td>7</td><td>14</td><td>1/√5</td><td>0.433611432708…</td></tr>
+<tr><td>8 onward</td><td>15</td><td>1/√5</td><td>(3 + 2√3)/15</td></tr></tbody></table>
+<p>At six and seven steps, the seeds favor different questions. The optimum equalizes their orbit averages. Two polynomial equations give the common spectral maximum. Their derivatives determine the mixture. Rational bounds isolate each optimum to 45 decimal places.</p>
+<p class="note">Questions counted with the first control enabled. Rational checks cover steps six and seven. Lean covers the scalar bound at eight.</p>
+<footer><a href="intermediate/Intermediate.md">Exact certificates</a><a href="witness/polar.log">24,576 sign assignments</a></footer></section>
+
+<section class="page" id="signs"><div class="mast">VI &nbsp; / &nbsp; Fixed parity <span>08</span></div>
+<h2>Why eight differs from six</h2>
+<p>Represent a probe by a pair of endpoints. Its operator is iγ<sub>i</sub>γ<sub>j</sub> on a fixed parity sector. Starting at {1,2}, each allowed exchange swaps adjacent endpoints. Reaching {i,j}, i &lt; j, costs i + j − 3 moves. Disabling the first swap keeps i = 1.</p>
+<div class="vis"><div class="bar"><label>Matrix order<select id="size"><option>6</option><option selected>8</option></select></label><div class="actions"></div></div><svg class="plot" role="img" aria-label="Signed entries of orthogonal skew matrices on six and eight indices. Drag or use arrow keys to rotate." id="conference"></svg><div class="status" id="conferenceInfo" aria-live="polite"></div></div>
+<p class="caption">Rows and columns index endpoints. Signed height gives the entry. Mint and apricot denote +1 and −1. White dots denote zero. At six, violet marks the nonunit entries in a seed used up to budget five.</p>
+<p>All probes touching one endpoint anticommute. To attain their common upper bound 1/√(N−1), every optimal seed must have equal absolute covariance across that entire row. Saturated rows must also be orthogonal. Three such rows already lead to an impossibility at six endpoints.</p>
+<p>Normalize the first row to plus signs away from the diagonal. Orthogonality of the next two rows requires exactly (N−4)/4 simultaneous plus signs among their last N−3 entries. For N = 6 this count is ½. Those three full rows first appear at step six.</p>
+<p>At N = 8 a skew sign matrix with orthogonal rows exists. A parity-matched seed realizes the bound for every pair at once. One <a href="intermediate/Eight.md">seven-matrix construction</a> attains the optimum at every budget with 64 classical outcomes. Switching all signs incident to one endpoint exchanges which parity sector attains the maximum.</p>
+<p class="note">The general compatibility and conference-matrix criteria come from the literature. The calculation here applies them to the pulse budgets. The <a href="endpoint/Endpoint.md">parity proof and references</a> specify the sign convention.</p>
+<footer><a href="endpoint/endpoint.log">Sector calculations</a><a href="input/Six/Bound.lean">Six-endpoint scalar bound</a></footer></section>
+
+<section class="page" id="cosine"><div class="mast">VII &nbsp; / &nbsp; Physics and inference <span>09</span></div>
+<h2>One spacing can fix a recurrence</h2>
+<p>Suppose c is even, c(0) = 1, and the matrix of comparisons c(p<sub>i</sub> − p<sub>j</sub>) on 0, y, −y, x is positive semidefinite. In a return experiment one might set c = 2P(return) − 1. Positivity is an additional test.</p>
+<div class="vis"><div class="bar"><label>Constant weight<input type="range" id="weight" min="5" max="95" value="35"></label><label>Site x<select id="lag"><option>1</option><option selected>2</option></select></label><div class="actions"></div></div><svg class="plot" role="img" aria-label="Four actual unit vectors whose dot products give the comparison function. Drag or use arrow keys to rotate." id="wave"></svg><div class="status" id="waveInfo" aria-live="polite"></div></div>
+<p class="caption">These are literal unit vectors with dot products c(t) = h + (1−h)cos(πt/2) at separation t. The spacing y is one. Gold marks the reference. Amber marks the selected site.</p>
+<p>Write D = c(x+y) + c(x−y) − 2c(x)c(y) for the recurrence error. Set R = 2 + 2c(2y) − 4c(y)² and A = 1 − c(x)². Subtract the component along the reference from each of the two vectors v(y)+v(−y) and v(x). Their squared lengths are R and A. Their inner product is D.</p>
+<div class="eq">D² ≤ A R ≤ R</div>
+<p>The factor A tightens the earlier bound. No division is needed, even at zero. If positivity holds at every x for the chosen y, the recurrence holds everywhere at that spacing exactly when c(2y) = 2c(y)² − 1. The example above reaches equality at x = 2.</p>
+<p class="note">This gives a falsifiable restriction on a kernel. A physical time parameter, continuity, units and a dynamical interpretation still need independent justification.</p>
+<footer><a href="input/Gram/Gram.md">Four-point proof and equality family</a><a href="input/Gram/Gram.lean">Lean · nine theorems</a></footer></section>
+
+<section class="page" id="bio"><div class="mast">VIII &nbsp; / &nbsp; Biology and identification <span>10</span></div>
+<h2>The ninth reading</h2>
+<p>Measure a response under three settings of each of two variables. Subtract the anchor row and column, then restore their shared corner. Independent effects cancel. The remaining two-by-two table K records their interaction.</p>
+<div class="vis"><div class="bar"><label>Corrections<select id="anchors"><option value="0">All cells</option><option value="1">Fix anchors</option></select></label><label>Progress<input id="shift" type="range" value="100" min="0" max="100"></label><div class="actions"></div></div><svg class="plot" role="img" aria-label="Nine synthetic response heights on a three by three grid. Drag or use arrow keys to rotate." id="raw"></svg><div class="status" id="rawInfo" aria-live="polite"></div></div>
+<p class="caption">Synthetic values. Height gives the response. Mint rises, apricot falls and gray stays fixed. At full correction the interaction loses a dimension. Move back to zero to see the original table.</p>
+<p>If K has rows (p,q) and (r,s), a single component requires ps = qr. The missing corner has a unique value precisely when p ≠ 0. An error δ in q changes the prediction by δr/p. Uniqueness gives no guarantee of stability.</p>
+<p>Here K begins as the identity. Let M be the largest absolute four-corner contrast. If all nine readings may move, the smallest maximum change that makes K singular is |det K|/(4M) = ⅛. Fixing the anchors raises it to ½.</p>
+<h3>What the biological comparison reported</h3>
+<p>In the recovered fork, nine of ten tables gave a unique primary prediction. <strong>None was exact.</strong> Five beat an additive model. Rotating the omitted entry gave 46 wins in 81 predictions, yet only four of nine systems favored the interaction on average. The simple additive model was often better.</p>
+<p class="note">These counts come from the session. The independent replay here covers 625 synthetic tables. A common subtraction rule supplies no biological mechanism.</p>
+<footer><a href="sessions/Contrast.md">Unequal uncertainties and proof</a><a href="input/Contrast/Corners.lean">Lean · recovery and prediction</a></footer></section>
+
+<section class="page" id="ledger"><div class="mast">IX &nbsp; / &nbsp; Evidence <span>11</span></div>
+<h2>What the new evidence changes</h2>
+<p class="lead">The price of a distinction depends on which other answers must remain available at the same time.</p>
+<h3>Two experiments with different guarantees</h3>
+<p><strong>Fixed detectors at two stations.</strong> A menu of 26 triples on three cells requires five qubits per station in the signed Pauli construction. General devices need just four. Two eight-dimensional blocks let the source occupy different supports for different offsets. With the specified cross-copy tests the costs are 5t versus 3t + 1 qubits. The dimension ratio is unbounded.</p>
+<p><strong>Seven priority questions.</strong> With four qubits per station and source Schmidt number at most eight, impose a strength floor b on every nonzero mask. For 0 ≤ b ≤ ⅓, the best worst-case priority success is 1 − b/7. Thus a universal success floor of ⅔ leaves exactly <strong>20/21</strong> for the priorities. This task uses separated writers encoding their own inputs. Page 6 requires an encoder that handles arbitrary unknown states.</p>
+<h3>How to inspect the record</h3>
+<table><tbody>
+<tr><td><a href="Index.html">Find a source</a></td><td>Search indexed threads, message locators, formulas and Lean declarations.</td></tr>
+<tr><td><a href="history/Lineage.md">Original steering</a></td><td>Follow five connections across v2, v3, v5 and v6.</td></tr>
+<tr><td><a href="sessions/synopsis.md">Latest findings</a></td><td>Read all 27 interactive and fork answers in compact form.</td></tr>
+<tr><td><a href="Foundations.md">Theory and limits</a></td><td>Trace premises, proof boundaries and unresolved questions.</td></tr>
+<tr><td><a href="Audit.md">Verification</a></td><td>Inspect the 20 builds, input hashes, exclusions and replays.</td></tr>
+</tbody></table>
+<p>The scan matched 610 local thread identifiers. The v6 record spans 279 files under 274 identifiers. The latest interval contributed 51 threads. Earlier editions remain intact. The claim ledger distinguishes historical answers, written deductions, finite calculations, and the statements actually checked in Lean.</p>
+<p class="note">For the external measurement results see McNulty, Calegari &amp; Oszmaniec, Quantum 9, 1914, McNulty, arXiv 2511.15954, and McNulty, Facchi &amp; Pascazio, arXiv 2611.06592.</p>
+<footer><a href="inputs/split/README.md">Split-offset counterexample</a><a href="inputs/frontier/README.md">Seven-question frontier</a></footer></section>
+</main>
+<script>const polar={"6":{"upper":0.43538186274405244,"mixture":0.3796672385434671,"orbits":[[[0,1],[0,2],[1,2]],[[0,3],[0,4],[1,3],[1,4],[2,3],[2,4]],[[0,5],[1,5],[2,5]],[[3,4]]],"Q":[[[3.469446951953614e-16,0.448117734730781,0.3986058090775578,0.3178016037145449,0.3760408234683169,0.6307926319727529],[-0.44811773473078054,2.220446049250313e-16,-0.3986058090775578,-0.37604082346831735,-0.3178016037145453,0.630792631972753],[-0.39860580907755844,0.3986058090775575,-6.938893903907228e-18,-0.5346258092321468,0.534625809232148,-0.3325316618684521],[-0.31780160371454524,0.3760408234683169,0.5346258092321476,-2.7755575615628914e-16,-0.6518885498980754,-0.21636081525172224],[-0.3760408234683162,0.31780160371454597,-0.5346258092321476,0.6518885498980748,-4.1527644003682646e-16,-0.21636081525172196],[-0.630792631972753,-0.6307926319727528,0.3325316618684517,0.21636081525172374,0.21636081525172157,5.780454053322548e-16]],[[7.112366251504909e-16,0.5277649150643231,0.4244568768237301,0.31185374226957896,0.60067986408542,0.28849869749961315],[-0.5277649150643227,-1.6653345369377348e-16,-0.3911456449505021,-0.3670482658498911,0.5987251523730507,-0.2743593288296561],[-0.424456876823731,0.39114564495050275,-4.440892098500626e-16,-0.44310818663036006,-0.3859589513376781,0.5670381530168612],[-0.3118537422695789,0.3670482658498919,0.4431081866303597,3.3306690738754696e-16,-0.3028715374067989,-0.6927819142695932],[-0.6006798640854196,-0.5987251523730496,0.38595895133767866,0.30287153740679906,-2.697876698630365e-16,0.200041027065329],[-0.28849869749961277,0.27435932882965564,-0.5670381530168613,0.6927819142695935,-0.20004102706532823,2.8944575247287475e-16]]],"profiles":[[0.4151097842952989,0.40948941213833656,0.5313723086046528,0.6518885498980754],[0.44778914561285177,0.45122902709099644,0.37663205978204345,0.3028715374067989]]},"7":{"upper":0.4336114327087525,"mixture":0.7097549551466865,"orbits":[[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],[[0,4],[0,5],[1,4],[1,5],[2,4],[2,5],[3,4],[3,5]]],"Q":[[[-9.71445146547012e-17,0.4931153087649449,0.3956697185603782,0.3493599595353557,0.3176224732431726,0.6142852344313254],[-0.4931153087649456,1.3877787807814457e-16,-0.34935995953535565,-0.3956697185603779,-0.31762247324317266,0.6142852344313253],[-0.39566971856037814,0.3493599595353558,-2.498001805406602e-16,-0.49311530876494547,0.6142852344313252,-0.31762247324317305],[-0.3493599595353559,0.395669718560378,0.49311530876494536,-3.0531133177191805e-16,-0.6142852344313254,-0.3176224732431725],[-0.3176224732431729,0.3176224732431727,-0.6142852344313257,0.6142852344313253,-9.65613939653846e-17,-0.20866056287924398],[-0.6142852344313257,-0.6142852344313257,0.31762247324317283,0.31762247324317283,0.20866056287924342,-2.253986049435561e-16]],[[-1.1054796401205325e-16,0.5773502691896253,0.3920714108604462,0.5773502691896257,0.29967761187585656,0.2996776118758564],[-0.5773502691896257,2.7755575615628914e-16,-0.3920714108604461,0.5773502691896254,-0.29967761187585656,-0.2996776118758564],[-0.39207141086044567,0.39207141086044567,-3.122502256758253e-17,-0.3920714108604455,-0.5190568496598897,0.5190568496598897],[-0.5773502691896258,-0.5773502691896257,0.3920714108604459,-3.885780586188048e-16,0.29967761187585623,0.2996776118758565],[-0.29967761187585645,0.2996776118758563,0.5190568496598895,-0.2996776118758565,9.773994296899676e-17,-0.6790876038055043],[-0.29967761187585645,0.2996776118758564,-0.5190568496598896,-0.2996776118758566,0.6790876038055044,-2.869411629604307e-16]]],"profiles":[[0.4127149956202263,0.465953853837249],[0.48471084002503567,0.3545224213218648]]}};</script>
+<script>"use strict";
+const $=id=>document.getElementById(id),navy="#0e2b38",mint="#5ce1ca",amber="#ffad72",white="#fffdf0",dim="#8baeb9",gold="#ffe690",slate="#3e6575";
+function line(a,b,c,t=1.5,dash=""){return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+t+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+' stroke-linecap="round"/>'}
+function dot([x,y],r,c,b=navy,w=1.5){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+b+'" stroke-width="'+w+'"/>'}
+function diamond([x,y],s){return '<path d="M'+x+','+(y-s)+' l'+s+','+s+' '+(-s)+','+s+' '+(-s)+','+(-s)+' Z" fill="'+amber+'" stroke="'+navy+'"/>'}
+function textAt([x,y],s,c=white,fs=16,align="middle",weight=530,bg=navy){return '<text x="'+x+'" y="'+(y+fs*.34)+'" font-size="'+fs+'" font-weight="'+weight+'" text-anchor="'+align+'" fill="'+c+'" stroke="'+bg+'" stroke-width="3" paint-order="stroke">'+s+'</text>'}
+function projection(v,a,b){let [x,y,z]=v,X=x*Math.cos(a)-z*Math.sin(a),Z=z*Math.cos(a)+x*Math.sin(a);return [X,y*Math.cos(b)+Z*Math.sin(b),Z*Math.cos(b)-y*Math.sin(b)]}
+function fit(pts,[a,b],w,h,padx=35,pady=32){
+ let v=pts.map(p=>projection(p,a,b)),xs=v.map(p=>p[0]),ys=v.map(p=>p[1]),xm=Math.min(...xs),ym=Math.min(...ys),dx=Math.max(...xs)-xm,dy=Math.max(...ys)-ym;
+ let k=Math.min((w-2*padx)/Math.max(.01,dx),(h-2*pady)/Math.max(.01,dy));
+ return v.map(([x,y,z])=>[w/2+(x-xm-dx/2)*k,h/2+(y-ym-dy/2)*k,z])
+}
+const views={};
+function mount(id,fn,init){
+ let s=$(id),r=init.slice(),hold=null;
+ function paint(){let w=s.getBoundingClientRect().width<520?442:764,h=id==="words"||id==="pet"?357:292;
+  s.setAttribute("viewBox","0 0 "+w+" "+h);s.innerHTML=fn(w,h,r)}
+ s.tabIndex=0;s.onpointerdown=e=>{hold=[e.clientX,e.clientY,...r];s.setPointerCapture(e.pointerId)};
+ s.onpointermove=e=>{if(!hold)return;r=[hold[2]+.009*(e.clientX-hold[0]),hold[3]+.009*(e.clientY-hold[1])];paint()};
+ s.onpointerup=s.onlostpointercapture=()=>hold=null;
+ s.onkeydown=e=>{if(e.key==="Home")r=init.slice();else if(e.key.startsWith("Arrow"))r[+(e.key==="ArrowUp"||e.key==="ArrowDown")]+=e.key==="ArrowUp"||e.key==="ArrowRight"?.12:-.12;else return;e.preventDefault();paint()};
+ let action=s.closest(".vis").querySelector(".actions");
+ function add(title,callback){let x=document.createElement("button");x.textContent=title;x.onclick=callback;action.appendChild(x)}
+ function vector(){let v=s.cloneNode(true);v.setAttribute("width",8192);v.setAttribute("height",Math.round(8192*s.viewBox.baseVal.height/s.viewBox.baseVal.width));v.setAttribute("font-family","system-ui,sans-serif");v.insertAdjacentHTML("afterbegin",'<rect width="100%" height="100%" fill="'+navy+'"/>');return new XMLSerializer().serializeToString(v)}
+ add("Reset view",()=>{r=init.slice();paint()});add("Save SVG",()=>{let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([vector()],{type:"image/svg+xml"}));a.download=id+".svg";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)});
+ views[id]={paint,vector,reset(){r=init.slice();paint()}};paint();
+}
+
+const seq=n=>Array.from({length:n},(_,i)=>i), violet="#c7adff";
+const label=(p,l,c=mint,r=14)=>dot(p,r,c)+textAt(p,l,navy,r+1,"middle",700,c);
+function info(id,...values){$(id+"Info").innerHTML=values.map((s,i)=>i?"<span>"+s+"</span>":"<b>"+s+"</b>").join("")}
+function view(id,fn,init){
+ mount(id,fn,init);
+ $(id).closest(".vis").querySelectorAll("input,select").forEach(x=>x.oninput=()=>views[id].paint());
+}
+function halves(w,h,rot,xyz,draw){
+ const pts=fit(xyz,rot,w/2,h-34,26,26);
+ return [0,1].map(j=>draw(pts.map(([x,y,z])=>[x+j*w/2,y+32,z]),j,j*w/2+w/4)).join("")+line([w/2,12],[w/2,h-12],slate,1);
+}
+function pairs(n,k,en){return seq(n).flatMap(i=>seq(n).filter(j=>i<j&&(en||!i)&&i+j-1<=k).map(j=>[i,j]))}
+function graph(w,h,rot){
+ const n=+$("sites").value;
+ $("steps").max=2*n-4;
+ const k=+$("steps").value,u=Math.min(k+1,n-2);
+ let counts=[],v=seq(n).map(i=>[Math.sin(2*Math.PI*i/n),-Math.cos(2*Math.PI*i/n),i%2?.39:-.39]);
+ let out=halves(w,h,rot,v,(p,en,c)=>{
+ let e=pairs(n,k,en),s=textAt([c,18],(en?"All controls":"First disabled")+"  ·  "+e.length,white,17);
+ counts.push(e.length);
+ for(let [a,b] of e.reverse())s+=line(p[a],p[b],a===0?mint:amber,a===0?3.5:2,a?"6 4":"");
+ p.forEach((x,i)=>s+=label(x,i+1,i===0?gold:i<=k+1?mint:dim,n===8?12:14));return s});
+ info("graph","Budget "+k,"Questions "+counts.join(" → "),"Both need "+(2**(u%2))+" flag value"+(u%2?"s":"")+" × "+(2**Math.floor(u/2))+" coherent level"+(u>1?"s":""));
+ return out
+}
+function phase(w,h,rot){
+ let m=+$("readout").value,c=[mint,amber,violet,gold],a=seq(16).map(i=>[i%4,i>>2]),v=a.map(([x,y])=>[x-1.5,-.88*((x+y)%4-1.5),y-1.5]);
+ let p=fit(v,rot,w,h,39,32),s="",t=seq(16).sort((i,j)=>p[i][2]-p[j][2]),key=(x,y)=>m===2?(x+y)%2:(x%2)*2+y%2;
+ for(let i of t)if((i%4)<2)s+=line(p[i],p[i+2],c[key(...a[i])],2.3,"6 4");
+ for(let i of t){let [x,y]=a[i];s+=label(p[i],""+x+y,c[key(x,y)],15)}
+ info("phase",["Local phases","Parities + total","Total alone"][m],["16","8","4"][m]+" distinct readouts",m===2?"2 comparison classes":"4 comparison classes");return s
+}
+function step(state,q,extra){return state===4?4:state===0?q:state===q?(extra?4:0):6-state-q}
+function follow(start,v,extra){
+ let a=start,ans=[];
+ for(let q of [1,1,2,1].slice(0,v)){ans.push(+(a>0&&a<4&&a!==q));a=step(a,q,extra)}
+ return [a,ans.slice(1).map((b,i)=>b^ans[i]).join("")||"–"]
+}
+function reset(w,h,rot){
+ let k=+$("depth").value,xyz=[[0,-1.3,.1],[-1.18,-.12,-.38],[1.18,-.12,-.38],[0,.2,1.24],[0,1.26,-.65]],counts=[],changes=[];
+ let s=halves(w,h,rot,xyz,(p,j,c)=>{
+   let m=4+j,q=seq(m).map(i=>follow(i,k,j)[0]),a=follow(0,k,j);
+   let z=textAt([c,18],m+" states   ·   "+new Set(q).size+" left",white,17);
+   counts.push(new Set(q).size);changes.push(a[1]);
+   for(let i=0;i<m;i++){
+    let n=q.filter(o=>o===i).length;
+    if(n)z+=dot(p[i],17+3*n,navy,i===a[0]?amber:mint,2.4);
+    z+=label(p[i],"0XZYE"[i],i===a[0]?amber:n?mint:dim,14)
+   }return z;
+ });
+ info("reset","Word "+("XXZX".slice(0,k)||"∅"),"Starts at 0 · changes "+changes.join(" / "),"Surviving states "+counts.join(" / "));return s
+}
+function conference(w,h,rot){
+ const n=+$("size").value,t=(1+Math.sqrt(5))/2,u=1-t;
+ const six=[[0,1,1,1,1,1],[-1,0,1,-1,-1,1],[-1,-1,0,t,u,0],[-1,1,-t,0,0,-u],[-1,1,-u,0,0,-t],[-1,-1,0,u,t,0]];
+ const mat=n===6?six:seq(n).map(i=>seq(n).map(j=>i===j?0:!i?1:!j?-1:[1,2,4].includes((j-i+7)%7)?1:-1));
+ let a=seq(n*n).map(x=>[x%n,Math.floor(x/n)]),v=a.flatMap(([x,z])=>[0,1].map(h=>[x,-1.26*h*mat[z][x],z])),p=fit(v,rot,w,h,31,24),s="";
+ for(let i=0;i<n;i++)s+=line(p[2*i],p[2*(i+n*n-n)],slate,1)+line(p[2*i*n],p[2*(i*n+n-1)],slate,1);
+ seq(n*n).sort((i,j)=>p[2*i][2]-p[2*j][2]).forEach(i=>{
+   let [x,y]=a[i],z=mat[y][x],c=Math.abs(z)===1?(z>0?mint:amber):violet;
+   if(z)s+=line(p[2*i],p[2*i+1],c,3)+dot(p[2*i+1],5.9,c,navy,1);
+   else s+=dot(p[2*i],3.5,white)
+ });
+ info("conference",n+" × "+n,"AAᵀ = "+(n-1)+"I",n===6?"2 full rows at unit magnitude":"8 full rows at unit magnitude");return s
+}
+function wave(w,h,rot){
+ let a=+$("weight").value/100,x=+$("lag").value,b=Math.sqrt(1-a),c=Math.sqrt(a);
+ let v=[[0,0,0],[b,0,c],[0,-b,c],[0,b,c],[-b,0,c]];
+ let p=fit(v,rot,w,h,92,45),s="";
+ for(let i of [4,3,2,1]){
+ let o=p[i],d=i===x+1&&x===1||x===2&&i===4?amber:i===1?gold:mint;
+ let ox=o[0]<w/2?-1:1;
+ s+=line(p[0],o,d,3.2)+dot(o,8,d)+textAt([o[0]+ox*17,o[1]],["","v(0)","v(1)","v(−1)","v(2)"][i],d,17,ox<0?"end":"start")
+ }
+ s+=dot(p[0],5,white);
+ let R=4*a*(1-a),D=x===1?R/2:R,A=x===1?1-a*a:R;
+ info("wave","h = "+a.toFixed(2),"D² = "+(D*D).toFixed(4),"A R = "+(R*A).toFixed(4),"R = "+R.toFixed(4));return s
+}
+function raw(w,h,rot){
+ const f=[[4,7,8],[6,10,10],[9,12,14]],v=+$("shift").value/100,k=+$("anchors").value;
+ let arr=seq(9).map(i=>[i%3,Math.floor(i/3)]),delta=(x,z)=>v*(k?(!x||!z?0:x===z?-.5:.5):(!x===!z?-.125:.125));
+ let coord=arr.flatMap(([x,z])=>[0,1].map(b=>[x-1,-.19*(f[z][x]+b*delta(x,z)-9),z-1]));
+ let p=fit(coord,rot,w,h,38,39),s="";
+ for(let i=0;i<9;i++){
+   for(let j of [i%3<2?i+1:-1,i+3])if(j>=0&&j<9)s+=line(p[2*i+1],p[2*j+1],slate,1.7);
+ }
+ arr.forEach(([x,z],i)=>{let a=p[2*i+1],d=delta(x,z),c=d<0?amber:d>0?mint:dim;
+   s+=dot(a,6,c)+textAt([a[0],a[1]-19],Number((f[z][x]+d).toFixed(4)),c,16)});
+ info("raw",k?"Five anchors fixed":"All nine adjustable","Largest change "+(v*(k?.5:.125)).toFixed(4),"det K = "+(1-v).toFixed(2));return s
+}
+view("graph",graph,[.13,-.04]);view("phase",phase,[.47,.41]);view("reset",reset,[.33,.55]);
+view("conference",conference,[.68,.58]);view("wave",wave,[.56,.39]);view("raw",raw,[.15,-.89]);
+for(let s of document.querySelectorAll("select"))s.addEventListener("change",()=>views[s.closest('.vis').querySelector('svg').id].paint())
+const observe=new ResizeObserver(()=>Object.values(views).forEach(x=>x.paint()));
+observe.observe(document.querySelector("main"));
+function seeds(w,h,rot){
+ const k=+$("epoch").value,m=polar[k],t=+$("ratio").value/1000;
+ const out=halves(w,h,rot,seq(6).map(i=>[Math.sin(Math.PI*i/3),-Math.cos(Math.PI*i/3),.52*(i%2-.5)]),(p,j,c)=>{
+   let s=textAt([c,18],"Seed "+(j+1)+"   ·   "+(100*(j?1-t:t)).toFixed(1)+"%",white,17);
+   for(let [i,z] of pairs(6,k,1)){
+    let v=m.Q[j][i][z];s+=line(p[i],p[z],v>0?mint:amber,.7+7*Math.abs(v),v>0?"":"5 4");
+   }
+   p.forEach((x,i)=>s+=label(x,i+1,white,13));return s;
+ });
+ let profile=m.profiles[0].map((a,i)=>a*t+(1-t)*m.profiles[1][i]);
+ info("seeds","Worst "+Math.min(...profile).toFixed(6),"By orbit "+profile.map(x=>x.toFixed(4)).join(" · "),"Optimum "+m.upper.toFixed(6));return out
+}
+view("seeds",seeds,[.14,.13]);
+$("best").onclick=$("epoch").onchange=()=>{$("ratio").value=1000*polar[$("epoch").value].mixture;views.seeds.paint()};
+$("best").click();
+function gauge(w,h,rot){
+ let t=+$("move").value,xyz=[[1,1,-1],[-1,-1,-1],[1,-1,1],[-1,1,1]],names=["0","X","Z","Y"];
+ const B=(x,y)=>(x&1)*(y>>1)^(y&1)*(x>>1);
+ let s=halves(w,h,rot,xyz,(p,j,c)=>{
+  let out=textAt([c,18],j?"After adding "+names[t]:"Original answers",white,17);
+  for(let x=0;x<4;x++)for(let y=x+1;y<4;y++)if(B(x^(j*t),y^(j*t)))out+=line(p[x],p[y],mint,4);
+  p.forEach((v,i)=>out+=label(v,names[i],B(i,t)?amber:white,16));return out;
+ });
+ info("gauge","Shift "+names[t],"Changed pairs "+(t?4:0)+" / 6","Changed rectangles 0 / 256");return s;
+}
+view("gauge",gauge,[.33,.21]);
+</script>
+</body></html>

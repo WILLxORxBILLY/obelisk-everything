@@ -1,0 +1,43 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Otherness • The frozen triangle</title>
+<style>
+body{background:#071523;color:#ecf5ff;font:17px/1.5 system-ui;margin:auto;max-width:1080px;padding:4vw}h1{font:clamp(34px,5vw,62px) Georgia;margin:.3em 0}small{color:#91b6d0;letter-spacing:.15em}main{display:grid;grid-template-columns:3fr 2fr;align-items:center;gap:3vw}svg{width:100%;touch-action:none;cursor:grab}button{font:inherit;background:#133047;padding:.45em .9em;color:inherit;border:1px solid #537693;border-radius:8px;margin:3px}button:hover{border-color:white;cursor:pointer}b{color:#ffad76}i{font-style:normal;color:#50e2cf}output{display:block;margin:1em 0;font-size:1.2em}article{border-top:1px solid #537693;padding-top:1em}p{color:#bcd1e0}@media(max-width:730px){main{display:block}}
+</style>
+<small>OBELISK &nbsp; / &nbsp; OTHERNESS &nbsp; 01</small><h1>The frozen triangle</h1>
+<main><section><svg viewBox="0 0 500 470" aria-label="Rotatable comparison graph"></svg><small>DRAG TO ROTATE</small> <button id=reset>Reset view</button>
+<p>Four elements of F₂². Placement separates labels for viewing. Dashed spokes have B = 0. The three solid edges have B = 1.</p></section>
+<section><article>01 &nbsp; Assign a bit to each nonzero element
+<p>Can you make every pair disagree? Flip any bit and watch the three solid edges.</p><div id=bits></div>
+<output id=count></output><b>Same bits · unexplained</b><br><i>Different bits · explained by XOR</i><p>Each flip changes two edges. The number unexplained stays odd.</p></article>
+<article>02 &nbsp; Choose a realization
+<p>White diamonds mark realized positive pairs. Switching worlds preserves every comparison and bit.</p><button id=world></button><output id=status></output></article></section></main>
+<script>
+const $=s=>document.getElementById(s),svg=document.querySelector('svg'),f=[0,0,1,0],labels=['0','x','y','x+y']
+let a=0,b=.38,full=false,drag
+function draw(){
+ const P=[[0,0,-170],[0,-158,50],[-137,79,50],[137,79,50]].map(([x,y,z])=>{
+ let u=x*Math.cos(a)+z*Math.sin(a),v=z*Math.cos(a)-x*Math.sin(a)
+ return [250+u,235+y*Math.cos(b)-v*Math.sin(b),y*Math.sin(b)+v*Math.cos(b)]})
+ let s='',n=0
+ for(let j=0;j<4;j++)for(let k=j+1;k<4;k++){
+ let [x,y]=P[j],[u,v]=P[k],same=f[j]==f[k]
+ if(j&&same)n++
+ s+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" '+(j?'stroke-width="6" stroke="'+(same?'#ffad76':'#50e2cf')+'"':'stroke="#7894aa" stroke-dasharray="6 6" stroke-width="2"')+'/>'
+ if(j&&full)s+='<path transform="translate('+((x+u)/2)+' '+((y+v)/2)+')" d="M0 -11L11 0 0 11 -11 0Z" fill="white" stroke="#071523" stroke-width="2"/>'
+ }
+ for(let i of [0,1,2,3].sort((i,j)=>P[i][2]-P[j][2])){
+ let [x,y]=P[i];s+='<g transform="translate('+x+' '+y+')"><circle r="32" fill="#112f44" stroke="#91b6d0"/><text text-anchor="middle" fill="white" y="6">'+labels[i]+(i?' · '+f[i]:'')+'</text></g>'
+ if(i)$('f'+i).textContent=labels[i]+' = '+f[i]
+ }
+ svg.innerHTML=s
+ $('count').textContent=n+' of 3 unexplained'
+ $('world').textContent=full?'Freeze all pairs':'Realize all positive pairs'
+ $('status').textContent=full?'3 realized · same algebra':'0 realized · same algebra'
+}
+for(let i=1;i<4;i++){let t=document.createElement('button');t.id='f'+i;t.onclick=()=>{f[i]^=1;draw()};$('bits').append(t)}
+$('world').onclick=()=>{full=!full;draw()}
+$('reset').onclick=()=>{a=0;b=.38;draw()}
+svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,a,b]}
+svg.onlostpointercapture=()=>drag=null
+svg.onpointermove=e=>{if(drag){a=drag[2]+(e.clientX-drag[0])/100;b=drag[3]-(e.clientY-drag[1])/100;draw()}}
+draw()
+</script></html>

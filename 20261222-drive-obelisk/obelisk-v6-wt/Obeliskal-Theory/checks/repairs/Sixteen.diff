@@ -1,0 +1,29 @@
+--- input/3e3222e1ca3e6991/Sixteen.lean
++++ repairs/Sixteen.lean
+@@ -19,7 +19,7 @@
+   have e : mask (fun i => decide (v i = 1)) = v := by
+     funext i
+     rcases h i with g | g <;> simp [mask,g]
+-  rw [e]
++  exact congrArg (fun x => proj z (atom x)) e
+ 
+ private theorem binary_val {v : Bag} (h : ∀ i, v i = 0 ∨ v i = 1) (z : Bag) :
+     val z v ∈ corners z :=
+@@ -48,7 +48,7 @@
+     have hu : val z u ∈ corners z := by
+       apply binary_val
+       intro j
+-      by_cases e : j = i <;> simp [u,Pi.single_apply,e]
++      by_cases e : j = i <;> simp [u,e]
+     have hw : val z w ∈ corners z := by
+       apply ih
+       intro j hj
+@@ -64,7 +64,7 @@
+       · simpa [u,w,Pi.single_apply,e] using h j (by simp [e,hj])
+     have d : v i • u + w = v := by
+       funext j
+-      by_cases e : j = i <;> simp [u,w,Pi.single_apply,e]
++      by_cases e : j = i <;> simp [u,w,e]
+     have full := line z u w (v i) hu hw hb
+     rwa [d] at full
+ 

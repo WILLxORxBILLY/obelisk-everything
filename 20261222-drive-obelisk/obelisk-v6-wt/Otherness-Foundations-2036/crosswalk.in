@@ -1,0 +1,46 @@
+import Tower
+/-! Compare each paired word with the exponent array actually used
+in the acquisition experiments. A row may rotate but may not reverse.
+The input array, class indices and triple indices come from the saved records. -/
+namespace Cover.Tower
+set_option maxRecDepth 40000
+set_option maxHeartbeats 10000000
+
+def old : List Nat := EXPONENTS
+
+def encode (x : Nat) :=
+  (if x.testBit 0 then 1 else 0) ^^^
+  (if x.testBit 1 then 166 else 0) ^^^
+  (if x.testBit 2 then 214 else 0) ^^^
+  (if x.testBit 3 then 74 else 0) ^^^
+  (if x.testBit 4 then 152 else 0) ^^^
+  (if x.testBit 5 then 66 else 0) ^^^
+  (if x.testBit 6 then 68 else 0) ^^^
+  (if x.testBit 7 then 18 else 0)
+
+def indices : List (List Nat) := INDICES
+
+def compare (r : Row) (j : Nat) :=
+  let a := encode r.1
+  let b := encode r.2
+  let c := encode (r.1 ^^^ r.2)
+  let u := old[j]?.getD 0
+  let v := old[j+85]?.getD 0
+  let w := old[j+170]?.getD 0
+  (a == u && b == v && c == w) || (a == v && b == w && c == u) ||
+    (a == w && b == u && c == v)
+
+def matched (l : Table) (js : List Nat) :=
+  l.length == js.length && (l.zip js).all (fun (r,j) => compare r j) &&
+    js.all (fun j => j % 17 == js.headD 0 % 17)
+
+theorem transport :
+    old.length = 255 ∧ old.Perm (List.range' 1 255) ∧
+    indices.flatten.Perm (List.range 85) ∧ groups.length = indices.length ∧
+    ((groups.zip indices).all fun (l,js) => matched l js) = true := by
+  have ho : bucket 8 old = List.range' 1 255 := by decide +kernel
+  have hi : bucket 7 indices.flatten = List.range 85 := by decide +kernel
+  exact ⟨rfl, ho ▸ (bucket_perm old 8).symm,
+    hi ▸ (bucket_perm indices.flatten 7).symm,rfl,by decide +kernel⟩
+end Cover.Tower
+#print axioms Cover.Tower.transport

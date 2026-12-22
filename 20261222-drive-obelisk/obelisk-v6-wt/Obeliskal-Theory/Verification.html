@@ -1,0 +1,353 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Otherness · Verification</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f2;color:#112f40;font:19px/1.58 Georgia,serif}header{padding:28px 5vw;border-bottom:1px solid #c8d1cd;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}a{color:#006961;text-underline-offset:3px}header,.meta,nav,h2,h3{font-family:system-ui,sans-serif}header,.meta{letter-spacing:.11em;font-size:12px;font-weight:680;text-transform:uppercase}header a{margin-right:14px}.meta{color:#a03d1c}#home{padding:50px 0 24px}#home h1{font-size:clamp(40px,6vw,70px)}h1{font-size:clamp(34px,4vw,48px);line-height:1.09;font-weight:400;letter-spacing:-.035em;margin:16px 0 24px}h2{font-size:24px;line-height:1.2;color:#095e62;margin-top:2.1em}h3{font-size:19px}main{max-width:1100px;margin:auto;padding:0 5vw;overflow-wrap:anywhere}article{max-width:805px;margin:auto;padding:44px 0;border-top:2px solid #113246} .inline{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle;line-height:1.18;padding:1pt 0}.wide{display:block;overflow-x:auto;max-width:100%;padding-bottom:6px}math{font-family:math;font-size:1.06em}math[display=block]{margin:.4em auto}.formula{background:#eef4f1;padding:6px;margin:18px auto 20px}code,pre{font: .84em/1.5 ui-monospace,monospace}pre{padding:18px;overflow:auto;color:#18354b;background:#eef4f1}table{font:15px/1.45 system-ui;min-width:min(700px,100%);border-collapse:collapse}td,th{padding:10px 12px;border-bottom:1px solid #bccdc9;text-align:left;vertical-align:top}th{color:#006962}nav{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;margin:30px 0;font-size:16px}nav a{display:flex;gap:12px;border-top:1px solid #cdd4d2;padding:14px 0;text-decoration:none}nav a:hover{text-decoration:underline}nav b{color:#a64122;font-weight:500}blockquote{border-left:3px solid #628e90;padding-left:18px;margin:1em 0}
+@media(max-width:640px){header{padding:18px 5vw;font-size:11px}body{font-size:17px}nav{grid-template-columns:100%}#home{padding-top:24px}h2{font-size:20px}#home h1{font-size:40px}}
+@media print{nav,header{display:none}article{break-before:page}body{font-size:11pt}a{color:inherit;text-decoration:none}h1,h2,h3{break-after:avoid}pre{white-space:pre-wrap}table{font-size:9pt}}
+article{max-width:none}table{min-width:760px}td:first-child{min-width:142px}td:nth-child(2){min-width:165px}td:last-child{min-width:172px}pre{white-space:pre-wrap}article>p,article>ol{max-width:78ch}</style>
+<header id="top"><span>Obelisk &nbsp; / &nbsp; VI &nbsp; · &nbsp; 12 Dec 2026</span><div><a href="Read.html">Reading room</a><a href="output/pdf/Otherness.pdf">Theory</a><a href="Atlas.html">Atlas</a><a href="Sourcebook.html">Sourcebook</a></div></header>
+<main><article><h1>What was verified</h1>
+<p><strong>The Obeliskal Theory of Otherness · 12 December 2026</strong></p>
+<p>The repeated test is the v6 recovery theorem in <a href="file:///Users/will/Developer/obelisk-v6/core/Obelisk/Recovery.lean#L7">Obelisk.Recovery</a>. The book uses the precise equivalence between existence of a decoder on the realized records and constancy of the target on each record class. <a href="checks/fresh/Otherness.lean">Otherness.lean</a> imports the actual definition through Cohen and RepoBridge, gives a Boolean procedure and proves correctness and completeness on any covering enumeration. The new work is separate from the registered repository theorems.</p>
+<h2>Checked proof layers</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+  <th>Layer</th>
+  <th>Result</th>
+  <th>Read the evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Registered v6</td>
+  <td>10,990 expected names, 10,990 matching axiom reports, zero missing, differing or nonstandard reports. This is an audit of the built checkout.</td>
+  <td><a href="sources/wall.tsv">Source statements</a> · <a href="checks/wall-summary.txt">Summary</a> · <a href="checks/wall.log">Lean output</a></td>
+</tr>
+<tr>
+  <td>Later Git snapshot</td>
+  <td>14 additions, all earlier names, statements and axiom labels retained. Later total 11,004.</td>
+  <td><a href="checks/Bisector/commits.tsv">Commits</a> · <a href="checks/Bisector/delta.tsv">Statement changes</a> · <a href="checks/Bisector/ci.json">Repository verdict</a></td>
+</tr>
+<tr>
+  <td>Historical source replay</td>
+  <td>457 of 460 passed the first selection. With one coherent version choice, 458 original texts passed. Two local proof-script corrections complete the selected statements.</td>
+  <td><a href="checks/replay.tsv">Initial verdicts</a> · <a href="checks/plan.json">Frozen imports and SHA-256</a> · <a href="checks/extended/README.md">Version and repair audit</a></td>
+</tr>
+<tr>
+  <td>Study dependencies</td>
+  <td>10,672 constant records, including 6,992 theorem records in the first 457 modules. All checked, including private and automatically generated declarations. The second choice adds five theorem records in the unmodified draft, and the two corrected files add nine.</td>
+  <td><a href="checks/extended/summary.json">Summary</a> · <a href="checks/extended/constants.tsv">Constant ledger</a> · <a href="checks/extended/differences.tsv">Differences</a></td>
+</tr>
+<tr>
+  <td>Recovery and applications</td>
+  <td>95 theorem reports across seven files, including 44 finite support checks and their general table theorem. All passed with warnings treated as errors.</td>
+  <td><a href="checks/fresh/reports.tsv">Names, axioms and source digests</a> · <a href="checks/fresh/check.log">Log</a></td>
+</tr>
+<tr>
+  <td>Comparison geometry and carrier</td>
+  <td>40 theorems in five files. The algebra representation is an explicit premise.</td>
+  <td><a href="checks/block/README.md">Proof guide</a> · <a href="checks/block-run.log">Replay</a></td>
+</tr>
+<tr>
+  <td>Sensor and loss</td>
+  <td>48 theorem reports in five files, including eight earlier sensor statements. No organism is a premise of the formal theorem.</td>
+  <td><a href="checks/SensorProof/README.md">Proof guide</a> · <a href="checks/SensorProof/replay.log">Replay</a></td>
+</tr>
+<tr>
+  <td>General threshold</td>
+  <td>36 statements with Lean Init only. Full arbitrary support, necessity, sufficiency, size formula and both minima. The proof checks 128 base tables in the kernel.</td>
+  <td><a href="checks/General/Supports.lean">Exact theorem</a> · <a href="checks/General/README.md">Proof guide</a> · <a href="checks/general-run.log">Replay</a></td>
+</tr>
+<tr>
+  <td>Quantum loop</td>
+  <td>18 theorems on positivity, rank and attainment plus seven on frame changes, factor assembly and arbitrary overlaps.</td>
+  <td><a href="checks/Loop/README.md">Block proof</a> · <a href="checks/Coordinates/README.md">Frames</a> · <a href="checks/Coordinates/replay.log">Kernel replay</a></td>
+</tr>
+<tr>
+  <td>Phase orientation</td>
+  <td>Ten theorems on the scalar arc, minimax error and exact repair.</td>
+  <td><a href="checks/Orientation/README.md">Argument</a> · <a href="checks/Orientation/replay.log">Replay</a></td>
+</tr>
+<tr>
+  <td>Finite tests</td>
+  <td>391 inputs and 264 distinct encoded record–target pairs across 44 studies. There are 18 recoveries on the supplied supports and 26 collisions.</td>
+  <td><a href="checks/Cases.md">Tables</a> · <a href="checks/cases.json">Exact data</a> · <a href="notes/cases-review.md">Review</a></td>
+</tr>
+<tr>
+  <td>Cross-checks</td>
+  <td>All 64 bag encodings match in the atlas, in the decimal manifest and in Lean. Every membership bit and every one of the 48 frequencies was recomputed.</td>
+  <td><a href="checks/edition.py">Verification code</a> · <a href="checks/edition.log">Log</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>A <a href="checks/paper.log">separate rebuild and kernel replay</a> of all seventeen edition files submitted 459 declarations, including 369 theorem entries with generated helpers, above the external imports. The checker refused preloaded targets, unsafe or partial declarations and missing entries. It replayed every file in dependency order.</p>
+<p>The 95, 40 and 48 reports give 183 checked statements in the first three edition packages. The general threshold proof adds 36, the complex matrix and frame proofs add 25, and the orientation argument adds ten. The <a href="Theorems.html">interactive proof reader</a> opens each module at its declaration. The <a href="checks/theorems.tsv">statement index</a> matches <strong>254 named theorems in 27 Lean files</strong> to their locations, source digests and individual axiom reports. <a href="checks/statement_audit.py">Reconciliation</a> · <a href="checks/statement-audit.log">Result</a>. The number includes prior material, helper lemmas, private declarations and finite examples. It is not a count of discoveries. The survey catalogues 54,474 lexical declaration occurrences across versions and unregistered material. The scope of fresh verification is narrower. The source inventory, historical replay, registered set and edition packages overlap.</p>
+<h3>Kernel replay</h3>
+<p>Across the core edition files, frame proof and orientation argument, the kernel replay accepted <strong>547 declarations in 22 modules</strong>, including 435 theorem records with generated helpers. The two local modules named Carrier were checked in separate directories. The five remaining modules form the arbitrary support threshold. They import only Init. Lean 4.36.0 replayed the <a href="checks/threshold.log">whole closure from the empty kernel</a> with leanchecker --fresh Supports.</p>
+<p>The <a href="checks/diagnostic/README.md">supplemental checkpoint</a> covers 189 of the 463 objects under the Obelisk core root, including all 143 Obelisk submodules and 46 of 319 ObeliskV6 core submodules. These objects contain 15,157 theorem records. The <a href="checks/diagnostic/snapshot/coverage.tsv">per-module count</a> discloses 164 unsafe or partial entries and four names already present. This is a replay over the project's external dependencies. It overlaps the larger runs.</p>
+<p>The <a href="https://github.com/WILLxORxBILLY/obelisk-v6/actions/runs/48925988927/job/150477543414">repository CI job</a> for commit b52ee00427ee9f7ac1e694f1b616ac3aac4450c8 succeeded. I matched the checkout SHA in the job log, the root and core build steps, and the final kernel verdict. The default Lean kernel accepted the exported solution at 05:29:24 UTC on 12 December, 101 minutes and 33 seconds after kernel checking began. The log reports propositional extensionality, quotient soundness and classical choice. <a href="checks/ci.json">Job summaries and exact lines</a>. This is the repository check. It predates the edition.</p>
+<p>The <a href="https://github.com/WILLxORxBILLY/obelisk-v6/actions/runs/48992484765/job/150692647750">later repository CI verdict</a> records acceptance of the bccd86d3 export at 17:48:01 UTC on 12 December using the same three axioms. The <a href="checks/Bisector/delta.py">comparison script</a> reads the two complete Git versions of WALL.md. The <a href="Companion.html#Coverage">companion</a> explains when the later commit became available and which restrictions the geometric argument uses.</p>
+<p>I built the two additional modules and their guard files in a temporary copy of the relevant build paths. The <a href="checks/Bisector/replay.log">compiler log</a> records all fourteen reports. My initial one-line filter expected all three allowed axioms on every theorem. Some reports wrap onto several lines, and the theorem <em>reach</em> uses only propositional extensionality and quotient soundness. The <a href="checks/Bisector/comparison.log">corrected comparison</a> checks each name and its exact dependency list against the later registry. The <a href="checks/Bisector/kernel.log">separate kernel replay</a> passed for both modules, covering 21 declarations including the 14 theorem records. I ran compilation, comparison and replay in stages. The <a href="checks/Bisector/run.sh">reproduction script</a> combines them.</p>
+<p>I stopped two overlapping local repository replays after finding that completed CI record. The <a href="checks/local-status.txt">project-only attempt</a> and <a href="checks/kernel-status.txt">empty-kernel attempt</a> ran for 25 and 44 minutes respectively. Neither reached a verdict. The CI export and these commands have different scopes. The entire external library closure has no fresh local verdict here. The new edition packages all completed their separate local replay.</p>
+<h3>Why three files initially failed</h3>
+<ol>
+<li>The working draft of Kernel contained a local definition of FourPoint.Rules. Mixing the published WordLaw with draft dependencies supplied the same name twice. The correct historical versions of Scalar, WordLaw and Discriminant make the <strong>unchanged</strong> draft pass, including kernel replay. A separate renamed copy is retained as a debugging control. It adds no independent result.</li>
+<li>FiniteTorsion applied a term to two explicit arguments where Lean infers them. The <a href="checks/repairs/FiniteTorsion.diff">diff</a> removes only those arguments.</li>
+<li>Sixteen attempted a rewrite under a nonreduced function application. The <a href="checks/repairs/Sixteen.diff">diff</a> uses congruence and removes two unused simplifier arguments. The theorem statements and warning policy are intact.</li>
+</ol>
+<p>The coherent rerun rebuilt seven targets and replayed those declarations in the Lean kernel against resolved prerequisites. The 85-module dependency context is counted separately. All 1,154 theorem records passed the axiom check, including the 228 explicit source reports, with overlaps. Original failures remain visible in the initial ledger.</p>
+<h3>What the axiom audit means</h3>
+<p>The allowed standard axioms are propositional extensionality, classical choice and quotient soundness. Some results need fewer. The extended audit read the stored axiom sets, traversed the study dependencies afresh for each root, and propagated the direct dependencies to a fixed point independently. For the first 457 objects, 18 compiler-export sets were smaller than the fresh closure, including two theorem entries. The fresh traversal and the fixed point agreed. None introduced a nonstandard axiom. Imported external dependency information still relies on their exported tables. Kernel replay uses the same Lean implementation. It supplies a different mode of checking and shares a trusted computing base.</p>
+<h2>A claim-by-claim guide</h2>
+<p>The number is the book page. Study names refer to the frozen manifest. The matcher uses a source hash plus a filename, because two modules can share a name. A theorem in a linked module covers its formal statement, including every stated hypothesis. The extra interpretation in the last column requires its own evidence.</p>
+<div class="wide"><table>
+<thead>
+<tr>
+  <th>Page</th>
+  <th>Retained record → requested answer</th>
+  <th>Formal anchor or counterexample</th>
+  <th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>3</td>
+  <td>Three probes → the fourth answer</td>
+  <td>FourthProbe.scene, cube8_count</td>
+  <td>The displacement of dots is illustrative.</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>Record → target</td>
+  <td>Obeliskal.fibre, audit, audit_failure, improve</td>
+  <td>The list must cover the domain.</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>Agreement → formulas</td>
+  <td>Perp, Calculus, Limit, Asymptotic</td>
+  <td>The complexity application is written. Neither P nor NP is separated.</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>Open comparison → four charges</td>
+  <td>Profiles and charge bridge</td>
+  <td>XOR closure and reuse of a probe enter explicitly.</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>Surviving questions → original profiles</td>
+  <td>Dual, Split, RepoBridge</td>
+  <td>Irredundancy is essential.</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td>Candidate bit → full old state</td>
+  <td>binary_repair, count_repairs, full_count</td>
+  <td>Successful repairs may be nonlinear.</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td>Restriction → internal quotient and carrier</td>
+  <td>BlockDeletion, Carrier, Link</td>
+  <td>Sector representation is stipulated.</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td>A column → consistency of old identities</td>
+  <td>Probe, Three and MinimalChange</td>
+  <td>Physical action has no fixed scale.</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td>A family of cuts → required words</td>
+  <td>Saturation, Endpoints, OddLoop, Threshold</td>
+  <td>Private labels use another convention.</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td>Pair tables → joins</td>
+  <td>Family, PairViews, occurrence and joint</td>
+  <td>The single-bit repair is restricted to the two collections.</td>
+</tr>
+<tr>
+  <td>13</td>
+  <td>Inputs → permitted output</td>
+  <td>ChargeGate, ChargeCircuit, Binary and Fan</td>
+  <td>Minimal private count uses a separate enumeration.</td>
+</tr>
+<tr>
+  <td>14</td>
+  <td>Response equality → anchor coincidence or shared probe</td>
+  <td>Axiom, One, Prime, Free</td>
+  <td>The sentence is a proposed law. The projective model is a written consistency argument.</td>
+</tr>
+<tr>
+  <td>15</td>
+  <td>Register output → previous inputs</td>
+  <td>Partner, Tower, Register, Diagonal and Residual</td>
+  <td>A port copier acts on labels.</td>
+</tr>
+<tr>
+  <td>16</td>
+  <td>Simultaneous next state → old state</td>
+  <td>Triple, Balanced, Record, FiniteNetwork</td>
+  <td>An all-rule guarantee differs from inversion of a particular rule.</td>
+</tr>
+<tr>
+  <td>17</td>
+  <td>History → all continuation answers</td>
+  <td>future_closed, future_minimal, Words</td>
+  <td>Exact deterministic update is checked. Conditioning requires positive probability.</td>
+</tr>
+<tr>
+  <td>18</td>
+  <td>Alternating components → pairing flips</td>
+  <td>Pairings, four finite cases, 105-matchings review</td>
+  <td>Fusion and braid results depend on the separate manuscripts.</td>
+</tr>
+<tr>
+  <td>19</td>
+  <td>Installed capacities → feasible state</td>
+  <td>Placement manuscript and placement collision</td>
+  <td>The finite trial checks reported values. The general converse is written.</td>
+</tr>
+<tr>
+  <td>20</td>
+  <td>Signed operations → order</td>
+  <td>Changes, Pauli, ChargeBridge</td>
+  <td>Two lifts can have different squares.</td>
+</tr>
+<tr>
+  <td>21</td>
+  <td>Balance law → normalized quadratic reading</td>
+  <td>Key, Count, Formal, Shift</td>
+  <td>Interpreting a share as a frequency requires an operational rule.</td>
+</tr>
+<tr>
+  <td>22</td>
+  <td>Calibrated ties → unique detector</td>
+  <td>Covariant, Control, detector, calibration</td>
+  <td>The counterexample rejects uniqueness under the weaker rules.</td>
+</tr>
+<tr>
+  <td>23</td>
+  <td>Four predicates or pooled probability → boundary</td>
+  <td>Locked, Pooled, Calibrated</td>
+  <td>A probability is a parameter of a distribution.</td>
+</tr>
+<tr>
+  <td>24</td>
+  <td>Entropies → direction</td>
+  <td>Inverse, Rigidity, LostSign, fiveLines and the spanning proof</td>
+  <td>The finite cube control alone cannot prove full-ball uniqueness.</td>
+</tr>
+<tr>
+  <td>25</td>
+  <td>Preserved products → generator</td>
+  <td>Tangent, Flow, Derivation</td>
+  <td>Differentiability and time are supplied.</td>
+</tr>
+<tr>
+  <td>26</td>
+  <td>Signed counts → indefinite form</td>
+  <td>Counts, localRate and scale</td>
+  <td>Metric and trajectory choice are extra.</td>
+</tr>
+<tr>
+  <td>27</td>
+  <td>Static score → motion</td>
+  <td>Selection, ReversalTest and Minimax</td>
+  <td>The geodesic and perturbation arguments require the stated local assumptions.</td>
+</tr>
+<tr>
+  <td>28</td>
+  <td>Tidal readings → curvature</td>
+  <td>Compass and written rank argument</td>
+  <td>Source coupling and duration are hypotheses.</td>
+</tr>
+<tr>
+  <td>29</td>
+  <td>Phase-indexed intensity → side</td>
+  <td>Turn plus measured observations in the linked papers</td>
+  <td>A causal cellular mechanism is open.</td>
+</tr>
+<tr>
+  <td>30</td>
+  <td>Front and back → minimax contrast and entropy interval</td>
+  <td>SensorProof, joint_theorem, cost_radius, entropy_still_blind</td>
+  <td>The identity concerns real two-level matrices and the chosen fold function.</td>
+</tr>
+<tr>
+  <td>31</td>
+  <td>Old record → simultaneous future answers</td>
+  <td>Capacity, auxiliary, bounded, simultaneous</td>
+  <td>Unrestricted coding and a finite uniform bound.</td>
+</tr>
+<tr>
+  <td>32–33</td>
+  <td>Evidence → verification status</td>
+  <td>Independent coverage review and this ledger</td>
+  <td>Locations and hashes cannot certify the truth of prose.</td>
+</tr>
+<tr>
+  <td>34</td>
+  <td>Three pair tables → optional support and its size</td>
+  <td>Joins.all64, realizes, everySize, lower and size_lower</td>
+  <td>The counting upper bounds use the six possible optional pairs.</td>
+</tr>
+<tr>
+  <td>35</td>
+  <td>General pair counts → freedom of all six bits</td>
+  <td><a href="checks/General/Supports.lean#L120">Supports.lean</a>, <a href="checks/General/Threshold.lean">Threshold.lean</a>, 128 kernel-checked base tables and general padding</td>
+  <td>The shorter written construction also has ten independently checked orbit representatives.</td>
+</tr>
+<tr>
+  <td>36</td>
+  <td>Pair probabilities → a common Hilbert realization</td>
+  <td><a href="checks/Coordinates/Frames.lean">frames_iff and frames_min</a> · <a href="checks/Orientation/Orientation.lean">det_minimax, collision and sign_suffices</a></td>
+  <td>The scalar arc starts with the determinant expression. The eigenangles are a written specialization. <a href="Loop.html">Interactive model</a> · <a href="checks/loop.log">54,945 tests</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>How to reproduce the checks</h2>
+<p>The pinned working installation is Lean 4.36.0 with the v6 checkout at b52ee00427ee9f7ac1e694f1b616ac3aac4450c8 and that project's already built dependencies. The smaller packages use temporary build directories. Run from the edition root. Standard Python 3 suffices for the arithmetic checks. Using a copy preserves the original logs.</p>
+<pre><code>python3 checks/base_cases.py
+python3 checks/cases.py
+bash checks/fresh/run.sh &gt; checks/fresh/check.log
+python3 checks/edition.py
+bash checks/block/check.sh &quot;$HOME/Developer/obelisk-v6&quot;
+bash checks/SensorProof/replay.sh &quot;$HOME/Developer/obelisk-v6&quot;
+python3 checks/wall.py
+bash checks/Bisector/run.sh
+bash checks/General/replay.sh
+bash checks/threshold.sh
+bash checks/paper.sh
+bash checks/Coordinates/run.sh
+bash checks/Orientation/run.sh
+python3 checks/statement_audit.py
+python3 checks/proofbook.py</code></pre>
+<p>Additional large replays use the following scripts.</p>
+<pre><code>bash checks/local.sh
+bash checks/kernel.sh</code></pre>
+<p>The full historical study reproduction sequence is in <a href="checks/extended/README.md">checks/extended/README.md</a>. The dependency re-selection and the local corrections are separate steps. The first replay deliberately preserves the three failed builds. Run a clean replay in its own new cache directory. The logs are the original observation of the frozen test, even if a later machine produces another outcome.</p>
+<p>The <a href="sources/BM/audit.json">archive audit</a> used <a href="sources/BM/audit.py">audit.py</a> on the ZIP path recorded in <a href="sources/gaps.tsv">the initial exclusion log</a>. It streamed every direct member of the earlier Boundary Memory handoff. Its checksums establish file identity. Its 19 <a href="sources/BM/reports.tsv">research reports</a> retain their own proof status. See <a href="Companion.html#Memory">the companion</a> for the quantifiers, numerical bounds, open problems and corrections. The initial size exclusion remains visible as a historical entry in the catalogue.</p>
+<p>The source catalogue can rebuild from its embedded scrubbed text and the shipped tables. The companion builder uses Mistune 3 with KaTeX 0.16.22, producing offline MathML. The book uses Tectonic, with print figures supplied as vector PDFs. The collected edition uses pypdf. The browser checks use Playwright with installed Chrome.</p>
+<pre><code>python3 build_sourcebook.py --base Sourcebook.html --output Sourcebook-rebuilt.html
+node checks/sourcebook.cjs
+python3 checks/companion.py
+node checks/plates.cjs
+node checks/check-bearing.cjs
+node checks/export.cjs
+python3 checks/loop.py
+node checks/loop.cjs
+python3 checks/verify_page.py
+tectonic --keep-logs --outdir output/pdf Otherness.tex
+python3 checks/bind.py
+python3 checks/report.py
+python3 checks/package.py
+bash checks/test-package.sh
+node checks/reader.cjs
+python3 checks/final-check.py</code></pre>
+<p>This material is for local use. Source links can require the original machine. No transcript archive, raw tool payload or authentication material is required for the reader.</p>
+<a href="#top">Back to top ↑</a></article></main></html>

@@ -1,0 +1,69 @@
+Pairings.mass_edge {X : Type} [Fintype X] [DecidableEq X] (i j : X) : ∑ k, Pairings.edge i j k = 2
+'Pairings.mass_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pairings.comp_edge {X : Type} [Fintype X] [DecidableEq X] (i j k : X) :
+  Pairings.comp (Pairings.edge i j) k = 1 - Pairings.edge i j k
+'Pairings.comp_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pairings.count_edge {X : Type} [Fintype X] [DecidableEq X] (i j k l : X) :
+  Pairings.omitted (Pairings.edge i j) (Pairings.edge k l) = 2 - Pairings.edge k l i - Pairings.edge k l j
+'Pairings.count_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pairings.pair_null {X : Type} [Fintype X] [DecidableEq X] (i j : X) (h : i ≠ j) :
+  Pairings.omitted (Pairings.edge i j) (Pairings.edge i j) = 0
+'Pairings.pair_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pairings.edge_ext {X : Type} [Fintype X] [DecidableEq X] (f g : (X → ℝ) →ₗ[ℝ] ℝ)
+  (he : ∀ (i j : X), i ≠ j → f (Pairings.edge i j) = g (Pairings.edge i j))
+  (enough : ∀ (i : X), ∃ j k, i ≠ j ∧ i ≠ k ∧ j ≠ k) : f = g
+'Pairings.edge_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pairings.comp_twice {X : Type} [Fintype X] (x : X → ℝ) (i : X) :
+  Pairings.comp (Pairings.comp x) i = x i + ((↑(Fintype.card X) - 4) * ∑ j, x j) / 4
+'Pairings.comp_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pairings.four_only {X : Type} [Fintype X] [DecidableEq X] [Nonempty X] :
+  Function.Involutive Pairings.comp ↔ Fintype.card X = 4
+'Pairings.four_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pairings.same_contrast {X : Type} [Fintype X] (x : X → ℝ) (hx : ∑ i, x i = 0) : Pairings.omitted x x = -∑ i, x i ^ 2
+'Pairings.same_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pairings.temporal (X : Type) [Fintype X] :
+  (Pairings.omitted (fun x => 1) fun x => 1) = ↑(Fintype.card X) * (↑(Fintype.card X) - 2) / 2
+'Pairings.temporal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pairings.partner_reverse {A : Type} (p : A → A) (h : Function.Involutive p) (R : A → A → Prop)
+  (hi : ∀ (x y : A), R x y → R (p x) (p y)) (asym : ∀ (x y : A), R x y → ¬R y x) (i : A) : ¬R i (p i)
+'Pairings.partner_reverse' does not depend on any axioms
+Pairings.hadamard (a b c d : ℝ) :
+  ((a + b + c + d) / 2) ^ 2 - ((a + b - c - d) / 2) ^ 2 - ((a - b + c - d) / 2) ^ 2 - ((a - b - c + d) / 2) ^ 2 =
+    (a + b + c + d) ^ 2 / 2 - (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2)
+'Pairings.hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pairings.hermitian_det (t x y z : ℝ) : (t + z) * (t - z) - (x ^ 2 + y ^ 2) = t ^ 2 - x ^ 2 - y ^ 2 - z ^ 2
+'Pairings.hermitian_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pairings.agree_scale {X : Type} [Fintype X] [DecidableEq X] (c d : ℝ) (i : X)
+  (h : c * Pairings.omitted (Pairings.e i) (Pairings.e i) = d * Pairings.omitted (Pairings.e i) (Pairings.e i)) : c = d
+'Pairings.agree_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pairings.parity (s t overlap : ℤ) : (2 * s * t - overlap) % 2 = overlap % 2
+'Pairings.parity' depends on axioms: [propext, Quot.sound]
+Pairings.reflect (a b c d : ℝ) : Pairings.q a b (2 * (a + b + d) - c) d = Pairings.q a b c d
+'Pairings.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pairings.nine_rays (a b c d e f g h i j : ℝ) (h12 : Pairings.form a b c d e f g h i j 1 1 0 0 = 0)
+  (h13 : Pairings.form a b c d e f g h i j 1 0 1 0 = 0) (h14 : Pairings.form a b c d e f g h i j 1 0 0 1 = 0)
+  (h23 : Pairings.form a b c d e f g h i j 0 1 1 0 = 0) (h24 : Pairings.form a b c d e f g h i j 0 1 0 1 = 0)
+  (h34 : Pairings.form a b c d e f g h i j 0 0 1 1 = 0) (h123 : Pairings.form a b c d e f g h i j 1 1 4 0 = 0)
+  (h132 : Pairings.form a b c d e f g h i j 1 4 1 0 = 0) (h124 : Pairings.form a b c d e f g h i j 1 1 0 4 = 0)
+  (x y z w : ℝ) : Pairings.form a b c d e f g h i j x y z w = -2 * a * Pairings.q x y z w
+'Pairings.nine_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pairings.lifted_null : Pairings.q 1 1 4 0 = 0 ∧ Pairings.q 1 4 1 0 = 0 ∧ Pairings.q 1 1 0 4 = 0
+'Pairings.lifted_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pairings.two_readings (x : ℝ) (hx : x ≠ 0) : Pairings.q x 0 0 0 < 0 ∧ 0 < x ^ 2
+'Pairings.two_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pairings.stress_nine (a b c d e f g h i j : ℝ) (h12 : Pairings.form a b c d e f g h i j 1 1 0 0 = 0)
+  (h13 : Pairings.form a b c d e f g h i j 1 0 1 0 = 0) (h14 : Pairings.form a b c d e f g h i j 1 0 0 1 = 0)
+  (h23 : Pairings.form a b c d e f g h i j 0 1 1 0 = 0) (h24 : Pairings.form a b c d e f g h i j 0 1 0 1 = 0)
+  (h34 : Pairings.form a b c d e f g h i j 0 0 1 1 = 0) (h123 : Pairings.form a b c d e f g h i j 1 1 4 0 = 0)
+  (h132 : Pairings.form a b c d e f g h i j 1 4 1 0 = 0) (h124 : Pairings.form a b c d e f g h i j 1 1 0 4 = 0)
+  (hcal : Pairings.form a b c d e f g h i j 1 1 1 1 = 0) (x y z w : ℝ) : Pairings.form a b c d e f g h i j x y z w = 0
+'Pairings.stress_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pairings.six_square (a b c d e f : ℝ) :
+  0 ≤
+    (a - d) ^ 2 + (a - e) ^ 2 + (a - f) ^ 2 + (b - d) ^ 2 + (b - e) ^ 2 + (b - f) ^ 2 + (c - d) ^ 2 + (c - e) ^ 2 +
+        (c - f) ^ 2 -
+      ((a - b) ^ 2 + (a - c) ^ 2 + (b - c) ^ 2 + (d - e) ^ 2 + (d - f) ^ 2 + (e - f) ^ 2)
+'Pairings.six_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pairings.compatible_iff_ball (I : Type) [Fintype I] (S : Set (I → ℝ)) :
+  (∀ x ∈ S, ∀ y ∈ S, 0 ≤ 1 - ∑ i, x i * y i ∧ 1 - ∑ i, x i * y i ≤ 2) ↔ ∀ x ∈ S, ∑ i, x i ^ 2 ≤ 1
+'Pairings.compatible_iff_ball' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,25 @@
+theorem uniform : EqualDegrees 2 twice ∧ twice.length = 170 ∧ distinct twice := by
+  refine ⟨test2 _ (by decide +kernel) (by decide +kernel), rfl, ?_⟩
+  unfold distinct
+  exact ⟨by decide +kernel, by decide +kernel⟩
+
+/-- Each full line occurs twice, each half line once. Every nonzero
+point occurs twice, and the combined support has no duplicate. -/
+theorem weighted :
+    EqualDegrees 2 (units ++ units ++ halves) ∧ units.length = 80 ∧
+    halves.length = 10 ∧ distinct (units ++ halves) := by
+  refine ⟨test2 _ (by decide +kernel) (by decide +kernel), rfl, rfl, ?_⟩
+  unfold distinct
+  exact ⟨by decide +kernel, by decide +kernel⟩
+
+theorem exact_minimum (n : Nat) :
+    (∃ k l, 0 < k ∧ EqualDegrees k l ∧ distinct l ∧ l.length ≤ n) ↔ 170 ≤ n := by
+  constructor
+  · rintro ⟨k,l,h,v,_,u⟩
+    exact Nat.le_trans (lower h v).2 u
+  · intro h
+    exact ⟨2,twice,by decide,uniform.1,uniform.2.2,by rw [uniform.2.1]; exact h⟩
+
+#print axioms weighted
+#print axioms exact_minimum
+end Cover

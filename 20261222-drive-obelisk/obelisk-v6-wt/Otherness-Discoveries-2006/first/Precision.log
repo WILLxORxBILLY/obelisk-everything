@@ -1,0 +1,2 @@
+Nat.ModEq.cancel_left_of_coprime {m a b c : ℕ} (hmc : m.gcd c = 1) (h : c * a ≡ c * b [MOD m]) : a ≡ b [MOD m]
+Nat.Coprime.pow_right {k m : ℕ} (n : ℕ) (H1 : k.Coprime m) : k.Coprime (m ^ n)

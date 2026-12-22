@@ -1,0 +1,175 @@
+FourPoint.kernel {t : ℝ} {f : FourPoint.Word → ℝ} (hne : f ≠ 0) (hf : FourPoint.Rules t f) :
+  FourPoint.BinaryContrast f ↔ 3 * t ≤ 2 ∧ FourPoint.Q (t * f []) (f [0, 1]) = t * FourPoint.Q (f [0]) (f [1])
+'FourPoint.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.kernel_total {t : ℝ} {f : FourPoint.Word → ℝ} (hf : FourPoint.Rules t f) :
+  FourPoint.BinaryContrast f ↔ f = 0 ∨ 3 * t ≤ 2 ∧ FourPoint.Q (t * f []) (f [0, 1]) = t * FourPoint.Q (f [0]) (f [1])
+'FourPoint.kernel_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.recover_t {t : ℝ} {f : FourPoint.Word → ℝ} (hf : FourPoint.Rules t f) {w : FourPoint.Word} (hw : f w ≠ 0) :
+  f ([0, 0] ++ w) / f w = t
+'FourPoint.recover_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.law_unique {t : ℝ} {f g : List (Fin 2) → ℝ} (hf : FourPoint.Rules t f) (hg : FourPoint.Rules t g)
+  (he : f [] = g []) (hA : f [0] = g [0]) (hB : f [1] = g [1]) (hAB : f [0, 1] = g [0, 1]) : f = g
+'FourPoint.law_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.raw_det (t p q r s : ℝ) :
+  (FourPoint.rawTable t p q r s).det = -(FourPoint.Q (t * p) s - t * FourPoint.Q q r) ^ 2
+'FourPoint.raw_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.raw_singular {t : ℝ} {f : FourPoint.Word → ℝ} (hf : FourPoint.Rules t f) (h : FourPoint.FitsFour f) :
+  FourPoint.Q (t * f []) (f [0, 1]) = t * FourPoint.Q (f [0]) (f [1])
+'FourPoint.raw_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.contrast_iff (f : FourPoint.Word → ℝ) : FourPoint.BinaryContrast f ↔ FourPoint.FitsFour f
+'FourPoint.contrast_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.fits_zero {f : FourPoint.Word → ℝ} (hf : FourPoint.Law 0 f) (hd : f [0, 1] = 0) : FourPoint.FitsFour f
+'FourPoint.fits_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.disc_iff_vectors (p q r s : ℝ) :
+  FourPoint.disc p q r s = 0 ↔
+    ∃ g v,
+      g ⬝ᵥ v = p ∧
+        g ⬝ᵥ FourPoint.reflA.mulVec v = q ∧
+          g ⬝ᵥ FourPoint.reflB.mulVec v = r ∧ g ⬝ᵥ (FourPoint.reflA * FourPoint.reflB).mulVec v = s
+'FourPoint.disc_iff_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.scalar_plane {a : ℝ} {f : FourPoint.Word → ℝ} (ha : 0 < a) (hf : FourPoint.Law a f)
+  (hd : FourPoint.disc (f []) (f [0] / a) (f [1] / a) (f [0, 1] / a ^ 2) = 0) :
+  ∃ g x, ∀ (w : List (Fin 2)), g ⬝ᵥ (FourPoint.matWord (FourPoint.planeGate a) w).mulVec x = f w
+'FourPoint.scalar_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.scalar_sufficient {a : ℝ} {f : FourPoint.Word → ℝ} (ha : 0 < a) (hf : FourPoint.Law a f)
+  (hd : FourPoint.disc (f []) (f [0] / a) (f [1] / a) (f [0, 1] / a ^ 2) = 0) (hc : 3 * a ^ 2 ≤ 2) :
+  FourPoint.FitsFour f
+'FourPoint.scalar_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.word_hull {a : ℝ} {f : FourPoint.Word → ℝ} (ha : 0 < a) (hf : FourPoint.Law a f) (hne : f ≠ 0)
+  (h : FourPoint.FitsFour f) :
+  ∃ v,
+    ⟨f, hf⟩ ∈ (convexHull ℝ) (Set.range v) ∧
+      (∃ i, v i ≠ 0) ∧
+        ∀ (i : Fin 2), ∀ x ∈ (convexHull ℝ) (Set.range v), a • (FourPoint.step a i) x ∈ (convexHull ℝ) (Set.range v)
+'FourPoint.word_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.step_relations {a : ℝ} (ha : 0 < a) :
+  (∀ (y : ↥(FourPoint.laws a)), (FourPoint.step a 0) ((FourPoint.step a 0) y) = y) ∧
+    (∀ (y : ↥(FourPoint.laws a)), (FourPoint.step a 1) ((FourPoint.step a 1) y) = y) ∧
+      ∀ (y : ↥(FourPoint.laws a)),
+        (FourPoint.step a 0) ((FourPoint.step a 1) y) + (FourPoint.step a 1) ((FourPoint.step a 0) y) = y
+'FourPoint.step_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.scalar_bound {a : ℝ} {f : FourPoint.Word → ℝ} (ha : 0 < a) (hf : FourPoint.Law a f) (hne : f ≠ 0)
+  (h : FourPoint.FitsFour f) : 3 * a ^ 2 ≤ 2
+'FourPoint.scalar_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.reduce_relations.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (R S : V →ₗ[ℝ] V)
+  (hR : ∀ (y : V), R (R y) = y) (hS : ∀ (y : V), S (S y) = y) (hRS : ∀ (y : V), R (S y) + S (R y) = y) (x : V)
+  (hx : x ≠ 0) :
+  ∃ f g,
+    (f x ≠ 0 ∨ g x ≠ 0) ∧
+      (∀ (y : V), f (R y) = f y) ∧
+        (∀ (y : V), g (R y) = -g y) ∧
+          (∀ (y : V), f (S y) = (f y + √3 * g y) / 2) ∧ ∀ (y : V), g (S y) = (√3 * f y - g y) / 2
+'FourPoint.reduce_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.abstract_bound.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (R S : V →ₗ[ℝ] V)
+  (hR : ∀ (y : V), R (R y) = y) (hS : ∀ (y : V), S (S y) = y) (hRS : ∀ (y : V), R (S y) + S (R y) = y) (a : ℝ)
+  (ha : 0 ≤ a) (v : Fin 4 → V) (hne : ∃ i, v i ≠ 0)
+  (hA : ∀ x ∈ (convexHull ℝ) (Set.range v), a • R x ∈ (convexHull ℝ) (Set.range v))
+  (hB : ∀ x ∈ (convexHull ℝ) (Set.range v), a • S x ∈ (convexHull ℝ) (Set.range v)) :
+  3 * a ^ 2 ≤ 2 ∧
+    (3 * a ^ 2 = 2 →
+      ∃ f g,
+        (∀ (y : V), f (R y) = f y) ∧
+          (∀ (y : V), g (R y) = -g y) ∧
+            (∀ (y : V), f (S y) = (f y + √3 * g y) / 2) ∧
+              (∀ (y : V), g (S y) = (√3 * f y - g y) / 2) ∧ FourPoint.CenteredSquare fun i => ![1, f (v i), g (v i)])
+'FourPoint.abstract_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.span_dimension.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (R S : V →ₗ[ℝ] V)
+  (hR : ∀ (y : V), R (R y) = y) (hS : ∀ (y : V), S (S y) = y) (hRS : ∀ (y : V), R (S y) + S (R y) = y) (a : ℝ)
+  (ha : 0 < a) (v : Fin 4 → V) (hne : ∃ i, v i ≠ 0)
+  (hA : ∀ x ∈ (convexHull ℝ) (Set.range v), a • R x ∈ (convexHull ℝ) (Set.range v))
+  (hB : ∀ x ∈ (convexHull ℝ) (Set.range v), a • S x ∈ (convexHull ℝ) (Set.range v)) :
+  Module.finrank ℝ ↥(Submodule.span ℝ (Set.range v)) = 2
+'FourPoint.span_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.faithful_pair.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (R S : V →ₗ[ℝ] V)
+  (hR : ∀ (y : V), R (R y) = y) (hS : ∀ (y : V), S (S y) = y) (hRS : ∀ (y : V), R (S y) + S (R y) = y) (a : ℝ)
+  (ha : 0 < a) (v : Fin 4 → V) (hA : ∀ x ∈ (convexHull ℝ) (Set.range v), a • R x ∈ (convexHull ℝ) (Set.range v))
+  (hB : ∀ x ∈ (convexHull ℝ) (Set.range v), a • S x ∈ (convexHull ℝ) (Set.range v)) (f g : V →ₗ[ℝ] ℝ)
+  (hfR : ∀ (y : V), f (R y) = f y) (hgR : ∀ (y : V), g (R y) = -g y) (hfS : ∀ (y : V), f (S y) = (f y + √3 * g y) / 2)
+  (hgS : ∀ (y : V), g (S y) = (√3 * f y - g y) / 2) (hfg : ∃ x ∈ Submodule.span ℝ (Set.range v), f x ≠ 0 ∨ g x ≠ 0) :
+  Module.finrank ℝ ↥(Submodule.span ℝ (Set.range v)) = 2 ∧
+    Set.InjOn (fun y => (f y, g y)) ↑(Submodule.span ℝ (Set.range v))
+'FourPoint.faithful_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.predictive_square {a : ℝ} {f : FourPoint.Word → ℝ} (ha : 0 < a) (hf : FourPoint.Law a f) (hne : f ≠ 0)
+  (h : FourPoint.FitsFour f) :
+  ∃ v,
+    ⟨f, hf⟩ ∈ (convexHull ℝ) (Set.range v) ∧
+      (∀ (i : Fin 2), ∀ x ∈ (convexHull ℝ) (Set.range v), a • (FourPoint.step a i) x ∈ (convexHull ℝ) (Set.range v)) ∧
+        Module.finrank ℝ ↥(Submodule.span ℝ (Set.range v)) = 2 ∧
+          (3 * a ^ 2 = 2 →
+            ∃ c d,
+              (∀ (x : ↥(FourPoint.laws a)), c ((FourPoint.step a 0) x) = c x) ∧
+                (∀ (x : ↥(FourPoint.laws a)), d ((FourPoint.step a 0) x) = -d x) ∧
+                  (∀ (x : ↥(FourPoint.laws a)), c ((FourPoint.step a 1) x) = (c x + √3 * d x) / 2) ∧
+                    (∀ (x : ↥(FourPoint.laws a)), d ((FourPoint.step a 1) x) = (√3 * c x - d x) / 2) ∧
+                      Set.InjOn (fun x => (c x, d x)) ↑(Submodule.span ℝ (Set.range v)) ∧
+                        FourPoint.CenteredSquare fun i => ![1, c (v i), d (v i)])
+'FourPoint.predictive_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.invariant_bound (a : ℝ) (ha : 0 ≤ a) (v : Fin 4 → Fin 3 → ℝ)
+  (hinv :
+    ∀ (g : Fin 2), ∀ x ∈ (convexHull ℝ) (Set.range v), (FourPoint.gates a g).mulVec x ∈ (convexHull ℝ) (Set.range v))
+  (hne : ∃ i, v i 1 ≠ 0 ∨ v i 2 ≠ 0) : 3 * a ^ 2 ≤ 2
+'FourPoint.invariant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.invariant_square (a : ℝ) (ha : 0 ≤ a) (hcrit : 3 * a ^ 2 = 2) (v : Fin 4 → Fin 3 → ℝ)
+  (hinv :
+    ∀ (g : Fin 2), ∀ x ∈ (convexHull ℝ) (Set.range v), (FourPoint.gates a g).mulVec x ∈ (convexHull ℝ) (Set.range v))
+  (hne : ∃ i, v i 1 ≠ 0 ∨ v i 2 ≠ 0) : FourPoint.CenteredSquare v
+'FourPoint.invariant_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.critical_iff (a : ℝ) (ha : 0 ≤ a) (hcrit : 3 * a ^ 2 = 2) (v : Fin 4 → Fin 3 → ℝ)
+  (hunit : ∀ (i : Fin 4), v i 0 = 1) (hne : ∃ i, v i 1 ≠ 0 ∨ v i 2 ≠ 0) :
+  (∀ (g : Fin 2), ∀ x ∈ (convexHull ℝ) (Set.range v), (FourPoint.gates a g).mulVec x ∈ (convexHull ℝ) (Set.range v)) ↔
+    FourPoint.CenteredSquare v
+'FourPoint.critical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.sixty_suffices (a : ℝ) (ha : 0 ≤ a) (h : 3 * a ^ 2 ≤ 2) :
+  FourPoint.BoundedRealizesN 4 (FourPoint.gates a) (FourPoint.diamond (1 / 2))
+'FourPoint.sixty_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.Device.all_of_short {n : ℕ} (D : FourPoint.Device n) (hn : n ≤ 4) (hD : D.Valid)
+  (G : Fin 2 → Matrix (Fin 3) (Fin 3) ℝ) (l : ℝ) (hG : ∀ (a : Fin 2) (j : Fin 3), G a 0 j = if j = 0 then 1 else 0)
+  (hl : l ≠ 0)
+  (he : ∀ w ∈ FourPoint.shortWords, ∀ (i : Fin 2) (s : Fin 4), D.prob w i s = FourPoint.targetProb G l w i s)
+  (w : List (Fin 2)) (i : Fin 2) (s : Fin 4) : D.prob w i s = FourPoint.targetProb G l w i s
+'FourPoint.Device.all_of_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.short_records_iff (a : ℝ) (ha : 0 ≤ a) : FourPoint.ShortRecords (FourPoint.gates a) (1 / 2) ↔ 3 * a ^ 2 ≤ 2
+'FourPoint.short_records_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.all_records_iff (a : ℝ) (ha : 0 ≤ a) : FourPoint.AllRecords (FourPoint.gates a) (1 / 2) ↔ 3 * a ^ 2 ≤ 2
+'FourPoint.all_records_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.device_rigidity (a : ℝ) (ha : 0 ≤ a) (hcrit : 3 * a ^ 2 = 2) (D : FourPoint.Device 4) (hD : D.Valid)
+  (he :
+    ∀ w ∈ FourPoint.shortWords,
+      ∀ (i : Fin 2) (s : Fin 4), D.prob w i s = FourPoint.targetProb (FourPoint.gates a) (1 / 2) w i s) :
+  (∀ (w : List (Fin 2)) (i : Fin 2) (s : Fin 4),
+      D.prob w i s = FourPoint.targetProb (FourPoint.gates a) (1 / 2) w i s) ∧
+    ∃ v,
+      (convexHull ℝ) (Set.range v) = FourPoint.reachablePolygon (FourPoint.homogeneous D) ∧
+        (∀ (j : Fin 4), v j 0 = 1 ∧ |v j 1| ≤ 1 ∧ |v j 2| ≤ 1) ∧
+          FourPoint.CenteredSquare v ∧ ∀ (i : Fin 4), FourPoint.diamond (1 / 2) i ∈ (convexHull ℝ) (Set.range v)
+'FourPoint.device_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.four_le_of_two (a : ℝ) (ha : 1 < 2 * a ^ 2) {n : ℕ} (D : FourPoint.Device n) (hD : D.Valid)
+  (he :
+    ∀ (w : List (Fin 2)),
+      w = [] ∨ w = [1, 0] →
+        ∀ (i : Fin 2) (s : Fin 4), D.prob w i s = FourPoint.targetProb (FourPoint.gates a) (1 / 2) w i s) :
+  4 ≤ n
+'FourPoint.four_le_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.exact_four (a : ℝ) (ha : 0 ≤ a) (h₃ : 1 < 2 * a ^ 2) (h₄ : 3 * a ^ 2 ≤ 2) :
+  (∃ D,
+      D.Valid ∧
+        ∀ (w : List (Fin 2)) (i : Fin 2) (s : Fin 4),
+          D.prob w i s = FourPoint.targetProb (FourPoint.gates a) (1 / 2) w i s) ∧
+    ∀ (n : ℕ) (D : FourPoint.Device n),
+      D.Valid →
+        (∀ (w : List (Fin 2)),
+            w = [] ∨ w = [1, 0] →
+              ∀ (i : Fin 2) (s : Fin 4), D.prob w i s = FourPoint.targetProb (FourPoint.gates a) (1 / 2) w i s) →
+          4 ≤ n
+'FourPoint.exact_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.block_extreme {m n : ℕ} (hm : 2 ≤ m) (hn : 2 ≤ n) (hmn : 5 ≤ m + n) (i : Fin m) (j : Fin n) (p : Fin m → ℝ)
+  (q : Fin n → ℝ) (hp : ∑ u, p u = 1) (hq : ∑ v, q v = 1) (hrow : ∀ (v : Fin n), v ≠ j → p i - q v = 1)
+  (hcol : ∀ (u : Fin m), u ≠ i → p u - q j = -1) : p = Pi.single i 1 ∧ q = Pi.single j 1
+'FourPoint.block_extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.section_count {z p n : ℕ} (h : 4 ≤ z + p + n) : 4 * (z + p * n) ≤ (z + p + n) ^ 2
+'FourPoint.section_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourPoint.rectangle_bound {h b n : ℕ} (hb : 2 ≤ b) {c : ℝ} (hc : 0 < c) (L : (Fin h → Fin b) → Fin n → ℝ)
+  (R : Fin n → Fin h × Fin b → ℝ) (hL : ∀ (x : Fin h → Fin b) (k : Fin n), 0 ≤ L x k)
+  (hR : ∀ (k : Fin n) (j : Fin h × Fin b), 0 ≤ R k j)
+  (hM : ∀ (x : Fin h → Fin b) (j : Fin h × Fin b), ∑ k, L x k * R k j = if x j.1 = j.2 then c else 0) : h * b ≤ n
+'FourPoint.rectangle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

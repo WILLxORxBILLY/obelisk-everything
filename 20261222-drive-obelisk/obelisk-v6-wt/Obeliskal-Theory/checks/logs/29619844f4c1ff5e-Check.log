@@ -1,0 +1,96 @@
+def One.Symmetry : {h b : ℕ} → [NeZero b] → (Fin h × Fin b → ℝ) → Prop :=
+fun {h b} [NeZero b] p =>
+  ∀ (L : (Fin h × Fin b → ℝ) →ₗ[ℝ] Fin h × Fin b → ℝ) (v : Fin h × Fin b → ℝ) (σ : Equiv.Perm (Fin h)),
+    (Function.Bijective fun x => L x + v) → (∀ (i : Fin h), L (One.basis b i) + v = One.basis b (σ i)) → L p + v = p
+def One.turn : {h b : ℕ} → [NeZero h] → [NeZero b] → (Fin h × Fin b → ℝ) → Fin h × Fin b → ℝ :=
+fun {h b} [NeZero h] [NeZero b] p z =>
+  if z.2 = 0 then p (z.1 + 1, 0) + if z.1 = 0 then 2 * (1 - ∑ i, p (i, 0)) else 0 else -p z
+def One.Cost : One.Signal → ℕ → ℕ → Prop :=
+fun f n m =>
+  (∃ S x g, Fintype.card S = n ∧ One.Implements g f) ∧
+    (∃ S x g, Fintype.card S = m ∧ One.Implements g f ∧ One.Within g f) ∧
+      ∀ (S : Type) [inst : Fintype S] (g : S → One.Signal),
+        One.Implements g f → n ≤ Fintype.card S ∧ (One.Within g f → m ≤ Fintype.card S)
+structure One.Implements {S : Type} [Fintype S] (g : S → One.Signal) (f : One.Signal) : Prop
+number of parameters: 4
+fields:
+  One.Implements.bounded : ∀ (s : S) (w : One.Word), 0 ≤ g s w ∧ g s w ≤ 1
+  One.Implements.start : One.Mix g f
+  One.Implements.gate : ∀ (s : S) (k : Bool), One.Mix g (One.shift (g s) [k])
+constructor:
+  One.Implements.mk {S : Type} [Fintype S] {g : S → One.Signal} {f : One.Signal}
+    (bounded : ∀ (s : S) (w : One.Word), 0 ≤ g s w ∧ g s w ≤ 1) (start : One.Mix g f)
+    (gate : ∀ (s : S) (k : Bool), One.Mix g (One.shift (g s) [k])) : One.Implements g f
+def One.Within : {S : Type} → (S → One.Signal) → One.Signal → Prop :=
+fun {S} g f => ∀ (s : S), g s ∈ affineSpan ℝ (Set.range (One.shift f))
+def One.record : {h b : ℕ} → [NeZero h] → [NeZero b] → (Fin h × Fin b → ℝ) → One.Signal :=
+fun {h b} [NeZero h] [NeZero b] p w => p (One.loc h b w)
+One.sharp {h b : ℕ} [NeZero h] [NeZero b] (p : Fin h × Fin b → ℝ) :
+  One.Anonymous p ↔ ∀ (z : Fin h × Fin b), p z = if z.2 = 0 then (↑h)⁻¹ else 0
+'One.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+One.stationary_iff {h b : ℕ} [NeZero h] [NeZero b] (p : Fin h × Fin b → ℝ) (hp : ∑ x, p x = 1) :
+  One.Stationary p ↔ ∀ (z : Fin h × Fin b), p z = if z.2 = 0 then (↑h)⁻¹ else 0
+'One.stationary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+One.turn_sum {h b : ℕ} [NeZero h] [NeZero b] (p : Fin h × Fin b → ℝ) : ∑ i, One.turn p (i, 0) = 2 - ∑ i, p (i, 0)
+'One.turn_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+One.turn_basis {h : ℕ} [NeZero h] (b : ℕ) [NeZero b] (i : Fin h) : One.turn (One.basis b i) = One.basis b (i - 1)
+'One.turn_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+One.affine_turn (h b : ℕ) [NeZero h] [NeZero b] : ∃ L v, ∀ (x : Fin h × Fin b → ℝ), L x + v = One.turn x
+'One.affine_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+One.bijective (h b : ℕ) [NeZero h] [NeZero b] : Function.Bijective One.turn
+'One.bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+One.turn_iff {h b : ℕ} [NeZero h] [NeZero b] (p : Fin h × Fin b → ℝ) : One.turn p = p ↔ One.Anonymous p
+'One.turn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+One.symmetry_iff {h b : ℕ} [NeZero h] [NeZero b] (p : Fin h × Fin b → ℝ) : One.Symmetry p ↔ One.turn p = p
+'One.symmetry_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+One.unique_symmetry (h b : ℕ) [NeZero h] [NeZero b] : ∃! p, One.Symmetry p
+'One.unique_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+One.run_surj {h b : ℕ} [NeZero h] [NeZero b] (x : Fin h → Fin b) : ∃ w, One.run w 0 = x
+'One.run_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+One.loc_surj {h b : ℕ} [NeZero h] [NeZero b] (z : Fin h × Fin b) : ∃ w, One.loc h b w = z
+'One.loc_surj' depends on axioms: [propext, Quot.sound]
+One.inverse {h b : ℕ} [NeZero h] [NeZero b] (k : Bool) :
+  (∀ (z : Fin h × Fin b), One.back k (One.forward k z) = z) ∧ ∀ (z : Fin h × Fin b), One.forward k (One.back k z) = z
+'One.inverse' depends on axioms: [propext, Quot.sound]
+One.shift_code {h b : ℕ} [NeZero h] [NeZero b] (x : Fin h → Fin b) (k : Bool) :
+  One.shift (One.code x) [k] = One.code (One.move k x)
+'One.shift_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+One.point_ok {h b : ℕ} [NeZero h] [NeZero b] (p : Fin h × Fin b → ℝ) (hp : ∑ z, p z = 1)
+  (hn : ∀ (z : Fin h × Fin b), 0 ≤ p z) : One.Implements One.point (One.record p)
+'One.point_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+One.code_ok {h b : ℕ} [NeZero h] [NeZero b] : One.Implements One.code (One.code 0) ∧ One.Within One.code (One.code 0)
+'One.code_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+One.Implements.history {S : Type} [Fintype S] {g : S → One.Signal} {f : One.Signal} (m : One.Implements g f)
+  (v : One.Word) : One.Mix g (One.shift f v)
+'One.Implements.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+One.rectangle_bound {h b : ℕ} {S : Type} [Fintype S] (hb : 2 ≤ b) {c : ℝ} (hc : 0 < c) (L : (Fin h → Fin b) → S → ℝ)
+  (R : S → Fin h × Fin b → ℝ) (hL : ∀ (x : Fin h → Fin b) (k : S), 0 ≤ L x k)
+  (hR : ∀ (k : S) (j : Fin h × Fin b), 0 ≤ R k j)
+  (hM : ∀ (x : Fin h → Fin b) (j : Fin h × Fin b), ∑ k, L x k * R k j = if x j.1 = j.2 then c else 0) :
+  h * b ≤ Fintype.card S
+'One.rectangle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+One.fiber_bound {h b : ℕ} {S : Type} [Fintype S] {c : ℝ} (hc : 0 < c) (L : (Fin h → Fin b) → S → ℝ)
+  (R : S → Fin h × Fin b → ℝ) (hL : ∀ (x : Fin h → Fin b) (k : S), 0 ≤ L x k)
+  (hR : ∀ (k : S) (j : Fin h × Fin b), 0 ≤ R k j)
+  (hM : ∀ (x : Fin h → Fin b) (j : Fin h × Fin b), ∑ k, L x k * R k j = if x j.1 = j.2 then c else 0)
+  (hn : ∀ (x : Fin h → Fin b), ∑ k, L x k = 1) (hf : ∀ (k : S) (i : Fin h), ∑ a, R k (i, a) = c) :
+  b ^ h ≤ Fintype.card S
+'One.fiber_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+One.lower {h b : ℕ} [NeZero h] [NeZero b] (hb : 2 ≤ b) {S : Type} [Fintype S] (g : S → One.Signal)
+  (m : One.Implements g (One.code 0)) : h * b ≤ Fintype.card S ∧ (One.Within g (One.code 0) → b ^ h ≤ Fintype.card S)
+'One.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+One.separation (r s : ℕ) (p : Fin (r + 1) × Fin (s + 2) → ℝ) (H : One.Symmetry p) :
+  One.Cost (One.record p) ((r + 1) * (s + 2)) ((s + 2) ^ (r + 1))
+'One.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+One.single_equation (r s : ℕ) (p : Fin (r + 1) × Fin (s + 2) → ℝ) (H : One.turn p = p) :
+  One.Cost (One.record p) ((r + 1) * (s + 2)) ((s + 2) ^ (r + 1))
+'One.single_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+One.example30 (p : Fin 10 × Fin 3 → ℝ) (H : One.turn p = p) : One.Cost (One.record p) 30 59049
+'One.example30' depends on axioms: [propext, Classical.choice, Quot.sound]
+One.constant_cost (c : ℝ) (hc : 0 ≤ c) (hc' : c ≤ 1) : One.Cost (fun x => c) 1 1
+'One.constant_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+One.existence (r s : ℕ) : ∃ f, One.Cost f ((r + 1) * (s + 2)) ((s + 2) ^ (r + 1))
+'One.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+One.control_cost {h b : ℕ} [NeZero h] [NeZero b] (p : Fin h × Fin b → ℝ) (H : One.Symmetry p) :
+  One.Cost (One.control p) 1 1
+'One.control_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

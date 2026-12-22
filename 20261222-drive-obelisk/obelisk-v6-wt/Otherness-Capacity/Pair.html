@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moving registers</title>
+<style>body{background:#101b2a;color:#e6f1ff;margin:auto;padding:22px;max-width:780px;font:16px/1.5 system-ui}h1{font:36px Georgia;margin:10px 0}p{color:#bdd1e4}button{background:#163248;color:inherit;border:1px solid #688296;border-radius:5px;padding:9px;font-size:16px;margin:3px}svg{width:100%;max-height:60vh;touch-action:none;cursor:grab}output{display:block;font-size:20px;margin:12px 0}b{color:#80ebca}</style>
+<h1>Can memory move and still remember?</h1>
+<p>Each dot is a pair of charges. The two floor axes label the first and second charge. Height gives their comparison. Turn both charges together and watch the ring.</p>
+<button data-k="1">Turn X</button><button data-k="2">Turn Z</button><button data-k="3">Turn XZ</button><button id="toggle">Switch stored bit</button>
+<output aria-live="polite"></output>
+<svg viewBox="-300 -245 600 490" role="img" aria-label="Six positive pairs on the upper layer and ten silent pairs on the lower layer"></svg>
+<p>Drag to rotate. Mint means one. Gold means zero. The coordinates label states and carry no physical length.</p>
+<script>
+const $=q=>document.querySelector(q), names=['0','X','Z','XZ'],B=(x,y)=>+(x!==y&&x*y!==0),E=(q,x)=>x^(B(x,q)*q)
+let a=.52,b=.49,x=1,y=2,drag
+const svg=$('svg')
+function draw(){
+let html='',dots=[]
+function pt(i,j,k){i-=1.5;j-=1.5;let z=i*Math.sin(a)+j*Math.cos(a);return [86*(i*Math.cos(a)-j*Math.sin(a)),86*z*Math.sin(b)-175*(k-.5)*Math.cos(b),z]}
+for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+ let k=B(i,j),[u,v,d]=pt(i,j,k),[s,t]=pt(i,j,0)
+ for(let [r,l] of [[i+1,j],[i,j+1]])if(r<4&&l<4){let [m,n]=pt(r,l,0);html+='<line x1="'+s+'" y1="'+t+'" x2="'+m+'" y2="'+n+'" stroke="#425a71"/>'}
+ if(k)html+='<line x1="'+s+'" y1="'+t+'" x2="'+u+'" y2="'+v+'" stroke="#7094a2" stroke-dasharray="3 4"/>'
+ let sel=i===x&&j===y
+ dots.push([sel?99:d,'<circle cx="'+u+'" cy="'+v+'" r="21" fill="'+(k?'#80ebca':'#ffc972')+'" stroke="'+(sel?'white':'#101b2a')+'" stroke-width="'+(sel?5:1)+'"/><text text-anchor="middle" x="'+u+'" y="'+(v+4)+'" font-size="13" font-weight="600" fill="#071523">'+names[i]+','+names[j]+'</text>'])
+}
+svg.innerHTML=html+dots.sort((a,b)=>a[0]-b[0]).map(v=>v[1]).join('')
+$('output').textContent='Pair ('+names[x]+', '+names[y]+')   ·   Stored bit '+B(x,y)
+}
+document.querySelectorAll('[data-k]').forEach(el=>el.onclick=()=>{let q=+el.dataset.k;x=E(q,x);y=E(q,y);draw()})
+$('#toggle').onclick=()=>{y=B(x,y)?x:x===1?2:1;draw()}
+svg.onpointerdown=e=>{drag=[a,b,e.clientX,e.clientY];svg.setPointerCapture(e.pointerId)}
+svg.onpointermove=e=>{if(drag){a=drag[0]+(e.clientX-drag[2])/140;b=Math.max(.2,Math.min(1,drag[1]+(e.clientY-drag[3])/160));draw()}}
+svg.onlostpointercapture=()=>drag=null;draw()
+</script></html>

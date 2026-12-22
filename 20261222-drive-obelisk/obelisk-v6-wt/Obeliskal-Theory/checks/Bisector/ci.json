@@ -1,0 +1,229 @@
+{
+  "repo_full_name": "WILLxORxBILLY/obelisk-v6",
+  "commit_sha": "bccd86d3b7fe6d399ba24b95b8c645ccd1f27be7",
+  "run": 48992484765,
+  "event": "push",
+  "url": "https://github.com/WILLxORxBILLY/obelisk-v6/actions/runs/48992484765/job/150692647750",
+  "jobs": [
+    {
+      "id": 150689997792,
+      "name": "Core package alone (no Mathlib)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48992484765,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "The core package requires nothing (lakefile, manifest, imports)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Obelisk primitives (hash lock)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Build the core package (no Mathlib cache; nothing at the root is built or fetched)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "No dependency was fetched and the manifest is unchanged",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/checkout@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 150689997966,
+      "name": "Build, guardrails, audit",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48992484765,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Layer order (imports, core-only layers, the core package stands alone, guard coverage)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "WALL.md is up to date with the guard files",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Obelisk primitives (hash lock)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Build (Mathlib cache, lake build at the root incl. every guard file of both packages)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Core package default targets (its modules are already built by the step above)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Source audit (axiom / sorry / escape hatches)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Blueprint names exist (checkdecls)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/checkout@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": 150692647750,
+      "name": "Kernel replay (lake check)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 48992484765,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Build first (lake check needs lake-manifest.json and a prior build)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Install bubblewrap and allow unprivileged user namespaces",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "lake check (root package, the core package included)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Post Run actions/checkout@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        }
+      ]
+    }
+  ],
+  "kernel_log_extract": [
+    [
+      35,
+      "2026-12-12T15:45:20.7399751Z Complete job name: Kernel replay (lake check)"
+    ],
+    [
+      108,
+      "2026-12-12T15:45:23.6242120Z bccd86d3b7fe6d399ba24b95b8c645ccd1f27be7"
+    ],
+    [
+      139,
+      "2026-12-12T15:45:34.9504547Z Lake version 5.0.0-src+611c117 (Lean version 4.36.0)"
+    ],
+    [
+      6646,
+      "2026-12-12T15:46:46.0763560Z Build completed successfully (21202 jobs)."
+    ],
+    [
+      13070,
+      "2026-12-12T15:56:26.6451240Z Building and exporting"
+    ],
+    [
+      13071,
+      "2026-12-12T15:56:26.6451365Z Running Lean default kernel on solution"
+    ],
+    [
+      13072,
+      "2026-12-12T17:48:01.2637939Z Lean default kernel accepts the solution"
+    ],
+    [
+      13073,
+      "2026-12-12T17:48:01.2638429Z Uses axioms: propext, Quot.sound, Classical.choice"
+    ]
+  ]
+}

@@ -1,0 +1,24 @@
+/Users/will/Developer/obelisk-v6-wt/Otherness-Discoveries-2006/input/Return/Deletion.lean:94:3: error: unknown tactic
+/Users/will/Developer/obelisk-v6-wt/Otherness-Discoveries-2006/input/Return/Deletion.lean:89:72: error: unsolved goals
+S : Type
+D : S → S → Bool
+R : Rule
+diag : ∀ (p : S), D p p = false
+symm : ∀ (p q : S), D p q = D q p
+p r : S
+w : List S
+a : Run R D p w r
+loss : ¬∃ v, Run R D r v p
+h :
+  ¬∀ (A : Type) (i : A → S),
+      Function.Injective i →
+        ∀ (x y : A), (∀ (z : A), z = x ∨ z = y) → R S D (i x) (i y) = Option.map i (R A (fun a b => D (i a) (i b)) x y)
+⊢ ∃ A i,
+    Function.Injective i ∧
+      ∃ x y, (∀ (z : A), z = x ∨ z = y) ∧ R S D (i x) (i y) ≠ Option.map i (R A (fun u v => D (i u) (i v)) x y)
+'ChangeQuestion.Deletion.vertex' depends on axioms: [propext]
+'ChangeQuestion.Deletion.pair' depends on axioms: [propext, Quot.sound]
+'ChangeQuestion.Deletion.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChangeQuestion.Deletion.join' does not depend on any axioms
+'ChangeQuestion.Deletion.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChangeQuestion.Deletion.witness' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

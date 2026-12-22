@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Otherness · The last invisible direction</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.56 system-ui,sans-serif;background:#f6f5ee;color:#192f36}main,nav{max-width:1170px;margin:auto;padding:0 4%}header{border-bottom:1px solid #c7cec6}nav,nav div,.track,.line,.actions{display:flex;align-items:center;justify-content:space-between;gap:.85rem;flex-wrap:wrap}nav{padding-block:16px;font-size:.84rem}nav b,.cap{text-transform:uppercase;font-size:.73rem;letter-spacing:.14em;font-weight:700}a{color:#14655b;text-decoration-thickness:1px;text-underline-offset:4px}h1,h2,h3,p{margin:0}h1,h2,h3,.big{font-family:Georgia,serif;font-weight:400;letter-spacing:-.032em;line-height:1.09}h1{font-size:clamp(2.4rem,6vw,5.2rem);margin:.7rem 0 1rem}h2{font-size:clamp(2rem,3.9vw,3.4rem);margin:.55rem 0 1rem}h3{font-size:1.78rem;margin:0 0 .6rem}section{padding:2.25rem 0;border-bottom:1px solid #c7cec6}.intro{font-family:Georgia,serif;font-size:clamp(1.13rem,2.1vw,1.45rem);line-height:1.42;max-width:73ch}.cap{color:#147269}.stage{margin-top:1.4rem;background:#0d212c;color:#f3f6f4;display:grid;grid-template-columns:1fr minmax(245px,30%);border-radius:5px;overflow:hidden}.bar{padding:22px;background:#143342;display:flex;flex-direction:column;gap:16px;min-width:0}.bar .cap{color:#9de5d5}.bar p,small{font-size:.87rem}.chart{align-self:center;min-width:0;position:relative}.chart>svg{display:block;width:100%;touch-action:none;cursor:grab}.chart>svg:active{cursor:grabbing}.chart>svg:focus-visible{outline:2px solid #79e7db;outline-offset:-3px}.big{font-variant-numeric:tabular-nums;font-size:2.6rem}button,select{border-radius:4px;border:1px solid #54808b;background:transparent;color:inherit;min-height:38px;padding:6px 10px;cursor:pointer;font:inherit;font-size:.86rem}select{background:#143342}button:hover{background:#235564}button[aria-pressed=true]{background:#b1ede6;color:#0b2633}input{width:100%;accent-color:#84e3d3}label{display:block}output{color:#aeeddf;font-weight:600;font-variant-numeric:tabular-nums}.actions{gap:6px;justify-content:start}.line{gap:7px}.detail{display:flex;color:#4f6264;font-size:.87rem;gap:1.4rem;justify-content:space-between;margin:10px 0 0}.detail>*{flex:1}.duo,.rows{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2.2rem}.duo{margin:1.6rem 0 0}.rows{margin-top:1.4rem}article{border-top:1px solid #a0b8ae;padding-top:1.1rem}article p{margin:.5rem 0}article small{color:#526769}article a{font-size:.92rem;margin-right:.6rem}footer{padding:1.8rem 0 4rem}code{font-size:.92em}#times{gap:6px}#times button{flex:auto;min-width:23%}
+@media(max-width:820px){.stage{grid-template-columns:100%}.bar{display:grid;grid-template-columns:1fr 1fr;align-items:start}.actions{grid-column:1/-1}.duo,.rows{gap:1.1rem}.detail{flex-direction:column;gap:.5rem}}
+@media(max-width:575px){.duo,.rows{grid-template-columns:1fr}.bar{display:flex;align-items:stretch;padding:16px}.bar button{min-height:43px}nav{gap:.5rem}section{padding:1.75rem 0}nav div{gap:.8rem}.chart{margin:0}.cap{letter-spacing:.11em}}
+</style>
+<header><nav><b>Obelisk &nbsp; / &nbsp; VI &nbsp; · &nbsp; 12 Dec 2026</b><div><a href="../Obeliskal-Theory/Read.html">Book</a><a href="#timeset">Memory</a><a href="#more">Discoveries</a><a href="Audit.md">Evidence</a></div></nav></header>
+<main>
+<section>
+<div class="cap">01 &nbsp; / &nbsp; Observability &nbsp; · &nbsp; Research supplement</div>
+<h1>The last invisible direction</h1>
+<p class="intro">Two different distributions give exactly the same pooled readings. Even the first eleven derivatives agree. At the twelfth, their difference finally appears.</p>
+<div class="stage"><div class="chart"><svg id="field" tabindex="0" role="img" aria-label="Two triangular grids of signed site amounts. Drag or use arrow keys to rotate."></svg></div>
+<div class="bar">
+<div><div class="cap">Recoverable coordinates</div><div class="big" id="rank"></div><p id="blind"></p></div>
+<label>Bins per sheet axis &nbsp; <select id="size" aria-label="Bins per axis"></select></label>
+<label>Order &nbsp; <output id="ord"></output><input id="power" type="range" min="0" max="12" value="11" step="1"></label>
+<div class="actions"><button id="last">Last hidden</button><button id="reveal">Reveal</button></div>
+<div aria-live="polite"><div class="cap">Peak pooled response</div><output id="signal"></output><p id="effect"></p></div>
+<div class="actions"><button id="home">Reset view</button><button id="save">Save vector</button></div>
+</div></div>
+<div class="detail"><span>Drag or use arrow keys to rotate. Teal circles carry positive amounts. Amber diamonds carry negative amounts. Area tracks absolute magnitude, with a small minimum for visibility.</span><span>The two diagonal copies are separated to show sheet membership. A line joins sites linked by transport. Each order has its own normalization. The number reports the largest absolute sensor value divided by the largest absolute site amount. Bars below the grid rescale that response to show its shape.</span></div>
+<div class="duo"><div><h3>What changes?</h3><p>Each site has two coordinates. The detector averages their histograms, losing the pairing. Radial and depth transport act differently. Repeated application of the generator exposes successive combinations of the hidden amounts.</p></div><div><h3>Why this order?</h3><p>In this sealed model the first reading gives <i>n</i> numbers. Conservation allows at most <i>n</i> − 1 new independent numbers per subsequent order. Exact computations attain that limit until all <i>n</i>(<i>n</i> + 1) amounts are determined for every size from 2 to 25.</p></div></div>
+<p style="margin-top:1rem">The display follows one exact signed difference. Its positive and negative parts have equal total mass, so normalizing them gives two probability distributions. At order <i>k</i> the instrument reads <i>RLᵏv</i>. These are derivatives at one instant in the sealed model with zero partner exchange. Finite noisy sampling remains a separate question.</p>
+<p style="margin-top:.8rem"><a href="krylov/README.md">Rank argument</a> &nbsp; <a href="input/OrderBound/OrderBound.lean">Lean lower bound</a> &nbsp; <a href="cone/exact.json">Exact integers</a> &nbsp; <a href="cone/last.py">Construct the hidden pair</a> &nbsp; <a href="krylov/rank.tsv">All 24 sizes</a></p>
+</section>
+<section id="timeset">
+<div class="cap">02 &nbsp; / &nbsp; Shared memory &nbsp; · &nbsp; Eight starting states</div>
+<h2>Which readings do you get to keep?</h2>
+<p class="intro">At any one of seven times every state has exactly one indistinguishable partner. Each of the 28 possible pairs meets once. How much backup must you keep before learning which time you will see?</p>
+<div class="stage"><div class="chart"><svg id="pairs" tabindex="0" role="img" aria-label="Eight labeled starts with links joining states whose sensor readings agree. Drag or use arrow keys to rotate."></svg></div><div class="bar">
+<div><div class="cap">Possible times</div><div id="times" class="actions" style="margin-top:8px"></div></div>
+<div class="actions"><button id="one">One</button><button id="two">Two</button><button id="all">All seven</button></div>
+<div aria-live="polite"><div class="cap">Receive any one</div><div class="big" id="need"></div><p id="colors"></p></div>
+<div><div class="cap">Receive all selected</div><div class="big" id="both"></div><p id="common"></p></div>
+<div class="actions"><button id="home2">Reset view</button><button id="save2">Save vector</button></div></div></div>
+<div class="detail"><span>Each link marks equality of the two complete readings at the indicated time. The positions arrange eight names in space. Letters give a minimum backup assignment for receiving any one selected reading.</span><span>With any two distinct times together the start can be recovered. With all seven, every two different histories disagree at exactly six times. Two whole readings may be corrupted. Three errors can make starts 0 and 7 indistinguishable.</span></div>
+<p style="margin-top:1.3rem"><a href="input/Persistent/Afterward.lean">Follow-up Lean proof</a> &nbsp; <a href="input/Persistent/Precision.lean">Quantized readings</a> &nbsp; <a href="../persistent-memory/Index.html">Original experiment</a></p>
+</section>
+<section id="more"><div class="cap">03 &nbsp; / &nbsp; Research register</div><h2>What else changed?</h2>
+<div class="rows">
+<article><h3>The third charge</h3><p>Under inequality, exactly two probes distinguish a pair. If that record equals the complete reading of a single original charge, exactly three charges exist. Their readings are 011, 101 and 110. Comparing any row to itself supplies 000.</p><a href="Endpoints.md">Why three?</a><a href="input/Endpoints/ThirdLate.lean">Lean</a></article>
+<article><h3>The lost order</h3><p>For a distinct pair, save one bit against a reference order to recover which charge came first. A backup unchanged under all relabelings cannot do this. Allow unchanged pairs and all return silence, so the backup must be able to name every charge.</p><a href="input/Endpoints/Order.lean">New Lean proof</a><a href="logs/Endpoints/kernel.log">Replay</a></article>
+<article><h3>From changes to the machine</h3><p>Ask <code>X Z Y Z Y X Y X Z</code>. Keep only whether adjacent answers change. Four specific traces determine the smallest deterministic realization, including its updates, up to state names and global reversal. All shorter fixed words admit rivals.</p><a href="../change-question/index.html">Run the questions</a><a href="input/Change/Optimal.lean">Lean</a></article>
+<article><h3>When comparisons compose</h3><p>With a symmetric zero-diagonal table and exact half-distance, a parity test on each positive edge and every third profile is equivalent to unique XOR closure. Every composed answer is already present. Testing triangles alone misses failures.</p><a href="../minimum-recovery/balance/README.md">Derivation</a><a href="input/Witness/Criterion.lean">Lean</a></article>
+<article><h3>The price of a shared phase</h3><p>A square root of the partner swap must also commute with the chosen gates to serve as a common imaginary unit. Under independent paired data tests in binary rank <i>r</i>, at most <i>r</i> − 3 data bits fit. The step from signed responses to complex linear combinations uses an extra assumption.</p><a href="../witness-scalar/THEOREMS.md">Capacity</a><a href="input/Scalar/Common.lean">Lean criterion</a></article>
+<article><h3>Six exceptional choices</h3><p>Of 32,768 subsets of compatible triples, exactly six have a minimum common local dimension of eight under the full two-station calibration. Remove any included triple and it falls to four. Add any missing triple and it rises to sixteen.</p><small>The enumeration and operator lemmas support a written dimension argument.</small><p><a href="../pair-memory/explorer.html">Rotate the Petersen graph</a><a href="../pair-memory/Menus.md">Argument</a></p></article>
+<article><h3>What silence determines</h3><p>With one flat decoder and five symbols, tests of at most four cells identify a 64-entry comparison table up to renaming. Silence still cannot choose between the zero sets of 2α² + β² and 3α² + β². Both vanish at exactly the origin.</p><a href="input/Transfer/Rigidity.lean">Lean</a><a href="input/Sharp/README.md">Four further tests</a></article>
+<article><h3>Return without reversal</h3><p>Suppose every finite experiment fits some initial four-state profile. For a test <i>i,j,i</i>, write <i>C(i,j)</i> for the last change. If these bits add around every triangle after every history, one profile explains all experiments. Repeating a sequence restores its observable starting point. An unseen clock can still advance.</p><a href="../return-from-otherness/replay.html">Replay in 3D</a><a href="input/Return/Fit.lean">Equivalence</a></article>
+<article><h3>Four queries beyond the lines</h3><p>After fixing the first row and all row and column cancellations, sixteen signed tables survive. In this normalized problem, no sequence of three square tests identifies the intended table. Four specific tests do. The calculation covers all 4,096 signed squares.</p><a href="input/Sharp/Threshold.lean">Lean threshold</a><a href="input/Sharp/Completeness.lean">Classification</a></article>
+<article><h3>An exchange no one sees</h3><p>The available controls can execute an exchange without distinguishing its two endpoints. In the rank-<i>d</i> model a suitable <i>d</i> − 1 independent references can perform that swap. Observation can require one more.</p><a href="input/Exchange/Wiring.lean">Wiring</a><a href="sessions/synopsis.md">Experiment record</a></article>
+<article><h3>Reconstructing eight ports</h3><p>Thirty compatible boundaries lead to 35 candidate marks and an eight-port incidence structure. The recorded search needs ten fixed membership questions, eight adaptive questions or six direct pairing comparisons. The allowed question changes the minimum.</p><a href="input/Hidden/HiddenLine.lean">Formal portion</a><a href="sessions/synopsis.md">Search record</a></article>
+<article><h3>What gravity still needs</h3><p>Two scans with equal energy contrast can have unequal geometric contrast even in the conserved-dust construction. Five complete scans recover the proposed tensor relation only with additional physical assumptions about how the readings agree.</p><a href="domains.md">Models and counterexample</a><a href="input/Fusion/Countermodel.lean">Lean obstruction</a></article>
+<article><h3>One circle at equality</h3><p>For the normalized signed cycle of <i>n</i> involutions the score is bounded by <i>n</i> cos(π/<i>n</i>). At equality with a faithful state and <i>n</i> ≥ 3, all pair anticommutators are fixed. The proof also controls the deficit.</p><a href="branches/ObeliskV6/Analysis/Games/SignedCycleN.lean">Branch proof</a><a href="branches/logs/SignedCycleN.kernel">Replay</a></article>
+<article><h3>Which strings can be reached?</h3><p>For the specified local products and quarter turns on a connected graph supplied with a rooted ordering, the reachable Pauli strings are exactly those with an even number of Y factors. There are (4ⁿ + 2ⁿ)/2 of them.</p><a href="branches/ObeliskV6/Analysis/Substrate/EvenYGraph.lean">Graph argument</a><a href="branches/ObeliskV6/Bridges/EvenYCount.lean">Count</a></article>
+</div></section>
+<footer><p><a href="sessions/synopsis.md">All 15 session lines</a> &nbsp; <a href="sessions/late.md">Later answers</a> &nbsp; <a href="plates/">8K plates</a> &nbsp; <a href="Audit.md">Verification and limits</a> &nbsp; <a href="checks.tsv">Module ledger</a> &nbsp; <a href="branch-history.txt">Branch history</a></p></footer>
+</main>
+<script>
+const data=INLINE_EVIDENCE;
+const $=id=>document.getElementById(id), seq=n=>Array.from({length:n},(_,i)=>i), teal='#53e1c5',amber='#ffa365',white='#e7f4ef',dim='#aec3cf';
+let index=8,power=11,mask=127;
+function text(x,y,s,fill=white,size=16,anchor='start'){return '<text x="'+x+'" y="'+y+'" fill="'+fill+'" font-size="'+size+'" font-family="system-ui,sans-serif" text-anchor="'+anchor+'">'+s+'</text>'}
+function line(a,b,c,w=1,o=.8){return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'"/>'}
+function scene(id,initA,initB,paint){
+ const svg=$(id),view={a:initA,b:initB}; let down=null
+ function draw(){
+  let w=svg.clientWidth||640,h=Math.round(Math.min(546,Math.max(360,w*.74))),cx=w/2,cy=h/2;
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  let ca=Math.cos(view.a),sa=Math.sin(view.a),cb=Math.cos(view.b),sb=Math.sin(view.b)
+  function proj(x,y,z){let m=Math.min(w,h)*(id=='field'?.35:.32),q=x*sa+y*ca;return [cx+m*(x*ca-y*sa),cy+m*(q*sb-z*cb),q*cb+z*sb]}
+  svg.innerHTML='<rect width="'+w+'" height="'+h+'" fill="#0d212c"/>'+paint(proj,w,h)
+ }
+ svg.onpointerdown=e=>{down=[e.clientX,e.clientY,view.a,view.b];svg.setPointerCapture(e.pointerId)}
+ svg.onpointermove=e=>{if(!down)return;view.a=down[2]+(e.clientX-down[0])*.009;view.b=Math.max(-1.45,Math.min(1.45,down[3]-(e.clientY-down[1])*.009));draw()}
+ svg.onpointerup=svg.onpointercancel=()=>down=null;
+ svg.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return; e.preventDefault();view.a+=(e.key=='ArrowLeft'?-.15:e.key=='ArrowRight'?.15:0);view.b+=e.key=='ArrowUp'?.15:e.key=='ArrowDown'?-.15:0;draw()}
+ const suff=id=='field'?'':'2'
+ $('home'+suff).onclick=()=>{view.a=initA;view.b=initB;draw()}
+ function exportSVG(){const e=svg.cloneNode(true); e.setAttribute('width','8192');e.setAttribute('height',String(Math.round(8192*svg.viewBox.baseVal.height/svg.viewBox.baseVal.width)));return new XMLSerializer().serializeToString(e)}
+ $('save'+suff).onclick=()=>{let a=document.createElement('a');a.download=id+'-'+(id=='field'?(index+2)+'-'+power:mask)+'.svg';a.href=URL.createObjectURL(new Blob([exportSVG()],{type:'image/svg+xml'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+ new ResizeObserver(draw).observe(svg);draw();return {draw,exportSVG}
+}
+$('size').innerHTML=data.map((q,i)=>'<option value="'+i+'">'+q.n+'</option>').join('');$('size').value=index;
+const fieldView=scene('field',-.67,.81,(project,w,h)=>{
+ let d=data[index],f=d.frames[power],n=d.n,P=d.sites.map(([s,i,j])=>project((i/(n-1)-.5)*1.56,(j/(n-1)-.5)*1.56,s?-.36:.36)),ranks=d.ranks,r=ranks[power],N=d.sites.length
+ let peak=Math.max(...f.probe.map(Math.abs)),last=power==n+2;
+ $('rank').textContent=r+' / '+N;$('blind').textContent=(N-r)+' hidden through order '+power;$('signal').textContent=last?peak.toExponential(4):'0 exactly';$('ord').textContent=power+' of '+(n+2);$('effect').textContent=last?'The two histories separate.':'This signed difference is still invisible.'
+ let drawing=text(15,23,'Exterior  /  j ≤ i',dim,13)+text(w-15,23,'Interior  /  i ≤ j',dim,13,'end');
+ d.sites.forEach(([s,i,j],a)=>{d.sites.forEach(([t,k,l],b)=>{if(a<b&&t==s&&Math.abs(i-k)+Math.abs(j-l)==1)drawing+=line(P[a],P[b],'#7596a5',1.2,.46)})});
+ let size=Math.min(23,Math.min(w,h)*.178/(n-1))
+ for(const a of seq(N).sort((a,b)=>P[a][2]-P[b][2])){
+  let [x,y,z]=P[a],v=f.v[a],R=1.9+size*Math.sqrt(Math.abs(v)),[s,i,j]=d.sites[a],c=v>0?teal:amber,b=R*1.24
+  drawing+='<g stroke="#0d212c" stroke-width="1" fill="'+c+'"><title>'+(s?'Interior':'Exterior')+' ('+i+', '+j+')  '+v.toPrecision(5)+'</title>'+(v>0?'<circle cx="'+x+'" cy="'+y+'" r="'+R+'"/>':'<polygon points="'+[[x,y-b],[x+b,y],[x,y+b],[x-b,y]].map(t=>t.join(',')).join(' ')+'"/>')+'</g>'
+ }
+ let y=h-31;drawing+=text(15,y+5,'Bins',dim,12)
+ f.probe.forEach((a,i)=>{let x=65+(w-77)*(i+.5)/n;drawing+=line([x,y-1],[x,y+1],dim,Math.min(16,w/n*.4),.55);if(peak)drawing+=line([x,y],[x,y-20*a/peak],a>0?teal:amber,Math.min(14,w/n*.4),1);drawing+=text(x,h-5,i,dim,11,'middle')})
+ return drawing
+})
+function showOrder(k){power=k;$('power').max=index+4;$('power').value=k;fieldView.draw()}
+$('size').onchange=e=>{const final=power==index+4;index=+e.target.value;showOrder(index+(final?4:3))};$('power').oninput=e=>showOrder(+e.target.value);$('last').onclick=()=>showOrder(index+3);$('reveal').onclick=()=>showOrder(index+4);
+const times=seq(7).map(i=>2+4*i),colors=['#50e0ce','#ffa567','#b49bff','#77c5fa','#ffc75a','#f187af','#c6e786']
+const bin=(x,j)=>x==7?0:Math.min((x+7-j)%7,(j+7-x)%7)
+const edges=seq(8).flatMap(i=>seq(i).map(l=>[i,l,seq(7).find(j=>bin(i,j)==bin(l,j))]))
+function assign(active){
+ let p=Array(8).fill(-1)
+ function go(i,m){if(i==8)return true;for(let c=0;c<m;c++){if(active.some(([a,b])=>a==i&&p[b]==c))continue;p[i]=c;if(go(i+1,m))return true;p[i]=-1}return false}
+ for(let m=2;m<=8;m++)if(go(0,m))return p
+}
+$('times').innerHTML=times.map((t,j)=>'<button data-j="'+j+'" aria-label="Time '+t+'">'+t+'</button>').join('');
+const pairView=scene('pairs',-.11,1.05,(project,w,h)=>{
+ let nearby=edges.filter(e=>mask>>e[2]&1),p=assign(nearby),m=Math.max(...p)+1,bits=Math.ceil(Math.log2(m)),P=seq(8).map(i=>i==7?project(0,0,.46):project(1.04*Math.cos(2*Math.PI*i/7),1.04*Math.sin(2*Math.PI*i/7),-.13))
+ const many=nearby.length>=8
+ $('need').textContent=bits+' bit'+(bits==1?'':'s');$('both').textContent=many?'0 bits':'1 bit';$('colors').textContent=m+' labels separate all '+nearby.length+' possible collisions.';$('common').textContent=many?'No pair agrees at two distinct times.':'Each state still has one partner.'
+ let z=text(15,22,'Start  ·  backup label',white,13);for(const btn of $('times').children){let j=+btn.dataset.j;btn.setAttribute('aria-pressed',!!(mask>>j&1));btn.disabled=mask==(1<<j)}
+ for(let [i,l,j] of nearby)z+='<g><title>Time '+times[j]+' · '+i+' and '+l+'</title>'+line(P[i],P[l],colors[j],2.25,.88)+'</g>'
+ let R=w<400?16:20
+ for(let i of seq(8).sort((a,b)=>P[a][2]-P[b][2])){
+  let [x,y]=P[i];z+='<circle cx="'+x+'" cy="'+y+'" r="'+R+'" fill="#112a36" stroke="#bad1d4" stroke-width="1.4"/>'+text(x,y+4.5,i+'·'+'ABCDEFGH'[p[i]],white,w<400?12:14,'middle')
+ }
+ times.forEach((t,j)=>{let x=w*(j+.5)/7;z+=line([x-12,h-32],[x+12,h-32],colors[j],3,mask>>j&1?1:.15)+text(x,h-11,t,mask>>j&1?white:'#738795',12,'middle')})
+ return z
+})
+function choose(a){if(a>0){mask=a;pairView.draw()}}
+for(let b of $('times').children)b.onclick=()=>choose(mask^(1<<+b.dataset.j))
+$('one').onclick=()=>choose(1);$('two').onclick=()=>choose(3);$('all').onclick=()=>choose(127)
+</script></html>

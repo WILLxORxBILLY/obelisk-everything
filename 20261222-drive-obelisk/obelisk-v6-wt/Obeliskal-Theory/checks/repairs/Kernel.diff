@@ -1,0 +1,24 @@
+--- input/0ae3842dec2d73a6/Kernel.lean
++++ repairs/Kernel.lean
+@@ -41,18 +41,18 @@
+ 
+ def Q (x y : ℝ) : ℝ := x^2 - x*y + y^2
+ 
+-def Rules (t : ℝ) (f : Word → ℝ) : Prop :=
++def DraftRules (t : ℝ) (f : Word → ℝ) : Prop :=
+   ∀ u v, f (u ++ [0,0] ++ v) = t * f (u ++ v) ∧
+     f (u ++ [1,1] ++ v) = t * f (u ++ v) ∧
+     f (u ++ [0,1] ++ v) + f (u ++ [1,0] ++ v) = t * f (u ++ v)
+ 
+-theorem recover_t {t : ℝ} {f : Word → ℝ} (hf : Rules t f) {w : Word} (hw : f w ≠ 0) :
++theorem recover_t {t : ℝ} {f : Word → ℝ} (hf : DraftRules t f) {w : Word} (hw : f w ≠ 0) :
+     f ([0,0] ++ w) / f w = t := by
+   have he : f ([0,0] ++ w) = t * f w := by simpa using (hf [] w).1
+   rw [he, mul_div_cancel_right₀ _ hw]
+ 
+ /-- A sharp four-state criterion, written only in terms of the signal. -/
+-theorem kernel {t : ℝ} {f : Word → ℝ} (ht : 0 < t) (hne : f ≠ 0) (hf : Rules t f) :
++theorem kernel {t : ℝ} {f : Word → ℝ} (ht : 0 < t) (hne : f ≠ 0) (hf : DraftRules t f) :
+     BinaryContrast f ↔ 3*t ≤ 2 ∧ Q (t*f []) (f [0,1]) = t * Q (f [0]) (f [1]) := by
+   let a := Real.sqrt t
+   have ha : 0 < a := Real.sqrt_pos.mpr ht

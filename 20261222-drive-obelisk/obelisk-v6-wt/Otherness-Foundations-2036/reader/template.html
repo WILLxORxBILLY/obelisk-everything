@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Otherness · The cost of a comparison</title>
+<style>
+:root{--ink:#112e38;--sea:#05645f;--sun:#a63d23;--dim:#52666e;--rule:#bbc9c5;--p:#fffef9;--back:#e9eee9;--night:#0e2b38}
+*{box-sizing:border-box}html{scroll-padding-top:4rem}body{margin:0;color:var(--ink);background:var(--back);font:17px/1.55 system-ui,-apple-system,sans-serif}main,nav{max-width:990px;margin:auto}main{padding-bottom:52px}nav,footer,.mast,.bar,.buttons,.split{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav{padding:14px 25px;font-size:14px}nav a{font-weight:550}nav .group,footer a{margin-right:12px}nav .group{display:flex;flex-wrap:wrap;gap:14px}a{color:var(--sea);text-decoration-thickness:.07em;text-underline-offset:.22em;overflow-wrap:anywhere}.page{background:var(--p);margin:0 auto 1.5em;padding:5.3% 7%;position:relative;box-shadow:0 4px 10px #0b263307}.mast,footer{color:var(--dim);font-size:.76em}.mast{letter-spacing:.14em;font-weight:680;text-transform:uppercase;padding-bottom:.8em;border-bottom:1px solid var(--rule)}.mast span,.red{color:var(--sun)}footer{margin-top:2.2em;padding-top:12px;border-top:1px solid var(--rule)}h1,h2,h3,.lead,.eq{font-family:'Iowan Old Style','Palatino',Georgia,serif;font-weight:normal;text-wrap:pretty}h1,h2{line-height:1.04;letter-spacing:-.036em;margin:.53em 0 .34em}h1{font-size:clamp(2.9em,7vw,4.1em)}h2{font-size:clamp(2.1em,5vw,3.05em)}h3{font-size:1.5em;margin:1em 0 .32em;line-height:1.15}p{margin:.58em 0}.lead{font-size:1.43em;line-height:1.36;margin:.7em 0 .9em;color:var(--sea)}.eq{font-size:1.45em;color:var(--sea);padding:.5em 0 .5em .8em;border-left:3px solid var(--sun);line-height:1.35;margin:.88em 0;overflow-wrap:anywhere}.note{color:var(--dim);font-size:.88em}.split{align-items:flex-start;gap:4%}.split>div{flex:1;min-width:0}b,strong{font-weight:650}em{color:var(--sea)}sup,sub{line-height:0;font-size:.68em}code{font: .9em ui-monospace,Menlo,monospace}table{border-collapse:collapse;width:100%;margin:1em 0;line-height:1.4;font-size:.94em;font-variant-numeric:tabular-nums}td,th{padding:.56em .6em;border-bottom:1px solid #cbd7d2;text-align:left;vertical-align:top}th{background:#e8f1eb;font-weight:620;color:#175952}td:first-child{font-weight:570}td:last-child,th:last-child{text-align:right}tr{break-inside:avoid}.vis{margin:1.3em 0 .75em;background:var(--night);color:white;overflow:hidden;border-radius:6px}.plot{display:block;width:100%;height:auto;touch-action:none;cursor:grab;outline-offset:-3px}.bar{background:#163a46;padding:12px 15px}.buttons{justify-content:flex-start;gap:6px}button,select{appearance:auto;font:inherit;font-size:.81rem;border:1px solid #71939a;background:#153541;color:white;border-radius:5px;min-height:34px;padding:7px 11px;cursor:pointer}button[aria-pressed=true],button:hover,select{background:#d2f3e4;color:var(--ink);border-color:transparent}input[type=range]{accent-color:#46dcc9;min-width:80px;width:148px}.status{display:flex;flex-wrap:wrap;padding:.75em 1em;gap:.5em 1.5em;background:#143542;font-size:.9em;color:#d2ece9;line-height:1.4}.status b{color:#ffb472}.bar label{font-size:.8em;display:flex;align-items:center;gap:10px}.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.onlypaper{display:none}.nums{font-variant-numeric:tabular-nums}.caption{color:#4b636c;font-size:.86em}.gold{color:#883711}.vis svg text{font-family:system-ui,sans-serif}.contents{font-size:.89em}
+@media(max-width:620px){.page{padding:6% 5%}body{font-size:15px}.split{display:block}.mast{letter-spacing:.09em}.bar{padding:10px}.actions{gap:6px}.buttons button,.bar button,.bar select{min-height:40px;padding:7px 10px}.eq{font-size:1.26em}.plot{min-height:210px}th,td{padding:.43em .32em;font-size:.89em}.capgroup{overflow-x:auto}input[type=range]{width:106px}nav{gap:6px;padding:12px 16px}.lead{font-size:1.3em}h1{font-size:2.8em}}
+@page{size:8.5in 11in;margin:0}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font-size:15.2px;line-height:1.46}.bar,nav,.screen{display:none!important}.onlypaper{display:block}main{max-width:none;width:100%;padding:0}.page{margin:0;padding:52px 65px 74px;box-shadow:none;break-after:page;width:8.5in;height:11in}.page:last-child{break-after:auto}h1{font-size:54px}h2{font-size:40px}h3{font-size:22px;margin:.8em 0 .25em}.lead{font-size:21px}.eq{font-size:21px}.vis{margin:14px 0 9px}.plot{height:auto;max-height:315px}.tall .plot{max-height:338px}footer{position:absolute;bottom:40px;left:65px;right:65px;margin-top:0}.status{font-size:13.5px;padding:.7em 1em}a{text-decoration:none}table{font-size:.92em}td,th{padding:.5em .45em}.note{font-size:.91em}.contents{font-size:.9em}}
+</style></head><body>
+<nav><strong>OBELISK &nbsp; / &nbsp; VI</strong><div class="group"><a href="#rule">Rule</a><a href="#network">Memory</a><a href="#lines">85 triples</a><a href="#petersen">Petersen</a><a href="#physical">Physics</a><a href="#families">17 families</a><a href="#pairtest">Two tests</a><a href="#outlet">Removal</a><a href="Audit.md">Proof ledger</a><a href="output/pdf/Foundations.pdf">PDF</a></div></nav>
+<main>
+<section class="page" id="rule"><div class="mast">The Obeliskal Theory of Otherness <span>Foundations &nbsp; / &nbsp; 01</span></div>
+<h1>What a comparison<br>can carry</h1>
+<p class="lead">Three charges give four readings. The fourth is silence. The same three-charge rule returns inside a much larger space, wherever two binary probes fail to commute.</p>
+<div class="vis"><div class="bar"><div class="buttons" id="chargeButtons"><button data-v="1">Hold A</button><button data-v="2">Hold B</button><button data-v="3">Hold C</button></div><div class="actions"></div></div><svg id="charge" class="plot" aria-label="Three nonzero readings and the silent reading at their binary coordinates"></svg><div class="status" aria-live="polite" id="cs"></div></div>
+<p class="caption">Each coordinate is an actual answer to one of the three probes. The warm segment joins the two readings exchanged by the held charge. The origin represents silence. Distances play no role in the law.<span class="screen"> Drag any diagram to rotate it. Arrow keys turn the view and Home restores it.</span></p>
+<p>Start from <b>otherness and charge</b>. For this first construction take otherness to mean inequality. The complete answers for distinct names <i>a</i> and <i>b</i> differ precisely at probes <i>a</i> and <i>b</i>. The difference remembers both endpoints and loses their order.</p>
+<p>Suppose even one such difference is the complete reading of an original charge. A charge answers yes everywhere except at itself. Its yes-set must therefore contain exactly the two endpoints. There are precisely three names. Comparing two different rows gives the remaining row. Comparing a row to itself gives 000.</p>
+<p class="note">This representation assumption is explicit. Inequality works on sets of any size. The separate update that fixes its own input and exchanges the other two is derived on the next page.</p>
+<footer><div><a href="../Otherness-Discoveries-2006/Endpoints.md">Endpoint argument</a> <a href="input/Plane/AnonymousThird.lean">Lean · represented</a></div><span>12 December 2026</span></footer></section>
+
+<section class="page" id="plane"><div class="mast">Logic &nbsp; / &nbsp; Binary geometry <span>02 &nbsp; / &nbsp; The local rule</span></div>
+<h2>Where the third charge lives</h2>
+<p class="lead">One observation fixes the anonymous interaction. Using it on a larger space requires a rule for selecting pairs.</p>
+<p>Let a deterministic operation on all ordered pairs return a charge and respect every renaming. Suppose it gives the same result in both orders on one distinct pair. Swapping the inputs excludes either input as its result. Swapping two outsiders excludes more than one outsider. Thus there is one third charge. Relabeling transports this rule to all distinct pairs. On the diagonal, interchanging the other two names forces the input to stay fixed.</p>
+<h3>Two operations with different diagonals</h3>
+<p>Now supply a binary vector space and a nondegenerate alternating bilinear form <i>B</i>. Interpret addition as XOR. The action of a held probe <i>p</i> is a transvection.</p>
+<div class="eq">T<sub>p</sub>(x) = x + B(x,p)p &nbsp; &nbsp; &nbsp; T<sub>p</sub>² = I</div>
+<p>For <i>B(p,q)=1</i>, the span consists of 0, p, q and p+q. The three nonzero elements enact exactly the anonymous interaction. The map sending the native v6 generators to p and q preserves addition, comparisons and the action. In particular, T<sub>p</sub>(p)=p while p+p=0. A repeated input distinguishes the two operations.</p>
+<table><thead><tr><th>Two axes</th><th>What changes?</th><th>Order of T<sub>p</sub>T<sub>q</sub></th></tr></thead><tbody>
+<tr><td>p = q</td><td>The two turns cancel.</td><td>1</td></tr>
+<tr><td>Distinct, B = 0</td><td>They fix one another and commute.</td><td>2</td></tr>
+<tr><td>B = 1</td><td>They trade places with their sum.</td><td>3</td></tr>
+</tbody></table>
+<h3>Why the rule cannot hold everywhere</h3>
+<p>Fix a nonzero p and choose q with B(p,q)=1. If p moves every other nonzero vector, then for any such x, B(p,x+q)=0. The only possibilities for x+q are 0 or p. Thus the entire space is this one plane. In larger spaces every axis has both kinds of partner. Renamings that preserve the action are precisely those preserving the pairing.</p>
+<p class="note">The zero space satisfies the universal pair statement vacuously. The one-axis proof works without finiteness. The order table concerns the composed transformation on the whole space.</p>
+<footer><div><a href="input/Plane/NativePlane.lean">Native v6 embedding</a> <a href="input/Plane/Plane.lean">One plane</a> <a href="input/Plane/SymmetryPeriod.lean">Periods and symmetries</a></div><span>Lean checked</span></footer></section>
+
+<section class="page" id="network"><div class="mast">Classical records &nbsp; / &nbsp; Noise <span>03 &nbsp; / &nbsp; A graph of questions</span></div>
+<h2>Which signs can we recover?</h2>
+<p class="lead">Give each of n sites a hidden sign. Every measured edge says whether its endpoints disagree. The graph tells us both what was lost and how much error we can correct.</p>
+<div class="vis"><div class="bar"><div id="netButtons" class="buttons"><button data-m="0">None</button><button data-m="33">Two pairs</button><button data-m="41">Path</button><button data-m="45">Cycle</button><button data-m="63">Complete</button></div><div class="actions"></div></div>
+<svg id="net" class="plot" aria-label="Comparison edges on four sites with a minimum cut indicated by colors"></svg>
+<div class="bar" id="edges"><div class="buttons"></div><div class="note" style="color:#c2e2e3">Toggle any edge</div></div>
+<div class="status" aria-live="polite" id="ns"></div></div>
+<p class="caption">Four abstract sites arranged in space. A warm line crosses a smallest cut. In the complete graph every cut has at least three edges. One wrong reading can be corrected. Try removing a single edge.</p>
+<h3>What survives</h3>
+<p>Two sign assignments give identical edge records exactly when their difference is constant on each connected component. With g components there are 2<sup>g</sup> assignments per record. Absolute recovery needs g backup bits. One anchor in each component attains this bound. A target is recoverable without backup exactly when it is invariant under each independent component flip.</p>
+<h3>What survives corruption</h3>
+<p>For any named pair a,b, its relative sign survives e arbitrary edge errors exactly when every cut separating a and b contains more than 2e measured edges. Indeed, the changed readings are precisely the cut between flipped and unflipped vertices. A cut of size at most 2e can be split into two error sets, producing an ambiguous received word.</p>
+<p class="note">The triangle identity c(i,j) ⊕ c(j,k) = c(i,k) in the earlier replay study gives the complete-graph case. Choosing one anchor produces a signing unique up to reversal. Physical reset requires additional dynamical assumptions.</p>
+<footer><div><a href="input/Network/Relative.lean">Component theorem</a> <a href="input/Network/Cut.lean">Exact error bound</a> <a href="../Otherness-Discoveries-2006/input/Return/Fit.lean">Replay</a></div><span>Obelisk recovery · Lean</span></footer></section>
+
+<section class="page" id="quantum"><div class="mast">Quantum records &nbsp; / &nbsp; Delayed readout <span>04 &nbsp; / &nbsp; Coherence</span></div>
+<h2>One edge can double the block</h2>
+<p class="lead">On the same graph, ask for every local exchange X<sub>i</sub> and each selected relative sign Z<sub>i</sub>Z<sub>j</sub>. A new link between components doubles the smallest coherent memory block. Closing a cycle leaves that cost unchanged.</p>
+<p>Each site now represents a neutral pair in the two-dimensional space spanned by |01⟩ and |10⟩. One storage channel sees an arbitrary state before a single requested question is announced. The later reader must reproduce that measurement exactly on every input, with no side channel.</p>
+<p>In the joint X basis, a relative sign flips the two endpoint bits. Along paths these flips generate every even change in a component. There are 2<sup>g</sup> sectors, labeled by the component parities, each with 2<sup>n−g</sup> coherent addresses. With m classical flags and d quantum levels per flag, the exact condition is</p>
+<div class="eq">m ⌊ d / 2<sup>n−g</sup> ⌋ ≥ 2<sup>g</sup>.</div>
+<table><thead><tr><th>Four pairs</th><th>Lost sign bits</th><th>Quantum block</th><th>Sector count</th></tr></thead><tbody>
+<tr><td>No edges</td><td>4</td><td>1</td><td>16</td></tr><tr><td>Two disjoint edges</td><td>2</td><td>4</td><td>4</td></tr><tr><td>Path, cycle or complete</td><td>1</td><td>8</td><td>2</td></tr></tbody></table>
+<h3>The general law behind the table</h3>
+<p>For any finite list of Hermitian Pauli questions let U be the binary span of their labels. Write 2r for the rank of the restricted pairing and z for its nullity. The generated algebra has 2<sup>z</sup> sectors of matrix size 2<sup>r</sup>. Exact readers force each branch of the encoder to intertwine the probes. A whole matrix block must fit in a flag. Hence m ⌊ d / 2<sup>r</sup> ⌋ ≥ 2<sup>z</sup>. Measuring the sector and storing its block attains the bound.</p>
+<p><b>A useful failure.</b> Three pairs and one edge need four blocks of dimension two. Three flags with three levels each offer nine levels yet fit only three blocks. Eight levels in four two-level flags work.</p>
+<p class="note">The encoder identity and commutation of its branch products are formalized. The passage to matrix blocks and packing is a written proof. A finite check covers every labeled simple graph through six vertices. The classical and quantum tasks have different inputs. Their matching counts come from the same graph.</p>
+<footer><div><a href="domains/WhatChargeRemembers.md">Proof of the packing law</a> <a href="input/Readout/Witness.lean">Lean · delayed_readout</a> <a href="domains/blocks.log">Exact tests</a></div><span>Written proof + Lean lemmas</span></footer></section>
+<section class="page tall" id="lines"><div class="mast">Finite geometry &nbsp; / &nbsp; Eight binary coordinates <span>05 &nbsp; / &nbsp; 255 differences</span></div>
+<h2>How often can the rule work?</h2>
+<p class="lead">Partition the 255 nonzero eight-bit words into 85 triples {x, y, x ⊕ y}. Fix one nondegenerate alternating comparison B for all of them. Call a triple active when B(x,y) = 1.</p>
+<div class="vis"><div class="bar"><select id="mode" aria-label="Construction"><option value="free">Any partition</option><option value="linear">One linear map</option><option value="weighted">Weighted coverage</option><option value="uniform">Uniform coverage</option></select><label id="picklabel">Active <input id="pick" type="range" min="0" max="42" value="42"><output id="activeout">84</output></label><div class="actions"></div></div>
+<svg class="plot" id="words" aria-label="All 255 nonzero eight-bit words with the chosen triple highlighted"></svg>
+<div class="bar"><label>Triple <input type="range" id="focus" min="1" value="1" max="85"><output id="which"></output></label><span id="triple"></span></div>
+<div class="status" id="ws" aria-live="polite"></div></div>
+<p class="caption">The three axes encode bits 0–2, 3–5 and 6–7 as integers. Turquoise points belong to active triples. Orange diamonds mark inactive points. White rings mark the selected triple. The segments show membership, irrespective of spatial distance.</p>
+<p><b>Any partition.</b> Every even count from 0 to 84 occurs. For the standard paired coordinates put Q(x) = Σ x<sub>2i</sub>x<sub>2i+1</sub> modulo two. The XOR of Q on the three points is B(x,y). Exactly 120 words have Q = 1. Thus the active count is even. Lean checks the obstruction and 43 explicit partitions. In the 84 example only {15,53,58} is inactive.</p>
+<p><b>One linear generator.</b> Suppose the triples are orbits of J with J²+J+I = 0. The only counts are <b>0, 32, 40, 48 and 64</b>. Coordinatewise multiplication by a root of that polynomial gives 40. The best linear choice gives 64. Achieving 84 requires leaving this family.</p>
+<p class="note">A single active line generates a two-dimensional quantum block. Its inactive counterpart generates four classical sectors. This statement is for delayed readout on that line alone. Costs for many lines need the rank of their combined span.</p>
+<footer><div><a href="input/Spread/Spectrum.lean">43 cases</a> <a href="input/Plane/Realizations.lean">Five linear cases</a> <a href="spread/README.md">All-size proof</a></div><span>Eight-bit spectra · Lean</span></footer></section>
+
+<section class="page" id="settings"><div class="mast">Information &nbsp; / &nbsp; Shared choices <span>06 &nbsp; / &nbsp; 85, 90, 170</span></div>
+<h2>What the writer had to remember</h2>
+<p class="lead">The earlier optimum lets the writer change basis with the shared setting. Requiring one fixed comparison changes the minimum.</p>
+<table><thead><tr><th>Uniform coverage of 255 nonzero words</th><th>Setting probabilities</th><th>Minimum</th></tr></thead><tbody>
+<tr><td>Any XOR triple</td><td>Free</td><td>85</td></tr>
+<tr><td>Active triples for one B</td><td>Free</td><td>90</td></tr>
+<tr><td>Active triples for one B</td><td>All equal</td><td>170</td></tr></tbody></table>
+<p>In all three rows a selected triple splits its mass equally over its three points. One setting covers at most three points. At 85, any successful scheme partitions the words. The parity obstruction on page 5 excludes that solution for active triples.</p>
+<h3>Why the next answer is 90</h3>
+<p>Normalize the weight received at each point to one. Use 80 disjoint lines at weight one and ten further lines at weight one half. The latter cover fifteen points twice. Divide the line weights by 85 to get probabilities. The ten half-weight lines form the Petersen graph on the next page.</p>
+<p>For the lower bound, suppose at most 89 settings suffice. Remove the 85−q lines of weight one. The remaining 3q points must each be used at least twice on at most q+4 lines. Thus q ≤ 4. Parity rules out q = 0. XOR and binary incidence rank rule out q = 1, 2, 3. At q = 4 every remaining point occurs twice. The resulting cubic graph on eight lines fails in both its connected and disconnected cases. The full argument is linked below.</p>
+<h3>Equal probabilities force a second copy of every point</h3>
+<p>Equal probabilities require a common positive integer degree k. There are 85k lines. Degree one fails and a construction using <b>170 distinct active lines</b> attains degree two. Lean checks this minimum and the weighted 90-line witness. The lower bound for 90 is a separately reviewed written proof.</p>
+<p class="note">In the original two-writer experiment, the 85-setting conclusion is conditional on attaining a particular entropy minimum at dimension 128 per station. The retained setting takes seven fixed-length bits. The stronger fixed-form conditions above are new incidence questions. They need separate justification before being imposed on a device.</p>
+<footer><div><a href="inputs/clock/Labels.md">The original contract</a> <a href="spread/Weighted.md">Lower bound</a> <a href="domains/weighted-review.md">Review</a> <a href="input/Spread/Designs.lean">170 · Lean</a></div><span>One split rule, three prices</span></footer></section>
+
+<section class="page" id="petersen"><div class="mast">A return to the earlier exceptions <span>07 &nbsp; / &nbsp; Petersen</span></div>
+<h2>The ten lines meet again</h2>
+<p class="lead">Use the smallest part of the 90-setting construction. Ten triples each carry half weight. Join two triples when they share a point. The resulting graph is also the one found in the earlier two-station memory exceptions.</p>
+<div class="vis"><div class="bar"><div class="buttons" id="pButtons"><button data-v="0">Active</button><button data-v="1">Partner</button><button data-v="2">Commuting</button></div><div class="actions"></div></div>
+<svg id="pet" class="plot" aria-label="Petersen incidence on ten triples with shared points as edge labels"></svg><div class="status" id="ps" aria-live="polite"></div></div>
+<p class="caption">Each vertex represents a triple. Each edge carries its shared four-bit word in decimal. Rotate the drawing or cycle the labels. The highlighted vertex corresponds to {1,2,3} before relabeling.</p>
+<p>On four bits exactly twelve minimum active covers exist. Each has the same incidence pattern and the same half weights. Pairing a cover with the one given by orthogonal complements leaves six pairs. Each pair corresponds to one of the six earlier commuting menus.</p>
+<h3>The distinction that makes the correspondence work</h3>
+<p>In the displayed example the linear map T sends the basis 1,2,4,8 to 4,8,5,10 and T³ = I. Applying T² sends the active family to a commuting one. Transform a detector label x by T² and its offset d by T. The comparison table is unchanged because B(T²x,Td) = B(x,d).</p>
+<p>This does change the commutation test between two detector labels. For instance B(1,2) = 1 while B(5,10) = 0. Calibration can survive a relabeling that changes which questions a device can jointly measure.</p>
+<footer><div><a href="spread/Petersen.md">12-to-6 correspondence</a> <a href="input/Spread/Pencil.lean">Lean · selected cover</a> <a href="../pair-memory/Menus.md">Earlier six</a></div><span>Written proof + exact checks</span></footer></section>
+
+<section class="page" id="physical"><div class="mast">Physics &nbsp; / &nbsp; Living sensors <span>08 &nbsp; / &nbsp; A test for the theory</span></div>
+<h2>Who can still see the difference?</h2>
+<p class="lead">Which changes leave the record unchanged while altering the answer we need?</p>
+<h3>Neutrality can hide a phase from geometry</h3>
+<p>The two states (|01⟩ ± |10⟩)/√2 have identical net charge and identical separate one-leg states. Their exchange readings are opposite. In the packet model assume two distinct velocity lines and independent removal of either bank by the stated regular contacts. Let J, L, R and H denote the joint, left, right and background tensor readings.</p>
+<div class="eq">J − L − R + H = 0</div>
+<p>The left side lies along both independent response directions. It must vanish. If the surviving banks depend only on their respective reduced states, this tensor cannot see the phase. The joint exchange reader still can. Allow only one removal direction and a phase-dependent term along that direction becomes possible.</p>
+<p>Equal energy at one radius also fails to determine its slope. In the earlier stress example two models have the same retained values (0, 8) but derivatives 0 and −12. A fixed coupling or an absolute scale needs additional evidence.</p>
+<h3>A biological comparison with a clear failure condition</h3>
+<p>In the earlier rotating-light model an aligned phase can distinguish two histories with equal brightness records. The graph theorem suggests a precise test on binary phase records. Give an observer relative phase bits on a path of four samples, then on all six pairs. For the complete graph a single wrong parity can be corrected. For the path even one wrong edge can conceal a different endpoint relation.</p>
+<p>The source of error matters. If all edges are computed from the same four samples, one wrong sample flips a whole cut. Every cycle remains consistent. The model cannot correct this error. No new organism data entered this pass.</p>
+<h3>What the synthesis establishes</h3>
+<p>Allowed comparisons determine what survives. Their composition constrains the memory that can carry it. Their redundancy controls which errors a reader can correct. Each application must specify how the comparisons are acquired.</p>
+<footer><div><a href="input/Neutral/Marginals.lean">Two banks</a> <a href="domains/ResourceAudit.md">Physical assumptions</a> <a href="../Obeliskal-Theory/Bearing.html">Light model</a> <a href="Audit.md">Audit</a></div><span>Model predictions</span></footer></section>
+<section class="page" id="families"><div class="mast">Afterword &nbsp; / &nbsp; Signal strength <span>09 &nbsp; / &nbsp; A common refinement</span></div>
+<h2>Seventeen ways to ask fifteen questions</h2>
+<p class="lead">Take the zero-activity linear example from page 5. Its 85 triples fit into 17 families of five, with 15 commuting questions in each.</p>
+<div class="vis"><div class="bar"><label>Grouping <input type="range" min="1" max="120" value="1" id="config"><output id="configout"></output></label><label>Triple <input type="range" min="1" max="85" value="6" id="tri"><output id="triout"></output></label><button id="swap">Change companions</button><div class="actions"></div></div>
+<svg class="plot" id="tower" aria-label="One commuting family. The three ringed points identify the chosen triple. Each of four companion triples has its own dashed outline."></svg>
+<div id="familyresult" class="status" aria-live="polite"></div></div>
+<p class="caption">The ringed triple stays together as the other four change. The same coordinates as on page 5 locate every word. Each triple belongs to five possible families. Each family occurs in 24 of the 120 complete groupings.</p>
+<h3>Why the numbers fit</h3>
+<p>View an eight-bit word as a pair over the field of 16 elements. The ratio of its coordinates gives 16 slopes and a vertical direction. Each direction contains 15 nonzero words. With the paired bases in the proof, the comparison is the trace of the determinant, zero within a direction. Multiplying by an element of order three preserves the direction and cycles five triples. This is the zero-activity linear example on page 5.</p>
+<h3>The weakest question</h3>
+<p>Give two separated readers four qubits each and a separable source. In the uniform response model the sum of the 255 signal strengths is at most 15. At least one is at most <b>1/17</b>. Mixing these 17 families equally attains that bound for every question. The chance of a correct sign on one trial is then <b>9/17</b>.</p>
+<p class="note">Here a word names a question. On page 6 it names an error. The pairing identifies the two spaces. Their costs and success criteria remain different.</p>
+<footer><div><a href="tower/README.md">Coordinates and count</a> <a href="input/Spread/Tower.lean">Lean witness</a> <a href="domains/Strength.md">Signal model</a></div><span>17 × 5 × 3 = 255</span></footer></section>
+<section class="page" id="pairtest"><div class="mast">Synthesis &nbsp; / &nbsp; Delayed readout <span>10 &nbsp; / &nbsp; Two tests</span></div>
+<h2>Two bits decide nine comparisons</h2>
+<p class="lead">Choose any two different triples from page 9. Which two comparisons reveal the memory needed for all six questions?</p>
+<div class="vis">
+<div class="bar"><label>First <select id="first"></select></label><label>Second <select id="second"></select></label><div class="buttons"><button id="gozero">Find zero</button><button id="gosix">Find six</button></div><div class="actions"></div></div>
+<svg class="plot" id="cross" aria-label="A rotatable comparison graph and the corresponding three by three binary table, both evaluated directly from the chosen words"></svg>
+<div class="bar"><label>Test cells <select id="testpair"></select></label><span id="recover" style="font-size:.85em" aria-live="polite"></span></div>
+<div id="crossresult" class="status" aria-live="polite"></div></div>
+<p class="caption">Edges mark anticommutation. Column and row numbers are eight-bit words in decimal. Gold rings identify the two tests. The two columns separate the triples for display.</p>
+<p>Write the triples in cycle order, starting at x and y. Set p = B(x,y) and q = B(x,Jy). Since J is self-adjoint for B and J² = I + J, the first row reads p, q, p ⊕ q. Each new row shifts it once. Either the table is zero or every row has two ones. Two cells recover everything exactly when they sample different cyclic positions. Of 36 pairs, 27 work.</p>
+<table><thead><tr><th>Positive entries</th><th>Pairs of triples</th><th>Exact memory, arbitrary input</th></tr></thead><tbody><tr><td>0 of 9</td><td>850</td><td>16 classical labels</td></tr><tr><td>6 of 9</td><td>2,720</td><td>One coherent block of 4 levels</td></tr></tbody></table>
+<p>In the first case all four independent generators commute. In the second the pairing has rank four. A record can therefore require fewer total levels and still need quantum coherence. If the choices expand to two entire families in one grouping, the required block grows to 16 levels. Asking for all seventeen then costs no more.</p>
+<p class="note">The exact reader must reproduce the requested measurement statistics on every input state. This is a different contract from the two-station signal floor on page 9.</p>
+<footer><div><a href="input/Plane/OrbitCount.lean">0 or 6</a> <a href="input/Plane/Answer.lean">Recovery</a> <a href="tower/Intersections.md">120 groupings</a> <a href="domains/Bridge.md">Memory proof</a> <a href="domains/bridge_check.log">Exact tests</a></div><span>From pairing to memory</span></footer></section>
+<section class="page" id="outlet"><div class="mast">Late result &nbsp; / &nbsp; Charge removal <span>11 &nbsp; / &nbsp; The surviving phase</span></div>
+<h2>Where does the missing sign go?</h2>
+<p class="lead">Record total charge and every relative sign. The only two different assignments that can agree are a balanced word and its complete reversal.</p>
+<div class="vis"><div class="bar"><div id="legs" class="buttons"><button data-n="2">2 signs</button><button data-n="3">3 signs</button><button data-n="4">4 signs</button></div><button id="anchor" aria-pressed="false">Record the first sign</button><div class="actions"></div></div>
+<svg class="plot" id="survivors" aria-label="Sign assignments. Each colored segment connects two assignments with identical charge and relative sign reports."></svg>
+<div class="status" id="outstatus" aria-live="polite"></div></div>
+<p class="caption">Each point is an assignment. The first two signs give x and y. Height is zero for two signs, the third sign for three and twice the third plus the fourth for four. Lines join identical reports. A crossing adds no point.</p>
+<p>Relative answers fix a word up to reversal. Reversal negates the total, so only zero survives both tests. An odd number of signs rules out balance. Recording even one individual sign also resolves the ambiguity.</p>
+<h3>When the missing bit becomes a qubit</h3>
+<p>Suppose removal maps each definite input |s,−s⟩ to |−s⟩|e<sub>s</sub>⟩. The surviving off-diagonal entry is multiplied by the overlap of the two discarded records. Faithful marginal removal for all states requires those records to be mutually orthogonal.</p>
+<p>Let the discarded records encode exactly the displayed reports. With two signs, +− and −+ coincide there. Their two opposite superpositions survive as pure states, each at trace distance ½ from the correct marginal. A later reader preserving every survivor measurement needs one qubit of coherence for this pair. The other two words need only individual labels.</p>
+<p class="note">The tensor on page 8 can still ignore phase under a weaker hypothesis. A sharp single-sign release and its rotated comparison constrain the same change to two distinct lines. Their intersection is zero. The required contacts remain physical assumptions.</p>
+<footer><div><a href="domains/Outlet.md">Memory proof</a> <a href="input/Joint/Packing.lean">Packing</a> <a href="inputs/outlet/README.md">Release theorem</a> <a href="sessions/addendum/synopsis.md">Late sessions</a></div><span>21:00 Chicago · 12 December</span></footer></section>
+<div class="screen contents"><nav><div class="group"><a href="sessions/synopsis.md">Sessions</a><a href="inputs/strength/Strength.html">Signal experiments</a><a href="Audit.md">Reproduction and limitations</a><a href="../Otherness-Discoveries-2006/Read.html">Second collection</a><a href="../Obeliskal-Theory/Read.html">Original volume</a></div><a href="#rule">Top ↑</a></nav></div>
+</main>
+<script>
+const data=REPLACE_DATA;
+REPLACE_JS
+</script></body></html>

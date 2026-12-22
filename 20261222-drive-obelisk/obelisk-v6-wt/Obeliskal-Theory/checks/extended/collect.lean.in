@@ -1,0 +1,71 @@
+import ObeliskAuditEntries
+import Lean
+-- INSERT_IMPORTS
+open Lean
+
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let targets : Array String := #[-- INSERT_TARGETS
+    ]
+  let studies : Array String := #[-- INSERT_MODULES
+    ]
+  let mut studyNames : NameSet := {}
+  for modStr in studies do
+    let some i := env.getModuleIdx? (Name.mkSimple modStr) | throwError "missing module {modStr}"
+    for n in env.header.moduleData[i.toNat]!.constNames do studyNames := studyNames.insert n
+  for modStr in studies do
+    let modName := Name.mkSimple modStr
+    let some i := env.getModuleIdx? modName | throwError "missing module {modName}"
+    let file ← Lean.findOLean modName
+    let data := env.header.moduleData[i.toNat]!
+    let headers := [modStr, file.toString, toString data.constants.size,
+      toString data.isModule, String.intercalate "," (data.imports.toList.map (·.module.toString))]
+    IO.println ("OBS!" ++ (toJson headers).compress)
+    unless targets.contains modStr do continue
+    let exported := obeliskAuditEntries env i
+    unless exported.size == data.constants.size do
+      throwError "export count mismatch {modName}: {exported.size} for {data.constants.size}"
+    let table : NameMap (Array Name) := exported.foldl (fun t p => t.insert p.1 p.2) {}
+    for entry in data.constants do
+      let n := entry.name
+      let some axs := table.find? n | throwError "missing export {modName} {n}"
+      unless (env.checked.get.find? n).isSome do
+        throwError "missing constant {modName} {n}"
+      unless (← Lean.collectAxioms n) == axs do
+        throwError "global and module exports differ {modName} {n}"
+      let kind := match entry with
+        | .thmInfo _ => "theorem"
+        | .defnInfo _ => "definition"
+        | .axiomInfo _ => "axiom"
+        | .opaqueInfo _ => "opaque"
+        | .ctorInfo _ => "constructor"
+        | .inductInfo _ => "inductive"
+        | .recInfo _ => "recursor"
+        | .quotInfo _ => "quotient"
+      -- Check the defining dependency equation on the actual constant in this object.
+      let mut direct := entry.type.getUsedConstants
+      match entry with
+      | .thmInfo v => direct := direct ++ v.value.getUsedConstants
+      | .defnInfo v => direct := direct ++ v.value.getUsedConstants
+      | .opaqueInfo v => direct := direct ++ v.value.getUsedConstants
+      | .inductInfo v => direct := direct ++ v.ctors.toArray
+      | .quotInfo _ => direct := #[]
+      | _ => pure ()
+      -- Return one row of the direct dependency graph; solve cycles after merging objects.
+      let mut internalRefs : NameSet := {}
+      let mut externalAxs : NameSet := {}
+      if kind == "axiom" then externalAxs := externalAxs.insert n
+      for d in direct do
+        unless (env.checked.get.find? d).isSome do
+          throwError "unresolved dependency {modName} {n} → {d}"
+        if studyNames.contains d then
+          internalRefs := internalRefs.insert d
+        else
+          for a in (← Lean.collectAxioms d) do externalAxs := externalAxs.insert a
+      let attrs := [modStr, n.toString, kind, toString (isPrivateName n),
+        toString n.isInternal, toString entry.isUnsafe]
+      let fresh := obeliskAuditFresh env studyNames n
+      let fields := [attrs, axs.toList.map (·.toString), fresh.toList.map (·.toString), externalAxs.toList.map (·.toString),
+        internalRefs.toList.map (·.toString)]
+      IO.println ("AXS!" ++ (toJson fields).compress)

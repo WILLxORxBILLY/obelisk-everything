@@ -1,0 +1,31 @@
+import Cover
+/-! An explicit common refinement of the 17 commuting families and
+the 85 three-cycles. Orthogonality is measured by Cover.polar. -/
+namespace Cover
+namespace Tower
+set_option maxRecDepth 40000
+set_option maxHeartbeats 16000000
+
+def J (x : Nat) := ((x &&& 51) <<< 2) ^^^ (x &&& 204) ^^^ ((x &&& 204) >>> 2)
+def cycles (l : Table) :=
+  l.all fun (x,y) => J x == y && J y == x ^^^ y && J (x ^^^ y) == x
+def commutes (l : Table) :=
+  (points l).all fun x => (points l).all fun y => polar x y == 0
+def closed (l : Table) :=
+  (points l).all fun x => (points l).all fun y => x == y || (points l).contains (x ^^^ y)
+
+def groups : List Table := INPUT_GROUPS
+
+theorem refinement :
+    groups.length = 17 ∧
+    (groups.all fun l => l.length == 5 && cycles l && commutes l && closed l) = true ∧
+    Valid groups.flatten ∧ active groups.flatten = 0 := by
+  refine ⟨rfl,by decide +kernel,?_,by decide +kernel⟩
+  have h : bucket 8 (points groups.flatten) = List.range' 1 255 := by decide +kernel
+  unfold Valid
+  exact h ▸ (bucket_perm (points groups.flatten) 8).symm
+
+theorem product : 17 * 5 = 85 ∧ 17 * 5 * 3 = 255 := by decide +kernel
+end Tower
+end Cover
+#print axioms Cover.Tower.refinement

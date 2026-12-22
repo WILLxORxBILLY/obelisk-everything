@@ -1,0 +1,29 @@
+/Users/will/Developer/obelisk-v6-wt/Obeliskal-Theory/checks/input/3e3222e1ca3e6991/Sixteen.lean:22:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mask fun i => decide (v i = 1)
+in the target expression
+  ((fun b => (proj z) (atom (mask b))) fun i => decide (v i = 1)) = (proj z) (atom v)
+
+v : Bag
+h : ∀ (i : Fin 4), v i = 0 ∨ v i = 1
+z : Bag
+e : (mask fun i => decide (v i = 1)) = v
+⊢ ((fun b => (proj z) (atom (mask b))) fun i => decide (v i = 1)) = (proj z) (atom v)
+/Users/will/Developer/obelisk-v6-wt/Obeliskal-Theory/checks/input/3e3222e1ca3e6991/Sixteen.lean:51:37: error: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [u, e]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/will/Developer/obelisk-v6-wt/Obeliskal-Theory/checks/input/3e3222e1ca3e6991/Sixteen.lean:67:39: error: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [u, w, e]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Forcing.Reconstruction.Copies.Context.corners_top' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Forcing.Reconstruction.Copies.Context.finite_generation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

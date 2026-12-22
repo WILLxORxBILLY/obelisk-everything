@@ -1,0 +1,103 @@
+PASS Price 4 78
+FAIL Scalar replay logs/Scalar/kernel.log
+uncaught exception: kernel replay would skip Recursive.Term.ctorIdx._impl
+
+FAIL Five replay logs/Five/kernel.log
+PASS Threshold 92 36
+uncaught exception: kernel replay would skip GravityIdentity.Axis.ctorIdx._impl
+
+PASS Fusion 3 79
+FAIL Witness replay logs/Witness/kernel.log
+PASS Bare 28 20
+uncaught exception: kernel replay would skip Recursive.Term.ctorIdx._impl
+
+FAIL Transfer replay logs/Transfer/kernel.log
+PASS Carry 22 9
+PASS One 19 11
+PASS Displacements 39 33
+PASS Progression 40 31
+PASS Generated 7 6
+PASS Prime 14 14
+PASS Gap 17 9
+PASS Free 7 7
+PASS Derive 14 13
+PASS Axiom 3 2
+PASS Unbounded 11 7
+PASS Anchors 16 14
+PASS Shears 78 50
+PASS Partner 9 8
+EXCLUDED Quarter Obelisk.Paired.Mark.ctorIdx._impl
+PASS Quarter 47 17
+EXCLUDED Orbit Obelisk.Grouping.Orbit.Basis.ctorIdx._impl
+PASS Orbit 142 92
+PASS Interchange 44 33
+PASS Insertion 2 2
+PASS Replies 41 29
+PASS Boundary 4 3
+PASS CopyScale 19 13
+PASS Counter 48 33
+PASS CountFromContrast 59 43
+PASS Channels 23 20
+uncaught exception: name already present Obelisk.Grouping.Bags.b.eq_1
+
+FAIL Shared replay logs/Shared/kernel.log
+EXCLUDED Terms Recursive.Term.ctorIdx._impl
+uncaught exception: unexpected skipped declaration Recursive.flat._unsafe_rec
+
+FAIL Pair replay logs/Pair/kernel.log
+EXCLUDED Terms Recursive.Term.ctorIdx._impl
+uncaught exception: unexpected skipped declaration Recursive.flat._unsafe_rec
+
+FAIL Persistent replay logs/Persistent/kernel.log
+uncaught exception: unexpected skipped declaration ExchangeMemory.degrees._unsafe_rec
+
+PASS Grouping 29 797
+FAIL Return Deletion logs/Return/Deletion.log
+S D (i x) (i y) = Option.map i (R A (fun a b => D (i a) (i b)) x y)
+⊢ ∃ A i,
+    Function.Injective i ∧
+      ∃ x y, (∀ (z : A), z = x ∨ z = y) ∧ R S D (i x) (i y) ≠ Option.map i (R A (fun u v => D (i u) (i v)) x y)
+'ChangeQuestion.Deletion.vertex' depends on axioms: [propext]
+'ChangeQuestion.Deletion.pair' depends on axioms: [propext, Quot.sound]
+'ChangeQuestion.Deletion.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChangeQuestion.Deletion.join' does not depend on any axioms
+'ChangeQuestion.Deletion.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChangeQuestion.Deletion.witness' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+FAIL Descent replay logs/Descent/kernel.log
+EXCLUDED Terms Recursive.Term.ctorIdx._impl
+uncaught exception: unexpected skipped declaration Recursive.flat._unsafe_rec
+
+FAIL Change replay logs/Change/kernel.log
+PASS Pulse 57 19
+PASS Echo 17 14
+PASS Relative 15 10
+PASS Motion 19 14
+EXCLUDED Reconstruction ChangeQuestion.Reconstruction.Ask.ctorIdx._impl
+PASS Reconstruction 67 33
+uncaught exception: unexpected skipped declaration ChangeQuestion.Return.go._unsafe_rec
+
+FAIL Acquisition replay logs/Acquisition/kernel.log
+PASS Balanced 53 33
+uncaught exception: unexpected skipped declaration Charged.Population.null._unsafe_rec
+
+PASS Charged 3 296
+PASS Future 5 170
+PASS Ring 2 27
+PASS Identity 2 164
+FAIL Curvature Query logs/Curvature/Query.log
+ x : ℝ} (hf : HasDerivAt f f' x) :
+  HasDerivAt (fun x => Real.cos (f x)) (-Real.sin (f x) * f') x
+/Users/will/Developer/obelisk-v6-wt/Otherness-Discoveries-2006/input/Curvature/Query.lean:9:7: error(lean.unknownIdentifier): Unknown constant `Real.sin_pos_of_pos_of_lt_pi`
+hasDerivAt_id'.{u} {𝕜 : Type u} [NontriviallyNormedField 𝕜] (x : 𝕜) : HasDerivAt (fun x => x) 1 x
+HasDerivAt.continuousAt.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f : 𝕜 → F} {f' : F} {x : 𝕜} (h : HasDerivAt f f' x) : ContinuousAt f x
+ContinuousOn.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y)
+  (s : Set X) : Prop
+
+PASS NativeCost 8 245
+PASS Turn 3 43
+PASS Hidden 1 82
+PASS Six 1 24
+PASS Stress 2 42
+PASS Exchange 18 497

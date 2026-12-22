@@ -1,0 +1,52 @@
+Words.factors {M : Type} [CommMonoid M] (p : Words.Letter → M) (l : List Words.Letter) :
+  (List.map p l).prod = (Multiset.map p ↑(Words.counts l)).prod
+'Words.factors' depends on axioms: [propext, Quot.sound]
+Words.total (k : ℕ) : Fintype.card (Words.Counts k) = (k + 5).choose k
+'Words.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Words.triple : Fintype.card (Words.Counts 3) = 56
+'Words.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Words.fourth : Fintype.card (Words.Counts 4) = 126
+'Words.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Words.upper {I H M : Type} [Fintype I] [CommMonoid M] (w : I → List Words.Letter) (p : H → Words.Letter → M)
+  (len : ∀ (i : I), (w i).length = 3)
+  (sep : ∀ (i j : I), i ≠ j → ∃ h, (List.map (p h) (w i)).prod ≠ (List.map (p h) (w j)).prod) : Fintype.card I ≤ 56
+'Words.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Words.admissible :
+  (∀ (i : Words.Letter), 0 < Words.prob i ∧ Words.prob i < 1) ∧
+    Words.prob 0 + Words.prob 3 = 1 ∧
+      Words.prob 1 + Words.prob 4 = 1 ∧
+        Words.prob 2 + Words.prob 5 = 1 ∧
+          (2 * Words.prob 0 - 1) ^ 2 + (2 * Words.prob 1 - 1) ^ 2 + (2 * Words.prob 2 - 1) ^ 2 < 1
+'Words.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Words.primes (i : Words.Letter) : Nat.Prime (Words.primeNum i)
+'Words.primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Words.distinct : Function.Injective Words.primeNum
+'Words.distinct' does not depend on any axioms
+Words.recover (l : List Words.Letter) :
+  (List.map Words.primeNum l).Perm (List.map Words.primeNum l).prod.primeFactorsList
+'Words.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Words.numerator (u v : Multiset Words.Letter)
+  (h : (Multiset.map Words.primeNum u).prod = (Multiset.map Words.primeNum v).prod) : u = v
+'Words.numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Words.denom (u : Multiset Words.Letter) :
+  (Multiset.map Words.prob u).prod = ↑(Multiset.map Words.primeNum u).prod / 24 ^ u.card
+'Words.denom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Words.sharp (k : ℕ) : Function.Injective fun s => (Multiset.map Words.prob ↑s).prod
+'Words.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Words.core_eight :
+  ObeliskV6.Forms.HarmonicQuadruple.allWords.length = 8 ∧
+    ObeliskV6.Forms.HarmonicQuadruple.allWords.Nodup ∧
+      ∀ (w : ObeliskV6.Forms.HarmonicQuadruple.Word), w ∈ ObeliskV6.Forms.HarmonicQuadruple.allWords
+'Words.core_eight' depends on axioms: [propext]
+Words.core_changes :
+  (List.filter (fun pair => pair.1 != pair.2)
+        (List.flatMap (fun u => List.map (fun v => (u, v)) ObeliskV6.Forms.HarmonicQuadruple.allWords)
+          ObeliskV6.Forms.HarmonicQuadruple.allWords)).length =
+    56
+'Words.core_changes' does not depend on any axioms
+Words.padded : Fintype.card (Sym (Fin 4) 5) = 56
+'Words.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Words.infinitely_many : Function.Injective fun n => (1 / 2) ^ n
+'Words.infinitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Words.occurs (k : ℕ) (s : Words.Counts k) : ∃ l, l.length = k ∧ ↑l = ↑s
+'Words.occurs' depends on axioms: [propext]

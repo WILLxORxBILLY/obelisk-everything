@@ -1,0 +1,3074 @@
+{
+ "9d11f47c7729ac05/Terms.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a26759-4efe-76b1-b0b8-2292d8568d7c/native-cost/Terms.lean",
+  "sha256": "9d11f47c7729ac057b194f2ed69c96d7585f445f971abb8d36875ece7ed42edd",
+  "deps": []
+ },
+ "f2de5101d5cc592f/Identity.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a26759-4efe-76b1-b0b8-2292d8568d7c/native-cost/Identity.lean",
+  "sha256": "f2de5101d5cc592f5502aa4c06278866b711e2812337862856aa4d484c2a3987",
+  "deps": [
+   "9d11f47c7729ac05/Terms.lean"
+  ]
+ },
+ "505b17181f9c246c/Origin.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a26759-4efe-76b1-b0b8-2292d8568d7c/native-cost/Origin.lean",
+  "sha256": "505b17181f9c246c9a15174dfdbe9fd2ea535857d21245adab18411e115dc55e",
+  "deps": [
+   "f2de5101d5cc592f/Identity.lean"
+  ]
+ },
+ "0647dbd88b51eac4/Span.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/origin/Span.lean",
+  "sha256": "0647dbd88b51eac4410571440dc394158069e5998b6322d568a38c8c878a10ba",
+  "deps": [
+   "f2de5101d5cc592f/Identity.lean"
+  ]
+ },
+ "c2973bbbe0fd3539/Dual.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/reciprocity/Dual.lean",
+  "sha256": "c2973bbbe0fd3539fb8e05ee38a58578318a70834a6c1adbf576b639e4ae35a6",
+  "deps": [
+   "505b17181f9c246c/Origin.lean",
+   "0647dbd88b51eac4/Span.lean"
+  ]
+ },
+ "590ff84ab5e9057a/Parity.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/origin/Parity.lean",
+  "sha256": "590ff84ab5e9057ac6a37bdf3fff82a64b9c97652d7e9fdeb3a29488b4b3b8ab",
+  "deps": [
+   "505b17181f9c246c/Origin.lean"
+  ]
+ },
+ "4941adaf5f978209/Clique.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/reciprocity/Clique.lean",
+  "sha256": "4941adaf5f978209d69acf3f3d22ead0b5e575e3fcc8eafed3cca36fa43a82e1",
+  "deps": [
+   "c2973bbbe0fd3539/Dual.lean",
+   "590ff84ab5e9057a/Parity.lean"
+  ]
+ },
+ "ef5945e426947c46/Split.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/reciprocity/Split.lean",
+  "sha256": "ef5945e426947c46f7413cb9f1189bee1c8c34938eba05f7dd95a0848bda9244",
+  "deps": [
+   "c2973bbbe0fd3539/Dual.lean"
+  ]
+ },
+ "6b087f6bf6013ba2/RepoBridge.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/reciprocity/RepoBridge.lean",
+  "sha256": "6b087f6bf6013ba2c12b8a618f5d1366a8e6516b8b4dfc2c038c30edb1f0d422",
+  "deps": [
+   "ef5945e426947c46/Split.lean"
+  ]
+ },
+ "ff3da496ed35457b/Anchors.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/origin/Anchors.lean",
+  "sha256": "ff3da496ed35457bdcebd7c31e975d308489a45942c5efb6884ff6aa6d6a7fc7",
+  "deps": [
+   "505b17181f9c246c/Origin.lean",
+   "0647dbd88b51eac4/Span.lean"
+  ]
+ },
+ "c9e400e7f3b9a34a/Symmetry.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/reciprocity/Symmetry.lean",
+  "sha256": "c9e400e7f3b9a34af6d457a7c6cdbc54cc416674dd65733336f1711b37d1919f",
+  "deps": [
+   "c2973bbbe0fd3539/Dual.lean",
+   "ff3da496ed35457b/Anchors.lean"
+  ]
+ },
+ "faa75a7a377ae4c9/Cohen.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/charge-recovery/forcing/Cohen.lean",
+  "sha256": "faa75a7a377ae4c992abc0015d502403b7ef4cdf66b990d8cf2b1c88809a0e0b",
+  "deps": []
+ },
+ "35f7c20309a356e5/Perp.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/perp/Perp.lean",
+  "sha256": "35f7c20309a356e51c0cf1dea2443d9de88f79350d8aac5097e053cf3cb19272",
+  "deps": [
+   "faa75a7a377ae4c9/Cohen.lean"
+  ]
+ },
+ "9875ec5148e6ee72/Other.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/one-law/Other.lean",
+  "sha256": "9875ec5148e6ee72d5866435d08d28ee2b8269e081ac7a11231d18453d6c7215",
+  "deps": []
+ },
+ "2d023854d73a61e0/Calculus.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/calculus/Calculus.lean",
+  "sha256": "2d023854d73a61e02af0acef65179d64fa59e69513a6e1bac6f5c30b12e80bb5",
+  "deps": [
+   "35f7c20309a356e5/Perp.lean",
+   "9875ec5148e6ee72/Other.lean"
+  ]
+ },
+ "76ae5b436699dccb/Limit.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/calculus/Limit.lean",
+  "sha256": "76ae5b436699dccb063a71e45c0e5f3708410e28b54fe87695b5e7f4f38493a0",
+  "deps": [
+   "2d023854d73a61e0/Calculus.lean"
+  ]
+ },
+ "338e4446ef1f5c67/Saturation.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/critical-cover/Saturation.lean",
+  "sha256": "338e4446ef1f5c67023ab7e1e820a990d96035f00beb02c507dc956148eab931",
+  "deps": []
+ },
+ "da99afb19f76c256/Pairs.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/disagreement-bridge/input/Pairs.lean",
+  "sha256": "da99afb19f76c2569f4865b654ef85114f2fb8e8115fbae18707cca4334bacc1",
+  "deps": []
+ },
+ "c47ca8b044256fd5/Endpoints.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/critical-cover/Endpoints.lean",
+  "sha256": "c47ca8b044256fd51f8d539ecb865439b0b7731c660920314c89258065acc229",
+  "deps": [
+   "338e4446ef1f5c67/Saturation.lean",
+   "da99afb19f76c256/Pairs.lean"
+  ]
+ },
+ "d9090b291cffe425/Threshold.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/critical-cover/Threshold.lean",
+  "sha256": "d9090b291cffe42597ae515ff8839cee7fe0bbc8c3c2243fe4b98684a87bc337",
+  "deps": [
+   "c47ca8b044256fd5/Endpoints.lean"
+  ]
+ },
+ "3aad28a49571e68e/Otherness.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/otherness/Otherness.lean",
+  "sha256": "3aad28a49571e68e82e4946aa3d5933abcac2743f1af790d944b86830229dfbf",
+  "deps": []
+ },
+ "3255c122620bc74b/Rules.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/otherness/Rules.lean",
+  "sha256": "3255c122620bc74bd0a910abdabe788753e856dc985c162a3c603154478ab93f",
+  "deps": [
+   "3aad28a49571e68e/Otherness.lean"
+  ]
+ },
+ "4aaf9bb099e891f4/FourRules.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/composition/FourRules.lean",
+  "sha256": "4aaf9bb099e891f43f9942e2d9c93c7814228654fe455358332694477f5d7a61",
+  "deps": [
+   "3255c122620bc74b/Rules.lean"
+  ]
+ },
+ "191292befbde51e2/Forest.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/otherness/Forest.lean",
+  "sha256": "191292befbde51e26536a452b4d15474eb3fd5b23b41b3999280c1c20b88af85",
+  "deps": []
+ },
+ "68bf787b67b95a74/Admissible.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/otherness/Admissible.lean",
+  "sha256": "68bf787b67b95a7462442d4fcbd1ff2ed859013388f713f80b2810eebb3f35ac",
+  "deps": [
+   "191292befbde51e2/Forest.lean"
+  ]
+ },
+ "8f88496708b7d19e/Family.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/realization/Family.lean",
+  "sha256": "8f88496708b7d19e8fa8c9326f3dec4065212121f9e4a68e719371519da8e5bd",
+  "deps": [
+   "4aaf9bb099e891f4/FourRules.lean",
+   "68bf787b67b95a74/Admissible.lean"
+  ]
+ },
+ "dcf23c13d54006b0/Bounds.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/realization/Bounds.lean",
+  "sha256": "dcf23c13d54006b02a78aca831b06cfd81eeb8b0ad58444cf596c43c7f632fd1",
+  "deps": []
+ },
+ "bd363a443f1b6b07/OddLoop.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/critical-cover/OddLoop.lean",
+  "sha256": "bd363a443f1b6b0774f6fd5f8bdc5ba4b8a75115bbddfc5737e8e66c9dc51641",
+  "deps": []
+ },
+ "b305e39ca94f6f6f/Application.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/critical-cover/Application.lean",
+  "sha256": "b305e39ca94f6f6f306fd8e7b0ea8c488016da9ccacea75e74049283e5c687a6",
+  "deps": [
+   "d9090b291cffe425/Threshold.lean",
+   "8f88496708b7d19e/Family.lean",
+   "dcf23c13d54006b0/Bounds.lean",
+   "bd363a443f1b6b07/OddLoop.lean"
+  ]
+ },
+ "5da77bdd04226f30/PairViews.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/realization/PairViews.lean",
+  "sha256": "5da77bdd04226f30f9792db68f181d107a2654b350bd8c9b994e4a6f25dc478e",
+  "deps": [
+   "8f88496708b7d19e/Family.lean",
+   "35f7c20309a356e5/Perp.lean"
+  ]
+ },
+ "266706c17575f4db/Three.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a26759-4efe-76b1-b0b8-2292d8568d7c/native-cost/Three.lean",
+  "sha256": "266706c17575f4db254cf66a52f81da83efd17330fad27f843e019c70889759f",
+  "deps": []
+ },
+ "dac75dfe9e3dea98/MinimalChange.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a26759-4efe-76b1-b0b8-2292d8568d7c/native-cost/MinimalChange.lean",
+  "sha256": "dac75dfe9e3dea98abc711bb426033d5cb6c159b7b81bfe6a224c00fad3d71d0",
+  "deps": [
+   "505b17181f9c246c/Origin.lean"
+  ]
+ },
+ "317574b3bd985968/Native.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a26759-4efe-76b1-b0b8-2292d8568d7c/native-cost/Native.lean",
+  "sha256": "317574b3bd985968d17670270391e0225d21cdaa6863088a3bfda5e7087a0da4",
+  "deps": [
+   "266706c17575f4db/Three.lean",
+   "dac75dfe9e3dea98/MinimalChange.lean"
+  ]
+ },
+ "1c11eae3b5066f8f/Four.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a26759-4efe-76b1-b0b8-2292d8568d7c/native-cost/Four.lean",
+  "sha256": "1c11eae3b5066f8ffe5aac60894d2033245c08abe7acf732b78cfb9af04ab19b",
+  "deps": [
+   "317574b3bd985968/Native.lean"
+  ]
+ },
+ "98c01e3939cf0596/Scale.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a26759-4efe-76b1-b0b8-2292d8568d7c/native-cost/Scale.lean",
+  "sha256": "98c01e3939cf0596dcf723c0c3c967446177f4959994e3a0cd809bc1a37c6847",
+  "deps": []
+ },
+ "0e25e9efcafd4f66/Carry.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/universal/Carry.lean",
+  "sha256": "0e25e9efcafd4f662dcea05bf9fcdb56c01b83705ad409471988599b78698649",
+  "deps": []
+ },
+ "16888eb505c37118/One.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/axiom/One.lean",
+  "sha256": "16888eb505c371180223c2ef62baba59905d0ea8db93ff577c4c260be68c5295",
+  "deps": [
+   "0e25e9efcafd4f66/Carry.lean"
+  ]
+ },
+ "1430b8b35d5d1cf8/Displacements.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/universal/Displacements.lean",
+  "sha256": "1430b8b35d5d1cf82d426be0aab00ce119bba80e71cdc011f67efedb2023743e",
+  "deps": [
+   "0e25e9efcafd4f66/Carry.lean"
+  ]
+ },
+ "fe7be5e879f45afc/Progression.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/universal/Progression.lean",
+  "sha256": "fe7be5e879f45afc5afefa9b60039f0599c8521b2527ad8c54ea295a0e45d76f",
+  "deps": []
+ },
+ "e35cce22ae8de250/Generated.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/universal/Generated.lean",
+  "sha256": "e35cce22ae8de2505e8f58ef48f8f7594bb60676dd5487e7b068f6c9d22b5fa6",
+  "deps": [
+   "1430b8b35d5d1cf8/Displacements.lean",
+   "fe7be5e879f45afc/Progression.lean"
+  ]
+ },
+ "6da81d7ce8b32b59/Prime.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/axiom/Prime.lean",
+  "sha256": "6da81d7ce8b32b59155b0ad5c7faf5d86d4b0842b9dc61e9047572d82517c55e",
+  "deps": [
+   "e35cce22ae8de250/Generated.lean"
+  ]
+ },
+ "8161c1c39a425c9d/Gap.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/universal/Gap.lean",
+  "sha256": "8161c1c39a425c9d9e91d47b8f000019f40fbcbbd108450b7c2c4259bd00b356",
+  "deps": [
+   "0e25e9efcafd4f66/Carry.lean"
+  ]
+ },
+ "7a764a0c41f5242b/Free.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/axiom/Free.lean",
+  "sha256": "7a764a0c41f5242b4099550397b4b2f3220c3ef8445f57217ea734159c94ff6f",
+  "deps": [
+   "6da81d7ce8b32b59/Prime.lean",
+   "8161c1c39a425c9d/Gap.lean"
+  ]
+ },
+ "6eac3b024214137b/Derive.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/axiom/Derive.lean",
+  "sha256": "6eac3b024214137b0575484e4f7d8110ccaa480480aca8348fa357ac639f24a4",
+  "deps": [
+   "16888eb505c37118/One.lean",
+   "7a764a0c41f5242b/Free.lean"
+  ]
+ },
+ "44bac26c5babbf45/Axiom.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/axiom/Axiom.lean",
+  "sha256": "44bac26c5babbf45f150d7cc21efd0f9ff4a2e526ce6ac770e7fd63cbb9cce04",
+  "deps": [
+   "6eac3b024214137b/Derive.lean"
+  ]
+ },
+ "1323b2ea6c5266d8/Partner.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/consequences/Partner.lean",
+  "sha256": "1323b2ea6c5266d85d0330c72c7badfbe33fda9f3bf518bff72b212e53fdb9ba",
+  "deps": [
+   "44bac26c5babbf45/Axiom.lean"
+  ]
+ },
+ "490a6a88e97129c7/Quarter.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/consequences/Quarter.lean",
+  "sha256": "490a6a88e97129c75ae806bb8f17d12ac18ec4e20ad672f518eb2b0e8859c24d",
+  "deps": [
+   "1323b2ea6c5266d8/Partner.lean"
+  ]
+ },
+ "50ef0aa575399dad/Frame.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reconstruction/Frame.lean",
+  "sha256": "50ef0aa575399dad7847661e2e5f03fe307bbb1b8e3b7b27ebb1037728e4e7f8",
+  "deps": [
+   "490a6a88e97129c7/Quarter.lean"
+  ]
+ },
+ "4ed73e31c88caeef/Odd.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reconstruction/Odd.lean",
+  "sha256": "4ed73e31c88caeefb8d88b14b2f0cec53dc95804f42a66da2d64632f2a735e93",
+  "deps": [
+   "50ef0aa575399dad/Frame.lean"
+  ]
+ },
+ "06b33c6b82a4e91f/Axes.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reconstruction/Axes.lean",
+  "sha256": "06b33c6b82a4e91fa4b3608bd5e05d7b11743b877df269e54951b5091b425a7e",
+  "deps": [
+   "50ef0aa575399dad/Frame.lean"
+  ]
+ },
+ "c1c4c7c986c3df33/ComplexForm.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reconstruction/ComplexForm.lean",
+  "sha256": "c1c4c7c986c3df3395c6bfaf983ec89cf1d24fb247b61ecbbb58eb736c15cfbe",
+  "deps": [
+   "06b33c6b82a4e91f/Axes.lean"
+  ]
+ },
+ "969bf7f6125a3bd3/Pooling.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reconstruction/Pooling.lean",
+  "sha256": "969bf7f6125a3bd3d168a8b06fe3329083946a9311b167974f5e39ac2794b562",
+  "deps": [
+   "50ef0aa575399dad/Frame.lean"
+  ]
+ },
+ "2e7265e898b7d21a/Squares.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reconstruction/Squares.lean",
+  "sha256": "2e7265e898b7d21a0a1e03263184457c7b8b0783837050aa196a9f463fedbe4b",
+  "deps": [
+   "50ef0aa575399dad/Frame.lean"
+  ]
+ },
+ "1f087e6886faa1be/Comparisons.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reconstruction/Comparisons.lean",
+  "sha256": "1f087e6886faa1be9bbbbd5199ed950b0e66a89167efed2b032b08a287e6b054",
+  "deps": [
+   "2e7265e898b7d21a/Squares.lean",
+   "06b33c6b82a4e91f/Axes.lean"
+  ]
+ },
+ "31297f8bfa85cad4/Ball.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reconstruction/Ball.lean",
+  "sha256": "31297f8bfa85cad45471d6ef0d54824baec53b2f7b9b2224c8aae8b7342f7e86",
+  "deps": [
+   "50ef0aa575399dad/Frame.lean"
+  ]
+ },
+ "2f3aaac10fe498b1/Calibration.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reconstruction/Calibration.lean",
+  "sha256": "2f3aaac10fe498b10502ab31dc13eb9858065d83a2f262ebbdaa508b22af007e",
+  "deps": [
+   "1f087e6886faa1be/Comparisons.lean",
+   "31297f8bfa85cad4/Ball.lean"
+  ]
+ },
+ "3946441f26280d2b/Reconstruct.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reconstruction/Reconstruct.lean",
+  "sha256": "3946441f26280d2bbf28180fd7f28f64ccedff9a26bcdf8b77910525a843cf48",
+  "deps": [
+   "4ed73e31c88caeef/Odd.lean",
+   "c1c4c7c986c3df33/ComplexForm.lean",
+   "969bf7f6125a3bd3/Pooling.lean",
+   "2f3aaac10fe498b1/Calibration.lean"
+  ]
+ },
+ "c7ecac9cab36d48e/Balance.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reduction/Balance.lean",
+  "sha256": "c7ecac9cab36d48e8a23b922784b46356c600a6d1c04b094f21041268501def7",
+  "deps": [
+   "3946441f26280d2b/Reconstruct.lean"
+  ]
+ },
+ "ba9c0a92f19d18b6/Differences.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reduction/Differences.lean",
+  "sha256": "ba9c0a92f19d18b68a955c0a78d3a73f96944c16e9e328e3427d212d51cf4b1c",
+  "deps": [
+   "3946441f26280d2b/Reconstruct.lean"
+  ]
+ },
+ "b57e36b82934fff7/Positive.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reduction/Positive.lean",
+  "sha256": "b57e36b82934fff78902a92802f5223d440238460352582e95fb23e2bb9b8624",
+  "deps": [
+   "ba9c0a92f19d18b6/Differences.lean"
+  ]
+ },
+ "f90f59ad2655bdca/Rational.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reduction/Rational.lean",
+  "sha256": "f90f59ad2655bdca9dbf52f1d669eed1b7e98968581ef96cfaccb4899e30dda1",
+  "deps": [
+   "3946441f26280d2b/Reconstruct.lean"
+  ]
+ },
+ "1df93b3cd537fc6d/Records.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reduction/Records.lean",
+  "sha256": "1df93b3cd537fc6d36125201e695029412ab853983ca5f545f07a76123d87f33",
+  "deps": [
+   "b57e36b82934fff7/Positive.lean",
+   "f90f59ad2655bdca/Rational.lean"
+  ]
+ },
+ "839af12610d6c29c/Dense.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reduction/Dense.lean",
+  "sha256": "839af12610d6c29c3d05b97ebc1a2b9129a775d322ed1ef9ac51d408cdd3db16",
+  "deps": [
+   "3946441f26280d2b/Reconstruct.lean"
+  ]
+ },
+ "5934ec5dc000110d/Classify.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reduction/Classify.lean",
+  "sha256": "5934ec5dc000110d2b5603a81344e3ea7fc78a7305299b77776b7223550c2ab4",
+  "deps": [
+   "1df93b3cd537fc6d/Records.lean",
+   "839af12610d6c29c/Dense.lean"
+  ]
+ },
+ "4511c506d9832ae6/Sectors.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reconstruction/Sectors.lean",
+  "sha256": "4511c506d9832ae60196016ea3e00d05493fe8b83f4fa81fc4c8816045c45796",
+  "deps": [
+   "3946441f26280d2b/Reconstruct.lean"
+  ]
+ },
+ "a07156e1c7cce4b7/Control.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reduction/Control.lean",
+  "sha256": "a07156e1c7cce4b7d445b85a050db5e451eaa1d119cd519328312e39cc0cc104",
+  "deps": [
+   "3946441f26280d2b/Reconstruct.lean",
+   "4511c506d9832ae6/Sectors.lean"
+  ]
+ },
+ "8098dda6449ce2ee/Integer.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reduction/Integer.lean",
+  "sha256": "8098dda6449ce2ee8d5f0302caa93da5b1cb5a8210940d595896b28e4bf0e5e2",
+  "deps": [
+   "839af12610d6c29c/Dense.lean"
+  ]
+ },
+ "ba70e8655e1d8699/IncidenceH.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reduction/IncidenceH.lean",
+  "sha256": "ba70e8655e1d8699d4eabfde9691f1fdc4afea1190eb69432731aedf716d50e6",
+  "deps": [
+   "1df93b3cd537fc6d/Records.lean"
+  ]
+ },
+ "572d5e3270df7eba/Range.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reduction/Range.lean",
+  "sha256": "572d5e3270df7eba68d6e2e71007885db5f9807914061310105d3ba2ff8efd91",
+  "deps": [
+   "3946441f26280d2b/Reconstruct.lean"
+  ]
+ },
+ "f630f9f50518147e/Sharp.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reduction/Sharp.lean",
+  "sha256": "f630f9f50518147eba06a123015cfafab4be16ac3e53bccfaf0a3a7ae0559ad9",
+  "deps": [
+   "3946441f26280d2b/Reconstruct.lean"
+  ]
+ },
+ "8877d60a666c0f0a/Copies.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reduction/Copies.lean",
+  "sha256": "8877d60a666c0f0acd5a0661a9e47bbc533f161e3227decfb7a6e0010984feb7",
+  "deps": [
+   "8098dda6449ce2ee/Integer.lean",
+   "ba70e8655e1d8699/IncidenceH.lean",
+   "572d5e3270df7eba/Range.lean",
+   "f630f9f50518147e/Sharp.lean",
+   "c7ecac9cab36d48e/Balance.lean"
+  ]
+ },
+ "0efe525e032a2621/Equivalence.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reduction/Equivalence.lean",
+  "sha256": "0efe525e032a262134350af055b8f8689ebda365d45798489e8762943069123e",
+  "deps": [
+   "8877d60a666c0f0a/Copies.lean",
+   "a07156e1c7cce4b7/Control.lean"
+  ]
+ },
+ "35ac7a8b3d3403a8/Recover.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reduction/Recover.lean",
+  "sha256": "35ac7a8b3d3403a81c33bed1b512610629010f9a3d5a2c63401b3cfd12bdb2bd",
+  "deps": [
+   "5934ec5dc000110d/Classify.lean",
+   "f630f9f50518147e/Sharp.lean",
+   "ba70e8655e1d8699/IncidenceH.lean",
+   "a07156e1c7cce4b7/Control.lean"
+  ]
+ },
+ "3838bc2b7b015ee4/Single.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reduction/Single.lean",
+  "sha256": "3838bc2b7b015ee4be56e40d19a2901c3fa28baec48ea4d813fff2e77aa3c4b5",
+  "deps": [
+   "0efe525e032a2621/Equivalence.lean",
+   "35ac7a8b3d3403a8/Recover.lean"
+  ]
+ },
+ "93d584eb64ebf63e/Shift.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reduction/Shift.lean",
+  "sha256": "93d584eb64ebf63ee18d26a058efda7738300e09a8924e97500516c27c4432b5",
+  "deps": [
+   "3838bc2b7b015ee4/Single.lean"
+  ]
+ },
+ "32f53e1b85198116/ShiftAlgebra.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reduction/ShiftAlgebra.lean",
+  "sha256": "32f53e1b85198116d81fc2a83eed2f283b9c2cfad3c8185003efade37ead8918",
+  "deps": [
+   "3838bc2b7b015ee4/Single.lean"
+  ]
+ },
+ "845ddcee1a71a21a/Key.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reduction/Key.lean",
+  "sha256": "845ddcee1a71a21ae61733952be2da628024cd90815bdbbc022375a7c099da5f",
+  "deps": [
+   "93d584eb64ebf63e/Shift.lean",
+   "32f53e1b85198116/ShiftAlgebra.lean"
+  ]
+ },
+ "a49f7b7b3c796a63/Count.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reduction/Count.lean",
+  "sha256": "a49f7b7b3c796a63b254f24c99d0fc3ef72a67f650edd19cb8b6fe07c2278c5f",
+  "deps": [
+   "845ddcee1a71a21a/Key.lean"
+  ]
+ },
+ "da108f214df53a97/Formal.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reduction/Formal.lean",
+  "sha256": "da108f214df53a9721062e0c4bf6778ab8654f2fa3f37261122e91d53e5ab1bd",
+  "deps": [
+   "a49f7b7b3c796a63/Count.lean"
+  ]
+ },
+ "cfd6c3b75a7c42ae/Lattice.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reduction/Lattice.lean",
+  "sha256": "cfd6c3b75a7c42aee44e1d18ee5288b28722a11045b460df878c94a8c610d761",
+  "deps": [
+   "ba9c0a92f19d18b6/Differences.lean"
+  ]
+ },
+ "ca6165f98d309760/Names.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reduction/Names.lean",
+  "sha256": "ca6165f98d309760c8f7fe7b2d811bc2bfc1e3b82feff9fd69c011ad3a6c5a53",
+  "deps": [
+   "da108f214df53a97/Formal.lean"
+  ]
+ },
+ "657a0ba0661b0d86/Copy.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/duplication/Copy.lean",
+  "sha256": "657a0ba0661b0d8627e158b3321ca4b1c2ee0e14b66822096db91e6f0f514378",
+  "deps": [
+   "44bac26c5babbf45/Axiom.lean"
+  ]
+ },
+ "64b6d6bbf4bc936f/Linear.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/recursion/Linear.lean",
+  "sha256": "64b6d6bbf4bc936f92adcd94fe5ebd804f7306d4a71cd1f2356dc520bc14152e",
+  "deps": []
+ },
+ "ee22759f4010e34d/Threshold.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/duplication/Threshold.lean",
+  "sha256": "ee22759f4010e34d1bead87203c1bd804a9847fff4ef5f96287e991553abdefd",
+  "deps": [
+   "657a0ba0661b0d86/Copy.lean",
+   "64b6d6bbf4bc936f/Linear.lean"
+  ]
+ },
+ "24c121053c842ebd/Transport.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/execution/Transport.lean",
+  "sha256": "24c121053c842ebd76c017a1a984a6335b31d748321c05b2cc668da979c19ab2",
+  "deps": [
+   "657a0ba0661b0d86/Copy.lean",
+   "ee22759f4010e34d/Threshold.lean"
+  ]
+ },
+ "3f906bc7ea82768d/Terms.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/execution/Terms.lean",
+  "sha256": "3f906bc7ea82768d3ba5c65266544e665af8a88d1ce4cf663cf00f6b3f30fa86",
+  "deps": [
+   "44bac26c5babbf45/Axiom.lean"
+  ]
+ },
+ "ea70493f8a2eb30d/Register.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/execution/Register.lean",
+  "sha256": "ea70493f8a2eb30d0f46201be9e3bc1d868f22af72a7867c9912ba8cca616725",
+  "deps": [
+   "3f906bc7ea82768d/Terms.lean",
+   "ee22759f4010e34d/Threshold.lean"
+  ]
+ },
+ "22e924bb290c5e9b/Compiler.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/execution/Compiler.lean",
+  "sha256": "22e924bb290c5e9b82d993ac543517e3b4791b70ef2821e67bea6027e80bfee6",
+  "deps": [
+   "24c121053c842ebd/Transport.lean",
+   "ea70493f8a2eb30d/Register.lean"
+  ]
+ },
+ "beabfb1bd8e3b530/Capacity.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/execution/Capacity.lean",
+  "sha256": "beabfb1bd8e3b5302440ea5154864547362fffe2d98183831fa604040233845a",
+  "deps": [
+   "22e924bb290c5e9b/Compiler.lean"
+  ]
+ },
+ "8d450e7129af37f0/Local.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/composition/Local.lean",
+  "sha256": "8d450e7129af37f050069e08f9df50d0b48efdc93c8f7914297c60b9d71bdf78",
+  "deps": [
+   "44bac26c5babbf45/Axiom.lean"
+  ]
+ },
+ "4685304cbd9c215e/Fiber.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/composition/Fiber.lean",
+  "sha256": "4685304cbd9c215e052c5fcc471e3defb5b29301c231f9abe8f29b39ea5e9678",
+  "deps": [
+   "44bac26c5babbf45/Axiom.lean"
+  ]
+ },
+ "352e58f41dab8336/Slice.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/duplication/Slice.lean",
+  "sha256": "352e58f41dab833634d0c5d12a817c33958122b12ecd363d88b77a2b2c44974e",
+  "deps": [
+   "44bac26c5babbf45/Axiom.lean"
+  ]
+ },
+ "d8e125acff504480/Preserve.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/composition/Preserve.lean",
+  "sha256": "d8e125acff504480c811ab78a1f59b32358b81d0a668958eaa2543c5c4469538",
+  "deps": [
+   "1323b2ea6c5266d8/Partner.lean",
+   "8d450e7129af37f0/Local.lean",
+   "4685304cbd9c215e/Fiber.lean",
+   "352e58f41dab8336/Slice.lean"
+  ]
+ },
+ "af11c2d921c048bf/Collapse.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/composition/Collapse.lean",
+  "sha256": "af11c2d921c048bf8e410fb3b0f3853faac91645baf6d561cacf18a71c81b9d4",
+  "deps": [
+   "d8e125acff504480/Preserve.lean"
+  ]
+ },
+ "f4e0cd75d94452ae/Detector.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/composition/Detector.lean",
+  "sha256": "f4e0cd75d94452ae245b0ab5bc77fa8d2fc0b283f18f7fd932f44c03ee8f7555",
+  "deps": [
+   "af11c2d921c048bf/Collapse.lean"
+  ]
+ },
+ "32990792cc4c60e3/Unbounded.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/axiom/Unbounded.lean",
+  "sha256": "32990792cc4c60e313d02d42cfd9919115f28e875f1fac9c5771c2f3e2b5e7e9",
+  "deps": [
+   "44bac26c5babbf45/Axiom.lean"
+  ]
+ },
+ "e68b5ef6a48b100e/Diagonal.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/execution/Diagonal.lean",
+  "sha256": "e68b5ef6a48b100ec9a432676a7261909c6089179aea379aa5d8b8c98cb2b281",
+  "deps": [
+   "3f906bc7ea82768d/Terms.lean",
+   "f4e0cd75d94452ae/Detector.lean",
+   "32990792cc4c60e3/Unbounded.lean"
+  ]
+ },
+ "2335cb8c9827dd51/Replacement.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/execution/Replacement.lean",
+  "sha256": "2335cb8c9827dd5102be2f27da5a3f48094c8afd0bbbf4d3ce3eb61cc3a25521",
+  "deps": [
+   "beabfb1bd8e3b530/Capacity.lean",
+   "d8e125acff504480/Preserve.lean"
+  ]
+ },
+ "b84ac768cc64a3cb/Evaluator.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/execution/Evaluator.lean",
+  "sha256": "b84ac768cc64a3cbe48eccc7e5dfd82d60e15e3a0613f02c87833cc472de3491",
+  "deps": [
+   "e68b5ef6a48b100e/Diagonal.lean",
+   "2335cb8c9827dd51/Replacement.lean"
+  ]
+ },
+ "8edaade0adef0dc3/Readout.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/execution/Readout.lean",
+  "sha256": "8edaade0adef0dc30a4dc47c3506057f0f065d6e168c9eeabee481add9250c8b",
+  "deps": [
+   "2335cb8c9827dd51/Replacement.lean"
+  ]
+ },
+ "1f4c197834cef134/Residual.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/execution/Residual.lean",
+  "sha256": "1f4c197834cef134843a08c63cc37a333f7a475ce9b615dbe63a8c009207f4d6",
+  "deps": [
+   "b84ac768cc64a3cb/Evaluator.lean"
+  ]
+ },
+ "57fd432c900054fa/Clock.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/dynamics/Clock.lean",
+  "sha256": "57fd432c900054fad1d1ef49966c8994bd6595e088e780f7fcc093a815591e25",
+  "deps": []
+ },
+ "6498b2a4ce9ab822/Tangent.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/dynamics/Tangent.lean",
+  "sha256": "6498b2a4ce9ab822fd7fbefa8c472d06c9c5b5d05cabac819efebe14d5e90f31",
+  "deps": []
+ },
+ "2389d8c0311efede/Flow.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/dynamics/Flow.lean",
+  "sha256": "2389d8c0311efedee49930f5387bb1166eac439af07d715104d3ddd8b092218c",
+  "deps": []
+ },
+ "36ad8af395b53cce/Derivation.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/dynamics/Derivation.lean",
+  "sha256": "36ad8af395b53ccedaa6d1dadc87b27863a36f76f6913d08776e25ac7af6d5f7",
+  "deps": [
+   "6498b2a4ce9ab822/Tangent.lean",
+   "2389d8c0311efede/Flow.lean"
+  ]
+ },
+ "403d22abfe509bc2/Profiles.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/second/Profiles.lean",
+  "sha256": "403d22abfe509bc248c2e46c2d3f37f195bb9648f4c685a7b42904299d63b380",
+  "deps": []
+ },
+ "c39e3744237c22e8/Changes.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/second/Changes.lean",
+  "sha256": "c39e3744237c22e8c4e78f4a9eaf3e794533c68b9385b4948eb430797df6a40a",
+  "deps": [
+   "403d22abfe509bc2/Profiles.lean"
+  ]
+ },
+ "2c5b17a1123a3462/Pauli.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/second/Pauli.lean",
+  "sha256": "2c5b17a1123a3462cf8d278f47fb0b700110ba69ab1ee0f716434c2877a844ba",
+  "deps": [
+   "c39e3744237c22e8/Changes.lean"
+  ]
+ },
+ "aa78cadb5259208e/Lifted.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/dynamics/Lifted.lean",
+  "sha256": "aa78cadb5259208e3088d1662327f126588434273e930f5152889fa069b36e76",
+  "deps": [
+   "6498b2a4ce9ab822/Tangent.lean",
+   "2c5b17a1123a3462/Pauli.lean"
+  ]
+ },
+ "91393ad1b4e69f81/Trace.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/dynamics/Trace.lean",
+  "sha256": "91393ad1b4e69f81dc5a1491393ae9d02f282459836550f65316f06c77116178",
+  "deps": []
+ },
+ "653682c5709ae56d/Subdivision.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/dynamics/Subdivision.lean",
+  "sha256": "653682c5709ae56df9e76d3faaa1bc5f4c2083213893b79cae93da084bea840d",
+  "deps": [
+   "91393ad1b4e69f81/Trace.lean"
+  ]
+ },
+ "dc23783fc1c8af63/Roots.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/dynamics/Roots.lean",
+  "sha256": "dc23783fc1c8af6303e2743f6492e41c308a0b2e0e26d28b549b15c0487fe3d3",
+  "deps": [
+   "653682c5709ae56d/Subdivision.lean"
+  ]
+ },
+ "c6a99120f059e7b9/Focus.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/focusing/Focus.lean",
+  "sha256": "c6a99120f059e7b93a2701f4615dab490474c8e8a166cf0e7a87aedf0110e0af",
+  "deps": []
+ },
+ "38312aac73186663/PulseEntropy.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-record-pulse/PulseEntropy.lean",
+  "sha256": "38312aac731866634b1725cd211e71df858da6eb5f1b865ad3711315bb53709f",
+  "deps": []
+ },
+ "ad87def08417f189/Pooled.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/disagreement-bridge/input/Pooled.lean",
+  "sha256": "ad87def08417f1897d635d91e26cd2dfedcdcd3859371caf73bebf7fdccb31e9",
+  "deps": [
+   "faa75a7a377ae4c9/Cohen.lean"
+  ]
+ },
+ "eff17332c86be94c/Lift.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/charge-recovery/forcing/Lift.lean",
+  "sha256": "eff17332c86be94c6ec96676ebfd9181931c66b40f29e2b1b4325931f9646e8b",
+  "deps": []
+ },
+ "319369446adcf1d5/Quantum.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/charge-recovery/forcing/Quantum.lean",
+  "sha256": "319369446adcf1d5b8452a1a48000137cddff80b75dad0493b3c6b2b3474003d",
+  "deps": []
+ },
+ "ae143d8fc8997d9c/RecoveryForcing.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/charge-recovery/forcing/RecoveryForcing.lean",
+  "sha256": "ae143d8fc8997d9c195545ba29ab4306a9bda645928b8d0f0cf093b4aeb01534",
+  "deps": [
+   "faa75a7a377ae4c9/Cohen.lean",
+   "eff17332c86be94c/Lift.lean",
+   "319369446adcf1d5/Quantum.lean"
+  ]
+ },
+ "fe40b57cf368929b/Context.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/charge-recovery/forcing/Context.lean",
+  "sha256": "fe40b57cf368929b918e8e075b40d7d149f16de37176725c23ff4c3a113ef9da",
+  "deps": [
+   "ae143d8fc8997d9c/RecoveryForcing.lean"
+  ]
+ },
+ "cd8983bbaa893613/Minimal.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/charge-recovery/forcing/Minimal.lean",
+  "sha256": "cd8983bbaa893613360ccaf7cbb96b7ba0bf5e91db721b7c806696d42eba3bd0",
+  "deps": [
+   "fe40b57cf368929b/Context.lean"
+  ]
+ },
+ "4cbe34a9312fcc9d/Calibrated.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/disagreement-bridge/input/Calibrated.lean",
+  "sha256": "4cbe34a9312fcc9dc761b1938dc42b910cddc0ee33bbe24a7bfd172f91b8b190",
+  "deps": [
+   "ad87def08417f189/Pooled.lean",
+   "cd8983bbaa893613/Minimal.lean"
+  ]
+ },
+ "25f801265f31adf5/Born.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/from-otherness/Born.lean",
+  "sha256": "25f801265f31adf597a0b666288378b82244f371950ed36cf76e85dc78e8dc2e",
+  "deps": [
+   "4cbe34a9312fcc9d/Calibrated.lean"
+  ]
+ },
+ "e583be244c05de78/Balance.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/from-otherness/Balance.lean",
+  "sha256": "e583be244c05de7817a4f3b117feb2797d8f19b0ec99131e0e0dee89b2b306d3",
+  "deps": [
+   "25f801265f31adf5/Born.lean"
+  ]
+ },
+ "0f3a3e73b21cd5b2/Tie.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/tie/Tie.lean",
+  "sha256": "0f3a3e73b21cd5b251a61ac1c0200b7bd0e0038c693206e940a93a19337372ee",
+  "deps": [
+   "e583be244c05de78/Balance.lean"
+  ]
+ },
+ "be52f0b408a6f8f7/Entropy.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/entropy/Entropy.lean",
+  "sha256": "be52f0b408a6f8f7e0952e7e70b80410c0d2309446498f8132847f1f82e1ba9e",
+  "deps": [
+   "0f3a3e73b21cd5b2/Tie.lean"
+  ]
+ },
+ "82e9ed2f548cc1c3/Inverse.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/reverse/Inverse.lean",
+  "sha256": "82e9ed2f548cc1c313b3682bd7303f55d5ec996c74656ba9cb6b64c8016261e2",
+  "deps": [
+   "be52f0b408a6f8f7/Entropy.lean"
+  ]
+ },
+ "ad7786789032697b/Algebra.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/reverse/Algebra.lean",
+  "sha256": "ad7786789032697b757fa220507e1e649cf4bf7f918b4abf52686612b5922b89",
+  "deps": [
+   "82e9ed2f548cc1c3/Inverse.lean"
+  ]
+ },
+ "af5280c76f414105/Readout.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/focusing/Readout.lean",
+  "sha256": "af5280c76f414105c9022e19206faab6bb9e9ade4855b0b88e0164eb7338107c",
+  "deps": [
+   "c6a99120f059e7b9/Focus.lean",
+   "38312aac73186663/PulseEntropy.lean",
+   "ad7786789032697b/Algebra.lean"
+  ]
+ },
+ "def0471f140715e7/Rigidity.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/reverse/Rigidity.lean",
+  "sha256": "def0471f140715e7c8a62aab579ecca99d4301257d8ac4b33ed4e16aa196b66e",
+  "deps": [
+   "82e9ed2f548cc1c3/Inverse.lean"
+  ]
+ },
+ "4703b9ba7830e116/Gravity.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/reverse/Gravity.lean",
+  "sha256": "4703b9ba7830e11640870a59f86be90761754ff48abde0dee3dcbe7954b851aa",
+  "deps": [
+   "ad7786789032697b/Algebra.lean",
+   "def0471f140715e7/Rigidity.lean"
+  ]
+ },
+ "5bca165b0a54aacc/Pauli.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/focusing/Pauli.lean",
+  "sha256": "5bca165b0a54aacc45f5b074d26882dbe9963545b0a5308db4947f7bb86f922f",
+  "deps": [
+   "af5280c76f414105/Readout.lean",
+   "4703b9ba7830e116/Gravity.lean"
+  ]
+ },
+ "72a93a69f6082947/Seven.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/focusing/Seven.lean",
+  "sha256": "72a93a69f6082947d128d90dd84ebd9c2ecf2df93bc9628fb9169d2dca37627a",
+  "deps": [
+   "af5280c76f414105/Readout.lean"
+  ]
+ },
+ "67e957800531be45/GravityMemory.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a26729-6475-7ff0-818c-8d816bf2cc13/gravity/GravityMemory.lean",
+  "sha256": "67e957800531be45cae999da39e98f3674533afe5aac0afcf90a987f58946e52",
+  "deps": []
+ },
+ "7e790032ff7b259d/Polarization.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a26729-6475-7ff0-818c-8d816bf2cc13/gravity/Polarization.lean",
+  "sha256": "7e790032ff7b259db40387b37d5121b0a50254a95bc22ec7999dbb0e28c99836",
+  "deps": []
+ },
+ "d3486361f7768338/Response.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a26729-6475-7ff0-818c-8d816bf2cc13/gravity/Response.lean",
+  "sha256": "d3486361f776833862b9b4eeb2566b6b4bbd0bb9c1226f04c1b9d0beb8d2151a",
+  "deps": []
+ },
+ "473c0902117f341b/Compass.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/gravity/Compass.lean",
+  "sha256": "473c0902117f341bbd3bf844abedd4b711743aec38cda9204f265614a84aa391",
+  "deps": []
+ },
+ "45d690c5ebf637e4/Asymptotic.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/asymptotic/Asymptotic.lean",
+  "sha256": "45d690c5ebf637e4c870f89da6b837eec43059cd136bf2e50a310400d30d8eba",
+  "deps": [
+   "2d023854d73a61e0/Calculus.lean"
+  ]
+ },
+ "0acf6e87f8239b00/Walk.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-complexity/Walk.lean",
+  "sha256": "0acf6e87f8239b00bb06acdb6cdefc9596d798ff758db8c18060c20fc438013f",
+  "deps": []
+ },
+ "b8b2f157fe402f82/Radius.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-complexity/Radius.lean",
+  "sha256": "b8b2f157fe402f82f9285fd3ef974e5e0f675a54fa087a348e88b934e1b14da3",
+  "deps": []
+ },
+ "cff3fafc1af69e07/Projection.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-complexity/Projection.lean",
+  "sha256": "cff3fafc1af69e07f9ebbb6ff27d758347b04743b637549cba1a867897f536af",
+  "deps": [
+   "0acf6e87f8239b00/Walk.lean",
+   "b8b2f157fe402f82/Radius.lean"
+  ]
+ },
+ "e3e7528b104da55a/Cover.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-complexity/Cover.lean",
+  "sha256": "e3e7528b104da55aa0175cf58604ea2504ba9abd34be13db7b1ba36d47f1fff8",
+  "deps": []
+ },
+ "abf97ac7af195b54/ThreePorts.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-complexity/ThreePorts.lean",
+  "sha256": "abf97ac7af195b548454f245a5f5dd5f41331e30711457fcbff01875ef7d392c",
+  "deps": [
+   "e3e7528b104da55a/Cover.lean"
+  ]
+ },
+ "21785a21a1cddc2a/Early.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-complexity/Early.lean",
+  "sha256": "21785a21a1cddc2a3f610c157618f0764a6c83f3db6268375ab4c7a67aa894a6",
+  "deps": [
+   "abf97ac7af195b54/ThreePorts.lean"
+  ]
+ },
+ "3ab3c0aae98e444b/Bridge.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-complexity/Bridge.lean",
+  "sha256": "3ab3c0aae98e444b334957d81c3f96cbae185f146534632d5e0d939bf3db15e6",
+  "deps": [
+   "cff3fafc1af69e07/Projection.lean",
+   "21785a21a1cddc2a/Early.lean"
+  ]
+ },
+ "a75b6e8cd8f29d78/Optical.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/gravity/Optical.lean",
+  "sha256": "a75b6e8cd8f29d788eab4d2a46f74292b349573ef9257a1510b7f35f0b960840",
+  "deps": [
+   "45d690c5ebf637e4/Asymptotic.lean",
+   "3ab3c0aae98e444b/Bridge.lean"
+  ]
+ },
+ "b1bb0d82b3c77786/Crossed.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/duplication/Crossed.lean",
+  "sha256": "b1bb0d82b3c77786fcbe106befd6c2e363adf56e56b82a152d207bbecea4f1fb",
+  "deps": []
+ },
+ "b928097b39e024b0/Names.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/duplication/Names.lean",
+  "sha256": "b928097b39e024b03df253bc5b5199c2de8919ada4341b2de8147dcdf8885337",
+  "deps": [
+   "b1bb0d82b3c77786/Crossed.lean"
+  ]
+ },
+ "e5e28061bbfa39d8/Kernels.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/composition/Kernels.lean",
+  "sha256": "e5e28061bbfa39d8c6244f0b72c752d3e0984ff52755e1440a87b09c2b0044f1",
+  "deps": [
+   "b928097b39e024b0/Names.lean"
+  ]
+ },
+ "077676ceeea81dcc/AffineWord.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/composition/AffineWord.lean",
+  "sha256": "077676ceeea81dccb05bad911c475321826d4439a785f2d7d0ac8bc4e6931010",
+  "deps": [
+   "e5e28061bbfa39d8/Kernels.lean"
+  ]
+ },
+ "0d89df1b120042fb/AffineChoices.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/composition/AffineChoices.lean",
+  "sha256": "0d89df1b120042fb827725061aafe10cb6e23233b96f16839209b065ff94e6a7",
+  "deps": [
+   "077676ceeea81dcc/AffineWord.lean"
+  ]
+ },
+ "338ba68185adb5c2/Exact.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/composition/Exact.lean",
+  "sha256": "338ba68185adb5c2c81007ed8276ff07d39156b5a66b28b4eff32bda965edebf",
+  "deps": [
+   "4685304cbd9c215e/Fiber.lean",
+   "8d450e7129af37f0/Local.lean"
+  ]
+ },
+ "7224dfb5ebe3bed0/Contexts.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/composition/Contexts.lean",
+  "sha256": "7224dfb5ebe3bed0439a058994d72be01ae83fcbb80a0f25a1a7d7ad6ac8d37e",
+  "deps": [
+   "4aaf9bb099e891f4/FourRules.lean"
+  ]
+ },
+ "81f69a9444be97c3/Cycles.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/from-otherness/Cycles.lean",
+  "sha256": "81f69a9444be97c3f844c440d524548c9786d5a802778d39a9aa9d4bc5357e53",
+  "deps": [
+   "3255c122620bc74b/Rules.lean",
+   "ae143d8fc8997d9c/RecoveryForcing.lean"
+  ]
+ },
+ "ac4b53b23e16dcea/Charge.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/composition/Charge.lean",
+  "sha256": "ac4b53b23e16dcea9b7880705aea6888d6a9cee30bd353c4ead97a974cf612b2",
+  "deps": [
+   "4aaf9bb099e891f4/FourRules.lean",
+   "7224dfb5ebe3bed0/Contexts.lean",
+   "81f69a9444be97c3/Cycles.lean"
+  ]
+ },
+ "0cacedd42dcc3a18/OneBit.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/composition/OneBit.lean",
+  "sha256": "0cacedd42dcc3a18c0b5dbad26e519f62cdc02abe36be3506785a5b44543ec76",
+  "deps": []
+ },
+ "d7c2f6a5b1ba48ec/Binary.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/computation/Binary.lean",
+  "sha256": "d7c2f6a5b1ba48ecff8625631ea5de3d88e55a6c282dcf1b918463801d4f74aa",
+  "deps": []
+ },
+ "f129efb91a7a5ec0/ChargeRefinements.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/charge-recovery/forcing/ChargeRefinements.lean",
+  "sha256": "f129efb91a7a5ec05bf6065412db96b4d707b6d37bd62addc27c649f93bf1c86",
+  "deps": []
+ },
+ "84087d0f39ac6fb5/ChargeGate.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/computation/ChargeGate.lean",
+  "sha256": "84087d0f39ac6fb594dceeb4425a30c2267caa8e745363ca5fac9029425305c0",
+  "deps": [
+   "f129efb91a7a5ec0/ChargeRefinements.lean"
+  ]
+ },
+ "0db861c8c61b31f4/ChargeCircuit.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/computation/ChargeCircuit.lean",
+  "sha256": "0db861c8c61b31f40d14bb64d27317bf2804b3ecc39c5cae70e9afbbe4f6bc81",
+  "deps": [
+   "84087d0f39ac6fb5/ChargeGate.lean"
+  ]
+ },
+ "33aab7e6815e1f89/Fan.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/computation/Fan.lean",
+  "sha256": "33aab7e6815e1f896199627ed2aefd9e308d77e1aff52740382ab4cfd9990236",
+  "deps": [
+   "0db861c8c61b31f4/ChargeCircuit.lean"
+  ]
+ },
+ "df2c35478371cdd3/Mix.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/disagreement-bridge/Mix.lean",
+  "sha256": "df2c35478371cdd3895eb4cd9e93787648f79d6c567079520ff3332fbcc47450",
+  "deps": [
+   "ad87def08417f189/Pooled.lean"
+  ]
+ },
+ "c17e87d3137d9a81/Endpoint.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/disagreement-bridge/input/Endpoint.lean",
+  "sha256": "c17e87d3137d9a816097d9a592722c1e9ac3880bf48b2245e7549b9f3cae74e6",
+  "deps": [
+   "da99afb19f76c256/Pairs.lean"
+  ]
+ },
+ "1ac26cbaf07c1c82/Overlap.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/disagreement-bridge/input/Overlap.lean",
+  "sha256": "1ac26cbaf07c1c82dbe121109fb6546174c7cc75074fec02d813deb99f869879",
+  "deps": [
+   "c17e87d3137d9a81/Endpoint.lean"
+  ]
+ },
+ "96cc68f3944d3588/Linked.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/disagreement-bridge/Linked.lean",
+  "sha256": "96cc68f3944d3588d7faad53ef05a9956527b14076a11a24d25ddab7fa40537d",
+  "deps": [
+   "ad87def08417f189/Pooled.lean",
+   "1ac26cbaf07c1c82/Overlap.lean"
+  ]
+ },
+ "57dfffa8cd084d31/Sharp.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/disagreement-bridge/Sharp.lean",
+  "sha256": "57dfffa8cd084d31e6635d878abb0cc8ae0f6769afd628abbce40f9a8d430722",
+  "deps": [
+   "df2c35478371cdd3/Mix.lean",
+   "96cc68f3944d3588/Linked.lean"
+  ]
+ },
+ "3d8e804b4dfcbc3b/Bound.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/disagreement-bridge/Bound.lean",
+  "sha256": "3d8e804b4dfcbc3b5ffbeb6cc2ad255fdcd6447cf91171af952afadaf7d3fc0a",
+  "deps": [
+   "57dfffa8cd084d31/Sharp.lean"
+  ]
+ },
+ "7db10307fd974c2f/Device.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/disagreement-bridge/Device.lean",
+  "sha256": "7db10307fd974c2f234b513adac8f80d6429179b87182a86961db982d059c7f1",
+  "deps": [
+   "3d8e804b4dfcbc3b/Bound.lean"
+  ]
+ },
+ "46138fb7ffa3aa53/Fan.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/lean-walk/control/Fan.lean",
+  "sha256": "46138fb7ffa3aa5307e06fa304a48900b86336cc27cb5df7050ff9514d7db0c4",
+  "deps": [
+   "7db10307fd974c2f/Device.lean"
+  ]
+ },
+ "4096d05abbc5a3b8/Erasure.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/lean-walk/control/Erasure.lean",
+  "sha256": "4096d05abbc5a3b822ba836d839ce74865e46783e6c5307932d9abd58807ce7a",
+  "deps": [
+   "46138fb7ffa3aa53/Fan.lean"
+  ]
+ },
+ "678f2b4e87dc522f/Alignment.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/lean-walk/control/Alignment.lean",
+  "sha256": "678f2b4e87dc522f444dd75931627ac5fa99efd406c0e63acedf77706573622a",
+  "deps": [
+   "4096d05abbc5a3b8/Erasure.lean"
+  ]
+ },
+ "5f8dd13db9894822/Invariant.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/lean-walk/control/Invariant.lean",
+  "sha256": "5f8dd13db98948223ced9e1921b0b3f9707a61df209c3c71b99c019bb6b89e82",
+  "deps": [
+   "678f2b4e87dc522f/Alignment.lean"
+  ]
+ },
+ "40785e7fe938426c/TunedDevice.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/lean-walk/control/TunedDevice.lean",
+  "sha256": "40785e7fe938426c00db64ad04e96f3c673450770b90689e277f5a648e755226",
+  "deps": [
+   "678f2b4e87dc522f/Alignment.lean"
+  ]
+ },
+ "efc74447a286a6cd/Population.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/lean-walk/control/Population.lean",
+  "sha256": "efc74447a286a6cd322b5b42210b274e8ceed9130ecaf63170c4310002a0f512",
+  "deps": [
+   "4096d05abbc5a3b8/Erasure.lean",
+   "46138fb7ffa3aa53/Fan.lean"
+  ]
+ },
+ "58c61ba94540bba2/Criterion.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/lean-walk/control/Criterion.lean",
+  "sha256": "58c61ba94540bba28092216362bc0996f3effd813726fdad049264839a7fbfa2",
+  "deps": [
+   "5f8dd13db9894822/Invariant.lean",
+   "40785e7fe938426c/TunedDevice.lean",
+   "efc74447a286a6cd/Population.lean"
+  ]
+ },
+ "6f6f87e0386cabc4/Words.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/words/Words.lean",
+  "sha256": "6f6f87e0386cabc41a09a0cc4411794aab6d14dc169e5554a91f9923927f61e8",
+  "deps": []
+ },
+ "9604a8968027b940/Flow.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/reverse/Flow.lean",
+  "sha256": "9604a8968027b940b63ca8049a2375a8d8607cf5bc2615d476ef040b15d3ba0d",
+  "deps": [
+   "def0471f140715e7/Rigidity.lean"
+  ]
+ },
+ "97a8fb3bc9ab227f/Fold.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/reverse/Fold.lean",
+  "sha256": "97a8fb3bc9ab227f775fe4607dd47e9f874e811e4219870e0aa77ea83f581f7c",
+  "deps": [
+   "9604a8968027b940/Flow.lean"
+  ]
+ },
+ "a6b28908e8e6ec33/Superposition.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/reverse/Superposition.lean",
+  "sha256": "a6b28908e8e6ec33344bb489019d19d912e78382af9cf5709752b300b4f04d1c",
+  "deps": [
+   "82e9ed2f548cc1c3/Inverse.lean"
+  ]
+ },
+ "1a4d7f4c1463ca2c/Clocks.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/geometry/Clocks.lean",
+  "sha256": "1a4d7f4c1463ca2c72c23b040f07c85071641a2fdc3d8fc46586db25eaa35315",
+  "deps": [
+   "5bca165b0a54aacc/Pauli.lean"
+  ]
+ },
+ "302bdd0f314189fc/Incidence.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/geometry/Incidence.lean",
+  "sha256": "302bdd0f314189fc62e971cb5b70ee538170d518e01c67aaaa423d3af416af08",
+  "deps": [
+   "5bca165b0a54aacc/Pauli.lean"
+  ]
+ },
+ "5fea6c6dda8847dc/Order.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/geometry/Order.lean",
+  "sha256": "5fea6c6dda8847dc1faea0e0f85180bbafc725cb71b3f3ce7ead242d286312a2",
+  "deps": [
+   "1a4d7f4c1463ca2c/Clocks.lean"
+  ]
+ },
+ "ed1b66253b8a1a98/Reversal.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/geometry/Reversal.lean",
+  "sha256": "ed1b66253b8a1a98556ba812e29bd54be5812cc75487e957d7b3030a5a977ad0",
+  "deps": [
+   "1a4d7f4c1463ca2c/Clocks.lean"
+  ]
+ },
+ "c5f50b44241d4292/OneOther.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a266e7-3e80-7882-aeef-aa69f9fac4bc/one-other/OneOther.lean",
+  "sha256": "c5f50b44241d4292cb783a3eda2dfaa874f4f30c1f68494c8f31161bb03058bd",
+  "deps": []
+ },
+ "ec388e2a14f59cfb/PairGeometry.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a266e7-3e80-7882-aeef-aa69f9fac4bc/pair-geometry/PairGeometry.lean",
+  "sha256": "ec388e2a14f59cfbbaa200e17990b68eecf8abc1ec9a11744d18a663a6ebc77e",
+  "deps": []
+ },
+ "496dae3ed5aacd2b/Discriminant.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/.working/Discriminant.lean",
+  "sha256": "496dae3ed5aacd2b01d00d9cb9c9e888061cf83027106c414fdee475bfb96be2",
+  "deps": []
+ },
+ "7741531cb90dda34/Simplex.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/Simplex.lean",
+  "sha256": "7741531cb90dda3453ff886f620b5937dfcb19c23485b07dceab91df0e3b26fa",
+  "deps": []
+ },
+ "fe769708b78cb450/WordLaw.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/WordLaw.lean",
+  "sha256": "fe769708b78cb4507f58fcb9e32efabd8ff848742be1ea512c243ee60b4c0bc9",
+  "deps": []
+ },
+ "0d2f185627b6e6b5/Scalar.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/Scalar.lean",
+  "sha256": "0d2f185627b6e6b52929769d2b8af4992c967bce24c547bc06760bd20fb70b19",
+  "deps": [
+   "7741531cb90dda34/Simplex.lean",
+   "fe769708b78cb450/WordLaw.lean"
+  ]
+ },
+ "2eec6cabfce095eb/Relations.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/Relations.lean",
+  "sha256": "2eec6cabfce095eb54bc50d05fbe1f361944dfae78e5b423e2a4153172b4a23b",
+  "deps": []
+ },
+ "1941cc2299d07344/Plane.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/Plane.lean",
+  "sha256": "1941cc2299d07344984d67d9e38275b965cc16e3ccff92a4ee1d453dbd20e737",
+  "deps": []
+ },
+ "2eafad1bf6b586d6/Abstract.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/Abstract.lean",
+  "sha256": "2eafad1bf6b586d68a75bc2a7a44672248df450e7ff02ee771e16f52f745301b",
+  "deps": [
+   "2eec6cabfce095eb/Relations.lean",
+   "1941cc2299d07344/Plane.lean"
+  ]
+ },
+ "a06ffcd4ba605e5e/Predict.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/Predict.lean",
+  "sha256": "a06ffcd4ba605e5e82238747f08f10a892bca1e8056b5ccb5e4d5388440600bd",
+  "deps": [
+   "0d2f185627b6e6b5/Scalar.lean",
+   "2eafad1bf6b586d6/Abstract.lean"
+  ]
+ },
+ "3365b6e1897e056c/Witness.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/Witness.lean",
+  "sha256": "3365b6e1897e056c719e45985af748c3598b883e2ae198b3cf8901540154af65",
+  "deps": [
+   "7741531cb90dda34/Simplex.lean",
+   "1941cc2299d07344/Plane.lean"
+  ]
+ },
+ "2be361abb76f5a22/Discriminant.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/Discriminant.lean",
+  "sha256": "2be361abb76f5a229c2bdc9a1d980475ae71f0946833c015e5bcaf933b3f49ce",
+  "deps": []
+ },
+ "1d8824e486711f9f/Attain.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/Attain.lean",
+  "sha256": "1d8824e486711f9f801823cbd2b9a2f0b58ec1fa59eeeb4bcf6278bbf31a97aa",
+  "deps": [
+   "0d2f185627b6e6b5/Scalar.lean",
+   "3365b6e1897e056c/Witness.lean",
+   "2be361abb76f5a22/Discriminant.lean"
+  ]
+ },
+ "1947b254254595a6/WordLaw.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/.working/WordLaw.lean",
+  "sha256": "1947b254254595a62af4f5990e58d96b60693b89a95ec75c0f2f77a9c0fafce3",
+  "deps": []
+ },
+ "8862383c5a75a0b4/Scalar.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/.working/Scalar.lean",
+  "sha256": "8862383c5a75a0b487841df5c472e87f32ebc3fc493d6ddc378e5da788e96875",
+  "deps": [
+   "7741531cb90dda34/Simplex.lean",
+   "1947b254254595a6/WordLaw.lean"
+  ]
+ },
+ "4dd2d8419a44b8cf/Singular.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/.working/Singular.lean",
+  "sha256": "4dd2d8419a44b8cf91ad05e043d82556505cc9a493d4d74c50482aa4486ed58f",
+  "deps": [
+   "8862383c5a75a0b4/Scalar.lean",
+   "496dae3ed5aacd2b/Discriminant.lean"
+  ]
+ },
+ "0ae3842dec2d73a6/Kernel.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/.working/Kernel.lean",
+  "sha256": "0ae3842dec2d73a6d13682e9078f4e30bb223dfaa4bb6db6e48abaea54e6bce5",
+  "deps": [
+   "a06ffcd4ba605e5e/Predict.lean",
+   "1d8824e486711f9f/Attain.lean",
+   "4dd2d8419a44b8cf/Singular.lean"
+  ]
+ },
+ "a1ae8739bbb490ab/Raw.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/.working/Raw.lean",
+  "sha256": "a1ae8739bbb490ab2b4642c3489e36a3ee5c1e0b3092503841d8af14308c61dc",
+  "deps": [
+   "8862383c5a75a0b4/Scalar.lean"
+  ]
+ },
+ "7d0cc9074076f180/AtZero.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/AtZero.lean",
+  "sha256": "7d0cc9074076f1802a5b976d6a3662ddbfb95f7cf77435074ec66c2525d51f84",
+  "deps": [
+   "0d2f185627b6e6b5/Scalar.lean"
+  ]
+ },
+ "4bf8cfc6e00140b2/Raw.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/Raw.lean",
+  "sha256": "4bf8cfc6e00140b2e829769c425023aa336a29853304d2dcaa38eb27158e647d",
+  "deps": [
+   "0d2f185627b6e6b5/Scalar.lean"
+  ]
+ },
+ "f882d4e69acfff9c/Kernel.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/Kernel.lean",
+  "sha256": "f882d4e69acfff9c315e1eb23872f03fe4e70563a684021da25998d4a8fbc199",
+  "deps": [
+   "a06ffcd4ba605e5e/Predict.lean",
+   "1d8824e486711f9f/Attain.lean",
+   "4bf8cfc6e00140b2/Raw.lean",
+   "7d0cc9074076f180/AtZero.lean"
+  ]
+ },
+ "ae36ad462139fcb4/Dimension.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/Dimension.lean",
+  "sha256": "ae36ad462139fcb4b86d7d26bb42e33d6ec75f16d6b3993eb04e6f4f433ab7fa",
+  "deps": [
+   "2eafad1bf6b586d6/Abstract.lean"
+  ]
+ },
+ "325c9d6f701573ba/Shape.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/Shape.lean",
+  "sha256": "325c9d6f701573baee2b8d63f7f7beacd8b3002e109c1bdc20b43c82ab2562d0",
+  "deps": [
+   "a06ffcd4ba605e5e/Predict.lean",
+   "ae36ad462139fcb4/Dimension.lean"
+  ]
+ },
+ "fceb236f56fb2537/Records.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/Records.lean",
+  "sha256": "fceb236f56fb2537c9d4780d8fd4816cb8d292113d9a5ab72e516be336374d06",
+  "deps": [
+   "3365b6e1897e056c/Witness.lean"
+  ]
+ },
+ "f49ae0ea0fae412d/Extreme.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/Extreme.lean",
+  "sha256": "f49ae0ea0fae412d1d98ec4301cf6c7185d0de861a6e3d5a8fc9cfe0a0339b6c",
+  "deps": []
+ },
+ "104cecb94cbd1c5d/Rectangle.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/Rectangle.lean",
+  "sha256": "104cecb94cbd1c5d390d5ca67dccab7d1190086d311a3aff6be78360f32f4bf3",
+  "deps": []
+ },
+ "bffc600d07f4b637/Check.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/kernel/Check.lean",
+  "sha256": "bffc600d07f4b6375bf59682bd3af192bc81dbb8fd1b6e569b72427005a09cf7",
+  "deps": [
+   "f882d4e69acfff9c/Kernel.lean",
+   "325c9d6f701573ba/Shape.lean",
+   "fceb236f56fb2537/Records.lean",
+   "f49ae0ea0fae412d/Extreme.lean",
+   "104cecb94cbd1c5d/Rectangle.lean"
+  ]
+ },
+ "8b20202a8eb60475/OneAxiom.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/one/OneAxiom.lean",
+  "sha256": "8b20202a8eb60475a134eac0f12cafead18a700df555a938771bd9e065c01a12",
+  "deps": []
+ },
+ "29619844f4c1ff5e/Check.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/one/Check.lean",
+  "sha256": "29619844f4c1ff5e0053ec42052d92936ee3a733116ab854157ce46f95c442a8",
+  "deps": [
+   "8b20202a8eb60475/OneAxiom.lean"
+  ]
+ },
+ "2981b2754572cb55/FourCheck.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/overlap/FourCheck.lean",
+  "sha256": "2981b2754572cb55ee23c20057cb5fc4c01870ad8cea85b085e50d0ac985dceb",
+  "deps": []
+ },
+ "adaf2a8e0af153e7/Transfer.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/overlap/Transfer.lean",
+  "sha256": "adaf2a8e0af153e71c8399c2a0d1ec0d81ceca5547a7b63fe7468c54006b5f21",
+  "deps": []
+ },
+ "b58208636003e621/Attack.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/pairing-audit-12/Attack.lean",
+  "sha256": "b58208636003e62187b1027fe353191520b482d153244f9150bd0916030cd28c",
+  "deps": []
+ },
+ "0e58f5501198f900/Pairings.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/pairing-audit-12/Pairings.lean",
+  "sha256": "0e58f5501198f9003e969227cfd53a1681818085b1707c752cbb5264a70b5635",
+  "deps": []
+ },
+ "c03e34296fc398b5/Check.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/pairing-audit-12/Check.lean",
+  "sha256": "c03e34296fc398b5593eef1ad09db17645b79ee3e1c5f13524b4d2f1fc5b48e7",
+  "deps": [
+   "0e58f5501198f900/Pairings.lean"
+  ]
+ },
+ "fff46d81cbeb70ea/Repeat.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/repeat/Repeat.lean",
+  "sha256": "fff46d81cbeb70ea4c7fcf0fd532e1adff2c5d2a2c6d2025d7b67fd1749f4156",
+  "deps": []
+ },
+ "a50014972149e737/AngularEq.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/square/AngularEq.lean",
+  "sha256": "a50014972149e7378677ce5bee9d27373abd82c156486f4005b9cb12061619e7",
+  "deps": []
+ },
+ "09a27db49bc12158/ThreeLower.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/square/ThreeLower.lean",
+  "sha256": "09a27db49bc1215827299f7a2802839b2f72ce2a245b0f53c15f512eb2ead667",
+  "deps": []
+ },
+ "018c99a0defb3193/LinearStep.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/square/LinearStep.lean",
+  "sha256": "018c99a0defb3193b5a7f1fb4db5c512e89abb87ca90cdd1c999c52e40f172ca",
+  "deps": []
+ },
+ "22c52f6fe523b518/CosEq.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/square/CosEq.lean",
+  "sha256": "22c52f6fe523b518ce4142f88afb38c738db9bc8e2099f5d9ff54cac421a9e4f",
+  "deps": []
+ },
+ "a8924d8354515b6d/Orientation.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/square/Orientation.lean",
+  "sha256": "a8924d8354515b6d5574adeda302ec3841a19105b6b658ace12223ed2a12164e",
+  "deps": []
+ },
+ "65428a06d9eaa68a/RigidAngles.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/square/RigidAngles.lean",
+  "sha256": "65428a06d9eaa68a9eef4d842ba78647299a1e952bcacc4c69656139dd40610c",
+  "deps": [
+   "a50014972149e737/AngularEq.lean",
+   "22c52f6fe523b518/CosEq.lean",
+   "a8924d8354515b6d/Orientation.lean"
+  ]
+ },
+ "2ada987c5c15a954/GeneralSupport.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/square/GeneralSupport.lean",
+  "sha256": "2ada987c5c15a954a7f81301cd78dcfe10355514546244ab8d58fa8ae13e3547",
+  "deps": []
+ },
+ "45551a62ef9deec2/SquareSupport.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/square/SquareSupport.lean",
+  "sha256": "45551a62ef9deec2716fe921c45dcd2f638a96aec9f059373b5c26e08814cbd9",
+  "deps": [
+   "65428a06d9eaa68a/RigidAngles.lean",
+   "2ada987c5c15a954/GeneralSupport.lean"
+  ]
+ },
+ "151787dcb009a3aa/Converse.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/square/Converse.lean",
+  "sha256": "151787dcb009a3aa799aed8daadd2123e7a1a13a3dba945b6e6954207dd7ff7c",
+  "deps": []
+ },
+ "748b571467e1b28b/Classification.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/square/Classification.lean",
+  "sha256": "748b571467e1b28b9ebe8a60c2b579fa557da19d1ba863c0a243b86fe711055a",
+  "deps": [
+   "45551a62ef9deec2/SquareSupport.lean",
+   "151787dcb009a3aa/Converse.lean"
+  ]
+ },
+ "b659a7c6c6c1b407/Reachable.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/square/Reachable.lean",
+  "sha256": "b659a7c6c6c1b4073da71431a6cc8e45486bb3dd5ae77a36789d6df6376c43e7",
+  "deps": []
+ },
+ "9aec856bb42f419c/Device.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/square/Device.lean",
+  "sha256": "9aec856bb42f419c90708b9acf03d8cace7dfbf6bd596bc5de2bbe6526a8e450",
+  "deps": [
+   "45551a62ef9deec2/SquareSupport.lean",
+   "b659a7c6c6c1b407/Reachable.lean"
+  ]
+ },
+ "e6ee322ab9fc8b3c/Check.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a2673d-bbc7-7640-b742-a53d189e8783/square/Check.lean",
+  "sha256": "e6ee322ab9fc8b3c6bb5eefe2475ca524cfb302287dd705dcbb009f6da7ef508",
+  "deps": [
+   "09a27db49bc12158/ThreeLower.lean",
+   "018c99a0defb3193/LinearStep.lean",
+   "748b571467e1b28b/Classification.lean",
+   "9aec856bb42f419c/Device.lean"
+  ]
+ },
+ "62a473db3035b980/Generator.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a26759-4efe-76b1-b0b8-2292d8568d7c/area/Generator.lean",
+  "sha256": "62a473db3035b98019fedd6d179047c8a6123763930c86f66c24c2f57347260f",
+  "deps": []
+ },
+ "09aab8e69b9133f9/Readout.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a26759-4efe-76b1-b0b8-2292d8568d7c/area/Readout.lean",
+  "sha256": "09aab8e69b9133f96b17afc8e7b197cb993a42ff9d77e568207a30507924ad98",
+  "deps": []
+ },
+ "61c8aaacbd15bc9c/Transfer.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a26759-4efe-76b1-b0b8-2292d8568d7c/area/Transfer.lean",
+  "sha256": "61c8aaacbd15bc9c6ce678319045235d72708f598ecf3f7376d38b5d082e517a",
+  "deps": []
+ },
+ "883b2bd4904f3453/RealEcho.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a26759-4efe-76b1-b0b8-2292d8568d7c/area/RealEcho.lean",
+  "sha256": "883b2bd4904f3453353301a14fcc3d5fcefde4281080823d891eab462800142b",
+  "deps": [
+   "61c8aaacbd15bc9c/Transfer.lean"
+  ]
+ },
+ "e74f316ba51066db/Tensor.lean": {
+  "original": "/Users/will/.codex/visualizations/2026/12/11/01a26759-4efe-76b1-b0b8-2292d8568d7c/area/Tensor.lean",
+  "sha256": "e74f316ba51066db6783a04046fcc91ddbd0ba4f5ea65abea1ca16dafbafa16c",
+  "deps": [
+   "61c8aaacbd15bc9c/Transfer.lean"
+  ]
+ },
+ "2d93659acd97fe11/Alternatives.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/axiom-backend/Alternatives.lean",
+  "sha256": "2d93659acd97fe110bbf3fa32c313476fbd5f55212016732f22eaa98146bb1a5",
+  "deps": [
+   "9875ec5148e6ee72/Other.lean"
+  ]
+ },
+ "d18dbfebfaa0225f/Boundary.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/axiom-backend/Boundary.lean",
+  "sha256": "d18dbfebfaa0225fcb65d145233af1924c8714e24735a7bf809e35bcc4229d91",
+  "deps": []
+ },
+ "2c3fa655a1ab85af/Chart.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/axiom-backend/Chart.lean",
+  "sha256": "2c3fa655a1ab85af0fe66e881f8300c533c96d46810d3e090464c9bf7bd429a7",
+  "deps": []
+ },
+ "2e7dbc51b42e22cb/Choice.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/one-law/combinatorial/Choice.lean",
+  "sha256": "2e7dbc51b42e22cb205f0cafbd25e633fa3ff57f3032018ecffe4873868173e4",
+  "deps": []
+ },
+ "3faee9db37a53b64/Incidence.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/one-law/combinatorial/Incidence.lean",
+  "sha256": "3faee9db37a53b64e5bc1df6123dd0cd8fc54c930a096d4a02326f1541701585",
+  "deps": [
+   "2e7dbc51b42e22cb/Choice.lean"
+  ]
+ },
+ "09eab1f2e0c5a231/Recover.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/axiom-backend/Recover.lean",
+  "sha256": "09eab1f2e0c5a23131aa973ca6f59c624bb501086f55651b828cfdc3cbb4d255",
+  "deps": [
+   "3faee9db37a53b64/Incidence.lean"
+  ]
+ },
+ "2f0beadb0dedb631/Setpoints.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/one-law/exact/Setpoints.lean",
+  "sha256": "2f0beadb0dedb631c0586f00df4a8c018d0bbb6cdac4dba92bbc6a3bc93e67f7",
+  "deps": []
+ },
+ "ff6ee01e472056c1/Selector.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/axiom-backend/Selector.lean",
+  "sha256": "ff6ee01e472056c1fd22dd9957f023cf4a14a26de522d8f7d285dd7110c04faf",
+  "deps": [
+   "2f0beadb0dedb631/Setpoints.lean"
+  ]
+ },
+ "ec231ec714ef9c74/Flags.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/axiom-backend/Flags.lean",
+  "sha256": "ec231ec714ef9c7495952bf53f260f9df5d447c0568fafcf2ebf7d9e5b278a31",
+  "deps": [
+   "3faee9db37a53b64/Incidence.lean",
+   "ff6ee01e472056c1/Selector.lean"
+  ]
+ },
+ "df8b2f6aff60c7c5/Common.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/axiom-backend/Common.lean",
+  "sha256": "df8b2f6aff60c7c50d62d4d74570db7a868bdd5251a7f56f8555cef2c0877b1c",
+  "deps": [
+   "09eab1f2e0c5a231/Recover.lean",
+   "ec231ec714ef9c74/Flags.lean"
+  ]
+ },
+ "d8515140631d4426/External.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/axiom-backend/External.lean",
+  "sha256": "d8515140631d44265a22c6fe903796fc2cb820cbc3ce05c71a3bc2ee9c9191a9",
+  "deps": []
+ },
+ "f09bcb4172f1fbe7/Graded.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/one-law/exact/Graded.lean",
+  "sha256": "f09bcb4172f1fbe798553ef3524de2d383968db164d4fc4f5871d32b4b364e94",
+  "deps": []
+ },
+ "37bf2e4c4325f9fb/Join.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/one-law/exact/Join.lean",
+  "sha256": "37bf2e4c4325f9fb70240df6bf0815d8f0de55402821e28d98d2794f76d07fea",
+  "deps": [
+   "2f0beadb0dedb631/Setpoints.lean",
+   "f09bcb4172f1fbe7/Graded.lean"
+  ]
+ },
+ "f083003e2e9d30c3/Words.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/axiom-backend/Words.lean",
+  "sha256": "f083003e2e9d30c381e6bce72abfdc1f7b0474d9ab5c9056ce9fa1c925d01765",
+  "deps": [
+   "37bf2e4c4325f9fb/Join.lean"
+  ]
+ },
+ "89c73d9eb26948a3/Interface.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/axiom-backend/Interface.lean",
+  "sha256": "89c73d9eb26948a34e084719515cb79fdd233f2e51c284603b75bc61ce69c39e",
+  "deps": [
+   "ff6ee01e472056c1/Selector.lean",
+   "f083003e2e9d30c3/Words.lean"
+  ]
+ },
+ "309e9022cbbb3b86/Lifts.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/axiom-backend/Lifts.lean",
+  "sha256": "309e9022cbbb3b865f8f101fd772604902d14383c128275c13d7c2ab5049a1c1",
+  "deps": []
+ },
+ "14b2eefdac2e9730/Matching.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/axiom-backend/Matching.lean",
+  "sha256": "14b2eefdac2e9730da6c0e024f37fb0e5224163847fd1116eb3d52f6306c87cc",
+  "deps": []
+ },
+ "f4275d009419ce67/Paired.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/axiom-backend/Paired.lean",
+  "sha256": "f4275d009419ce67ec85d40e2ded6d7dee64435cbe9d0f069221a922ce67e8c0",
+  "deps": [
+   "14b2eefdac2e9730/Matching.lean",
+   "ec231ec714ef9c74/Flags.lean",
+   "309e9022cbbb3b86/Lifts.lean"
+  ]
+ },
+ "03cf2761669d1079/Closure.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/charge-recovery/Closure.lean",
+  "sha256": "03cf2761669d1079ed09610ed195795c22edef6bd3126b66f1125ee7c3495dec",
+  "deps": [
+   "cd8983bbaa893613/Minimal.lean"
+  ]
+ },
+ "3c23a6510bf1e982/Returns.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/charge-recovery/Returns.lean",
+  "sha256": "3c23a6510bf1e9829cb70cf5eb912815d74764bb619af0cd9689489c2a0062f8",
+  "deps": [
+   "fe40b57cf368929b/Context.lean"
+  ]
+ },
+ "2de59bb08feb802e/Transport.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/charge-recovery/Transport.lean",
+  "sha256": "2de59bb08feb802eda1176ce42cf9bbfce91dc80d6de6af68ef20a1654ec46e6",
+  "deps": [
+   "fe40b57cf368929b/Context.lean"
+  ]
+ },
+ "597e2a15dc53e07a/Height.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/disagreement-bridge/Height.lean",
+  "sha256": "597e2a15dc53e07a0f4e0a36f6c8687150a9021094ac44428ecfee013a1ce8e2",
+  "deps": [
+   "ad87def08417f189/Pooled.lean"
+  ]
+ },
+ "fabebf392433ac48/Relative.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/disagreement-bridge/Relative.lean",
+  "sha256": "fabebf392433ac48db2989ae9fff57b31f413c9129bae5f9b8ab3b8c1664b338",
+  "deps": [
+   "4cbe34a9312fcc9d/Calibrated.lean"
+  ]
+ },
+ "ba8ab88ade50ae92/Tail.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/disagreement-bridge/Tail.lean",
+  "sha256": "ba8ab88ade50ae922c2cb0064d3834a39082b90ba645f5881066e133a03dbf67",
+  "deps": []
+ },
+ "d65fe59d7aa0c003/Models.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/axiom/Models.lean",
+  "sha256": "d65fe59d7aa0c0038bbb8fd9b3e87834c1601fe65d2ce8c46b55b0e7ece9b543",
+  "deps": []
+ },
+ "8528297d22ebba26/Bit.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bisection/Bit.lean",
+  "sha256": "8528297d22ebba262cf6261ebf8bd3a7dac085a49940850b2c2a5876b4c68aaf",
+  "deps": []
+ },
+ "0db69d1598820e6d/Counting.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bisection/Counting.lean",
+  "sha256": "0db69d1598820e6d3337454387669ea88d71f1dcd78cca04389505aabf3c3b6b",
+  "deps": []
+ },
+ "36108d53ad293583/Infinite.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bisection/Infinite.lean",
+  "sha256": "36108d53ad29358391f0cbd8e8160b95f1e852030b4c40743a6114bd357d0343",
+  "deps": []
+ },
+ "3d4f30e6aadf54cc/Orbit.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bisection/Orbit.lean",
+  "sha256": "3d4f30e6aadf54cc8e025e0f8bd3039cc36d9ec8657ece63f45e4bc4c4929083",
+  "deps": []
+ },
+ "0364098662d72e30/Parity.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bisection/Parity.lean",
+  "sha256": "0364098662d72e308c762ca9e36de44108b3bf4a6661bee7037a93be7de81971",
+  "deps": []
+ },
+ "18ad0f3161517372/Records.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bisection/Records.lean",
+  "sha256": "18ad0f316151737266038afd398711b3af5e20ac08fbe7f70a320c75682d6e01",
+  "deps": []
+ },
+ "a971575fe1323b4c/Sum.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bisection/Sum.lean",
+  "sha256": "a971575fe1323b4cb8c8752b1adfc9d83cf803ffd46b0326f90cab15a8095c88",
+  "deps": []
+ },
+ "cd31e11f2c6b0b2a/Swap.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bisection/Swap.lean",
+  "sha256": "cd31e11f2c6b0b2a267ee6b95069e6e596a4924b4bd942009a25127efb00f6dd",
+  "deps": [
+   "a971575fe1323b4c/Sum.lean"
+  ]
+ },
+ "0951f8d12f3fed7f/Word.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bisection/Word.lean",
+  "sha256": "0951f8d12f3fed7f21cbc22abc1ad26facf7a51ebd68798a90d2f0cfefc9d2c7",
+  "deps": [
+   "0364098662d72e30/Parity.lean"
+  ]
+ },
+ "4f85365504f2b981/Cancellation.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bridges/Cancellation.lean",
+  "sha256": "4f85365504f2b981e15bd8999cf3aa629e78086506b1dbc3be0d16153faa20f6",
+  "deps": [
+   "ca6165f98d309760/Names.lean"
+  ]
+ },
+ "b2c9326293076804/Collections.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bridges/Collections.lean",
+  "sha256": "b2c9326293076804364af4763b2817c1da0c5177fc373564f5edc1fa3267870e",
+  "deps": []
+ },
+ "b509b2286e4877c8/Local.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bridges/Local.lean",
+  "sha256": "b509b2286e4877c8849c59418039919f9574ed04f8842a3c58b9e8191e0fd68b",
+  "deps": [
+   "ca6165f98d309760/Names.lean"
+  ]
+ },
+ "17a7c556501e12b6/GeneralLocal.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bridges/GeneralLocal.lean",
+  "sha256": "17a7c556501e12b652768315c4e2126024fcc04041fdcc389b66a9a3ea15aa35",
+  "deps": [
+   "b509b2286e4877c8/Local.lean"
+  ]
+ },
+ "f958c05464564e0d/Fewest.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bridges/Fewest.lean",
+  "sha256": "f958c05464564e0d46af94af694992e921cb59be98bd3269ee3bf8cb5e19468f",
+  "deps": [
+   "17a7c556501e12b6/GeneralLocal.lean"
+  ]
+ },
+ "c8b40605a31fede7/Once.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bridges/Once.lean",
+  "sha256": "c8b40605a31fede7d8213a8163baffffc00f091575c00a16124881646fd97696",
+  "deps": [
+   "ca6165f98d309760/Names.lean"
+  ]
+ },
+ "b873f92bf15dc294/Transfer.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bridges/Transfer.lean",
+  "sha256": "b873f92bf15dc29404ea57081819c90aaabab3d840dfe274fa56a83a7853feb8",
+  "deps": [
+   "17a7c556501e12b6/GeneralLocal.lean",
+   "c8b40605a31fede7/Once.lean"
+  ]
+ },
+ "08e8c99385984945/Minimum.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bridges/Minimum.lean",
+  "sha256": "08e8c99385984945a8415d47d7989f7d291b7011108654771591d9441c613b67",
+  "deps": [
+   "f958c05464564e0d/Fewest.lean",
+   "b873f92bf15dc294/Transfer.lean"
+  ]
+ },
+ "d4eba6e03a34dfb3/Floor.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bridges/Floor.lean",
+  "sha256": "d4eba6e03a34dfb38e07f31d8dc6787ca80df447436123135a31977cfe8f20e5",
+  "deps": [
+   "08e8c99385984945/Minimum.lean"
+  ]
+ },
+ "939c2a33daa4ec5e/Interactions.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bridges/Interactions.lean",
+  "sha256": "939c2a33daa4ec5ebf122e5f7181e38a10d91286064df935eb7b5c950fe83b66",
+  "deps": []
+ },
+ "35e96f9cea51a8ca/OneInput.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bridges/OneInput.lean",
+  "sha256": "35e96f9cea51a8ca6b03ef7ea06abd5b172eb51db98707a20a2bed4eeaf10b93",
+  "deps": [
+   "08e8c99385984945/Minimum.lean",
+   "939c2a33daa4ec5e/Interactions.lean"
+  ]
+ },
+ "afdff16452ad71ee/Unary.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bridges/Unary.lean",
+  "sha256": "afdff16452ad71ee477aafad95120f2bc1b3e211a47c4faed43adca198ca8f10",
+  "deps": [
+   "ca6165f98d309760/Names.lean"
+  ]
+ },
+ "9f97cab65ab2777e/Terms.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bridges/Terms.lean",
+  "sha256": "9f97cab65ab2777e9e322826622a56a8a23fbf724d75cd9ac3ceae08ab7e84fa",
+  "deps": [
+   "afdff16452ad71ee/Unary.lean",
+   "c8b40605a31fede7/Once.lean"
+  ]
+ },
+ "7363c3b3cbd83820/FrameTest.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bridges/FrameTest.lean",
+  "sha256": "7363c3b3cbd838204a7656d0c7c9717508358e5bdfad174ec516c1ac00ba88c0",
+  "deps": [
+   "35e96f9cea51a8ca/OneInput.lean",
+   "9f97cab65ab2777e/Terms.lean"
+  ]
+ },
+ "0279585f1769f6c3/Repeat.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bridges/Repeat.lean",
+  "sha256": "0279585f1769f6c36be2c7ff143bf236de483b9e9f050c480f66ff97edef0d2d",
+  "deps": [
+   "ca6165f98d309760/Names.lean"
+  ]
+ },
+ "c89b5d4a10feab4d/Mixed.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bridges/Mixed.lean",
+  "sha256": "c89b5d4a10feab4da9850c7a193c71db95dc2c2622c4d96f940b6abb5b4257d7",
+  "deps": [
+   "0279585f1769f6c3/Repeat.lean"
+  ]
+ },
+ "3091b534d8a04199/Partners.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/bridges/Partners.lean",
+  "sha256": "3091b534d8a0419995d4bcdec10250aeb490ef0ec12dd5d97d5749b79e2688fc",
+  "deps": []
+ },
+ "c7206d035d771e95/Collision.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/consequences/Collision.lean",
+  "sha256": "c7206d035d771e95b218f8258924aaf8b16dce0e024be5fe00c7ebdc84f2a490",
+  "deps": []
+ },
+ "de7b30c0341b38d7/Root.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/universal/Root.lean",
+  "sha256": "de7b30c0341b38d793012e001e2f2e7bd0a6d1e8fdd712714295bcf499b81874",
+  "deps": []
+ },
+ "39513784e8563d3e/Recurrence.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/universal/Recurrence.lean",
+  "sha256": "39513784e8563d3ec55b1e8c1804a1472eac180249171a45e654681a4af2fa59",
+  "deps": []
+ },
+ "1eeff5259e287b13/Universal.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/universal/Universal.lean",
+  "sha256": "1eeff5259e287b13b80907abcdd0738efca37a27254c7ba12a66b1c7845c2285",
+  "deps": [
+   "de7b30c0341b38d7/Root.lean",
+   "39513784e8563d3e/Recurrence.lean"
+  ]
+ },
+ "178fbe1732791c7d/History.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/consequences/History.lean",
+  "sha256": "178fbe1732791c7d9d7c6af18a92468db074d90d3a664b7af3880f7897204a68",
+  "deps": [
+   "1eeff5259e287b13/Universal.lean"
+  ]
+ },
+ "fe756f1531e6cedd/Two.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/consequences/Two.lean",
+  "sha256": "fe756f1531e6cedd2cdd32f5dc24dc482bae976896ed17e24c7c663858e6dbc2",
+  "deps": [
+   "178fbe1732791c7d/History.lean"
+  ]
+ },
+ "4bf180deb595d788/Residue.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/universal/Residue.lean",
+  "sha256": "4bf180deb595d7888a085cb6170693d13fb198849cb6084b828219fc8bd13c33",
+  "deps": []
+ },
+ "ec27e0d76de6e6b1/Hidden.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/consequences/Hidden.lean",
+  "sha256": "ec27e0d76de6e6b1884f80d716021e865cae5036c1e98fc9038352b1cbf31d83",
+  "deps": [
+   "fe756f1531e6cedd/Two.lean",
+   "4bf180deb595d788/Residue.lean"
+  ]
+ },
+ "c9db4ef231619f2c/MinimalHistory.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/consequences/MinimalHistory.lean",
+  "sha256": "c9db4ef231619f2c19aff7ff00bb1cb5e7d1612172fcad04fbaad1be12e96c77",
+  "deps": [
+   "fe756f1531e6cedd/Two.lean"
+  ]
+ },
+ "94b65c0ee7d4646d/Readout.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/consequences/Readout.lean",
+  "sha256": "94b65c0ee7d4646dc05af033ec521f0f1980b96b4da5bac67ba277dbd85a2198",
+  "deps": [
+   "c9db4ef231619f2c/MinimalHistory.lean",
+   "ec27e0d76de6e6b1/Hidden.lean",
+   "faa75a7a377ae4c9/Cohen.lean"
+  ]
+ },
+ "fc56887618d985fe/Cover.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/refinement/Cover.lean",
+  "sha256": "fc56887618d985fe17220e635d5781bdf80281d193bb019cf3c7fbf848ec4ed2",
+  "deps": [
+   "c89b5d4a10feab4d/Mixed.lean"
+  ]
+ },
+ "41a6fb1937f737e5/Conserved.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/refinement/Conserved.lean",
+  "sha256": "41a6fb1937f737e5f37186065f42045aff8d53a5577946c07201c1ab39dae0e4",
+  "deps": [
+   "fc56887618d985fe/Cover.lean"
+  ]
+ },
+ "74ea2f3cd01b0f07/Inside.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/refinement/Inside.lean",
+  "sha256": "74ea2f3cd01b0f07a455e807a3ce5f290f52468e8819619711d6cd13907fd25d",
+  "deps": [
+   "41a6fb1937f737e5/Conserved.lean"
+  ]
+ },
+ "89c72bc0f5df8d72/Defect.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/refinement/Defect.lean",
+  "sha256": "89c72bc0f5df8d7209fda76da017ea9ababa01593de3329bccbf6ca8fdcf1c6b",
+  "deps": [
+   "74ea2f3cd01b0f07/Inside.lean"
+  ]
+ },
+ "93ec2443402d462a/Parity.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/refinement/Parity.lean",
+  "sha256": "93ec2443402d462a7de23279988eef3c3cfc46232e2f1b2bab41f90a73b9fcea",
+  "deps": [
+   "41a6fb1937f737e5/Conserved.lean"
+  ]
+ },
+ "23951d66a0a76106/Upper.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/refinement/Upper.lean",
+  "sha256": "23951d66a0a761066790e203f5fad8cd47be20eb0e3b865442e9079b2075fa02",
+  "deps": [
+   "89c72bc0f5df8d72/Defect.lean",
+   "93ec2443402d462a/Parity.lean"
+  ]
+ },
+ "bb5dc69f3da23d38/Whole.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/refinement/Whole.lean",
+  "sha256": "bb5dc69f3da23d38532a931d9dc913a28fc29387b5310ea95d8ec30f8a123089",
+  "deps": [
+   "23951d66a0a76106/Upper.lean"
+  ]
+ },
+ "48d40ea02d1c416a/Factor.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/refinement/Factor.lean",
+  "sha256": "48d40ea02d1c416ae410b40ff4d6e569717ebdcfb29f3eafb8d28764e8cc3e8d",
+  "deps": [
+   "fc56887618d985fe/Cover.lean"
+  ]
+ },
+ "5c3ab2809b9cfa7b/Optimal.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/refinement/Optimal.lean",
+  "sha256": "5c3ab2809b9cfa7bea62777c769d6249f4d9a1b1aeeabd31dba401683e0d6047",
+  "deps": [
+   "bb5dc69f3da23d38/Whole.lean",
+   "48d40ea02d1c416a/Factor.lean"
+  ]
+ },
+ "2a538386ea276b93/Clearing.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/refinement/Clearing.lean",
+  "sha256": "2a538386ea276b932bc7090aaad955aebb90e2ef930f6b217fa4a3d4be38d5ae",
+  "deps": [
+   "fc56887618d985fe/Cover.lean"
+  ]
+ },
+ "bfd2a780a87cd506/Stable.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/refinement/Stable.lean",
+  "sha256": "bfd2a780a87cd506e98c85d4753fe33be4aa65cc43c56d7efe0de9cbc2734ce0",
+  "deps": [
+   "bb5dc69f3da23d38/Whole.lean",
+   "2a538386ea276b93/Clearing.lean"
+  ]
+ },
+ "5dde394ac6c5a7fd/Limit.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/refinement/Limit.lean",
+  "sha256": "5dde394ac6c5a7fdca0c2b9e7386b4e94d7224980f584b5bd12946c6249ad671",
+  "deps": [
+   "bfd2a780a87cd506/Stable.lean"
+  ]
+ },
+ "0599be5c6ba862ef/PortProbe.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/refinement/PortProbe.lean",
+  "sha256": "0599be5c6ba862ef04bbef1f655cc41af2cc933080288890e91885fba99bdf62",
+  "deps": [
+   "44bac26c5babbf45/Axiom.lean"
+  ]
+ },
+ "ae8e652c51dcabdb/Reading.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/refinement/Reading.lean",
+  "sha256": "ae8e652c51dcabdb04b7df34b85365645c67f7b11f4d4999f5a94026a12120ef",
+  "deps": [
+   "2a538386ea276b93/Clearing.lean",
+   "41a6fb1937f737e5/Conserved.lean",
+   "0599be5c6ba862ef/PortProbe.lean"
+  ]
+ },
+ "516b4b134dd3ceb1/Passage.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/refinement/Passage.lean",
+  "sha256": "516b4b134dd3ceb163c7f61051abdaf6bc432bb279296921a8a3efdecc22cc56",
+  "deps": [
+   "5c3ab2809b9cfa7b/Optimal.lean",
+   "5dde394ac6c5a7fd/Limit.lean",
+   "ae8e652c51dcabdb/Reading.lean"
+  ]
+ },
+ "868bed8c37611d1a/ChargeTests.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/copy/ChargeTests.lean",
+  "sha256": "868bed8c37611d1acf3bed7be9d8c8d39d26979ec6a41777f69e08af59cde11a",
+  "deps": [
+   "516b4b134dd3ceb1/Passage.lean",
+   "f129efb91a7a5ec0/ChargeRefinements.lean"
+  ]
+ },
+ "6d6cbec9d944ac77/ThirdCharge.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/copy/ThirdCharge.lean",
+  "sha256": "6d6cbec9d944ac770c6051b9c1fd4a5bebfa7890585016f5b2719b05f080fe16",
+  "deps": [
+   "f129efb91a7a5ec0/ChargeRefinements.lean"
+  ]
+ },
+ "a0c45ad8acd6b039/NamedCharge.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/copy/NamedCharge.lean",
+  "sha256": "a0c45ad8acd6b0390ef2ef9ff9d3fd1c63fb219d35e7dd7b1895a9f6ace5cdf4",
+  "deps": [
+   "516b4b134dd3ceb1/Passage.lean"
+  ]
+ },
+ "99076f60d689d0f1/ResidueCharge.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/copy/ResidueCharge.lean",
+  "sha256": "99076f60d689d0f1cc1e45f1f1a4f462671b5a1e5eccc409a92e30c708edf635",
+  "deps": [
+   "868bed8c37611d1a/ChargeTests.lean",
+   "6d6cbec9d944ac77/ThirdCharge.lean",
+   "a0c45ad8acd6b039/NamedCharge.lean"
+  ]
+ },
+ "6e5dbcc00cb0783b/EveryFactor.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/copy/EveryFactor.lean",
+  "sha256": "6e5dbcc00cb0783b5ddb18bd7a12bd0c4fe061073cf17b839be564302cc66794",
+  "deps": [
+   "516b4b134dd3ceb1/Passage.lean"
+  ]
+ },
+ "b662a73334f821e2/Separate.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/copy/Separate.lean",
+  "sha256": "b662a73334f821e208387739937e22e9195a8ac34f09ef2e35eabe546c8d82ae",
+  "deps": [
+   "99076f60d689d0f1/ResidueCharge.lean",
+   "6e5dbcc00cb0783b/EveryFactor.lean"
+  ]
+ },
+ "b2f0843fa8c83e58/Batches.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/copy/Batches.lean",
+  "sha256": "b2f0843fa8c83e58cba5e4b7b0a4a1fc7b6fb0b7b2dbb756582984d146060fe4",
+  "deps": [
+   "b662a73334f821e2/Separate.lean"
+  ]
+ },
+ "93a39a6ca5b7f023/Background.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/context/Background.lean",
+  "sha256": "93a39a6ca5b7f023fb43987c226288c0a92787ad95ccab8cc02dfdcde507c6f8",
+  "deps": [
+   "b2f0843fa8c83e58/Batches.lean"
+  ]
+ },
+ "f40e23a01082c47a/FiniteTorsion.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/context/FiniteTorsion.lean",
+  "sha256": "f40e23a01082c47afdf0e64de3f8a175f0db7803ee7273df43df05e2c617fed9",
+  "deps": [
+   "b2f0843fa8c83e58/Batches.lean"
+  ]
+ },
+ "3e3222e1ca3e6991/Sixteen.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/context/Sixteen.lean",
+  "sha256": "3e3222e1ca3e6991f33d0cda31864d1dc5c5ca722eee3cfa5dba36b647f0f7d6",
+  "deps": [
+   "b2f0843fa8c83e58/Batches.lean"
+  ]
+ },
+ "0c416c31b6c7e756/Blind.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/copy/Blind.lean",
+  "sha256": "0c416c31b6c7e75653f2688aa0ed9dc98267791a4ed8bed7c619ab559b283879",
+  "deps": [
+   "b2f0843fa8c83e58/Batches.lean",
+   "faa75a7a377ae4c9/Cohen.lean"
+  ]
+ },
+ "5baeb926c18c5149/Field.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/recursion/Field.lean",
+  "sha256": "5baeb926c18c5149fac68221b935fb2ccd2cd29a59ddfc93ac94c89c48e6fe16",
+  "deps": []
+ },
+ "2bc2b7d6a874ce78/Word.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/recursion/Word.lean",
+  "sha256": "2bc2b7d6a874ce784f223c9a8586dd977e8cf6e29d9b6a3d3834823bc1a420bc",
+  "deps": [
+   "5baeb926c18c5149/Field.lean"
+  ]
+ },
+ "7ff61c0892f7f97c/Closure.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/recursion/Closure.lean",
+  "sha256": "7ff61c0892f7f97caaef06fa6981ac9c6421f1db4c0a6c003818688593d51f8c",
+  "deps": [
+   "5baeb926c18c5149/Field.lean"
+  ]
+ },
+ "a0e543001d41a089/Twice.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/recursion/Twice.lean",
+  "sha256": "a0e543001d41a0890edb9762e933db3ac10c545e4442c31ff60ea21dc12d5b47",
+  "deps": []
+ },
+ "9ca602a3349a3301/Concrete.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/recursion/Concrete.lean",
+  "sha256": "9ca602a3349a330147cb5ff2eea7f5b063daa37f69a481bd464514a3a06bef42",
+  "deps": [
+   "7ff61c0892f7f97c/Closure.lean",
+   "a0e543001d41a089/Twice.lean",
+   "64b6d6bbf4bc936f/Linear.lean"
+  ]
+ },
+ "355a3cb071cffe7d/Projective.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/duplication/Projective.lean",
+  "sha256": "355a3cb071cffe7d00a212541caaa5c8bf93512bfaff6faa376a769205085e20",
+  "deps": [
+   "2bc2b7d6a874ce78/Word.lean",
+   "9ca602a3349a3301/Concrete.lean"
+  ]
+ },
+ "d3d9a3bbda6506ba/Bridge.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/duplication/Bridge.lean",
+  "sha256": "d3d9a3bbda6506ba7e43b502e82a2cc7e4dd561dcdbca48f759b9e0491faf60b",
+  "deps": [
+   "ee22759f4010e34d/Threshold.lean",
+   "355a3cb071cffe7d/Projective.lean",
+   "b1bb0d82b3c77786/Crossed.lean"
+  ]
+ },
+ "30968d5a8a9be0e1/Stability.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/duplication/Stability.lean",
+  "sha256": "30968d5a8a9be0e11110027c701b09605fb6ff081fb38eb9e4308fdb03f4a7a8",
+  "deps": [
+   "d3d9a3bbda6506ba/Bridge.lean",
+   "b928097b39e024b0/Names.lean"
+  ]
+ },
+ "094eef8e0b320bd6/Converse.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/duplication/Converse.lean",
+  "sha256": "094eef8e0b320bd6eef42cc759d4d584a7bea06adf925f36e9e5046964148b51",
+  "deps": [
+   "30968d5a8a9be0e1/Stability.lean"
+  ]
+ },
+ "2861744ad7521934/Seeds.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/duplication/Seeds.lean",
+  "sha256": "2861744ad7521934293f4472ae21ea6716f653b1d89e81dbbb35d131a521b6c7",
+  "deps": [
+   "44bac26c5babbf45/Axiom.lean"
+  ]
+ },
+ "c4cf964ce5331182/Interior.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/incidence/Interior.lean",
+  "sha256": "c4cf964ce5331182915f42707eb7485b6ddc892940de21a26b9a92b85ed7dfb9",
+  "deps": []
+ },
+ "dd1d47446a1b5002/Cone.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/incidence/Cone.lean",
+  "sha256": "dd1d47446a1b5002e252974081056c5883601766ab79564533f096011581ea75",
+  "deps": [
+   "c4cf964ce5331182/Interior.lean"
+  ]
+ },
+ "70b4f9021a1fef5f/Counter.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/incidence/Counter.lean",
+  "sha256": "70b4f9021a1fef5f350f15ec52519788722adb04e99bd651e93d1a8a5a5a29c3",
+  "deps": []
+ },
+ "821557b4bd2a8c1a/Unique.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/incidence/Unique.lean",
+  "sha256": "821557b4bd2a8c1a4d2a89dc718e262e452449614b5eb891b2bd05505b2ed8de",
+  "deps": [
+   "dd1d47446a1b5002/Cone.lean"
+  ]
+ },
+ "ecb6eb51395942fa/ForcingTest.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/incidence/ForcingTest.lean",
+  "sha256": "ecb6eb51395942fad3d62de22ca01d107f95ae7ab7b7b768b978cfba44368bff",
+  "deps": [
+   "faa75a7a377ae4c9/Cohen.lean",
+   "70b4f9021a1fef5f/Counter.lean",
+   "821557b4bd2a8c1a/Unique.lean"
+  ]
+ },
+ "0b9fec8292432a90/Rational.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/incidence/Rational.lean",
+  "sha256": "0b9fec8292432a90af90b892955e4b603b63e15ee572e5f897e1866d7df1c753",
+  "deps": []
+ },
+ "d20b49e8b9124b6c/Rays.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/incidence/Rays.lean",
+  "sha256": "d20b49e8b9124b6c20e62a0328f72e5bfbfb6ecaf8035dbb832012d357717e1a",
+  "deps": [
+   "821557b4bd2a8c1a/Unique.lean"
+  ]
+ },
+ "34a38c1703edd5ee/Named.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/named/Named.lean",
+  "sha256": "34a38c1703edd5eeebc4c72bbfd6f72bfad3ebcffb68c9ad4c08674d350af3ad",
+  "deps": [
+   "ae143d8fc8997d9c/RecoveryForcing.lean"
+  ]
+ },
+ "546eba796ab03ff8/Normal.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reconstruction/Normal.lean",
+  "sha256": "546eba796ab03ff8d793cb0cffea98b5b8ac60993c101536c85a30cedb578913",
+  "deps": []
+ },
+ "0a96f5fe65720709/Operational.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reconstruction/Operational.lean",
+  "sha256": "0a96f5fe65720709bb3420db692196f64671347aa9ffac10756162ab9f0a1aff",
+  "deps": []
+ },
+ "7e383dd918fd6043/Phase.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reconstruction/Phase.lean",
+  "sha256": "7e383dd918fd60433617f99156eb3f4bf31dcadca9f5ab0073ef4af1721da381",
+  "deps": [
+   "3946441f26280d2b/Reconstruct.lean",
+   "faa75a7a377ae4c9/Cohen.lean"
+  ]
+ },
+ "84fe635ff3ed7a6b/Third.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reconstruction/Third.lean",
+  "sha256": "84fe635ff3ed7a6b1314c71839aefed76b09b93564a1ef919f6102e626cba5fc",
+  "deps": []
+ },
+ "936571f44debe9bf/Inverse.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/recursion/Inverse.lean",
+  "sha256": "936571f44debe9bfbb54ed76f13a0de30e0b2df703686f87584ef3ed91efb754",
+  "deps": [
+   "a0e543001d41a089/Twice.lean"
+  ]
+ },
+ "6f1b7e9152159850/Bound.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/recursion/Bound.lean",
+  "sha256": "6f1b7e915215985075779e14c52a8ef9b876554b83a0fcd1ed73ed32b8ff1583",
+  "deps": [
+   "2bc2b7d6a874ce78/Word.lean",
+   "9ca602a3349a3301/Concrete.lean",
+   "936571f44debe9bf/Inverse.lean"
+  ]
+ },
+ "6539c94ab40b703f/Split.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/recursion/Split.lean",
+  "sha256": "6539c94ab40b703f89273492282f32d15646fc6ace78f77ede2649faa7ef88d6",
+  "deps": []
+ },
+ "0ba0816bbb521ba4/Tower.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/recursion/Tower.lean",
+  "sha256": "0ba0816bbb521ba4a9d53342e9d6fb23b1df75525036ce28122eb0d92f1f831f",
+  "deps": [
+   "1323b2ea6c5266d8/Partner.lean",
+   "7ff61c0892f7f97c/Closure.lean"
+  ]
+ },
+ "8ab23e242d6ca980/Triple.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reversibility/Triple.lean",
+  "sha256": "8ab23e242d6ca980a2935e8b3e841b19a4996920069af7163d9627c9bcc5c7da",
+  "deps": [
+   "44bac26c5babbf45/Axiom.lean"
+  ]
+ },
+ "e4fa5506d1f048de/Four.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reversibility/Four.lean",
+  "sha256": "e4fa5506d1f048de3a75547281d9aee5f61dc711865b2455b3772dd8c381ea54",
+  "deps": [
+   "8ab23e242d6ca980/Triple.lean",
+   "32990792cc4c60e3/Unbounded.lean"
+  ]
+ },
+ "81dcc9d27a0a80a1/Cycle.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reversibility/Cycle.lean",
+  "sha256": "81dcc9d27a0a80a15533352796537d189e6c8873eea13f72d9b6f04b05d0243d",
+  "deps": [
+   "32990792cc4c60e3/Unbounded.lean"
+  ]
+ },
+ "5ce986f080f2b391/Recover.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reversibility/Recover.lean",
+  "sha256": "5ce986f080f2b391483e06f602783b2718c229fcc3dcc13a14a5310df8d37789",
+  "deps": []
+ },
+ "163bcd336df4dc55/Feedback.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reversibility/Feedback.lean",
+  "sha256": "163bcd336df4dc55754dbd31612414772bac77e3bb45161bc0f50af926797229",
+  "deps": [
+   "81dcc9d27a0a80a1/Cycle.lean",
+   "5ce986f080f2b391/Recover.lean"
+  ]
+ },
+ "2976c00fea59ef7b/Lift.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reversibility/Lift.lean",
+  "sha256": "2976c00fea59ef7b38a2f5587d69b95b1d74f3a59876d5cd5d732bcce7977b7c",
+  "deps": [
+   "163bcd336df4dc55/Feedback.lean",
+   "657a0ba0661b0d86/Copy.lean"
+  ]
+ },
+ "82f502616f5abf65/OnePort.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reversibility/OnePort.lean",
+  "sha256": "82f502616f5abf6579179595966d126838e54442ad23834bf8cbc9ff99da3d3a",
+  "deps": [
+   "e4fa5506d1f048de/Four.lean",
+   "2976c00fea59ef7b/Lift.lean"
+  ]
+ },
+ "091f5daf001e6e1c/Balanced.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reversibility/Balanced.lean",
+  "sha256": "091f5daf001e6e1c4d5386c5e6a2a799f3757c937bb21958c8040c39ebb1fbb5",
+  "deps": [
+   "82f502616f5abf65/OnePort.lean",
+   "4685304cbd9c215e/Fiber.lean"
+  ]
+ },
+ "5c692c3ed75728bd/Distinct.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reversibility/Distinct.lean",
+  "sha256": "5c692c3ed75728bdb4d32cc7862214ff017ecaaa64e87f8d140aa385c8c95e2a",
+  "deps": [
+   "af11c2d921c048bf/Collapse.lean"
+  ]
+ },
+ "00b652c3ad5f5082/FiniteNetwork.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reversibility/FiniteNetwork.lean",
+  "sha256": "00b652c3ad5f5082b0b320a6f62d1c5874088d027e96a90136e8fa21ca9f7767",
+  "deps": [
+   "2976c00fea59ef7b/Lift.lean"
+  ]
+ },
+ "16f37e9088c22d25/Pair.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reversibility/Pair.lean",
+  "sha256": "16f37e9088c22d256563c55b66f3bd2c9e7033ff34624e7e0e79ff89b8f6b686",
+  "deps": [
+   "32990792cc4c60e3/Unbounded.lean"
+  ]
+ },
+ "9fa5d99ae7ebf1c0/Record.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reversibility/Record.lean",
+  "sha256": "9fa5d99ae7ebf1c0c498785a3e5f461c539c23f713c6af01af57dc7f8e73731d",
+  "deps": [
+   "091f5daf001e6e1c/Balanced.lean"
+  ]
+ },
+ "aaa3a96a5fe12f21/SafeLoop.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/reversibility/SafeLoop.lean",
+  "sha256": "aaa3a96a5fe12f21ce1779c7f647785706305b9dff8aec2a282781793b2dddf2",
+  "deps": [
+   "f4e0cd75d94452ae/Detector.lean"
+  ]
+ },
+ "2da54ee80efff044/ChargeBridge.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/second/ChargeBridge.lean",
+  "sha256": "2da54ee80efff044c72c6e32d03677c4d838807dfeadc16e85db51522a09d3ee",
+  "deps": [
+   "c39e3744237c22e8/Changes.lean"
+  ]
+ },
+ "69e817f4bd09120a/Realization.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/second/Realization.lean",
+  "sha256": "69e817f4bd09120a719c67d2dc15b5b0a57a3d5d435cea3c9c18f8eb95547dbf",
+  "deps": [
+   "c39e3744237c22e8/Changes.lean"
+  ]
+ },
+ "93c4cbda40604ffa/ColourTwin.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/universal/ColourTwin.lean",
+  "sha256": "93c4cbda40604ffa104697ef8885c1663e5a217d8977986e748df82476cd0a48",
+  "deps": [
+   "4bf180deb595d788/Residue.lean"
+  ]
+ },
+ "207d4493cc069342/Native.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/universal/Native.lean",
+  "sha256": "207d4493cc069342929685683954a4e1f06bf8d1aeadcbb30da651113e44329c",
+  "deps": [
+   "0e25e9efcafd4f66/Carry.lean",
+   "4bf180deb595d788/Residue.lean"
+  ]
+ },
+ "ccae7d37bbf5de69/Colours.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/universal/Colours.lean",
+  "sha256": "ccae7d37bbf5de691982337d4839ec5ee7a47a33e2a99ec8d5f92c9a31e12243",
+  "deps": [
+   "e35cce22ae8de250/Generated.lean",
+   "207d4493cc069342/Native.lean"
+  ]
+ },
+ "eec02068a73b8040/Triple.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/universal/Triple.lean",
+  "sha256": "eec02068a73b80403b1cbcef6fa5d303a7520f6882ff9464889c976ae29e12ac",
+  "deps": [
+   "e35cce22ae8de250/Generated.lean"
+  ]
+ },
+ "354957f5e1b059fe/Decision.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/universal/Decision.lean",
+  "sha256": "354957f5e1b059fe5cc11a3049a6023b8a2b2ff195f35d1551ae819b9cc24420",
+  "deps": [
+   "ccae7d37bbf5de69/Colours.lean",
+   "eec02068a73b8040/Triple.lean"
+  ]
+ },
+ "f0ea6207b17762a2/Obstruction.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/universal/Obstruction.lean",
+  "sha256": "f0ea6207b17762a2d2bb502395782e5f3e42e036266d953aa2bb23fca0b67b9b",
+  "deps": [
+   "ccae7d37bbf5de69/Colours.lean"
+  ]
+ },
+ "eb026cdf1fe19476/Prime.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/universal/Prime.lean",
+  "sha256": "eb026cdf1fe19476371c3221e6f06c769e7e78088e7c7da69e72197e85c29eb5",
+  "deps": [
+   "e35cce22ae8de250/Generated.lean"
+  ]
+ },
+ "7a1355c6fe6ed431/Test.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/forcing/universal/Test.lean",
+  "sha256": "7a1355c6fe6ed4311d6a4113579d97d6d032456b51c71f58d37f7e8d3cf6fd8b",
+  "deps": [
+   "faa75a7a377ae4c9/Cohen.lean",
+   "93c4cbda40604ffa/ColourTwin.lean",
+   "1eeff5259e287b13/Universal.lean",
+   "0e25e9efcafd4f66/Carry.lean"
+  ]
+ },
+ "a2a5fd5a0ebb3f4a/Symmetry.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/fusion-turn/Symmetry.lean",
+  "sha256": "a2a5fd5a0ebb3f4a9b96e1eea7426f8a9e72f318f2582822727f33272a8bcc38",
+  "deps": []
+ },
+ "e17c560a2a3f86b6/Turn.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/fusion-turn/Turn.lean",
+  "sha256": "e17c560a2a3f86b683b3dc8b80af2aed825c39da3255d13cd88b2cda9e240d1a",
+  "deps": []
+ },
+ "12794e02b8ffbcc5/Attenuation.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-cells/Attenuation.lean",
+  "sha256": "12794e02b8ffbcc5e8ed94bc2b7f19c2879f3964189897ae2b5c1452081b180a",
+  "deps": []
+ },
+ "ad7522db14afd727/Consensus.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-cells/Consensus.lean",
+  "sha256": "ad7522db14afd72758ce34bb77166470f0699c80c8da0f3d8a884126a9f1f4e2",
+  "deps": []
+ },
+ "24324e19f8907dc9/Incidence.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-cells/Incidence.lean",
+  "sha256": "24324e19f8907dc93621ae0266c06a6f3ccd6e9f4a8162a1ba4f7b611f017f99",
+  "deps": []
+ },
+ "f7c7a0dbe381edbb/Selection.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-cells/Selection.lean",
+  "sha256": "f7c7a0dbe381edbbc0d986ee525b9f154fe94ea77ba019ec59b7bf55406df194",
+  "deps": []
+ },
+ "3337cf439a75618b/Join.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-cells/Join.lean",
+  "sha256": "3337cf439a75618b9976faf03b2fc5b2d5f9d4f84fbc0c0fd5d9c4a3d397cf0e",
+  "deps": [
+   "12794e02b8ffbcc5/Attenuation.lean",
+   "f7c7a0dbe381edbb/Selection.lean",
+   "ad7522db14afd727/Consensus.lean"
+  ]
+ },
+ "89f86c6c11ef16f0/Moments.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-cells/Moments.lean",
+  "sha256": "89f86c6c11ef16f07fb98a7a43ab36832abd3b85b99f25863fe3a737404abe69",
+  "deps": []
+ },
+ "147dec18620951de/Port.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-cells/Port.lean",
+  "sha256": "147dec18620951de949247b9ae6f363e07ab7ecde61746320a4e45e95fc91d1c",
+  "deps": []
+ },
+ "3cf2312b375e06ce/Collision.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-collisions/Collision.lean",
+  "sha256": "3cf2312b375e06ce2b75cd9d03198c78999c7bc5bfbb93ea6b6d671fb556236d",
+  "deps": []
+ },
+ "7fec6343b01b25aa/Meter.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-collisions/Meter.lean",
+  "sha256": "7fec6343b01b25aa9907c483caef70a1956535b83e91624be08c8402afc13e3a",
+  "deps": []
+ },
+ "4df941b734a463d0/Micro.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-collisions/Micro.lean",
+  "sha256": "4df941b734a463d02281ad1da1f65763d29cdb3f53c17d1f4b94ee5e7d6440bb",
+  "deps": [
+   "147dec18620951de/Port.lean"
+  ]
+ },
+ "0fa28249d1b8de4a/Readers.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-collisions/Readers.lean",
+  "sha256": "0fa28249d1b8de4aa97463e9d785437e7db5aefba898375b08ba22000329d1bb",
+  "deps": [
+   "3cf2312b375e06ce/Collision.lean"
+  ]
+ },
+ "3f2b4a9b43de4427/Allocation.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-complexity/Allocation.lean",
+  "sha256": "3f2b4a9b43de4427454d1c34d248d8c1c0b70510ae6c3409a8f73bb8f3b64997",
+  "deps": [
+   "cff3fafc1af69e07/Projection.lean"
+  ]
+ },
+ "eb6b51a52a381dfa/Ambiguity.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-complexity/Ambiguity.lean",
+  "sha256": "eb6b51a52a381dfa9225fee374afc8d0ab7ef8abf68c076524b208e202e65ac7",
+  "deps": [
+   "147dec18620951de/Port.lean"
+  ]
+ },
+ "48a6a44a2363fdc2/ComplexPort.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-complexity/ComplexPort.lean",
+  "sha256": "48a6a44a2363fdc2c42fcaa9d2b4838a25e103e9edacf15a2ca0958e6d887094",
+  "deps": []
+ },
+ "73087624fd305fbb/Consistency.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-complexity/Consistency.lean",
+  "sha256": "73087624fd305fbb7d731b85a5bb7e547d5a053d35a40eb6f5ac198e4fa3081c",
+  "deps": []
+ },
+ "640f85a5b6b66c70/Dark.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-complexity/Dark.lean",
+  "sha256": "640f85a5b6b66c70752c18fa0cc3fc0a23029eb841ff9aba990952387a38a423",
+  "deps": []
+ },
+ "3a624ed07eea5fb6/Inevitable.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-complexity/Inevitable.lean",
+  "sha256": "3a624ed07eea5fb6397bdfee9b71b6e9f298367e0daef0c2b62df7b00a4b1abd",
+  "deps": []
+ },
+ "181ce1cbbccfb79c/Phase.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-complexity/Phase.lean",
+  "sha256": "181ce1cbbccfb79cde429d209dd219b73875140aa5cd9bc8592a20ca2b3c7665",
+  "deps": []
+ },
+ "71bce6585640270a/PhaseGain.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-complexity/PhaseGain.lean",
+  "sha256": "71bce6585640270a0e47bf6ef8f3dcacb673763ee7eb93a437a7687f20fa4446",
+  "deps": [
+   "181ce1cbbccfb79c/Phase.lean"
+  ]
+ },
+ "16fc7afcdb5d58db/TwoInputs.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-complexity/TwoInputs.lean",
+  "sha256": "16fc7afcdb5d58db0d3869662bab5e10a98e796557a065a8d0a1d2221fd071fc",
+  "deps": [
+   "71bce6585640270a/PhaseGain.lean",
+   "3a624ed07eea5fb6/Inevitable.lean"
+  ]
+ },
+ "c57ef007d1e2a62a/DualLift.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-record-dynamics/DualLift.lean",
+  "sha256": "c57ef007d1e2a62a17eec8dc1c83eb65f66175738a36e6747684746673f51f5b",
+  "deps": []
+ },
+ "bc8fdbbc307fe6e8/Exchange.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-record-dynamics/Exchange.lean",
+  "sha256": "bc8fdbbc307fe6e8371215b0cac490857320969c4aef3e7499d5f14be51c9d6e",
+  "deps": []
+ },
+ "8a6977eaeab63a4d/OtherCharge.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-record-dynamics/OtherCharge.lean",
+  "sha256": "8a6977eaeab63a4d4de6eea4923560aa4f2956f9b7cefaa717f2e736a3164916",
+  "deps": []
+ },
+ "297e393acaee076c/ProbeBound.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-record-dynamics/ProbeBound.lean",
+  "sha256": "297e393acaee076c13801bb7e2abacd8e92ae7d0343ce7b700063ac26c5fe644",
+  "deps": []
+ },
+ "54a83c6be35e6618/Shear.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-record-dynamics/Shear.lean",
+  "sha256": "54a83c6be35e661835e5882f8d9ac66bdfb6a4607f547bbd6989ee9279c76b00",
+  "deps": []
+ },
+ "26d667dfdc2fc3aa/Guard.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-record-dynamics/repository/Guard.lean",
+  "sha256": "26d667dfdc2fc3aab269ed0bae65c30066635b67ba688c1480bca49cfc9d99c8",
+  "deps": []
+ },
+ "60e9c3b22822ea3f/HermitianDualLift.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-record-dynamics/repository/HermitianDualLift.lean",
+  "sha256": "60e9c3b22822ea3f6d2f64427f924edfee4581fe6de3ec29d0e7f3df64da76b1",
+  "deps": []
+ },
+ "1ee84e1478d8f0a4/GravityPorts.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-record-pulse/GravityPorts.lean",
+  "sha256": "1ee84e1478d8f0a4c0367f8f27d3b0592a513a26531d7e22f42a66a95272e937",
+  "deps": []
+ },
+ "f1850b5a03dc562a/Loop.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-recovery/Loop.lean",
+  "sha256": "f1850b5a03dc562a1d3673fbfe92105e5b8ef065fd9c338137211dfd9a429383",
+  "deps": []
+ },
+ "6e64b8f4a188b8a9/Radial.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-recovery/Radial.lean",
+  "sha256": "6e64b8f4a188b8a99bbedfdc108c7caa5bdd485c064298a42f38f877f4f6df3b",
+  "deps": []
+ },
+ "3dd4019e85abd597/Screen.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-recovery/Screen.lean",
+  "sha256": "3dd4019e85abd59779a79542a89327519835c815a8d7dd9d6792267e6963eb03",
+  "deps": []
+ },
+ "6299602f8dcb1642/Source.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-recovery/Source.lean",
+  "sha256": "6299602f8dcb1642729a731d3e9e9ffc3e13b4d9bdf75eb44a6e19eaf83fcfaf",
+  "deps": []
+ },
+ "ff84cd0cd6a4be2d/Boost.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-scale/Boost.lean",
+  "sha256": "ff84cd0cd6a4be2d3bb6911dda1c040cf1012fba7a6e5b9db109c0293024ae70",
+  "deps": []
+ },
+ "c31636a6a4042781/Budget.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-scale/Budget.lean",
+  "sha256": "c31636a6a4042781c86361b94e6527dec31dd9781e43ffad5a7661cc84ee8659",
+  "deps": []
+ },
+ "6183133b1245b3e1/Lag.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-scale/Lag.lean",
+  "sha256": "6183133b1245b3e10bf6eccd4938601b0df739632b3345cf6b9fbc37dffdf9d2",
+  "deps": []
+ },
+ "a63bcc672b7015f5/Partner.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-scale/Partner.lean",
+  "sha256": "a63bcc672b7015f5450b886d70e83f78461e20050919ebe9d8e55db370b61c70",
+  "deps": []
+ },
+ "be4bbd20f4929f50/Ray.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-scale/Ray.lean",
+  "sha256": "be4bbd20f4929f507b4d6a971c116858eb244e53e163461d4c441c56c7ab614b",
+  "deps": []
+ },
+ "b533b8e768db9d01/Split.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/gravity-scale/Split.lean",
+  "sha256": "b533b8e768db9d01a5f0dce4b523b9e909f0c934362a73cb95cd98ba2045dc9c",
+  "deps": []
+ },
+ "524d2bc34c93abef/Phase.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/inevitability/Phase.lean",
+  "sha256": "524d2bc34c93abef4b302bfd07893554d702f9c805d2b8e23eb24696588ea16a",
+  "deps": [
+   "da99afb19f76c256/Pairs.lean"
+  ]
+ },
+ "966e1ae3c61c5bf7/ThirdRoot.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/invariant-reduction/ThirdRoot.lean",
+  "sha256": "966e1ae3c61c5bf7109db8e6442a4a2e337cc5959b2db96727907c68dd3d675b",
+  "deps": []
+ },
+ "b9b88a469c1f7119/ShearTurn.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/invariant-reduction/optics/ShearTurn.lean",
+  "sha256": "b9b88a469c1f71190ed5b898bf040cf5e212f3758b214892b25f6cfc06420d12",
+  "deps": []
+ },
+ "9512d9604a9919ca/Boundary.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/light-inquiry/checks/Boundary.lean",
+  "sha256": "9512d9604a9919ca6e206e74f2b02884fbf42ff8449bb8eb7ce9c9d1c2f89479",
+  "deps": []
+ },
+ "65d4052a74977652/Orbit.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/Orbit.lean",
+  "sha256": "65d4052a7497765285a07f3049496537d2e746c94c1c4b03a183e3158038daac",
+  "deps": []
+ },
+ "c6db31d8c6738172/Counts.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/counts/Counts.lean",
+  "sha256": "c6db31d8c67381729d88cf27bc203580890b13f01007a360812cb3c2249ecc4e",
+  "deps": [
+   "3255c122620bc74b/Rules.lean",
+   "35f7c20309a356e5/Perp.lean"
+  ]
+ },
+ "ce17d4a3448eaa05/Count.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/entropy/Count.lean",
+  "sha256": "ce17d4a3448eaa05285d977f9ec6996906ee95492504750c4652e39863c7dac2",
+  "deps": []
+ },
+ "59e27512315c5d1b/Detector.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/falsification/Detector.lean",
+  "sha256": "59e27512315c5d1b993b8c13381e63ff2db572b08d5d96479e61b166c01c0f64",
+  "deps": [
+   "ad7786789032697b/Algebra.lean"
+  ]
+ },
+ "aaa34d3603777959/Covariant.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/falsification/Covariant.lean",
+  "sha256": "aaa34d3603777959de9d50efe085ffc9e9219c81111c7ef547f41dd881375f62",
+  "deps": [
+   "59e27512315c5d1b/Detector.lean"
+  ]
+ },
+ "4a67a333be853c84/LostSign.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/falsification/LostSign.lean",
+  "sha256": "4a67a333be853c84b008988f795653189002921ba3626e2b429be908efee42e1",
+  "deps": [
+   "302bdd0f314189fc/Incidence.lean",
+   "5fea6c6dda8847dc/Order.lean"
+  ]
+ },
+ "8878e0f750863397/Rate.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/falsification/Rate.lean",
+  "sha256": "8878e0f7508633976ee6539c162aaa59bed5128186764035e42ac91f2866bccd",
+  "deps": [
+   "def0471f140715e7/Rigidity.lean"
+  ]
+ },
+ "934655702ad0ceb2/Vacuum.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/falsification/Vacuum.lean",
+  "sha256": "934655702ad0ceb2835e212b182ab12c3eed2093dd6093a3a126674737257d68",
+  "deps": [
+   "c6a99120f059e7b9/Focus.lean"
+  ]
+ },
+ "775214b757f5263e/Selection.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/selection/Selection.lean",
+  "sha256": "775214b757f5263e33d230fd1b13285af7b81dc0338da6e17a7c7bbe539ed855",
+  "deps": [
+   "c6db31d8c6738172/Counts.lean"
+  ]
+ },
+ "0eaf87084c3414f2/ReversalTest.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/local-reversal/ReversalTest.lean",
+  "sha256": "0eaf87084c3414f27b6be5a26c8b6d788bff06f957ca2d01588142f1ddfbf4c2",
+  "deps": [
+   "775214b757f5263e/Selection.lean"
+  ]
+ },
+ "2c6c11a006aabe9e/Presentations.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/origin/Presentations.lean",
+  "sha256": "2c6c11a006aabe9ea91d93743ee90f5f8b8126b7ad3ce818e14ace81ea3a4049",
+  "deps": [
+   "505b17181f9c246c/Origin.lean"
+  ]
+ },
+ "75e3ba88ed0aaae2/Six.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/origin/Six.lean",
+  "sha256": "75e3ba88ed0aaae284d1564832e2c60afb39f92f799a472b93f00947476c811f",
+  "deps": []
+ },
+ "d3bf669234658d49/Threshold.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/origin/Threshold.lean",
+  "sha256": "d3bf669234658d49d4d406ed98a655375139f96ad956fdd7a8d5bebc59f732fb",
+  "deps": [
+   "590ff84ab5e9057a/Parity.lean",
+   "0647dbd88b51eac4/Span.lean"
+  ]
+ },
+ "58c0440e3aae73a7/Directions.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/perp/Directions.lean",
+  "sha256": "58c0440e3aae73a7b4426df4b4a9d52426b090d3dea6b66020da79c50f47b063",
+  "deps": [
+   "35f7c20309a356e5/Perp.lean",
+   "aaa34d3603777959/Covariant.lean"
+  ]
+ },
+ "5aeb6bb98f86a6d6/Cell.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/recursive-otherness/Cell.lean",
+  "sha256": "5aeb6bb98f86a6d61c624efc530a22e91480b5344051e64dc7dc70b5b59a6e31",
+  "deps": [
+   "9d11f47c7729ac05/Terms.lean"
+  ]
+ },
+ "842a3f52d2801483/Classify.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/recursive-otherness/Classify.lean",
+  "sha256": "842a3f52d2801483c443565894e007430e5bc8208f00fe80093bfe779c0008ba",
+  "deps": [
+   "9d11f47c7729ac05/Terms.lean"
+  ]
+ },
+ "19119600c65b89f8/Internal.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/recursive-otherness/Internal.lean",
+  "sha256": "19119600c65b89f88726959cd39514a60fb0f7f9e0a7ea2ba1d2ff315af13017",
+  "deps": [
+   "9d11f47c7729ac05/Terms.lean"
+  ]
+ },
+ "2924478db20eb921/Local.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/recursive-otherness/Local.lean",
+  "sha256": "2924478db20eb921555689e9c6acd3bc4c1e2e5065f324b63321fef48aa5e222",
+  "deps": []
+ },
+ "2b43aecb762f4b39/Readings.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/recursive-otherness/Readings.lean",
+  "sha256": "2b43aecb762f4b3980a0dae89e060277c1cbb96f206a4175bde66f75400531c7",
+  "deps": []
+ },
+ "9363f6616888f0bd/Reversal.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/recursive-otherness/Reversal.lean",
+  "sha256": "9363f6616888f0bdf270650b2198c3a94f66d63960bab47b06b345da24162526",
+  "deps": []
+ },
+ "25894711c1745bea/Substitution.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/recursive-otherness/Substitution.lean",
+  "sha256": "25894711c1745bea97e52229972255b3fe459a47e29dab2dae4a7406e007002b",
+  "deps": [
+   "9d11f47c7729ac05/Terms.lean",
+   "2b43aecb762f4b39/Readings.lean"
+  ]
+ },
+ "1968c59dc85b2078/Alignment.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/sufficiency/Alignment.lean",
+  "sha256": "1968c59dc85b2078df943d13eb60d8aab34702422a911959d75e76a66f993cad",
+  "deps": []
+ },
+ "3f1f5915cdf674af/Exchanges.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/otherness/Exchanges.lean",
+  "sha256": "3f1f5915cdf674afbf895ffc6c8f8d1e349ed1f82ff4aa9fae79eebfaf8e24ab",
+  "deps": []
+ },
+ "392bba2c11fcd047/OrbitScores.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/sufficiency/OrbitScores.lean",
+  "sha256": "392bba2c11fcd0473d76efaf03f83223da082a8376d6e2a71e8cfb68f5f87b82",
+  "deps": [
+   "0eaf87084c3414f2/ReversalTest.lean",
+   "3f1f5915cdf674af/Exchanges.lean",
+   "81f69a9444be97c3/Cycles.lean"
+  ]
+ },
+ "ea279eba319dc6ef/TiePanel.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/minimum-recovery/sufficiency/TiePanel.lean",
+  "sha256": "ea279eba319dc6efcef7bba88fe8f14a5850425f98f108dffdab2f20edbd0e3a",
+  "deps": [
+   "392bba2c11fcd047/OrbitScores.lean"
+  ]
+ },
+ "d093f8f7914ae2eb/FormOverlap.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/obelisk-native/FormOverlap.lean",
+  "sha256": "d093f8f7914ae2ebbac20d6f1355e0d7de5ed65bc47f8da3b4b558e9e7f6f89e",
+  "deps": [
+   "1ac26cbaf07c1c82/Overlap.lean"
+  ]
+ },
+ "4476690611ed66dd/Triality.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/obelisk-native/triality/Triality.lean",
+  "sha256": "4476690611ed66ddcff4e095b8a3b5c68ca527896e6a1ef1df647fbd1517f75d",
+  "deps": []
+ },
+ "2647777c1d3a4593/Join.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/obelisk-native/Join.lean",
+  "sha256": "2647777c1d3a45931e8959ca52fccf83ca84dfb79039508a63d4c1468750d328",
+  "deps": [
+   "c17e87d3137d9a81/Endpoint.lean",
+   "4476690611ed66dd/Triality.lean",
+   "524d2bc34c93abef/Phase.lean"
+  ]
+ },
+ "27e4b167231dc9f5/OneSite.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/obelisk-native/OneSite.lean",
+  "sha256": "27e4b167231dc9f503e263bb49ddad64e9f278531ad88dd43ccbfc922e0004b7",
+  "deps": [
+   "c17e87d3137d9a81/Endpoint.lean",
+   "3a624ed07eea5fb6/Inevitable.lean"
+  ]
+ },
+ "6c4c40a7be471a35/TwoSides.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/obelisk-native/TwoSides.lean",
+  "sha256": "6c4c40a7be471a3500b5d6c993e3c0187f2c8607afb9975b28742f3e91fe629a",
+  "deps": [
+   "27e4b167231dc9f5/OneSite.lean"
+  ]
+ },
+ "ddd9f6f76aa7087a/Gram.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/one-law/Gram.lean",
+  "sha256": "ddd9f6f76aa7087abfae2cdbea065a5b3b72c3afebd82b9267e301678730c142",
+  "deps": []
+ },
+ "77d5190474fe7dd7/Scalar.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/one-law/Scalar.lean",
+  "sha256": "77d5190474fe7dd78b76f4b0407829f43aca98d1fe9183b0c7057de672c5e231",
+  "deps": []
+ },
+ "3b64d45b46f2ff04/Words.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/one-law/Words.lean",
+  "sha256": "3b64d45b46f2ff043926a38333f5c856d426fda27c4d8b6d0979962dc9dd4c35",
+  "deps": []
+ },
+ "125d91fd55e1b5bd/Counts.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/one-law/Counts.lean",
+  "sha256": "125d91fd55e1b5bd6f944893907345a35c45c5423deb236aff4afc771cde605a",
+  "deps": [
+   "9875ec5148e6ee72/Other.lean",
+   "ddd9f6f76aa7087a/Gram.lean",
+   "77d5190474fe7dd7/Scalar.lean",
+   "3b64d45b46f2ff04/Words.lean"
+  ]
+ },
+ "bc6efbb03c130620/Arrow.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/one-law/exact/Arrow.lean",
+  "sha256": "bc6efbb03c13062070cf4b7fca4aadcb931861817b1c30e77cce9162988af341",
+  "deps": []
+ },
+ "0ba52baf1ba49359/Partial.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/one-law/exact/Partial.lean",
+  "sha256": "0ba52baf1ba493590e548cc4a7a6cdad150de0f7aaf6ec81304761c55694b908",
+  "deps": []
+ },
+ "b639afe41dfc4830/Contrast.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/otherness/Contrast.lean",
+  "sha256": "b639afe41dfc4830c29970007d9fb0373c47fedf06ec43bdbdb56b1370d5eb85",
+  "deps": []
+ },
+ "bb2dda5c21ca3214/Fibers.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/otherness/Fibers.lean",
+  "sha256": "bb2dda5c21ca32146b576171e2da7ee59a6da7d206c6637014b8e8e373c067fc",
+  "deps": []
+ },
+ "463c8e00bcbabc33/Square.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/otherness/Square.lean",
+  "sha256": "463c8e00bcbabc33f8ae02013180ece7d1f96d6cd4022dc54376c8d049efbc4e",
+  "deps": []
+ },
+ "386bb01543b087b3/Ten.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/otherness/Ten.lean",
+  "sha256": "386bb01543b087b31db5334192aa9130970a17828554cbc5616410abb54909ea",
+  "deps": [
+   "463c8e00bcbabc33/Square.lean"
+  ]
+ },
+ "3364e4c6a568e574/TenExamples.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/otherness/TenExamples.lean",
+  "sha256": "3364e4c6a568e574477d0a5ce983e179761bc533f2e5a89a7dbe7266123633ca",
+  "deps": [
+   "463c8e00bcbabc33/Square.lean"
+  ]
+ },
+ "51343a4ee905d2fb/Result.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/otherness/Result.lean",
+  "sha256": "51343a4ee905d2fbe85f45c792b43b86c6cb9c055b10e15aa64fd12f310e44de",
+  "deps": [
+   "386bb01543b087b3/Ten.lean",
+   "3364e4c6a568e574/TenExamples.lean"
+  ]
+ },
+ "909c2501af0008d7/Three.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/parity-frontier/Three.lean",
+  "sha256": "909c2501af0008d77ebd5a02c0233056859824a0879b036e8413ef45c7288bf4",
+  "deps": []
+ },
+ "d6bf88383481578d/Width.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/parity-frontier/Width.lean",
+  "sha256": "d6bf88383481578d0ee1f6f07109bbe98c8d050413a0f19bb83fb58bba77cc6e",
+  "deps": []
+ },
+ "7190faf1821d4805/Interval.lean": {
+  "original": "/Users/will/Developer/obelisk-v6-wt/parity-transition/Interval.lean",
+  "sha256": "7190faf1821d4805edd6bb7ac8f939b7a3906b3a686be8eaf8b2b6a1e978c6b5",
+  "deps": []
+ }
+}

@@ -1,0 +1,19 @@
+exists_hasDerivAt_eq_zero {f f' : ℝ → ℝ} {a b : ℝ} (hab : a < b) (hfc : ContinuousOn f (Set.Icc a b)) (hfI : f a = f b)
+  (hff' : ∀ x ∈ Set.Ioo a b, HasDerivAt f (f' x) x) : ∃ c ∈ Set.Ioo a b, f' c = 0
+exists_hasDerivAt_eq_slope (f f' : ℝ → ℝ) {a b : ℝ} (hab : a < b) (hfc : ContinuousOn f (Set.Icc a b))
+  (hff' : ∀ x ∈ Set.Ioo a b, HasDerivAt f (f' x) x) : ∃ c ∈ Set.Ioo a b, f' c = (f b - f a) / (b - a)
+HasDerivAt.mul.{u, u_3} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {x : 𝕜} {𝔸 : Type u_3} [NormedRing 𝔸]
+  [NormedAlgebra 𝕜 𝔸] {c d : 𝕜 → 𝔸} {c' d' : 𝔸} (hc : HasDerivAt c c' x) (hd : HasDerivAt d d' x) :
+  HasDerivAt (c * d) (c' * d x + c x * d') x
+HasDerivAt.const_mul.{u, u_3} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {x : 𝕜} {𝔸 : Type u_3} [NormedRing 𝔸]
+  [NormedAlgebra 𝕜 𝔸] {d : 𝕜 → 𝔸} {d' : 𝔸} (c : 𝔸) (hd : HasDerivAt d d' x) : HasDerivAt (fun y => c * d y) (c * d') x
+HasDerivAt.sin {f : ℝ → ℝ} {f' x : ℝ} (hf : HasDerivAt f f' x) :
+  HasDerivAt (fun x => Real.sin (f x)) (Real.cos (f x) * f') x
+HasDerivAt.cos {f : ℝ → ℝ} {f' x : ℝ} (hf : HasDerivAt f f' x) :
+  HasDerivAt (fun x => Real.cos (f x)) (-Real.sin (f x) * f') x
+/Users/will/Developer/obelisk-v6-wt/Otherness-Discoveries-2006/input/Curvature/Query.lean:9:7: error(lean.unknownIdentifier): Unknown constant `Real.sin_pos_of_pos_of_lt_pi`
+hasDerivAt_id'.{u} {𝕜 : Type u} [NontriviallyNormedField 𝕜] (x : 𝕜) : HasDerivAt (fun x => x) 1 x
+HasDerivAt.continuousAt.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] {f : 𝕜 → F} {f' : F} {x : 𝕜} (h : HasDerivAt f f' x) : ContinuousAt f x
+ContinuousOn.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y)
+  (s : Set X) : Prop

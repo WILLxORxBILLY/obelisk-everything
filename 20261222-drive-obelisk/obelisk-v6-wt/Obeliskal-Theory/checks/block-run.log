@@ -1,0 +1,89 @@
+Reference checkout b52ee00427ee9f7ac1e694f1b616ac3aac4450c8
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking BlockDeletion
+'Otherness.Block.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.paired_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.same_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.silent_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.silent_top' depends on axioms: [propext, Quot.sound]
+'Otherness.Block.rank_mod_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.even_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.one_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Block.carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Charge.bit_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Charge.bit_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Charge.fuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Charge.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Charge.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Charge.missing_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked axiom reports for 16 theorems
+Checking Carrier
+'Otherness.Carrier.unitAt_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Carrier.unitAt_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Carrier.unitAt_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Carrier.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Carrier.attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked axiom reports for 5 theorems
+Checking Link
+Otherness.accounting {V : Type} [AddCommGroup V] [Module (ZMod 2) V] [FiniteDimensional (ZMod 2) V]
+  {B : LinearMap.BilinForm (ZMod 2) V} (a : B.IsAlt) (nd : B.Nondegenerate) (H : Submodule (ZMod 2) V) (K : Type)
+  [Field K] :
+  ∃ m q t k,
+    Module.finrank (ZMod 2) V = 2 * m ∧
+      Module.finrank (ZMod 2) (↥H ⧸ Otherness.Block.silent B H) = 2 * q ∧
+        Module.finrank (ZMod 2) ↥(H ⊓ B.orthogonal H) = t ∧
+          Module.finrank (ZMod 2) V - Module.finrank (ZMod 2) ↥H = t + 2 * k ∧
+            m - q = t + k ∧
+              m - (q + t) = k ∧
+                2 ^ m = 2 ^ (q + t) * 2 ^ k ∧
+                  (q + t = m ↔ B.orthogonal H ≤ H) ∧
+                    (∀ (U : Type) [inst : AddCommGroup U] [inst_1 : Module K U] [FiniteDimensional K U]
+                        (ρ : Otherness.Sectors K t q →ₐ[K] Module.End K U),
+                        Function.Injective ⇑ρ → 2 ^ (q + t) ≤ Module.finrank K U) ∧
+                      ∃ ρ, Function.Injective ⇑ρ ∧ Module.finrank K (Fin (2 ^ q) × Fin (2 ^ t) → K) = 2 ^ (q + t)
+'Otherness.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked axiom reports for 1 theorems
+Checking Profiles
+Otherness.Profiles.edge {n : ℕ} (D : Otherness.Profiles.Table n) {i j : Fin n} (h : D.test i j = true) :
+  ∃ f,
+    Function.Injective f ∧
+      f ObeliskV6.Bridges.RefinementTable.gX = Otherness.Profiles.name D i ∧
+        f ObeliskV6.Bridges.RefinementTable.gZ = Otherness.Profiles.name D j ∧
+          f ObeliskV6.Bridges.RefinementTable.gXZ = Otherness.Profiles.name D i + Otherness.Profiles.name D j ∧
+            (∀ (p q : ObeliskV6.Cocycles.Z2xZ2.G), f (ObeliskV6.Cocycles.Z2xZ2.add p q) = f p + f q) ∧
+              ∀ (p q : ObeliskV6.Cocycles.Z2xZ2.G),
+                ((Otherness.Profiles.comparison D) (f p)) (f q) =
+                  Otherness.Charge.bit (ObeliskV6.Bridges.RefinementTable.chiB p q)
+'Otherness.Profiles.entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Profiles.alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Profiles.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Profiles.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Profiles.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Profiles.generates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Profiles.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Profiles.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Profiles.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked axiom reports for 9 theorems
+Checking Probe
+Otherness.Profiles.in_image {n : ℕ} (D : Otherness.Profiles.Table n) (d : Fin n → Otherness.Profiles.F) :
+  Otherness.Profiles.Preserves D d ↔ ∃ v, ∀ (i : Fin n), ∑ j, Otherness.Charge.bit (D.test i j) * v j = d i
+Otherness.Profiles.augmented_rank {n : ℕ} (D : Otherness.Profiles.Table n) (d : Fin n → Otherness.Profiles.F) :
+  Otherness.Profiles.Preserves D d ↔
+    Module.finrank Otherness.Profiles.F
+        ↥(Submodule.span Otherness.Profiles.F (insert (Otherness.Profiles.reading d) (Otherness.Profiles.columns D))) =
+      Module.finrank Otherness.Profiles.F ↥(Submodule.span Otherness.Profiles.F (Otherness.Profiles.columns D))
+Otherness.Profiles.unique_profile {n : ℕ} (D : Otherness.Profiles.Table n) (d : Fin n → Otherness.Profiles.F) :
+  Otherness.Profiles.Preserves D d ↔
+    ∃! z, ∀ (i : Fin n), ((Otherness.Profiles.comparison D) z) (Otherness.Profiles.name D i) = d i
+'Otherness.Profiles.reading_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Profiles.column_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Profiles.preserves_iff_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Profiles.represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Profiles.in_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Profiles.column_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Profiles.augmented_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Profiles.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Otherness.Profiles.unique_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked axiom reports for 9 theorems
+Passed: BlockDeletion, Carrier, Link, Profiles, Probe

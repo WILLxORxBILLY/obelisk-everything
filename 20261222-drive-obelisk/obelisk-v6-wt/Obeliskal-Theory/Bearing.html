@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The missing side · Obelisk</title>
+<style>
+:root{--paper:#f6f4ec;--ink:#142f33;--note:#486164;--teal:#006b63;--red:#a7462d;--mint:#65e6c4;--coral:#ffa283;--edge:#c9d1c7;--navy:#0d2a31;--number:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}main,header,footer{max-width:1310px;margin:auto;padding:0 38px}header{padding-top:24px}header div,footer div{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--edge);padding-bottom:14px}.cap,.tag,header,footer{font:600 11px/1.5 var(--number);text-transform:uppercase;letter-spacing:.11em}.tag{color:var(--teal)}h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:normal;line-height:1.06}h1{font-size:clamp(42px,5.8vw,78px);letter-spacing:-.047em}h1 em{font-weight:400;color:var(--teal)}h2{font-size:clamp(26px,3vw,38px);letter-spacing:-.03em}h3{font-size:25px;letter-spacing:-.025em}.intro{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:32px;margin:27px 0 25px}.intro p{max-width:570px;color:var(--note);font-size:17px}.lab{display:grid;grid-template-columns:minmax(0,1.79fr) minmax(330px,1fr);gap:30px}.stage{background:radial-gradient(ellipse at 45% 38%,#18424a 0%,var(--navy) 70%);color:#f4f7ee;border-radius:9px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;position:relative}.bar,.legend,.row,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.bar{padding:18px 22px 0}.legend{gap:20px;font:500 13px var(--number)}.legend span{display:flex;gap:7px;align-items:center}.legend i{display:inline-block;width:22px;border-top:3px solid var(--mint)}.legend span+span i{border-top:3px dashed var(--coral)}button{color:var(--ink);border:1px solid #a6b6ad;background:transparent;font:600 13px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:10px 14px;cursor:pointer;border-radius:5px;transition:background .15s}button:hover{background:#dbe7de}button:focus-visible,input:focus-visible,svg:focus-visible,summary:focus-visible{outline:3px solid #d99d32;outline-offset:3px}.stage button{border-color:#527579;color:#e4f0eb;font-size:12px;padding:7px 11px}.stage button:hover{background:#254951}button.primary{background:var(--teal);color:#fff;border-color:var(--teal);min-height:43px}button.primary:hover{background:#00544d}.stage svg{display:block;width:100%;max-height:448px;min-height:0;touch-action:none;user-select:none;cursor:grab}.stage svg:active{cursor:grabbing}svg text{font-family:var(--number)}.hint{margin:2px 22px 14px;color:#c0d3d2;display:flex;justify-content:space-between;font-size:12px;gap:8px;flex-wrap:wrap}.wave{background:#0b2228;padding:13px 22px 10px;border-top:1px solid #2c4c51}.wave .cap{color:#bcd3cf}.wave svg{height:auto;max-height:116px;cursor:crosshair}.side{display:flex;flex-direction:column;justify-content:space-between;gap:17px;padding:3px 0}.side section+section{border-top:1px solid var(--edge);padding-top:18px}label{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:13px;font-size:14px;font-weight:550}output,.num,.matrix{font-family:var(--number);font-variant-numeric:tabular-nums}output{font-size:15px;color:var(--teal)}input[type=range]{display:block;accent-color:var(--teal);width:100%;margin:6px 0 0;cursor:pointer}.buttons{gap:8px;margin-top:12px}.buttons button{flex:1}.side .cap{color:var(--teal)}table{margin-top:12px;border-collapse:collapse;width:100%;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:7px 2px;border-bottom:1px solid #dce0d8}td{font:14px var(--number)}th{text-align:left;font-size:14px;font-weight:500}thead th{text-align:right;color:var(--note);font-size:12px}thead th:first-child{text-align:left}.pos{color:var(--teal)}.neg{color:var(--red)}.muted{color:var(--note)}.side p{font-size:14px;color:var(--note);margin-top:8px}.status{font:400 24px/1.12 Georgia,serif;margin:7px 0 4px}.read{font-size:13px;color:#dcece8;display:flex;gap:12px;justify-content:space-between;align-items:center}.read b{font:500 15px var(--number)}.read .bright{color:var(--mint)}.read .dark{color:var(--coral)}.quantum{margin:36px 0 30px;border-top:1px solid var(--edge);padding-top:24px}.quantum .tag{margin-bottom:9px}.quantum h2{margin-bottom:18px}.qgrid{display:grid;grid-template-columns:1.14fr 1fr 1fr;gap:27px}.qgrid article{padding-right:19px}.qgrid article+article{border-left:1px solid var(--edge);padding-left:23px;padding-right:0}.qgrid p,.footnote{font-size:14px;color:var(--note);margin-top:8px}.matrix{display:grid;grid-template-columns:auto auto;gap:5px 17px;text-align:right;padding:5px 12px;position:relative;font-size:16px}.matrix:before,.matrix:after{content:"";position:absolute;top:0;bottom:0;width:6px;border:1.5px solid var(--ink)}.matrix:before{left:0;border-right:none}.matrix:after{right:0;border-left:none}.mathrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}.math{font:italic 20px Georgia,serif}.result{font:normal 33px/1.2 Georgia,serif;margin:14px 0 7px;font-variant-numeric:tabular-nums}.result small{font-size:17px;color:var(--note)}.ruler{height:6px;background:#e0e3d9;border-radius:6px;position:relative;margin:10px 0 12px}.fill{background:var(--teal);height:100%;border-radius:inherit}.tick{position:absolute;top:-4px;height:14px;border-left:2px solid var(--red)}.examples{margin:18px 0 24px;display:flex;gap:8px;flex-wrap:wrap}details{margin:14px 0;border-top:1px solid var(--edge);padding:15px 0 2px}summary{cursor:pointer;color:var(--teal);font-size:16px;font-weight:600}details p{max-width:900px;font-size:15px;line-height:1.6;margin-top:10px}a{color:var(--teal);text-underline-offset:3px}footer{margin:27px auto;color:var(--note);font-size:10px}footer div{border:0;border-top:1px solid var(--edge);padding:17px 0;flex-wrap:wrap}#sideTest{background:#dfece2}#sideTest[hidden]{display:none}.hint kbd{font-family:inherit}.summaryNote{font-size:12px;color:var(--note)}
+@media(max-width:960px){main,header,footer{padding-left:22px;padding-right:22px}.lab{gap:22px;grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr)}.intro{gap:22px}.intro p{font-size:15px}.qgrid{gap:14px}.qgrid article+article{padding-left:16px}.matrix{gap:4px 10px;font-size:14px}.bar{gap:8px}.legend{gap:10px;font-size:12px}.read{flex-wrap:wrap;gap:3px}}
+@media(max-width:760px){main,header,footer{padding-left:16px;padding-right:16px}.intro,.lab,.qgrid{grid-template-columns:minmax(0,1fr)}.intro{margin:20px 0;gap:9px}.intro p{font-size:15px}.side{gap:14px}.stage svg{max-height:390px}.wave{padding:11px 12px 8px}.wave svg{max-height:96px}.hint{margin:0 12px 10px;font-size:10px}.bar{padding:12px 12px 0}.legend{font-size:11px}.legend i{width:15px}.stage button{font-size:11px;padding:6px 8px}.qgrid article+article{padding-left:0;border-left:0;border-top:1px solid var(--edge);padding-top:14px}.qgrid article{padding-right:0}.quantum{margin-top:25px}.result{margin-top:5px}.read b{font-size:13px}.read .cap{font-size:10px}header,footer{font-size:10px}h1{font-size:46px}.examples button{font-size:12px;padding:8px 9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.stage{print-color-adjust:exact;-webkit-print-color-adjust:exact}button,input{display:none!important}.lab,.qgrid{break-inside:avoid}body{background:white}.side{gap:6px}.stage svg{max-height:270px}.wave svg{max-height:82px}}
+</style></head>
+<body>
+<header><div><span>Obelisk &nbsp;/&nbsp; Special Otherness</span><span>Interactive plate</span></div></header>
+<main>
+<section class="intro"><h1>The missing <em>side</em></h1><p>Two lights on opposite sides produce the same front and back readings. Turn the sensor to find the difference. The same matrix tells us how much quantum coherence those two readings leave undecided.</p></section>
+<div class="lab">
+<figure class="stage">
+<div class="bar"><div class="legend"><span><i></i>Source +θ</span><span><i></i>Source −θ</span></div><button id="home">Reset view</button></div>
+<svg id="orbit" viewBox="0 0 740 445" role="img" aria-label="Two brightness traces above a reference circle, sharing their front and back heights. Drag or use arrow keys to rotate this view." tabindex="0"></svg>
+<figcaption class="hint"><span>Drag or use arrow keys to rotate</span><span>Height = brightness · radius = 1</span></figcaption>
+<div class="wave"><div class="read"><span class="cap">Live probe <span id="now">90°</span></span><span><b class="bright" id="plus"></b> &nbsp; / &nbsp; <b class="dark" id="minus"></b></span></div>
+<svg id="wave" role="img" viewBox="0 0 700 110" aria-label="Brightness as a function of body angle. Select a position to move the probe."></svg></div>
+</figure>
+<aside class="side">
+<section><div class="row"><span class="cap">01 &nbsp; Set the scene</span><button id="reset">Reset all</button></div>
+<label for="bearing">Source bearing ±θ <output for="bearing" id="theta"></output></label><input id="bearing" type="range" min="0" max="180" step="1" value="60">
+<label for="contrast">Contrast c <output for="contrast" id="contrastOut"></output></label><input id="contrast" type="range" min="0" max="1" step=".01" value="1">
+<label for="angle">Sensor phase φ <output for="angle" id="phase"></output></label><input id="angle" type="range" min="0" max="360" step="1" value="90">
+<div class="buttons"><button id="play">Play one turn</button><button id="front">Face front</button></div>
+</section>
+<section><div class="cap">02 &nbsp; Inspect the retained record</div>
+<table aria-label="Retained observations in the two possible worlds"><thead><tr><th>Direction</th><th class="pos">+θ</th><th class="neg">−θ</th></tr></thead>
+<tbody><tr><th>Front · 0°</th><td id="fa"></td><td id="fb"></td></tr><tr><th>Back · 180°</th><td id="ba"></td><td id="bb"></td></tr><tr id="sideTest" hidden><th>Left · 90°</th><td id="la"></td><td id="lb"></td></tr></tbody></table>
+<p>The graph shows both possibilities. Only the rows here reach the reader.</p>
+<div class="buttons"><button class="primary" id="restore" aria-pressed="false">Add the 90° reading</button></div>
+</section>
+<section aria-live="polite"><div class="cap">03 &nbsp; Decide</div><div class="status" id="decision"></div><p id="why"></p></section>
+</aside>
+</div>
+<section class="quantum">
+<div class="tag">A second reading of the same numbers</div><h2>What the two diagonal entries conceal</h2>
+<div class="qgrid">
+<article><h3>The state</h3><div class="mathrow"><span class="math">ρ<sub>±</sub> =</span><div class="matrix"><span id="d1"></span><span class="pos" id="off1"></span><span class="pos" id="off2"></span><span id="d2"></span></div></div><p>Each sign gives one real density matrix. Its diagonal is fixed by front and back. The off-diagonal entry carries the side.</p></article>
+<article><h3>Steering ambiguity</h3><div class="result"><span id="err"></span> <small>of full scale</small></div><div class="ruler"><div id="errBar" class="fill"></div><i id="errTick" class="tick"></i></div><p id="errText"></p></article>
+<article><h3>Coherence loss</h3><div class="result"><span id="loss"></span> <small>bits</small></div><div class="ruler"><div id="lossBar" class="fill"></div><i id="lossTick" class="tick"></i></div><p id="lossText"></p></article>
+</div>
+<div class="examples"><button data-scene="90,1,90">Opposite pure states</button><button data-scene="90,0,90">Same diagonal, mixed</button><button data-scene="0,1,90">One dark port</button><button data-scene="60,1,180">Blind phase</button></div>
+<p class="footnote">The red marks give the largest possible values from the original two readings. Adding the side test reduces uncertainty about direction. It leaves the state and its dephasing cost unchanged.</p>
+</section>
+<details><summary>How to read the geometry and reproduce the numbers</summary>
+<p>The circle labels sensor orientations. The two curves are the graphs of r<sub>±</sub>(φ) = 1 + c cos(φ ∓ θ) over that circle. The plotted height is a reading. No enclosing surface or spatial range is assumed. Under a complete uniform sweep both sources have the same brightness histogram. The live probe previews one angle and does not automatically change the stored record.</p>
+<p>Write x = c cos θ and y = c sin θ. The readings F = 1 + x and B = 1 − x fix both diagonal entries of M = 2ρ. Its off-diagonal entry is ±y. With u = (cos(φ/2), sin(φ/2)), r = uᵀMu. Positivity gives y² ≤ FB. The mirrored pair differs by 2y sin φ at the live probe. Its worst absolute error at the brighter-side question (left − right) / (F + B) is |y| with only F and B known. Allowing every compatible contrast raises the bound to √(FB).</p>
+<p>The two eigenvalues of ρ are (1 ± c)/2. Deleting its off-diagonal entries increases entropy by h₂(F/2) − h₂((1+c)/2) bits. The largest cost allowed by the original diagonal is h₂(F/2). For a diagonal Hamiltonian, actual dephasing at temperature T lowers the system’s free energy by this number of bits times k<sub>B</sub>T ln 2. That interpretation adds physical assumptions. The chart gives no energy cost for swimming.</p>
+</details>
+<details><summary>What researchers observed in a living cell</summary>
+<p>Under steady illumination, the phase relation between eyespot rotation and helical swimming changed in <em>Chlamydomonas</em> before its direction of travel reversed. During retreat the first and second half means were 4.54 ± 0.30 and 2.24 ± 0.44 radians. The whole approach mean was 1.89 ± 0.36. These are retrospective estimates from six cells. The toy model above uses a prescribed orientation and an ideal first harmonic. Its parameters were not fitted to those data. See <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12184369/">Wang and Tsang, Fig. 2</a>.</p>
+<p>The common algebra can be checked against the <a href="file:///Users/will/Developer/obelisk-v6/ObeliskV6/Analysis/Substrate/PairingSpace.lean">real pairing operator</a> and the <a href="file:///Users/will/Developer/obelisk-v6-wt/fusion-turn/README.md">sensor proof</a>. The biological application makes no claim of quantum fusion in a cell. Local source links require the original workspace.</p>
+</details>
+</main>
+<footer><div><span>Obelisk v6 &nbsp; / &nbsp; 12 December 2026</span><span>Dimensionless intensity &nbsp; · &nbsp; Base-2 entropy</span></div></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), fmt=(x,n=3)=>Math.abs(x)<.0000001?(0).toFixed(n):x.toFixed(n),set=(id,val)=>$(id).textContent=val;
+const PI=Math.PI,D=PI/180,mint='#65e6c4',coral='#ffa283',cream='#eaf6ec',muted='#85aaa9',gold='#ffda78';
+let az=38,tilt=31,saved=false,playing=false,start=0,raf=0,drag=null;
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v)),h=p=>p<=0||p>=1?0:-p*Math.log2(p)-(1-p)*Math.log2(1-p);
+const xy=p=>p.map(t=>t.toFixed(2)).join(' ');
+function path(points,col,width=1,dash='',op=1){return '<path d="M'+points.map(xy).join('L')+'" stroke="'+col+'" fill="none" stroke-width="'+width+'" stroke-opacity="'+op+'" stroke-linejoin="round" stroke-linecap="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>'}
+function dot(p,r,c,outline='none',w=0){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+c+'" stroke="'+outline+'" stroke-width="'+w+'"/>'}
+function label(p,s,c=cream,size=14,anchor='middle'){return '<text x="'+p[0]+'" y="'+p[1]+'" font-size="'+(innerWidth<520?size+4:size)+'" fill="'+c+'" text-anchor="'+anchor+'" dominant-baseline="middle" stroke="#112e34" stroke-width="4" paint-order="stroke">'+s+'</text>'}
+const grid=(n,fun)=>Array.from({length:n+1},(_,i)=>fun(2*PI*i/n));
+function orbit(x,y,p){
+  const yaw=az*D,t=tilt*D,scale=Math.min(1,199/(226*Math.sin(t)+116*Math.cos(t)));
+  const q=(a,z=0,r=1)=>[370+scale*226*r*Math.cos(a+yaw),222-scale*(226*r*Math.sin(a+yaw)*Math.sin(t)+116*(z-1)*Math.cos(t))];
+  let b='',marks='';
+  for(const r of [.25,.5,.75,1]) b+=path(grid(160,a=>q(a,0,r)),muted,r===1?1.5:.9,'',r===1?.8:.27);
+  for(let i=0;i<72;i++){
+    const a=i*PI/36;
+    b+=path([q(a,0,(i%18===0)?0:i%3===0?.947:.975),q(a)],muted,1,'',i%18===0?.52:.67);
+  }
+  for(let i=0;i<24;i++){
+    const a=2*PI*i/24,low=1+x*Math.cos(a)-Math.abs(y*Math.sin(a)),high=1+x*Math.cos(a)+Math.abs(y*Math.sin(a));
+    b+=path([q(a,0),q(a,low)],muted,1,'2 4',.44)+path([q(a,low),q(a,high)],muted,.85,'',.34);
+  }
+  for(const [a,title] of [[0,'F · 0°'],[PI/2,'L · 90°'],[PI,'B · 180°'],[3*PI/2,'R · 270°']]){
+    const p0=q(a),x0=p0[0]-370,y0=p0[1]-222-scale*116*Math.cos(t),v=q(a,0,1.08);
+    v[1]=clamp(v[1]+(y0>0?12:-12),16,430);
+    marks+=label(v,title,cream,15,Math.abs(x0)<65?'middle':x0>0?'start':'end');
+  }
+  b+=path(grid(180,a=>q(a,1)),muted,1,'2 5',.75);
+  const read=(a,sign)=>1+x*Math.cos(a)+sign*y*Math.sin(a);
+  for(const i of [1,-1]){
+    const points=grid(240,a=>q(a,read(a,i))),color=i===1?mint:coral;
+    b+=path(points,color,8,i===1?'':'8 7',.08)+path(points,color,3.8,i===1?'':'8 7');
+  }
+  for(const a of [0,PI]){
+    const pt=q(a,read(a,1));b+=path([q(a),pt],cream,1.8,'',.8)+dot(pt,6,cream,'#14383b',2);
+  }
+  if(saved){b+=path([q(PI/2,1-y),q(PI/2,1+y)],gold,3.3);for(const sign of [1,-1])b+=dot(q(PI/2,1+sign*y),9,'none',gold,2);}
+  const tip=q(p),pa=q(p,read(p,1)),pb=q(p,read(p,-1)),center=q(0,0,0);
+  b+=path([center,tip],gold,2)+dot(center,3,gold)+dot(tip,4,gold)+path([tip,q(p,Math.max(read(p,1),read(p,-1)))],gold,1.8,'4 5');
+  if(Math.abs(y*Math.sin(p))>1e-6)b+=dot(pa,6,mint,'#133238',2)+dot(pb,6,coral,'#133238',2);
+  else b+=dot(pa,7,gold,'#133238',2);
+  b+=path([[40,72],[40,172]],muted,1.2)+path([[36,78],[40,72],[44,78]],muted,1.2);
+  b+=label([40,56],'r(φ)',cream,15);
+  $('orbit').innerHTML=b+marks;
+}
+function wave(x,y,p){
+  const xyw=(a,sign)=>[21+656*a/(2*PI),45-33*(x*Math.cos(a)+sign*y*Math.sin(a))];
+  let b='';
+  for(let i=0;i<=4;i++){const v=21+i*164;b+=path([[v,8],[v,82]],muted,.8,'',.4)+label([v,99],(i*90)+'°',muted,13)}
+  b+=path([[21,45],[677,45]],muted,1,'4 5',.55);
+  for(let k of [1,-1])b+=path(grid(180,a=>xyw(a,k)),k===1?mint:coral,2.7,k===1?'':'7 6');
+  const a=xyw(p,1),c=xyw(p,-1);
+  b+=path([[a[0],5],[a[0],82]],gold,1.5);
+  if(Math.abs(a[1]-c[1])<.001)b+=dot(a,5,gold);else b+=dot(a,5,mint,'#0d2a31',1.6)+dot(c,5,coral,'#0d2a31',1.6);
+  $('wave').innerHTML=b;
+}
+function render(){
+  const theta=+$('bearing').value,contrast=+$('contrast').value,phase=+$('angle').value;
+  const t=theta*D,p=phase*D,x=contrast*Math.cos(t),y=contrast*Math.sin(t),F=1+x,B=1-x;
+  const u=1+x*Math.cos(p),l=y*Math.sin(p),sep=Math.abs(l),has=y>1e-9,err=saved?0:y,limit=Math.sqrt(Math.max(0,F*B)),maxLoss=h(F/2),loss=Math.max(0,maxLoss-h((1+contrast)/2));
+  set('theta',theta+'°');set('contrastOut',fmt(contrast,2));set('phase',phase+'°');set('now',phase+'°');
+  set('plus',fmt(u+l));set('minus',fmt(u-l));for(const id of ['fa','fb'])set(id,fmt(F));for(const id of ['ba','bb'])set(id,fmt(B));
+  set('la',fmt(1+y));set('lb',fmt(1-y));$('sideTest').hidden=!saved;
+  set('restore',saved?'Remove the 90° reading':'Add the 90° reading');$('restore').setAttribute('aria-pressed',saved);
+  set('decision',!has?'The profiles coincide.':saved?'The side is determined.':'Two sides still fit.');
+  set('why',!has?'Both sources give the same reading at every angle.':saved?'The stored side readings differ by '+fmt(2*y)+'. One extra comparison identifies the source.':sep<1e-8?'The live probe also sees a tie. At 90° the readings would differ by '+fmt(2*y)+'.':'The live probe separates the two readings by '+fmt(2*sep)+'. The stored pair still loses the sign.');
+  set('d1',fmt(F/2));set('d2',fmt(B/2));for(const id of ['off1','off2'])set(id,(has?'±':'')+fmt(y/2));
+  set('err',fmt(100*err,1)+'%');set('loss',fmt(loss));set('errText','Worst error on the normalized left–right difference for these two sources. Original bound '+fmt(100*limit,1)+'%.');
+  set('lossText','Entropy increase if the side term is erased. Both signs give the same cost. Original bound '+fmt(maxLoss)+' bits.');
+  for(const [id,value] of [['err',err],['loss',loss]])$(id+'Bar').style.width=(100*value)+'%';
+  for(const [id,value] of [['err',limit],['loss',maxLoss]])$(id+'Tick').style.left=(100*value)+'%';
+  orbit(x,y,p);wave(x,y,p);
+}
+function stop(){playing=false;cancelAnimationFrame(raf);set('play','Play one turn')}
+function frame(now){if(!playing)return;const next=(now-start)/8000; $('angle').value=Math.round(360*clamp(next,0,1));render();if(next<1)raf=requestAnimationFrame(frame);else stop()}
+$('play').onclick=()=>{if(playing){stop();return}playing=true;start=performance.now();set('play','Stop turn');raf=requestAnimationFrame(frame)};
+$('restore').onclick=()=>{saved=!saved;render()};
+function face(a){stop();$('angle').value=a;render()}
+function home(){az=38;tilt=31;render()}
+function scene(t,c,a){saved=false;$('bearing').value=t;$('contrast').value=c;face(a)}
+$('home').onclick=home;$('reset').onclick=()=>{home();scene(60,1,90)};$('front').onclick=()=>face(0);
+for(const b of document.querySelectorAll('[data-scene]'))b.onclick=()=>scene(...b.dataset.scene.split(','));
+for(const id of ['bearing','contrast','angle'])$(id).oninput=()=>{stop();render()};
+$('orbit').onpointerdown=e=>{drag=[e.clientX,e.clientY,az,tilt];$('orbit').setPointerCapture(e.pointerId)};
+$('orbit').onpointermove=e=>{if(!drag)return;az=drag[2]-(e.clientX-drag[0])*.45;tilt=clamp(drag[3]+(e.clientY-drag[1])*.29,10,61);render()};
+$('orbit').onlostpointercapture=()=>drag=null;$('orbit').onpointerup=()=>drag=null;
+$('orbit').onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();az+=e.key==='ArrowLeft'?8:e.key==='ArrowRight'?-8:0;tilt=clamp(tilt+(e.key==='ArrowDown'?4:e.key==='ArrowUp'?-4:0),10,61);render()};
+$('wave').onpointerdown=e=>{const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform($('wave').getScreenCTM().inverse());face(Math.round(360*clamp((pt.x-21)/656,0,1)))};
+render();
+</script></body></html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>64 possible pair rules</title>
+<style>
+body{margin:0;background:#0c1725;color:#f2f6fc;font:16px/1.48 system-ui}main{max-width:850px;margin:auto;padding:24px}h1{font:normal 36px Georgia;margin:4px 0}p{color:#c5d5e3}button{background:#183147;color:inherit;border:1px solid #678299;padding:10px;border-radius:6px;cursor:pointer;font:inherit}button[aria-pressed=true]{background:#93efcb;color:#0f253a}nav{display:flex;flex-wrap:wrap;gap:8px}svg{display:block;width:100%;max-height:66vh;touch-action:none;cursor:grab}b{color:#93efcb}output{display:block;margin-top:16px}
+</style><main><h1>Which pairs produce a third charge?</h1>
+<p>Each point is a complete rule. Its three coordinates specify the outputs on the pairs (1,2), (1,3) and (2,3). Charges 1, 2 and 3 are active. Zero is silent.</p>
+<nav><button>All 64</button><button>Probe test</button><button>Active</button><button>Varying</button></nav>
+<output aria-live="polite"></output>
+<svg id="plot" viewBox="-260 -260 520 520" role="img" aria-label="Rotatable space of possible tables"></svg>
+<p>Drag to rotate. Select a point to see its three outputs. The gold point is XOR. Green points pass the selected tests. Dim points fail.</p>
+<div id="desc"></div></main>
+<script>
+const plot=document.querySelector('svg'),buttons=[...document.querySelectorAll('button')],R=[]
+let angle=.62,tilt=.36,stage=2,pick=[3,2,1],start
+for(let x=0;x<4;x++)for(let y=0;y<4;y++)for(let z=0;z<4;z++){
+ const a=[x,y,z],same=x===y&&y===z
+ const good=same||((x^3)===(y^2)&&(y^2)===(z^1))
+ R.push({a,k:!good?0:a.includes(0)?1:same?2:3})
+}
+function draw(){
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===stage))
+ const pt=a=>{let [x,y,z]=a.map(t=>(t-1.5)*75),w=x*Math.sin(angle)+y*Math.cos(angle)
+ return [x*Math.cos(angle)-y*Math.sin(angle),w*Math.sin(tilt)-z*Math.cos(tilt),w*Math.cos(tilt)+z*Math.sin(tilt)]}
+ let svg=''
+ for(let i=0;i<3;i++){
+ const u=[0,0,0],v=[0,0,0];v[i]=3.5
+ let [x,y]=pt(u),[s,t]=pt(v)
+ svg+='<line x1="'+x+'" y1="'+y+'" x2="'+s+'" y2="'+t+'" stroke="#7292ad"/><text x="'+s+'" y="'+(t-10)+'" fill="#ddd" text-anchor="middle" font-size="14">'+['(1,2)','(1,3)','(2,3)'][i]+'</text>'
+ }
+ for(let {a,k} of [...R].sort((a,b)=>pt(a.a)[2]-pt(b.a)[2])){
+ let [x,y,z]=pt(a),ok=k>=stage
+ svg+='<circle data-a="'+a+'" cx="'+x+'" cy="'+y+'" r="'+((ok?9:4)*(1+z/620))+'" fill="'+(k===3?'#ffbd63':ok?'#93efcb':'#3a5269')+'" stroke="'+(String(a)===String(pick)?'#fff':'none')+'"><title>'+a+'</title></circle>'
+ }
+ plot.innerHTML=svg
+ document.querySelector('output').innerHTML='<b>'+R.filter(r=>r.k>=stage).length+' rules remain.</b> '+['Pair order is ignored.','Holding one input fixed, equal readings at a probe must yield equal output readings there.','Require a nonzero output on every pair as well.','Also require at least two different outputs.'][stage]
+ document.querySelector('#desc').textContent='Selected table   '+pick.map((v,i)=>['(1,2)','(1,3)','(2,3)'][i]+' → '+v).join('   ·   ')
+}
+buttons.forEach((b,i)=>b.onclick=()=>{stage=i;draw()})
+plot.onpointerdown=e=>{if(e.target.dataset.a)pick=e.target.dataset.a.split(',');start=[angle,tilt,e.clientX,e.clientY];plot.setPointerCapture(e.pointerId);draw()}
+plot.onpointermove=e=>{if(start){angle=start[0]+(e.clientX-start[2])/135;tilt=start[1]+(e.clientY-start[3])/135;draw()}}
+plot.onlostpointercapture=()=>start=null
+draw()
+</script></html>

@@ -1,0 +1,21 @@
+ObeliskV6.Analysis.Memory.FourStateSixty.polygon_iff (a : ℝ) (ha : 0 ≤ a) :
+  FourStateOperationalBridge.BoundedPolygonN 4 (FourStateSquareSixty.gates a)
+      (FourStateOperationalBound.diamond (1 / 2)) ↔
+    3 * a ^ 2 ≤ 2
+'ObeliskV6.Analysis.Memory.FourStateSixty.polygon_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ObeliskV6.Analysis.Memory.FourStateSixty.short_records_iff (a : ℝ) (ha : 0 ≤ a) :
+  FourStateRecords.ShortRecords (FourStateSquareSixty.gates a) (1 / 2) ↔ 3 * a ^ 2 ≤ 2
+'ObeliskV6.Analysis.Memory.FourStateSixty.short_records_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ObeliskV6.Analysis.Memory.FourStateSixty.all_records_iff (a : ℝ) (ha : 0 ≤ a) :
+  FourStateRecords.AllRecords (FourStateSquareSixty.gates a) (1 / 2) ↔ 3 * a ^ 2 ≤ 2
+'ObeliskV6.Analysis.Memory.FourStateSixty.all_records_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ObeliskV6.Analysis.Memory.FourStateSixty.five_le_of_short_records (a : ℝ) (ha : 0 ≤ a) (h : 2 < 3 * a ^ 2) {n : ℕ}
+  (D : FourStateRecords.Device n) (hD : D.Valid)
+  (he :
+    ∀ w ∈ FourStatePolygon.shortWords,
+      ∀ (i : Fin 2) (s : Fin 4),
+        D.prob w i s = FourStateRecords.targetProb (FourStateSquareSixty.gates a) (1 / 2) w i s) :
+  5 ≤ n
+'ObeliskV6.Analysis.Memory.FourStateSixty.five_le_of_short_records' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
