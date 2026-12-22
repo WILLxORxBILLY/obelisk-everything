@@ -1,6 +1,6 @@
 import re
 RULES=[
-('Conversations and recovery',r'recovery-MASTER|/conversation|/sessions$|Downloads/?$|older-index|exports-obelisk|claude-science-obelisk|session-export|repo-Obelisk_real|recovery-2026|Recovery-Export|recovery-export|Grand-Recovery|session-|local/\.codex|supplement/\.codex'),
+('Conversations and recovery',r'recovery-MASTER|recovery-additions|/conversation|/sessions$|Downloads/?$|older-index|exports-obelisk|claude-science-obelisk|session-export|repo-Obelisk_real|recovery-2026|Recovery-Export|recovery-export|Grand-Recovery|session-|local/\.codex|supplement/\.codex'),
 ('.obl language',r'\bobl[-_]|obl-foundations|/[Ll]anguage|language-|word-|silent-seed|system-design|rust-lean|house-29203|fundamental-9d|four-distinctions|port-contact|expression_session|session_c_0b90'),
 ('P vs NP and computation cost',r'pnp|hc4|complexity|Complexity|execution|Execution|Computation|computation|odd-routing|bsd-|riemann'),
 ('Outside open problems and papers',r'v6-wt/(prior-art)|em-|em_p7|open-probs|24cell|dhr|resolvability|fermionic|info_degradable|pauli_quadrics|phantom|qldpc|quadratic_ecc|sporadic|fourth.moment|lane\d|lowrank|closure$|corner|entangled-d4|one-dimensional-span|c76|session_complete_dossier|wave8|v7-ship|palomar|paper|b03a|frontier-|programs|alpha-traj|obelisk-(audit|coverage|final|integrated|ios|results|revised|reductions|foundations-recheck)|Pass62|public-record-magic|seven-mode|Seven-Mode|higher-frontier|local-paper|cone3d|echo-rigid|beta-spec|multi-cut|frontier'),

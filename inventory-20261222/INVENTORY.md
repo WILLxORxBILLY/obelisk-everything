@@ -3,7 +3,7 @@
 Agent-written, 2026-12-22. Nothing collected was moved, renamed, merged or deleted. No script from the collected material was run and no proof was rechecked.
 
 - `PROPOSED-LAYOUT.md`: the layout for Billy to react to
-- `items.csv`: 1,060 rows, one per folder, study or zip, with topic, date, size and overlap
+- `items.csv`: 1,062 rows, one per folder, study or zip, with topic, date, size and overlap
 - `exact-duplicates.csv`: every group of files with identical content
 - `tools/`: the scripts that made the lists, so they can be run again when more material arrives
 
@@ -11,15 +11,15 @@ Agent-written, 2026-12-22. Nothing collected was moved, renamed, merged or delet
 
 | Check | Result |
 |---|---|
-| Latest `main` | Pulled twice. The second pull brought one new commit, the newer Codex recovery files (`3c7c332e`). |
+| Latest `main` | Pulled three times. The later pulls brought two newer sets of Codex recovery files (`3c7c332e`, `243185ca`). |
 | Disk space | 53 GB free at the start, enough. |
-| `./rejoin.sh` | All 5 files stored in pieces were rebuilt and passed. |
+| `./rejoin.sh` | All 6 files stored in pieces were rebuilt and passed. |
 | Checksum lists | Every listed file that is here matches, including both lists that came inside the research and observatory repos. One listed file is absent on purpose: the older copy of the Codex zip in `drive-obelisk`. The files under `.git` in the research preview match under their new name, `dot-git`. |
 | Zips | All opened in a scratch folder outside the repo, including zips inside zips. One Mac system leftover inside the Meridian zip could not be opened; it is not content. |
 
 ## Size
 
-56,887 files, plus 47,543 more inside zips and other compressed files. Identical zips were opened once.
+56,889 files, plus 53,567 more inside zips and other compressed files. Identical zips were opened once.
 
 ## What is here, newest first
 
@@ -53,12 +53,12 @@ Topics were assigned by folder names and titles, not by reading every study. Tre
 | Otherness and first principles | 139 |
 | Outside open problems and papers | 127 |
 | Earlier versions of the model | 114 |
-| Memory, records and recovery of information | 98 |
+| Memory, records and recovery of information | 95 |
 | Gravity and charge | 59 |
 | P vs NP and computation cost | 54 |
 | .obl language | 45 |
 | Whole-picture notes and reviews | 41 |
-| Conversations and recovery | 36 |
+| Conversations and recovery | 41 |
 | Observatory (background only) | 36 |
 | Lean proof base (v6 to v7) | 25 |
 | Apps and local tools | 18 |
@@ -83,7 +83,7 @@ For this effort the latest counts as the greatest.
 
 | Newer | Older |
 |---|---|
-| `codex-recovery-additions` read together with the 1.4 GB zip | the 1.4 GB zip alone. Only three index files changed; the rest is new. |
+| `new-in-3.26GB-version.zip`, read together with the other two recovery zips | the 1.69 GB additions, then the 1.4 GB zip. Each time only three index files changed; the rest is new. |
 | Survey version 3 | versions 1 and 2 |
 | `repo-obelisk-v6` (Dec 15) | the MacBook's v6 (Dec 10): 1,434 of its 1,550 files are the same, 116 changed later, none is missing from the newer copy |
 | `repo-obelisk-theory` (Nov 18) | `obelisk-theory-main.zip` on the MacBook, which still has 98 files found nowhere else |
@@ -103,7 +103,7 @@ Three cautions:
 
 - **Most of the October raw record.** `repo-Obelisk_real` here is only the catalog. The record itself (176,178 entries by its own count) is in 18 download files, about 8 GB, attached to that GitHub repo, and those were not copied. This was not in the collection log.
 - **On the Mac mini:** v8, most of the v7 source, `obelisk-core-frozen`, `qntm-oblsk`, the working folders and `open-probs`. Partial v7 copies are in the research portfolio and the observatory.
-- **On the MacBook only:** `obelisk-v2`, the full 1.69 GB recovery zip (its contents are all here), and the two older zips.
+- **On the MacBook only:** `obelisk-v2`, the full 1.69 GB and 3.26 GB recovery zips (their contents are all here), and the two older zips.
 - **On GitHub only:** repo history, other branches, and the archived `obelisk` repo.
 - **Seven app zips:** `Obelisk-Local` 1.0.0 to 1.6.0. Only their checksum files are here.
 - **226 sources the research portfolio lists but did not copy.** 102 are Codex session files.
@@ -111,7 +111,7 @@ Three cautions:
 
 **Cut off or incomplete**
 
-- **Codex recovery:** 329 of 891 breaks between screens are still open, by its own count. It also says the 114-page Living Expression and later 179-, 243- and 271-page reports were not recovered.
+- **Codex recovery:** 177 of 891 breaks between screens are still open, by its own count (version of 08:42 CST, Dec 22; it was 329 an hour earlier). Its earlier notes also say the 114-page Living Expression and later 179-, 243- and 271-page reports were not recovered.
 - **.obl and portfolio conversations** stop at about 6:40 PM Central on Dec 20.
 - **Two outside papers are cut-off PDFs:** `2609.37699.pdf` and `2612.02613.pdf`, in the portfolio's `obelisk-alpha-trajectory-20261220/sources`.
 - **Five Google Docs shortcuts** hold no text. The text versions are in the matching zip.

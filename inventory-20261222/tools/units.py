@@ -19,7 +19,7 @@ def unit(p,cont):
     a=q.split('/'); t=a[0]
     if cont:
         c=cont.split('!')[0]
-        if 'recovery-MASTER' in c or 'new-in-1.69GB' in c:
+        if 'recovery-MASTER' in c or 'new-in-' in c:
             return c+'!'+(cont.split('!')[1] if '!' in cont else p).split('/')[0]
         return c if c.lower().endswith(('.zip','.tar','.tgz','.tar.gz')) else None
     if len(a)==1: return None
