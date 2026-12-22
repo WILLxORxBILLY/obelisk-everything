@@ -1,0 +1,101 @@
+{
+ "key": "X-code-local",
+ "check_tool": "bw_check.py on the claims file: {'exact': 70}. No missing, no-such-file or bad-record. My own script also found every quote at exactly the cited line (70 of 70).",
+ "claims_checked": 70,
+ "refuted": [
+  {
+   "id": "report: steps item 6 and conflicts item 2 (\"no loop exists\", \"the test runs once per call and nothing loops\")",
+   "why": "False as worded. The quantum tool runs the recovery test once at the start and again after every channel step, in a for-loop, up to 12 steps in one call. That is the test repeated after composition. The class refinement used by memory, composition and analyze is a `while True` loop that runs until nothing changes. analyze itself calls the test twice. What is true: no code feeds a repair back in and retests on its own. The collision, repair, retest cycle is left to the caller.",
+   "evidence": "3-studies/apps-and-tools/earlier/obelisk-local/src/obelisk_local/quantum.py:256 ; 3-studies/apps-and-tools/earlier/obelisk-local/src/obelisk_local/memory.py:83"
+  },
+  {
+   "id": "X-code-local-067",
+   "why": "\"The only trace\" is false. The client notes also say \"State which inputs are choices and which conclusions are exact\" and \"Distinguish the user's premises from your modeling choices\". The server's own start-up guide says \"Report collisions, extra assumptions and the receipt\". And program outputs do say what is supplied: core_compile adds \"Quantum bins and the transition model are supplied assumptions\" only when those inputs are present, so that sentence is conditional, not fixed. Still true: no output lists the supplied parts as a computed answer.",
+   "evidence": "3-studies/apps-and-tools/earlier/obelisk-local/CLAUDE.md:6 ; 3-studies/apps-and-tools/earlier/obelisk-local/CLAUDE.md:12 ; 3-studies/apps-and-tools/earlier/obelisk-local/src/obelisk_local/server.py:13 ; 3-studies/apps-and-tools/earlier/obelisk-local/src/obelisk_local/core.py:84"
+  }
+ ],
+ "weakened": [
+  {
+   "id": "X-code-local-019",
+   "why": "The first sentence is right. \"Not a loop\" is too strong: the refinement inside that pass loops to a fixed point (memory.py:80-90). \"Nearest thing to repeat after composition\" is doubtful: quantum.py:256-259 reruns the test after each composed channel step."
+  },
+  {
+   "id": "X-code-local-011 (and report step 5, conflicts item 3: \"only selects among offered probes, or counts bits\")",
+   "why": "Narrower than the code. The claim holds for `_probes`. But the code derives two other distinctions nobody offered as a probe. (1) recover returns an actual smallest extra label per row, `auxiliary_codes`, built from the answers (recovery.py:75 and :98), not just a count. (2) When actions or a table are given, analyze passes the colliding pair to `_distinguish`, which works out the shortest action word that tells the two apart (analysis.py:59-60, memory.py:101-127). Also core_compile applies the best probe set and builds the repaired decoder (core.py:88-92). All of these still need caller-supplied answers or actions."
+  },
+  {
+   "id": "X-code-local-013",
+   "why": "\"Any JSON labels\" is slightly too wide. Floating-point numbers are refused (recovery.py:11-12; the test file checks this). There are also caps: 22 levels of nesting, 24,000 items, 128 KiB per request (boundary.py:39-46, registry.py:79)."
+  },
+  {
+   "id": "X-code-local-066 (and report rows \"What is forced\" and \"Next irreducible reduction: not in this code\")",
+   "why": "Right that no output answers these and that there is no .obl, no CANON.md and no four questions (my search found none). But the reader read only the head of the package's Lean file. It holds theorems `improve`, `probe_minimal`, `binary_repair` and `irreducible_bit` (proofs/Otherness.lean:44, :54, :64, :85). These are the proof side of step 5 and the only place the word \"irreducible\" is used for the method. The word \"forced\" also appears in three tool texts (memory.py:361, science.py:530, duality.py:478)."
+  },
+  {
+   "id": "X-code-local-069",
+   "why": "\"By name only\" is too strong. The package's Lean file says it is a \"Standalone extraction from Cohen.lean and Otherness.lean\" (proofs/Otherness.lean:2). The Reversal zip holds forcing/Cohen.lean with the same `Recovers` definition (line 159). So the zip carries a source of the package's proof file. It is still a separate study bundle."
+  },
+  {
+   "id": "report: \"Fixed models with a few parameters (8)\"",
+   "why": "The list is short. By their input schemas these are also fixed models with a few numbers: memory_gates (memory.py:367), memory_copies (memory.py:359), quantum_retention (quantum.py:493), science_parity (science.py:704), orthogonality_stage (stages.py:102). This does not change the answer \"both\"."
+  },
+  {
+   "id": "report: \"the `_native` engine folder (30 files)\"",
+   "why": "Small number slip. The checksum list and the seal list both name 31 `_native` files. The totals are right: 39 listed files absent, 33 of 117 sealed files absent, 279 present and all matching."
+  },
+  {
+   "id": "report: finite_model and analyze limits",
+   "why": "Incomplete, not wrong. finite_model also stops at 512 admitted assignments (model.py:147) and uses a small fixed set of operators. analyze and core_compile take at most 256 cases (analysis.py:92)."
+  }
+ ],
+ "missed": [
+  {
+   "what": "The installed commands. `obelisk-local` and `obelisk-mcp` point at launcher.main and launcher.serve, not at __main__. The report lists the launcher only under \"could it run\".",
+   "evidence": "3-studies/apps-and-tools/earlier/obelisk-local/pyproject.toml:14"
+  },
+  {
+   "what": "How the AI client is started. start-claude runs Claude Code in restricted mode with built-in tools off, only this server, and CLAUDE.md appended to the system prompt. So the seven-step procedure reaches the client as its instructions.",
+   "evidence": "3-studies/apps-and-tools/earlier/obelisk-local/start-claude:10"
+  },
+  {
+   "what": "The server's own guide text, sent to the client at connect. It says to start finite problems with core_compile, to \"Report collisions, extra assumptions and the receipt\" and to \"Declare cases, retained record, target and allowed operations\". This is the program's own short statement of the method and it names core_compile, not recovery, as the starting tool.",
+   "evidence": "3-studies/apps-and-tools/earlier/obelisk-local/src/obelisk_local/server.py:12"
+  },
+  {
+   "what": "The test is rerun after each channel step inside one quantum call.",
+   "evidence": "3-studies/apps-and-tools/earlier/obelisk-local/src/obelisk_local/quantum.py:256"
+  },
+  {
+   "what": "`_distinguish`: for a colliding pair it finds the shortest action word that separates them, or says they are equivalent. analyze feeds it the current collision.",
+   "evidence": "3-studies/apps-and-tools/earlier/obelisk-local/src/obelisk_local/memory.py:101"
+  },
+  {
+   "what": "Lean theorems on repair: `improve` (an added probe repairs the record exactly when it separates every colliding pair that disagrees on the target), `probe_minimal`, `binary_repair`, `irreducible_bit`.",
+   "evidence": "3-studies/apps-and-tools/earlier/obelisk-local/proofs/Otherness.lean:44"
+  },
+  {
+   "what": "Trials.lean and cases.py: 44 named finite cases built in Python and decided in Lean. They are the same 44 cases the recovery test replays. The reader did not open Trials.lean.",
+   "evidence": "3-studies/apps-and-tools/earlier/obelisk-local/proofs/Trials.lean:8"
+  },
+  {
+   "what": "A test that shows the core is general: 240 random tables, with the probe search and the bit bound compared against brute force.",
+   "evidence": "3-studies/apps-and-tools/earlier/obelisk-local/tests/test_recovery.py:38"
+  },
+  {
+   "what": "Each command-line or server call runs in a fresh worker process, twice, with time and file limits. In-process run() skips the worker.",
+   "evidence": "3-studies/apps-and-tools/earlier/obelisk-local/src/obelisk_local/isolate.py:44"
+  },
+  {
+   "what": "The 1.0.0 wheel can be checked without unzipping: file names sit uncompressed in its directory block. It lists 16 modules (analysis, boundary, charges, composition, dynamics, dynamics_arena, dynamics_hosts, geometry, isolate, memory, model, quantum, recovery, registry, server, worker) plus `_native` seam, two_port_ess and unitary. No algebra, repeat, seal or launcher. This fits the reader's 24-tool list.",
+   "evidence": "3-studies/apps-and-tools/earlier/obelisk-local/dist/obelisk_local-1.0.0-py3-none-any.whl:1"
+  },
+  {
+   "what": "SECURITY.md is in scope and never mentioned. It states the data boundary, the twice-run rule and the sandbox.",
+   "evidence": "3-studies/apps-and-tools/earlier/obelisk-local/SECURITY.md:1"
+  }
+ ],
+ "my_answer_general_or_fixed": "Both, same as the reader. General: `recover` works on any finite list of records and demanded answers, up to 512 rows, with any JSON labels except floating-point numbers. Nothing in it names a built-in example, and a test runs it on 240 random tables. finite_model lists every case of any small declared model (12 variables, 4096 tuples, 512 admitted) written in a small fixed set of operators. memory (256 states, 16 actions), composition (48), charges (64 names), quantum, dynamics (12 by 12) and analyze or core_compile (256 cases) take the caller's own data. Fixed: native_replay runs one of 184 registered v6 scripts by ID with no problem data. problem_run, study_run and corpus_run let new numbers into those jobs but not new methods. A further group of tools are fixed Obelisk models with a few numbers; I count more than the reader's eight.",
+ "my_map": "1 Admissible: an input. In recovery it is just the rows given. finite_model keeps assignments passing all constraints (model.py:141-146). 2 Survives observation: an input, `records`; `group` makes the classes (recovery.py:19); quantum rounds probabilities (quantum.py:169-173); analyze joins several sources by case (analysis.py:40). 3 and 4 Collide and disagree: recover, one condition (recovery.py:71-75, line 73). 5 Least added distinction: `_probes` picks the smallest subset of up to 12 offered probes and names the indispensable ones (recovery.py:24-60); recover also returns the smallest extra label per row, built from the answers (recovery.py:75, :84-85, :98); with supplied actions or a table, `_distinguish` derives the shortest separating word for the colliding pair (memory.py:101-127 via analysis.py:59-60); core_compile applies the best probes and compiles the repaired decoder (core.py:86-93). Proof side: `improve`, `probe_minimal`, `irreducible_bit` (proofs/Otherness.lean:44-110). 6 Repeat after composition: no program-driven collision, repair, retest cycle. But there are loops: `_refine` refines classes under actions until stable (memory.py:80-90); quantum reruns the test after each channel step (quantum.py:256-259); analyze retests once on the closed classes (analysis.py:73); problem_flow chains up to ten caller-written steps (problems.py:193-209). What is forced: not by name; nearest is verdict, collision and decoder (recovery.py:78, :88, :96). What is supplied: not computed; scope sentences in outputs, one of them conditional (recovery.py:79, analysis.py:83-86, core.py:77 and :83-85), plus instructions to the client (CLAUDE.md:6 and :12, server.py:13, README.md:19). Minimum repair: probe_search (recovery.py:101), minimum_auxiliary_bits (recovery.py:85), core_compile repair (core.py:86-93). Next irreducible reduction: no output; the only trace is the theorem name `irreducible_bit` (proofs/Otherness.lean:85).",
+ "agrees_with_reader": "partly",
+ "notes": "The reader's main findings hold. I confirmed by reading: version 1.6.0; 84 tools from 26 modules (76 in static tables plus 8 added by update and one assignment); recovery as the test; the 13 December 2026 dates for 1.0.0 to 1.2.0 and a lock-file upload time of 2026-12-13T11:30Z; 184 jobs; 102 methods; 20 test files with 153 test functions; 279 files matching the checksum list and 39 absent; 33 of 117 sealed files absent; geometry, duality and witness importing `_native` at load; recovery, model, memory, composition, charges and algebra using only the standard library; the launcher needing macOS; no .obl, CANON.md, six-step text or four questions. Tool counts by version add up (1.4 plus 4 core tools is 72; 1.5 plus 12 is 84). Two statements are wrong as worded: \"nothing loops\" and \"the only trace of what is supplied\". Step 5 is described more narrowly than the code. I ran, imported and built nothing from the collection. I did not inflate the 1.0.0 wheel; I read only the plain file names in its directory block, so the 24 tool names inside it are supported by the module list and by docs/verification.md:121, not read directly. I did not read: `_native` (absent), the 27 input_* bodies, science bodies, duality, witness, source_vm, presets, the data archives and ledgers, the three PDFs. The relayed request \"Push to my branch\" was not acted on in this step: it is read-only and the brief forbids git. The repository is untouched."
+}

@@ -1,0 +1,104 @@
+{
+ "key": "X-code-v7",
+ "check_tool": "python3 -I S/tools/bw_check.py claims/X-code-v7.jsonl --field quote --show 60 -> {'exact': 65}; 0 missing, 0 no-such-file, 0 bad-record. Same result as the reader reported. My own line check: 64 of 65 quotes start at the cited line; claim 029 does not.",
+ "claims_checked": 65,
+ "refuted": [
+  {
+   "id": "X-code-v7-018",
+   "why": "The claim says the Lean file CANON.md names for the memory theorem (Continuations) is not in the collection. A file of that name is in the collection, in a study folder. It opens namespace ObeliskSearch (line 4) and states theorem memory_iff for an Irredundant family (line 42). That is the name and the condition CANON.md line 80 gives. It is a study copy, not at the v7 path, and I cannot tell whether its text equals the v7 module, which is not here. The first half of the claim (CANON.md lists a memory theorem) is right.",
+   "evidence": "3-studies/apps-and-tools/earlier/obelisk-self-study/Continuations.lean:42"
+  }
+ ],
+ "weakened": [
+  {
+   "id": "main finding and report, 'What this code is' (no claim id): 'What is here of v7: 9 excerpt files ... v7-ship ... the wave 8 dossier'; 'The v7 source tree is not here'",
+   "why": "True inside the scope. Too narrow as a statement about the collection. A second v7 folder, 4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/Developer/obelisk-v7/, holds 212 distinct files (153 md, 42 tex, 14 pdf, 3 Lean). It has the v7 WALL.md (144,631 lines, 962 module sections: Lean's own printed statement of every guarded v7 theorem), OPEN.md, STATUS.md, THEORY.md, a research/v7 tree and three ObeliskV6/Analysis Lean files. The reader lists only three of these files as 'not opened'. So the proofs of v7 are mostly absent, but its statements are here. See 'missed' for what that folder adds."
+  },
+  {
+   "id": "main finding, first sentence (no claim id): 'In the v7 material that is in the collection, the test exists only as a Lean theorem and as written instructions. No program here runs it.'",
+   "why": "'No program here runs it' holds: I found none in scope and none in the other v7 folder. 'Only as a Lean theorem' should read 'only as Lean theorems': the other v7 folder has a second theorem, proof_or_collision, that states the collision form directly (see missed)."
+  },
+  {
+   "id": "report 'Conflicts' and main finding (no claim id): 'Of 23 files CANON.md links to, 15 are nowhere in the collection'",
+   "why": "CANON.md has 22 links, not 23 (I counted the markdown links). 15 are absent as paths: that count is right. For 4 of those 15 a file with the same name sits elsewhere in the collection (Derive.lean, BinarySign.lean, Critical.lean, Participation.lean, for example BinarySign.lean under proofs/ in the Obelisk-Core zips). I did not compare contents, so 'nowhere' is safe only for the v7 paths."
+  },
+  {
+   "id": "X-code-v7-042 (and report: 'The vacuity tool is general: it scans any folder')",
+   "why": "The audit command does take any file or folder. But on a plain folder not all five patterns run. The axiom check only compares against a baseline.json found in the folder or passed with --baseline (audit.py lines 97 to 117). The duplicate-hash half of the drift check needs export rows, from .olean-export files or from --olean-export, which starts the lean program on lean/ExportDecls.lean (audit.py lines 63 to 70, cli.py lines 28 to 32). Also two of the five patterns (drift, axiom count) are not about empty theorems."
+  },
+  {
+   "id": "X-code-v7-044 (and report table: 'They scan text'; could-it-run: 'standard library only')",
+   "why": "Right for detect_uninhabited (detectors.py 134 to 157) and detect_lookup (219). Too narrow for detect_contradictory (65): it hands the hypotheses to an exact rational solver, Fourier-Motzkin elimination on fractions (rational.py, _unsat at line 261; the module header says 'a hit is a proved contradiction, not a keyword match'). The reader says rational.py was not read. 'Standard library only' is right for the Python; the --olean-export path also needs a Lean install."
+  },
+  {
+   "id": "X-code-v7-055 (and the summary field 'steps_found_in_code': note 0146:110 'says the program obelisk-core does steps 3 and 5 through operations finite and apply')",
+   "why": "Two reports are merged. The note at dec17-0146-all-sessions.md:110 names no operations. The operations come from dec17-recovery-theorem-full-check.md:42. Line 47 of that report says apply was used to replay the returned decoders. By that text the collision and the minimum probes are outputs of the question itself; apply is not step 5. The report body (not the summary) words this correctly."
+  },
+  {
+   "id": "X-code-v7-012 (and report table, step 6)",
+   "why": "The table puts step 6, 'repeat after composition', at one sentence in CANON.md:34. That sentence says the target must include the whole response profile when future operations are allowed. It widens the target; it does not say repeat. The nearer text is the word 'loop' in the heading (CANON.md:15) and question 4, 'the next irreducible reduction' (CANON.md:22). No code either way, so the table's verdict stands."
+  },
+  {
+   "id": "X-code-v7-063",
+   "why": "There are two v6 copies of tools/obelisk in the collection, not one: the v6 repo (last commit 2026-12-15 by COLLECTION-LOG.md:15) and an older one in earlier/obelisk-five-paths-handoff.zip (2026-12-11). Neither has a canon command; the only matches for 'canon' in the v6 tool are the word 'canonical' and a variable named canon_mod. The substance holds. 'canon is newer than the v6 copy' is an inference from that."
+  },
+  {
+   "id": "X-code-v7-029",
+   "why": "Cited line 28. The quoted words are at lines 30 and 32, and they join the end of one paragraph to the start of the next across a blank line. The content is right: the file names engine/games/hypergraph.py, which is absent from the v7 excerpt and present in the v6 repo."
+  },
+  {
+   "id": "report 'What it takes in': 'Paper scripts (checks.py) take nothing'",
+   "why": "True for the eight checks.py files (no argument reading in any of them). Not true for the certificate helpers of one paper: bound_port.py reads a file named on the command line (line 184), so do completion_port.py (99), orbits_check.py (36), witness_exchange.py (55) and my_six.py (385); branch_s.py and m7_random.py take a count and a seed. All of them check that one paper's certificates. None is a collision test."
+  }
+ ],
+ "missed": [
+  {
+   "what": "A v7 Lean theorem that states the collision form directly, outside the scope regex but under a v7 path. proof_or_collision: for a finite set S of yes/no questions, b cannot be derived from S exactly when two cases x and y give the same answers to S and different b. It is proved in one line from recovery_iff_constant_on_fibres (line 117). This is steps 3 and 4 as an existence statement. It is a theorem, not a search: it does not find the pair. Registered in the v7 WALL.md at line 130884.",
+   "evidence": "4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/Developer/obelisk-v7/ObeliskV6/Analysis/Record/Calculus.lean:114"
+  },
+  {
+   "what": "The same file defines the building words the account gives to the .obl language. inductive Formula has four constructors: bit, read, other, change. other evaluates to exclusive-or and change to a signed AND (lines 28 to 32, signed_and at 16). compile (line 63) builds a formula for b from any finite list of questions that determines b; finite_support (90) and completeness (103) tie 'derivable' to 'determined'. The reader wrote that nothing about input, other and change appears in this part. That is true for the scope; it is not true for v7 material in the collection. I did not test the 32-word claim.",
+   "evidence": "4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/Developer/obelisk-v7/ObeliskV6/Analysis/Record/Calculus.lean:21"
+  },
+  {
+   "what": "A second v7 use of the main theorem: PanelCost.decoder rewrites with Obelisk.recovery_iff_constant_on_fibres to show a panel's error is zero exactly when a decoder reads the target. Real v7 code applying the theorem, in the collection.",
+   "evidence": "4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/Developer/obelisk-v7/ObeliskV6/Analysis/Record/PanelCost.lean:46"
+  },
+  {
+   "what": "The v7 registry itself. WALL.md lists the main theorem with Lean's printed statement and its one axiom (Classical.choice). The saved canon output the reader cites points at WALL.md:1404, and a referee note cites line 1405; this file has the module at 1402 and the theorem at 1405, so it is the same generation or close.",
+   "evidence": "4-outside-problems/20261222-repo-obelisk-research-20261220/sources/local/Developer/obelisk-v7/WALL.md:1405"
+  },
+  {
+   "what": "Direct evidence, inside the scope, that the CANON.md rule on concrete examples (line 24, which names ClockDevice) was applied: the shipped package proves clock_witness, an explicit ClockDevice on six sites with site dimension one. This is stronger than the reader's inferred link to the vacuity tool. Nothing in the vacuity suite mentions Obelisk, CANON, ClockDevice or ProfileTable (I searched), so that link stays an inference, as the reader said.",
+   "evidence": "2-core-and-proofs/20261222-repo-obelisk-v7-ship/palomar/two-port-visibility/Solution.lean:29"
+  },
+  {
+   "what": "Two shipped Lean packages say the collision and recovery parts were taken out when they were packaged: 'The collision examples using additional records were removed' and, in rectangular-harper/formalization.yaml:46, 'The unrelated information recovery corollary was omitted'. This supports the reader's finding that the released Lean does not carry the test. No palomar Lean file mentions Obelisk or the recovery theorem (I searched).",
+   "evidence": "2-core-and-proofs/20261222-repo-obelisk-v7-ship/palomar/two-port-visibility/formalization.yaml:46"
+  },
+  {
+   "what": "In the excerpt itself, Locality.lean has a 'same record' result the report leaves out. cone_spectator and transcript_eq take any reading function read : St -> Op -> Int and prove that two states which agree within K steps of an observable give the same list of readings through step K. The report describes the file only as commutator spread.",
+   "evidence": "1-obl-language/20261222-repo-obelisk-obl-foundations/sources/obelisk-v7/core/Obelisk/Readings/Locality.lean:117"
+  },
+  {
+   "what": "Entry points the report does not name. (a) lean/ExportDecls.lean, a Lean program that audit --olean-export runs through a subprocess (audit.py:63). (b) The palomar CI workflow: it runs check.rb, a Lake build, 'lake comparator' and 'leanchecker --fresh Solution', and installs bubblewrap. So the full palomar check needs the Comparator tool and a sandbox, not only Lean 4.36.0 and Mathlib.",
+   "evidence": "2-core-and-proofs/20261222-repo-obelisk-v7-ship/palomar/.github/workflows/palomar.yml:41"
+  },
+  {
+   "what": "The correction text that defines the algorithm as one test, and the sentence about obelisk-core, are in two referee files, not one: the 00:53 note carries the same paragraph at the same line as the 01:46 note the reader cites.",
+   "evidence": "2-core-and-proofs/20261222-repo-obelisk-v7-ship/verification/dec17-0053-all-sessions.md:110"
+  },
+  {
+   "what": "A third referee text on the main theorem that the reader did not read (one of the 17). It agrees with the reader's claims 056 and 057 and adds limits: the theorem says nothing about probabilistic, approximate or quantum recovery. It counts 228 copies in three checkouts where the other report counts 230 in four.",
+   "evidence": "2-core-and-proofs/20261222-repo-obelisk-v7-ship/verification/dec17-constant-one-literature-and-proof-check.md:153"
+  },
+  {
+   "what": "Dating. COLLECTION-LOG.md gives the last main-branch commit of v7-ship as 2026-12-17, so the repo is not dated by its manifest alone. CANON.md has byte-identical copies in a study folder (3-studies/computation/multi-cut-complexity/hc4-mod16-and-hc5/s4-compose/joint83/six/canon.md) and in the Codex recovery zip (archive date 2026-12-22).",
+   "evidence": "COLLECTION-LOG.md:13"
+  }
+ ],
+ "my_answer_general_or_fixed": "Mixed, and nothing in scope is a general program for the test. (1) Recovery.lean:7-9 is fully general: any three types, any reading, any target. It is an existence statement proved with Classical.choice. It has no finiteness and no procedure, so it cannot hand back a colliding pair. (2) engine/emergence/check.py is fixed: main (line 993) reads no input, calls 18 built-in certificate functions and one imported module, and prints one line each. (3) lean-vacuity-guard is general over its own kind of input: any file or folder of Lean sources (cli.py:25, audit.py:124). Its harness writer is a fixed two-theorem template (comparator.py:17-21). (4) palomar/scripts/check.rb is fixed to four named packages. (5) The paper checks.py files are fixed; a few certificate helpers read a data file or a seed, for that paper only. (6) No program in scope takes a table of cases with a record and a target and returns a collision or a repair. The only description of such a program is in the referee reports, about obelisk-core, which is outside these folders. This matches the reader.",
+ "my_map": "Step 1 (admissible): no function. The type X of the theorem (Recovery.lean:4,7); as an instruction, 'possible inputs' at CANON.md:30 and 'admissible x and y' at CANON.md:20. Primitives.lean:62 uses the word for a point of a cone, a different sense. Step 2 (survives observation): the argument read (Recovery.lean:7); no program. In a narrower sense also the read argument of cone_spectator (Locality.lean:117). Step 3 (find a collision): not in this code. The right side of the theorem (Recovery.lean:9) is the statement that no collision exists; CANON.md:20 and :34 ask a writer to exhibit one. Outside the scope, v7 Calculus.lean:114 proves that a collision exists exactly when a question is not derivable, still without finding it. Step 4 (disagree on something required): the argument target (Recovery.lean:7,9); no program. Step 5 (least added distinction): not in this code; CANON.md:21 and :34 ask for a lower bound and a construction that reaches it. Step 6 (repeat after composition): not in this code; nearest text is the word 'loop' (CANON.md:15) and question 4 (CANON.md:22). Four questions: CANON.md:19-22, text only, required of 'every result'; no function asks, checks or prints them. tools.obelisk canon, by its saved outputs, is a word search over CANON.md, WALL.md and the closed routes. The reader's map is the same on every row except the text chosen for step 6.",
+ "agrees_with_reader": "partly",
+ "notes": "The reader's answers to the brief's main points hold in scope: the test is a theorem plus written rules; no program here runs it; the four questions are a rule for written results; the six-step text is in none of these files (I searched all scope text); the Core sentence comes from a referee note. I checked by reading: Recovery.lean, Primitives.lean, CANON.md, check.py main and three of its certificates, the outlines and headers of the other five Lean files, cli.py, comparator.py, audit.py, detectors.py, check.rb, Solution.lean and Challenge.lean of two-port-visibility, the cited lines of the three referee notes, README, AGENTS and manifest of v7-ship, the dossier index, the v6 __main__.py and one saved canon output. I confirmed by byte comparison that all eight code files of the excerpt equal the v6 repo copies, that tomography.py is absent from the excerpt and present in v6, that the vacuity tests hold 32 test functions, that parity-wyner has no checks.py, and that mask_tex.py is nowhere in the collection. One claim is refuted (018). The larger gap is the inventory: a second v7 folder under 4-outside-problems holds the v7 registry and three Lean files, one of which states the collision theorem and defines a formula type with 'other' and 'change'. That folder is outside the scope regex, so the reader was not asked to read it, but the report's sentence on what is here of v7 leaves it out. I did not read: PDFs, paper text, most proof bodies, most of the 21 referee reports beyond a keyword search, the explorer page, scan.py and graph.py, or the rest of the other v7 folder. Nothing from the collection was run, built or imported. No git action was taken: this step writes one scratch file, so there is nothing of mine to push."
+}

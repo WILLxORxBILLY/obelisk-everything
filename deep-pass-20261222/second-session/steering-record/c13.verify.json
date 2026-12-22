@@ -1,0 +1,24 @@
+{
+ "chunk": "c13",
+ "claims_checked": 6,
+ "check_result": "bw_check_claims.py c13.claims.jsonl: {'exact': 70}, exit 0. bw_check_claims.py c13.added.claims.jsonl: {'exact': 4}, exit 0.",
+ "wrong": [
+  {
+   "id": "c13-013",
+   "problem": "Mild. A question is read as a statement. The record is \"did we not determine force logic and the standard definitions of complexity?\" plus an order to search the last 8 days. The claim says these \"were already settled and belong in the account\". That they were settled is the AI's answer after it (\"Yes. We established both.\", history/20 line 5571), not his words. \"belong in the account\" is not in the quote.",
+   "fix": "reword: He challenges the ontology answer with a question: had force logic and the standard definitions of complexity not already been determined? He orders a full sub-agent search of the repo for the past 8 days. The AI then agrees both were established and that it left out a layer of the language."
+  },
+  {
+   "id": "c13-024",
+   "problem": "Mild. Same pattern: a question (\"did we not already establish that ...?\") is given as a recalled settled point. The confirmation that it was settled comes from the AI answer and the v7 files it quotes, which the context field already says.",
+   "fix": "reword: He challenges the AI with a question: had it not already been established that relata only exist via shared ports on the fusion boundary? The AI agrees it had and cites v7 code."
+  },
+  {
+   "id": "c13-020",
+   "problem": "Mild. The claim is a little wider than the quote. He says \"consider the cone\", which sets up the what-if in the same message (c13-021). The condition \"it its math we're talking about\" (if it is maths we are talking about) is dropped, and \"or something\" is dropped, so the claim reads as a firmer rule than the text.",
+   "fix": "reword: He asks the AI to consider the cone: the boundary surface is the reference point, and expressions float around outside it doing combinatorial activities. To wire to a port, if it is maths being talked about, a Lagrangian operation or a derivation \"or something\" has to occur. This is the set-up for the what-if in c13-021."
+  }
+ ],
+ "labels_wrong": [],
+ "notes": "Step 2: all 6 defining claims read in place. c13-001 (pasted prompt naming the theorem), c13-019 (the claim itself says it is a question) and c13-022 (an order on how to think of an agent, and the claim says so) hold as written. c13-019 leaves out that the same sentence starts with an order, \"do a deep research pass on this\"; not wrong. For c13-013, c13-019 and c13-024 I read the AI answers before and after with bw_context; the context fields match what is there. For c13-001 I confirmed that history/14 lines 1811, 2225 and 4447 hold the phrases the context cites. Step 3: script search of the chunk for the ten words. Hits only for algorithm, steps, loop, axiom, strip, forced, supplied. No hit for canon, 'in its entirety' or 'what obelisk is'. 81 records have hits; 23 already have a claim. I read the hit lines of the other 58. In the annotation records the marked AI text is long: there I read the typed annotation and the start of the marked text (01-codex-00574 in full; the ends of 00426, 00429 and 00534), not every word of the marked text. Almost all are repeats of order forms the reader already claimed and listed in context fields (c13-044, c13-046, c13-047, c13-049, c13-056, c13-057, c13-041), or Lean audit wording (\"#print axioms\", \"full axiom audit\") in the session 14 template prompts. None of the 58, as far as read, states the algorithm's steps, and none corrects an account of it. Four new claims added (c13-v001 to c13-v004): one AI passage he sent back with approval that says what \"the original fibre theorem\" asks; three that show how the order is used (algorithm plus Lean to remove a pre-wired part; 'test whether X forces Y' with named bans; 'ask it' with the algorithm). Checked and not a statement about the algorithm: \"freeze the seven inputs\" in 01-codex-00491 means seven three-cell test configurations from the AI's experiment (history/13 line 1100), not inputs of the algorithm. The reader's finding stands: in this chunk he does not state the steps himself. Not done, as the brief says: the whole chunk was not read and the labels file was not audited (I only looked up labels for the four records I added)."
+}

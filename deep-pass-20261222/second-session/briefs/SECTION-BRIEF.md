@@ -19,7 +19,7 @@ Your task names the files to read in full. These are all the evidence files:
 
 - `S/bw/d/D1-steps.md`: every list of steps for the algorithm found in about 18,000 reader claims, newest first. `D2-conflicts-and-changes.md`, `D3-what-runs.md`, `D4-start-and-early-forms.md`, `D5-definitions.md`, `D6-usage.md`, `D7-limits.md`: the other accounts of the algorithm from the same claims, by kind, newest first.
 - `T/WRITE-UP.md`: the first session's account. Treat it as a claim to test, not as truth.
-- `S/bw/d/verify/W*.json`: six attempts to refute that account, section by section, from the original files. Each statement has a verdict (`holds`, `reword`, `wrong`, `unsupported`) with evidence, and a list of what the section leaves out.
+- `S/bw/d/verify/W*.md`: six attempts to refute that account, section by section, from the original files. Each statement has a verdict (`holds`, `reword`, `wrong`, `unsupported`) with evidence, and a list of what the section leaves out. Their evidence quotes have ids such as `W3-s07-e1` that you can cite.
 - `S/bw/x/reports/X-code-*.md` and `S/bw/x/verify/X-code-*.json`: what the program code and the `.obl` files do (Core, obelisk-local, v6, v7, the `.obl` tools, `.obl` files elsewhere, older engines), each with an attempt to refute it.
 - `S/bw/read/c01.md` to `c15.md`: the user side of all saved Codex sessions, in date order (the steering record): what was asked for, accepted, rejected, and when. `c*.verify.json` holds a short check of each.
 - `S/bw/d/NOTEBOOK-TRANSCRIPTION.md`: the handwritten notebook page. You may also open the photo with the Read tool.
