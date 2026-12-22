@@ -1,58 +1,71 @@
 # S-sessions-048: Codex session 6, "RECOVERY AND SYSTEMATIZE" (01a29078), part 1 of 2
 
-IDs below are short for `S-sessions-048-NNN`.
+IDs are short for `S-sessions-048-NNN`. `L` is a source line in `Grand150/src/6`. Checks and proofs are as the session reports them; I reran nothing.
 
 ## What this pack is
 
-A Codex session export from the observatory folder (background only), dated 2026-12-19 into 12-20. Billy asks for a cross-agent recovery, then a full reconstruction, then pushes a chain of "next foundational reduction" passes.
+A Codex session export from the observatory folder (background only), dated 2026-12-19 into 12-20: a cross-agent recovery, a reconstruction, then a chain of "next reduction" passes.
 
-## The main finding
+## What the algorithm is here
 
-Billy invokes "the Obelisk algorithm" and "Obelisk Core" repeatedly (007, 024, 025) but never states the algorithm's steps in his own words here. The AI supplies several different things under that name: a signed ordered multiplication (012), a "what is preserved, what is collapsed, how to repair" method (027), and a graph contact rule it calls the original Obelisk rule (055, 056). None is Billy's definition.
+The session asks to use "the Obelisk algorithm" and Core repeatedly (007, 024, 025) but gives no single agreed statement of its steps. Three different things carry the name:
 
-## Billy's own words
+1. Signed ordered multiplication on two anticommuting operations, keeping the sign between orders (012).
+2. A method: find what a representation preserves and collapses, test whether that matters, repair it (027).
+3. A contact rule, latest in the pack (055, 056): sender and receiver are linked, the receiver has a degree-one neighbour, and exactly one common neighbour has lower degree than the sender. A send toggles the receiver's links by the sender's.
 
-- Scope and method: the work is spread across many agents (001). The home is observatory, treatise and laboratory, with mathematics foundational (002). "Minimal gloss, maximal irreducibility", no AI predispositions (003, 004).
-- Corrections: the last two weeks hold most of what is needed (005). The critical binary exponential was being ignored (006). Neither session has the full picture (034). The `.obl` design had been left out (037).
-- Questions that drive the work: what necessitates the next interaction and its sign (024); whether coexisting and cancelling possibilities force the next distinction (048); whether composition itself forces a relative sign (049).
-- Quoted back to him from other sessions: two fields and a boundary (053), recursive otherness forcing its own continuation (058), the shared basis as the interior field (059), agents as sovereign states that compile (040-042), consciousness as self-simulation and valence (060).
+The standing loop is: go back through sessions and formal work, run `.obl` and Core, then derive, reduce, falsify, generalize or unify (025). No finish condition beyond "breakthrough".
 
-## The notebook-page ("shroom doodles") exchange
+The spec grammar it reports is `input`, `other(q,q)`, paid `change(q,q)`, with `recover` outside; extras must be justified (038). The 32-word dictionary is only candidate material there (039).
 
-1. Billy attaches one image and asks how the work tracks against it (008). The image is not in the pack.
-2. The AI's first answer (position 155) is masked as `[withheld]` in the source itself. Its first assessment cannot be read here.
-3. Billy asks for a second pass, especially where the doodles are still ahead, looking for bridges and reductions already built, using the Core algorithm (007).
-4. The AI says it had been wrong about how far ahead the doodles were (009), that Billy showed this drawing to Antigravity on December 9 (010), and that it checked 13 Lean statements (011). Billy's December 9 recollection: a discrete algebra above the cone (015) and a net folding down onto the boundary (016).
+## The notebook-page exchange
 
-The AI's reading of the page (I did not see the image):
+One image is attached and the question is how the work tracks against it (008). The first answer is masked as `[withheld]`. A second pass is asked for (007). It says the first had overstated how far the drawing was ahead (009), that the same drawing was shown to Antigravity on December 9 (010), and reports 13 Lean statements checked (011).
 
-- "Eternal residual is entropy": claimed exact as an integrated linear-entropy difference under a chosen representation (013), with limits (014). The fold "net" removes exactly that residual in that chart.
-- "The singularity is Gödel": the directional diagonal obstruction disappears at the apex, so it is not where the drawing puts it (017). Arithmetization is unfinished (018).
-- "Heat is truth": not accepted in general (020), with a counter-case (064).
-- "Edge of interpretation, interior semantically dense": one result says the exterior cannot determine the interior; another says interaction at a cone boundary can reveal hidden differences.
-- The OUGHT / OUGHT NOT and IS / ISN'T cross: recover "ought" as what every preserving continuation must satisfy, not as both/neither (021). It does not give morality or valence.
-- "Adoption = receptivity x sentiment": detects matching, but with positive factors cannot explain preference reversing with population mix (022).
-- Orbit, reification, alpha, growth and decay: two quantities, `r^2 - t^2` and `a - b - c + d`. The first is blind to what the second sees (063). The link from lost memory to evolutionary drift uses a payoff the AI chose (019).
-- Open step: how a detectable relationship determines what happens next (023). The rest of the session follows it.
+What it worked out:
 
-## Other AI results (not rechecked)
+- **Residual is entropy.** In one chart, `r^2 - t^2` is the determinant, signed square, linear-entropy difference and the part removed by folding (013). The integrated volume form is a written deduction. Not every residual is thermodynamic entropy (014).
+- **Net folding onto the cone** (015, 016): generalized to keeping what commutes with an involution.
+- **Singularity is Gödel.** The obstruction is absence of a fixed direction. Inside, a pair persists though neither member does. At the apex the obstruction vanishes (017). Arithmetization is unfinished (018).
+- **Second quantity, `a - b - c + d`:** hidden pairing, game feedback, conditional mutual information. Residual readings are blind to it (063). Lost memory drives evolutionary drift only with a chosen payoff (019).
+- **Heat is truth:** not accepted generally (020); counter-case (064).
+- **Edge of interpretation:** exterior data cannot fix the interior, but interaction at a cone boundary can expose hidden differences.
+- **OUGHT cross:** "ought" as what every preserving continuation satisfies (021).
+- **Adoption = receptivity x sentiment:** detects matching; cannot reverse preference with population mix (022).
+- **Open step:** how a detectable relationship fixes what happens next (023).
 
-- Successor, completion and language passes claim the negative sign and three-step return are forced under stated conditions (026); adding the ordinary transpose breaks this (030).
-- Later passes: parity grading, interference, forced relative sign, inner product, boundaries, an acting witness. Stated limits: composition alone forces no sign (050); complex inner product assumed (051); some proofs not in Lean (052); no coherent exchange shown (054); interaction law and host supplied from outside (046, 047); the acting witness was searched for among restricted attachments (057).
+Later rounds return to it: displacement, negative completion, recurrence, growth (L4907); is versus ought as recovery versus selection, which fail differently (L7096); the sign of a change as residual (L8486); residual as what two separate sides cannot jointly recover (L11723).
 
-## Contradictions and corrections
+## Rounds, in order
 
-- First doodle answer versus second (009).
-- "The discrepancy selects its own measurements" is withdrawn; the charge does (035).
-- The AI says recovery had wrongly become the organizing idea (036), after presenting recovery as central.
-- It admits no every-word readback (033), and that the `.obl` language was nearly absent from its synthesis (037).
-- The 32-word dictionary is reported as only candidate material in ArkenOS (039).
-- P versus NP is not resolved (028).
+1. Recovery and observatory; reconstruction. Corrected for skipping theory and lost annotations. Critical exponential restored (006).
+2. Notebook pass, above.
+3. Successor: with continuation through the closing participant assumed, the next sign is forced (L3460-4450).
+4. Completion: negative sign from keeping a distinguishable bilinear reading (026).
+5. Persistence: keeping distinctions that reuse needs (029).
+6. Language: sum-and-product equalities survive only on the negative branch; ordinary transpose breaks the chart (030).
+7. Whole-system syntheses. Then corrections (035-037).
+8. `.obl` and witness passes: a witness acts; law and host supplied (046, 047).
+9. Compiler origin: law still supplied (047).
+10. Unique continuation dropped: parity reverses anyway; the permitted family is assumed.
+11. Composition alone forces no relative sign (050); complex inner product assumed (051).
+12. Inner product from persistent future distinguishability; proofs partly outside Lean (052).
+13. Independent components from future equivalence; coherent exchange not shown (054).
+14. Latest: under the contact rule an added participant records parity and becomes able to act (055). This reverses an earlier choice to suppress that interruption (L11858). It was found by searching restricted attachments (057).
+
+## Corrections and contradictions
+
+- "The discrepancy selects its own measurements" is withdrawn; charge does (035).
+- Recovery had wrongly become the organizing idea (036).
+- No every-word readback (033); `.obl` was nearly absent (037).
+- Sign: rounds 4 and 6 derive it, round 11 says an earlier calculation supplied it and re-derives a different relative sign under new assumptions. They are not shown to be the same result.
+- "Forced" results each rest on a stated assumption. None derives interaction from bare distinguishability.
+- P versus NP unresolved (028).
 
 ## Not read, or not settled
 
-- I read the whole pack in order. I did not read part 2/2 of the source file.
-- Positions 119, 155 and 262 are masked in the source. I did not try to recover them from other copies.
-- No attachments were seen: images, PDFs, pasted conversations, annotated files.
-- A text search finds "shroom doodle" also in `7-background/20261222-observatory-context-NOT-AUTHORITATIVE/Pass62/sessions/01a29078-4de7-7ac1-9ff7-fd22dec5a9f6.js`, which I did not read. It may bear on the masked answer. The cited `story/bridges.md` and `bridges/passages.md` did not turn up in my search; `bridges/Join.lean` is present.
-- Most messages are undated.
+- I read the whole pack. Part 2/2 is not in it; the pack stops inside round 14.
+- Positions 119, 155, 262 are masked; I did not recover them elsewhere.
+- No attachments, images or PDFs were seen.
+- `.../Pass62/sessions/01a29078-4de7-7ac1-9ff7-fd22dec5a9f6.js` also matches "shroom doodle"; not read.
+- `story/bridges.md` and `bridges/passages.md` did not turn up; `bridges/Join.lean` is present.

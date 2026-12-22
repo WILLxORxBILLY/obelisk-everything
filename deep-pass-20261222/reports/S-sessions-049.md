@@ -1,68 +1,68 @@
-# S-sessions-049: second half of session 6 (01a29078), plus sessions 60 and 61
+# S-sessions-049: session 6 (01a29078) second half, sessions 60 and 61
 
-Claim ids below drop the prefix `S-sessions-049-`. The `line` field is the line of the message the quote sits in.
+Claim ids drop the prefix `S-sessions-049-`.
 
-## What this pack is
+## The pack
 
-Three files from `Grand150/src` in the observatory folder. The user messages are evidence. The answers are AI claims that I did not recheck.
+Three observatory-folder files. No per-message dates; the text mentions December 2026. "Lean" means the text says it was checked. I reran nothing.
 
-- `src/6` part 2: Codex session 01a29078, where Billy pushes for the foundation behind the graph experiments.
-- `src/60`: "use the Obelisk algorithm" applied to bioelectric and cardiac data.
-- `src/61`: a 3D Obelisk visual.
+## The algorithm as it stands here
 
-Dates are not on the messages. The text mentions December 11, 17 and 18, 2026.
+- Core: queries from input, `other` (XOR) and `change` (AND), plus `recover`: a record determines a query (021).
+- `turn` changes a target by the actor only when they compare positively (082).
+- Latest form: group cases by which request sequences would execute. That is the coarsest sufficient memory (050, 079, 052).
+- Supplied still: comparisons, moves, requests, exactness, positive admission (052, 080).
 
-## Session 6: prompt, answer, Billy's reaction
+## The five STRIP AWAY rounds
 
-| Billy asked | AI answered | Reaction |
-|---|---|---|
-| Weave all sessions, finish with the algorithm (001) | Combined record; admits partial reading (002, 003) | "YES EXACTLY" |
-| Strip away the fixed receiver (004) | Claims yes, on a hand-built graph (005, 006) | Lost: "interaction law? nigga what? i'm lost" |
-| (that confusion) | The rule was supplied, not derived (007 to 009) | Asks how two things interact |
-| How two things interact; what "things" means; be precise; existence is not in the 32 words; use .obl definitions and core logic (010 to 012) | Two queries on a common argument; other, change, turn (013 to 018) | Rejected, with abuse; orders full .obl grounding (019) |
-| Full .obl pass (019) | Reversed its order; D7 core (020 to 023) | Asks for another pass (024) |
-| Another pass (024) | Concordance; certificate defect (025, 026) | Rejected as lazy (027), then: list the 32 words (028) |
-| List the words | All 32 with definitions (029 to 032) | "YES EXACTLY" |
-| Strip away the route bit (033) | Loop reduces to one `turn` (034, 035) | "YES EXACTLY" |
-| Strip away the continuation (036) | Preservation alone does not select; narrower theorems (037 to 040) | "YES EXACTLY" |
-| Strip away the outside participant (041, 042) | Cannot recover what is already erased (043 to 045) | "YES EXACTLY" |
-| Strip away the preservation requirement (046) | Executability supplies the question (047 to 050) | Next: ground everything in .obl (051) |
-| Ground everything in .obl (051) | Positive admission still supplied (052, 053) | No reply in this pack |
+**1. Fixed receiver (004).**
+- Still followed: the link H-T1 gets created, four forced moves, exponential futures (005). Claimed with a written proof, partial Lean and exhaustive runs.
+- Needed instead: a hand-built graph with two possible receivers (006). The old graph was unreachable (070).
+- Next question: can the rule generate its own conditions (071)?
+- Then withdrawn as foundation: the contact rule was supplied (007).
 
-## What Billy's own words say
+**2. Route bit (033).**
+- Still followed: `other(turn, produce)` exposes the distinction (072). The loop reduces to one `turn` (034). Lean.
+- Needed: a positive pair and a chosen continuation (035).
+- Next question: does keeping a distinction determine the continuation (073)?
 
-- He wants each supplied assumption removed (004, 033, 036, 041, 046). Each of these prompts takes up an assumption or question left by the answer before. Read "YES EXACTLY" as acceptance of the direction. It is not a check of each result.
-- He wants "things" and interaction stated precisely, in Obelisk language (010 to 012).
-- He does not accept that existence is defined in the 32 words (012).
-- He treats listing the 32 words and definitions as a test of understanding (028).
-- In session 60 he uses the algorithm recursively: compare the comparison profiles themselves (055).
+**3. Continuation (036).**
+- Still followed: nothing forced by preservation alone (037, 038). Core counterexample.
+- Needed: the kept profile must itself take a positive turn. In a two-member family that forces the actor (074). With a larger family and a common actor, the next internal reading is fixed (039, 040, Lean). The actor is unique only without hidden translation periods (075).
+- Next question: can internal relations generate the missing participant (076)?
 
-## What the AI text says
+**4. Outside participant (041).**
+- Still followed: closed `other`, `turn`, `produce` can never expose an already erased difference (043, Lean).
+- Needed: keep it before erasure. The `turn`/`produce` difference gives a minimum added record (077). Preservation fixes its size and job, not which participant (044).
+- Next question: do the interactions generate their own obligations (078)?
 
-Algorithm and core:
+**5. Preservation requirement (046).**
+- Still followed: executability alone says what must survive (079, 047). One open move can hide exponentially many futures.
+- Needed: ordered slots, positive admission, faithful execution. Without refusals everything collapses (050).
+- Next question: does consistent composition force the admission rule (080)? The last answer restates it (053).
 
-- The core is queries from input, `other` and `change`, plus an outside `recover` judgment (021).
-- Two things are not settled: which interactions can happen, and which one is selected (022, 053).
-- The last answer's reduction is the known residual-language construction (048). It still supplies the comparison structure, the moves, the requests, exactness, and the positive admission rule (049, 052).
-- If every move is always allowed and nothing is observed, there is one state (050).
+## Two things interacting, and "things"
 
-In session 60 the "native" part was a finite recovery compiler that finds collisions and minimum probes. Forecasting rules were AI additions (057). The AI ties the comparison profile to Obelisk's question about charge (056).
+- "existence", "thing" and "interaction" are not among the 32 words (013).
+- At core level: two queries on a common argument; `other` modifies neither (015, 016).
+- One must say whether arguments, queries, profiles, lines or expressions are meant (081).
+- On profiles, later in the same request chain, `compare`, `turn`, `produce` and `braid` are four different operations (020, 082).
+- Equal profiles do not make two expressions identical (085).
+- Which pairs interact, and which is chosen, stayed open (022, 053).
 
-## Contradictions and corrections
+## Corrections and additions
 
-- "Native contact law" was presented as original, then withdrawn as a supplied rule (007).
-- D6 is said to remove `turn` from the primitives (017). Later answers again build on `turn` as existing language.
-- The 32-word dictionary is called a Codex-generated candidate, separate from Billy's formulations (014).
-- Definitions drift between lists. `word` and `witness` change meaning (066 to 069).
-- The AI had not shown its continuation was necessary (037).
-- The certificate defect was fixed only locally (025, 026).
-- Session 60 failures: recursive forecast lost (058); recovered history did not predict (059). A recursion win at large neighbourhoods was picked after seeing outcomes (060).
+- D6 removes `turn` from the primitives (017). The next answer says later formulations (F18) construct it.
+- Frame symmetry can force the update (083), but can also block unique partner choice (084). This is the strongest derivation of `turn` here.
+- The 32-word list is labelled a candidate (014).
+- `word` and `witness` definitions differ between lists (066 to 069).
+- Certificate generator defect, fixed only locally (025, 026).
+- Session 60 treats the native algorithm as collision finding plus minimum probes; forecasting was an add-on (057). Forecasts often lost (058, 059). A recursion win was chosen after seeing outcomes (060). Max-difference recursion adds nothing (061).
+- Session 61 is a visual with a chosen pairing rule (065).
 
-## What I did not read or could not settle
+## Not read or not settled
 
-- I read every line of the pack. Repeated paragraphs had already been removed, so some arguments have gaps.
-- The AI's progress notes are not included. I cannot see where "existence" was first attributed to the 32 words.
-- The pack starts partway through an earlier answer. I made no claims from that fragment.
-- The first prompt of session 60 is marked withheld.
-- The cited files (D1 to D7, F1 to F22, the .obl studies, Lean files, Core binary) are not in the pack. I did not look for them elsewhere or run anything.
-- Short messages ("BE FUCKING PRECISE", ".OBL DEFINITIONS AND CORE LOGIC") are under the eight-word minimum and have no claim of their own.
+- I read every line. Repeated paragraphs and progress notes were already removed.
+- The pack opens mid-answer; I made no claims from that fragment. Session 60's first request is withheld.
+- Cited specs, .obl files, Lean proofs and Core binary are not in the pack; I did not look elsewhere.
+- Claims were not independently checked.

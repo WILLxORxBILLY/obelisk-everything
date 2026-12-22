@@ -1,41 +1,71 @@
-# S-sessions-026: one long Codex session (Grand150/src/33)
+# S-sessions-026: reducing Obelisk to what otherness can force
 
-## What this pack is
-One transcript in the observatory folder. It has 107 messages typed by Billy, the AI's final answers, and no progress notes. It starts with "what are the fewest types needed for a theory with six axioms?" and ends with a whole-session synthesis. The pack gives no date. Linked paths show 2026/12/12, and the text mentions a December 11 session, so it is probably December 12 or later. All claim ids below start with S-sessions-026-.
+## Pack and dates
+One Codex session, Grand150/src/33, in the observatory folder (background only). 107 requests and their final answers. No date is stated. Linked paths show 2026/12/12; the text cites December 11. "t." is the turn. Ids are S-sessions-026-NNN.
 
-## What Billy's own words say
-- Reduce Obelisk to one axiom, one type, one operator (001).
-- No metrics in the axioms (002). The structure is non-Euclidean, metricless, without ratios and combinatorial (005). No words, metrics, ratios, angles, numbers, predicates, ordering or coordinates (007), and then "no shapes".
-- Recover every theorem from charge and otherness as cheaply as possible (008). Do it through forcing (010). "Curvature emerges" and the cone represents it (011). "All roads lead to quantum reconstruction" (014).
-- The method (015): for each bridge, find across all possible sets the one configuration with the least axiomatic or stipulating information. He then drives it with "attack it", "reduce it", "can it?" and "find the frontier and solve for it" (024).
-- "This is a foundational theory of computation" (018).
-- Two things he calls new rules: maximum-resolution 3D visualization where it helps (022), and a theorem name for every distinguishing result (023).
-- He names "the Obelisk algorithm" near the end and asks for it with Lean (032). In this session he never states what it is.
+## The algorithm
+The working method: for each bridge, seek across all possible sets the one configuration with the least stipulated information (015). Then attack it, and solve the next frontier (024). The structure is to be combinatorial, with no metric, ratio, angle, number, ordering or coordinates (005, 007). "The Obelisk algorithm" is invoked late (032) but never defined. Answers treat it as a native forcing program with comparison and minimum-repair engines (033), which appends results and keeps operands (034).
 
-## What the AI wrote (not Billy's, not rechecked)
-The development of the method, in order:
-1. One-axiom drafts: a partner operator, a no-directed-triangle rule, polarity. Billy rejected them. Then came one ternary exchange sentence, which needs three starting ports and is not shown shortest (013).
-2. "Bridges": minimality only inside stated classes (016). Four ports, and charge as "otherness of otherness", each with an added assumption (020, 021).
-3. Copying, computation and memory: several "no, otherness alone does not force it" results (017, 026).
-4. Nine questions, then twelve, then 72 extensions of which 18 survive. Each step adds selection conditions (027).
-5. Production rules, renewal, encounters, extinction. The AI then admits that consumption was its own invention and withdraws it (035).
-6. Mutual determination, 120/136, the fixed fourth, the three-way comparison, then 256 (037 to 043). The 256 claim rests on three conditions the AI says are its own, not Billy's axiom (042, 043). Parts are written proofs only (044).
-7. Closing: any finite family can be completed, so failure itself stays unforced (046). The first distinction is not derived (047, 052). Quantum mechanics is not reconstructed (053).
+## The reduction, step by step
+"No" means otherness alone did not force it. The words after it are the smallest added piece reported.
 
-Algorithm: the AI treats it as a native forcing program with phase-fold, comparison and minimum-repair engines (033), whose comparison step appends results and keeps the operands (034). This is the AI's reading.
+**Axioms and types (t.1-59)**
+- Six axioms to one type, then one operator and "everything has exactly one other". Arithmetic and amplitudes stayed assumed.
+- Metrics removed (002). Then one order-free rule, forbidding directed triangles. Then a polarity permutation, rejected (007).
+- Charge plus reversal. A three-bit minimum was retracted (009). Fusion and neutrality are recovered from the otherness table (t.56).
+
+**Cone and exchange (t.57-126)**
+- Curvature was not forced (012); the next request says it emerges (011).
+- One ternary exchange sentence. It still needs three distinct ports (013).
+
+**Bridges (t.127-214)**
+- Designated partner removed (t.134). Minimality holds only in stated classes (016).
+- Uniform copying: No; needs an identification of distinctions (017).
+- Persistence: No; shared otherness among three charges. Three charges: No; "local commonality without global commonality".
+- Ports: a unique other forces four; later only "disjoint distinctions exist" plus minimality (021), or three relation classes without fixing ports (054).
+- Charge as otherness of otherness, if composition keeps endpoint differences (020).
+
+**Computation and memory (t.215-323)**
+- No-copying: No; a test stays admissible after an operation. Preserving indistinguishability: No.
+- Self-execution is limited by diagonal argument. Reversibility: No; feedback can erase. Continuation: No; one extra uncolored relation.
+
+**Nine, twelve, eighteen (t.324-452)**
+- Recursive questions as histories gives no multiplicity or memory (026). Nine needs four selection conditions (027), then one rule.
+- Silent other: yes, given four active questions. Uniqueness: No; minimality.
+- Retention operator removed (t.396); compatibility and probes stay assumed.
+- Compatibility: yes, if one distinction survives a round trip. The 18 of 72 extensions are picked out intrinsically, but selecting them needs preservation of the old return.
+- Source and origin: No; two compatible replacements, or one extra bit.
+
+**Production and encounter (t.453-613)**
+- Positive-only production: recursion alone No; a cyclic cancellation or nonprivilege law (031, 055).
+- Availability, continuation, context: No. Encounter, novelty and renewal were reduced; compulsion never was.
+- Third question generated: yes. Independent third: No. Forced encounter: No. Mutual availability: No; nonemptiness.
+
+**Mutual determination (t.616-691)**
+- Consumption withdrawn as an invention of the answers (035). Direction and output removed.
+- 120/136: yes, under "exhaustion", which is itself not forced (038).
+- Coherence: No; a minimum-size condition. Minimum family: No (039).
+- Fourth question: forced, given the three-way comparison (040).
+- That comparison: forced up to naming, only if some distinction survives reversal (041).
+- 120/136 extremes: need uniform witness correspondence and the inherited 256.
+
+**256 and the end (t.702-726)**
+- 256 removed as a premise: a system with failed composition contains the 256 structure, under stated conditions (042), partly unformalized (044). Remaining: something fails; failures are visible to what always composes; interchanges extend (056, 043).
+- Failure itself: No. Every finite family has a closed extension (046). Given seven or more profiles and failure, two disjoint distinct failures follow, with three exceptions (057).
+- Admission: No; define existence as generability.
+- First distinction: not derived (047, 058).
+
+## Final state (latest, t.726)
+- Claimed: a fifth-input collision; recursive composition hides 16 answers per record, costing four bits (051).
+- Open: is faithful recoverability part of otherness (059)?
+- Not established: the first distinction (052). No quantum reconstruction (053).
 
 ## Contradictions and corrections
-- Metrics got into v5 and v6 by commits for which the AI says it found no sign-off from Billy (003, 004).
-- "Three-bit minimum" retracted (009).
-- The cone versus curvature: Billy corrected the AI (011, 012).
-- Two identities fail beyond six dimensions (028).
-- "Two failures that share nothing" is later qualified (045).
-- The admission answer is later called incomplete (047).
-- The original exchange and the finite fourth cannot be the same operation (050). So the one-sentence axiom and the later 256 structure are not one system.
-- Headlines such as "YES" or "forced" usually carry conditions stated further down.
+- Two identities fail above six dimensions (028).
+- "Failures share nothing" is narrowed: group-level intersection is needed (045).
+- The admission answer is called incomplete (047).
+- The one-sentence exchange and the finite fourth cannot be one operation (050). The early axiom and the 256 structure are not one system.
+- Headline "yes" results usually carry conditions lower down.
 
-## What I did not read, or could not settle
-- I read the whole pack. The AI answers at turns 69, 105, 114, 122, 162, 170, 207, 225 and 377 are marked [withheld] in it, so I did not see them.
-- I did not read the progress notes, run any code, or open the linked files.
-- Some linked work is in the repo (for example 3-studies/otherness/earlier/forcing and 3-studies/exchange-and-witnesses). I found no extension-test folder, which held the long middle chain, and none in the move list. I did not search every zip. The November 12 polarity transcript (006) was not found by name. SYNTHESIS.md for the closing synthesis is in 3-studies/whole-picture-and-reviews/whole-session-01a267b6; I did not find its Book.html there.
-- The work rules in claim 030 sit in a Billy turn but read like pasted coordinator text, so they are marked unclear.
+## Backing, gaps
+Answers report Lean checks; several general steps are written proofs only. Nothing was rerun, and the synthesis says history was not re-proved (049). I read the whole pack. Answers at t.69, 105, 114, 122, 162, 170, 207, 225 and 377 are [withheld]. I opened no linked files. Some are in the repo under 3-studies; I found no extension-test folder (the t.402-678 chain) by name or in the move list, and did not search every zip.

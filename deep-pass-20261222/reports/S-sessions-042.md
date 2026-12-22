@@ -2,53 +2,56 @@
 
 ## What this pack is
 
-Three observatory transcript files (background folder, so only Billy's typed words count as evidence).
+Three observatory transcript files (background folder; its interpretations are not reliable).
 
-- `src/5`: a Codex parent session on research recovery, then the PLAN session (turns numbered 5.1, from about source line 3531). About Dec 19-20, 2026.
-- `src/50`: the one-axiom and forcing sessions (33.1, then 50.1). About Dec 12-18.
+- `src/5`: a research-recovery session, then the PLAN session (turns numbered 5.1, from about source line 3531). Dec 19-20, 2026.
+- `src/50`: the one-axiom, forcing and quantum-reconstruction sessions. About Dec 12-18.
 - `src/51`: a v7 classical-quantum session, about Dec 17.
 
-Dates come from file paths and screenshot names inside the text, not from message stamps.
+Dates come from paths and screenshot names in the text.
 
-## The main finding
+## What it says the algorithm is and how it works
 
-Billy asks again and again for work to be done "with the Obelisk algorithm" (009, 010, 013, 014, 059). He never states its steps in this pack. The AIs filled the gap with their own readings: a recovery test (030), finite checks on Obelisk Core (031), or all 18 engine operations (060). The nearest thing to a procedure in his own words is to find, for each bridge, the configuration with the least stipulated information (051).
+No full step list is given, although work is repeatedly required to use "the Obelisk algorithm" (009, 010, 013, 014, 059). The pieces are these.
 
-## The PLAN session, turn by turn (Billy)
+- **Core operation:** ordered composition of two anticommuting actions, keeping the sign (065).
+- **Recovery test:** find which distinctions a representation keeps or collapses, whether that changes a required consequence, and what repairs it (030). A distinction must be kept if some permitted continuation can show it (070).
+- **In practice:** finite checks on the original Core, with minimum extra probes (031). Another session used all 18 native operation types (060). Choosing questions inside a menu works; originating the menu does not (032).
+- **Three operations to keep apart:** recovery, admission of a new possibility, continuation (069).
+- **Forcing each bridge:** find the configuration with the least stipulated information (051).
 
-1. After a 90% understanding claim he launched three tracks, using the algorithm (010). Then he asked for the grand plan (011).
-2. He rejected that plan as having forgotten the session (012).
-3. He asked for every live session and folder to be read and composed (013, 014). He then said the plan and observatory were the job, and that otherness and charge had dropped out (source lines 4861-4875; short, abusive messages, not quoted).
-4. He named missed sources: Downloads, open-probs (015), Gemini, Hermes, Antigravity.
-5. He asked for a network map, then every theorem linked through `.obl` (016, 017, 018).
-6. He said the language work from Gemini, Antigravity and ArkenOS was not finished (019). He asked about causal nets (020) and how the plan had wandered (021).
-7. He asked for a bounded seed that forces unbounded distinctions (022).
-8. He asked what the session's job was, then for one correct output (023).
-9. "Nothing without an edge to .obl". The AI added new `.obl` programs. He said no new native rules (041). He then corrected the framing: ground everything in `.obl`, and language, logic, math, meaning and memory are one (024). The transcript ends with the AI's reply (042).
+## Latest statement
 
-## Billy's words elsewhere
+The end of the PLAN session (Dec 20) is the latest. Everything in an expression is `.obl`; language, logic, math, meaning and memory are one (024). In the running form, `memory.obl` is each expression's state, observations extend it, `force` decides what it can answer, `derive` builds from what is determined, and later encounters act on the result (066, 067). Repeating an observation changes history but not the possible answers (068). The full implementation is unfinished (042).
 
-- Method: minimal gloss, maximal irreducibility (005). No scheduler (006). Recent two weeks matter most (007).
-- Permanent home: observatory, treatise and lab, with math as one program (004).
-- Core: one type, one operator, one axiom (045). No metrics (046, 047), and no words, numbers, ordering or coordinates in the primitive (048). Recover every theorem from charge and otherness (049). Curvature emerges and the cone represents it (050).
-- Quoted by AI, so second-hand: charge and otherness, dualities emerge, "axiom is the algebra" (025); forced continuation (026); interior field and positional signal (027); derivations as space (028); expressions surviving one another (029).
+## What each round adds or changes (PLAN and before)
 
-## What the AIs say (not rechecked)
+1. Scope: recover everything (001). Permanent home is observatory, treatise and lab (004). Minimal gloss, no scheduler, recent weeks first (005-007).
+2. Reconstruction gaps: the critical binary exponential (008) and a blanked-annotation extraction bug (039).
+3. Three tracks and a grand plan (010, 011). The first plan lost the open question and was rejected (012, 033, 034).
+4. Composition passes over more sources (013-015).
+5. Every theorem and construct to be grounded in `.obl`, with the 32 words and force logic (016-019). Causal nets were missing (020).
+6. Bounded seed: 2^n futures need n bits, on a growing substrate (022, 044).
+7. The session's job was restated, with admitted drift (023, 040).
+8. New `.obl` rules were added, then all removed (041). The final correction followed (024, 042).
 
-- Self-admitted failures: lost constructions and the open fork (033, 034); 144 annotated messages of Billy's blanked by an extractor (039); drifted into single breakthroughs (040); circular reasoning about distinction (062).
-- Claimed defects: compiler accepts cases outside its theorem (036); v8 ignores a permission field (037); `.obl` budget mismatches (038).
-- Claimed results: a single exchange axiom needing three assumed ports (052); only one five-symbol table survives two proposed conditions (056, no Lean, 058); bounded seed with growing substrate (044).
-- Open: whether comparison can compel itself (035); occurrence itself (064); formation law (044).
+## Core and forcing results
+
+- One type, operator and axiom was sought, with no metrics, numbers or ordering (045-048). A commit audit says a Euclidean metric had entered v5 on Dec 3 (053).
+- A ternary exchange axiom is claimed to force unbounded structure. It assumes three distinct ports (052).
+- Of 15,625 five-symbol tables, one survives two proposed conditions (056). Written proof and computation, no Lean (058).
+- v7: meeting at the boundary is not a failure; the distinction moves from inside points to between them (063).
 
 ## Contradictions and corrections
 
-- Charge and otherness alone do not force copying invariance (054). The exchange and comparison identities also remain added assumptions.
-- A counterexample was withdrawn against the Four-Cell Theorem (055).
-- Successive syntheses each said the last one had missed a key assumption (057).
-- Metrics did enter earlier axioms, per a commit audit (053).
-- `.obl` "grounding" of every node is an edge, not a proof. Translation stayed incomplete (043).
-- Observatory counts shift between reports. They measure indexing, not understanding.
+- Charge and otherness alone cannot force copying invariance (054).
+- A counterexample was withdrawn after the Four-Cell Theorem was applied (055).
+- Each synthesis found an assumption the last one missed (057).
+- An obligation to preserve distinction was repeatedly assumed, then questioned (062).
+- Claimed defects: compiler verdicts outside the Lean theorem's domain (036), a v8 command ignoring permission (037), `.obl` budget mismatches (038).
+- A `.obl` edge on every node is not proof; translation stayed partial (043).
+- Still open: whether comparison can compel itself (035), why anything occurs (064), and what forms the collector in the seed result (044).
 
 ## What I did not read, or could not settle
 
-I read all 9530 pack lines. Not available: withheld assistant and user messages, progress notes, screenshots and the notebook drawing, pasted attachments, repeated paragraphs, and all linked files on Billy's Mac. I did not verify any proof, count or commit. Claim 059 and 061 dates are approximate. Some selected multiple-choice answers have AI wording; I did not cite them as Billy's definitions.
+I read all 9530 pack lines. Not available: withheld messages, progress notes, screenshots and drawings, attachments, removed repeats, and all linked files. I did not check any proof, count or commit. Observatory counts differ between reports and measure indexing only. Some dates are approximate.
