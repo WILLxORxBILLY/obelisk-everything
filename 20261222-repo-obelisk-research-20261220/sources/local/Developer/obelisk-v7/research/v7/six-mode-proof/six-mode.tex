@@ -1,0 +1,247 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.92in,top=0.91in,bottom=0.91in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A sharp entropy inequality for six fermionic modes},pdfauthor={Obelisk research}}
+\definecolor{ink}{HTML}{123E50}
+\definecolor{teal}{HTML}{116C70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}OBELISK\quad / \quad MATHEMATICAL PHYSICS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Six fermionic modes}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Research manuscript\quad / \quad December 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 0.5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\parttitle}[2]{\par{\sffamily\color{teal}\bfseries #1\quad}{\large\bfseries\color{ink}#2}\par\smallskip}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\norm}[1]{\lVert #1\rVert_F}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\renewcommand{\qedsymbol}{$\square$}
+\begin{document}
+{\LARGE\bfseries\color{ink}A sharp entropy inequality for six fermionic modes\par}
+\medskip
+\textbf{Abstract.}
+We prove the logarithmic Sobolev inequality with coefficient one on the even part of the complex Clifford algebra with twelve generators. A weighted hopping estimate bounds the joint concentration of a maximizer on two orthogonal planes. Charge conjugation pairs the singular values that enter the competing commutator estimate. The two bounds force the maximizer to be diagonal in an occupation basis. We deduce the sharp entropy bound for pure states of fixed total parity on six modes per side.
+
+\parttitle{1}{The variational problem}
+Let $\gamma_1,\ldots,\gamma_{12}$ be Hermitian matrices on $\mathbb C^{64}$ satisfying
+$\gamma_i\gamma_j+\gamma_j\gamma_i=2\delta_{ij}I$. Write
+\[
+ Z_j=\ii\gamma_{2j-1}\gamma_{2j},\quad \Pi=\prod_{j=1}^{6}Z_j,\quad
+ K(Y)=\tfrac12\sum_{a=1}^{12}\gamma_aY\gamma_a,\quad \tau=\Tr/64.
+\]
+Even matrices commute with $\Pi$. On this algebra $N=6\id-K$ multiplies a word of length $k$ in distinct generators by $k$, by anticommutation. Both maps are self-adjoint for $\ip{A}{B}=\Tr(A^\dagger B)$. We use natural logs and $0\ln0=0$.
+
+\begin{theorem}\label{main}
+For every even Hermitian $X$,
+\[
+ \Ent_\tau(X^2):=\tau(X^2\ln X^2)-\tau(X^2)\ln\tau(X^2)
+ \ \leq\ \tau\bigl(XN(X)\bigr).
+\]
+The coefficient one is optimal.
+\end{theorem}
+
+By homogeneity we can take $\Tr X^2=64$. Maximize the left side minus the right side on this compact Hermitian sphere. Its maximum $\delta$ is nonnegative by $X=I$. In an eigenbasis of $X$, the coefficients of $x_i x_j$ in $\Tr X K(X)$ are $\frac12\sum_a|(\gamma_a)_{ij}|^2$. Thus $|X|$ is also a maximizer, and we choose $X\geq0$.
+
+The function $x^2\ln x^2$ is continuously differentiable at zero. Differentiating on the full even Hermitian sphere gives $N(X)=h(X)-\delta X$ with $h(x)=x\ln x^2$ and $h(0)=0$. Indeed the entropy gradient on the normalized sphere, modulo its normal, is $2h(X)$ in the normalized trace pairing. Pairing with $X$ fixes the multiplier. Hence
+\begin{equation}\label{stationary}
+ K(X)=(6+\delta)X-h(X).
+\end{equation}
+If $Xv=0$, then $\sum_a\|X^{1/2}\gamma_a v\|^2=0$ by \eqref{stationary}. The kernel is invariant under all generators. The $2^{12}$ distinct words form an orthogonal basis of the full matrix algebra since every nonempty word has trace zero by conjugation with a generator. Thus $X>0$.
+
+\textbf{Strategy.} For a sign $Z$ chosen after diagonalizing only the quadratic part of $X$, we study $W=\ii[Z,X]$. Two estimates for $\Tr(WK(W))$ will force $W=0$. One sees the skew-symmetric part of each off-diagonal block. The other sees how much of $X$ lies in its singular-vector planes. Controlling the mass on a single plane is insufficient. Section 3 controls two such planes together, exactly the pairing required in Section 4.
+
+\newpage
+\parttitle{2}{A weighted estimate on one parity sector}
+We use the antiunitary $J$ commuting with all $\gamma_a$ and satisfying $J^2=-I$. In the Jordan--Wigner representation it is complex conjugation followed by the product of the six imaginary generators. Conjugation changes the signs of those generators, and the product changes them back. Its square is $(-1)^{15}I$. The word basis identifies any two such representations by a $*$-isomorphism of full matrix algebras, hence by a unitary change of basis.
+
+Write $\theta(Y)=JYJ^{-1}$. On Hermitian words of even length $k$, made Hermitian with the factor $\ii^{k/2}$, $\theta$ acts by $(-1)^{k/2}$. It preserves each parity sector and interchanges the two eigenspaces of every $Z_j$.
+
+\begin{lemma}\label{weighted}
+If $R\geq0$ is supported on either parity sector, then
+\begin{equation}\label{hop}
+ \Tr\bigl(K(R)^2\bigr)\leq4\Tr(R^2)+2(\Tr R)^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+On a sector of dimension $32$, take the restrictions of the words of lengths $0,2,4$ and one from each complementary pair of length six. They are orthogonal, since a sector trace sees only the empty word and the full parity word. Their number is $1+66+495+462=32^2$. Each has squared norm $32$. On input supported on that sector, $K$ takes the restricted basis to its counterpart on the other sector with factors $6,4,2,0$. Indeed every generator interchanges the sector projections.
+
+Put $T=\Tr R^2$, $H=\Tr R$, $t=\Tr(R\theta(R))$, and let $q$ be the squared norm of the quadratic component on the sector. The squared norm in lengths zero and four is $(T+t)/2$, of which $H^2/32$ is scalar. Consequently
+\begin{equation}\label{identity}
+ \Tr\bigl(K(R)^2\bigr)=36H^2/32+16q+4\bigl((T+t)/2-H^2/32\bigr)
+ =H^2+16q+2(T+t).
+\end{equation}
+Rotate the real generators by an oriented orthogonal transformation putting the real skew coefficient matrix of the quadratic part into two-by-two blocks. This preserves $K$, parity and $\theta$. In the resulting occupation basis the commuting signs $Z_j$ have all sign strings once, as every nonempty product of signs is traceless.
+
+Let $D=R-\theta(R)$. In this sector choose one sign string $s_a$ from each pair $s_a,-s_a$. The corresponding diagonal entries of $D$ are $u_a,-u_a$. Since $\Tr(RZ_j)=\frac12\Tr(DZ_j)$,
+\[
+ 32q=\Big\|\sum_a u_as_a\Big\|^2
+ \leq4\sum_a u_a^2+2\Big(\sum_a|u_a|\Big)^2.
+\]
+Indeed distinct representatives differ in two or four positions. Also $2\sum_a u_a^2\leq\Tr D^2=2(T-t)$, and $\sum_a|u_a|\leq H$ by positivity on each complementary pair. Thus $16q\leq2(T-t)+H^2$. Apply \eqref{identity}.
+\end{proof}
+
+\textbf{Equality examples.} Fix the last three occupation signs and take the four strings of one parity among the eight remaining possibilities. Put diagonal weights $1,1,\beta,\beta$ on them and zero elsewhere. Hopping to the four opposite-parity strings within this cube gives values $1+2\beta,1+2\beta,2+\beta,2+\beta$. The other three flips give three disjoint copies of the weights. Thus the squared norm is $16(1+\beta+\beta^2)$, attaining \eqref{hop} for every $\beta\geq0$.
+
+\newpage
+\parttitle{3}{Joint concentration on two orthogonal planes}
+\begin{lemma}\label{planes}
+For the maximizer $X$ of Section 1, let $P,Q$ be orthogonal rank-two projections in the same parity sector with $PQ=0$. Put $z=\Tr(PX)/2$, $w=\Tr(QX)/2$, ordering them so $z\geq w$. Then $g(x)=4-2\ln x$ is positive at both values and
+\begin{equation}\label{cut}
+ \frac{1}{g(z)}+\frac{1}{g(w)}<\frac{99}{100}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $2u$ be the trace of $X^2$ in this sector, leaving $2(32-u)$ in the other. For $\beta\geq0$ write $R=P+\beta Q$, $A=1+\beta+\beta^2$. Lemma~\ref{weighted} gives $\norm{K(R)}^2\leq16A$. For $a>0$, the tangent bound on $\ln$ gives
+\[
+ x(6-2\ln x)\geq(8-2\ln a)x-2x^2/a.
+\]
+Trace the corresponding operator inequality against $P$, and its version with $\beta a$ against $\beta Q$. No commutation with $X$ is needed. The quadratic penalty is at most $4u/a$ since $P+Q$ is a subprojection of the sector. Using \eqref{stationary}, $\delta\geq0$ and trace symmetry gives
+\begin{align}
+ (8-2\ln a)z+\beta(8-2\ln(\beta a))w
+ &\leq 2u/a+\tfrac12\Tr(K(R)X)\notag\\
+ &\leq 2u/a+\sqrt{8A(32-u)}\leq64/a+Aa .\label{tangent}
+\end{align}
+Complete the square in $\sqrt{32-u}$. Take the limit at $\beta=0$.
+For $(\beta,a)=(0,5),(1/2,4),(1,3)$ respectively, \eqref{tangent} implies
+\begin{equation}\label{polygon}
+ z<3.73,\qquad z+0.63w<4.40,\qquad z+w<5.23 .
+\end{equation}
+Thus $g>0$ on the required interval. Write $r=1/g$. It increases, and
+$r''(x)=2(4-g(x))/(x^2g(x)^3)\geq0$ for $1\leq x\leq3.73$. For $w\leq1$ use $(3.73,1)$. Otherwise convexity reduces the maximum to the vertices of the closed polygon given by \eqref{polygon} and $1\leq w\leq z$. At $(1,1)$ the sum is $1/2$. The other upper bounds are strict.
+\begin{center}\small
+\begin{tabular}{@{}ccc@{\qquad\qquad}ccc@{}}\toprule
+$z$ & $w$ & $r(z)+r(w)$ & $z$ & $w$ & $r(z)+r(w)$\\\midrule
+$373/100$ & $1$ & $<0.981431$ & $11051/3700$ & $83/37$ & $<0.971427$\\
+$373/100$ & $67/63$ & $<0.989370$ & $523/200$ & $523/200$ & $<0.962709$\\\bottomrule
+\end{tabular}
+\end{center}
+All decimals here are rational. For \eqref{polygon} and the table, put $t=(x-1)/(x+1)$ for each logarithm argument $1\leq x\leq5$. Exact bounds follow by summing the series and bounding its tail geometrically,
+\[
+ 0\leq \ln x-2\sum_{j=0}^{21}\frac{t^{2j+1}}{2j+1}
+ \leq\frac{2t^{45}}{45(1-t^2)} .
+\]
+The accompanying script reproduces the comparisons.
+\end{proof}
+
+\newpage
+\parttitle{4}{The commutator and the skew-symmetric projection}
+Return to the full algebra. Choose a single oriented rotation of the generators putting the degree-two component of $X$ into the span of the six signs $Z_j$. The rotation used for $R$ in Lemma~\ref{weighted} was local to that proof. Fix any one of these new signs $Z$ and put
+\[
+ W=\ii[Z,X],\qquad W_0=(W+\theta(W))/2 .
+\]
+The commutator preserves each word length. Indeed conjugation by $\exp(\ii tZ)$ rotates the two corresponding generators and fixes the rest, acting on antisymmetrized words by exterior powers. Thus $W$ is even and Hermitian with no component in lengths zero or two. In the remaining lengths $4,6,8,10,12$, the multipliers of $K$ are $2,0,-2,-4,-6$. Only length four contributes positively, and it belongs to $W_0$. Hence
+\begin{equation}\label{upper0}
+ \Tr(WK(W))\leq2\norm{W_0}^2 .
+\end{equation}
+
+In each parity sector choose an orthonormal basis of the $+1$ space of $Z$ followed by its $J$-image. As $ZW=-WZ$ and $J^2=-I$, on this sector we have
+\[
+ W=\begin{pmatrix}0&C\\C^\dagger&0\end{pmatrix},\qquad
+ J=\begin{pmatrix}0&-I\\I&0\end{pmatrix}\mathcal C,\qquad
+ W_0=\begin{pmatrix}0&S\\S^\dagger&0\end{pmatrix},\quad
+ S=\tfrac12(C-C^T),
+\]
+where $\mathcal C$ denotes entrywise conjugation. The following estimate holds for every complex $16\times16$ block $C$, including singular blocks.
+
+\begin{lemma}\label{skew}
+For $s_1\geq\cdots\geq s_{16}\geq0$ the singular values of $C$,
+\[
+ \norm{S}^2\leq\tfrac12\sum_{j=1}^{8}(s_{2j-1}+s_{2j})^2 .
+\]
+\end{lemma}
+\begin{proof}
+The singular values of $S$ occur in pairs. On the eigenspace of $SS^\dagger$ with eigenvalue $\sigma^2>0$, $v\mapsto S\bar v/\sigma$ is an antiunitary squaring to $-I$, since $S^\dagger=-\bar S$. It preserves that eigenspace, and a unit vector and its image are orthogonal. Iterating on the orthogonal complement proves even multiplicity. Zeros then also pair.
+
+Write the ordered pairs as $(\sigma_j,\sigma_j)$. Orthogonality of symmetric and skew parts and the singular-value trace inequality give
+\[
+ \norm{S}^2=\Re\Tr(S^\dagger C)\leq\sum_j\sigma_j(s_{2j-1}+s_{2j}).
+\]
+For the trace inequality, expand both singular value decompositions and bound each product of two overlaps by the mean of their squared moduli. The resulting matrix is doubly stochastic, so the ordered pairing maximizes the sum by rearrangement. Apply Cauchy--Schwarz and $2\sum_j\sigma_j^2=\norm S^2$, with the zero case immediate.
+\end{proof}
+Summing over the two sectors, denoted by $\epsilon$, gives
+\begin{equation}\label{upper}
+ \Tr(WK(W))\leq2\sum_{\epsilon,j}(s_{\epsilon,2j-1}+s_{\epsilon,2j})^2 .
+\end{equation}
+
+\newpage
+\parttitle{5}{The logarithm in the singular-vector basis}
+For each singular value $s_i$ of a sector block $C$, let $P_i$ project onto its left and right singular vectors in the two separate $Z$ spaces. Complete the bases through zeros. The planes are orthogonal within a sector. Write $z_i=\Tr(P_iX)/2$, suppressing sector indices when convenient.
+
+Since $K$ commutes with the rotation generated by $Z$, differentiating the conjugates of \eqref{stationary} gives
+\begin{equation}\label{diff}
+ K(W)=(6+\delta)W-Dh_X[W].
+\end{equation}
+Here $Dh_X$ is the Fréchet derivative. For $0\leq v\leq1$ let $M_v$ act on Hilbert--Schmidt space by $M_v(Y)=vXY+(1-v)YX$. It is positive definite. In an eigenbasis of $X$, $Dh_X$ acts entrywise by the divided difference
+\[
+ h[x,y]=2+2\int_0^1\ln(vx+(1-v)y)\,dv.
+\]
+Indeed differentiating the resolvent formula for $\ln X$ gives the multiplier $\int_0^\infty((x+t)(y+t))^{-1}dt$ for $D\ln_X$, equal to $(\ln x-\ln y)/(x-y)$ with its continuous diagonal value. Apply the product rule to $2X\ln X$ and integrate the scalar derivative. Thus
+\begin{equation}\label{der}
+ \Tr(W Dh_X[W])=2\norm W^2+2\int_0^1\ip W{(\ln M_v)W}\,dv .
+\end{equation}
+
+Choose an eigenbasis $e_k$ of $W$ by taking the normalized sum and difference of each singular pair, of eigenvalues $\lambda_k=\pm s_i$. Let $V$ be the isometry taking the coordinate basis to the matrix units $|e_k\rangle\langle e_k|$. Then $W=V\lambda$ and
+\[
+ V^\dagger M_v V=\operatorname{diag}\bigl(\ip{e_k}{Xe_k}\bigr),\qquad
+ V^\dagger(\ln M_v)V\ \leq\ \ln(V^\dagger M_v V).
+\]
+For the latter inequality, the upper left block of $(M_v+tI)^{-1}$ is at least $(V^\dagger M_vV+tI)^{-1}$ by the Schur complement. Integrate using $\ln B=\int_0^\infty((1+t)^{-1}I-(B+tI)^{-1})\,dt$. This justifies compression even when $X$ and $W$ do not commute.
+
+The two entries in each pair average to $z_i$. By concavity of $\ln$ in \eqref{der},
+\[
+ \Tr(W Dh_X[W])\leq 2\norm W^2+4\sum_{\epsilon,i}s_i^2\ln z_i .
+\]
+As $\norm W^2=2\sum_{\epsilon,i}s_i^2$, equation \eqref{diff} implies
+\begin{equation}\label{lower}
+ \Tr(WK(W))\geq 2\sum_{\epsilon,i}s_i^2g(z_i)=:2L .
+\end{equation}
+For consecutive indices $i=2j-1$, $k=2j$ in the same sector, weighted Cauchy--Schwarz and Lemma~\ref{planes} give
+\[
+ (s_i+s_k)^2\leq (r(z_i)+r(z_k))(s_i^2g(z_i)+s_k^2g(z_k))
+ \leq 0.99(s_i^2g(z_i)+s_k^2g(z_k)),
+ \qquad r=1/g .
+\]
+By \eqref{upper} and \eqref{lower}, $2L\leq1.98L$. Positivity of the weights forces $W=0$. This holds for every sign, so the maximizer is diagonal in their common occupation basis.
+
+\newpage
+\parttitle{6}{The binary cube and the pure-state bound}
+For the diagonal maximizer put $p_x=X_{xx}^2/64$ for the six-bit occupation strings $x$. Each generator flips its own occupation bit up to a phase. Thus, writing $H(p)$ for Shannon entropy and counting each edge once,
+\[
+ \Ent_\tau(X^2)=6\ln2-H(p),\qquad
+ \tau(XN(X))=\sum_{\{x,y\}\ {\rm edge}}(\sqrt{p_x}-\sqrt{p_y})^2.
+\]
+For binary entropy $h_2(s)=-s\ln s-(1-s)\ln(1-s)$ one has
+$\ln2-h_2(s)\leq1-2\sqrt{s(1-s)}$.
+In $t=|2s-1|$ both sides vanish at zero, with derivatives $\operatorname{artanh}t$ and $t/\sqrt{1-t^2}$ in that order, as another differentiation shows. Use continuity at one. For a random string $B$ of law $p$, the chain rule and conditioning give
+\[
+ 6\ln2-H(p)\leq\sum_j(\ln2-H(B_j\mid B_{\ne j})).
+\]
+Apply the binary inequality on each edge with weight $p_x+p_y$. This gives $\delta\leq0$ and proves Theorem~\ref{main}. Bias one bit to probabilities $(1\pm t)/2$ with all other bits independent and uniform. Both sides are $t^2/2+O(t^4)$, proving sharpness. \hfill$\square$
+
+\begin{corollary}
+Let $a_j,b_j$ be six fermionic modes per side with the canonical anticommutation relations and $\mathcal H=\sum_j(a_j^\dagger b_j+b_j^\dagger a_j)$. For any unit vector $\psi$ of definite total parity, with $\rho_B$ the reduced state on side $B$,
+\[
+ \boxed{6\ln2-S(\rho_B)\leq6-\langle\psi,\mathcal H\psi\rangle},\qquad
+ S(\rho)=-\Tr(\rho\ln\rho).
+\]
+The coefficient one is sharp.
+\end{corollary}
+\begin{proof}
+Order $A$ before $B$. For $c$ write $x=c+c^\dagger,\ y=\ii(c^\dagger-c)$, and list $u=(-y_A,x_A)$ and $v=(x_B,y_B)$ site by site. With local operators denoted by tildes, $u_j=\tilde u_j\otimes I$ and $v_j=\Pi_A\otimes\tilde v_j$, where $\Pi_A$ is local parity. Hence $\mathcal H=(\ii/2)\sum_j u_jv_j=\tfrac12\sum_j(\ii\tilde u_j\Pi_A)\otimes\tilde v_j$. Both local lists are Majorana systems.
+
+Take a Schmidt decomposition in local parity bases, possible by decomposing the two allowed parity blocks separately. Its coefficients $d_s$ are nonnegative. For each product of matrix entries in the hopping expectation use $\Re(ab)\leq(|a|^2+|b|^2)/2$ with weight $d_s d_t$. This bounds the expectation by the mean of $\Tr(YK(Y))$ on the two sides, with their respective local generators and $Y=\sqrt{\rho_{\rm local}}$. Both $Y$ are even. Theorem~\ref{main} with $X=8Y$ gives $\Tr(YK(Y))\leq6-6\ln2+S(Y^2)$ on each side. The entropies coincide.
+
+Occupy one orbital $\sqrt{(1+t)/2}\,a_1^\dagger+\sqrt{(1-t)/2}\,b_1^\dagger$ and five balanced bonding orbitals on the other pairs. The two deficits are $\ln2-h_2((1+t)/2)$ and $1-\sqrt{1-t^2}$, whose ratio tends to one.
+\end{proof}
+
+\textbf{Converse.} Let $\Omega$ occupy all six balanced bonding orbitals. It is maximally entangled because complementary occupation strings have equal amplitudes in modulus. Each of the twelve local tensor products in $2\mathcal H$ is a Hermitian involution and fixes $\Omega$, since their expectations sum to twelve. For an even Hermitian $X$ with $\Tr X^2=64$, the unit vector $(I\otimes X)\Omega$ has definite parity and marginal $X^2/64$. Moving each involution through $I\otimes X$ and using the maximally mixed marginal gives hopping $\tau(XK(X))$ for the generators $\tilde v_j$. This recovers Theorem~\ref{main} from the corollary.
+\end{document}
+

@@ -1,0 +1,207 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,top=0.91in,bottom=0.91in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={All shifts through degree six},pdfauthor={Obelisk research}}
+\definecolor{ink}{HTML}{123E50}
+\definecolor{teal}{HTML}{116C70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}OBELISK\quad / \quad MATHEMATICAL PHYSICS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}All scalar shifts}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Research manuscript\quad / \quad December 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 0.5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\parttitle}[2]{\par{\sffamily\color{teal}\bfseries #1\quad}{\large\bfseries\color{ink}#2}\par\smallskip}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}[1]{\lVert #1\rVert_\infty}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\begin{document}
+{\LARGE\bfseries\color{ink}All scalar shifts in the first three even\\[3pt]Clifford degrees on seven modes\par}
+\medskip
+\textbf{Correction, 17 December.} In Lemma 2 the fourth inequality uses
+$8y^2+12p^2$ where squaring $2\sqrt{k}$ gives $16y^2+24p^2$.
+The certificate below leaves gaps in the shift range $[0.2,1.55]$.
+The separate proof in \texttt{unrestricted.tex} proves the result for all
+shifts without this inequality or Theorem 1 below.
+
+\textbf{Original abstract.} We prove a logarithmic Sobolev bound for Hermitian sums of lengths zero, two, four and six. The key input is a mixed moment obtained by projecting multiplication by a quadratic onto length six. A second estimate accounts for the commutator in a fourth moment of spectral differences. A finite rational certificate proves the comparison at 341 shifts. An integrated second derivative estimate interpolates through spectral zeros.
+
+\parttitle{1}{The statement}
+Use fourteen Hermitian generators satisfying $\gamma_i\gamma_j+\gamma_j\gamma_i=2\delta_{ij}I$ on $\mathbb C^{128}$, normalized trace $\tau=\tr/128$ and $\norm T^2=\tau T^*T$. The degree of an ordered Majorana word is its length. Write $X_k$ for orthogonal projection onto degree $k$. Use natural logarithms and $0\ln0=0$.
+\begin{theorem}
+For Hermitian $X=aI+Q+Y+P$ with $Q,Y,P$ of degrees two, four and six,
+\[
+ \boxed{D(X):=\tau(X^2\ln X^2)-\tau(X^2)\ln \tau(X^2)
+ \ \leq\ 2\norm Q^2+4\norm Y^2+6\norm P^2.}
+\]
+No commutation, sign or scalar shift restriction is imposed.
+\end{theorem}
+
+The scalar case is immediate. Divide $X$ by $\norm{Q+Y+P}$ and, if necessary, negate it. Both sides scale quadratically. Use the resulting notation
+\[
+ Z=Q+Y+P,\qquad q=\norm Q,\quad y=\norm Y,\quad p=\norm P,
+ \qquad q^2+y^2+p^2=1,\quad a\ge0 .
+\]
+The energy is $E=4-2q^2+2p^2$. Theorem 1 of \emph{A seven-mode Clifford entropy bound without a quadratic component} gives the result when $q^2\le1/32$ by its general estimate. Theorem 1 of \emph{Three interacting Clifford degrees on seven modes} covers $a\ge24$. It remains to cover
+\[
+ q^2\ge1/32,\quad q,p\ge0,\quad q^2+p^2\le1,\quad 0\le a\le24 .
+\]
+We also use the parity-state and quartic estimates proved in those manuscripts. All constants written as finite decimals below are rational.
+
+\newpage
+\parttitle{2}{Quadratic multiplication}
+
+Put $U=Q/q$. In occupation normal form $U=\sum_{j=1}^7 b_j H_j$ where $H_j$ are commuting Hermitian words on disjoint pairs and $\sum b_j^2=1$. The trace gives the uniform sign law since every nonempty product is traceless. Thus $\op U\le\sqrt7$, odd moments vanish and
+\[
+ \tau U^4=3-2\sum b_j^4\le19/7,\qquad
+ \tau U^6=15-30\sum b_j^4+16\sum b_j^6\le541/49 .
+\]
+For the latter, replacing two squared coefficients by their average increases the expression since $30-24(b_i^2+b_j^2)>0$. The only degrees in $U^2$ are zero and four, and in $U^3$ they are two and six. In particular
+\[
+ \norm{U^2-I}\le\sqrt{12/7}<1.310,\qquad
+ \norm{(U^3)_6}^2=36\sum_{i<j<k}b_i^2b_j^2b_k^2
+ \le36\binom73/343<1.917^2 .
+\]
+The sum is maximized by equalizing squared coefficients in pairs.
+
+\begin{lemma}
+For a quartic $Y$ one has $\norm{(UY)_6}\le\sqrt{15/7}\,y<1.465y$ if $y>0$.
+\end{lemma}
+\begin{proof}
+The degree-raising part adds an unoccupied pair. Separate the word basis by the locations and choices of singly occupied pairs. The corresponding output spaces are orthogonal. On a block with $m$ available pairs and $k$ fully occupied pairs, write $x_S$ for the coefficients on $k$-subsets, normalized to squared sum one. The output on $T$ is bounded in modulus by $\sum_{j\in T}|b_j x_{T\setminus j}|$. Put $d=\sum_S |x_S|^2\sum_{j\in S} b_j^2$. The diagonal contribution to its squared norm is at most $1-d$. Cauchy gives a total at most $(k+1)(1-d)$. Alternatively, for $i,j\in T$, $i\ne j$, bound the cross term by
+\[
+ b_i^2|x_{T\setminus j}|^2+b_j^2|x_{T\setminus i}|^2 .
+\]
+Summing over unordered pairs adds at most $(m-k)d$, since each occupied index is counted once per possible new index. The smaller bound is at most $(k+1)(m-k)/m$ by intersecting the two lines. For quartics $(m,k)=(7,2),(5,1),(3,0)$, giving the claim.
+\end{proof}
+
+\newpage
+\parttitle{3}{Mixed moments of two spectra}
+Use eigenbases $e_i,f_j$ of $Z,U$ and give their eigenvalue pair $(z_i,u_j)$ mass $|\langle e_i,f_j\rangle|^2/128$. Then $\mathbb E z^r u^s=\tau Z^r U^s$, even for noncommuting matrices. We have
+\[
+ \mathbb E z=0,\quad\mathbb E z^2=\mathbb E u^2=1,\quad
+ \mathbb E zu=q,\quad |z|\le\sqrt{63}<8,\quad |u|\le2.646.
+\]
+The bound on $z$ uses the common parity eigenbasis and the sum $w_2+w_4+w_6=63$ from the first companion proof.
+
+For $0\le h\le1$ put $d=|q-h|$. Define
+\begin{align*}
+ H&=2.715d^4+7.668d^3p+42d^2p^2+74.1dp^3+49p^4,\\
+ C&=\min\{7d^2+24.25dp+21p^2,\ 
+ d^2+p^2+\sqrt{18.1(H-(d^2+p^2)^2)}\},\\
+ R(h)&=H+19.1y^4+6y^2 C+h^2(8y^2+12p^2).
+\end{align*}
+\begin{lemma}
+The joint law satisfies
+\begin{align*}
+ \mathbb E zu^2&\le1.310 y,\\
+ \mathbb E(z^2u-2hzu^2)&\le 2y(1.310 d+1.465p),\\
+ \mathbb E(zu^3-hu^4)&\le1.917p+\max\{q-h,19(q-h)/7\},\\
+ \mathbb E(z-hu)^4&\le R(h).
+\end{align*}
+\end{lemma}
+\begin{proof}
+The first identity to use is $\mathbb E zu^2=\tau Y(U^2-I)$. The antiunitary of Section 2 of the second companion proof fixes $Y$ and negates $U,P$. Real traces with odd total sign vanish. Consequently
+\[
+ \mathbb E(z^2u-2hzu^2)=2(q-h)\tau YU^2+2\operatorname{Re}\tau P UY .
+\]
+Only the degree-six projection of $UY$ contributes to the last term. Apply Lemma 1. The third bound follows from $(q-h)\tau U^4+\tau P U^3$ and $1\le\tau U^4\le19/7$.
+
+\newpage
+For the last bound expand both fourth powers and use cyclicity to get
+\[
+ \mathbb E(z-hu)^4=\tau(Z-hU)^4+h^2\norm{[Z,U]}^2 .
+\]
+In fact the correction is $2h^2(\tau Z^2U^2-\tau ZUZU)$. For a length-$k$ word, commutation by $H_j$ acts only on a singly occupied pair, exchanging its two choices with a phase and factor two. In each fixed block of single and double occupations the operator norm of the commutator with $U$ is therefore at most $2\sum_{\rm single}|b_j|\le2\sqrt{k}$. Different lengths remain orthogonal. This gives $\norm{[Z,U]}^2\le8y^2+12p^2$.
+
+Set $T=(q-h)U+P$. Section 3 of the second companion proof applied to this quadratic and sextic gives $\tau T^4\le H$. Odd terms in $T$ cancel by the same antiunitary, so
+\[
+ \tau(T+Y)^4\le H+6\tau T^2Y^2+19.1y^4 .
+\]
+Here the alternating trace is bounded by trace Cauchy. Centering the two squares and using $\tau Y^4\le19.1 y^4$ gives the second bound in $C$. The first follows from
+\[
+ \norm{TY}\le d\sqrt7\,y+\sqrt{21}\,yp
+\]
+by bounding $U$ and $Y$ in operator norm in the respective terms. This completes the proof.
+\end{proof}
+
+\textbf{Why the mixed moment matters.} The script \texttt{strengthened\_barrier.py} exhibits a synthetic law on four atoms with multiplicities $4,4,60,60$. It satisfies marginal symmetry, the separate moment caps, the three diagonal correlations, the shared support bounds with $w=7$, the cubic cap and the bound on $\mathbb E zu^2$. At $a=11/20$ its entropy exceeds its budget by more than $0.028$. But it violates the second inequality in Lemma 2 at $h=q$. This obstruction concerns a relaxation. No matrices realizing that law are asserted to exist.
+
+\newpage
+\parttitle{4}{The finite comparison}
+Let $g_a(z)=(a+z)^2\ln((a+z)^2/(1+a^2))$. For each integer $i=0,\ldots,200$ and each even $i=202,\ldots,480$, take $a=i/20$. Define
+\[
+ \epsilon_i=\begin{cases}
+ \min\{1/100,7/\max(1,i-1)^2\}&i\le200,\\
+ 4/(i-2)^2&i>200.
+ \end{cases}
+\]
+The rational certificate proves $\mathbb E g_a(z)\le E-\epsilon_i$ at each node. Here are the precise inequalities certified. In each row of \texttt{shifted.json}, multiply the first integer by $10^{-8}$ to obtain $h$ and each of the next fifteen by $10^{-10}$ to obtain $t_0,\ldots,t_{14}$. In order, the features are
+\begin{align*}
+ F={}&(1,z,z^2,zu,u,u^2,u^3,u^5,u^4,u^6,zu^2,\\
+ &\hspace{12mm}z^2u-2hzu^2,zu^3-hu^4,(z-hu)^4,z^4).
+\end{align*}
+In the corresponding vector $B$ of expectation bounds, the first ten entries are
+\[
+ (1,0,1,q,0,1,0,0,19/7,541/49).
+\]
+Append the four right sides of Lemma 2 and $R(0)$. For every row $t_8,\ldots,t_{14}$ are nonnegative. The two finite assertions are
+\begin{enumerate}
+\item Every row for $i$ satisfies $t\cdot F\ge g_a(z)$ throughout $[-8,8]\times[-2.646,2.646]$.
+\item For every allowed $(q,p)$ at least one row for $i$ has $t\cdot B\le4-2q^2+2p^2-\epsilon_i$.
+\end{enumerate}
+The row may depend on the two norms and the shift. It holds for the entire joint law. Taking its expectation proves the node assertion.
+
+\textbf{Mass check.} The checker bisects the unit square in integer units of $10^{-8}$. It discards a box only when the lower corner is outside the disk or the upper $q$ has square below $1/32$. Round $y$ up at the lower corner and take the largest $d$ at either endpoint of $q$. Use the upper $p$ in the moment costs, the lower $p$ in the energy and the upper $q$ for $R(0)$. All terms in $H-(d^2+p^2)^2$ have nonnegative coefficients. The remaining $q$ dependence combines a convex quadratic and a convex piecewise linear term, so its maximum is at an endpoint.
+
+\newpage
+\parttitle{5}{Verification of the scalar comparisons}
+The checker converts each polynomial to tensor Bernstein form of degrees $(4,6)$. The coefficient of $x^k$ at index $j$ in degree $n$ on $[-r,r]$ is
+\[
+ r^k\binom nk^{-1}\sum_{\ell=0}^k(-1)^{k-\ell}
+                 \binom j\ell\binom{n-j}{k-\ell}.
+\]
+This follows by expanding $k$ factors of the linear Bernstein polynomial for $x$ and $n-k$ factors of one. Midpoint subdivision uses binomial averages. Lower coefficients are rounded down at scale $10^{15}$, preserving the inequality by nonnegative weights.
+
+On a subinterval write $a+z=c+v$, $|v|\le r$, $D_0=1+a^2$ and $m=\ln((|c|+r)^2/D_0)$. If $|c|\le2r$, use $m(c+v)^2$ as an upper bound, replacing $m$ by its upper enclosure before conversion. Otherwise Taylor's theorem gives
+\[
+ g_a(z)\le \ln(c^2/D_0)(c^2+2cv)+2cv+(m+3)v^2 .
+\]
+Both logarithms may be rounded up because $c^2+2cv\ge0$. The degree-four coefficients of $v$ are $r(j-2)/2$ and those of $v^2$ are $r^2(1,0,-1/3,0,1)$. Round the resulting upper coefficients up. Accept a box when the lower polynomial coefficients dominate the upper ones entry by entry. Otherwise subdivide in both variables. The checker raises an error on any unresolved leaf.
+
+For log bounds write the argument as $2^k b$ with $1\le b<2$. Use the first 18 terms of $2\operatorname{atanh}((b-1)/(b+1))$ with upward rounding. The tail is at most $2/(37\cdot3^{37}(1-1/9))<10^{-15}$. The same series at $b=2$ encloses $\ln2$ between $0.693147180559945$ and $0.693147180559946$.
+
+\textbf{Reproduction.} Run \texttt{python3 -B shifted.py} alongside the integer table. The replay covers 341 nodes, 1,816 rows, 3,593,236 scalar tree nodes and 113,511 mass tree nodes. These counts include parents. Numerical optimization was used to find rows. The checker uses only standard-library integers and fractions. The finite checks depend on the mathematical reductions above and the interpolation below.
+
+\newpage
+\parttitle{6}{Interpolation including spectral zeros}
+Let $f(a)=D(aI+Z)$. Its derivative is locally absolutely continuous. Away from the finitely many spectral zeros,
+\[
+ f''(a)=2\mathbb E\ln\frac{(a+z)^2}{1+a^2}+\frac4{1+a^2}.
+\]
+The logarithmic singularities are integrable. On a node interval $[l,l+s]$, subtract the linear interpolant from $f(l+ts)$ for $0<t<1$. The difference is
+\[
+ -\tfrac12s^2t(1-t)\int_0^1 f''(l+vs)\rho_t(v)\,dv,\quad
+ \rho_t(v)=\frac{2\min(t,v)(1-\max(t,v))}{t(1-t)} .
+\]
+This follows by integration twice. The density integrates to one and is bounded by two.
+
+For $l<10$, $s=1/20$. Uniformly in real $b$ the integral of $\ln|v-b|$ against this density is at least $-\ln4-1$, since the mass within distance $r$ is at most $\min(1,4r)$ and one integrates the negative part by layers. Thus writing $x=l+vs$, for every $z$ the averaged log ratio is bounded below by
+\[
+ 2\ln s-2\ln4-2-\ln101>-16 .
+\]
+For $1\le l<10$ it is also at least
+\[
+ 2z\int_0^1 \rho_t(v)/x\,dv-(27z^2+1)/l^2 .
+\]
+Indeed if $z\ge-3l/4$ use $2\ln(1+w)\ge2w-3w^2$ for $w\ge-4/5$, by differentiation and checking the left endpoint. Otherwise this last displayed right side is at most $-1.5l/(l+s)-27(3/4)^2<-16$. Averaging in $z$ gives a lower bound $-28/l^2$. For $l\ge10$, $s=1/10$, the pointwise logarithm estimate applies throughout because $|z|\le8$, giving $-4/l^2$ after averaging.
+
+The chord excess is therefore at most $s^2/4$ times $16$ for $l<1$, $\min(16,28/l^2)$ for $1\le l<10$, and $4/l^2$ thereafter. Both endpoint margins cover the corresponding amount, including the change of mesh at ten. This proves the theorem. \hfill$\square$
+\end{document}
+

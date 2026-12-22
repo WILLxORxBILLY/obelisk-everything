@@ -1,0 +1,262 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,top=0.91in,bottom=0.91in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Even Clifford entropy on seven modes},pdfauthor={Obelisk research}}
+\definecolor{ink}{HTML}{123E50}
+\definecolor{teal}{HTML}{116C70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}OBELISK\quad / \quad MATHEMATICAL PHYSICS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}The full even algebra}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Research manuscript\quad / \quad December 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 0.5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\parttitle}[2]{\par{\sffamily\color{teal}\bfseries #1\quad}{\large\bfseries\color{ink}#2}\par\smallskip}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}[1]{\lVert #1\rVert_\infty}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\begin{document}
+{\LARGE\bfseries\color{ink}A logarithmic Sobolev inequality for the\\[3pt]even Clifford algebra on seven modes\par}
+\medskip
+\textbf{Abstract.} We give a computer-assisted proof of the entropy inequality with sharp coefficient one on the Hermitian part of the even algebra of fourteen Majoranas. The proof uses the stationarity equation of a hypothetical maximizing violation. A large eigenvalue forces substantial spectral weight in the other parity sector. Mixed moments with a quadratic retain the cost of each complementary degree through a tridiagonal quadratic form. Two rational certificates and an analytic estimate near the scalar matrices finish the proof.
+
+\parttitle{1}{The theorem}
+Let $\gamma_i$, $1\le i\le14$, be Hermitian Majoranas on $\mathbb C^{128}$ with $\gamma_i\gamma_j+\gamma_j\gamma_i=2\delta_{ij}I$. Use $\tau=\tr/128$, $\norm A^2=\tau A^*A$. Ordered words, phased to be Hermitian, form an orthonormal basis. Write $X_k$ for the projection onto words of length $k$ and $NX=\sum kX_k$. Use natural logarithms with $0\ln0=0$.
+
+\begin{theorem}
+Every Hermitian $X$ in the even algebra satisfies
+\[
+ \boxed{\ D(X):=\tau(X^2\ln X^2)-\tau(X^2)\ln\tau(X^2)
+ \ \le\ E(X):=\sum_{k=2,4,\ldots,14}k\norm{X_k}^2.\ }
+\]
+The coefficient one is optimal.
+\end{theorem}
+
+The ratio on $I+tH$ tends to one as $t\to0$ for any quadratic Hermitian word $H$, by the scalar Taylor expansion. Scalars give equality. The remainder of the paper proves the upper bound by contradiction.
+
+\textbf{Proof structure.} On the unit sphere a violating maximum can be taken positive. We exclude it in three ranges of the scalar part divided by the nonscalar norm. For ratios up to $1.8$ we use the variational equation and the two parity sectors. From $1.8$ to $24$ we give a direct bound at a mesh of shifts and interpolate. A uniform Taylor estimate covers all larger ratios. Section 7 specifies the rational checks for both compact ranges.
+
+We use the general estimate in \emph{A seven-mode Clifford entropy bound without a quadratic component} and the spectral coupling, pair multiplication and interpolation arguments in \emph{All scalar shifts in the first three even Clifford degrees on seven modes}. The six degrees above the quadratic enter simultaneously below.
+
+\newpage
+\parttitle{2}{A maximizing violation}
+Write $\Gamma$ for the Hermitian full word. The even algebra consists of the two diagonal parity blocks, each of dimension 64 on the spinor space. Multiplication by $\Gamma$ identifies length $14-k$ with length $k$ up to word signs. Thus each block has the form
+\[
+ X_\pm=\left.\sum_{k=0,2,4,6}(X_k\pm\widetilde X_k)\right|_{\pm},
+ \qquad \widetilde X_k=\Gamma X_{14-k}.
+\]
+The two normalized sector traces average to $\tau$. Although each block uses four representative lengths, the two signs distinguish the energy of a component from that of its complement.
+
+On the even algebra define $B X=\frac12\sum_j\gamma_j X\gamma_j$. Counting signs gives $N=7\,\mathrm{Id}-B$. In a common eigenbasis of $X$ and parity, with eigenvalues $x_i$, define
+\[
+ M_{ij}=\tfrac12\sum_{\ell=1}^{14}|\langle e_i,\gamma_\ell e_j\rangle|^2.
+\]
+This symmetric nonnegative matrix has row sums seven and is supported between opposite sectors. Each entry is at most one. Indeed $\gamma_\ell e_j$ are orthonormal over the reals for the real part of the inner product. Apply Bessel to $e_i$ and $\ii e_i$. Consequently
+\[
+ E(X)=\frac1{256}\sum_{ij}M_{ij}(x_i-x_j)^2,\qquad E(|X|)\le E(X).
+\]
+
+Suppose the supremum $\beta$ of $D/E$ over nonscalars exceeds one. It is attained on $\tau X^2=1$. Indeed near the two scalar points $D(X)=2V+O(V^{3/2})$ uniformly, where $V=\norm{X-\tau(X)I}^2$. This follows by Taylor expansion around the mean since $\op{X-\tau(X)I}\le\sqrt{128V}$. Also $E\ge2V$. Compactness now gives attainment away from the scalar points. Passing to $|X|$ preserves $D>0$ and yields a positive semidefinite maximizer.
+
+By homogeneity it is an unconstrained maximum of $D-\beta E$ on the entire real space of even Hermitian matrices. Differentiating in this space gives
+\begin{equation}\label{EL}
+ g(X)=\beta NX,\qquad g(x)=x\ln x^2,\qquad g(0)=0 .
+\end{equation}
+The trace derivative uses the continuous derivative of $x^2\ln x^2$ even at zero. It also follows by polynomial approximation of that derivative on a compact interval and integration along the variation. Both sides lie in the even Hermitian space.
+
+\newpage
+\parttitle{3}{A large eigenvalue requires weight in the other sector}
+Write $b=\tau X$, $m=\max x_i$ and $a=b/\sqrt{1-b^2}$. Here $m\ge1$. At a maximizing index $i$, equation \eqref{EL} implies
+\[
+ \sum_j M_{ij}x_j=m(7-\ln(m^2)/\beta)\ge T(m):=m(7-2\ln m).
+\]
+The function $T$ increases on $[1,\sqrt{128}]$ since $\ln128<5$. As $M_{ii}=0$ and $M_{ij}\le1$, Cauchy gives $128\ge m^2+T(m)^2/7$. At $7.6$ the right side exceeds 128, hence $m<7.6$ and $b\ge1/m>0.13$.
+
+For $m\ge d$ and $0\le l<d$ with $7l<T(d)$, the same argument applied to $x_j-l$ gives
+\begin{equation}\label{trace}
+ 128(1+l^2-2lb)\ge(d-l)^2+(T(d)-7l)^2/7 .
+\end{equation}
+Moreover, with $r_+=\max(r,0)$,
+\begin{equation}\label{hinge}
+ 128\,\tau(X-0.9I)_+\ge d+T(d)-7.2 .
+\end{equation}
+Indeed the trace sum contains the top term and dominates the weighted sum over its opposite-sector neighbors. The latter is at least $T(d)-7(0.9)$.
+
+For $a\le1.8$ we have $b\le 7/8$. Applying \eqref{trace} and \eqref{hinge} yields the following five overlapping closed ranges. In the last two columns $b\le b_*$ and $\tau(X-0.9I)_+\ge H$.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Lower $d$ & Upper $m_*$ & $l$ & $b_*$ & $H$\\\midrule
+1&6.25&---&.875&0\\
+6.25&6.95&.47&.660&.155\\
+6.95&7.18&.32&.530&.167\\
+7.18&7.36&.26&.470&.171\\
+7.36&7.60&.19&.410&.174\\\bottomrule
+\end{tabular}
+\end{center}
+The rational checker verifies all endpoint comparisons. In particular the upper trace bounds constrain how much of a highly concentrated spectrum can be scalar.
+
+\newpage
+\parttitle{4}{The mixed moment across all complementary degrees}
+Use a unit Hermitian matrix $W$ in the even algebra. We will take $W=X$ or $W=Z=(X-bI)/\sqrt{1-b^2}$. Within this section write $b=\tau W$, $q=\norm{W_2}$ and
+\[
+ v=(\norm{W_4},\norm{W_6},\norm{W_8},\norm{W_{10}},\norm{W_{12}},\norm{W_{14}}),
+ \quad b^2+q^2+v^Tv=1.
+\]
+The general estimate of the first companion paper excludes a violation when $32q^2\le1-b^2$, in either normalization. Put $U=W_2/q$. Use the eigenvalue coupling of $W,U$ with weights $|\langle e_i,f_j\rangle|^2/128$. Denote the corresponding variables by $x,u$, so $\mathbb E x^j u^k=\tau W^j U^k$.
+
+For $0\le h\le1$ and $\Delta=q-h$, define $\kappa=(1.465,1.513,1.465,1.310,1)$. Then
+\begin{align}
+ \mathbb E xu^2&\le b+1.310v_1,\label{first}\\
+ \mathbb E(x^2u-2hxu^2)
+ &\le2b\Delta+2(1.310)|\Delta|v_1
+          +2\sum_{j=1}^5\kappa_jv_jv_{j+1},\label{mix}\\
+ \mathbb E(xu^3-hu^4)&\le1.917v_2+\max(\Delta,19\Delta/7).\label{third}
+\end{align}
+The first and last inequalities follow from the degrees of $U^2,U^3$ as in the all-shifts paper. To prove \eqref{mix}, use $\tau U^3=0$ to write the left side as $\tau U(W-hU)^2$. In quadratic normal form each pair word has zero anticommutator with any word meeting it in exactly one index. The other contributions change length by two. Thus only adjacent lengths pair, and the constant and quadratic terms give the first two terms on the right.
+
+For a word of degree $2k$ with $2j$ singly occupied pairs the degree-raising estimate of Lemma 1 in the all-shifts paper has squared constant
+\[
+ \frac{(k-j+1)(7-k-j)}{7-2j},\qquad 0\le j\le\min(k,7-k).
+\]
+For $k=2,3,4,5,6$ these are bounded by the respective $\kappa_{k-1}^2$. This proves \eqref{mix}. The higher lengths are retained with their actual energy weights in the next step.
+
+\newpage
+\parttitle{5}{Reduction of six norms to a quadratic comparison}
+
+Consider the following list of sixteen features indexed from zero,
+\begin{align*}
+ F={}&(1,x,x^2,xu,u,u^2,u^3,u^5,u^4,u^6,xu^2,\\
+ &\qquad x^2u-2hxu^2,xu^3-hu^4,g(x),g(x)u,-(x-0.9)_+).
+\end{align*}
+In the direct comparison the last three coefficients are zero. In the extremal comparison $\mathbb E g(x)=0$ and $\mathbb E g(x)u=2\beta q$ by \eqref{EL}. Each row $t$ has $t_8,\ldots,t_{12},t_{15}\ge0$ and $t_{14}\le0$. Hence $2t_{14}q$ is an upper bound for the corresponding expectation.
+
+Set $e=t_{11}$. Let $A_e$ have diagonal $(4,6,8,10,12,14)$ and adjacent off-diagonals $-e\kappa_j$, with other entries zero. Define
+\[
+ L=(1.310(t_{10}+2e|\Delta|)/2,\ 1.917t_{12}/2,\ 0,0,0,0)^T .
+\]
+Using \eqref{first}--\eqref{third}, the marginal bounds of the all-shifts paper and the exact energy $2q^2+\sum_{j=1}^6(2+2j)v_j^2$, one gets
+\begin{align*}
+ \mathbb E(t\cdot F)-E(W)&\le K+2L^Tv-v^TA_ev,\\
+ K={}&t_0+t_1 b+t_2+t_3 q+t_5+\tfrac{19}7 t_8+\tfrac{541}{49} t_9
+ +t_{10}b+2eb\Delta\\
+ &+t_{12}\max(\Delta,19\Delta/7)+2t_{14}q-Ht_{15}-2q^2 .
+\end{align*}
+For each row the certificate supplies $c$ with $A_e-cI$ positive definite. Completing the square gives the upper bound
+\begin{equation}\label{cost}
+ K-c(1-b^2-q^2)+L^T(A_e-cI)^{-1}L .
+\end{equation}
+In particular, the extra costs $2,4,6,8$ above six for degrees $8,10,12,14$ remain in the diagonal even when their norms are optimized out. Only the first two rows and columns of the inverse are needed. The checker obtains these by symmetric elimination from the last coordinate, verifying positivity of each pivot and of the final two-by-two block.
+\newpage
+\parttitle{6}{Two compact ranges}
+
+\textbf{Extremal comparison.} For $0\le a\le1.8$ use $W=X$. In each row of the table in Section 3, the certificate makes two assertions.
+\begin{enumerate}
+\item Every polynomial comparison row assigned to the case satisfies
+\[
+ t\cdot F\ge xg(x)\quad (0\le x\le m_*,\quad |u|\le2.646).
+\]
+\item For every $0.13\le b\le b_*$ and $q\ge0$ with $b^2+q^2\le1\le b^2+32q^2$, at least one of these rows makes \eqref{cost} strictly negative.
+\end{enumerate}
+Choose that row for the maximizing spectrum. Since $\tau X^2=1$, taking expectations gives $D(X)<E(X)$, contradicting the assumed violation.
+
+\textbf{Direct comparison.} For $1.8\le a\le24$, use $W=Z$ and therefore $b=0$ in \eqref{cost}. Write $X=\sqrt{1-(\tau X)^2}\,(aI+Z)$. The normalized eigenvalues of $Z$ have $|x|\le\sqrt{127}<11.275$ by centering and the sum of squares. Take $a=i/20$ for all integers $36\le i\le300$ and even $302\le i\le480$. With $t_{13}=t_{14}=t_{15}=0$, the certificate gives
+\[
+ t\cdot F\ge(a+x)^2\ln\frac{(a+x)^2}{1+a^2}
+ \qquad(|x|\le11.275,\quad |u|\le2.646)
+\]
+for every row at the node. For each $1/32\le q^2\le1$, $q\ge0$, at least one such row makes \eqref{cost} less than $-\epsilon_i$ where
+\[
+ \epsilon_i=\begin{cases}31/(4(i-1)^2)&i\le300,\\4/(i-2)^2&i>300.\end{cases}
+\]
+This proves $D(aI+Z)<E(Z)-\epsilon_i$ at the nodes.
+
+To interpolate use Section 6 of the all-shifts paper. On $[l,l+s]$ with $l<15$, $s=1/20$, the density-averaged log ratio is at least $-17$ since $2\ln s-2\ln4-2-\ln226>-17$. In the split at $x=-3l/4$ use 30 in place of 27, yielding an averaged bound $-31/l^2$ after taking the trace. For $l\ge15$, $s=1/10$, use $|x|/l<4/5$ and the bound $-4/l^2$. The endpoint margins cover the chord errors in both ranges.
+
+\newpage
+\parttitle{7}{Exact finite verification}
+
+The data file \texttt{unrestricted.json} is keyed by the five case indices $0,\ldots,4$ and by the direct node indices. Each row is a list of integers. Divide the first two by $10^9$ for $(h,c)$ and the remaining sixteen by $10^{11}$ for $t$. Numerical optimization served only to choose the rows. The script \texttt{unrestricted.py} checks each row using exact integers and fractions.
+
+\textbf{Norm domain.} Expand \eqref{cost} separately for $\Delta$ of each sign. On the appropriate half-plane it is a polynomial in $1,b,q,b^2,bq,q^2$. Check both polynomials on each accepted rectangle. Round their coefficients upward at scale $10^{15}$, valid because $b,q\ge0$. If $d,f$ are the two square coefficients, add to the largest corner value the interpolation correction
+\[
+ \max(0,-d)(\Delta b)^2/4+\max(0,-f)(\Delta q)^2/4 .
+\]
+Bilinear interpolation is exact on the other terms. A rectangle passes when one row gives the required strict inequalities. Otherwise bisect a longest side. Discard only rectangles strictly outside the required disk or strictly below $b^2+32q^2=1$ throughout. The direct case uses the degenerate rectangle $b=0$.
+
+\textbf{Scalar comparisons.} Use the directed Bernstein calculations of Section 5 of the all-shifts paper in bidegree $(4,6)$. For the extremal table split at $x=0.9$ so the positive part is linear on each piece. Move the two terms with $g$ to the right, leaving the product
+\[
+ (x-t_{13}-t_{14}u)g(x).
+\]
+On $[l,r]$ the chord $C$ of $g$ satisfies $C-\delta\le g\le C$, where $\delta=(r-l)^2/(4l)$ for $l>0$ by $g''(x)=2/x$. For $l=0$ take $\delta=r$, since $2x\ln(r/x)\le2r/\mathrm e$. At each endpoint of the $u$ interval expand the product using the two nonnegative linear Bernstein basis functions in $x$. For each coefficient of the linear factor use the upper chord if nonnegative and the lower chord otherwise. Elevate the resulting quadratic to degree four and interpolate in $u$ to degree six. This gives the upper coefficients used for comparison. The direct rows use the log-square estimate of the companion certificate.
+
+\textbf{Replay.} Run \texttt{python3 -B unrestricted.py}. The five extremal tables contain 155 rows and use 51,722 scalar and 613 norm tree nodes. The 355 direct tables contain 1,993 rows and use 5,158,469 scalar and 7,571 norm tree nodes. Failed subdivisions raise errors. These checks establish the finite inequalities. The reductions to them are analytic.
+
+\newpage
+\parttitle{8}{The tail near scalar matrices}
+
+Take $a\ge24$, $s=1/a$, and continue to use $Z$ with mean zero and squared norm one. Let $m_j=\tau Z^j$, $k=0.139$. Taylor expansion as in Section 6 of \emph{Three interacting Clifford degrees on seven modes} gives
+\begin{equation}\label{tail}
+ D(aI+Z)\le 2+\tfrac23 s m_3-s^2(0.499+k m_4).
+\end{equation}
+Indeed $h(t)=(1+t)^2\ln(1+t)^2$ has fourth derivative $-4/(1+t)^2$ on this range. The normalized fourth-order remainder averages $(1+rsx)^{-2}$ with density $4(1-r)^3$ of mean $1/5$. Jensen gives coefficient at least $1/[6(1+11.28s/5)^2]>k$. The scalar subtraction uses $(1+s^2)\ln(1+s^2)\ge s^2+s^4/2-s^6/6$.
+
+Write $Z=qU+Y+P$ where now $P$ contains \emph{all} lengths at least six. Put $y=\norm Y$, $p=\norm P$, $R=Y+P$, $d=y^2+p^2$ and $\nu=\tau U^4-1\in[0,12/7]$. We have $E(Z)\ge2+2y^2+4p^2$. Two useful comparisons are
+\begin{align}
+ \tfrac23m_3&\le 2\sqrt\nu\, y+5.86yp+5.292p^2+7.52d^{3/2},\label{cubic}\\
+ m_4&\ge1+\nu-2(1+\nu)d-7.668p.\label{quartic}
+\end{align}
+For \eqref{cubic}, use $\tau U^3=0$, $\tau U^2 R\le\sqrt\nu\,y$ and
+\[
+ \tau U R^2\le 2(1.465)yp+\sqrt7\,p^2 .
+\]
+Here $\tau UY^2=0$ by the anticommutator rule and only degree six in $P$ enters the cross term. Finally $\op R\le\sqrt{127d}$ by centering, so $\tfrac23|\tau R^3|\le7.52d^{3/2}$.
+
+For \eqref{quartic}, nonnegativity of $\norm{Z^2-U^2}^2$ gives $m_4\ge2\tau Z^2U^2-\tau U^4$. Expand $Z^2$, use $\tau R^2U^2\ge0$, and use $|\tau R U^3|\le1.917p$ together with $q^2=1-d$.
+
+\newpage
+\parttitle{9}{Absorbing the cubic terms}
+
+If $y\ge0.07$, use $d^{3/2}\le d$ in \eqref{cubic} and discard the negative fourth-order correction in \eqref{tail}. Since $s\le1/24$,
+\[
+ 5.86syp\le0.016y^2+p^2,\qquad
+ (5.292+7.52)s<3.
+\]
+It follows that
+\[
+ D(aI+Z)-E(Z)
+ \le 2.62s y-(2-7.52s-0.016)y^2<0.
+\]
+The last comparison holds already at $s=1/24$ and $y=0.07$.
+
+If $y\le0.07$, the derivative of $t^{3/2}$ on $[0,1]$ is at most $1.5$. Thus $d^{3/2}\le0.07y^2+1.5p^2$. Substituting both \eqref{cubic} and \eqref{quartic} in \eqref{tail} and subtracting the energy gives
+\begin{align*}
+ D(aI+Z)-E(Z)
+ &\le 2\sqrt\nu\,s y-B_y y^2-B_p p^2\\
+ &\quad+(5.86s y+1.066s^2)p-(0.499+k(1+\nu))s^2,\\
+ B_y&=2-7.52(0.07)s-2k(1+\nu)s^2,\\
+ B_p&=4-(5.292+7.52(1.5))s-2k(1+\nu)s^2 .
+\end{align*}
+Here $7.668 k<1.066$. Use $B_p>3$ and
+\[
+ (5.86sy+1.066s^2)p
+ \le3p^2+\tfrac16(5.86^2s^2y^2+1.066^2s^4).
+\]
+At the worst endpoints $s=1/24$, $\nu=12/7$ one still has
+\[
+ B_y-5.86^2s^2/6>1.966,\qquad 0.499-1.066^2s^2/6>0.498 .
+\]
+Completing the remaining square yields
+\[
+ D(aI+Z)-E(Z)\le
+ \left(\frac{\nu}{1.966}-0.498-0.139(1+\nu)\right)s^2<0 .
+\]
+The expression in parentheses is increasing in $\nu$ and negative at $12/7$. This excludes the final range and proves Theorem 1. \hfill$\square$
+
+\textbf{Scope.} This is an ordinary mathematical proof with exact computer-assisted inequalities. Its conclusion concerns the even Hermitian subspace on seven fermionic modes. Neither the general mode count nor the odd subspace is treated by this argument.
+\end{document}

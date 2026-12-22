@@ -1,0 +1,237 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,top=0.91in,bottom=0.91in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Three interacting Clifford degrees on seven modes},pdfauthor={Obelisk research}}
+\definecolor{ink}{HTML}{123E50}
+\definecolor{teal}{HTML}{116C70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}OBELISK\quad / \quad MATHEMATICAL PHYSICS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Three interacting degrees}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Research manuscript\quad / \quad December 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 0.5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\parttitle}[2]{\par{\sffamily\color{teal}\bfseries #1\quad}{\large\bfseries\color{ink}#2}\par\smallskip}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}[1]{\lVert #1\rVert_\infty}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\begin{document}
+{\LARGE\bfseries\color{ink}Three interacting Clifford degrees on seven modes\par}
+\medskip
+\textbf{Abstract.} We bound the entropy of every traceless Hermitian sum of Majorana words of lengths two, four and six on seven fermionic modes. The estimate has a uniform surplus of one hundredth of the squared norm. We also prove the sharp inequality after sufficiently small or sufficiently large scalar shifts. Our proof combines a quartic spectral estimate with a joint scalar bound for two generally noncommuting operators. The intermediate shift range remains open.
+
+\parttitle{1}{The result and its scope}
+Use fourteen Hermitian Majoranas with $\{\gamma_i,\gamma_j\}=2\delta_{ij}I$ on $\mathbb C^{128}$. Write $\tau=\tr/128$, $\norm X^2=\tau X^2$ for Hermitian $X$ and
+\[
+ D(X)=\tau(X^2\ln X^2)-(\tau X^2)\ln(\tau X^2),\qquad
+ E(X)=\sum_k k\norm{X_k}^2 ,
+\]
+where $X_k$ is the component of word length $k$ and $0\ln0=0$.
+\begin{theorem}\label{thm}
+Let $Z=Q+Y+P$ be Hermitian with $Q,Y,P$ of degrees two, four and six, respectively. There is no restriction on their commutators. Then
+\[
+ \boxed{D(Z)\le E(Z)-\tfrac1{100}\norm Z^2.}
+\]
+Also $D(aI+Z)\le E(Z)$ for every real $a$ satisfying
+\[
+ |a|\leq\norm Z/300\qquad\mathrm{or}\qquad |a|\geq24\norm Z.
+\]
+\end{theorem}
+
+By scaling we take $\norm Z=1$ throughout, the zero case being immediate. Write
+\[
+ q=\norm Q,\quad y=\norm Y,\quad p=\norm P,\qquad
+ q^2+y^2+p^2=1,\quad E(Z)=4-2q^2+2p^2.
+\]
+The letters $q,y,p$ here are norms, not squared masses.
+
+We use the rank-one identity from the companion note \emph{A seven-mode Clifford entropy bound without a quadratic component}, Lemma 1. For a unit parity eigenvector let $w_k$ be the sum of squares of its expectations of the degree-$k$ Hermitian words. Then
+\[
+ w_2\le7,\qquad w_4=14+w_2,\qquad w_6=49-2w_2.
+\]
+In particular, Cauchy--Schwarz in the word basis gives
+$\op Z\le\sqrt{63}$, $\op Q\le\sqrt7\,q$, $\op Y\le\sqrt{21}\,y$ and $\op P\le7p$. These inequalities apply because every operator here admits a parity eigenbasis.
+
+\newpage
+\parttitle{2}{A quartic spectral bound}
+\begin{lemma}\label{four}
+Every Hermitian quartic $Y$ satisfies $\tau Y^4\leq(1222/64)y^4<19.1y^4$ when $y>0$.
+\end{lemma}
+\begin{proof}
+Normalize $y=1$. In Jordan--Wigner coordinates let $J$ be complex conjugation followed by the product of the seven real generators. It fixes every generator under conjugation and $J^2=(-1)^{21}I=-I$. It exchanges parity sectors, fixes $Y$, and negates Hermitian degrees two and six. These signs follow from conjugating the phase $\ii^{k(k-1)/2}$ of each ordered Hermitian word. The coordinates entail no restriction since the full word bases give a $*$-isomorphism of matrix algebras, implemented by a unitary.
+
+Choose eigenvectors $e_i$ of $Y$ in one sector with eigenvalues $\lambda_i$ sorted by decreasing modulus. The vectors $Je_i$ form the other eigenbasis with the same eigenvalues. Thus $\sum_{i=1}^{64}\lambda_i^2=64$. Put
+\[
+ M_{ij}=\tfrac12\sum_{\ell=1}^{14}|\langle e_i,\gamma_\ell Je_j\rangle|^2 .
+\]
+The entries are nonnegative, sum to seven on each row, and vanish on the diagonal since each antiunitary $\gamma_\ell J$ squares to $-I$. Moreover $M_{ij}\leq1$. Indeed the vectors $\gamma_\ell Je_j$ are orthonormal for the real part of the inner product, by anticommutation. Apply real Bessel separately to $e_i$ and $\ii e_i$.
+
+The hopping operator $\frac12\sum_\ell\gamma_\ell(\cdot)\gamma_\ell$ acts by $7-k$ on even length $k$ by counting signs. Hence $M\lambda=3\lambda$. Let $s=\lambda_1^2+\lambda_2^2+\lambda_3^2$. Since the first row has zero first entry and entries bounded by one, its absolute pairing is at most the sum of the next seven moduli. Thus
+\[
+ 3|\lambda_1|\leq|\lambda_2|+|\lambda_3|+\sqrt{5(64-s)}.
+\]
+The left side after subtracting the first two terms on the right is at least $|\lambda_1|\geq\sqrt{s/3}$. Hence $s\le60$. Together with $\lambda_i^2\le21$, this says that $(21,21,18,4,0,\ldots)$ majorizes the squared spectrum. Convexity of the square now gives
+\[
+ \tau Y^4\leq (2\cdot21^2+18^2+4^2)/64=1222/64 .
+\]
+\end{proof}
+The estimate uses both the upper bound on one matrix element and the missing diagonal. A spectral cutoff of 21 applied separately to every squared eigenvalue misses the restriction on the three largest.
+
+\newpage
+\parttitle{3}{A fourth-moment envelope for the sum}
+Put $A=Q+P$. In occupation normal form $Q=\sum_{i=1}^7 b_i Z_i$ with $Z_i$ commuting independent uniform signs and $\sum b_i^2=q^2$. Consequently
+\[
+ \tau Q^4=3q^4-2\sum b_i^4\leq\tfrac{19}{7}q^4,\qquad
+ \norm{(Q^3)_6}^2=36\sum_{i<j<k} b_i^2 b_j^2 b_k^2
+ \leq36\binom73(q^2/7)^3.
+\]
+The elementary symmetric sum is maximized by equalizing the nonnegative arguments in pairs, since their sum stays fixed and their product increases. Thus $4|\tau Q^3P|\leq7.668q^3p$. Trace Cauchy gives $|\tau QPQP|\leq\tau Q^2P^2\leq7q^2p^2$. Also $\tau P^4\le49p^4$ and $4|\tau QP^3|\le4\sqrt{343}\,qp^3\le74.1qp^3$. Expanding the fourth power yields
+\[
+ \tau A^4\leq H:=\tfrac{19}{7}q^4+7.668q^3p+42q^2p^2+74.1qp^3+49p^4.
+\]
+Conjugation by $J$ negates $A$ and fixes $Y$. Since $\tau(A+Y)^4$ is real, terms odd in $A$ cancel. As $|\tau AYAY|\leq\tau A^2Y^2$, one has
+\[
+ \tau Z^4\leq H+6\tau A^2Y^2+19.1y^4 .
+\]
+Cauchy--Schwarz on the centered squares gives the bound
+\[
+ \tau A^2Y^2\leq y^2(q^2+p^2)+
+ y^2\sqrt{18.1\big(H-(q^2+p^2)^2\big)} .
+\]
+This proves
+\begin{equation}\label{envelope}
+ \tau Z^4\leq M(q,p):=\min\!\left\{63,\ H+6y^2
+ \left(q^2+p^2+\sqrt{18.1\big(H-(q^2+p^2)^2\big)}\right)+19.1y^4\right\}.
+\end{equation}
+Here the first bound follows from $\op Z^2\le63$ and unit squared norm.
+
+\textbf{Why a second variable helps.} Jensen alone would give $D(Z)\leq\ln M(q,p)$. This can exceed $E(Z)$, for instance at $q=4/5,\ p=3/8$. We retain the correlation with the normalized quadratic component in a joint scalar distribution. Its second and fourth moments give additional control even if the two matrices have different eigenbases.
+
+\newpage
+\parttitle{4}{A joint comparison for noncommuting components}
+If $q>0$ set $U=Q/q$. If $q=0$ take any normalized quadratic $U$. Choose eigenbases $e_i,f_j$ of $Z,U$ separately and give the pair of eigenvalues $(z_i,u_j)$ probability $|\langle e_i,f_j\rangle|^2/128$. The marginals are uniform including multiplicities, with
+\[
+ \mathbb E zu=\tau ZU=q,\quad \mathbb E z^2=\mathbb E u^2=1,\quad
+ \mathbb E u^4\leq19/7,\qquad z^2\leq63,\quad u^2\leq7 .
+\]
+For each row of the following table let $(a,b,c,d,e)$ be the coefficients obtained by dividing by the respective column scales. The scalar and mass comparisons below are certified in Section 5.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$1000a$ & $1000b$ & $1000c$ & $10^5d$ & $10^5e$\\\midrule
+4144 & 0 & 0 & 0 & 0\\
+99 & 0 & 0 & 0 & 33441\\
+5835 & 7221 & 1588 & 30590 & 668\\
+1858 & 0 & 0 & 0 & 5757\\
+4281 & 2765 & 225 & 3494 & 1217\\
+2687 & 0 & 0 & 0 & 2514\\
+3669 & 1232 & 40 & 397 & 1406\\
+3744 & 1736 & 83 & 1180 & 1622\\\bottomrule
+\end{tabular}
+\end{center}
+For every row and every admissible $z,u$,
+\begin{equation}\label{dual}
+ z^2\ln z^2\leq az^2-bzu+cu^2+du^4+ez^4 .
+\end{equation}
+On the other hand, at every $q,p\ge0$ with $q^2+p^2\le1$ at least one row satisfies
+\begin{equation}\label{cover}
+ a-bq+c+\tfrac{19}{7}d+eM(q,p)\leq3.99-2q^2+2p^2 .
+\end{equation}
+Choose that row for the entire amplitude. Averaging \eqref{dual} and applying \eqref{envelope} gives
+\[
+ D(Z)=\mathbb E z^2\ln z^2\le E(Z)-1/100 .
+\]
+This proves the first assertion of Theorem~\ref{thm} subject to the two finite comparisons. Using the two eigenbases preserves the mixed moment exactly. Assigning eigenvalues in independently sorted order would in general change it.
+
+\newpage
+\parttitle{5}{Finite verification of the two comparisons}
+All displayed decimal constants are rational. The standard-library script \texttt{three.py} verifies the inequalities by exhaustive subdivision. The following reduction specifies the domains, endpoints and direction of rounding.
+
+\textbf{Scalar rows.} When $z=0$, \eqref{dual} is immediate. Otherwise put $t=|u/z|$ and $v=1/z^2$. The hardest sign is $zu\geq0$. Division by $z^2$ reduces \eqref{dual} to
+\[
+ a-bt+ct^2+\ln v+\frac{d t^4+e}{v}\geq0,\qquad
+ v\geq\max(1/63,t^2/7).
+\]
+The last two terms have minimum at $v=\max(1/63,t^2/7,dt^4+e)$ by differentiation. Their minimum is nondecreasing in $t$, since the domain shrinks and the integrand increases for fixed $v$. It suffices to check $0\leq t\leq b/(2c)$, taking the endpoint zero when $b=c=0$. Beyond it the quadratic is also nondecreasing.
+
+On each closed interval $[l,r]$ in this range use $r$ for the decreasing quadratic and $l$ for the remaining minimum. Put $m=dl^4+e$, $v_*=\max(1/63,l^2/7,m)$ and $x=a-br+cr^2+m/v_*$. Accept the interval whenever
+\[
+ v_*\sum_{j=0}^{23}x^j/j!>1.
+\]
+The Taylor remainder is nonnegative for either sign of $x$ since order 24 is even. Bisect any unaccepted interval. All eight rows finish with respective leaf counts $1,1,566,1,283,1,118,257$.
+
+\textbf{Mass rectangles.} Start with the unit square in $(q,p)$. Discard only rectangles whose lower corner is strictly outside the unit disk. On each remaining rectangle upper bound $y^2$ at the lower corner. Both $H$ and $H-(q^2+p^2)^2$ have nonnegative coefficients, so evaluate them at the upper corner. Upper bound the square root in \eqref{envelope} by rounding up using integer square root. Use the lower $q$ for $-bq$, upper $q$ for $-2q^2$, and lower $p$ for $2p^2$. Accept a rectangle if one row proves \eqref{cover} with those bounds. Otherwise subdivide into four closed children. All leaves pass or are exterior. A second script, \texttt{replay.py}, checks \eqref{cover} using fractions and a different partition.
+
+\textbf{Scope.} The table was found by numerical exploration. Only its rational entries and the full-interval verification enter the proof. The checks do not require an optimizer or a numerical linear algebra library.
+
+\newpage
+\parttitle{6}{Small and large scalar shifts}
+For $|a|\leq1/300$, differentiating gives
+\[
+ \frac{d}{da}D(aI+Z)=2\tau (aI+Z)\ln\!\left((aI+Z)^2/(1+a^2)\right)
+\]
+with the continuous convention at zero. Since $|t\ln t^2|\leq (2/\mathrm e)(1+t^2)$ by elementary maximization on either side of $|t|=1$, the derivative has magnitude at most $8\sqrt{1+a^2}/\mathrm e<3$. The surplus just proved covers the increment.
+
+For the other range negate the entire amplitude if necessary and take $a\ge24$. Write $s=1/a$ and $m_j=\tau Z^j$. For $h(t)=(1+t)^2\ln(1+t)^2$, $h^{(4)}(t)=-4/(1+t)^2$. Since $\op Z<8$, Taylor expansion with integral remainder gives
+\[
+ \tau h(sZ)\leq 3s^2+\tfrac23 s^3m_3
+ -\frac{s^4m_4}{6(1+8s/5)^2}.
+\]
+Indeed the normalized remainder density $4(1-r)^3$ on $[0,1]$ has mean $1/5$, so apply Jensen to $(1+rsz)^{-2}$ for each eigenvalue $z$. Subtract $(1+s^2)\ln(1+s^2)\ge s^2+s^4/2-s^6/6$ and divide by $s^2$. With $k=0.146$ this implies
+\begin{equation}\label{large}
+ D(aI+Z)\leq 2+\tfrac23 s m_3-s^2(0.499+k m_4).
+\end{equation}
+
+For $y>0$ write $W=Y/y$, $c=\tau WA^2$, $d=\tau W^3$ with $A=Q+P$. When $y=0$ choose any unit quartic $W$. The symmetry from Section 2 gives
+\[
+ m_3=3yc+y^3d,\qquad m_4\ge 1+(c+y^2d)^2 .
+\]
+For the latter use the orthogonal projections of $Z^2$ onto $I$ and $W$. Put $\alpha=1.31$. We have $|d|\leq4.5$ by Cauchy on the centered square and Lemma~\ref{four}. Also
+\[
+ |c|\leq\sqrt{12/7}\,q^2+2\sqrt7\,qp+\sqrt{48}\,p^2
+ \leq\alpha(1-y^2)+5.3p+5.69p^2=:C.
+\]
+Indeed the diagonal terms use the centered fourth moments of $Q,P$. The cross term uses $\norm{QP}\leq\sqrt7\,qp$.
+
+\newpage
+\parttitle{7}{Absorbing the cubic moment}
+Here $E(Z)=2+2y^2+4p^2$. Define
+\[
+ R=2\alpha sy+0.38sy^3+10.6syp+11.38syp^2-2y^2-4p^2 .
+\]
+The estimate on $c$ and $|d|\leq4.5$ give $\tfrac23 s m_3-2y^2-4p^2\leq R$. Since $s\leq1/24$ and $0\le y\le1$,
+\[
+ 10.6syp\leq3.5p^2+8.03s^2y^2,\qquad
+ 11.38syp^2\leq0.5p^2 .
+\]
+Consequently
+\[
+ R\leq2\alpha sy-(2-0.38s-8.03s^2)y^2 .
+\]
+If $y<k\alpha s$, use $m_4\ge1$ in \eqref{large}. Then
+\[
+ D(aI+Z)-E(Z)\leq (2k\alpha^2-0.499-k)s^2<0 .
+\]
+
+If $y\geq k\alpha s$, use the supporting line to the square at $\alpha$,
+\[
+ m_4\geq1+2\alpha(c+y^2d)-\alpha^2 .
+\]
+The coefficient of $c$ in \eqref{large} after substitution is now $2sy-2k\alpha s^2\geq0$. Replace $c$ by $C$, keeping the negative contribution $-2k\alpha s^2 C$. Since $C\geq\alpha(1-y^2)$ and $|d|\le4.5$, this yields
+\begin{align*}
+ D(aI+Z)-E(Z)
+ &\leq R+2k\alpha(\alpha+4.5)s^2 y^2
+       -\big(0.499+k(1+\alpha^2)\big)s^2\\
+ &\leq2\alpha sy-1.966 y^2-\big(0.499+k(1+\alpha^2)\big)s^2\\
+ &\leq\left(\frac{\alpha^2}{1.966}-0.499-k(1+\alpha^2)\right)s^2<0 .
+\end{align*}
+The second line uses $2-0.38/24-(8.03+2k\alpha(\alpha+4.5))/24^2>1.966$. This proves the large-shift assertion and completes Theorem~\ref{thm}. \hfill$\square$
+
+\textbf{Open range.} The argument leaves $1/300<|a|/\norm Z<24$ when $Z\ne0$. The companion theorem already applies at every shift when $q^2\leq1/32$ under the unit normalization. No inference about the middle range follows from continuity between the two proved ranges.
+\end{document}
+

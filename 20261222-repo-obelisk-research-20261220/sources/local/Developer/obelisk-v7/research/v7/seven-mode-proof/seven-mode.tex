@@ -1,0 +1,154 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,top=0.91in,bottom=0.91in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A seven-mode Clifford entropy bound without a quadratic component},pdfauthor={Obelisk research}}
+\definecolor{ink}{HTML}{123E50}
+\definecolor{teal}{HTML}{116C70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}OBELISK\quad / \quad MATHEMATICAL PHYSICS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Seven fermionic modes}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Research manuscript\quad / \quad December 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 0.5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\parttitle}[2]{\par{\sffamily\color{teal}\bfseries #1\quad}{\large\bfseries\color{ink}#2}\par\smallskip}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}[1]{\lVert #1\rVert_\infty}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\begin{document}
+{\LARGE\bfseries\color{ink}A seven-mode Clifford entropy bound\\[3pt]without a quadratic component\par}
+\medskip
+\textbf{Abstract.} For every even Hermitian amplitude on seven fermionic modes with vanishing degree two, we prove the logarithmic Sobolev inequality with a surplus of one eighth of the nonscalar squared norm. An exact relation between the quadratic and quartic expectations of a parity eigenstate gives a bound on the quartic component in every eigenvector direction. A scalar comparison then pays for arbitrary simultaneous higher degrees. The proof uses a finite rational certificate and permits signed amplitudes.
+
+\parttitle{1}{Statement}
+Let $\gamma_1,\ldots,\gamma_{14}$ be Hermitian Majorana generators on $\mathbb C^{128}$ with $\{\gamma_i,\gamma_j\}=2\delta_{ij}I$. Let $H_S$ denote the product on the increasing list of $S$, multiplied by $\ii^{|S|(|S|-1)/2}$ to be a Hermitian involution. Use the normalized trace $\tau=\tr/128$. The words are orthonormal since every nonempty word is traceless by conjugation with a generator. Let $X_k$ denote projection onto length $k$. We consider Hermitian $X$ with only even lengths, equivalently commuting with parity $H_{\{1,\ldots,14\}}$. Write
+\[
+ \norm X^2=\tau X^2,\quad V(X)=\norm{X-\tau(X)I}^2,\quad
+ E(X)=\sum_k k\norm{X_k}^2,
+\]
+\[
+ D(X)=\tau(X^2\ln X^2)-(\tau X^2)\ln(\tau X^2).
+\]
+Use natural logarithms, with $0\ln0=0$.
+
+\begin{theorem}\label{main}
+For every such $X$,
+\begin{equation}\label{univ}
+ D(X)\leq \tfrac{31}{8} V(X)+2\sum_{k\ne0,4}\norm{X_k}^2 .
+\end{equation}
+In particular,
+\[
+ \boxed{\quad X_2=0\quad\Longrightarrow\quad E(X)-D(X)\geq\tfrac18 V(X).\quad}
+\]
+\end{theorem}
+\begin{corollary}\label{necessary}
+If $D(X)>E(X)$ and $p_k=\norm{X_k}^2/V(X)$ for $k>0$, then
+\[
+ 4p_2>\tfrac18+2p_8+4p_{10}+6p_{12}+8p_{14}.
+\]
+\end{corollary}
+This follows by subtracting $E(X)$ from \eqref{univ}. A scalar amplitude has both functionals zero. The positive surplus when $X_2=0$ is uniform over all mixtures of degrees $0,4,6,8,10,12,14$. We make no claim of optimality for the fraction $1/8$.
+
+\newpage
+\parttitle{2}{The quartic norm from fourteen generators}
+For a parity eigenvector $\psi$ of unit norm, set
+\[
+ w_j=\sum_{|S|=j}\langle\psi,H_S\psi\rangle^2 .
+\]
+\begin{lemma}\label{spin}
+One has $w_4=14+w_2$ and $w_2\leq7$. Thus $w_4\leq21$.
+\end{lemma}
+\begin{proof}
+Restrict to the parity sector of $\psi$, of dimension $64$. The even words of lengths $0,2,4,6$ restrict to an orthogonal basis, each of squared Hilbert--Schmidt norm $\tr(H_S^2)=64$ on the sector. Indeed a sector trace only sees the empty or full word, and two distinct representatives cannot have full symmetric difference. Their number is $1+91+1001+3003=4096$. Expanding $P=|\psi\rangle\langle\psi|$ in this basis gives
+\[
+ 1+w_2+w_4+w_6=64.
+\]
+Now apply the sum of conjugations by the 91 quadratic words. On length $j$ the multiplier is
+\[
+ \lambda_j=\binom{14-j}{2}+\binom{j}{2}-j(14-j),
+\]
+since the conjugation changes sign exactly at intersection size one. Pairing the transformed projection with $P$ gives $w_2$ by rank one. The word expansion gives the same quantity as
+\[
+ 64w_2=91+43w_2+11w_4-5w_6 .
+\]
+Eliminating $w_6$ gives the asserted equality.
+
+The expectations of $\ii\gamma_a\gamma_b$ for $a<b$ form the upper triangle of a real skew matrix. Rotate the generators to put it in skew normal form. Its squared upper-triangle norm $w_2$ is preserved, and each of the seven remaining entries is the expectation of a Hermitian involution. Hence $w_2\leq7$. A joint occupation eigenstate attains equality.
+\end{proof}
+
+Suppose now that $\tau Z=0$, $\tau Z^2=1$, and $Z$ is even Hermitian. Let $Y=Z_4$. Choose a common orthonormal eigenbasis of $Z$ and parity. For an individual vector let $z$ be its eigenvalue and $y$ its diagonal entry of $Y$. From the full word expansion of $P$, the squared sum of \emph{all} word expectations is $128$. Cauchy--Schwarz on the coefficients of $Z$ therefore gives, for every $h\geq0$,
+\begin{equation}\label{support}
+ |y+hz|^2\leq (1+h)^2w_4+h^2(128-w_4)
+ \leq21(1+h)^2+107h^2.
+\end{equation}
+This uses the same vector for both components. The constant 107 is paired with 21 only after maximizing the entire expression over $w_4$. Separately bounding the nonquartic squared sum by 107 would be invalid.
+
+\newpage
+\parttitle{3}{Scalar comparison}
+\begin{lemma}\label{scalar}
+Let $0<|z|\leq\sqrt{128}$, and let $y$ obey \eqref{support}. Put $u=y/z$. Then for all real $t$,
+\begin{equation}\label{scalarineq}
+ (1+t)^2\ln\frac{(1+t)^2}{t^2+z^{-2}}-2t
+ \ \leq\ \tfrac{31}{8}+(1-u)(2-u).
+\end{equation}
+The first term is taken as zero at $t=-1$.
+\end{lemma}
+\begin{proof}
+Write $g$ for the left side. The right side is at least $29/8$. For $t\geq1$ discard $z^{-2}$ in the denominator. The resulting function $2(1+t)^2\ln(1+1/t)-2t$ is decreasing. Indeed the trapezoid bound for the integral of $1/s$ from $t$ to $t+1$ gives $4(t+1)\ln(1+1/t)\leq 4+2/t$. At $t=1$ the upper bound is $8\ln2-2<29/8$. For $t=-b<-1$, discard $z^{-2}$ and use $\ln(1-1/b)\leq-1/b-1/(2b^2)$ to get $g\leq3-1/b^2$. At $t=-1$ one has $g=2$. For $-1<t<0$, bounding the log by $\ln z^2$ gives $g\leq\max(2,\ln z^2)$. This follows by convexity of the resulting quadratic when $\ln z^2\geq0$, and directly otherwise. Thus it suffices to check $0\leq t\leq1$, including $t=0$.
+
+The following rational certificate covers closed rectangles. For the radius $|z|$ take the consecutive intervals with endpoints
+\[
+ 0,\ 3.5,\ 3.6,\ \ldots,\ 11.4 .
+\]
+For a radius interval $[L,U]$ use the pairs
+\[
+ (h,c)=(0,4.59),\ (1/4,6.29),\ (2/5,7.64),\ (3/5,9.62).
+\]
+In each case $c^2\geq21(1+h)^2+107h^2$. Put $m=\min(\{3/2\}\cup\{c/L-h\})$, omitting divisions when $L=0$. By \eqref{support}, $u\leq c/L-h$ when $L>0$. The quadratic on the right of \eqref{scalarineq} is minimized at $3/2$, so a lower bound is $B=31/8+(1-m)(2-m)$.
+
+For each $i=0,\ldots,299$ put $l=i/300$, $r=(i+1)/300$. On $[l,r]$ the logarithm argument is at most $A=(1+r)^2/(l^2+U^{-2})$. Since $A\geq1$, we have $g\leq(1+r)^2\ln A-2l$. For each of the $80\cdot300$ rectangles the exact rational comparison in \texttt{verify.py} is
+\[
+ A<\sum_{j=0}^{14}\frac{1}{j!}\left(\frac{B+2l}{(1+r)^2}\right)^j.
+\]
+The sum is a lower bound for the exponential, so $g<B$. The script also checks the comparison by an independent logarithm series.
+\end{proof}
+
+\newpage
+\parttitle{4}{Passing from a scalar estimate to trace entropy}
+\begin{proof}[Proof of Theorem~\ref{main}]
+If $V(X)=0$, the assertion is immediate. Otherwise scale the whole matrix by $V(X)^{-1/2}$ and write the result as $aI+Z$ with $a\in\mathbb R$, $\tau Z=0$ and $\tau Z^2=1$. Use the parity eigenbasis of Section 2 and put $R=Z-Y$. Every $|z|\leq\sqrt{128}$ by the squared norm.
+
+For $z\ne0$ take $t=a/z$ in \eqref{scalarineq} and multiply by $z^2$. This gives
+\begin{equation}\label{point}
+ (a+z)^2\ln\frac{(a+z)^2}{1+a^2}-2az
+ \leq \tfrac{31}{8}z^2+(z-y)^2+z(z-y).
+\end{equation}
+At $z=0$ the left side is nonpositive and the right side is $y^2$.
+
+Average over the 128 vectors. The left side becomes exactly $D(aI+Z)$ since $\tau(aI+Z)^2=1+a^2$ and $\tau Z=0$. On the right the squared diagonal norm of $R$ is bounded by its full squared norm. Moreover
+\[
+ \frac1{128}\sum_i z_i(z_i-y_i)=\tau ZR=\tau R^2
+\]
+by orthogonality of different degrees. No simultaneous diagonalization of $Y$ and $Z$ is assumed. Thus
+\[
+ D(aI+Z)\leq\tfrac{31}{8}+2\norm R^2.
+\]
+Undoing the scaling yields \eqref{univ}. When $X_2=0$, every nonscalar component outside degree four costs at least six per unit squared norm. Subtracting proves the surplus.
+\end{proof}
+
+\textbf{Audit and reproduction.} The accompanying script uses only the Python standard library. Run \texttt{python3 -B verify.py}. It counts the conjugation signs directly for every sector basis word. It verifies the support constants and checks each full rectangle by two rational bounds. For the second bound write $A=2^d b$ with $1\leq b<2$, set $s=(b-1)/(b+1)$ and use
+\[
+ \ln b\leq 2\sum_{j=0}^{4}\frac{s^{2j+1}}{2j+1}
+                  +\frac{2s^{11}}{11(1-s^2)} .
+\]
+The bound $\ln 2<0.693148$ follows from a lower Taylor sum for the exponential. The finite certificate covers scalar inequalities, while the reductions in Sections 2--4 are mathematical arguments.
+
+\textbf{Remaining question.} For degrees $0,2,4,6$, Corollary~\ref{necessary} forces $p_2>1/32$ at a violation. The discarded off-diagonal part of $Y$ in \eqref{point} provides additional slack. The present proof alone does not control the entire range of $p_2$.
+\end{document}
+

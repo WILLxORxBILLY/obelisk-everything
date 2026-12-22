@@ -1,0 +1,218 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.91in,top=0.90in,bottom=0.90in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Entropy of linear and cubic Clifford amplitudes},pdfauthor={Obelisk research}}
+\definecolor{ink}{HTML}{123E50}
+\definecolor{teal}{HTML}{116C70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}OBELISK\quad / \quad MATHEMATICAL PHYSICS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Linear and cubic amplitudes}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Research manuscript\quad / \quad December 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 0.5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\parttitle}[2]{\par{\sffamily\color{teal}\bfseries #1\quad}{\large\bfseries\color{ink}#2}\par\smallskip}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\newcommand{\tr}{\operatorname{Tr}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\begin{document}
+{\LARGE\bfseries\color{ink}Entropy of linear and cubic Clifford amplitudes\par}
+\medskip
+\textbf{Abstract.}
+We prove a sharp logarithmic Sobolev inequality for Hermitian sums of linear and cubic Majorana words, in every finite dimension. Two estimates on the same contraction matrix bound the normalized fourth moment of a cubic by seven. We treat the mixed case by interpolation and a separate entropy estimate for cubics with a large component in the direction of the linear term. Deleting one generator at a time gives the sharp even inequality through degree four.
+
+\parttitle{1}{Statement and conventions}
+Let $\gamma_1,\ldots,\gamma_m$ be the generators of the complex Clifford algebra, with $\gamma_j^\dagger=\gamma_j$ and $\{\gamma_i,\gamma_j\}=2\delta_{ij}I$. Use the canonical trace $\tau$ with $\tau I=1$ and all nonempty words in distinct generators traceless. For odd $m$ this convention gives equal weight to both simple summands. One can always adjoin an unused generator and work with normalized matrix trace. Write $Y_k$ for the degree-$k$ projection, $N(Y_k)=kY_k$ and $\|Y\|_p=(\tau|Y|^p)^{1/p}$. For Hermitian $Y$, set
+\[
+ D(Y)=\tau(Y^2\ln Y^2)-(\tau Y^2)\ln(\tau Y^2),\qquad
+ E(Y)=\tau(Y N(Y)).
+\]
+All logarithms are natural and $0\ln0=0$. Both functionals scale quadratically.
+\begin{theorem}\label{main}
+If $B=B_1+B_3$ is Hermitian, then
+\[
+ \boxed{D(B)\leq 2\norm{B_3}^2=E(B)-\norm B^2.}
+\]
+\end{theorem}
+\begin{corollary}\label{even}
+If $X=X_0+X_2+X_4$ is Hermitian, then $D(X)\leq E(X)$.
+\end{corollary}
+
+\textbf{Sharpness.} Let $Z=\ii\gamma_2\gamma_3$. Taking $B=\gamma_1(I+tZ)$ and $X=I+tZ$ gives $D(B)=D(X)=2t^2+O(t^4)$ and both right sides equal $2t^2$. Thus the constants are optimal uniformly over dimensions.
+
+\textbf{Proof plan.} Rotate the linear term into a single Majorana $\gamma$ and normalize the cubic $T$. The parameter $q=\norm{\{\gamma,T\}/2}^2$ measures the fraction of the cubic containing $\gamma$. A scalar fourth-moment estimate suffices for small $q$. The complex phases in interpolation distinguish $q$ from $1-q$. Near $q=1$, we estimate the entropy cost of adding the remaining cubic to an affine quadratic with a common Majorana factor.
+
+\newpage
+\parttitle{2}{Two bounds on the fourth moment}
+\begin{lemma}\label{moment}
+For every homogeneous Hermitian cubic $T$,
+$\tau T^4\leq7(\tau T^2)^2$.
+\end{lemma}
+\begin{proof}
+Normalize $\tau T^2=1$. Two cubic words commute only for intersection size one or three. Hence $T^2=I+H_4$. Define Hermitian quadratic contractions and their real Gram matrix by
+\[
+ A_i=\tfrac12\{\gamma_i,T\},\qquad M_{ij}=\tau(A_iA_j),
+ \qquad G=\tr M^2,\qquad \tr M=3.
+\]
+Indeed $\gamma_i A_i$ retains exactly the triples containing $i$. For a pair of triples meeting in a single generator, their product appears in the square of exactly that contraction, with the same sign. Thus $H_4=\sum_i(A_i^2)_4$.
+
+Identify $A_i$ with a real two-form in the orthonormal basis $\ii\gamma_j\gamma_k$, $j<k$. Up to a common sign the preceding sum is exterior multiplication applied to $\sum_i A_i\otimes A_i$. Each row of the exterior multiplication matrix has six entries of modulus one, one for each ordered partition of four indices into two pairs. Different rows have disjoint supports. Therefore
+\begin{equation}\label{wedge}
+ \norm{H_4}^2\leq6\big\|\sum_i A_i\otimes A_i\big\|_2^2=6G .
+\end{equation}
+
+For the second estimate, the exact identity $[\gamma_i,T^2]=2[A_i,T]$ and orthogonality of words give
+\[
+ 16\norm{H_4}^2=\sum_i\norm{[\gamma_i,H_4]}^2
+ =4\sum_i\norm{[A_i,T]}^2 .
+\]
+For any Hermitian quadratic $Q$ and cubic $C$,
+\begin{equation}\label{ad}
+ \norm{[Q,C]}^2\leq12\norm Q^2\norm C^2 .
+\end{equation}
+To see this, use real skew normal form to write $Q=\sum_j b_j Z_j$ in commuting signs $Z_j=\ii\gamma_{2j-1}\gamma_{2j}$. In their joint eigenbasis a cubic connects strings differing in at most three occupations. Each matrix entry is multiplied by an eigenvalue difference of magnitude at most $2\sqrt3\,(\sum b_j^2)^{1/2}$. An unused generator may be adjoined first.
+
+Rotate the generators so $M$ is diagonal, possible since contractions transform as a vector. Then $T=\gamma_iA_i+T_i$ is an orthogonal decomposition and $[\gamma_iA_i,A_i]=0$. Applying \eqref{ad} to $T_i$ gives
+\begin{equation}\label{second}
+ \norm{H_4}^2\leq3\sum_i M_{ii}(1-M_{ii})=9-3G.
+\end{equation}
+The minimum of \eqref{wedge} and \eqref{second} is at most six. Thus $\tau T^4=1+\norm{H_4}^2\leq7$.
+\end{proof}
+In particular $D(T)\leq\ln 7<2$ at unit mass, by Jensen with density $T^2$.
+
+\newpage
+\parttitle{3}{Small and intermediate values of the contraction}
+If the cubic vanishes, $B^2$ is scalar. Otherwise write $B=a\gamma+T$ with $\tau T^2=1$ and $a\geq0$. Resolve $T=\gamma Q+R$ into terms containing and avoiding $\gamma$, respectively. Then $Q=\{\gamma,T\}/2$ commutes with $\gamma$, while $R$ anticommutes with it. Put $x=a^2$, $q=\tau Q^2$, so $\tau R^2=1-q$. The square has mutually orthogonal components
+\[
+ B^2=(x+1)I+2aQ+H_4.
+\]
+Jensen and Lemma~\ref{moment} give
+\begin{equation}\label{jensen}
+ D(B)\leq(x+1)\ln\!\left(1+\frac{4qx+6}{(x+1)^2}\right).
+\end{equation}
+For $q\leq1/8$, set $s=1/(1+x)$. We need $\ln(1+s/2+11s^2/2)\leq2s$. The derivative of the difference, right minus left, has the sign of $11s^2-10s+3/2$. The larger root lies between $0.7195$ and $0.7197$. At this local minimum the difference is positive since $1+0.7197/2+11(0.7197)^2/2<\exp(2\cdot0.7195)$. At zero the difference vanishes.
+
+\textbf{Interpolation.} For $z\in\mathbb C$ let $C=a\gamma+zT$. Then
+\[
+ C^\dagger C=xI+|z|^2T^2+2a\big((\Re z)Q+\ii(\Im z)\gamma R\big).
+\]
+The last two summands inside the parentheses are orthogonal. Their combined trace pairing with $T^2$ vanishes because $\tau(\gamma T^3)=0$. Indeed reversing words linearly fixes the trace, sends $T$ to $-T$ and fixes $\gamma$, so cyclicity changes this trace to its negative. Hence
+\[
+ \|C\|_4^4\leq x^2+(2+4\max(q,1-q))x|z|^2+7|z|^4.
+\]
+Let $c=2+4\max(q,1-q)$. For $0<\theta<1$, interpolate $F(w)=a\gamma+\exp((\theta-w)/2)T$ in $0\leq\Re w\leq1$. On the left boundary $\|F\|_2^2=x+e^\theta$. On the right $\|F\|_4^2\leq x+e^\theta$ provided
+\begin{equation}\label{strip}
+ (c/e-2)xe^{-\theta}+7/e^2-1\leq0 .
+\end{equation}
+For $1/7\leq q\leq6/7$ this holds since $c\leq38/7<2e$. For $1/8\leq q\leq1/7$ and $x\leq2$ use $11/e+7/e^2<5$. For this last $q$ range with $x\geq2$, \eqref{jensen} suffices since $4x/7+6\leq 2(x+1)+2$ and $e^u\geq1+u+u^2/2$.
+
+Whenever \eqref{strip} holds, Schatten interpolation (detailed in Section 6) gives
+\[
+ \|B\|_{4/(2-\theta)}^2\leq x+e^\theta .
+\]
+At $\theta=0$ equality holds. The derivative of $\|B\|_p^2$ at $p=2$ is $D(B)/2$ by direct differentiation, and $4/(2-\theta)$ has derivative one at zero. Taking right derivatives gives $D(B)\leq2$.
+
+\newpage
+\parttitle{4}{The large contraction and the entropy Hessian}
+For $q\geq6/7$, rescale all coefficients by $1/\sqrt q$ and reuse the letters $a,Q,R,x=a^2$. Thus $\tau Q^2=1$, $v=\tau R^2\leq1/6$, and the desired bound is $D(A+R)\leq2+2v$ for $A=\gamma(aI+Q)$. We first show
+\begin{equation}\label{cost}
+ D(A+R)\leq D(A)+2v+v\ln\!\left(\frac{x/3+3.7}{x+1}\right).
+\end{equation}
+Assume $v>0$, as the other case is immediate. Put $Y_t=A+tR$. The anticommutator expansion reads
+\[
+ Y_t^2=(aI+Q)^2+t\gamma[Q,R]+t^2R^2.
+\]
+To include zero eigenvalues, let $f_\epsilon$ be the even function with $f_\epsilon(0)=f_\epsilon'(0)=0$ and $f_\epsilon''(s)=6+2\ln(s^2+\epsilon)$ for $\epsilon>0$. It tends locally uniformly to $s^2\ln s^2$ by double integration, since the logarithmic singularity is locally integrable. Put $F_\epsilon(t)=\tau f_\epsilon(Y_t)$. Conjugation by $\gamma$ fixes $A$ and negates $R$, so $F_\epsilon'(0)=0$.
+
+In an eigenbasis of $Y_t$ with eigenvalues $y_j$, the trace Hessian is the sum of $|R_{jk}|^2$ times the divided difference $f_\epsilon'[y_j,y_k]$, divided by matrix dimension. This follows by differentiating polynomials and approximating $f_\epsilon''$ uniformly on the spectral interval, integrating twice. The divided difference averages $f_\epsilon''$ on the segment between the eigenvalues, also when they coincide. Jensen applied jointly to the segment and the squared entries gives
+\[
+ \frac{F_\epsilon''(t)}{2v}\leq3+
+ \ln\!\left(\epsilon+\frac{2\tau(R^2Y_t^2)+\tau(RY_tRY_t)}{3v}\right).
+\]
+Indeed the mean square on that segment is $(y_j^2+y_jy_k+y_k^2)/3$.
+
+The numerator in this fraction is exactly
+\[
+ xv+\tau(Q^2 R^2)+\tfrac12\norm{[Q,R]}^2+3t^2\tau R^4 .
+\]
+The terms containing a single $\gamma$ vanish by trace orthogonality, and $\tau(QR^2)=0$ by degree. The coefficient of $x$ uses $R\gamma=-\gamma R$. Occupation normal form gives $\tau Q^4\leq3$ by expanding a fourth power of independent signs. Cauchy--Schwarz on the centered squares and Lemma~\ref{moment} give $\tau(Q^2R^2)\leq(1+\sqrt{12})v$. Thus \eqref{ad} bounds the fraction by $x/3+3.5+7t^2v$.
+
+Integrate against $1-t$ from zero to one. The probability density $2(1-t)$ has second moment $1/6$. Applying Jensen and sending $\epsilon$ to zero bounds the unnormalized entropy increment by $v(3+\ln(x/3+3.5+7v/6))$. The mass term increases by at least $v(1+\ln(x+1))$ by convexity. This proves \eqref{cost}.
+
+\newpage
+\parttitle{5}{The affine quadratic surplus}
+Write $Q$ in commuting signs as in Section 2. The spectrum is symmetric under normalized trace. Since $A^2=(aI+Q)^2$, it suffices to estimate the scalar expectation. For $0\leq x\leq1/2$, Jensen as in \eqref{jensen} gives
+\[
+ D(A)\leq(x+1)\ln\!\left(1+\frac{4x+2}{(x+1)^2}\right)
+ \leq1.5\ln3.
+\]
+This suffices since $1.5\ln3+(\ln3.7)/6<2$.
+
+For $x>0$ define $h(y)=y^2\ln y^2$ and $g(t)=(h(1+\sqrt t)+h(1-\sqrt t))/2$.
+We use
+\begin{equation}\label{majorant}
+ g(t)\leq 3t+t^2/20\qquad(t\geq0).
+\end{equation}
+For $0\leq t\leq1$, Taylor expansion gives
+$g(t)=3t-\sum_{k\geq2}4t^k/((2k)(2k-1)(2k-2))$, with the endpoint by continuity. For $t\geq1$ use $g(t)=(1+t)\ln t+t g(1/t)\leq(1+t)\ln t+3$. Up to $t=10$ the ratio $(1+t)\ln t/(t-1)$ increases to $11\ln(10)/9<3$ by differentiation. For $t\geq10$ it suffices that $1.1\ln t-2.7-t/20\leq0$. Its maximum is at $22$ and is negative.
+
+Taking the mean in \eqref{majorant} at $t=Q^2/x$ and using $\tau Q^4\leq3$ yields
+\[
+ D(A)\leq3+\frac{3}{20x}-(1+x)\ln(1+1/x).
+\]
+Since $\ln(1+1/x)\geq 2/(2x+1)$ by the series for $\operatorname{artanh}$, we get
+\[
+ 2-D(A)\geq S(x):=\frac1{2x+1}-\frac3{20x}.
+\]
+The function $S$ has just one critical point on $x>0$, a maximum. The ratio $L(x)=(x/3+3.7)/(x+1)$ decreases. The following rational bounds therefore suffice on the indicated intervals.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}\toprule
+Interval & Lower bound on $S(x)$ & Upper bound on $\max(0,\ln L(x))/6$\\\midrule
+$[1/2,1]$ & $0.1833$ & $0.1579$\\
+$[1,2]$ & $0.1250$ & $0.1170$\\
+$[2,4]$ & $0.0736$ & $0.0626$\\
+$[4,5]$ & $0.0609$ & $0.0012$\\\bottomrule
+\end{tabular}
+\end{center}
+For $x\geq5$ one has $S(x)>0$ and $L(x)<1$. In every case \eqref{cost} now gives $D(A+R)\leq2+2v$. Undoing the common scaling proves Theorem~\ref{main}. \hfill$\square$
+
+\newpage
+\parttitle{6}{The even inequality and the scope of the proof}
+\begin{proof}[Proof of Corollary~\ref{even}]
+Induct on the number of generators, starting with scalars. Separate a generator $\gamma$ and write
+$X=A+\ii\gamma B$ where $A$ is even of degree at most four and $B$ is odd of degree at most three on the remaining generators. Both are Hermitian. Put $C=\ii\gamma B$, so $C^2=B^2$ and conjugation by $\gamma$ takes $A+C$ to $A-C$.
+
+By the Ball--Carlen--Lieb inequality [1, 2], for $1<p\leq2$,
+\[
+ \left(\frac{\tau|A+C|^p+\tau|A-C|^p}{2}\right)^{2/p}
+ \geq \|A\|_p^2+(p-1)\|C\|_p^2 .
+\]
+The left side is $\|X\|_p^2$. Equality holds at $p=2$, hence the left derivative of the left side there is at most that of the right side. This gives
+\[
+ D(X)\leq D(A)+D(B)+2\norm B^2
+ \leq E(A)+E(B)+\norm B^2=E(X).
+\]
+The second inequality uses induction and Theorem~\ref{main}. The last equality follows from word orthogonality and the one added letter on each term of $B$.
+\end{proof}
+
+\textbf{Interpolation detail for Section 3.}
+For completeness, take the polar decomposition $B=U|B|$ and $p=4/(2-\theta)$. Assume $B\ne0$ and put $H=|B|/\|B\|_p$. Apply the scalar three-lines lemma to
+\[
+ w\longmapsto \tau\!\left(H^{p(1/2+w/4)} U^\dagger F(w)\right),
+\]
+using zero on the kernel. On the two boundaries the first factor times $U^\dagger$ has Schatten norm one in exponents $2$ and $4/3$ respectively, since $\tau H^p=1$. Trace Hölder gives the boundary bounds from Section 3. At $w=\theta$ the scalar equals $\|B\|_p$, proving the claimed interpolation estimate.
+
+\textbf{Scope and reproducibility.} The dimension is unrestricted. The degrees in Theorem~\ref{main} and Corollary~\ref{even} are essential to this argument. In particular a homogeneous quintic can have a nonzero degree-eight component in its square. The mixed estimate here makes no assertion for that case. The accompanying \texttt{verify.py} checks the rational inequalities using truncated exponential and logarithm series, and tests the fourth-moment estimates on 128 signed seven-term cubics. Sections 2--5 supply the uniform proof.
+
+\medskip
+{\color{ink}\bfseries References}\par
+{\small
+[1] K. Ball, E. A. Carlen and E. H. Lieb. Sharp uniform convexity and smoothness inequalities for trace norms. \emph{Inventiones Mathematicae} \textbf{115} (1994), 463--482.\par
+[2] E. A. Carlen and E. H. Lieb. Optimal hypercontractivity for Fermi fields and related non-commutative integration inequalities. \emph{Communications in Mathematical Physics} \textbf{155} (1993), 27--46. See \href{https://arxiv.org/pdf/hep-th/9209053\#page=8}{Theorem 1, equation (3.8)}.}
+\end{document}
+

@@ -1,0 +1,226 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Parity spinors and the eight-mode entropy comparison},pdfauthor={Obelisk research}}
+\definecolor{ink}{HTML}{123E50}
+\definecolor{teal}{HTML}{116C70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}OBELISK\quad / \quad MATHEMATICAL PHYSICS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Eight-mode entropy}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal}Research manuscript\quad / \quad December 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 0.5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\parttitle}[2]{\par{\sffamily\color{teal}\bfseries #1\quad}{\large\bfseries\color{ink}#2}\par\smallskip}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}[1]{\lVert #1\rVert_\infty}
+\newcommand{\EE}{\mathbb E}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+{\LARGE\bfseries\color{ink}Parity spinors and eight-mode entropy\par}
+{\large\color{teal}An exact weight region, a stationary exclusion and a scalar obstruction\par}
+\medskip
+\textbf{Abstract.} We determine the complete set of degree weights of a pure parity spinor on sixteen Majoranas. In particular its quartic weight is at most $28$. A rational scalar comparison then excludes every maximizing violation with quadratic mass at most $2/25$ of the nonscalar mass. We also construct a 30-atom law satisfying both peak equations, the previously proposed spinor inequalities, the shared adjacent-degree constraints, the quartic Gram test and the unequal-coefficient fourth-power test. Two additional bounds independently exclude this formal law. The unrestricted entropy inequality remains unresolved here.
+
+\parttitle{1}{Setting and scope}
+Let $\{\gamma_i,\gamma_j\}=2\delta_{ij}I$ on sixteen Hermitian generators in dimension $256$. Set $H_S=\ii^{|S|(|S|-1)/2}\prod_{i\in S}\gamma_i$ in increasing order, $\Gamma=H_{\{1,\ldots,16\}}$, $\tau=\tr/256$, and $\norm X^2=\tau X^*X$. The words form an orthonormal basis because every nonempty word has trace zero. The number operator $N$ multiplies each word by its length. For even Hermitian $X$ with $\tau X^2=1$ write
+\[
+ X=\sum_{j=0}^8 X_{2j},\qquad a_j=\norm{X_{2j}}^2,\qquad
+ E=\sum 2j a_j,\qquad D=\tau(X^2\ln X^2).
+\]
+Here $X_k$ is the length-$k$ projection and logarithms are natural. We use the extremal reduction of \emph{Stationary Clifford entropy in arbitrary dimension}, Theorems 1 and 2. If $D\le E$ fails, some maximizer has
+\[
+ X>0,\quad \beta=D/E>1,\quad g(X)=\beta N(X),\quad
+ g(x)=x\ln x^2,\quad 0<b=\tau X<0.9181,\quad D>6-4\sqrt2.
+\]
+Only this reduction is needed to apply the small-quadratic result. Sections 2 and 3 give independent operator and scalar statements. Sections 4--6 treat the feasibility question.
+
+\begin{theorem}
+For $X\ge0$ as above with $b\le0.92$, $\op X\le11$ and $\tau g(X)=0$,
+\[
+ D+2a_2<\frac{142}{25}(1-b^2).
+\]
+In particular, every maximizing violation in the stated reduction must satisfy
+\[
+ \boxed{\displaystyle a_1>\frac{2}{25}(1-b^2).}
+\]
+\end{theorem}
+This rules out a maximizing violation with vanishing quadratic part, without defining a quadratic direction there. It is a statement about the possible maximizers. It does not assert that taking the absolute value of an arbitrary amplitude preserves its quadratic mass.
+
+\newpage
+\parttitle{2}{The full spinor weight region}
+For a unit parity eigenvector $\psi$ let $W_j=\sum_{|S|=2j}\langle\psi,H_S\psi\rangle^2$. Thus $W_j=w_{2j}$ in length notation. Odd expectations vanish by parity. Put $t=W_1$ and $r=W_2$.
+
+\begin{theorem}
+For either parity the attainable pairs are exactly
+\[
+ \boxed{0\le t\le8,\qquad 12+2t\le r\le28.}
+\]
+The remaining weights are determined by $W_0=1$, $W_{8-j}=W_j$, $W_3=112+7t-4r$ and $W_4=30-16t+6r$. In particular $\op{X_4}\le\sqrt{28}\norm{X_4}$.
+\end{theorem}
+\begin{proof}
+Complementary words agree up to sign on a parity sector. Expanding $P=|\psi\rangle\langle\psi|$ gives $\sum W_j=256$. Pair the sum of conjugations of $P$ by the quadratic words with $P$ using ordinary trace. A length-$2j$ word changes sign under $2j(16-2j)$ of these conjugations. Hence
+\[
+ 256t=\sum_{j=0}^8[120-4j(16-2j)]W_j .
+\]
+Elimination gives the displayed formulas for $W_3,W_4$.
+
+Choose the occupation representation with $\gamma_{2i-1}$ real and $\gamma_{2i}$ imaginary, given by Pauli $X,Y$ preceded by $i-1$ Pauli $Z$ factors. If $K$ denotes entrywise conjugation, $C=\gamma_2\gamma_4\cdots\gamma_{16}K$ is antiunitary, squares to one and fixes all Majoranas by conjugation. Thus $CH_SC^{-1}=(-1)^jH_S$ for $|S|=2j$, and $C$ preserves parity. Expanding $\tr(P CPC^{-1})$ gives
+\[
+ 256|\langle C\psi,\psi\rangle|^2=\sum_j(-1)^jW_j
+ =16(r-12-2t).
+\]
+For $C$-real unit vectors the weights $W_1,W_3$ vanish, so $r=28$. Write any spinor as $v+\ii w$ with $C$-real parts in the same sector. Its quartic expectation vector is a convex combination of those of the normalized parts, with coefficients $\|v\|^2,\|w\|^2$. Indeed every quartic word is real symmetric in a $C$-real basis. Convexity of squared norm gives $r\le28$. Together these bounds imply $t\le8$. Cauchy in an eigenvector of $X_4$ of definite parity gives the operator estimate.
+
+For attainability choose an occupation vector $e$ of the desired parity and a vector $f$ differing in four occupations. The map $C$ complements all eight occupations. Put
+\[
+ \phi=(e+Ce)/\sqrt2,\quad \chi_0=\ii(e-Ce)/\sqrt2,\quad
+ \chi_1=(f+Cf)/\sqrt2.
+\]
+These are orthonormal and $C$-real. The spinor $\cos\theta\,\phi+\ii\sin\theta(\cos\alpha\,\chi_0+\sin\alpha\,\chi_1)$ has squared overlap $\cos^2(2\theta)$ with its conjugate and $t=8\sin^2(2\theta)\cos^2\alpha$. Indeed distinct supporting occupations differ in at least four slots, so only the eight diagonal pair words contribute to $t$. Choosing first the overlap, then $t$, fills the entire triangle.
+\end{proof}
+
+\newpage
+\parttitle{3}{Proof of Theorem 1 and its rational certificate}
+Let $v=\sqrt{a_2}$ and let $y$ be the diagonal of $X_4/v$ in an eigenbasis of $X$ when $v>0$, and zero otherwise. Denote uniform averaging over this basis by $\EE$, with $x$ the eigenvalue. Section 2 and orthogonality imply
+\[
+ |y|\le\sqrt{28}<5.3,\quad \EE y=0,\quad \EE y^2\le1,\quad
+ \EE[xy]=v,\quad b^2+v^2\le1.
+\]
+The seven rows of \texttt{quartic.json}, each divided by $10^7$, give $(l,A,B,C,H,F,T)$ with $T>0$. Each row certifies, on $0\le x\le11$, $|y|\le5.3$,
+\begin{equation}
+ A+Bx+Cx^2+(H-x)g(x)+(F-4lx)y+Ty^2\ge0. \label{pt}
+\end{equation}
+Averaging and using $\EE g=0$ yields $D+2v^2\le A+Bb+C+T-4lv+2v^2$. On each square of side $1/100$ meeting the quarter disk in $0\le b\le0.92$, one row has
+\[
+ A+Bb+C+T-4lv+2v^2-\tfrac{142}{25}(1-b^2)<0
+\]
+at all four corners, hence throughout by convexity. This proves the first assertion.
+
+\textbf{Verification of \eqref{pt}.} Extend $g$ by $g(0)=0$. On an interval $[L,R]$, convexity bounds $g$ above by the endpoint chord and below by the midpoint tangent. For either affine bound $G$, put $x_0=L$, $x_1=R$. The quadratic Bernstein coefficients after replacing $g$ by $G$, indexed by $0\le i\le j\le1$, are
+\[
+ A+B u+Cx_ix_j+\tfrac12[(H-x_i)G(x_j)+(H-x_j)G(x_i)]
+ +(F-4lu)y+Ty^2,\quad u=(x_i+x_j)/2 .
+\]
+Both quadratics are checked, so either sign of $H-x$ is allowed. Minimize each coefficient over $y$ by clipping $(4lu-F)/(2T)$ to the interval. Bisect if a bound fails. The checker encloses $\ln s$ after scaling by powers of two into $[1,2]$. For $z=(s-1)/(s+1)$ use $2\sum_{i=0}^{14}z^{2i+1}/(2i+1)$ with upper remainder $2z^{31}/(31(1-z^2))$. There are 283 interval nodes and 7,720 mass squares. A second checker uses curvature bounds and a different subdivision.
+
+\textbf{Application to the maximum.} Put $m=\op X\le16$. In a common eigenbasis of $X,\Gamma$ the hopping matrix $M_{ij}=\tfrac12\sum_k|\langle e_i,\gamma_k e_j\rangle|^2$ has row sum eight, zero same-parity entries and entries at most one by real Bessel applied to $e_i,\ii e_i$ against the real-orthonormal family $\gamma_k e_j$. Since $N(X)=8X-\tfrac12\sum_k\gamma_k X\gamma_k$, the top row gives $256\ge m^2+m^2(8-2\ln m)^2/8$. Indeed $m\ge1$ and $8-2\ln m>0$. The right side increases for $1\le m\le16$ and exceeds 256 at 11. Also $\tau g(X)=0$ by stationarity. Finally $E\ge6(1-b^2)-4a_1-2a_2$ proves the exclusion.
+
+\newpage
+\parttitle{4}{A feasible point for the proposed scalar tests}
+Now let $q=\sqrt{a_1}>0$, $U=X_2/q$. The overlap law of eigenvalues $x,u$ has weights $|\langle e_i,f_j\rangle|^2/256$ in eigenbases of $X,U$. Thus $\EE[f(x)p(u)]=\tau(f(X)p(U))$ without commutation. In this section allow general probability weights and impose the specified moment and peak tests. Write $h=g/\beta$, $\mu_i=\EE u^i$ and, locally,
+\[
+ A=\EE[xu^2]-b,\quad C=\EE[(x-qu)u^3],\quad
+ J=\EE[(h-8x)u^4]+8b\mu_4+20A.
+\]
+\begin{theorem}
+The tests in Sections 4 and 5, with the proposed scalar spinor conditions before Theorem 2, admit a positive law with $D-E>0.00057$. This law violates Theorem 2 and the new fourth-power bound in Section 6.
+\end{theorem}
+
+Set $b=61/200$, $q=17/100$, $R=137/112$, $\rho=1241/500$. Take
+\[
+ x=R^k,\qquad u=L/16,\qquad \beta=2\rho\ln R,\qquad h=kx/\rho .
+\]
+All probability and stationarity coordinates are rational. The exact marginal is the sign law $L=5\sum_{i=1}^7\epsilon_i+9\epsilon_8$ on the uniform cube. Thus $\sum d_i^2=(7\cdot25+81)/256=1$, $\mu_4=10921/4096$ and $\mu_6=695011/65536$. All its odd moments vanish.
+\begin{center}
+\begin{tabular}{rl@{\qquad\qquad}rl}
+\toprule
+$L$ & exponents $k$ & $L$ & exponents $k$\\ \midrule
+$-44$&$-20,10$&4&$-8$\\
+$-34$&$-20,2,3,10$&6&$-8$\\
+$-26$&$-20,1$&14&$-7$\\
+$-24$&$-20,-12$&16&$-7,-6$\\
+$-16$&$-10$&24&$-6,10$\\
+$-14$&$-10$&26&$-6$\\
+$-6$&$-20,-9$&34&$-20,-5,-2,-1,10$\\
+$-4$&$-20,-9$&44&$10$\\ \bottomrule
+\end{tabular}
+\end{center}
+The file \texttt{atoms.csv} gives the 30 fractions. Equivalently, fix the seven probabilities in \texttt{given} in \texttt{witness.py} and solve the 16 marginal equations and
+\[
+ \EE x=b,\quad\EE x^2=1,\quad\EE h=0,\quad\EE[xu]=q,\quad\EE[hu]=2q,
+\]
+\[
+ \EE[hu^2]=4A,\qquad\EE[hu^3]=6\EE[xu^3]-4q\mu_4 .
+\]
+Rational elimination finds all pivots and every probability is positive. With $E=\EE[xh]$, $F_2=\EE[h^2]$, the logarithm series gives
+\[
+ 1.0001569187<\beta<1.0001569188,\quad
+ E\simeq3.699572,\quad D=\beta E,\quad D-E>0.00057 .
+\]
+The tests $D>6-4\sqrt2$, $b/\sqrt{1-b^2}<2.312$, $F_2-E^2\le2E/\beta$, $b\le e^{-D/4}$ and $\EE x^4\le e^{2D}$ all pass. A positive Taylor partial sum bounds the exponential from below.
+
+\newpage
+\parttitle{5}{Shared correlations, peak equations and thresholds}
+The exact values of $a_j,c_j,W_j,z_j$ are in \texttt{degrees.csv}. All $a_j>0$, $a_0=b^2$, $a_1=q^2$, $c_0=bq$ and $c_1=qA$. With $f_j=s+2jt$ the checker verifies both identities
+\[
+ \EE[(sx+th)^2]=\sum_{j=0}^8 a_j f_j^2,\qquad
+ \EE[u(sx+th)^2]=2\sum_{j=0}^7 c_j f_j f_{j+1}
+\]
+by their three coefficients. Thus $E=\sum 2ja_j$, $F_2=\sum 4j^2a_j$ and all directions share the same $c_j$. The adjacent-degree inequalities $8c_j^2\le(j+1)(8-j)a_ja_{j+1}$ hold. With $s_i=d_i^2$ from the sign law the verification also gives
+\[
+ \begin{pmatrix}a_2&A&c_2\\A&\mu_4-1&C\\c_2&C&9a_3/4\end{pmatrix}\succ0,
+ \qquad C^2\le36a_3\sum_{i<j<k}s_is_js_k.
+\]
+The determinant exceeds $0.0012$. Positive definiteness follows by leading minors. The previous fourth-power bound passes narrowly, with $J^2\simeq17.58118$ and $256a_2(11/4-\mu_4)\simeq17.60707$.
+
+\textbf{Peak.} At $m=R^{10}\simeq7.49938$ reserve $9/2560$ of the probability at $u=44/16$ and $1/2560$ at $u=24/16$. This gives a formal slot of mass $1/256$ and conditional mean $u_{\rm top}=21/8$. Take
+\[
+ (W_0,\ldots,W_8)=(1,29/4,35,91/4,124,91/4,35,29/4,1).
+\]
+The weights sum to 256, satisfy $4W_2+W_3=112+7W_1$ and have $u_{\rm top}^2\le W_1\le8$. For $y=z^2$ one has the polynomial identity
+\[
+ (1+y)^8-\sum W_j y^j
+ =\tfrac34 y(1-y)^2(1-6y+y^2)^2+\tfrac72 y^2(1-y)^4\ge0 .
+\]
+The \emph{same} signed entries $z_j$ obey
+\[
+ z_0=b,\quad z_1=q u_{\rm top},\quad z_j^2\le W_ja_j,\quad z_8^2=a_8,
+ \qquad\sum z_j=m,\qquad\sum 2jz_j=10m/\rho=h(m).
+\]
+Thus both peak equations use the same formal spinor.
+
+\textbf{Opposite parity.} With $T=m(8-10/\rho)>m(8-2\ln m)$ the law satisfies
+\begin{align*}
+ 256(1-2lb+l^2)&\ge(m-l)^2+(T-8l)^2/8 &&(l\in\mathbb R),\\
+ 256\,\EE[(x-l)_+]&\ge(m-l)_++(T-8l)_+ &&(l\ge0).
+\end{align*}
+The first is checked by $247(256-m^2-T^2/8)>(256b-m-T)^2$. The second is affine between successive knots at zero, the supported $x$ and $T/8$, and vanishes after $m$.
+
+\newpage
+\parttitle{6}{Two independent obstructions to realization}
+The scalar peak test in Section 5 omits the upper edge of the triangle. Indeed the proposed $z_2$ requires $W_2\ge z_2^2/a_2>34.72$. This is impossible by Theorem 2 even if the weights are reselected with $a_j,z_j$ fixed. In addition, the law has $a_1/(1-b^2)\simeq0.03186$ and fails the scalar consequence $D+2a_2<5.68(1-b^2)$ of the quartic operator bound.
+
+\textbf{An improved fourth-power inequality.} For a true stationary operator use the pair normal form $U=\sum d_i H_i$ with $H_i=\ii\gamma_{2i-1}\gamma_{2i}$ after an orthogonal change of generators. Write
+\[
+ \delta=11/4-\mu_4,\qquad \Delta_i=s_i-1/8,\qquad
+ \sum\Delta_i^2=\sum s_i\Delta_i=\delta/2 .
+\]
+The last equalities follow from $\mu_4=3-2\sum s_i^2$. The matrix $U^4$ has lengths zero, four and eight. Moving $N$ across the trace gives
+\[
+ J=-4\tau(X_4 R_4),\qquad R_4=(U^4)_4-5(U^2-I).
+\]
+The coefficient of $H_iH_j$ in $U^4$ for $i<j$ equals $d_id_j[4(s_i+s_j)+12(1-s_i-s_j)]$ by expansion. Hence the coefficient in $R_4$ is $-8d_i d_j(\Delta_i+\Delta_j)$. Retaining the cross term in its squared norm gives
+\begin{align*}
+ \norm{R_4}^2/64
+ &=\sum_{i<j}s_is_j(\Delta_i+\Delta_j)^2\\
+ &=\sum_i (s_i-2s_i^2)\Delta_i^2+\left(\sum_i s_i\Delta_i\right)^2\\
+ &\le\delta/16+\delta^2/4,
+\end{align*}
+since $s-2s^2\le1/8$. Combining Cauchy with the previous bound gives
+\[
+ \boxed{J^2\le a_2\min\{256\delta,\ 64\delta+256\delta^2\}.}
+\]
+For completeness, the first term follows by $(\Delta_i+\Delta_j)^2\le2(\Delta_i^2+\Delta_j^2)$ and $s_i(1-s_i)\le1/4$. The second improves it for $0<\delta<3/4$. For the witness the new bound is below $5.877$, while $J^2>17.58$. With the specified coefficients, $16a_2\norm{R_4}^2<5.401$.
+
+\parttitle{7}{Verification and scope}
+Run \texttt{python3 -B verify.py}. Independent checks read the exported fractions and evaluate the sign Fourier coefficients, the two quadratic forms and the real-variable certificate by different methods. Direct word enumeration tests the spinor construction in both parities. These finite examples supplement the proof of the triangle.
+
+The law shows the insufficiency of the listed scalar constraints. It does not impose integer spectral multiplicities or an entire hopping matrix. It cannot be a Clifford counterexample. What remains is to exclude the region $q^2>2(1-b^2)/25$ with the exact spinor triangle and strengthened fourth-power bound.
+\end{document}
+
