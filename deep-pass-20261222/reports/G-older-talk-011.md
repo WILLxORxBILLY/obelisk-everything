@@ -26,8 +26,8 @@ It states no Obelisk algorithm, loop, start condition or stopping rule. It has n
 The sibling discourse project had dialogue rules for commitments, challenges and definitions (021-022). One reading of them gave a constant result: always concede or never. It also proposed agents "defined as deviations" from a mined symbolic substrate (023). This resembles later ideas, but the pack draws no link. Do not treat it as the origin of otherness or force without other evidence.
 
 ## Corrections and dropped items
-- Four register rows were re-pointed. No statement changed (016). Eleven rows had no single line holding their sentence (017).
-- Two Lean counterexamples show the coded step failing outside its input bounds (014-015).
+- Four register rows were re-pointed. No statement changed (015). Eleven rows had no single line holding their sentence (016).
+- Two Lean counterexamples show the coded step failing outside its input bounds (013-014).
 - The pack shows no retraction of an Obelisk result.
 
 ## Contradictions
